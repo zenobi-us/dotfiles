@@ -66,3 +66,39 @@ Zeno commits, not pushed: `1248308d` (definition), `18c1eece` (sync), `5909f930`
 
 - F5: the reckonone Tracker request takes 848 s, and the mod client stops at 600 s. The pane cannot show the tree. Decide on a faster `tracker()` or a longer timeout.
 - Keep or split the `context.json` changes in the zeno commits before a push.
+
+## Changed files: fix-0014
+
+Rebased onto `master` `9d77a70c`. 15 files against `master`:
+
+- `mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/inspection-exec.ts`, `inspection-exec.test.ts`
+- `mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/references/stores/jira.md`
+- `mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/jira-mirror.ts`, `jira-mirror.test.ts`
+- `mise/conf.d/devtools-herdrapp/app/bin/herdr-context.mjs`
+- `mise/conf.d/devtools-herdrapp/app/mods/shared-context/graph-view.js`, `graph.js`, `main.js`, `ui.js`
+- `mise/conf.d/devtools-herdrapp/build/data.ts`, `data.test.ts`, `read-session.ts`
+- `mise/conf.d/devtools-herdrapp/tests/graph.test.mjs`, `ui-model.test.mjs`
+
+Commits: `8336ec19`, `6e529d80`, `6d8e32a9`, `afda6719` (F4 ported, F6), `99a6d11c`, `633aa5c5`, `5a6be2be` (body removal ported, F6).
+
+## Validation: fix-0014
+
+| Command | cwd | Exit | Result |
+| --- | --- | --- | --- |
+| `git merge-tree --write-tree master HEAD` | worktree | 0 | No conflict |
+| `mise exec -- bun run test` | `devtools-herdrapp` | 0 | 63 pass (with loop test); `build/` 20 pass (with loop tests) |
+| `bun test skills/reading-and-writing-tickets/scripts` | `bundles/matt-pocock` | 0 | 77 pass |
+| `bun test skills/git/worktree/scripts` | `bundles/developer` | 0 | 117 pass |
+| `bun run typecheck` | `bundles/matt-pocock` | 0 | Clean |
+| `bun run typecheck` | `bundles/developer` | 2 | 28 errors in `collect-feedback` and `collect-evidence`; same 28 on `master` |
+| `tsc --noEmit -p .` | `devtools-herdrapp` | 2 | 2 errors: `@earendil-works/pi-coding-agent` missing from linked `node_modules` |
+| `herdr-context` `tracker` request | reckonone | 0 | 39 s, 3,798 tickets, 20 epics, 30 warnings, no bodies |
+
+## Side effects: fix-0014
+
+The Windows `mods/shared-context` link and the WSL `~/.local/bin/herdr-context` link pointed at the rebased mod and helper for the capture, then were restored. The Windows link is now a junction to the same target; before, it was a symlink. App and core were not restarted.
+
+## Unresolved: fix-0014
+
+- F5: the Tracker pane for reckonone stays on "Resolving repository context" for 450 s. The mod cancels the tracker job about 10 s after it starts and starts a new one about every 20 s (`core.js` `queryJob` cancel, called from `data.js`). The cause is not proven. Decide whether a separate ticket fixes the master mod first.
+- Keep the junction, or restore the symlink.
