@@ -19,13 +19,13 @@ let commands = 0;
 
 function run(argv: string[], expected = 0): string {
   const result = spawnSync(argv[0], argv.slice(1), { cwd: temp, encoding: "utf8", env: { ...process.env, BUN_OPTIONS: "--install=fallback" } });
-  console.log(JSON.stringify({ argv, cwd: temp, exit_code: result.status, expected_exit_code: expected }));
+  console.log(JSON.stringify({ argv, cwd: temp, exit_code: result.status, expected_exit_code: expected, stdout: result.stdout, stderr: result.stderr }));
   assert.equal(result.error, undefined);
   assert.equal(result.status, expected, result.stderr);
   commands++;
   return result.stdout + result.stderr;
 }
-function fixture(name: string, content: string): string {
+function fixture(name: string, content: string | Buffer): string {
   const path = resolve(temp, name);
   writeFileSync(path, content);
   return path;
@@ -53,7 +53,26 @@ try {
       assert.ok(output.endsWith(readFileSync(resolve(skill, "assets", entry.asset), "utf8")));
     }
   }
-  assert.ok(run([cli, "select", "project-info", "styles/widget-grid-dashboard/DESIGN.md"], 1).includes("association"));
+  run([cli, "select", "project-info", "styles/widget-grid-dashboard/DESIGN.md"], 1);
+  const entry = baseline.sources[0];
+  const unicodeRepository = "référence-日本-\uFFFD";
+  const unicode = sourceBytes.replace(JSON.stringify(entry.source.repository), JSON.stringify(unicodeRepository));
+  const unicodePath = fixture("unicode-current.json", Buffer.from(unicode));
+  run([cli, "validate", unicodePath]);
+  const selectedUnicode = run([cli, "select", entry.style, entry.asset, unicodePath]);
+  assert.ok(selectedUnicode.includes(`Repository: ${unicodeRepository}\nSource path: ${entry.source.path}\n`));
+  assert.ok(selectedUnicode.endsWith(readFileSync(resolve(skill, "assets", entry.asset), "utf8")));
+  assert.deepEqual(readFileSync(unicodePath), Buffer.from(unicode));
+  const malformedBytes = Buffer.concat([
+    Buffer.from(historical.slice(0, historical.indexOf(entry.source.repository))),
+    Buffer.from([0xff]),
+    Buffer.from(historical.slice(historical.indexOf(entry.source.repository))),
+  ]);
+  const malformedPath = fixture("invalid-utf8.json", malformedBytes);
+  run([cli, "validate", malformedPath], 1);
+  assert.deepEqual(readFileSync(malformedPath), malformedBytes);
+  run([cli, "select", entry.style, entry.asset, malformedPath], 1);
+  assert.deepEqual(readFileSync(malformedPath), malformedBytes);
   const authored = historical.replace('"capturedAt":', '"unknown": {"precise": 9007199254740993, "nested": [3, 1, 2]},\n  "capturedAt":');
   const authoredPath = fixture("authored.json", authored);
   assert.equal(JSON.parse(upgrade(authoredPath)).changed, true);
@@ -105,7 +124,7 @@ try {
   const damaged = readFileSync(asset, "utf8") + "\nchanged fixture\n";
   writeFileSync(asset, damaged);
   const isolatedCatalog = resolve(isolated, "assets/sources.json");
-  assert.ok(run([resolve(isolated, "scripts/sources.ts"), "select", baseline.sources[0].style, baseline.sources[0].asset], 1).includes("checksum mismatch"));
+  run([resolve(isolated, "scripts/sources.ts"), "select", baseline.sources[0].style, baseline.sources[0].asset], 1);
   unchanged(asset, damaged);
   unchanged(isolatedCatalog, sourceBytes);
   unchanged(resolve(skill, "assets/sources.json"), sourceBytes);

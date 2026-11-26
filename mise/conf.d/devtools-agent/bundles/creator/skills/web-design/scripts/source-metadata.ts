@@ -24,7 +24,9 @@ interface Catalog extends Record<string, unknown> {
 
 /** Reads either explicit format and verifies bundled bytes, never provenance locations. */
 export async function readCatalog(path = catalogPath): Promise<Catalog> {
-  const content = await readFile(path, "utf8");
+  const bytes = await readFile(path);
+  const content = bytes.toString("utf8");
+  if (!Buffer.from(content).equals(bytes)) throw new Error("Source catalog must contain valid UTF-8 text.");
   const catalog = validateCatalog(content);
   await Promise.all(catalog.sources.map((entry) => readAsset(entry)));
   return catalog;

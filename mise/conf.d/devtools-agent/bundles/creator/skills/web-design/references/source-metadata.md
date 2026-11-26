@@ -32,7 +32,7 @@ Each `(style, asset)` pair is unique. Array order is meaningful and stays unchan
 
 `source.repository`, `source.path`, and `source.localPath` are provenance and refresh metadata only. Runtime reads always use the installed bundled copy. A caller-selected catalog changes metadata input, not the bundled asset root. Resolve that root from the owning module, independently of cwd. Reject asset symlinks that resolve outside that root.
 
-`readCatalog` validates structure and verifies every referenced asset's SHA-256. `selectSource` selects exactly one `(style, asset)` pair and returns that entry, its bundled path, and verified text. Equal hashes or text never merge styles, companions, or provenance. Integrity failures stop consumption without repair or writes.
+`readCatalog` rejects malformed UTF-8 bytes before JSON parsing, without normalization or implicit BOM removal. Valid Unicode, including an intentionally encoded U+FFFD, remains supported. It validates structure and verifies every referenced asset's SHA-256. `selectSource` selects exactly one `(style, asset)` pair and returns that entry, its bundled path, and verified text. Equal hashes or text never merge styles, companions, or provenance. Integrity failures stop consumption without repair or writes.
 
 ## Commands
 
@@ -50,5 +50,5 @@ Validation prints the catalog identity, capture time, and ordered associations. 
 
 ## Native regression check
 
-Run `"$WEB_DESIGN_ROOT/tests/source-metadata-smoke.ts"` from any cwd. It exercises public manifest resolution, both readers, style/provenance selection, shared single and bulk conversion, byte-preserving refusals, and checksum failure with isolated fixtures. It removes only its temporary directory. It needs the adjacent installed skill-contracts owner and the mise/Bun runtime. It does not use `bun test` or change dependencies.
+Run `"$WEB_DESIGN_ROOT/tests/source-metadata-smoke.ts"` from any cwd. It exercises public manifest resolution, both readers, malformed catalog bytes at validate/select boundaries, valid Unicode provenance, style/provenance selection, shared single and bulk conversion, byte-preserving refusals, and checksum failure with isolated fixtures. It removes only its temporary directory. It needs the adjacent installed skill-contracts owner and the mise/Bun runtime. It does not use `bun test` or change dependencies.
 
