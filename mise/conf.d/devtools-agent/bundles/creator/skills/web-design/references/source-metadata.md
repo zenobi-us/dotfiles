@@ -1,14 +1,22 @@
 # Design source metadata
 
-The web-design skill owns this catalog family. `assets/sources.json` is the bundled catalog. `scripts/source-metadata.ts` owns exact identity detection, content validation, historical reading, selection, and pure conversion.
+The web-design skill owns this catalog family. `assets/sources.json` is the bundled catalog. `scripts/source-metadata.ts` owns these operations:
+
+- **Identity detection:** Detect the exact identity.
+- **Content validation:** Validate catalog content.
+- **Historical reading:** Read the supported historical format.
+- **Source selection:** Select a source.
+- **Pure conversion:** Convert metadata without writes.
 
 ## Inventory
 
 | Boundary | Direction | Definition and validator | Reading and conversion |
 | --- | --- | --- | --- |
-| Source catalog | Input; current conversion output | This definition; `validateCatalog` and `readCatalog` | Numeric v1 and string v2; explicit shared upgrade only |
-| `contracts.json` | Declaration | Shared built-in `skill-contract-manifest/v1`; shared validator | Shared manifest reader |
-| Design Markdown, task guidance, CLI display text | Human guidance or opaque asset bytes | Not independent structured records | No injected identity or conversion |
+| Source catalog | Input and current conversion output | This definition. `validateCatalog` and `readCatalog` | Numeric v1 and string v2. Explicit shared upgrade only |
+| `contracts.json` | Declaration | Shared built-in `skill-contract-manifest/v1`. Shared validator | Shared manifest reader |
+| Design Markdown | Human guidance or opaque asset bytes | Not independent structured records | No injected identity or conversion |
+| Task guidance | Human guidance | Not independent structured records | No injected identity or conversion |
+| CLI display text | Human guidance | Not independent structured records | No injected identity or conversion |
 
 ## Exact identities
 
@@ -17,22 +25,55 @@ The web-design skill owns this catalog family. `assets/sources.json` is the bund
 | `design-source-metadata/v1` | JSON number `schemaVersion: 1` | Known historical input only |
 | `design-source-metadata/v2` | String `schemaVersion: "design-source-metadata/v2"` | Current input and explicit conversion output |
 
-The historical identifier names the existing numeric format. The historical wire format does not accept the string `design-source-metadata/v1`. There is no supported unversioned format. Reject unknown numeric values, unknown strings, null, malformed identifiers, duplicate object keys, and any top-level `schema` field, including mixed identities. Rejection precedes interpretation or conversion. `identify` returns null only when the identifier is absent; `detectLegacy` returns no matches.
+The historical identifier names the existing numeric format. The historical wire format does not accept the string `design-source-metadata/v1`. There is no supported unversioned format. Reject these inputs:
+
+- **Unknown numbers:** Unknown numeric identifier values.
+- **Unknown strings:** Unknown string identifiers.
+- **Null identifiers:** Null identifier values.
+- **Malformed identifiers:** Invalid identifier syntax.
+- **Duplicate keys:** Duplicate object keys.
+- **Forbidden field:** Any top-level `schema` field, including mixed identities.
+
+Rejection precedes interpretation or conversion. `identify` returns null only when the identifier is absent. `detectLegacy` returns no matches.
 
 ## Content and meaning
 
 Both formats contain a JSON object with `capturedAt` and a nonempty ordered `sources` array. `capturedAt` is a valid UTC ISO timestamp with milliseconds. Each source contains:
 
-- `style`: `report-dashboard`, `widget-grid-dashboard`, or `project-info`.
-- `asset`: an installed `styles/<style>/<UPPERCASE-OR-HYPHEN-NAME>.md` path relative to the skill's `assets` directory.
-- `source`: an object with nonempty `repository`, `path`, and `localPath` strings.
-- `sha256`: 64 lowercase hexadecimal digits for the bundled asset bytes.
+- **Style identity:** `style` is one of these values:
+  - **Report dashboard:** `report-dashboard`.
+  - **Widget dashboard:** `widget-grid-dashboard`.
+  - **Project information:** `project-info`.
+- **Asset path:** `asset` is an installed `styles/<style>/<UPPERCASE-OR-HYPHEN-NAME>.md` path relative to the skill's `assets` directory.
+- **Source provenance:** `source` is an object with these nonempty strings:
+  - **Repository location:** `repository`.
+  - **Repository path:** `path`.
+  - **Local path:** `localPath`.
+- **Asset checksum:** `sha256` contains 64 lowercase hexadecimal digits for the bundled asset bytes.
 
 Each `(style, asset)` pair is unique. Array order is meaningful and stays unchanged. Unknown authored properties remain allowed at every object level. Preserve their bytes during conversion, including number lexemes that JSON cannot round-trip exactly.
 
-`source.repository`, `source.path`, and `source.localPath` are provenance and refresh metadata only. Runtime reads always use the installed bundled copy. A caller-selected catalog changes metadata input, not the bundled asset root. Resolve that root from the owning module, independently of cwd. Reject asset symlinks that resolve outside that root.
+These fields are provenance and refresh metadata only:
 
-`readCatalog` rejects malformed UTF-8 bytes before JSON parsing, without normalization or implicit BOM removal. Valid Unicode, including an intentionally encoded U+FFFD, remains supported. It validates structure and verifies every referenced asset's SHA-256. `selectSource` selects exactly one `(style, asset)` pair and returns that entry, its bundled path, and verified text. Equal hashes or text never merge styles, companions, or provenance. Integrity failures stop consumption without repair or writes.
+- **Repository location:** `source.repository`.
+- **Repository path:** `source.path`.
+- **Local path:** `source.localPath`.
+
+Runtime reads always use the installed bundled copy. A caller-selected catalog changes metadata input, not the bundled asset root. Resolve that root from the owning module, independently of cwd. Reject asset symlinks that resolve outside that root.
+
+`readCatalog` rejects malformed UTF-8 bytes before JSON parsing, without normalization or implicit BOM removal. Valid Unicode, including an intentionally encoded U+FFFD, remains supported. It validates structure and verifies every referenced asset's SHA-256. `selectSource` selects exactly one `(style, asset)` pair. It returns these values:
+
+- **Selected entry:** The entry for that pair.
+- **Bundled path:** The path for that entry.
+- **Verified text:** The verified asset text.
+
+Equal hashes or text never merge these items:
+
+- **Style identities:** Styles remain distinct.
+- **Companion identities:** Companions remain distinct.
+- **Source provenance:** Provenance remains distinct.
+
+Integrity failures stop consumption without repair or writes.
 
 ## Commands
 
@@ -45,10 +86,34 @@ Resolve `WEB_DESIGN_ROOT` to the installed directory containing `SKILL.md`. All 
 "$WEB_DESIGN_ROOT/scripts/sources.ts" select widget-grid-dashboard styles/widget-grid-dashboard/UI-FOUNDATION.md
 ```
 
-Validation prints the catalog identity, capture time, and ordered associations. Selection prints provenance, the verified bundled path, and selected text. These are human-facing displays, not persistent result records. Neither command writes or upgrades. For deliberate conversion, use [the declared upgrade procedure](source-metadata-upgrade.md).
+Validation prints these values:
+
+- **Catalog identity:** The declared identity.
+- **Capture time:** The recorded capture time.
+- **Ordered associations:** The catalog associations in order.
+
+Selection prints these values:
+
+- **Source provenance:** The selected provenance.
+- **Bundled path:** The verified bundled path.
+- **Selected text:** The selected asset text.
+
+These are human-facing displays, not persistent result records. Neither command writes or upgrades. For deliberate conversion, use [the declared upgrade procedure](source-metadata-upgrade.md).
 
 
 ## Native regression check
 
-Run `"$WEB_DESIGN_ROOT/tests/source-metadata-smoke.ts"` from any cwd. It exercises public manifest resolution, both readers, malformed catalog bytes at validate/select boundaries, valid Unicode provenance, style/provenance selection, shared single and bulk conversion, byte-preserving refusals, and checksum failure with isolated fixtures. It removes only its temporary directory. It needs the adjacent installed skill-contracts owner and the mise/Bun runtime. It does not use `bun test` or change dependencies.
+Run `"$WEB_DESIGN_ROOT/tests/source-metadata-smoke.ts"` from any cwd. It exercises these boundaries with isolated fixtures:
+
+- **Manifest resolution:** Public manifest resolution.
+- **Catalog readers:** Both readers.
+- **Malformed bytes:** Malformed catalog bytes at validate/select boundaries.
+- **Valid Unicode:** Valid Unicode provenance.
+- **Source selection:** Style/provenance selection.
+- **Single conversion:** Shared single conversion.
+- **Bulk conversion:** Shared bulk conversion.
+- **Rejected conversions:** Byte-preserving refusals.
+- **Checksum failure:** Checksum failure.
+
+It removes only its temporary directory. It needs the adjacent installed skill-contracts owner and the mise/Bun runtime. It does not use `bun test` or change dependencies.
 
