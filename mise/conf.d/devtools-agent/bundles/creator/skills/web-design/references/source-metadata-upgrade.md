@@ -49,5 +49,7 @@ Resolve `SKILL_CONTRACTS_ROOT` and `WEB_DESIGN_ROOT` to their installed skill di
 "$WEB_DESIGN_ROOT/scripts/sources.ts" validate /absolute/sources.json
 ```
 
-The bulk selection is a JSON array of distinct paths. Each item commits independently. Report failed and partial outcomes honestly. Current valid input is a byte-preserving no-op. Conversion validates metadata. Actual consumption separately verifies bundled integrity. A checksum failure never authorizes catalog or asset repair.
+The bulk selection is a JSON array of distinct paths. Each item commits independently. Report failed and partial outcomes honestly.
+
+Current valid input is a byte-preserving no-op. Conversion validates metadata. Actual consumption separately verifies bundled integrity. A checksum failure never authorizes catalog or asset repair.
 

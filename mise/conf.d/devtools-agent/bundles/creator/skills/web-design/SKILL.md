@@ -34,5 +34,13 @@ The deliverable uses the selected style without unrelated source features. Reque
 
 ## Source metadata contract
 
-Use the [metadata consumer](references/style-selection.md#metadata-consumption) to verify bundled source integrity before selection. The [authoritative metadata definition](references/source-metadata.md) specifies current `design-source-metadata/v2`, the explicit numeric-1 historical reader, and conversion boundaries. `contracts.json` declares accepted inputs and current conversion output. Read-only commands and installation never upgrade catalogs.
+Use the [metadata consumer](references/style-selection.md#metadata-consumption) to verify bundled source integrity before selection.
+
+The [authoritative metadata definition](references/source-metadata.md) specifies these topics:
+
+- **Current contract:** `design-source-metadata/v2`.
+- **Historical reader:** The explicit numeric-1 historical reader.
+- **Conversion boundaries:** The limits on supported conversion.
+
+`contracts.json` declares accepted inputs and current conversion output. Read-only commands and installation never upgrade catalogs.
 

@@ -52,7 +52,26 @@ Resolve `WEB_DESIGN_ROOT` to the installed directory containing `SKILL.md`. Invo
 "$WEB_DESIGN_ROOT/scripts/sources.ts" select project-info styles/project-info/DESIGN.md
 ```
 
-For another style or companion, pass its exact style and asset from the table. Consume each required companion explicitly. Selection validates the catalog, verifies bundled checksums, and prints the selected provenance, bundled path, and text. A checksum mismatch stops consumption. Do not repair or refresh content implicitly. Read selected Markdown through mq when further inspection is needed.
+For another style or companion, pass its exact style and asset from the table. Consume each required companion explicitly.
 
-See [source metadata](source-metadata.md) for exact current and historical identities, validation rules, and [explicit conversion](source-metadata-upgrade.md). Ordinary design prose and bundled Markdown bytes have no new contract fields.
+Selection performs these actions:
+
+- **Catalog validation:** Selection validates the catalog.
+- **Checksum verification:** Selection verifies bundled checksums.
+- **Selected output:** Selection prints these values:
+  - **Selected provenance:** The selected source provenance.
+  - **Bundled path:** The selected bundled asset path.
+  - **Asset text:** The selected asset text.
+
+A checksum mismatch stops consumption. Do not repair or refresh content implicitly.
+
+If further inspection is needed, read selected Markdown through mq.
+
+Read these references for the metadata rules:
+
+- **Contract identities:** [Source metadata](source-metadata.md) defines exact current and historical identities.
+- **Validation rules:** [Source metadata](source-metadata.md) defines metadata validation.
+- **Explicit conversion:** [Explicit conversion](source-metadata-upgrade.md) defines the conversion procedure.
+
+Ordinary design prose and bundled Markdown bytes have no new contract fields.
 
