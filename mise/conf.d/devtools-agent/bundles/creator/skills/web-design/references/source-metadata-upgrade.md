@@ -8,7 +8,7 @@ For format definitions and read-only validation, read [Design source metadata](s
 
 The only declared edge is `design-source-metadata/v1` to `design-source-metadata/v2`, with procedure `file:references/source-metadata-upgrade.md` and trusted adapter `file:scripts/source-metadata.ts`.
 
-The adapter validates the explicit numeric source. It replaces only the top-level numeric identity token with the current string identity. All other UTF-8 bytes remain unchanged. This wire cutover preserves these items:
+The adapter validates the explicit numeric source. It replaces only the top-level numeric identity token with the current string identity. All other Unicode Transformation Format with 8-bit code units (UTF-8) bytes remain unchanged. This wire cutover preserves these items:
 
 - **Source locations:** Every source location.
 - **Asset associations:** Every association.
@@ -47,7 +47,7 @@ These refusals preserve source bytes:
 - **Invalid content:** Content that fails validation.
 - **Unsupported paths:** Paths the owner does not permit.
 
-Resolve `SKILL_CONTRACTS_ROOT` and `WEB_DESIGN_ROOT` to their installed skill directories. Invoke absolute entrypoints from any cwd. Artifact and selection-list paths below are explicit absolute paths. Conversion requires separate user authority. Reading and installation never run it.
+Resolve `SKILL_CONTRACTS_ROOT` and `WEB_DESIGN_ROOT` to their installed skill directories. Invoke absolute entrypoints from any current working directory. Artifact and selection-list paths below are explicit absolute paths. Conversion requires separate user authority. Reading and installation never run it.
 
 ```sh
 "$SKILL_CONTRACTS_ROOT/scripts/router.ts" safe-upgrade --skill "$WEB_DESIGN_ROOT" --owner file:scripts/source-metadata.ts --artifact /absolute/sources.json --operation upgrade
@@ -55,7 +55,7 @@ Resolve `SKILL_CONTRACTS_ROOT` and `WEB_DESIGN_ROOT` to their installed skill di
 "$WEB_DESIGN_ROOT/scripts/sources.ts" validate /absolute/sources.json
 ```
 
-The bulk selection is a JSON array of distinct paths. Each item commits independently. Report failed and partial outcomes honestly.
+The bulk selection is a JavaScript Object Notation (JSON) array of distinct paths. Each item commits independently. Report failed and partial outcomes honestly.
 
 Current valid input is a byte-preserving no-op. Conversion validates metadata. Actual consumption separately verifies bundled integrity. A checksum failure never authorizes catalog or asset repair.
 

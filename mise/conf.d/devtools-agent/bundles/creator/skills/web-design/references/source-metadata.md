@@ -32,7 +32,7 @@ The web-design skill owns this catalog family. `assets/sources.json` is the bund
   - **Direction:** Human guidance
   - **Definition and validator:** Not independent structured records
   - **Reading and conversion:** No injected identity or conversion
-- **Boundary:** CLI display text
+- **Boundary:** Command-line interface (CLI) display text
   - **Direction:** Human guidance
   - **Definition and validator:** Not independent structured records
   - **Reading and conversion:** No injected identity or conversion
@@ -40,7 +40,7 @@ The web-design skill owns this catalog family. `assets/sources.json` is the bund
 ## Exact identities
 
 - **Declared contract:** `design-source-metadata/v1`
-  - **Wire identity:** JSON number `schemaVersion: 1`
+  - **Wire identity:** JavaScript Object Notation (JSON) number `schemaVersion: 1`
   - **Support:** Known historical input only
 - **Declared contract:** `design-source-metadata/v2`
   - **Wire identity:** String `schemaVersion: "design-source-metadata/v2"`
@@ -59,7 +59,7 @@ Rejection precedes interpretation or conversion. `identify` returns null only wh
 
 ## Content and meaning
 
-Both formats contain a JSON object with `capturedAt` and a nonempty ordered `sources` array. `capturedAt` is a valid UTC ISO timestamp with milliseconds. Each source contains:
+Both formats contain a JSON object with `capturedAt` and a nonempty ordered `sources` array. `capturedAt` is a valid Coordinated Universal Time (UTC) timestamp with milliseconds. It uses the International Organization for Standardization (ISO) timestamp format. Each source contains:
 
 - **Style identity:** `style` is one of these values:
   - **Report dashboard:** `report-dashboard`.
@@ -80,9 +80,11 @@ These fields are provenance and refresh metadata only:
 - **Repository path:** `source.path`.
 - **Local path:** `source.localPath`.
 
-Runtime reads always use the installed bundled copy. A caller-selected catalog changes metadata input, not the bundled asset root. Resolve that root from the owning module, independently of cwd. Reject asset symlinks that resolve outside that root.
+Runtime reads always use the installed bundled copy. A caller-selected catalog changes metadata input, not the bundled asset root. Resolve that root from the owning module, independently of the current working directory. Reject asset symlinks that resolve outside that root.
 
-`readCatalog` rejects malformed UTF-8 bytes before JSON parsing, without normalization or implicit BOM removal. Valid Unicode, including an intentionally encoded U+FFFD, remains supported. It validates structure and verifies every referenced asset's SHA-256. `selectSource` selects exactly one `(style, asset)` pair. It returns these values:
+`readCatalog` rejects malformed Unicode Transformation Format with 8-bit code units (UTF-8) bytes before JSON parsing. It performs no normalization or implicit byte order mark (BOM) removal. Valid Unicode, including an intentionally encoded U+FFFD, remains supported. It validates structure and verifies every referenced asset's 256-bit Secure Hash Algorithm (SHA-256) checksum.
+
+`selectSource` selects exactly one `(style, asset)` pair. It returns these values:
 
 - **Selected entry:** The entry for that pair.
 - **Bundled path:** The path for that entry.
@@ -98,7 +100,7 @@ Integrity failures stop consumption without repair or writes.
 
 ## Commands
 
-Resolve `WEB_DESIGN_ROOT` to the installed directory containing `SKILL.md`. All entrypoint paths below are skill-relative. Invoke absolute entrypoints from any cwd. The mise shebang selects Bun.
+Resolve `WEB_DESIGN_ROOT` to the installed directory containing `SKILL.md`. All entrypoint paths below are skill-relative. Invoke absolute entrypoints from any current working directory. The mise shebang selects Bun.
 
 ```sh
 "$WEB_DESIGN_ROOT/scripts/sources.ts" validate
@@ -124,7 +126,7 @@ These are human-facing displays, not persistent result records. Neither command 
 
 ## Native regression check
 
-Run `"$WEB_DESIGN_ROOT/tests/source-metadata-smoke.ts"` from any cwd. It exercises these boundaries with isolated fixtures:
+Run `"$WEB_DESIGN_ROOT/tests/source-metadata-smoke.ts"` from any current working directory. It exercises these boundaries with isolated fixtures:
 
 - **Manifest resolution:** Public manifest resolution.
 - **Catalog readers:** Both readers.
