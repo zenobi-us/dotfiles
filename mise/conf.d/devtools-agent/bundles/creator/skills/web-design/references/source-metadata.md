@@ -4,7 +4,7 @@
 - **Intended reader:** Skill maintainers and agents.
 - **Document date:** 2026-11-27.
 
-For authorised conversion, read [Upgrade design source metadata](source-metadata-upgrade.md).
+For authorized conversion, read [Upgrade design source metadata](source-metadata-upgrade.md).
 
 The web-design skill owns this catalog family. `assets/sources.json` is the bundled catalog. `scripts/source-metadata.ts` owns these operations:
 
@@ -16,20 +16,35 @@ The web-design skill owns this catalog family. `assets/sources.json` is the bund
 
 ## Inventory
 
-| Boundary | Direction | Definition and validator | Reading and conversion |
-| --- | --- | --- | --- |
-| Source catalog | Input and current conversion output | This definition. `validateCatalog` and `readCatalog` | Numeric v1 and string v2. Explicit shared upgrade only |
-| `contracts.json` | Declaration | Shared built-in `skill-contract-manifest/v1`. Shared validator | Shared manifest reader |
-| Design Markdown | Human guidance or opaque asset bytes | Not independent structured records | No injected identity or conversion |
-| Task guidance | Human guidance | Not independent structured records | No injected identity or conversion |
-| CLI display text | Human guidance | Not independent structured records | No injected identity or conversion |
+- **Boundary:** Source catalog
+  - **Direction:** Input and current conversion output
+  - **Definition and validator:** This definition. `validateCatalog` and `readCatalog`
+  - **Reading and conversion:** Numeric v1 and string v2. Explicit shared upgrade only
+- **Boundary:** `contracts.json`
+  - **Direction:** Declaration
+  - **Definition and validator:** Shared built-in `skill-contract-manifest/v1`. Shared validator
+  - **Reading and conversion:** Shared manifest reader
+- **Boundary:** Design Markdown
+  - **Direction:** Human guidance or opaque asset bytes
+  - **Definition and validator:** Not independent structured records
+  - **Reading and conversion:** No injected identity or conversion
+- **Boundary:** Task guidance
+  - **Direction:** Human guidance
+  - **Definition and validator:** Not independent structured records
+  - **Reading and conversion:** No injected identity or conversion
+- **Boundary:** CLI display text
+  - **Direction:** Human guidance
+  - **Definition and validator:** Not independent structured records
+  - **Reading and conversion:** No injected identity or conversion
 
 ## Exact identities
 
-| Declared contract | Wire identity | Support |
-| --- | --- | --- |
-| `design-source-metadata/v1` | JSON number `schemaVersion: 1` | Known historical input only |
-| `design-source-metadata/v2` | String `schemaVersion: "design-source-metadata/v2"` | Current input and explicit conversion output |
+- **Declared contract:** `design-source-metadata/v1`
+  - **Wire identity:** JSON number `schemaVersion: 1`
+  - **Support:** Known historical input only
+- **Declared contract:** `design-source-metadata/v2`
+  - **Wire identity:** String `schemaVersion: "design-source-metadata/v2"`
+  - **Support:** Current input and explicit conversion output
 
 The historical identifier names the existing numeric format. The historical wire format does not accept the string `design-source-metadata/v1`. There is no supported unversioned format. Reject these inputs:
 
