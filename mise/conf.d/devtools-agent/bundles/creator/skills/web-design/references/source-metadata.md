@@ -1,5 +1,11 @@
 # Design source metadata
 
+- **Reference purpose:** Use this reference to interpret and validate supported web-design source metadata.
+- **Intended reader:** Skill maintainers and agents.
+- **Document date:** 2026-11-27.
+
+For authorised conversion, read [Upgrade design source metadata](source-metadata-upgrade.md).
+
 The web-design skill owns this catalog family. `assets/sources.json` is the bundled catalog. `scripts/source-metadata.ts` owns these operations:
 
 - **Identity detection:** Detect the exact identity.

@@ -1,5 +1,11 @@
 # Upgrade design source metadata
 
+- **Procedure purpose:** Use this procedure to convert supported web-design source metadata with separate user authority.
+- **Intended reader:** Skill maintainers and operators.
+- **Document date:** 2026-11-27.
+
+For format definitions and read-only validation, read [Design source metadata](source-metadata.md).
+
 The only declared edge is `design-source-metadata/v1` to `design-source-metadata/v2`, with procedure `file:references/source-metadata-upgrade.md` and trusted adapter `file:scripts/source-metadata.ts`.
 
 The adapter validates the explicit numeric source. It replaces only the top-level numeric identity token with the current string identity. All other UTF-8 bytes remain unchanged. This wire cutover preserves these items:
