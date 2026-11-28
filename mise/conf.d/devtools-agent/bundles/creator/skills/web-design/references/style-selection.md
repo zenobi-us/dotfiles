@@ -45,7 +45,7 @@ Request: “Create a borderless HTML project landing page with my avatar and thr
 
 ## Metadata consumption
 
-Resolve `WEB_DESIGN_ROOT` to the installed directory containing `SKILL.md`. Invoke its absolute entrypoint from any cwd. The catalog and asset root do not depend on the target project or caller directory.
+Resolve `WEB_DESIGN_ROOT` to the installed directory containing `SKILL.md`. Invoke its absolute entrypoint from any current working directory. The catalog and asset root do not depend on the target project or caller directory.
 
 ```sh
 "$WEB_DESIGN_ROOT/scripts/sources.ts" validate
