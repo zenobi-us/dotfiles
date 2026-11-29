@@ -1,0 +1,108 @@
+[
+  {
+    "argv": [
+      "/home/zenobius/.omp/agent/bundles/agent-core/skills/result-delivery/scripts/router.ts",
+      "ack",
+      "--context",
+      "/var/home/zenobius/.local/state/result-delivery/runs/8cb12246-17df-45d8-a78b-cf22ba185c1f/context.json",
+      "--sha256",
+      "2ed35532d21e90dfd12f94ed427a580254ae1bb31526d5bfb5937d9caa05d3f0"
+    ],
+    "exit_code": 0,
+    "stdout": "{\"schemaVersion\":\"result-delivery/v2\",\"kind\":\"acknowledgement\",\"runId\":\"8cb12246-17df-45d8-a78b-cf22ba185c1f\",\"operationId\":\"8cb12246-17df-45d8-a78b-cf22ba185c1f\",\"sha256\":\"2ed35532d21e90dfd12f94ed427a580254ae1bb31526d5bfb5937d9caa05d3f0\",\"ref\":\"file:///var/home/zenobius/.local/state/result-delivery/runs/8cb12246-17df-45d8-a78b-cf22ba185c1f/result.json\",\"resultSchema\":\"review-axis/v1\"}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/home/zenobius/.omp/agent/bundles/agent-core/skills/muxer-subagents/scripts/router.ts",
+      "resources",
+      "8cb12246-17df-45d8-a78b-cf22ba185c1f"
+    ],
+    "exit_code": 1,
+    "stdout": "{\"schemaVersion\":\"muxer-resource-report/v2\",\"manifest\":{\"schemaVersion\":\"muxer-run/v2\",\"runId\":\"8cb12246-17df-45d8-a78b-cf22ba185c1f\",\"muxer\":\"herdr-app\",\"agent\":\"omp\",\"target\":\"t2vc\",\"createdAt\":\"2026-11-29T23:23:29.851Z\",\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/recovery-skill-contract-manifests-16-web-design-metadata\",\"operationId\":\"8cb12246-17df-45d8-a78b-cf22ba185c1f\",\"parentRunId\":\"5731da3e-c6f6-4ed5-9b69-9d3b4396d692\"},\"resources\":{\"schemaVersion\":\"muxer-resources/v2\",\"runId\":\"8cb12246-17df-45d8-a78b-cf22ba185c1f\",\"observedAt\":\"2026-11-29T23:26:00.449Z\",\"processes\":[{\"pid\":1637825,\"bootId\":\"5991de78-8389-4819-a4c0-3afc5e717e55\",\"startTicks\":\"8368634\",\"command\":\"omp\",\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/recovery-skill-contract-manifests-16-web-design-metadata\",\"state\":\"running\"}],\"shutdown\":\"pending\"}}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "hc",
+      "kill",
+      "t2vc"
+    ],
+    "exit_code": 0,
+    "stdout": "{\"address\":\"t2vc\",\"argv\":[\"/usr/bin/zsh\",\"-ic\",\"\\\"$@\\\"; exec \\\"$0\\\" -i\",\"/usr/bin/zsh\",\"env\",\"MUXER_SUBAGENT_DEPTH=2\",\"XDG_STATE_HOME=/home/zenobius/.local/state\",\"RESULT_DELIVERY_CONTEXT=/var/home/zenobius/.local/state/result-delivery/runs/8cb12246-17df-45d8-a78b-cf22ba185c1f/context.json\",\"MUXER_SUBAGENT_RUN_ID=8cb12246-17df-45d8-a78b-cf22ba185c1f\",\"MUXER_SUBAGENT_ROLE=child\",\"MUXER_SUBAGENT_PARENT_RUN_ID=5731da3e-c6f6-4ed5-9b69-9d3b4396d692\",\"omp\",\"--\",\"@/home/zenobius/.local/state/muxer-subagents/runs/8cb12246-17df-45d8-a78b-cf22ba185c1f/prompt.md\"],\"cols\":120,\"created_ms\":1795994609887,\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/recovery-skill-contract-manifests-16-web-design-metadata\",\"die_with_parent\":false,\"exit_code\":1,\"finished_ms\":1795994760543,\"identity\":\"ghostty\",\"keep\":true,\"labels\":{\"herdr.seen\":\"0\",\"herdr.space\":\"sp752bc8af35c021d866703702859bd93e\",\"herdr.tab\":\"tb9f3f3d00059a2859a9c01667c75b32c6\",\"where\":\"recovery-skill-contract-manifests-16-web-design-metadata / skill-contract-manifests-16-web-design-metadata · standards\"},\"name\":null,\"notify\":true,\"parent\":null,\"pid\":1637001,\"reason\":\"killed\",\"reported\":true,\"rm\":false,\"rows\":40,\"screen\":\"exact\",\"signal\":null,\"state\":\"finished\",\"status\":null,\"status_ms\":1795994760543,\"template\":null,\"title\":\"π > 📐 WEB: Review web design metadata standards\",\"turn\":1}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "hc",
+      "rm",
+      "t2vc"
+    ],
+    "exit_code": 0,
+    "stdout": "{\"removed\":\"t2vc\"}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/home/zenobius/.omp/agent/bundles/agent-core/skills/muxer-subagents/scripts/router.ts",
+      "resources",
+      "8cb12246-17df-45d8-a78b-cf22ba185c1f"
+    ],
+    "exit_code": 0,
+    "stdout": "{\"schemaVersion\":\"muxer-resource-report/v2\",\"manifest\":{\"schemaVersion\":\"muxer-run/v2\",\"runId\":\"8cb12246-17df-45d8-a78b-cf22ba185c1f\",\"muxer\":\"herdr-app\",\"agent\":\"omp\",\"target\":\"t2vc\",\"createdAt\":\"2026-11-29T23:23:29.851Z\",\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/recovery-skill-contract-manifests-16-web-design-metadata\",\"operationId\":\"8cb12246-17df-45d8-a78b-cf22ba185c1f\",\"parentRunId\":\"5731da3e-c6f6-4ed5-9b69-9d3b4396d692\"},\"resources\":{\"schemaVersion\":\"muxer-resources/v2\",\"runId\":\"8cb12246-17df-45d8-a78b-cf22ba185c1f\",\"observedAt\":\"2026-11-29T23:26:01.113Z\",\"processes\":[{\"pid\":1637825,\"bootId\":\"5991de78-8389-4819-a4c0-3afc5e717e55\",\"startTicks\":\"8368634\",\"command\":\"omp\",\"parentPid\":1637001,\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/recovery-skill-contract-manifests-16-web-design-metadata\",\"state\":\"stopped\"}],\"shutdown\":\"confirmed\"}}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/home/zenobius/.omp/agent/bundles/agent-core/skills/result-delivery/scripts/router.ts",
+      "ack",
+      "--context",
+      "/var/home/zenobius/.local/state/result-delivery/runs/9df95856-05f7-45f9-b075-d16e651bcc5a/context.json",
+      "--sha256",
+      "d95cda6787d564da8bd77fd4c314bdeaab55c10fc134bba70226f6aa768cbe86"
+    ],
+    "exit_code": 0,
+    "stdout": "{\"schemaVersion\":\"result-delivery/v2\",\"kind\":\"acknowledgement\",\"runId\":\"9df95856-05f7-45f9-b075-d16e651bcc5a\",\"operationId\":\"9df95856-05f7-45f9-b075-d16e651bcc5a\",\"sha256\":\"d95cda6787d564da8bd77fd4c314bdeaab55c10fc134bba70226f6aa768cbe86\",\"ref\":\"file:///var/home/zenobius/.local/state/result-delivery/runs/9df95856-05f7-45f9-b075-d16e651bcc5a/result.json\",\"resultSchema\":\"review-axis/v1\"}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/home/zenobius/.omp/agent/bundles/agent-core/skills/muxer-subagents/scripts/router.ts",
+      "resources",
+      "9df95856-05f7-45f9-b075-d16e651bcc5a"
+    ],
+    "exit_code": 1,
+    "stdout": "{\"schemaVersion\":\"muxer-resource-report/v2\",\"manifest\":{\"schemaVersion\":\"muxer-run/v2\",\"runId\":\"9df95856-05f7-45f9-b075-d16e651bcc5a\",\"muxer\":\"herdr-app\",\"agent\":\"omp\",\"target\":\"t2vd\",\"createdAt\":\"2026-11-29T23:23:29.862Z\",\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/recovery-skill-contract-manifests-16-web-design-metadata\",\"operationId\":\"9df95856-05f7-45f9-b075-d16e651bcc5a\",\"parentRunId\":\"5731da3e-c6f6-4ed5-9b69-9d3b4396d692\"},\"resources\":{\"schemaVersion\":\"muxer-resources/v2\",\"runId\":\"9df95856-05f7-45f9-b075-d16e651bcc5a\",\"observedAt\":\"2026-11-29T23:26:02.174Z\",\"processes\":[{\"pid\":1637921,\"bootId\":\"5991de78-8389-4819-a4c0-3afc5e717e55\",\"startTicks\":\"8368639\",\"command\":\"omp\",\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/recovery-skill-contract-manifests-16-web-design-metadata\",\"state\":\"running\"}],\"shutdown\":\"pending\"}}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "hc",
+      "kill",
+      "t2vd"
+    ],
+    "exit_code": 0,
+    "stdout": "{\"address\":\"t2vd\",\"argv\":[\"/usr/bin/zsh\",\"-ic\",\"\\\"$@\\\"; exec \\\"$0\\\" -i\",\"/usr/bin/zsh\",\"env\",\"MUXER_SUBAGENT_DEPTH=2\",\"XDG_STATE_HOME=/home/zenobius/.local/state\",\"RESULT_DELIVERY_CONTEXT=/var/home/zenobius/.local/state/result-delivery/runs/9df95856-05f7-45f9-b075-d16e651bcc5a/context.json\",\"MUXER_SUBAGENT_RUN_ID=9df95856-05f7-45f9-b075-d16e651bcc5a\",\"MUXER_SUBAGENT_ROLE=child\",\"MUXER_SUBAGENT_PARENT_RUN_ID=5731da3e-c6f6-4ed5-9b69-9d3b4396d692\",\"omp\",\"--\",\"@/home/zenobius/.local/state/muxer-subagents/runs/9df95856-05f7-45f9-b075-d16e651bcc5a/prompt.md\"],\"cols\":120,\"created_ms\":1795994609933,\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/recovery-skill-contract-manifests-16-web-design-metadata\",\"die_with_parent\":false,\"exit_code\":1,\"finished_ms\":1795994762214,\"identity\":\"ghostty\",\"keep\":true,\"labels\":{\"herdr.seen\":\"0\",\"herdr.space\":\"sp752bc8af35c021d866703702859bd93e\",\"herdr.tab\":\"tb8d29147a41ae2c50b6a9af129769c155\",\"where\":\"recovery-skill-contract-manifests-16-web-design-metadata / skill-contract-manifests-16-web-design-metadata · spec\"},\"name\":null,\"notify\":true,\"parent\":null,\"pid\":1637019,\"reason\":\"killed\",\"reported\":true,\"rm\":false,\"rows\":40,\"screen\":\"exact\",\"signal\":null,\"state\":\"finished\",\"status\":null,\"status_ms\":1795994762214,\"template\":null,\"title\":\"π > 📋 SPEC: Review web-design metadata spec\",\"turn\":1}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "hc",
+      "rm",
+      "t2vd"
+    ],
+    "exit_code": 0,
+    "stdout": "{\"removed\":\"t2vd\"}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/home/zenobius/.omp/agent/bundles/agent-core/skills/muxer-subagents/scripts/router.ts",
+      "resources",
+      "9df95856-05f7-45f9-b075-d16e651bcc5a"
+    ],
+    "exit_code": 0,
+    "stdout": "{\"schemaVersion\":\"muxer-resource-report/v2\",\"manifest\":{\"schemaVersion\":\"muxer-run/v2\",\"runId\":\"9df95856-05f7-45f9-b075-d16e651bcc5a\",\"muxer\":\"herdr-app\",\"agent\":\"omp\",\"target\":\"t2vd\",\"createdAt\":\"2026-11-29T23:23:29.862Z\",\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/recovery-skill-contract-manifests-16-web-design-metadata\",\"operationId\":\"9df95856-05f7-45f9-b075-d16e651bcc5a\",\"parentRunId\":\"5731da3e-c6f6-4ed5-9b69-9d3b4396d692\"},\"resources\":{\"schemaVersion\":\"muxer-resources/v2\",\"runId\":\"9df95856-05f7-45f9-b075-d16e651bcc5a\",\"observedAt\":\"2026-11-29T23:26:02.790Z\",\"processes\":[{\"pid\":1637921,\"bootId\":\"5991de78-8389-4819-a4c0-3afc5e717e55\",\"startTicks\":\"8368639\",\"command\":\"omp\",\"parentPid\":1637019,\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/recovery-skill-contract-manifests-16-web-design-metadata\",\"state\":\"stopped\"}],\"shutdown\":\"confirmed\"}}\n",
+    "stderr": ""
+  }
+]

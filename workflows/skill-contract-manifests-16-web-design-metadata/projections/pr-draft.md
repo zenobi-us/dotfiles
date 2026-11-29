@@ -1,65 +1,68 @@
 ---
 schemaVersion: worktree-pr-draft/v1
 workflow_id: skill-contract-manifests-16-web-design-metadata
-receipt_id: fix-0056
-producer: fix-0056
-source_commit: 9d00fc4548d4bd8c5a79aa7d11661ad28dfd4930
-source_tree: 97a55fab87da13de54a7724062a36adc4626aa70
+receipt_id: review-0067
+source_commit: 0d1ff7aff945e251ec38e6aac2ba6151e6802c44
+source_tree: 154123fea186a97a1b66fa6693ef95b86c48fe07
 ---
-# Web-design source metadata contracts
 
-Purpose: Record fix56 for the parent coordinator and independent reviewer. Date: 2026-11-28.
+# Web-design source metadata
 
-## Result
+## Problem
 
-Fix56 resolves standards-016 by expanding the human-facing help term to current working directory. Only the usage literal at scripts/sources.ts:9 changed. Command syntax, read-only authority, conversion authority, arguments, validation, and output formats remain unchanged.
+Source catalogs need explicit current and historical contracts, lossless upgrades and validated consumption.
 
-Fresh independent review is **PENDING** for commit `9d00fc4548d4bd8c5a79aa7d11661ad28dfd4930`, tree `97a55fab87da13de54a7724062a36adc4626aa70`. Review53's FAILURE applies only to the previous source `a30ab1903988834d63abd2b997659e103112a88f`. No assigned finding or implementation question remains unresolved. Prior findings013/014/015 remain resolved.
+## Implementation
 
-Source branch: `feature/skill-contract-manifests-16-web-design-metadata`. Base branch: `master`. Source workspace: `/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-16-web-design-metadata`.
+The source owner accepts numeric-v1 catalogs and produces design-source-metadata/v2. Unknown explicit identities fail. The consumer verifies style/asset pairs, source provenance, UTF-8, root containment and checksums. Conversion preserves authored bytes or refuses without mutation. Ordinary design prose and opaque assets remain outside the record family.
 
-## Changed files
+## Resolution and scope
 
-- **Authored help:** `mise/conf.d/devtools-agent/bundles/creator/skills/web-design/scripts/sources.ts`.
-- **Normal hook:** `mise/conf.d/devtools-agent/bundles/creator/.claude-plugin/plugin.json`.
-- **Normal hook:** `mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json`.
+The isolated candidate merges accepted base 866c42f0422304602c7effaa40e93f0ef564f307 into original source 9d00fc4548d4bd8c5a79aa7d11661ad28dfd4930. All nine web-design files preserve the original source bytes. The canonical updater sets the Creator plugin and marketplace entry to 0.1.13. Other bundle metadata preserves the base.
 
-Normal hooks alone updated the two Creator metadata files. All eight other nonhook feature paths and all five assets remain exact. Catalog nonidentity bytes, capture metadata, provenance, ordered associations, and checksums remain unchanged. Existing references already use the full term and remain unchanged.
+- `mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json`
+- `mise/conf.d/devtools-agent/bundles/creator/.claude-plugin/plugin.json`
+- `mise/conf.d/devtools-agent/bundles/creator/skills/web-design/SKILL.md`
+- `mise/conf.d/devtools-agent/bundles/creator/skills/web-design/assets/sources.json`
+- `mise/conf.d/devtools-agent/bundles/creator/skills/web-design/contracts.json`
+- `mise/conf.d/devtools-agent/bundles/creator/skills/web-design/references/source-metadata-upgrade.md`
+- `mise/conf.d/devtools-agent/bundles/creator/skills/web-design/references/source-metadata.md`
+- `mise/conf.d/devtools-agent/bundles/creator/skills/web-design/references/style-selection.md`
+- `mise/conf.d/devtools-agent/bundles/creator/skills/web-design/scripts/source-metadata.ts`
+- `mise/conf.d/devtools-agent/bundles/creator/skills/web-design/scripts/sources.ts`
+- `mise/conf.d/devtools-agent/bundles/creator/skills/web-design/tests/source-metadata-smoke.ts`
 
-## Verification
+## Validation
 
-Both absolute executables ran once from /tmp after the final edit and before commit. Neither ran again after commit.
+The parent and independent reviewer each ran the actual 56-command metadata smoke successfully on the frozen candidate. Candidate-bound integration checks remain required before publication.
 
-Help started at `2026-11-28T09:47:54.567Z`, finished at `2026-11-28T09:47:54.712Z`, and took 0.14573109 seconds. It returned 0 with empty standard error. Commands and read-only authority remain unchanged.
+## Review history
 
-The owning smoke runner started at `2026-11-28T09:47:54.713Z`, finished at `2026-11-28T09:48:04.946Z`, and took 10.233429404999999 seconds. It returned 0 with empty standard error. All 56 JavaScript Object Notation (JSON) rows matched expected exits: 21 successes and 35 expected refusals. The separate PASS line remains captured.
+| Receipt | Outcome | Source |
+|---|---|---|
+| review-0005 | blocked | `9689169146996ad84d19430cd19aa2a386c733b2` |
+| review-0008 | FAILURE | `9689169146996ad84d19430cd19aa2a386c733b2` |
+| review-0014 | blocked | `fb4104c7ea2e27f215fab95ec69682b71b101c1b` |
+| review-0017 | FAILURE | `fb4104c7ea2e27f215fab95ec69682b71b101c1b` |
+| review-0023 | FAILURE | `d50d3bb1719c03c53f9dc911a34017ca09cddfd6` |
+| review-0029 | FAILURE | `dab2338e6be69e208c39c6c05164c0a1a066dbf7` |
+| review-0035 | FAILURE | `14705f57e663196bc211fbf394a8829820dcf9fc` |
+| review-0041 | FAILURE | `b039c503841014575faf26c16d3dfa61e9c63db6` |
+| review-0047 | FAILURE | `b0d12b0912d15b1c1add96caca33afa573f5144b` |
+| review-0053 | FAILURE | `a30ab1903988834d63abd2b997659e103112a88f` |
+| review-0059 | SUCCESS | `9d00fc4548d4bd8c5a79aa7d11661ad28dfd4930` |
+| review-0067 | SUCCESS | `0d1ff7aff945e251ec38e6aac2ba6151e6802c44` |
 
-Five unique final bindings cover three runtime files, including the authored help, plus two hook files. The known two-hook stale index condition was recorded before scoped alignment. Working bytes already equaled committed HEAD. No source bytes or commit changed during alignment.
+## Remaining work
 
-- **Help evidence:** [Complete capture](../artifacts/evidence/fix-0056/help-smoke.json).
-- **Native evidence:** [Complete capture](../artifacts/evidence/fix-0056/native-smoke.json).
-- **Native outcomes:** [56 actual rows](../artifacts/evidence/fix-0056/native-validation.json).
-- **Final bindings:** [Five unique files](../artifacts/evidence/fix-0056/commit-binding.json).
-- **Protected bytes:** [Preservation](../artifacts/evidence/fix-0056/preservation.json).
-- **Owned staging:** [Old index identities](../artifacts/evidence/fix-0056/owned-index-observation.json).
-- **Capture preparation:** [Retained pre-execution input correction](../artifacts/evidence/fix-0056/capture-preparation-error.json). No owning command ran during that failed preparation.
+No review findings remain. Integrate against the current base, publish, complete the tracker record and remove only verified owned workspaces.
 
-## Review history and authority
+## References
 
-The feature declares current string-v2 production and historical numeric-1 acceptance. Explicit conversion preserves nonidentity authored bytes. Runtime consumers verify bundled assets independently of the current working directory.
-
-- **Complete earlier history:** [Snapshot50](../artifacts/snapshots/pr-draft-fix-0050.md).
-- **Consumed review:** [Review53](../artifacts/reviews/review-review-0053.md).
-- **Consumed receipt:** [Review53 event](../events/review-0053.yaml).
-- **Consumed completion:** [Parent54](../events/review-complete-0054.yaml).
-- **Parent validation:** [Validated review53](../artifacts/evidence/review-0053/parent-validation.json).
-- **Phase authorization:** [Start55](../events/fix-start-0055.yaml).
-- **Goal reservation:** [Reservation145](../../goal-skill-contract-manifests/events/dispatch-reserved-0145.yaml).
-- **Current reconciliation authority:** [Reconciliation144](../../goal-skill-contract-manifests/events/dispatch-reconciled-0144.yaml).
-- **Produced receipt:** [Fix56](../events/fix-0056.yaml).
-
-The old review body's administrative counter143 remains unchanged. Parent54 and reconciliation144 are authoritative. Historical shutdown142 and warning143 are not repair scope.
-
-Goal run: `skill-contract-manifests-20261125-t2dv`. Parent owns completion57 and reconciliation147 unless a new checkpoint intervenes. Parent also owns tracker changes, YAML views, publication commits, fresh review, and integration.
-
-Source remains local, not accepted, merged, or pushed. No extra agents, services, signals, source refresh, original-provenance access, or permanent wording tests occurred. All immutable history and failed captures remain unchanged. The primary remains available for normal parent closure.
+- [Current review](../artifacts/reviews/review-review-0067.md)
+- [Review result](../events/review-0067.yaml)
+- [Parent completion](../events/review-complete-0068.yaml)
+- [Candidate validation](../artifacts/evidence/recovery-0064/candidate-validation.json)
+- [Candidate smoke](../artifacts/evidence/recovery-0064/candidate-smoke.json)
+- [Reviewer smoke](../artifacts/evidence/recovery-0064/review-0067-smoke.json)
+- [Recovery approval](../events/recovery-approval-0064.yaml)
