@@ -8,7 +8,7 @@ sequence: 16
 title: Adopt contracts in web-design source metadata
 triage: ready-for-agent
 type: enhancement
-work_status: "claimed"
+work_status: "completed"
 ---
 
 ## What to build
@@ -19,16 +19,18 @@ Implement this slice under the parent initiative. Preserve its contract ownershi
 
 ## Acceptance criteria
 
-- [ ] Declare source-metadata production or acceptance as applicable, authoritative ownership, validation, historical reading, and supported upgrades.
-- [ ] Replace the known numeric schemaVersion identifier through an explicit historical contract and declared conversion. Do not classify an unknown explicit version as unversioned.
-- [ ] Exercise actual metadata validation and consumption with the current format, the supported historical format, and rejected invalid identifiers.
-- [ ] Preserve source locations, asset associations, capture metadata, and checksums. Do not independently version ordinary design prose or opaque assets without a structural consumer need.
+- [x] Declare source-metadata production or acceptance as applicable, authoritative ownership, validation, historical reading, and supported upgrades.
+- [x] Replace the known numeric schemaVersion identifier through an explicit historical contract and declared conversion. Do not classify an unknown explicit version as unversioned.
+- [x] Exercise actual metadata validation and consumption with the current format, the supported historical format, and rejected invalid identifiers.
+- [x] Preserve source locations, asset associations, capture metadata, and checksums. Do not independently version ordinary design prose or opaque assets without a structural consumer need.
 
 ## Verification
 
 Exercise the changed behaviour through actual owning commands, not helper tests alone. Check persisted content and rejected operations. Update affected guidance and examples with the implementation.
 
 ## Comments
+
+- Completed after independently reviewed merge integration `4ade8b2e2d72e4fb4dd5f4af72d3b3e203915d56` and verified publication to `origin/master`. All 56 native metadata commands and plugin/marketplace consistency checks passed on the exact integration candidate. [Finish publication](../../workflows/skill-contract-manifests-16-web-design-metadata/events/finish-pushed-0072.yaml).
 
 - Review 2026-11-29T23:26:59.352Z: SUCCESS. Source `0d1ff7aff945e251ec38e6aac2ba6151e6802c44`, tree `154123fea186a97a1b66fa6693ef95b86c48fe07`. [Independent review](../../workflows/skill-contract-manifests-16-web-design-metadata/artifacts/reviews/review-review-0067.md).
 
