@@ -1,21 +1,28 @@
 providers:
   strata:
-    baseUrl: http://127.0.0.1:8080/v1
-    api: openai-responses
-    apiKey: "!jq -r .api_key $HOME/Applications/Strata/strata-iq3_xxs.json"
+    baseUrl: http://127.0.0.1:47831/v1
+    api: openai-completions
+    auth: none
+    apiKey: "!jq -er '.serving.apiKey // \"strata-local\"' $HOME/.strata/data/state.json"
+    discovery:
+      type: openai-models-list
     models:
-      - id: qwen3.8-flash-next-coder-iq1_m
-        name: Strata Coder IQ1_M
+      - id: inkling-2-mini-sq-20
+        name: Inkling-2-Mini SQ-20
         reasoning: true
-        input: [text]
-        tokenizer: qwen3
-        contextWindow: 131072
+        input: [text, image]
+        contextWindow: 262144
         maxTokens: 32768
         cost:
           input: 0
           output: 0
           cacheRead: 0
           cacheWrite: 0
+        compat:
+          supportsStore: false
+          supportsDeveloperRole: false
+          supportsReasoningEffort: true
+          maxTokensField: max_tokens
   # Discovered llama.cpp models do not inherit the strata provider's API key.
   llama.cpp:
     baseUrl: http://127.0.0.1:8080
