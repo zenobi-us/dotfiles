@@ -1,7 +1,7 @@
 ---
 schemaVersion: worktree-pr-draft/v1
 workflow_id: skill-contract-manifests-16-web-design-metadata
-receipt_id: review-0067
+receipt_id: finish-complete-0076
 source_commit: 0d1ff7aff945e251ec38e6aac2ba6151e6802c44
 source_tree: 154123fea186a97a1b66fa6693ef95b86c48fe07
 ---
@@ -34,7 +34,7 @@ The isolated candidate merges accepted base 866c42f0422304602c7effaa40e93f0ef564
 
 ## Validation
 
-The parent and independent reviewer each ran the actual 56-command metadata smoke successfully on the frozen candidate. Candidate-bound integration checks remain required before publication.
+The parent, independent reviewer and isolated integration candidate each passed the actual 56-command metadata smoke. The integration candidate also passed configured pre-merge hooks and plugin/marketplace consistency checks.
 
 ## Review history
 
@@ -53,9 +53,9 @@ The parent and independent reviewer each ran the actual 56-command metadata smok
 | review-0059 | SUCCESS | `9d00fc4548d4bd8c5a79aa7d11661ad28dfd4930` |
 | review-0067 | SUCCESS | `0d1ff7aff945e251ec38e6aac2ba6151e6802c44` |
 
-## Remaining work
+## Merge status
 
-No review findings remain. Integrate against the current base, publish, complete the tracker record and remove only verified owned workspaces.
+Merge integration `4ade8b2e2d72e4fb4dd5f4af72d3b3e203915d56` is published on origin/master. The canonical ticket is completed and published in tracker commit `b8481041724f44d019d69a6ea4828b1e7ec80a8c`. Worktrunk removed the original source, resolved candidate and integration candidate. Owned reviewer shutdown is confirmed. No review findings or cleanup tasks remain.
 
 ## References
 
@@ -66,3 +66,7 @@ No review findings remain. Integrate against the current base, publish, complete
 - [Candidate smoke](../artifacts/evidence/recovery-0064/candidate-smoke.json)
 - [Reviewer smoke](../artifacts/evidence/recovery-0064/review-0067-smoke.json)
 - [Recovery approval](../events/recovery-approval-0064.yaml)
+
+- [Terminal finish](../events/finish-complete-0076.yaml)
+- [Integration plan](../artifacts/snapshots/integration-plan-0070.json)
+- [Preservation proof](../artifacts/evidence/recovery-0064/final-preservation.json)

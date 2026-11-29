@@ -1,0 +1,21 @@
+{
+  "ports": [
+    "15504",
+    "19990",
+    "19380"
+  ],
+  "result": {
+    "argv": [
+      "lsof",
+      "-nP",
+      "-iTCP:15504",
+      "-iTCP:19990",
+      "-iTCP:19380",
+      "-sTCP:LISTEN"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": ""
+  }
+}
