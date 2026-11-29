@@ -14537,8 +14537,8 @@ Migrate each record kind explicitly, then retry.`);
 }
 
 // ../devtools-agent/bundles/developer/skills/git/worktree/scripts/workflow.ts
-import { lstat as lstat3, realpath as realpath5, stat as stat3 } from "fs/promises";
-import { basename as basename2, dirname as dirname2, isAbsolute as isAbsolute6, join as join2, relative as relative3, resolve as resolve4 } from "path";
+import { lstat as lstat4, realpath as realpath6, stat as stat3 } from "fs/promises";
+import { basename as basename2, dirname as dirname2, isAbsolute as isAbsolute7, join as join2, relative as relative4, resolve as resolve5 } from "path";
 import { fileURLToPath as fileURLToPath4 } from "url";
 
 // ../devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/record-schema.ts
@@ -14847,7 +14847,9 @@ function contractIdentity(fields, family, current, historical = []) {
   return identifier;
 }
 function receiptIdentity(fields) {
-  return contractIdentity(fields, "worktree-receipt", 3, [1, 2]);
+  if (fields.schemaVersion === "worktree-receipt/v3" && !Object.hasOwn(fields, "schema"))
+    return "worktree-receipt/v3";
+  return contractIdentity(fields, "worktree-receipt", 4, [1, 2]);
 }
 function strictReceipt(fields) {
   return receiptIdentity(fields) !== "worktree-receipt/v1";
@@ -15456,8 +15458,151 @@ async function contained(root, target) {
 }
 
 // ../devtools-agent/bundles/developer/skills/git/worktree/scripts/receipt-contract.ts
-import { isAbsolute as isAbsolute3 } from "path";
+import { isAbsolute as isAbsolute4 } from "path";
+
+// ../devtools-agent/bundles/developer/skills/git/worktree/scripts/receipt-size.ts
+import { createHash as createHash4 } from "crypto";
+import { lstat as lstat2, realpath as realpath3 } from "fs/promises";
+import { isAbsolute as isAbsolute3, relative as relative3, resolve as resolve3 } from "path";
+var receiptLimit = 64 * 1024;
+var stringLimit = 2 * 1024;
+var narrativeLimit = 8 * 1024;
+var forbidden = { stdout: true, stderr: true, output: true, body: true, content: true, contents: true, diff: true, patch: true, transcript: true, transcripts: true, logs: true, base64: true, data_uri: true, data_url: true, payload: true, file_contents: true };
+var metadata = { schemaVersion: true, receipt_id: true, workflow_id: true, phase: true, event: true, status: true, attempt: true, parent_receipt: true, repository: true, worktree: true, workspace_path: true, source_branch: true, base_branch: true, source_commit: true, source_tree: true, created_at: true, muxer: true, agent: true, pane_id: true, session_id: true, ticket: true, ticket_ref: true, workflow: true, evidence: true, inputs: true, outputs: true, goal_run_id: true, goal_dispatch_ref: true, source_candidate: true, changed_files: true, changed_scope: true, affected_contracts: true, integration_checks: true, consumed_review_receipts: true, resolved_finding_ids: true, unresolved_finding_ids: true, history_supplements: true };
+var technical = { argv: true, cwd: true, source_commit: true, source_tree: true, ref: true, sha256: true, media_type: true, id: true, severity: true, file: true, kind: true, store: true, verdict: true, checkpoint: true, next_step: true, integration_method: true, merged_commit: true, merged_tree: true, merged_parents: true, candidate_branch: true, candidate_workspace: true, remote: true, remote_ref: true, remote_observed_commit: true, review_receipt: true, review_base_commit: true, reviewed_source_commit: true, reviewed_source_tree: true, base_before: true, expected_merge_tree: true };
+function validateReceiptSize(receipt, serialized) {
+  if (receipt.schemaVersion !== "worktree-receipt/v4")
+    return;
+  const bytes = Buffer.byteLength(serialized ?? Bun.YAML.stringify(receipt));
+  if (bytes > receiptLimit)
+    throw new Error(`Receipt is ${bytes} bytes; limit is ${receiptLimit}. Move large lists and evidence into immutable artifacts and record references.`);
+  const jsonBytes = Buffer.byteLength(JSON.stringify(receipt, null, 2));
+  if (jsonBytes > receiptLimit)
+    throw new Error(`Receipt transport is ${jsonBytes} bytes; limit is ${receiptLimit}. Move large lists and evidence into immutable artifacts and record references.`);
+  const narrative = inspectValue(receipt, "$", false, true);
+  if (narrative > narrativeLimit)
+    throw new Error(`Receipt narrative is ${narrative} bytes; limit is ${narrativeLimit}. Move details into immutable artifacts and record references.`);
+  if (receipt.findings != null && !Array.isArray(receipt.findings))
+    throw new Error("Receipt findings must be a compact array or use findings_ref.");
+  if (Array.isArray(receipt.findings)) {
+    for (const finding of receipt.findings) {
+      const row = finding;
+      if (!row || typeof row !== "object" || Array.isArray(row) || Object.keys(row).some((key) => !["id", "severity", "file", "line", "ref"].includes(key)) || ["id", "severity", "file", "ref"].some((key) => typeof row[key] !== "string" || !row[key]) || !Number.isInteger(row.line) || Number(row.line) < 1) {
+        throw new Error("Receipt findings contain only id, severity, file, line and ref; put full findings in the review artifact.");
+      }
+    }
+  }
+  const references = [...Array.isArray(receipt.inputs) ? receipt.inputs : [], ...Array.isArray(receipt.outputs) ? receipt.outputs : []];
+  for (const entry of references) {
+    if (!entry || typeof entry !== "object" || Array.isArray(entry) || Object.keys(entry).some((key) => !["kind", "ref", "sha256", "bytes", "media_type", "store"].includes(key)))
+      throw new Error("Receipt references contain metadata only: kind, ref, sha256, bytes, media_type and store.");
+  }
+  const artifacts = artifactReferences(receipt);
+  for (const entry of artifacts)
+    validateArtifactMetadata(entry);
+  if (Array.isArray(receipt.validation_results) && receipt.validation_results.some((row) => row && typeof row === "object" && row.ref != null && !artifacts.some((entry) => entry.ref === row.ref)))
+    throw new Error("Validation artifact refs must also be listed in inputs or outputs.");
+  for (const [key, value] of Object.entries(receipt)) {
+    if (key.endsWith("_ref") && typeof value === "string" && /(?:^|\/)artifacts\//.test(value) && !references.some((entry) => entry.ref === value))
+      throw new Error(`Receipt ${key} must also be listed in inputs or outputs.`);
+  }
+  if (Array.isArray(receipt.findings) && receipt.findings.some((row) => !artifacts.some((entry) => entry.ref === row.ref)))
+    throw new Error("Finding refs must identify review artifacts listed in inputs or outputs.");
+  if (receipt.changed_files_ref != null && (!Array.isArray(receipt.scope_paths) || !receipt.scope_paths.length || receipt.scope_paths.some((path) => typeof path !== "string" || !path)))
+    throw new Error("A changed-files manifest requires non-empty scope_paths covering all changed files for coordination.");
+  for (const key of ["findings_ref", "changed_files_ref"])
+    if (receipt[key] != null && !artifacts.some((entry) => entry.ref === receipt[key]))
+      throw new Error(`Receipt ${key} must identify an artifact listed in inputs or outputs.`);
+  if (receipt.phase === "review" && receipt.event === "phase-result" && receipt.status === "completed") {
+    if (!Array.isArray(receipt.findings) && receipt.findings_ref == null)
+      throw new Error("A completed review requires compact findings or findings_ref; use [] when no findings remain.");
+    if (!artifacts.some((entry) => Array.isArray(receipt.outputs) && receipt.outputs.includes(entry) && /(?:^|\/)artifacts\/reviews\//.test(String(entry.ref))))
+      throw new Error("A completed review requires its immutable review artifact in outputs.");
+  }
+}
+async function validateReceiptArtifacts(receipt, workflow, evidence) {
+  if (receipt.schemaVersion !== "worktree-receipt/v4")
+    return;
+  for (const entry of artifactReferences(receipt)) {
+    validateArtifactMetadata(entry);
+    let path;
+    for (const root of [evidence, workflow]) {
+      if (!root || entry.store != null && entry.store !== root.store)
+        continue;
+      const rootRef = String(root.ref).replace(/\/$/, "");
+      const suffix = entry.ref.startsWith(rootRef + "/") ? entry.ref.slice(rootRef.length + 1) : root === workflow && entry.ref.startsWith("artifacts/") ? entry.ref : undefined;
+      if (suffix == null)
+        continue;
+      if (root === workflow && !suffix.startsWith("artifacts/"))
+        continue;
+      const base = await realpath3(root === workflow ? resolve3(String(root.path), "artifacts") : String(root.path));
+      const resolvedRoot = await realpath3(String(root.path));
+      const baseLocal = relative3(resolvedRoot, base);
+      if (baseLocal === ".." || baseLocal.startsWith("../") || isAbsolute3(baseLocal))
+        throw new Error("Artifact directory escapes its resolved workflow root.");
+      const candidate = resolve3(base, root === workflow ? suffix.slice("artifacts/".length) : suffix);
+      const local = relative3(base, candidate);
+      if (!local || local === ".." || local.startsWith("../") || isAbsolute3(local))
+        throw new Error("Artifact reference escapes its resolved artifact root.");
+      const actual = await realpath3(candidate);
+      const actualLocal = relative3(base, actual);
+      if (actualLocal === ".." || actualLocal.startsWith("../") || isAbsolute3(actualLocal))
+        throw new Error("Artifact symlink escapes its resolved artifact root.");
+      if (!(await lstat2(actual)).isFile())
+        throw new Error("Artifact reference must identify an existing regular file, not a directory.");
+      path = actual;
+      break;
+    }
+    if (!path)
+      throw new Error("Artifact reference must name a file under the resolved workflow artifacts or evidence run.");
+    const hash = createHash4("sha256");
+    let bytes = 0;
+    for await (const chunk of Bun.file(path).stream()) {
+      bytes += chunk.byteLength;
+      hash.update(chunk);
+    }
+    if (bytes !== entry.bytes || hash.digest("hex") !== entry.sha256)
+      throw new Error("Artifact bytes or SHA-256 do not match the receipt reference.");
+  }
+}
+function inspectValue(value, path, technicalValue, root = false) {
+  if (typeof value === "string") {
+    const bytes = Buffer.byteLength(value);
+    if (bytes > stringLimit)
+      throw new Error(`Receipt field ${path} is ${bytes} bytes; limit is ${stringLimit}. Store the details in an immutable artifact and record its reference.`);
+    if (/data:[^\s,]*[;,]/i.test(value))
+      throw new Error(`Receipt field ${path} contains a data URI; store binary evidence as an artifact.`);
+    return technicalValue ? 0 : bytes;
+  }
+  if (Array.isArray(value))
+    return value.reduce((sum, item, index) => sum + inspectValue(item, `${path}[${index}]`, technicalValue), 0);
+  if (value && typeof value === "object") {
+    let bytes = 0;
+    for (const [key, item] of Object.entries(value)) {
+      if (Buffer.byteLength(key) > 128)
+        throw new Error("Receipt field names must not exceed 128 UTF-8 bytes.");
+      if (Object.hasOwn(forbidden, key.toLowerCase()) || !root && ["schema", "schemaVersion"].includes(key))
+        throw new Error(`Receipt field ${path}.${key} embeds evidence or another record; use an artifact reference.`);
+      bytes += inspectValue(item, `${path}.${key}`, technicalValue || (root ? Object.hasOwn(metadata, key) : Object.hasOwn(technical, key)) || key.endsWith("_ref"));
+    }
+    return bytes;
+  }
+  return 0;
+}
+function artifactReferences(receipt) {
+  const entries = [...Array.isArray(receipt.inputs) ? receipt.inputs : [], ...Array.isArray(receipt.outputs) ? receipt.outputs : []];
+  const evidence = receipt.evidence && typeof receipt.evidence === "object" ? receipt.evidence : undefined;
+  return entries.filter((entry) => entry && typeof entry === "object" && !(entry.kind === "evidence" && entry.ref === evidence?.ref) && (typeof entry.ref === "string" && /(?:^|\/)artifacts\//.test(entry.ref) || ["artifact", "evidence", "review", "review-artifact", "review_artifact", "validation", "log", "manifest", "snapshot"].includes(String(entry.kind))));
+}
+function validateArtifactMetadata(entry) {
+  if (typeof entry.ref !== "string" || typeof entry.sha256 !== "string" || !/^[a-f0-9]{64}$/.test(entry.sha256) || !Number.isSafeInteger(entry.bytes) || Number(entry.bytes) < 0 || typeof entry.media_type !== "string" || !entry.media_type.trim()) {
+    throw new Error("Artifact references require ref, sha256, bytes and media_type; store evidence separately before publishing.");
+  }
+}
+
+// ../devtools-agent/bundles/developer/skills/git/worktree/scripts/receipt-contract.ts
 function validateReceiptContract(fields) {
+  validateReceiptSize(fields);
   if (!strictReceipt(fields))
     return;
   if (!["start", "implementation", "review", "fix", "submit", "finish"].includes(String(fields.phase)))
@@ -15485,7 +15630,7 @@ function validateReceiptContract(fields) {
     throw new Error("FINISHED requires complete integration evidence including merged_commit.");
   if (!integrated && fields.status !== "FINISHED" && fields.checkpoint !== "prepared")
     return;
-  if (integrated && (typeof fields.candidate_workspace !== "string" || !isAbsolute3(fields.candidate_workspace) || typeof fields.candidate_branch !== "string" || !fields.candidate_branch))
+  if (integrated && (typeof fields.candidate_workspace !== "string" || !isAbsolute4(fields.candidate_workspace) || typeof fields.candidate_branch !== "string" || !fields.candidate_branch))
     throw new Error("V2 integration requires its exact candidate workspace and branch.");
   for (const key of ["review_receipt", "base_before", "expected_merge_tree", "reviewed_source_commit", "reviewed_source_tree", "remote", "remote_ref"]) {
     if (typeof fields[key] !== "string" || !String(fields[key]).trim())
@@ -15557,7 +15702,7 @@ async function sourceTransitionAncestryIssue(receipt, parent, repository, exec) 
 // ../devtools-agent/bundles/developer/skills/git/worktree/scripts/receipt-diagnostics.ts
 function receiptParentIssues(receipt, parent) {
   const issues = [];
-  const strict = receipt.schema === "worktree-receipt/v2" || receipt.schemaVersion === "worktree-receipt/v3";
+  const strict = receipt.schema === "worktree-receipt/v2" || ["worktree-receipt/v3", "worktree-receipt/v4"].includes(String(receipt.schemaVersion));
   if (receipt.parent_receipt == null) {
     if (strict && (receipt.event === "phase-result" && receipt.phase !== "finish" || receipt.event === "phase-complete" && receipt.status === "completed"))
       issues.push({ code: "missing_parent", severity: "error", message: "A child result or successful phase completion requires its parent receipt." });
@@ -15636,17 +15781,17 @@ async function inspectReceiptDiagnostics(entries, repository, exec) {
 }
 
 // ../devtools-agent/bundles/developer/skills/git/worktree/scripts/receipt-validation.ts
-import { realpath as realpath3 } from "fs/promises";
-import { isAbsolute as isAbsolute4, resolve as resolve3 } from "path";
+import { realpath as realpath4 } from "fs/promises";
+import { isAbsolute as isAbsolute5, resolve as resolve4 } from "path";
 function repositoryIdentity(path, exec, identities = new Map) {
-  const key = resolve3(path);
+  const key = resolve4(path);
   let identity = identities.get(key);
   if (!identity) {
     identity = (async () => {
       const git = await exec("git", ["-C", key, "rev-parse", "--path-format=absolute", "--git-common-dir"]);
       if (git.code !== 0 || !git.stdout.trim())
         return;
-      return realpath3(git.stdout.trim());
+      return realpath4(git.stdout.trim());
     })();
     identities.set(key, identity);
   }
@@ -15668,7 +15813,7 @@ function validateReceipt(fields) {
     text(fields[key], "receipt " + key);
   if (!/^[A-Za-z0-9][A-Za-z0-9._-]*$/.test(String(fields.receipt_id)))
     throw new Error("The receipt ID must be a safe event filename");
-  if (!isAbsolute4(String(fields.repository)))
+  if (!isAbsolute5(String(fields.repository)))
     throw new Error("Receipt repository must be absolute.");
   validateSourcePaths(fields);
   const ticket = object2(fields.ticket, "receipt ticket");
@@ -15722,7 +15867,7 @@ function validateReceipt(fields) {
 }
 function validateSourcePaths(fields) {
   const path = text(fields.worktree, "receipt worktree");
-  if (!isAbsolute4(path) || fields.worktree !== path || fields.workspace_path !== path)
+  if (!isAbsolute5(path) || fields.worktree !== path || fields.workspace_path !== path)
     throw new Error("Receipt worktree and workspace_path must name the same absolute worktree.");
   return path;
 }
@@ -15730,7 +15875,7 @@ async function validateSourceWorktree(fields, exec, allowRemoved = false) {
   const path = validateSourcePaths(fields);
   let sourceRoot;
   try {
-    sourceRoot = await realpath3(path);
+    sourceRoot = await realpath4(path);
   } catch (error) {
     if (allowRemoved && error.code === "ENOENT")
       return;
@@ -15739,7 +15884,7 @@ async function validateSourceWorktree(fields, exec, allowRemoved = false) {
   const result = await exec("git", ["-C", path, "rev-parse", "--show-toplevel"]);
   if (result.code !== 0)
     throw new Error("Receipt source worktree root is unavailable.");
-  if (await realpath3(result.stdout.trim()) !== sourceRoot)
+  if (await realpath4(result.stdout.trim()) !== sourceRoot)
     throw new Error("Receipt source path must identify the worktree root.");
 }
 function text(value, label) {
@@ -15763,8 +15908,8 @@ function references(value, label) {
 }
 
 // ../devtools-agent/bundles/developer/skills/git/worktree/scripts/repository-relocation.ts
-import { lstat as lstat2, realpath as realpath4 } from "fs/promises";
-import { isAbsolute as isAbsolute5 } from "path";
+import { lstat as lstat3, realpath as realpath5 } from "fs/promises";
+import { isAbsolute as isAbsolute6 } from "path";
 async function relocateRepository(fields, value, holder, repository, workflowRef, exec) {
   if (holder.event !== "operator-approval" || holder.status !== "approved" || typeof holder.history_repair_reason !== "string" || !holder.history_repair_reason.trim() || typeof holder.history_repair_authorization !== "string" || !holder.history_repair_authorization.trim()) {
     throw new Error("Repository relocation requires an approved operator history-repair record.");
@@ -15773,15 +15918,15 @@ async function relocateRepository(fields, value, holder, repository, workflowRef
     throw new Error("Repository relocation requires from and to paths.");
   const relocation = value;
   const workflow = fields.workflow;
-  if (Object.keys(relocation).some((key) => !["from", "to"].includes(key)) || typeof relocation.from !== "string" || !isAbsolute5(relocation.from) || relocation.to !== repository || relocation.from === repository || fields.repository !== relocation.from || workflow?.root !== relocation.from || workflow.store !== "repository" || workflow.ref !== workflowRef || typeof fields.worktree !== "string" || fields.workspace_path !== fields.worktree || fields.worktree === relocation.from) {
+  if (Object.keys(relocation).some((key) => !["from", "to"].includes(key)) || typeof relocation.from !== "string" || !isAbsolute6(relocation.from) || relocation.to !== repository || relocation.from === repository || fields.repository !== relocation.from || workflow?.root !== relocation.from || workflow.store !== "repository" || workflow.ref !== workflowRef || typeof fields.worktree !== "string" || fields.workspace_path !== fields.worktree || fields.worktree === relocation.from) {
     throw new Error("Repository relocation must map the missing recorded base to the current publication checkout and preserve its source workspace.");
   }
   try {
-    await lstat2(relocation.from);
+    await lstat3(relocation.from);
   } catch (error) {
     if (error.code !== "ENOENT")
       throw error;
-    const sourceRoot = await realpath4(fields.worktree);
+    const sourceRoot = await realpath5(fields.worktree);
     const [sourceCommon, repositoryCommon, sourceTop, sourceTree, ancestry] = await Promise.all([
       git(exec, fields.worktree, ["rev-parse", "--path-format=absolute", "--git-common-dir"]),
       git(exec, repository, ["rev-parse", "--path-format=absolute", "--git-common-dir"]),
@@ -15789,7 +15934,7 @@ async function relocateRepository(fields, value, holder, repository, workflowRef
       git(exec, repository, ["rev-parse", "--verify", `${fields.source_commit}^{tree}`]),
       exec("git", ["-C", fields.worktree, "merge-base", "--is-ancestor", String(fields.source_commit), "HEAD"])
     ]);
-    if (await realpath4(sourceCommon) !== await realpath4(repositoryCommon) || await realpath4(sourceTop) !== sourceRoot || sourceTree !== fields.source_tree || ancestry.code !== 0) {
+    if (await realpath5(sourceCommon) !== await realpath5(repositoryCommon) || await realpath5(sourceTop) !== sourceRoot || sourceTree !== fields.source_tree || ancestry.code !== 0) {
       throw new Error("Repository relocation requires a surviving source worktree in the same Git repository with the recorded commit/tree and ancestry.");
     }
     return { ...fields, repository, workflow: { ...workflow, root: repository } };
@@ -15993,7 +16138,7 @@ async function loadWorkflowHistory(context, ticket, exec, session, options) {
     const envelopes = [];
     const validationCodes = new Map;
     for (const file of eventFiles) {
-      const ref = `${record.ref}/events/${relative3(events, file).split("\\").join("/")}`;
+      const ref = `${record.ref}/events/${relative4(events, file).split("\\").join("/")}`;
       const event = { id: ref, ref };
       result.events.push(event);
       let validationCode = "invalid_receipt";
@@ -16019,20 +16164,31 @@ async function loadWorkflowHistory(context, ticket, exec, session, options) {
         const compatibleRoot = await linkedWorkflowRoot(fields, record, exec, repositoryIdentities);
         for (const field of ["ref", "store", "root"]) {
           if (workflow[field] !== record[field] && !(field === "root" && (historicalWorktree && workflow.root === workspacePath || compatibleRoot))) {
-            if (field === "root" && typeof workflow.root === "string" && isAbsolute6(workflow.root) && !await exists3(workflow.root))
+            if (field === "root" && typeof workflow.root === "string" && isAbsolute7(workflow.root) && !await exists3(workflow.root))
               throw new Error("[historical_root_unavailable] Receipt workflow.root is unavailable; establish its repository identity before repairing the historical storage reference.");
             throw new Error(`Receipt workflow.${field} does not match the resolved workflow${field === "root" ? " store root (not the workflow directory)" : ""}.`);
           }
         }
-        if (!isAbsolute6(repository))
+        if (!isAbsolute7(repository))
           throw new Error("Receipt repository does not match the current repository.");
-        if (resolve4(repository) !== resolve4(context.repositoryRoot) && !historicalWorktree) {
+        if (resolve5(repository) !== resolve5(context.repositoryRoot) && !historicalWorktree) {
           const [recordedIdentity, currentIdentity] = await Promise.all([repositoryIdentity(repository, exec, repositoryIdentities), repositoryIdentity(context.repositoryRoot, exec, repositoryIdentities)]);
           if (!recordedIdentity || recordedIdentity !== currentIdentity)
             throw new Error("Receipt repository does not match the current repository.");
         }
         validationCode = "invalid_receipt";
         const { status, outputs, createdAt, parentReceipt } = validateReceipt(fields);
+        if (!options && fields.schemaVersion === "worktree-receipt/v4") {
+          let evidenceRecord;
+          if (fields.evidence != null) {
+            const evidence = object3(fields.evidence, "receipt evidence");
+            const run = text2(evidence.ref, "receipt evidence ref").split("/").at(-1);
+            evidenceRecord = await resolveContextRecord(context, { kind: "evidence", workflow: workflowId, run });
+            if (evidenceRecord.store !== evidence.store || evidenceRecord.ref !== evidence.ref)
+              throw new Error("Receipt evidence differs from the resolved evidence run.");
+          }
+          await validateReceiptArtifacts(fields, { ...record }, evidenceRecord ? { ...evidenceRecord } : undefined);
+        }
         if (await exists3(workspacePath)) {
           validationCode = "path_inconsistency";
           await validateSourceWorktree(fields, exec);
@@ -16166,7 +16322,7 @@ async function historySupplements(documents, record, context, workflowId, sessio
           throw new Error("History supplements cannot replace existing evidence.");
         const evidence = object3(supplement.evidence, "supplement evidence");
         const evidenceRef = text2(evidence.ref, "supplement evidence ref");
-        if (evidence.store !== evidenceRoot.store || !evidenceRoot.root || !evidenceRoot.path || isAbsolute6(evidenceRef))
+        if (evidence.store !== evidenceRoot.store || !evidenceRoot.root || !evidenceRoot.path || isAbsolute7(evidenceRef))
           throw new Error("Supplement evidence must use the resolved evidence store and a relative ref.");
         await contained2(dirname2(evidenceRoot.path), join2(evidenceRoot.root, evidenceRef));
         fields.evidence = evidence;
@@ -16180,7 +16336,7 @@ async function historySupplements(documents, record, context, workflowId, sessio
         fields.workflow = { ...workflow, root: record.root };
       }
       if (supplement.normalize_finish_workspace != null) {
-        if (supplement.normalize_finish_workspace !== true || fields.schema !== "worktree-receipt/v1" || fields.phase !== "finish" || !isAbsolute6(String(fields.worktree)) || fields.worktree === fields.repository || fields.workspace_path !== fields.repository || fields.source_workspace_path !== fields.worktree) {
+        if (supplement.normalize_finish_workspace !== true || fields.schema !== "worktree-receipt/v1" || fields.phase !== "finish" || !isAbsolute7(String(fields.worktree)) || fields.worktree === fields.repository || fields.workspace_path !== fields.repository || fields.source_workspace_path !== fields.worktree) {
           throw new Error("Only a historical v1 finish with a recorded parent checkout and matching source_workspace_path can normalize its workspace.");
         }
         fields.workspace_path = fields.worktree;
@@ -16202,7 +16358,7 @@ async function historySupplements(documents, record, context, workflowId, sessio
             throw new Error("Input ref supplements cannot replace an existing ref.");
           text2(input.kind, "historical input kind");
           const inputRef = text2(repair.ref, "supplement input ref");
-          if (isAbsolute6(inputRef) || !inputs.includes(inputRef))
+          if (isAbsolute7(inputRef) || !inputs.includes(inputRef))
             throw new Error("Supplement input refs must be relative artifacts listed in the repair inputs.");
           const artifact = await contained2(join2(record.root, record.ref, "artifacts"), join2(record.root, inputRef));
           if (!(await stat3(artifact)).isFile())
@@ -16225,7 +16381,7 @@ async function localSnapshot(context, session, definition, diagnostics, onProgre
     throw new Error("Local Markdown requires file-backed ticket and initiative routes.");
   const ticketFiles = context.checkoutAvailable === false && ticketsRecord.store === "repository" ? [] : await session.collect(ticketsRecord.path, /\.md$/, ticketsRecord.root);
   const initiativeFiles = context.checkoutAvailable === false && initiativesRecord.store === "repository" ? [] : await session.collect(initiativesRecord.path, /\.md$/, initiativesRecord.root);
-  const { documents, errors } = await session.readAll([...definition ? [definition] : [], ...ticketFiles.map((file) => ({ file, root: ticketsRecord.root })), ...initiativeFiles.filter((file) => relative3(initiativesRecord.path, file).split(/[\\/]/).length === 2 && file.endsWith("/index.md")).map((file) => ({ file, root: initiativesRecord.root }))]);
+  const { documents, errors } = await session.readAll([...definition ? [definition] : [], ...ticketFiles.map((file) => ({ file, root: ticketsRecord.root })), ...initiativeFiles.filter((file) => relative4(initiativesRecord.path, file).split(/[\\/]/).length === 2 && file.endsWith("/index.md")).map((file) => ({ file, root: initiativesRecord.root }))]);
   onProgress?.({ phase: "records", completed: 0, total: null });
   if (!diagnostics && errors.size)
     throw errors.values().next().value;
@@ -16237,7 +16393,7 @@ async function localSnapshot(context, session, definition, diagnostics, onProgre
   const paths = new Map;
   const parents = new Map;
   for (const file of ticketFiles) {
-    const ref = `${ticketsRecord.ref}/${relative3(ticketsRecord.path, file).split("\\").join("/")}`;
+    const ref = `${ticketsRecord.ref}/${relative4(ticketsRecord.path, file).split("\\").join("/")}`;
     try {
       if (errors.has(file))
         throw errors.get(file);
@@ -16260,9 +16416,9 @@ async function localSnapshot(context, session, definition, diagnostics, onProgre
   }
   const initiatives = [];
   for (const file of initiativeFiles) {
-    if (relative3(initiativesRecord.path, file).split(/[\\/]/).length !== 2 || !file.endsWith("/index.md"))
+    if (relative4(initiativesRecord.path, file).split(/[\\/]/).length !== 2 || !file.endsWith("/index.md"))
       continue;
-    const id = dirname2(relative3(initiativesRecord.path, file));
+    const id = dirname2(relative4(initiativesRecord.path, file));
     const ref = `${initiativesRecord.ref}/${id}/index.md`;
     try {
       if (errors.has(file))
@@ -16274,14 +16430,14 @@ async function localSnapshot(context, session, definition, diagnostics, onProgre
         const url = text2(object3(rawLink, "initiative link").url, "initiative link URL");
         if (url.startsWith("#") || url.startsWith("//") || /^[A-Za-z][A-Za-z0-9+.-]*:/.test(url) && !url.startsWith("file:"))
           continue;
-        const target = url.startsWith("file:") ? fileURLToPath4(new URL(url)) : resolve4(dirname2(file), decodeURIComponent(url.split(/[?#]/, 1)[0]));
+        const target = url.startsWith("file:") ? fileURLToPath4(new URL(url)) : resolve5(dirname2(file), decodeURIComponent(url.split(/[?#]/, 1)[0]));
         if (context.checkoutAvailable === false && ticketsRecord.store === "repository")
           continue;
         if (!within2(ticketsRecord.path, target) || !target.endsWith(".md"))
           continue;
         try {
           await contained2(ticketsRecord.path, target);
-          const linkedId = paths.get(await realpath5(target));
+          const linkedId = paths.get(await realpath6(target));
           if (!linkedId)
             throw new Error("Initiative links to a missing or unknown ticket.");
           ticketIds.push(linkedId);
@@ -16527,7 +16683,7 @@ async function exists3(path) {
     if (error.code !== "ENOENT")
       throw error;
     try {
-      if ((await lstat3(path)).isSymbolicLink())
+      if ((await lstat4(path)).isSymbolicLink())
         throw new Error("Record path contains a dangling symlink.");
     } catch (linkError) {
       if (linkError.code !== "ENOENT")
@@ -16537,14 +16693,14 @@ async function exists3(path) {
   }
 }
 function within2(root, target) {
-  const path = relative3(resolve4(root), resolve4(target));
-  return path === "" || path !== ".." && !path.startsWith(`..${process.platform === "win32" ? "\\" : "/"}`) && !isAbsolute6(path);
+  const path = relative4(resolve5(root), resolve5(target));
+  return path === "" || path !== ".." && !path.startsWith(`..${process.platform === "win32" ? "\\" : "/"}`) && !isAbsolute7(path);
 }
 async function contained2(root, target) {
   if (!within2(root, target))
     throw new Error("Record path escapes its configured store.");
-  const actual = await realpath5(target);
-  if (!within2(await realpath5(root), actual))
+  const actual = await realpath6(target);
+  if (!within2(await realpath6(root), actual))
     throw new Error("Record symlink escapes its configured store.");
   return actual;
 }
@@ -16708,7 +16864,7 @@ function quoteData(value) {
 }
 
 // ../devtools-agent/bundles/developer/skills/git/worktree/scripts/session-preparation.ts
-import { createHash as createHash4 } from "crypto";
+import { createHash as createHash5 } from "crypto";
 import { dirname as dirname3 } from "path";
 async function prepareSessionRequest(context, exec, request) {
   const current = await resolveSharedContext(exec, context.repositoryRoot, context.candidateSharedRoot ? dirname3(context.candidateSharedRoot) : undefined);
@@ -16766,7 +16922,7 @@ async function prepareSessionRequest(context, exec, request) {
 function sessionRequestKey(context, request) {
   const roots = request.target.kind === "ticket" ? [request.target.ticket.id] : request.target.initiative.ticketIds;
   const inputs = relatedTickets(request.snapshot, roots);
-  return createHash4("sha256").update(JSON.stringify(canonical({
+  return createHash5("sha256").update(JSON.stringify(canonical({
     version: 1,
     context: {
       repositoryRoot: context.repositoryRoot,
@@ -16850,15 +17006,15 @@ var agent5 = {
 
 // build/read-session.ts
 import { AsyncLocalStorage as AsyncLocalStorage2 } from "async_hooks";
-import { createHash as createHash5 } from "crypto";
+import { createHash as createHash6 } from "crypto";
 var scopes2 = new AsyncLocalStorage2;
 async function withReadSession(work) {
   const snapshots = new Map;
   return scopes2.run(snapshots, async () => {
     const result = await work();
     for (const { context, exec, value } of snapshots.values()) {
-      const before = createHash5("sha256").update(JSON.stringify(await value)).digest("hex");
-      const after = createHash5("sha256").update(JSON.stringify(await loadExplorerSnapshot(context, exec))).digest("hex");
+      const before = createHash6("sha256").update(JSON.stringify(await value)).digest("hex");
+      const after = createHash6("sha256").update(JSON.stringify(await loadExplorerSnapshot(context, exec))).digest("hex");
       if (before !== after)
         throw new QueryError("CHANGED_DURING_READ", "Tracker membership or content changed during the batch. Refresh to read a consistent result.");
     }
@@ -17110,13 +17266,13 @@ ${buildSessionPrompt(prepared.request)}
 }
 
 // build/cache.ts
-import { createHash as createHash7, randomUUID } from "crypto";
+import { createHash as createHash8, randomUUID } from "crypto";
 import { promises as fs7 } from "fs";
 import os4 from "os";
 import path8 from "path";
 
 // build/observations.ts
-import { createHash as createHash6 } from "crypto";
+import { createHash as createHash7 } from "crypto";
 import { promises as fs6 } from "fs";
 import path7 from "path";
 async function observeRead(request) {
@@ -17188,7 +17344,7 @@ async function observeRead(request) {
       const target = info.isSymbolicLink() ? await fs6.stat(file, { bigint: true }) : info;
       const identity = `${info.dev}:${info.ino}:${info.mode}:${target.dev}:${target.ino}:${target.mode}`;
       const bytes = target.isFile() ? await fs6.readFile(file) : Buffer.from(JSON.stringify((await fs6.readdir(file, { withFileTypes: true })).filter((entry) => entry.name !== ".git" && !entry.isSymbolicLink()).map((entry) => [entry.name, entry.isDirectory()]).sort()));
-      observations.push({ path: file, actual, identity, digest: createHash6("sha256").update(bytes).digest("hex") });
+      observations.push({ path: file, actual, identity, digest: createHash7("sha256").update(bytes).digest("hex") });
     } catch (error) {
       if (error.code !== "ENOENT")
         throw error;
@@ -17383,7 +17539,7 @@ function remember2(entry, bytes) {
   }
 }
 function digest(value) {
-  return createHash7("sha256").update(JSON.stringify(ordered(value))).digest("hex");
+  return createHash8("sha256").update(JSON.stringify(ordered(value))).digest("hex");
 }
 function ordered(value) {
   if (Array.isArray(value))

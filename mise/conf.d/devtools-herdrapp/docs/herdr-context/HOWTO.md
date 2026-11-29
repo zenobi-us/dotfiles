@@ -22,6 +22,6 @@ Help returns a protocol-1 envelope with ok=true. Query failures return an error 
 
 ## Recovery
 
-Inspect the envelope error instead of retrying mutations. If the executable is stale, use the module’s existing build workflow, not manual edits to generated code.
+Inspect the envelope error instead of retrying mutations. The helper bundles the canonical skill validators. If the installed inspector accepts receipts but the panel reports `Unsupported worktree-receipt contract identifier`, rebuild the helper with `bun run build` from `mise/conf.d/devtools-herdrapp`. Reload the panel through a layout round-trip. Preserve the receipts and do not edit the generated helper.
 
 [Capability overview](README.md)
