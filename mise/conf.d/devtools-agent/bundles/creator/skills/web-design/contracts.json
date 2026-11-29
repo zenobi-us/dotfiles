@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "skill-contract-manifest/v1",
+  "produces": ["design-source-metadata/v2"],
+  "accepts": ["design-source-metadata/v1", "design-source-metadata/v2"],
+  "contracts": {
+    "design-source-metadata/v1": "file:references/source-metadata.md",
+    "design-source-metadata/v2": "file:references/source-metadata.md"
+  },
+  "upgrades": [
+    {
+      "from": "design-source-metadata/v1",
+      "to": "design-source-metadata/v2",
+      "procedure": "file:references/source-metadata-upgrade.md"
+    }
+  ]
+}
