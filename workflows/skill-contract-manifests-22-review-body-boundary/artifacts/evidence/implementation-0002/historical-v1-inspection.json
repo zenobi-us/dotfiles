@@ -1,0 +1,291 @@
+{
+  "schemaVersion": "worktree-inspection/v1",
+  "ticket": {
+    "id": "HIST-1",
+    "title": "Retained review",
+    "fields": {
+      "schema": "tracker-ticket/v1",
+      "id": "HIST-1",
+      "title": "Retained review",
+      "work_status": "claimed",
+      "blocked_by": []
+    },
+    "ref": "tracker/tickets/HIST-1.md",
+    "backend": "local-markdown",
+    "status": "claimed",
+    "blockedBy": [],
+    "body": "# Retained review"
+  },
+  "workflow": {
+    "ticketId": "HIST-1",
+    "receipts": [
+      {
+        "id": "retained",
+        "ref": "workflows/HIST-1/events/retained.yaml",
+        "workflowId": "HIST-1",
+        "phase": "review",
+        "status": "completed",
+        "sourceCommit": "6635070f955bfb2bda5ff9161cfcd327a11420bc",
+        "sourceTree": "8c0325dcffb524bc5574f5cb619f302c83189e0f",
+        "createdAt": "2026-01-01T00:00:00Z",
+        "workspacePath": "/tmp/code-review-boundary-7zNyhv/repo.worktrees/feature-TASK-1",
+        "sourceBranch": "feature/TASK-1",
+        "baseBranch": "main",
+        "sessionId": "historical-fixture",
+        "verdict": "FAILURE",
+        "outputs": [
+          "artifacts/reviews/review-retained.md"
+        ],
+        "fields": {
+          "schema": "worktree-receipt/v1",
+          "receipt_id": "retained",
+          "workflow_id": "HIST-1",
+          "event": "phase-result",
+          "phase": "review",
+          "attempt": 1,
+          "parent_receipt": null,
+          "repository": "/tmp/code-review-boundary-7zNyhv/repo",
+          "worktree": "/tmp/code-review-boundary-7zNyhv/repo.worktrees/feature-TASK-1",
+          "workspace_path": "/tmp/code-review-boundary-7zNyhv/repo.worktrees/feature-TASK-1",
+          "source_branch": "feature/TASK-1",
+          "base_branch": "main",
+          "source_commit": "6635070f955bfb2bda5ff9161cfcd327a11420bc",
+          "source_tree": "8c0325dcffb524bc5574f5cb619f302c83189e0f",
+          "created_at": "2026-01-01T00:00:00Z",
+          "muxer": "tmux",
+          "agent": "omp",
+          "pane_id": "historical-fixture",
+          "session_id": "historical-fixture",
+          "ticket": {
+            "backend": "local-markdown",
+            "id": "HIST-1",
+            "ref": "tracker/tickets/HIST-1.md"
+          },
+          "ticket_ref": "tracker/tickets/HIST-1.md",
+          "workflow": {
+            "store": "repository",
+            "root": "/tmp/code-review-boundary-7zNyhv/repo",
+            "ref": "workflows/HIST-1"
+          },
+          "status": "completed",
+          "verdict": "FAILURE",
+          "inputs": [],
+          "outputs": [
+            {
+              "kind": "review-artifact",
+              "ref": "artifacts/reviews/review-retained.md"
+            }
+          ],
+          "review_base_commit": "6635070f955bfb2bda5ff9161cfcd327a11420bc",
+          "changed_scope": [
+            "src/parser.ts"
+          ],
+          "affected_contracts": [],
+          "integration_checks": [
+            {
+              "argv": [
+                "bun",
+                "test"
+              ]
+            }
+          ],
+          "findings": [
+            {
+              "id": "F-1",
+              "severity": "high",
+              "file": "src/parser.ts",
+              "line": 12,
+              "description": "Historical full finding text.",
+              "required_change": "Retain empty input.",
+              "validation_command": "bun test",
+              "adr": "NO ADR"
+            }
+          ]
+        },
+        "body": ""
+      }
+    ],
+    "events": [
+      {
+        "id": "workflows/HIST-1/events/retained.yaml",
+        "ref": "workflows/HIST-1/events/retained.yaml",
+        "fields": {
+          "schema": "worktree-receipt/v1",
+          "receipt_id": "retained",
+          "workflow_id": "HIST-1",
+          "event": "phase-result",
+          "phase": "review",
+          "attempt": 1,
+          "parent_receipt": null,
+          "repository": "/tmp/code-review-boundary-7zNyhv/repo",
+          "worktree": "/tmp/code-review-boundary-7zNyhv/repo.worktrees/feature-TASK-1",
+          "workspace_path": "/tmp/code-review-boundary-7zNyhv/repo.worktrees/feature-TASK-1",
+          "source_branch": "feature/TASK-1",
+          "base_branch": "main",
+          "source_commit": "6635070f955bfb2bda5ff9161cfcd327a11420bc",
+          "source_tree": "8c0325dcffb524bc5574f5cb619f302c83189e0f",
+          "created_at": "2026-01-01T00:00:00Z",
+          "muxer": "tmux",
+          "agent": "omp",
+          "pane_id": "historical-fixture",
+          "session_id": "historical-fixture",
+          "ticket": {
+            "backend": "local-markdown",
+            "id": "HIST-1",
+            "ref": "tracker/tickets/HIST-1.md"
+          },
+          "ticket_ref": "tracker/tickets/HIST-1.md",
+          "workflow": {
+            "store": "repository",
+            "root": "/tmp/code-review-boundary-7zNyhv/repo",
+            "ref": "workflows/HIST-1"
+          },
+          "status": "completed",
+          "verdict": "FAILURE",
+          "inputs": [],
+          "outputs": [
+            {
+              "kind": "review-artifact",
+              "ref": "artifacts/reviews/review-retained.md"
+            }
+          ],
+          "review_base_commit": "6635070f955bfb2bda5ff9161cfcd327a11420bc",
+          "changed_scope": [
+            "src/parser.ts"
+          ],
+          "affected_contracts": [],
+          "integration_checks": [
+            {
+              "argv": [
+                "bun",
+                "test"
+              ]
+            }
+          ],
+          "findings": [
+            {
+              "id": "F-1",
+              "severity": "high",
+              "file": "src/parser.ts",
+              "line": 12,
+              "description": "Historical full finding text.",
+              "required_change": "Retain empty input.",
+              "validation_command": "bun test",
+              "adr": "NO ADR"
+            }
+          ]
+        },
+        "body": ""
+      }
+    ],
+    "inspection": {
+      "historyValid": true,
+      "source": {
+        "state": "available",
+        "path": "/tmp/code-review-boundary-7zNyhv/repo.worktrees/feature-TASK-1",
+        "branch": "feature/TASK-1",
+        "commit": "6635070f955bfb2bda5ff9161cfcd327a11420bc",
+        "tree": "8c0325dcffb524bc5574f5cb619f302c83189e0f",
+        "dirty": false,
+        "candidates": 1
+      },
+      "ownership": "unknown",
+      "worktrees": [
+        {
+          "path": "/tmp/code-review-boundary-7zNyhv/repo",
+          "branch": "main"
+        },
+        {
+          "path": "/tmp/code-review-boundary-7zNyhv/repo.worktrees/feature-TASK-1",
+          "branch": "feature/TASK-1"
+        }
+      ],
+      "commits": [
+        {
+          "commit": "6635070f955bfb2bda5ff9161cfcd327a11420bc",
+          "paths": [
+            "docs/agents/issue-tracker.md",
+            "tracker/tickets/TASK-1.md"
+          ],
+          "kind": "source",
+          "relatedBy": "receipt"
+        }
+      ],
+      "artifacts": [
+        {
+          "receiptId": "retained",
+          "ref": "artifacts/reviews/review-retained.md",
+          "state": "readable",
+          "matchesSource": true,
+          "contentHash": "9d9dcb9e4b2b589d2ab340c77e6abc15e420558efa32658307dc0a3104f381b6"
+        }
+      ]
+    },
+    "diagnostics": [],
+    "recordedAttempts": {
+      "review": 1,
+      "fix": 0
+    },
+    "sourceCommit": "6635070f955bfb2bda5ff9161cfcd327a11420bc",
+    "sourceTree": "8c0325dcffb524bc5574f5cb619f302c83189e0f"
+  },
+  "decision": {
+    "action": "review",
+    "mode": "reconcile",
+    "label": "Reconcile review",
+    "reason": "Read the child result and artifacts, verify the frozen source and outcome, then append the parent completion. Do not repeat the child work.",
+    "requiredApproval": true,
+    "parentReceipt": "workflows/HIST-1/events/retained.yaml",
+    "inputs": [
+      "tracker/tickets/HIST-1.md",
+      "workflows/HIST-1/events/retained.yaml",
+      "artifacts/reviews/review-retained.md"
+    ]
+  },
+  "blockers": [
+    {
+      "code": "missing_parent_completion",
+      "receiptRefs": [
+        "workflows/HIST-1/events/retained.yaml"
+      ],
+      "evidence": {
+        "phase": "review",
+        "status": "completed",
+        "sourceCommit": "6635070f955bfb2bda5ff9161cfcd327a11420bc",
+        "sourceTree": "8c0325dcffb524bc5574f5cb619f302c83189e0f"
+      },
+      "missingEvidence": [
+        "Parent validation of child outcome, artifacts, exact source, and session shutdown."
+      ],
+      "requiredApproval": true,
+      "recoveryActions": [
+        {
+          "action": "review",
+          "mode": "reconcile",
+          "requiredApproval": true
+        }
+      ]
+    },
+    {
+      "code": "unknown_ownership",
+      "receiptRefs": [
+        "workflows/HIST-1/events/retained.yaml"
+      ],
+      "evidence": {
+        "ownership": "unknown",
+        "workspace": "/tmp/code-review-boundary-7zNyhv/repo.worktrees/feature-TASK-1"
+      },
+      "missingEvidence": [
+        "Verified session liveness, reservations, and scoped ownership or takeover approval before mutation."
+      ],
+      "requiredApproval": true,
+      "recoveryActions": [
+        {
+          "action": "review",
+          "mode": "reconcile",
+          "requiredApproval": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,679 @@
+[
+  {
+    "argv": [
+      "git",
+      "init",
+      "--quiet",
+      "--initial-branch=main",
+      "/tmp/code-review-boundary-7zNyhv/repo"
+    ],
+    "cwd": "/tmp/code-review-boundary-7zNyhv",
+    "exit_code": 0
+  },
+  {
+    "argv": [
+      "git",
+      "remote",
+      "add",
+      "origin",
+      "https://github.com/code-review-boundary/ee121edf-26bd-46b7-af49-8ab936d05aef.git"
+    ],
+    "cwd": "/tmp/code-review-boundary-7zNyhv/repo",
+    "exit_code": 0
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "mq",
+      "--allow-http-import",
+      "--no-lockfile",
+      "-I",
+      "null",
+      "-F",
+      "text",
+      "-o",
+      "/tmp/code-review-boundary-7zNyhv/repo/docs/agents/issue-tracker.md",
+      "--no-clobber",
+      "import \"github.com/harehare/okf.mq\" | \"---\\nbackend: local-markdown\\nissue-root: tracker/tickets\\ninitiative-root: tracker/initiatives\\n---\\n# Tracker\\n\""
+    ],
+    "cwd": "/tmp/code-review-boundary-7zNyhv",
+    "exit_code": 0
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "mq",
+      "--allow-http-import",
+      "--no-lockfile",
+      "-I",
+      "null",
+      "-F",
+      "text",
+      "-o",
+      "/tmp/code-review-boundary-7zNyhv/repo/tracker/tickets/TASK-1.md",
+      "--no-clobber",
+      "import \"github.com/harehare/okf.mq\" | \"---\\nschema: tracker-ticket/v1\\nid: TASK-1\\ntitle: Review boundary smoke\\nwork_status: claimed\\nblocked_by: []\\n---\\n# Review boundary smoke\\n\""
+    ],
+    "cwd": "/tmp/code-review-boundary-7zNyhv",
+    "exit_code": 0
+  },
+  {
+    "argv": [
+      "git",
+      "add",
+      "."
+    ],
+    "cwd": "/tmp/code-review-boundary-7zNyhv/repo",
+    "exit_code": 0
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "user.name=Boundary Smoke",
+      "-c",
+      "user.email=smoke@example.invalid",
+      "-c",
+      "commit.gpgsign=false",
+      "-c",
+      "core.hooksPath=/dev/null",
+      "commit",
+      "--quiet",
+      "-m",
+      "test: seed isolated review fixture"
+    ],
+    "cwd": "/tmp/code-review-boundary-7zNyhv/repo",
+    "exit_code": 0
+  },
+  {
+    "argv": [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "/tmp/code-review-boundary-7zNyhv/repo",
+    "exit_code": 0
+  },
+  {
+    "argv": [
+      "git",
+      "rev-parse",
+      "HEAD^{tree}"
+    ],
+    "cwd": "/tmp/code-review-boundary-7zNyhv/repo",
+    "exit_code": 0
+  },
+  {
+    "argv": [
+      "/home/zenobius/.omp/agent/bundles/agent-core/skills/shared-context/scripts/shared-context/cli.ts",
+      "resolve",
+      "workflow",
+      "--id",
+      "TASK-1",
+      "--json"
+    ],
+    "cwd": "/tmp/code-review-boundary-7zNyhv/repo",
+    "exit_code": 0
+  },
+  {
+    "argv": [
+      "/home/zenobius/.omp/agent/bundles/developer/skills/git/worktree/scripts/write-result.ts",
+      "--parent-event",
+      "--repository",
+      "/tmp/code-review-boundary-7zNyhv/repo",
+      "--phase-context",
+      "/tmp/code-review-boundary-7zNyhv/start.phase.json",
+      "--input",
+      "/tmp/code-review-boundary-7zNyhv/start.outcome.json"
+    ],
+    "cwd": "/tmp/code-review-boundary-7zNyhv/repo",
+    "exit_code": 1
+  },
+  {
+    "argv": [
+      "wt",
+      "switch",
+      "--create",
+      "feature/TASK-1",
+      "--no-cd",
+      "--no-hooks"
+    ],
+    "cwd": "/tmp/code-review-boundary-7zNyhv/repo",
+    "exit_code": 0
+  },
+  {
+    "argv": [
+      "wt",
+      "list",
+      "--format=json"
+    ],
+    "cwd": "/tmp/code-review-boundary-7zNyhv/repo",
+    "exit_code": 0
+  },
+  {
+    "argv": [
+      "/home/zenobius/.omp/agent/bundles/developer/skills/git/worktree/scripts/write-result.ts",
+      "--parent-event",
+      "--repository",
+      "/tmp/code-review-boundary-7zNyhv/repo",
+      "--phase-context",
+      "/tmp/code-review-boundary-7zNyhv/start.phase.json",
+      "--input",
+      "/tmp/code-review-boundary-7zNyhv/start.outcome.json"
+    ],
+    "cwd": "/tmp/code-review-boundary-7zNyhv/repo",
+    "exit_code": 1
+  },
+  {
+    "argv": [
+      "/home/zenobius/.omp/agent/bundles/developer/skills/git/worktree/scripts/write-result.ts",
+      "--parent-event",
+      "--repository",
+      "/tmp/code-review-boundary-7zNyhv/repo",
+      "--phase-context",
+      "/tmp/code-review-boundary-7zNyhv/start.phase.json",
+      "--input",
+      "/tmp/code-review-boundary-7zNyhv/start.outcome.json"
+    ],
+    "cwd": "/tmp/code-review-boundary-7zNyhv/repo",
+    "exit_code": 0
+  },
+  {
+    "argv": [
+      "/home/zenobius/.omp/agent/bundles/developer/skills/git/worktree/scripts/write-result.ts",
+      "--repository",
+      "/tmp/code-review-boundary-7zNyhv/repo",
+      "--phase-context",
+      "/tmp/code-review-boundary-7zNyhv/implementation.phase.json",
+      "--input",
+      "/tmp/code-review-boundary-7zNyhv/implementation.outcome.json"
+    ],
+    "cwd": "/tmp/code-review-boundary-7zNyhv/repo",
+    "exit_code": 0
+  },
+  {
+    "argv": [
+      "/home/zenobius/.omp/agent/bundles/developer/skills/git/worktree/scripts/write-result.ts",
+      "--parent-event",
+      "--repository",
+      "/tmp/code-review-boundary-7zNyhv/repo",
+      "--phase-context",
+      "/tmp/code-review-boundary-7zNyhv/review-start.phase.json",
+      "--input",
+      "/tmp/code-review-boundary-7zNyhv/review-start.outcome.json"
+    ],
+    "cwd": "/tmp/code-review-boundary-7zNyhv/repo",
+    "exit_code": 0
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "mq",
+      "--allow-http-import",
+      "--no-lockfile",
+      "-I",
+      "null",
+      "-F",
+      "text",
+      "-o",
+      "/tmp/code-review-boundary-7zNyhv/repo/workflows/TASK-1/artifacts/reviews/review-review-result.md",
+      "--no-clobber",
+      "import \"github.com/harehare/okf.mq\" | \"# Review\\n\\nTicket: tracker/tickets/TASK-1.md. Tracker: local-markdown.\\nBranches: feature/TASK-1 -> main.\\nReviewed commit: 6635070f955bfb2bda5ff9161cfcd327a11420bc\\nReviewed tree: 8c0325dcffb524bc5574f5cb619f302c83189e0f\\nScope: src/parser.ts. Timestamp: 2026-11-30T08:07:10.326Z\\n\\n## Standards\\n\\nNo findings. Preserve whitespace:  α  β.\\n\\n## Spec\\n\\nF-1 (high): src/parser.ts:12; NO ADR.\\nRequired change: retain an empty value.\\nValidation command: bun test src/parser.test.ts.\\n\\nStandards: 0 findings. Spec: 1 finding; worst high.\\nVerdict: FAILURE. Validation: empty input failed.\\n\""
+    ],
+    "cwd": "/tmp/code-review-boundary-7zNyhv",
+    "exit_code": 0
+  },
+  {
+    "argv": [
+      "/home/zenobius/.omp/agent/bundles/developer/skills/git/worktree/scripts/write-result.ts",
+      "--repository",
+      "/tmp/code-review-boundary-7zNyhv/repo",
+      "--phase-context",
+      "/tmp/code-review-boundary-7zNyhv/review-result.phase.json",
+      "--input",
+      "/tmp/code-review-boundary-7zNyhv/review-result.outcome.json"
+    ],
+    "cwd": "/tmp/code-review-boundary-7zNyhv/repo",
+    "exit_code": 1
+  },
+  {
+    "argv": [
+      "/home/zenobius/.omp/agent/bundles/developer/skills/git/worktree/scripts/write-result.ts",
+      "--repository",
+      "/tmp/code-review-boundary-7zNyhv/repo",
+      "--phase-context",
+      "/tmp/code-review-boundary-7zNyhv/review-result.phase.json",
+      "--input",
+      "/tmp/code-review-boundary-7zNyhv/review-result.outcome.json"
+    ],
+    "cwd": "/tmp/code-review-boundary-7zNyhv/repo",
+    "exit_code": 0
+  },
+  {
+    "argv": [
+      "/home/zenobius/.omp/agent/bundles/developer/skills/git/worktree/scripts/inspect.ts",
+      "tracker/tickets/TASK-1.md",
+      "--json"
+    ],
+    "cwd": "/tmp/code-review-boundary-7zNyhv/repo",
+    "exit_code": 0
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "mq",
+      "--allow-http-import",
+      "--no-lockfile",
+      "-I",
+      "null",
+      "-F",
+      "text",
+      "-o",
+      "/tmp/code-review-boundary-7zNyhv/repo/tracker/tickets/HIST-1.md",
+      "--no-clobber",
+      "import \"github.com/harehare/okf.mq\" | \"---\\nschema: tracker-ticket/v1\\nid: HIST-1\\ntitle: Retained review\\nwork_status: claimed\\nblocked_by: []\\n---\\n# Retained review\\n\""
+    ],
+    "cwd": "/tmp/code-review-boundary-7zNyhv",
+    "exit_code": 0
+  },
+  {
+    "argv": [
+      "/home/zenobius/.omp/agent/bundles/agent-core/skills/shared-context/scripts/shared-context/cli.ts",
+      "resolve",
+      "workflow",
+      "--id",
+      "HIST-1",
+      "--json"
+    ],
+    "cwd": "/tmp/code-review-boundary-7zNyhv/repo",
+    "exit_code": 0
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "mq",
+      "--allow-http-import",
+      "--no-lockfile",
+      "-I",
+      "null",
+      "-F",
+      "text",
+      "-o",
+      "/tmp/code-review-boundary-7zNyhv/repo/workflows/HIST-1/artifacts/reviews/review-retained.md",
+      "--no-clobber",
+      "import \"github.com/harehare/okf.mq\" | \"---\\ntype: Review\\ncustom: preserve-me\\n---\\n# Retained assessment 1\\n\\nReviewed 6635070f955bfb2bda5ff9161cfcd327a11420bc.\\n\\nStandards pass; Spec fail.\\nDo not normalize:  α  β.\\n\""
+    ],
+    "cwd": "/tmp/code-review-boundary-7zNyhv",
+    "exit_code": 0
+  },
+  {
+    "argv": [
+      "/home/zenobius/.omp/agent/bundles/developer/skills/git/worktree/scripts/inspect.ts",
+      "tracker/tickets/HIST-1.md",
+      "--json"
+    ],
+    "cwd": "/tmp/code-review-boundary-7zNyhv/repo",
+    "exit_code": 0
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "mq",
+      "--allow-http-import",
+      "--no-lockfile",
+      "-I",
+      "null",
+      "-F",
+      "text",
+      "-o",
+      "/tmp/code-review-boundary-7zNyhv/repo/tracker/tickets/HIST-2.md",
+      "--no-clobber",
+      "import \"github.com/harehare/okf.mq\" | \"---\\nschema: tracker-ticket/v1\\nid: HIST-2\\ntitle: Retained review\\nwork_status: claimed\\nblocked_by: []\\n---\\n# Retained review\\n\""
+    ],
+    "cwd": "/tmp/code-review-boundary-7zNyhv",
+    "exit_code": 0
+  },
+  {
+    "argv": [
+      "/home/zenobius/.omp/agent/bundles/agent-core/skills/shared-context/scripts/shared-context/cli.ts",
+      "resolve",
+      "workflow",
+      "--id",
+      "HIST-2",
+      "--json"
+    ],
+    "cwd": "/tmp/code-review-boundary-7zNyhv/repo",
+    "exit_code": 0
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "mq",
+      "--allow-http-import",
+      "--no-lockfile",
+      "-I",
+      "null",
+      "-F",
+      "text",
+      "-o",
+      "/tmp/code-review-boundary-7zNyhv/repo/workflows/HIST-2/artifacts/reviews/review-retained.md",
+      "--no-clobber",
+      "import \"github.com/harehare/okf.mq\" | \"---\\ntype: Review\\ncustom: preserve-me\\n---\\n# Retained assessment 2\\n\\nReviewed 6635070f955bfb2bda5ff9161cfcd327a11420bc.\\n\\nStandards pass; Spec fail.\\nDo not normalize:  α  β.\\n\""
+    ],
+    "cwd": "/tmp/code-review-boundary-7zNyhv",
+    "exit_code": 0
+  },
+  {
+    "argv": [
+      "/home/zenobius/.omp/agent/bundles/developer/skills/git/worktree/scripts/inspect.ts",
+      "tracker/tickets/HIST-2.md",
+      "--json"
+    ],
+    "cwd": "/tmp/code-review-boundary-7zNyhv/repo",
+    "exit_code": 0
+  },
+  {
+    "argv": [
+      "/home/zenobius/.omp/agent/bundles/developer/skills/git/worktree/scripts/inspect.ts",
+      "tracker/tickets/HIST-2.md",
+      "--json"
+    ],
+    "cwd": "/tmp/code-review-boundary-7zNyhv/repo",
+    "exit_code": 0
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "mq",
+      "--allow-http-import",
+      "--no-lockfile",
+      "-I",
+      "null",
+      "-F",
+      "text",
+      "-o",
+      "/tmp/code-review-boundary-7zNyhv/repo/tracker/tickets/HIST-3.md",
+      "--no-clobber",
+      "import \"github.com/harehare/okf.mq\" | \"---\\nschema: tracker-ticket/v1\\nid: HIST-3\\ntitle: Retained review\\nwork_status: claimed\\nblocked_by: []\\n---\\n# Retained review\\n\""
+    ],
+    "cwd": "/tmp/code-review-boundary-7zNyhv",
+    "exit_code": 0
+  },
+  {
+    "argv": [
+      "/home/zenobius/.omp/agent/bundles/agent-core/skills/shared-context/scripts/shared-context/cli.ts",
+      "resolve",
+      "workflow",
+      "--id",
+      "HIST-3",
+      "--json"
+    ],
+    "cwd": "/tmp/code-review-boundary-7zNyhv/repo",
+    "exit_code": 0
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "mq",
+      "--allow-http-import",
+      "--no-lockfile",
+      "-I",
+      "null",
+      "-F",
+      "text",
+      "-o",
+      "/tmp/code-review-boundary-7zNyhv/repo/workflows/HIST-3/artifacts/reviews/review-retained.md",
+      "--no-clobber",
+      "import \"github.com/harehare/okf.mq\" | \"# Old review\\n\\nSource 6635070f955bfb2bda5ff9161cfcd327a11420bc. Standards pass; Spec fail.\\nDo not normalize:  α  β.\\n\""
+    ],
+    "cwd": "/tmp/code-review-boundary-7zNyhv",
+    "exit_code": 0
+  },
+  {
+    "argv": [
+      "/home/zenobius/.omp/agent/bundles/developer/skills/git/worktree/scripts/inspect.ts",
+      "tracker/tickets/HIST-3.md",
+      "--json"
+    ],
+    "cwd": "/tmp/code-review-boundary-7zNyhv/repo",
+    "exit_code": 0
+  },
+  {
+    "argv": [
+      "/home/zenobius/.omp/agent/bundles/developer/skills/git/worktree/scripts/write-result.ts",
+      "--repository",
+      "/tmp/code-review-boundary-7zNyhv/repo",
+      "--phase-context",
+      "/tmp/code-review-boundary-7zNyhv/unsupported.phase.json",
+      "--input",
+      "/tmp/code-review-boundary-7zNyhv/unsupported.outcome.json"
+    ],
+    "cwd": "/tmp/code-review-boundary-7zNyhv/repo",
+    "exit_code": 1
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "mq",
+      "--allow-http-import",
+      "--no-lockfile",
+      "-I",
+      "raw",
+      "-F",
+      "json",
+      "import \"github.com/harehare/okf.mq\" | .",
+      "/tmp/code-review-boundary-7zNyhv/repo/workflows/TASK-1/artifacts/reviews/review-review-result.md"
+    ],
+    "cwd": "/tmp/code-review-boundary-7zNyhv",
+    "exit_code": 0
+  },
+  {
+    "argv": [
+      "/home/zenobius/.omp/agent/bundles/developer/skills/git/worktree/scripts/inspect.ts",
+      "tracker/tickets/TASK-1.md",
+      "--json"
+    ],
+    "cwd": "/tmp/code-review-boundary-7zNyhv/repo",
+    "exit_code": 0
+  },
+  {
+    "argv": [
+      "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+      "validate",
+      "--skill",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-22-review-body-boundary/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/code-review"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-22-review-body-boundary",
+    "exit_code": 0
+  },
+  {
+    "argv": [
+      "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+      "resolve",
+      "--skill",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-22-review-body-boundary/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/code-review",
+      "--contract",
+      "code-review-body/v1"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-22-review-body-boundary",
+    "exit_code": 1
+  },
+  {
+    "argv": [
+      "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+      "validate",
+      "--skill",
+      "/home/zenobius/.omp/agent/bundles/developer/skills/git/worktree"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-22-review-body-boundary",
+    "exit_code": 0
+  },
+  {
+    "argv": [
+      "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+      "resolve",
+      "--skill",
+      "/home/zenobius/.omp/agent/bundles/developer/skills/git/worktree",
+      "--contract",
+      "worktree-receipt/v1"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-22-review-body-boundary",
+    "exit_code": 0
+  },
+  {
+    "argv": [
+      "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+      "resolve",
+      "--skill",
+      "/home/zenobius/.omp/agent/bundles/developer/skills/git/worktree",
+      "--contract",
+      "worktree-receipt/v2"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-22-review-body-boundary",
+    "exit_code": 0
+  },
+  {
+    "argv": [
+      "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+      "resolve",
+      "--skill",
+      "/home/zenobius/.omp/agent/bundles/developer/skills/git/worktree",
+      "--contract",
+      "worktree-receipt/v3"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-22-review-body-boundary",
+    "exit_code": 0
+  },
+  {
+    "argv": [
+      "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+      "resolve",
+      "--skill",
+      "/home/zenobius/.omp/agent/bundles/developer/skills/git/worktree",
+      "--contract",
+      "worktree-receipt/v4"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-22-review-body-boundary",
+    "exit_code": 0
+  },
+  {
+    "argv": [
+      "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+      "resolve",
+      "--skill",
+      "/home/zenobius/.omp/agent/bundles/developer/skills/git/worktree",
+      "--contract",
+      "worktree-phase-context/v2"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-22-review-body-boundary",
+    "exit_code": 0
+  },
+  {
+    "argv": [
+      "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+      "resolve",
+      "--skill",
+      "/home/zenobius/.omp/agent/bundles/agent-core/skills/result-delivery",
+      "--contract",
+      "result-delivery/v2"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-22-review-body-boundary",
+    "exit_code": 0
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "test",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-22-review-body-boundary/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/delivery-integration.test.ts",
+      "--test-name-pattern",
+      "v4 review stores full findings"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-22-review-body-boundary",
+    "exit_code": 0
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "mq",
+      "--allow-http-import",
+      "--no-lockfile",
+      "-I",
+      "raw",
+      "-F",
+      "raw",
+      "import \"github.com/harehare/okf.mq\" | .",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-22-review-body-boundary/docs/adr/index.md"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-22-review-body-boundary",
+    "exit_code": 0
+  },
+  {
+    "argv": [
+      "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+      "validate",
+      "--skill",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-22-review-body-boundary/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/code-review"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-22-review-body-boundary",
+    "exit_code": 0
+  },
+  {
+    "argv": [
+      "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+      "validate",
+      "--skill",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-22-review-body-boundary/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/code-review"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-22-review-body-boundary",
+    "exit_code": 0
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "test",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-22-review-body-boundary/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/delivery-integration.test.ts",
+      "--test-name-pattern",
+      "v4 review stores full findings"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-22-review-body-boundary",
+    "exit_code": 0
+  },
+  {
+    "argv": [
+      "wt",
+      "remove",
+      "feature/TASK-1",
+      "--no-hooks"
+    ],
+    "cwd": "/tmp/code-review-boundary-7zNyhv/repo",
+    "exit_code": 0
+  }
+]

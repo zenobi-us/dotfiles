@@ -1,0 +1,21 @@
+# Review
+
+Ticket: tracker/tickets/TASK-1.md. Tracker: local-markdown.
+Branches: feature/TASK-1 -> main.
+Reviewed commit: 6635070f955bfb2bda5ff9161cfcd327a11420bc
+Reviewed tree: 8c0325dcffb524bc5574f5cb619f302c83189e0f
+Scope: src/parser.ts. Timestamp: 2026-11-30T08:07:10.326Z
+
+## Standards
+
+No findings. Preserve whitespace:  α  β.
+
+## Spec
+
+F-1 (high): src/parser.ts:12; NO ADR.
+Required change: retain an empty value.
+Validation command: bun test src/parser.test.ts.
+
+Standards: 0 findings. Spec: 1 finding; worst high.
+Verdict: FAILURE. Validation: empty input failed.
+
