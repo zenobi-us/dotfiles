@@ -1,58 +1,59 @@
 ---
 schemaVersion: worktree-pr-draft/v1
 workflow_id: skill-contract-manifests-19-godot-preferences
-receipt_id: implementation-0002
-source_commit: e286b535992582b448654b4c5975f6660f81f463
-source_tree: 60d9df3edea29e36a6e73d4352ac2262c564e509
+receipt_id: fix-0008
+source_commit: 718bd1df693d564556b37c13cbb68b8bcf439a44
+source_tree: 6a7f88a761747efff68f5f17f973edc9c19ea025
 ---
-# Godot preference contracts
+# Godot preferences: fix-0008
 
-Ticket: tracker/tickets/skill-contract-manifests-19-godot-preferences.md
+## Ticket and problem
+
+[Canonical ticket](../../../tracker/tickets/skill-contract-manifests-19-godot-preferences.md): make personal preference identity stable and reject unsupported explicit identities without changing bytes.
 
 ## Implementation
 
-The godot-mentor owner now provides one command for personal preference reads and authorized merges. Current records use godot-project-preferences/v1. Both supported unversioned shapes use the explicit legacy detector and a declared lossless upgrade before mutation. Read-only operations do not convert records. Project identity checks reject collisions and unknown identities without changing source bytes. Nested metadata survives authorized changes.
+SPEC-1: Normalize exposed Git Bash prefixes to a stable canonical result before hashing. Validate the complete new record before opening its destination. Add owner-command creation and readback coverage and update path guidance.
 
-Brainstorming uses the owner to remember instructions-section refusal. The shell project reader uses the same owner validator. The TypeScript session hook remains unchanged. Mentor restoration decisions stay outside this ticket.
+SPEC-2: Reject explicit legacy tags in the owner validator. Add read and authorized-merge rejection coverage with exact byte preservation. Both supported untagged shapes remain readable and losslessly mergeable.
+
+Source commits: 36ff88f6 and 718bd1df. Commit hooks updated generated plugin version metadata. Shared contract owners and restoration behavior remain unchanged.
 
 ## Changed files
 
 - mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json
 - mise/conf.d/devtools-agent/bundles/developer/.claude-plugin/plugin.json
-- mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-brainstorming/SKILL.md
-- mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-brainstorming/contracts.json
-- mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-mentor/SKILL.md
-- mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-mentor/contracts.json
-- mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-mentor/references/preferences-legacy.md
 - mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-mentor/references/preferences.md
-- mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-mentor/references/upgrade-preferences.md
-- mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-mentor/scripts/owner.ts
 - mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-mentor/scripts/preferences.test.ts
 - mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-mentor/scripts/preferences.ts
 - mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-mentor/scripts/state.ts
-- mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/project/SKILL.md
-- mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/project/contracts.json
-- mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/project/scripts/session_start.sh
 
-The existing commit hook also updated the developer bundle version to 0.2.87 in the two plugin metadata files. No shared contract owner changed.
+## Validation
 
-## Verification
+Both exact review correctness probes exit 0. Owner suite: 9 pass, 0 fail, 73 assertions. Bash syntax and public manifest validation for mentor, brainstorming, and project exit 0. Actual current and both untagged legacy reads and merges preserve metadata. Unknown v99 and explicit legacy reads and merges reject with exact byte preservation. New canonical state is readable through both equivalent spellings.
 
-The owner suite passed: 7 tests, 41 assertions. All 9 public manifest validate/resolve operations passed from /tmp. The committed-source shell smoke preserved mentor behavior and suppressed an already declined offer. The baseline restored a record for a different project; the changed shell reader rejected that fixture and preserved its bytes. Current, full legacy, and refusal-only legacy owner reads and authorized writes passed. Unknown versions, malformed identifiers, projectless state, invalid values, unsafe numbers, collisions, and symlink mutation were rejected.
-
-Bash syntax and scoped strict TypeScript checks passed. The standard developer-bundle typecheck could not start because its Bun type package was absent. An isolated environment used TypeScript 7.0.2, @types/bun 1.4.5, and Ajv 8.20.0 to check the changed scripts and their imported contract code. Exact argv, cwd, exit status, stdout/stderr, persisted content, and checksum-bound artifacts are retained under artifacts/evidence/implementation-0002/.
-
-## Internal review
-
-Standards: checked the source diff and authored files against the repository rules. The change reuses the shared manifest resolver and safe-upgrade writer. Spec: checked every ticket criterion against commands, contracts, guidance, and persisted-content evidence. No unresolved implementation finding was identified. This is an implementation self-check, not the independent workflow review or a review verdict.
-
-## Limits and open questions
-
-Native Windows execution was not available. Drive/Git Bash spelling equivalence was exercised through the real owner command on Linux. Noncanonical or projectless historical records require a user decision; the owner does not guess their identity. No service was started. The assigned agent process remains live for parent-owned terminal closure. No merge, push, finish, or ticket completion occurred. No implementation question remains open.
+[Full commands](../artifacts/evidence/fix-0008/commands.json) and [persisted-content proof](../artifacts/evidence/fix-0008/persisted-content.json) bind checks to this source. Native Windows was not available; native-drive and Git Bash spellings were exercised on Linux.
 
 ## Review history
 
-Review `review-0005`: FAILURE for `e286b535992582b448654b4c5975f6660f81f463` against base `492ad060f650a47d48d0f1b3962df5f6ab0655aa`.
-Standards: no findings. Spec: unresolved `SPEC-1` (high) and `SPEC-2` (medium). No findings resolved. Source remains unmerged and unpushed.
-Parent validation: 7 tests and 41 assertions pass; owner merge/read smoke passes. Review terminal closed; shutdown confirmed.
-[Review artifact](../artifacts/reviews/review-review-0005.md), [review receipt](../events/review-0005.yaml), [completion receipt](../events/review-complete-0006.yaml), [parent evidence](../artifacts/evidence/review-0005/parent-validation.json).
+[implementation-0002](../events/implementation-0002.yaml) and [original snapshot](../artifacts/snapshots/pr-draft-implementation-0002.md) retain implementation history. [review-0005](../events/review-0005.yaml) returned FAILURE for e286b535992582b448654b4c5975f6660f81f463. Its [immutable review](../artifacts/reviews/review-review-0005.md) remains unchanged. [review-complete-0006](../events/review-complete-0006.yaml) closed that review. [fix-start-0007](../events/fix-start-0007.yaml) authorized this scoped fix.
+
+Resolved findings: SPEC-1, SPEC-2. Unresolved selected findings: none. Latest reviewer verdict: FAILURE, stale for this changed source. State: FIXED; fresh independent review required. No review success is claimed.
+
+## Merge and resources
+
+Not merged or pushed. Ticket claim and completion state remain unchanged. No owned services were started. Fixer terminal t2xh remains open for parent validation and closure; process shutdown remains pending.
+
+## Open questions
+
+None.
+
+## Canonical outputs
+
+- workflows/skill-contract-manifests-19-godot-preferences/events/fix-0008.yaml
+- workflows/skill-contract-manifests-19-godot-preferences/artifacts/snapshots/pr-draft-fix-0008.md
+- workflows/skill-contract-manifests-19-godot-preferences/artifacts/evidence/fix-0008/commands.json
+- workflows/skill-contract-manifests-19-godot-preferences/artifacts/evidence/fix-0008/persisted-content.json
+- workflows/skill-contract-manifests-19-godot-preferences/artifacts/evidence/fix-0008/resources.json
+- workflows/skill-contract-manifests-19-godot-preferences/artifacts/evidence/fix-0008/source.json
+

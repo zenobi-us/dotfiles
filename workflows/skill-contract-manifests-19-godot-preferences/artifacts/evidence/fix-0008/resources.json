@@ -1,0 +1,68 @@
+{
+  "report": {
+    "schemaVersion": "muxer-resource-report/v2",
+    "manifest": {
+      "schemaVersion": "muxer-run/v2",
+      "runId": "f6b47f56-1427-4c78-8853-b8e649dbbc05",
+      "muxer": "herdr-app",
+      "agent": "omp",
+      "target": "t2xh",
+      "createdAt": "2026-11-30T11:21:11.233Z",
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences",
+      "operationId": "f6b47f56-1427-4c78-8853-b8e649dbbc05"
+    },
+    "resources": {
+      "schemaVersion": "muxer-resources/v2",
+      "runId": "f6b47f56-1427-4c78-8853-b8e649dbbc05",
+      "observedAt": "2026-11-30T11:26:00.326Z",
+      "processes": [
+        {
+          "pid": 3475183,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "12674759",
+          "command": "omp",
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences",
+          "state": "running"
+        },
+        {
+          "pid": 3477542,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "12675532",
+          "command": "omp",
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences",
+          "state": "running"
+        },
+        {
+          "pid": 3494314,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "12684242",
+          "command": "omp daemon brok",
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences",
+          "state": "running"
+        },
+        {
+          "pid": 3494359,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "12684247",
+          "command": "omp",
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences",
+          "state": "running"
+        },
+        {
+          "pid": 3519749,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "12703402",
+          "command": "bun",
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+          "state": "running"
+        }
+      ],
+      "shutdown": "pending"
+    }
+  },
+  "owned_services": [],
+  "terminal": "t2xh",
+  "terminal_left_open": true,
+  "session_id": "01a22c30-0270-777a-9ef5-ec2af2298e4d",
+  "note": "Only the current fixer remains live. No owned services were started. Parent owns terminal closure; shutdown is pending."
+}

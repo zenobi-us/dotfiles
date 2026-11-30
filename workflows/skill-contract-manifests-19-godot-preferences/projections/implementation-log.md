@@ -14,3 +14,12 @@ The implementation snapshot is ../artifacts/snapshots/pr-draft-implementation-00
 
 [review-0005](../events/review-0005.yaml): FAILURE for unchanged source `e286b535992582b448654b4c5975f6660f81f463`. Open findings: `SPEC-1`, `SPEC-2`.
 [review-complete-0006](../events/review-complete-0006.yaml) records parent validation and confirmed reviewer shutdown. The complete review remains in the [immutable artifact](../artifacts/reviews/review-review-0005.md).
+
+
+## fix-0008
+
+Source 718bd1df693d564556b37c13cbb68b8bcf439a44, tree 6a7f88a761747efff68f5f17f973edc9c19ea025. Resolved SPEC-1 and SPEC-2 only. Changed owner normalization, pre-write validation, legacy rejection, owner tests, and path guidance. Commit hooks updated generated plugin version metadata.
+
+Validation: 9 owner tests pass; 73 assertions. Both exact review probes, bash syntax, and all three manifests pass. Actual persisted-content scenarios preserve legacy metadata and reject explicit legacy/v99 without byte changes. [Commands](../artifacts/evidence/fix-0008/commands.json); [proof](../artifacts/evidence/fix-0008/persisted-content.json); [snapshot](../artifacts/snapshots/pr-draft-fix-0008.md); [receipt](../events/fix-0008.yaml).
+
+Prior review-0005 FAILURE remains recorded but stale. Fresh review required. Open questions: none.

@@ -1,0 +1,62 @@
+{
+  "source_commit": "718bd1df693d564556b37c13cbb68b8bcf439a44",
+  "source_tree": "6a7f88a761747efff68f5f17f973edc9c19ea025",
+  "scenarios": [
+    {
+      "name": "current",
+      "file": "/tmp/godot-fix-smoke-ZjGLTN/home/.godot-prompter/state/f32d04468c44fd7f.json",
+      "before": "{\n  \"schemaVersion\": \"godot-project-preferences/v1\",\n  \"project\": \"/tmp/godot-fix-smoke-ZjGLTN/game\",\n  \"mode\": \"mentor\",\n  \"section_offer\": \"declined\",\n  \"extra\": {\n    \"nested\": [\n      \"authored\",\n      42,\n      {\n        \"keep\": true\n      }\n    ]\n  }\n}\n",
+      "after": "{\n  \"schemaVersion\": \"godot-project-preferences/v1\",\n  \"project\": \"/tmp/godot-fix-smoke-ZjGLTN/game\",\n  \"mode\": \"normal\",\n  \"section_offer\": \"declined\",\n  \"extra\": {\n    \"nested\": [\n      \"authored\",\n      42,\n      {\n        \"keep\": true\n      }\n    ]\n  }\n}\n",
+      "read_exit": 0,
+      "merge_exit": 0,
+      "read_preserved_bytes": true,
+      "rejected_preserved_bytes": null
+    },
+    {
+      "name": "legacy-teaching",
+      "file": "/tmp/godot-fix-smoke-ZjGLTN/home/.godot-prompter/state/f32d04468c44fd7f.json",
+      "before": "{\n  \"project\": \"/tmp/godot-fix-smoke-ZjGLTN/game\",\n  \"mode\": \"mentor\",\n  \"level\": \"beginner\",\n  \"language\": \"gdscript\",\n  \"extra\": {\n    \"nested\": [\n      \"authored\",\n      42,\n      {\n        \"keep\": true\n      }\n    ]\n  }\n}\n",
+      "after": "{\n  \"project\": \"/tmp/godot-fix-smoke-ZjGLTN/game\",\n  \"mode\": \"normal\",\n  \"level\": \"beginner\",\n  \"language\": \"gdscript\",\n  \"extra\": {\n    \"nested\": [\n      \"authored\",\n      42,\n      {\n        \"keep\": true\n      }\n    ]\n  },\n  \"schemaVersion\": \"godot-project-preferences/v1\"\n}\n",
+      "read_exit": 0,
+      "merge_exit": 0,
+      "read_preserved_bytes": true,
+      "rejected_preserved_bytes": null
+    },
+    {
+      "name": "legacy-refusal",
+      "file": "/tmp/godot-fix-smoke-ZjGLTN/home/.godot-prompter/state/f32d04468c44fd7f.json",
+      "before": "{\n  \"project\": \"/tmp/godot-fix-smoke-ZjGLTN/game\",\n  \"section_offer\": \"declined\",\n  \"extra\": {\n    \"nested\": [\n      \"authored\",\n      42,\n      {\n        \"keep\": true\n      }\n    ]\n  }\n}\n",
+      "after": "{\n  \"project\": \"/tmp/godot-fix-smoke-ZjGLTN/game\",\n  \"section_offer\": \"declined\",\n  \"extra\": {\n    \"nested\": [\n      \"authored\",\n      42,\n      {\n        \"keep\": true\n      }\n    ]\n  },\n  \"schemaVersion\": \"godot-project-preferences/v1\",\n  \"mode\": \"normal\"\n}\n",
+      "read_exit": 0,
+      "merge_exit": 0,
+      "read_preserved_bytes": true,
+      "rejected_preserved_bytes": null
+    },
+    {
+      "name": "unknown",
+      "file": "/tmp/godot-fix-smoke-ZjGLTN/home/.godot-prompter/state/f32d04468c44fd7f.json",
+      "before": "{\n  \"schemaVersion\": \"godot-project-preferences/v99\",\n  \"project\": \"/tmp/godot-fix-smoke-ZjGLTN/game\",\n  \"mode\": \"mentor\",\n  \"extra\": {\n    \"nested\": [\n      \"authored\",\n      42,\n      {\n        \"keep\": true\n      }\n    ]\n  }\n}\n",
+      "after": "{\n  \"schemaVersion\": \"godot-project-preferences/v99\",\n  \"project\": \"/tmp/godot-fix-smoke-ZjGLTN/game\",\n  \"mode\": \"mentor\",\n  \"extra\": {\n    \"nested\": [\n      \"authored\",\n      42,\n      {\n        \"keep\": true\n      }\n    ]\n  }\n}\n",
+      "read_exit": 1,
+      "merge_exit": 1,
+      "read_preserved_bytes": true,
+      "rejected_preserved_bytes": true
+    },
+    {
+      "name": "tagged-legacy",
+      "file": "/tmp/godot-fix-smoke-ZjGLTN/home/.godot-prompter/state/f32d04468c44fd7f.json",
+      "before": "{\n  \"schemaVersion\": \"godot-project-preferences-legacy/v1\",\n  \"project\": \"/tmp/godot-fix-smoke-ZjGLTN/game\",\n  \"mode\": \"mentor\",\n  \"extra\": {\n    \"nested\": [\n      \"authored\",\n      42,\n      {\n        \"keep\": true\n      }\n    ]\n  }\n}\n",
+      "after": "{\n  \"schemaVersion\": \"godot-project-preferences-legacy/v1\",\n  \"project\": \"/tmp/godot-fix-smoke-ZjGLTN/game\",\n  \"mode\": \"mentor\",\n  \"extra\": {\n    \"nested\": [\n      \"authored\",\n      42,\n      {\n        \"keep\": true\n      }\n    ]\n  }\n}\n",
+      "read_exit": 1,
+      "merge_exit": 1,
+      "read_preserved_bytes": true,
+      "rejected_preserved_bytes": true
+    },
+    {
+      "name": "stable-new-record",
+      "file": "/tmp/godot-fix-smoke-ZjGLTN/home/.godot-prompter/state/3e8d80631c4de7e7.json",
+      "after": "{\n  \"schemaVersion\": \"godot-project-preferences/v1\",\n  \"project\": \"C:/game\",\n  \"mode\": \"mentor\"\n}\n",
+      "readback": "{\"schemaVersion\":\"godot-project-preferences/v1\",\"project\":\"C:/game\",\"mode\":\"mentor\"}\n"
+    }
+  ]
+}
