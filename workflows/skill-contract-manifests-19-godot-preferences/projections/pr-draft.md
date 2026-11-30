@@ -49,3 +49,10 @@ Standards: checked the source diff and authored files against the repository rul
 ## Limits and open questions
 
 Native Windows execution was not available. Drive/Git Bash spelling equivalence was exercised through the real owner command on Linux. Noncanonical or projectless historical records require a user decision; the owner does not guess their identity. No service was started. The assigned agent process remains live for parent-owned terminal closure. No merge, push, finish, or ticket completion occurred. No implementation question remains open.
+
+## Review history
+
+Review `review-0005`: FAILURE for `e286b535992582b448654b4c5975f6660f81f463` against base `492ad060f650a47d48d0f1b3962df5f6ab0655aa`.
+Standards: no findings. Spec: unresolved `SPEC-1` (high) and `SPEC-2` (medium). No findings resolved. Source remains unmerged and unpushed.
+Parent validation: 7 tests and 41 assertions pass; owner merge/read smoke passes. Review terminal closed; shutdown confirmed.
+[Review artifact](../artifacts/reviews/review-review-0005.md), [review receipt](../events/review-0005.yaml), [completion receipt](../events/review-complete-0006.yaml), [parent evidence](../artifacts/evidence/review-0005/parent-validation.json).

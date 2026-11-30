@@ -1,0 +1,138 @@
+{
+  "source_commit": "e286b535992582b448654b4c5975f6660f81f463",
+  "source_tree": "60d9df3edea29e36a6e73d4352ac2262c564e509",
+  "review_base_commit": "492ad060f650a47d48d0f1b3962df5f6ab0655aa",
+  "event_matches_transport": true,
+  "artifacts": [
+    {
+      "bytes": 18845,
+      "kind": "artifact",
+      "media_type": "text/markdown",
+      "ref": "workflows/skill-contract-manifests-19-godot-preferences/artifacts/reviews/review-review-0005.md",
+      "sha256": "0239004ec3781b27e2f7a9aea7097f24ceac370e8e7b61b0ae9477b6dfa9e942",
+      "store": "repository"
+    },
+    {
+      "bytes": 46510,
+      "kind": "artifact",
+      "media_type": "application/json",
+      "ref": "workflows/skill-contract-manifests-19-godot-preferences/artifacts/evidence/review-0005/commands.json",
+      "sha256": "38e2e5b01993184b5117f7c6bbd9af7dfa68c42a420147daf89d6172814e3bfa",
+      "store": "repository"
+    },
+    {
+      "bytes": 1024,
+      "kind": "artifact",
+      "media_type": "application/json",
+      "ref": "workflows/skill-contract-manifests-19-godot-preferences/artifacts/evidence/review-0005/persisted-content.json",
+      "sha256": "eb95959bc377d9aebfea8ee169734ea7f310d9445d72beb8655c7351b5b4ece3",
+      "store": "repository"
+    },
+    {
+      "bytes": 1566,
+      "kind": "artifact",
+      "media_type": "application/json",
+      "ref": "workflows/skill-contract-manifests-19-godot-preferences/artifacts/evidence/review-0005/resources.json",
+      "sha256": "be5d82fac8fc21cc933dc86d3768f1ff90ed702f08f0367306ac08d1be2a627f",
+      "store": "repository"
+    }
+  ],
+  "transport_sha256": "ea02c0ca3b5ad2e979a18cbe253f04b6719528a801cc13d607f7039e2e71badb",
+  "source_inspection": {
+    "historyValid": true,
+    "dirty": false,
+    "commit": "e286b535992582b448654b4c5975f6660f81f463",
+    "tree": "60d9df3edea29e36a6e73d4352ac2262c564e509"
+  },
+  "parent_regression": {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "test",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-mentor/scripts/preferences.test.ts"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences",
+    "exit_code": 0,
+    "tests_passed": 7,
+    "assertions": 41
+  },
+  "parent_owner_smoke": [
+    {
+      "argv": [
+        "/home/zenobius/.local/share/mise/installs/bun/latest/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-mentor/scripts/preferences.ts",
+        "merge",
+        "/tmp/godot-parent-review-game",
+        "{\"mode\":\"mentor\",\"language\":\"gdscript\",\"level\":\"beginner\"}"
+      ],
+      "cwd": "/tmp",
+      "exit_code": 0,
+      "stdout": "{\"schemaVersion\":\"godot-project-preferences/v1\",\"project\":\"/tmp/godot-parent-review-game\",\"mode\":\"mentor\",\"language\":\"gdscript\",\"level\":\"beginner\"}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/home/zenobius/.local/share/mise/installs/bun/latest/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-mentor/scripts/preferences.ts",
+        "read",
+        "/tmp/godot-parent-review-game",
+        "mode"
+      ],
+      "cwd": "/tmp",
+      "exit_code": 0,
+      "stdout": "mentor\n",
+      "stderr": ""
+    }
+  ],
+  "resource_shutdown": {
+    "schemaVersion": "muxer-resource-report/v2",
+    "manifest": {
+      "schemaVersion": "muxer-run/v2",
+      "runId": "1223fe1f-25a1-4755-b3c1-7dc9a935f424",
+      "muxer": "herdr-app",
+      "agent": "omp",
+      "target": "t2wt",
+      "createdAt": "2026-11-30T08:42:05.705Z",
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences",
+      "operationId": "1223fe1f-25a1-4755-b3c1-7dc9a935f424"
+    },
+    "resources": {
+      "schemaVersion": "muxer-resources/v2",
+      "runId": "1223fe1f-25a1-4755-b3c1-7dc9a935f424",
+      "observedAt": "2026-11-30T08:52:34.734Z",
+      "processes": [
+        {
+          "pid": 2963426,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "11720214",
+          "command": "omp",
+          "parentPid": 2963107,
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences",
+          "state": "stopped"
+        },
+        {
+          "pid": 2963994,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "11720926",
+          "command": "omp",
+          "parentPid": 2963426,
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences",
+          "state": "stopped"
+        }
+      ],
+      "shutdown": "confirmed"
+    }
+  },
+  "terminal_removed": true,
+  "tab_removal_observed": true,
+  "ticket_comment": {
+    "verdict": "FAILURE",
+    "reviewed_commit": "e286b535992582b448654b4c5975f6660f81f463",
+    "reviewed_tree": "60d9df3edea29e36a6e73d4352ac2262c564e509",
+    "timestamp": "2026-11-30T08:49:25.118Z",
+    "artifact": "workflows/skill-contract-manifests-19-godot-preferences/artifacts/reviews/review-review-0005.md"
+  },
+  "source_changed": false
+}
