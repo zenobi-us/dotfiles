@@ -6,6 +6,7 @@ import { compileDocument } from "./src/lib/markdown";
 import type { SkillDocumentContent } from "./src/lib/skill-document";
 import { skillMetadata, skillSource } from "./src/lib/skill-metadata";
 import { miseDocuments, miseModules } from "./src/lib/module-collections";
+import { guideFiles } from "./src/lib/guide-files";
 import { z } from "zod";
 
 /** The agent bundles. The bundle pages read their skills, agents, hooks and manifests from here at build time. */
@@ -98,6 +99,44 @@ const entries = defineCollection({
     ...document,
     html: await compileDocument(context, document),
   }),
+});
+
+const guideInventory = guideFiles("content/guides");
+const guidePages = defineCollection({
+  name: "guidePages",
+  directory: "content/guides",
+  include: "**/*.md",
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    kind: z.enum(["overview", "tutorial", "how-to", "explanation", "reference"]),
+    order: z.number(),
+    updated: z.string(),
+    content: z.string(),
+  }),
+  transform: async (document, context) => {
+    const file = guideInventory.find((candidate) => candidate.path === document._meta.filePath);
+    if (!file) throw new Error(`Guide inventory is missing ${document._meta.filePath}`);
+    const source = `https://github.com/zenobi-us/dotfiles/blob/master/docs/website/content/guides/${file.path}`;
+    const directory = join(".content-collections/guide-documents", file.guide, file.key, "..");
+    const output = join(".content-collections/guide-documents", file.guide, `${file.key}.json`);
+    await mkdir(directory, { recursive: true });
+    await writeFile(
+      output,
+      JSON.stringify({ html: await compileDocument(context, document, undefined, { allowHtml: true }), source }),
+    );
+    return {
+      guide: file.guide,
+      key: file.key,
+      href: file.href,
+      title: document.title,
+      description: document.description,
+      kind: document.kind,
+      order: document.order,
+      updated: document.updated,
+      _meta: document._meta,
+    };
+  },
 });
 
 const redirectConfig = defineSingleton({
@@ -356,6 +395,7 @@ export default defineConfig({
     landing,
     sections,
     entries,
+    guidePages,
     redirectConfig,
     harnessSupport,
     bundlesHub,

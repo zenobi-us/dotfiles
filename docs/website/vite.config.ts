@@ -7,6 +7,7 @@ import viteReact from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 import { skillFiles } from "./src/lib/skill-files.ts";
 import { moduleFiles } from "./src/lib/module-files.ts";
+import { guideFiles } from "./src/lib/guide-files.ts";
 import { siteBase } from "./src/lib/site-base.ts";
 
 // GitHub Pages serves the site from https://zenobi-us.github.io/dotfiles/.
@@ -41,6 +42,9 @@ for (const module of moduleFiles(join(import.meta.dirname, "../../mise/conf.d"))
     );
   }
 }
+const guidePages = guideFiles(join(import.meta.dirname, "content/guides"))
+  .filter((file) => file.key === "index")
+  .map((file) => asFolder(file.href.replace(/\/$/, "")));
 
 export default defineConfig({
   base,
@@ -59,6 +63,7 @@ export default defineConfig({
         asFolder("/design-system/components"),
         asFolder("/page-kinds"),
         ...modulePages,
+        ...guidePages,
         ...bundleNames.map((bundle) => asFolder(`/bundles/${bundle}`)),
         ...skillPages,
       ],

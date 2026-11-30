@@ -125,6 +125,35 @@ createRootRoute({
 <Button href="#source">View source note</Button>
 // Both render <a>, not <button>.
 // Use a native button for an in-page action.`,
+  CopyButton: `import { CopyButton } from "./components/CopyButton";
+
+const command = "/skill:worktree tasks INITIATIVE_ID";
+
+<CopyButton value={command} aria-label="Copy worktree task command" />
+
+<CopyButton value={command} asChild>
+  <button type="button" className="copy-inline">
+    <code>{command}</code>
+  </button>
+</CopyButton>
+// asChild requires one native button; it does not add a nested button.
+// Enter and Space activate it. A child's onClick can preventDefault to cancel copying.
+// Without children: Copy → Copying… → Copied or Copy again.
+// Inline child text stays unchanged; a live status announces pending, success or error.
+// Pending keeps keyboard focus and blocks duplicate copies.
+// If clipboard access fails, select and copy the text manually. Nothing is executed.`,
+  CodeBlock: `import { CodeBlock } from "./components/CodeBlock";
+import { CopyButton } from "./components/CopyButton";
+
+const source = "mise run website:check";
+
+<CodeBlock>
+  <pre><code>{source}</code></pre>
+  <CopyButton value={source} aria-label="Copy code block" />
+</CodeBlock>
+// CodeBlock anchors the composed CopyButton at the top right.
+// Hover or keyboard focus reveals it; touch controls stay visible.
+// Pass the same source to code and CopyButton. Copying never executes it.`,
   ReferenceList: `<ReferenceList>
   <ReferenceList.Item href={siteHref("/bundles/")}
     title="Agent bundles"

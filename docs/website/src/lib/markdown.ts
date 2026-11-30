@@ -11,10 +11,16 @@ export async function compileDocument(
   context: Parameters<typeof compileMarkdown>[0],
   document: Parameters<typeof compileMarkdown>[1],
   sourceDirectory?: string,
-  options?: { linkTargets?: ReadonlyMap<string, DocumentLinkTarget>; omitTitle?: boolean; omitInventory?: boolean },
+  options?: {
+    linkTargets?: ReadonlyMap<string, DocumentLinkTarget>;
+    omitTitle?: boolean;
+    omitInventory?: boolean;
+    allowHtml?: boolean;
+  },
 ): Promise<string> {
   const prefix = `doc-${headingSlug(document._meta.path)}-`;
   return compileMarkdown(context, document, {
+    allowDangerousHtml: options?.allowHtml ?? false,
     remarkPlugins: [
       remarkGfm,
       () => (tree: MarkdownRoot) => {

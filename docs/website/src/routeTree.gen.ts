@@ -17,6 +17,7 @@ import { Route as DesignSystemIndexRouteImport } from './routes/design-system/in
 import { Route as DesignSystemComponentsRouteImport } from './routes/design-system/components'
 import { Route as ModulesIndexRouteImport } from './routes/modules/index'
 import { Route as BundlesBundleIndexRouteImport } from './routes/bundles/$bundle/index'
+import { Route as GuidesGuideIndexRouteImport } from './routes/guides/$guide/index'
 import { Route as ModulesModuleIndexRouteImport } from './routes/modules/$module/index'
 import { Route as BundlesBundleSkillSkillIndexRouteImport } from './routes/bundles/$bundle/skill/$skill/index'
 import { Route as BundlesBundleSkillSkillHowToRouteImport } from './routes/bundles/$bundle/skill/$skill/how-to'
@@ -63,6 +64,11 @@ const BundlesBundleIndexRoute = BundlesBundleIndexRouteImport.update({
   path: '/bundles/$bundle/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const GuidesGuideIndexRoute = GuidesGuideIndexRouteImport.update({
+  id: '/guides/$guide/',
+  path: '/guides/$guide/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ModulesModuleIndexRoute = ModulesModuleIndexRouteImport.update({
   id: '/modules/$module/',
   path: '/modules/$module/',
@@ -102,6 +108,7 @@ export interface FileRoutesByFullPath {
   '/design-system/': typeof DesignSystemIndexRoute
   '/modules/': typeof ModulesIndexRoute
   '/bundles/$bundle/': typeof BundlesBundleIndexRoute
+  '/guides/$guide/': typeof GuidesGuideIndexRoute
   '/modules/$module/': typeof ModulesModuleIndexRoute
   '/bundles/$bundle/skill/$skill/how-to': typeof BundlesBundleSkillSkillHowToRoute
   '/modules/$module/items/$item/how-to': typeof ModulesModuleItemsItemHowToRoute
@@ -117,6 +124,7 @@ export interface FileRoutesByTo {
   '/design-system': typeof DesignSystemIndexRoute
   '/modules': typeof ModulesIndexRoute
   '/bundles/$bundle': typeof BundlesBundleIndexRoute
+  '/guides/$guide': typeof GuidesGuideIndexRoute
   '/modules/$module': typeof ModulesModuleIndexRoute
   '/bundles/$bundle/skill/$skill/how-to': typeof BundlesBundleSkillSkillHowToRoute
   '/modules/$module/items/$item/how-to': typeof ModulesModuleItemsItemHowToRoute
@@ -133,6 +141,7 @@ export interface FileRoutesById {
   '/design-system/': typeof DesignSystemIndexRoute
   '/modules/': typeof ModulesIndexRoute
   '/bundles/$bundle/': typeof BundlesBundleIndexRoute
+  '/guides/$guide/': typeof GuidesGuideIndexRoute
   '/modules/$module/': typeof ModulesModuleIndexRoute
   '/bundles/$bundle/skill/$skill/how-to': typeof BundlesBundleSkillSkillHowToRoute
   '/modules/$module/items/$item/how-to': typeof ModulesModuleItemsItemHowToRoute
@@ -150,6 +159,7 @@ export interface FileRouteTypes {
     | '/design-system/'
     | '/modules/'
     | '/bundles/$bundle/'
+    | '/guides/$guide/'
     | '/modules/$module/'
     | '/bundles/$bundle/skill/$skill/how-to'
     | '/modules/$module/items/$item/how-to'
@@ -165,6 +175,7 @@ export interface FileRouteTypes {
     | '/design-system'
     | '/modules'
     | '/bundles/$bundle'
+    | '/guides/$guide'
     | '/modules/$module'
     | '/bundles/$bundle/skill/$skill/how-to'
     | '/modules/$module/items/$item/how-to'
@@ -180,6 +191,7 @@ export interface FileRouteTypes {
     | '/design-system/'
     | '/modules/'
     | '/bundles/$bundle/'
+    | '/guides/$guide/'
     | '/modules/$module/'
     | '/bundles/$bundle/skill/$skill/how-to'
     | '/modules/$module/items/$item/how-to'
@@ -196,6 +208,7 @@ export interface RootRouteChildren {
   DesignSystemIndexRoute: typeof DesignSystemIndexRoute
   ModulesIndexRoute: typeof ModulesIndexRoute
   BundlesBundleIndexRoute: typeof BundlesBundleIndexRoute
+  GuidesGuideIndexRoute: typeof GuidesGuideIndexRoute
   ModulesModuleIndexRoute: typeof ModulesModuleIndexRoute
   BundlesBundleSkillSkillHowToRoute: typeof BundlesBundleSkillSkillHowToRoute
   ModulesModuleItemsItemHowToRoute: typeof ModulesModuleItemsItemHowToRoute
@@ -261,6 +274,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BundlesBundleIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/guides/$guide/': {
+      id: '/guides/$guide/'
+      path: '/guides/$guide'
+      fullPath: '/guides/$guide/'
+      preLoaderRoute: typeof GuidesGuideIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/modules/$module/': {
       id: '/modules/$module/'
       path: '/modules/$module'
@@ -308,6 +328,7 @@ const rootRouteChildren: RootRouteChildren = {
   DesignSystemIndexRoute: DesignSystemIndexRoute,
   ModulesIndexRoute: ModulesIndexRoute,
   BundlesBundleIndexRoute: BundlesBundleIndexRoute,
+  GuidesGuideIndexRoute: GuidesGuideIndexRoute,
   ModulesModuleIndexRoute: ModulesModuleIndexRoute,
   BundlesBundleSkillSkillHowToRoute: BundlesBundleSkillSkillHowToRoute,
   ModulesModuleItemsItemHowToRoute: ModulesModuleItemsItemHowToRoute,

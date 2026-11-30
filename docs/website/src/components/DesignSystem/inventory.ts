@@ -148,11 +148,11 @@ export const chapters: { id: string; title: string; summary: string; components:
         name: "Prose",
         source: shared("Prose"),
         usedBy:
-          "Page.Description, SourceNote, DiagramBlock.Caption, HomePage, BundlesPage, BundlePage, SkillPage, HowToPage",
+          "Page.Description, SourceNote, DiagramBlock.Caption, HomePage, BundlesPage, BundlePage, SkillPage, HowToPage, GuideDocumentation",
         parts: "Prose",
-        props: "html: string, className?: string",
+        props: "html: string, className?: string, render?: (html: string) => ReactNode",
         guidance:
-          "Only pass trusted repository HTML compiled at build time. This is not an HTML sanitizer. Root-relative links receive the /dotfiles/ base; protocol-relative URLs remain unchanged. Use skill-prose for complete skill documents.",
+          "Only pass trusted repository HTML compiled at build time. This is not an HTML sanitizer. Root-relative links receive the /dotfiles/ base before rendering; protocol-relative URLs remain unchanged. Use skill-prose for complete skill documents. Supply render to compose React controls into the compiled content, as the engineering guide does with CopyButton and CodeBlock.",
         states: "Paragraphs, headings, lists, inline code, code blocks, tables and blockquotes.",
       },
       {
@@ -174,6 +174,29 @@ export const chapters: { id: string; title: string; summary: string; components:
         guidance:
           "This component is an anchor. Use it for navigation, not submission or an onClick action. Use primary for the main destination. There is no disabled or loading variant.",
         states: "Default and primary; hover and keyboard focus.",
+      },
+      {
+        name: "CopyButton",
+        source: shared("CopyButton"),
+        usedBy: "ComponentExample, Prose, DesignSystem",
+        parts: "CopyButton",
+        props:
+          "value: string, asChild?: boolean, children?: ReactNode; standard button DOM props and ref. Defaults: type=button, label=Copy.",
+        guidance:
+          "Copy value through the real clipboard API; never execute it. With asChild, pass one native button containing inline code, not a link or bare code element. Radix Slot composes props, handlers and refs without nesting buttons. A child onClick can preventDefault to cancel copying. Inline child text stays unchanged. If clipboard access fails, select and copy the text manually.",
+        states:
+          "Idle: Copy. Pending: Copying…, aria-busy and aria-disabled; focus stays on the button and duplicate activations are ignored. Success: Copied. Error: Copy again. A polite live status announces pending, success or error. An explicit disabled prop native-disables the button.",
+      },
+      {
+        name: "CodeBlock",
+        source: shared("CodeBlock"),
+        usedBy: "Prose, DesignSystem",
+        parts: "CodeBlock; compose pre, code and CopyButton as children",
+        props: "Standard div DOM props, children?: ReactNode, className?: string.",
+        guidance:
+          "Wrap pre/code and a sibling CopyButton with the same source value. The code-block wrapper anchors the copy control at the top right. It reveals on block hover or keyboard focus and stays visible on touch devices. CodeBlock owns layout, not clipboard state.",
+        states:
+          "Resting, hover and focus reveal; always-visible touch controls. The composed CopyButton supplies pending, success and clipboard-error feedback.",
       },
       {
         name: "ReferenceList",
@@ -341,8 +364,8 @@ export const chapters: { id: string; title: string; summary: string; components:
         parts: "ComponentExample",
         props: "id, title, code, isolated?: boolean, children",
         guidance:
-          "Use Preview and Code tabs for one working example. Arrow keys, Home and End move between tabs. Both panels stay mounted so demo state survives tab changes. Copy reports success or a readable fallback.",
-        states: "Preview, code, copied and clipboard-unavailable feedback. Isolated full-document demos.",
+          "Use Preview and Code tabs for one working example. Arrow keys, Home and End move between tabs. Both panels stay mounted so demo state survives tab changes. Shared CopyButton owns clipboard handling and feedback.",
+        states: "Preview, code, copy pending, copied and clipboard-unavailable feedback. Isolated full-document demos.",
       },
       {
         name: "DesignSystem",
