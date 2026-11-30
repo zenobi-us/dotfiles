@@ -86,3 +86,13 @@ This section supersedes prior source-specific status above. FIXED at d56840e47ce
 [Current immutable draft](../artifacts/snapshots/pr-draft-fix-0014.md) lists all changed files and full validation. Scoped suite: 58 pass, 0 fail, 236 assertions. Actual CLI smoke preserves complete package hashes for current, historical, relocated and rejected encoded input.
 
 [Current suite](../artifacts/evidence/fix-0014/suite.log). [Current CLI smoke](../artifacts/evidence/fix-0014/cli-smoke.log). Both immutable reviews remain authoritative for their frozen source: [review-0005](../artifacts/reviews/review-review-0005.md), [review-0011](../artifacts/reviews/review-review-0011.md). No merge, push or ticket completion ran.
+
+## Independent review attempt 3
+
+Latest verdict: FAILURE for source `d56840e47ce9aa93d40558777fcd1b639745f22b`, review base `ac75ff35dee81e88ad39c0bdd5edf4898eb43a34`.
+
+[Immutable review](../artifacts/reviews/review-review-0017.md). [Result](../events/review-0017.yaml). [Parent completion](../events/review-complete-0018.yaml).
+
+ST1/SP1/ST2/SP2 are resolved for their reported cases. Open findings: ST3 and SP3. Both axes identify one inconsistent percent-encoded screenshot URL resolution. Full findings remain only in the immutable review.
+
+Validation: 58 tests passed; actual current/historical generation, relocation, corrected rejection cases and package hashes passed. The known failing encoded screenshot probe was not rerun; findings use pinned-code analysis and retained earlier observation. Parent baseline validation passed. Source unchanged; all review-owned process shutdown confirmed after scoped user approval. No merge or push performed. Earlier sections retain historical phase state.
