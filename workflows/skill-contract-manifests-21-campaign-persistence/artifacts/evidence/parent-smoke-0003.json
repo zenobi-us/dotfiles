@@ -1,0 +1,18 @@
+{
+  "status": "passed",
+  "source_commit": "cc8bc402669f5abdd4a24d633cdaccfb4bd8d32d",
+  "source_tree": "b3936997fa754516f93f03e870ed6683fd03eca8",
+  "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence",
+  "invocation": ["mise", "exec", "--", "bun", "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts"],
+  "checks": [
+    "create from historical v1 fixture; player-safe reload",
+    "create from current v2 fixture; player-safe reload",
+    "authorized Location update to North gate; reload observes change",
+    "repeated stale update rejects with no stdout and unchanged SHA-256",
+    "duplicate create rejects with unchanged SHA-256",
+    "explicit --gm reload contains private state; default read excludes internal comments, gauges, hidden agenda and hidden weakness"
+  ],
+  "cli_sha256": "e4511e12f1f79692801164f02f71c20bdb12494b9412ac7a4482bde44ea74ab2",
+  "owner_sha256": "014552e8a387d7369de900e3d1a085d30144e12c193b843df459ab0a41cac8d1",
+  "cleanup": "Temporary campaign directory removed. No running services created."
+}
