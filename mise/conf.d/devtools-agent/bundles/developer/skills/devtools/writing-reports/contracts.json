@@ -1,0 +1,13 @@
+{
+  "schemaVersion": "skill-contract-manifest/v1",
+  "produces": ["html-evidence-report/v1", "collect-evidence/v2"],
+  "accepts": ["html-evidence-report/v1", "collect-evidence/v2", "collect-evidence/v1", "collect-feedback/v2", "collect-feedback/v1"],
+  "contracts": {
+    "html-evidence-report/v1": "file:references/html-evidence-report-v1.md",
+    "collect-evidence/v2": "file:../../browsers/collect-evidence/references/evidence-schema.md",
+    "collect-evidence/v1": "file:../../browsers/collect-evidence/references/evidence-v1.md",
+    "collect-feedback/v2": "file:../../browsers/collect-feedback/references/viewer-contract.md",
+    "collect-feedback/v1": "file:../../browsers/collect-feedback/references/feedback-v1.md"
+  },
+  "upgrades": []
+}

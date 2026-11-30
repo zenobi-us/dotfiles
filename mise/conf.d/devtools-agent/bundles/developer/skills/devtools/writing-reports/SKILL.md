@@ -29,7 +29,7 @@ Verify the rendered report using the repository's guidance as well as this skill
 
 ## Common evidence records
 
-Use `collect-evidence` for capture. This skill is a read-only consumer of `collect-evidence/v1` runs. Before presentation, run its absolute installed `scripts/collect-evidence.ts validate <run>` command. Use `report <run>` for a self-contained HTML export or consume the validated case and asset records with this skill's existing templates. Keep the same asset IDs, hashes, capture times, case order and assertion outcomes. Record capture status separately. Do not drive another capture workflow, infer passing assertions from images, create another authoritative result model, or write into a sealed run. Keep exports outside the run. Publication remains separate and explicit.
+Use `collect-evidence` for capture. This skill is a read-only consumer of `collect-evidence/v2` and explicitly supported `collect-evidence/v1` runs. Before presentation, run its absolute installed `scripts/collect-evidence.ts validate <run>` command. Use `report <run>` for a self-contained HTML export or consume the validated case and asset records with this skill's existing templates. Keep the same asset IDs, hashes, capture times, case order and assertion outcomes. Record capture status separately. Do not drive another capture workflow, infer passing assertions from images, create another authoritative result model, or write into a sealed run. Keep exports outside the run. Publication remains separate and explicit.
 
 
 A report is evidence. It states what was checked, shows the screenshot that
@@ -217,3 +217,14 @@ Resolve `REPORT_SKILL_ROOT` to the installed directory containing this `SKILL.md
 
 Save exports outside sealed evidence and feedback sessions. Repeated reads must not change records, media, capture dates or saved annotations. A session report validates both the original snapshot and its immutable feedback asset copies. It retains the session historical label; `--historical` cannot override a feedback session. Unknown dates remain unknown. Unsupported explicit versions fail. Follow the [explicit historical import procedure](../../browsers/collect-feedback/howto.md#reopen-a-session-or-review-earlier-evidence) before reporting earlier evidence.
 
+
+## Report contract
+
+New template reports declare `html-evidence-report/v1` through HTML
+`schemaVersion` metadata. Keep that metadata when editing the page.
+See [the owned definition](references/html-evidence-report-v1.md) for structure,
+historical detection and safety. `contracts.json` separates report generation
+from the externally owned evidence exports. The unversioned v1-asset template
+remains a read-only historical input. Unknown or duplicate identifiers reject.
+No conversion is declared. Validation never rewrites reports or linked assets.
+Ordinary prose and opaque images need no identifiers.

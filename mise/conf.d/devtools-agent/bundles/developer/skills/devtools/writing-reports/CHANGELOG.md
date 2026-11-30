@@ -8,3 +8,11 @@
 
 - Classify malformed or unsupported saved annotations as invalid input (exit 2) in feedback reports. Preserve operation failures and the single collect-evidence/v1 error envelope. Cover both cases through public commands from /tmp.
 
+
+## 2026-11-30
+
+- Declare `html-evidence-report/v1` independently from evidence export contracts.
+- Generate HTML metadata and validate explicit versions before reading content.
+- Keep a read-only reader for the unversioned v1-asset template.
+- Reject broken, escaping and reordered portable links without changing bytes.
+- Preserve immutable v1 assets. No report conversion is declared.

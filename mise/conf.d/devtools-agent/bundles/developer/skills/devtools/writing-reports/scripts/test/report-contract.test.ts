@@ -1,0 +1,104 @@
+// Exercise the public report commands and preserve complete portable packages.
+import { expect, test } from "bun:test";
+import { cp, mkdtemp, readdir, rm, symlink } from "node:fs/promises";
+import { join, resolve } from "node:path";
+import { tmpdir } from "node:os";
+
+const scripts = resolve(import.meta.dir, "..");
+const marker = '<meta name="schemaVersion" content="html-evidence-report/v1">';
+async function invoke(name: string, args: string[]) {
+  const child = Bun.spawn([join(scripts, name), ...args], { cwd: tmpdir(), stdout: "pipe", stderr: "pipe" });
+  const [out, err, code] = await Promise.all([new Response(child.stdout).text(), new Response(child.stderr).text(), child.exited]);
+  return { out, err, code };
+}
+async function snapshot(root: string): Promise<Record<string, string>> {
+  const files: Record<string, string> = {};
+  for (const entry of await readdir(root, { recursive: true, withFileTypes: true })) {
+    if (entry.isFile()) {
+      const path = join(entry.parentPath, entry.name);
+      files[path.slice(root.length)] = new Bun.CryptoHasher("sha256").update(await Bun.file(path).arrayBuffer()).digest("hex");
+    }
+  }
+  return files;
+}
+async function fixture(root: string): Promise<string> {
+  const directory = join(root, "report");
+  expect((await invoke("new-report.ts", [directory, "Contract smoke &mdash; portable report"])).code).toBe(0);
+  const page = join(directory, "index.html");
+  const source = await Bun.file(page).text();
+  await Bun.write(page, source.replaceAll("short claim", "recorded result")
+    .replaceAll("Plain description of the screenshot", "Test fixture pixel")
+    .replaceAll('width="1200" height="556"', 'width="1" height="1"'));
+  const pixel = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a9WQAAAAASUVORK5CYII=", "base64");
+  for (const name of ["10-example.png", "20-example.png", "21-example.png"]) await Bun.write(join(directory, "shots", name), pixel);
+  await Bun.write(join(directory, "files/test-plan.md"), "Companion fixture. No separate contract identifier.\n");
+  return directory;
+}
+
+test("current and unversioned reports validate after relocation without changing any bytes", async () => {
+  const root = await mkdtemp(join(tmpdir(), "report-contract-"));
+  try {
+    const directory = await fixture(root);
+    const before = await snapshot(directory);
+    expect((await invoke("validate-report.ts", [join(directory, "index.html")])).code).toBe(0);
+    const moved = join(root, "moved");
+    await cp(directory, moved, { recursive: true });
+    await rm(directory, { recursive: true });
+    expect((await invoke("report-cli.ts", ["validate", join(moved, "index.html")])).code).toBe(0);
+    expect(await snapshot(moved)).toEqual(before);
+    const page = join(moved, "index.html");
+    await Bun.write(page, (await Bun.file(page).text()).replace(marker, ""));
+    const historical = await snapshot(moved);
+    expect((await invoke("validate-report.ts", [page])).code).toBe(0);
+    expect(await snapshot(moved)).toEqual(historical);
+    expect((await invoke("new-report.ts", [moved, "Must not overwrite"])).code).toBe(1);
+    expect(await snapshot(moved)).toEqual(historical);
+  } finally { await rm(root, { recursive: true, force: true }); }
+});
+
+for (const metadata of [
+  '<meta content="html-evidence-report/v99" name="schemaVersion">',
+  '<META NAME=\'schemaVersion\' CONTENT=\'html-evidence-report/v99\'>',
+  '<meta name="schemaVersion">',
+  marker + marker,
+  '</head><body>' + marker,
+]) {
+  test(`unknown, missing or duplicate explicit metadata rejects without writes: ${metadata}`, async () => {
+    const root = await mkdtemp(join(tmpdir(), "report-rejection-"));
+    try {
+      const directory = await fixture(root);
+      const page = join(directory, "index.html");
+      await Bun.write(page, (await Bun.file(page).text()).replace(marker, metadata));
+      const before = await snapshot(directory);
+      const result = await invoke("validate-report.ts", [page]);
+      expect(result.code).toBe(1);
+      expect(result.out).toContain("schemaVersion");
+      expect((await invoke("validate-report.ts", [page, "--upgrade"])).code).toBe(2);
+      expect(await snapshot(directory)).toEqual(before);
+    } finally { await rm(root, { recursive: true, force: true }); }
+  });
+}
+
+for (const change of ["outside", "missing", "symlink", "internal-symlink", "base", "order"]) {
+  test(`nonportable ${change} input rejects without modifying content or assets`, async () => {
+    const root = await mkdtemp(join(tmpdir(), "report-portability-"));
+    try {
+      const directory = await fixture(root);
+      const page = join(directory, "index.html");
+      let source = await Bun.file(page).text();
+      if (change === "outside") source = source.replace("files/test-plan.md", "files/%2e%2e/%2e%2e/outside.txt");
+      if (change === "missing") await rm(join(directory, "files/test-plan.md"));
+      if (change === "symlink" || change === "internal-symlink") {
+        await Bun.write(join(root, "outside.txt"), "Outside report");
+        await rm(join(directory, "files/test-plan.md"));
+        await symlink(change === "symlink" ? join(root, "outside.txt") : join(directory, "index.html"), join(directory, "files/test-plan.md"));
+      }
+      if (change === "base") source = source.replace("<head>", '<head><base href="https://example.org/">');
+      if (change === "order") source = source.replace("assets/theme/v1/tokens.css", "ASSET").replace("assets/theme/v1/base.css", "assets/theme/v1/tokens.css").replace("ASSET", "assets/theme/v1/base.css");
+      await Bun.write(page, source);
+      const before = await snapshot(directory);
+      expect((await invoke("validate-report.ts", [page])).code).toBe(1);
+      expect(await snapshot(directory)).toEqual(before);
+    } finally { await rm(root, { recursive: true, force: true }); }
+  });
+}

@@ -8,7 +8,8 @@
  * and exits 0 when the page is clean.
  */
 import { existsSync } from "node:fs";
-import { dirname, join, resolve } from "node:path";
+import { realpath, stat } from "node:fs/promises";
+import { dirname, join, resolve, relative, isAbsolute } from "node:path";
 
 import { sizeOf } from "./imgsize.ts";
 
@@ -35,6 +36,64 @@ async function validate(page: string): Promise<string[]> {
   const root = dirname(resolve(page));
   const raw = await Bun.file(page).text();
 
+  // Parse metadata as HTML so comments, quoted prose and attribute order cannot
+  // select a reader. Unknown explicit versions never fall back to legacy input.
+  const versions: (string | null)[] = [];
+  let headVersions = 0;
+  let reportRoots = 0;
+  const links: string[] = [];
+  const localReferences: string[] = [];
+  let hasBase = false;
+  await new HTMLRewriter()
+    .on("meta", { element(element) {
+      if (element.getAttribute("name")?.toLowerCase() === "schemaversion") {
+        versions.push(element.getAttribute("content"));
+      }
+    } })
+    .on("head meta", { element(element) {
+      if (element.getAttribute("name")?.toLowerCase() === "schemaversion") headVersions++;
+    } })
+    .on(".report", { element() { reportRoots++; } })
+    .on("base", { element() { hasBase = true; } })
+    .on("link, script", { element(element) {
+      const path = element.getAttribute(element.tagName === "script" ? "src" : "href");
+      if (path !== null) links.push(path);
+    } })
+    .on("[href], [src]", { element(element) {
+      for (const attribute of ["href", "src"]) {
+        const value = element.getAttribute(attribute);
+        if (value !== null && !value.startsWith("#") &&
+            !(attribute === "href" && element.tagName === "a" && /^https?:\/\//i.test(value))) {
+          localReferences.push(value);
+        }
+      }
+    } })
+    .transform(new Response(raw)).text();
+  if (headVersions !== versions.length || versions.length > 1 ||
+      (versions.length === 1 && versions[0] !== "html-evidence-report/v1")) {
+    return ["unsupported or duplicate schemaVersion metadata; expected html-evidence-report/v1. No conversion was performed."];
+  }
+  if (reportRoots !== 1 || links.join("|") !== REQUIRED_ASSETS.join("|")) {
+    return ["not a supported HTML evidence report: expected one .report root and the four v1 asset links in order."];
+  }
+  if (hasBase) return ["a <base> element changes portable link resolution. Remove it before validation."];
+  const canonicalRoot = await realpath(root);
+  for (const reference of localReferences) {
+    let path: string;
+    try { path = decodeURIComponent(reference.split(/[?#]/, 1)[0]); }
+    catch { return ["a local link has invalid URL encoding. No conversion was performed."]; }
+    if (!path || /^(?:\/|[a-z][a-z0-9+.-]*:)/i.test(path) || path.includes("\\") ||
+        path.split("/").includes("..") || path.includes("\0")) {
+      return ["a local link escapes the portable report directory. No conversion was performed."];
+    }
+    if (!existsSync(join(root, path))) return ["a local report link is missing on disk."];
+    const realTarget = await realpath(join(root, path));
+    const target = relative(canonicalRoot, realTarget);
+    if (target.startsWith("..") || isAbsolute(target) ||
+        realTarget !== resolve(canonicalRoot, path) || !(await stat(realTarget)).isFile()) {
+      return ["a local report link is not a portable file inside the report directory."];
+    }
+  }
   // HTML comments carry the template's own instructions, which name the very
   // things this script forbids. Strip them before checking anything.
   const src = raw.replace(/<!--[\s\S]*?-->/g, "");
@@ -65,31 +124,6 @@ async function validate(page: string): Promise<string[]> {
     fail(`raw colour ${tail} outside <pre>/<code>. Use a token class instead.`);
   }
 
-  // 3. the four assets, linked in order, sibling-relative
-  const seen = REQUIRED_ASSETS.filter((a) => src.includes(a));
-  if (seen.join("|") !== REQUIRED_ASSETS.join("|")) {
-    fail(
-      `assets must be linked in this order and no other: ${REQUIRED_ASSETS.join(", ")} ` +
-        `(found: ${seen.join(", ") || "none"})`,
-    );
-  }
-  for (const asset of REQUIRED_ASSETS) {
-    if (src.includes(asset) && !existsSync(join(root, asset)))
-      fail(`linked asset is missing on disk: ${asset}`);
-  }
-  for (const m of src.matchAll(/(href|src)="(\.\.\/[^"]*)"/g)) {
-    const [, attr, path] = m;
-    const isAsset = attr === "src" || /\.(css|js)(\?|#|$)/.test(path);
-    if (isAsset) {
-      fail(`an asset path starts with ../ : ${path} . The report must be self-contained.`);
-    } else {
-      const name = path.split("/").pop() || "file";
-      fail(
-        `a link points outside the report: ${path} . Copy the artifact into ` +
-          `<report>/files/ and link files/${name} instead.`,
-      );
-    }
-  }
 
   // 4. every <img> carries class, src, alt, width, height — and the size is real
   const imgs = [...src.matchAll(/<img\b[^>]*>/gi)].map((m) => m[0]);

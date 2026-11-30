@@ -191,3 +191,12 @@ Escape `<` and `&` inside `<pre>`. Write `&lt;` and `&amp;`.
 - `block--modifier` — a variant of the block: `badge--pass`, `figures--pair`.
 - A block may sit inside another block. `.figure` inside `.figures` is correct.
 - No element of an element. `card__title__icon` is wrong.
+
+## Contract metadata
+
+Keep `<meta name="schemaVersion" content="html-evidence-report/v1">` in
+the head of each new generated report. Do not add YAML or JSON before the HTML.
+The [report definition](html-evidence-report-v1.md) owns this structure.
+Existing unversioned v1-asset reports remain readable without modification.
+The validator rejects unknown or duplicate metadata and nonportable local links.
+Evidence exports use their producer definitions, not this template contract.
