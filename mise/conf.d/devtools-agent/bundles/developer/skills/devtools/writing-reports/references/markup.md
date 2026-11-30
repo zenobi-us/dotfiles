@@ -7,6 +7,23 @@ cover `body` alone.
 Every class below comes from `assets/report/v1/report.css`. Use these. Do not
 invent a class, and never add a `<style>` block or a `style` attribute.
 
+## Portable resource boundary
+
+Use packaged files through `href` and `src` only. Do not use `srcset`,
+`imagesrcset`, `poster`, `data`, `srcdoc`, `background`, `ping`, `action`,
+`formaction`, or `xlink:href`. Embedded documents (`object`, `embed`, `iframe`,
+`frame`, `applet`) and meta refresh are unsupported. This restriction applies
+even to local URLs. External HTTP(S) anchor citations remain allowed.
+HTML character references in metadata, report-root classes and resource URLs
+use decoded HTML attribute values. For example, `&amp;` in a URL means `&`,
+not part of a filename. Encoding does not bypass refresh or version checks.
+Validation does not rewrite authored attribute values.
+Local URLs may contain percent-encoded pathnames, queries and fragments.
+After HTML attribute decoding, validation strips the query and fragment and
+percent-decodes the pathname once. Screenshot dimensions use that same local
+file. For example, `shots/%31%30-example.png?view=full#pixel` resolves to
+`shots/10-example.png` without changing the authored URL.
+
 ## Head
 
 Three stylesheets, in this order, then the lightbox:
@@ -191,3 +208,13 @@ Escape `<` and `&` inside `<pre>`. Write `&lt;` and `&amp;`.
 - `block--modifier` — a variant of the block: `badge--pass`, `figures--pair`.
 - A block may sit inside another block. `.figure` inside `.figures` is correct.
 - No element of an element. `card__title__icon` is wrong.
+
+## Contract metadata
+
+Keep `<meta name="schemaVersion" content="html-evidence-report/v1">` in
+the head of each new generated report. Do not add YAML or JSON before the HTML.
+The [report definition](html-evidence-report-v1.md) owns this structure.
+Existing unversioned v1-asset reports remain readable without modification.
+The validator rejects unknown or duplicate metadata and nonportable local links.
+Evidence exports use their producer definitions, not this template contract.
+

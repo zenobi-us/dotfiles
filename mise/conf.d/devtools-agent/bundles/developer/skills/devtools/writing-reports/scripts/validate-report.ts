@@ -8,7 +8,9 @@
  * and exits 0 when the page is clean.
  */
 import { existsSync } from "node:fs";
-import { dirname, join, resolve } from "node:path";
+import { realpath, stat } from "node:fs/promises";
+import { dirname, join, resolve, relative, isAbsolute } from "node:path";
+import { decodeHTMLAttribute } from "entities@6.0.1";
 
 import { sizeOf } from "./imgsize.ts";
 
@@ -27,14 +29,92 @@ const PLACEHOLDERS = [
 
 function attrsOf(tag: string): Record<string, string> {
   const out: Record<string, string> = {};
-  for (const m of tag.matchAll(/(\w+)\s*=\s*"([^"]*)"/g)) out[m[1]] = m[2];
+  for (const m of tag.matchAll(/(\w+)\s*=\s*"([^"]*)"/g)) out[m[1]] = decodeHTMLAttribute(m[2]);
   return out;
+}
+
+// HTMLRewriter returns encoded source values, not browser DOM attribute values.
+function attribute(element: { getAttribute(name: string): string | null }, name: string): string | null {
+  const value = element.getAttribute(name);
+  return value === null ? null : decodeHTMLAttribute(value);
 }
 
 async function validate(page: string): Promise<string[]> {
   const root = dirname(resolve(page));
   const raw = await Bun.file(page).text();
 
+  // Parse metadata as HTML so comments, quoted prose and attribute order cannot
+  // select a reader. Unknown explicit versions never fall back to legacy input.
+  const versions: (string | null)[] = [];
+  let headVersions = 0;
+  let reportRoots = 0;
+  const links: string[] = [];
+  const localReferences: string[] = [];
+  let hasBase = false;
+  let unsupportedResource = false;
+  await new HTMLRewriter()
+    .on("meta", { element(element) {
+      if (attribute(element, "name")?.toLowerCase() === "schemaversion") {
+        versions.push(attribute(element, "content"));
+      }
+    } })
+    .on("head meta", { element(element) {
+      if (attribute(element, "name")?.toLowerCase() === "schemaversion") headVersions++;
+    } })
+    .on("*", { element(element) {
+      if (attribute(element, "class")?.split(/[\t\n\f\r ]+/).includes("report")) reportRoots++;
+    } })
+    .on("base", { element() { hasBase = true; } })
+    // Only href/src have portable-file readers. Reject alternate selection and
+    // embedded documents rather than guess at URL lists or nested resources.
+    .on("[srcset], [imagesrcset], [poster], [data], [srcdoc], [background], [ping], [action], [formaction], [xlink\\:href], object, embed, iframe, frame, applet", {
+      element() { unsupportedResource = true; },
+    })
+    .on("meta[http-equiv]", { element(element) {
+      if (attribute(element, "http-equiv")?.toLowerCase() === "refresh") unsupportedResource = true;
+    } })
+    .on("link, script", { element(element) {
+      const path = attribute(element, element.tagName === "script" ? "src" : "href");
+      if (path !== null) links.push(path);
+    } })
+    .on("[href], [src]", { element(element) {
+      for (const attributeName of ["href", "src"]) {
+        const value = attribute(element, attributeName);
+        if (value !== null && !value.startsWith("#") &&
+            !(attributeName === "href" && element.tagName === "a" && /^https?:\/\//i.test(value))) {
+          localReferences.push(value);
+        }
+      }
+    } })
+    .transform(new Response(raw)).text();
+  if (headVersions !== versions.length || versions.length > 1 ||
+      (versions.length === 1 && versions[0] !== "html-evidence-report/v1")) {
+    return ["unsupported or duplicate schemaVersion metadata; expected html-evidence-report/v1. No conversion was performed."];
+  }
+  if (reportRoots !== 1 || links.join("|") !== REQUIRED_ASSETS.join("|")) {
+    return ["not a supported HTML evidence report: expected one .report root and the four v1 asset links in order."];
+  }
+  if (hasBase) return ["a <base> element changes portable link resolution. Remove it before validation."];
+  if (unsupportedResource) return ["unsupported browser resource construct. Use packaged href/src files from the report markup vocabulary."];
+  const canonicalRoot = await realpath(root);
+  const localFiles = new Map<string, string>();
+  for (const reference of localReferences) {
+    let path: string;
+    try { path = decodeURIComponent(reference.split(/[?#]/, 1)[0]); }
+    catch { return ["a local link has invalid URL encoding. No conversion was performed."]; }
+    if (!path || /^(?:\/|[a-z][a-z0-9+.-]*:)/i.test(path) || path.includes("\\") ||
+        path.split("/").includes("..") || path.includes("\0")) {
+      return ["a local link escapes the portable report directory. No conversion was performed."];
+    }
+    if (!existsSync(join(root, path))) return ["a local report link is missing on disk."];
+    const realTarget = await realpath(join(root, path));
+    const target = relative(canonicalRoot, realTarget);
+    if (target.startsWith("..") || isAbsolute(target) ||
+        realTarget !== resolve(canonicalRoot, path) || !(await stat(realTarget)).isFile()) {
+      return ["a local report link is not a portable file inside the report directory."];
+    }
+    localFiles.set(reference, realTarget);
+  }
   // HTML comments carry the template's own instructions, which name the very
   // things this script forbids. Strip them before checking anything.
   const src = raw.replace(/<!--[\s\S]*?-->/g, "");
@@ -60,36 +140,12 @@ async function validate(page: string): Promise<string[]> {
   for (const m of exempt.matchAll(/#[0-9a-fA-F]{3,8}\b/g)) {
     const at = m.index ?? 0;
     const before = exempt.slice(Math.max(0, at - 8), at);
+    if (before.endsWith("&") && decodeHTMLAttribute(`&${m[0]}`) !== `&${m[0]}`) continue;
     if (before.includes('href="') || before.includes("href='")) continue; // an anchor
     const tail = exempt.slice(at, at + 40).split("\n")[0];
     fail(`raw colour ${tail} outside <pre>/<code>. Use a token class instead.`);
   }
 
-  // 3. the four assets, linked in order, sibling-relative
-  const seen = REQUIRED_ASSETS.filter((a) => src.includes(a));
-  if (seen.join("|") !== REQUIRED_ASSETS.join("|")) {
-    fail(
-      `assets must be linked in this order and no other: ${REQUIRED_ASSETS.join(", ")} ` +
-        `(found: ${seen.join(", ") || "none"})`,
-    );
-  }
-  for (const asset of REQUIRED_ASSETS) {
-    if (src.includes(asset) && !existsSync(join(root, asset)))
-      fail(`linked asset is missing on disk: ${asset}`);
-  }
-  for (const m of src.matchAll(/(href|src)="(\.\.\/[^"]*)"/g)) {
-    const [, attr, path] = m;
-    const isAsset = attr === "src" || /\.(css|js)(\?|#|$)/.test(path);
-    if (isAsset) {
-      fail(`an asset path starts with ../ : ${path} . The report must be self-contained.`);
-    } else {
-      const name = path.split("/").pop() || "file";
-      fail(
-        `a link points outside the report: ${path} . Copy the artifact into ` +
-          `<report>/files/ and link files/${name} instead.`,
-      );
-    }
-  }
 
   // 4. every <img> carries class, src, alt, width, height — and the size is real
   const imgs = [...src.matchAll(/<img\b[^>]*>/gi)].map((m) => m[0]);
@@ -106,9 +162,9 @@ async function validate(page: string): Promise<string[]> {
 
     const src_ = attrs.src;
     if (!src_) continue;
-    const file = join(root, src_);
-    if (!existsSync(file)) {
-      fail(`screenshot file is missing: ${src_}`);
+    const file = localFiles.get(src_);
+    if (!file) {
+      fail(`screenshot is not a resolved local file: ${src_}`);
       continue;
     }
     if (attrs.width && attrs.height) {
