@@ -32,3 +32,5 @@ Exercise the changed behaviour through actual owning commands, not helper tests 
 
 
 - 2026-11-30T00:40:39.962Z — FAILURE. Reviewed commit `f1ad37f1215e34f54ca0e41781888ade81da0d5b`, tree `8dfc387bc236d0bac0345e281af6b9a1fd868a3c`. [Independent review](../../workflows/skill-contract-manifests-17-report-generation/artifacts/reviews/review-review-0005.md).
+
+- 2026-11-30T02:15:47.792Z — FAILURE. Reviewed commit `2d72b100cfc241914253d93eb5c275c7cc21e8f5`, tree `eaa29312183904b1d7a433aa07c0ddba7d5e8f76`. [Independent review attempt 2](../../workflows/skill-contract-manifests-17-report-generation/artifacts/reviews/review-review-0011.md).
