@@ -71,3 +71,25 @@ Validation: scoped suite 58 pass, 0 fail, 236 assertions. Generator/validator/CL
 [Draft](../artifacts/snapshots/pr-draft-fix-0014.md). [Suite](../artifacts/evidence/fix-0014/suite.log). [CLI smoke](../artifacts/evidence/fix-0014/cli-smoke.log).
 
 Open questions: none. FIXED; latest review verdict null for changed source. Source clean and committed. No merge, push, formal review or ticket completion ran.
+
+
+## Fix attempt 3 — fix-0020
+
+Source: 0571e7c4f0f9e76d96be9c47c299d7431fee2369. Tree: 1fa38ae1d5792bcb4b36f164a7428030fa43b604. Consumed [review-0017](../events/review-0017.yaml) under [fix-start-0019](../events/fix-start-0019.yaml). Result: [fix-0020](../events/fix-0020.yaml).
+
+Reuse one resolved local file for portability and screenshot existence/dimensions. Resolve ST3/SP3; retain ST1/SP1 and ST2/SP2 dispositions. Preserve all three immutable reviews, including [review-0017](../artifacts/reviews/review-review-0017.md).
+
+Changed files:
+- mise/conf.d/devtools-agent/bundles/developer/skills/devtools/writing-reports/CHANGELOG.md
+- mise/conf.d/devtools-agent/bundles/developer/skills/devtools/writing-reports/references/html-evidence-report-v1.md
+- mise/conf.d/devtools-agent/bundles/developer/skills/devtools/writing-reports/references/markup.md
+- mise/conf.d/devtools-agent/bundles/developer/skills/devtools/writing-reports/scripts/test/report-contract.test.ts
+- mise/conf.d/devtools-agent/bundles/developer/skills/devtools/writing-reports/scripts/validate-report.ts
+- mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json
+- mise/conf.d/devtools-agent/bundles/developer/.claude-plugin/plugin.json
+
+Validation: scoped suite 65 pass, 0 fail, 289 assertions. Actual current/historical generator and validator/CLI smoke passed encoded paths, relocation, query/fragment and single decoding. Dimension mismatches and unsafe paths rejected. Complete sorted SHA256 inventories unchanged.
+
+[Draft](../artifacts/snapshots/pr-draft-fix-0020.md). [Suite](../artifacts/evidence/fix-0020/suite.log). [CLI smoke](../artifacts/evidence/fix-0020/cli-smoke.log).
+
+Open questions: none. FIXED; latest review verdict null. Source clean and committed. Hook-generated developer publication versions advanced 0.2.88 to 0.2.89. No merge, push, formal review or ticket completion.
