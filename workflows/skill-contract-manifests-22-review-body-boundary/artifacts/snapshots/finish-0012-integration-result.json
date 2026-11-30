@@ -1,0 +1,86 @@
+{
+  "schema": "worktree-integration/v2",
+  "integration_method": "squash",
+  "reviewed_source_commit": "4968a7f1905f1dadbfd9a588c0370e75de77c2fd",
+  "reviewed_source_tree": "aee03e6a159388315d4774a2492be90e0185f1f9",
+  "base_branch": "master",
+  "base_before": "4581ed110c4410ac5e5f7c1c052539a36ea51e3e",
+  "expected_merge_tree": "9ff0d1245c3248f991ba6e1da8f4040d2ae42e5d",
+  "merged_commit": "81b0a69a01d592cb287f080311c2781039c12945",
+  "merged_tree": "9ff0d1245c3248f991ba6e1da8f4040d2ae42e5d",
+  "merged_parents": [
+    "4581ed110c4410ac5e5f7c1c052539a36ea51e3e"
+  ],
+  "validation_results": [
+    {
+      "argv": [
+        "wt",
+        "-C",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-e53d4223-6209-43cc-a6bb-c08da251a141",
+        "hook",
+        "pre-merge",
+        "--var",
+        "target=master",
+        "--var",
+        "target_worktree_path=/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-e53d4223-6209-43cc-a6bb-c08da251a141",
+      "exit_code": 0,
+      "output": "",
+      "source_commit": "81b0a69a01d592cb287f080311c2781039c12945",
+      "source_tree": "9ff0d1245c3248f991ba6e1da8f4040d2ae42e5d"
+    },
+    {
+      "argv": [
+        "./mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/code-review"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-e53d4223-6209-43cc-a6bb-c08da251a141",
+      "exit_code": 0,
+      "output": "{\n  \"manifest\": {\n    \"schemaVersion\": \"skill-contract-manifest/v1\",\n    \"produces\": [],\n    \"accepts\": [],\n    \"contracts\": {},\n    \"upgrades\": []\n  },\n  \"definitions\": {},\n  \"procedures\": []\n}\n",
+      "source_commit": "81b0a69a01d592cb287f080311c2781039c12945",
+      "source_tree": "9ff0d1245c3248f991ba6e1da8f4040d2ae42e5d"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "test",
+        "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/delivery-integration.test.ts",
+        "--test-name-pattern",
+        "v4 review stores full findings"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-e53d4223-6209-43cc-a6bb-c08da251a141",
+      "exit_code": 0,
+      "output": "bun test v1.4.4 (38afee6c8)\n",
+      "source_commit": "81b0a69a01d592cb287f080311c2781039c12945",
+      "source_tree": "9ff0d1245c3248f991ba6e1da8f4040d2ae42e5d"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "-e",
+        "import assert from \"node:assert/strict\"; const root=\"mise/conf.d/devtools-agent/bundles\"; const m=await Bun.file(root+\"/.claude-plugin/marketplace.json\").json(); for (const name of [\"developer\",\"matt-pocock\"]) { const p=await Bun.file(root+\"/\"+name+\"/.claude-plugin/plugin.json\").json(); const e=m.plugins.filter(x=>x.source===\"./\"+name || x.name===p.name); assert.equal(e.length,1); assert.equal(e[0].version,p.version); console.log(name+\": \"+p.version+\" consistent\"); }"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-e53d4223-6209-43cc-a6bb-c08da251a141",
+      "exit_code": 0,
+      "output": "developer: 0.2.90 consistent\nmatt-pocock: 0.1.19 consistent\n",
+      "source_commit": "81b0a69a01d592cb287f080311c2781039c12945",
+      "source_tree": "9ff0d1245c3248f991ba6e1da8f4040d2ae42e5d"
+    }
+  ],
+  "candidate_branch": "integration/e53d4223-6209-43cc-a6bb-c08da251a141",
+  "candidate_workspace": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-e53d4223-6209-43cc-a6bb-c08da251a141",
+  "pushed": true,
+  "reviewed_source_ref": "refs/worktree-reviews/4968a7f1905f1dadbfd9a588c0370e75de77c2fd",
+  "already_published": false,
+  "remote_observed_commit": "81b0a69a01d592cb287f080311c2781039c12945",
+  "integration_reachable": true
+}

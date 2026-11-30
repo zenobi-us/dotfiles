@@ -1,0 +1,32 @@
+[
+  {
+    "argv": [
+      "./mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+      "validate",
+      "--skill",
+      "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/code-review"
+    ]
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "test",
+      "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/delivery-integration.test.ts",
+      "--test-name-pattern",
+      "v4 review stores full findings"
+    ]
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "-e",
+      "import assert from \"node:assert/strict\"; const root=\"mise/conf.d/devtools-agent/bundles\"; const m=await Bun.file(root+\"/.claude-plugin/marketplace.json\").json(); for (const name of [\"developer\",\"matt-pocock\"]) { const p=await Bun.file(root+\"/\"+name+\"/.claude-plugin/plugin.json\").json(); const e=m.plugins.filter(x=>x.source===\"./\"+name || x.name===p.name); assert.equal(e.length,1); assert.equal(e[0].version,p.version); console.log(name+\": \"+p.version+\" consistent\"); }"
+    ]
+  }
+]
