@@ -96,13 +96,15 @@ If the spec is missing, skip the Spec sub-agent and note this in the final repor
 
 ### 5. Aggregate
 
+Read [Review storage boundaries](references/contracts.md) before aggregation or persistence. Use its [example](examples/aggregation.md).
+
 Present the two reports under `## Standards` and `## Spec` headings, verbatim or lightly cleaned. Do **not** merge or rerank findings — the two axes are deliberately separate (see _Why two axes_).
 
 End with a one-line summary: total findings per axis, and the worst issue _within each axis_ (if any). Don't pick a single winner across axes — that's the reranking the separation exists to prevent.
 
 ### 6. Persist the review
 
-Keep one review body.
+Keep one review body. The body remains prose; worktree owns receipt fields and result-delivery owns transport. Do not version the body or copy receipt definitions here.
 
 - In a worktree workflow, return the complete review to the worktree review
   playbook. It writes one immutable artifact under
@@ -134,3 +136,5 @@ skill resolves as `ALIGNMENT_ROOT`. Use the repository root for source code and
 ordinary project files. Use that skill to resolve tracker, workflow, source, and
 ADR targets. Do not derive an alignment path by hand. Apply the skill's publishing
 procedure after a shared-root write.
+
+
