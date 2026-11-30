@@ -38,6 +38,11 @@ the directory, including after URL decoding and symlink resolution. Absolute
 paths, traversal, symlinked files, remote resources and `<base>` are not portable. External
 HTTP(S) citations in anchors are allowed; they are not packaged evidence.
 
+Resolve local URL pathnames once after HTML attribute decoding: strip the
+query and fragment, then percent-decode the pathname. Use that same resolved
+file for portability, screenshot existence and real image dimensions. Preserve
+authored URLs, including encoded filenames; never decode a pathname twice.
+
 Give each screenshot its real width and height, `figure__image` class and
 alternative text. Give figures captions. Summary cells link to existing section
 IDs. Include `id="notdone"` and state each coverage gap and its risk.

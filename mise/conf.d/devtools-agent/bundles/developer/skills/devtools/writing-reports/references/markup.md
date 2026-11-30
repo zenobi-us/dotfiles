@@ -18,6 +18,11 @@ HTML character references in metadata, report-root classes and resource URLs
 use decoded HTML attribute values. For example, `&amp;` in a URL means `&`,
 not part of a filename. Encoding does not bypass refresh or version checks.
 Validation does not rewrite authored attribute values.
+Local URLs may contain percent-encoded pathnames, queries and fragments.
+After HTML attribute decoding, validation strips the query and fragment and
+percent-decodes the pathname once. Screenshot dimensions use that same local
+file. For example, `shots/%31%30-example.png?view=full#pixel` resolves to
+`shots/10-example.png` without changing the authored URL.
 
 ## Head
 

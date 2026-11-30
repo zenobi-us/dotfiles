@@ -56,6 +56,42 @@ test("current and unversioned reports validate after relocation without changing
   } finally { await rm(root, { recursive: true, force: true }); }
 });
 
+for (const historical of [false, true]) {
+  test(`encoded screenshot URLs resolve once and preserve the ${historical ? "historical" : "current"} package`, async () => {
+    const root = await mkdtemp(join(tmpdir(), "report-screenshot-url-"));
+    try {
+      const directory = await fixture(root);
+      const page = join(directory, "index.html");
+      const original = await Bun.file(page).text();
+      // A literal percent sequence distinguishes one URL decode from two.
+      await cp(join(directory, "shots/10-example.png"), join(directory, "shots/%31%30-example.png"));
+      for (const url of [
+        "shots/%31%30-example.png",
+        "./shots/%31%30-example.png?download=1&amp;view=full#pixel",
+        "shots&sol;%2531%2530-example.png#pixel",
+      ]) {
+        let source = original.replaceAll("shots/10-example.png", url);
+        if (historical) source = source.replace(marker, "");
+        await Bun.write(page, source);
+        const moved = join(root, "relocated");
+        await cp(directory, moved, { recursive: true });
+        const before = await snapshot(moved);
+        const movedPage = join(moved, "index.html");
+        expect((await invoke("validate-report.ts", [movedPage])).code).toBe(0);
+        expect((await invoke("report-cli.ts", ["validate", movedPage])).code).toBe(0);
+        expect(await snapshot(moved)).toEqual(before);
+        await Bun.write(movedPage, source.replace('width="1" height="1"', 'width="2" height="1"'));
+        const mismatch = await snapshot(moved);
+        const result = await invoke("report-cli.ts", ["validate", movedPage]);
+        expect(result.code).toBe(1);
+        expect(result.out).toContain("declares 2x1 but the file is 1x1");
+        expect(await snapshot(moved)).toEqual(mismatch);
+        await rm(moved, { recursive: true });
+      }
+    } finally { await rm(root, { recursive: true, force: true }); }
+  });
+}
+
 for (const metadata of [
   '<meta content="html-evidence-report/v99" name="schemaVersion">',
   '<META NAME=\'schemaVersion\' CONTENT=\'html-evidence-report/v99\'>',
@@ -208,6 +244,26 @@ for (const href of ["files&sol;&period;&period;&sol;&period;&period;&sol;outside
       await Bun.write(page, (await Bun.file(page).text()).replace('src="shots/10-example.png"', `src="${href}"`));
       const before = await snapshot(directory);
       expect((await invoke("validate-report.ts", [page])).code).toBe(1);
+      expect(await snapshot(directory)).toEqual(before);
+    } finally { await rm(root, { recursive: true, force: true }); }
+  });
+}
+
+for (const url of [
+  "shots/%ZZ-example.png",
+  "shots/%2e%2e/%2e%2e/outside.png",
+  "https%3A%2F%2Fexample.org/image.png",
+  "shots/%00-example.png",
+  "shots/%31%30-missing.png?view=full#pixel",
+]) {
+  test(`unsafe or missing screenshot URL rejects without writes: ${url}`, async () => {
+    const root = await mkdtemp(join(tmpdir(), "report-screenshot-rejection-"));
+    try {
+      const directory = await fixture(root);
+      const page = join(directory, "index.html");
+      await Bun.write(page, (await Bun.file(page).text()).replaceAll("shots/10-example.png", url));
+      const before = await snapshot(directory);
+      expect((await invoke("report-cli.ts", ["validate", page])).code).toBe(1);
       expect(await snapshot(directory)).toEqual(before);
     } finally { await rm(root, { recursive: true, force: true }); }
   });

@@ -97,6 +97,7 @@ async function validate(page: string): Promise<string[]> {
   if (hasBase) return ["a <base> element changes portable link resolution. Remove it before validation."];
   if (unsupportedResource) return ["unsupported browser resource construct. Use packaged href/src files from the report markup vocabulary."];
   const canonicalRoot = await realpath(root);
+  const localFiles = new Map<string, string>();
   for (const reference of localReferences) {
     let path: string;
     try { path = decodeURIComponent(reference.split(/[?#]/, 1)[0]); }
@@ -112,6 +113,7 @@ async function validate(page: string): Promise<string[]> {
         realTarget !== resolve(canonicalRoot, path) || !(await stat(realTarget)).isFile()) {
       return ["a local report link is not a portable file inside the report directory."];
     }
+    localFiles.set(reference, realTarget);
   }
   // HTML comments carry the template's own instructions, which name the very
   // things this script forbids. Strip them before checking anything.
@@ -160,9 +162,9 @@ async function validate(page: string): Promise<string[]> {
 
     const src_ = attrs.src;
     if (!src_) continue;
-    const file = join(root, src_);
-    if (!existsSync(file)) {
-      fail(`screenshot file is missing: ${src_}`);
+    const file = localFiles.get(src_);
+    if (!file) {
+      fail(`screenshot is not a resolved local file: ${src_}`);
       continue;
     }
     if (attrs.width && attrs.height) {
