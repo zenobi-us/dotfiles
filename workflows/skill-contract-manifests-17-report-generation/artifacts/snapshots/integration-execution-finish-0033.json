@@ -1,0 +1,67 @@
+{
+  "schema": "worktree-integration/v2",
+  "integration_method": "merge",
+  "reviewed_source_commit": "f121d2374083f0ed151c336196e68510962fcc5d",
+  "reviewed_source_tree": "1da8e5968953c6e773b1bff602b4297975cbf17c",
+  "base_branch": "master",
+  "base_before": "44b92a161823fbd5a3eba60da1726874288e8741",
+  "expected_merge_tree": "b3123bcd416a0754a6912e6059fe29445843e1e2",
+  "merged_commit": "f6f68794019a4758f31ae8dbf1550b2d99e39139",
+  "merged_tree": "b3123bcd416a0754a6912e6059fe29445843e1e2",
+  "merged_parents": [
+    "44b92a161823fbd5a3eba60da1726874288e8741",
+    "f121d2374083f0ed151c336196e68510962fcc5d"
+  ],
+  "validation_results": [
+    {
+      "argv": [
+        "wt",
+        "-C",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-39d16e0f-b70b-47cc-bd62-fbcabed28485",
+        "hook",
+        "pre-merge",
+        "--var",
+        "target=master",
+        "--var",
+        "target_worktree_path=/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-39d16e0f-b70b-47cc-bd62-fbcabed28485",
+      "exit_code": 0,
+      "output": "",
+      "source_commit": "f6f68794019a4758f31ae8dbf1550b2d99e39139",
+      "source_tree": "b3123bcd416a0754a6912e6059fe29445843e1e2"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "test",
+        "mise/conf.d/devtools-agent/bundles/developer/skills/devtools/writing-reports/scripts/test"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-39d16e0f-b70b-47cc-bd62-fbcabed28485",
+      "exit_code": 0,
+      "output": "bun test v1.4.4 (38afee6c8)\n",
+      "source_commit": "f6f68794019a4758f31ae8dbf1550b2d99e39139",
+      "source_tree": "b3123bcd416a0754a6912e6059fe29445843e1e2"
+    },
+    {
+      "argv": [
+        "mise/conf.d/devtools-agent/bundles/developer/skills/devtools/writing-reports/scripts/validate-report.ts",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-17-report-generation/artifacts/evidence/implementation-0002/report/index.html"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-39d16e0f-b70b-47cc-bd62-fbcabed28485",
+      "exit_code": 0,
+      "output": "report validation: ok\n",
+      "source_commit": "f6f68794019a4758f31ae8dbf1550b2d99e39139",
+      "source_tree": "b3123bcd416a0754a6912e6059fe29445843e1e2"
+    }
+  ],
+  "candidate_branch": "integration/39d16e0f-b70b-47cc-bd62-fbcabed28485",
+  "candidate_workspace": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-39d16e0f-b70b-47cc-bd62-fbcabed28485",
+  "pushed": true,
+  "already_published": false,
+  "remote_observed_commit": "f6f68794019a4758f31ae8dbf1550b2d99e39139",
+  "integration_reachable": true
+}
