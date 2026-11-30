@@ -1,79 +1,69 @@
 ---
 schemaVersion: worktree-pr-draft/v1
 workflow_id: skill-contract-manifests-17-report-generation
-receipt_id: implementation-0002
-source_commit: f1ad37f1215e34f54ca0e41781888ade81da0d5b
-source_tree: 8dfc387bc236d0bac0345e281af6b9a1fd868a3c
+receipt_id: fix-0008
+source_commit: 2d72b100cfc241914253d93eb5c275c7cc21e8f5
+source_tree: eaa29312183904b1d7a433aa07c0ddba7d5e8f76
 ---
-# Report contract implementation
+# Report portability fix
 
 ## Ticket summary
 
-Implement [skill-contract-manifests-17-report-generation](../../../../tracker/tickets/skill-contract-manifests-17-report-generation.md).
+Fix ST1 and SP1 for [skill-contract-manifests-17-report-generation](../../../tracker/tickets/skill-contract-manifests-17-report-generation.md).
 
 ## Problem
 
-Template reports had no independently declared report contract. Their validator could not reject unknown explicit report versions.
+The report validator scanned only href/src. Alternate browser resource selection could bypass the portable-file boundary.
 
-## Implementation
+## Implementation summary
 
-Declare html-evidence-report/v1 with HTML schemaVersion metadata. Keep an explicit read-only reader for the existing unversioned v1-asset template. Reference evidence and feedback owners in the manifest. No conversions are declared. Preserve immutable assets and external record formats.
+Reject unsupported resource-selection attributes and embedded documents through the existing HTML parser. Keep packaged href/src files and external HTTP(S) anchor citations. Preserve the report identity, historical reader and immutable v1 assets. No conversion or markup expansion.
 
-Validate metadata with the HTML parser before template checks. Reject duplicate, misplaced and unknown versions. Check ordered asset links and portable local files. Rejected operations preserve complete report packages.
+The earlier contract implementation remains recorded in [implementation-0002](../events/implementation-0002.yaml) and its [immutable snapshot](../artifacts/snapshots/pr-draft-implementation-0002.md).
 
 ## Changed files
 
-- mise/conf.d/devtools-agent/bundles/developer/skills/devtools/writing-reports/contracts.json
-- mise/conf.d/devtools-agent/bundles/developer/skills/devtools/writing-reports/assets/report-template/index.html
 - mise/conf.d/devtools-agent/bundles/developer/skills/devtools/writing-reports/scripts/validate-report.ts
 - mise/conf.d/devtools-agent/bundles/developer/skills/devtools/writing-reports/scripts/test/report-contract.test.ts
 - mise/conf.d/devtools-agent/bundles/developer/skills/devtools/writing-reports/references/html-evidence-report-v1.md
 - mise/conf.d/devtools-agent/bundles/developer/skills/devtools/writing-reports/references/markup.md
-- mise/conf.d/devtools-agent/bundles/developer/skills/devtools/writing-reports/SKILL.md
 - mise/conf.d/devtools-agent/bundles/developer/skills/devtools/writing-reports/CHANGELOG.md
 - mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json
 - mise/conf.d/devtools-agent/bundles/developer/.claude-plugin/plugin.json
 
-The commit hook updated the developer bundle version to 0.2.86 in its two publication metadata files.
+The commit hook advanced developer bundle publication metadata from 0.2.86 to 0.2.87. Both generated files are necessary and included.
 
-## Validation
+## Validation results
 
-All checks passed against source f1ad37f1215e34f54ca0e41781888ade81da0d5b, tree 8dfc387bc236d0bac0345e281af6b9a1fd868a3c.
+Source commit: 2d72b100cfc241914253d93eb5c275c7cc21e8f5. Tree: eaa29312183904b1d7a433aa07c0ddba7d5e8f76.
 
-- Scoped Bun suite: 18 passed, 0 failed, 75 assertions. It exercised actual generator and validator commands, historical input, relocation, rejection and whole-package byte hashes.
-- Shared manifest validate and report-contract resolve passed from /tmp.
-- The relocated runtime report passed its owning validator.
-- Chromium loaded the relocated report through a temporary HTTP server. The image loaded at 1706x960. The lightbox opened and closed. No horizontal overflow appeared at 1365x768.
+- Scoped suite: 43 passed, 0 failed, 174 assertions. Actual generator and validator commands cover remote, missing and escaping alternate resources, local unsupported syntax, external citations and unchanged package hashes.
+- CLI smoke: generate and complete a current report; validate it; relocate it; validate current and historical readers; reject the exact review remote srcset. Each validation preserved the package SHA256 inventory.
+- Temporary reports were removed. No browser session opened because the rendered surface did not change.
 
-The relocated media path was unavailable to Chromium as a file URL. HTTP serving exercised the copied directory. The original temporary report was removed. No application acceptance or repository theme compliance is claimed. The immutable v1 style remains unchanged.
+[Suite log](../artifacts/evidence/fix-0008/suite.log). [CLI smoke and package hashes](../artifacts/evidence/fix-0008/cli-smoke.log).
 
 ## Review history
 
-No independent formal review ran. The parent owns the next review phase.
+[review-0005](../events/review-0005.yaml) recorded FAILURE against f1ad37f1215e34f54ca0e41781888ade81da0d5b, tree 8dfc387bc236d0bac0345e281af6b9a1fd868a3c. Its [immutable review](../artifacts/reviews/review-review-0005.md) and [review-complete-0006](../events/review-complete-0006.yaml) remain unchanged.
 
-## Findings and questions
+## Resolved findings
 
-No unresolved implementation findings or open questions. Latest reviewer verdict: not reviewed.
+ST1 and SP1: one targeted boundary correction rejects unsupported browser-selected resources. Regression coverage proves rejection without writes and preserves allowed external citations. Both findings have NO ADR.
+
+## Remaining findings and questions
+
+None. Latest reviewer verdict: null for the new source. The historical FAILURE is not a verdict on this commit. A fresh independent review is required.
 
 ## Merge status
 
-Source is clean and committed. Not merged or pushed. Ticket remains claimed.
+FIXED. Source clean and committed. No merge, push, ticket completion or formal review ran. Ticket remains claimed.
 
 ## Supporting records
 
-- Start: ../../events/start-0001.yaml
-- Result: ../../events/implementation-0002.yaml
-- Validation log: ../evidence/implementation-0002/validation.log
-- Portable report package: ../evidence/implementation-0002/report.tar.gz
-- Browser observations: ../evidence/implementation-0002/browser-check.txt
-- Lightbox screenshot: ../evidence/implementation-0002/lightbox.png
+- [Fix authorization](../events/fix-start-0007.yaml).
+- [Fix result](../events/fix-0008.yaml).
+- [Implementation result](../events/implementation-0002.yaml).
+- [Implementation completion](../events/start-complete-0003.yaml).
+- [Review start](../events/review-start-0004.yaml).
 
-## Latest independent review
-
-Verdict: FAILURE for source `f1ad37f1215e34f54ca0e41781888ade81da0d5b`. Review base: `b73840bb46b1bcbfc52841574fa229f6795c8735`.
-
-[Immutable review](../artifacts/reviews/review-review-0005.md). [Review result](../events/review-0005.yaml). [Parent completion](../events/review-complete-0006.yaml).
-
-Open findings: ST1 and SP1. The two axes identify one alternate-resource portability defect. No findings are resolved. The earlier snapshot records implementation-time state; this section records the current review state.
-
-Validation: 18 tests passed; actual report generation, historical readers and relocation checks passed. The owning validator incorrectly accepted a remote image srcset. Parent baseline report validation passed. Source remains unchanged. No merge or push ran.
