@@ -1,0 +1,78 @@
+{
+  "schemaVersion": "collect-feedback/v2",
+  "kind": "session",
+  "id": "report-fullpage-feedback-20261130-01",
+  "createdAt": "2026-11-29T22:02:04.471Z",
+  "source": {
+    "schemaVersion": "collect-evidence/v2",
+    "kind": "run",
+    "id": "report-fullpage-20261130-01",
+    "status": "sealed",
+    "startedAt": "2026-11-29T22:01:58.901Z",
+    "finishedAt": "2026-11-29T22:02:02.559Z",
+    "surface": "web",
+    "driver": "playwright",
+    "driverVersion": "0.1.22",
+    "plan": "plan.json",
+    "cases": [
+      {
+        "id": "expanded-report",
+        "path": "cases/expanded-report/case.json"
+      }
+    ],
+    "files": [
+      {
+        "path": "cases/expanded-report/case.json",
+        "sha256": "f0ba41b04ee5cdc609c11fa643e3d77a0a6dfef39d521e90cce29253e895125c"
+      },
+      {
+        "path": "cases/expanded-report/events.jsonl",
+        "sha256": "e3694d58a2a1d59dcf48aaf5b0b50db35ca62492399808928f18239c3fc54d44"
+      },
+      {
+        "path": "cases/expanded-report/index.md",
+        "sha256": "0d93659a1255a582ec6b3faf018fd7f8a4beb57561b031667f2fc9cfa27258c3"
+      },
+      {
+        "path": "cases/expanded-report/media/step-005-step-expanded-report-005-entire-expanded-report--capture-001--capture-001.png",
+        "sha256": "1569c9762f5bfd76e5492d074fb391b3de8775fb87138f7185a19fba4a02cec6"
+      },
+      {
+        "path": "index.md",
+        "sha256": "244aaa79947acaf3717d19331a501b15eb26a0388cce2e244b5de5035880b88c"
+      },
+      {
+        "path": "native/plan.ts",
+        "sha256": "cd2ea180b2cb46d61af0229938043b4bafbb6bbf23bfeed6d4b21ec97108e79f"
+      },
+      {
+        "path": "native/report/shots/step-expanded-report-005-entire-expanded-report--capture-001.png",
+        "sha256": "1569c9762f5bfd76e5492d074fb391b3de8775fb87138f7185a19fba4a02cec6"
+      },
+      {
+        "path": "native/runs/case-expanded-report.log",
+        "sha256": "da3adb6d8c1cc2f1caf114231e76cf5d8cc99e10f64c757b23dad17a6bf158cc"
+      },
+      {
+        "path": "native/workflows/skills-getting-started-test-expanded-report.js",
+        "sha256": "8c23c5048289634a9968982db58a9b2a6da3c92e68a040f571cae23ee7d780e0"
+      },
+      {
+        "path": "plan.json",
+        "sha256": "b2a0444ec322c814e41224ed62cc7d6b333f4a59f7b3bf4eb80680e3f484dc05"
+      },
+      {
+        "path": "plan.ts",
+        "sha256": "cd2ea180b2cb46d61af0229938043b4bafbb6bbf23bfeed6d4b21ec97108e79f"
+      }
+    ],
+    "runId": "report-fullpage-20261130-01",
+    "manifestSha256": "39904fba5b75203be2c73ffe2262cf623e453c9a8a078b97999b8c009a40300c"
+  },
+  "cases": [
+    {
+      "id": "expanded-report",
+      "path": "cases/expanded-report/case.json"
+    }
+  ]
+}

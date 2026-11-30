@@ -1,0 +1,134 @@
+{
+  "schemaVersion": "collect-evidence/v2",
+  "kind": "case",
+  "id": "expanded-report",
+  "runId": "report-fullpage-20261130-01",
+  "order": 1,
+  "purpose": "Review the entire report as one full-page image with every disclosure expanded.",
+  "preconditions": [],
+  "expected": {
+    "pass": "Every disclosure is open and one original full-page screenshot contains the report from heading to footer.",
+    "fail": "A disclosure remains closed, the report footer is absent, or full-page capture fails."
+  },
+  "steps": [
+    {
+      "id": "expanded-report.1",
+      "order": 1,
+      "purpose": "Open the local skills report.",
+      "actions": {
+        "do": "navigate",
+        "says": "Open the local skills report.",
+        "to": "/"
+      },
+      "expected": null,
+      "observed": [
+        "Page loaded."
+      ],
+      "assertionResult": "not-applicable"
+    },
+    {
+      "id": "expanded-report.2",
+      "order": 2,
+      "purpose": "Select Expand all details.",
+      "actions": {
+        "do": "click",
+        "says": "Select Expand all details.",
+        "locator": "#expand"
+      },
+      "expected": null,
+      "observed": [
+        "Clicked."
+      ],
+      "assertionResult": "not-applicable"
+    },
+    {
+      "id": "expanded-report.3",
+      "order": 3,
+      "purpose": "Check that no disclosure remains closed.",
+      "actions": {
+        "do": "expect",
+        "says": "Check that no disclosure remains closed.",
+        "locator": "details:not([open])",
+        "visible": false
+      },
+      "expected": {
+        "text": null,
+        "visible": false,
+        "url": null
+      },
+      "observed": [
+        "Absent, as required."
+      ],
+      "assertionResult": "passed"
+    },
+    {
+      "id": "expanded-report.4",
+      "order": 4,
+      "purpose": "Check that the report footer is present.",
+      "actions": {
+        "do": "expect",
+        "says": "Check that the report footer is present.",
+        "locator": "footer",
+        "text": "Resolve → clarify → record → inspect → deliver."
+      },
+      "expected": {
+        "text": "Resolve → clarify → record → inspect → deliver.",
+        "visible": null,
+        "url": null
+      },
+      "observed": [
+        "Found text: Resolve → clarify → record → inspect → deliver.Back to overview ↑"
+      ],
+      "assertionResult": "passed"
+    },
+    {
+      "id": "expanded-report.5",
+      "order": 5,
+      "purpose": "Return to the report heading and capture the complete expanded page.",
+      "actions": {
+        "do": "scroll",
+        "says": "Return to the report heading and capture the complete expanded page.",
+        "locator": "header",
+        "shot": "entire-expanded-report"
+      },
+      "expected": null,
+      "observed": [
+        "Scrolled into view."
+      ],
+      "assertionResult": "not-applicable"
+    }
+  ],
+  "events": "cases/expanded-report/events.jsonl",
+  "assets": [
+    {
+      "schemaVersion": "collect-evidence/v2",
+      "kind": "asset",
+      "id": "expanded-report.5.capture-001",
+      "caseId": "expanded-report",
+      "stepId": "expanded-report.5",
+      "path": "cases/expanded-report/media/step-005-step-expanded-report-005-entire-expanded-report--capture-001--capture-001.png",
+      "captureSequence": 1,
+      "sha256": "1569c9762f5bfd76e5492d074fb391b3de8775fb87138f7185a19fba4a02cec6",
+      "mediaType": "image/png",
+      "width": 1280,
+      "height": 18260,
+      "capturedAt": "2026-11-29T22:02:01.707Z",
+      "viewport": {
+        "width": 1280,
+        "height": 720,
+        "deviceScaleFactor": 1
+      },
+      "surface": "web",
+      "driver": "playwright",
+      "driverVersion": "0.1.22",
+      "captureMethod": "playwright-screenshot",
+      "url": "http://127.0.0.1:4187/"
+    }
+  ],
+  "errors": [],
+  "limits": [
+    "Capture time and viewport are unknown when the driver did not record them.",
+    "Only executed expect evidence with assertionPassed=true can establish a passing assertion."
+  ],
+  "sideEffects": "not-recorded"
+}

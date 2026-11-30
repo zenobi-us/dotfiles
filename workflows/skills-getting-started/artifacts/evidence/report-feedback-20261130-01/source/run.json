@@ -1,0 +1,152 @@
+{
+  "schemaVersion": "collect-evidence/v2",
+  "kind": "run",
+  "id": "report-review-20261130-01",
+  "status": "sealed",
+  "startedAt": "2026-11-29T21:54:58.080Z",
+  "finishedAt": "2026-11-29T21:55:04.293Z",
+  "surface": "web",
+  "driver": "playwright",
+  "driverVersion": "0.1.22",
+  "plan": "plan.json",
+  "cases": [
+    {
+      "id": "overview",
+      "path": "cases/overview/case.json"
+    },
+    {
+      "id": "tutorial",
+      "path": "cases/tutorial/case.json"
+    },
+    {
+      "id": "planning",
+      "path": "cases/planning/case.json"
+    }
+  ],
+  "files": [
+    {
+      "path": "cases/overview/case.json",
+      "sha256": "40eec5f4d88f523d6b15a35307aea8d826661b29aea33bc1d742bed17528687b"
+    },
+    {
+      "path": "cases/overview/events.jsonl",
+      "sha256": "0afb39e7e009cbb15a0753521d032c31b0c7121e5552d4a7cca85d3da1445386"
+    },
+    {
+      "path": "cases/overview/index.md",
+      "sha256": "eefc7b92d3c7a72360c4bf1e39d4cac61c939849b7ed63b7c5abd16df85efd25"
+    },
+    {
+      "path": "cases/overview/media/step-003-step-overview-003-overview-routes--capture-001--capture-001.png",
+      "sha256": "3b134b6b88f0a0ba48db3e20ac1fa817c86f8e191875b364b13419725fea73b4"
+    },
+    {
+      "path": "cases/overview/media/step-003-step-overview-003-overview-routes--capture-002--capture-002.png",
+      "sha256": "3b134b6b88f0a0ba48db3e20ac1fa817c86f8e191875b364b13419725fea73b4"
+    },
+    {
+      "path": "cases/planning/case.json",
+      "sha256": "5c38ce915d4df87b41d2961f78e051845345453797cdf6902ae91fe8bd4f2e26"
+    },
+    {
+      "path": "cases/planning/events.jsonl",
+      "sha256": "42e56b7d7412422552105587d33166ea70ab25b68c4be209cd4bf9435472ed66"
+    },
+    {
+      "path": "cases/planning/index.md",
+      "sha256": "e664954da0fac29ea0d85d5be2c581369f42be471ee77ac961cd61e4746fbe30"
+    },
+    {
+      "path": "cases/planning/media/step-005-step-planning-005-planning-flowchart--capture-001--capture-001.png",
+      "sha256": "1d7ced38268104ee2ab771de9ac1f4557331432256765d73d0ac36950291b412"
+    },
+    {
+      "path": "cases/planning/media/step-005-step-planning-005-planning-flowchart--capture-002--capture-002.png",
+      "sha256": "1d7ced38268104ee2ab771de9ac1f4557331432256765d73d0ac36950291b412"
+    },
+    {
+      "path": "cases/tutorial/case.json",
+      "sha256": "8eed7dfebcc6c1885fcca8d1b7644bba7674f5178eacc97c17ba3d6093450012"
+    },
+    {
+      "path": "cases/tutorial/events.jsonl",
+      "sha256": "6da3f783b7d3f12f6bcf367b175b39a46d4b7e6313800cbc3a04033cb8df753b"
+    },
+    {
+      "path": "cases/tutorial/index.md",
+      "sha256": "43535244ade58041a84ab2729dd9e94309d77e4630586112ccf8c5d1a5294aff"
+    },
+    {
+      "path": "cases/tutorial/media/step-003-step-tutorial-003-tutorial-context-step--capture-001--capture-001.png",
+      "sha256": "642322625cee2105f53879192598b80ae42953ee535c8486bb51032192e7417e"
+    },
+    {
+      "path": "cases/tutorial/media/step-003-step-tutorial-003-tutorial-context-step--capture-002--capture-002.png",
+      "sha256": "642322625cee2105f53879192598b80ae42953ee535c8486bb51032192e7417e"
+    },
+    {
+      "path": "index.md",
+      "sha256": "3843f6c75c9b15dd6e3974f25862a04cb182e7b564bb4189760cb06a35cf55f6"
+    },
+    {
+      "path": "native/plan.ts",
+      "sha256": "7c4a097b00f708633d611e1c16a4b5793f128fe494e873386046f7eabdc26ba6"
+    },
+    {
+      "path": "native/report/shots/step-overview-003-overview-routes--capture-001.png",
+      "sha256": "3b134b6b88f0a0ba48db3e20ac1fa817c86f8e191875b364b13419725fea73b4"
+    },
+    {
+      "path": "native/report/shots/step-overview-003-overview-routes--capture-002.png",
+      "sha256": "3b134b6b88f0a0ba48db3e20ac1fa817c86f8e191875b364b13419725fea73b4"
+    },
+    {
+      "path": "native/report/shots/step-planning-005-planning-flowchart--capture-001.png",
+      "sha256": "1d7ced38268104ee2ab771de9ac1f4557331432256765d73d0ac36950291b412"
+    },
+    {
+      "path": "native/report/shots/step-planning-005-planning-flowchart--capture-002.png",
+      "sha256": "1d7ced38268104ee2ab771de9ac1f4557331432256765d73d0ac36950291b412"
+    },
+    {
+      "path": "native/report/shots/step-tutorial-003-tutorial-context-step--capture-001.png",
+      "sha256": "642322625cee2105f53879192598b80ae42953ee535c8486bb51032192e7417e"
+    },
+    {
+      "path": "native/report/shots/step-tutorial-003-tutorial-context-step--capture-002.png",
+      "sha256": "642322625cee2105f53879192598b80ae42953ee535c8486bb51032192e7417e"
+    },
+    {
+      "path": "native/runs/case-overview.log",
+      "sha256": "697b4ead84dc8a6ad8fa7584e71947e4699459f886e42f9fc6cf89c1a71b043e"
+    },
+    {
+      "path": "native/runs/case-planning.log",
+      "sha256": "3270b5ee5a41e6cf772eee830e7e7c6dac2d19fc96f8b540f4a97f26a8bb6b89"
+    },
+    {
+      "path": "native/runs/case-tutorial.log",
+      "sha256": "a8caa42713b8c5431b9d11132e165942b1588b72cb89950bf496041bbdb8c95d"
+    },
+    {
+      "path": "native/workflows/skills-getting-started-test-overview.js",
+      "sha256": "6c4eb78fe1992a6c0bd1966be9ca241bce24adfae59732ecd8fe58de62f6cb04"
+    },
+    {
+      "path": "native/workflows/skills-getting-started-test-planning.js",
+      "sha256": "1da2e855f8ab3e02be823d9881e6af6bab00dc5ca72051aa5fc95207a62aaab2"
+    },
+    {
+      "path": "native/workflows/skills-getting-started-test-tutorial.js",
+      "sha256": "ef36acb3bdff56b3a7495bffc80a0d6d6233f415a989dce8556bafcf241971aa"
+    },
+    {
+      "path": "plan.json",
+      "sha256": "215b59d5e06a961b5d40bf28ed7d5e3079510d2ecb9c78f8dc79d6e85d995ec5"
+    },
+    {
+      "path": "plan.ts",
+      "sha256": "7c4a097b00f708633d611e1c16a4b5793f128fe494e873386046f7eabdc26ba6"
+    }
+  ]
+}
