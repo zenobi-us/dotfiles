@@ -1,0 +1,138 @@
+{
+  "kind": "case",
+  "id": "tutorial",
+  "order": 2,
+  "purpose": "Review the first read-only tutorial step and its prompt.",
+  "preconditions": [
+    {
+      "id": "report-ready",
+      "desc": "The local engineering skills report is available.",
+      "check": {
+        "goto": "http://127.0.0.1:4187/",
+        "locator": "h1",
+        "text": "verified delivery"
+      }
+    }
+  ],
+  "expected": {
+    "pass": "The tutorial explains how to locate context and identifies what to look for.",
+    "fail": "The context prompt or expected observation is absent."
+  },
+  "steps": [
+    {
+      "id": "tutorial.1",
+      "order": 1,
+      "purpose": "Open the report at the first-ticket tutorial.",
+      "actions": {
+        "do": "navigate",
+        "says": "Open the report at the first-ticket tutorial.",
+        "to": "/#tutorial"
+      },
+      "expected": null,
+      "observed": [
+        "Page loaded."
+      ],
+      "assertionResult": "not-applicable"
+    },
+    {
+      "id": "tutorial.2",
+      "order": 2,
+      "purpose": "Scroll to the first tutorial step.",
+      "actions": {
+        "do": "scroll",
+        "says": "Scroll to the first tutorial step.",
+        "locator": "#tutorial .lesson > li:first-child"
+      },
+      "expected": null,
+      "observed": [
+        "Scrolled into view."
+      ],
+      "assertionResult": "not-applicable"
+    },
+    {
+      "id": "tutorial.3",
+      "order": 3,
+      "purpose": "Check that the first step provides a read-only context prompt.",
+      "actions": {
+        "do": "expect",
+        "says": "Check that the first step provides a read-only context prompt.",
+        "locator": "#tutorial .lesson > li:first-child",
+        "text": "Do not initialize or migrate storage.",
+        "shot": "tutorial-context-step"
+      },
+      "expected": {
+        "text": "Do not initialize or migrate storage.",
+        "visible": null,
+        "url": null
+      },
+      "observed": [
+        "Captured before expect.",
+        "Found text: Locate the contextSend this prompt in OMP:OMP prompt · read-onlyCopy promptUse shared-context to report this repository’s alignment root and route table. Do not initialize or migrate storage.Look for: the alignment root and separate routes for tickets, initiatives, workflows, and evidence. “Mixed” is valid; it does not mean an error.What if the repository is not configured?Stop this lesson and follow Set up a repository. Return after setup reports successful verification. Do not initialize storage merely to make a missing path exist."
+      ],
+      "assertionResult": "passed"
+    }
+  ],
+  "events": "source/cases/tutorial/events.jsonl",
+  "assets": [
+    {
+      "schemaVersion": "collect-evidence/v2",
+      "kind": "asset",
+      "id": "tutorial.3.capture-001",
+      "caseId": "tutorial",
+      "stepId": "tutorial.3",
+      "path": "cases/tutorial/media/step-003-step-tutorial-003-tutorial-context-step--capture-001--capture-001.png",
+      "captureSequence": 1,
+      "sha256": "642322625cee2105f53879192598b80ae42953ee535c8486bb51032192e7417e",
+      "mediaType": "image/png",
+      "width": 1280,
+      "height": 720,
+      "capturedAt": "2026-11-29T21:55:02.472Z",
+      "viewport": {
+        "width": 1280,
+        "height": 720,
+        "deviceScaleFactor": 1
+      },
+      "surface": "web",
+      "driver": "playwright",
+      "driverVersion": "0.1.22",
+      "captureMethod": "playwright-screenshot",
+      "url": "http://127.0.0.1:4187/#tutorial"
+    },
+    {
+      "schemaVersion": "collect-evidence/v2",
+      "kind": "asset",
+      "id": "tutorial.3.capture-002",
+      "caseId": "tutorial",
+      "stepId": "tutorial.3",
+      "path": "cases/tutorial/media/step-003-step-tutorial-003-tutorial-context-step--capture-002--capture-002.png",
+      "captureSequence": 2,
+      "sha256": "642322625cee2105f53879192598b80ae42953ee535c8486bb51032192e7417e",
+      "mediaType": "image/png",
+      "width": 1280,
+      "height": 720,
+      "capturedAt": "2026-11-29T21:55:02.504Z",
+      "viewport": {
+        "width": 1280,
+        "height": 720,
+        "deviceScaleFactor": 1
+      },
+      "surface": "web",
+      "driver": "playwright",
+      "driverVersion": "0.1.22",
+      "captureMethod": "playwright-screenshot",
+      "url": "http://127.0.0.1:4187/#tutorial"
+    }
+  ],
+  "errors": [],
+  "limits": [
+    "Capture time and viewport are unknown when the driver did not record them.",
+    "Only executed expect evidence with assertionPassed=true can establish a passing assertion."
+  ],
+  "sideEffects": "not-recorded",
+  "schemaVersion": "collect-feedback/v2",
+  "sessionId": "report-feedback-20261130-01",
+  "source": {
+    "runId": "report-review-20261130-01",
+    "caseId": "tutorial"
+  }
+}

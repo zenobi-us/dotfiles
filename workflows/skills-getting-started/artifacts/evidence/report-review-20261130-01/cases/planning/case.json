@@ -1,0 +1,164 @@
+{
+  "schemaVersion": "collect-evidence/v2",
+  "kind": "case",
+  "id": "planning",
+  "runId": "report-review-20261130-01",
+  "order": 3,
+  "purpose": "Review the expanded planning guide and its idea-to-ticket flowchart.",
+  "preconditions": [
+    {
+      "id": "report-ready",
+      "desc": "The local engineering skills report is available.",
+      "check": {
+        "goto": "http://127.0.0.1:4187/",
+        "locator": "h1",
+        "text": "verified delivery"
+      }
+    }
+  ],
+  "expected": {
+    "pass": "Opening the planning guide exposes the workflow diagram and ordered planning steps.",
+    "fail": "The guide does not open or its workflow diagram is absent."
+  },
+  "steps": [
+    {
+      "id": "planning.1",
+      "order": 1,
+      "purpose": "Open the report at the task guides.",
+      "actions": {
+        "do": "navigate",
+        "says": "Open the report at the task guides.",
+        "to": "/#howto"
+      },
+      "expected": null,
+      "observed": [
+        "Page loaded."
+      ],
+      "assertionResult": "not-applicable"
+    },
+    {
+      "id": "planning.2",
+      "order": 2,
+      "purpose": "Scroll to Plan a new piece of work.",
+      "actions": {
+        "do": "scroll",
+        "says": "Scroll to Plan a new piece of work.",
+        "locator": "#plan-guide > summary"
+      },
+      "expected": null,
+      "observed": [
+        "Scrolled into view."
+      ],
+      "assertionResult": "not-applicable"
+    },
+    {
+      "id": "planning.3",
+      "order": 3,
+      "purpose": "Expand Plan a new piece of work.",
+      "actions": {
+        "do": "click",
+        "says": "Expand Plan a new piece of work.",
+        "locator": "#plan-guide > summary"
+      },
+      "expected": null,
+      "observed": [
+        "Clicked."
+      ],
+      "assertionResult": "not-applicable"
+    },
+    {
+      "id": "planning.4",
+      "order": 4,
+      "purpose": "Scroll to the planning workflow diagram.",
+      "actions": {
+        "do": "scroll",
+        "says": "Scroll to the planning workflow diagram.",
+        "locator": "#plan-guide .diagram"
+      },
+      "expected": null,
+      "observed": [
+        "Scrolled into view."
+      ],
+      "assertionResult": "not-applicable"
+    },
+    {
+      "id": "planning.5",
+      "order": 5,
+      "purpose": "Check that the planning workflow diagram is visible.",
+      "actions": {
+        "do": "expect",
+        "says": "Check that the planning workflow diagram is visible.",
+        "locator": "#plan-guide svg",
+        "visible": true,
+        "shot": "planning-flowchart"
+      },
+      "expected": {
+        "text": null,
+        "visible": true,
+        "url": null
+      },
+      "observed": [
+        "Captured before expect.",
+        "Present, as required."
+      ],
+      "assertionResult": "passed"
+    }
+  ],
+  "events": "cases/planning/events.jsonl",
+  "assets": [
+    {
+      "schemaVersion": "collect-evidence/v2",
+      "kind": "asset",
+      "id": "planning.5.capture-001",
+      "caseId": "planning",
+      "stepId": "planning.5",
+      "path": "cases/planning/media/step-005-step-planning-005-planning-flowchart--capture-001--capture-001.png",
+      "captureSequence": 1,
+      "sha256": "1d7ced38268104ee2ab771de9ac1f4557331432256765d73d0ac36950291b412",
+      "mediaType": "image/png",
+      "width": 1280,
+      "height": 720,
+      "capturedAt": "2026-11-29T21:55:03.437Z",
+      "viewport": {
+        "width": 1280,
+        "height": 720,
+        "deviceScaleFactor": 1
+      },
+      "surface": "web",
+      "driver": "playwright",
+      "driverVersion": "0.1.22",
+      "captureMethod": "playwright-screenshot",
+      "url": "http://127.0.0.1:4187/#howto"
+    },
+    {
+      "schemaVersion": "collect-evidence/v2",
+      "kind": "asset",
+      "id": "planning.5.capture-002",
+      "caseId": "planning",
+      "stepId": "planning.5",
+      "path": "cases/planning/media/step-005-step-planning-005-planning-flowchart--capture-002--capture-002.png",
+      "captureSequence": 2,
+      "sha256": "1d7ced38268104ee2ab771de9ac1f4557331432256765d73d0ac36950291b412",
+      "mediaType": "image/png",
+      "width": 1280,
+      "height": 720,
+      "capturedAt": "2026-11-29T21:55:03.466Z",
+      "viewport": {
+        "width": 1280,
+        "height": 720,
+        "deviceScaleFactor": 1
+      },
+      "surface": "web",
+      "driver": "playwright",
+      "driverVersion": "0.1.22",
+      "captureMethod": "playwright-screenshot",
+      "url": "http://127.0.0.1:4187/#howto"
+    }
+  ],
+  "errors": [],
+  "limits": [
+    "Capture time and viewport are unknown when the driver did not record them.",
+    "Only executed expect evidence with assertionPassed=true can establish a passing assertion."
+  ],
+  "sideEffects": "not-recorded"
+}

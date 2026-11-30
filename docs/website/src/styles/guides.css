@@ -1,0 +1,194 @@
+/* Guide presentation is shared by the website and generated offline document. */
+.copy-inline > code,
+.guide-prose :not(pre) > code {
+  border: 1px solid var(--color-border);
+  padding: 0.08em 0.3em;
+  background: var(--color-card);
+  font-family: inherit;
+  font-size: 0.95em;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.guide-prose details {
+  border-top: 1px solid var(--color-border);
+  margin-block: 16px;
+}
+.guide-prose summary {
+  min-height: 44px;
+  padding: 12px 4px;
+  cursor: pointer;
+  font-weight: 500;
+}
+.guide-prose details[open] > summary {
+  color: var(--color-primary);
+}
+.guide-prose summary:focus-visible,
+.copy-button:focus-visible,
+.guide-control:focus-visible,
+.guide-diagram:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+.guide-prose details > :not(summary) {
+  margin-inline: 8px;
+}
+.guide-prose figure {
+  margin: 20px 0;
+  max-width: 100%;
+}
+.guide-diagram {
+  max-width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--color-border);
+  padding: 16px;
+  background: var(--color-background);
+}
+.guide-diagram svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.guide-prose figcaption {
+  margin-top: 12px;
+  font-size: 12px;
+  color: var(--color-muted);
+}
+.copy-button,
+.guide-control {
+  min-height: 44px;
+  border: 1px solid var(--color-border);
+  padding: 8px 12px;
+  color: var(--color-foreground);
+  background: var(--color-card);
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+}
+.copy-button:hover,
+.guide-control:hover {
+  border-color: var(--color-primary);
+}
+.copy-button:disabled,
+.copy-button[aria-disabled="true"] {
+  cursor: wait;
+}
+.copy-button[data-copy-state="success"] {
+  color: var(--color-success);
+}
+.copy-button[data-copy-state="error"] {
+  border-color: var(--color-error);
+}
+.copy-inline {
+  display: inline;
+  min-height: 24px;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  vertical-align: baseline;
+  cursor: copy;
+}
+.copy-inline:hover > code,
+.copy-inline:focus-visible > code {
+  border-color: var(--color-primary);
+}
+.copy-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.copy-status[data-copy-state="error"] {
+  position: static;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  clip-path: none;
+  white-space: normal;
+  color: var(--color-error);
+  font-size: 12px;
+}
+.code-block {
+  position: relative;
+  min-width: 0;
+  margin-block: 16px;
+}
+.code-block > pre {
+  min-height: 76px;
+  margin: 0;
+  padding-right: 88px;
+}
+.code-block > .copy-button {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 72px;
+  padding-inline: 4px;
+}
+.code-block > .copy-status[data-copy-state="error"] {
+  display: block;
+  padding-block: 8px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .code-block > .copy-button {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .code-block:hover > .copy-button,
+  .code-block:focus-within > .copy-button,
+  .code-block > .copy-button[data-copy-state="pending"],
+  .code-block > .copy-button[data-copy-state="error"] {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+@media (pointer: coarse) {
+  .copy-inline {
+    min-height: 44px;
+  }
+}
+.guide-feedback {
+  color: var(--color-success);
+  font-size: 12px;
+}
+.guide-feedback:empty {
+  display: none;
+}
+.guide-prose table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+}
+.guide-prose :is(ul, ol) {
+  padding-left: 24px;
+  margin-block: 16px;
+}
+.guide-prose li + li {
+  margin-top: 8px;
+}
+.guide-prose ul {
+  list-style: disc;
+}
+.guide-prose ol {
+  list-style: decimal;
+}
+@media print {
+  .copy-button:not(.copy-inline),
+  .copy-status,
+  .guide-control,
+  .guide-feedback {
+    display: none;
+  }
+  .copy-inline {
+    color: inherit;
+  }
+  .code-block > pre {
+    padding-right: 16px;
+  }
+}

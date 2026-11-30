@@ -1,0 +1,69 @@
+---
+description: Resolve ST3 and SP3 through one local file resolution.
+receipt_id: fix-0020
+schemaVersion: worktree-pr-draft/v1
+source_commit: 0571e7c4f0f9e76d96be9c47c299d7431fee2369
+source_tree: 1fa38ae1d5792bcb4b36f164a7428030fa43b604
+title: Encoded screenshot pathname fix
+type: Report
+workflow_id: skill-contract-manifests-17-report-generation
+---
+
+# Encoded screenshot pathname fix
+
+## Ticket summary
+
+Resolve ST3 and SP3 for skill-contract-manifests-17-report-generation. Contract remains html-evidence-report/v1.
+
+## Problem and implementation
+
+Screenshot checks previously joined the authored src instead of using the URL pathname validated for portability. The validator now keeps the resolved local file and reuses it for screenshot existence and dimensions. HTML attribute decoding precedes query/fragment stripping and one percent decode. Authored HTML and package files remain unchanged.
+
+No format conversion, contract version change or immutable v1 asset edit. The commit hook advanced developer publication metadata from 0.2.88 to 0.2.89 in plugin.json and marketplace.json. These two files are necessary hook-generated publication changes.
+
+## Source and changed files
+
+Commit: 0571e7c4f0f9e76d96be9c47c299d7431fee2369. Tree: 1fa38ae1d5792bcb4b36f164a7428030fa43b604. Source is committed and clean.
+
+- mise/conf.d/devtools-agent/bundles/developer/skills/devtools/writing-reports/CHANGELOG.md
+- mise/conf.d/devtools-agent/bundles/developer/skills/devtools/writing-reports/references/html-evidence-report-v1.md
+- mise/conf.d/devtools-agent/bundles/developer/skills/devtools/writing-reports/references/markup.md
+- mise/conf.d/devtools-agent/bundles/developer/skills/devtools/writing-reports/scripts/test/report-contract.test.ts
+- mise/conf.d/devtools-agent/bundles/developer/skills/devtools/writing-reports/scripts/validate-report.ts
+- mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json
+- mise/conf.d/devtools-agent/bundles/developer/.claude-plugin/plugin.json
+
+## Validation results
+
+- Scoped suite: 65 pass, 0 fail, 289 assertions across two files.
+- Real generator, imgsize, direct validator and CLI smoke passed. Current and historical encoded screenshot paths passed after relocation and deletion of the original package.
+- Supported query/fragment semantics, HTML entities, literal percent filenames and encoded question/hash filename characters passed. All validation calls preserved complete sorted SHA256 inventories.
+- Incorrect dimensions rejected with the real 1x1 size diagnostic. Malformed, missing, traversal, remote and encoded symlink paths rejected. Prior ST1/SP1 and ST2/SP2 regressions passed in the scoped suite.
+- No browser capture: this is a validator-only correction. Fixture pixels prove file handling, not application acceptance. Owned temporary reports and smoke script removed.
+
+[Suite log](../artifacts/evidence/fix-0020/suite.log). [CLI smoke and full hashes](../artifacts/evidence/fix-0020/cli-smoke.log).
+
+## Review history and findings
+
+[review-0005](../events/review-0005.yaml): FAILURE; [immutable review](../artifacts/reviews/review-review-0005.md). [fix-0008](../events/fix-0008.yaml) resolved ST1/SP1.
+
+[review-0011](../events/review-0011.yaml): FAILURE; [immutable review](../artifacts/reviews/review-review-0011.md). [fix-0014](../events/fix-0014.yaml) resolved ST2/SP2.
+
+Consumed [review-0017](../events/review-0017.yaml): FAILURE; [immutable review](../artifacts/reviews/review-review-0017.md). [review-complete-0018](../events/review-complete-0018.yaml) retained that verdict. This fix resolves ST3/SP3, both NO ADR. All prior artifacts and finding dispositions remain unchanged.
+
+## Remaining findings and open questions
+
+None. Latest reviewer verdict: null for changed source. Fresh independent review required. No formal review ran.
+
+## Merge status and supporting records
+
+FIXED. No merge, push or ticket completion. Parent claim unchanged.
+
+[Fix start](../events/fix-start-0019.yaml). [Fix result](../events/fix-0020.yaml). [Previous snapshot](../artifacts/snapshots/pr-draft-fix-0014.md). [Original implementation](../events/implementation-0002.yaml).
+
+
+## Review attempt 4
+
+SUCCESS on `0571e7c4f0f9e76d96be9c47c299d7431fee2369`. Both independent axes found no blockers; all six prior finding IDs are resolved. Passed 65 tests, 289 assertions and 21 owning-command scenarios. Parent validator smoke passed. No new browser acceptance capture. Scoped process cleanup confirmed.
+
+[Immutable review](../artifacts/reviews/review-review-0023.md) · [Result receipt](../events/review-0023.yaml) · [Completion receipt](../events/review-complete-0024.yaml).

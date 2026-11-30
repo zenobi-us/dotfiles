@@ -7,7 +7,7 @@ sequence: 21
 title: Adopt contracts in campaign persistence
 triage: ready-for-agent
 type: enhancement
-work_status: unclaimed
+work_status: "claimed"
 ---
 
 ## What to build

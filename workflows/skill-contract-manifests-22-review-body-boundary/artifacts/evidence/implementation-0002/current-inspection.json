@@ -1,0 +1,616 @@
+{
+  "schemaVersion": "worktree-inspection/v1",
+  "ticket": {
+    "id": "TASK-1",
+    "title": "Review boundary smoke",
+    "fields": {
+      "schema": "tracker-ticket/v1",
+      "id": "TASK-1",
+      "title": "Review boundary smoke",
+      "work_status": "claimed",
+      "blocked_by": []
+    },
+    "ref": "tracker/tickets/TASK-1.md",
+    "backend": "local-markdown",
+    "status": "claimed",
+    "blockedBy": [],
+    "body": "# Review boundary smoke"
+  },
+  "workflow": {
+    "ticketId": "TASK-1",
+    "receipts": [
+      {
+        "id": "review-result",
+        "ref": "workflows/TASK-1/events/review-result.yaml",
+        "workflowId": "TASK-1",
+        "phase": "review",
+        "status": "completed",
+        "parentReceipt": "review-start",
+        "sourceCommit": "6635070f955bfb2bda5ff9161cfcd327a11420bc",
+        "sourceTree": "8c0325dcffb524bc5574f5cb619f302c83189e0f",
+        "createdAt": "2026-11-30T08:07:11.312Z",
+        "workspacePath": "/tmp/code-review-boundary-7zNyhv/repo.worktrees/feature-TASK-1",
+        "sourceBranch": "feature/TASK-1",
+        "baseBranch": "main",
+        "sessionId": "isolated-smoke",
+        "verdict": "FAILURE",
+        "outputs": [
+          "artifacts/reviews/review-review-result.md"
+        ],
+        "fields": {
+          "status": "completed",
+          "inputs": [],
+          "outputs": [
+            {
+              "kind": "review",
+              "ref": "artifacts/reviews/review-review-result.md",
+              "sha256": "3aec857ed47be23f4a8ad9b039a5dde954f760c976a075ba4b0890f2ca4fe7f0",
+              "bytes": 575,
+              "media_type": "text/markdown"
+            }
+          ],
+          "verdict": "FAILURE",
+          "findings": [
+            {
+              "id": "F-1",
+              "severity": "high",
+              "file": "src/parser.ts",
+              "line": 12,
+              "ref": "artifacts/reviews/review-review-result.md"
+            }
+          ],
+          "review_base_commit": "6635070f955bfb2bda5ff9161cfcd327a11420bc",
+          "changed_scope": [
+            "src/parser.ts"
+          ],
+          "affected_contracts": [],
+          "integration_checks": [
+            {
+              "argv": [
+                "bun",
+                "test",
+                "src/parser.test.ts"
+              ]
+            }
+          ],
+          "schemaVersion": "worktree-receipt/v4",
+          "receipt_id": "review-result",
+          "event": "phase-result",
+          "phase": "review",
+          "attempt": 1,
+          "parent_receipt": "review-start",
+          "repository": "/tmp/code-review-boundary-7zNyhv/repo",
+          "worktree": "/tmp/code-review-boundary-7zNyhv/repo.worktrees/feature-TASK-1",
+          "workspace_path": "/tmp/code-review-boundary-7zNyhv/repo.worktrees/feature-TASK-1",
+          "source_branch": "feature/TASK-1",
+          "base_branch": "main",
+          "source_commit": "6635070f955bfb2bda5ff9161cfcd327a11420bc",
+          "source_tree": "8c0325dcffb524bc5574f5cb619f302c83189e0f",
+          "ticket": {
+            "backend": "local-markdown",
+            "id": "TASK-1",
+            "ref": "tracker/tickets/TASK-1.md"
+          },
+          "ticket_ref": "tracker/tickets/TASK-1.md",
+          "workflow_id": "TASK-1",
+          "workflow": {
+            "store": "repository",
+            "root": "/tmp/code-review-boundary-7zNyhv/repo",
+            "ref": "workflows/TASK-1"
+          },
+          "muxer": "tmux",
+          "agent": "omp",
+          "pane_id": "isolated-smoke",
+          "session_id": "isolated-smoke",
+          "created_at": "2026-11-30T08:07:11.312Z"
+        },
+        "body": ""
+      },
+      {
+        "id": "review-start",
+        "ref": "workflows/TASK-1/events/review-start.yaml",
+        "workflowId": "TASK-1",
+        "phase": "review",
+        "status": "started",
+        "parentReceipt": "implementation",
+        "sourceCommit": "6635070f955bfb2bda5ff9161cfcd327a11420bc",
+        "sourceTree": "8c0325dcffb524bc5574f5cb619f302c83189e0f",
+        "createdAt": "2026-11-30T08:06:50.924Z",
+        "workspacePath": "/tmp/code-review-boundary-7zNyhv/repo.worktrees/feature-TASK-1",
+        "sourceBranch": "feature/TASK-1",
+        "baseBranch": "main",
+        "sessionId": "isolated-smoke",
+        "outputs": [],
+        "fields": {
+          "status": "started",
+          "inputs": [],
+          "outputs": [],
+          "schemaVersion": "worktree-receipt/v4",
+          "receipt_id": "review-start",
+          "event": "phase-start",
+          "phase": "review",
+          "attempt": 1,
+          "parent_receipt": "implementation",
+          "repository": "/tmp/code-review-boundary-7zNyhv/repo",
+          "worktree": "/tmp/code-review-boundary-7zNyhv/repo.worktrees/feature-TASK-1",
+          "workspace_path": "/tmp/code-review-boundary-7zNyhv/repo.worktrees/feature-TASK-1",
+          "source_branch": "feature/TASK-1",
+          "base_branch": "main",
+          "source_commit": "6635070f955bfb2bda5ff9161cfcd327a11420bc",
+          "source_tree": "8c0325dcffb524bc5574f5cb619f302c83189e0f",
+          "ticket": {
+            "backend": "local-markdown",
+            "id": "TASK-1",
+            "ref": "tracker/tickets/TASK-1.md"
+          },
+          "ticket_ref": "tracker/tickets/TASK-1.md",
+          "workflow_id": "TASK-1",
+          "workflow": {
+            "store": "repository",
+            "root": "/tmp/code-review-boundary-7zNyhv/repo",
+            "ref": "workflows/TASK-1"
+          },
+          "muxer": "tmux",
+          "agent": "omp",
+          "pane_id": "isolated-smoke",
+          "session_id": "isolated-smoke",
+          "created_at": "2026-11-30T08:06:50.924Z"
+        },
+        "body": ""
+      },
+      {
+        "id": "implementation",
+        "ref": "workflows/TASK-1/events/implementation.yaml",
+        "workflowId": "TASK-1",
+        "phase": "implementation",
+        "status": "completed",
+        "parentReceipt": "start",
+        "sourceCommit": "6635070f955bfb2bda5ff9161cfcd327a11420bc",
+        "sourceTree": "8c0325dcffb524bc5574f5cb619f302c83189e0f",
+        "createdAt": "2026-11-30T08:06:50.494Z",
+        "workspacePath": "/tmp/code-review-boundary-7zNyhv/repo.worktrees/feature-TASK-1",
+        "sourceBranch": "feature/TASK-1",
+        "baseBranch": "main",
+        "sessionId": "isolated-smoke",
+        "outputs": [],
+        "fields": {
+          "status": "completed",
+          "inputs": [
+            {
+              "kind": "receipt",
+              "ref": "start"
+            }
+          ],
+          "outputs": [],
+          "changed_files": [],
+          "validation_results": [],
+          "summary": "Isolated fixture; no source changes.",
+          "open_questions": [],
+          "schemaVersion": "worktree-receipt/v4",
+          "receipt_id": "implementation",
+          "event": "phase-result",
+          "phase": "implementation",
+          "attempt": 1,
+          "parent_receipt": "start",
+          "repository": "/tmp/code-review-boundary-7zNyhv/repo",
+          "worktree": "/tmp/code-review-boundary-7zNyhv/repo.worktrees/feature-TASK-1",
+          "workspace_path": "/tmp/code-review-boundary-7zNyhv/repo.worktrees/feature-TASK-1",
+          "source_branch": "feature/TASK-1",
+          "base_branch": "main",
+          "source_commit": "6635070f955bfb2bda5ff9161cfcd327a11420bc",
+          "source_tree": "8c0325dcffb524bc5574f5cb619f302c83189e0f",
+          "ticket": {
+            "backend": "local-markdown",
+            "id": "TASK-1",
+            "ref": "tracker/tickets/TASK-1.md"
+          },
+          "ticket_ref": "tracker/tickets/TASK-1.md",
+          "workflow_id": "TASK-1",
+          "workflow": {
+            "store": "repository",
+            "root": "/tmp/code-review-boundary-7zNyhv/repo",
+            "ref": "workflows/TASK-1"
+          },
+          "muxer": "tmux",
+          "agent": "omp",
+          "pane_id": "isolated-smoke",
+          "session_id": "isolated-smoke",
+          "created_at": "2026-11-30T08:06:50.494Z"
+        },
+        "body": ""
+      },
+      {
+        "id": "start",
+        "ref": "workflows/TASK-1/events/start.yaml",
+        "workflowId": "TASK-1",
+        "phase": "start",
+        "status": "started",
+        "sourceCommit": "6635070f955bfb2bda5ff9161cfcd327a11420bc",
+        "sourceTree": "8c0325dcffb524bc5574f5cb619f302c83189e0f",
+        "createdAt": "2026-11-30T08:06:50.071Z",
+        "workspacePath": "/tmp/code-review-boundary-7zNyhv/repo.worktrees/feature-TASK-1",
+        "sourceBranch": "feature/TASK-1",
+        "baseBranch": "main",
+        "sessionId": "isolated-smoke",
+        "outputs": [],
+        "fields": {
+          "status": "started",
+          "inputs": [],
+          "outputs": [],
+          "schemaVersion": "worktree-receipt/v4",
+          "receipt_id": "start",
+          "event": "phase-start",
+          "phase": "start",
+          "attempt": 1,
+          "parent_receipt": null,
+          "repository": "/tmp/code-review-boundary-7zNyhv/repo",
+          "worktree": "/tmp/code-review-boundary-7zNyhv/repo.worktrees/feature-TASK-1",
+          "workspace_path": "/tmp/code-review-boundary-7zNyhv/repo.worktrees/feature-TASK-1",
+          "source_branch": "feature/TASK-1",
+          "base_branch": "main",
+          "source_commit": "6635070f955bfb2bda5ff9161cfcd327a11420bc",
+          "source_tree": "8c0325dcffb524bc5574f5cb619f302c83189e0f",
+          "ticket": {
+            "backend": "local-markdown",
+            "id": "TASK-1",
+            "ref": "tracker/tickets/TASK-1.md"
+          },
+          "ticket_ref": "tracker/tickets/TASK-1.md",
+          "workflow_id": "TASK-1",
+          "workflow": {
+            "store": "repository",
+            "root": "/tmp/code-review-boundary-7zNyhv/repo",
+            "ref": "workflows/TASK-1"
+          },
+          "muxer": "tmux",
+          "agent": "omp",
+          "pane_id": "isolated-smoke",
+          "session_id": "isolated-smoke",
+          "created_at": "2026-11-30T08:06:50.071Z"
+        },
+        "body": ""
+      }
+    ],
+    "events": [
+      {
+        "id": "workflows/TASK-1/events/review-result.yaml",
+        "ref": "workflows/TASK-1/events/review-result.yaml",
+        "fields": {
+          "status": "completed",
+          "inputs": [],
+          "outputs": [
+            {
+              "kind": "review",
+              "ref": "artifacts/reviews/review-review-result.md",
+              "sha256": "3aec857ed47be23f4a8ad9b039a5dde954f760c976a075ba4b0890f2ca4fe7f0",
+              "bytes": 575,
+              "media_type": "text/markdown"
+            }
+          ],
+          "verdict": "FAILURE",
+          "findings": [
+            {
+              "id": "F-1",
+              "severity": "high",
+              "file": "src/parser.ts",
+              "line": 12,
+              "ref": "artifacts/reviews/review-review-result.md"
+            }
+          ],
+          "review_base_commit": "6635070f955bfb2bda5ff9161cfcd327a11420bc",
+          "changed_scope": [
+            "src/parser.ts"
+          ],
+          "affected_contracts": [],
+          "integration_checks": [
+            {
+              "argv": [
+                "bun",
+                "test",
+                "src/parser.test.ts"
+              ]
+            }
+          ],
+          "schemaVersion": "worktree-receipt/v4",
+          "receipt_id": "review-result",
+          "event": "phase-result",
+          "phase": "review",
+          "attempt": 1,
+          "parent_receipt": "review-start",
+          "repository": "/tmp/code-review-boundary-7zNyhv/repo",
+          "worktree": "/tmp/code-review-boundary-7zNyhv/repo.worktrees/feature-TASK-1",
+          "workspace_path": "/tmp/code-review-boundary-7zNyhv/repo.worktrees/feature-TASK-1",
+          "source_branch": "feature/TASK-1",
+          "base_branch": "main",
+          "source_commit": "6635070f955bfb2bda5ff9161cfcd327a11420bc",
+          "source_tree": "8c0325dcffb524bc5574f5cb619f302c83189e0f",
+          "ticket": {
+            "backend": "local-markdown",
+            "id": "TASK-1",
+            "ref": "tracker/tickets/TASK-1.md"
+          },
+          "ticket_ref": "tracker/tickets/TASK-1.md",
+          "workflow_id": "TASK-1",
+          "workflow": {
+            "store": "repository",
+            "root": "/tmp/code-review-boundary-7zNyhv/repo",
+            "ref": "workflows/TASK-1"
+          },
+          "muxer": "tmux",
+          "agent": "omp",
+          "pane_id": "isolated-smoke",
+          "session_id": "isolated-smoke",
+          "created_at": "2026-11-30T08:07:11.312Z"
+        },
+        "body": ""
+      },
+      {
+        "id": "workflows/TASK-1/events/review-start.yaml",
+        "ref": "workflows/TASK-1/events/review-start.yaml",
+        "fields": {
+          "status": "started",
+          "inputs": [],
+          "outputs": [],
+          "schemaVersion": "worktree-receipt/v4",
+          "receipt_id": "review-start",
+          "event": "phase-start",
+          "phase": "review",
+          "attempt": 1,
+          "parent_receipt": "implementation",
+          "repository": "/tmp/code-review-boundary-7zNyhv/repo",
+          "worktree": "/tmp/code-review-boundary-7zNyhv/repo.worktrees/feature-TASK-1",
+          "workspace_path": "/tmp/code-review-boundary-7zNyhv/repo.worktrees/feature-TASK-1",
+          "source_branch": "feature/TASK-1",
+          "base_branch": "main",
+          "source_commit": "6635070f955bfb2bda5ff9161cfcd327a11420bc",
+          "source_tree": "8c0325dcffb524bc5574f5cb619f302c83189e0f",
+          "ticket": {
+            "backend": "local-markdown",
+            "id": "TASK-1",
+            "ref": "tracker/tickets/TASK-1.md"
+          },
+          "ticket_ref": "tracker/tickets/TASK-1.md",
+          "workflow_id": "TASK-1",
+          "workflow": {
+            "store": "repository",
+            "root": "/tmp/code-review-boundary-7zNyhv/repo",
+            "ref": "workflows/TASK-1"
+          },
+          "muxer": "tmux",
+          "agent": "omp",
+          "pane_id": "isolated-smoke",
+          "session_id": "isolated-smoke",
+          "created_at": "2026-11-30T08:06:50.924Z"
+        },
+        "body": ""
+      },
+      {
+        "id": "workflows/TASK-1/events/implementation.yaml",
+        "ref": "workflows/TASK-1/events/implementation.yaml",
+        "fields": {
+          "status": "completed",
+          "inputs": [
+            {
+              "kind": "receipt",
+              "ref": "start"
+            }
+          ],
+          "outputs": [],
+          "changed_files": [],
+          "validation_results": [],
+          "summary": "Isolated fixture; no source changes.",
+          "open_questions": [],
+          "schemaVersion": "worktree-receipt/v4",
+          "receipt_id": "implementation",
+          "event": "phase-result",
+          "phase": "implementation",
+          "attempt": 1,
+          "parent_receipt": "start",
+          "repository": "/tmp/code-review-boundary-7zNyhv/repo",
+          "worktree": "/tmp/code-review-boundary-7zNyhv/repo.worktrees/feature-TASK-1",
+          "workspace_path": "/tmp/code-review-boundary-7zNyhv/repo.worktrees/feature-TASK-1",
+          "source_branch": "feature/TASK-1",
+          "base_branch": "main",
+          "source_commit": "6635070f955bfb2bda5ff9161cfcd327a11420bc",
+          "source_tree": "8c0325dcffb524bc5574f5cb619f302c83189e0f",
+          "ticket": {
+            "backend": "local-markdown",
+            "id": "TASK-1",
+            "ref": "tracker/tickets/TASK-1.md"
+          },
+          "ticket_ref": "tracker/tickets/TASK-1.md",
+          "workflow_id": "TASK-1",
+          "workflow": {
+            "store": "repository",
+            "root": "/tmp/code-review-boundary-7zNyhv/repo",
+            "ref": "workflows/TASK-1"
+          },
+          "muxer": "tmux",
+          "agent": "omp",
+          "pane_id": "isolated-smoke",
+          "session_id": "isolated-smoke",
+          "created_at": "2026-11-30T08:06:50.494Z"
+        },
+        "body": ""
+      },
+      {
+        "id": "workflows/TASK-1/events/start.yaml",
+        "ref": "workflows/TASK-1/events/start.yaml",
+        "fields": {
+          "status": "started",
+          "inputs": [],
+          "outputs": [],
+          "schemaVersion": "worktree-receipt/v4",
+          "receipt_id": "start",
+          "event": "phase-start",
+          "phase": "start",
+          "attempt": 1,
+          "parent_receipt": null,
+          "repository": "/tmp/code-review-boundary-7zNyhv/repo",
+          "worktree": "/tmp/code-review-boundary-7zNyhv/repo.worktrees/feature-TASK-1",
+          "workspace_path": "/tmp/code-review-boundary-7zNyhv/repo.worktrees/feature-TASK-1",
+          "source_branch": "feature/TASK-1",
+          "base_branch": "main",
+          "source_commit": "6635070f955bfb2bda5ff9161cfcd327a11420bc",
+          "source_tree": "8c0325dcffb524bc5574f5cb619f302c83189e0f",
+          "ticket": {
+            "backend": "local-markdown",
+            "id": "TASK-1",
+            "ref": "tracker/tickets/TASK-1.md"
+          },
+          "ticket_ref": "tracker/tickets/TASK-1.md",
+          "workflow_id": "TASK-1",
+          "workflow": {
+            "store": "repository",
+            "root": "/tmp/code-review-boundary-7zNyhv/repo",
+            "ref": "workflows/TASK-1"
+          },
+          "muxer": "tmux",
+          "agent": "omp",
+          "pane_id": "isolated-smoke",
+          "session_id": "isolated-smoke",
+          "created_at": "2026-11-30T08:06:50.071Z"
+        },
+        "body": ""
+      }
+    ],
+    "inspection": {
+      "historyValid": true,
+      "source": {
+        "state": "available",
+        "path": "/tmp/code-review-boundary-7zNyhv/repo.worktrees/feature-TASK-1",
+        "branch": "feature/TASK-1",
+        "commit": "6635070f955bfb2bda5ff9161cfcd327a11420bc",
+        "tree": "8c0325dcffb524bc5574f5cb619f302c83189e0f",
+        "dirty": false,
+        "candidates": 1
+      },
+      "ownership": "unknown",
+      "worktrees": [
+        {
+          "path": "/tmp/code-review-boundary-7zNyhv/repo",
+          "branch": "main"
+        },
+        {
+          "path": "/tmp/code-review-boundary-7zNyhv/repo.worktrees/feature-TASK-1",
+          "branch": "feature/TASK-1"
+        }
+      ],
+      "commits": [
+        {
+          "commit": "6635070f955bfb2bda5ff9161cfcd327a11420bc",
+          "paths": [
+            "docs/agents/issue-tracker.md",
+            "tracker/tickets/TASK-1.md"
+          ],
+          "kind": "source",
+          "relatedBy": "receipt"
+        }
+      ],
+      "artifacts": [
+        {
+          "receiptId": "review-result",
+          "ref": "artifacts/reviews/review-review-result.md",
+          "state": "readable",
+          "matchesSource": true,
+          "contentHash": "3aec857ed47be23f4a8ad9b039a5dde954f760c976a075ba4b0890f2ca4fe7f0"
+        }
+      ]
+    },
+    "diagnostics": [],
+    "recordedAttempts": {
+      "review": 2,
+      "fix": 0
+    },
+    "sourceCommit": "6635070f955bfb2bda5ff9161cfcd327a11420bc",
+    "sourceTree": "8c0325dcffb524bc5574f5cb619f302c83189e0f"
+  },
+  "decision": {
+    "action": "review",
+    "mode": "reconcile",
+    "label": "Reconcile review",
+    "reason": "Read the child result and artifacts, verify the frozen source and outcome, then append the parent completion. Do not repeat the child work.",
+    "requiredApproval": true,
+    "parentReceipt": "workflows/TASK-1/events/review-result.yaml",
+    "inputs": [
+      "tracker/tickets/TASK-1.md",
+      "workflows/TASK-1/events/review-result.yaml",
+      "artifacts/reviews/review-review-result.md",
+      "workflows/TASK-1/events/review-start.yaml",
+      "workflows/TASK-1/events/implementation.yaml",
+      "workflows/TASK-1/events/start.yaml"
+    ]
+  },
+  "blockers": [
+    {
+      "code": "missing_parent_completion",
+      "receiptRefs": [
+        "workflows/TASK-1/events/review-result.yaml"
+      ],
+      "evidence": {
+        "phase": "review",
+        "status": "completed",
+        "sourceCommit": "6635070f955bfb2bda5ff9161cfcd327a11420bc",
+        "sourceTree": "8c0325dcffb524bc5574f5cb619f302c83189e0f"
+      },
+      "missingEvidence": [
+        "Parent validation of child outcome, artifacts, exact source, and session shutdown."
+      ],
+      "requiredApproval": true,
+      "recoveryActions": [
+        {
+          "action": "review",
+          "mode": "reconcile",
+          "requiredApproval": true
+        }
+      ]
+    },
+    {
+      "code": "missing_parent_completion",
+      "receiptRefs": [
+        "workflows/TASK-1/events/implementation.yaml"
+      ],
+      "evidence": {
+        "phase": "implementation",
+        "status": "completed",
+        "sourceCommit": "6635070f955bfb2bda5ff9161cfcd327a11420bc",
+        "sourceTree": "8c0325dcffb524bc5574f5cb619f302c83189e0f"
+      },
+      "missingEvidence": [
+        "Parent validation of child outcome, artifacts, exact source, and session shutdown."
+      ],
+      "requiredApproval": true,
+      "recoveryActions": [
+        {
+          "action": "review",
+          "mode": "reconcile",
+          "requiredApproval": true
+        }
+      ]
+    },
+    {
+      "code": "unknown_ownership",
+      "receiptRefs": [
+        "workflows/TASK-1/events/review-result.yaml",
+        "workflows/TASK-1/events/review-start.yaml",
+        "workflows/TASK-1/events/implementation.yaml",
+        "workflows/TASK-1/events/start.yaml"
+      ],
+      "evidence": {
+        "ownership": "unknown",
+        "workspace": "/tmp/code-review-boundary-7zNyhv/repo.worktrees/feature-TASK-1"
+      },
+      "missingEvidence": [
+        "Verified session liveness, reservations, and scoped ownership or takeover approval before mutation."
+      ],
+      "requiredApproval": true,
+      "recoveryActions": [
+        {
+          "action": "review",
+          "mode": "reconcile",
+          "requiredApproval": true
+        }
+      ]
+    }
+  ]
+}

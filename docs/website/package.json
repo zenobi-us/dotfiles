@@ -4,9 +4,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite dev --host",
-    "build": "vite build",
+    "build": "vite build && bun scripts/export-guides.ts",
     "preview": "vite preview",
     "content": "content-collections build",
+    "guides:export": "bun run content && bun scripts/export-guides.ts",
     "typecheck": "bun run content && tsc --noEmit",
     "lint": "oxlint --deny-warnings",
     "lint:fix": "oxlint --fix",
@@ -17,8 +18,11 @@
     "check": "bun run typecheck && bun run lint && bun run format:check && bun run test && bun run doctor"
   },
   "dependencies": {
+    "@radix-ui/react-slot": "1.5.0",
     "@tanstack/react-router": "1.170.46",
     "@tanstack/react-start": "1.169.4",
+    "html-react-parser": "6.1.10",
+    "mermaid": "11.17.2",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },

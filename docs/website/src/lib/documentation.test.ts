@@ -55,6 +55,25 @@ test("module documents retain website navigation across relative Markdown links 
   expect(html).toContain('href="https://github.com/example/dotfiles/blob/master/module/tool.toml"');
 });
 
+test("authored guide disclosures retain their content and the following tutorial steps", async () => {
+  const html = await compileDocument(
+    { cache },
+    {
+      _meta: meta,
+      content:
+        '<details id="setup">\n<summary>Setup help</summary>\n\n**Keep existing storage.**\n\n</details>\n\n1. Read a ticket.\n2. Inspect its workflow.\n\n```\n/skill:worktree tasks EXAMPLE\n```',
+    },
+    undefined,
+    { allowHtml: true },
+  );
+  expect(html).toContain('<details id="setup">');
+  expect(html).toContain("<summary>Setup help</summary>");
+  expect(html).toContain("<strong>Keep existing storage.</strong>");
+  expect(html).toContain("<li>Read a ticket.</li>");
+  expect(html).toContain("<li>Inspect its workflow.</li>");
+  expect(html).toContain("<pre><code>/skill:worktree tasks EXAMPLE");
+});
+
 test("metadata follows local reference documents but excludes input files and external links", () => {
   const directory = mkdtempSync(join(tmpdir(), "skill-metadata-"));
   try {

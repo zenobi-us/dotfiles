@@ -1,0 +1,44 @@
+{
+  "historical": [
+    {
+      "version": 1,
+      "receipt_sha256": "467c92ea3cd1ce5d8b09a2a5cb60cf88c8ff856925ddde63968e20002dfc1934",
+      "artifact_sha256": "9d9dcb9e4b2b589d2ab340c77e6abc15e420558efa32658307dc0a3104f381b6",
+      "preserved": true
+    },
+    {
+      "version": 2,
+      "receipt_sha256": "2fe4e57ed5af9136ef2d6566e0443697835d4a95ed19c2ceca9d210d95f604ce",
+      "artifact_sha256": "63dc82fe6b63361dff5d1513c7d75d268eee89d048276edd462f2742d5bc32ea",
+      "preserved": true
+    },
+    {
+      "version": 3,
+      "receipt_sha256": "7907a022d1131d69a53aaf1842881a53805a08d19a3eaf6004ecb8ffe0626357",
+      "artifact_sha256": "6d1b7e5f1641f35029bc755126f48e119f1ea7fe3b91acd4503c6946a144f3bf",
+      "preserved": true
+    }
+  ],
+  "current": {
+    "artifact_sha256": "3aec857ed47be23f4a8ad9b039a5dde954f760c976a075ba4b0890f2ca4fe7f0",
+    "bytes": 575,
+    "prior_start_sha256": "07300a5f96eb9083cf48fd688a13b87c9ebf01cf9dd628ebde1d589610fff7b5",
+    "axis_text_preserved": true
+  },
+  "baseline": {
+    "argv": [
+      "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+      "validate",
+      "--skill",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-22-review-body-boundary/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/code-review"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-22-review-body-boundary",
+    "exit_code": 1,
+    "error": "Cannot read contracts.json as JSON from the installed skill directory."
+  },
+  "boundaries": [
+    "full finding text rejected before event/transport",
+    "unknown receipt version rejected",
+    "altered artifact invalidates history"
+  ]
+}

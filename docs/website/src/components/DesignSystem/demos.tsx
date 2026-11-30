@@ -3,7 +3,9 @@ import { bundleOf, bundles, harnessSupport, navigation } from "../../content";
 import { siteHref } from "../../lib/siteHref";
 import { diagramComponents } from "../../diagrams";
 import { Button } from "../Button";
+import { CodeBlock } from "../CodeBlock";
 import { ComponentExample } from "../ComponentExample/ComponentExample";
+import { CopyButton } from "../CopyButton";
 import { DataTable } from "../DataTable";
 import { Diagram } from "../Diagram";
 import { DiagramBlock } from "../DiagramBlock";
@@ -204,6 +206,51 @@ export function componentDemo(name: string): ReactNode {
           <Button href="#component-SourceNote">View source note</Button>
         </div>
       );
+    case "CopyButton": {
+      const command = "/skill:worktree tasks INITIATIVE_ID";
+      return (
+        <div className="space-y-4 text-[12px]">
+          <div className="flex flex-wrap items-center gap-3">
+            <code>{command}</code>
+            <CopyButton value={command} aria-label="Copy worktree task command" />
+          </div>
+          <p>
+            Copy the inline command:{" "}
+            <CopyButton value={command} asChild>
+              <button type="button" className="copy-inline" aria-label="Copy inline worktree task command">
+                <code>{command}</code>
+              </button>
+            </CopyButton>
+          </p>
+          <p className="text-[11px] text-muted">
+            Both controls use your clipboard; neither executes the command. The standalone label changes from Copy to
+            Copying… while pending, then Copied on success or Copy again on error. Inline code stays unchanged. Feedback
+            announces the result; if clipboard access fails, select and copy the text manually.
+          </p>
+          <p className="text-[11px] text-muted">
+            asChild composes one native button, not a nested button. Tab to it, then press Enter or Space to copy.
+            Pending controls keep focus and ignore duplicate activations.
+          </p>
+        </div>
+      );
+    }
+    case "CodeBlock": {
+      const command = "mise run website:check";
+      return (
+        <div className="space-y-4">
+          <CodeBlock>
+            <pre>
+              <code>{command}</code>
+            </pre>
+            <CopyButton value={command} aria-label="Copy code block" />
+          </CodeBlock>
+          <p className="text-[11px] text-muted">
+            Hover over the block or Tab to its copy button to reveal the top-right control. Touch controls stay visible.
+            Copying uses the clipboard and does not run the command.
+          </p>
+        </div>
+      );
+    }
     case "ReferenceList":
       return (
         <ReferenceList>

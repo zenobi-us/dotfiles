@@ -2,6 +2,7 @@ import { type KeyboardEvent, type ReactNode, useCallback, useRef, useState } fro
 import { createPortal } from "react-dom";
 import appCss from "../../styles/app.css?url";
 import { cx } from "../../lib/cx";
+import { CopyButton } from "../CopyButton";
 import { useComponentExample } from "./useComponentExample";
 
 /** Keeps the live demo mounted when the reader switches to its usage code. */
@@ -13,7 +14,6 @@ export function ComponentExample(props: {
   children: ReactNode;
 }) {
   const [tab, setTab] = useState<"preview" | "code">("preview");
-  const [copyStatus, setCopyStatus] = useState("");
   const buttons = useRef<(HTMLButtonElement | null)[]>([]);
   const [frameDocument, setFrameDocument] = useState<Document | null>(null);
   // Prerendered frames can finish loading before hydration attaches onLoad.
@@ -29,15 +29,6 @@ export function ComponentExample(props: {
       event.key === "Home" ? "preview" : event.key === "End" ? "code" : tab === "preview" ? "code" : "preview";
     setTab(next);
     buttons.current[next === "preview" ? 0 : 1]?.focus();
-  }
-
-  async function copyCode() {
-    try {
-      await navigator.clipboard.writeText(props.code);
-      setCopyStatus("Code copied.");
-    } catch {
-      setCopyStatus("Clipboard unavailable. Select the code and copy it manually.");
-    }
   }
 
   return (
@@ -68,13 +59,7 @@ export function ComponentExample(props: {
           ))}
         </div>
         {tab === "code" ? (
-          <button
-            type="button"
-            onClick={copyCode}
-            className="min-h-11 cursor-pointer px-2 text-[11px] text-primary hover:underline focus-visible:outline-2 focus-visible:outline-primary"
-          >
-            Copy code
-          </button>
+          <CopyButton value={props.code} aria-label="Copy usage code" />
         ) : (
           <span className="text-[10px] text-muted">Live React{props.isolated ? " · isolated document" : ""}</span>
         )}
@@ -140,8 +125,8 @@ export function ComponentExample(props: {
         >
           <code>{props.code}</code>
         </pre>
-        <p role="status" className="border-t border-border px-4 py-3 text-[11px] text-muted">
-          {copyStatus || "Usage example. Import components from src/components and diagrams from src/diagrams."}
+        <p className="border-t border-border px-4 py-3 text-[11px] text-muted">
+          Usage example. Import components from src/components and diagrams from src/diagrams.
         </p>
       </div>
     </div>

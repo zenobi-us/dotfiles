@@ -1,0 +1,54 @@
+{"argv":["mise","exec","--","bun","test","mise/conf.d/devtools-agent/bundles/developer/skills/devtools/writing-reports/scripts/test"],"cwd":"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-17-report-generation","exit_code":0}
+bun test v1.4.4 (38afee6c8)
+
+mise/conf.d/devtools-agent/bundles/developer/skills/devtools/writing-reports/scripts/test/report-contract.test.ts:
+(pass) current and unversioned reports validate after relocation without changing any bytes [656.87ms]
+(pass) unknown, missing or duplicate explicit metadata rejects without writes: <meta content="html-evidence-report/v99" name="schemaVersion"> [340.46ms]
+(pass) unknown, missing or duplicate explicit metadata rejects without writes: <META NAME='schemaVersion' CONTENT='html-evidence-report/v99'> [326.58ms]
+(pass) unknown, missing or duplicate explicit metadata rejects without writes: <meta name="schemaVersion"> [338.00ms]
+(pass) unknown, missing or duplicate explicit metadata rejects without writes: <meta name="schemaVersion" content="html-evidence-report/v1"><meta name="schemaVersion" content="html-evidence-report/v1"> [326.46ms]
+(pass) unknown, missing or duplicate explicit metadata rejects without writes: </head><body><meta name="schemaVersion" content="html-evidence-report/v1"> [347.62ms]
+(pass) nonportable outside input rejects without modifying content or assets [233.62ms]
+(pass) nonportable missing input rejects without modifying content or assets [225.09ms]
+(pass) nonportable symlink input rejects without modifying content or assets [238.08ms]
+(pass) nonportable internal-symlink input rejects without modifying content or assets [227.99ms]
+(pass) nonportable base input rejects without modifying content or assets [232.84ms]
+(pass) nonportable order input rejects without modifying content or assets [230.55ms]
+(pass) alternate browser resource rejects without writes: <img srcset="https://example.org/remote.png 2x"> [233.67ms]
+(pass) alternate browser resource rejects without writes: <source srcset='https://example.org/remote.png 2x'> [226.52ms]
+(pass) alternate browser resource rejects without writes: <link imagesrcset="https://example.org/remote.png 2x"> [228.94ms]
+(pass) alternate browser resource rejects without writes: <object data="https://example.org/remote.png"></object> [235.06ms]
+(pass) alternate browser resource rejects without writes: <video poster="https://example.org/remote.png"></video> [237.50ms]
+(pass) alternate browser resource rejects without writes: <img srcset="shots/missing.png 2x"> [223.70ms]
+(pass) alternate browser resource rejects without writes: <source srcset='shots/missing.png 2x'> [231.07ms]
+(pass) alternate browser resource rejects without writes: <link imagesrcset="shots/missing.png 2x"> [221.71ms]
+(pass) alternate browser resource rejects without writes: <object data="shots/missing.png"></object> [238.20ms]
+(pass) alternate browser resource rejects without writes: <video poster="shots/missing.png"></video> [235.47ms]
+(pass) alternate browser resource rejects without writes: <img srcset="../outside.png 2x"> [219.85ms]
+(pass) alternate browser resource rejects without writes: <source srcset='../outside.png 2x'> [226.15ms]
+(pass) alternate browser resource rejects without writes: <link imagesrcset="../outside.png 2x"> [227.22ms]
+(pass) alternate browser resource rejects without writes: <object data="../outside.png"></object> [232.87ms]
+(pass) alternate browser resource rejects without writes: <video poster="../outside.png"></video> [225.68ms]
+(pass) unsupported resource syntax rejects without writes: <img srcset="shots/10-example.png 2x"> [220.68ms]
+(pass) unsupported resource syntax rejects without writes: <iframe srcdoc="<img src=https://example.org/remote.png>"></iframe> [223.19ms]
+(pass) unsupported resource syntax rejects without writes: <embed src="shots/10-example.png"> [219.66ms]
+(pass) unsupported resource syntax rejects without writes: <svg><image xlink:href="https://example.org/remote.png"/></svg> [230.76ms]
+(pass) unsupported resource syntax rejects without writes: <body background="https://example.org/remote.png"> [229.29ms]
+(pass) unsupported resource syntax rejects without writes: <a href="#notdone" ping="https://example.org/ping">Citation</a> [225.09ms]
+(pass) unsupported resource syntax rejects without writes: <form action="https://example.org/submit"></form> [217.78ms]
+(pass) unsupported resource syntax rejects without writes: <button formaction="https://example.org/submit">Submit</button> [221.43ms]
+(pass) unsupported resource syntax rejects without writes: <meta http-equiv="refresh" content="0;url=https://example.org/"> [219.45ms]
+(pass) external HTTP(S) citations remain portable without changing bytes [324.11ms]
+
+mise/conf.d/devtools-agent/bundles/developer/skills/devtools/writing-reports/scripts/test/report-cli.test.ts:
+(pass) invalid evidence arguments emit one versioned error: evidence --json [186.03ms]
+(pass) invalid evidence arguments emit one versioned error: evidence /tmp/missing --unknown --json [193.64ms]
+(pass) invalid evidence arguments emit one versioned error: evidence /tmp/missing --historical=invalid --json [188.84ms]
+(pass) plain parser errors keep JSON off stdout [187.01ms]
+(pass) help bypasses required arguments without an error envelope [186.60ms]
+(pass) other report commands retain their output and parser status [396.33ms]
+
+ 43 pass
+ 0 fail
+ 174 expect() calls
+Ran 43 tests across 2 files. [10.88s]

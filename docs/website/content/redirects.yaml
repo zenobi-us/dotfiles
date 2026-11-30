@@ -9,3 +9,6 @@ rules:
   - pattern: "^/artifacts(/.*)?$"
     to: "/bundles/developer/skill/worktree/"
     reason: The Worktree Flow Atlas design study was removed. Its diagrams live on the worktree skill page.
+  - pattern: "^/guides/engineering-skills/(tutorials|how-to|explanation|reference)/([^/]+)/?$"
+    to: "/guides/engineering-skills/#guide-$1-$2"
+    reason: Guide chapters now render as sections on one complete guide page.
