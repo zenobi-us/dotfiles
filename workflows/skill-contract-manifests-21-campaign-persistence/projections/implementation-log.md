@@ -30,3 +30,36 @@ References: [result](../events/implementation-0002.yaml), [start](../events/star
 - **Open finding IDs:** S-001 (Standards); P-001, P-002, P-003 (Spec). No findings resolved. The artifact contains the full findings.
 - **Validation:** Existing command regressions pass: 2 tests, 208 assertions. Independent runtime boundary probes establish the blocking defects.
 - **Source and integration:** Source remains clean and unchanged. Reviewer and auxiliary sessions are closed; owned-process shutdown is confirmed. No merge, push or ticket completion.
+
+## fix-0008
+
+Source: 964fd6f25026b5f2ab55fca4a726d2ef1566157a; tree: 3c645656fbd39bf7e5a7b18751e5886ffac1142e. Parent: [fix-start-0007](file:///run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-21-campaign-persistence/events/fix-start-0007.yaml). Result: [fix-0008](file:///run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-21-campaign-persistence/events/fix-0008.yaml).
+
+Consumed review receipts: review-0005 and review-complete-0006. The original FAILURE remains bound to source 0e94094fd2a33de6396b4954f08f3f1ef0a550cc. Fixer claims S-001/P-001 (P1, NO ADR), P-002 (P2, NO ADR) and P-003 (P2, NO ADR) resolved. These claims are unreviewed; current latest_review_verdict is null. No unresolved implementation findings or open questions remain.
+
+The fix selects the validated public title, restricts machine identity fields to declared boundaries and uses the authoritative installed shared runtime for extracted packages. It corrects the narrow directory check required by the real package CLI. All source changes remain owner-local.
+
+Changed files:
+- mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/CHANGELOG.md
+- mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/SKILL.md
+- mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/package.ts
+- mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/contracts/campaign-v1.json
+- mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/contracts/campaign-v2.json
+- mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/examples/campaign-v1.md
+- mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/examples/campaign-v2.md
+- mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign-owner.ts
+- mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.test.ts
+- mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts
+- mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/session-management.md
+
+Validation: 5 tests, 410 assertions, no failures. Public manifest validation and v1/v2 resolution passed. Sixty-four real smoke commands proved v1/v2 reload/update/privacy/preservation, stale and malformed/unknown/mixed rejection, actual package creation/extraction, installed-runtime help/create/read/update and missing-runtime byte preservation. Direct executable help passed. LSP could not initialize without a workspace TypeScript installation; no static typecheck is claimed. Inline self-review is not an independent verdict.
+
+Evidence: [validation](file:///run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-21-campaign-persistence/artifacts/evidence/fix-0008/validation.json). Snapshot: [pr-draft-fix-0008](file:///run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-21-campaign-persistence/artifacts/snapshots/pr-draft-fix-0008.md).
+
+State: FIXED. No merge, push, claim transfer, ticket completion or formal review launch. No services started. Temporary campaign/archive fixtures were removed. The parent owns terminal closure and resource shutdown confirmation.
+
+## Parent completion
+
+Parent validated [fix-0008](../events/fix-0008.yaml) against exact source `964fd6f25026b5f2ab55fca4a726d2ef1566157a` and recorded [fix-complete-0009](../events/fix-complete-0009.yaml). The [parent smoke evidence](../artifacts/evidence/parent-fix-smoke-0009.json) records 19 actual commands, including real archive creation and extracted save/reload/update.
+
+The typed delivery was acknowledged. Fixer terminal removal and owned-process shutdown are confirmed, completing the pending closure responsibility noted above. The source worktree remains available. All four finding IDs have fix evidence; independent review of the new source remains required. No merge, push or ticket completion occurred.

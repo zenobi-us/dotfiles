@@ -1,0 +1,320 @@
+{
+  "status": "passed",
+  "source_commit": "964fd6f25026b5f2ab55fca4a726d2ef1566157a",
+  "source_tree": "3c645656fbd39bf7e5a7b18751e5886ffac1142e",
+  "checks": [
+    "historical/current title privacy and opaque narrative v1",
+    "historical/current title privacy and opaque narrative v2",
+    "ordinary prose update and stale-write byte preservation",
+    "real package CLI, extraction outside repository, help/create/read/update with documented shared runtime, explicit missing-runtime preservation"
+  ],
+  "shared_runtime": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts",
+  "commands": [
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "mq",
+        "--allow-http-import",
+        "--no-lockfile",
+        "-I",
+        "raw",
+        "-F",
+        "raw",
+        "import \"github.com/harehare/okf.mq\" | add(replace(., \"# Ash Harbour - Session Summary\", \"# PARENT_PRIVATE_HEADER\\n# Ash Harbour - Session Summary\"), \"\\n## GM Notes\\nThe temple schema: seven doors surround a pit.\\n\")",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/examples/campaign-v1.md",
+        "-o",
+        "/tmp/campaign-parent-fix-flzgkrfz/draft-v1.md",
+        "--no-clobber"
+      ],
+      "cwd": "/tmp/campaign-parent-fix-flzgkrfz",
+      "exit_code": 0,
+      "expected_exit_code": 0
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "create",
+        "v1",
+        "/tmp/campaign-parent-fix-flzgkrfz/draft-v1.md"
+      ],
+      "cwd": "/tmp/campaign-parent-fix-flzgkrfz",
+      "exit_code": 0,
+      "expected_exit_code": 0
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "read",
+        "v1"
+      ],
+      "cwd": "/tmp/campaign-parent-fix-flzgkrfz",
+      "exit_code": 0,
+      "expected_exit_code": 0
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "read",
+        "v1",
+        "--gm"
+      ],
+      "cwd": "/tmp/campaign-parent-fix-flzgkrfz",
+      "exit_code": 0,
+      "expected_exit_code": 0
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "mq",
+        "--allow-http-import",
+        "--no-lockfile",
+        "-I",
+        "raw",
+        "-F",
+        "raw",
+        "import \"github.com/harehare/okf.mq\" | add(replace(., \"# Ash Harbour - Session Summary\", \"# PARENT_PRIVATE_HEADER\\n# Ash Harbour - Session Summary\"), \"\\n## GM Notes\\nThe temple schema: seven doors surround a pit.\\n\")",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/examples/campaign-v2.md",
+        "-o",
+        "/tmp/campaign-parent-fix-flzgkrfz/draft-v2.md",
+        "--no-clobber"
+      ],
+      "cwd": "/tmp/campaign-parent-fix-flzgkrfz",
+      "exit_code": 0,
+      "expected_exit_code": 0
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "create",
+        "v2",
+        "/tmp/campaign-parent-fix-flzgkrfz/draft-v2.md"
+      ],
+      "cwd": "/tmp/campaign-parent-fix-flzgkrfz",
+      "exit_code": 0,
+      "expected_exit_code": 0
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "read",
+        "v2"
+      ],
+      "cwd": "/tmp/campaign-parent-fix-flzgkrfz",
+      "exit_code": 0,
+      "expected_exit_code": 0
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "read",
+        "v2",
+        "--gm"
+      ],
+      "cwd": "/tmp/campaign-parent-fix-flzgkrfz",
+      "exit_code": 0,
+      "expected_exit_code": 0
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "update",
+        "v2",
+        "/tmp/campaign-parent-fix-flzgkrfz/request.json"
+      ],
+      "cwd": "/tmp/campaign-parent-fix-flzgkrfz",
+      "exit_code": 0,
+      "expected_exit_code": 0
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "read",
+        "v2"
+      ],
+      "cwd": "/tmp/campaign-parent-fix-flzgkrfz",
+      "exit_code": 0,
+      "expected_exit_code": 0
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "update",
+        "v2",
+        "/tmp/campaign-parent-fix-flzgkrfz/request.json"
+      ],
+      "cwd": "/tmp/campaign-parent-fix-flzgkrfz",
+      "exit_code": 1,
+      "expected_exit_code": 1
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/package.ts",
+        "package",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm",
+        "/tmp/campaign-parent-fix-flzgkrfz/output"
+      ],
+      "cwd": "/tmp/campaign-parent-fix-flzgkrfz",
+      "exit_code": 0,
+      "expected_exit_code": 0
+    },
+    {
+      "argv": [
+        "tar",
+        "-xzf",
+        "/tmp/campaign-parent-fix-flzgkrfz/output/ttrpg-gm.skill",
+        "-C",
+        "/tmp/campaign-parent-fix-flzgkrfz/unpacked"
+      ],
+      "cwd": "/tmp/campaign-parent-fix-flzgkrfz",
+      "exit_code": 0,
+      "expected_exit_code": 0
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "/tmp/campaign-parent-fix-flzgkrfz/unpacked/ttrpg-gm/scripts/campaign.ts",
+        "--help"
+      ],
+      "cwd": "/tmp/campaign-parent-fix-flzgkrfz",
+      "exit_code": 0,
+      "expected_exit_code": 0
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "/tmp/campaign-parent-fix-flzgkrfz/unpacked/ttrpg-gm/scripts/campaign.ts",
+        "create",
+        "packaged",
+        "/tmp/campaign-parent-fix-flzgkrfz/draft-v1.md"
+      ],
+      "cwd": "/tmp/campaign-parent-fix-flzgkrfz",
+      "exit_code": 0,
+      "expected_exit_code": 0
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "/tmp/campaign-parent-fix-flzgkrfz/unpacked/ttrpg-gm/scripts/campaign.ts",
+        "read",
+        "packaged"
+      ],
+      "cwd": "/tmp/campaign-parent-fix-flzgkrfz",
+      "exit_code": 0,
+      "expected_exit_code": 0
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "/tmp/campaign-parent-fix-flzgkrfz/unpacked/ttrpg-gm/scripts/campaign.ts",
+        "update",
+        "packaged",
+        "/tmp/campaign-parent-fix-flzgkrfz/request.json"
+      ],
+      "cwd": "/tmp/campaign-parent-fix-flzgkrfz",
+      "exit_code": 0,
+      "expected_exit_code": 0
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "/tmp/campaign-parent-fix-flzgkrfz/unpacked/ttrpg-gm/scripts/campaign.ts",
+        "read",
+        "packaged"
+      ],
+      "cwd": "/tmp/campaign-parent-fix-flzgkrfz",
+      "exit_code": 0,
+      "expected_exit_code": 0
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "/tmp/campaign-parent-fix-flzgkrfz/unpacked/ttrpg-gm/scripts/campaign.ts",
+        "update",
+        "packaged",
+        "/tmp/campaign-parent-fix-flzgkrfz/request.json"
+      ],
+      "cwd": "/tmp/campaign-parent-fix-flzgkrfz",
+      "exit_code": 1,
+      "expected_exit_code": 1
+    }
+  ],
+  "cleanup": "Temporary campaign saves, fixtures, request, archive and extraction directory removed. No services started."
+}
