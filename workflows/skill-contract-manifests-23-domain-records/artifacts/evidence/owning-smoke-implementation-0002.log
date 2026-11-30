@@ -1,0 +1,676 @@
+{"argv":["mise","exec","--","bun","--install=fallback","/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts","read","--root","/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records","--artifact","CONTEXT.md"],"cwd":"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records","exit_code":0}
+STDOUT
+---
+description: Confirmed vocabulary for ideas and planned work
+title: Engineering context
+type: Concept
+---
+
+# Engineering context
+
+This context describes ideas and their conversion into planned work for one repository.
+
+## Language
+
+**Idea**:
+A short record of user intent for one repository, before that intent becomes planned work. An idea has an original sentence, context, concepts, and separate exploration suggestions.
+_Avoid_: Draft ticket, unfinished initiative
+
+**Concept**:
+One identifiable part of an idea that the user wants to pursue. The concept checklist defines the scope that conversion must cover.
+_Avoid_: Implementation task, agent suggestion
+
+**Exploration suggestion**:
+An agent-proposed direction for future research or grilling. It is not part of conversion scope unless the user approves it as a concept.
+_Avoid_: Requirement, confirmed intent
+
+**Research record**:
+A separate record of findings and their sources for an idea or selected concepts.
+
+**Grilling record**:
+A separate record of questions, answers, and confirmed conclusions for an idea or selected concepts.
+
+**Clarification**:
+A question that needs a confirmed resolution through grilling before the affected concept can enter conversion.
+
+**Coverage**:
+The user-confirmed relationship between a concept and the initiative or ticket records that cover its intent. Coverage means planned work, not completed implementation.
+_Avoid_: Implementation progress
+
+**Conversion**:
+The explicit creation or update of initiatives or tickets from an idea after required grilling. Conversion is complete when destination records have confirmed coverage of every concept.
+_Avoid_: Implementation, delivery
+
+**Initiative**:
+A complete specification that can group executable tickets.
+_Avoid_: Specification ticket
+
+**Ticket**:
+An executable record of planned work.
+
+**Open idea**:
+An idea without confirmed coverage of every concept.
+
+**Done idea**:
+An idea whose destination records have confirmed coverage of every concept. Its implementation can remain incomplete.
+_Avoid_: Shipped feature
+
+**Archived idea**:
+An idea that the user explicitly sets aside without conversion.
+
+
+STDERR
+
+
+{"argv":["mise","exec","--","bun","--install=fallback","/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts","create","--root","/tmp/domain-owning-smoke-oP7hKp","--artifact","CONTEXT.md","--request","/tmp/domain-owning-smoke-oP7hKp/create.json"],"cwd":"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records","exit_code":0}
+STDOUT
+{"artifact":"/tmp/domain-owning-smoke-oP7hKp/CONTEXT.md","contract":"domain-glossary/v2","changed":true}
+
+STDERR
+
+
+{"argv":["mise","exec","--","bun","--install=fallback","/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts","read","--root","/tmp/domain-owning-smoke-oP7hKp","--artifact","CONTEXT.md"],"cwd":"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records","exit_code":0}
+STDOUT
+---
+schemaVersion: domain-glossary/v2
+description: Confirmed vocabulary for ideas and planned work
+title: Engineering context
+type: Concept
+---
+
+# Engineering context
+
+This context describes ideas and their conversion into planned work for one repository.
+
+## Language
+
+**Idea**:
+A short record of user intent for one repository, before that intent becomes planned work. An idea has an original sentence, context, concepts, and separate exploration suggestions.
+_Avoid_: Draft ticket, unfinished initiative
+
+**Concept**:
+One identifiable part of an idea that the user wants to pursue. The concept checklist defines the scope that conversion must cover.
+_Avoid_: Implementation task, agent suggestion
+
+**Exploration suggestion**:
+An agent-proposed direction for future research or grilling. It is not part of conversion scope unless the user approves it as a concept.
+_Avoid_: Requirement, confirmed intent
+
+**Research record**:
+A separate record of findings and their sources for an idea or selected concepts.
+
+**Grilling record**:
+A separate record of questions, answers, and confirmed conclusions for an idea or selected concepts.
+
+**Clarification**:
+A question that needs a confirmed resolution through grilling before the affected concept can enter conversion.
+
+**Coverage**:
+The user-confirmed relationship between a concept and the initiative or ticket records that cover its intent. Coverage means planned work, not completed implementation.
+_Avoid_: Implementation progress
+
+**Conversion**:
+The explicit creation or update of initiatives or tickets from an idea after required grilling. Conversion is complete when destination records have confirmed coverage of every concept.
+_Avoid_: Implementation, delivery
+
+**Initiative**:
+A complete specification that can group executable tickets.
+_Avoid_: Specification ticket
+
+**Ticket**:
+An executable record of planned work.
+
+**Open idea**:
+An idea without confirmed coverage of every concept.
+
+**Done idea**:
+An idea whose destination records have confirmed coverage of every concept. Its implementation can remain incomplete.
+_Avoid_: Shipped feature
+
+**Archived idea**:
+An idea that the user explicitly sets aside without conversion.
+
+
+STDERR
+
+
+{"argv":["mise","exec","--","bun","--install=fallback","/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts","check","--root","/tmp/domain-owning-smoke-oP7hKp","--artifact","CONTEXT.md"],"cwd":"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records","exit_code":0}
+STDOUT
+{"artifact":"/tmp/domain-owning-smoke-oP7hKp/CONTEXT.md","family":"domain-glossary","contract":"domain-glossary/v2","historical":false}
+
+STDERR
+
+
+{"argv":["mise","exec","--","bun","--install=fallback","/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts","append","--root","/tmp/domain-owning-smoke-oP7hKp","--artifact","CONTEXT.md","--request","/tmp/domain-owning-smoke-oP7hKp/append.json"],"cwd":"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records","exit_code":0}
+STDOUT
+{"artifact":"/tmp/domain-owning-smoke-oP7hKp/CONTEXT.md","changed":true,"from":"domain-glossary/v2","to":"domain-glossary/v2","status":"completed"}
+
+STDERR
+
+
+{"argv":["mise","exec","--","bun","--install=fallback","/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts","read","--root","/tmp/domain-owning-smoke-oP7hKp","--artifact","CONTEXT.md"],"cwd":"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records","exit_code":0}
+STDOUT
+---
+schemaVersion: domain-glossary/v2
+description: Confirmed vocabulary for ideas and planned work
+title: Engineering context
+type: Concept
+---
+
+# Engineering context
+
+This context describes ideas and their conversion into planned work for one repository.
+
+## Language
+
+**Idea**:
+A short record of user intent for one repository, before that intent becomes planned work. An idea has an original sentence, context, concepts, and separate exploration suggestions.
+_Avoid_: Draft ticket, unfinished initiative
+
+**Concept**:
+One identifiable part of an idea that the user wants to pursue. The concept checklist defines the scope that conversion must cover.
+_Avoid_: Implementation task, agent suggestion
+
+**Exploration suggestion**:
+An agent-proposed direction for future research or grilling. It is not part of conversion scope unless the user approves it as a concept.
+_Avoid_: Requirement, confirmed intent
+
+**Research record**:
+A separate record of findings and their sources for an idea or selected concepts.
+
+**Grilling record**:
+A separate record of questions, answers, and confirmed conclusions for an idea or selected concepts.
+
+**Clarification**:
+A question that needs a confirmed resolution through grilling before the affected concept can enter conversion.
+
+**Coverage**:
+The user-confirmed relationship between a concept and the initiative or ticket records that cover its intent. Coverage means planned work, not completed implementation.
+_Avoid_: Implementation progress
+
+**Conversion**:
+The explicit creation or update of initiatives or tickets from an idea after required grilling. Conversion is complete when destination records have confirmed coverage of every concept.
+_Avoid_: Implementation, delivery
+
+**Initiative**:
+A complete specification that can group executable tickets.
+_Avoid_: Specification ticket
+
+**Ticket**:
+An executable record of planned work.
+
+**Open idea**:
+An idea without confirmed coverage of every concept.
+
+**Done idea**:
+An idea whose destination records have confirmed coverage of every concept. Its implementation can remain incomplete.
+_Avoid_: Shipped feature
+
+**Archived idea**:
+An idea that the user explicitly sets aside without conversion.
+
+
+**Credit Note**:
+An agreed reduction to an invoice.
+
+STDERR
+
+
+{"argv":["mise","exec","--","bun","--install=fallback","/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts","read","--root","/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records","--artifact","CONTEXT.md"],"cwd":"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records","exit_code":0}
+STDOUT
+---
+description: Confirmed vocabulary for ideas and planned work
+title: Engineering context
+type: Concept
+---
+
+# Engineering context
+
+This context describes ideas and their conversion into planned work for one repository.
+
+## Language
+
+**Idea**:
+A short record of user intent for one repository, before that intent becomes planned work. An idea has an original sentence, context, concepts, and separate exploration suggestions.
+_Avoid_: Draft ticket, unfinished initiative
+
+**Concept**:
+One identifiable part of an idea that the user wants to pursue. The concept checklist defines the scope that conversion must cover.
+_Avoid_: Implementation task, agent suggestion
+
+**Exploration suggestion**:
+An agent-proposed direction for future research or grilling. It is not part of conversion scope unless the user approves it as a concept.
+_Avoid_: Requirement, confirmed intent
+
+**Research record**:
+A separate record of findings and their sources for an idea or selected concepts.
+
+**Grilling record**:
+A separate record of questions, answers, and confirmed conclusions for an idea or selected concepts.
+
+**Clarification**:
+A question that needs a confirmed resolution through grilling before the affected concept can enter conversion.
+
+**Coverage**:
+The user-confirmed relationship between a concept and the initiative or ticket records that cover its intent. Coverage means planned work, not completed implementation.
+_Avoid_: Implementation progress
+
+**Conversion**:
+The explicit creation or update of initiatives or tickets from an idea after required grilling. Conversion is complete when destination records have confirmed coverage of every concept.
+_Avoid_: Implementation, delivery
+
+**Initiative**:
+A complete specification that can group executable tickets.
+_Avoid_: Specification ticket
+
+**Ticket**:
+An executable record of planned work.
+
+**Open idea**:
+An idea without confirmed coverage of every concept.
+
+**Done idea**:
+An idea whose destination records have confirmed coverage of every concept. Its implementation can remain incomplete.
+_Avoid_: Shipped feature
+
+**Archived idea**:
+An idea that the user explicitly sets aside without conversion.
+
+
+STDERR
+
+
+{"argv":["mise","exec","--","bun","--install=fallback","/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts","read","--root","/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records","--artifact","CONTEXT-MAP.md"],"cwd":"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records","exit_code":0}
+STDOUT
+---
+description: Stable entry points and ownership for repository context
+title: Context map
+type: Index
+---
+
+# Context map
+
+Use this file for stable entry points. Do not list individual workflow receipts here.
+
+## Entry points
+
+- [Agent configuration](docs/agents/)
+- [Architecture decisions](docs/adr/index.md)
+- [Issue tracker configuration](docs/agents/issue-tracker.md)
+- [Domain configuration](docs/agents/domain.md)
+
+The issue tracker uses Local Markdown. Read the [tracker index](tracker/index.md) for ticket and initiative navigation. Read `CONTEXT.md` when it exists. Keep architecture decisions under `docs/adr/`. Resolve workflow and source paths through the shared-context CLI when needed.
+
+## Ownership
+
+| Area | Owner | Property |
+|---|---|---|
+| `docs/agents/` | Repository agent configuration | Authored configuration |
+| `docs/adr/` | Domain and architecture skills | Canonical decisions |
+| `tracker/` | Matt Pocock ticket skill | Canonical local tickets when configured |
+| `workflows/*/events/` | Worktree skill | Authoritative and append-only |
+| `workflows/*/artifacts/` | Worktree skill | Immutable outputs |
+| `workflows/*/projections/` | Worktree skill | Generated and replaceable |
+| `sources/` | Shared-context skill | External and local source copies |
+| `domains/` | Domain skill | Stable domain vocabulary and rules |
+
+
+## Domain language
+
+- [Engineering glossary](CONTEXT.md) defines ideas, concepts, and conversion into planned work.
+
+
+STDERR
+
+
+{"argv":["mise","exec","--","bun","--install=fallback","/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts","create","--root","/tmp/domain-owning-smoke-oP7hKp","--artifact","CONTEXT-MAP.md","--request","/tmp/domain-owning-smoke-oP7hKp/create.json"],"cwd":"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records","exit_code":0}
+STDOUT
+{"artifact":"/tmp/domain-owning-smoke-oP7hKp/CONTEXT-MAP.md","contract":"domain-navigation/v2","changed":true}
+
+STDERR
+
+
+{"argv":["mise","exec","--","bun","--install=fallback","/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts","read","--root","/tmp/domain-owning-smoke-oP7hKp","--artifact","CONTEXT-MAP.md"],"cwd":"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records","exit_code":0}
+STDOUT
+---
+schemaVersion: domain-navigation/v2
+description: Stable entry points and ownership for repository context
+title: Context map
+type: Index
+---
+
+# Context map
+
+Use this file for stable entry points. Do not list individual workflow receipts here.
+
+## Entry points
+
+- [Agent configuration](docs/agents/)
+- [Architecture decisions](docs/adr/index.md)
+- [Issue tracker configuration](docs/agents/issue-tracker.md)
+- [Domain configuration](docs/agents/domain.md)
+
+The issue tracker uses Local Markdown. Read the [tracker index](tracker/index.md) for ticket and initiative navigation. Read `CONTEXT.md` when it exists. Keep architecture decisions under `docs/adr/`. Resolve workflow and source paths through the shared-context CLI when needed.
+
+## Ownership
+
+| Area | Owner | Property |
+|---|---|---|
+| `docs/agents/` | Repository agent configuration | Authored configuration |
+| `docs/adr/` | Domain and architecture skills | Canonical decisions |
+| `tracker/` | Matt Pocock ticket skill | Canonical local tickets when configured |
+| `workflows/*/events/` | Worktree skill | Authoritative and append-only |
+| `workflows/*/artifacts/` | Worktree skill | Immutable outputs |
+| `workflows/*/projections/` | Worktree skill | Generated and replaceable |
+| `sources/` | Shared-context skill | External and local source copies |
+| `domains/` | Domain skill | Stable domain vocabulary and rules |
+
+
+## Domain language
+
+- [Engineering glossary](CONTEXT.md) defines ideas, concepts, and conversion into planned work.
+
+
+STDERR
+
+
+{"argv":["mise","exec","--","bun","--install=fallback","/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts","check","--root","/tmp/domain-owning-smoke-oP7hKp","--artifact","CONTEXT-MAP.md"],"cwd":"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records","exit_code":0}
+STDOUT
+{"artifact":"/tmp/domain-owning-smoke-oP7hKp/CONTEXT-MAP.md","family":"domain-navigation","contract":"domain-navigation/v2","historical":false}
+
+STDERR
+
+
+{"argv":["mise","exec","--","bun","--install=fallback","/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts","read","--root","/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records","--artifact","CONTEXT-MAP.md"],"cwd":"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records","exit_code":0}
+STDOUT
+---
+description: Stable entry points and ownership for repository context
+title: Context map
+type: Index
+---
+
+# Context map
+
+Use this file for stable entry points. Do not list individual workflow receipts here.
+
+## Entry points
+
+- [Agent configuration](docs/agents/)
+- [Architecture decisions](docs/adr/index.md)
+- [Issue tracker configuration](docs/agents/issue-tracker.md)
+- [Domain configuration](docs/agents/domain.md)
+
+The issue tracker uses Local Markdown. Read the [tracker index](tracker/index.md) for ticket and initiative navigation. Read `CONTEXT.md` when it exists. Keep architecture decisions under `docs/adr/`. Resolve workflow and source paths through the shared-context CLI when needed.
+
+## Ownership
+
+| Area | Owner | Property |
+|---|---|---|
+| `docs/agents/` | Repository agent configuration | Authored configuration |
+| `docs/adr/` | Domain and architecture skills | Canonical decisions |
+| `tracker/` | Matt Pocock ticket skill | Canonical local tickets when configured |
+| `workflows/*/events/` | Worktree skill | Authoritative and append-only |
+| `workflows/*/artifacts/` | Worktree skill | Immutable outputs |
+| `workflows/*/projections/` | Worktree skill | Generated and replaceable |
+| `sources/` | Shared-context skill | External and local source copies |
+| `domains/` | Domain skill | Stable domain vocabulary and rules |
+
+
+## Domain language
+
+- [Engineering glossary](CONTEXT.md) defines ideas, concepts, and conversion into planned work.
+
+
+STDERR
+
+
+{"argv":["mise","exec","--","bun","--install=fallback","/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts","read","--root","/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records","--artifact","docs/adr/index.md"],"cwd":"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records","exit_code":0}
+STDOUT
+# Architecture decisions
+
+Use this directory for ADRs that record resolved architecture decisions. Use the shared-context CLI to resolve an ADR path before writing it. Add a link here when an ADR is created.
+
+Read the [domain configuration](../agents/domain.md) for domain document rules.
+
+
+- [Pi Ink cleanup trust boundary](0001-pi-ink-cleanup-trust-boundary.md) — Accepted trusted, exclusive-operation model; device execution still requires separate approval.
+
+STDERR
+
+
+{"argv":["mise","exec","--","bun","--install=fallback","/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts","create","--root","/tmp/domain-owning-smoke-oP7hKp","--artifact","docs/adr/index.md","--request","/tmp/domain-owning-smoke-oP7hKp/create.json"],"cwd":"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records","exit_code":0}
+STDOUT
+{"artifact":"/tmp/domain-owning-smoke-oP7hKp/docs/adr/index.md","contract":"domain-navigation/v2","changed":true}
+
+STDERR
+
+
+{"argv":["mise","exec","--","bun","--install=fallback","/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts","read","--root","/tmp/domain-owning-smoke-oP7hKp","--artifact","docs/adr/index.md"],"cwd":"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records","exit_code":0}
+STDOUT
+---
+schemaVersion: domain-navigation/v2
+---
+
+# Architecture decisions
+
+Use this directory for ADRs that record resolved architecture decisions. Use the shared-context CLI to resolve an ADR path before writing it. Add a link here when an ADR is created.
+
+Read the [domain configuration](../agents/domain.md) for domain document rules.
+
+
+- [Pi Ink cleanup trust boundary](0001-pi-ink-cleanup-trust-boundary.md) — Accepted trusted, exclusive-operation model; device execution still requires separate approval.
+
+STDERR
+
+
+{"argv":["mise","exec","--","bun","--install=fallback","/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts","check","--root","/tmp/domain-owning-smoke-oP7hKp","--artifact","docs/adr/index.md"],"cwd":"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records","exit_code":0}
+STDOUT
+{"artifact":"/tmp/domain-owning-smoke-oP7hKp/docs/adr/index.md","family":"domain-navigation","contract":"domain-navigation/v2","historical":false}
+
+STDERR
+
+
+{"argv":["mise","exec","--","bun","--install=fallback","/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts","read","--root","/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records","--artifact","docs/adr/index.md"],"cwd":"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records","exit_code":0}
+STDOUT
+# Architecture decisions
+
+Use this directory for ADRs that record resolved architecture decisions. Use the shared-context CLI to resolve an ADR path before writing it. Add a link here when an ADR is created.
+
+Read the [domain configuration](../agents/domain.md) for domain document rules.
+
+
+- [Pi Ink cleanup trust boundary](0001-pi-ink-cleanup-trust-boundary.md) — Accepted trusted, exclusive-operation model; device execution still requires separate approval.
+
+STDERR
+
+
+{"argv":["mise","exec","--","bun","--install=fallback","/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts","read","--root","/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records","--artifact","docs/adr/0001-pi-ink-cleanup-trust-boundary.md"],"cwd":"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records","exit_code":0}
+STDOUT
+---
+date: 2026-11-04
+status: accepted
+title: Pi Ink cleanup trust boundary
+type: Decision
+---
+
+# Pi Ink cleanup uses a trusted, exclusive operation
+
+Use cable-connected SSH for the bounded Pi Ink config-identity operation. Protect against operator mistakes, unexpected files, symlinks, and stale identities. Assume no other privileged process deliberately replaces files during the operation; the owner must provide exclusive access. This avoids requiring another descriptor-safe executor to deploy the reader.
+
+## Operation limits
+
+1. Create a new root-only helper directory. If its path is occupied, stop. Transfer the pinned ARM64 reader and verify its hash. Do not overwrite existing files or change their permissions.
+2. Run the reader once. Obtain only the two config hashes and approved metadata. Keep the reader’s no-symlink, ownership, size, and file-identity checks. Do not print or copy config values.
+3. After the reader process stops, verify helper identity. Remove only that helper and its proven-empty directory. If process state or identity is uncertain, preserve them.
+4. On failure, stop. Do not retry, broaden investigation, restart services, or delete older experiment files. Older experiment cleanup requires a separate fixed manifest and approval.
+
+## Decision boundary
+
+The owner confirmed this design on 4 November 2026. Design confirmation does not authorize device access, staging, execution, or deletion. Obtain separate exact execution approval before a tablet connection. This decision does not change the ticket acceptance criteria or clear production blockers.
+
+This decision replaces only the separate descriptor-safe deployment-executor prerequisite in the [earlier device proposal](../../workflows/pi-ink-bridge-01-pen-prototype/artifacts/evidence/offline-reader-0029/device-proposal.json). Preserve that proposal as historical evidence. No reader source or binary change is required by this decision. A concrete deployment script must still be prepared and reviewed before execution approval.
+
+See the [confirmed design record](../../workflows/pi-ink-bridge-01-pen-prototype/artifacts/evidence/cleanup-design-confirmed-20261104/confirmation.json) for the scope and confirmation sequence.
+
+
+STDERR
+
+
+{"argv":["mise","exec","--","bun","--install=fallback","/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts","create","--root","/tmp/domain-owning-smoke-oP7hKp","--artifact","docs/adr/0001-pi-ink-cleanup-trust-boundary.md","--request","/tmp/domain-owning-smoke-oP7hKp/create.json"],"cwd":"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records","exit_code":0}
+STDOUT
+{"artifact":"/tmp/domain-owning-smoke-oP7hKp/docs/adr/0001-pi-ink-cleanup-trust-boundary.md","contract":"architecture-decision/v2","changed":true}
+
+STDERR
+
+
+{"argv":["mise","exec","--","bun","--install=fallback","/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts","read","--root","/tmp/domain-owning-smoke-oP7hKp","--artifact","docs/adr/0001-pi-ink-cleanup-trust-boundary.md"],"cwd":"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records","exit_code":0}
+STDOUT
+---
+schemaVersion: architecture-decision/v2
+date: 2026-11-04
+status: accepted
+title: Pi Ink cleanup trust boundary
+type: Decision
+---
+
+# Pi Ink cleanup uses a trusted, exclusive operation
+
+Use cable-connected SSH for the bounded Pi Ink config-identity operation. Protect against operator mistakes, unexpected files, symlinks, and stale identities. Assume no other privileged process deliberately replaces files during the operation; the owner must provide exclusive access. This avoids requiring another descriptor-safe executor to deploy the reader.
+
+## Operation limits
+
+1. Create a new root-only helper directory. If its path is occupied, stop. Transfer the pinned ARM64 reader and verify its hash. Do not overwrite existing files or change their permissions.
+2. Run the reader once. Obtain only the two config hashes and approved metadata. Keep the reader’s no-symlink, ownership, size, and file-identity checks. Do not print or copy config values.
+3. After the reader process stops, verify helper identity. Remove only that helper and its proven-empty directory. If process state or identity is uncertain, preserve them.
+4. On failure, stop. Do not retry, broaden investigation, restart services, or delete older experiment files. Older experiment cleanup requires a separate fixed manifest and approval.
+
+## Decision boundary
+
+The owner confirmed this design on 4 November 2026. Design confirmation does not authorize device access, staging, execution, or deletion. Obtain separate exact execution approval before a tablet connection. This decision does not change the ticket acceptance criteria or clear production blockers.
+
+This decision replaces only the separate descriptor-safe deployment-executor prerequisite in the [earlier device proposal](../../workflows/pi-ink-bridge-01-pen-prototype/artifacts/evidence/offline-reader-0029/device-proposal.json). Preserve that proposal as historical evidence. No reader source or binary change is required by this decision. A concrete deployment script must still be prepared and reviewed before execution approval.
+
+See the [confirmed design record](../../workflows/pi-ink-bridge-01-pen-prototype/artifacts/evidence/cleanup-design-confirmed-20261104/confirmation.json) for the scope and confirmation sequence.
+
+
+STDERR
+
+
+{"argv":["mise","exec","--","bun","--install=fallback","/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts","check","--root","/tmp/domain-owning-smoke-oP7hKp","--artifact","docs/adr/0001-pi-ink-cleanup-trust-boundary.md"],"cwd":"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records","exit_code":0}
+STDOUT
+{"artifact":"/tmp/domain-owning-smoke-oP7hKp/docs/adr/0001-pi-ink-cleanup-trust-boundary.md","family":"architecture-decision","contract":"architecture-decision/v2","historical":false}
+
+STDERR
+
+
+{"argv":["mise","exec","--","bun","--install=fallback","/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts","status","--root","/tmp/domain-owning-smoke-oP7hKp","--artifact","docs/adr/0001-pi-ink-cleanup-trust-boundary.md","--request","/tmp/domain-owning-smoke-oP7hKp/status.json"],"cwd":"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records","exit_code":0}
+STDOUT
+{"artifact":"/tmp/domain-owning-smoke-oP7hKp/docs/adr/0001-pi-ink-cleanup-trust-boundary.md","changed":true,"from":"architecture-decision/v2","to":"architecture-decision/v2","status":"completed"}
+
+STDERR
+
+
+{"argv":["mise","exec","--","bun","--install=fallback","/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts","read","--root","/tmp/domain-owning-smoke-oP7hKp","--artifact","docs/adr/0001-pi-ink-cleanup-trust-boundary.md"],"cwd":"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records","exit_code":0}
+STDOUT
+---
+schemaVersion: architecture-decision/v2
+date: 2026-11-04
+status: deprecated
+title: Pi Ink cleanup trust boundary
+type: Decision
+---
+
+# Pi Ink cleanup uses a trusted, exclusive operation
+
+Use cable-connected SSH for the bounded Pi Ink config-identity operation. Protect against operator mistakes, unexpected files, symlinks, and stale identities. Assume no other privileged process deliberately replaces files during the operation; the owner must provide exclusive access. This avoids requiring another descriptor-safe executor to deploy the reader.
+
+## Operation limits
+
+1. Create a new root-only helper directory. If its path is occupied, stop. Transfer the pinned ARM64 reader and verify its hash. Do not overwrite existing files or change their permissions.
+2. Run the reader once. Obtain only the two config hashes and approved metadata. Keep the reader’s no-symlink, ownership, size, and file-identity checks. Do not print or copy config values.
+3. After the reader process stops, verify helper identity. Remove only that helper and its proven-empty directory. If process state or identity is uncertain, preserve them.
+4. On failure, stop. Do not retry, broaden investigation, restart services, or delete older experiment files. Older experiment cleanup requires a separate fixed manifest and approval.
+
+## Decision boundary
+
+The owner confirmed this design on 4 November 2026. Design confirmation does not authorize device access, staging, execution, or deletion. Obtain separate exact execution approval before a tablet connection. This decision does not change the ticket acceptance criteria or clear production blockers.
+
+This decision replaces only the separate descriptor-safe deployment-executor prerequisite in the [earlier device proposal](../../workflows/pi-ink-bridge-01-pen-prototype/artifacts/evidence/offline-reader-0029/device-proposal.json). Preserve that proposal as historical evidence. No reader source or binary change is required by this decision. A concrete deployment script must still be prepared and reviewed before execution approval.
+
+See the [confirmed design record](../../workflows/pi-ink-bridge-01-pen-prototype/artifacts/evidence/cleanup-design-confirmed-20261104/confirmation.json) for the scope and confirmation sequence.
+
+
+STDERR
+
+
+{"argv":["mise","exec","--","bun","--install=fallback","/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts","status","--root","/tmp/domain-owning-smoke-oP7hKp","--artifact","docs/adr/0001-pi-ink-cleanup-trust-boundary.md","--request","/tmp/domain-owning-smoke-oP7hKp/bad.json"],"cwd":"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records","exit_code":1}
+STDOUT
+
+STDERR
+Unsupported operation or request fields.
+
+
+{"argv":["mise","exec","--","bun","--install=fallback","/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts","read","--root","/tmp/domain-owning-smoke-oP7hKp","--artifact","docs/adr/0001-pi-ink-cleanup-trust-boundary.md"],"cwd":"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records","exit_code":0}
+STDOUT
+---
+schemaVersion: architecture-decision/v2
+date: 2026-11-04
+status: deprecated
+title: Pi Ink cleanup trust boundary
+type: Decision
+---
+
+# Pi Ink cleanup uses a trusted, exclusive operation
+
+Use cable-connected SSH for the bounded Pi Ink config-identity operation. Protect against operator mistakes, unexpected files, symlinks, and stale identities. Assume no other privileged process deliberately replaces files during the operation; the owner must provide exclusive access. This avoids requiring another descriptor-safe executor to deploy the reader.
+
+## Operation limits
+
+1. Create a new root-only helper directory. If its path is occupied, stop. Transfer the pinned ARM64 reader and verify its hash. Do not overwrite existing files or change their permissions.
+2. Run the reader once. Obtain only the two config hashes and approved metadata. Keep the reader’s no-symlink, ownership, size, and file-identity checks. Do not print or copy config values.
+3. After the reader process stops, verify helper identity. Remove only that helper and its proven-empty directory. If process state or identity is uncertain, preserve them.
+4. On failure, stop. Do not retry, broaden investigation, restart services, or delete older experiment files. Older experiment cleanup requires a separate fixed manifest and approval.
+
+## Decision boundary
+
+The owner confirmed this design on 4 November 2026. Design confirmation does not authorize device access, staging, execution, or deletion. Obtain separate exact execution approval before a tablet connection. This decision does not change the ticket acceptance criteria or clear production blockers.
+
+This decision replaces only the separate descriptor-safe deployment-executor prerequisite in the [earlier device proposal](../../workflows/pi-ink-bridge-01-pen-prototype/artifacts/evidence/offline-reader-0029/device-proposal.json). Preserve that proposal as historical evidence. No reader source or binary change is required by this decision. A concrete deployment script must still be prepared and reviewed before execution approval.
+
+See the [confirmed design record](../../workflows/pi-ink-bridge-01-pen-prototype/artifacts/evidence/cleanup-design-confirmed-20261104/confirmation.json) for the scope and confirmation sequence.
+
+
+STDERR
+
+
+{"argv":["mise","exec","--","bun","--install=fallback","/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts","read","--root","/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records","--artifact","docs/adr/0001-pi-ink-cleanup-trust-boundary.md"],"cwd":"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records","exit_code":0}
+STDOUT
+---
+date: 2026-11-04
+status: accepted
+title: Pi Ink cleanup trust boundary
+type: Decision
+---
+
+# Pi Ink cleanup uses a trusted, exclusive operation
+
+Use cable-connected SSH for the bounded Pi Ink config-identity operation. Protect against operator mistakes, unexpected files, symlinks, and stale identities. Assume no other privileged process deliberately replaces files during the operation; the owner must provide exclusive access. This avoids requiring another descriptor-safe executor to deploy the reader.
+
+## Operation limits
+
+1. Create a new root-only helper directory. If its path is occupied, stop. Transfer the pinned ARM64 reader and verify its hash. Do not overwrite existing files or change their permissions.
+2. Run the reader once. Obtain only the two config hashes and approved metadata. Keep the reader’s no-symlink, ownership, size, and file-identity checks. Do not print or copy config values.
+3. After the reader process stops, verify helper identity. Remove only that helper and its proven-empty directory. If process state or identity is uncertain, preserve them.
+4. On failure, stop. Do not retry, broaden investigation, restart services, or delete older experiment files. Older experiment cleanup requires a separate fixed manifest and approval.
+
+## Decision boundary
+
+The owner confirmed this design on 4 November 2026. Design confirmation does not authorize device access, staging, execution, or deletion. Obtain separate exact execution approval before a tablet connection. This decision does not change the ticket acceptance criteria or clear production blockers.
+
+This decision replaces only the separate descriptor-safe deployment-executor prerequisite in the [earlier device proposal](../../workflows/pi-ink-bridge-01-pen-prototype/artifacts/evidence/offline-reader-0029/device-proposal.json). Preserve that proposal as historical evidence. No reader source or binary change is required by this decision. A concrete deployment script must still be prepared and reviewed before execution approval.
+
+See the [confirmed design record](../../workflows/pi-ink-bridge-01-pen-prototype/artifacts/evidence/cleanup-design-confirmed-20261104/confirmation.json) for the scope and confirmation sequence.
+
+
+STDERR
+

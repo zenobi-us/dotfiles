@@ -1,0 +1,61 @@
+# Domain record contracts
+
+## Ticket and source
+
+Ticket: `tracker/tickets/skill-contract-manifests-23-domain-records.md`.
+Initiative: `tracker/initiatives/skill-contract-manifests/index.md`.
+Branch: feature/skill-contract-manifests-23-domain-records. Base: master.
+Source commit: 0ccc07bb34f5acbddf701f287a26f171324bd014. Source tree: 7366e7b2f8192f52557ee88750d429955a4f69b2.
+
+## Problem
+
+The domain owner had Markdown conventions but no declared record identities, content validator or safe mutation command. The approved owner assessment identifies glossaries, context maps, numbered ADRs and the ADR index. Ordinary term definitions and decision prose remain unversioned within their records.
+
+## Implementation
+
+Declare domain-glossary, domain-navigation and architecture-decision independently. Produce v2 only. Accept their explicitly defined unversioned v1 shapes and tagged v2 records. Keep manifest validation and atomic upgrade persistence in skill-contracts. Domain-modeling owns content validation and the declared lossless conversions.
+
+Add creation, byte-preserving reads, checks, append, ADR status and explicit single/bulk conversion commands. Preserve metadata, comments, links, spelling and decision prose. Reject unsupported identities, unsafe YAML, duplicate glossary terms, malformed requests, unsafe paths, immutable records and symlinks without rewriting source bytes. Creation never overwrites a file. Bulk conversion reports actual partial persistence.
+
+Update the owner guidance, current templates and changelog. Existing consumer evidence: CONTEXT-FORMAT.md, ADR-FORMAT.md, SKILL.md, diagnosing-bugs, codebase-design/DESIGN-IT-TWICE.md and tdd. The command summaries and approved request JSON are operational inputs, not separately persisted interchange formats. YAML and Markdown retain their external owners. No shared owner definition or retired Cyberpunk/Cyberwise skill changed.
+
+## Changed files
+
+- `mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json`
+- `mise/conf.d/devtools-agent/bundles/matt-pocock/.claude-plugin/plugin.json`
+- `mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/ADR-FORMAT.md`
+- `mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/CHANGELOG.md`
+- `mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/CONTEXT-FORMAT.md`
+- `mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/SKILL.md`
+- `mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/contracts.json`
+- `mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/references/contracts.md`
+- `mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/references/upgrades.md`
+- `mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/owner.ts`
+- `mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.test.ts`
+- `mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts`
+
+The repository commit hook updated the two plugin version fields from 0.1.18 to 0.1.19. All implementation logic, definitions, tests and guidance remain under the named owner.
+
+## Validation
+
+- Regression suite: 5 tests passed, 111 assertions, zero failures. [Full regression log](../artifacts/evidence/regression-implementation-0002.log).
+- Public manifest validation and resolution: all six accepted/produced declarations and all upgrade procedures resolved from /tmp. [Full manifest log](../artifacts/evidence/manifest-implementation-0002.log).
+- Actual owning-command smoke: read existing glossary, map, ADR index and numbered ADR; create and check current records; append a term; change ADR status; reject an unsupported status; verify source and rejection byte equality. [Full owning-command log](../artifacts/evidence/owning-smoke-implementation-0002.log).
+- The regression suite also verifies historical/current reads, exclusive creation, automatic lossless status conversion, explicit upgrades, bulk partial results, unsafe YAML, unknown identities, malformed requests, immutable paths and symlink rejection.
+
+All final checks ran against source commit 0ccc07bb34f5acbddf701f287a26f171324bd014 and tree 7366e7b2f8192f52557ee88750d429955a4f69b2. The logs retain exact argv, cwd and exit codes. No independent review was launched. No agent-compliance claim is made from command tests.
+
+## Review and merge status
+
+Review history: none. Latest reviewer verdict: none. Resolved findings: none. Remaining findings: none recorded; parent review is pending. No push, merge, finish or ticket completion occurred.
+
+## References and open questions
+
+Consumed: tracker/tickets/skill-contract-manifests-23-domain-records.md; tracker/initiatives/skill-contract-manifests/index.md; workflows/skill-contract-manifests-23-domain-records/events/start-0001.yaml; workflows/skill-contract-manifests-18-manifest-coverage/artifacts/evidence/manifest-coverage-recovery-0006/owner-requests.json.
+
+Produced: [implementation-0002](../events/implementation-0002.yaml), the [immutable PR draft snapshot](../artifacts/snapshots/pr-draft-implementation-0002.md), checksum-bound validation logs and generated workflow projections.
+
+Open questions: none. Parent must validate the receipt, artifacts and exact source before the next phase.
+
+Supporting start receipt: [start-0001](../events/start-0001.yaml).
+
