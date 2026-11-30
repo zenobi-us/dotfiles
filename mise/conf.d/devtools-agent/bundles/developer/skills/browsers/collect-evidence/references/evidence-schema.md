@@ -64,3 +64,13 @@ The collector owns capture and acceptance meaning. `writing-reports` retains pre
 
 Current compiled.json metadata must not contain schema, even when schemaVersion, kind and planHash match. Both run and run --dry-run reject mixed identities with exit code 2 before driver startup or staging and destination writes. Recompile current authored plans; do not rewrite sealed historical records.
 
+
+## Optional full-page capture
+
+Current v2 plans accept optional boolean `fullPage`. Omitted or false retains
+viewport-only screenshots. True requires `driver: playwright` and captures the
+complete scrollable document in each requested PNG. Non-boolean values and true
+with another driver are rejected before execution. This additive field does
+not convert historical plans or evidence. Capture viewport metadata remains the
+actual browser viewport; image width and height remain the original PNG dimensions.
+Internal scroll containers are not expanded or stitched automatically.

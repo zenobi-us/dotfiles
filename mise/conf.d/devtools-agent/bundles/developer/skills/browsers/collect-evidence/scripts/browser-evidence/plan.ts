@@ -160,6 +160,8 @@ export type Plan = {
  /** Optional recording. Playwright records real WebM; Surf reports a limit.
   * Confirm the recording scope before collection. */
  video?: boolean;
+ /** Capture the complete scrollable page with Playwright instead of only the viewport. */
+ fullPage?: boolean;
  preconditions?: Precondition[];
  tests: Test[];
 };

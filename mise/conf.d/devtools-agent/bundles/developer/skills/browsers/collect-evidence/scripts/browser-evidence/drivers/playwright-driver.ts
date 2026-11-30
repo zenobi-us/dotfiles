@@ -181,7 +181,7 @@ async (page) => {
   page.on('dialog', onDialog);
   const capture = async (shot, sequence) => {
     if (nativePrompt) throw new Error(nativePrompt);
-    try { await page.screenshot({ path: SHOTS + '/' + shot.replace(/^shots\\//, '') }); }
+    try { await page.screenshot({ path: SHOTS + '/' + shot.replace(/^shots\\//, '')${plan.fullPage ? ", fullPage: true" : ""} }); }
     catch (error) { captureFailed = true; throw error; }
     const capturedAt = new Date().toISOString();
     const viewport = await page.evaluate(() => ({width: innerWidth, height: innerHeight, deviceScaleFactor: devicePixelRatio}));

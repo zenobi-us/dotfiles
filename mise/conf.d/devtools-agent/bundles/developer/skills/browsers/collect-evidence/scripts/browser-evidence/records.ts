@@ -360,6 +360,8 @@ export function checkPlan(plan: Plan): void {
   if ("schemaVersion" in plan || "schema" in plan) header(plan, "plan");
   if ("kind" in plan) requireValue(plan.kind === "plan", "Invalid explicit plan kind");
   requireValue(["surf", "playwright", "tui", "gui"].includes(plan.driver) && typeof plan.workId === "string" && typeof plan.base === "string" && Array.isArray(plan.tests) && plan.tests.length > 0, "Invalid evidence plan");
+  requireValue(plan.fullPage === undefined || typeof plan.fullPage === "boolean", "Plan fullPage must be a boolean");
+  requireValue(!plan.fullPage || plan.driver === "playwright", "Full-page capture requires the Playwright driver");
   requireValue(plan.preconditions === undefined || Array.isArray(plan.preconditions), "Preconditions must be an array");
   const ids = new Set<string>();
   const preconditions = new Set<string>();

@@ -45,3 +45,16 @@ Run Bun tests in the installed scripts/browser-evidence/test directory. Set COLL
 
 
 
+
+## Full-page images
+
+For one scrollable screenshot, set `fullPage: true` in a Playwright plan.
+Use an approved click step to expand disclosures before capture. Put `shot` on
+one final non-assertion step if the review needs exactly one image; an expect
+with `shot` retains both pre-assertion and settled images.
+
+The original PNG contains the complete scrollable document, not a stitched
+sequence. Internal scroll regions retain their current state. Asset dimensions
+come from the PNG; viewport metadata still describes the browser viewport.
+Omitted or false `fullPage` keeps viewport-only capture. Other drivers reject
+`fullPage: true` rather than silently truncating the request.
