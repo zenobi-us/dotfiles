@@ -1,0 +1,79 @@
+{
+  "schemaVersion": "muxer-resource-report/v2",
+  "manifest": {
+    "schemaVersion": "muxer-run/v2",
+    "runId": "ab5dd370-4101-497c-a95f-c26e0a1604a6",
+    "muxer": "herdr-app",
+    "agent": "omp",
+    "target": "t2wk",
+    "createdAt": "2026-11-30T07:53:46.616Z",
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences",
+    "operationId": "ab5dd370-4101-497c-a95f-c26e0a1604a6"
+  },
+  "resources": {
+    "schemaVersion": "muxer-resources/v2",
+    "runId": "ab5dd370-4101-497c-a95f-c26e0a1604a6",
+    "observedAt": "2026-11-30T08:08:17.641Z",
+    "processes": [
+      {
+        "pid": 2742954,
+        "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+        "startTicks": "11430279",
+        "command": "omp",
+        "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences",
+        "state": "running"
+      },
+      {
+        "pid": 2751783,
+        "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+        "startTicks": "11436415",
+        "command": "bun",
+        "parentPid": 2742954,
+        "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences",
+        "state": "stopped"
+      },
+      {
+        "pid": 2751869,
+        "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+        "startTicks": "11436443",
+        "command": "bun",
+        "parentPid": 2742954,
+        "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+        "state": "stopped"
+      },
+      {
+        "pid": 2777400,
+        "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+        "startTicks": "11444290",
+        "command": "omp",
+        "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences",
+        "state": "running"
+      },
+      {
+        "pid": 2785479,
+        "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+        "startTicks": "11447800",
+        "command": "omp daemon brok",
+        "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences",
+        "state": "running"
+      },
+      {
+        "pid": 2785512,
+        "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+        "startTicks": "11447806",
+        "command": "omp",
+        "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences",
+        "state": "running"
+      },
+      {
+        "pid": 2849730,
+        "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+        "startTicks": "11517129",
+        "command": "bun",
+        "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences",
+        "state": "running"
+      }
+    ],
+    "shutdown": "pending"
+  }
+}
