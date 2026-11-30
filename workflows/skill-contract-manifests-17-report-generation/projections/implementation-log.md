@@ -48,3 +48,26 @@ Validation: 43 scoped tests passed, 174 assertions. Actual generator and validat
 
 Open findings: none. Open questions: none. New source requires fresh review; latest verdict null. No merge, push or ticket completion.
 
+
+
+## Fix attempt 2 — fix-0014
+
+Source: d56840e47ce9aa93d40558777fcd1b639745f22b. Tree: 0eba44115c640ac4293242f8f4cda47e5c45e836. Consumed [review-0011](../events/review-0011.yaml) under [fix-start-0013](../events/fix-start-0013.yaml). Result: [fix-0014](../events/fix-0014.yaml).
+
+Decode HTML attributes before metadata, report-root and resource decisions. Resolve ST2 and SP2; preserve prior ST1/SP1 dispositions and both immutable reviews: [review-0005](../artifacts/reviews/review-review-0005.md), [review-0011](../artifacts/reviews/review-review-0011.md).
+
+Changed files:
+
+- mise/conf.d/devtools-agent/bundles/developer/skills/devtools/writing-reports/CHANGELOG.md
+- mise/conf.d/devtools-agent/bundles/developer/skills/devtools/writing-reports/references/html-evidence-report-v1.md
+- mise/conf.d/devtools-agent/bundles/developer/skills/devtools/writing-reports/references/markup.md
+- mise/conf.d/devtools-agent/bundles/developer/skills/devtools/writing-reports/scripts/test/report-contract.test.ts
+- mise/conf.d/devtools-agent/bundles/developer/skills/devtools/writing-reports/scripts/validate-report.ts
+- mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json
+- mise/conf.d/devtools-agent/bundles/developer/.claude-plugin/plugin.json
+
+Validation: scoped suite 58 pass, 0 fail, 236 assertions. Generator/validator/CLI smoke passed current and historical input, relocation and citations; rejected encoded refresh and future metadata; complete package hashes unchanged.
+
+[Draft](../artifacts/snapshots/pr-draft-fix-0014.md). [Suite](../artifacts/evidence/fix-0014/suite.log). [CLI smoke](../artifacts/evidence/fix-0014/cli-smoke.log).
+
+Open questions: none. FIXED; latest review verdict null for changed source. Source clean and committed. No merge, push, formal review or ticket completion ran.

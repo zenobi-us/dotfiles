@@ -1,9 +1,9 @@
 ---
 schemaVersion: worktree-pr-draft/v1
 workflow_id: skill-contract-manifests-17-report-generation
-receipt_id: fix-0008
-source_commit: 2d72b100cfc241914253d93eb5c275c7cc21e8f5
-source_tree: eaa29312183904b1d7a433aa07c0ddba7d5e8f76
+receipt_id: fix-0014
+source_commit: d56840e47ce9aa93d40558777fcd1b639745f22b
+source_tree: 0eba44115c640ac4293242f8f4cda47e5c45e836
 ---
 # Report portability fix
 
@@ -77,3 +77,12 @@ Latest verdict: FAILURE for source `2d72b100cfc241914253d93eb5c275c7cc21e8f5`. R
 ST1/SP1 are resolved for their reported cases. Open findings: ST2 and SP2. Encoded HTML attribute values bypass resource-policy and explicit contract selection. Full findings remain only in the immutable artifact.
 
 Validation: 43 tests passed; actual owning commands exercised current/historical reports, relocation, rejection and package hashes. Browser checks proved decoded refresh and metadata semantics. Parent baseline validator passed. Source unchanged; all review-owned process shutdown confirmed after scoped approval. No merge or push performed. Earlier sections retain historical phase state.
+
+
+## Fix attempt 2 — current disposition
+
+This section supersedes prior source-specific status above. FIXED at d56840e47ce9aa93d40558777fcd1b639745f22b, tree 0eba44115c640ac4293242f8f4cda47e5c45e836. [fix-0014](../events/fix-0014.yaml) resolves ST2 and SP2. ST1/SP1 remain resolved. Open findings: none. Latest reviewer verdict: null for changed source. Fresh review is required.
+
+[Current immutable draft](../artifacts/snapshots/pr-draft-fix-0014.md) lists all changed files and full validation. Scoped suite: 58 pass, 0 fail, 236 assertions. Actual CLI smoke preserves complete package hashes for current, historical, relocated and rejected encoded input.
+
+[Current suite](../artifacts/evidence/fix-0014/suite.log). [Current CLI smoke](../artifacts/evidence/fix-0014/cli-smoke.log). Both immutable reviews remain authoritative for their frozen source: [review-0005](../artifacts/reviews/review-review-0005.md), [review-0011](../artifacts/reviews/review-review-0011.md). No merge, push or ticket completion ran.
