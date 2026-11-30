@@ -1,7 +1,7 @@
 ---
 schemaVersion: worktree-pr-draft/v1
 workflow_id: skill-contract-manifests-21-campaign-persistence
-receipt_id: implementation-0002
+receipt_id: review-complete-0006
 source_commit: 0e94094fd2a33de6396b4954f08f3f1ef0a550cc
 source_tree: 34373908b916dce2e2ca700cdd35254a89a4e9fe
 ---
@@ -34,10 +34,10 @@ Add current v2 campaign output and explicit unversioned v1 input. The sole decla
 - Public skill-contracts validate and resolve passed for both declared contracts.
 - Hidden-only header/title inputs reject without stdout; valid hidden-title input uses only the visible title.
 - Unknown versions, mixed identity, invalid delimiters, unsafe line endings, unsafe requests, duplicate creation and immutable historical writes preserve original bytes.
-- Inline implementation self-review covered scope, preservation and privacy boundaries. Independent parent review has not run.
+- Inline implementation self-review covered scope, preservation and privacy boundaries. Independent review completed with FAILURE; see review history.
 
 ## Review and integration
-No review verdict or findings exist. No merge, push or ticket completion occurred. The ticket remains claimed. No services were started; the parent owns closure of this child terminal.
+Latest review verdict: FAILURE. Open findings: S-001, P-001, P-002 and P-003. No merge, push or ticket completion occurred. The ticket remains claimed. No services were started. Reviewer and auxiliary sessions are closed.
 
 ## Open questions
 None. Partial historical saves require an explicit owner decision and remain unchanged.
@@ -52,3 +52,10 @@ None. Partial historical saves require an explicit owner decision and remain unc
 
 ## Scope note
 The bundle-version hook generated shared metadata during the initial commit. Those generated edits were removed from the amended source commit. HK_SKIP_STEPS=bundle-versions kept both final commits owner-local. No unrelated source or workflow changes were staged.
+
+## Review history
+
+- **Review review-0005:** FAILURE at `0e94094fd2a33de6396b4954f08f3f1ef0a550cc` on `2026-11-30T08:53:48.476Z`. [Artifact](../artifacts/reviews/review-review-0005.md) · [Result](../events/review-0005.yaml) · [Completion](../events/review-complete-0006.yaml).
+- **Open finding IDs:** S-001 (Standards); P-001, P-002, P-003 (Spec). No findings resolved. The artifact contains the full findings.
+- **Validation:** Existing command regressions pass: 2 tests, 208 assertions. Independent runtime boundary probes establish the blocking defects.
+- **Source and integration:** Source remains clean and unchanged. Reviewer and auxiliary sessions are closed; owned-process shutdown is confirmed. No merge, push or ticket completion.
