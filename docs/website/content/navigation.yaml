@@ -4,22 +4,13 @@ brand:
 repository:
   label: GitHub
   href: https://github.com/zenobi-us/dotfiles
-home:
-  label: Documentation sections
+primary:
+  label: Primary navigation
   links:
-    - { label: Get started, href: "#start" }
-    - { label: Guides, href: "#guides" }
-    - { label: Reference, href: "#reference" }
-    - { label: Mise modules, href: /modules/ }
-    - { label: Agent bundles, href: /bundles/ }
-    - { label: Engineering skills, href: /guides/engineering-skills/ }
-bundles:
-  label: Agent bundle navigation
-  links:
-    - { label: Workstation guide, href: /, iconBefore: "←" }
-    - { label: Agent bundles, href: /bundles/ }
-    - { label: Mise modules, href: /modules/ }
-    - { label: Engineering skills, href: /guides/engineering-skills/ }
+    - { id: intro, label: Intro, href: / }
+    - { id: guides, label: Guides, href: "/#guides" }
+    - { id: modules, label: Mise modules, href: /modules/ }
+    - { id: bundles, label: Agent bundles, href: /bundles/ }
 footer:
   description: Repository-backed workstation setup, agent tooling, and documentation.
   label: zenobi-us / dotfiles

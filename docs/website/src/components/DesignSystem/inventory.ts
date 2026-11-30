@@ -20,13 +20,14 @@ export const chapters: { id: string; title: string; summary: string; components:
       {
         name: "SiteHeader",
         source: shared("SiteHeader"),
-        usedBy: "HomePage, BundlesPage, BundlePage, SkillDocument, PageKinds, DesignSystemOverview",
+        usedBy: "All page shells, including module, guide, bundle, skill, design-system and missing pages",
         parts: "Root, Brand, Nav, NavLink, Repository",
         props:
-          "Root: className?, children. Brand: href, mark, label. Nav: label, children. NavLink: href, icon?, current?, children: string. Repository: href, children: string.",
+          "Root: className?, current?: intro | guides | modules | bundles. Brand: href, mark, label. Nav: label, children. NavLink: href, current?: boolean, children: string. Repository: href, children: string.",
         guidance:
-          "Use one sticky header per page. Its contents align with the centred page column; the bottom border spans the viewport. Set current on the active destination. The narrow layout puts navigation on a second row. NavLink does not accept iconBefore.",
-        states: "Default link, current page, icon link; desktop and narrow navigation.",
+          "Use one SiteHeader per page. Root owns the fixed Intro, Guides, Mise modules and Agent bundles links from navigation.yaml. Set current to the page’s parent section; nested pages retain that selection. Keep page-specific destinations in breadcrumbs. Current links use aria-current=location and an underline. Narrow navigation moves below the brand and wraps to two columns at the tiny breakpoint.",
+        states:
+          "Fixed destinations, current parent, desktop and narrow navigation; no current parent on missing pages.",
         isolated: true,
       },
       {
@@ -88,10 +89,10 @@ export const chapters: { id: string; title: string; summary: string; components:
         usedBy: "HomePage",
         parts: "Root, Bar, Badge, Body, Introduction, Eyebrow, Title, Lead, Actions, Note, Index, IndexItem",
         props:
-          "Root: labelledBy, children. Bar: position?: top | bottom, children. Title: id, children: string. Index: label, eyebrow, children. IndexItem: href, number, title, summary. Badge, Eyebrow, Lead, Note: children: string. Body, Introduction, Actions: children.",
+          "Root: labelledBy, children. Bar: children. Title: id, children: string. Index: label, children. IndexItem: href, number, title, summary. Badge, Eyebrow, Lead, Note: children: string. Body, Introduction, Actions: children.",
         guidance:
-          "Use this composition for the home-page introduction. Connect labelledBy to Title.id. Body has two columns on wide screens and one on narrow screens.",
-        states: "Top and bottom bars; badge, actions and linked index.",
+          "Use a single-column hero with one primary action. Connect labelledBy to Title.id. Place Index after Root as a sibling within the page, not inside the hero. Its 80px horizontal row sticks below SiteHeader. Set --section-nav-height:80px on their shared ancestor so chapter headings and fragment targets clear both rows. Below 1024px, summaries provide screen-reader context while the visible row keeps short labels.",
+        states: "Top bar, badge, one primary action, horizontal sticky index and narrow link labels.",
         isolated: true,
       },
       {

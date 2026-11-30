@@ -35,19 +35,7 @@ export function componentDemo(name: string): ReactNode {
     case "SiteHeader":
       return (
         <>
-          <SiteHeader>
-            <SiteHeader.Brand href={siteHref("/")} {...navigation.brand} />
-            <SiteHeader.Nav label="Example navigation">
-              <SiteHeader.NavLink href={siteHref("/")}>Home</SiteHeader.NavLink>
-              <SiteHeader.NavLink href={siteHref("/design-system/")} current>
-                Design system
-              </SiteHeader.NavLink>
-              <SiteHeader.NavLink href={navigation.repository.href} icon="↗">
-                Source
-              </SiteHeader.NavLink>
-            </SiteHeader.Nav>
-            <SiteHeader.Repository href={navigation.repository.href}>GitHub</SiteHeader.Repository>
-          </SiteHeader>
+          <SiteHeader current="intro" />
           <p className="p-4 text-[11px] text-muted">Resize the page to inspect the real responsive header.</p>
         </>
       );
@@ -85,44 +73,42 @@ export function componentDemo(name: string): ReactNode {
       return <PageDemo />;
     case "Landing":
       return (
-        <Landing labelledBy="landing-demo-title">
-          <Landing.Bar>
-            <span>Workstation documentation</span>
-            <Landing.Badge>Reference</Landing.Badge>
-          </Landing.Bar>
-          <Landing.Body>
-            <Landing.Introduction>
-              <Landing.Eyebrow>dotfiles / website</Landing.Eyebrow>
-              <Landing.Title id="landing-demo-title">A consistent starting point.</Landing.Title>
-              <Landing.Lead>Build with the existing parts.</Landing.Lead>
-              <Prose html="<p>Keep navigation, prose and examples consistent.</p>" />
-              <Landing.Actions>
-                <Button href={siteHref("/design-system/")} variant="primary">
-                  Read the guide <Glyph>→</Glyph>
-                </Button>
-              </Landing.Actions>
-              <Landing.Note>This is the live home-page composition.</Landing.Note>
-            </Landing.Introduction>
-            <Landing.Index label="Example landing index" eyebrow="Explore">
-              <Landing.IndexItem
-                href={siteHref("/")}
-                number="01"
-                title="Workstation guide"
-                summary="Install and configure the workstation."
-              />
-              <Landing.IndexItem
-                href={siteHref("/bundles/")}
-                number="02"
-                title="Agent bundles"
-                summary="Browse skills and harness support."
-              />
-            </Landing.Index>
-          </Landing.Body>
-          <Landing.Bar position="bottom">
-            <span>Linux / macOS</span>
-            <a href={navigation.repository.href}>Browse source ↗</a>
-          </Landing.Bar>
-        </Landing>
+        <>
+          <Landing labelledBy="landing-demo-title">
+            <Landing.Bar>
+              <span>Workstation documentation</span>
+              <Landing.Badge>Reference</Landing.Badge>
+            </Landing.Bar>
+            <Landing.Body>
+              <Landing.Introduction>
+                <Landing.Eyebrow>dotfiles / website</Landing.Eyebrow>
+                <Landing.Title id="landing-demo-title">A consistent starting point.</Landing.Title>
+                <Landing.Lead>Build with the existing parts.</Landing.Lead>
+                <Prose html="<p>Keep navigation, prose and examples consistent.</p>" />
+                <Landing.Actions>
+                  <Button href={siteHref("/design-system/")} variant="primary">
+                    Read the guide <Glyph>→</Glyph>
+                  </Button>
+                </Landing.Actions>
+                <Landing.Note>This is the live home-page composition.</Landing.Note>
+              </Landing.Introduction>
+            </Landing.Body>
+          </Landing>
+          <Landing.Index label="Example landing index">
+            <Landing.IndexItem
+              href={siteHref("/")}
+              number="01"
+              title="Workstation guide"
+              summary="Install and configure the workstation."
+            />
+            <Landing.IndexItem
+              href={siteHref("/bundles/")}
+              number="02"
+              title="Agent bundles"
+              summary="Browse skills and harness support."
+            />
+          </Landing.Index>
+        </>
       );
     case "DocSection":
       return (

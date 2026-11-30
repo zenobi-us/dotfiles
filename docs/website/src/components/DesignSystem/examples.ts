@@ -1,21 +1,11 @@
 // Usage snippets accompany live demos; production implementation links stay in the inventory.
 export const examples: Record<string, string> = {
   SiteHeader: `import { SiteHeader } from "./components/SiteHeader";
-import { navigation } from "./content";
-import { siteHref } from "./lib/siteHref";
 
-<SiteHeader>
-  <SiteHeader.Brand href={siteHref("/")} {...navigation.brand} />
-  <SiteHeader.Nav label="Website navigation">
-    <SiteHeader.NavLink href={siteHref("/")}>Home</SiteHeader.NavLink>
-    <SiteHeader.NavLink href={siteHref("/design-system/")} current>
-      Design system
-    </SiteHeader.NavLink>
-  </SiteHeader.Nav>
-  <SiteHeader.Repository href={navigation.repository.href}>
-    GitHub
-  </SiteHeader.Repository>
-</SiteHeader>`,
+<SiteHeader current="modules" />
+// The header reads its fixed destinations from content/navigation.yaml.
+// Nested pages identify their parent: intro, guides, modules or bundles.
+// Omit current on a missing page.`,
   SkipLink: `<SkipLink href="#main">Skip to content</SkipLink>
 {/* Header and navigation go here. */}
 <Page.Main id="main">Page content</Page.Main>`,
@@ -44,7 +34,8 @@ import { siteHref } from "./lib/siteHref";
 </Page.Main>
 // Use width="full" for wide content.
 // Page itself is an alias for Page.Main.`,
-  Landing: `<Landing labelledBy="landing-title">
+  Landing: `<div className="[--section-nav-height:80px]">
+<Landing labelledBy="landing-title">
   <Landing.Bar>
     <span>Workstation documentation</span>
     <Landing.Badge>Reference</Landing.Badge>
@@ -61,15 +52,13 @@ import { siteHref } from "./lib/siteHref";
       </Landing.Actions>
       <Landing.Note>Keep source links close.</Landing.Note>
     </Landing.Introduction>
-    <Landing.Index label="Explore" eyebrow="On this page">
-      <Landing.IndexItem href={siteHref("/bundles/")} number="01"
-        title="Agent bundles" summary="Skills and harness support." />
-    </Landing.Index>
   </Landing.Body>
-  <Landing.Bar position="bottom">
-    <span>Linux / macOS</span>
-  </Landing.Bar>
-</Landing>`,
+</Landing>
+<Landing.Index label="Explore">
+  <Landing.IndexItem href={siteHref("/bundles/")} number="01"
+    title="Agent bundles" summary="Skills and harness support." />
+</Landing.Index>
+</div>`,
   DocSection: `<DocSection id="example-chapter">
   <DocSection.Heading number="01" eyebrow="Reference"
     title="Example chapter" summary="Explain the part beside its content." />

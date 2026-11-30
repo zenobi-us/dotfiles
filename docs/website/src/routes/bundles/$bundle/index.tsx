@@ -17,7 +17,6 @@ import {
   harnessSupport,
   howTosOfSkill,
   invocationOf,
-  navigation,
   partsOf,
 } from "../../../content";
 import { siteHref } from "../../../lib/siteHref";
@@ -46,7 +45,6 @@ const parts = [
 
 function BundlePage() {
   const bundle = Route.useLoaderData();
-  const nav = navigation.bundles;
   const name = bundle.manifest.name;
   const supported = harnessSupport.harnesses.filter((harness) =>
     partsOf(bundle).some((part) => part.harnesses.includes(harness.id)),
@@ -54,17 +52,7 @@ function BundlePage() {
   return (
     <>
       <SkipLink href="#main">{`Skip to the ${name} bundle`}</SkipLink>
-      <SiteHeader>
-        <SiteHeader.Brand href={siteHref("/")} {...navigation.brand} />
-        <SiteHeader.Nav label={nav.label}>
-          {nav.links.map((link) => (
-            <SiteHeader.NavLink key={link.href} {...link} href={siteHref(link.href)}>
-              {link.label}
-            </SiteHeader.NavLink>
-          ))}
-        </SiteHeader.Nav>
-        <SiteHeader.Repository href={navigation.repository.href}>{navigation.repository.label}</SiteHeader.Repository>
-      </SiteHeader>
+      <SiteHeader current="bundles" />
       <Page.Main id="main">
         <Page.Header>
           <Page.Eyebrow>{`Agent bundles / ${name}`}</Page.Eyebrow>

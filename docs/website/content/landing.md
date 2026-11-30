@@ -10,14 +10,8 @@ title: dotfiles
 lead: One checkout. Shells, tools, and agent workflows.
 actions:
   - { label: Start the setup, href: "#start", icon: "↓", variant: primary }
-  - { label: Browse agent bundles, href: /bundles/ }
 note: Personal configuration, not a separate distribution. Review the bootstrap plan before applying changes to your machine.
 indexLabel: Choose your documentation path
-indexEyebrow: Find your next step
-platforms: Linux · macOS · Windows
-guide:
-  label: Read the repository guide
-  href: https://github.com/zenobi-us/dotfiles/blob/master/README.md
 ---
 
 Cross-platform configuration for Zsh on Linux and macOS, PowerShell on Windows, and development tools managed by mise. Follow the setup, find a module, or read how the agent bundles work.

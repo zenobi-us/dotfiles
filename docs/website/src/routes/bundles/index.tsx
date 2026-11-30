@@ -8,7 +8,7 @@ import { SiteFooter } from "../../components/SiteFooter";
 import { SiteHeader } from "../../components/SiteHeader";
 import { SkipLink } from "../../components/SkipLink";
 import { SupportMatrix } from "../../components/SupportMatrix";
-import { bundleOf, bundles, bundlesHub, harnessSupport, navigation } from "../../content";
+import { bundleOf, bundles, bundlesHub, harnessSupport } from "../../content";
 import { siteHref } from "../../lib/siteHref";
 
 export const Route = createFileRoute("/bundles/")({
@@ -19,26 +19,10 @@ export const Route = createFileRoute("/bundles/")({
 });
 
 function BundlesPage() {
-  const nav = navigation.bundles;
   return (
     <>
       <SkipLink href="#main">{bundlesHub.skipLabel}</SkipLink>
-      <SiteHeader>
-        <SiteHeader.Brand href={siteHref("/")} {...navigation.brand} />
-        <SiteHeader.Nav label={nav.label}>
-          {nav.links.map((link) => (
-            <SiteHeader.NavLink
-              key={link.href}
-              {...link}
-              href={siteHref(link.href)}
-              current={link.href === "/bundles/"}
-            >
-              {link.label}
-            </SiteHeader.NavLink>
-          ))}
-        </SiteHeader.Nav>
-        <SiteHeader.Repository href={navigation.repository.href}>{navigation.repository.label}</SiteHeader.Repository>
-      </SiteHeader>
+      <SiteHeader current="bundles" />
       <Page.Main id="main">
         <Page.Header>
           <Page.Eyebrow>{bundlesHub.eyebrow}</Page.Eyebrow>

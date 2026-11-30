@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import { navigation } from "../../content";
 import type { ModuleItem, ModuleSummary } from "../../lib/module-document";
 import { moduleSource } from "../../lib/module-source";
 import { siteHref } from "../../lib/siteHref";
@@ -12,17 +11,7 @@ function Root(props: { module?: ModuleSummary; item?: ModuleItem; guide?: boolea
   return (
     <>
       <SkipLink href="#main">Skip to module documentation</SkipLink>
-      <SiteHeader>
-        <SiteHeader.Brand href={siteHref("/")} {...navigation.brand} />
-        <SiteHeader.Nav label="Module documentation navigation">
-          <SiteHeader.NavLink href={siteHref("/")}>Workstation guide</SiteHeader.NavLink>
-          <SiteHeader.NavLink href={siteHref("/modules/")} current>
-            Mise modules
-          </SiteHeader.NavLink>
-          <SiteHeader.NavLink href={siteHref("/bundles/")}>Agent bundles</SiteHeader.NavLink>
-        </SiteHeader.Nav>
-        <SiteHeader.Repository href={navigation.repository.href}>{navigation.repository.label}</SiteHeader.Repository>
-      </SiteHeader>
+      <SiteHeader current="modules" />
       <Page.Main id="main">
         <nav aria-label="Breadcrumb" className="mb-4 flex flex-wrap gap-x-3 gap-y-2 text-[11px]">
           <a href={siteHref("/modules/")}>Mise modules</a>

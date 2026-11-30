@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useSyncExternalStore } from "react";
 import { Button } from "../components/Button";
 import { DocSection } from "../components/DocSection";
 import { Glyph } from "../components/Glyph";
@@ -9,7 +10,7 @@ import { ReferenceList } from "../components/ReferenceList";
 import { SiteFooter } from "../components/SiteFooter";
 import { SiteHeader } from "../components/SiteHeader";
 import { SkipLink } from "../components/SkipLink";
-import { entriesOf, landing, navigation, sections, type Section } from "../content";
+import { entriesOf, landing, sections, type Section } from "../content";
 import { siteHref } from "../lib/siteHref";
 
 export const Route = createFileRoute("/")({
@@ -20,75 +21,61 @@ export const Route = createFileRoute("/")({
 });
 
 function HomePage() {
-  const nav = navigation.home;
+  const current = useSyncExternalStore(subscribeToHash, currentSection, initialSection);
   return (
     <>
       <SkipLink href="#main">{landing.skipLabel}</SkipLink>
-      <SiteHeader>
-        <SiteHeader.Brand href="#top" {...navigation.brand} />
-        <SiteHeader.Nav label={nav.label}>
-          {nav.links.map((link) => (
-            <SiteHeader.NavLink key={link.href} {...link} href={siteHref(link.href)}>
-              {link.label}
-            </SiteHeader.NavLink>
-          ))}
-        </SiteHeader.Nav>
-        <SiteHeader.Repository href={navigation.repository.href}>{navigation.repository.label}</SiteHeader.Repository>
-      </SiteHeader>
+      <SiteHeader current={current} />
       <Page.Main id="main">
-        <Landing labelledBy="title">
-          <Landing.Bar>
-            <span>{landing.barLabel}</span>
-            <Landing.Badge>{landing.badge}</Landing.Badge>
-          </Landing.Bar>
-          <Landing.Body>
-            <Landing.Introduction>
-              <Landing.Eyebrow>{landing.eyebrow}</Landing.Eyebrow>
-              <Landing.Title id="title">{landing.title}</Landing.Title>
-              <Landing.Lead>{landing.lead}</Landing.Lead>
-              <Prose html={landing.html} />
-              <Landing.Actions>
-                {landing.actions.map((action) => (
-                  <Button key={action.href} href={siteHref(action.href)} variant={action.variant}>
-                    {action.label} <Glyph>{action.icon}</Glyph>
-                  </Button>
-                ))}
-              </Landing.Actions>
-              <Landing.Note>{landing.note}</Landing.Note>
-            </Landing.Introduction>
-            <Landing.Index label={landing.indexLabel} eyebrow={landing.indexEyebrow}>
-              {sections.map((section) => (
-                <Landing.IndexItem
-                  key={section.id}
-                  href={`#${section.id}`}
-                  number={section.number}
-                  title={section.title}
-                  summary={section.indexSummary}
-                />
-              ))}
-            </Landing.Index>
-          </Landing.Body>
-          <Landing.Bar position="bottom">
-            <span>{landing.platforms}</span>
-            <a href={landing.guide.href}>
-              {landing.guide.label} <Glyph>↗</Glyph>
-            </a>
-          </Landing.Bar>
-        </Landing>
+        <div className="[--section-nav-height:80px]">
+          <Landing labelledBy="title">
+            <Landing.Bar>
+              <span>{landing.barLabel}</span>
+              <Landing.Badge>{landing.badge}</Landing.Badge>
+            </Landing.Bar>
+            <Landing.Body>
+              <Landing.Introduction>
+                <Landing.Eyebrow>{landing.eyebrow}</Landing.Eyebrow>
+                <Landing.Title id="title">{landing.title}</Landing.Title>
+                <Landing.Lead>{landing.lead}</Landing.Lead>
+                <Prose html={landing.html} />
+                <Landing.Actions>
+                  {landing.actions.map((action) => (
+                    <Button key={action.href} href={siteHref(action.href)} variant={action.variant}>
+                      {action.label} <Glyph>{action.icon}</Glyph>
+                    </Button>
+                  ))}
+                </Landing.Actions>
+                <Landing.Note>{landing.note}</Landing.Note>
+              </Landing.Introduction>
+            </Landing.Body>
+          </Landing>
+          <Landing.Index label={landing.indexLabel}>
+            {sections.map((section) => (
+              <Landing.IndexItem
+                key={section.id}
+                href={`#${section.id}`}
+                number={section.number}
+                title={section.title}
+                summary={section.indexSummary}
+              />
+            ))}
+          </Landing.Index>
 
-        {sections.map((section) => (
-          <DocSection key={section.id} id={section.id}>
-            <DocSection.Heading
-              number={section.number}
-              eyebrow={section.eyebrow}
-              title={section.title}
-              summary={section.summary}
-            />
-            <SectionContent section={section} />
-          </DocSection>
-        ))}
+          {sections.map((section) => (
+            <DocSection key={section.id} id={section.id}>
+              <DocSection.Heading
+                number={section.number}
+                eyebrow={section.eyebrow}
+                title={section.title}
+                summary={section.summary}
+              />
+              <SectionContent section={section} />
+            </DocSection>
+          ))}
 
-        <SiteFooter />
+          <SiteFooter />
+        </div>
       </Page.Main>
     </>
   );
@@ -124,4 +111,18 @@ function SectionContent(props: { section: Section }) {
         </DocSection.Content>
       );
   }
+}
+
+// Native fragment links update the browser hash without updating the router's location state.
+function subscribeToHash(onChange: () => void) {
+  window.addEventListener("hashchange", onChange);
+  return () => window.removeEventListener("hashchange", onChange);
+}
+
+function currentSection() {
+  return window.location.hash === "#guides" ? "guides" : "intro";
+}
+
+function initialSection() {
+  return "intro" as const;
 }

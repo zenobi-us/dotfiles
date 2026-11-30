@@ -1,6 +1,5 @@
 import { useRef } from "react";
 import type { guideOf } from "../../guide-content";
-import { navigation } from "../../content";
 import { mountGuide } from "../../lib/guide-browser";
 import { renderCopyableHtml } from "../../lib/copyable-prose";
 import { guideSectionId } from "../../lib/guide-links";
@@ -19,17 +18,7 @@ export function GuideDocumentation(props: { data: GuideData }) {
   return (
     <>
       <SkipLink href="#main">Skip to engineering skills guide</SkipLink>
-      <SiteHeader>
-        <SiteHeader.Brand href={siteHref("/")} {...navigation.brand} />
-        <SiteHeader.Nav label="Guide navigation">
-          <SiteHeader.NavLink href={siteHref("/#guides")}>Workstation guides</SiteHeader.NavLink>
-          <SiteHeader.NavLink href={siteHref("/guides/engineering-skills/")} current>
-            Engineering skills
-          </SiteHeader.NavLink>
-          <SiteHeader.NavLink href={siteHref("/bundles/")}>Agent bundles</SiteHeader.NavLink>
-        </SiteHeader.Nav>
-        <SiteHeader.Repository href={navigation.repository.href}>{navigation.repository.label}</SiteHeader.Repository>
-      </SiteHeader>
+      <SiteHeader current="guides" />
       <Page.Main id="main">
         <nav aria-label="Breadcrumb" className="mb-4 text-[11px]">
           <a href={siteHref("/#guides")}>Guides</a> /{" "}

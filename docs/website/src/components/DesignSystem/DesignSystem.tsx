@@ -18,17 +18,7 @@ export function DesignSystem() {
   return (
     <>
       <SkipLink href="#main">Skip to the component catalogue</SkipLink>
-      <SiteHeader>
-        <SiteHeader.Brand href={siteHref("/")} {...navigation.brand} />
-        <SiteHeader.Nav label="Design system navigation">
-          <SiteHeader.NavLink href={siteHref("/")}>Workstation guide</SiteHeader.NavLink>
-          <SiteHeader.NavLink href={siteHref("/bundles/")}>Agent bundles</SiteHeader.NavLink>
-          <SiteHeader.NavLink href={siteHref("/design-system/components/")} current>
-            Components
-          </SiteHeader.NavLink>
-        </SiteHeader.Nav>
-        <SiteHeader.Repository href={navigation.repository.href}>{navigation.repository.label}</SiteHeader.Repository>
-      </SiteHeader>
+      <SiteHeader current="intro" />
       <Page.Main id="main">
         <nav aria-label="Breadcrumb" className="mb-4 flex flex-wrap gap-2 text-[11px] text-muted">
           <a href={siteHref("/design-system/")}>Design system</a>

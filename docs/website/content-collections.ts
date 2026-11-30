@@ -16,13 +16,6 @@ const link = z.object({
   label: z.string(),
   href: z.string(),
   icon: z.string().optional(),
-  iconBefore: z.string().optional(),
-  current: z.boolean().optional(),
-});
-
-const pageNavigation = z.object({
-  label: z.string(),
-  links: z.array(link),
 });
 
 const pageMeta = z.object({ title: z.string(), description: z.string() });
@@ -34,8 +27,10 @@ const navigation = defineSingleton({
   schema: z.object({
     brand: z.object({ mark: z.string(), label: z.string() }),
     repository: link,
-    home: pageNavigation,
-    bundles: pageNavigation,
+    primary: z.object({
+      label: z.string(),
+      links: z.array(link.extend({ id: z.enum(["intro", "guides", "modules", "bundles"]) })),
+    }),
     footer: z.object({
       description: z.string(),
       label: z.string(),
@@ -58,9 +53,6 @@ const landing = defineSingleton({
     actions: z.array(link.extend({ variant: z.enum(["primary", "default"]).default("default") })),
     note: z.string(),
     indexLabel: z.string(),
-    indexEyebrow: z.string(),
-    platforms: z.string(),
-    guide: link,
     content: z.string(),
   }),
   transform: async (document, context) => ({

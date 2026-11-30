@@ -9,7 +9,7 @@ function Root(props: { id: string; children: ReactNode }) {
   return (
     <DocSectionContext.Provider value={context}>
       <section
-        className="mt-5 grid grid-cols-[280px_minmax(0,1fr)] border border-border narrow:grid-cols-1"
+        className="mt-5 grid scroll-mt-[calc(var(--section-nav-height,0px)+16px)] grid-cols-[280px_minmax(0,1fr)] border border-border narrow:grid-cols-1"
         id={context.id}
         aria-labelledby={context.titleId}
       >
@@ -22,8 +22,8 @@ function Root(props: { id: string; children: ReactNode }) {
 function Heading(props: { number: string; eyebrow: string; title: string; summary: string }) {
   const section = useDocSection();
   return (
-    // Sticks below the site header while its section scrolls past. Static on narrow screens, where it stacks above the content.
-    <div className="sticky top-(--header-height) flex items-start gap-4 self-start p-6 narrow:static narrow:border-b narrow:border-border narrow:p-5">
+    // Homepage chapters also clear the sticky landing index. Narrow layouts keep chapter headings in normal flow.
+    <div className="sticky top-[calc(var(--header-height)+var(--section-nav-height,0px))] flex items-start gap-4 self-start p-6 narrow:static narrow:border-b narrow:border-border narrow:p-5">
       <span className="text-[11px] text-primary">{props.number}</span>
       <div>
         <p className="text-[10px] tracking-[.1em] text-muted uppercase">{props.eyebrow}</p>

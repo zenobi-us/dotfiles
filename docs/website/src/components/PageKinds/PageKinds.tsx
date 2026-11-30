@@ -1,4 +1,3 @@
-import { navigation } from "../../content";
 import { cx } from "../../lib/cx";
 import { siteHref } from "../../lib/siteHref";
 import { Heading } from "../Heading";
@@ -15,17 +14,7 @@ export function PageKinds() {
   return (
     <>
       <SkipLink href="#main">Skip to page kinds</SkipLink>
-      <SiteHeader>
-        <SiteHeader.Brand href={siteHref("/")} {...navigation.brand} />
-        <SiteHeader.Nav label="Page kinds navigation">
-          <SiteHeader.NavLink href={siteHref("/")}>Workstation guide</SiteHeader.NavLink>
-          <SiteHeader.NavLink href={siteHref("/bundles/")}>Agent bundles</SiteHeader.NavLink>
-          <SiteHeader.NavLink href={siteHref("/page-kinds/")} current>
-            Page kinds
-          </SiteHeader.NavLink>
-        </SiteHeader.Nav>
-        <SiteHeader.Repository href={navigation.repository.href}>{navigation.repository.label}</SiteHeader.Repository>
-      </SiteHeader>
+      <SiteHeader current="intro" />
       <Page.Main id="main">
         <nav aria-label="Breadcrumb" className="mb-4 flex flex-wrap gap-2 text-[11px] text-muted">
           <a href={siteHref("/")}>Website</a>

@@ -1,4 +1,3 @@
-import { navigation } from "../../content";
 import { siteHref } from "../../lib/siteHref";
 import { DocSection } from "../DocSection";
 import { Page } from "../Page";
@@ -13,20 +12,7 @@ export function DesignSystemOverview() {
   return (
     <>
       <SkipLink href="#main">Skip to the design system overview</SkipLink>
-      <SiteHeader>
-        <SiteHeader.Brand href={siteHref("/")} {...navigation.brand} />
-        <SiteHeader.Nav label="Design system navigation">
-          {navigation.bundles.links.map((link) => (
-            <SiteHeader.NavLink key={link.href} href={siteHref(link.href)}>
-              {link.label}
-            </SiteHeader.NavLink>
-          ))}
-          <SiteHeader.NavLink href={siteHref("/design-system/")} current>
-            Design system
-          </SiteHeader.NavLink>
-        </SiteHeader.Nav>
-        <SiteHeader.Repository href={navigation.repository.href}>{navigation.repository.label}</SiteHeader.Repository>
-      </SiteHeader>
+      <SiteHeader current="intro" />
       <Page.Main id="main">
         <Page.Header>
           <Page.Eyebrow>Website / Reference</Page.Eyebrow>
