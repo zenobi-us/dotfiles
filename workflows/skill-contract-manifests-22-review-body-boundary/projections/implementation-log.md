@@ -21,3 +21,14 @@ Review: [Immutable artifact](../artifacts/reviews/review-review-0005.md). Receip
 
 Current state: REVIEW_PASSED. No merge or push. Recompute/check generated bundle metadata and run the recorded integration checks on the integration candidate before finish.
 
+
+## Finish history
+
+FINISHED. Reviewed source 4968a7f1905f1dadbfd9a588c0370e75de77c2fd integrated by squash as 81b0a69a01d592cb287f080311c2781039c12945 on master. Candidate-bound manifest, v4 persistence and generated marketplace/plugin consistency checks passed. Integration and completed canonical ticket were pushed to origin/master.
+
+The first prepare attempt stopped before candidate creation because master advanced. A new prepared plan used the advanced base; no existing merge was repeated.
+
+Source and candidate branches/worktrees were removed with guarded Worktrunk cleanup. All phase-owned sessions stopped. Unrelated user changes and active worktrees were preserved.
+
+Finish: [finish-0016](../events/finish-0016.yaml). Checks and full outputs: [Integration result](../artifacts/snapshots/finish-0012-integration-result.json). Prepared plan: [finish-0011](../artifacts/snapshots/finish-0011-plan.json).
+
