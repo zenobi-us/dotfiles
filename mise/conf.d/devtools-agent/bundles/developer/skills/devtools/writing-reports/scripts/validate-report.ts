@@ -10,6 +10,7 @@
 import { existsSync } from "node:fs";
 import { realpath, stat } from "node:fs/promises";
 import { dirname, join, resolve, relative, isAbsolute } from "node:path";
+import { decodeHTMLAttribute } from "entities@6.0.1";
 
 import { sizeOf } from "./imgsize.ts";
 
@@ -28,8 +29,14 @@ const PLACEHOLDERS = [
 
 function attrsOf(tag: string): Record<string, string> {
   const out: Record<string, string> = {};
-  for (const m of tag.matchAll(/(\w+)\s*=\s*"([^"]*)"/g)) out[m[1]] = m[2];
+  for (const m of tag.matchAll(/(\w+)\s*=\s*"([^"]*)"/g)) out[m[1]] = decodeHTMLAttribute(m[2]);
   return out;
+}
+
+// HTMLRewriter returns encoded source values, not browser DOM attribute values.
+function attribute(element: { getAttribute(name: string): string | null }, name: string): string | null {
+  const value = element.getAttribute(name);
+  return value === null ? null : decodeHTMLAttribute(value);
 }
 
 async function validate(page: string): Promise<string[]> {
@@ -47,14 +54,16 @@ async function validate(page: string): Promise<string[]> {
   let unsupportedResource = false;
   await new HTMLRewriter()
     .on("meta", { element(element) {
-      if (element.getAttribute("name")?.toLowerCase() === "schemaversion") {
-        versions.push(element.getAttribute("content"));
+      if (attribute(element, "name")?.toLowerCase() === "schemaversion") {
+        versions.push(attribute(element, "content"));
       }
     } })
     .on("head meta", { element(element) {
-      if (element.getAttribute("name")?.toLowerCase() === "schemaversion") headVersions++;
+      if (attribute(element, "name")?.toLowerCase() === "schemaversion") headVersions++;
     } })
-    .on(".report", { element() { reportRoots++; } })
+    .on("*", { element(element) {
+      if (attribute(element, "class")?.split(/[\t\n\f\r ]+/).includes("report")) reportRoots++;
+    } })
     .on("base", { element() { hasBase = true; } })
     // Only href/src have portable-file readers. Reject alternate selection and
     // embedded documents rather than guess at URL lists or nested resources.
@@ -62,17 +71,17 @@ async function validate(page: string): Promise<string[]> {
       element() { unsupportedResource = true; },
     })
     .on("meta[http-equiv]", { element(element) {
-      if (element.getAttribute("http-equiv")?.toLowerCase() === "refresh") unsupportedResource = true;
+      if (attribute(element, "http-equiv")?.toLowerCase() === "refresh") unsupportedResource = true;
     } })
     .on("link, script", { element(element) {
-      const path = element.getAttribute(element.tagName === "script" ? "src" : "href");
+      const path = attribute(element, element.tagName === "script" ? "src" : "href");
       if (path !== null) links.push(path);
     } })
     .on("[href], [src]", { element(element) {
-      for (const attribute of ["href", "src"]) {
-        const value = element.getAttribute(attribute);
+      for (const attributeName of ["href", "src"]) {
+        const value = attribute(element, attributeName);
         if (value !== null && !value.startsWith("#") &&
-            !(attribute === "href" && element.tagName === "a" && /^https?:\/\//i.test(value))) {
+            !(attributeName === "href" && element.tagName === "a" && /^https?:\/\//i.test(value))) {
           localReferences.push(value);
         }
       }
@@ -129,6 +138,7 @@ async function validate(page: string): Promise<string[]> {
   for (const m of exempt.matchAll(/#[0-9a-fA-F]{3,8}\b/g)) {
     const at = m.index ?? 0;
     const before = exempt.slice(Math.max(0, at - 8), at);
+    if (before.endsWith("&") && decodeHTMLAttribute(`&${m[0]}`) !== `&${m[0]}`) continue;
     if (before.includes('href="') || before.includes("href='")) continue; // an anchor
     const tail = exempt.slice(at, at + 40).split("\n")[0];
     fail(`raw colour ${tail} outside <pre>/<code>. Use a token class instead.`);

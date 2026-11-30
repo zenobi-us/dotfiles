@@ -16,6 +16,11 @@ The identifier does not version prose, images, evidence records or theme release
 The validator rejects unknown, empty, missing-content and duplicate explicit
 metadata. It never falls back to historical detection after an explicit identifier.
 HTML attribute order, case and quoting do not change version selection.
+Decode HTML character references once, using HTML attribute rules, before
+metadata, report-root identity, resource-policy and URL decisions. Decimal,
+hexadecimal and named references have their browser meanings. Encoded explicit
+metadata cannot become historical input. Misplaced metadata also rejects.
+Validation reads the original bytes without rewriting encoded attributes.
 
 ## Structure and portable files
 

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Fix ST2 and SP2: decode HTML attribute references before metadata, report-root identity and resource URL checks. Reject encoded refresh and invalid explicit versions without historical fallback. Preserve encoded local files, HTTP(S) citations and all package bytes. Use the full `entities@6.0.1` HTML attribute decoder.
+
 - Fix ST1 and SP1: reject unsupported browser resource selection and embedded documents. Keep portable `href`/`src` files and external HTTP(S) anchor citations. Cover remote, missing and escaping alternate resources through public commands without writes.
 
 - Fix evidence argument errors at the Crust router boundary. Missing arguments and invalid flags now exit 2. With --json, they emit one collect-evidence/v1 error record with success false and code 2. Other report commands retain their existing error behavior.

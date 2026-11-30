@@ -14,6 +14,10 @@ Use packaged files through `href` and `src` only. Do not use `srcset`,
 `formaction`, or `xlink:href`. Embedded documents (`object`, `embed`, `iframe`,
 `frame`, `applet`) and meta refresh are unsupported. This restriction applies
 even to local URLs. External HTTP(S) anchor citations remain allowed.
+HTML character references in metadata, report-root classes and resource URLs
+use decoded HTML attribute values. For example, `&amp;` in a URL means `&`,
+not part of a filename. Encoding does not bypass refresh or version checks.
+Validation does not rewrite authored attribute values.
 
 ## Head
 

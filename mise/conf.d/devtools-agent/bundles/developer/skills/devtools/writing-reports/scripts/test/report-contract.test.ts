@@ -62,6 +62,13 @@ for (const metadata of [
   '<meta name="schemaVersion">',
   marker + marker,
   '</head><body>' + marker,
+  '<meta name="schemaVers&#x69;on" content="html-evidence-report/v99">',
+  '<meta name="schemaVers&#105;on" content="html-evidence-report&sol;v99">',
+  '<meta name="schemaVersion" content="html-evidence-report/v&#57;9">',
+  '<meta name="schemaVers&#105;on">',
+  '<meta name="schemaVers&#x69;on" content="">',
+  marker + '<meta name="schemaVers&#105;on" content="html-evidence-report&sol;v1">',
+  '</head><body><meta name="schemaVers&#x69;on" content="html-evidence-report&sol;v1">',
 ]) {
   test(`unknown, missing or duplicate explicit metadata rejects without writes: ${metadata}`, async () => {
     const root = await mkdtemp(join(tmpdir(), "report-rejection-"));
@@ -79,7 +86,7 @@ for (const metadata of [
   });
 }
 
-for (const change of ["outside", "missing", "symlink", "internal-symlink", "base", "order"]) {
+for (const change of ["outside", "missing", "symlink", "internal-symlink", "base", "order", "encoded-root"]) {
   test(`nonportable ${change} input rejects without modifying content or assets`, async () => {
     const root = await mkdtemp(join(tmpdir(), "report-portability-"));
     try {
@@ -95,6 +102,7 @@ for (const change of ["outside", "missing", "symlink", "internal-symlink", "base
       }
       if (change === "base") source = source.replace("<head>", '<head><base href="https://example.org/">');
       if (change === "order") source = source.replace("assets/theme/v1/tokens.css", "ASSET").replace("assets/theme/v1/base.css", "assets/theme/v1/tokens.css").replace("ASSET", "assets/theme/v1/base.css");
+      if (change === "encoded-root") source = source.replace("</body>", '<div class="rep&#111;rt"></div></body>');
       await Bun.write(page, source);
       const before = await snapshot(directory);
       expect((await invoke("validate-report.ts", [page])).code).toBe(1);
@@ -141,6 +149,9 @@ for (const markup of [
   '<form action="https://example.org/submit"></form>',
   '<button formaction="https://example.org/submit">Submit</button>',
   '<meta http-equiv="refresh" content="0;url=https://example.org/">',
+  '<meta http-equiv="refr&#x65;sh" content="0;url=https://example.org/">',
+  '<meta http-equiv="refr&#101;sh" content="0;url=https://example.org/">',
+  '<meta http-equiv="&#114efresh" content="0;url=https://example.org/">',
 ]) {
   test(`unsupported resource syntax rejects without writes: ${markup}`, async () => {
     const root = await mkdtemp(join(tmpdir(), "report-resource-syntax-"));
@@ -169,3 +180,35 @@ test("external HTTP(S) citations remain portable without changing bytes", async 
     expect(await snapshot(directory)).toEqual(before);
   } finally { await rm(root, { recursive: true, force: true }); }
 });
+
+test("decoded metadata, report identity and portable URLs retain browser semantics without writes", async () => {
+  const root = await mkdtemp(join(tmpdir(), "report-entities-"));
+  try {
+    const directory = await fixture(root);
+    const page = join(directory, "index.html");
+    await Bun.write(join(directory, "files/a&b.txt"), "Authored companion.");
+    await Bun.write(page, (await Bun.file(page).text())
+      .replace(marker, '<meta name="schemaVers&#105;on" content="html-evidence-report&sol;v&#49;">')
+      .replace('class="report"', 'class="rep&#x6f;rt"')
+      .replaceAll("assets/theme/v1/", "assets&sol;theme&sol;v1&sol;")
+      .replaceAll("shots/10-example.png", "shots&sol;10-example.png")
+      .replace("</body>", '<a href="files/a&amp;b.txt">Companion</a><a href="https&colon;&sol;&sol;example.org/?a=1&amp;b=2">Citation</a></body>'));
+    const before = await snapshot(directory);
+    expect((await invoke("report-cli.ts", ["validate", page])).code).toBe(0);
+    expect(await snapshot(directory)).toEqual(before);
+  } finally { await rm(root, { recursive: true, force: true }); }
+});
+
+for (const href of ["files&sol;&period;&period;&sol;&period;&period;&sol;outside.txt", "&sol;&sol;example.org/remote", "https&colon;&sol;&sol;example.org/image.png"]) {
+  test(`decoded nonportable resource rejects without writes: ${href}`, async () => {
+    const root = await mkdtemp(join(tmpdir(), "report-entity-url-"));
+    try {
+      const directory = await fixture(root);
+      const page = join(directory, "index.html");
+      await Bun.write(page, (await Bun.file(page).text()).replace('src="shots/10-example.png"', `src="${href}"`));
+      const before = await snapshot(directory);
+      expect((await invoke("validate-report.ts", [page])).code).toBe(1);
+      expect(await snapshot(directory)).toEqual(before);
+    } finally { await rm(root, { recursive: true, force: true }); }
+  });
+}
