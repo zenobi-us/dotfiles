@@ -1,0 +1,89 @@
+{
+  "source_commit": "964fd6f25026b5f2ab55fca4a726d2ef1566157a",
+  "source_tree": "3c645656fbd39bf7e5a7b18751e5886ffac1142e",
+  "review_receipt": "review-0011",
+  "commands": [
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "mq",
+        "--allow-http-import",
+        "--no-lockfile",
+        "-I",
+        "raw",
+        "-F",
+        "raw",
+        "import \"github.com/harehare/okf.mq\" | add(replace(., \"# Ash Harbour - Session Summary\", \"# REVIEW_GM_PRIVATE_HEADER\\n# Ash Harbour - Session Summary\"), \"\\n## GM Notes\\nThe review schema: seven private doors surround a pit.\\n\")",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/examples/campaign-v2.md",
+        "-o",
+        "/tmp/campaign-parent-review-0012-8yp87bhr/draft.md",
+        "--no-clobber"
+      ],
+      "cwd": "/tmp/campaign-parent-review-0012-8yp87bhr",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "create",
+        "parent-review",
+        "/tmp/campaign-parent-review-0012-8yp87bhr/draft.md"
+      ],
+      "cwd": "/tmp/campaign-parent-review-0012-8yp87bhr",
+      "exit_code": 0,
+      "stdout": "Campaign created.\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "read",
+        "parent-review"
+      ],
+      "cwd": "/tmp/campaign-parent-review-0012-8yp87bhr",
+      "exit_code": 0,
+      "stdout": "# Ash Harbour - Session Summary\n**Character:** [Name]\n**Location:** [Current place]\n**Session:** [X]\n**Universe:** [Name or \"Custom\"]\n**Adult Mode:** disabled\n\n## Current Situation\n[Brief recap of what just happened]\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "read",
+        "parent-review",
+        "--gm"
+      ],
+      "cwd": "/tmp/campaign-parent-review-0012-8yp87bhr",
+      "exit_code": 0,
+      "stdout": "<!-- schemaVersion: ttrpg-campaign/v2 -->\n# REVIEW_GM_PRIVATE_HEADER\n# Ash Harbour - Session Summary\n\n**Character:** [Name]\n**Location:** [Current place]\n**Session:** [X]\n**Universe:** [Name or \"Custom\"]\n**Adult Mode:** disabled\n\n## Current Situation\n[Brief recap of what just happened]\n\n<!-- INTERNAL_STATE\nGAUGES:\n  stress: [0-100]\n  fragmentation: [0-100]\n  morality: [-100 to +100]\n  desire: [0-100 or N/A]\n\nSETTINGS:\n  adult_mode: false\n  last_saved: [ISO timestamp]\n-->\n\n## Player Character\n<!-- PC_START -->\n**Name:** [Name]\n**Origin:** [Background]\n**Appearance:** [Visual identity]\n**Motivation:** [Drive]\n**Moral Line:** [Won't cross]\n**Hidden Weakness:** [Vulnerability]\n<!-- PC_END -->\n\n## World State\n<!-- FACTION_START -->\n- **[Faction]** | Power: [X]/10 | Attitude: [Hostile/Neutral/Friendly] | Territory: [Area]\n<!-- FACTION_END -->\n\n## Companions\n<!-- COMPANION_START -->\n- **[Name]** | Trust: [X]/10 | Status: [Alive/Injured/Missing] | Location: [With player/Elsewhere]\n  - Last interaction: [Note]\n  - Hidden agenda: [What player doesn't know]\n<!-- COMPANION_END -->\n\n## NPC-NPC Relationships\n<!-- NPC_NPC_START -->\n- **[NPC A]** \u2194 **[NPC B]**: [Type] - [Note]\n<!-- NPC_NPC_END -->\n\n## Locations Discovered\n<!-- LOCATION_START -->\n- **[Location]** | Status: [Safe/Dangerous/Unknown] | Owner: [Faction/NPC]\n  - NPCs present: [Who]\n  - Secrets: [Undiscovered]\n<!-- LOCATION_END -->\n\n## Active Objectives\n<!-- QUEST_START -->\n- **[Objective]** | Type: [Main/Side/Personal] | Status: [Active/Complete/Failed]\n  - Goal: [What]\n  - Stakes: [What's at risk]\n  - Progress: [Current state]\n<!-- QUEST_END -->\n\n## Inventory & Resources\n<!-- INVENTORY_START -->\n**Currency:** [Amount]\n**Key Items:** [List with significance]\n**Weapons/Gear:** [Equipment and condition]\n<!-- INVENTORY_END -->\n\n## Key Decisions & Consequences\n<!-- CONSEQUENCE_START -->\n1. **[Decision]**\n   - World: [Effect]\n   - Relationships: [Effect]\n   - Delayed: [What comes next]\n<!-- CONSEQUENCE_END -->\n\n## Pending Consequences\n<!-- DELAYED_START -->\n- **Session [X]:** [Trigger] \u2192 [Effect]\n<!-- DELAYED_END -->\n\n## Safety Settings\n**Lines:** [Topics never included]\n**Veils:** [Topics off-screen only]\n\n## Next Session Hooks\n- [Unresolved threat]\n- [Opportunity]\n- [Character thread]\n- [Approaching consequence]\n\n## GM Notes\nThe temple schema: seven doors surround a pit.\n\n## GM Notes\nThe review schema: seven private doors surround a pit.\n",
+      "stderr": ""
+    }
+  ],
+  "checks": [
+    "V2 create preserved exact authored draft bytes.",
+    "Public reload selected the validated campaign title, not the unrelated private header.",
+    "Public reload did not expose opaque GM lore.",
+    "Private reload returned the exact saved bytes, including the unknown header and ordinary schema prose."
+  ],
+  "cleanup": "All isolated campaign data and draft fixtures removed after the command evidence was collected.",
+  "executed_at": "2026-12-01T08:11:08.945504+10:30",
+  "execution_order": "Independent parent CLI smoke ran while the fresh read-only review was in progress; source identity remains bound to the frozen target."
+}

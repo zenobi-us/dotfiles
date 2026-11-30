@@ -67,3 +67,13 @@ The typed delivery was acknowledged. Fixer terminal removal and owned-process sh
 ## Publication provenance
 
 Fix result `fix-0008`, parent completion `fix-complete-0009`, their evidence and the current projections were committed in shared-base commit `5b47a43e769ea3a7442f3b1e5ace171b4ec275dc` by a concurrent domain-records publication. The publisher reported the shared-index race; the commit-path history identifies that commit. Original fix events and artifacts remain unchanged. The duplicate parent commit produced no new commit. No reset, history rewrite or duplicate artifact staging was performed.
+
+## Latest independent review: review-0011
+
+- **Verdict:** FAILURE at `964fd6f25026b5f2ab55fca4a726d2ef1566157a` on `2026-11-30T21:47:36.688Z`. [Artifact](../artifacts/reviews/review-review-0011.md) · [Result](../events/review-0011.yaml) · [Completion](../events/review-complete-0012.yaml).
+- **Current findings:** Standards S-002 (P2); Spec P-004 and P-005 (P2); additional command review R-001 (P2). Full findings remain only in the immutable artifact.
+- **Resolved prior findings:** S-001, P-001, P-002, P-003. The original FAILURE remains historical and bound to its old source.
+- **Validation:** 5 command tests and 410 assertions pass. Public manifest validation and v1/v2 resolution pass. The reviewer recorded 102 plus 14 actual command observations; those observations establish safety-field blockers despite the passing regression suite. [Independent parent smoke](../artifacts/evidence/parent-review-smoke-0012.json) records four commands confirming exact V2 creation, title privacy and exact private reload.
+- **Limits:** No static typecheck; the known LSP prerequisite failure was not repeated. P-004 is inspected recovery guidance, not an observed interactive disclosure.
+- **Lifecycle:** Typed delivery acknowledged. Main and both auxiliary reviewer terminals closed; owned-process shutdown independently confirmed. Source remains clean and unchanged. Ticket verdict comment appended; held claim retained.
+- **Integration:** No merge, push, source mutation or ticket completion. Fix the current usable FAILURE findings before a new independent review.
