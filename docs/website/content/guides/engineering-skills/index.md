@@ -6,7 +6,19 @@ order: 0
 updated: "2026-11-30"
 ---
 
-Resolve context first. Use planning skills to clarify the work, the ticket skill to record it, and `worktree` to deliver it.
+I put this guide together with a clanker in order to help others understand the collection of skills and cli tools that come together to
+form the workflow I commonly follow when working on ai driven and assisted tasks.
+
+The workflow is underpinned by two major concepts:
+
+- **shared context**: This is a storage strategy. Think of it as an overlay file system (it's not really) that allows me to store my own llm context files outside (or inside) the repo I'm working on. This can be AGENTS.md, plans and tasks, research notes, reports, work evidence receipts, and more.
+- **tickets**: Some tasks can just be clanked out in one session. It's surprising what the limit on that is. But it's also surprising how easily you'd end up being blindsided by edge cases that require side quests. "Tickets" refers to a system of documents that can be related to each other in order to describe work that must happen in a certain order, with required outcomes. There's `idea`, `initiative`, `task`, `research`, `review`, etc.
+
+There's a bunch of other supporting skills under and alongside these two concepts, but I normally think in the above concepts first.
+
+Every repo can either have `shared` or `repository` context. Which describes where the files are stored. [Resd more](/guides/engineering-skills/explanation/skill-boundaries/#storage). Inside the resolved shared-context, tickets describe where their various artifacts live, initiatives and tasks can be local markdown in the resolved context or they can live on a remote tracker like Github or Jira.
+
+A large portion of how this works is evolved from Matt Pococks skills, and largely modified to support the idea that my alignment and evidence may not live in the same repo that I'm working on.
 
 You do not need the whole workflow for every task. Start at the point that matches what you already have.
 
