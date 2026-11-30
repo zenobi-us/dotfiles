@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Fix ST1 and SP1: reject unsupported browser resource selection and embedded documents. Keep portable `href`/`src` files and external HTTP(S) anchor citations. Cover remote, missing and escaping alternate resources through public commands without writes.
+
 - Fix evidence argument errors at the Crust router boundary. Missing arguments and invalid flags now exit 2. With --json, they emit one collect-evidence/v1 error record with success false and code 2. Other report commands retain their existing error behavior.
 - Add public-command regressions for missing arguments, unknown flags, invalid boolean values, plain errors, help and existing report commands.
 
@@ -16,3 +18,4 @@
 - Keep a read-only reader for the unversioned v1-asset template.
 - Reject broken, escaping and reordered portable links without changing bytes.
 - Preserve immutable v1 assets. No report conversion is declared.
+

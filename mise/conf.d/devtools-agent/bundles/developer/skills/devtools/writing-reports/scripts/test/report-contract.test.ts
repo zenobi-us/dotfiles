@@ -102,3 +102,70 @@ for (const change of ["outside", "missing", "symlink", "internal-symlink", "base
     } finally { await rm(root, { recursive: true, force: true }); }
   });
 }
+
+for (const resource of ["https://example.org/remote.png", "shots/missing.png", "../outside.png"]) {
+  for (const markup of [
+    `<img srcset="${resource} 2x">`,
+    `<source srcset='${resource} 2x'>`,
+    `<link imagesrcset="${resource} 2x">`,
+    `<object data="${resource}"></object>`,
+    `<video poster="${resource}"></video>`,
+  ]) {
+    test(`alternate browser resource rejects without writes: ${markup}`, async () => {
+      const root = await mkdtemp(join(tmpdir(), "report-selection-"));
+      try {
+        const directory = await fixture(root);
+        const page = join(directory, "index.html");
+        const source = await Bun.file(page).text();
+        const changed = markup.startsWith("<img ")
+          ? source.replace('src="shots/10-example.png"', `src="shots/10-example.png" SRCSET='${resource} 2x'`)
+          : source.replace("</body>", `${markup}</body>`);
+        await Bun.write(page, changed);
+        const before = await snapshot(directory);
+        const result = await invoke("validate-report.ts", [page]);
+        expect(result.code).toBe(1);
+        expect(result.out).toContain("unsupported browser resource");
+        expect(await snapshot(directory)).toEqual(before);
+      } finally { await rm(root, { recursive: true, force: true }); }
+    });
+  }
+}
+
+for (const markup of [
+  '<img srcset="shots/10-example.png 2x">',
+  '<iframe srcdoc="<img src=https://example.org/remote.png>"></iframe>',
+  '<embed src="shots/10-example.png">',
+  '<svg><image xlink:href="https://example.org/remote.png"/></svg>',
+  '<body background="https://example.org/remote.png">',
+  '<a href="#notdone" ping="https://example.org/ping">Citation</a>',
+  '<form action="https://example.org/submit"></form>',
+  '<button formaction="https://example.org/submit">Submit</button>',
+  '<meta http-equiv="refresh" content="0;url=https://example.org/">',
+]) {
+  test(`unsupported resource syntax rejects without writes: ${markup}`, async () => {
+    const root = await mkdtemp(join(tmpdir(), "report-resource-syntax-"));
+    try {
+      const directory = await fixture(root);
+      const page = join(directory, "index.html");
+      await Bun.write(page, (await Bun.file(page).text()).replace("</body>", `${markup}</body>`));
+      const before = await snapshot(directory);
+      const result = await invoke("validate-report.ts", [page]);
+      expect(result.code).toBe(1);
+      expect(result.out).toContain("unsupported browser resource");
+      expect(await snapshot(directory)).toEqual(before);
+    } finally { await rm(root, { recursive: true, force: true }); }
+  });
+}
+
+test("external HTTP(S) citations remain portable without changing bytes", async () => {
+  const root = await mkdtemp(join(tmpdir(), "report-citations-"));
+  try {
+    const directory = await fixture(root);
+    const page = join(directory, "index.html");
+    await Bun.write(page, (await Bun.file(page).text()).replace("</body>",
+      '<a href="https://example.org/reference">HTTPS citation</a><a href="http://example.org/reference">HTTP citation</a></body>'));
+    const before = await snapshot(directory);
+    expect((await invoke("report-cli.ts", ["validate", page])).code).toBe(0);
+    expect(await snapshot(directory)).toEqual(before);
+  } finally { await rm(root, { recursive: true, force: true }); }
+});

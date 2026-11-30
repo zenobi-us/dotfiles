@@ -7,6 +7,14 @@ cover `body` alone.
 Every class below comes from `assets/report/v1/report.css`. Use these. Do not
 invent a class, and never add a `<style>` block or a `style` attribute.
 
+## Portable resource boundary
+
+Use packaged files through `href` and `src` only. Do not use `srcset`,
+`imagesrcset`, `poster`, `data`, `srcdoc`, `background`, `ping`, `action`,
+`formaction`, or `xlink:href`. Embedded documents (`object`, `embed`, `iframe`,
+`frame`, `applet`) and meta refresh are unsupported. This restriction applies
+even to local URLs. External HTTP(S) anchor citations remain allowed.
+
 ## Head
 
 Three stylesheets, in this order, then the lightbox:
@@ -200,3 +208,4 @@ The [report definition](html-evidence-report-v1.md) owns this structure.
 Existing unversioned v1-asset reports remain readable without modification.
 The validator rejects unknown or duplicate metadata and nonportable local links.
 Evidence exports use their producer definitions, not this template contract.
+

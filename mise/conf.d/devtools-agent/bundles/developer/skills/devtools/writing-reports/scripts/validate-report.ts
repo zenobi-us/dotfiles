@@ -44,6 +44,7 @@ async function validate(page: string): Promise<string[]> {
   const links: string[] = [];
   const localReferences: string[] = [];
   let hasBase = false;
+  let unsupportedResource = false;
   await new HTMLRewriter()
     .on("meta", { element(element) {
       if (element.getAttribute("name")?.toLowerCase() === "schemaversion") {
@@ -55,6 +56,14 @@ async function validate(page: string): Promise<string[]> {
     } })
     .on(".report", { element() { reportRoots++; } })
     .on("base", { element() { hasBase = true; } })
+    // Only href/src have portable-file readers. Reject alternate selection and
+    // embedded documents rather than guess at URL lists or nested resources.
+    .on("[srcset], [imagesrcset], [poster], [data], [srcdoc], [background], [ping], [action], [formaction], [xlink\\:href], object, embed, iframe, frame, applet", {
+      element() { unsupportedResource = true; },
+    })
+    .on("meta[http-equiv]", { element(element) {
+      if (element.getAttribute("http-equiv")?.toLowerCase() === "refresh") unsupportedResource = true;
+    } })
     .on("link, script", { element(element) {
       const path = element.getAttribute(element.tagName === "script" ? "src" : "href");
       if (path !== null) links.push(path);
@@ -77,6 +86,7 @@ async function validate(page: string): Promise<string[]> {
     return ["not a supported HTML evidence report: expected one .report root and the four v1 asset links in order."];
   }
   if (hasBase) return ["a <base> element changes portable link resolution. Remove it before validation."];
+  if (unsupportedResource) return ["unsupported browser resource construct. Use packaged href/src files from the report markup vocabulary."];
   const canonicalRoot = await realpath(root);
   for (const reference of localReferences) {
     let path: string;

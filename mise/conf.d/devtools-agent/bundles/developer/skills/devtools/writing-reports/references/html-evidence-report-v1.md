@@ -42,6 +42,14 @@ outside code examples. The validator retains the existing template checks.
 Report text and opaque images do not need separate identifiers. Companion formats
 remain owned by their producers. Do not add report metadata to those files.
 
+Only `href` and `src` carry resource URLs in the supported markup. The validator
+rejects `srcset`, `imagesrcset`, `poster`, `data`, `srcdoc`, `background`,
+`ping`, `action`, `formaction`, and `xlink:href`, even when their URLs are local.
+Embedded documents (`object`, `embed`, `iframe`, `frame`, `applet`) and meta
+refresh are unsupported. Use one packaged screenshot through `img[src]`; do not
+add alternate browser-selected resources. External HTTP(S) anchor citations
+remain allowed. These rules also apply to the historical reader.
+
 ## Historical input and safety
 
 The explicitly supported historical format is the unversioned v1-asset template.
@@ -64,3 +72,4 @@ record identities and immutable assets. JSON export uses `collect-evidence/v2`;
 its HTML is the collector's export, not `html-evidence-report/v1`.
 Use the collector validator for that export, not the template report validator.
 The manifest references those owners rather than redefining their contracts.
+
