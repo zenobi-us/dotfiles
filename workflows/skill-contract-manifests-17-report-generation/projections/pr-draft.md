@@ -67,3 +67,13 @@ Source is clean and committed. Not merged or pushed. Ticket remains claimed.
 - Portable report package: ../evidence/implementation-0002/report.tar.gz
 - Browser observations: ../evidence/implementation-0002/browser-check.txt
 - Lightbox screenshot: ../evidence/implementation-0002/lightbox.png
+
+## Latest independent review
+
+Verdict: FAILURE for source `f1ad37f1215e34f54ca0e41781888ade81da0d5b`. Review base: `b73840bb46b1bcbfc52841574fa229f6795c8735`.
+
+[Immutable review](../artifacts/reviews/review-review-0005.md). [Review result](../events/review-0005.yaml). [Parent completion](../events/review-complete-0006.yaml).
+
+Open findings: ST1 and SP1. The two axes identify one alternate-resource portability defect. No findings are resolved. The earlier snapshot records implementation-time state; this section records the current review state.
+
+Validation: 18 tests passed; actual report generation, historical readers and relocation checks passed. The owning validator incorrectly accepted a remote image srcset. Parent baseline report validation passed. Source remains unchanged. No merge or push ran.
