@@ -1,0 +1,240 @@
+{
+  "source_commit": "718bd1df693d564556b37c13cbb68b8bcf439a44",
+  "source_tree": "6a7f88a761747efff68f5f17f973edc9c19ea025",
+  "event_matches_transport": true,
+  "artifact_checks": [
+    {
+      "bytes": 51501,
+      "kind": "artifact",
+      "media_type": "application/json",
+      "ref": "workflows/skill-contract-manifests-19-godot-preferences/artifacts/evidence/fix-0008/commands.json",
+      "sha256": "f6477d97bf77c96f79b103294fa29d66665b915d03f2a26d65717caaa834bc30",
+      "store": "repository"
+    },
+    {
+      "bytes": 4780,
+      "kind": "artifact",
+      "media_type": "application/json",
+      "ref": "workflows/skill-contract-manifests-19-godot-preferences/artifacts/evidence/fix-0008/persisted-content.json",
+      "sha256": "70331e56484bd754cf7cf9538d18cbc590ab177b06c8a763d902ad486666c4c9",
+      "store": "repository"
+    },
+    {
+      "bytes": 2650,
+      "kind": "artifact",
+      "media_type": "application/json",
+      "ref": "workflows/skill-contract-manifests-19-godot-preferences/artifacts/evidence/fix-0008/resources.json",
+      "sha256": "c27a59fba67c3a97cb152481a4da116513921a57d8ce6e200bec68c667d2d729",
+      "store": "repository"
+    },
+    {
+      "bytes": 921,
+      "kind": "artifact",
+      "media_type": "application/json",
+      "ref": "workflows/skill-contract-manifests-19-godot-preferences/artifacts/evidence/fix-0008/source.json",
+      "sha256": "dab23b3f57210d01c3caeddd184239a99bf5d1b51b10ef33edcb0055a9477f86",
+      "store": "repository"
+    },
+    {
+      "bytes": 3977,
+      "kind": "snapshot",
+      "media_type": "text/markdown",
+      "ref": "workflows/skill-contract-manifests-19-godot-preferences/artifacts/snapshots/pr-draft-fix-0008.md",
+      "sha256": "717de2fd8ce621ac0342ac08e8e61ff68dace267674420fb2b2b7692843b5c5f",
+      "store": "repository"
+    }
+  ],
+  "transport_sha256": "e1681cf64f3c41ff20a9199568c9ae732ad49a895c76f95bf672fd98645d8ecb",
+  "source_inspection": {
+    "historyValid": true,
+    "dirty": false,
+    "commit": "718bd1df693d564556b37c13cbb68b8bcf439a44",
+    "tree": "6a7f88a761747efff68f5f17f973edc9c19ea025"
+  },
+  "parent_regression": {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "test",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-mentor/scripts/preferences.test.ts"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences",
+    "exit_code": 0,
+    "tests_passed": 9,
+    "assertions": 73
+  },
+  "parent_smoke": [
+    {
+      "argv": [
+        "/home/zenobius/.local/share/mise/installs/bun/latest/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-mentor/scripts/preferences.ts",
+        "merge",
+        "/tmp/../c/game",
+        "{\"mode\":\"mentor\"}"
+      ],
+      "cwd": "/tmp",
+      "exit_code": 0,
+      "stdout": "{\"schemaVersion\":\"godot-project-preferences/v1\",\"project\":\"C:/game\",\"mode\":\"mentor\"}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/home/zenobius/.local/share/mise/installs/bun/latest/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-mentor/scripts/preferences.ts",
+        "read",
+        "/tmp/../c/game"
+      ],
+      "cwd": "/tmp",
+      "exit_code": 0,
+      "stdout": "{\"schemaVersion\":\"godot-project-preferences/v1\",\"project\":\"C:/game\",\"mode\":\"mentor\"}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/home/zenobius/.local/share/mise/installs/bun/latest/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-mentor/scripts/preferences.ts",
+        "path",
+        "/tmp/godot-parent-fixed-game"
+      ],
+      "cwd": "/tmp",
+      "exit_code": 0,
+      "stdout": "/tmp/godot-fix-parent-tB9I9w/.godot-prompter/state/7722baf3ba23128b.json\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/home/zenobius/.local/share/mise/installs/bun/latest/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-mentor/scripts/preferences.ts",
+        "read",
+        "/tmp/godot-parent-fixed-game"
+      ],
+      "cwd": "/tmp",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Unsupported or invalid preference contract.\n"
+    },
+    {
+      "argv": [
+        "/home/zenobius/.local/share/mise/installs/bun/latest/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-mentor/scripts/preferences.ts",
+        "merge",
+        "/tmp/godot-parent-fixed-game",
+        "{\"mode\":\"normal\"}"
+      ],
+      "cwd": "/tmp",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Failed source content validation.\n"
+    },
+    {
+      "argv": [
+        "/home/zenobius/.local/share/mise/installs/bun/latest/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-mentor/scripts/preferences.ts",
+        "read",
+        "/tmp/godot-parent-fixed-game"
+      ],
+      "cwd": "/tmp",
+      "exit_code": 0,
+      "stdout": "{\"project\":\"/tmp/godot-parent-fixed-game\",\"section_offer\":\"declined\",\"authored\":{\"keep\":true}}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/home/zenobius/.local/share/mise/installs/bun/latest/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-mentor/scripts/preferences.ts",
+        "merge",
+        "/tmp/godot-parent-fixed-game",
+        "{\"mode\":\"normal\"}"
+      ],
+      "cwd": "/tmp",
+      "exit_code": 0,
+      "stdout": "{\"project\":\"/tmp/godot-parent-fixed-game\",\"section_offer\":\"declined\",\"authored\":{\"keep\":true},\"schemaVersion\":\"godot-project-preferences/v1\",\"mode\":\"normal\"}\n",
+      "stderr": ""
+    }
+  ],
+  "smoke_checks": {
+    "canonical_path_roundtrip": true,
+    "tagged_legacy_read_rejected": true,
+    "tagged_legacy_merge_rejected_unchanged": true,
+    "untagged_legacy_merge_preserves_authored_data": true
+  },
+  "shutdown": {
+    "schemaVersion": "muxer-resource-report/v2",
+    "manifest": {
+      "schemaVersion": "muxer-run/v2",
+      "runId": "f6b47f56-1427-4c78-8853-b8e649dbbc05",
+      "muxer": "herdr-app",
+      "agent": "omp",
+      "target": "t2xh",
+      "createdAt": "2026-11-30T11:21:11.233Z",
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences",
+      "operationId": "f6b47f56-1427-4c78-8853-b8e649dbbc05"
+    },
+    "resources": {
+      "schemaVersion": "muxer-resources/v2",
+      "runId": "f6b47f56-1427-4c78-8853-b8e649dbbc05",
+      "observedAt": "2026-11-30T11:30:06.043Z",
+      "processes": [
+        {
+          "pid": 3475183,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "12674759",
+          "command": "omp",
+          "parentPid": 3474378,
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences",
+          "state": "stopped"
+        },
+        {
+          "pid": 3477542,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "12675532",
+          "command": "omp",
+          "parentPid": 3475183,
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences",
+          "state": "stopped"
+        },
+        {
+          "pid": 3494314,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "12684242",
+          "command": "omp daemon brok",
+          "parentPid": 3475183,
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences",
+          "state": "stopped"
+        },
+        {
+          "pid": 3494359,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "12684247",
+          "command": "omp",
+          "parentPid": 3494314,
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences",
+          "state": "stopped"
+        },
+        {
+          "pid": 3519749,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "12703402",
+          "command": "bun",
+          "parentPid": 3477542,
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+          "state": "stopped"
+        }
+      ],
+      "shutdown": "confirmed"
+    }
+  },
+  "terminal_removed": true,
+  "tab_removal_observed": true,
+  "resolved_finding_ids": [
+    "SPEC-1",
+    "SPEC-2"
+  ],
+  "unresolved_finding_ids": [],
+  "review_required": true,
+  "publication": {
+    "pushed": false
+  }
+}

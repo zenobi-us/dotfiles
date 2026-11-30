@@ -23,3 +23,5 @@ Source 718bd1df693d564556b37c13cbb68b8bcf439a44, tree 6a7f88a761747efff68f5f17f9
 Validation: 9 owner tests pass; 73 assertions. Both exact review probes, bash syntax, and all three manifests pass. Actual persisted-content scenarios preserve legacy metadata and reject explicit legacy/v99 without byte changes. [Commands](../artifacts/evidence/fix-0008/commands.json); [proof](../artifacts/evidence/fix-0008/persisted-content.json); [snapshot](../artifacts/snapshots/pr-draft-fix-0008.md); [receipt](../events/fix-0008.yaml).
 
 Prior review-0005 FAILURE remains recorded but stale. Fresh review required. Open questions: none.
+
+Parent closure: [fix-complete-0009](../events/fix-complete-0009.yaml). Parent suite and owner smoke passed. Fixer terminal closed; owned process shutdown confirmed. Transport acknowledged. Source remains `718bd1df693d564556b37c13cbb68b8bcf439a44`; fresh review required.

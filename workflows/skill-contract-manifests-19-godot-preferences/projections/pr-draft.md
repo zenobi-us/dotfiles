@@ -42,7 +42,7 @@ Resolved findings: SPEC-1, SPEC-2. Unresolved selected findings: none. Latest re
 
 ## Merge and resources
 
-Not merged or pushed. Ticket claim and completion state remain unchanged. No owned services were started. Fixer terminal t2xh remains open for parent validation and closure; process shutdown remains pending.
+Not merged or pushed. Ticket claim and completion state remain unchanged. No owned services were started. The fixer terminal is closed; owned process shutdown is confirmed.
 
 ## Open questions
 
@@ -57,3 +57,7 @@ None.
 - workflows/skill-contract-manifests-19-godot-preferences/artifacts/evidence/fix-0008/resources.json
 - workflows/skill-contract-manifests-19-godot-preferences/artifacts/evidence/fix-0008/source.json
 
+
+## Parent completion
+
+[fix-complete-0009](../events/fix-complete-0009.yaml) validates the clean source and five artifact hashes. Parent regression suite: 9 pass, 73 assertions. Owner path roundtrip, explicit legacy rejection with unchanged bytes, and untagged legacy preservation pass. Delivery acknowledged. [Parent evidence](../artifacts/evidence/fix-0008/parent-validation.json). Fresh independent review is required.
