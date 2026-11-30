@@ -63,3 +63,7 @@ State: FIXED. No merge, push, claim transfer, ticket completion or formal review
 Parent validated [fix-0008](../events/fix-0008.yaml) against exact source `964fd6f25026b5f2ab55fca4a726d2ef1566157a` and recorded [fix-complete-0009](../events/fix-complete-0009.yaml). The [parent smoke evidence](../artifacts/evidence/parent-fix-smoke-0009.json) records 19 actual commands, including real archive creation and extracted save/reload/update.
 
 The typed delivery was acknowledged. Fixer terminal removal and owned-process shutdown are confirmed, completing the pending closure responsibility noted above. The source worktree remains available. All four finding IDs have fix evidence; independent review of the new source remains required. No merge, push or ticket completion occurred.
+
+## Publication provenance
+
+Fix result `fix-0008`, parent completion `fix-complete-0009`, their evidence and the current projections were committed in shared-base commit `5b47a43e769ea3a7442f3b1e5ace171b4ec275dc` by a concurrent domain-records publication. The publisher reported the shared-index race; the commit-path history identifies that commit. Original fix events and artifacts remain unchanged. The duplicate parent commit produced no new commit. No reset, history rewrite or duplicate artifact staging was performed.
