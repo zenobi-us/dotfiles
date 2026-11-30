@@ -67,3 +67,13 @@ FIXED. Source clean and committed. No merge, push, ticket completion or formal r
 - [Implementation completion](../events/start-complete-0003.yaml).
 - [Review start](../events/review-start-0004.yaml).
 
+
+## Independent review attempt 2
+
+Latest verdict: FAILURE for source `2d72b100cfc241914253d93eb5c275c7cc21e8f5`. Review base: `d46288f222c4e85b64a147b6883a4134bc6dcadf`.
+
+[Immutable review](../artifacts/reviews/review-review-0011.md). [Result](../events/review-0011.yaml). [Parent completion](../events/review-complete-0012.yaml).
+
+ST1/SP1 are resolved for their reported cases. Open findings: ST2 and SP2. Encoded HTML attribute values bypass resource-policy and explicit contract selection. Full findings remain only in the immutable artifact.
+
+Validation: 43 tests passed; actual owning commands exercised current/historical reports, relocation, rejection and package hashes. Browser checks proved decoded refresh and metadata semantics. Parent baseline validator passed. Source unchanged; all review-owned process shutdown confirmed after scoped approval. No merge or push performed. Earlier sections retain historical phase state.
