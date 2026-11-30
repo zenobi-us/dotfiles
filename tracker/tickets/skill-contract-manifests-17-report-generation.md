@@ -38,3 +38,5 @@ Exercise the changed behaviour through actual owning commands, not helper tests 
 - 2026-11-30T03:55:29.411Z — FAILURE. Reviewed commit `d56840e47ce9aa93d40558777fcd1b639745f22b`, tree `0eba44115c640ac4293242f8f4cda47e5c45e836`. [Independent review attempt 3](../../workflows/skill-contract-manifests-17-report-generation/artifacts/reviews/review-review-0017.md).
 
 - 2026-11-30: Review attempt 4 SUCCESS on commit `0571e7c4f0f9e76d96be9c47c299d7431fee2369`, tree `1fa38ae1d5792bcb4b36f164a7428030fa43b604`. Independent Standards and Spec axes report no blocking findings. See [immutable review](../../workflows/skill-contract-manifests-17-report-generation/artifacts/reviews/review-review-0023.md) and [receipt](../../workflows/skill-contract-manifests-17-report-generation/events/review-0023.yaml).
+
+- 2026-11-30: Resolution review attempt 5 SUCCESS on `f121d2374083f0ed151c336196e68510962fcc5d`, tree `1da8e5968953c6e773b1bff602b4297975cbf17c`. [Immutable review](../../workflows/skill-contract-manifests-17-report-generation/artifacts/reviews/review-review-0029.md). Both axes have no findings; 65 tests and 26 CLI scenarios passed.
