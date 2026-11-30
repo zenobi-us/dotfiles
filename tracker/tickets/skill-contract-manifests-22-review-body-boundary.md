@@ -7,7 +7,7 @@ sequence: 22
 title: Declare code-review storage boundaries
 triage: ready-for-agent
 type: enhancement
-work_status: "claimed"
+work_status: "completed"
 ---
 
 ## What to build
