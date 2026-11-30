@@ -7,6 +7,7 @@ import type { SkillDocumentContent } from "./src/lib/skill-document";
 import { skillMetadata, skillSource } from "./src/lib/skill-metadata";
 import { miseDocuments, miseModules } from "./src/lib/module-collections";
 import { guideFiles } from "./src/lib/guide-files";
+import { headingSlug } from "./src/lib/headings";
 import { z } from "zod";
 
 /** The agent bundles. The bundle pages read their skills, agents, hooks and manifests from here at build time. */
@@ -91,6 +92,50 @@ const entries = defineCollection({
     ...document,
     html: await compileDocument(context, document),
   }),
+});
+
+// Keep the repository-root documents canonical and resolve their mutual links to website pages.
+const designPages = [
+  {
+    file: "DESIGN.md",
+    slug: "design",
+    title: "Design reference",
+    description: "Visual style, semantic colours, typography, and compact layouts.",
+  },
+  {
+    file: "UI_FOUNDATION.md",
+    slug: "ui-foundation",
+    title: "UI foundation",
+    description: "Implementation boundaries, accessible interactions, and delivery checks.",
+  },
+];
+const designLinks = new Map(
+  designPages.map((page) => [
+    `https://github.com/zenobi-us/dotfiles/blob/master/${page.file}`,
+    {
+      href: `/design-system/${page.slug}/`,
+      headingPrefix: `doc-${headingSlug(page.file.replace(/\.md$/, ""))}-`,
+    },
+  ]),
+);
+const designDocuments = defineCollection({
+  name: "designDocuments",
+  directory: "../..",
+  include: designPages.map((page) => page.file),
+  schema: z.object({ content: z.string().min(1) }),
+  transform: async (document, context) => {
+    const page = designPages.find((candidate) => candidate.file === document._meta.filePath);
+    if (!page) throw new Error(`Unregistered design document: ${document._meta.filePath}`);
+    const source = `https://github.com/zenobi-us/dotfiles/blob/master/${page.file}`;
+    return {
+      ...page,
+      source,
+      html: await compileDocument(context, document, new URL(".", source).href, {
+        linkTargets: designLinks,
+        omitTitle: true,
+      }),
+    };
+  },
 });
 
 const guideInventory = guideFiles("content/guides");
@@ -388,6 +433,7 @@ export default defineConfig({
     sections,
     entries,
     guidePages,
+    designDocuments,
     redirectConfig,
     harnessSupport,
     bundlesHub,

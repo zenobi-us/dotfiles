@@ -14,7 +14,9 @@ import { Route as R404RouteImport } from './routes/404'
 import { Route as PageKindsRouteImport } from './routes/page-kinds'
 import { Route as BundlesIndexRouteImport } from './routes/bundles/index'
 import { Route as DesignSystemIndexRouteImport } from './routes/design-system/index'
+import { Route as DesignSystemDocumentRouteImport } from './routes/design-system/$document'
 import { Route as DesignSystemComponentsRouteImport } from './routes/design-system/components'
+import { Route as GuidesIndexRouteImport } from './routes/guides/index'
 import { Route as ModulesIndexRouteImport } from './routes/modules/index'
 import { Route as BundlesBundleIndexRouteImport } from './routes/bundles/$bundle/index'
 import { Route as GuidesGuideIndexRouteImport } from './routes/guides/$guide/index'
@@ -49,9 +51,19 @@ const DesignSystemIndexRoute = DesignSystemIndexRouteImport.update({
   path: '/design-system/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DesignSystemDocumentRoute = DesignSystemDocumentRouteImport.update({
+  id: '/design-system/$document',
+  path: '/design-system/$document',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DesignSystemComponentsRoute = DesignSystemComponentsRouteImport.update({
   id: '/design-system/components',
   path: '/design-system/components',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GuidesIndexRoute = GuidesIndexRouteImport.update({
+  id: '/guides/',
+  path: '/guides/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ModulesIndexRoute = ModulesIndexRouteImport.update({
@@ -103,9 +115,11 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/404': typeof R404Route
   '/page-kinds': typeof PageKindsRoute
+  '/design-system/$document': typeof DesignSystemDocumentRoute
   '/design-system/components': typeof DesignSystemComponentsRoute
   '/bundles/': typeof BundlesIndexRoute
   '/design-system/': typeof DesignSystemIndexRoute
+  '/guides/': typeof GuidesIndexRoute
   '/modules/': typeof ModulesIndexRoute
   '/bundles/$bundle/': typeof BundlesBundleIndexRoute
   '/guides/$guide/': typeof GuidesGuideIndexRoute
@@ -119,9 +133,11 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/404': typeof R404Route
   '/page-kinds': typeof PageKindsRoute
+  '/design-system/$document': typeof DesignSystemDocumentRoute
   '/design-system/components': typeof DesignSystemComponentsRoute
   '/bundles': typeof BundlesIndexRoute
   '/design-system': typeof DesignSystemIndexRoute
+  '/guides': typeof GuidesIndexRoute
   '/modules': typeof ModulesIndexRoute
   '/bundles/$bundle': typeof BundlesBundleIndexRoute
   '/guides/$guide': typeof GuidesGuideIndexRoute
@@ -136,9 +152,11 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/404': typeof R404Route
   '/page-kinds': typeof PageKindsRoute
+  '/design-system/$document': typeof DesignSystemDocumentRoute
   '/design-system/components': typeof DesignSystemComponentsRoute
   '/bundles/': typeof BundlesIndexRoute
   '/design-system/': typeof DesignSystemIndexRoute
+  '/guides/': typeof GuidesIndexRoute
   '/modules/': typeof ModulesIndexRoute
   '/bundles/$bundle/': typeof BundlesBundleIndexRoute
   '/guides/$guide/': typeof GuidesGuideIndexRoute
@@ -154,9 +172,11 @@ export interface FileRouteTypes {
     | '/'
     | '/404'
     | '/page-kinds'
+    | '/design-system/$document'
     | '/design-system/components'
     | '/bundles/'
     | '/design-system/'
+    | '/guides/'
     | '/modules/'
     | '/bundles/$bundle/'
     | '/guides/$guide/'
@@ -170,9 +190,11 @@ export interface FileRouteTypes {
     | '/'
     | '/404'
     | '/page-kinds'
+    | '/design-system/$document'
     | '/design-system/components'
     | '/bundles'
     | '/design-system'
+    | '/guides'
     | '/modules'
     | '/bundles/$bundle'
     | '/guides/$guide'
@@ -186,9 +208,11 @@ export interface FileRouteTypes {
     | '/'
     | '/404'
     | '/page-kinds'
+    | '/design-system/$document'
     | '/design-system/components'
     | '/bundles/'
     | '/design-system/'
+    | '/guides/'
     | '/modules/'
     | '/bundles/$bundle/'
     | '/guides/$guide/'
@@ -203,9 +227,11 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   R404Route: typeof R404Route
   PageKindsRoute: typeof PageKindsRoute
+  DesignSystemDocumentRoute: typeof DesignSystemDocumentRoute
   DesignSystemComponentsRoute: typeof DesignSystemComponentsRoute
   BundlesIndexRoute: typeof BundlesIndexRoute
   DesignSystemIndexRoute: typeof DesignSystemIndexRoute
+  GuidesIndexRoute: typeof GuidesIndexRoute
   ModulesIndexRoute: typeof ModulesIndexRoute
   BundlesBundleIndexRoute: typeof BundlesBundleIndexRoute
   GuidesGuideIndexRoute: typeof GuidesGuideIndexRoute
@@ -253,11 +279,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DesignSystemIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/design-system/$document': {
+      id: '/design-system/$document'
+      path: '/design-system/$document'
+      fullPath: '/design-system/$document'
+      preLoaderRoute: typeof DesignSystemDocumentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/design-system/components': {
       id: '/design-system/components'
       path: '/design-system/components'
       fullPath: '/design-system/components'
       preLoaderRoute: typeof DesignSystemComponentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/guides/': {
+      id: '/guides/'
+      path: '/guides'
+      fullPath: '/guides/'
+      preLoaderRoute: typeof GuidesIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/modules/': {
@@ -323,9 +363,11 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   R404Route: R404Route,
   PageKindsRoute: PageKindsRoute,
+  DesignSystemDocumentRoute: DesignSystemDocumentRoute,
   DesignSystemComponentsRoute: DesignSystemComponentsRoute,
   BundlesIndexRoute: BundlesIndexRoute,
   DesignSystemIndexRoute: DesignSystemIndexRoute,
+  GuidesIndexRoute: GuidesIndexRoute,
   ModulesIndexRoute: ModulesIndexRoute,
   BundlesBundleIndexRoute: BundlesBundleIndexRoute,
   GuidesGuideIndexRoute: GuidesGuideIndexRoute,

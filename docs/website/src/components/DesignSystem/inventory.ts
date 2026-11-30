@@ -204,10 +204,10 @@ export const chapters: { id: string; title: string; summary: string; components:
         source: shared("ReferenceList"),
         usedBy: "HomePage SectionContent, BundlesPage, DesignSystemOverview",
         parts: "Root, Item",
-        props: "Root: children. Item: href, title, description?: string.",
+        props: "Root: children, dividers?: boolean (default true). Item: href, title, description?: string.",
         guidance:
-          "Use linked rows for source material and bundle destinations. Omit description when the title already gives enough context. Adjacent rows get separators.",
-        states: "With and without a description; linked row hover.",
+          "Use linked rows for source material and bundle destinations. Omit description when the title already gives enough context. Set dividers=false when group boundaries provide separation. Site paths and fragments use →; external HTTP(S) and protocol-relative URLs use ↗.",
+        states: "With and without descriptions or row dividers; internal and external links; linked row hover.",
       },
       {
         name: "SourceNote",

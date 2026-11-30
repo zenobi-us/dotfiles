@@ -21,7 +21,7 @@ export function GuideDocumentation(props: { data: GuideData }) {
       <SiteHeader current="guides" />
       <Page.Main id="main">
         <nav aria-label="Breadcrumb" className="mb-4 text-[11px]">
-          <a href={siteHref("/#guides")}>Guides</a> /{" "}
+          <a href={siteHref("/guides/")}>Guides</a> /{" "}
           <a href={siteHref("/guides/" + props.data.page.guide + "/")}>Engineering skills</a>
         </nav>
         <Page.Header>

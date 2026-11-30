@@ -30,6 +30,9 @@ export function DesignSystemOverview() {
           <SectionLinks.Link href="#components" number="02">
             Components
           </SectionLinks.Link>
+          <SectionLinks.Link href="#foundations" number="03">
+            Design documents
+          </SectionLinks.Link>
         </SectionLinks>
         <DocSection id="guidance">
           <DocSection.Heading
@@ -78,6 +81,28 @@ export function DesignSystemOverview() {
             <p className="text-[11px] text-muted">
               Choose the composition in the page guidance, then use the catalogue to assemble and verify its parts.
             </p>
+          </DocSection.Content>
+        </DocSection>
+        <DocSection id="foundations">
+          <DocSection.Heading
+            number="03"
+            eyebrow="Repository standards"
+            title="Design documents"
+            summary="Read the canonical visual style and implementation rules without leaving the website."
+          />
+          <DocSection.Content>
+            <ReferenceList>
+              <ReferenceList.Item
+                href={siteHref("/design-system/design/")}
+                title="Design reference"
+                description="DESIGN.md: visual style, semantic colours, typography, and compact layouts."
+              />
+              <ReferenceList.Item
+                href={siteHref("/design-system/ui-foundation/")}
+                title="UI foundation"
+                description="UI_FOUNDATION.md: implementation boundaries, accessible interactions, and delivery checks."
+              />
+            </ReferenceList>
           </DocSection.Content>
         </DocSection>
         <SiteFooter />

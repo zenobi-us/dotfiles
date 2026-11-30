@@ -1,8 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useSyncExternalStore } from "react";
 import { Button } from "../components/Button";
 import { DocSection } from "../components/DocSection";
 import { Glyph } from "../components/Glyph";
+import { Heading } from "../components/Heading";
 import { Landing } from "../components/Landing";
 import { Page } from "../components/Page";
 import { Prose } from "../components/Prose";
@@ -21,11 +21,10 @@ export const Route = createFileRoute("/")({
 });
 
 function HomePage() {
-  const current = useSyncExternalStore(subscribeToHash, currentSection, initialSection);
   return (
     <>
       <SkipLink href="#main">{landing.skipLabel}</SkipLink>
-      <SiteHeader current={current} />
+      <SiteHeader current="intro" />
       <Page.Main id="main">
         <div className="[--section-nav-height:80px]">
           <Landing labelledBy="title">
@@ -98,31 +97,44 @@ function SectionContent(props: { section: Section }) {
     case "references":
       return (
         <DocSection.Content>
-          <ReferenceList>
-            {entries.map((entry) => (
-              <ReferenceList.Item
-                key={entry._meta.path}
-                href={siteHref(entry.href ?? "#")}
-                title={entry.title}
-                description={entry.description}
+          {[
+            {
+              id: "reference-website-pages",
+              title: "Website pages",
+              entries: entries.filter((entry) => entry.href?.startsWith("/")),
+            },
+            {
+              id: "reference-github-sources",
+              title: "GitHub sources",
+              entries: entries.filter((entry) => !entry.href?.startsWith("/")),
+            },
+          ].map((group) => (
+            <section
+              key={group.id}
+              aria-labelledby={group.id}
+              className="[section+&]:mt-6 [section+&]:border-t [section+&]:border-border [section+&]:pt-6"
+            >
+              <Heading
+                as="h3"
+                id={group.id}
+                title={group.title}
+                className="mb-3 text-[12px] font-medium tracking-[.1em] text-primary uppercase"
               />
-            ))}
-          </ReferenceList>
+              <ReferenceList dividers={false}>
+                {group.entries
+                  .toSorted((a, b) => a.title.localeCompare(b.title))
+                  .map((entry) => (
+                    <ReferenceList.Item
+                      key={entry._meta.path}
+                      href={siteHref(entry.href ?? "#")}
+                      title={entry.title}
+                      description={entry.description}
+                    />
+                  ))}
+              </ReferenceList>
+            </section>
+          ))}
         </DocSection.Content>
       );
   }
-}
-
-// Native fragment links update the browser hash without updating the router's location state.
-function subscribeToHash(onChange: () => void) {
-  window.addEventListener("hashchange", onChange);
-  return () => window.removeEventListener("hashchange", onChange);
-}
-
-function currentSection() {
-  return window.location.hash === "#guides" ? "guides" : "intro";
-}
-
-function initialSection() {
-  return "intro" as const;
 }
