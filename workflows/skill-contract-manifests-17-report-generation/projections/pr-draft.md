@@ -67,3 +67,9 @@ FIXED. No merge, push or ticket completion. Parent claim unchanged.
 SUCCESS on `0571e7c4f0f9e76d96be9c47c299d7431fee2369`. Both independent axes found no blockers; all six prior finding IDs are resolved. Passed 65 tests, 289 assertions and 21 owning-command scenarios. Parent validator smoke passed. No new browser acceptance capture. Scoped process cleanup confirmed.
 
 [Immutable review](../artifacts/reviews/review-review-0023.md) · [Result receipt](../events/review-0023.yaml) · [Completion receipt](../events/review-complete-0024.yaml).
+
+## Resolution review attempt 5
+
+SUCCESS on approved candidate `f121d2374083f0ed151c336196e68510962fcc5d`. Report files match prior reviewed source; commit hook advanced coherent plugin versions to 0.2.90. Both independent axes have no findings. 65 tests and 26 owning-command scenarios passed. No new browser rendering claim. Shutdown confirmed.
+
+[Review](../artifacts/reviews/review-review-0029.md) · [Result](../events/review-0029.yaml) · [Completion](../events/review-complete-0030.yaml). Integration pending.
