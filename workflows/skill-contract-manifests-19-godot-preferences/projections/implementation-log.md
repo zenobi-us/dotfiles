@@ -50,3 +50,14 @@ State FIXED. Selected unresolved findings: none. Prior FAILURE is stale; fresh i
 [review-complete-0018](../events/review-complete-0018.yaml) records verified delivery and ten artifact checksums, parent validation, canonical tracker verdict publication, and confirmed reviewer/axis shutdown. [Parent proof](../artifacts/evidence/review-0017/parent-validation.json) retains the parent suite (10 tests, 85 assertions) and both containment scenarios. [Review commands](../artifacts/evidence/review-0017/commands.json) retain public manifest, owner read/write, byte-preservation, and shell-consumer checks. Native Windows is unverified.
 
 Source review only. Source and worktree are preserved. No merge or push occurred. Integration must recheck compatibility with the current base, including shared manifests and generated metadata.
+
+
+## Finished: finish-finished-0028
+
+[finish-finished-0028](../events/finish-finished-0028.yaml): **FINISHED**. Independent [review-0017](../artifacts/reviews/review-review-0017.md) covers source `662d61fec22157eb87a76fc8474291799872a69d`. Squash `689d7a564cf5d55254b9314770a5dcc6cd598bbb` with tree `d3f64fe9589790fa17323eb7354ce911ca839a74` is published on `origin/master`. [Ticket publication](../artifacts/evidence/finish-0022/tracker-publication.json) verifies completed canonical tracker state and all six acceptance criteria.
+
+Candidate validation passed 10 tests, 85 assertions, actual current/historical owner reads and authorized merges, byte-preserving rejection, repository containment, shell consumption, and nine public manifest operations. [Full check output](../artifacts/evidence/finish-0022/check-2.log) and [integration mapping](../artifacts/evidence/finish-0022/integration-boundary.json) bind the evidence to the integrated commit. Native Windows remains unverified. `STANDARDS-1` remains a non-blocking P3 recommendation.
+
+The first attempt failed an overly broad HOME-empty smoke assertion caused by Bun cache creation. [finish-failed-0021](../events/finish-failed-0021.yaml) and its evidence are preserved. The corrected acceptance runner checks preference storage specifically and captures full stdout/stderr. No reviewed product source changed.
+
+[finish-worktrees-removed-0027](../events/finish-worktrees-removed-0027.yaml), [Worktrunk cleanup](../artifacts/evidence/finish-0022/cleanup.json), and [absence confirmation](../artifacts/evidence/finish-0022/cleanup-confirmation.json) verify removal of the source and both recorded candidates, including the failed candidate. Their branches, filesystem paths, and desktop workspaces are absent. Phase-owned shutdown is confirmed. Unrelated user files retain their original hashes. No remaining workflow action.

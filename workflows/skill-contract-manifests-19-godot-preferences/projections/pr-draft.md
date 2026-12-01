@@ -1,11 +1,11 @@
 ---
 schemaVersion: worktree-pr-draft/v1
 workflow_id: skill-contract-manifests-19-godot-preferences
-receipt_id: review-complete-0018
+receipt_id: finish-finished-0028
 source_commit: 662d61fec22157eb87a76fc8474291799872a69d
 source_tree: 7b8c08a168d9cf2d6063522019a698b0590acbf0
 ---
-# Godot preferences: fix-0014
+# Godot preferences: finished
 
 ## Implementation
 
@@ -33,13 +33,13 @@ The unchanged SPEC-3 probe exits 0. Both forbidden owner merges exit 1 and neith
 
 [review-0005](../events/review-0005.yaml) and its [immutable artifact](../artifacts/reviews/review-review-0005.md) remain unchanged. [fix-0008](../events/fix-0008.yaml) and [snapshot](../artifacts/snapshots/pr-draft-fix-0008.md) resolved SPEC-1 and SPEC-2. [review-0011](../events/review-0011.yaml) returned FAILURE for 718bd1df693d564556b37c13cbb68b8bcf439a44. Its [immutable artifact](../artifacts/reviews/review-review-0011.md), [review-complete-0012](../events/review-complete-0012.yaml), and [fix-start-0013](../events/fix-start-0013.yaml) remain authoritative history.
 
-Resolved selected finding: SPEC-3. Unresolved selected findings: none. State: REVIEW_PASSED. The prior FAILURE is stale for this changed source. Independent review completed; see review-0017 below. The current source now has an independent SUCCESS verdict.
+Resolved selected finding: SPEC-3. Unresolved selected findings: none. State: FINISHED. The prior FAILURE is stale for this changed source. Independent review completed; see review-0017 below. The current source now has an independent SUCCESS verdict.
 
 ## Resources and publication
 
 No services started. No out-of-band signals sent. Fixer terminal t2yf was removed. Owned fixer process shutdown is confirmed. Temporary smoke fixtures were removed. Source and publication checkouts share the real Git common directory /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/.git.
 
-Not merged or pushed. Ticket claim and completion state remain unchanged.
+Reviewed work is squash-integrated and published on origin/master. The ticket is completed; see the terminal record below.
 
 ## Open questions
 
@@ -67,4 +67,15 @@ None.
 
 [review-complete-0018](../events/review-complete-0018.yaml) records verified delivery and ten artifact checksums, parent validation, canonical tracker verdict publication, and confirmed reviewer/axis shutdown. [Parent proof](../artifacts/evidence/review-0017/parent-validation.json) retains the parent suite (10 tests, 85 assertions) and both containment scenarios. [Review commands](../artifacts/evidence/review-0017/commands.json) retain public manifest, owner read/write, byte-preservation, and shell-consumer checks. Native Windows is unverified.
 
-Source review only. Source and worktree are preserved. No merge or push occurred. Integration must recheck compatibility with the current base, including shared manifests and generated metadata.
+The review covered frozen source only. Subsequent integration, publication, and cleanup are recorded below.
+
+
+## Finished: finish-finished-0028
+
+[finish-finished-0028](../events/finish-finished-0028.yaml): **FINISHED**. Independent [review-0017](../artifacts/reviews/review-review-0017.md) covers source `662d61fec22157eb87a76fc8474291799872a69d`. Squash `689d7a564cf5d55254b9314770a5dcc6cd598bbb` with tree `d3f64fe9589790fa17323eb7354ce911ca839a74` is published on `origin/master`. [Ticket publication](../artifacts/evidence/finish-0022/tracker-publication.json) verifies completed canonical tracker state and all six acceptance criteria.
+
+Candidate validation passed 10 tests, 85 assertions, actual current/historical owner reads and authorized merges, byte-preserving rejection, repository containment, shell consumption, and nine public manifest operations. [Full check output](../artifacts/evidence/finish-0022/check-2.log) and [integration mapping](../artifacts/evidence/finish-0022/integration-boundary.json) bind the evidence to the integrated commit. Native Windows remains unverified. `STANDARDS-1` remains a non-blocking P3 recommendation.
+
+The first attempt failed an overly broad HOME-empty smoke assertion caused by Bun cache creation. [finish-failed-0021](../events/finish-failed-0021.yaml) and its evidence are preserved. The corrected acceptance runner checks preference storage specifically and captures full stdout/stderr. No reviewed product source changed.
+
+[finish-worktrees-removed-0027](../events/finish-worktrees-removed-0027.yaml), [Worktrunk cleanup](../artifacts/evidence/finish-0022/cleanup.json), and [absence confirmation](../artifacts/evidence/finish-0022/cleanup-confirmation.json) verify removal of the source and both recorded candidates, including the failed candidate. Their branches, filesystem paths, and desktop workspaces are absent. Phase-owned shutdown is confirmed. Unrelated user files retain their original hashes. No remaining workflow action.
