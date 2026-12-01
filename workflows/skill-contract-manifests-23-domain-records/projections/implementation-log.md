@@ -58,3 +58,8 @@ The two plugin metadata changes are hook-only 0.1.19 → 0.1.20 increments. Prod
 Verification: 8 tests, 201 assertions passed; public manifest validation passed; independent public smoke passed 14 commands. Rejections and unrelated authored content remained byte-identical. The initial standalone fixture-encoding failure and expected before-fix regression failures remain in immutable logs. See [focused suite](../artifacts/evidence/fix-0008/focused-final.json), [manifest](../artifacts/evidence/fix-0008/manifest-final.json), [smoke](../artifacts/evidence/fix-0008/owning-smoke-corrected-final.json), and the snapshot for complete evidence links.
 
 No review launch, merge, rebase, push or ticket completion occurred. All command processes were awaited; no services or child agents were launched. Parent completion and terminal closure remain with the parent.
+
+
+## Parent validation fix-complete-0009
+
+Verified [fix-0008](../events/fix-0008.yaml) and [completion](../events/fix-complete-0009.yaml) for source `3c8dd6be14e0b1d0a99ec197cea0fc699a739b40`. All three finding IDs resolved; prior review retained as historical. [Independent parent smoke](../artifacts/evidence/parent-fix-smoke-0009.json) exercised correction, inline emphasis validation and block-scalar status preservation. Fixer tab closed and process shutdown confirmed. A fresh review is required; no current SUCCESS verdict, merge or push.
