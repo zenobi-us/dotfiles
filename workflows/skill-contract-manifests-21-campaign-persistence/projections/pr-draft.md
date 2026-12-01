@@ -1,7 +1,7 @@
 ---
 schemaVersion: worktree-pr-draft/v1
 workflow_id: skill-contract-manifests-21-campaign-persistence
-receipt_id: fix-complete-0021
+receipt_id: review-complete-0024
 source_commit: a8c8b7e38483706ed8cc92a875f87a090cf512c0
 source_tree: a0de2f71dd385d52c070387f2c98066865aaa4c0
 ---
@@ -18,7 +18,7 @@ Source commits: 34f62e66, 01dccb90 and a8c8b7e3. Source is clean and descends fr
 - P-007: resolved by exact expected-content checks and bounded Next Session Hooks replacement with verbatim opaque comment retention.
 - P-006: resolved by a default-player-projection-only resume template and private GM reload instructions.
 
-These are fixer resolution claims. The new source has no formal review verdict. Fresh review is required. Earlier review artifacts and events remain authoritative for their original sources.
+Independent review review-0023 confirms all eleven prior finding IDs resolved on this source, but returns FAILURE for new P-008. Fix P-008 before another fresh review. Earlier artifacts and events remain authoritative for their original sources.
 
 ## Changed files
 
@@ -53,7 +53,7 @@ No live GM execution, resume engine or static typechecking is claimed. The TypeS
 Consumed: events/fix-start-0019.yaml, events/review-0017.yaml, events/review-complete-0018.yaml and artifacts/reviews/review-review-0017.md.
 Produced: events/fix-0020.yaml, artifacts/snapshots/pr-draft-fix-0020.md, artifacts/evidence/fix-0020/, manifest.yaml and projections/.
 
-Parent completion: [fix-complete-0021](../events/fix-complete-0021.yaml). Typed delivery acknowledged; main and auxiliary terminals closed; owned-process shutdown independently confirmed. Parent 52-command proof passes on the exact clean source. Workflow metadata published locally. Fresh formal review is required; no new-source verdict, merge, push or ticket completion.
+Parent completion: [fix-complete-0021](../events/fix-complete-0021.yaml). Typed delivery acknowledged; main and auxiliary terminals closed; owned-process shutdown independently confirmed. Parent 52-command proof passes on the exact clean source. Workflow metadata published locally. Review review-0023 now records FAILURE for P-008; no merge, push or ticket completion.
 
 
 ## Review history
@@ -63,3 +63,14 @@ Parent completion: [fix-complete-0021](../events/fix-complete-0021.yaml). Typed 
 - [review-0017](../events/review-0017.yaml): FAILURE on a0d1887d776ebf1550754913a1de6507c1db1d07; [immutable artifact](../artifacts/reviews/review-review-0017.md). All eight earlier IDs resolved on that reviewed source; its three new IDs are addressed by this fix.
 
 All historical events and immutable snapshots are retained. None of these verdicts approves the new source.
+
+
+## Independent review: review-0023
+
+- **Verdict:** FAILURE at `a8c8b7e38483706ed8cc92a875f87a090cf512c0` on `2026-12-01T05:42:40.748Z`. [Artifact](../artifacts/reviews/review-review-0023.md), [result](../events/review-0023.yaml), [completion](../events/review-complete-0024.yaml).
+- **Standards:** No blockers. **Spec:** P-008 (medium), NO ADR. Unanchored section matching rejects valid deeper headings and inline narrative. Full finding and reproduction remain in the immutable artifact.
+- **Prior findings:** All eleven previous IDs resolved on this exact source. Three historical review artifacts and all snapshots remain unchanged.
+- **Validation:** 9 tests / 638 assertions; manifest and v1/v2 resolution pass. Reviewer logged 142 ordinary commands and 24 targeted observations, including 20 defect-reproducing rejected commands. [Parent proof](../artifacts/evidence/parent-review-smoke-0024.json): nine commands pass exact creation/reload, bounded hooks, private/public separation and stale-write preservation. Passing scenarios do not remove P-008.
+- **Limits:** No static typecheck or live GM execution. Guidance walkthroughs are synthetic; no new privacy leak observed. Temporary handoff path duplication was corrected; canonical routing used.
+- **Lifecycle:** Delivery acknowledged. Main and both auxiliary terminals removed; owned-process shutdown independently confirmed. Source clean and unchanged. Ticket verdict appended, held claim retained. No merge, rebase, push or completion.
+- **Next:** Fix P-008, then obtain a fresh review of the changed source.

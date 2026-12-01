@@ -2,10 +2,19 @@
   schemaVersion: worktree-latest-status/v2,
   workflow_id: skill-contract-manifests-21-campaign-persistence,
   ticket: tracker/tickets/skill-contract-manifests-21-campaign-persistence.md,
-  state: REVIEWING,
-  latest_receipt: review-start-0022,
+  state: REVIEW_FAILED,
+  latest_receipt: review-complete-0024,
   latest_source_commit: a8c8b7e38483706ed8cc92a875f87a090cf512c0,
   latest_source_tree: a0de2f71dd385d52c070387f2c98066865aaa4c0,
-  latest_review_verdict: null,
-  open_findings: []
+  latest_review_verdict: FAILURE,
+  open_findings:
+    [
+      {
+          file: mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign-owner.ts,
+          id: P-008,
+          line: 121,
+          ref: artifacts/reviews/review-review-0023.md,
+          severity: medium
+        }
+    ]
 }

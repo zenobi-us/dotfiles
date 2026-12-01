@@ -126,3 +126,14 @@ Source: a8c8b7e38483706ed8cc92a875f87a090cf512c0; tree: a0de2f71dd385d52c070387f
 Parent completion: [fix-complete-0021](../events/fix-complete-0021.yaml). Typed delivery acknowledged; main and auxiliary terminals closed; owned-process shutdown independently confirmed. Parent 52-command proof passes on the exact clean source. Workflow metadata published locally. Fresh formal review is required; no new-source verdict, merge, push or ticket completion.
 
 Independent evidence: [parent smoke](../artifacts/evidence/parent-fix-smoke-0021.json). No static typecheck or live GM execution. Retained comments, private headings, bounded hooks, stale writes, visible ambiguity and injection boundaries exercised for v1/v2. Historical snapshots and review events remain unchanged.
+
+
+## Independent review: review-0023
+
+- **Verdict:** FAILURE at `a8c8b7e38483706ed8cc92a875f87a090cf512c0` on `2026-12-01T05:42:40.748Z`. [Artifact](../artifacts/reviews/review-review-0023.md), [result](../events/review-0023.yaml), [completion](../events/review-complete-0024.yaml).
+- **Standards:** No blockers. **Spec:** P-008 (medium), NO ADR. Unanchored section matching rejects valid deeper headings and inline narrative. Full finding and reproduction remain in the immutable artifact.
+- **Prior findings:** All eleven previous IDs resolved on this exact source. Three historical review artifacts and all snapshots remain unchanged.
+- **Validation:** 9 tests / 638 assertions; manifest and v1/v2 resolution pass. Reviewer logged 142 ordinary commands and 24 targeted observations, including 20 defect-reproducing rejected commands. [Parent proof](../artifacts/evidence/parent-review-smoke-0024.json): nine commands pass exact creation/reload, bounded hooks, private/public separation and stale-write preservation. Passing scenarios do not remove P-008.
+- **Limits:** No static typecheck or live GM execution. Guidance walkthroughs are synthetic; no new privacy leak observed. Temporary handoff path duplication was corrected; canonical routing used.
+- **Lifecycle:** Delivery acknowledged. Main and both auxiliary terminals removed; owned-process shutdown independently confirmed. Source clean and unchanged. Ticket verdict appended, held claim retained. No merge, rebase, push or completion.
+- **Next:** Fix P-008, then obtain a fresh review of the changed source.
