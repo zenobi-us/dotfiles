@@ -1,0 +1,220 @@
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+
+╭─── ✔ Read skill://skill-contracts/references/manifest.md ────────────────────────────────────────────────────────────╮
+│ Skill contract manifest specification                                                                                │
+│                                                                                                                      │
+│ The authoritative structural specification is manifest.schema.json. scripts/contracts.ts uses that schema through    │
+│ Ajv. Do not maintain another manifest validator in an owner skill.                                                   │
+│                                                                                                                      │
+│ Collections                                                                                                          │
+│                                                                                                                      │
+│ A contracts.json object declares schemaVersion: skill-contract-manifest/v1 and four required collections. Empty      │
+│ arrays and an empty contracts object are valid.                                                                      │
+│                                                                                                                      │
+│ ┌───────────┬──────────────────────────────────────────────────────────────────────────┐                             │
+│ │ Field     │ Meaning                                                                  │                             │
+│ … 73 more lines ⟦Ctrl+O: Expand⟧                                                                                     │
+├─── Output ───────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ ⟦Resolved path: ~/.omp/agent/bundles/agent-core/skills/skill-contracts/references/manifest.md⟧                       │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+
+╭─── ✔ Read artifact://6:245-340:raw ──────────────────────────────────────────────────────────────────────────────────╮
+│ 245 1. **Hard to reverse** — the cost of changing your mind later is meaningful                                      │
+│ 246 2. **Surprising without context** — a future reader will wonder "why did they do it this way?"                   │
+│ 247 3. **The result of a real trade-off** — there were genuine alternatives and you picked one for specific reasons  │
+│ 248                                                                                                                  │
+│ 249 If any of the three is missing, skip the ADR. Use the format in                                                  │
+│ 250 [ADR-FORMAT.md](./ADR-FORMAT.md), use the `agent-core:shared-context` skill to resolve its path for `<ID>`, and  │
+│     update                                                                                                           │
+│ 251 `docs/adr/index.md`.                                                                                             │
+│ 252                                                                                                                  │
+│ 253 ## Context resolution                                                                                            │
+│ 254                                                                                                                  │
+│ 255 Before reading or writing workflow or domain artifacts, use the `agent-core:shared-context` skill from the       │
+│     repository root. Use the root that the skill resolves as `ALIGNMENT_ROOT`. Use the repository root for source    │
+│     code and ordinary project files. Do not inspect the prompt or environment, or derive an alignment path by hand.  │
+│ 256                                                                                                                  │
+│     … 65 more lines ⟦Ctrl+O: Expand⟧                                                                                 │
+├─── Output ───────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ ⟦Resolved path:                                                                                                      │
+│ ~/.omp/agent/sessions/--run-media-zenobius-Store-Projects-Mine-Github-Dotfiles.worktrees-resolution-skill-contract-m │
+│ anifests-23-domain-records-base--/2026-12-01T12-06-52-655Z_01a23180-29ef-71ce-9fac-5dd0a834f40a/6.bash-original.log⟧ │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+
+╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ $ cd /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles &&                                                      │
+│   mise exec -- mq --allow-http-import --no-lockfile -I raw -F raw import "github.com/harehare/okf.mq" | .            │
+│ docs/adr/index.md docs/adr/0001-pi-ink-cleanup-trust-boundary.md  394ms                                              │
+├─── Output ───────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ … (25 earlier lines, showing 10 of 35) ⟦Ctrl+O: Expand⟧                                                              │
+│ ## Decision boundary                                                                                                 │
+│ The owner confirmed this design on 4 November 2026. Design confirmation does not authorize device access, staging,   │
+│ execution, or deletion. Obtain separate exact execution approval before a tablet connection. This decision does not  │
+│ change the ticket a…[+48]                                                                                            │
+│ This decision replaces only the separate descriptor-safe deployment-executor prerequisite in the [earlier device     │
+│ proposal](../../workflows/pi-ink-bridge-01-pen-prototype/artifacts/evidence/offline-reader-0029/device-proposal.json │
+│ ). Preserve that prop…[+184]                                                                                         │
+│ See the [confirmed design                                                                                            │
+│ record](../../workflows/pi-ink-bridge-01-pen-prototype/artifacts/evidence/cleanup-design-confirmed-20261104/confirma │
+│ tion.json) for the scope and confirmation sequence.                                                                  │
+╰─── Wall: 0.40s · Timeout: 30s · Artifact: 10 · Minimized: pipeline 2.6KB → 2.3KB ────────────────────────────────────╯
+
+🔍 Glob: package.json;bunfig.toml;tsconfig.json 1 file · in package.json
+└─ 🧾 package.json
+skipped missing: bunfig.toml, tsconfig.json
+
+ ✔ Read mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/upgrades.ts:1-230
+
+ 2026-12-01 22:37:40  ⤵ 13K  ⤴ 415  💾 47K  ⏱ 1.8s  ⚡ 23.4/s
+
+ Reporting canonical paths
+
+╭─── ☑ Todo 3 tasks ───────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ ├─ ☑ Read canonical requirements and review evidence                                                                 │
+│ ├─ ☐ Review all fourteen changed files against standards                                                             │
+│ └─ ☐ Report documented violations and judgment findings                                                              │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+
+╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ $ cd /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles &&                                                      │
+│   /home/zenobius/.omp/agent/bundles/agent-core/skills/shared-context/scripts/shared-context/cli.ts  531ms            │
+├─── Output ───────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ … (4 earlier lines, showing 10 of 14) ⟦Ctrl+O: Expand⟧                                                               │
+│ origin: git@github.com:zenobi-us/dotfiles.git                                                                        │
+│ slug: github-com-zenobi-us-dotfiles--cf0ba890                                                                        │
+│                                                                                                                      │
+│                                                                                                                      │
+│ alignment: repository                                                                                                │
+│ tickets: repository                                                                                                  │
+│ initiatives: repository                                                                                              │
+│ workflows: repository                                                                                                │
+│ evidence: workflows -> repository                                                                                    │
+│ sources: alignment -> repository                                                                                     │
+╰─── Wall: 0.54s · Timeout: 30s ───────────────────────────────────────────────────────────────────────────────────────╯
+
+ • Read (5)
+   ├─ package.json:1-160
+   ├─ mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json:1-85
+   ├─ mise/conf.d/devtools-agent/bundles/agent-core/.claude-plugin/plugin.json:1-65
+   ├─ mise/conf.d/devtools-agent/bundles/developer/.claude-plugin/plugin.json:1-65
+   └─ mise/conf.d/devtools-agent/bundles/matt-pocock/.claude-plugin/plugin.json:1-35
+
+ 2026-12-01 22:37:58  ⤵ 105  ⤴ 450  💾 71K  ⏱ 7.8s  ⚡ 25.2/s
+
+ Locating nested package.json paths
+
+🔍 Glob:
+mise/conf.d/devtools-agent/bundles/agent-core/package.json;mise/conf.d/devtools-agent/bundles/matt-pocock/package.json;m
+ise/conf.d/devtools-agent/bundles/developer/package.json 3 files · in
+mise/conf.d/devtools-agent/bundles/agent-core/package.json, mise/conf.d/devtools-agent/bundles/matt-pocock/package.json,
+mise/conf.d/devtools-agent/bundles/developer/package.json
+├─ 🧾 mise/conf.d/devtools-agent/bundles/agent-core/package.json
+├─ 🧾 mise/conf.d/devtools-agent/bundles/matt-pocock/package.json
+└─ 🧾 mise/conf.d/devtools-agent/bundles/developer/package.json
+
+╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│   git rev-parse bc55cb3b76295e450cc0959042882d04b531c7e5^{tree}                                                      │
+│    &&                                                                                                                │
+│   git log c228d9843b89f50599d2949c3c6d9a72dc69504c..bc55cb3b76295e450cc0959042882d04b531c7e5 --oneline  6ms          │
+├─── Output ───────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ … (12 earlier lines, showing 10 of 22) ⟦Ctrl+O: Expand⟧                                                              │
+│ 1abdc0f6 chore(workflow): fix skill-contract-manifests-23-domain-records identity                                    │
+│ 9df84aac chore: begin skill-contract-manifests-21-campaign-persistence review                                        │
+│ 880c3969 chore(tracker): record skill-contract-manifests-23-domain-records review 3                                  │
+│ fba8f338 chore(workflow): record skill-contract-manifests-23-domain-records review 3                                 │
+│ b6265e08 chore: record skill-contract-manifests-21-campaign-persistence fix                                          │
+│ 245891fa chore: begin skill-contract-manifests-21-campaign-persistence fix                                           │
+│ 94489f84 chore(workflow): review skill-contract-manifests-23-domain-records insertion                                │
+│ 7cc4b89f fix(domain): insert terms [skill-contract-manifests-23-domain-records]                                      │
+│ 3c8dd6be fix(domain): skill-contract-manifests-23-domain-records mutations                                           │
+│ 0ccc07bb feat: skill-contract-manifests-23-domain-records contracts                                                  │
+╰─── Wall: 0.01s · Timeout: 30s ───────────────────────────────────────────────────────────────────────────────────────╯
+
+ 2026-12-01 22:38:16  ⤵ 1.5K  ⤴ 250  💾 71K  ⏱ 2.8s  ⚡ 31.2/s
+
+ Assessing duplication findings
+
+ Assessing code smells
+
+ • Read (3)
+   ├─ mise/conf.d/devtools-agent/bundles/agent-core/package.json:1-120
+   ├─ mise/conf.d/devtools-agent/bundles/matt-pocock/package.json:1-120
+   └─ mise/conf.d/devtools-agent/bundles/developer/package.json:1-100
+
+ 2026-12-01 22:38:24  ⤵ 655  ⤴ 433  💾 73K  ⏱ 1.8s  ⚡ 31.1/s
+
+ Reading artifact10
+
+╭─── ☑ Todo 3 tasks ───────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ ├─ ☑ Read canonical requirements and review evidence                                                                 │
+│ ├─ ☑ Review all fourteen changed files against standards                                                             │
+│ └─ ☑ Report documented violations and judgment findings                                                              │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+
+╭─── ✔ Read artifact://10:raw ─────────────────────────────────────────────────────────────────────────────────────────╮
+│  1 # Architecture decisions                                                                                          │
+│  2                                                                                                                   │
+│  3 Use this directory for ADRs that record resolved architecture decisions. Use the shared-context CLI to resolve an │
+│    ADR path before writing it. Add a link here when an ADR is created.                                               │
+│  4                                                                                                                   │
+│  5 Read the [domain configuration](../agents/domain.md) for domain document rules.                                   │
+│  6                                                                                                                   │
+│  7                                                                                                                   │
+│  8 - [Pi Ink cleanup trust boundary](0001-pi-ink-cleanup-trust-boundary.md) — Accepted trusted, exclusive-operation  │
+│    model; device execution still requires separate approval.                                                         │
+│  9 ---                                                                                                               │
+│ 10 date: 2026-11-04                                                                                                  │
+│ 11 status: accepted                                                                                                  │
+│ 12 title: Pi Ink cleanup trust boundary                                                                              │
+│    … 23 more lines ⟦Ctrl+O: Expand⟧                                                                                  │
+├─── Output ───────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ ⟦Resolved path:                                                                                                      │
+│ ~/.omp/agent/sessions/--run-media-zenobius-Store-Projects-Mine-Github-Dotfiles.worktrees-resolution-skill-contract-m │
+│ anifests-23-domain-records-base--/2026-12-01T12-06-52-655Z_01a23180-29ef-71ce-9fac-5dd0a834f40a/10.bash-original.log │
+│ ⟧                                                                                                                    │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+
+ 2026-12-01 22:38:38  ⤵ 1.2K  ⤴ 165  💾 74K  ⏱ 3.0s  ⚡ 17.1/s
+
+ Standards verdict: PASS. No blocking findings.
+
+ Reviewed all 14 changed files in c228d9843b89f50599d2949c3c6d9a72dc69504c...bc55cb3b76295e450cc0959042882d04b531c7e5.
+ Confirmed tree fd29cd59a5e3f851032b51f707f6785bc6cff2e0.
+
+ Documented standards: No violations found. Manifest validation and atomic upgrades remain with the shared owner.
+ Domain interpretation remains with domain-modeling. Markdown parsing uses mq; mutations preserve authored source
+ ranges. Plugin versions match their marketplace entries.
+
+ Judgment smells: No actionable findings across the full 12-smell Fowler baseline. Tooling-enforced issues were
+ excluded.
+
+ Prior findings remain resolved by source inspection. Paths below are relative to
+ mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/.
+
+ DOMAIN-STD-001: scripts/owner.ts:171–184 preserves block-scalar indicators, comments and boundaries during status
+ changes.
+
+ DOMAIN-SPEC-001: scripts/owner.ts:101–122 limits corrections to one selected definition prose span.
+
+ DOMAIN-SPEC-002: scripts/owner.ts:80–90 identifies canonical labels within Language, excluding inline emphasis and
+ other sections.
+
+ DOMAIN-SPEC-003: scripts/owner.ts:125–132 inserts glossary additions before the next same-or-higher heading.
+
+ DOMAIN-SPEC-004: scripts/owner.ts:9–15,39–45 uses explicit identity before legacy prose classification.
+
+ Read the complete canonical ticket, initiative, context map, glossary, ADR index, sole indexed ADR, approval/start
+ events and base-resolution audit. Earlier reviews supplied context only. NO ADR applies: the indexed decision governs
+ Pi Ink device operations.
+
+ Validation was read-only inspection. No source, tracker or workflow edits. No builds, tests, lint or formatters ran.
+ Runtime confirmation remains with the parent’s candidate-bound checks.
+
+ 2026-12-01 22:38:48  ⤵ 745  ⤴ 429  💾 75K  ⏱ 2.0s  ⚡ 40.6/s
+
+                                                                                                           ⚡ 33.3 tok/s
+
+───────────────────────────────────────── 📜 DOMAIN: Review domain records standards · 🪙 67K · S0.22 · ◫ 15.1%/500K ⟲ ─
+❯
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ ◑ GPT-6.1 Sol · 📁 …ntract-manifests-23-domain-records-base

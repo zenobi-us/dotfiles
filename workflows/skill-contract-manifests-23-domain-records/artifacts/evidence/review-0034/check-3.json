@@ -1,0 +1,16 @@
+{
+  "argv": [
+    "mise",
+    "exec",
+    "--",
+    "bun",
+    "-e",
+    "const fs=require(\"node:fs\");const m=JSON.parse(fs.readFileSync(\"mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json\",\"utf8\"));for(const name of [\"agent-core\",\"developer\",\"matt-pocock\"]){const p=JSON.parse(fs.readFileSync(`mise/conf.d/devtools-agent/bundles/${name}/.claude-plugin/plugin.json`,\"utf8\"));if(m.plugins.find(x=>x.name===name)?.version!==p.version)throw Error(\"metadata mismatch \"+name)}console.log(\"plugin metadata consistent\")"
+  ],
+  "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-23-domain-records-base",
+  "exit": 0,
+  "source_commit": "bc55cb3b76295e450cc0959042882d04b531c7e5",
+  "source_tree": "fd29cd59a5e3f851032b51f707f6785bc6cff2e0",
+  "stdout": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-23-domain-records/artifacts/evidence/review-0034/check-3.stdout.log",
+  "stderr": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-23-domain-records/artifacts/evidence/review-0034/check-3.stderr.log"
+}
