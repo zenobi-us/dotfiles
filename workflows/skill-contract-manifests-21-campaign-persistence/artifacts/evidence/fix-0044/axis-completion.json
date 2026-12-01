@@ -1,0 +1,69 @@
+{
+  "source_commit": "e0e53b94782c13505889f30af46f271d3ed6801a",
+  "source_tree": "0a638770dab85df50121f5389f7efedb02cedefb",
+  "scope": "Only completed independent axis sessions; main stays live for parent ownership.",
+  "observed_native_wait_results": [
+    {
+      "argv": [
+        "hc",
+        "wait",
+        "t32s",
+        "--json"
+      ],
+      "stdout": {
+        "children": [],
+        "ended": true,
+        "exit_code": null,
+        "reason": "status",
+        "signal": null,
+        "status": "done",
+        "terminal": "t32s",
+        "turn": 2
+      }
+    },
+    {
+      "argv": [
+        "hc",
+        "wait",
+        "t32t",
+        "--json"
+      ],
+      "stdout": {
+        "children": [],
+        "ended": true,
+        "exit_code": null,
+        "reason": "status",
+        "signal": null,
+        "status": "done",
+        "terminal": "t32t",
+        "turn": 3
+      }
+    }
+  ],
+  "identity_shutdown": {
+    "root_pids": [
+      {
+        "pid": 3084266,
+        "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+        "startTicks": "25257845",
+        "command": "omp",
+        "parentPid": 3083718,
+        "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence",
+        "state": "stopped"
+      },
+      {
+        "pid": 3084346,
+        "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+        "startTicks": "25257849",
+        "command": "omp",
+        "parentPid": 3083754,
+        "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence",
+        "state": "stopped"
+      }
+    ],
+    "proc_paths_absent": true,
+    "app_tabs_absent": true
+  },
+  "closure_reference": "artifacts/evidence/fix-0044/auxiliary.json",
+  "no_additional_signals": true
+}

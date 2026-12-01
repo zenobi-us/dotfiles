@@ -1,0 +1,114 @@
+---
+schemaVersion: worktree-pr-draft/v1
+workflow_id: skill-contract-manifests-21-campaign-persistence
+receipt_id: fix-0044
+source_commit: e0e53b94782c13505889f30af46f271d3ed6801a
+source_tree: 0a638770dab85df50121f5389f7efedb02cedefb
+---
+# Campaign persistence fix — attempt 7
+
+Record the selected P-010 resolution and its exact-source proof for the parent and the next independent reviewer.
+Date: 2026-12-01T22:33:58.567719+00:00. Reader: campaign workflow owner and reviewer.
+
+## Overview
+
+State: FIXED for selected P-010 only. Source commit: `e0e53b94782c13505889f30af46f271d3ed6801a`. Tree: `0a638770dab85df50121f5389f7efedb02cedefb`. Branch: `feature/skill-contract-manifests-21-campaign-persistence`. Base branch: `master`.
+
+The complete raw scalar now includes multiline opaque comments. All selected acceptance checks passed on the clean committed source. No selected finding remains unresolved. No formal SUCCESS verdict applies to this new source. The parent owns acknowledgement, metadata commits, main closure and fix-complete-0045. No integration, rebase, push, claim change or ticket completion occurred.
+
+Use [the source-only reviews and limits](#source-only-reviews-and-limits) for the retained unchanged projection inference. Use [the historical formal reviews](#historical-formal-reviews) for earlier source-bound FAILURE verdicts.
+
+Contents:
+- [Full feature context](#full-feature-context)
+- [Selected resolution](#selected-resolution)
+- [Changed files and commits](#changed-files-and-commits)
+- [Source-only reviews and limits](#source-only-reviews-and-limits)
+- [Final committed-source verification](#final-committed-source-verification)
+- [Historical formal reviews](#historical-formal-reviews)
+- [Canonical records and publication](#canonical-records-and-publication)
+
+## Full feature context
+
+The ttrpg-gm owner persists complete campaign Markdown through `scripts/campaign.ts`. Creation produces `ttrpg-campaign/v2`. Readers accept complete unversioned `ttrpg-campaign/v1` and v2 without rewriting their bytes. The public manifest declares production and acceptance separately. The sole declared upgrade prepends the v2 identity without changing any original bytes. Only authorized updates and explicit upgrade can use that path.
+
+Default reads expose the validated title, visible metadata projection and public Current Situation. GM reads return exact private saved bytes. Exact expected-content updates preserve unselected narrative, hidden state, safety settings and unknown content. Unsupported identity, ambiguous structure, stale requests and unsafe delimiter changes reject without changing the source or printing private content. Extracted archives use the authoritative installed shared runtime through `SKILL_CONTRACTS_ROOT`.
+
+The thirteen exercised prior dispositions remain: S-001/P-001 title and metadata privacy; P-002 installed runtime; P-003 scalar schema-like narrative; S-002 opaque adult notes; R-001 exact real adult fields; P-005 unique Lines/Veils; P-004 private corruption recovery; S-003 comment-aware structural ranges; P-006 public-only resumes; P-007 bounded hooks; P-008 whole visible level-two headings; P-009 retained heading text, order and count. Source-only checks inspected all thirteen. The final real-command checks and synthetic recovery/resume walkthrough exercise their existing boundaries again. No live GM behavior is claimed.
+
+Original owner-request-4 and its producer/consumer evidence remain canonical. The source-only comparisons cover all 13 feature files against exact base `42d49845af62ee53e5131224ec37161513e7fa1b`. Both direct and three-dot comparisons contain the same complete 98,498 bytes, SHA-256 `58821b8ea79c22492d5445ed3e6b1de431b5d15863e2a7f2f8c743c6d4903ec5`. This is not integration acceptance against an advancing master.
+
+## Selected resolution
+
+Only persisted P-010 from [review-0041](../reviews/review-review-0041.md) is selected. That review proves 24 accepted private reads whose complete preserving scalar updates rejected. Rejection preserved bytes and empty stdout. This is not observed data loss. The old source was not rerun.
+
+Header and safety scalar selection mask every character of each complete opaque comment, including internal LF, without shifting string offsets. Real LF outside comments still ends the scalar. Structural heading selection keeps its line-preserving mask. The actual adult SETTINGS field still uses its raw INTERNAL_STATE selector. Public projection is unchanged.
+
+The common update guard still checks exact previous content, comment bytes/order/count, original insertion identity context and retained heading lines. It rejects new, changed, removed, reordered, extra or fragment comments; stale requests; real declarations; genuine duplicate fields; and changed structure. Exact prefix/suffix splicing preserves all unselected bytes. No new version, target, compatibility shim, phrase exception or independent abstraction was added. No campaign ADR applies.
+
+The real consumer regression covers six scalar targets, both versions, start/middle/end placement, multiple comments, hidden heading/field-like text, exact private/default output, whole-file bytes, stale writes and genuine negative controls. The retained original multiline script separately proves all 24 reported combinations on the new source.
+
+## Changed files and commits
+
+Net changes from consumed commit `86b0bff21b164d97bdc497cdc9a3bce0b4b93131` remain owner-local:
+
+- `mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/CHANGELOG.md`
+- `mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign-owner.ts`
+- `mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.test.ts`
+- `mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/session-management.md`
+
+Source commits:
+- **9d57240be0ed5f1535b490e1110aab4a99fed938:** implement P-010, its regression, guidance and changelog. The normal hook also generated two global developer bundle-version increments.
+- **e0e53b94782c13505889f30af46f271d3ed6801a:** remove only those own generated increments. Retain source-start plugin/marketplace version 0.2.86. Skip only `bundle-versions` through `HK_SKIP_STEPS=bundle-versions` for this removal. No campaign safety check was bypassed.
+
+The final source is a clean descendant of consumed 86b0bff2. The owner bytes reviewed before commit match all 13 final committed owner hashes. Existing plugin versions, unrelated root changes and all previous immutable workflow files remain preserved.
+
+## Source-only reviews and limits
+
+Fresh independent Standards and Spec tabs reviewed the complete feature concurrently. Each received the full documented standards/smell baseline or full canonical requirements, both complete comparison context and the commit list. Both then rechecked the exact final commit/tree against `42d49845af62ee53e5131224ec37161513e7fa1b`. Standards reports PASS. Spec confirms selected P-010 is addressed and the thirteen exercised dispositions remain preserved by source inspection.
+
+Spec also retained a P2 [INFERENCE] about unchanged `playerView` truncation of visible suffixes after comment-internal LF. The original and final Spec reports retain that observation verbatim with its unchanged, out-of-scope qualification. The parent explicitly required that it remain visible and that this fix not change `playerView`. It is not selected P-010, a new formal finding ID, or a patch blocker. The source and tests deliberately preserve the existing default projection.
+
+Both full reports, prompts, exact comparisons, commit lists, native identities and closure observations are in [auxiliary evidence](../evidence/fix-0044/auxiliary.json). [Native completion evidence](../evidence/fix-0044/axis-completion.json) records completed turns and exact boot/start identities. Both axis roots are stopped and their app tabs are absent after normal `hc kill`/`hc rm`. No extra signals occurred. Main remains live for the parent.
+
+These source-only axes are not a formal review or runtime certification. No build, lint, formatter, tests or static checks ran in the axes. The known TypeScript/LSP prerequisite remains unavailable; it was not retried. No current formal SUCCESS, integration compatibility or live GM execution is claimed.
+
+## Final committed-source verification
+
+The suite ran once after both substantive axes and exact-final rechecks, on committed `e0e53b94782c13505889f30af46f271d3ed6801a` / `0a638770dab85df50121f5389f7efedb02cedefb`. The outer deadline was 900 seconds; each subprocess deadline was 600 seconds. No source changed afterward, and metadata publication did not trigger another suite run.
+
+| Check | Observed result |
+|---|---|
+| Owner command suite | 14 passed; 0 failed; 4,556 assertions |
+| Public manifest validate; v1 and v2 resolve | All three passed |
+| Corrected full-feature consumer script | 706 commands/checks; 0 failures |
+| Complete retained multiline.py | 24 exact GM reads; 24 private-note-free default reads; all 24 updates succeeded |
+| Expanded scalar/archive boundaries | 1,126 commands; 1,762 assertions; 0 failures |
+| Synthetic recovery/resume walkthrough | 15 commands; 14 assertions; 0 failures |
+
+The expanded proof includes different-length scalar replacements, start/middle/end comments, multiple comments with heading/field-like text, exact whole persisted files, exact GM reloads and existing player projection, real LF terminators, inline schema-like prose, real adult SETTINGS updates and negative controls that differ from valid input. It also invokes actual `package.ts`, extracts a real archive, and performs installed-runtime creation, multiline mutation and private/default reloads. The corrected full-feature script covers other target classes, prefix-only historical upgrade, unchanged safety/unselected narrative and missing/invalid installed runtime controls.
+
+The original multiline script's `preserved_bytes` field compares against the pre-update file. False is expected after a successful authorized change. The expanded proof independently asserts the complete expected post-update bytes. Original review41 no-op swap and reversed-marker harness observations remain unchanged; final checks use the corrected real controls. No product guard was weakened for a harness.
+
+Full scripts, argv, cwd, stdout, stderr, exits, assertions, source identities and limits are in [validation](../evidence/fix-0044/validation.json) and [command smoke](../evidence/fix-0044/command-smoke.json). Fixtures are synthetic and were removed by their harnesses. No visual capture or personal campaign data is claimed. Throwaway script content is retained in evidence before cleanup.
+
+## Historical formal reviews
+
+Every earlier event and artifact remains byte-identical. [History preservation evidence](../evidence/fix-0044/history-preservation.json) checks all 105 pre-existing immutable files and retains the original producer/consumer authority. These seven FAILURE verdicts bind only their original sources:
+
+- **review-0005:** FAILURE at `0e94094fd2a33de6396b4954f08f3f1ef0a550cc`, tree `34373908b916dce2e2ca700cdd35254a89a4e9fe`. [Immutable review](../reviews/review-review-0005.md).
+- **review-0011:** FAILURE at `964fd6f25026b5f2ab55fca4a726d2ef1566157a`, tree `3c645656fbd39bf7e5a7b18751e5886ffac1142e`. [Immutable review](../reviews/review-review-0011.md).
+- **review-0017:** FAILURE at `a0d1887d776ebf1550754913a1de6507c1db1d07`, tree `098c6f500f5ea432ace3b0ad01d5dfed0176f467`. [Immutable review](../reviews/review-review-0017.md).
+- **review-0023:** FAILURE at `a8c8b7e38483706ed8cc92a875f87a090cf512c0`, tree `a0de2f71dd385d52c070387f2c98066865aaa4c0`. [Immutable review](../reviews/review-review-0023.md).
+- **review-0029:** FAILURE at `57285f1ff17ff58c3a9cd7510c29555a739317b1`, tree `6a0ca608085c4b9a469732912901f851ed0b915b`. [Immutable review](../reviews/review-review-0029.md).
+- **review-0035:** FAILURE at `74d9c5436d8721822581cf75bdc4aa932ee9faee`, tree `27af390bb0bfb59c37ba27c131b896de40c190f3`. [Immutable review](../reviews/review-review-0035.md).
+- **review-0041:** FAILURE at `86b0bff21b164d97bdc497cdc9a3bce0b4b93131`, tree `3e75bbfede76b1c92e7b3d0759ecb45c911fcdf0`. [Immutable review](../reviews/review-review-0041.md).
+
+Earlier fix-0038 closure claims remain historical. Review-0041 establishes that P-010 was still partially unresolved there. This fix claims only the selected P-010 resolution on the new source and leaves all prior receipts unchanged. A later full-feature formal review remains independent.
+
+## Canonical records and publication
+
+Consumed canonical records: ticket `tracker/tickets/skill-contract-manifests-21-campaign-persistence.md`; initiative `tracker/initiatives/skill-contract-manifests/index.md`; events `fix-start-0043`, `review-0041`, `review-complete-0042`, `fix-0038`, `fix-complete-0039`, `implementation-0002`; immutable `pr-draft-fix-0038.md`; all checksum-bound fix0038 evidence; parent smoke0039 and0042; original owner-request-4 and pinned producer/consumer evidence.
+
+Outputs: `events/fix-0044.yaml`; this immutable `artifacts/snapshots/pr-draft-fix-0044.md`; five immutable JSON evidence files under `artifacts/evidence/fix-0044/`; owned mutable `manifest.yaml`, `projections/latest-status.yaml`, `projections/pr-draft.md` and appended `projections/implementation-log.md`. Mutable views are not checksum-bound immutable artifact outputs.
+
+Publication uses the designated surviving checkout `/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles` and the assigned `worktree-phase-context/v2` / `worktree-receipt/v4` result handoff. No master metadata commit, delivery acknowledgement, main closure, formal review, merge, rebase, push or ticket completion is performed by this fixer. No implementation question remains for selected P-010. The parent owns the next workflow action and fix-complete-0045.
