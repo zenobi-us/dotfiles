@@ -35,4 +35,9 @@ Review 2: [review-0011](../events/review-0011.yaml) is FAILURE for unchanged sou
 
 The unchanged acceptance probe, 10 owner tests (85 assertions), bash syntax, and three public manifest validations pass. Actual current and both untagged legacy reads/merges preserve metadata. Rejected explicit legacy/v99/collision scenarios preserve bytes. [Commands](../artifacts/evidence/fix-0014/commands.json), [persisted-content proof](../artifacts/evidence/fix-0014/persisted-content.json), and [snapshot](../artifacts/snapshots/pr-draft-fix-0014.md) bind the results. Native Windows is unverified.
 
-State FIXED. Selected unresolved findings: none. Prior FAILURE is stale; fresh independent review required. No merge, push, review success, ticket state change, or mentor restoration change. Fixer terminal t2yf stays open; no services started, no signals sent, fixer shutdown pending parent closure.
+State FIXED. Selected unresolved findings: none. Prior FAILURE is stale; fresh independent review required. No merge, push, review success, ticket state change, or mentor restoration change. Fixer terminal t2yf was removed after parent validation; no services started, no signals sent, fixer shutdown confirmed.
+
+
+## Parent closure
+
+[fix-complete-0015](../events/fix-complete-0015.yaml) records parent validation of clean source `662d61fec22157eb87a76fc8474291799872a69d`: 10 tests, 85 assertions, and both unchanged SPEC-3 acceptance scenarios. [Parent proof](../artifacts/evidence/fix-0014/parent-validation.json) binds source, delivery, artifact checksums, and confirmed resource shutdown. Delivery acknowledged; fixer terminal removed. Fresh independent review remains required. No merge or push.

@@ -1,0 +1,167 @@
+{
+  "source_commit": "662d61fec22157eb87a76fc8474291799872a69d",
+  "source_tree": "7b8c08a168d9cf2d6063522019a698b0590acbf0",
+  "event_matches_transport": true,
+  "verified_artifacts": [
+    {
+      "bytes": 53678,
+      "kind": "artifact",
+      "media_type": "application/json",
+      "ref": "workflows/skill-contract-manifests-19-godot-preferences/artifacts/evidence/fix-0014/commands.json",
+      "sha256": "c9c50486c1b8ee8f6d486a2ff20b62f258e38627de145081d214192f64040472",
+      "store": "repository"
+    },
+    {
+      "bytes": 9190,
+      "kind": "artifact",
+      "media_type": "application/json",
+      "ref": "workflows/skill-contract-manifests-19-godot-preferences/artifacts/evidence/fix-0014/persisted-content.json",
+      "sha256": "39233816d529ff7f5e39be6d0c4a62d381f300ce2b018168288bc619348fa4ac",
+      "store": "repository"
+    },
+    {
+      "bytes": 1484,
+      "kind": "artifact",
+      "media_type": "application/json",
+      "ref": "workflows/skill-contract-manifests-19-godot-preferences/artifacts/evidence/fix-0014/source.json",
+      "sha256": "807e290f33ac215e5afe2af34989fec6da8661fe0135e7c0a218d4396a77de52",
+      "store": "repository"
+    },
+    {
+      "bytes": 2677,
+      "kind": "artifact",
+      "media_type": "application/json",
+      "ref": "workflows/skill-contract-manifests-19-godot-preferences/artifacts/evidence/fix-0014/resources.json",
+      "sha256": "5dabbb5af2023ef9d599ddce10f34453645014da4eed08d38e0e6a1f02dd0df3",
+      "store": "repository"
+    },
+    {
+      "bytes": 4340,
+      "kind": "snapshot",
+      "media_type": "text/markdown",
+      "ref": "workflows/skill-contract-manifests-19-godot-preferences/artifacts/snapshots/pr-draft-fix-0014.md",
+      "sha256": "ba11d877ea76ecf69f84dde569fd3f144572a54926acedd69a04ed0fc9963d1c",
+      "store": "repository"
+    }
+  ],
+  "transport_sha256": "820dcd629f42736a420f1177d251fdaae80775cd770aed852c23f0753f8699cb",
+  "source_inspection": {
+    "historyValid": true,
+    "dirty": false,
+    "commit": "662d61fec22157eb87a76fc8474291799872a69d",
+    "tree": "7b8c08a168d9cf2d6063522019a698b0590acbf0"
+  },
+  "parent_regression": {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "test",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-mentor/scripts/preferences.test.ts"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences",
+    "exit_code": 0,
+    "tests_passed": 10,
+    "assertions": 85
+  },
+  "parent_acceptance_probe": {
+    "argv": [
+      "/home/zenobius/.local/share/mise/installs/bun/latest/bin/bun",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-19-godot-preferences/artifacts/evidence/review-0011/spec3-probe.ts"
+    ],
+    "cwd": "/tmp",
+    "exit_code": 0,
+    "observations": [
+      {
+        "name": "direct HOME",
+        "exit_code": 1,
+        "expected_exit": 1,
+        "exists": false,
+        "persisted": null
+      },
+      {
+        "name": "symlinked state directory",
+        "exit_code": 1,
+        "expected_exit": 1,
+        "exists": false,
+        "persisted": null
+      }
+    ],
+    "stderr": "Preference storage must be outside the game project and its repository."
+  },
+  "resource_shutdown": {
+    "schemaVersion": "muxer-resource-report/v2",
+    "manifest": {
+      "schemaVersion": "muxer-run/v2",
+      "runId": "b684699d-df92-4424-9a8a-412ef2cacb7d",
+      "muxer": "herdr-app",
+      "agent": "omp",
+      "target": "t2yf",
+      "createdAt": "2026-12-01T01:13:53.475Z",
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences",
+      "operationId": "b684699d-df92-4424-9a8a-412ef2cacb7d"
+    },
+    "resources": {
+      "schemaVersion": "muxer-resources/v2",
+      "runId": "b684699d-df92-4424-9a8a-412ef2cacb7d",
+      "observedAt": "2026-12-01T01:26:31.344Z",
+      "processes": [
+        {
+          "pid": 26068,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "17670984",
+          "command": "omp",
+          "parentPid": 25736,
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences",
+          "state": "stopped"
+        },
+        {
+          "pid": 27786,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "17674607",
+          "command": "omp",
+          "parentPid": 26068,
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences",
+          "state": "stopped"
+        },
+        {
+          "pid": 31667,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "17685736",
+          "command": "omp daemon brok",
+          "parentPid": 26068,
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences",
+          "state": "stopped"
+        },
+        {
+          "pid": 31694,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "17685741",
+          "command": "omp",
+          "parentPid": 31667,
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences",
+          "state": "stopped"
+        },
+        {
+          "pid": 66012,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "17717015",
+          "command": "bun",
+          "parentPid": 27786,
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences",
+          "state": "stopped"
+        }
+      ],
+      "shutdown": "confirmed"
+    }
+  },
+  "terminal_removed": true,
+  "tab_removal_observed": true,
+  "resolved_finding_ids": [
+    "SPEC-3"
+  ],
+  "unresolved_finding_ids": [],
+  "review_required": true,
+  "pushed": false
+}

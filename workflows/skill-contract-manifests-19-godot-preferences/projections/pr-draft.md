@@ -1,7 +1,7 @@
 ---
 schemaVersion: worktree-pr-draft/v1
 workflow_id: skill-contract-manifests-19-godot-preferences
-receipt_id: fix-0014
+receipt_id: fix-complete-0015
 source_commit: 662d61fec22157eb87a76fc8474291799872a69d
 source_tree: 7b8c08a168d9cf2d6063522019a698b0590acbf0
 ---
@@ -9,7 +9,7 @@ source_tree: 7b8c08a168d9cf2d6063522019a698b0590acbf0
 
 ## Implementation
 
-Fix SPEC-3 only from [review-0011](../../events/review-0011.yaml). Resolve the selected project's physical path and containing Git repository. Reject preference destinations inside either boundary before creating state. Resolve existing symlink ancestors and check the created directory again. Keep non-Git project support and lexical project identity unchanged.
+Fix SPEC-3 only from [review-0011](../events/review-0011.yaml). Resolve the selected project's physical path and containing Git repository. Reject preference destinations inside either boundary before creating state. Resolve existing symlink ancestors and check the created directory again. Keep non-Git project support and lexical project identity unchanged.
 
 Add isolated owner-command coverage for direct repository HOME, symlinked repository state, selected-project storage, and external HOME success with metadata preservation. Update owner guidance with nested-project examples. Contract owners, format versions, and mentor restoration remain unchanged.
 
@@ -27,17 +27,17 @@ Commit hooks updated generated developer plugin and marketplace versions to 0.2.
 
 The unchanged SPEC-3 probe exits 0. Both forbidden owner merges exit 1 and neither preference file exists. The owner suite passes 10 tests and 85 assertions. Bash syntax and public manifest validation for mentor, brainstorming, and project exit 0. Actual current and both untagged legacy reads preserve bytes. Authorized merges preserve nested authored metadata. Explicit legacy, v99, and collision reads and merges reject with exact byte preservation. Existing normalized-path and non-Git scenarios pass.
 
-[Commands](../evidence/fix-0014/commands.json), [persisted-content proof](../evidence/fix-0014/persisted-content.json), [source identity](../evidence/fix-0014/source.json), and [resource observations](../evidence/fix-0014/resources.json) retain full evidence. Native Windows is unverified. No merge-candidate check is claimed.
+[Commands](../artifacts/evidence/fix-0014/commands.json), [persisted-content proof](../artifacts/evidence/fix-0014/persisted-content.json), [source identity](../artifacts/evidence/fix-0014/source.json), and [resource observations](../artifacts/evidence/fix-0014/resources.json) retain full evidence. Native Windows is unverified. No merge-candidate check is claimed.
 
 ## Review history
 
-[review-0005](../../events/review-0005.yaml) and its [immutable artifact](../reviews/review-review-0005.md) remain unchanged. [fix-0008](../../events/fix-0008.yaml) and [snapshot](pr-draft-fix-0008.md) resolved SPEC-1 and SPEC-2. [review-0011](../../events/review-0011.yaml) returned FAILURE for 718bd1df693d564556b37c13cbb68b8bcf439a44. Its [immutable artifact](../reviews/review-review-0011.md), [review-complete-0012](../../events/review-complete-0012.yaml), and [fix-start-0013](../../events/fix-start-0013.yaml) remain authoritative history.
+[review-0005](../events/review-0005.yaml) and its [immutable artifact](../artifacts/reviews/review-review-0005.md) remain unchanged. [fix-0008](../events/fix-0008.yaml) and [snapshot](../artifacts/snapshots/pr-draft-fix-0008.md) resolved SPEC-1 and SPEC-2. [review-0011](../events/review-0011.yaml) returned FAILURE for 718bd1df693d564556b37c13cbb68b8bcf439a44. Its [immutable artifact](../artifacts/reviews/review-review-0011.md), [review-complete-0012](../events/review-complete-0012.yaml), and [fix-start-0013](../events/fix-start-0013.yaml) remain authoritative history.
 
 Resolved selected finding: SPEC-3. Unresolved selected findings: none. State: FIXED. The prior FAILURE is stale for this changed source. A fresh independent review is required. No review success is claimed.
 
 ## Resources and publication
 
-No services started. No out-of-band signals sent. Fixer terminal t2yf remains open for parent validation and closure. Owned fixer process shutdown remains pending. Temporary smoke fixtures were removed. Source and publication checkouts share the real Git common directory /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/.git.
+No services started. No out-of-band signals sent. Fixer terminal t2yf was removed. Owned fixer process shutdown is confirmed. Temporary smoke fixtures were removed. Source and publication checkouts share the real Git common directory /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/.git.
 
 Not merged or pushed. Ticket claim and completion state remain unchanged.
 
@@ -54,3 +54,8 @@ None.
 - workflows/skill-contract-manifests-19-godot-preferences/projections/pr-draft.md
 - workflows/skill-contract-manifests-19-godot-preferences/projections/implementation-log.md
 - workflows/skill-contract-manifests-19-godot-preferences/projections/latest-status.yaml
+
+
+## Parent closure
+
+[fix-complete-0015](../events/fix-complete-0015.yaml) records parent validation of clean source `662d61fec22157eb87a76fc8474291799872a69d`: 10 tests, 85 assertions, and both unchanged SPEC-3 acceptance scenarios. [Parent proof](../artifacts/evidence/fix-0014/parent-validation.json) binds source, delivery, artifact checksums, and confirmed resource shutdown. Delivery acknowledged; fixer terminal removed. Fresh independent review remains required. No merge or push.
