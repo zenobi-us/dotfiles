@@ -11,7 +11,7 @@ providers:
         name: Inkling-2-Mini SQ-20
         reasoning: true
         input: [text, image]
-        contextWindow: 262144
+        contextWindow: 524288
         maxTokens: 32768
         cost:
           input: 0
@@ -30,3 +30,24 @@ providers:
     apiKey: "!jq -r .api_key $HOME/Applications/Strata/strata-iq3_xxs.json"
     discovery:
       type: llama.cpp
+  sensenova:
+    baseUrl: http://127.0.0.1:8081/v1
+    api: openai-completions
+    auth: none
+    models:
+      - id: sensenova-loop
+        name: SenseNova Loop 9B Q4_K_M
+        reasoning: true
+        input: [text]
+        contextWindow: 32768
+        maxTokens: 8192
+        cost:
+          input: 0
+          output: 0
+          cacheRead: 0
+          cacheWrite: 0
+        compat:
+          supportsStore: false
+          supportsDeveloperRole: false
+          supportsReasoningEffort: false
+          maxTokensField: max_tokens
