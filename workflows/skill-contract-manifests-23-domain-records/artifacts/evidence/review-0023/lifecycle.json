@@ -1,0 +1,69 @@
+{
+  "Standards": {
+    "schemaVersion": "muxer-resource-report/v2",
+    "manifest": {
+      "schemaVersion": "muxer-run/v2",
+      "runId": "f04005a2-2ed5-4493-9e16-b60f1f4f57ab",
+      "muxer": "herdr-app",
+      "agent": "omp",
+      "target": "t30h",
+      "createdAt": "2026-12-01T09:56:17.169Z",
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+      "parentRunId": "05734eff-9774-435b-add4-4cf1ae27c3ea",
+      "operationId": "f04005a2-2ed5-4493-9e16-b60f1f4f57ab"
+    },
+    "resources": {
+      "schemaVersion": "muxer-resources/v2",
+      "runId": "f04005a2-2ed5-4493-9e16-b60f1f4f57ab",
+      "observedAt": "2026-12-01T10:00:03.946Z",
+      "processes": [
+        {
+          "pid": 1176191,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "20805361",
+          "command": "omp",
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+          "state": "running"
+        }
+      ],
+      "shutdown": "pending"
+    }
+  },
+  "Spec": {
+    "schemaVersion": "muxer-resource-report/v2",
+    "manifest": {
+      "schemaVersion": "muxer-run/v2",
+      "runId": "92ae6db3-e486-4634-a82c-6da2e773c2dc",
+      "muxer": "herdr-app",
+      "agent": "omp",
+      "target": "t30g",
+      "createdAt": "2026-12-01T09:56:17.168Z",
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+      "parentRunId": "05734eff-9774-435b-add4-4cf1ae27c3ea",
+      "operationId": "92ae6db3-e486-4634-a82c-6da2e773c2dc"
+    },
+    "resources": {
+      "schemaVersion": "muxer-resources/v2",
+      "runId": "92ae6db3-e486-4634-a82c-6da2e773c2dc",
+      "observedAt": "2026-12-01T10:00:15.343Z",
+      "processes": [
+        {
+          "pid": 1176094,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "20805358",
+          "command": "omp",
+          "parentPid": 1175521,
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+          "state": "stopped"
+        }
+      ],
+      "shutdown": "confirmed"
+    }
+  },
+  "closure": "Both owned tabs killed and removed with hc; Standards process 1176191 remains stopped. Scoped termination approval requested through parent; parent has a pending operator question.",
+  "standardsApproval": {
+    "pid": 1176191,
+    "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+    "startTicks": "20805361"
+  }
+}
