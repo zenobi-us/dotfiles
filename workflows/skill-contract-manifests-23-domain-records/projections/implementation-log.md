@@ -70,3 +70,11 @@ Verified [fix-0008](../events/fix-0008.yaml) and [completion](../events/fix-comp
 Verdict: **FAILURE** for source `3c8dd6be14e0b1d0a99ec197cea0fc699a739b40`. Standards: zero blockers. Spec: one P2, DOMAIN-SPEC-003. Prior DOMAIN-STD-001, DOMAIN-SPEC-001 and DOMAIN-SPEC-002 are resolved. See the [immutable review](../artifacts/reviews/review-review-0011.md), [result](../events/review-0011.yaml), [completion](../events/review-complete-0012.yaml) and [validation](../artifacts/evidence/review-0011-validation.json).
 
 Eight tests/201 assertions and public manifest validation passed; isolated CLI fixtures exposed the new append boundary defect. Source unchanged. Reviewer and axis panes closed; shutdown confirmed. Next action: fix current recorded finding. No merge or push.
+
+## Fix fix-0014 — current source
+
+This entry supersedes earlier current-status statements and retains their history. [Result](../events/fix-0014.yaml), [snapshot](../artifacts/snapshots/pr-draft-fix-0014.md), [consumed review](../artifacts/reviews/review-review-0011.md), [validation](../artifacts/evidence/fix-0014/validation.json).
+
+Source: 7cc4b89ff041029dc6d702ad2d17676bf17421b7; tree: 75f9cb82c96aee1e835009daa6fb3d2eb01c16a7. State: FIXED. Latest review verdict: null. Resolved: DOMAIN-SPEC-003, NO ADR. Unresolved findings and questions: none. Glossary append inserts inside Language before same-or-higher trailing headings. Non-glossary EOF append remains unchanged. Prior fixes remain intact.
+
+Verification: failing-before/passing-after public regression; final suite 9 tests, 233 assertions; manifest validation; six public shebang commands and persisted-content/byte-equality checks passed. Isolated fixtures removed. Hook-only plugin version increments 0.1.20 to 0.1.21 are integration hazards. No review, merge, rebase, push or tracker status change. Parent owns acknowledgement, closure and completion.
