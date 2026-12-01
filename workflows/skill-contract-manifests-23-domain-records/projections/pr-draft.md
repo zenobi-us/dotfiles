@@ -59,3 +59,10 @@ Open questions: none. Parent must validate the receipt, artifacts and exact sour
 
 Supporting start receipt: [start-0001](../events/start-0001.yaml).
 
+
+
+## Review review-0005
+
+Verdict: **FAILURE** for source `0ccc07bb34f5acbddf701f287a26f171324bd014`. Standards: one blocking P2; Spec: two blocking P2 findings. See the [immutable review](../artifacts/reviews/review-review-0005.md), [result receipt](../events/review-0005.yaml), [parent completion](../events/review-complete-0006.yaml), and [validation evidence](../artifacts/evidence/review-0005-validation.json).
+
+Existing suite: five tests, 111 assertions passed. Public manifest validation and parent ADR smoke passed. Real CLI fixtures expose blocking defects. No source changes, fixes, merge or push. Reviewer and axis tabs closed; process shutdown confirmed after approved scoped cleanup. Next action: fix the current recorded findings.

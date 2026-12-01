@@ -1,0 +1,1025 @@
+[
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "test",
+      "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.test.ts"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+    "exit_code": 0,
+    "stdout": "bun test v1.4.4 (38afee6c8)\n",
+    "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n\nmise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.test.ts:\n(pass) all historical and current families preserve authored bytes through reads, conversion and append [50283.34ms]\n(pass) creation is exclusive; legacy status upgrades without changing comments, decisions or links [8644.79ms]\n(pass) unsafe input and invalid mutations leave exact source bytes [17179.60ms]\n(pass) bulk reports actual partial persistence and preserves rejected bytes [4758.43ms]\n(pass) all current producers read their minimal outputs; absent status insertion preserves decision bytes [26588.73ms]\n\n 5 pass\n 0 fail\n 111 expect() calls\nRan 5 tests across 1 file. [107.49s]\n"
+  },
+  {
+    "argv": [
+      "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+      "validate",
+      "--skill",
+      "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+    "exit_code": 0,
+    "stdout": "{\n  \"manifest\": {\n    \"schemaVersion\": \"skill-contract-manifest/v1\",\n    \"produces\": [\n      \"domain-glossary/v2\",\n      \"domain-navigation/v2\",\n      \"architecture-decision/v2\"\n    ],\n    \"accepts\": [\n      \"domain-glossary/v1\",\n      \"domain-glossary/v2\",\n      \"domain-navigation/v1\",\n      \"domain-navigation/v2\",\n      \"architecture-decision/v1\",\n      \"architecture-decision/v2\"\n    ],\n    \"contracts\": {\n      \"domain-glossary/v1\": \"file:references/contracts.md\",\n      \"domain-glossary/v2\": \"file:references/contracts.md\",\n      \"domain-navigation/v1\": \"file:references/contracts.md\",\n      \"domain-navigation/v2\": \"file:references/contracts.md\",\n      \"architecture-decision/v1\": \"file:references/contracts.md\",\n      \"architecture-decision/v2\": \"file:references/contracts.md\"\n    },\n    \"upgrades\": [\n      {\n        \"from\": \"domain-glossary/v1\",\n        \"to\": \"domain-glossary/v2\",\n        \"procedure\": \"file:references/upgrades.md\"\n      },\n      {\n        \"from\": \"domain-navigation/v1\",\n        \"to\": \"domain-navigation/v2\",\n        \"procedure\": \"file:references/upgrades.md\"\n      },\n      {\n        \"from\": \"architecture-decision/v1\",\n        \"to\": \"architecture-decision/v2\",\n        \"procedure\": \"file:references/upgrades.md\"\n      }\n    ]\n  },\n  \"definitions\": {\n    \"domain-glossary/v1\": {\n      \"reference\": \"file:references/contracts.md\",\n      \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/references/contracts.md\",\n      \"content\": \"# Domain record contracts\\n\\n## Consumed boundaries\\n\\nThe owner creates glossaries, context maps, numbered ADRs and an ADR index. CONTEXT-FORMAT.md defines canonical terms and navigation. ADR-FORMAT.md defines numbered decisions and optional status. SKILL.md consumes those files and maintains their links. diagnosing-bugs reads vocabulary and ADRs. codebase-design/DESIGN-IT-TWICE.md and tdd use domain terms. These consumers do not require versions on individual paragraphs, definitions, relationships or decision prose.\\n\\n| Family | Consumed structure | Historical input | Current output |\\n| --- | --- | --- | --- |\\n| domain-glossary | One title, one Language section, unique bold canonical terms | domain-glossary/v1: unversioned CONTEXT.md | domain-glossary/v2 |\\n| domain-navigation | Context map or Architecture decisions/ADR index title and Markdown links | domain-navigation/v1: unversioned map or index | domain-navigation/v2 |\\n| architecture-decision | One title, decision prose, optional status | architecture-decision/v1: unversioned numbered ADR | architecture-decision/v2 |\\n\\nV1 has neither schema nor schemaVersion. V2 requires exactly schemaVersion with the family identifier. Explicit unknown identifiers, mixed identities and explicit v1 labels fail. Legacy detection classifies Language sections first, navigation titles second, then decision prose. The owning CLI also verifies the canonical path. A record with incompatible structure stops rather than guessing another family. No earlier tagged domain contracts are supported.\\n\\nOne nonempty level-one title is required. A glossary requires at least one unique, nonempty bold term after its Language heading. Nested grouping headings remain allowed. Navigation requires at least one Markdown link. ADR status, when present, is proposed, accepted, deprecated or superseded by ADR-NNNN (at least four digits). ADR prose must follow its title. Validation does not decide whether a domain definition or architecture decision is correct.\\n\\nThe validator uses mq to parse Markdown. Frontmatter must be a unique-key YAML mapping. Aliases, anchors, explicit tags, nonfinite numbers, negative zero, CR and NUL bytes are rejected. Unknown authored metadata and all prose are retained. Comments, ordering, links, term spelling and decision text are not normalised. No OKF contract is redefined: existing type/title metadata stays authored data. Markdown, YAML and shared manifest definitions retain their external owners.\\n\\n## Operations\\n\\nResolve the alignment root and each ADR target through shared-context first. Invoke the absolute installed scripts/records.ts with --root set to that alignment root. Paths must name CONTEXT.md, CONTEXT-MAP.md, domains/<domain>/CONTEXT.md, docs/adr/index.md or docs/adr/NNNN-slug.md. Parent directories must exist and must not use aliases. Workflow artifacts, snapshots, receipts and other historical paths are not live records.\\n\\n- read returns the original Markdown bytes. check reports detected identity. Both leave records unchanged.\\n- create accepts a JSON request with only content. It validates the record and writes v2 exclusively; an existing path fails.\\n- append accepts only text. It preserves existing bytes and appends a newline and the authorised text. It validates the resulting record.\\n- status accepts only status and applies only to ADRs. It changes only the scalar source range or inserts the missing status line. Supersession text does not rename or rewrite the referenced decision.\\n- upgrade converts a single selected record. bulk-upgrade takes an explicit JSON array of paths and reports each persisted result. Current records remain byte-identical during pure conversion.\\n\\nMutation authority comes from the user or calling workflow, not the command. These commands do not commit, publish, change storage routes, repair links, allocate ADR numbers or create directories. Use the existing shared-context and index procedures for coordinated multi-file work. Do not use append to replace existing terms or decisions. Keep an accepted ADR's original decision; record a later decision separately and change its status only when authorised.\\n\\nPublic manifest validation resolves every declaration. The shared skill-contracts owner owns manifest validation, upgrade planning and atomic persistence. This owner supplies interpretation, content validation and lossless conversion. Accepted historical formats are never installation-time rewrite targets.\\n\\n\"\n    },\n    \"domain-glossary/v2\": {\n      \"reference\": \"file:references/contracts.md\",\n      \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/references/contracts.md\",\n      \"content\": \"# Domain record contracts\\n\\n## Consumed boundaries\\n\\nThe owner creates glossaries, context maps, numbered ADRs and an ADR index. CONTEXT-FORMAT.md defines canonical terms and navigation. ADR-FORMAT.md defines numbered decisions and optional status. SKILL.md consumes those files and maintains their links. diagnosing-bugs reads vocabulary and ADRs. codebase-design/DESIGN-IT-TWICE.md and tdd use domain terms. These consumers do not require versions on individual paragraphs, definitions, relationships or decision prose.\\n\\n| Family | Consumed structure | Historical input | Current output |\\n| --- | --- | --- | --- |\\n| domain-glossary | One title, one Language section, unique bold canonical terms | domain-glossary/v1: unversioned CONTEXT.md | domain-glossary/v2 |\\n| domain-navigation | Context map or Architecture decisions/ADR index title and Markdown links | domain-navigation/v1: unversioned map or index | domain-navigation/v2 |\\n| architecture-decision | One title, decision prose, optional status | architecture-decision/v1: unversioned numbered ADR | architecture-decision/v2 |\\n\\nV1 has neither schema nor schemaVersion. V2 requires exactly schemaVersion with the family identifier. Explicit unknown identifiers, mixed identities and explicit v1 labels fail. Legacy detection classifies Language sections first, navigation titles second, then decision prose. The owning CLI also verifies the canonical path. A record with incompatible structure stops rather than guessing another family. No earlier tagged domain contracts are supported.\\n\\nOne nonempty level-one title is required. A glossary requires at least one unique, nonempty bold term after its Language heading. Nested grouping headings remain allowed. Navigation requires at least one Markdown link. ADR status, when present, is proposed, accepted, deprecated or superseded by ADR-NNNN (at least four digits). ADR prose must follow its title. Validation does not decide whether a domain definition or architecture decision is correct.\\n\\nThe validator uses mq to parse Markdown. Frontmatter must be a unique-key YAML mapping. Aliases, anchors, explicit tags, nonfinite numbers, negative zero, CR and NUL bytes are rejected. Unknown authored metadata and all prose are retained. Comments, ordering, links, term spelling and decision text are not normalised. No OKF contract is redefined: existing type/title metadata stays authored data. Markdown, YAML and shared manifest definitions retain their external owners.\\n\\n## Operations\\n\\nResolve the alignment root and each ADR target through shared-context first. Invoke the absolute installed scripts/records.ts with --root set to that alignment root. Paths must name CONTEXT.md, CONTEXT-MAP.md, domains/<domain>/CONTEXT.md, docs/adr/index.md or docs/adr/NNNN-slug.md. Parent directories must exist and must not use aliases. Workflow artifacts, snapshots, receipts and other historical paths are not live records.\\n\\n- read returns the original Markdown bytes. check reports detected identity. Both leave records unchanged.\\n- create accepts a JSON request with only content. It validates the record and writes v2 exclusively; an existing path fails.\\n- append accepts only text. It preserves existing bytes and appends a newline and the authorised text. It validates the resulting record.\\n- status accepts only status and applies only to ADRs. It changes only the scalar source range or inserts the missing status line. Supersession text does not rename or rewrite the referenced decision.\\n- upgrade converts a single selected record. bulk-upgrade takes an explicit JSON array of paths and reports each persisted result. Current records remain byte-identical during pure conversion.\\n\\nMutation authority comes from the user or calling workflow, not the command. These commands do not commit, publish, change storage routes, repair links, allocate ADR numbers or create directories. Use the existing shared-context and index procedures for coordinated multi-file work. Do not use append to replace existing terms or decisions. Keep an accepted ADR's original decision; record a later decision separately and change its status only when authorised.\\n\\nPublic manifest validation resolves every declaration. The shared skill-contracts owner owns manifest validation, upgrade planning and atomic persistence. This owner supplies interpretation, content validation and lossless conversion. Accepted historical formats are never installation-time rewrite targets.\\n\\n\"\n    },\n    \"domain-navigation/v1\": {\n      \"reference\": \"file:references/contracts.md\",\n      \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/references/contracts.md\",\n      \"content\": \"# Domain record contracts\\n\\n## Consumed boundaries\\n\\nThe owner creates glossaries, context maps, numbered ADRs and an ADR index. CONTEXT-FORMAT.md defines canonical terms and navigation. ADR-FORMAT.md defines numbered decisions and optional status. SKILL.md consumes those files and maintains their links. diagnosing-bugs reads vocabulary and ADRs. codebase-design/DESIGN-IT-TWICE.md and tdd use domain terms. These consumers do not require versions on individual paragraphs, definitions, relationships or decision prose.\\n\\n| Family | Consumed structure | Historical input | Current output |\\n| --- | --- | --- | --- |\\n| domain-glossary | One title, one Language section, unique bold canonical terms | domain-glossary/v1: unversioned CONTEXT.md | domain-glossary/v2 |\\n| domain-navigation | Context map or Architecture decisions/ADR index title and Markdown links | domain-navigation/v1: unversioned map or index | domain-navigation/v2 |\\n| architecture-decision | One title, decision prose, optional status | architecture-decision/v1: unversioned numbered ADR | architecture-decision/v2 |\\n\\nV1 has neither schema nor schemaVersion. V2 requires exactly schemaVersion with the family identifier. Explicit unknown identifiers, mixed identities and explicit v1 labels fail. Legacy detection classifies Language sections first, navigation titles second, then decision prose. The owning CLI also verifies the canonical path. A record with incompatible structure stops rather than guessing another family. No earlier tagged domain contracts are supported.\\n\\nOne nonempty level-one title is required. A glossary requires at least one unique, nonempty bold term after its Language heading. Nested grouping headings remain allowed. Navigation requires at least one Markdown link. ADR status, when present, is proposed, accepted, deprecated or superseded by ADR-NNNN (at least four digits). ADR prose must follow its title. Validation does not decide whether a domain definition or architecture decision is correct.\\n\\nThe validator uses mq to parse Markdown. Frontmatter must be a unique-key YAML mapping. Aliases, anchors, explicit tags, nonfinite numbers, negative zero, CR and NUL bytes are rejected. Unknown authored metadata and all prose are retained. Comments, ordering, links, term spelling and decision text are not normalised. No OKF contract is redefined: existing type/title metadata stays authored data. Markdown, YAML and shared manifest definitions retain their external owners.\\n\\n## Operations\\n\\nResolve the alignment root and each ADR target through shared-context first. Invoke the absolute installed scripts/records.ts with --root set to that alignment root. Paths must name CONTEXT.md, CONTEXT-MAP.md, domains/<domain>/CONTEXT.md, docs/adr/index.md or docs/adr/NNNN-slug.md. Parent directories must exist and must not use aliases. Workflow artifacts, snapshots, receipts and other historical paths are not live records.\\n\\n- read returns the original Markdown bytes. check reports detected identity. Both leave records unchanged.\\n- create accepts a JSON request with only content. It validates the record and writes v2 exclusively; an existing path fails.\\n- append accepts only text. It preserves existing bytes and appends a newline and the authorised text. It validates the resulting record.\\n- status accepts only status and applies only to ADRs. It changes only the scalar source range or inserts the missing status line. Supersession text does not rename or rewrite the referenced decision.\\n- upgrade converts a single selected record. bulk-upgrade takes an explicit JSON array of paths and reports each persisted result. Current records remain byte-identical during pure conversion.\\n\\nMutation authority comes from the user or calling workflow, not the command. These commands do not commit, publish, change storage routes, repair links, allocate ADR numbers or create directories. Use the existing shared-context and index procedures for coordinated multi-file work. Do not use append to replace existing terms or decisions. Keep an accepted ADR's original decision; record a later decision separately and change its status only when authorised.\\n\\nPublic manifest validation resolves every declaration. The shared skill-contracts owner owns manifest validation, upgrade planning and atomic persistence. This owner supplies interpretation, content validation and lossless conversion. Accepted historical formats are never installation-time rewrite targets.\\n\\n\"\n    },\n    \"domain-navigation/v2\": {\n      \"reference\": \"file:references/contracts.md\",\n      \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/references/contracts.md\",\n      \"content\": \"# Domain record contracts\\n\\n## Consumed boundaries\\n\\nThe owner creates glossaries, context maps, numbered ADRs and an ADR index. CONTEXT-FORMAT.md defines canonical terms and navigation. ADR-FORMAT.md defines numbered decisions and optional status. SKILL.md consumes those files and maintains their links. diagnosing-bugs reads vocabulary and ADRs. codebase-design/DESIGN-IT-TWICE.md and tdd use domain terms. These consumers do not require versions on individual paragraphs, definitions, relationships or decision prose.\\n\\n| Family | Consumed structure | Historical input | Current output |\\n| --- | --- | --- | --- |\\n| domain-glossary | One title, one Language section, unique bold canonical terms | domain-glossary/v1: unversioned CONTEXT.md | domain-glossary/v2 |\\n| domain-navigation | Context map or Architecture decisions/ADR index title and Markdown links | domain-navigation/v1: unversioned map or index | domain-navigation/v2 |\\n| architecture-decision | One title, decision prose, optional status | architecture-decision/v1: unversioned numbered ADR | architecture-decision/v2 |\\n\\nV1 has neither schema nor schemaVersion. V2 requires exactly schemaVersion with the family identifier. Explicit unknown identifiers, mixed identities and explicit v1 labels fail. Legacy detection classifies Language sections first, navigation titles second, then decision prose. The owning CLI also verifies the canonical path. A record with incompatible structure stops rather than guessing another family. No earlier tagged domain contracts are supported.\\n\\nOne nonempty level-one title is required. A glossary requires at least one unique, nonempty bold term after its Language heading. Nested grouping headings remain allowed. Navigation requires at least one Markdown link. ADR status, when present, is proposed, accepted, deprecated or superseded by ADR-NNNN (at least four digits). ADR prose must follow its title. Validation does not decide whether a domain definition or architecture decision is correct.\\n\\nThe validator uses mq to parse Markdown. Frontmatter must be a unique-key YAML mapping. Aliases, anchors, explicit tags, nonfinite numbers, negative zero, CR and NUL bytes are rejected. Unknown authored metadata and all prose are retained. Comments, ordering, links, term spelling and decision text are not normalised. No OKF contract is redefined: existing type/title metadata stays authored data. Markdown, YAML and shared manifest definitions retain their external owners.\\n\\n## Operations\\n\\nResolve the alignment root and each ADR target through shared-context first. Invoke the absolute installed scripts/records.ts with --root set to that alignment root. Paths must name CONTEXT.md, CONTEXT-MAP.md, domains/<domain>/CONTEXT.md, docs/adr/index.md or docs/adr/NNNN-slug.md. Parent directories must exist and must not use aliases. Workflow artifacts, snapshots, receipts and other historical paths are not live records.\\n\\n- read returns the original Markdown bytes. check reports detected identity. Both leave records unchanged.\\n- create accepts a JSON request with only content. It validates the record and writes v2 exclusively; an existing path fails.\\n- append accepts only text. It preserves existing bytes and appends a newline and the authorised text. It validates the resulting record.\\n- status accepts only status and applies only to ADRs. It changes only the scalar source range or inserts the missing status line. Supersession text does not rename or rewrite the referenced decision.\\n- upgrade converts a single selected record. bulk-upgrade takes an explicit JSON array of paths and reports each persisted result. Current records remain byte-identical during pure conversion.\\n\\nMutation authority comes from the user or calling workflow, not the command. These commands do not commit, publish, change storage routes, repair links, allocate ADR numbers or create directories. Use the existing shared-context and index procedures for coordinated multi-file work. Do not use append to replace existing terms or decisions. Keep an accepted ADR's original decision; record a later decision separately and change its status only when authorised.\\n\\nPublic manifest validation resolves every declaration. The shared skill-contracts owner owns manifest validation, upgrade planning and atomic persistence. This owner supplies interpretation, content validation and lossless conversion. Accepted historical formats are never installation-time rewrite targets.\\n\\n\"\n    },\n    \"architecture-decision/v1\": {\n      \"reference\": \"file:references/contracts.md\",\n      \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/references/contracts.md\",\n      \"content\": \"# Domain record contracts\\n\\n## Consumed boundaries\\n\\nThe owner creates glossaries, context maps, numbered ADRs and an ADR index. CONTEXT-FORMAT.md defines canonical terms and navigation. ADR-FORMAT.md defines numbered decisions and optional status. SKILL.md consumes those files and maintains their links. diagnosing-bugs reads vocabulary and ADRs. codebase-design/DESIGN-IT-TWICE.md and tdd use domain terms. These consumers do not require versions on individual paragraphs, definitions, relationships or decision prose.\\n\\n| Family | Consumed structure | Historical input | Current output |\\n| --- | --- | --- | --- |\\n| domain-glossary | One title, one Language section, unique bold canonical terms | domain-glossary/v1: unversioned CONTEXT.md | domain-glossary/v2 |\\n| domain-navigation | Context map or Architecture decisions/ADR index title and Markdown links | domain-navigation/v1: unversioned map or index | domain-navigation/v2 |\\n| architecture-decision | One title, decision prose, optional status | architecture-decision/v1: unversioned numbered ADR | architecture-decision/v2 |\\n\\nV1 has neither schema nor schemaVersion. V2 requires exactly schemaVersion with the family identifier. Explicit unknown identifiers, mixed identities and explicit v1 labels fail. Legacy detection classifies Language sections first, navigation titles second, then decision prose. The owning CLI also verifies the canonical path. A record with incompatible structure stops rather than guessing another family. No earlier tagged domain contracts are supported.\\n\\nOne nonempty level-one title is required. A glossary requires at least one unique, nonempty bold term after its Language heading. Nested grouping headings remain allowed. Navigation requires at least one Markdown link. ADR status, when present, is proposed, accepted, deprecated or superseded by ADR-NNNN (at least four digits). ADR prose must follow its title. Validation does not decide whether a domain definition or architecture decision is correct.\\n\\nThe validator uses mq to parse Markdown. Frontmatter must be a unique-key YAML mapping. Aliases, anchors, explicit tags, nonfinite numbers, negative zero, CR and NUL bytes are rejected. Unknown authored metadata and all prose are retained. Comments, ordering, links, term spelling and decision text are not normalised. No OKF contract is redefined: existing type/title metadata stays authored data. Markdown, YAML and shared manifest definitions retain their external owners.\\n\\n## Operations\\n\\nResolve the alignment root and each ADR target through shared-context first. Invoke the absolute installed scripts/records.ts with --root set to that alignment root. Paths must name CONTEXT.md, CONTEXT-MAP.md, domains/<domain>/CONTEXT.md, docs/adr/index.md or docs/adr/NNNN-slug.md. Parent directories must exist and must not use aliases. Workflow artifacts, snapshots, receipts and other historical paths are not live records.\\n\\n- read returns the original Markdown bytes. check reports detected identity. Both leave records unchanged.\\n- create accepts a JSON request with only content. It validates the record and writes v2 exclusively; an existing path fails.\\n- append accepts only text. It preserves existing bytes and appends a newline and the authorised text. It validates the resulting record.\\n- status accepts only status and applies only to ADRs. It changes only the scalar source range or inserts the missing status line. Supersession text does not rename or rewrite the referenced decision.\\n- upgrade converts a single selected record. bulk-upgrade takes an explicit JSON array of paths and reports each persisted result. Current records remain byte-identical during pure conversion.\\n\\nMutation authority comes from the user or calling workflow, not the command. These commands do not commit, publish, change storage routes, repair links, allocate ADR numbers or create directories. Use the existing shared-context and index procedures for coordinated multi-file work. Do not use append to replace existing terms or decisions. Keep an accepted ADR's original decision; record a later decision separately and change its status only when authorised.\\n\\nPublic manifest validation resolves every declaration. The shared skill-contracts owner owns manifest validation, upgrade planning and atomic persistence. This owner supplies interpretation, content validation and lossless conversion. Accepted historical formats are never installation-time rewrite targets.\\n\\n\"\n    },\n    \"architecture-decision/v2\": {\n      \"reference\": \"file:references/contracts.md\",\n      \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/references/contracts.md\",\n      \"content\": \"# Domain record contracts\\n\\n## Consumed boundaries\\n\\nThe owner creates glossaries, context maps, numbered ADRs and an ADR index. CONTEXT-FORMAT.md defines canonical terms and navigation. ADR-FORMAT.md defines numbered decisions and optional status. SKILL.md consumes those files and maintains their links. diagnosing-bugs reads vocabulary and ADRs. codebase-design/DESIGN-IT-TWICE.md and tdd use domain terms. These consumers do not require versions on individual paragraphs, definitions, relationships or decision prose.\\n\\n| Family | Consumed structure | Historical input | Current output |\\n| --- | --- | --- | --- |\\n| domain-glossary | One title, one Language section, unique bold canonical terms | domain-glossary/v1: unversioned CONTEXT.md | domain-glossary/v2 |\\n| domain-navigation | Context map or Architecture decisions/ADR index title and Markdown links | domain-navigation/v1: unversioned map or index | domain-navigation/v2 |\\n| architecture-decision | One title, decision prose, optional status | architecture-decision/v1: unversioned numbered ADR | architecture-decision/v2 |\\n\\nV1 has neither schema nor schemaVersion. V2 requires exactly schemaVersion with the family identifier. Explicit unknown identifiers, mixed identities and explicit v1 labels fail. Legacy detection classifies Language sections first, navigation titles second, then decision prose. The owning CLI also verifies the canonical path. A record with incompatible structure stops rather than guessing another family. No earlier tagged domain contracts are supported.\\n\\nOne nonempty level-one title is required. A glossary requires at least one unique, nonempty bold term after its Language heading. Nested grouping headings remain allowed. Navigation requires at least one Markdown link. ADR status, when present, is proposed, accepted, deprecated or superseded by ADR-NNNN (at least four digits). ADR prose must follow its title. Validation does not decide whether a domain definition or architecture decision is correct.\\n\\nThe validator uses mq to parse Markdown. Frontmatter must be a unique-key YAML mapping. Aliases, anchors, explicit tags, nonfinite numbers, negative zero, CR and NUL bytes are rejected. Unknown authored metadata and all prose are retained. Comments, ordering, links, term spelling and decision text are not normalised. No OKF contract is redefined: existing type/title metadata stays authored data. Markdown, YAML and shared manifest definitions retain their external owners.\\n\\n## Operations\\n\\nResolve the alignment root and each ADR target through shared-context first. Invoke the absolute installed scripts/records.ts with --root set to that alignment root. Paths must name CONTEXT.md, CONTEXT-MAP.md, domains/<domain>/CONTEXT.md, docs/adr/index.md or docs/adr/NNNN-slug.md. Parent directories must exist and must not use aliases. Workflow artifacts, snapshots, receipts and other historical paths are not live records.\\n\\n- read returns the original Markdown bytes. check reports detected identity. Both leave records unchanged.\\n- create accepts a JSON request with only content. It validates the record and writes v2 exclusively; an existing path fails.\\n- append accepts only text. It preserves existing bytes and appends a newline and the authorised text. It validates the resulting record.\\n- status accepts only status and applies only to ADRs. It changes only the scalar source range or inserts the missing status line. Supersession text does not rename or rewrite the referenced decision.\\n- upgrade converts a single selected record. bulk-upgrade takes an explicit JSON array of paths and reports each persisted result. Current records remain byte-identical during pure conversion.\\n\\nMutation authority comes from the user or calling workflow, not the command. These commands do not commit, publish, change storage routes, repair links, allocate ADR numbers or create directories. Use the existing shared-context and index procedures for coordinated multi-file work. Do not use append to replace existing terms or decisions. Keep an accepted ADR's original decision; record a later decision separately and change its status only when authorised.\\n\\nPublic manifest validation resolves every declaration. The shared skill-contracts owner owns manifest validation, upgrade planning and atomic persistence. This owner supplies interpretation, content validation and lossless conversion. Accepted historical formats are never installation-time rewrite targets.\\n\\n\"\n    }\n  },\n  \"procedures\": [\n    {\n      \"reference\": \"file:references/upgrades.md\",\n      \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/references/upgrades.md\",\n      \"content\": \"# Lossless domain record upgrades\\n\\nOnly domain-glossary/v1 to domain-glossary/v2, domain-navigation/v1 to domain-navigation/v2 and architecture-decision/v1 to architecture-decision/v2 are declared. The installed scripts/owner.ts implements this procedure.\\n\\nValidate the supported unversioned shape and canonical live path first. Insert schemaVersion as the first YAML key, without serialising the existing frontmatter. If no frontmatter exists, prepend a minimal envelope and one blank line. Preserve every original byte after removing only that inserted envelope or identity line for comparison. Reject unsafe YAML and unsupported identities before persistence.\\n\\nBefore an authorised append or status operation, use the public shared safeUpgrade API. It resolves declarations, validates the source and destination, compares preserved content and commits only validated output under its lock. Conversion alone does not authorise a content change. Pure conversion of current records is a no-op. Bulk conversion reports partial persistence and does not roll back successful items.\\n\\nRead-only operations never upgrade. No conversion of immutable history, external formats or other families is declared. No conversion chooses a destination from numeric ordering.\\n\\n\"\n    },\n    {\n      \"reference\": \"file:references/upgrades.md\",\n      \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/references/upgrades.md\",\n      \"content\": \"# Lossless domain record upgrades\\n\\nOnly domain-glossary/v1 to domain-glossary/v2, domain-navigation/v1 to domain-navigation/v2 and architecture-decision/v1 to architecture-decision/v2 are declared. The installed scripts/owner.ts implements this procedure.\\n\\nValidate the supported unversioned shape and canonical live path first. Insert schemaVersion as the first YAML key, without serialising the existing frontmatter. If no frontmatter exists, prepend a minimal envelope and one blank line. Preserve every original byte after removing only that inserted envelope or identity line for comparison. Reject unsafe YAML and unsupported identities before persistence.\\n\\nBefore an authorised append or status operation, use the public shared safeUpgrade API. It resolves declarations, validates the source and destination, compares preserved content and commits only validated output under its lock. Conversion alone does not authorise a content change. Pure conversion of current records is a no-op. Bulk conversion reports partial persistence and does not roll back successful items.\\n\\nRead-only operations never upgrade. No conversion of immutable history, external formats or other families is declared. No conversion chooses a destination from numeric ordering.\\n\\n\"\n    },\n    {\n      \"reference\": \"file:references/upgrades.md\",\n      \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/references/upgrades.md\",\n      \"content\": \"# Lossless domain record upgrades\\n\\nOnly domain-glossary/v1 to domain-glossary/v2, domain-navigation/v1 to domain-navigation/v2 and architecture-decision/v1 to architecture-decision/v2 are declared. The installed scripts/owner.ts implements this procedure.\\n\\nValidate the supported unversioned shape and canonical live path first. Insert schemaVersion as the first YAML key, without serialising the existing frontmatter. If no frontmatter exists, prepend a minimal envelope and one blank line. Preserve every original byte after removing only that inserted envelope or identity line for comparison. Reject unsafe YAML and unsupported identities before persistence.\\n\\nBefore an authorised append or status operation, use the public shared safeUpgrade API. It resolves declarations, validates the source and destination, compares preserved content and commits only validated output under its lock. Conversion alone does not authorise a content change. Pure conversion of current records is a no-op. Bulk conversion reports partial persistence and does not roll back successful items.\\n\\nRead-only operations never upgrade. No conversion of immutable history, external formats or other families is declared. No conversion chooses a destination from numeric ordering.\\n\\n\"\n    }\n  ]\n}\n",
+    "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "--install=fallback",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts",
+      "read",
+      "--root",
+      "/tmp/domain-review-fwvifux4",
+      "--artifact",
+      "CONTEXT.md"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+    "exit_code": 0,
+    "stdout": "---\n# retained comment\ncustom: \"keep\"\n---\n\n# Sales\n\n## Language\n\n**Invoice**:\nA request for payment.\n",
+    "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "--install=fallback",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts",
+      "upgrade",
+      "--root",
+      "/tmp/domain-review-fwvifux4",
+      "--artifact",
+      "CONTEXT.md"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+    "exit_code": 0,
+    "stdout": "{\"artifact\":\"/tmp/domain-review-fwvifux4/CONTEXT.md\",\"changed\":true,\"from\":\"domain-glossary/v1\",\"to\":\"domain-glossary/v2\",\"status\":\"completed\"}\n",
+    "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "--install=fallback",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts",
+      "read",
+      "--root",
+      "/tmp/domain-review-fwvifux4",
+      "--artifact",
+      "CONTEXT-MAP.md"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+    "exit_code": 0,
+    "stdout": "---\n# retained comment\ncustom: \"keep\"\n---\n\n# Context Map\n\n[Sales](CONTEXT.md)\n",
+    "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "--install=fallback",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts",
+      "upgrade",
+      "--root",
+      "/tmp/domain-review-fwvifux4",
+      "--artifact",
+      "CONTEXT-MAP.md"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+    "exit_code": 0,
+    "stdout": "{\"artifact\":\"/tmp/domain-review-fwvifux4/CONTEXT-MAP.md\",\"changed\":true,\"from\":\"domain-navigation/v1\",\"to\":\"domain-navigation/v2\",\"status\":\"completed\"}\n",
+    "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "--install=fallback",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts",
+      "read",
+      "--root",
+      "/tmp/domain-review-fwvifux4",
+      "--artifact",
+      "docs/adr/index.md"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+    "exit_code": 0,
+    "stdout": "---\n# retained comment\ncustom: \"keep\"\n---\n\n# Architecture decisions\n\n[Queue](0001-queue.md)\n",
+    "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "--install=fallback",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts",
+      "upgrade",
+      "--root",
+      "/tmp/domain-review-fwvifux4",
+      "--artifact",
+      "docs/adr/index.md"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+    "exit_code": 0,
+    "stdout": "{\"artifact\":\"/tmp/domain-review-fwvifux4/docs/adr/index.md\",\"changed\":true,\"from\":\"domain-navigation/v1\",\"to\":\"domain-navigation/v2\",\"status\":\"completed\"}\n",
+    "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "--install=fallback",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts",
+      "read",
+      "--root",
+      "/tmp/domain-review-fwvifux4",
+      "--artifact",
+      "docs/adr/0001-queue.md"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+    "exit_code": 0,
+    "stdout": "---\n# retained comment\ncustom: \"keep\"\n---\n\n# Queue\n\nWe use a queue for durable delivery.\n",
+    "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "--install=fallback",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts",
+      "upgrade",
+      "--root",
+      "/tmp/domain-review-fwvifux4",
+      "--artifact",
+      "docs/adr/0001-queue.md"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+    "exit_code": 0,
+    "stdout": "{\"artifact\":\"/tmp/domain-review-fwvifux4/docs/adr/0001-queue.md\",\"changed\":true,\"from\":\"architecture-decision/v1\",\"to\":\"architecture-decision/v2\",\"status\":\"completed\"}\n",
+    "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "--install=fallback",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts",
+      "status",
+      "--root",
+      "/tmp/domain-review-fwvifux4",
+      "--artifact",
+      "docs/adr/0001-queue.md",
+      "--request",
+      "/tmp/domain-review-fwvifux4/request.json"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+    "exit_code": 0,
+    "stdout": "{\"artifact\":\"/tmp/domain-review-fwvifux4/docs/adr/0001-queue.md\",\"changed\":true,\"from\":\"architecture-decision/v2\",\"to\":\"architecture-decision/v2\",\"status\":\"completed\"}\n",
+    "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "--install=fallback",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts",
+      "status",
+      "--root",
+      "/tmp/domain-review-fwvifux4",
+      "--artifact",
+      "docs/adr/0001-queue.md",
+      "--request",
+      "/tmp/domain-review-fwvifux4/request.json"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\nUnsupported operation or request fields.\n"
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "--install=fallback",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts",
+      "check",
+      "--root",
+      "/tmp/domain-review-fwvifux4",
+      "--artifact",
+      "CONTEXT.md"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\nGlossary requires unique, nonempty canonical terms.\n"
+  },
+  {
+    "argv": [
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts",
+      "check",
+      "--root",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+      "--artifact",
+      "CONTEXT.md"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+    "exit_code": 0,
+    "stdout": "{\"artifact\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/CONTEXT.md\",\"family\":\"domain-glossary\",\"contract\":\"domain-glossary/v1\",\"historical\":true}\n",
+    "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+  },
+  {
+    "argv": [
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts",
+      "check",
+      "--root",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+      "--artifact",
+      "CONTEXT-MAP.md"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+    "exit_code": 0,
+    "stdout": "{\"artifact\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/CONTEXT-MAP.md\",\"family\":\"domain-navigation\",\"contract\":\"domain-navigation/v1\",\"historical\":true}\n",
+    "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+  },
+  {
+    "argv": [
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts",
+      "check",
+      "--root",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+      "--artifact",
+      "docs/adr/index.md"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+    "exit_code": 0,
+    "stdout": "{\"artifact\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/docs/adr/index.md\",\"family\":\"domain-navigation\",\"contract\":\"domain-navigation/v1\",\"historical\":true}\n",
+    "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+  },
+  {
+    "argv": [
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts",
+      "check",
+      "--root",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+      "--artifact",
+      "docs/adr/0001-pi-ink-cleanup-trust-boundary.md"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+    "exit_code": 0,
+    "stdout": "{\"artifact\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/docs/adr/0001-pi-ink-cleanup-trust-boundary.md\",\"family\":\"architecture-decision\",\"contract\":\"architecture-decision/v1\",\"historical\":true}\n",
+    "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "--install=fallback",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts",
+      "append",
+      "--root",
+      "/tmp/domain-review-fwvifux4",
+      "--artifact",
+      "CONTEXT.md",
+      "--request",
+      "/tmp/domain-review-fwvifux4/request.json"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\nFailed mutation content validation.\n"
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "--install=fallback",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts",
+      "create",
+      "--root",
+      "/tmp/domain-review-fwvifux4",
+      "--artifact",
+      "domains/sales/CONTEXT.md",
+      "--request",
+      "/tmp/domain-review-fwvifux4/request.json"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+    "exit_code": 0,
+    "stdout": "{\"artifact\":\"/tmp/domain-review-fwvifux4/domains/sales/CONTEXT.md\",\"contract\":\"domain-glossary/v2\",\"changed\":true}\n",
+    "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "--install=fallback",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts",
+      "upgrade",
+      "--root",
+      "/tmp/domain-review-fwvifux4",
+      "--artifact",
+      "CONTEXT.md"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\nUnsupported explicit domain record identifier.\n"
+  },
+  {
+    "scenario_inputs": {
+      "record_shapes": {
+        "CONTEXT.md": "# Sales\n\n## Language\n\n**Invoice**:\nA request for payment.\n",
+        "CONTEXT-MAP.md": "# Context Map\n\n[Sales](CONTEXT.md)\n",
+        "docs/adr/index.md": "# Architecture decisions\n\n[Queue](0001-queue.md)\n",
+        "docs/adr/0001-queue.md": "# Queue\n\nWe use a queue for durable delivery.\n"
+      },
+      "authored_envelope": "---\n# retained comment\ncustom: \"keep\"\n---\n\n",
+      "repeated_inline_emphasis": "# Sales\n\n## Language\n\n**Invoice**:\nA **required** request.\n\n**Credit**:\nA **required** reduction.\n"
+    },
+    "observations": [
+      {
+        "path": "CONTEXT.md",
+        "read_bytes_preserved": true,
+        "upgrade_authored_bytes_preserved": true
+      },
+      {
+        "path": "CONTEXT-MAP.md",
+        "read_bytes_preserved": true,
+        "upgrade_authored_bytes_preserved": true
+      },
+      {
+        "path": "docs/adr/index.md",
+        "read_bytes_preserved": true,
+        "upgrade_authored_bytes_preserved": true
+      },
+      {
+        "path": "docs/adr/0001-queue.md",
+        "read_bytes_preserved": true,
+        "upgrade_authored_bytes_preserved": true
+      },
+      {
+        "scenario": "distinct canonical terms with repeated inline emphasis",
+        "exit_code": 1,
+        "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\nGlossary requires unique, nonempty canonical terms.\n",
+        "bytes_preserved": true
+      }
+    ],
+    "approved_original_evidence_sha256": "0e884e1462725776b786c6e486de0bc0d949bab2e49e3e3618ca7be5a57869ae"
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "--install=fallback",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts",
+      "create",
+      "--root",
+      "/tmp/domain-review-fwvifux4",
+      "--artifact",
+      "CONTEXT.md",
+      "--request",
+      "/tmp/domain-review-fwvifux4/request.json"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+    "exit_code": 0,
+    "stdout": "{\"artifact\":\"/tmp/domain-review-fwvifux4/CONTEXT.md\",\"contract\":\"domain-glossary/v2\",\"changed\":true}\n",
+    "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "--install=fallback",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts",
+      "create",
+      "--root",
+      "/tmp/domain-review-fwvifux4",
+      "--artifact",
+      "CONTEXT.md",
+      "--request",
+      "/tmp/domain-review-fwvifux4/request.json"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\nEEXIST: file already exists, open '/tmp/domain-review-fwvifux4/CONTEXT.md'\n"
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "--install=fallback",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts",
+      "append",
+      "--root",
+      "/tmp/domain-review-fwvifux4",
+      "--artifact",
+      "CONTEXT.md",
+      "--request",
+      "/tmp/domain-review-fwvifux4/request.json"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+    "exit_code": 0,
+    "stdout": "{\"artifact\":\"/tmp/domain-review-fwvifux4/CONTEXT.md\",\"changed\":true,\"from\":\"domain-glossary/v2\",\"to\":\"domain-glossary/v2\",\"status\":\"completed\"}\n",
+    "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "--install=fallback",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts",
+      "append",
+      "--root",
+      "/tmp/domain-review-fwvifux4",
+      "--artifact",
+      "CONTEXT.md",
+      "--request",
+      "/tmp/domain-review-fwvifux4/request.json"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\nFailed mutation content validation.\n"
+  },
+  {
+    "argv": [
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts",
+      "--help"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+    "exit_code": 0,
+    "stdout": "records.ts read|check|create|append|status|upgrade --root <resolved-alignment-root> --artifact <path> [--request <json>]\nrecords.ts bulk-upgrade --root <resolved-alignment-root> --artifacts <paths.json>\ncreate request: {content:string}; append: {text:string}; status: {status:string}. No operation commits or publishes.\n",
+    "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "--install=fallback",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts",
+      "update",
+      "--root",
+      "/tmp/domain-review-fwvifux4",
+      "--artifact",
+      "CONTEXT.md",
+      "--request",
+      "/tmp/domain-review-fwvifux4/request.json"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\nUse --help for the owning command syntax.\n"
+  },
+  {
+    "glossary_update_gap": "Documented create/append/status/upgrade operations cannot replace an existing canonical definition. Duplicate-term append rejects and update is not an accepted operation."
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "--install=fallback",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts",
+      "create",
+      "--root",
+      "/tmp/domain-review-fwvifux4",
+      "--artifact",
+      "docs/adr/0002-scalar.md",
+      "--request",
+      "/tmp/domain-review-fwvifux4/request.json"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+    "exit_code": 0,
+    "stdout": "{\"artifact\":\"/tmp/domain-review-fwvifux4/docs/adr/0002-scalar.md\",\"contract\":\"architecture-decision/v2\",\"changed\":true}\n",
+    "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "--install=fallback",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts",
+      "status",
+      "--root",
+      "/tmp/domain-review-fwvifux4",
+      "--artifact",
+      "docs/adr/0002-scalar.md",
+      "--request",
+      "/tmp/domain-review-fwvifux4/request.json"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\nFrontmatter must be a YAML mapping without duplicate keys.\n"
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "--install=fallback",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts",
+      "create",
+      "--root",
+      "/tmp/domain-review-fwvifux4",
+      "--artifact",
+      "docs/adr/0003-scalar.md",
+      "--request",
+      "/tmp/domain-review-fwvifux4/request.json"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+    "exit_code": 0,
+    "stdout": "{\"artifact\":\"/tmp/domain-review-fwvifux4/docs/adr/0003-scalar.md\",\"contract\":\"architecture-decision/v2\",\"changed\":true}\n",
+    "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "--install=fallback",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts",
+      "status",
+      "--root",
+      "/tmp/domain-review-fwvifux4",
+      "--artifact",
+      "docs/adr/0003-scalar.md",
+      "--request",
+      "/tmp/domain-review-fwvifux4/request.json"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\nUnclosed YAML frontmatter.\n"
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "--install=fallback",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts",
+      "create",
+      "--root",
+      "/tmp/domain-review-fwvifux4",
+      "--artifact",
+      "docs/adr/0004-scalar.md",
+      "--request",
+      "/tmp/domain-review-fwvifux4/request.json"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+    "exit_code": 0,
+    "stdout": "{\"artifact\":\"/tmp/domain-review-fwvifux4/docs/adr/0004-scalar.md\",\"contract\":\"architecture-decision/v2\",\"changed\":true}\n",
+    "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "--install=fallback",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts",
+      "status",
+      "--root",
+      "/tmp/domain-review-fwvifux4",
+      "--artifact",
+      "docs/adr/0004-scalar.md",
+      "--request",
+      "/tmp/domain-review-fwvifux4/request.json"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\nFrontmatter must be a YAML mapping without duplicate keys.\n"
+  },
+  {
+    "block_scalar_results": [
+      {
+        "path": "docs/adr/0002-scalar.md",
+        "input": "---\nstatus: >-\n  proposed\ncustom: authored\n---\n\n# Queue\n\nUse a queue for durable delivery.\n",
+        "operation": "status accepted",
+        "exit_code": 1,
+        "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\nFrontmatter must be a YAML mapping without duplicate keys.\n",
+        "bytes_preserved": true
+      },
+      {
+        "path": "docs/adr/0003-scalar.md",
+        "input": "---\ncustom: authored\nstatus: |-\n  proposed\n---\n\n# Queue\n\nUse a queue for durable delivery.\n",
+        "operation": "status accepted",
+        "exit_code": 1,
+        "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\nUnclosed YAML frontmatter.\n",
+        "bytes_preserved": true
+      },
+      {
+        "path": "docs/adr/0004-scalar.md",
+        "input": "---\nstatus: >- # retain indicator comment\n  proposed\ncustom: authored\n---\n\n# Queue\n\nUse a queue for durable delivery.\n",
+        "operation": "status accepted",
+        "exit_code": 1,
+        "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\nFrontmatter must be a YAML mapping without duplicate keys.\n",
+        "bytes_preserved": true
+      }
+    ]
+  },
+  {
+    "manual_axis_authorization": "Parent t2xf authorised prose-only manual fresh sessions, no typed result slot; only final worktree phase uses assigned worktree-receipt/v4.",
+    "axis_runs": [
+      {
+        "axis": "Standards",
+        "runId": "13d96c08-6de1-4189-90b5-ada67c4e4c5f",
+        "returncode": 0,
+        "stdout": "{\n  \"space\": \"sp113bfa0adc89b4c62c336ce67e20b501\",\n  \"tab\": \"tb2429bb597d2f3f77a1d00fe8d4df2b53\",\n  \"terminal\": \"t2y0\"\n}\n",
+        "stderr": "",
+        "terminal": "t2y0",
+        "before": {
+          "address": "t2y0",
+          "argv": [
+            "/usr/bin/zsh",
+            "-ic",
+            "\"$@\"; exec \"$0\" -i",
+            "/usr/bin/zsh",
+            "env",
+            "-u",
+            "RESULT_DELIVERY_CONTEXT",
+            "MUXER_SUBAGENT_ROLE=child",
+            "MUXER_SUBAGENT_DEPTH=2",
+            "MUXER_SUBAGENT_RUN_ID=13d96c08-6de1-4189-90b5-ada67c4e4c5f",
+            "MUXER_SUBAGENT_PARENT_RUN_ID=d2772753-752e-472e-a312-b75324c7867b",
+            "MUXER_SUBAGENT_OPERATION_ID=13d96c08-6de1-4189-90b5-ada67c4e4c5f",
+            "omp",
+            "--",
+            "@/tmp/domain-review-axes-okb10lwj/Standards.txt"
+          ],
+          "cols": 120,
+          "created_ms": 1796074792465,
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+          "die_with_parent": false,
+          "exit_code": null,
+          "finished_ms": null,
+          "foreground": {
+            "argv": [
+              "omp",
+              "--",
+              "@/tmp/domain-review-axes-okb10lwj/Standards.txt"
+            ],
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+            "name": "omp",
+            "pid": 3852861
+          },
+          "identity": "ghostty",
+          "keep": true,
+          "labels": {
+            "herdr.seen": "0",
+            "herdr.space": "sp113bfa0adc89b4c62c336ce67e20b501",
+            "herdr.tab": "tb2429bb597d2f3f77a1d00fe8d4df2b53",
+            "where": "feature-skill-contract-manifests-23-domain-records / skill-contract-manifests-23-domain-records · Standards"
+          },
+          "name": null,
+          "notify": true,
+          "parent": null,
+          "pid": 3852127,
+          "reason": null,
+          "reported": true,
+          "rm": false,
+          "rows": 40,
+          "screen": "exact",
+          "signal": null,
+          "state": "live",
+          "status": {
+            "app": "omp",
+            "state": "working"
+          },
+          "status_ms": 1796074796959,
+          "template": null,
+          "title": "π ⠧ 📜 DOMAIN: Review domain contract standards",
+          "turn": 0
+        },
+        "preclose": {
+          "address": "t2y0",
+          "argv": [
+            "/usr/bin/zsh",
+            "-ic",
+            "\"$@\"; exec \"$0\" -i",
+            "/usr/bin/zsh",
+            "env",
+            "-u",
+            "RESULT_DELIVERY_CONTEXT",
+            "MUXER_SUBAGENT_ROLE=child",
+            "MUXER_SUBAGENT_DEPTH=2",
+            "MUXER_SUBAGENT_RUN_ID=13d96c08-6de1-4189-90b5-ada67c4e4c5f",
+            "MUXER_SUBAGENT_PARENT_RUN_ID=d2772753-752e-472e-a312-b75324c7867b",
+            "MUXER_SUBAGENT_OPERATION_ID=13d96c08-6de1-4189-90b5-ada67c4e4c5f",
+            "omp",
+            "--",
+            "@/tmp/domain-review-axes-okb10lwj/Standards.txt"
+          ],
+          "cols": 120,
+          "created_ms": 1796074792465,
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+          "die_with_parent": false,
+          "exit_code": null,
+          "finished_ms": null,
+          "foreground": {
+            "argv": [
+              "omp",
+              "--",
+              "@/tmp/domain-review-axes-okb10lwj/Standards.txt"
+            ],
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+            "name": "omp",
+            "pid": 3852861
+          },
+          "identity": "ghostty",
+          "keep": true,
+          "labels": {
+            "herdr.seen": "0",
+            "herdr.space": "sp113bfa0adc89b4c62c336ce67e20b501",
+            "herdr.tab": "tb2429bb597d2f3f77a1d00fe8d4df2b53",
+            "where": "feature-skill-contract-manifests-23-domain-records / skill-contract-manifests-23-domain-records · Standards"
+          },
+          "name": null,
+          "notify": true,
+          "parent": null,
+          "pid": 3852127,
+          "reason": null,
+          "reported": true,
+          "rm": false,
+          "rows": 40,
+          "screen": "exact",
+          "signal": null,
+          "state": "live",
+          "status": {
+            "app": "omp",
+            "state": "done"
+          },
+          "status_ms": 1796074908586,
+          "template": null,
+          "title": "π > 📜 DOMAIN: Review domain contract standards",
+          "turn": 1
+        }
+      },
+      {
+        "axis": "Spec",
+        "runId": "ec34ff4f-9a79-4f60-8039-05efe98028d1",
+        "returncode": 0,
+        "stdout": "{\n  \"space\": \"sp113bfa0adc89b4c62c336ce67e20b501\",\n  \"tab\": \"tb2dc2df75c0fdab2a17060aa36a1ae77b\",\n  \"terminal\": \"t2y1\"\n}\n",
+        "stderr": "",
+        "terminal": "t2y1",
+        "before": {
+          "address": "t2y1",
+          "argv": [
+            "/usr/bin/zsh",
+            "-ic",
+            "\"$@\"; exec \"$0\" -i",
+            "/usr/bin/zsh",
+            "env",
+            "-u",
+            "RESULT_DELIVERY_CONTEXT",
+            "MUXER_SUBAGENT_ROLE=child",
+            "MUXER_SUBAGENT_DEPTH=2",
+            "MUXER_SUBAGENT_RUN_ID=ec34ff4f-9a79-4f60-8039-05efe98028d1",
+            "MUXER_SUBAGENT_PARENT_RUN_ID=d2772753-752e-472e-a312-b75324c7867b",
+            "MUXER_SUBAGENT_OPERATION_ID=ec34ff4f-9a79-4f60-8039-05efe98028d1",
+            "omp",
+            "--",
+            "@/tmp/domain-review-axes-okb10lwj/Spec.txt"
+          ],
+          "cols": 120,
+          "created_ms": 1796074792491,
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+          "die_with_parent": false,
+          "exit_code": null,
+          "finished_ms": null,
+          "foreground": {
+            "argv": [
+              "omp",
+              "--",
+              "@/tmp/domain-review-axes-okb10lwj/Spec.txt"
+            ],
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+            "name": "omp",
+            "pid": 3852945
+          },
+          "identity": "ghostty",
+          "keep": true,
+          "labels": {
+            "herdr.seen": "0",
+            "herdr.space": "sp113bfa0adc89b4c62c336ce67e20b501",
+            "herdr.tab": "tb2dc2df75c0fdab2a17060aa36a1ae77b",
+            "where": "feature-skill-contract-manifests-23-domain-records / skill-contract-manifests-23-domain-records · Spec"
+          },
+          "name": null,
+          "notify": true,
+          "parent": null,
+          "pid": 3852137,
+          "reason": null,
+          "reported": true,
+          "rm": false,
+          "rows": 40,
+          "screen": "exact",
+          "signal": null,
+          "state": "live",
+          "status": {
+            "app": "omp",
+            "state": "working"
+          },
+          "status_ms": 1796074797488,
+          "template": null,
+          "title": "π ⠙ 📋 SPEC: Review domain contract spec compliance",
+          "turn": 0
+        },
+        "preclose": {
+          "address": "t2y1",
+          "argv": [
+            "/usr/bin/zsh",
+            "-ic",
+            "\"$@\"; exec \"$0\" -i",
+            "/usr/bin/zsh",
+            "env",
+            "-u",
+            "RESULT_DELIVERY_CONTEXT",
+            "MUXER_SUBAGENT_ROLE=child",
+            "MUXER_SUBAGENT_DEPTH=2",
+            "MUXER_SUBAGENT_RUN_ID=ec34ff4f-9a79-4f60-8039-05efe98028d1",
+            "MUXER_SUBAGENT_PARENT_RUN_ID=d2772753-752e-472e-a312-b75324c7867b",
+            "MUXER_SUBAGENT_OPERATION_ID=ec34ff4f-9a79-4f60-8039-05efe98028d1",
+            "omp",
+            "--",
+            "@/tmp/domain-review-axes-okb10lwj/Spec.txt"
+          ],
+          "cols": 120,
+          "created_ms": 1796074792491,
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+          "die_with_parent": false,
+          "exit_code": null,
+          "finished_ms": null,
+          "foreground": {
+            "argv": [
+              "omp",
+              "--",
+              "@/tmp/domain-review-axes-okb10lwj/Spec.txt"
+            ],
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+            "name": "omp",
+            "pid": 3852945
+          },
+          "identity": "ghostty",
+          "keep": true,
+          "labels": {
+            "herdr.seen": "0",
+            "herdr.space": "sp113bfa0adc89b4c62c336ce67e20b501",
+            "herdr.tab": "tb2dc2df75c0fdab2a17060aa36a1ae77b",
+            "where": "feature-skill-contract-manifests-23-domain-records / skill-contract-manifests-23-domain-records · Spec"
+          },
+          "name": null,
+          "notify": true,
+          "parent": null,
+          "pid": 3852137,
+          "reason": null,
+          "reported": true,
+          "rm": false,
+          "rows": 40,
+          "screen": "exact",
+          "signal": null,
+          "state": "live",
+          "status": {
+            "app": "omp",
+            "state": "done"
+          },
+          "status_ms": 1796074904551,
+          "template": null,
+          "title": "π > 📋 SPEC: Review domain contract spec compliance",
+          "turn": 1
+        }
+      }
+    ],
+    "owned_before": [
+      {
+        "axis": "Standards",
+        "runId": "13d96c08-6de1-4189-90b5-ada67c4e4c5f",
+        "pid": 3852861,
+        "start_ticks": "16386975",
+        "boot_id": "5991de78-8389-4819-a4c0-3afc5e717e55",
+        "cmdline": "omp -- @/tmp/domain-review-axes-okb10lwj/Standards.txt "
+      },
+      {
+        "axis": "Spec",
+        "runId": "ec34ff4f-9a79-4f60-8039-05efe98028d1",
+        "pid": 3852945,
+        "start_ticks": "16386994",
+        "boot_id": "5991de78-8389-4819-a4c0-3afc5e717e55",
+        "cmdline": "omp -- @/tmp/domain-review-axes-okb10lwj/Spec.txt "
+      }
+    ],
+    "closure": [
+      {
+        "argv": [
+          "hc",
+          "kill",
+          "t2y0"
+        ],
+        "exit_code": 0,
+        "stdout": "{\"address\":\"t2y0\",\"argv\":[\"/usr/bin/zsh\",\"-ic\",\"\\\"$@\\\"; exec \\\"$0\\\" -i\",\"/usr/bin/zsh\",\"env\",\"-u\",\"RESULT_DELIVERY_CONTEXT\",\"MUXER_SUBAGENT_ROLE=child\",\"MUXER_SUBAGENT_DEPTH=2\",\"MUXER_SUBAGENT_RUN_ID=13d96c08-6de1-4189-90b5-ada67c4e4c5f\",\"MUXER_SUBAGENT_PARENT_RUN_ID=d2772753-752e-472e-a312-b75324c7867b\",\"MUXER_SUBAGENT_OPERATION_ID=13d96c08-6de1-4189-90b5-ada67c4e4c5f\",\"omp\",\"--\",\"@/tmp/domain-review-axes-okb10lwj/Standards.txt\"],\"cols\":120,\"created_ms\":1796074792465,\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records\",\"die_with_parent\":false,\"exit_code\":1,\"finished_ms\":1796075017113,\"identity\":\"ghostty\",\"keep\":true,\"labels\":{\"herdr.seen\":\"0\",\"herdr.space\":\"sp113bfa0adc89b4c62c336ce67e20b501\",\"herdr.tab\":\"tb2429bb597d2f3f77a1d00fe8d4df2b53\",\"where\":\"feature-skill-contract-manifests-23-domain-records / skill-contract-manifests-23-domain-records · Standards\"},\"name\":null,\"notify\":true,\"parent\":null,\"pid\":3852127,\"reason\":\"killed\",\"reported\":true,\"rm\":false,\"rows\":40,\"screen\":\"exact\",\"signal\":null,\"state\":\"finished\",\"status\":null,\"status_ms\":1796075017113,\"template\":null,\"title\":\"π > 📜 DOMAIN: Review domain contract standards\",\"turn\":1}\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "hc",
+          "rm",
+          "t2y0"
+        ],
+        "exit_code": 0,
+        "stdout": "{\"removed\":\"t2y0\"}\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "hc",
+          "kill",
+          "t2y1"
+        ],
+        "exit_code": 0,
+        "stdout": "{\"address\":\"t2y1\",\"argv\":[\"/usr/bin/zsh\",\"-ic\",\"\\\"$@\\\"; exec \\\"$0\\\" -i\",\"/usr/bin/zsh\",\"env\",\"-u\",\"RESULT_DELIVERY_CONTEXT\",\"MUXER_SUBAGENT_ROLE=child\",\"MUXER_SUBAGENT_DEPTH=2\",\"MUXER_SUBAGENT_RUN_ID=ec34ff4f-9a79-4f60-8039-05efe98028d1\",\"MUXER_SUBAGENT_PARENT_RUN_ID=d2772753-752e-472e-a312-b75324c7867b\",\"MUXER_SUBAGENT_OPERATION_ID=ec34ff4f-9a79-4f60-8039-05efe98028d1\",\"omp\",\"--\",\"@/tmp/domain-review-axes-okb10lwj/Spec.txt\"],\"cols\":120,\"created_ms\":1796074792491,\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records\",\"die_with_parent\":false,\"exit_code\":1,\"finished_ms\":1796075017273,\"identity\":\"ghostty\",\"keep\":true,\"labels\":{\"herdr.seen\":\"0\",\"herdr.space\":\"sp113bfa0adc89b4c62c336ce67e20b501\",\"herdr.tab\":\"tb2dc2df75c0fdab2a17060aa36a1ae77b\",\"where\":\"feature-skill-contract-manifests-23-domain-records / skill-contract-manifests-23-domain-records · Spec\"},\"name\":null,\"notify\":true,\"parent\":null,\"pid\":3852137,\"reason\":\"killed\",\"reported\":true,\"rm\":false,\"rows\":40,\"screen\":\"exact\",\"signal\":null,\"state\":\"finished\",\"status\":null,\"status_ms\":1796075017273,\"template\":null,\"title\":\"π > 📋 SPEC: Review domain contract spec compliance\",\"turn\":1}\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "hc",
+          "rm",
+          "t2y1"
+        ],
+        "exit_code": 0,
+        "stdout": "{\"removed\":\"t2y1\"}\n",
+        "stderr": ""
+      }
+    ],
+    "shutdown": [
+      {
+        "axis": "Standards",
+        "runId": "13d96c08-6de1-4189-90b5-ada67c4e4c5f",
+        "pid": 3852861,
+        "start_ticks": "16386975",
+        "boot_id": "5991de78-8389-4819-a4c0-3afc5e717e55",
+        "cmdline": "omp -- @/tmp/domain-review-axes-okb10lwj/Standards.txt ",
+        "same_identity_alive": false
+      },
+      {
+        "axis": "Spec",
+        "runId": "ec34ff4f-9a79-4f60-8039-05efe98028d1",
+        "pid": 3852945,
+        "start_ticks": "16386994",
+        "boot_id": "5991de78-8389-4819-a4c0-3afc5e717e55",
+        "cmdline": "omp -- @/tmp/domain-review-axes-okb10lwj/Spec.txt ",
+        "same_identity_alive": false
+      }
+    ],
+    "axis_tabs_absent": true
+  }
+]
