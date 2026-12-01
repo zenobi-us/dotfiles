@@ -165,6 +165,9 @@ test("invalid answers, missing decisions, and backend route mismatches never wri
     "schema: 1\ntracker_backend: local-markdown\ndomain_mode: multi\ninstruction_file: AGENTS.md\n",
     "schema: 1\ntracker_backend: local-markdown\n",
   ];
+  for (const [key, values] of Object.entries({ integration_method: ["rebase", "null", "true"], integration_via: ["pr", "null", "42"] })) {
+    for (const value of values) invalidAnswers.push(`${defaultAnswers}${key}: ${value}\n`);
+  }
   for (const answers of invalidAnswers) {
     await fs.writeFile(fixture.answers, answers);
     const before = await snapshot(fixture.target);
@@ -244,7 +247,7 @@ test("a symlink cannot redirect generated files outside the target", async () =>
 test("external trackers initialize without resolving or creating a local ticket collection", async () => {
   for (const backend of ["github", "gitlab"]) {
     const fixture = await createRepository();
-    await fs.writeFile(fixture.answers, `schema: 1\ntracker_backend: ${backend}\ninstruction_file: AGENTS.md\ntriage_enabled: false\n`);
+    await fs.writeFile(fixture.answers, `schemaVersion: tracker-setup-answers/v2\ntracker_backend: ${backend}\ninstruction_file: AGENTS.md\ntriage_enabled: false\nintegration_method: squash\nintegration_via: pull-request\n`);
     await put(fixture.target, ".context-routes.toml", [
       "schema = 2", "",
       "[records.alignment]", 'adapter = "markdown"', 'store = "repository"', "",
@@ -256,6 +259,8 @@ test("external trackers initialize without resolving or creating a local ticket 
     ].join("\n"));
     expectSuccess(await setup(fixture, "init"));
     expectSuccess(await setup(fixture, "check"));
+    const metadata = Bun.YAML.parse((await fs.readFile(path.join(fixture.target, "docs/agents/issue-tracker.md"), "utf8")).match(/^---\n([\s\S]*?)\n---/)![1]);
+    expect(metadata).toMatchObject({ backend, "integration-method": "squash", "integration-via": "pull-request" });
     expect(await fs.stat(path.join(fixture.target, "tracker")).catch(() => null)).toBeNull();
     const repeat = await setup(fixture, "init");
     expectSuccess(repeat);
@@ -286,6 +291,104 @@ test("shared alignment preserves repository ticket routes across initialization"
   expectSuccess(repeat);
   expect(parseResult(repeat).changes.every((change) => change.action === "unchanged")).toBe(true);
 }, timeout);
+
+test("integration choices are persisted, preserved on omission, and explicitly changeable", async () => {
+  const fixture = await createRepository();
+  for (const method of ["merge", "squash"]) for (const via of ["direct", "pull-request"]) {
+    await fs.writeFile(fixture.answers, `${defaultAnswers}integration_method: ${method}\nintegration_via: ${via}\n`);
+    const before = await snapshot(fixture.target);
+    expectSuccess(await setup(fixture, "plan"));
+    expect(await snapshot(fixture.target)).toEqual(before);
+    expectSuccess(await setup(fixture, "init"));
+    const tracker = await fs.readFile(path.join(fixture.target, "docs/agents/issue-tracker.md"), "utf8");
+    expect(Bun.YAML.parse(tracker.match(/^---\n([\s\S]*?)\n---/)![1])).toMatchObject({ "integration-method": method, "integration-via": via });
+    const state = JSON.parse(await fs.readFile(path.join(fixture.target, "docs/agents/setup-state.json"), "utf8"));
+    expect(state.answers).toMatchObject({ integration_method: method, integration_via: via });
+    await fs.writeFile(fixture.answers, defaultAnswers);
+    const stable = await snapshot(fixture.target);
+    expectSuccess(await setup(fixture, "init"));
+    expect(await snapshot(fixture.target)).toEqual(stable);
+    expectSuccess(await setup(fixture, "check"));
+  }
+}, timeout);
+
+test("legacy missing policy defaults remain read-only until init saves effective choices", async () => {
+  const fixture = await createRepository();
+  expectSuccess(await setup(fixture, "init"));
+  const trackerPath = path.join(fixture.target, "docs/agents/issue-tracker.md");
+  const statePath = path.join(fixture.target, "docs/agents/setup-state.json");
+  const legacy = (await fs.readFile(trackerPath, "utf8")).replace(/^integration-(?:method|via):.*\n/gm, "");
+  await fs.writeFile(trackerPath, legacy);
+  const state = JSON.parse(await fs.readFile(statePath, "utf8"));
+  delete state.answers.integration_method;
+  delete state.answers.integration_via;
+  state.files.find((entry: { path: string }) => entry.path === trackerPath).hash = new Bun.CryptoHasher("sha256").update(legacy).digest("hex");
+  await fs.writeFile(statePath, JSON.stringify(state, null, 2) + "\n");
+  const before = await snapshot(fixture.target);
+  expectSuccess(await setup(fixture, "check"));
+  expectSuccess(await setup(fixture, "plan"));
+  expect(await snapshot(fixture.target)).toEqual(before);
+  expectSuccess(await setup(fixture, "init"));
+  expect(JSON.parse(await fs.readFile(statePath, "utf8")).answers).toMatchObject({ integration_method: "merge", integration_via: "direct" });
+  expectSuccess(await setup(fixture, "check"));
+}, timeout);
+
+test("policy mismatch, authored changes, and invalid configuration never write", async () => {
+  const fixture = await createRepository();
+  expectSuccess(await setup(fixture, "init"));
+  const trackerPath = path.join(fixture.target, "docs/agents/issue-tracker.md");
+  const original = await fs.readFile(trackerPath, "utf8");
+  const statePath = path.join(fixture.target, "docs/agents/setup-state.json");
+  const saved = await fs.readFile(statePath, "utf8");
+  for (const policy of [{ integration_method: "squash" }, { integration_via: "pull-request" }]) {
+    const mismatched = JSON.parse(saved);
+    Object.assign(mismatched.answers, policy);
+    await fs.writeFile(statePath, JSON.stringify(mismatched, null, 2) + "\n");
+    for (const answers of [
+      defaultAnswers,
+      `${defaultAnswers}integration_method: merge\nintegration_via: direct\n`,
+      `${defaultAnswers}integration_method: squash\nintegration_via: pull-request\n`,
+    ]) {
+      await fs.writeFile(fixture.answers, answers);
+      const before = await snapshot(fixture.target);
+      for (const command of ["check", "plan", "init"] as const) {
+        const mismatch = await setup(fixture, command);
+        expect(mismatch.code, diagnostic(mismatch)).toBe(4);
+        expect(diagnostic(mismatch)).toContain("Tracker integration policy conflicts with saved setup answers.");
+        expect(await snapshot(fixture.target)).toEqual(before);
+      }
+      const dryRun = await setup(fixture, "init", ["--dry-run"]);
+      expect(dryRun.code, diagnostic(dryRun)).toBe(4);
+      expect(await snapshot(fixture.target)).toEqual(before);
+    }
+  }
+  await fs.writeFile(fixture.answers, defaultAnswers);
+  await fs.writeFile(statePath, saved);
+  for (const [method, via] of [["squash", "pull-request"], ["rebase", "direct"], ["merge", "null"]]) {
+    await fs.writeFile(trackerPath, original.replace("integration-method: merge", `integration-method: ${method}`).replace("integration-via: direct", `integration-via: ${via}`));
+    const before = await snapshot(fixture.target);
+    const check = await setup(fixture, "check");
+    expect(check.code, diagnostic(check)).toBe(4);
+    for (const command of ["plan", "init"] as const) {
+      const result = await setup(fixture, command);
+      expect(result.code, diagnostic(result)).toBe(method === "squash" ? 3 : 4);
+      expect(await snapshot(fixture.target)).toEqual(before);
+    }
+  }
+}, timeout);
+
+test("first adoption retains existing integration choices without claiming authored ownership", async () => {
+  const fixture = await createRepository();
+  await fs.writeFile(fixture.answers, `${defaultAnswers}integration_method: squash\nintegration_via: pull-request\n`);
+  expectSuccess(await setup(fixture, "init"));
+  await fs.rm(path.join(fixture.target, "docs/agents/setup-state.json"));
+  await fs.writeFile(fixture.answers, defaultAnswers);
+  expectSuccess(await setup(fixture, "init"));
+  const state = JSON.parse(await fs.readFile(path.join(fixture.target, "docs/agents/setup-state.json"), "utf8"));
+  expect(state.answers).toMatchObject({ integration_method: "squash", integration_via: "pull-request" });
+  expectSuccess(await setup(fixture, "check"));
+}, timeout);
+
 
 afterEach(async () => {
   await Promise.all(temporaryRoots.splice(0).map((root) => fs.rm(root, { recursive: true, force: true })));

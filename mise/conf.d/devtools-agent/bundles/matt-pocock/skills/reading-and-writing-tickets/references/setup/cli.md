@@ -19,6 +19,8 @@ Resolve the installed `reading-and-writing-tickets` directory as `TICKET_SKILL_R
 ```yaml
 schemaVersion: tracker-setup-answers/v2
 tracker_backend: local-markdown
+integration_method: merge
+integration_via: direct
 domain_mode: single
 triage_enabled: true
 ```
@@ -28,6 +30,10 @@ Use `instruction_file: AGENTS.md` or `instruction_file: CLAUDE.md` only when nei
 Use `domain_mode: multi` with `domains: [billing, ordering]` for multiple contexts. Domain IDs use lowercase letters, numbers, and dashes. Setup records navigation, not domain definitions.
 
 Override triage values with a `triage_labels` mapping keyed by `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, and `wontfix`. Values must be distinct non-empty strings.
+
+`integration_method` accepts `merge` or `squash`; `integration_via` accepts `direct` or `pull-request`. Every backend renders these choices as `integration-method` and `integration-via` in `docs/agents/issue-tracker.md` frontmatter. The questionnaire asks explicitly for missing choices and preserves existing ones.
+
+Both answer fields remain optional in `tracker-setup-answers/v2`; `tracker-setup-state/v2` embeds that same answer definition. Omitted answers preserve existing tracker choices, then saved choices, with historical `merge`/`direct` defaults when neither exists. Normalized state always saves effective values. Explicit answers may change policy through the approved plan from a consistent saved state; they do not bypass authored-content conflicts. When managed tracker bytes still match the saved hash, plan and init reject policy differences from normalized saved answers with code 4 before writing, even with explicit policy answers. Authored tracker edits remain code 3 conflicts; invalid tracker policy remains code 4. Invalid values are errors. `check` compares the effective tracker policy against saved answers and treats missing historical fields as `merge`/`direct` without writing them. Setup configures policy only; it does not create or merge pull requests.
 
 Answers declare `schemaVersion: tracker-setup-answers/v2`. The explicit historical reader accepts numeric `schema: 1` answers without rewriting the input. Unknown identities, mixed identity fields, unknown answer keys, and backend/route mismatches are errors. The shared-context resolver owns storage and collection paths. Preserve existing `docs/agents/context-layout.toml` and local tracker frontmatter roots. Configure or migrate routes separately before setup when the tracker adapter must change.
 

@@ -14,6 +14,16 @@
         "gitlab"
       ]
     },
+    "integration_method": {
+      "enum": ["merge", "squash"],
+      "default": "merge",
+      "description": "Optional for compatibility. Setup preserves existing tracker policy when omitted; otherwise legacy behavior is merge."
+    },
+    "integration_via": {
+      "enum": ["direct", "pull-request"],
+      "default": "direct",
+      "description": "Optional for compatibility. Setup preserves existing tracker policy when omitted; otherwise legacy behavior is direct."
+    },
     "domain_mode": {
       "enum": [
         "single",

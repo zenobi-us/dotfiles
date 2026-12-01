@@ -10,6 +10,14 @@ _envops:
 tracker_backend:
   type: str
   choices: [local-markdown, github, gitlab]
+integration_method:
+  type: str
+  default: merge
+  choices: [merge, squash]
+integration_via:
+  type: str
+  default: direct
+  choices: [direct, pull-request]
 domain_mode:
   type: str
   default: single

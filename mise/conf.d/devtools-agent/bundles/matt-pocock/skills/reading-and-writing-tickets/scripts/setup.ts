@@ -19,6 +19,8 @@ type Backend = "local-markdown" | "github" | "gitlab";
 type Answers = {
   schemaVersion: "tracker-setup-answers/v2";
   tracker_backend: Backend;
+  integration_method: "merge" | "squash";
+  integration_via: "direct" | "pull-request";
   domain_mode: "single" | "multi";
   triage_enabled: boolean;
   triage_labels: Record<string, string>;
@@ -75,11 +77,13 @@ async function readOptional(file: string): Promise<string | null> {
 
 function parseAnswers(raw: unknown): Answers {
   if (!isObject(raw)) throw new SetupError("Answers must be a YAML mapping.", 2);
-  const fields: Record<string, true> = { schemaVersion: true, schema: true, tracker_backend: true, domain_mode: true, triage_enabled: true, triage_labels: true, domains: true, instruction_file: true };
+  const fields: Record<string, true> = { schemaVersion: true, schema: true, tracker_backend: true, integration_method: true, integration_via: true, domain_mode: true, triage_enabled: true, triage_labels: true, domains: true, instruction_file: true };
   for (const key of Object.keys(raw)) if (!Object.hasOwn(fields, key)) throw new SetupError(`Unknown answer: ${key}`, 2);
   const historical = !Object.hasOwn(raw, "schemaVersion") && raw.schema === 1;
   if (!historical && (raw.schemaVersion !== "tracker-setup-answers/v2" || Object.hasOwn(raw, "schema"))) throw new SetupError("Answers require schemaVersion: tracker-setup-answers/v2; historical schema: 1 is read-only input.", 2);
   if (!["local-markdown", "github", "gitlab"].includes(String(raw.tracker_backend))) throw new SetupError("tracker_backend must be local-markdown, github, or gitlab.", 2);
+  if (raw.integration_method !== undefined && raw.integration_method !== "merge" && raw.integration_method !== "squash") throw new SetupError("integration_method must be merge or squash.", 2);
+  if (raw.integration_via !== undefined && raw.integration_via !== "direct" && raw.integration_via !== "pull-request") throw new SetupError("integration_via must be direct or pull-request.", 2);
   const domain = raw.domain_mode === undefined ? "single" : raw.domain_mode;
   if (domain !== "single" && domain !== "multi") throw new SetupError("domain_mode must be single or multi.", 2);
   if (raw.triage_enabled !== undefined && typeof raw.triage_enabled !== "boolean") throw new SetupError("triage_enabled must be a boolean.", 2);
@@ -97,7 +101,7 @@ function parseAnswers(raw: unknown): Answers {
   if (domain === "multi" && domains.length === 0) throw new SetupError("Multi-context setup requires domains.", 2);
   if (domain === "single" && domains.length !== 0) throw new SetupError("domains is only valid with domain_mode: multi.", 2);
   if (raw.instruction_file !== undefined && raw.instruction_file !== "AGENTS.md" && raw.instruction_file !== "CLAUDE.md") throw new SetupError("instruction_file must be AGENTS.md or CLAUDE.md.", 2);
-  return { schemaVersion: "tracker-setup-answers/v2", tracker_backend: raw.tracker_backend as Backend, domain_mode: domain, triage_enabled: raw.triage_enabled ?? true, triage_labels: labels, domains: [...domains].sort(), ...(raw.instruction_file ? { instruction_file: raw.instruction_file } : {}) };
+  return { schemaVersion: "tracker-setup-answers/v2", tracker_backend: raw.tracker_backend as Backend, integration_method: raw.integration_method ?? "merge", integration_via: raw.integration_via ?? "direct", domain_mode: domain, triage_enabled: raw.triage_enabled ?? true, triage_labels: labels, domains: [...domains].sort(), ...(raw.instruction_file ? { instruction_file: raw.instruction_file } : {}) };
 }
 
 function locateResolver(explicit?: string): string {
@@ -121,10 +125,12 @@ function options(): Options | null {
   if (argv.includes("--version")) { console.log(VERSION); return null; }
   let parsed: { positionals: string[]; values: Record<string, string | boolean | undefined> };
   try {
-    parsed = parseArgs({ args: argv, allowPositionals: true, strict: true, options: {
-      answers: { type: "string" }, templates: { type: "string" }, "shared-context": { type: "string" },
-      "dry-run": { type: "boolean" }, json: { type: "boolean" },
-    } });
+    parsed = parseArgs({
+      args: argv, allowPositionals: true, strict: true, options: {
+        answers: { type: "string" }, templates: { type: "string" }, "shared-context": { type: "string" },
+        "dry-run": { type: "boolean" }, json: { type: "boolean" },
+      }
+    });
   } catch (error) { throw new SetupError((error as Error).message, 2); }
   const [command, target, ...rest] = parsed.positionals;
   if (!["plan", "init", "check"].includes(command) || !target || rest.length) throw new SetupError("Use plan|init|check TARGET. See --help.", 2);
@@ -132,9 +138,11 @@ function options(): Options | null {
   if (command !== "check" && !values.answers) throw new SetupError("plan and init require --answers FILE.", 2);
   if (command === "check" && (values.answers || values.templates || values["dry-run"])) throw new SetupError("check uses the saved setup state; --answers, --templates, and --dry-run are not valid.", 2);
   if (command === "plan" && values["dry-run"]) throw new SetupError("plan is already read-only; --dry-run is only valid for init.", 2);
-  return { command: command as Options["command"], target: path.resolve(target), answers: values.answers as string | undefined,
+  return {
+    command: command as Options["command"], target: path.resolve(target), answers: values.answers as string | undefined,
     templates: path.resolve(values.templates as string ?? path.join(SKILL_ROOT, "assets")),
-    resolver: locateResolver(values["shared-context"] as string | undefined), dryRun: Boolean(values["dry-run"]), json: Boolean(values.json) };
+    resolver: locateResolver(values["shared-context"] as string | undefined), dryRun: Boolean(values["dry-run"]), json: Boolean(values.json)
+  };
 }
 
 function run(command: string[], cwd: string): string {
@@ -261,6 +269,14 @@ function trackerMetadata(body: string | null): Record<string, unknown> | null {
     const metadata: unknown = frontmatter ? Bun.YAML.parse(frontmatter) : null;
     return isObject(metadata) ? metadata : null;
   } catch { return null; }
+}
+
+function integrationPolicy(metadata: Record<string, unknown> | null): Pick<Answers, "integration_method" | "integration_via"> {
+  const method = metadata?.["integration-method"] === undefined ? "merge" : metadata["integration-method"];
+  const via = metadata?.["integration-via"] === undefined ? "direct" : metadata["integration-via"];
+  if (method !== "merge" && method !== "squash") throw new SetupError("Tracker integration-method must be merge or squash.", 4);
+  if (via !== "direct" && via !== "pull-request") throw new SetupError("Tracker integration-via must be direct or pull-request.", 4);
+  return { integration_method: method, integration_via: via };
 }
 
 function parseState(raw: unknown, file: string): State {
@@ -406,12 +422,30 @@ async function context(opts: Options): Promise<{ routes: Record<string, RecordTa
   return { routes, alignment, tracker, tickets, initiatives: fileTarget(routes.initiatives), adr, workflows: path.dirname(fileTarget(routes.workflows)) };
 }
 
-async function plan(opts: Options, answers: Answers): Promise<{ result: Result; roots: Map<string, string>; directories: string[] }> {
+async function plan(opts: Options, answers: Answers, supplied: Record<string, unknown>): Promise<{ result: Result; roots: Map<string, string>; directories: string[] }> {
   const ctx = await context(opts);
   if (ctx.routes.tickets.adapter !== answers.tracker_backend) throw new SetupError(`tracker_backend ${answers.tracker_backend} conflicts with the resolved ${ctx.routes.tickets.adapter} route. Change tracker routes explicitly through shared-context first.`, 2);
   const statePath = path.join(ctx.alignment, STATE_NAME);
   await safePath(ctx.alignment, statePath);
   const previous = await loadState(statePath, opts.command === "init" && !opts.dryRun);
+  const trackerPath = path.join(ctx.alignment, "docs/agents/issue-tracker.md");
+  await safePath(ctx.alignment, trackerPath);
+  const tracker = await readOptional(trackerPath);
+  const metadata = trackerMetadata(tracker);
+  const existingPolicy = integrationPolicy(metadata);
+  const managedTracker = previous?.files.find((entry) => entry.path === trackerPath);
+  // Edited tracker bytes belong to the authored-content conflict path, not state repair.
+  if (previous && managedTracker?.kind === "file" && tracker !== null && hash(tracker) === managedTracker.hash
+    && (existingPolicy.integration_method !== previous.answers.integration_method || existingPolicy.integration_via !== previous.answers.integration_via)) {
+    throw new SetupError("Tracker integration policy conflicts with saved setup answers.", 4);
+  }
+  answers = {
+    ...answers,
+    integration_method: Object.hasOwn(supplied, "integration_method") ? answers.integration_method
+      : metadata && Object.hasOwn(metadata, "integration-method") ? existingPolicy.integration_method : previous?.answers.integration_method ?? "merge",
+    integration_via: Object.hasOwn(supplied, "integration_via") ? answers.integration_via
+      : metadata && Object.hasOwn(metadata, "integration-via") ? existingPolicy.integration_via : previous?.answers.integration_via ?? "direct",
+  };
   const result: Result = { schemaVersion: "tracker-setup-result/v1", command: opts.command, target: opts.target, alignmentRoot: ctx.alignment, routes: ctx.routes, changes: [], errors: [], publication: [] };
   const roots = new Map<string, string>();
   const directories = ctx.tickets ? [ctx.tickets, ctx.initiatives] : [];
@@ -483,9 +517,11 @@ async function plan(opts: Options, answers: Answers): Promise<{ result: Result; 
       const record = resolveRecord(opts, "initiative", ["--id", entry.name]);
       initiativeTargets.push(record);
       const crossStore = (ctx.tracker ? ctx.routes.tickets.root : ctx.alignment) !== record.root;
-      initiativeLinks.push({ title: entry.name,
+      initiativeLinks.push({
+        title: entry.name,
         href: crossStore ? `${record.ref}/index.md` : link(ctx.tracker ?? ctx.alignment, path.join(fileTarget(record), "index.md")),
-        ...(crossStore ? { cross_store: true } : {}) });
+        ...(crossStore ? { cross_store: true } : {})
+      });
     }
     const workflowLinks: Link[] = [];
     for (const entry of await directoryEntries(ctx.workflows)) if (entry.isDirectory()) workflowLinks.push({ title: entry.name, href: `${encodeURIComponent(entry.name)}/` });
@@ -573,10 +609,11 @@ async function plan(opts: Options, answers: Answers): Promise<{ result: Result; 
     const owned = entry.kind === "region" ? region(text!) : text;
     if (owned !== null) result.errors.push(...contentErrors(entry.path, owned, projectedExists));
   }
-  const metadata = trackerMetadata(overlay.get(path.join(ctx.alignment, "docs/agents/issue-tracker.md")) ?? null);
-  if (metadata?.backend !== answers.tracker_backend) result.errors.push("Rendered tracker frontmatter must name the resolved backend.");
-  if (ctx.tickets && (metadata?.["issue-root"] !== path.relative(ctx.routes.ticketCollection.root!, ctx.tickets).split(path.sep).join("/")
-    || metadata?.["initiative-root"] !== path.relative(ctx.routes.initiatives.root!, ctx.initiatives).split(path.sep).join("/"))) {
+  const renderedMetadata = trackerMetadata(overlay.get(trackerPath) ?? null);
+  if (renderedMetadata?.backend !== answers.tracker_backend) result.errors.push("Rendered tracker frontmatter must name the resolved backend.");
+  if (renderedMetadata?.["integration-method"] !== answers.integration_method || renderedMetadata?.["integration-via"] !== answers.integration_via) result.errors.push("Rendered tracker integration policy must match the effective answers.");
+  if (ctx.tickets && (renderedMetadata?.["issue-root"] !== path.relative(ctx.routes.ticketCollection.root!, ctx.tickets).split(path.sep).join("/")
+    || renderedMetadata?.["initiative-root"] !== path.relative(ctx.routes.initiatives.root!, ctx.initiatives).split(path.sep).join("/"))) {
     result.errors.push("Rendered tracker roots must preserve the resolved ticket and initiative collections.");
   }
   return { result, roots, directories };
@@ -653,6 +690,8 @@ async function check(opts: Options): Promise<Result> {
   const tracker = await readOptional(path.join(ctx.alignment, "docs/agents/issue-tracker.md"));
   const metadata = trackerMetadata(tracker);
   if (metadata?.backend !== state.answers.tracker_backend) result.errors.push("Tracker frontmatter does not name the configured backend.");
+  const policy = integrationPolicy(metadata);
+  if (policy.integration_method !== state.answers.integration_method || policy.integration_via !== state.answers.integration_via) result.errors.push("Tracker integration policy conflicts with saved setup answers.");
   for (const directory of state.directories) {
     const root = [...allowed].find((candidate) => candidate && within(candidate, directory));
     if (!root) { result.errors.push(`Collection is outside current stores: ${directory}`); continue; }
@@ -691,7 +730,8 @@ async function main(): Promise<void> {
   try { raw = Bun.YAML.parse(await fs.readFile(path.resolve(opts.answers!), "utf8")); }
   catch (error) { throw new SetupError(`Cannot read YAML answers: ${(error as Error).message}`, 2); }
   const authorizedUpgrade = opts.command === "init" && !opts.dryRun;
-  const planned = await plan(opts, parseAnswers(authorizedUpgrade ? await normalizeSetupInput(raw, "answers") : raw));
+  const answers = parseAnswers(authorizedUpgrade ? await normalizeSetupInput(raw, "answers") : raw);
+  const planned = await plan(opts, answers, raw as Record<string, unknown>);
   const conflicts = planned.result.changes.some((change) => change.action === "conflict");
   if (conflicts) { output(opts, planned.result); process.exitCode = 3; return; }
   if (planned.result.errors.length) { output(opts, planned.result); process.exitCode = 4; return; }

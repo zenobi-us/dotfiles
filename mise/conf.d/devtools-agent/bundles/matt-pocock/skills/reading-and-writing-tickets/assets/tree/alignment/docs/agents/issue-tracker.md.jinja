@@ -1,6 +1,8 @@
 {% if tracker_backend == "local-markdown" %}
 ---
 backend: local-markdown
+integration-method: {{ integration_method }}
+integration-via: {{ integration_via }}
 initiative-root: {{ initiative_root | tojson }}
 issue-root: {{ issue_root | tojson }}
 ---
@@ -66,6 +68,8 @@ Keep `triage` separate from `work_status`. Set `work_status: claimed` before imp
 {% elif tracker_backend == "github" %}
 ---
 backend: github
+integration-method: {{ integration_method }}
+integration-via: {{ integration_via }}
 ---
 
 # Issue tracker: GitHub
@@ -117,6 +121,8 @@ Used by `/wayfinder`. The **map** is a single issue with **child** issues as tic
 {% elif tracker_backend == "gitlab" %}
 ---
 backend: gitlab
+integration-method: {{ integration_method }}
+integration-via: {{ integration_via }}
 ---
 
 # Issue tracker: GitLab
