@@ -1,0 +1,50 @@
+{
+  "mapping": {
+    "review_receipt": "workflows/skill-contract-manifests-19-godot-preferences/events/review-0017.yaml",
+    "reviewed_source_commit": "662d61fec22157eb87a76fc8474291799872a69d",
+    "reviewed_source_tree": "7b8c08a168d9cf2d6063522019a698b0590acbf0",
+    "base_before": "d066c330192fea8c798ac9e5adc98181542f8cf1",
+    "integration_method": "squash",
+    "expected_merge_tree": "d3f64fe9589790fa17323eb7354ce911ca839a74",
+    "remote": "origin",
+    "remote_ref": "refs/heads/master",
+    "merged_commit": "689d7a564cf5d55254b9314770a5dcc6cd598bbb",
+    "merged_tree": "d3f64fe9589790fa17323eb7354ce911ca839a74",
+    "merged_parents": [
+      "d066c330192fea8c798ac9e5adc98181542f8cf1"
+    ],
+    "candidate_branch": "integration/8da20e22-560b-4db6-9cc4-76f0f914b363",
+    "candidate_workspace": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-8da20e22-560b-4db6-9cc4-76f0f914b363",
+    "reviewed_source_ref": "refs/worktree-reviews/662d61fec22157eb87a76fc8474291799872a69d",
+    "remote_observed_commit": "689d7a564cf5d55254b9314770a5dcc6cd598bbb",
+    "integration_reachable": true,
+    "pushed": true
+  },
+  "verification": {
+    "argv": [
+      "/home/zenobius/.omp/agent/bundles/developer/skills/git/worktree/scripts/integration.ts",
+      "verify",
+      "--input",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-19-godot-preferences/artifacts/snapshots/integration-plan-finish-0022.json",
+      "--commit",
+      "689d7a564cf5d55254b9314770a5dcc6cd598bbb"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "exit_code": 0,
+    "stdout": "{\"valid\":true}\n",
+    "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+  },
+  "unrelated_file_sha256": {
+    "artifacts/skills-getting-started.html": "e8d3ce9ed247af907398f84c83ca2f69d2398647b69915bb77ee527d0c325081",
+    "mise/conf.d/devtools-omp/extensions/image-annotator/index.ts": "0f111a29fc9ca9a4baed0c5e9b280cfb4d6fc37e693d05b20209d3074e341ec5",
+    "mise/conf.d/devtools-omp/models.yaml": "6c817fcc89e2813fa8b23e9384887fa867bde2cf5d899c229a2c9765c4295e2e"
+  },
+  "retained_failed_candidates": [
+    {
+      "commit": "fe89a1237e568de5dfcdc5465adb11ad60be4ead",
+      "branch": "integration/0b845306-794c-411b-8a75-3e408ac458bd",
+      "workspace": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-0b845306-794c-411b-8a75-3e408ac458bd"
+    }
+  ],
+  "native_windows": "unverified"
+}

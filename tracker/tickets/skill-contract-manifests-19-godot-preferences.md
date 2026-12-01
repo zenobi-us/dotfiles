@@ -7,7 +7,7 @@ sequence: 19
 title: Adopt contracts in shared Godot mentor preferences
 triage: ready-for-agent
 type: enhancement
-work_status: "claimed"
+work_status: "completed"
 ---
 
 ## What to build
@@ -18,12 +18,12 @@ Implement this owner-specific slice under the existing initiative. Preserve its 
 
 ## Acceptance criteria
 
-- [ ] Define canonical project-path normalisation, the path-derived storage key, collision checks, allowed values, and the meaning of project, mode, level, language, and optional section_offer.
-- [ ] Update preference producers and readers together. Merge authorised changes without losing unrelated keys. Do not move personal preferences into a game repository.
-- [ ] Exercise actual preference reads and authorised writes with current and supported historical fixture states. Reject unsupported identities without changing the source.
-- [ ] Declare the shared owner in each affected skill manifest. Keep mentor restoration behaviour outside this ticket.
-- [ ] Declare actual produced and accepted contracts independently. Resolve every declaration through the public manifest validator. Do not invent a competing shared or external definition.
-- [ ] Update the owning guidance and examples with the delivered behaviour. Keep ordinary prose and opaque assets exempt unless actual consumers rely on their structure.
+- [x] Define canonical project-path normalisation, the path-derived storage key, collision checks, allowed values, and the meaning of project, mode, level, language, and optional section_offer.
+- [x] Update preference producers and readers together. Merge authorised changes without losing unrelated keys. Do not move personal preferences into a game repository.
+- [x] Exercise actual preference reads and authorised writes with current and supported historical fixture states. Reject unsupported identities without changing the source.
+- [x] Declare the shared owner in each affected skill manifest. Keep mentor restoration behaviour outside this ticket.
+- [x] Declare actual produced and accepted contracts independently. Resolve every declaration through the public manifest validator. Do not invent a competing shared or external definition.
+- [x] Update the owning guidance and examples with the delivered behaviour. Keep ordinary prose and opaque assets exempt unless actual consumers rely on their structure.
 
 ## Scope boundaries
 
@@ -48,3 +48,6 @@ Keep Cyberpunk/Cyberwise requests retired. Do not recreate their deleted skills.
 
 
 - 2026-12-01T02:52:14.693Z — Review SUCCESS. Commit: `662d61fec22157eb87a76fc8474291799872a69d`. Tree: `7b8c08a168d9cf2d6063522019a698b0590acbf0`. [Review artifact](../../workflows/skill-contract-manifests-19-godot-preferences/artifacts/reviews/review-review-0017.md).
+
+
+- 2026-12-01T05:45:09.350Z — Completed after independent [review-0017](../../workflows/skill-contract-manifests-19-godot-preferences/artifacts/reviews/review-review-0017.md) and candidate-bound validation. Squash `689d7a564cf5d55254b9314770a5dcc6cd598bbb` is reachable on `origin/master`. [Publication checkpoint](../../workflows/skill-contract-manifests-19-godot-preferences/events/finish-pushed-0025.yaml). Candidate validation passed 10 tests, 85 assertions, actual owner/shell scenarios, and public manifest validation/resolution.
