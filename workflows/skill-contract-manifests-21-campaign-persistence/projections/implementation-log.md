@@ -98,3 +98,13 @@ Source: a0d1887d776ebf1550754913a1de6507c1db1d07; tree: 098c6f500f5ea432ace3b0ad
 Parent acknowledged [fix-0014](../events/fix-0014.yaml) and recorded [fix-complete-0015](../events/fix-complete-0015.yaml). The [50-command parent smoke](../artifacts/evidence/parent-fix-smoke-0015.json) confirms v1/v2 field boundaries, rejected-byte preservation and malformed-save privacy on this exact source. Main fixer and both auxiliary sessions are closed; owned-process shutdown is confirmed. No merge, rebase, push, claim transfer or ticket completion occurred. Ticket remains claimed. No open implementation questions. Fresh independent review is required before integration.
 
 Exact source: `a0d1887d776ebf1550754913a1de6507c1db1d07`; tree: `098c6f500f5ea432ace3b0ad01d5dfed0176f467`. All four current finding IDs have fix evidence; no unresolved implementation IDs remain. Current-source formal review verdict stays null. Recovery guidance was inspected and walked with synthetic malformed saves; no automated live GM behavior is claimed. Earlier review artifacts and snapshots remain unchanged.
+
+## Independent review: review-0017
+
+- **Verdict:** FAILURE at `a0d1887d776ebf1550754913a1de6507c1db1d07` on `2026-12-01T01:26:26.560Z`. [Artifact](../artifacts/reviews/review-review-0017.md) · [Result](../events/review-0017.yaml) · [Completion](../events/review-complete-0018.yaml).
+- **Standards:** S-003 (P2). **Spec:** P-006 (P1), P-007 (P2). Full findings remain only in the immutable artifact.
+- **Prior findings:** All eight IDs resolved on this exact source: S-001, P-001, P-002, P-003, S-002, R-001, P-005, P-004. Earlier artifacts and verdicts remain unchanged.
+- **Validation:** 7 tests and 524 assertions pass; public manifest validation and v1/v2 resolution pass. The reviewer recorded 126 ordinary command observations plus 16 targeted boundary observations. [Eight-command parent smoke](../artifacts/evidence/parent-review-smoke-0018.json) passes creation, private/public reload and exact selected adult update. These passes do not remove the three current blockers.
+- **Limits:** No static typecheck. Resume disclosure remains INFERENCE; no live GM response was exercised. Standards auxiliary commit metadata contains the tree hash; its original delivery is preserved, and the primary reviewer independently verified the source and reproduced S-003.
+- **Lifecycle:** Delivery acknowledged; main and both auxiliary reviewer terminals closed; owned-process shutdown independently confirmed. Source remains clean and unchanged. Ticket verdict comment appended; held claim retained. No merge, rebase, push or ticket completion.
+- **Next:** Fix the current usable FAILURE findings, then obtain a fresh independent review of the changed source.
