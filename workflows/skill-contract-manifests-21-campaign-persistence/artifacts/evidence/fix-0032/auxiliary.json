@@ -1,0 +1,570 @@
+{
+  "source_commit": "74d9c5436d8721822581cf75bdc4aa932ee9faee",
+  "source_tree": "27af390bb0bfb59c37ba27c131b896de40c190f3",
+  "axes": [
+    {
+      "axis": "Standards",
+      "report": "/tmp/campaign-fix0032-82ldchq3/Standards.md",
+      "prompt": "/tmp/campaign-fix0032-82ldchq3/Standards.txt",
+      "argv": [
+        "env",
+        "-u",
+        "MUXER_SUBAGENT_ROLE",
+        "MUXER_SUBAGENT_DEPTH=2",
+        "MUXER_SUBAGENT_RUN_ID=3f727510-3228-4cf1-bfd6-d4a5747168ff",
+        "RESULT_DELIVERY_CONTEXT=/tmp/campaign-fix0032-82ldchq3/Standards-context.json",
+        "omp",
+        "--",
+        "@/tmp/campaign-fix0032-82ldchq3/Standards.txt"
+      ],
+      "launch": {
+        "exit_code": 0,
+        "stdout": "{\n  \"space\": \"sp7bf7f9f7245b8fbe4e62b76b12408dde\",\n  \"tab\": \"tb898fb7da15ae92dc1ac4a107f1484249\",\n  \"terminal\": \"t308\"\n}\n",
+        "stderr": ""
+      },
+      "terminal": "t308",
+      "native_live": {
+        "address": "t308",
+        "argv": [
+          "/usr/bin/zsh",
+          "-ic",
+          "\"$@\"; exec \"$0\" -i",
+          "/usr/bin/zsh",
+          "env",
+          "-u",
+          "MUXER_SUBAGENT_ROLE",
+          "MUXER_SUBAGENT_DEPTH=2",
+          "MUXER_SUBAGENT_RUN_ID=3f727510-3228-4cf1-bfd6-d4a5747168ff",
+          "RESULT_DELIVERY_CONTEXT=/tmp/campaign-fix0032-82ldchq3/Standards-context.json",
+          "omp",
+          "--",
+          "@/tmp/campaign-fix0032-82ldchq3/Standards.txt"
+        ],
+        "cols": 120,
+        "created_ms": 1796114971483,
+        "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence",
+        "die_with_parent": false,
+        "exit_code": null,
+        "finished_ms": null,
+        "foreground": {
+          "argv": [
+            "omp",
+            "--",
+            "@/tmp/campaign-fix0032-82ldchq3/Standards.txt"
+          ],
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence",
+          "name": "omp",
+          "pid": 1088329
+        },
+        "identity": "ghostty",
+        "keep": true,
+        "labels": {
+          "herdr.seen": "0",
+          "herdr.space": "sp7bf7f9f7245b8fbe4e62b76b12408dde",
+          "herdr.tab": "tb898fb7da15ae92dc1ac4a107f1484249",
+          "where": "feature-skill-contract-manifests-21-campaign-persistence / skill-contract-manifests-21-campaign-persistence \u00b7 Standards"
+        },
+        "name": null,
+        "notify": true,
+        "parent": null,
+        "pid": 1087738,
+        "reason": null,
+        "reported": true,
+        "rm": false,
+        "rows": 40,
+        "screen": "exact",
+        "signal": null,
+        "state": "live",
+        "status": {
+          "app": "omp",
+          "state": "working"
+        },
+        "status_ms": 1796114974575,
+        "template": null,
+        "title": "\u03c0 \u283c \ud83d\udccf GM: Review TTRPG GM standards",
+        "turn": 0
+      },
+      "wait": {
+        "exit_code": 0,
+        "stdout": "{\"children\":[],\"ended\":true,\"exit_code\":null,\"reason\":\"status\",\"signal\":null,\"status\":\"done\",\"terminal\":\"t308\",\"turn\":1}\n",
+        "stderr": ""
+      },
+      "report_text": "## Standards\n\nInspected source: working tree over fixed commit `57285f1ff17ff58c3a9cd7510c29555a739317b1`, restricted to `mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm`. This includes the corrected fixture: marker bodies use levels 1 and 3\u20136; only INTERNAL_STATE also uses level 2.\n\n### Documented standards violation\n\n**Blocking regression defect.** Repository engineering guidance requires permanent tests to catch plausible consumer-visible bugs through valid behavioral assertions. In the added `campaign.test.ts` hunk, the corrected fixture has no `## Private memory` line for the nine marker-body targets. However, two rejection cases still replace that absent line. Both replacements return `text` unchanged. Their requests therefore contain identical `expected` and `text` values, but the assertions demand exit 1. The owner accepts this legitimate unchanged update: its heading sequences match, and neither delimiters nor identities are introduced.\n\nLocations: [fixture and rejection cases](file:///run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.test.ts#L65-L102); [acceptance guard](file:///run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign-owner.ts#L115-L122).\n\nUse a retained heading present in every fixture, such as `### Private memory`, for the changed-heading and changed-context cases. Use that same retained level for the additional-duplicate case, so it checks multiplicity rather than introducing an unsupported level-two section.\n\n### Heuristic smells\n\nNo additional findings. The small common-guard change does not justify another abstraction. Existing test-helper duplication is outside the selected cleanup scope.\n\n### Verification limits\n\nSource inspection only. No runtime commands, tests, builds, lint, formatters, agents, tracker changes, or receipts. Static typechecking is unavailable. Preservation of the prior twelve fixes is not runtime-verified by this report.\n\n",
+      "initial_report": "## Standards\n\nInspected source: working tree over fixed commit `57285f1ff17ff58c3a9cd7510c29555a739317b1`, restricted to `mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm`. This includes the corrected fixture: marker bodies use levels 1 and 3\u20136; only INTERNAL_STATE also uses level 2.\n\n### Documented standards violation\n\n**Blocking regression defect.** Repository engineering guidance requires permanent tests to catch plausible consumer-visible bugs through valid behavioral assertions. In the added `campaign.test.ts` hunk, the corrected fixture has no `## Private memory` line for the nine marker-body targets. However, two rejection cases still replace that absent line. Both replacements return `text` unchanged. Their requests therefore contain identical `expected` and `text` values, but the assertions demand exit 1. The owner accepts this legitimate unchanged update: its heading sequences match, and neither delimiters nor identities are introduced.\n\nLocations: [fixture and rejection cases](file:///run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.test.ts#L65-L102); [acceptance guard](file:///run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign-owner.ts#L115-L122).\n\nUse a retained heading present in every fixture, such as `### Private memory`, for the changed-heading and changed-context cases. Use that same retained level for the additional-duplicate case, so it checks multiplicity rather than introducing an unsupported level-two section.\n\n### Heuristic smells\n\nNo additional findings. The small common-guard change does not justify another abstraction. Existing test-helper duplication is outside the selected cleanup scope.\n\n### Verification limits\n\nSource inspection only. No runtime commands, tests, builds, lint, formatters, agents, tracker changes, or receipts. Static typechecking is unavailable. Preservation of the prior twelve fixes is not runtime-verified by this report.\n\n",
+      "final_wait": {
+        "exit_code": 0,
+        "stdout": "{\"children\":[],\"ended\":true,\"exit_code\":null,\"reason\":\"status\",\"signal\":null,\"status\":\"done\",\"terminal\":\"t308\",\"turn\":2}\n",
+        "stderr": ""
+      },
+      "final_report": "## Standards\n\nInspected source: final working tree over fixed commit `57285f1ff17ff58c3a9cd7510c29555a739317b1`, restricted to `mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm`. This is a source-only self-review, not a formal worktree review.\n\n### Documented standards violations\n\nNone found. The guard change stays within the existing mutation boundary and reuses `visibleContent` for the previous hook body. Retained comments are masked with spaces while preserving newlines. This avoids treating inline heading text as a visible heading after comment removal. The added inline-comment regression checks rejection and unchanged saved bytes.\n\nLocations: [guard hunk](file:///run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign-owner.ts#L99-L122); [hook regression hunk](file:///run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.test.ts#L409-L416).\n\n### Correction to prior report\n\nWithdraw the earlier blocking finding. Its substring reasoning was incorrect: JavaScript string replacement of `## Private memory` can match within `### Private memory`. The earlier cases were not unchanged updates. The final cases explicitly target retained level-three headings, which makes their intent clearer. Marker-body fixtures retain levels 1 and 3\u20136; INTERNAL_STATE also retains level 2.\n\n### Heuristic smells\n\nNo actionable findings. Existing test-helper duplication remains outside the selected cleanup scope. No unresolved Standards findings remain.\n\n### Verification limits\n\nRead-only source inspection. No runtime commands, tests, builds, lint, formatters, agents, tracker changes, or receipts. Static typechecking is unavailable. This report does not establish runtime preservation of the prior twelve fixes.\n\n",
+      "bound_wait": {
+        "exit_code": 0,
+        "stdout": "{\"children\":[],\"ended\":true,\"exit_code\":null,\"reason\":\"status\",\"signal\":null,\"status\":\"done\",\"terminal\":\"t308\",\"turn\":3}\n",
+        "stderr": ""
+      },
+      "bound_report": "## Standards\n\nReviewed commit: `74d9c5436d8721822581cf75bdc4aa932ee9faee`.\n\nReviewed tree: `27af390bb0bfb59c37ba27c131b896de40c190f3`.\n\nFixed comparison commit: `57285f1ff17ff58c3a9cd7510c29555a739317b1`.\n\nVerified `git diff 74d9c5436d8721822581cf75bdc4aa932ee9faee` is empty. The tree hash matches. Inspected the scoped three-dot diff from the fixed comparison commit to the reviewed commit. It contains the same four reviewed owner files under `mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm`: `CHANGELOG.md`, `session-management.md`, `scripts/campaign-owner.ts`, and `scripts/campaign.test.ts`.\n\nThis binds the previously inspected working tree over the fixed commit to the final committed source. This is a source-only self-review, not a formal worktree review.\n\n### Documented standards violations\n\nNone found. The guard stays within the existing mutation boundary. It reuses `visibleContent` for the previous hook body and masks retained comments with spaces while preserving newlines. The hook regression checks rejection of an inline-comment-to-visible-heading change and unchanged saved bytes.\n\nRelevant hunks: `campaign-owner.ts:99\u2013122`, `campaign.test.ts:60\u2013115,409\u2013416`, `session-management.md:38`, and `CHANGELOG.md:4`.\n\n### Correction to prior report\n\nWithdraw the earlier blocking finding. Its substring reasoning was incorrect: JavaScript string replacement of `## Private memory` can match within `### Private memory`. Those earlier cases were not unchanged updates. Final rejection cases explicitly target retained level-three headings. Marker-body fixtures retain levels 1 and 3\u20136; INTERNAL_STATE also retains level 2.\n\n### Heuristic smells\n\nNo actionable findings. Existing test-helper duplication remains outside the selected cleanup scope. No unresolved Standards findings remain.\n\n### Verification limits\n\nSource inspection and requested Git binding checks only. No tests, builds, lint, formatters, agents, source changes, tracker changes, or receipts. Static typechecking is unavailable. This report does not establish runtime preservation of the prior twelve fixes.\n\n",
+      "close": [
+        {
+          "argv": [
+            "hc",
+            "kill",
+            "t308"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"address\":\"t308\",\"argv\":[\"/usr/bin/zsh\",\"-ic\",\"\\\"$@\\\"; exec \\\"$0\\\" -i\",\"/usr/bin/zsh\",\"env\",\"-u\",\"MUXER_SUBAGENT_ROLE\",\"MUXER_SUBAGENT_DEPTH=2\",\"MUXER_SUBAGENT_RUN_ID=3f727510-3228-4cf1-bfd6-d4a5747168ff\",\"RESULT_DELIVERY_CONTEXT=/tmp/campaign-fix0032-82ldchq3/Standards-context.json\",\"omp\",\"--\",\"@/tmp/campaign-fix0032-82ldchq3/Standards.txt\"],\"cols\":120,\"created_ms\":1796114971483,\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence\",\"die_with_parent\":false,\"exit_code\":1,\"finished_ms\":1796115461246,\"identity\":\"ghostty\",\"keep\":true,\"labels\":{\"herdr.seen\":\"0\",\"herdr.space\":\"sp7bf7f9f7245b8fbe4e62b76b12408dde\",\"herdr.tab\":\"tb898fb7da15ae92dc1ac4a107f1484249\",\"where\":\"feature-skill-contract-manifests-21-campaign-persistence / skill-contract-manifests-21-campaign-persistence \u00b7 Standards\"},\"name\":null,\"notify\":true,\"parent\":null,\"pid\":1087738,\"reason\":\"killed\",\"reported\":true,\"rm\":false,\"rows\":40,\"screen\":\"exact\",\"signal\":null,\"state\":\"finished\",\"status\":null,\"status_ms\":1796115461245,\"template\":null,\"title\":\"\u03c0 > \ud83d\udccf GM: Review TTRPG GM standards\",\"turn\":3}\n",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "hc",
+            "rm",
+            "t308"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"removed\":\"t308\"}\n",
+          "stderr": ""
+        }
+      ]
+    },
+    {
+      "axis": "Spec",
+      "report": "/tmp/campaign-fix0032-82ldchq3/Spec.md",
+      "prompt": "/tmp/campaign-fix0032-82ldchq3/Spec.txt",
+      "argv": [
+        "env",
+        "-u",
+        "MUXER_SUBAGENT_ROLE",
+        "MUXER_SUBAGENT_DEPTH=2",
+        "MUXER_SUBAGENT_RUN_ID=3f727510-3228-4cf1-bfd6-d4a5747168ff",
+        "RESULT_DELIVERY_CONTEXT=/tmp/campaign-fix0032-82ldchq3/Spec-context.json",
+        "omp",
+        "--",
+        "@/tmp/campaign-fix0032-82ldchq3/Spec.txt"
+      ],
+      "launch": {
+        "exit_code": 0,
+        "stdout": "{\n  \"space\": \"sp7bf7f9f7245b8fbe4e62b76b12408dde\",\n  \"tab\": \"tb1f516afc92fe693f546b92a0c8853536\",\n  \"terminal\": \"t309\"\n}\n",
+        "stderr": ""
+      },
+      "terminal": "t309",
+      "native_live": {
+        "address": "t309",
+        "argv": [
+          "/usr/bin/zsh",
+          "-ic",
+          "\"$@\"; exec \"$0\" -i",
+          "/usr/bin/zsh",
+          "env",
+          "-u",
+          "MUXER_SUBAGENT_ROLE",
+          "MUXER_SUBAGENT_DEPTH=2",
+          "MUXER_SUBAGENT_RUN_ID=3f727510-3228-4cf1-bfd6-d4a5747168ff",
+          "RESULT_DELIVERY_CONTEXT=/tmp/campaign-fix0032-82ldchq3/Spec-context.json",
+          "omp",
+          "--",
+          "@/tmp/campaign-fix0032-82ldchq3/Spec.txt"
+        ],
+        "cols": 120,
+        "created_ms": 1796114971513,
+        "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence",
+        "die_with_parent": false,
+        "exit_code": null,
+        "finished_ms": null,
+        "foreground": {
+          "argv": [
+            "omp",
+            "--",
+            "@/tmp/campaign-fix0032-82ldchq3/Spec.txt"
+          ],
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence",
+          "name": "omp",
+          "pid": 1088414
+        },
+        "identity": "ghostty",
+        "keep": true,
+        "labels": {
+          "herdr.seen": "0",
+          "herdr.space": "sp7bf7f9f7245b8fbe4e62b76b12408dde",
+          "herdr.tab": "tb1f516afc92fe693f546b92a0c8853536",
+          "where": "feature-skill-contract-manifests-21-campaign-persistence / skill-contract-manifests-21-campaign-persistence \u00b7 Spec"
+        },
+        "name": null,
+        "notify": true,
+        "parent": null,
+        "pid": 1087748,
+        "reason": null,
+        "reported": true,
+        "rm": false,
+        "rows": 40,
+        "screen": "exact",
+        "signal": null,
+        "state": "live",
+        "status": {
+          "app": "omp",
+          "state": "working"
+        },
+        "status_ms": 1796114974555,
+        "template": null,
+        "title": "\u03c0 \u2838 \ud83c\udfb2 P009: Review P-009 campaign persistence",
+        "turn": 0
+      },
+      "wait": {
+        "exit_code": 0,
+        "stdout": "{\"children\":[],\"ended\":true,\"exit_code\":null,\"reason\":\"status\",\"signal\":null,\"status\":\"done\",\"terminal\":\"t309\",\"turn\":1}\n",
+        "stderr": ""
+      },
+      "report_text": "# Spec\n\nInspected source: working tree over fixed commit `57285f1ff17ff58c3a9cd7510c29555a739317b1`, restricted to `mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm`. This is a read-only source-only self-review, not formal worktree review. Read the latest fixture correction.\n\n## Finding\n\nMedium \u2014 changed heading context can bypass the Hooks guard.\n\nExact requirement from the assigned main prompt: \u201cContinue rejecting INTRODUCED headings, delimiters and identities at actual boundary.\u201d It also requires: \u201cReject new heading text, additional duplicate occurrences, changed structural context\u201d.\n\nIn `scripts/campaign-owner.ts:103\u2013121`, the Hooks path removes comments before comparing heading lines. This differs from `visibleContent` at lines 182\u2013184, which masks comments with spaces and preserves line boundaries.\n\n[INFERENCE] A supported Hooks body `<!-- memo -->## Extra\n` can become `## Extra\n<!-- memo -->\n`. Both comparison strings contain the same `## Extra` heading after comment removal. The comment remains byte-identical. However, only the replacement has an actual visible level-two heading. `sectionRange` then treats it as a new section boundary. Destination validation does not reject an additional unknown section after Hooks. Thus the update introduces structure rather than merely retaining opaque heading text.\n\nCompare headings using actual line context, with offset-preserving comment masking. Keep the separate delimiter and comment-preservation checks. Add a rejection case for this context change.\n\n## Remaining assessment\n\nThe private-body change addresses the reported retained-heading rejection without special-casing stress or one heading. Latest fixtures use supported marker-body heading levels and reserve level two for INTERNAL_STATE. No unrelated scope expansion found.\n\nValidation: source inspection only. No runtime commands, tests, builds, lint, formatters or static typecheck ran. Prior twelve fixes were considered against the changed guard; runtime preservation is not established by this review.\n\n",
+      "initial_report": "# Spec\n\nInspected source: working tree over fixed commit `57285f1ff17ff58c3a9cd7510c29555a739317b1`, restricted to `mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm`. This is a read-only source-only self-review, not formal worktree review. Read the latest fixture correction.\n\n## Finding\n\nMedium \u2014 changed heading context can bypass the Hooks guard.\n\nExact requirement from the assigned main prompt: \u201cContinue rejecting INTRODUCED headings, delimiters and identities at actual boundary.\u201d It also requires: \u201cReject new heading text, additional duplicate occurrences, changed structural context\u201d.\n\nIn `scripts/campaign-owner.ts:103\u2013121`, the Hooks path removes comments before comparing heading lines. This differs from `visibleContent` at lines 182\u2013184, which masks comments with spaces and preserves line boundaries.\n\n[INFERENCE] A supported Hooks body `<!-- memo -->## Extra\n` can become `## Extra\n<!-- memo -->\n`. Both comparison strings contain the same `## Extra` heading after comment removal. The comment remains byte-identical. However, only the replacement has an actual visible level-two heading. `sectionRange` then treats it as a new section boundary. Destination validation does not reject an additional unknown section after Hooks. Thus the update introduces structure rather than merely retaining opaque heading text.\n\nCompare headings using actual line context, with offset-preserving comment masking. Keep the separate delimiter and comment-preservation checks. Add a rejection case for this context change.\n\n## Remaining assessment\n\nThe private-body change addresses the reported retained-heading rejection without special-casing stress or one heading. Latest fixtures use supported marker-body heading levels and reserve level two for INTERNAL_STATE. No unrelated scope expansion found.\n\nValidation: source inspection only. No runtime commands, tests, builds, lint, formatters or static typecheck ran. Prior twelve fixes were considered against the changed guard; runtime preservation is not established by this review.\n\n",
+      "final_wait": {
+        "exit_code": 0,
+        "stdout": "{\"children\":[],\"ended\":true,\"exit_code\":null,\"reason\":\"status\",\"signal\":null,\"status\":\"done\",\"terminal\":\"t309\",\"turn\":2}\n",
+        "stderr": ""
+      },
+      "final_report": "# Spec\n\nNo unresolved Spec findings in the final inspected diff.\n\nInspected source: working tree over fixed commit `57285f1ff17ff58c3a9cd7510c29555a739317b1`, restricted to `mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm`. This is a source-only self-review, not formal worktree review.\n\nP-009 requires: \u201cpermit retention of existing opaque heading text during supported private-body updates\u201d and \u201cContinue rejecting INTRODUCED headings, delimiters and identities at actual boundary.\u201d The final guard compares exact heading lines, order and count against the exact previous body. It retains delimiter, identity and stale-body rejection. The scalar prefix accounts for the actual preceding character.\n\nThe earlier medium finding is resolved in source. Hooks now mask retained comments with spaces while preserving newlines, and the previous body uses `visibleContent`. Moving `## Extra` from after an inline comment to a visible line now changes the compared heading list. A regression explicitly covers that rejected update and unchanged persisted bytes.\n\nThe private-body regressions cover v1/v2, supported heading levels, exact saved content, private reload and player-output privacy. Explicit `### Private memory` replacements clearly target retained headings. JavaScript substring matching also matched the earlier `## Private memory` pattern inside `### Private memory`; absence was not a valid objection.\n\nNo unrelated scope expansion or source-level regression of the twelve prior fixes found in the changed paths. Existing owning guidance and changelog describe the change.\n\nValidation: final diff and source inspection only. No tests, builds, lint, formatters or static typecheck ran. Runtime preservation remains outside this assessment.\n\n",
+      "bound_wait": {
+        "exit_code": 0,
+        "stdout": "{\"children\":[],\"ended\":true,\"exit_code\":null,\"reason\":\"status\",\"signal\":null,\"status\":\"done\",\"terminal\":\"t309\",\"turn\":3}\n",
+        "stderr": ""
+      },
+      "bound_report": "# Spec\n\nNo unresolved Spec findings.\n\nReviewed commit: `74d9c5436d8721822581cf75bdc4aa932ee9faee`. Verified tree: `27af390bb0bfb59c37ba27c131b896de40c190f3`. Fixed commit: `57285f1ff17ff58c3a9cd7510c29555a739317b1`.\n\nVerified `git diff 74d9c5436d8721822581cf75bdc4aa932ee9faee` is empty. Inspected the scoped three-dot diff from the fixed commit to the reviewed commit. It contains the same four reviewed owner files under `mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm`. The previously inspected working tree is now bound to this committed source. This remains a source-only self-review, not formal worktree review.\n\nP-009 requires: \u201cpermit retention of existing opaque heading text during supported private-body updates\u201d and \u201cContinue rejecting INTRODUCED headings, delimiters and identities at actual boundary.\u201d The guard compares exact heading lines, order and count against the exact previous body. Delimiter, identity and stale-body rejection remain. The scalar prefix accounts for the actual preceding character.\n\nThe earlier medium finding is resolved in source. Hooks mask retained comments with spaces while preserving newlines; the previous body uses `visibleContent`. Moving `## Extra` from after an inline comment to a visible line changes the compared heading list. A regression explicitly covers rejection and unchanged persisted bytes.\n\nPrivate-body regressions cover v1/v2, supported heading levels, exact saved content, private reload and player-output privacy. Explicit `### Private memory` replacements clearly target retained headings. JavaScript substring matching also matched the earlier `## Private memory` pattern inside `### Private memory`; absence was not a valid objection.\n\nNo unrelated scope expansion or source-level regression of the twelve prior fixes found in the changed paths. Existing owning guidance and changelog describe the change.\n\nValidation: source inspection and Git binding checks only. No tests, builds, lint, formatters or static typecheck ran. Runtime preservation remains outside this assessment.\n\n",
+      "close": [
+        {
+          "argv": [
+            "hc",
+            "kill",
+            "t309"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"address\":\"t309\",\"argv\":[\"/usr/bin/zsh\",\"-ic\",\"\\\"$@\\\"; exec \\\"$0\\\" -i\",\"/usr/bin/zsh\",\"env\",\"-u\",\"MUXER_SUBAGENT_ROLE\",\"MUXER_SUBAGENT_DEPTH=2\",\"MUXER_SUBAGENT_RUN_ID=3f727510-3228-4cf1-bfd6-d4a5747168ff\",\"RESULT_DELIVERY_CONTEXT=/tmp/campaign-fix0032-82ldchq3/Spec-context.json\",\"omp\",\"--\",\"@/tmp/campaign-fix0032-82ldchq3/Spec.txt\"],\"cols\":120,\"created_ms\":1796114971513,\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence\",\"die_with_parent\":false,\"exit_code\":1,\"finished_ms\":1796115461481,\"identity\":\"ghostty\",\"keep\":true,\"labels\":{\"herdr.seen\":\"0\",\"herdr.space\":\"sp7bf7f9f7245b8fbe4e62b76b12408dde\",\"herdr.tab\":\"tb1f516afc92fe693f546b92a0c8853536\",\"where\":\"feature-skill-contract-manifests-21-campaign-persistence / skill-contract-manifests-21-campaign-persistence \u00b7 Spec\"},\"name\":null,\"notify\":true,\"parent\":null,\"pid\":1087748,\"reason\":\"killed\",\"reported\":true,\"rm\":false,\"rows\":40,\"screen\":\"exact\",\"signal\":null,\"state\":\"finished\",\"status\":null,\"status_ms\":1796115461481,\"template\":null,\"title\":\"\u03c0 > \ud83c\udfb2 P009: Review P-009 campaign persistence\",\"turn\":3}\n",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "hc",
+            "rm",
+            "t309"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"removed\":\"t309\"}\n",
+          "stderr": ""
+        }
+      ]
+    }
+  ],
+  "resource_live": {
+    "schemaVersion": "muxer-resource-report/v2",
+    "manifest": {
+      "schemaVersion": "muxer-run/v2",
+      "runId": "3f727510-3228-4cf1-bfd6-d4a5747168ff",
+      "muxer": "herdr-app",
+      "agent": "omp",
+      "target": "t303",
+      "createdAt": "2026-12-01T08:43:31.396Z",
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence",
+      "operationId": "3f727510-3228-4cf1-bfd6-d4a5747168ff"
+    },
+    "resources": {
+      "schemaVersion": "muxer-resources/v2",
+      "runId": "3f727510-3228-4cf1-bfd6-d4a5747168ff",
+      "observedAt": "2026-12-01T08:49:46.505Z",
+      "processes": [
+        {
+          "pid": 1049330,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "20368787",
+          "command": "omp",
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence",
+          "state": "running"
+        },
+        {
+          "pid": 1083729,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "20385032",
+          "command": "omp daemon brok",
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence",
+          "state": "running"
+        },
+        {
+          "pid": 1083755,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "20385037",
+          "command": "omp",
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence",
+          "state": "running"
+        },
+        {
+          "pid": 1088329,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "20404804",
+          "command": "omp",
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence",
+          "state": "running"
+        },
+        {
+          "pid": 1088414,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "20404809",
+          "command": "omp",
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence",
+          "state": "running"
+        },
+        {
+          "pid": 1083249,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "20382325",
+          "command": "python",
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence",
+          "state": "running"
+        },
+        {
+          "pid": 1089778,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "20406011",
+          "command": "bun",
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence",
+          "state": "running"
+        }
+      ],
+      "shutdown": "pending"
+    }
+  },
+  "resource_after_normal_close": {
+    "schemaVersion": "muxer-resource-report/v2",
+    "manifest": {
+      "schemaVersion": "muxer-run/v2",
+      "runId": "3f727510-3228-4cf1-bfd6-d4a5747168ff",
+      "muxer": "herdr-app",
+      "agent": "omp",
+      "target": "t303",
+      "createdAt": "2026-12-01T08:43:31.396Z",
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence",
+      "operationId": "3f727510-3228-4cf1-bfd6-d4a5747168ff"
+    },
+    "resources": {
+      "schemaVersion": "muxer-resources/v2",
+      "runId": "3f727510-3228-4cf1-bfd6-d4a5747168ff",
+      "observedAt": "2026-12-01T08:57:42.120Z",
+      "processes": [
+        {
+          "pid": 1049330,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "20368787",
+          "command": "omp",
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence",
+          "state": "running"
+        },
+        {
+          "pid": 1083729,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "20385032",
+          "command": "omp daemon brok",
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence",
+          "state": "running"
+        },
+        {
+          "pid": 1083755,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "20385037",
+          "command": "omp",
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence",
+          "state": "running"
+        },
+        {
+          "pid": 1088329,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "20404804",
+          "command": "omp",
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence",
+          "state": "running"
+        },
+        {
+          "pid": 1088414,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "20404809",
+          "command": "omp",
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence",
+          "state": "running"
+        },
+        {
+          "pid": 1083249,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "20382325",
+          "command": "python",
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence",
+          "state": "running"
+        },
+        {
+          "pid": 1089778,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "20406011",
+          "command": "bun",
+          "parentPid": 1083249,
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence",
+          "state": "stopped"
+        },
+        {
+          "pid": 1118406,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "20453571",
+          "command": "bun",
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence",
+          "state": "running"
+        }
+      ],
+      "shutdown": "pending"
+    }
+  },
+  "approved_cleanup": [
+    {
+      "pid": 1088329,
+      "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+      "startTicks": "20404804",
+      "signal": "SIGCONT",
+      "authorized_by": "parent t2wd scoped approval",
+      "time": 1796115535.185228
+    },
+    {
+      "pid": 1088329,
+      "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+      "startTicks": "20404804",
+      "signal": "SIGTERM",
+      "authorized_by": "parent t2wd scoped approval",
+      "time": 1796115535.1852357
+    },
+    {
+      "pid": 1088414,
+      "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+      "startTicks": "20404809",
+      "signal": "SIGCONT",
+      "authorized_by": "parent t2wd scoped approval",
+      "time": 1796115535.1858747
+    },
+    {
+      "pid": 1088414,
+      "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+      "startTicks": "20404809",
+      "signal": "SIGTERM",
+      "authorized_by": "parent t2wd scoped approval",
+      "time": 1796115535.18588
+    }
+  ],
+  "resource_final": {
+    "schemaVersion": "muxer-resource-report/v2",
+    "manifest": {
+      "schemaVersion": "muxer-run/v2",
+      "runId": "3f727510-3228-4cf1-bfd6-d4a5747168ff",
+      "muxer": "herdr-app",
+      "agent": "omp",
+      "target": "t303",
+      "createdAt": "2026-12-01T08:43:31.396Z",
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence",
+      "operationId": "3f727510-3228-4cf1-bfd6-d4a5747168ff"
+    },
+    "resources": {
+      "schemaVersion": "muxer-resources/v2",
+      "runId": "3f727510-3228-4cf1-bfd6-d4a5747168ff",
+      "observedAt": "2026-12-01T08:59:12.594Z",
+      "processes": [
+        {
+          "pid": 1049330,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "20368787",
+          "command": "omp",
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence",
+          "state": "running"
+        },
+        {
+          "pid": 1083729,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "20385032",
+          "command": "omp daemon brok",
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence",
+          "state": "running"
+        },
+        {
+          "pid": 1083755,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "20385037",
+          "command": "omp",
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence",
+          "state": "running"
+        },
+        {
+          "pid": 1088329,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "20404804",
+          "command": "omp",
+          "parentPid": 1087738,
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence",
+          "state": "stopped"
+        },
+        {
+          "pid": 1088414,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "20404809",
+          "command": "omp",
+          "parentPid": 1087748,
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence",
+          "state": "stopped"
+        },
+        {
+          "pid": 1083249,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "20382325",
+          "command": "python",
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence",
+          "state": "running"
+        },
+        {
+          "pid": 1089778,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "20406011",
+          "command": "bun",
+          "parentPid": 1083249,
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence",
+          "state": "stopped"
+        },
+        {
+          "pid": 1118406,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "20453571",
+          "command": "bun",
+          "parentPid": 1083249,
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence",
+          "state": "stopped"
+        },
+        {
+          "pid": 1119566,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "20462622",
+          "command": "bun",
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence",
+          "state": "running"
+        }
+      ],
+      "shutdown": "pending"
+    }
+  },
+  "axis_states": [
+    {
+      "pid": 1088329,
+      "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+      "startTicks": "20404804",
+      "command": "omp",
+      "parentPid": 1087738,
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence",
+      "state": "stopped"
+    },
+    {
+      "pid": 1088414,
+      "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+      "startTicks": "20404809",
+      "command": "omp",
+      "parentPid": 1087748,
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence",
+      "state": "stopped"
+    }
+  ],
+  "terminals_absent": true,
+  "formal_review": false
+}

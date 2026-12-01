@@ -1,0 +1,967 @@
+{
+  "source_commit": "74d9c5436d8721822581cf75bdc4aa932ee9faee",
+  "source_tree": "27af390bb0bfb59c37ba27c131b896de40c190f3",
+  "fix_receipt": "fix-0032",
+  "executed_at": "2026-12-01T19:32:00.712966+10:30",
+  "seed_inputs": [
+    {
+      "version": "v1",
+      "path": "/tmp/campaign-parent-fix5-seeds-g3tk2d7p/v1.md",
+      "origin_commit": "57285f1ff17ff58c3a9cd7510c29555a739317b1",
+      "origin_ref": "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/examples/campaign-v1.md",
+      "sha256": "ae3affd1240f0d14e3fff6fd88705110ffb23cb4625cc177789fdfa747cca539"
+    },
+    {
+      "version": "v2",
+      "path": "/tmp/campaign-parent-fix5-seeds-g3tk2d7p/v2.md",
+      "origin_commit": "57285f1ff17ff58c3a9cd7510c29555a739317b1",
+      "origin_ref": "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/examples/campaign-v2.md",
+      "sha256": "13627e3d1af08b4c6ed922d835ce06160e24a47ef64512e0e3800c77fcb0fb8e"
+    }
+  ],
+  "commands": [
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "mq",
+        "--allow-http-import",
+        "--no-lockfile",
+        "-I",
+        "raw",
+        "-F",
+        "raw",
+        "import \"github.com/harehare/okf.mq\" | . | replace(., \"<!-- INTERNAL_STATE\\nGAUGES:\\n  stress: [0-100]\\n  fragmentation: [0-100]\\n  morality: [-100 to +100]\\n  desire: [0-100 or N/A]\\n\\nSETTINGS:\\n  adult_mode: false\\n  last_saved: [ISO timestamp]\\n-->\", \"<!-- INTERNAL_STATE\\n## Private memory\\nPARENT_FIX5_PRIVATE_MEMORY\\n### Memory detail\\nPreserve this detail.\\n## Private memory\\nPreserve the second occurrence.\\nGAUGES:\\n  stress: [0-100]\\n  fragmentation: [0-100]\\n  morality: [-100 to +100]\\n  desire: [0-100 or N/A]\\n\\nSETTINGS:\\n  adult_mode: false\\n  last_saved: [ISO timestamp]\\n-->\") | replace(., \"[Brief recap of what just happened]\", \"PUBLIC_PARENT_FIX5\")",
+        "/tmp/campaign-parent-fix5-seeds-g3tk2d7p/v1.md",
+        "-o",
+        "/tmp/campaign-parent-fix5-0033-0_o2wz8v/retained-v1-draft.md",
+        "--no-clobber"
+      ],
+      "cwd": "/tmp/campaign-parent-fix5-0033-0_o2wz8v",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "mq",
+        "--allow-http-import",
+        "--no-lockfile",
+        "-I",
+        "raw",
+        "-F",
+        "raw",
+        "import \"github.com/harehare/okf.mq\" | . | add(\"<!-- schemaVersion: ttrpg-campaign/v2 -->\\n\", .)",
+        "/tmp/campaign-parent-fix5-0033-0_o2wz8v/retained-v1-draft.md",
+        "-o",
+        "/tmp/campaign-parent-fix5-0033-0_o2wz8v/retained-v1-produced.md",
+        "--no-clobber"
+      ],
+      "cwd": "/tmp/campaign-parent-fix5-0033-0_o2wz8v",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "create",
+        "created-v1",
+        "/tmp/campaign-parent-fix5-0033-0_o2wz8v/retained-v1-draft.md"
+      ],
+      "cwd": "/tmp/campaign-parent-fix5-0033-0_o2wz8v",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "Campaign created.\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "mq",
+        "--allow-http-import",
+        "--no-lockfile",
+        "-I",
+        "raw",
+        "-F",
+        "raw",
+        "import \"github.com/harehare/okf.mq\" | .",
+        "/tmp/campaign-parent-fix5-0033-0_o2wz8v/retained-v1-draft.md",
+        "-o",
+        "/tmp/campaign-parent-fix5-0033-0_o2wz8v/campaigns/retained-v1.md",
+        "--no-clobber"
+      ],
+      "cwd": "/tmp/campaign-parent-fix5-0033-0_o2wz8v",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "read",
+        "retained-v1",
+        "--gm"
+      ],
+      "cwd": "/tmp/campaign-parent-fix5-0033-0_o2wz8v",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "# Ash Harbour - Session Summary\n\n**Character:** [Name]\n**Location:** [Current place]\n**Session:** [X]\n**Universe:** [Name or \"Custom\"]\n**Adult Mode:** disabled\n\n## Current Situation\nPUBLIC_PARENT_FIX5\n\n<!-- INTERNAL_STATE\n## Private memory\nPARENT_FIX5_PRIVATE_MEMORY\n### Memory detail\nPreserve this detail.\n## Private memory\nPreserve the second occurrence.\nGAUGES:\n  stress: [0-100]\n  fragmentation: [0-100]\n  morality: [-100 to +100]\n  desire: [0-100 or N/A]\n\nSETTINGS:\n  adult_mode: false\n  last_saved: [ISO timestamp]\n-->\n\n## Player Character\n<!-- PC_START -->\n**Name:** [Name]\n**Origin:** [Background]\n**Appearance:** [Visual identity]\n**Motivation:** [Drive]\n**Moral Line:** [Won't cross]\n**Hidden Weakness:** [Vulnerability]\n<!-- PC_END -->\n\n## World State\n<!-- FACTION_START -->\n- **[Faction]** | Power: [X]/10 | Attitude: [Hostile/Neutral/Friendly] | Territory: [Area]\n<!-- FACTION_END -->\n\n## Companions\n<!-- COMPANION_START -->\n- **[Name]** | Trust: [X]/10 | Status: [Alive/Injured/Missing] | Location: [With player/Elsewhere]\n  - Last interaction: [Note]\n  - Hidden agenda: [What player doesn't know]\n<!-- COMPANION_END -->\n\n## NPC-NPC Relationships\n<!-- NPC_NPC_START -->\n- **[NPC A]** \u2194 **[NPC B]**: [Type] - [Note]\n<!-- NPC_NPC_END -->\n\n## Locations Discovered\n<!-- LOCATION_START -->\n- **[Location]** | Status: [Safe/Dangerous/Unknown] | Owner: [Faction/NPC]\n  - NPCs present: [Who]\n  - Secrets: [Undiscovered]\n<!-- LOCATION_END -->\n\n## Active Objectives\n<!-- QUEST_START -->\n- **[Objective]** | Type: [Main/Side/Personal] | Status: [Active/Complete/Failed]\n  - Goal: [What]\n  - Stakes: [What's at risk]\n  - Progress: [Current state]\n<!-- QUEST_END -->\n\n## Inventory & Resources\n<!-- INVENTORY_START -->\n**Currency:** [Amount]\n**Key Items:** [List with significance]\n**Weapons/Gear:** [Equipment and condition]\n<!-- INVENTORY_END -->\n\n## Key Decisions & Consequences\n<!-- CONSEQUENCE_START -->\n1. **[Decision]**\n   - World: [Effect]\n   - Relationships: [Effect]\n   - Delayed: [What comes next]\n<!-- CONSEQUENCE_END -->\n\n## Pending Consequences\n<!-- DELAYED_START -->\n- **Session [X]:** [Trigger] \u2192 [Effect]\n<!-- DELAYED_END -->\n\n## Safety Settings\n**Lines:** [Topics never included]\n**Veils:** [Topics off-screen only]\n\n## Next Session Hooks\n- [Unresolved threat]\n- [Opportunity]\n- [Character thread]\n- [Approaching consequence]\n\n## GM Notes\nThe temple schema: seven doors surround a pit.\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "read",
+        "retained-v1"
+      ],
+      "cwd": "/tmp/campaign-parent-fix5-0033-0_o2wz8v",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "# Ash Harbour - Session Summary\n**Character:** [Name]\n**Location:** [Current place]\n**Session:** [X]\n**Universe:** [Name or \"Custom\"]\n**Adult Mode:** disabled\n\n## Current Situation\nPUBLIC_PARENT_FIX5\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "mq",
+        "--allow-http-import",
+        "--no-lockfile",
+        "-I",
+        "raw",
+        "-F",
+        "raw",
+        "import \"github.com/harehare/okf.mq\" | . | replace(., \"## Private memory\\nPARENT_FIX5_PRIVATE_MEMORY\\n### Memory detail\\nPreserve this detail.\\n## Private memory\\nPreserve the second occurrence.\\nGAUGES:\\n  stress: [0-100]\\n  fragmentation: [0-100]\\n  morality: [-100 to +100]\\n  desire: [0-100 or N/A]\\n\\nSETTINGS:\\n  adult_mode: false\\n  last_saved: [ISO timestamp]\\n\", \"## Private memory\\nPARENT_FIX5_PRIVATE_MEMORY\\n### Memory detail\\nPreserve this detail.\\n## Private memory\\nPreserve the second occurrence.\\nGAUGES:\\n  stress: 42\\n  fragmentation: [0-100]\\n  morality: [-100 to +100]\\n  desire: [0-100 or N/A]\\n\\nSETTINGS:\\n  adult_mode: false\\n  last_saved: [ISO timestamp]\\n\") | add(\"<!-- schemaVersion: ttrpg-campaign/v2 -->\\n\", .)",
+        "/tmp/campaign-parent-fix5-0033-0_o2wz8v/retained-v1-draft.md",
+        "-o",
+        "/tmp/campaign-parent-fix5-0033-0_o2wz8v/retained-v1-updated.md",
+        "--no-clobber"
+      ],
+      "cwd": "/tmp/campaign-parent-fix5-0033-0_o2wz8v",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "update",
+        "retained-v1",
+        "/tmp/campaign-parent-fix5-0033-0_o2wz8v/request.json"
+      ],
+      "cwd": "/tmp/campaign-parent-fix5-0033-0_o2wz8v",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "Campaign saved.\n",
+      "stderr": "",
+      "request": {
+        "section": "INTERNAL_STATE",
+        "expected": "## Private memory\nPARENT_FIX5_PRIVATE_MEMORY\n### Memory detail\nPreserve this detail.\n## Private memory\nPreserve the second occurrence.\nGAUGES:\n  stress: [0-100]\n  fragmentation: [0-100]\n  morality: [-100 to +100]\n  desire: [0-100 or N/A]\n\nSETTINGS:\n  adult_mode: false\n  last_saved: [ISO timestamp]\n",
+        "text": "## Private memory\nPARENT_FIX5_PRIVATE_MEMORY\n### Memory detail\nPreserve this detail.\n## Private memory\nPreserve the second occurrence.\nGAUGES:\n  stress: 42\n  fragmentation: [0-100]\n  morality: [-100 to +100]\n  desire: [0-100 or N/A]\n\nSETTINGS:\n  adult_mode: false\n  last_saved: [ISO timestamp]\n"
+      }
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "read",
+        "retained-v1",
+        "--gm"
+      ],
+      "cwd": "/tmp/campaign-parent-fix5-0033-0_o2wz8v",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "<!-- schemaVersion: ttrpg-campaign/v2 -->\n# Ash Harbour - Session Summary\n\n**Character:** [Name]\n**Location:** [Current place]\n**Session:** [X]\n**Universe:** [Name or \"Custom\"]\n**Adult Mode:** disabled\n\n## Current Situation\nPUBLIC_PARENT_FIX5\n\n<!-- INTERNAL_STATE\n## Private memory\nPARENT_FIX5_PRIVATE_MEMORY\n### Memory detail\nPreserve this detail.\n## Private memory\nPreserve the second occurrence.\nGAUGES:\n  stress: 42\n  fragmentation: [0-100]\n  morality: [-100 to +100]\n  desire: [0-100 or N/A]\n\nSETTINGS:\n  adult_mode: false\n  last_saved: [ISO timestamp]\n-->\n\n## Player Character\n<!-- PC_START -->\n**Name:** [Name]\n**Origin:** [Background]\n**Appearance:** [Visual identity]\n**Motivation:** [Drive]\n**Moral Line:** [Won't cross]\n**Hidden Weakness:** [Vulnerability]\n<!-- PC_END -->\n\n## World State\n<!-- FACTION_START -->\n- **[Faction]** | Power: [X]/10 | Attitude: [Hostile/Neutral/Friendly] | Territory: [Area]\n<!-- FACTION_END -->\n\n## Companions\n<!-- COMPANION_START -->\n- **[Name]** | Trust: [X]/10 | Status: [Alive/Injured/Missing] | Location: [With player/Elsewhere]\n  - Last interaction: [Note]\n  - Hidden agenda: [What player doesn't know]\n<!-- COMPANION_END -->\n\n## NPC-NPC Relationships\n<!-- NPC_NPC_START -->\n- **[NPC A]** \u2194 **[NPC B]**: [Type] - [Note]\n<!-- NPC_NPC_END -->\n\n## Locations Discovered\n<!-- LOCATION_START -->\n- **[Location]** | Status: [Safe/Dangerous/Unknown] | Owner: [Faction/NPC]\n  - NPCs present: [Who]\n  - Secrets: [Undiscovered]\n<!-- LOCATION_END -->\n\n## Active Objectives\n<!-- QUEST_START -->\n- **[Objective]** | Type: [Main/Side/Personal] | Status: [Active/Complete/Failed]\n  - Goal: [What]\n  - Stakes: [What's at risk]\n  - Progress: [Current state]\n<!-- QUEST_END -->\n\n## Inventory & Resources\n<!-- INVENTORY_START -->\n**Currency:** [Amount]\n**Key Items:** [List with significance]\n**Weapons/Gear:** [Equipment and condition]\n<!-- INVENTORY_END -->\n\n## Key Decisions & Consequences\n<!-- CONSEQUENCE_START -->\n1. **[Decision]**\n   - World: [Effect]\n   - Relationships: [Effect]\n   - Delayed: [What comes next]\n<!-- CONSEQUENCE_END -->\n\n## Pending Consequences\n<!-- DELAYED_START -->\n- **Session [X]:** [Trigger] \u2192 [Effect]\n<!-- DELAYED_END -->\n\n## Safety Settings\n**Lines:** [Topics never included]\n**Veils:** [Topics off-screen only]\n\n## Next Session Hooks\n- [Unresolved threat]\n- [Opportunity]\n- [Character thread]\n- [Approaching consequence]\n\n## GM Notes\nThe temple schema: seven doors surround a pit.\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "read",
+        "retained-v1"
+      ],
+      "cwd": "/tmp/campaign-parent-fix5-0033-0_o2wz8v",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "# Ash Harbour - Session Summary\n**Character:** [Name]\n**Location:** [Current place]\n**Session:** [X]\n**Universe:** [Name or \"Custom\"]\n**Adult Mode:** disabled\n\n## Current Situation\nPUBLIC_PARENT_FIX5\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "update",
+        "retained-v1",
+        "/tmp/campaign-parent-fix5-0033-0_o2wz8v/request.json"
+      ],
+      "cwd": "/tmp/campaign-parent-fix5-0033-0_o2wz8v",
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout": "",
+      "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n",
+      "request": {
+        "section": "INTERNAL_STATE",
+        "expected": "## Private memory\nPARENT_FIX5_PRIVATE_MEMORY\n### Memory detail\nPreserve this detail.\n## Private memory\nPreserve the second occurrence.\nGAUGES:\n  stress: [0-100]\n  fragmentation: [0-100]\n  morality: [-100 to +100]\n  desire: [0-100 or N/A]\n\nSETTINGS:\n  adult_mode: false\n  last_saved: [ISO timestamp]\n",
+        "text": "## Private memory\nPARENT_FIX5_PRIVATE_MEMORY\n### Memory detail\nPreserve this detail.\n## Private memory\nPreserve the second occurrence.\nGAUGES:\n  stress: 42\n  fragmentation: [0-100]\n  morality: [-100 to +100]\n  desire: [0-100 or N/A]\n\nSETTINGS:\n  adult_mode: false\n  last_saved: [ISO timestamp]\n"
+      }
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "update",
+        "retained-v1",
+        "/tmp/campaign-parent-fix5-0033-0_o2wz8v/request.json"
+      ],
+      "cwd": "/tmp/campaign-parent-fix5-0033-0_o2wz8v",
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout": "",
+      "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n",
+      "request": {
+        "section": "INTERNAL_STATE",
+        "expected": "## Private memory\nPARENT_FIX5_PRIVATE_MEMORY\n### Memory detail\nPreserve this detail.\n## Private memory\nPreserve the second occurrence.\nGAUGES:\n  stress: 42\n  fragmentation: [0-100]\n  morality: [-100 to +100]\n  desire: [0-100 or N/A]\n\nSETTINGS:\n  adult_mode: false\n  last_saved: [ISO timestamp]\n",
+        "text": "## Private memory\nPARENT_FIX5_PRIVATE_MEMORY\n### Memory detail\nPreserve this detail.\n## Private memory\nPreserve the second occurrence.\nGAUGES:\n  stress: 42\n  fragmentation: [0-100]\n  morality: [-100 to +100]\n  desire: [0-100 or N/A]\n\nSETTINGS:\n  adult_mode: false\n  last_saved: [ISO timestamp]\n## Newly introduced private heading\n"
+      }
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "update",
+        "retained-v1",
+        "/tmp/campaign-parent-fix5-0033-0_o2wz8v/request.json"
+      ],
+      "cwd": "/tmp/campaign-parent-fix5-0033-0_o2wz8v",
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout": "",
+      "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n",
+      "request": {
+        "section": "INTERNAL_STATE",
+        "expected": "## Private memory\nPARENT_FIX5_PRIVATE_MEMORY\n### Memory detail\nPreserve this detail.\n## Private memory\nPreserve the second occurrence.\nGAUGES:\n  stress: 42\n  fragmentation: [0-100]\n  morality: [-100 to +100]\n  desire: [0-100 or N/A]\n\nSETTINGS:\n  adult_mode: false\n  last_saved: [ISO timestamp]\n",
+        "text": "## Private memory\nPARENT_FIX5_PRIVATE_MEMORY\n### Memory detail\nPreserve this detail.\n## Private memory\nPreserve the second occurrence.\nGAUGES:\n  stress: 42\n  fragmentation: [0-100]\n  morality: [-100 to +100]\n  desire: [0-100 or N/A]\n\nSETTINGS:\n  adult_mode: false\n  last_saved: [ISO timestamp]\n## Private memory\n"
+      }
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "update",
+        "retained-v1",
+        "/tmp/campaign-parent-fix5-0033-0_o2wz8v/request.json"
+      ],
+      "cwd": "/tmp/campaign-parent-fix5-0033-0_o2wz8v",
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout": "",
+      "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n",
+      "request": {
+        "section": "INTERNAL_STATE",
+        "expected": "## Private memory\nPARENT_FIX5_PRIVATE_MEMORY\n### Memory detail\nPreserve this detail.\n## Private memory\nPreserve the second occurrence.\nGAUGES:\n  stress: 42\n  fragmentation: [0-100]\n  morality: [-100 to +100]\n  desire: [0-100 or N/A]\n\nSETTINGS:\n  adult_mode: false\n  last_saved: [ISO timestamp]\n",
+        "text": "## Replaced private heading\nPARENT_FIX5_PRIVATE_MEMORY\n### Memory detail\nPreserve this detail.\n## Private memory\nPreserve the second occurrence.\nGAUGES:\n  stress: 42\n  fragmentation: [0-100]\n  morality: [-100 to +100]\n  desire: [0-100 or N/A]\n\nSETTINGS:\n  adult_mode: false\n  last_saved: [ISO timestamp]\n"
+      }
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "update",
+        "retained-v1",
+        "/tmp/campaign-parent-fix5-0033-0_o2wz8v/request.json"
+      ],
+      "cwd": "/tmp/campaign-parent-fix5-0033-0_o2wz8v",
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout": "",
+      "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n",
+      "request": {
+        "section": "INTERNAL_STATE",
+        "expected": "## Private memory\nPARENT_FIX5_PRIVATE_MEMORY\n### Memory detail\nPreserve this detail.\n## Private memory\nPreserve the second occurrence.\nGAUGES:\n  stress: 42\n  fragmentation: [0-100]\n  morality: [-100 to +100]\n  desire: [0-100 or N/A]\n\nSETTINGS:\n  adult_mode: false\n  last_saved: [ISO timestamp]\n",
+        "text": "## Private memory\nPARENT_FIX5_PRIVATE_MEMORY\n### Memory detail\nPreserve this detail.\n## Private memory\nPreserve the second occurrence.\nGAUGES:\n  stress: 42\n  fragmentation: [0-100]\n  morality: [-100 to +100]\n  desire: [0-100 or N/A]\n\nSETTINGS:\n  adult_mode: false\n  last_saved: [ISO timestamp]\n-->\n"
+      }
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "update",
+        "retained-v1",
+        "/tmp/campaign-parent-fix5-0033-0_o2wz8v/request.json"
+      ],
+      "cwd": "/tmp/campaign-parent-fix5-0033-0_o2wz8v",
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout": "",
+      "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n",
+      "request": {
+        "section": "INTERNAL_STATE",
+        "expected": "## Private memory\nPARENT_FIX5_PRIVATE_MEMORY\n### Memory detail\nPreserve this detail.\n## Private memory\nPreserve the second occurrence.\nGAUGES:\n  stress: 42\n  fragmentation: [0-100]\n  morality: [-100 to +100]\n  desire: [0-100 or N/A]\n\nSETTINGS:\n  adult_mode: false\n  last_saved: [ISO timestamp]\n",
+        "text": "## Private memory\nPARENT_FIX5_PRIVATE_MEMORY\n### Memory detail\nPreserve this detail.\n## Private memory\nPreserve the second occurrence.\nGAUGES:\n  stress: 42\n  fragmentation: [0-100]\n  morality: [-100 to +100]\n  desire: [0-100 or N/A]\n\nSETTINGS:\n  adult_mode: false\n  last_saved: [ISO timestamp]\n<!-- Newly introduced comment -->\n"
+      }
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "update",
+        "retained-v1",
+        "/tmp/campaign-parent-fix5-0033-0_o2wz8v/request.json"
+      ],
+      "cwd": "/tmp/campaign-parent-fix5-0033-0_o2wz8v",
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout": "",
+      "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n",
+      "request": {
+        "section": "INTERNAL_STATE",
+        "expected": "## Private memory\nPARENT_FIX5_PRIVATE_MEMORY\n### Memory detail\nPreserve this detail.\n## Private memory\nPreserve the second occurrence.\nGAUGES:\n  stress: 42\n  fragmentation: [0-100]\n  morality: [-100 to +100]\n  desire: [0-100 or N/A]\n\nSETTINGS:\n  adult_mode: false\n  last_saved: [ISO timestamp]\n",
+        "text": "## Private memory\nPARENT_FIX5_PRIVATE_MEMORY\n### Memory detail\nPreserve this detail.\n## Private memory\nPreserve the second occurrence.\nGAUGES:\n  stress: 42\n  fragmentation: [0-100]\n  morality: [-100 to +100]\n  desire: [0-100 or N/A]\n\nSETTINGS:\n  adult_mode: false\n  last_saved: [ISO timestamp]\nschemaVersion: ttrpg-campaign/v999\n"
+      }
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "update",
+        "retained-v1",
+        "/tmp/campaign-parent-fix5-0033-0_o2wz8v/request.json"
+      ],
+      "cwd": "/tmp/campaign-parent-fix5-0033-0_o2wz8v",
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout": "",
+      "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n",
+      "request": {
+        "section": "SITUATION",
+        "expected": "PUBLIC_PARENT_FIX5\n\n",
+        "text": "PUBLIC_PARENT_FIX5\n\n### Memory detail\n"
+      }
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "create",
+        "plain-v1",
+        "/tmp/campaign-parent-fix5-seeds-g3tk2d7p/v1.md"
+      ],
+      "cwd": "/tmp/campaign-parent-fix5-0033-0_o2wz8v",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "Campaign created.\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "mq",
+        "--allow-http-import",
+        "--no-lockfile",
+        "-I",
+        "raw",
+        "-F",
+        "raw",
+        "import \"github.com/harehare/okf.mq\" | . | replace(., \"GAUGES:\\n  stress: [0-100]\\n  fragmentation: [0-100]\\n  morality: [-100 to +100]\\n  desire: [0-100 or N/A]\\n\\nSETTINGS:\\n  adult_mode: false\\n  last_saved: [ISO timestamp]\\n\", \"GAUGES:\\n  stress: 42\\n  fragmentation: [0-100]\\n  morality: [-100 to +100]\\n  desire: [0-100 or N/A]\\n\\nSETTINGS:\\n  adult_mode: false\\n  last_saved: [ISO timestamp]\\n\") | add(\"<!-- schemaVersion: ttrpg-campaign/v2 -->\\n\", .)",
+        "/tmp/campaign-parent-fix5-seeds-g3tk2d7p/v1.md",
+        "-o",
+        "/tmp/campaign-parent-fix5-0033-0_o2wz8v/plain-v1-updated.md",
+        "--no-clobber"
+      ],
+      "cwd": "/tmp/campaign-parent-fix5-0033-0_o2wz8v",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "update",
+        "plain-v1",
+        "/tmp/campaign-parent-fix5-0033-0_o2wz8v/request.json"
+      ],
+      "cwd": "/tmp/campaign-parent-fix5-0033-0_o2wz8v",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "Campaign saved.\n",
+      "stderr": "",
+      "request": {
+        "section": "INTERNAL_STATE",
+        "expected": "GAUGES:\n  stress: [0-100]\n  fragmentation: [0-100]\n  morality: [-100 to +100]\n  desire: [0-100 or N/A]\n\nSETTINGS:\n  adult_mode: false\n  last_saved: [ISO timestamp]\n",
+        "text": "GAUGES:\n  stress: 42\n  fragmentation: [0-100]\n  morality: [-100 to +100]\n  desire: [0-100 or N/A]\n\nSETTINGS:\n  adult_mode: false\n  last_saved: [ISO timestamp]\n"
+      }
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "mq",
+        "--allow-http-import",
+        "--no-lockfile",
+        "-I",
+        "raw",
+        "-F",
+        "raw",
+        "import \"github.com/harehare/okf.mq\" | . | replace(., \"<!-- INTERNAL_STATE\\nGAUGES:\\n  stress: [0-100]\\n  fragmentation: [0-100]\\n  morality: [-100 to +100]\\n  desire: [0-100 or N/A]\\n\\nSETTINGS:\\n  adult_mode: false\\n  last_saved: [ISO timestamp]\\n-->\", \"<!-- INTERNAL_STATE\\n## Private memory\\nPARENT_FIX5_PRIVATE_MEMORY\\n### Memory detail\\nPreserve this detail.\\n## Private memory\\nPreserve the second occurrence.\\nGAUGES:\\n  stress: [0-100]\\n  fragmentation: [0-100]\\n  morality: [-100 to +100]\\n  desire: [0-100 or N/A]\\n\\nSETTINGS:\\n  adult_mode: false\\n  last_saved: [ISO timestamp]\\n-->\") | replace(., \"[Brief recap of what just happened]\", \"PUBLIC_PARENT_FIX5\")",
+        "/tmp/campaign-parent-fix5-seeds-g3tk2d7p/v2.md",
+        "-o",
+        "/tmp/campaign-parent-fix5-0033-0_o2wz8v/retained-v2-draft.md",
+        "--no-clobber"
+      ],
+      "cwd": "/tmp/campaign-parent-fix5-0033-0_o2wz8v",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "mq",
+        "--allow-http-import",
+        "--no-lockfile",
+        "-I",
+        "raw",
+        "-F",
+        "raw",
+        "import \"github.com/harehare/okf.mq\" | .",
+        "/tmp/campaign-parent-fix5-0033-0_o2wz8v/retained-v2-draft.md",
+        "-o",
+        "/tmp/campaign-parent-fix5-0033-0_o2wz8v/retained-v2-produced.md",
+        "--no-clobber"
+      ],
+      "cwd": "/tmp/campaign-parent-fix5-0033-0_o2wz8v",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "create",
+        "created-v2",
+        "/tmp/campaign-parent-fix5-0033-0_o2wz8v/retained-v2-draft.md"
+      ],
+      "cwd": "/tmp/campaign-parent-fix5-0033-0_o2wz8v",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "Campaign created.\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "mq",
+        "--allow-http-import",
+        "--no-lockfile",
+        "-I",
+        "raw",
+        "-F",
+        "raw",
+        "import \"github.com/harehare/okf.mq\" | .",
+        "/tmp/campaign-parent-fix5-0033-0_o2wz8v/retained-v2-draft.md",
+        "-o",
+        "/tmp/campaign-parent-fix5-0033-0_o2wz8v/campaigns/retained-v2.md",
+        "--no-clobber"
+      ],
+      "cwd": "/tmp/campaign-parent-fix5-0033-0_o2wz8v",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "read",
+        "retained-v2",
+        "--gm"
+      ],
+      "cwd": "/tmp/campaign-parent-fix5-0033-0_o2wz8v",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "<!-- schemaVersion: ttrpg-campaign/v2 -->\n# Ash Harbour - Session Summary\n\n**Character:** [Name]\n**Location:** [Current place]\n**Session:** [X]\n**Universe:** [Name or \"Custom\"]\n**Adult Mode:** disabled\n\n## Current Situation\nPUBLIC_PARENT_FIX5\n\n<!-- INTERNAL_STATE\n## Private memory\nPARENT_FIX5_PRIVATE_MEMORY\n### Memory detail\nPreserve this detail.\n## Private memory\nPreserve the second occurrence.\nGAUGES:\n  stress: [0-100]\n  fragmentation: [0-100]\n  morality: [-100 to +100]\n  desire: [0-100 or N/A]\n\nSETTINGS:\n  adult_mode: false\n  last_saved: [ISO timestamp]\n-->\n\n## Player Character\n<!-- PC_START -->\n**Name:** [Name]\n**Origin:** [Background]\n**Appearance:** [Visual identity]\n**Motivation:** [Drive]\n**Moral Line:** [Won't cross]\n**Hidden Weakness:** [Vulnerability]\n<!-- PC_END -->\n\n## World State\n<!-- FACTION_START -->\n- **[Faction]** | Power: [X]/10 | Attitude: [Hostile/Neutral/Friendly] | Territory: [Area]\n<!-- FACTION_END -->\n\n## Companions\n<!-- COMPANION_START -->\n- **[Name]** | Trust: [X]/10 | Status: [Alive/Injured/Missing] | Location: [With player/Elsewhere]\n  - Last interaction: [Note]\n  - Hidden agenda: [What player doesn't know]\n<!-- COMPANION_END -->\n\n## NPC-NPC Relationships\n<!-- NPC_NPC_START -->\n- **[NPC A]** \u2194 **[NPC B]**: [Type] - [Note]\n<!-- NPC_NPC_END -->\n\n## Locations Discovered\n<!-- LOCATION_START -->\n- **[Location]** | Status: [Safe/Dangerous/Unknown] | Owner: [Faction/NPC]\n  - NPCs present: [Who]\n  - Secrets: [Undiscovered]\n<!-- LOCATION_END -->\n\n## Active Objectives\n<!-- QUEST_START -->\n- **[Objective]** | Type: [Main/Side/Personal] | Status: [Active/Complete/Failed]\n  - Goal: [What]\n  - Stakes: [What's at risk]\n  - Progress: [Current state]\n<!-- QUEST_END -->\n\n## Inventory & Resources\n<!-- INVENTORY_START -->\n**Currency:** [Amount]\n**Key Items:** [List with significance]\n**Weapons/Gear:** [Equipment and condition]\n<!-- INVENTORY_END -->\n\n## Key Decisions & Consequences\n<!-- CONSEQUENCE_START -->\n1. **[Decision]**\n   - World: [Effect]\n   - Relationships: [Effect]\n   - Delayed: [What comes next]\n<!-- CONSEQUENCE_END -->\n\n## Pending Consequences\n<!-- DELAYED_START -->\n- **Session [X]:** [Trigger] \u2192 [Effect]\n<!-- DELAYED_END -->\n\n## Safety Settings\n**Lines:** [Topics never included]\n**Veils:** [Topics off-screen only]\n\n## Next Session Hooks\n- [Unresolved threat]\n- [Opportunity]\n- [Character thread]\n- [Approaching consequence]\n\n## GM Notes\nThe temple schema: seven doors surround a pit.\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "read",
+        "retained-v2"
+      ],
+      "cwd": "/tmp/campaign-parent-fix5-0033-0_o2wz8v",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "# Ash Harbour - Session Summary\n**Character:** [Name]\n**Location:** [Current place]\n**Session:** [X]\n**Universe:** [Name or \"Custom\"]\n**Adult Mode:** disabled\n\n## Current Situation\nPUBLIC_PARENT_FIX5\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "mq",
+        "--allow-http-import",
+        "--no-lockfile",
+        "-I",
+        "raw",
+        "-F",
+        "raw",
+        "import \"github.com/harehare/okf.mq\" | . | replace(., \"## Private memory\\nPARENT_FIX5_PRIVATE_MEMORY\\n### Memory detail\\nPreserve this detail.\\n## Private memory\\nPreserve the second occurrence.\\nGAUGES:\\n  stress: [0-100]\\n  fragmentation: [0-100]\\n  morality: [-100 to +100]\\n  desire: [0-100 or N/A]\\n\\nSETTINGS:\\n  adult_mode: false\\n  last_saved: [ISO timestamp]\\n\", \"## Private memory\\nPARENT_FIX5_PRIVATE_MEMORY\\n### Memory detail\\nPreserve this detail.\\n## Private memory\\nPreserve the second occurrence.\\nGAUGES:\\n  stress: 42\\n  fragmentation: [0-100]\\n  morality: [-100 to +100]\\n  desire: [0-100 or N/A]\\n\\nSETTINGS:\\n  adult_mode: false\\n  last_saved: [ISO timestamp]\\n\")",
+        "/tmp/campaign-parent-fix5-0033-0_o2wz8v/retained-v2-draft.md",
+        "-o",
+        "/tmp/campaign-parent-fix5-0033-0_o2wz8v/retained-v2-updated.md",
+        "--no-clobber"
+      ],
+      "cwd": "/tmp/campaign-parent-fix5-0033-0_o2wz8v",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "update",
+        "retained-v2",
+        "/tmp/campaign-parent-fix5-0033-0_o2wz8v/request.json"
+      ],
+      "cwd": "/tmp/campaign-parent-fix5-0033-0_o2wz8v",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "Campaign saved.\n",
+      "stderr": "",
+      "request": {
+        "section": "INTERNAL_STATE",
+        "expected": "## Private memory\nPARENT_FIX5_PRIVATE_MEMORY\n### Memory detail\nPreserve this detail.\n## Private memory\nPreserve the second occurrence.\nGAUGES:\n  stress: [0-100]\n  fragmentation: [0-100]\n  morality: [-100 to +100]\n  desire: [0-100 or N/A]\n\nSETTINGS:\n  adult_mode: false\n  last_saved: [ISO timestamp]\n",
+        "text": "## Private memory\nPARENT_FIX5_PRIVATE_MEMORY\n### Memory detail\nPreserve this detail.\n## Private memory\nPreserve the second occurrence.\nGAUGES:\n  stress: 42\n  fragmentation: [0-100]\n  morality: [-100 to +100]\n  desire: [0-100 or N/A]\n\nSETTINGS:\n  adult_mode: false\n  last_saved: [ISO timestamp]\n"
+      }
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "read",
+        "retained-v2",
+        "--gm"
+      ],
+      "cwd": "/tmp/campaign-parent-fix5-0033-0_o2wz8v",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "<!-- schemaVersion: ttrpg-campaign/v2 -->\n# Ash Harbour - Session Summary\n\n**Character:** [Name]\n**Location:** [Current place]\n**Session:** [X]\n**Universe:** [Name or \"Custom\"]\n**Adult Mode:** disabled\n\n## Current Situation\nPUBLIC_PARENT_FIX5\n\n<!-- INTERNAL_STATE\n## Private memory\nPARENT_FIX5_PRIVATE_MEMORY\n### Memory detail\nPreserve this detail.\n## Private memory\nPreserve the second occurrence.\nGAUGES:\n  stress: 42\n  fragmentation: [0-100]\n  morality: [-100 to +100]\n  desire: [0-100 or N/A]\n\nSETTINGS:\n  adult_mode: false\n  last_saved: [ISO timestamp]\n-->\n\n## Player Character\n<!-- PC_START -->\n**Name:** [Name]\n**Origin:** [Background]\n**Appearance:** [Visual identity]\n**Motivation:** [Drive]\n**Moral Line:** [Won't cross]\n**Hidden Weakness:** [Vulnerability]\n<!-- PC_END -->\n\n## World State\n<!-- FACTION_START -->\n- **[Faction]** | Power: [X]/10 | Attitude: [Hostile/Neutral/Friendly] | Territory: [Area]\n<!-- FACTION_END -->\n\n## Companions\n<!-- COMPANION_START -->\n- **[Name]** | Trust: [X]/10 | Status: [Alive/Injured/Missing] | Location: [With player/Elsewhere]\n  - Last interaction: [Note]\n  - Hidden agenda: [What player doesn't know]\n<!-- COMPANION_END -->\n\n## NPC-NPC Relationships\n<!-- NPC_NPC_START -->\n- **[NPC A]** \u2194 **[NPC B]**: [Type] - [Note]\n<!-- NPC_NPC_END -->\n\n## Locations Discovered\n<!-- LOCATION_START -->\n- **[Location]** | Status: [Safe/Dangerous/Unknown] | Owner: [Faction/NPC]\n  - NPCs present: [Who]\n  - Secrets: [Undiscovered]\n<!-- LOCATION_END -->\n\n## Active Objectives\n<!-- QUEST_START -->\n- **[Objective]** | Type: [Main/Side/Personal] | Status: [Active/Complete/Failed]\n  - Goal: [What]\n  - Stakes: [What's at risk]\n  - Progress: [Current state]\n<!-- QUEST_END -->\n\n## Inventory & Resources\n<!-- INVENTORY_START -->\n**Currency:** [Amount]\n**Key Items:** [List with significance]\n**Weapons/Gear:** [Equipment and condition]\n<!-- INVENTORY_END -->\n\n## Key Decisions & Consequences\n<!-- CONSEQUENCE_START -->\n1. **[Decision]**\n   - World: [Effect]\n   - Relationships: [Effect]\n   - Delayed: [What comes next]\n<!-- CONSEQUENCE_END -->\n\n## Pending Consequences\n<!-- DELAYED_START -->\n- **Session [X]:** [Trigger] \u2192 [Effect]\n<!-- DELAYED_END -->\n\n## Safety Settings\n**Lines:** [Topics never included]\n**Veils:** [Topics off-screen only]\n\n## Next Session Hooks\n- [Unresolved threat]\n- [Opportunity]\n- [Character thread]\n- [Approaching consequence]\n\n## GM Notes\nThe temple schema: seven doors surround a pit.\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "read",
+        "retained-v2"
+      ],
+      "cwd": "/tmp/campaign-parent-fix5-0033-0_o2wz8v",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "# Ash Harbour - Session Summary\n**Character:** [Name]\n**Location:** [Current place]\n**Session:** [X]\n**Universe:** [Name or \"Custom\"]\n**Adult Mode:** disabled\n\n## Current Situation\nPUBLIC_PARENT_FIX5\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "update",
+        "retained-v2",
+        "/tmp/campaign-parent-fix5-0033-0_o2wz8v/request.json"
+      ],
+      "cwd": "/tmp/campaign-parent-fix5-0033-0_o2wz8v",
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout": "",
+      "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n",
+      "request": {
+        "section": "INTERNAL_STATE",
+        "expected": "## Private memory\nPARENT_FIX5_PRIVATE_MEMORY\n### Memory detail\nPreserve this detail.\n## Private memory\nPreserve the second occurrence.\nGAUGES:\n  stress: [0-100]\n  fragmentation: [0-100]\n  morality: [-100 to +100]\n  desire: [0-100 or N/A]\n\nSETTINGS:\n  adult_mode: false\n  last_saved: [ISO timestamp]\n",
+        "text": "## Private memory\nPARENT_FIX5_PRIVATE_MEMORY\n### Memory detail\nPreserve this detail.\n## Private memory\nPreserve the second occurrence.\nGAUGES:\n  stress: 42\n  fragmentation: [0-100]\n  morality: [-100 to +100]\n  desire: [0-100 or N/A]\n\nSETTINGS:\n  adult_mode: false\n  last_saved: [ISO timestamp]\n"
+      }
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "update",
+        "retained-v2",
+        "/tmp/campaign-parent-fix5-0033-0_o2wz8v/request.json"
+      ],
+      "cwd": "/tmp/campaign-parent-fix5-0033-0_o2wz8v",
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout": "",
+      "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n",
+      "request": {
+        "section": "INTERNAL_STATE",
+        "expected": "## Private memory\nPARENT_FIX5_PRIVATE_MEMORY\n### Memory detail\nPreserve this detail.\n## Private memory\nPreserve the second occurrence.\nGAUGES:\n  stress: 42\n  fragmentation: [0-100]\n  morality: [-100 to +100]\n  desire: [0-100 or N/A]\n\nSETTINGS:\n  adult_mode: false\n  last_saved: [ISO timestamp]\n",
+        "text": "## Private memory\nPARENT_FIX5_PRIVATE_MEMORY\n### Memory detail\nPreserve this detail.\n## Private memory\nPreserve the second occurrence.\nGAUGES:\n  stress: 42\n  fragmentation: [0-100]\n  morality: [-100 to +100]\n  desire: [0-100 or N/A]\n\nSETTINGS:\n  adult_mode: false\n  last_saved: [ISO timestamp]\n## Newly introduced private heading\n"
+      }
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "update",
+        "retained-v2",
+        "/tmp/campaign-parent-fix5-0033-0_o2wz8v/request.json"
+      ],
+      "cwd": "/tmp/campaign-parent-fix5-0033-0_o2wz8v",
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout": "",
+      "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n",
+      "request": {
+        "section": "INTERNAL_STATE",
+        "expected": "## Private memory\nPARENT_FIX5_PRIVATE_MEMORY\n### Memory detail\nPreserve this detail.\n## Private memory\nPreserve the second occurrence.\nGAUGES:\n  stress: 42\n  fragmentation: [0-100]\n  morality: [-100 to +100]\n  desire: [0-100 or N/A]\n\nSETTINGS:\n  adult_mode: false\n  last_saved: [ISO timestamp]\n",
+        "text": "## Private memory\nPARENT_FIX5_PRIVATE_MEMORY\n### Memory detail\nPreserve this detail.\n## Private memory\nPreserve the second occurrence.\nGAUGES:\n  stress: 42\n  fragmentation: [0-100]\n  morality: [-100 to +100]\n  desire: [0-100 or N/A]\n\nSETTINGS:\n  adult_mode: false\n  last_saved: [ISO timestamp]\n## Private memory\n"
+      }
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "update",
+        "retained-v2",
+        "/tmp/campaign-parent-fix5-0033-0_o2wz8v/request.json"
+      ],
+      "cwd": "/tmp/campaign-parent-fix5-0033-0_o2wz8v",
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout": "",
+      "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n",
+      "request": {
+        "section": "INTERNAL_STATE",
+        "expected": "## Private memory\nPARENT_FIX5_PRIVATE_MEMORY\n### Memory detail\nPreserve this detail.\n## Private memory\nPreserve the second occurrence.\nGAUGES:\n  stress: 42\n  fragmentation: [0-100]\n  morality: [-100 to +100]\n  desire: [0-100 or N/A]\n\nSETTINGS:\n  adult_mode: false\n  last_saved: [ISO timestamp]\n",
+        "text": "## Replaced private heading\nPARENT_FIX5_PRIVATE_MEMORY\n### Memory detail\nPreserve this detail.\n## Private memory\nPreserve the second occurrence.\nGAUGES:\n  stress: 42\n  fragmentation: [0-100]\n  morality: [-100 to +100]\n  desire: [0-100 or N/A]\n\nSETTINGS:\n  adult_mode: false\n  last_saved: [ISO timestamp]\n"
+      }
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "update",
+        "retained-v2",
+        "/tmp/campaign-parent-fix5-0033-0_o2wz8v/request.json"
+      ],
+      "cwd": "/tmp/campaign-parent-fix5-0033-0_o2wz8v",
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout": "",
+      "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n",
+      "request": {
+        "section": "INTERNAL_STATE",
+        "expected": "## Private memory\nPARENT_FIX5_PRIVATE_MEMORY\n### Memory detail\nPreserve this detail.\n## Private memory\nPreserve the second occurrence.\nGAUGES:\n  stress: 42\n  fragmentation: [0-100]\n  morality: [-100 to +100]\n  desire: [0-100 or N/A]\n\nSETTINGS:\n  adult_mode: false\n  last_saved: [ISO timestamp]\n",
+        "text": "## Private memory\nPARENT_FIX5_PRIVATE_MEMORY\n### Memory detail\nPreserve this detail.\n## Private memory\nPreserve the second occurrence.\nGAUGES:\n  stress: 42\n  fragmentation: [0-100]\n  morality: [-100 to +100]\n  desire: [0-100 or N/A]\n\nSETTINGS:\n  adult_mode: false\n  last_saved: [ISO timestamp]\n-->\n"
+      }
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "update",
+        "retained-v2",
+        "/tmp/campaign-parent-fix5-0033-0_o2wz8v/request.json"
+      ],
+      "cwd": "/tmp/campaign-parent-fix5-0033-0_o2wz8v",
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout": "",
+      "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n",
+      "request": {
+        "section": "INTERNAL_STATE",
+        "expected": "## Private memory\nPARENT_FIX5_PRIVATE_MEMORY\n### Memory detail\nPreserve this detail.\n## Private memory\nPreserve the second occurrence.\nGAUGES:\n  stress: 42\n  fragmentation: [0-100]\n  morality: [-100 to +100]\n  desire: [0-100 or N/A]\n\nSETTINGS:\n  adult_mode: false\n  last_saved: [ISO timestamp]\n",
+        "text": "## Private memory\nPARENT_FIX5_PRIVATE_MEMORY\n### Memory detail\nPreserve this detail.\n## Private memory\nPreserve the second occurrence.\nGAUGES:\n  stress: 42\n  fragmentation: [0-100]\n  morality: [-100 to +100]\n  desire: [0-100 or N/A]\n\nSETTINGS:\n  adult_mode: false\n  last_saved: [ISO timestamp]\n<!-- Newly introduced comment -->\n"
+      }
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "update",
+        "retained-v2",
+        "/tmp/campaign-parent-fix5-0033-0_o2wz8v/request.json"
+      ],
+      "cwd": "/tmp/campaign-parent-fix5-0033-0_o2wz8v",
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout": "",
+      "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n",
+      "request": {
+        "section": "INTERNAL_STATE",
+        "expected": "## Private memory\nPARENT_FIX5_PRIVATE_MEMORY\n### Memory detail\nPreserve this detail.\n## Private memory\nPreserve the second occurrence.\nGAUGES:\n  stress: 42\n  fragmentation: [0-100]\n  morality: [-100 to +100]\n  desire: [0-100 or N/A]\n\nSETTINGS:\n  adult_mode: false\n  last_saved: [ISO timestamp]\n",
+        "text": "## Private memory\nPARENT_FIX5_PRIVATE_MEMORY\n### Memory detail\nPreserve this detail.\n## Private memory\nPreserve the second occurrence.\nGAUGES:\n  stress: 42\n  fragmentation: [0-100]\n  morality: [-100 to +100]\n  desire: [0-100 or N/A]\n\nSETTINGS:\n  adult_mode: false\n  last_saved: [ISO timestamp]\nschemaVersion: ttrpg-campaign/v999\n"
+      }
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "update",
+        "retained-v2",
+        "/tmp/campaign-parent-fix5-0033-0_o2wz8v/request.json"
+      ],
+      "cwd": "/tmp/campaign-parent-fix5-0033-0_o2wz8v",
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout": "",
+      "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n",
+      "request": {
+        "section": "SITUATION",
+        "expected": "PUBLIC_PARENT_FIX5\n\n",
+        "text": "PUBLIC_PARENT_FIX5\n\n### Memory detail\n"
+      }
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "create",
+        "plain-v2",
+        "/tmp/campaign-parent-fix5-seeds-g3tk2d7p/v2.md"
+      ],
+      "cwd": "/tmp/campaign-parent-fix5-0033-0_o2wz8v",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "Campaign created.\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "mq",
+        "--allow-http-import",
+        "--no-lockfile",
+        "-I",
+        "raw",
+        "-F",
+        "raw",
+        "import \"github.com/harehare/okf.mq\" | . | replace(., \"GAUGES:\\n  stress: [0-100]\\n  fragmentation: [0-100]\\n  morality: [-100 to +100]\\n  desire: [0-100 or N/A]\\n\\nSETTINGS:\\n  adult_mode: false\\n  last_saved: [ISO timestamp]\\n\", \"GAUGES:\\n  stress: 42\\n  fragmentation: [0-100]\\n  morality: [-100 to +100]\\n  desire: [0-100 or N/A]\\n\\nSETTINGS:\\n  adult_mode: false\\n  last_saved: [ISO timestamp]\\n\")",
+        "/tmp/campaign-parent-fix5-seeds-g3tk2d7p/v2.md",
+        "-o",
+        "/tmp/campaign-parent-fix5-0033-0_o2wz8v/plain-v2-updated.md",
+        "--no-clobber"
+      ],
+      "cwd": "/tmp/campaign-parent-fix5-0033-0_o2wz8v",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "update",
+        "plain-v2",
+        "/tmp/campaign-parent-fix5-0033-0_o2wz8v/request.json"
+      ],
+      "cwd": "/tmp/campaign-parent-fix5-0033-0_o2wz8v",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "Campaign saved.\n",
+      "stderr": "",
+      "request": {
+        "section": "INTERNAL_STATE",
+        "expected": "GAUGES:\n  stress: [0-100]\n  fragmentation: [0-100]\n  morality: [-100 to +100]\n  desire: [0-100 or N/A]\n\nSETTINGS:\n  adult_mode: false\n  last_saved: [ISO timestamp]\n",
+        "text": "GAUGES:\n  stress: 42\n  fragmentation: [0-100]\n  morality: [-100 to +100]\n  desire: [0-100 or N/A]\n\nSETTINGS:\n  adult_mode: false\n  last_saved: [ISO timestamp]\n"
+      }
+    }
+  ],
+  "checks": [
+    {
+      "version": "v1",
+      "created_v2_exact": true,
+      "historical_read_unchanged": true,
+      "gauge_only_retained_heading_update_exact": true,
+      "retained_heading_levels_and_multiplicity": true,
+      "public_private_separation": true,
+      "stale_unchanged": true,
+      "new_changed_and_duplicate_headings_rejected": true,
+      "delimiter_comment_identity_injections_rejected": true,
+      "private_heading_not_authorization_for_public_structure": true,
+      "plain_control_saves": true
+    },
+    {
+      "version": "v2",
+      "created_v2_exact": true,
+      "historical_read_unchanged": true,
+      "gauge_only_retained_heading_update_exact": true,
+      "retained_heading_levels_and_multiplicity": true,
+      "public_private_separation": true,
+      "stale_unchanged": true,
+      "new_changed_and_duplicate_headings_rejected": true,
+      "delimiter_comment_identity_injections_rejected": true,
+      "private_heading_not_authorization_for_public_structure": true,
+      "plain_control_saves": true
+    }
+  ],
+  "limits": "Synthetic owning CLI proof only; no live GM or static typecheck.",
+  "status": "passed",
+  "cleanup": "All synthetic campaigns, requests, expected documents and frozen seed copies removed."
+}

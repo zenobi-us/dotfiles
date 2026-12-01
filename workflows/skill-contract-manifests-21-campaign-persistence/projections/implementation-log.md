@@ -169,3 +169,23 @@ No static typecheck or live GM claim. Ticket remains claimed. No merge, rebase, 
 - **Limits:** No static typecheck or live GM. Axes use explicit human contexts and unversioned prose under parent transport amendment. A supplementary Standards correction turn hit a provider limit; no retry or missing result is claimed. Both complete diff forms are byte-identical, so full scope remains covered.
 - **Lifecycle:** Formal delivery acknowledged; main and both manual axis terminals closed. All eight main-run-owned process identities independently observed stopped. Ticket verdict appended without claim change. Source clean and unchanged. No merge, rebase, push or completion.
 - **Next:** Fix P-009, then review the changed source in a new independent session.
+
+
+## Fix attempt 5 — fix-0032
+
+P-009 resolved; all twelve earlier fixes preserved. Source: `74d9c5436d8721822581cf75bdc4aa932ee9faee`, tree `27af390bb0bfb59c37ba27c131b896de40c190f3`. Changed files: `mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign-owner.ts`, `mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.test.ts`, `mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/session-management.md`, `mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/CHANGELOG.md`.
+
+Owner suite: 11 pass, 0 fail, 1364 assertions; run once. Public manifest and v1/v2 resolve pass. Actual private-body update, exact reload, privacy, stale/injection rejection, historical upgrade and extracted archive commands pass. No static typecheck or live GM claim.
+
+Standards and Spec source-only axes have no unresolved findings and bind the final source. They are not formal review. Their reports and parent-approved exact orphan cleanup are retained in artifacts/evidence/fix-0032/auxiliary.json. All five historical formal reviews above remain unchanged and apply only to their original commits.
+
+See artifacts/snapshots/pr-draft-fix-0032.md and artifacts/evidence/fix-0032/{validation,command-smoke,history-preservation}.json. Result: events/fix-0032.yaml. No unresolved question. Next: parent verifies and closes main terminal, records fix-complete-0033, then obtains fresh independent formal review. No SUCCESS or merge approval applies.
+
+
+## Parent completion: fix-complete-0033
+
+[Completion](../events/fix-complete-0033.yaml) records authoritative delivery/source/artifact validation, formal acknowledgement and confirmed main/axis closure. All nine run-owned process identities are stopped; only the two exact approved auxiliary identities needed CONT/TERM.
+
+[Independent parent proof](../artifacts/evidence/parent-fix-smoke-0033.json) passes 42 commands on the exact final source: both accepted versions, exact retained-heading gauge updates, heading multiplicity/order, safe player/private reloads, plain controls and byte-preserving stale/structure/comment/delimiter/identity rejection. A heading already private does not authorize new public structure. Creation produces declared v2; historical mutation adds only its declared prefix outside the intended change.
+
+Final suite: 11 tests, 1364 assertions. The precommit matrix and final source-bound evidence remain distinguished. No static typecheck or live GM proof. Ticket remains claimed; no merge, rebase, push or completion. Changed source requires a fresh formal review.
