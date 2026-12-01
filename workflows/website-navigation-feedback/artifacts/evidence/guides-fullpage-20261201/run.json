@@ -1,0 +1,64 @@
+{
+  "schemaVersion": "collect-evidence/v2",
+  "kind": "run",
+  "id": "guides-fullpage-20261201",
+  "status": "sealed",
+  "startedAt": "2026-11-30T21:42:12.611Z",
+  "finishedAt": "2026-11-30T21:42:17.146Z",
+  "surface": "web",
+  "driver": "playwright",
+  "driverVersion": "0.1.22",
+  "plan": "plan.json",
+  "cases": [
+    {
+      "id": "homepage",
+      "path": "cases/homepage/case.json"
+    }
+  ],
+  "files": [
+    {
+      "path": "cases/homepage/case.json",
+      "sha256": "a2c8b273cada6c2a36b9daab9a8f3807b29cffac05376d29ed0cbe2e2684f49a"
+    },
+    {
+      "path": "cases/homepage/events.jsonl",
+      "sha256": "519122164db7b02cb80f39785b98940e508edaa5a76ce635a9939d9da1f0fd50"
+    },
+    {
+      "path": "cases/homepage/index.md",
+      "sha256": "5aacbcb7a97a321c83e84fa2fbf930f75f51550dfb6f2a5132da8b4f9efa5320"
+    },
+    {
+      "path": "cases/homepage/media/step-003-step-homepage-003-homepage-fullpage--capture-001--capture-001.png",
+      "sha256": "998c73e4c7995381ae5765a59e33fc111674801dd2b93b2b7f4570a0a877d1da"
+    },
+    {
+      "path": "index.md",
+      "sha256": "46a05f2f2cf012321f6ad8fb6a8c89e69f1e86dd6df71e65ca60938697b083c7"
+    },
+    {
+      "path": "native/plan.ts",
+      "sha256": "8cb9e5813434204a690df4cbee48a92c8153beb643ea653c4c44adece02d8685"
+    },
+    {
+      "path": "native/report/shots/step-homepage-003-homepage-fullpage--capture-001.png",
+      "sha256": "998c73e4c7995381ae5765a59e33fc111674801dd2b93b2b7f4570a0a877d1da"
+    },
+    {
+      "path": "native/runs/case-homepage.log",
+      "sha256": "5e25b4b195b3634b860b57cfb902e4648133e3efea4aba9e5434f44948ddd905"
+    },
+    {
+      "path": "native/workflows/website-navigation-feedback-test-homepage.js",
+      "sha256": "c92bba31018e899f050f91efb427a1043b823265ba1f9ed6949ffbf76f75f0d8"
+    },
+    {
+      "path": "plan.json",
+      "sha256": "be9b7d54f4a87210e6fedc9c57c81a02a038ece4e1cf1e62183d7822d81f44ab"
+    },
+    {
+      "path": "plan.ts",
+      "sha256": "8cb9e5813434204a690df4cbee48a92c8153beb643ea653c4c44adece02d8685"
+    }
+  ]
+}
