@@ -1,0 +1,3 @@
+# The desktop app does not inherit the terminal's mise PATH.
+[sidebar]
+nvim_bin = {{ exec(command="mise which nvim") | trim | json_encode() }}

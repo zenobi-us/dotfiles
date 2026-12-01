@@ -25,7 +25,7 @@
               "id": "spaces",
               "type": "block",
               "content": {
-                "mod": "spaces"
+                "mod": "space-deck"
               },
               "size": {
                 "weight": 1
@@ -36,7 +36,8 @@
               "id": "agents",
               "type": "block",
               "content": {
-                "mod": "agents"
+                "mod": "chat-agents",
+                "props": { "replaces": { "mod": "agents" } }
               },
               "size": {
                 "weight": 1
@@ -110,7 +111,8 @@
                 "pane": {
                   "header": {
                     "content": {
-                      "mod": "pane"
+                      "mod": "herdr-nvim-header",
+                      "props": { "replaces": { "mod": "pane" } }
                     },
                     "reveal": "always",
                     "height": 30,
@@ -143,14 +145,20 @@
                       "id": "files",
                       "type": "block",
                       "content": {
-                        "mod": "files"
+                        "mod": "herdr-nvim",
+                        "props": {
+                          "replaces": { "mod": "files" },
+                          "panel_width_was": { "px": 368 },
+                          "panel_width": 368
+                        }
                       }
                     },
                     {
                       "id": "changes",
                       "type": "block",
                       "content": {
-                        "mod": "changes"
+                        "mod": "gitview",
+                        "props": { "replaces": { "mod": "changes" } }
                       }
                     },
                     {
@@ -217,5 +225,20 @@
   "traffic_lights": [
     12,
     16
-  ]
+  ],
+  "floating": [
+    {
+      "id": "herdr-nvim-sync",
+      "content": { "mod": "herdr-nvim", "props": { "role": "sync" } },
+      "edge": "bottom",
+      "align": "end"
+    },
+    {
+      "id": "new-chat-commands",
+      "content": { "mod": "new-chat", "props": { "role": "commands" } },
+      "edge": "bottom",
+      "align": "start"
+    }
+  ],
+  "terminal_menu": "chat-menu"
 }
