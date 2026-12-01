@@ -90,3 +90,15 @@ Verified [fix-0014](../events/fix-0014.yaml) and [parent completion](../events/f
 Verdict: **FAILURE** for source `7cc4b89ff041029dc6d702ad2d17676bf17421b7`. Standards: zero blockers. Spec: DOMAIN-SPEC-004 P2. Earlier DOMAIN-STD-001 and DOMAIN-SPEC-001/002/003 resolved. See [immutable review](../artifacts/reviews/review-review-0017.md), [result](../events/review-0017.yaml), [completion](../events/review-complete-0018.yaml) and [validation](../artifacts/evidence/review-0017/validation.json).
 
 Nine tests/233 assertions and public manifest validation pass; real ADR fixtures expose explicit-identity interpretation failure. Source unchanged. Reviewer and axis tabs closed; process shutdown confirmed after approved cleanup. Next action: fix current finding. No merge or push.
+
+
+## Fix fix-0020 — current source
+
+This entry supersedes earlier current-status statements and retains their history. [Result](../events/fix-0020.yaml), [snapshot](../artifacts/snapshots/pr-draft-fix-0020.md), [consumed review](../artifacts/reviews/review-review-0017.md), [validation](../artifacts/evidence/fix-0020/validation.json).
+
+Source: 7c4f743aac5bbc31fe48cd4f75de7df4d7bc2efa; tree: 19c8cd670452a7bd6387a092a620b18d12fc5ac6. State: FIXED. Latest review verdict: null. Resolved: DOMAIN-SPEC-004, P2, NO ADR. No unresolved findings or questions. Explicit identity selects family validation; only absent identifiers use legacy prose classification. Canonical-path, family/path and rejection checks remain unchanged. Prior four fixes remain covered.
+
+Both prose variants failed before the fix and passed afterward. Final scoped suite: 12 tests, 302 assertions, zero failures. Public manifest validation passed. Twenty-six actual owning commands exercised both ADR variants, exclusive creation and byte-preserving rejection on isolated fixtures. Full logs and source hashes are checksum-bound in validation evidence. The first full-suite output consumer timed out and supplies no success claim. Final durable validation completed.
+
+Hook-only marketplace and Matt Pocock plugin version increments 0.1.21 to 0.1.22 remain integration hazards. No review launch, new phase, rebase, merge, push or tracker changes. Parent owns acknowledgement, tab closure and phase completion.
+

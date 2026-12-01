@@ -1,0 +1,734 @@
+{
+  "logs": [
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "mq",
+        "--allow-http-import",
+        "--no-lockfile",
+        "-I",
+        "raw",
+        "-F",
+        "text",
+        "import \"github.com/harehare/okf.mq\" | ."
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+      "stdin": "---\nschemaVersion: architecture-decision/v2\n# metadata comment\nstatus: 'proposed' # keep comment\ncustom: {note: 'unchanged'}\n---\n\n# Use Rust\n\n## Language\n\nWe choose Rust because memory safety matters.\n\n[Details](../design.md)\n<!-- retain decision comment -->\n",
+      "stdout": "---\nschemaVersion: architecture-decision/v2\n# metadata comment\nstatus: 'proposed' # keep comment\ncustom: {note: 'unchanged'}\n---\n\n# Use Rust\n\n## Language\n\nWe choose Rust because memory safety matters.\n\n[Details](../design.md)\n<!-- retain decision comment -->\n\n",
+      "stderr": "",
+      "exit": 0
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts",
+        "check",
+        "--root",
+        "/tmp/domain-fix-0020-nQQoKs",
+        "--artifact",
+        "docs/adr/0003-language.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+      "stdout": "{\"artifact\":\"/tmp/domain-fix-0020-nQQoKs/docs/adr/0003-language.md\",\"family\":\"architecture-decision\",\"contract\":\"architecture-decision/v2\",\"historical\":false}\n",
+      "stderr": "",
+      "exit": 0
+    },
+    {},
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts",
+        "read",
+        "--root",
+        "/tmp/domain-fix-0020-nQQoKs",
+        "--artifact",
+        "docs/adr/0003-language.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+      "stdout": "---\nschemaVersion: architecture-decision/v2\n# metadata comment\nstatus: 'proposed' # keep comment\ncustom: {note: 'unchanged'}\n---\n\n# Use Rust\n\n## Language\n\nWe choose Rust because memory safety matters.\n\n[Details](../design.md)\n<!-- retain decision comment -->\n\n",
+      "stderr": "",
+      "exit": 0
+    },
+    {},
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts",
+        "status",
+        "--root",
+        "/tmp/domain-fix-0020-nQQoKs",
+        "--artifact",
+        "docs/adr/0003-language.md",
+        "--request",
+        "/tmp/domain-fix-0020-nQQoKs/request.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+      "stdout": "{\"artifact\":\"/tmp/domain-fix-0020-nQQoKs/docs/adr/0003-language.md\",\"changed\":true,\"from\":\"architecture-decision/v2\",\"to\":\"architecture-decision/v2\",\"status\":\"completed\"}\n",
+      "stderr": "",
+      "exit": 0
+    },
+    {
+      "request": {
+        "status": "accepted"
+      }
+    },
+    {
+      "assertion": "only status value changed",
+      "path": "docs/adr/0003-language.md",
+      "original": "---\nschemaVersion: architecture-decision/v2\n# metadata comment\nstatus: 'proposed' # keep comment\ncustom: {note: 'unchanged'}\n---\n\n# Use Rust\n\n## Language\n\nWe choose Rust because memory safety matters.\n\n[Details](../design.md)\n<!-- retain decision comment -->\n\n",
+      "persisted": "---\nschemaVersion: architecture-decision/v2\n# metadata comment\nstatus: accepted # keep comment\ncustom: {note: 'unchanged'}\n---\n\n# Use Rust\n\n## Language\n\nWe choose Rust because memory safety matters.\n\n[Details](../design.md)\n<!-- retain decision comment -->\n\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts",
+        "create",
+        "--root",
+        "/tmp/domain-fix-0020-nQQoKs",
+        "--artifact",
+        "docs/adr/0004-language.md",
+        "--request",
+        "/tmp/domain-fix-0020-nQQoKs/request.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+      "stdout": "{\"artifact\":\"/tmp/domain-fix-0020-nQQoKs/docs/adr/0004-language.md\",\"contract\":\"architecture-decision/v2\",\"changed\":true}\n",
+      "stderr": "",
+      "exit": 0
+    },
+    {
+      "request": {
+        "content": "---\nschemaVersion: architecture-decision/v2\n# metadata comment\nstatus: 'proposed' # keep comment\ncustom: {note: 'unchanged'}\n---\n\n# Use Rust\n\n## Language\n\nWe choose Rust because memory safety matters.\n\n[Details](../design.md)\n<!-- retain decision comment -->\n\n"
+      }
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts",
+        "create",
+        "--root",
+        "/tmp/domain-fix-0020-nQQoKs",
+        "--artifact",
+        "docs/adr/0004-language.md",
+        "--request",
+        "/tmp/domain-fix-0020-nQQoKs/request.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+      "stdout": "",
+      "stderr": "EEXIST: file already exists, open '/tmp/domain-fix-0020-nQQoKs/docs/adr/0004-language.md'\n",
+      "exit": 1
+    },
+    {
+      "request": {
+        "content": "---\nschemaVersion: architecture-decision/v2\n# metadata comment\nstatus: accepted # keep comment\ncustom: {note: 'unchanged'}\n---\n\n# Use Rust\n\n## Language\n\nWe choose Rust because memory safety matters.\n\n[Details](../design.md)\n<!-- retain decision comment -->\n\n"
+      }
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "mq",
+        "--allow-http-import",
+        "--no-lockfile",
+        "-I",
+        "raw",
+        "-F",
+        "text",
+        "import \"github.com/harehare/okf.mq\" | ."
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+      "stdin": "---\nschemaVersion: architecture-decision/v2\n# metadata comment\nstatus: 'proposed' # keep comment\ncustom: {note: 'unchanged'}\n---\n\n# Context map\n\nWe retain this name because users know it.\n\n[Details](../design.md)\n<!-- retain decision comment -->\n",
+      "stdout": "---\nschemaVersion: architecture-decision/v2\n# metadata comment\nstatus: 'proposed' # keep comment\ncustom: {note: 'unchanged'}\n---\n\n# Context map\n\nWe retain this name because users know it.\n\n[Details](../design.md)\n<!-- retain decision comment -->\n\n",
+      "stderr": "",
+      "exit": 0
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts",
+        "check",
+        "--root",
+        "/tmp/domain-fix-0020-nQQoKs",
+        "--artifact",
+        "docs/adr/0003-context-map.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+      "stdout": "{\"artifact\":\"/tmp/domain-fix-0020-nQQoKs/docs/adr/0003-context-map.md\",\"family\":\"architecture-decision\",\"contract\":\"architecture-decision/v2\",\"historical\":false}\n",
+      "stderr": "",
+      "exit": 0
+    },
+    {},
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts",
+        "read",
+        "--root",
+        "/tmp/domain-fix-0020-nQQoKs",
+        "--artifact",
+        "docs/adr/0003-context-map.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+      "stdout": "---\nschemaVersion: architecture-decision/v2\n# metadata comment\nstatus: 'proposed' # keep comment\ncustom: {note: 'unchanged'}\n---\n\n# Context map\n\nWe retain this name because users know it.\n\n[Details](../design.md)\n<!-- retain decision comment -->\n\n",
+      "stderr": "",
+      "exit": 0
+    },
+    {},
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts",
+        "status",
+        "--root",
+        "/tmp/domain-fix-0020-nQQoKs",
+        "--artifact",
+        "docs/adr/0003-context-map.md",
+        "--request",
+        "/tmp/domain-fix-0020-nQQoKs/request.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+      "stdout": "{\"artifact\":\"/tmp/domain-fix-0020-nQQoKs/docs/adr/0003-context-map.md\",\"changed\":true,\"from\":\"architecture-decision/v2\",\"to\":\"architecture-decision/v2\",\"status\":\"completed\"}\n",
+      "stderr": "",
+      "exit": 0
+    },
+    {
+      "request": {
+        "status": "accepted"
+      }
+    },
+    {
+      "assertion": "only status value changed",
+      "path": "docs/adr/0003-context-map.md",
+      "original": "---\nschemaVersion: architecture-decision/v2\n# metadata comment\nstatus: 'proposed' # keep comment\ncustom: {note: 'unchanged'}\n---\n\n# Context map\n\nWe retain this name because users know it.\n\n[Details](../design.md)\n<!-- retain decision comment -->\n\n",
+      "persisted": "---\nschemaVersion: architecture-decision/v2\n# metadata comment\nstatus: accepted # keep comment\ncustom: {note: 'unchanged'}\n---\n\n# Context map\n\nWe retain this name because users know it.\n\n[Details](../design.md)\n<!-- retain decision comment -->\n\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts",
+        "create",
+        "--root",
+        "/tmp/domain-fix-0020-nQQoKs",
+        "--artifact",
+        "docs/adr/0004-context-map.md",
+        "--request",
+        "/tmp/domain-fix-0020-nQQoKs/request.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+      "stdout": "{\"artifact\":\"/tmp/domain-fix-0020-nQQoKs/docs/adr/0004-context-map.md\",\"contract\":\"architecture-decision/v2\",\"changed\":true}\n",
+      "stderr": "",
+      "exit": 0
+    },
+    {
+      "request": {
+        "content": "---\nschemaVersion: architecture-decision/v2\n# metadata comment\nstatus: 'proposed' # keep comment\ncustom: {note: 'unchanged'}\n---\n\n# Context map\n\nWe retain this name because users know it.\n\n[Details](../design.md)\n<!-- retain decision comment -->\n\n"
+      }
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts",
+        "create",
+        "--root",
+        "/tmp/domain-fix-0020-nQQoKs",
+        "--artifact",
+        "docs/adr/0004-context-map.md",
+        "--request",
+        "/tmp/domain-fix-0020-nQQoKs/request.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+      "stdout": "",
+      "stderr": "EEXIST: file already exists, open '/tmp/domain-fix-0020-nQQoKs/docs/adr/0004-context-map.md'\n",
+      "exit": 1
+    },
+    {
+      "request": {
+        "content": "---\nschemaVersion: architecture-decision/v2\n# metadata comment\nstatus: accepted # keep comment\ncustom: {note: 'unchanged'}\n---\n\n# Context map\n\nWe retain this name because users know it.\n\n[Details](../design.md)\n<!-- retain decision comment -->\n\n"
+      }
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "mq",
+        "--allow-http-import",
+        "--no-lockfile",
+        "-I",
+        "raw",
+        "-F",
+        "text",
+        "import \"github.com/harehare/okf.mq\" | ."
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+      "stdin": "---\nschemaVersion: architecture-decision/v99\n---\n\n# Rust\n\nChoose Rust.\n",
+      "stdout": "---\nschemaVersion: architecture-decision/v99\n---\n\n# Rust\n\nChoose Rust.\n\n",
+      "stderr": "",
+      "exit": 0
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts",
+        "check",
+        "--root",
+        "/tmp/domain-fix-0020-nQQoKs",
+        "--artifact",
+        "docs/adr/0005-unknown.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+      "stdout": "",
+      "stderr": "Unsupported explicit domain record identifier.\n",
+      "exit": 1
+    },
+    {},
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts",
+        "read",
+        "--root",
+        "/tmp/domain-fix-0020-nQQoKs",
+        "--artifact",
+        "docs/adr/0005-unknown.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+      "stdout": "",
+      "stderr": "Unsupported explicit domain record identifier.\n",
+      "exit": 1
+    },
+    {},
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts",
+        "status",
+        "--root",
+        "/tmp/domain-fix-0020-nQQoKs",
+        "--artifact",
+        "docs/adr/0005-unknown.md",
+        "--request",
+        "/tmp/domain-fix-0020-nQQoKs/request.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+      "stdout": "",
+      "stderr": "Unsupported explicit domain record identifier.\n",
+      "exit": 1
+    },
+    {
+      "request": {
+        "status": "accepted"
+      }
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts",
+        "create",
+        "--root",
+        "/tmp/domain-fix-0020-nQQoKs",
+        "--artifact",
+        "docs/adr/0005-unknown.md",
+        "--request",
+        "/tmp/domain-fix-0020-nQQoKs/request.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+      "stdout": "",
+      "stderr": "Unsupported explicit domain record identifier.\n",
+      "exit": 1
+    },
+    {
+      "request": {
+        "content": "---\nschemaVersion: architecture-decision/v99\n---\n\n# Rust\n\nChoose Rust.\n\n"
+      }
+    },
+    {
+      "assertion": "rejections preserve exact bytes and absent creation target",
+      "path": "docs/adr/0005-unknown.md",
+      "original": "---\nschemaVersion: architecture-decision/v99\n---\n\n# Rust\n\nChoose Rust.\n\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "mq",
+        "--allow-http-import",
+        "--no-lockfile",
+        "-I",
+        "raw",
+        "-F",
+        "text",
+        "import \"github.com/harehare/okf.mq\" | ."
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+      "stdin": "---\nschemaVersion: architecture-decision/v2\nschema: architecture-decision/v1\n---\n\n# Rust\n\nChoose Rust.\n",
+      "stdout": "---\nschemaVersion: architecture-decision/v2\nschema: architecture-decision/v1\n---\n\n# Rust\n\nChoose Rust.\n\n",
+      "stderr": "",
+      "exit": 0
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts",
+        "check",
+        "--root",
+        "/tmp/domain-fix-0020-nQQoKs",
+        "--artifact",
+        "docs/adr/0006-mixed.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+      "stdout": "",
+      "stderr": "The schema field is unsupported for domain records.\n",
+      "exit": 1
+    },
+    {},
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts",
+        "read",
+        "--root",
+        "/tmp/domain-fix-0020-nQQoKs",
+        "--artifact",
+        "docs/adr/0006-mixed.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+      "stdout": "",
+      "stderr": "The schema field is unsupported for domain records.\n",
+      "exit": 1
+    },
+    {},
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts",
+        "status",
+        "--root",
+        "/tmp/domain-fix-0020-nQQoKs",
+        "--artifact",
+        "docs/adr/0006-mixed.md",
+        "--request",
+        "/tmp/domain-fix-0020-nQQoKs/request.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+      "stdout": "",
+      "stderr": "The schema field is unsupported for domain records.\n",
+      "exit": 1
+    },
+    {
+      "request": {
+        "status": "accepted"
+      }
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts",
+        "create",
+        "--root",
+        "/tmp/domain-fix-0020-nQQoKs",
+        "--artifact",
+        "docs/adr/0006-mixed.md",
+        "--request",
+        "/tmp/domain-fix-0020-nQQoKs/request.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+      "stdout": "",
+      "stderr": "The schema field is unsupported for domain records.\n",
+      "exit": 1
+    },
+    {
+      "request": {
+        "content": "---\nschemaVersion: architecture-decision/v2\nschema: architecture-decision/v1\n---\n\n# Rust\n\nChoose Rust.\n\n"
+      }
+    },
+    {
+      "assertion": "rejections preserve exact bytes and absent creation target",
+      "path": "docs/adr/0006-mixed.md",
+      "original": "---\nschemaVersion: architecture-decision/v2\nschema: architecture-decision/v1\n---\n\n# Rust\n\nChoose Rust.\n\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "mq",
+        "--allow-http-import",
+        "--no-lockfile",
+        "-I",
+        "raw",
+        "-F",
+        "text",
+        "import \"github.com/harehare/okf.mq\" | ."
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+      "stdin": "---\nschemaVersion: architecture-decision/v2\n---\n\n# Rust\n\nChoose Rust.\n",
+      "stdout": "---\nschemaVersion: architecture-decision/v2\n---\n\n# Rust\n\nChoose Rust.\n\n",
+      "stderr": "",
+      "exit": 0
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts",
+        "check",
+        "--root",
+        "/tmp/domain-fix-0020-nQQoKs",
+        "--artifact",
+        "CONTEXT.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+      "stdout": "",
+      "stderr": "Record structure does not match its canonical path.\n",
+      "exit": 1
+    },
+    {},
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts",
+        "read",
+        "--root",
+        "/tmp/domain-fix-0020-nQQoKs",
+        "--artifact",
+        "CONTEXT.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+      "stdout": "",
+      "stderr": "Record structure does not match its canonical path.\n",
+      "exit": 1
+    },
+    {},
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts",
+        "status",
+        "--root",
+        "/tmp/domain-fix-0020-nQQoKs",
+        "--artifact",
+        "CONTEXT.md",
+        "--request",
+        "/tmp/domain-fix-0020-nQQoKs/request.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+      "stdout": "",
+      "stderr": "Record structure does not match its canonical path.\n",
+      "exit": 1
+    },
+    {
+      "request": {
+        "status": "accepted"
+      }
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts",
+        "create",
+        "--root",
+        "/tmp/domain-fix-0020-nQQoKs",
+        "--artifact",
+        "CONTEXT.md",
+        "--request",
+        "/tmp/domain-fix-0020-nQQoKs/request.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+      "stdout": "",
+      "stderr": "Record structure does not match its canonical path.\n",
+      "exit": 1
+    },
+    {
+      "request": {
+        "content": "---\nschemaVersion: architecture-decision/v2\n---\n\n# Rust\n\nChoose Rust.\n\n"
+      }
+    },
+    {
+      "assertion": "rejections preserve exact bytes and absent creation target",
+      "path": "CONTEXT.md",
+      "original": "---\nschemaVersion: architecture-decision/v2\n---\n\n# Rust\n\nChoose Rust.\n\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "mq",
+        "--allow-http-import",
+        "--no-lockfile",
+        "-I",
+        "raw",
+        "-F",
+        "text",
+        "import \"github.com/harehare/okf.mq\" | ."
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+      "stdin": "---\nschemaVersion: domain-navigation/v2\n---\n\n# Context map\n\n[Details](../design.md)\n",
+      "stdout": "---\nschemaVersion: domain-navigation/v2\n---\n\n# Context map\n\n[Details](../design.md)\n\n",
+      "stderr": "",
+      "exit": 0
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts",
+        "check",
+        "--root",
+        "/tmp/domain-fix-0020-nQQoKs",
+        "--artifact",
+        "docs/adr/0007-navigation.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+      "stdout": "",
+      "stderr": "Record structure does not match its canonical path.\n",
+      "exit": 1
+    },
+    {},
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts",
+        "read",
+        "--root",
+        "/tmp/domain-fix-0020-nQQoKs",
+        "--artifact",
+        "docs/adr/0007-navigation.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+      "stdout": "",
+      "stderr": "Record structure does not match its canonical path.\n",
+      "exit": 1
+    },
+    {},
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts",
+        "status",
+        "--root",
+        "/tmp/domain-fix-0020-nQQoKs",
+        "--artifact",
+        "docs/adr/0007-navigation.md",
+        "--request",
+        "/tmp/domain-fix-0020-nQQoKs/request.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+      "stdout": "",
+      "stderr": "Record structure does not match its canonical path.\n",
+      "exit": 1
+    },
+    {
+      "request": {
+        "status": "accepted"
+      }
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts",
+        "create",
+        "--root",
+        "/tmp/domain-fix-0020-nQQoKs",
+        "--artifact",
+        "docs/adr/0007-navigation.md",
+        "--request",
+        "/tmp/domain-fix-0020-nQQoKs/request.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+      "stdout": "",
+      "stderr": "Record structure does not match its canonical path.\n",
+      "exit": 1
+    },
+    {
+      "request": {
+        "content": "---\nschemaVersion: domain-navigation/v2\n---\n\n# Context map\n\n[Details](../design.md)\n\n"
+      }
+    },
+    {
+      "assertion": "rejections preserve exact bytes and absent creation target",
+      "path": "docs/adr/0007-navigation.md",
+      "original": "---\nschemaVersion: domain-navigation/v2\n---\n\n# Context map\n\n[Details](../design.md)\n\n"
+    },
+    {
+      "smoke": "passed",
+      "owningCommands": 26
+    },
+    {
+      "fixturesRemoved": true
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "test",
+        "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.test.ts"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+      "stdout": "bun test v1.4.4 (38afee6c8)\n",
+      "stderr": "\n 12 pass\n 0 fail\n 302 expect() calls\nRan 12 tests across 1 file. [257.79s]\n",
+      "exit": 0
+    },
+    {
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+      "stdout": "{\n  \"manifest\": {\n    \"schemaVersion\": \"skill-contract-manifest/v1\",\n    \"produces\": [\n      \"domain-glossary/v2\",\n      \"domain-navigation/v2\",\n      \"architecture-decision/v2\"\n    ],\n    \"accepts\": [\n      \"domain-glossary/v1\",\n      \"domain-glossary/v2\",\n      \"domain-navigation/v1\",\n      \"domain-navigation/v2\",\n      \"architecture-decision/v1\",\n      \"architecture-decision/v2\"\n    ],\n    \"contracts\": {\n      \"domain-glossary/v1\": \"file:references/contracts.md\",\n      \"domain-glossary/v2\": \"file:references/contracts.md\",\n      \"domain-navigation/v1\": \"file:references/contracts.md\",\n      \"domain-navigation/v2\": \"file:references/contracts.md\",\n      \"architecture-decision/v1\": \"file:references/contracts.md\",\n      \"architecture-decision/v2\": \"file:references/contracts.md\"\n    },\n    \"upgrades\": [\n      {\n        \"from\": \"domain-glossary/v1\",\n        \"to\": \"domain-glossary/v2\",\n        \"procedure\": \"file:references/upgrades.md\"\n      },\n      {\n        \"from\": \"domain-navigation/v1\",\n        \"to\": \"domain-navigation/v2\",\n        \"procedure\": \"file:references/upgrades.md\"\n      },\n      {\n        \"from\": \"architecture-decision/v1\",\n        \"to\": \"architecture-decision/v2\",\n        \"procedure\": \"file:references/upgrades.md\"\n      }\n    ]\n  },\n  \"definitions\": {\n    \"domain-glossary/v1\": {\n      \"reference\": \"file:references/contracts.md\",\n      \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/references/contracts.md\",\n      \"content\": \"# Domain record contracts\\n\\n## Consumed boundaries\\n\\nThe owner creates glossaries, context maps, numbered ADRs and an ADR index. CONTEXT-FORMAT.md defines canonical terms and navigation. ADR-FORMAT.md defines numbered decisions and optional status. SKILL.md consumes those files and maintains their links. diagnosing-bugs reads vocabulary and ADRs. codebase-design/DESIGN-IT-TWICE.md and tdd use domain terms. These consumers do not require versions on individual paragraphs, definitions, relationships or decision prose.\\n\\n| Family | Consumed structure | Historical input | Current output |\\n| --- | --- | --- | --- |\\n| domain-glossary | One title, one Language section, unique bold canonical terms | domain-glossary/v1: unversioned CONTEXT.md | domain-glossary/v2 |\\n| domain-navigation | Context map or Architecture decisions/ADR index title and Markdown links | domain-navigation/v1: unversioned map or index | domain-navigation/v2 |\\n| architecture-decision | One title, decision prose, optional status | architecture-decision/v1: unversioned numbered ADR | architecture-decision/v2 |\\n\\nV1 has neither schema nor schemaVersion. V2 requires exactly schemaVersion with the family identifier. Explicit unknown identifiers, mixed identities and explicit v1 labels fail. Recognised explicit identifiers select the family to validate; authored headings and titles do not override them. Only unversioned legacy detection classifies Language sections first, navigation titles second, then decision prose. The owning CLI also verifies the canonical path. A record with incompatible structure stops rather than guessing another family. No earlier tagged domain contracts are supported.\\n\\nOne nonempty level-one title is required. A glossary requires at least one unique, nonempty canonical `**Term**:` label at the start of a line inside its Language section. Inline emphasis and labels in other sections are not entries. Nested grouping headings remain allowed. Navigation requires at least one Markdown link. ADR status, when present, is proposed, accepted, deprecated or superseded by ADR-NNNN (at least four digits). ADR prose must follow its title. Validation does not decide whether a domain definition or architecture decision is correct.\\n\\nThe validator uses mq to parse Markdown. Frontmatter must be a unique-key YAML mapping. Aliases, anchors, explicit tags, nonfinite numbers, negative zero, CR and NUL bytes are rejected. Unknown authored metadata and all prose are retained. Comments, ordering, links, term spelling and decision text are not normalised. No OKF contract is redefined: existing type/title metadata stays authored data. Markdown, YAML and shared manifest definitions retain their external owners.\\n\\n## Operations\\n\\nResolve the alignment root and each ADR target through shared-context first. Invoke the absolute installed scripts/records.ts with --root set to that alignment root. Paths must name CONTEXT.md, CONTEXT-MAP.md, domains/<domain>/CONTEXT.md, docs/adr/index.md or docs/adr/NNNN-slug.md. Parent directories must exist and must not use aliases. Workflow artifacts, snapshots, receipts and other historical paths are not live records.\\n\\n- read returns the original Markdown bytes. check reports detected identity. Both leave records unchanged.\\n- create accepts a JSON request with only content. It validates the record and writes v2 exclusively; an existing path fails.\\n- append accepts only text. For a glossary, it inserts a newline and the authorised text inside Language, before the next same-or-higher heading. It adds a separating newline before that heading. If no such heading follows, it appends at EOF. Other records retain EOF append behavior. Existing authored bytes remain unchanged. The resulting record must validate, including canonical term uniqueness.\\n- correct accepts only term, from and to. It corrects exactly one literal prose span in an existing glossary definition. Select a canonical term and nonempty single-line source and replacement text. Missing terms, absent or repeated source text, and attempts to change labels, links or comments fail without writing. Historical input safely upgrades before correction. Unrelated terms, metadata, comments and links remain byte-identical.\\n- status accepts only status and applies only to ADRs. It changes only the scalar value or inserts the missing status line. Folded and literal indicators, indicator comments, indentation and terminating newlines remain unchanged. Supersession text does not rename or rewrite the referenced decision.\\n- upgrade converts a single selected record. bulk-upgrade takes an explicit JSON array of paths and reports each persisted result. Current records remain byte-identical during pure conversion.\\n\\nMutation authority comes from the user or calling workflow, not the command. These commands do not commit, publish, change storage routes, repair links, allocate ADR numbers or create directories. Use the existing shared-context and index procedures for coordinated multi-file work. Do not use append to replace existing terms or decisions. Keep an accepted ADR's original decision; record a later decision separately and change its status only when authorised.\\n\\nPublic manifest validation resolves every declaration. The shared skill-contracts owner owns manifest validation, upgrade planning and atomic persistence. This owner supplies interpretation, content validation and lossless conversion. Accepted historical formats are never installation-time rewrite targets.\\n\\n\\n\"\n    },\n    \"domain-glossary/v2\": {\n      \"reference\": \"file:references/contracts.md\",\n      \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/references/contracts.md\",\n      \"content\": \"# Domain record contracts\\n\\n## Consumed boundaries\\n\\nThe owner creates glossaries, context maps, numbered ADRs and an ADR index. CONTEXT-FORMAT.md defines canonical terms and navigation. ADR-FORMAT.md defines numbered decisions and optional status. SKILL.md consumes those files and maintains their links. diagnosing-bugs reads vocabulary and ADRs. codebase-design/DESIGN-IT-TWICE.md and tdd use domain terms. These consumers do not require versions on individual paragraphs, definitions, relationships or decision prose.\\n\\n| Family | Consumed structure | Historical input | Current output |\\n| --- | --- | --- | --- |\\n| domain-glossary | One title, one Language section, unique bold canonical terms | domain-glossary/v1: unversioned CONTEXT.md | domain-glossary/v2 |\\n| domain-navigation | Context map or Architecture decisions/ADR index title and Markdown links | domain-navigation/v1: unversioned map or index | domain-navigation/v2 |\\n| architecture-decision | One title, decision prose, optional status | architecture-decision/v1: unversioned numbered ADR | architecture-decision/v2 |\\n\\nV1 has neither schema nor schemaVersion. V2 requires exactly schemaVersion with the family identifier. Explicit unknown identifiers, mixed identities and explicit v1 labels fail. Recognised explicit identifiers select the family to validate; authored headings and titles do not override them. Only unversioned legacy detection classifies Language sections first, navigation titles second, then decision prose. The owning CLI also verifies the canonical path. A record with incompatible structure stops rather than guessing another family. No earlier tagged domain contracts are supported.\\n\\nOne nonempty level-one title is required. A glossary requires at least one unique, nonempty canonical `**Term**:` label at the start of a line inside its Language section. Inline emphasis and labels in other sections are not entries. Nested grouping headings remain allowed. Navigation requires at least one Markdown link. ADR status, when present, is proposed, accepted, deprecated or superseded by ADR-NNNN (at least four digits). ADR prose must follow its title. Validation does not decide whether a domain definition or architecture decision is correct.\\n\\nThe validator uses mq to parse Markdown. Frontmatter must be a unique-key YAML mapping. Aliases, anchors, explicit tags, nonfinite numbers, negative zero, CR and NUL bytes are rejected. Unknown authored metadata and all prose are retained. Comments, ordering, links, term spelling and decision text are not normalised. No OKF contract is redefined: existing type/title metadata stays authored data. Markdown, YAML and shared manifest definitions retain their external owners.\\n\\n## Operations\\n\\nResolve the alignment root and each ADR target through shared-context first. Invoke the absolute installed scripts/records.ts with --root set to that alignment root. Paths must name CONTEXT.md, CONTEXT-MAP.md, domains/<domain>/CONTEXT.md, docs/adr/index.md or docs/adr/NNNN-slug.md. Parent directories must exist and must not use aliases. Workflow artifacts, snapshots, receipts and other historical paths are not live records.\\n\\n- read returns the original Markdown bytes. check reports detected identity. Both leave records unchanged.\\n- create accepts a JSON request with only content. It validates the record and writes v2 exclusively; an existing path fails.\\n- append accepts only text. For a glossary, it inserts a newline and the authorised text inside Language, before the next same-or-higher heading. It adds a separating newline before that heading. If no such heading follows, it appends at EOF. Other records retain EOF append behavior. Existing authored bytes remain unchanged. The resulting record must validate, including canonical term uniqueness.\\n- correct accepts only term, from and to. It corrects exactly one literal prose span in an existing glossary definition. Select a canonical term and nonempty single-line source and replacement text. Missing terms, absent or repeated source text, and attempts to change labels, links or comments fail without writing. Historical input safely upgrades before correction. Unrelated terms, metadata, comments and links remain byte-identical.\\n- status accepts only status and applies only to ADRs. It changes only the scalar value or inserts the missing status line. Folded and literal indicators, indicator comments, indentation and terminating newlines remain unchanged. Supersession text does not rename or rewrite the referenced decision.\\n- upgrade converts a single selected record. bulk-upgrade takes an explicit JSON array of paths and reports each persisted result. Current records remain byte-identical during pure conversion.\\n\\nMutation authority comes from the user or calling workflow, not the command. These commands do not commit, publish, change storage routes, repair links, allocate ADR numbers or create directories. Use the existing shared-context and index procedures for coordinated multi-file work. Do not use append to replace existing terms or decisions. Keep an accepted ADR's original decision; record a later decision separately and change its status only when authorised.\\n\\nPublic manifest validation resolves every declaration. The shared skill-contracts owner owns manifest validation, upgrade planning and atomic persistence. This owner supplies interpretation, content validation and lossless conversion. Accepted historical formats are never installation-time rewrite targets.\\n\\n\\n\"\n    },\n    \"domain-navigation/v1\": {\n      \"reference\": \"file:references/contracts.md\",\n      \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/references/contracts.md\",\n      \"content\": \"# Domain record contracts\\n\\n## Consumed boundaries\\n\\nThe owner creates glossaries, context maps, numbered ADRs and an ADR index. CONTEXT-FORMAT.md defines canonical terms and navigation. ADR-FORMAT.md defines numbered decisions and optional status. SKILL.md consumes those files and maintains their links. diagnosing-bugs reads vocabulary and ADRs. codebase-design/DESIGN-IT-TWICE.md and tdd use domain terms. These consumers do not require versions on individual paragraphs, definitions, relationships or decision prose.\\n\\n| Family | Consumed structure | Historical input | Current output |\\n| --- | --- | --- | --- |\\n| domain-glossary | One title, one Language section, unique bold canonical terms | domain-glossary/v1: unversioned CONTEXT.md | domain-glossary/v2 |\\n| domain-navigation | Context map or Architecture decisions/ADR index title and Markdown links | domain-navigation/v1: unversioned map or index | domain-navigation/v2 |\\n| architecture-decision | One title, decision prose, optional status | architecture-decision/v1: unversioned numbered ADR | architecture-decision/v2 |\\n\\nV1 has neither schema nor schemaVersion. V2 requires exactly schemaVersion with the family identifier. Explicit unknown identifiers, mixed identities and explicit v1 labels fail. Recognised explicit identifiers select the family to validate; authored headings and titles do not override them. Only unversioned legacy detection classifies Language sections first, navigation titles second, then decision prose. The owning CLI also verifies the canonical path. A record with incompatible structure stops rather than guessing another family. No earlier tagged domain contracts are supported.\\n\\nOne nonempty level-one title is required. A glossary requires at least one unique, nonempty canonical `**Term**:` label at the start of a line inside its Language section. Inline emphasis and labels in other sections are not entries. Nested grouping headings remain allowed. Navigation requires at least one Markdown link. ADR status, when present, is proposed, accepted, deprecated or superseded by ADR-NNNN (at least four digits). ADR prose must follow its title. Validation does not decide whether a domain definition or architecture decision is correct.\\n\\nThe validator uses mq to parse Markdown. Frontmatter must be a unique-key YAML mapping. Aliases, anchors, explicit tags, nonfinite numbers, negative zero, CR and NUL bytes are rejected. Unknown authored metadata and all prose are retained. Comments, ordering, links, term spelling and decision text are not normalised. No OKF contract is redefined: existing type/title metadata stays authored data. Markdown, YAML and shared manifest definitions retain their external owners.\\n\\n## Operations\\n\\nResolve the alignment root and each ADR target through shared-context first. Invoke the absolute installed scripts/records.ts with --root set to that alignment root. Paths must name CONTEXT.md, CONTEXT-MAP.md, domains/<domain>/CONTEXT.md, docs/adr/index.md or docs/adr/NNNN-slug.md. Parent directories must exist and must not use aliases. Workflow artifacts, snapshots, receipts and other historical paths are not live records.\\n\\n- read returns the original Markdown bytes. check reports detected identity. Both leave records unchanged.\\n- create accepts a JSON request with only content. It validates the record and writes v2 exclusively; an existing path fails.\\n- append accepts only text. For a glossary, it inserts a newline and the authorised text inside Language, before the next same-or-higher heading. It adds a separating newline before that heading. If no such heading follows, it appends at EOF. Other records retain EOF append behavior. Existing authored bytes remain unchanged. The resulting record must validate, including canonical term uniqueness.\\n- correct accepts only term, from and to. It corrects exactly one literal prose span in an existing glossary definition. Select a canonical term and nonempty single-line source and replacement text. Missing terms, absent or repeated source text, and attempts to change labels, links or comments fail without writing. Historical input safely upgrades before correction. Unrelated terms, metadata, comments and links remain byte-identical.\\n- status accepts only status and applies only to ADRs. It changes only the scalar value or inserts the missing status line. Folded and literal indicators, indicator comments, indentation and terminating newlines remain unchanged. Supersession text does not rename or rewrite the referenced decision.\\n- upgrade converts a single selected record. bulk-upgrade takes an explicit JSON array of paths and reports each persisted result. Current records remain byte-identical during pure conversion.\\n\\nMutation authority comes from the user or calling workflow, not the command. These commands do not commit, publish, change storage routes, repair links, allocate ADR numbers or create directories. Use the existing shared-context and index procedures for coordinated multi-file work. Do not use append to replace existing terms or decisions. Keep an accepted ADR's original decision; record a later decision separately and change its status only when authorised.\\n\\nPublic manifest validation resolves every declaration. The shared skill-contracts owner owns manifest validation, upgrade planning and atomic persistence. This owner supplies interpretation, content validation and lossless conversion. Accepted historical formats are never installation-time rewrite targets.\\n\\n\\n\"\n    },\n    \"domain-navigation/v2\": {\n      \"reference\": \"file:references/contracts.md\",\n      \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/references/contracts.md\",\n      \"content\": \"# Domain record contracts\\n\\n## Consumed boundaries\\n\\nThe owner creates glossaries, context maps, numbered ADRs and an ADR index. CONTEXT-FORMAT.md defines canonical terms and navigation. ADR-FORMAT.md defines numbered decisions and optional status. SKILL.md consumes those files and maintains their links. diagnosing-bugs reads vocabulary and ADRs. codebase-design/DESIGN-IT-TWICE.md and tdd use domain terms. These consumers do not require versions on individual paragraphs, definitions, relationships or decision prose.\\n\\n| Family | Consumed structure | Historical input | Current output |\\n| --- | --- | --- | --- |\\n| domain-glossary | One title, one Language section, unique bold canonical terms | domain-glossary/v1: unversioned CONTEXT.md | domain-glossary/v2 |\\n| domain-navigation | Context map or Architecture decisions/ADR index title and Markdown links | domain-navigation/v1: unversioned map or index | domain-navigation/v2 |\\n| architecture-decision | One title, decision prose, optional status | architecture-decision/v1: unversioned numbered ADR | architecture-decision/v2 |\\n\\nV1 has neither schema nor schemaVersion. V2 requires exactly schemaVersion with the family identifier. Explicit unknown identifiers, mixed identities and explicit v1 labels fail. Recognised explicit identifiers select the family to validate; authored headings and titles do not override them. Only unversioned legacy detection classifies Language sections first, navigation titles second, then decision prose. The owning CLI also verifies the canonical path. A record with incompatible structure stops rather than guessing another family. No earlier tagged domain contracts are supported.\\n\\nOne nonempty level-one title is required. A glossary requires at least one unique, nonempty canonical `**Term**:` label at the start of a line inside its Language section. Inline emphasis and labels in other sections are not entries. Nested grouping headings remain allowed. Navigation requires at least one Markdown link. ADR status, when present, is proposed, accepted, deprecated or superseded by ADR-NNNN (at least four digits). ADR prose must follow its title. Validation does not decide whether a domain definition or architecture decision is correct.\\n\\nThe validator uses mq to parse Markdown. Frontmatter must be a unique-key YAML mapping. Aliases, anchors, explicit tags, nonfinite numbers, negative zero, CR and NUL bytes are rejected. Unknown authored metadata and all prose are retained. Comments, ordering, links, term spelling and decision text are not normalised. No OKF contract is redefined: existing type/title metadata stays authored data. Markdown, YAML and shared manifest definitions retain their external owners.\\n\\n## Operations\\n\\nResolve the alignment root and each ADR target through shared-context first. Invoke the absolute installed scripts/records.ts with --root set to that alignment root. Paths must name CONTEXT.md, CONTEXT-MAP.md, domains/<domain>/CONTEXT.md, docs/adr/index.md or docs/adr/NNNN-slug.md. Parent directories must exist and must not use aliases. Workflow artifacts, snapshots, receipts and other historical paths are not live records.\\n\\n- read returns the original Markdown bytes. check reports detected identity. Both leave records unchanged.\\n- create accepts a JSON request with only content. It validates the record and writes v2 exclusively; an existing path fails.\\n- append accepts only text. For a glossary, it inserts a newline and the authorised text inside Language, before the next same-or-higher heading. It adds a separating newline before that heading. If no such heading follows, it appends at EOF. Other records retain EOF append behavior. Existing authored bytes remain unchanged. The resulting record must validate, including canonical term uniqueness.\\n- correct accepts only term, from and to. It corrects exactly one literal prose span in an existing glossary definition. Select a canonical term and nonempty single-line source and replacement text. Missing terms, absent or repeated source text, and attempts to change labels, links or comments fail without writing. Historical input safely upgrades before correction. Unrelated terms, metadata, comments and links remain byte-identical.\\n- status accepts only status and applies only to ADRs. It changes only the scalar value or inserts the missing status line. Folded and literal indicators, indicator comments, indentation and terminating newlines remain unchanged. Supersession text does not rename or rewrite the referenced decision.\\n- upgrade converts a single selected record. bulk-upgrade takes an explicit JSON array of paths and reports each persisted result. Current records remain byte-identical during pure conversion.\\n\\nMutation authority comes from the user or calling workflow, not the command. These commands do not commit, publish, change storage routes, repair links, allocate ADR numbers or create directories. Use the existing shared-context and index procedures for coordinated multi-file work. Do not use append to replace existing terms or decisions. Keep an accepted ADR's original decision; record a later decision separately and change its status only when authorised.\\n\\nPublic manifest validation resolves every declaration. The shared skill-contracts owner owns manifest validation, upgrade planning and atomic persistence. This owner supplies interpretation, content validation and lossless conversion. Accepted historical formats are never installation-time rewrite targets.\\n\\n\\n\"\n    },\n    \"architecture-decision/v1\": {\n      \"reference\": \"file:references/contracts.md\",\n      \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/references/contracts.md\",\n      \"content\": \"# Domain record contracts\\n\\n## Consumed boundaries\\n\\nThe owner creates glossaries, context maps, numbered ADRs and an ADR index. CONTEXT-FORMAT.md defines canonical terms and navigation. ADR-FORMAT.md defines numbered decisions and optional status. SKILL.md consumes those files and maintains their links. diagnosing-bugs reads vocabulary and ADRs. codebase-design/DESIGN-IT-TWICE.md and tdd use domain terms. These consumers do not require versions on individual paragraphs, definitions, relationships or decision prose.\\n\\n| Family | Consumed structure | Historical input | Current output |\\n| --- | --- | --- | --- |\\n| domain-glossary | One title, one Language section, unique bold canonical terms | domain-glossary/v1: unversioned CONTEXT.md | domain-glossary/v2 |\\n| domain-navigation | Context map or Architecture decisions/ADR index title and Markdown links | domain-navigation/v1: unversioned map or index | domain-navigation/v2 |\\n| architecture-decision | One title, decision prose, optional status | architecture-decision/v1: unversioned numbered ADR | architecture-decision/v2 |\\n\\nV1 has neither schema nor schemaVersion. V2 requires exactly schemaVersion with the family identifier. Explicit unknown identifiers, mixed identities and explicit v1 labels fail. Recognised explicit identifiers select the family to validate; authored headings and titles do not override them. Only unversioned legacy detection classifies Language sections first, navigation titles second, then decision prose. The owning CLI also verifies the canonical path. A record with incompatible structure stops rather than guessing another family. No earlier tagged domain contracts are supported.\\n\\nOne nonempty level-one title is required. A glossary requires at least one unique, nonempty canonical `**Term**:` label at the start of a line inside its Language section. Inline emphasis and labels in other sections are not entries. Nested grouping headings remain allowed. Navigation requires at least one Markdown link. ADR status, when present, is proposed, accepted, deprecated or superseded by ADR-NNNN (at least four digits). ADR prose must follow its title. Validation does not decide whether a domain definition or architecture decision is correct.\\n\\nThe validator uses mq to parse Markdown. Frontmatter must be a unique-key YAML mapping. Aliases, anchors, explicit tags, nonfinite numbers, negative zero, CR and NUL bytes are rejected. Unknown authored metadata and all prose are retained. Comments, ordering, links, term spelling and decision text are not normalised. No OKF contract is redefined: existing type/title metadata stays authored data. Markdown, YAML and shared manifest definitions retain their external owners.\\n\\n## Operations\\n\\nResolve the alignment root and each ADR target through shared-context first. Invoke the absolute installed scripts/records.ts with --root set to that alignment root. Paths must name CONTEXT.md, CONTEXT-MAP.md, domains/<domain>/CONTEXT.md, docs/adr/index.md or docs/adr/NNNN-slug.md. Parent directories must exist and must not use aliases. Workflow artifacts, snapshots, receipts and other historical paths are not live records.\\n\\n- read returns the original Markdown bytes. check reports detected identity. Both leave records unchanged.\\n- create accepts a JSON request with only content. It validates the record and writes v2 exclusively; an existing path fails.\\n- append accepts only text. For a glossary, it inserts a newline and the authorised text inside Language, before the next same-or-higher heading. It adds a separating newline before that heading. If no such heading follows, it appends at EOF. Other records retain EOF append behavior. Existing authored bytes remain unchanged. The resulting record must validate, including canonical term uniqueness.\\n- correct accepts only term, from and to. It corrects exactly one literal prose span in an existing glossary definition. Select a canonical term and nonempty single-line source and replacement text. Missing terms, absent or repeated source text, and attempts to change labels, links or comments fail without writing. Historical input safely upgrades before correction. Unrelated terms, metadata, comments and links remain byte-identical.\\n- status accepts only status and applies only to ADRs. It changes only the scalar value or inserts the missing status line. Folded and literal indicators, indicator comments, indentation and terminating newlines remain unchanged. Supersession text does not rename or rewrite the referenced decision.\\n- upgrade converts a single selected record. bulk-upgrade takes an explicit JSON array of paths and reports each persisted result. Current records remain byte-identical during pure conversion.\\n\\nMutation authority comes from the user or calling workflow, not the command. These commands do not commit, publish, change storage routes, repair links, allocate ADR numbers or create directories. Use the existing shared-context and index procedures for coordinated multi-file work. Do not use append to replace existing terms or decisions. Keep an accepted ADR's original decision; record a later decision separately and change its status only when authorised.\\n\\nPublic manifest validation resolves every declaration. The shared skill-contracts owner owns manifest validation, upgrade planning and atomic persistence. This owner supplies interpretation, content validation and lossless conversion. Accepted historical formats are never installation-time rewrite targets.\\n\\n\\n\"\n    },\n    \"architecture-decision/v2\": {\n      \"reference\": \"file:references/contracts.md\",\n      \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/references/contracts.md\",\n      \"content\": \"# Domain record contracts\\n\\n## Consumed boundaries\\n\\nThe owner creates glossaries, context maps, numbered ADRs and an ADR index. CONTEXT-FORMAT.md defines canonical terms and navigation. ADR-FORMAT.md defines numbered decisions and optional status. SKILL.md consumes those files and maintains their links. diagnosing-bugs reads vocabulary and ADRs. codebase-design/DESIGN-IT-TWICE.md and tdd use domain terms. These consumers do not require versions on individual paragraphs, definitions, relationships or decision prose.\\n\\n| Family | Consumed structure | Historical input | Current output |\\n| --- | --- | --- | --- |\\n| domain-glossary | One title, one Language section, unique bold canonical terms | domain-glossary/v1: unversioned CONTEXT.md | domain-glossary/v2 |\\n| domain-navigation | Context map or Architecture decisions/ADR index title and Markdown links | domain-navigation/v1: unversioned map or index | domain-navigation/v2 |\\n| architecture-decision | One title, decision prose, optional status | architecture-decision/v1: unversioned numbered ADR | architecture-decision/v2 |\\n\\nV1 has neither schema nor schemaVersion. V2 requires exactly schemaVersion with the family identifier. Explicit unknown identifiers, mixed identities and explicit v1 labels fail. Recognised explicit identifiers select the family to validate; authored headings and titles do not override them. Only unversioned legacy detection classifies Language sections first, navigation titles second, then decision prose. The owning CLI also verifies the canonical path. A record with incompatible structure stops rather than guessing another family. No earlier tagged domain contracts are supported.\\n\\nOne nonempty level-one title is required. A glossary requires at least one unique, nonempty canonical `**Term**:` label at the start of a line inside its Language section. Inline emphasis and labels in other sections are not entries. Nested grouping headings remain allowed. Navigation requires at least one Markdown link. ADR status, when present, is proposed, accepted, deprecated or superseded by ADR-NNNN (at least four digits). ADR prose must follow its title. Validation does not decide whether a domain definition or architecture decision is correct.\\n\\nThe validator uses mq to parse Markdown. Frontmatter must be a unique-key YAML mapping. Aliases, anchors, explicit tags, nonfinite numbers, negative zero, CR and NUL bytes are rejected. Unknown authored metadata and all prose are retained. Comments, ordering, links, term spelling and decision text are not normalised. No OKF contract is redefined: existing type/title metadata stays authored data. Markdown, YAML and shared manifest definitions retain their external owners.\\n\\n## Operations\\n\\nResolve the alignment root and each ADR target through shared-context first. Invoke the absolute installed scripts/records.ts with --root set to that alignment root. Paths must name CONTEXT.md, CONTEXT-MAP.md, domains/<domain>/CONTEXT.md, docs/adr/index.md or docs/adr/NNNN-slug.md. Parent directories must exist and must not use aliases. Workflow artifacts, snapshots, receipts and other historical paths are not live records.\\n\\n- read returns the original Markdown bytes. check reports detected identity. Both leave records unchanged.\\n- create accepts a JSON request with only content. It validates the record and writes v2 exclusively; an existing path fails.\\n- append accepts only text. For a glossary, it inserts a newline and the authorised text inside Language, before the next same-or-higher heading. It adds a separating newline before that heading. If no such heading follows, it appends at EOF. Other records retain EOF append behavior. Existing authored bytes remain unchanged. The resulting record must validate, including canonical term uniqueness.\\n- correct accepts only term, from and to. It corrects exactly one literal prose span in an existing glossary definition. Select a canonical term and nonempty single-line source and replacement text. Missing terms, absent or repeated source text, and attempts to change labels, links or comments fail without writing. Historical input safely upgrades before correction. Unrelated terms, metadata, comments and links remain byte-identical.\\n- status accepts only status and applies only to ADRs. It changes only the scalar value or inserts the missing status line. Folded and literal indicators, indicator comments, indentation and terminating newlines remain unchanged. Supersession text does not rename or rewrite the referenced decision.\\n- upgrade converts a single selected record. bulk-upgrade takes an explicit JSON array of paths and reports each persisted result. Current records remain byte-identical during pure conversion.\\n\\nMutation authority comes from the user or calling workflow, not the command. These commands do not commit, publish, change storage routes, repair links, allocate ADR numbers or create directories. Use the existing shared-context and index procedures for coordinated multi-file work. Do not use append to replace existing terms or decisions. Keep an accepted ADR's original decision; record a later decision separately and change its status only when authorised.\\n\\nPublic manifest validation resolves every declaration. The shared skill-contracts owner owns manifest validation, upgrade planning and atomic persistence. This owner supplies interpretation, content validation and lossless conversion. Accepted historical formats are never installation-time rewrite targets.\\n\\n\\n\"\n    }\n  },\n  \"procedures\": [\n    {\n      \"reference\": \"file:references/upgrades.md\",\n      \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/references/upgrades.md\",\n      \"content\": \"# Lossless domain record upgrades\\n\\nOnly domain-glossary/v1 to domain-glossary/v2, domain-navigation/v1 to domain-navigation/v2 and architecture-decision/v1 to architecture-decision/v2 are declared. The installed scripts/owner.ts implements this procedure.\\n\\nValidate the supported unversioned shape and canonical live path first. Insert schemaVersion as the first YAML key, without serialising the existing frontmatter. If no frontmatter exists, prepend a minimal envelope and one blank line. Preserve every original byte after removing only that inserted envelope or identity line for comparison. Reject unsafe YAML and unsupported identities before persistence.\\n\\nBefore an authorised append or status operation, use the public shared safeUpgrade API. It resolves declarations, validates the source and destination, compares preserved content and commits only validated output under its lock. Conversion alone does not authorise a content change. Pure conversion of current records is a no-op. Bulk conversion reports partial persistence and does not roll back successful items.\\n\\nRead-only operations never upgrade. No conversion of immutable history, external formats or other families is declared. No conversion chooses a destination from numeric ordering.\\n\\n\"\n    },\n    {\n      \"reference\": \"file:references/upgrades.md\",\n      \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/references/upgrades.md\",\n      \"content\": \"# Lossless domain record upgrades\\n\\nOnly domain-glossary/v1 to domain-glossary/v2, domain-navigation/v1 to domain-navigation/v2 and architecture-decision/v1 to architecture-decision/v2 are declared. The installed scripts/owner.ts implements this procedure.\\n\\nValidate the supported unversioned shape and canonical live path first. Insert schemaVersion as the first YAML key, without serialising the existing frontmatter. If no frontmatter exists, prepend a minimal envelope and one blank line. Preserve every original byte after removing only that inserted envelope or identity line for comparison. Reject unsafe YAML and unsupported identities before persistence.\\n\\nBefore an authorised append or status operation, use the public shared safeUpgrade API. It resolves declarations, validates the source and destination, compares preserved content and commits only validated output under its lock. Conversion alone does not authorise a content change. Pure conversion of current records is a no-op. Bulk conversion reports partial persistence and does not roll back successful items.\\n\\nRead-only operations never upgrade. No conversion of immutable history, external formats or other families is declared. No conversion chooses a destination from numeric ordering.\\n\\n\"\n    },\n    {\n      \"reference\": \"file:references/upgrades.md\",\n      \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/references/upgrades.md\",\n      \"content\": \"# Lossless domain record upgrades\\n\\nOnly domain-glossary/v1 to domain-glossary/v2, domain-navigation/v1 to domain-navigation/v2 and architecture-decision/v1 to architecture-decision/v2 are declared. The installed scripts/owner.ts implements this procedure.\\n\\nValidate the supported unversioned shape and canonical live path first. Insert schemaVersion as the first YAML key, without serialising the existing frontmatter. If no frontmatter exists, prepend a minimal envelope and one blank line. Preserve every original byte after removing only that inserted envelope or identity line for comparison. Reject unsafe YAML and unsupported identities before persistence.\\n\\nBefore an authorised append or status operation, use the public shared safeUpgrade API. It resolves declarations, validates the source and destination, compares preserved content and commits only validated output under its lock. Conversion alone does not authorise a content change. Pure conversion of current records is a no-op. Bulk conversion reports partial persistence and does not roll back successful items.\\n\\nRead-only operations never upgrade. No conversion of immutable history, external formats or other families is declared. No conversion chooses a destination from numeric ordering.\\n\\n\"\n    }\n  ]\n}\n",
+      "stderr": "",
+      "exit": 0
+    }
+  ],
+  "source": {
+    "source_commit": "7c4f743aac5bbc31fe48cd4f75de7df4d7bc2efa",
+    "source_tree": "19c8cd670452a7bd6387a092a620b18d12fc5ac6",
+    "changed_files": [
+      "mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json",
+      "mise/conf.d/devtools-agent/bundles/matt-pocock/.claude-plugin/plugin.json",
+      "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/ADR-FORMAT.md",
+      "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/CHANGELOG.md",
+      "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/references/contracts.md",
+      "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/owner.ts",
+      "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.test.ts"
+    ],
+    "sha256": {
+      "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/ADR-FORMAT.md": "c4f3facc13e540acaa545cf694995c0433bf2388ae03ac94251a0f3d2f0cd3ea",
+      "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/CHANGELOG.md": "73d37e78d1422ea3c8684b1b560c79464b99a602c0d98e4d6e50d10c9846c8b2",
+      "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/references/contracts.md": "517b19f95f4fb84b4d79f357bd4fb58f217b04a3e125d21283f9c92d9eaf28af",
+      "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/owner.ts": "ae257841ee5291bd1bd4bc8349a61bf19d414cb7ce5077fadff14eafd4d28ad9",
+      "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.test.ts": "62377f1ebe1091c5086d7c23d6ca2fab2de827df802bcb531c4800c6b01846d7"
+    },
+    "hook_metadata": {
+      "files": [
+        "mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json",
+        "mise/conf.d/devtools-agent/bundles/matt-pocock/.claude-plugin/plugin.json"
+      ],
+      "before": "0.1.21",
+      "after": "0.1.22",
+      "integration_hazard": true
+    }
+  },
+  "before": {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "test",
+      "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.test.ts",
+      "--test-name-pattern",
+      "explicit ADR identity"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+    "exit": 1,
+    "source_commit": "7cc4b89ff041029dc6d702ad2d17676bf17421b7",
+    "observed": {
+      "tests": 2,
+      "pass": 0,
+      "fail": 2,
+      "assertions": 2,
+      "stderr_excerpt": "Unsupported record identity or record kind.",
+      "variants": [
+        "language",
+        "context-map"
+      ]
+    },
+    "after": {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "test",
+        "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.test.ts",
+        "--test-name-pattern",
+        "explicit"
+      ],
+      "exit": 0,
+      "tests": 3,
+      "assertions": 69
+    },
+    "capture_note": "The first full scoped suite lost its output consumer when the Eval worker timed out. It was not treated as proof. The final complete suite and smoke use a durable log. LSP initialization failed because no TypeScript installation was available."
+  }
+}

@@ -1,46 +1,48 @@
 ---
 schemaVersion: worktree-pr-draft/v1
 workflow_id: skill-contract-manifests-23-domain-records
-receipt_id: fix-0014
-source_commit: 7cc4b89ff041029dc6d702ad2d17676bf17421b7
-source_tree: 75f9cb82c96aee1e835009daa6fb3d2eb01c16a7
+receipt_id: fix-0020
+source_commit: 7c4f743aac5bbc31fe48cd4f75de7df4d7bc2efa
+source_tree: 19c8cd670452a7bd6387a092a620b18d12fc5ac6
 ---
-# Glossary insertion fix
+# Explicit domain identity fix
 
-## Scope and result
+## Result
 
-Ticket: tracker/tickets/skill-contract-manifests-23-domain-records.md. Initiative: tracker/initiatives/skill-contract-manifests/index.md. Branch: feature/skill-contract-manifests-23-domain-records. Base: master.
+Resolved DOMAIN-SPEC-004, P2, NO ADR. Recognised explicit identifiers now select the family for validation. Only absent identities use historical prose classification. Canonical paths, family/path checks, identity rejection and safe lossless upgrades remain in force. Authored titles and Language sections no longer override a current ADR identity. Prior four resolved findings remain covered by the scoped suite.
 
-Resolved DOMAIN-SPEC-003, P2, NO ADR. Glossary append now inserts approved text inside Language before the next same-or-higher heading. Nested grouping headings stay within Language. Source ranges preserve unrelated authored bytes. Existing destination validation rejects duplicate labels before persistence. Other record families retain EOF append behavior. Prior three fixes and all historical artifacts remain unchanged.
+Ticket: tracker/tickets/skill-contract-manifests-23-domain-records.md. Branch: feature/skill-contract-manifests-23-domain-records. Base: master.
 
 ## Changed files
 
 - mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json
 - mise/conf.d/devtools-agent/bundles/matt-pocock/.claude-plugin/plugin.json
+- mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/ADR-FORMAT.md
 - mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/CHANGELOG.md
-- mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/CONTEXT-FORMAT.md
-- mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/SKILL.md
 - mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/references/contracts.md
 - mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/owner.ts
 - mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.test.ts
 
-Guidance, examples and changelog describe insertion. The commit hook changed only plugin version metadata outside domain-modeling: marketplace and Matt Pocock plugin 0.1.20 to 0.1.21. These overlapping fields are integration hazards, not a shared-owner change.
+Product changes remain inside domain-modeling. The commit hook increments only the shared marketplace and Matt Pocock plugin version from 0.1.21 to 0.1.22. These fields remain integration hazards. No shared-owner abstraction was added.
 
-## Verification
+## Validation
 
-The new public-command regression failed before the fix because duplicate Invoice was accepted. It passed after the fix: 32 assertions across historical/current records with grouped entries and same/higher trailing headings. The final scoped suite passed once on the committed source: 9 tests, 233 assertions, zero failures. Public manifest validation resolved all six definitions and three upgrades.
+Both public-command regressions failed before the fix with Unsupported record identity or record kind. The focused explicit-identity regression passed afterward: three tests and 69 assertions. The final complete scoped suite passed: 12 tests, 302 assertions, zero failures. Public manifest validation passed and resolved every declaration.
 
-Independent public shebang smoke passed append and correct on the review's historical/current trailing-Notes fixtures. Credit persisted inside Language and correct changed its definition. Duplicate Invoice rejected with byte equality. Six actual owning commands ran in isolated fixtures. All fixtures were removed. Full argv, cwd, exit status, source identities, output, persisted content and source-file checksums are in [validation evidence](../evidence/fix-0014/validation.json). Expected before-fix failure and rejected commands remain recorded.
+Actual owning shebang commands exercised both current ADR prose variants on canonical numbered paths. Check, read, status and exclusive create passed. Status changed only its scalar value. Metadata, comments, links and decision prose stayed exact. Unknown and mixed identities and valid-family/path mismatches rejected with byte equality. Rejected creation left targets absent. Twenty-six owning commands ran in isolated fixtures; fixtures were removed. Historical detection remains covered by the regressions and prior current/historical operations remain covered by the suite.
 
-## History and references
+The initial full-suite output consumer timed out; its unobserved outcome is not proof. The durable final run above completed successfully. LSP could not initialize because the workspace has no TypeScript installation. Full final argv, cwd, exit status, output and byte assertions are in [validation evidence](../evidence/fix-0020/validation.json). Source hashes bind exercised files to this commit.
 
-[implementation-0002](../../events/implementation-0002.yaml) established the original implementation. [review-0005](../../events/review-0005.yaml) recorded the first failure. [fix-0008](../../events/fix-0008.yaml) and [fix-complete-0009](../../events/fix-complete-0009.yaml) retain the previous three fixes. [review-0011](../../events/review-0011.yaml) and its [immutable review](../reviews/review-review-0011.md) identify this finding. [fix-start-0013](../../events/fix-start-0013.yaml) authorises attempt 2. [fix-0014](../../events/fix-0014.yaml) records this result. The [prior snapshot](pr-draft-fix-0008.md) remains unchanged.
+## Canonical references
 
-State: FIXED. Latest review verdict for this new source: null. Resolved finding IDs: DOMAIN-SPEC-003. Unresolved finding IDs: none. Questions: none. Fresh independent review remains required. No review, rebase, merge, push or ticket completion occurred.
+[Consumed review](../../events/review-0017.yaml), [immutable finding](../reviews/review-review-0017.md), [parent authorization](../../events/fix-start-0019.yaml), [fix result](../../events/fix-0020.yaml), [prior snapshot](pr-draft-fix-0014.md). Existing receipts and snapshots remain unchanged.
+
+State: FIXED. Latest review verdict: null. Resolved finding IDs: DOMAIN-SPEC-004. Unresolved finding IDs: none. Questions: none. No new phase, review launch, rebase, merge, push or tracker change occurred. Parent owns validation, acknowledgement, tab closure and phase completion.
 
 ## Resources
 
-No services or child agents were started. All command processes were awaited. Parent validation, acknowledgement, tab closure and phase completion remain with the parent.
+No services or child agents were launched. CLI commands have stopped. The temporary validation harness and fixtures were removed after evidence capture.
+
 
 
 ## Parent validation fix-complete-0015
@@ -53,3 +55,5 @@ Verified [fix-0014](../events/fix-0014.yaml) and [parent completion](../events/f
 Verdict: **FAILURE** for source `7cc4b89ff041029dc6d702ad2d17676bf17421b7`. Standards: zero blockers. Spec: DOMAIN-SPEC-004 P2. Earlier DOMAIN-STD-001 and DOMAIN-SPEC-001/002/003 resolved. See [immutable review](../artifacts/reviews/review-review-0017.md), [result](../events/review-0017.yaml), [completion](../events/review-complete-0018.yaml) and [validation](../artifacts/evidence/review-0017/validation.json).
 
 Nine tests/233 assertions and public manifest validation pass; real ADR fixtures expose explicit-identity interpretation failure. Source unchanged. Reviewer and axis tabs closed; process shutdown confirmed after approved cleanup. Next action: fix current finding. No merge or push.
+
+
