@@ -1,0 +1,95 @@
+{
+  "authorization": {
+    "from": "t2xf",
+    "decision": "User selected Clean up owned review processes",
+    "scope": "Current resolution review d326c112-f2f5-4d9a-90a7-a6b2a73c8877 and its axis children only",
+    "pid": 1680354,
+    "boot_id": "5991de78-8389-4819-a4c0-3afc5e717e55",
+    "start_ticks": "21319216",
+    "verified_state": "T",
+    "signals": [
+      "SIGTERM",
+      "SIGCONT"
+    ],
+    "signal_exit_code": 0
+  },
+  "axes": [
+    {
+      "axis": "Standards",
+      "run_id": "1888ed3b-e509-4e34-8d36-3750013b8a27",
+      "normal_closure": "{\"address\":\"t313\",\"argv\":[\"/usr/bin/zsh\",\"-ic\",\"\\\"$@\\\"; exec \\\"$0\\\" -i\",\"/usr/bin/zsh\",\"env\",\"-u\",\"RESULT_DELIVERY_CONTEXT\",\"MUXER_SUBAGENT_DEPTH=2\",\"MUXER_SUBAGENT_RUN_ID=1888ed3b-e509-4e34-8d36-3750013b8a27\",\"MUXER_SUBAGENT_PARENT_RUN_ID=d326c112-f2f5-4d9a-90a7-a6b2a73c8877\",\"omp\",\"--\",\"@/tmp/domain-review-0029/Standards.txt\"],\"cols\":120,\"created_ms\":1796124115792,\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-23-domain-records\",\"die_with_parent\":false,\"exit_code\":1,\"finished_ms\":1796124379013,\"identity\":\"ghostty\",\"keep\":true,\"labels\":{\"herdr.seen\":\"0\",\"herdr.space\":\"spd8e64c550aefbf0b1747462185c34b10\",\"herdr.tab\":\"tb4ef6546c944e837936c1603686ec6d98\",\"where\":\"resolution-skill-contract-manifes…\n{\"removed\":\"t313\"}\n\n\n[Some lines truncated to 768 bytes. Use artifact://82:raw:1-1 to read line 1 whole]",
+      "final": {
+        "schemaVersion": "muxer-resource-report/v2",
+        "manifest": {
+          "schemaVersion": "muxer-run/v2",
+          "runId": "1888ed3b-e509-4e34-8d36-3750013b8a27",
+          "muxer": "herdr-app",
+          "agent": "omp",
+          "target": "t313",
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-23-domain-records",
+          "operationId": "1888ed3b-e509-4e34-8d36-3750013b8a27",
+          "parentRunId": "d326c112-f2f5-4d9a-90a7-a6b2a73c8877",
+          "createdAt": "2026-12-01T11:22:29.741Z"
+        },
+        "resources": {
+          "schemaVersion": "muxer-resources/v2",
+          "runId": "1888ed3b-e509-4e34-8d36-3750013b8a27",
+          "observedAt": "2026-12-01T11:26:19.725Z",
+          "processes": [
+            {
+              "pid": 1680313,
+              "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+              "startTicks": "21319215",
+              "command": "omp",
+              "parentPid": 1679740,
+              "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-23-domain-records",
+              "state": "stopped"
+            }
+          ],
+          "shutdown": "confirmed"
+        }
+      }
+    },
+    {
+      "axis": "Spec",
+      "run_id": "556f224e-d36f-40a0-ab5d-5a76a8b013d2",
+      "normal_closure": "{\"address\":\"t314\",\"argv\":[\"/usr/bin/zsh\",\"-ic\",\"\\\"$@\\\"; exec \\\"$0\\\" -i\",\"/usr/bin/zsh\",\"env\",\"-u\",\"RESULT_DELIVERY_CONTEXT\",\"MUXER_SUBAGENT_DEPTH=2\",\"MUXER_SUBAGENT_RUN_ID=556f224e-d36f-40a0-ab5d-5a76a8b013d2\",\"MUXER_SUBAGENT_PARENT_RUN_ID=d326c112-f2f5-4d9a-90a7-a6b2a73c8877\",\"omp\",\"--\",\"@/tmp/domain-review-0029/Spec.txt\"],\"cols\":120,\"created_ms\":1796124115827,\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-23-domain-records\",\"die_with_parent\":false,\"exit_code\":1,\"finished_ms\":1796124380574,\"identity\":\"ghostty\",\"keep\":true,\"labels\":{\"herdr.seen\":\"0\",\"herdr.space\":\"spd8e64c550aefbf0b1747462185c34b10\",\"herdr.tab\":\"tbb0298754eb7ecd5bd6561dc07e2beff4\",\"where\":\"resolution-skill-contract-manifests-23…\n{\"removed\":\"t314\"}\n\n\n[Some lines truncated to 768 bytes. Use artifact://85:raw:1-1 to read line 1 whole]",
+      "final": {
+        "schemaVersion": "muxer-resource-report/v2",
+        "manifest": {
+          "schemaVersion": "muxer-run/v2",
+          "runId": "556f224e-d36f-40a0-ab5d-5a76a8b013d2",
+          "muxer": "herdr-app",
+          "agent": "omp",
+          "target": "t314",
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-23-domain-records",
+          "operationId": "556f224e-d36f-40a0-ab5d-5a76a8b013d2",
+          "parentRunId": "d326c112-f2f5-4d9a-90a7-a6b2a73c8877",
+          "createdAt": "2026-12-01T11:22:29.743Z"
+        },
+        "resources": {
+          "schemaVersion": "muxer-resources/v2",
+          "runId": "556f224e-d36f-40a0-ab5d-5a76a8b013d2",
+          "observedAt": "2026-12-01T11:33:22.162Z",
+          "processes": [
+            {
+              "pid": 1680354,
+              "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+              "startTicks": "21319216",
+              "command": "omp",
+              "parentPid": 1679753,
+              "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-23-domain-records",
+              "state": "stopped"
+            }
+          ],
+          "shutdown": "confirmed"
+        }
+      }
+    }
+  ],
+  "panes_removed": [
+    "t313",
+    "t314"
+  ],
+  "reviewer_pane_parent_owned": "t312"
+}
