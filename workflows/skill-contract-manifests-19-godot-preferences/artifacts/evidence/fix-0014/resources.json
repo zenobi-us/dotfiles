@@ -1,0 +1,68 @@
+{
+  "observation": {
+    "schemaVersion": "muxer-resource-report/v2",
+    "manifest": {
+      "schemaVersion": "muxer-run/v2",
+      "runId": "b684699d-df92-4424-9a8a-412ef2cacb7d",
+      "muxer": "herdr-app",
+      "agent": "omp",
+      "target": "t2yf",
+      "createdAt": "2026-12-01T01:13:53.475Z",
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences",
+      "operationId": "b684699d-df92-4424-9a8a-412ef2cacb7d"
+    },
+    "resources": {
+      "schemaVersion": "muxer-resources/v2",
+      "runId": "b684699d-df92-4424-9a8a-412ef2cacb7d",
+      "observedAt": "2026-12-01T01:21:36.573Z",
+      "processes": [
+        {
+          "pid": 26068,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "17670984",
+          "command": "omp",
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences",
+          "state": "running"
+        },
+        {
+          "pid": 27786,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "17674607",
+          "command": "omp",
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences",
+          "state": "running"
+        },
+        {
+          "pid": 31667,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "17685736",
+          "command": "omp daemon brok",
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences",
+          "state": "running"
+        },
+        {
+          "pid": 31694,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "17685741",
+          "command": "omp",
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences",
+          "state": "running"
+        },
+        {
+          "pid": 66012,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "17717015",
+          "command": "bun",
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences",
+          "state": "running"
+        }
+      ],
+      "shutdown": "pending"
+    }
+  },
+  "services_started": [],
+  "terminal": "Retained for parent validation and closure.",
+  "signals_sent": [],
+  "source_commit": "662d61fec22157eb87a76fc8474291799872a69d",
+  "source_tree": "7b8c08a168d9cf2d6063522019a698b0590acbf0"
+}

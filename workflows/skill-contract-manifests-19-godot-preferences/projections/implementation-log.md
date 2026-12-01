@@ -27,3 +27,12 @@ Prior review-0005 FAILURE remains recorded but stale. Fresh review required. Ope
 Parent closure: [fix-complete-0009](../events/fix-complete-0009.yaml). Parent suite and owner smoke passed. Fixer terminal closed; owned process shutdown confirmed. Transport acknowledged. Source remains `718bd1df693d564556b37c13cbb68b8bcf439a44`; fresh review required.
 
 Review 2: [review-0011](../events/review-0011.yaml) is FAILURE for unchanged source `718bd1df693d564556b37c13cbb68b8bcf439a44`. Prior SPEC-1/SPEC-2 are resolved; SPEC-3 remains blocking. [Review artifact](../artifacts/reviews/review-review-0011.md). [review-complete-0012](../events/review-complete-0012.yaml) records parent validation, acknowledged delivery, and confirmed resource shutdown after approved exact-worker cleanup.
+
+
+## fix-0014
+
+[fix-0014](../events/fix-0014.yaml) resolves SPEC-3 only from [review-0011](../events/review-0011.yaml). Source 662d61fec22157eb87a76fc8474291799872a69d; tree 7b8c08a168d9cf2d6063522019a698b0590acbf0. Repository containment now covers nested Godot projects, direct HOME and symlinked state destinations. External personal storage and non-Git project behavior remain supported. Prior SPEC-1/SPEC-2 remain resolved.
+
+The unchanged acceptance probe, 10 owner tests (85 assertions), bash syntax, and three public manifest validations pass. Actual current and both untagged legacy reads/merges preserve metadata. Rejected explicit legacy/v99/collision scenarios preserve bytes. [Commands](../artifacts/evidence/fix-0014/commands.json), [persisted-content proof](../artifacts/evidence/fix-0014/persisted-content.json), and [snapshot](../artifacts/snapshots/pr-draft-fix-0014.md) bind the results. Native Windows is unverified.
+
+State FIXED. Selected unresolved findings: none. Prior FAILURE is stale; fresh independent review required. No merge, push, review success, ticket state change, or mentor restoration change. Fixer terminal t2yf stays open; no services started, no signals sent, fixer shutdown pending parent closure.

@@ -1,0 +1,414 @@
+[
+  {
+    "argv": [
+      "/home/zenobius/.local/share/mise/installs/bun/latest/bin/bun",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-mentor/scripts/../scripts/preferences.test.ts"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "18 |     return { code, out };\n19 |   }\n20 |   try { await run({ project, home, file, command }); } finally { await rm(root, { recursive: true, force: true }); }\n21 | }\n22 | \n23 | test(\"new refusal remains personal and later activation preserves it\", async () => fixture(async ({ project, file, command }) => {\n     ^\nerror: Cannot use test outside of the test runner. Run \"bun test\" to run tests.\n      at /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-mentor/scripts/preferences.test.ts:23:1\n\nBun v1.4.4 (Linux x64)\n",
+    "source_commit": "718bd1df693d564556b37c13cbb68b8bcf439a44",
+    "source_tree": "6a7f88a761747efff68f5f17f973edc9c19ea025",
+    "source_dirty": true
+  },
+  {
+    "argv": [
+      "/home/zenobius/.local/share/mise/installs/bun/latest/bin/bun",
+      "test",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-mentor/scripts/preferences.test.ts"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences",
+    "exit_code": 0,
+    "stdout": "bun test v1.4.4 (38afee6c8)\n",
+    "stderr": "\nmise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-mentor/scripts/preferences.test.ts:\n(pass) new refusal remains personal and later activation preserves it [277.96ms]\n(pass) legacy mode/level/language reads unchanged and upgrades only on merge [168.44ms]\n(pass) legacy section_offer reads unchanged and upgrades only on merge [163.18ms]\n(pass) current merge preserves nested metadata and refusal [87.50ms]\n(pass) explicit legacy tags reject reads and authorized merges without changing bytes [170.29ms]\n(pass) unknown identities, collisions, invalid fields and unsafe metadata preserve bytes [1103.44ms]\n(pass) native and Git Bash spellings share keys; relative and UNC paths fail [297.35ms]\n(pass) parent segments exposing a drive prefix create readable canonical state [1578.87ms]\n(pass) symlink state cannot overwrite another file [83.12ms]\n(pass) nested Godot projects reject repository storage and retain external personal state [429.99ms]\n\n 10 pass\n 0 fail\n 84 expect() calls\nRan 10 tests across 1 file. [4.38s]\n",
+    "source_commit": "718bd1df693d564556b37c13cbb68b8bcf439a44",
+    "source_tree": "6a7f88a761747efff68f5f17f973edc9c19ea025",
+    "source_dirty": true
+  },
+  {
+    "argv": [
+      "/home/zenobius/.local/share/mise/installs/bun/latest/bin/bun",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-19-godot-preferences/artifacts/evidence/review-0011/spec3-probe.ts"
+    ],
+    "cwd": "/tmp",
+    "exit_code": 0,
+    "stdout": "[\n  {\n    \"name\": \"direct HOME\",\n    \"argv\": [\n      \"/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun\",\n      \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-mentor/scripts/preferences.ts\",\n      \"merge\",\n      \"/tmp/godot-spec3-a5uhkX/game-repository/source\",\n      \"{\\\"mode\\\":\\\"mentor\\\"}\"\n    ],\n    \"cwd\": \"/tmp\",\n    \"HOME\": \"/tmp/godot-spec3-a5uhkX/game-repository/personal\",\n    \"exit_code\": 1,\n    \"expected_exit\": 1,\n    \"stdout\": \"\",\n    \"stderr\": \"Preference storage must be outside the game project and its repository.\\n\",\n    \"file\": \"/tmp/godot-spec3-a5uhkX/game-repository/personal/.godot-prompter/state/9170e37dae2cb4d3.json\",\n    \"exists\": false,\n    \"persisted\": null\n  },\n  {\n    \"name\": \"symlinked state directory\",\n    \"argv\": [\n      \"/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun\",\n      \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-mentor/scripts/preferences.ts\",\n      \"merge\",\n      \"/tmp/godot-spec3-a5uhkX/game-repository/source\",\n      \"{\\\"mode\\\":\\\"mentor\\\"}\"\n    ],\n    \"cwd\": \"/tmp\",\n    \"HOME\": \"/tmp/godot-spec3-a5uhkX/external-home\",\n    \"exit_code\": 1,\n    \"expected_exit\": 1,\n    \"stdout\": \"\",\n    \"stderr\": \"Preference storage must be outside the game project and its repository.\\n\",\n    \"file\": \"/tmp/godot-spec3-a5uhkX/external-home/.godot-prompter/state/9170e37dae2cb4d3.json\",\n    \"exists\": false,\n    \"persisted\": null\n  }\n]\n",
+    "stderr": "",
+    "source_commit": "718bd1df693d564556b37c13cbb68b8bcf439a44",
+    "source_tree": "6a7f88a761747efff68f5f17f973edc9c19ea025",
+    "source_dirty": true
+  },
+  {
+    "argv": [
+      "git",
+      "rev-parse",
+      "HEAD",
+      "HEAD^{tree}"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences",
+    "exit_code": 0,
+    "stdout": "662d61fec22157eb87a76fc8474291799872a69d\n7b8c08a168d9cf2d6063522019a698b0590acbf0\n",
+    "stderr": "",
+    "source_commit": "662d61fec22157eb87a76fc8474291799872a69d",
+    "source_tree": "7b8c08a168d9cf2d6063522019a698b0590acbf0"
+  },
+  {
+    "argv": [
+      "/home/zenobius/.local/share/mise/installs/bun/latest/bin/bun",
+      "test",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-mentor/scripts/preferences.test.ts"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences",
+    "exit_code": 0,
+    "stdout": "bun test v1.4.4 (38afee6c8)\n",
+    "stderr": "\nmise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-mentor/scripts/preferences.test.ts:\n(pass) new refusal remains personal and later activation preserves it [286.09ms]\n(pass) legacy mode/level/language reads unchanged and upgrades only on merge [172.12ms]\n(pass) legacy section_offer reads unchanged and upgrades only on merge [188.37ms]\n(pass) current merge preserves nested metadata and refusal [105.75ms]\n(pass) explicit legacy tags reject reads and authorized merges without changing bytes [166.64ms]\n(pass) unknown identities, collisions, invalid fields and unsafe metadata preserve bytes [1314.87ms]\n(pass) native and Git Bash spellings share keys; relative and UNC paths fail [364.13ms]\n(pass) parent segments exposing a drive prefix create readable canonical state [1953.89ms]\n(pass) symlink state cannot overwrite another file [112.07ms]\n(pass) nested Godot projects reject repository storage and retain external personal state [519.73ms]\n\n 10 pass\n 0 fail\n 85 expect() calls\nRan 10 tests across 1 file. [5.20s]\n",
+    "source_commit": "662d61fec22157eb87a76fc8474291799872a69d",
+    "source_tree": "7b8c08a168d9cf2d6063522019a698b0590acbf0"
+  },
+  {
+    "argv": [
+      "/home/zenobius/.local/share/mise/installs/bun/latest/bin/bun",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-19-godot-preferences/artifacts/evidence/review-0011/spec3-probe.ts"
+    ],
+    "cwd": "/tmp",
+    "exit_code": 0,
+    "stdout": "[\n  {\n    \"name\": \"direct HOME\",\n    \"argv\": [\n      \"/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun\",\n      \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-mentor/scripts/preferences.ts\",\n      \"merge\",\n      \"/tmp/godot-spec3-3tdP9F/game-repository/source\",\n      \"{\\\"mode\\\":\\\"mentor\\\"}\"\n    ],\n    \"cwd\": \"/tmp\",\n    \"HOME\": \"/tmp/godot-spec3-3tdP9F/game-repository/personal\",\n    \"exit_code\": 1,\n    \"expected_exit\": 1,\n    \"stdout\": \"\",\n    \"stderr\": \"Preference storage must be outside the game project and its repository.\\n\",\n    \"file\": \"/tmp/godot-spec3-3tdP9F/game-repository/personal/.godot-prompter/state/aa5e1e3da211b59b.json\",\n    \"exists\": false,\n    \"persisted\": null\n  },\n  {\n    \"name\": \"symlinked state directory\",\n    \"argv\": [\n      \"/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun\",\n      \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-mentor/scripts/preferences.ts\",\n      \"merge\",\n      \"/tmp/godot-spec3-3tdP9F/game-repository/source\",\n      \"{\\\"mode\\\":\\\"mentor\\\"}\"\n    ],\n    \"cwd\": \"/tmp\",\n    \"HOME\": \"/tmp/godot-spec3-3tdP9F/external-home\",\n    \"exit_code\": 1,\n    \"expected_exit\": 1,\n    \"stdout\": \"\",\n    \"stderr\": \"Preference storage must be outside the game project and its repository.\\n\",\n    \"file\": \"/tmp/godot-spec3-3tdP9F/external-home/.godot-prompter/state/aa5e1e3da211b59b.json\",\n    \"exists\": false,\n    \"persisted\": null\n  }\n]\n",
+    "stderr": "",
+    "source_commit": "662d61fec22157eb87a76fc8474291799872a69d",
+    "source_tree": "7b8c08a168d9cf2d6063522019a698b0590acbf0"
+  },
+  {
+    "argv": [
+      "bash",
+      "-n",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-mentor/../project/scripts/session_start.sh"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "",
+    "source_commit": "662d61fec22157eb87a76fc8474291799872a69d",
+    "source_tree": "7b8c08a168d9cf2d6063522019a698b0590acbf0"
+  },
+  {
+    "argv": [
+      "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+      "validate",
+      "--skill",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-mentor/../godot-mentor"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences",
+    "exit_code": 0,
+    "stdout": "{\n  \"manifest\": {\n    \"schemaVersion\": \"skill-contract-manifest/v1\",\n    \"produces\": [\n      \"godot-project-preferences/v1\"\n    ],\n    \"accepts\": [\n      \"godot-project-preferences/v1\",\n      \"godot-project-preferences-legacy/v1\"\n    ],\n    \"contracts\": {\n      \"godot-project-preferences/v1\": \"file:references/preferences.md\",\n      \"godot-project-preferences-legacy/v1\": \"file:references/preferences-legacy.md\"\n    },\n    \"upgrades\": [\n      {\n        \"from\": \"godot-project-preferences-legacy/v1\",\n        \"to\": \"godot-project-preferences/v1\",\n        \"procedure\": \"file:references/upgrade-preferences.md\"\n      }\n    ]\n  },\n  \"definitions\": {\n    \"godot-project-preferences/v1\": {\n      \"reference\": \"file:references/preferences.md\",\n      \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-mentor/references/preferences.md\",\n      \"content\": \"# Godot project preferences v1\\n\\nThe godot-mentor skill owns `godot-project-preferences/v1`. Use `scripts/preferences.ts` from the installed owner directory. Resolve that directory from its SKILL.md location. Commands accept any working directory and use the current user's home directory.\\n\\n## Identity and storage\\n\\nCanonicalize project paths lexically. Convert backslashes to forward slashes and Git Bash `/c/` prefixes to `C:/`. Uppercase the drive letter. Collapse repeated separators, dot segments, and parent segments. If this exposes a Git Bash drive prefix, convert that prefix too. Normalization must be idempotent: /tmp/../c/game and /c/game both become C:/game. Remove trailing separators except at filesystem roots. Require an absolute POSIX path or a native drive path. Reject UNC paths and NUL characters. Preserve component case, Unicode spelling, and symlink spelling. Do not resolve symlinks: project aliases deliberately have separate preference identities. Pass the project root, not a child directory.\\n\\nValidate each complete new record before opening its destination. Hash the UTF-8 canonical project path without a newline with SHA-256. Use the first 16 lowercase hexadecimal characters. Store `<key>.json` only under `~/.godot-prompter/state/`. Before creating state, the command resolves the physical destination and rejects storage inside the selected project or its containing Git repository. It checks existing symlink ancestors too. For non-Git projects, the selected-project guard still applies. For example, if /games/demo/source/project.godot belongs to /games/demo, HOME=/games/demo/personal is rejected. An external HOME whose state directory links into /games/demo is also rejected. Use an external HOME with storage physically outside both boundaries. Project identity and its storage key remain lexical.\\n\\nOn every read and mutation, require exact equality between the stored `project` and requested canonical path. A filename match alone proves nothing. Reject collisions without overwriting or relocating the file. Refuse final-component symlinks, hard links, and nonregular files.\\n\\n## Content\\n\\nJSON object with `schemaVersion: godot-project-preferences/v1` and canonical `project`. At least one preference field must be present. Fields may be absent when only the instructions offer has been answered.\\n\\n| Field | Allowed values | Meaning when present | Meaning when absent |\\n| --- | --- | --- | --- |\\n| project | Canonical absolute path | Project identity and collision guard | Invalid |\\n| mode | mentor, normal | Apply or stop the five teaching beats | Normal delivery |\\n| level | beginner, intermediate | Teaching detail | Ask once when activating mentor mode |\\n| language | gdscript, csharp | Leading example language, not project engine language | GDScript leads |\\n| section_offer | declined | User refused the instructions section | No stored refusal; check instructions before offering |\\n\\nUnknown keys are developer-authored metadata. Preserve them, including nested values. Do not store engine version or renderer here. A `schema` field is not an alias for `schemaVersion`. Explicit unknown or malformed identities fail; they never use legacy detection. Numeric metadata must survive JSON parsing and serialization exactly; otherwise mutation stops. An `immutable: true` record can be read but cannot be changed.\\n\\n## Owner operations\\n\\nRun the installed entrypoint by absolute path; its mise shebang selects Bun. The shared skill-contracts skill must be installed with this owner.\\n\\n```sh\\n\\\"$GODOT_MENTOR_ROOT/scripts/preferences.ts\\\" read \\\"$PROJECT\\\"\\n\\\"$GODOT_MENTOR_ROOT/scripts/preferences.ts\\\" read \\\"$PROJECT\\\" section_offer\\n# Only after the user asks to activate teaching and selects the level:\\n\\\"$GODOT_MENTOR_ROOT/scripts/preferences.ts\\\" merge \\\"$PROJECT\\\" '{\\\"mode\\\":\\\"mentor\\\",\\\"level\\\":\\\"beginner\\\",\\\"language\\\":\\\"gdscript\\\"}'\\n# Only after the user refuses the instructions section:\\n\\\"$GODOT_MENTOR_ROOT/scripts/preferences.ts\\\" merge \\\"$PROJECT\\\" '{\\\"section_offer\\\":\\\"declined\\\"}'\\n# Only after the user asks to stop teaching:\\n\\\"$GODOT_MENTOR_ROOT/scripts/preferences.ts\\\" merge \\\"$PROJECT\\\" '{\\\"mode\\\":\\\"normal\\\"}'\\n```\\n\\n`path PROJECT` prints the storage path. `read PROJECT` prints the stored object or JSON null when absent. A field read prints its value or an empty line when absent. Reads never add defaults or upgrade state. `merge` accepts only the four preference fields and their allowed values. It preserves all other keys. New records use v1. Existing records use the shared safe-upgrade writer before mutation. Output is the resulting stored object. Exit 0 means the operation completed; exit 1 means rejection or a reported persistence/cleanup error. Authorization comes from the calling workflow, not the command name.\\n\\nThe shell project reader uses this command. Brainstorming uses it to read and save refusal. The TypeScript session hook does not currently restore mentor state; this contract does not change that behavior.\\n\\n## Inventory\\n\\n| Boundary | Input/output | Owner and validator | Compatibility and upgrades |\\n| --- | --- | --- | --- |\\n| Personal preference JSON | Mentor and brainstorming read/write; project reads | godot-mentor, scripts/state.ts | Current v1 and exactly detected unversioned legacy; declared legacy-to-v1 upgrade |\\n| Owner stdout object | Stored preference object or null | Same owner and definition | No independent record family |\\n| Field/path stdout | Plain command projection | Owner command | Not a persistent record |\\n| Teaching prose, design examples, plans | Human guidance | Existing skills | No structural consumer; exempt |\\n| project.godot and host hook envelopes | Existing external boundaries | Godot and host owners | Unchanged in this slice; no competing definition |\\n\"\n    },\n    \"godot-project-preferences-legacy/v1\": {\n      \"reference\": \"file:references/preferences-legacy.md\",\n      \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-mentor/references/preferences-legacy.md\",\n      \"content\": \"# Historical Godot project preferences\\n\\nThe godot-mentor skill owns `godot-project-preferences-legacy/v1`. This identifier names an unversioned historical shape, not a produced output. No schemaVersion or schema field is present. The object has a canonical project field and at least one valid mode, level, language, or section_offer field. Allowed values and meanings match [current preferences](preferences.md). Unknown keys remain authored metadata.\\n\\nThe explicit legacy detector accepts exactly this shape. Projectless refusal files cannot prove collision identity and are rejected. Noncanonical project paths require a user decision; do not silently relocate or rewrite them. An explicit legacy identifier is not supported on disk. Read-only operations preserve original bytes. An authorized merge uses the declared lossless upgrade before it applies the requested fields.\\n\"\n    }\n  },\n  \"procedures\": [\n    {\n      \"reference\": \"file:references/upgrade-preferences.md\",\n      \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-mentor/references/upgrade-preferences.md\",\n      \"content\": \"# Upgrade historical preferences\\n\\nProcedure from `godot-project-preferences-legacy/v1` to `godot-project-preferences/v1`, owned by godot-mentor.\\n\\nUse the installed `scripts/owner.ts` adapter through the shared skill-contracts safeUpgrade API. Validate the legacy shape and canonical project identity first. Copy every existing field unchanged and add only `schemaVersion: godot-project-preferences/v1`. Compare preserved content without schemaVersion. Validate the destination before applying the authorized preference merge and before committing bytes. This procedure does not grant mutation authority.\\n\\nOnly mutable personal state at the project-derived filename can be changed. Reject unknown identities, unsupported shapes, collisions, immutable records, and metadata that cannot round-trip. Rejections preserve the source bytes. Read-only operations never call this procedure. No bulk conversion is exposed by the preference command.\\n\"\n    }\n  ]\n}\n",
+    "stderr": "",
+    "source_commit": "662d61fec22157eb87a76fc8474291799872a69d",
+    "source_tree": "7b8c08a168d9cf2d6063522019a698b0590acbf0"
+  },
+  {
+    "argv": [
+      "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+      "validate",
+      "--skill",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-mentor/../godot-brainstorming"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences",
+    "exit_code": 0,
+    "stdout": "{\n  \"manifest\": {\n    \"schemaVersion\": \"skill-contract-manifest/v1\",\n    \"produces\": [\n      \"godot-project-preferences/v1\"\n    ],\n    \"accepts\": [\n      \"godot-project-preferences/v1\",\n      \"godot-project-preferences-legacy/v1\"\n    ],\n    \"contracts\": {\n      \"godot-project-preferences/v1\": \"file:../godot-mentor/references/preferences.md\",\n      \"godot-project-preferences-legacy/v1\": \"file:../godot-mentor/references/preferences-legacy.md\"\n    },\n    \"upgrades\": []\n  },\n  \"definitions\": {\n    \"godot-project-preferences/v1\": {\n      \"reference\": \"file:../godot-mentor/references/preferences.md\",\n      \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-mentor/references/preferences.md\",\n      \"content\": \"# Godot project preferences v1\\n\\nThe godot-mentor skill owns `godot-project-preferences/v1`. Use `scripts/preferences.ts` from the installed owner directory. Resolve that directory from its SKILL.md location. Commands accept any working directory and use the current user's home directory.\\n\\n## Identity and storage\\n\\nCanonicalize project paths lexically. Convert backslashes to forward slashes and Git Bash `/c/` prefixes to `C:/`. Uppercase the drive letter. Collapse repeated separators, dot segments, and parent segments. If this exposes a Git Bash drive prefix, convert that prefix too. Normalization must be idempotent: /tmp/../c/game and /c/game both become C:/game. Remove trailing separators except at filesystem roots. Require an absolute POSIX path or a native drive path. Reject UNC paths and NUL characters. Preserve component case, Unicode spelling, and symlink spelling. Do not resolve symlinks: project aliases deliberately have separate preference identities. Pass the project root, not a child directory.\\n\\nValidate each complete new record before opening its destination. Hash the UTF-8 canonical project path without a newline with SHA-256. Use the first 16 lowercase hexadecimal characters. Store `<key>.json` only under `~/.godot-prompter/state/`. Before creating state, the command resolves the physical destination and rejects storage inside the selected project or its containing Git repository. It checks existing symlink ancestors too. For non-Git projects, the selected-project guard still applies. For example, if /games/demo/source/project.godot belongs to /games/demo, HOME=/games/demo/personal is rejected. An external HOME whose state directory links into /games/demo is also rejected. Use an external HOME with storage physically outside both boundaries. Project identity and its storage key remain lexical.\\n\\nOn every read and mutation, require exact equality between the stored `project` and requested canonical path. A filename match alone proves nothing. Reject collisions without overwriting or relocating the file. Refuse final-component symlinks, hard links, and nonregular files.\\n\\n## Content\\n\\nJSON object with `schemaVersion: godot-project-preferences/v1` and canonical `project`. At least one preference field must be present. Fields may be absent when only the instructions offer has been answered.\\n\\n| Field | Allowed values | Meaning when present | Meaning when absent |\\n| --- | --- | --- | --- |\\n| project | Canonical absolute path | Project identity and collision guard | Invalid |\\n| mode | mentor, normal | Apply or stop the five teaching beats | Normal delivery |\\n| level | beginner, intermediate | Teaching detail | Ask once when activating mentor mode |\\n| language | gdscript, csharp | Leading example language, not project engine language | GDScript leads |\\n| section_offer | declined | User refused the instructions section | No stored refusal; check instructions before offering |\\n\\nUnknown keys are developer-authored metadata. Preserve them, including nested values. Do not store engine version or renderer here. A `schema` field is not an alias for `schemaVersion`. Explicit unknown or malformed identities fail; they never use legacy detection. Numeric metadata must survive JSON parsing and serialization exactly; otherwise mutation stops. An `immutable: true` record can be read but cannot be changed.\\n\\n## Owner operations\\n\\nRun the installed entrypoint by absolute path; its mise shebang selects Bun. The shared skill-contracts skill must be installed with this owner.\\n\\n```sh\\n\\\"$GODOT_MENTOR_ROOT/scripts/preferences.ts\\\" read \\\"$PROJECT\\\"\\n\\\"$GODOT_MENTOR_ROOT/scripts/preferences.ts\\\" read \\\"$PROJECT\\\" section_offer\\n# Only after the user asks to activate teaching and selects the level:\\n\\\"$GODOT_MENTOR_ROOT/scripts/preferences.ts\\\" merge \\\"$PROJECT\\\" '{\\\"mode\\\":\\\"mentor\\\",\\\"level\\\":\\\"beginner\\\",\\\"language\\\":\\\"gdscript\\\"}'\\n# Only after the user refuses the instructions section:\\n\\\"$GODOT_MENTOR_ROOT/scripts/preferences.ts\\\" merge \\\"$PROJECT\\\" '{\\\"section_offer\\\":\\\"declined\\\"}'\\n# Only after the user asks to stop teaching:\\n\\\"$GODOT_MENTOR_ROOT/scripts/preferences.ts\\\" merge \\\"$PROJECT\\\" '{\\\"mode\\\":\\\"normal\\\"}'\\n```\\n\\n`path PROJECT` prints the storage path. `read PROJECT` prints the stored object or JSON null when absent. A field read prints its value or an empty line when absent. Reads never add defaults or upgrade state. `merge` accepts only the four preference fields and their allowed values. It preserves all other keys. New records use v1. Existing records use the shared safe-upgrade writer before mutation. Output is the resulting stored object. Exit 0 means the operation completed; exit 1 means rejection or a reported persistence/cleanup error. Authorization comes from the calling workflow, not the command name.\\n\\nThe shell project reader uses this command. Brainstorming uses it to read and save refusal. The TypeScript session hook does not currently restore mentor state; this contract does not change that behavior.\\n\\n## Inventory\\n\\n| Boundary | Input/output | Owner and validator | Compatibility and upgrades |\\n| --- | --- | --- | --- |\\n| Personal preference JSON | Mentor and brainstorming read/write; project reads | godot-mentor, scripts/state.ts | Current v1 and exactly detected unversioned legacy; declared legacy-to-v1 upgrade |\\n| Owner stdout object | Stored preference object or null | Same owner and definition | No independent record family |\\n| Field/path stdout | Plain command projection | Owner command | Not a persistent record |\\n| Teaching prose, design examples, plans | Human guidance | Existing skills | No structural consumer; exempt |\\n| project.godot and host hook envelopes | Existing external boundaries | Godot and host owners | Unchanged in this slice; no competing definition |\\n\"\n    },\n    \"godot-project-preferences-legacy/v1\": {\n      \"reference\": \"file:../godot-mentor/references/preferences-legacy.md\",\n      \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-mentor/references/preferences-legacy.md\",\n      \"content\": \"# Historical Godot project preferences\\n\\nThe godot-mentor skill owns `godot-project-preferences-legacy/v1`. This identifier names an unversioned historical shape, not a produced output. No schemaVersion or schema field is present. The object has a canonical project field and at least one valid mode, level, language, or section_offer field. Allowed values and meanings match [current preferences](preferences.md). Unknown keys remain authored metadata.\\n\\nThe explicit legacy detector accepts exactly this shape. Projectless refusal files cannot prove collision identity and are rejected. Noncanonical project paths require a user decision; do not silently relocate or rewrite them. An explicit legacy identifier is not supported on disk. Read-only operations preserve original bytes. An authorized merge uses the declared lossless upgrade before it applies the requested fields.\\n\"\n    }\n  },\n  \"procedures\": []\n}\n",
+    "stderr": "",
+    "source_commit": "662d61fec22157eb87a76fc8474291799872a69d",
+    "source_tree": "7b8c08a168d9cf2d6063522019a698b0590acbf0"
+  },
+  {
+    "argv": [
+      "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+      "validate",
+      "--skill",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-mentor/../project"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences",
+    "exit_code": 0,
+    "stdout": "{\n  \"manifest\": {\n    \"schemaVersion\": \"skill-contract-manifest/v1\",\n    \"produces\": [],\n    \"accepts\": [\n      \"godot-project-preferences/v1\",\n      \"godot-project-preferences-legacy/v1\"\n    ],\n    \"contracts\": {\n      \"godot-project-preferences/v1\": \"file:../godot-mentor/references/preferences.md\",\n      \"godot-project-preferences-legacy/v1\": \"file:../godot-mentor/references/preferences-legacy.md\"\n    },\n    \"upgrades\": []\n  },\n  \"definitions\": {\n    \"godot-project-preferences/v1\": {\n      \"reference\": \"file:../godot-mentor/references/preferences.md\",\n      \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-mentor/references/preferences.md\",\n      \"content\": \"# Godot project preferences v1\\n\\nThe godot-mentor skill owns `godot-project-preferences/v1`. Use `scripts/preferences.ts` from the installed owner directory. Resolve that directory from its SKILL.md location. Commands accept any working directory and use the current user's home directory.\\n\\n## Identity and storage\\n\\nCanonicalize project paths lexically. Convert backslashes to forward slashes and Git Bash `/c/` prefixes to `C:/`. Uppercase the drive letter. Collapse repeated separators, dot segments, and parent segments. If this exposes a Git Bash drive prefix, convert that prefix too. Normalization must be idempotent: /tmp/../c/game and /c/game both become C:/game. Remove trailing separators except at filesystem roots. Require an absolute POSIX path or a native drive path. Reject UNC paths and NUL characters. Preserve component case, Unicode spelling, and symlink spelling. Do not resolve symlinks: project aliases deliberately have separate preference identities. Pass the project root, not a child directory.\\n\\nValidate each complete new record before opening its destination. Hash the UTF-8 canonical project path without a newline with SHA-256. Use the first 16 lowercase hexadecimal characters. Store `<key>.json` only under `~/.godot-prompter/state/`. Before creating state, the command resolves the physical destination and rejects storage inside the selected project or its containing Git repository. It checks existing symlink ancestors too. For non-Git projects, the selected-project guard still applies. For example, if /games/demo/source/project.godot belongs to /games/demo, HOME=/games/demo/personal is rejected. An external HOME whose state directory links into /games/demo is also rejected. Use an external HOME with storage physically outside both boundaries. Project identity and its storage key remain lexical.\\n\\nOn every read and mutation, require exact equality between the stored `project` and requested canonical path. A filename match alone proves nothing. Reject collisions without overwriting or relocating the file. Refuse final-component symlinks, hard links, and nonregular files.\\n\\n## Content\\n\\nJSON object with `schemaVersion: godot-project-preferences/v1` and canonical `project`. At least one preference field must be present. Fields may be absent when only the instructions offer has been answered.\\n\\n| Field | Allowed values | Meaning when present | Meaning when absent |\\n| --- | --- | --- | --- |\\n| project | Canonical absolute path | Project identity and collision guard | Invalid |\\n| mode | mentor, normal | Apply or stop the five teaching beats | Normal delivery |\\n| level | beginner, intermediate | Teaching detail | Ask once when activating mentor mode |\\n| language | gdscript, csharp | Leading example language, not project engine language | GDScript leads |\\n| section_offer | declined | User refused the instructions section | No stored refusal; check instructions before offering |\\n\\nUnknown keys are developer-authored metadata. Preserve them, including nested values. Do not store engine version or renderer here. A `schema` field is not an alias for `schemaVersion`. Explicit unknown or malformed identities fail; they never use legacy detection. Numeric metadata must survive JSON parsing and serialization exactly; otherwise mutation stops. An `immutable: true` record can be read but cannot be changed.\\n\\n## Owner operations\\n\\nRun the installed entrypoint by absolute path; its mise shebang selects Bun. The shared skill-contracts skill must be installed with this owner.\\n\\n```sh\\n\\\"$GODOT_MENTOR_ROOT/scripts/preferences.ts\\\" read \\\"$PROJECT\\\"\\n\\\"$GODOT_MENTOR_ROOT/scripts/preferences.ts\\\" read \\\"$PROJECT\\\" section_offer\\n# Only after the user asks to activate teaching and selects the level:\\n\\\"$GODOT_MENTOR_ROOT/scripts/preferences.ts\\\" merge \\\"$PROJECT\\\" '{\\\"mode\\\":\\\"mentor\\\",\\\"level\\\":\\\"beginner\\\",\\\"language\\\":\\\"gdscript\\\"}'\\n# Only after the user refuses the instructions section:\\n\\\"$GODOT_MENTOR_ROOT/scripts/preferences.ts\\\" merge \\\"$PROJECT\\\" '{\\\"section_offer\\\":\\\"declined\\\"}'\\n# Only after the user asks to stop teaching:\\n\\\"$GODOT_MENTOR_ROOT/scripts/preferences.ts\\\" merge \\\"$PROJECT\\\" '{\\\"mode\\\":\\\"normal\\\"}'\\n```\\n\\n`path PROJECT` prints the storage path. `read PROJECT` prints the stored object or JSON null when absent. A field read prints its value or an empty line when absent. Reads never add defaults or upgrade state. `merge` accepts only the four preference fields and their allowed values. It preserves all other keys. New records use v1. Existing records use the shared safe-upgrade writer before mutation. Output is the resulting stored object. Exit 0 means the operation completed; exit 1 means rejection or a reported persistence/cleanup error. Authorization comes from the calling workflow, not the command name.\\n\\nThe shell project reader uses this command. Brainstorming uses it to read and save refusal. The TypeScript session hook does not currently restore mentor state; this contract does not change that behavior.\\n\\n## Inventory\\n\\n| Boundary | Input/output | Owner and validator | Compatibility and upgrades |\\n| --- | --- | --- | --- |\\n| Personal preference JSON | Mentor and brainstorming read/write; project reads | godot-mentor, scripts/state.ts | Current v1 and exactly detected unversioned legacy; declared legacy-to-v1 upgrade |\\n| Owner stdout object | Stored preference object or null | Same owner and definition | No independent record family |\\n| Field/path stdout | Plain command projection | Owner command | Not a persistent record |\\n| Teaching prose, design examples, plans | Human guidance | Existing skills | No structural consumer; exempt |\\n| project.godot and host hook envelopes | Existing external boundaries | Godot and host owners | Unchanged in this slice; no competing definition |\\n\"\n    },\n    \"godot-project-preferences-legacy/v1\": {\n      \"reference\": \"file:../godot-mentor/references/preferences-legacy.md\",\n      \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-mentor/references/preferences-legacy.md\",\n      \"content\": \"# Historical Godot project preferences\\n\\nThe godot-mentor skill owns `godot-project-preferences-legacy/v1`. This identifier names an unversioned historical shape, not a produced output. No schemaVersion or schema field is present. The object has a canonical project field and at least one valid mode, level, language, or section_offer field. Allowed values and meanings match [current preferences](preferences.md). Unknown keys remain authored metadata.\\n\\nThe explicit legacy detector accepts exactly this shape. Projectless refusal files cannot prove collision identity and are rejected. Noncanonical project paths require a user decision; do not silently relocate or rewrite them. An explicit legacy identifier is not supported on disk. Read-only operations preserve original bytes. An authorized merge uses the declared lossless upgrade before it applies the requested fields.\\n\"\n    }\n  },\n  \"procedures\": []\n}\n",
+    "stderr": "",
+    "source_commit": "662d61fec22157eb87a76fc8474291799872a69d",
+    "source_tree": "7b8c08a168d9cf2d6063522019a698b0590acbf0"
+  },
+  {
+    "argv": [
+      "git",
+      "init",
+      "/tmp/godot-fix14-mdPDWy/game"
+    ],
+    "cwd": "/tmp",
+    "exit_code": 0,
+    "stdout": "Initialized empty Git repository in /tmp/godot-fix14-mdPDWy/game/.git/\n",
+    "stderr": "",
+    "source_commit": "662d61fec22157eb87a76fc8474291799872a69d",
+    "source_tree": "7b8c08a168d9cf2d6063522019a698b0590acbf0"
+  },
+  {
+    "argv": [
+      "/home/zenobius/.local/share/mise/installs/bun/latest/bin/bun",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-mentor/scripts/preferences.ts",
+      "read",
+      "/tmp/godot-fix14-mdPDWy/game/source"
+    ],
+    "cwd": "/tmp",
+    "exit_code": 0,
+    "stdout": "{\"project\":\"/tmp/godot-fix14-mdPDWy/game/source\",\"schemaVersion\":\"godot-project-preferences/v1\",\"mode\":\"mentor\",\"language\":\"gdscript\",\"section_offer\":\"declined\",\"extra\":{\"authored\":[\"keep\",42],\"nested\":{\"flag\":true}}}\n",
+    "stderr": "",
+    "environment": {
+      "HOME": "/tmp/godot-fix14-mdPDWy/home"
+    },
+    "source_commit": "662d61fec22157eb87a76fc8474291799872a69d",
+    "source_tree": "7b8c08a168d9cf2d6063522019a698b0590acbf0"
+  },
+  {
+    "argv": [
+      "/home/zenobius/.local/share/mise/installs/bun/latest/bin/bun",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-mentor/scripts/preferences.ts",
+      "merge",
+      "/tmp/godot-fix14-mdPDWy/game/source",
+      "{\"mode\":\"normal\",\"language\":\"csharp\"}"
+    ],
+    "cwd": "/tmp",
+    "exit_code": 0,
+    "stdout": "{\"project\":\"/tmp/godot-fix14-mdPDWy/game/source\",\"schemaVersion\":\"godot-project-preferences/v1\",\"mode\":\"normal\",\"language\":\"csharp\",\"section_offer\":\"declined\",\"extra\":{\"authored\":[\"keep\",42],\"nested\":{\"flag\":true}}}\n",
+    "stderr": "",
+    "environment": {
+      "HOME": "/tmp/godot-fix14-mdPDWy/home"
+    },
+    "source_commit": "662d61fec22157eb87a76fc8474291799872a69d",
+    "source_tree": "7b8c08a168d9cf2d6063522019a698b0590acbf0"
+  },
+  {
+    "argv": [
+      "/home/zenobius/.local/share/mise/installs/bun/latest/bin/bun",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-mentor/scripts/preferences.ts",
+      "read",
+      "/tmp/godot-fix14-mdPDWy/game/source"
+    ],
+    "cwd": "/tmp",
+    "exit_code": 0,
+    "stdout": "{\"project\":\"/tmp/godot-fix14-mdPDWy/game/source\",\"mode\":\"mentor\",\"level\":\"beginner\",\"language\":\"gdscript\",\"extra\":{\"authored\":[\"keep\",42],\"nested\":{\"flag\":true}}}\n",
+    "stderr": "",
+    "environment": {
+      "HOME": "/tmp/godot-fix14-mdPDWy/home"
+    },
+    "source_commit": "662d61fec22157eb87a76fc8474291799872a69d",
+    "source_tree": "7b8c08a168d9cf2d6063522019a698b0590acbf0"
+  },
+  {
+    "argv": [
+      "/home/zenobius/.local/share/mise/installs/bun/latest/bin/bun",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-mentor/scripts/preferences.ts",
+      "merge",
+      "/tmp/godot-fix14-mdPDWy/game/source",
+      "{\"mode\":\"normal\",\"language\":\"csharp\"}"
+    ],
+    "cwd": "/tmp",
+    "exit_code": 0,
+    "stdout": "{\"project\":\"/tmp/godot-fix14-mdPDWy/game/source\",\"mode\":\"normal\",\"level\":\"beginner\",\"language\":\"csharp\",\"extra\":{\"authored\":[\"keep\",42],\"nested\":{\"flag\":true}},\"schemaVersion\":\"godot-project-preferences/v1\"}\n",
+    "stderr": "",
+    "environment": {
+      "HOME": "/tmp/godot-fix14-mdPDWy/home"
+    },
+    "source_commit": "662d61fec22157eb87a76fc8474291799872a69d",
+    "source_tree": "7b8c08a168d9cf2d6063522019a698b0590acbf0"
+  },
+  {
+    "argv": [
+      "/home/zenobius/.local/share/mise/installs/bun/latest/bin/bun",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-mentor/scripts/preferences.ts",
+      "read",
+      "/tmp/godot-fix14-mdPDWy/game/source"
+    ],
+    "cwd": "/tmp",
+    "exit_code": 0,
+    "stdout": "{\"project\":\"/tmp/godot-fix14-mdPDWy/game/source\",\"section_offer\":\"declined\",\"extra\":{\"authored\":[\"keep\",42],\"nested\":{\"flag\":true}}}\n",
+    "stderr": "",
+    "environment": {
+      "HOME": "/tmp/godot-fix14-mdPDWy/home"
+    },
+    "source_commit": "662d61fec22157eb87a76fc8474291799872a69d",
+    "source_tree": "7b8c08a168d9cf2d6063522019a698b0590acbf0"
+  },
+  {
+    "argv": [
+      "/home/zenobius/.local/share/mise/installs/bun/latest/bin/bun",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-mentor/scripts/preferences.ts",
+      "merge",
+      "/tmp/godot-fix14-mdPDWy/game/source",
+      "{\"mode\":\"normal\",\"language\":\"csharp\"}"
+    ],
+    "cwd": "/tmp",
+    "exit_code": 0,
+    "stdout": "{\"project\":\"/tmp/godot-fix14-mdPDWy/game/source\",\"section_offer\":\"declined\",\"extra\":{\"authored\":[\"keep\",42],\"nested\":{\"flag\":true}},\"schemaVersion\":\"godot-project-preferences/v1\",\"mode\":\"normal\",\"language\":\"csharp\"}\n",
+    "stderr": "",
+    "environment": {
+      "HOME": "/tmp/godot-fix14-mdPDWy/home"
+    },
+    "source_commit": "662d61fec22157eb87a76fc8474291799872a69d",
+    "source_tree": "7b8c08a168d9cf2d6063522019a698b0590acbf0"
+  },
+  {
+    "argv": [
+      "/home/zenobius/.local/share/mise/installs/bun/latest/bin/bun",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-mentor/scripts/preferences.ts",
+      "read",
+      "/tmp/godot-fix14-mdPDWy/game/source"
+    ],
+    "cwd": "/tmp",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "Unsupported or invalid preference contract.\n",
+    "environment": {
+      "HOME": "/tmp/godot-fix14-mdPDWy/home"
+    },
+    "source_commit": "662d61fec22157eb87a76fc8474291799872a69d",
+    "source_tree": "7b8c08a168d9cf2d6063522019a698b0590acbf0"
+  },
+  {
+    "argv": [
+      "/home/zenobius/.local/share/mise/installs/bun/latest/bin/bun",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-mentor/scripts/preferences.ts",
+      "merge",
+      "/tmp/godot-fix14-mdPDWy/game/source",
+      "{\"mode\":\"normal\",\"language\":\"csharp\"}"
+    ],
+    "cwd": "/tmp",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "Failed source content validation.\n",
+    "environment": {
+      "HOME": "/tmp/godot-fix14-mdPDWy/home"
+    },
+    "source_commit": "662d61fec22157eb87a76fc8474291799872a69d",
+    "source_tree": "7b8c08a168d9cf2d6063522019a698b0590acbf0"
+  },
+  {
+    "argv": [
+      "/home/zenobius/.local/share/mise/installs/bun/latest/bin/bun",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-mentor/scripts/preferences.ts",
+      "read",
+      "/tmp/godot-fix14-mdPDWy/game/source"
+    ],
+    "cwd": "/tmp",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "Unsupported or invalid preference contract.\n",
+    "environment": {
+      "HOME": "/tmp/godot-fix14-mdPDWy/home"
+    },
+    "source_commit": "662d61fec22157eb87a76fc8474291799872a69d",
+    "source_tree": "7b8c08a168d9cf2d6063522019a698b0590acbf0"
+  },
+  {
+    "argv": [
+      "/home/zenobius/.local/share/mise/installs/bun/latest/bin/bun",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-mentor/scripts/preferences.ts",
+      "merge",
+      "/tmp/godot-fix14-mdPDWy/game/source",
+      "{\"mode\":\"normal\",\"language\":\"csharp\"}"
+    ],
+    "cwd": "/tmp",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "Unsupported explicit contract identifier; legacy detection is forbidden.\n",
+    "environment": {
+      "HOME": "/tmp/godot-fix14-mdPDWy/home"
+    },
+    "source_commit": "662d61fec22157eb87a76fc8474291799872a69d",
+    "source_tree": "7b8c08a168d9cf2d6063522019a698b0590acbf0"
+  },
+  {
+    "argv": [
+      "/home/zenobius/.local/share/mise/installs/bun/latest/bin/bun",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-mentor/scripts/preferences.ts",
+      "read",
+      "/tmp/godot-fix14-mdPDWy/game/source"
+    ],
+    "cwd": "/tmp",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "Preference project does not match the requested project; possible storage-key collision.\n",
+    "environment": {
+      "HOME": "/tmp/godot-fix14-mdPDWy/home"
+    },
+    "source_commit": "662d61fec22157eb87a76fc8474291799872a69d",
+    "source_tree": "7b8c08a168d9cf2d6063522019a698b0590acbf0"
+  },
+  {
+    "argv": [
+      "/home/zenobius/.local/share/mise/installs/bun/latest/bin/bun",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-mentor/scripts/preferences.ts",
+      "merge",
+      "/tmp/godot-fix14-mdPDWy/game/source",
+      "{\"mode\":\"normal\",\"language\":\"csharp\"}"
+    ],
+    "cwd": "/tmp",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "Immutable artifact requires a historical reader; conversion is forbidden.\n",
+    "environment": {
+      "HOME": "/tmp/godot-fix14-mdPDWy/home"
+    },
+    "source_commit": "662d61fec22157eb87a76fc8474291799872a69d",
+    "source_tree": "7b8c08a168d9cf2d6063522019a698b0590acbf0"
+  },
+  {
+    "argv": [
+      "git",
+      "status",
+      "--porcelain=v1"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences",
+    "exit_code": 0,
+    "stdout": "MM mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json\nMM mise/conf.d/devtools-agent/bundles/developer/.claude-plugin/plugin.json\n",
+    "stderr": "",
+    "source_commit": "662d61fec22157eb87a76fc8474291799872a69d",
+    "source_tree": "7b8c08a168d9cf2d6063522019a698b0590acbf0"
+  },
+  {
+    "argv": [
+      "git",
+      "status",
+      "--porcelain=v1"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "",
+    "source_commit": "662d61fec22157eb87a76fc8474291799872a69d",
+    "source_tree": "7b8c08a168d9cf2d6063522019a698b0590acbf0"
+  },
+  {
+    "argv": [
+      "git",
+      "diff-tree",
+      "--no-commit-id",
+      "--name-only",
+      "-r",
+      "662d61fec22157eb87a76fc8474291799872a69d"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences",
+    "exit_code": 0,
+    "stdout": "mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json\nmise/conf.d/devtools-agent/bundles/developer/.claude-plugin/plugin.json\nmise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-mentor/references/preferences.md\nmise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-mentor/scripts/preferences.test.ts\nmise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-mentor/scripts/preferences.ts\n",
+    "stderr": "",
+    "source_commit": "662d61fec22157eb87a76fc8474291799872a69d",
+    "source_tree": "7b8c08a168d9cf2d6063522019a698b0590acbf0"
+  },
+  {
+    "argv": [
+      "/home/zenobius/.omp/agent/bundles/agent-core/skills/muxer-subagents/scripts/router.ts",
+      "resources",
+      "b684699d-df92-4424-9a8a-412ef2cacb7d"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences",
+    "exit_code": 1,
+    "stdout": "{\"schemaVersion\":\"muxer-resource-report/v2\",\"manifest\":{\"schemaVersion\":\"muxer-run/v2\",\"runId\":\"b684699d-df92-4424-9a8a-412ef2cacb7d\",\"muxer\":\"herdr-app\",\"agent\":\"omp\",\"target\":\"t2yf\",\"createdAt\":\"2026-12-01T01:13:53.475Z\",\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences\",\"operationId\":\"b684699d-df92-4424-9a8a-412ef2cacb7d\"},\"resources\":{\"schemaVersion\":\"muxer-resources/v2\",\"runId\":\"b684699d-df92-4424-9a8a-412ef2cacb7d\",\"observedAt\":\"2026-12-01T01:21:36.573Z\",\"processes\":[{\"pid\":26068,\"bootId\":\"5991de78-8389-4819-a4c0-3afc5e717e55\",\"startTicks\":\"17670984\",\"command\":\"omp\",\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences\",\"state\":\"running\"},{\"pid\":27786,\"bootId\":\"5991de78-8389-4819-a4c0-3afc5e717e55\",\"startTicks\":\"17674607\",\"command\":\"omp\",\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences\",\"state\":\"running\"},{\"pid\":31667,\"bootId\":\"5991de78-8389-4819-a4c0-3afc5e717e55\",\"startTicks\":\"17685736\",\"command\":\"omp daemon brok\",\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences\",\"state\":\"running\"},{\"pid\":31694,\"bootId\":\"5991de78-8389-4819-a4c0-3afc5e717e55\",\"startTicks\":\"17685741\",\"command\":\"omp\",\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences\",\"state\":\"running\"},{\"pid\":66012,\"bootId\":\"5991de78-8389-4819-a4c0-3afc5e717e55\",\"startTicks\":\"17717015\",\"command\":\"bun\",\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences\",\"state\":\"running\"}],\"shutdown\":\"pending\"}}\n",
+    "stderr": "",
+    "source_commit": "662d61fec22157eb87a76fc8474291799872a69d",
+    "source_tree": "7b8c08a168d9cf2d6063522019a698b0590acbf0"
+  }
+]
