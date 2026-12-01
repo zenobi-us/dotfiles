@@ -1,0 +1,41 @@
+{
+  "schemaVersion": "skill-contract-manifest/v1",
+  "produces": [
+    "domain-glossary/v2",
+    "domain-navigation/v2",
+    "architecture-decision/v2"
+  ],
+  "accepts": [
+    "domain-glossary/v1",
+    "domain-glossary/v2",
+    "domain-navigation/v1",
+    "domain-navigation/v2",
+    "architecture-decision/v1",
+    "architecture-decision/v2"
+  ],
+  "contracts": {
+    "domain-glossary/v1": "file:references/contracts.md",
+    "domain-glossary/v2": "file:references/contracts.md",
+    "domain-navigation/v1": "file:references/contracts.md",
+    "domain-navigation/v2": "file:references/contracts.md",
+    "architecture-decision/v1": "file:references/contracts.md",
+    "architecture-decision/v2": "file:references/contracts.md"
+  },
+  "upgrades": [
+    {
+      "from": "domain-glossary/v1",
+      "to": "domain-glossary/v2",
+      "procedure": "file:references/upgrades.md"
+    },
+    {
+      "from": "domain-navigation/v1",
+      "to": "domain-navigation/v2",
+      "procedure": "file:references/upgrades.md"
+    },
+    {
+      "from": "architecture-decision/v1",
+      "to": "architecture-decision/v2",
+      "procedure": "file:references/upgrades.md"
+    }
+  ]
+}

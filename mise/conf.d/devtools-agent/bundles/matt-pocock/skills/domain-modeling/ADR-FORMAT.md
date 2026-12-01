@@ -7,6 +7,10 @@ Create the `docs/adr/` directory lazily — only when the first ADR is needed.
 ## Template
 
 ```md
+---
+schemaVersion: architecture-decision/v2
+---
+
 # {Short title of the decision}
 
 {1-3 sentences: what's the context, what did we decide, and why.}
@@ -45,3 +49,11 @@ If a decision is easy to reverse, skip it — you'll just reverse it. If it's no
 - **Deliberate deviations from the obvious path.** "We're using manual SQL instead of an ORM because X." Anything where a reasonable reader would assume the opposite. These stop the next engineer from "fixing" something that was deliberate.
 - **Constraints not visible in the code.** "We can't use AWS because of compliance requirements." "Response times must be under 200ms because of the partner API contract."
 - **Rejected alternatives when the rejection is non-obvious.** If you considered GraphQL and picked REST for subtle reasons, record it — otherwise someone will suggest GraphQL again in six months.
+
+## Versioned records
+
+New numbered ADRs declare `schemaVersion: architecture-decision/v2` in YAML frontmatter. The ADR index declares `schemaVersion: domain-navigation/v2`. The template above shows current output. Its unversioned historical form remains supported v1 input. Decision prose has no separate identity. The explicit ADR identifier selects ADR validation, including for a `## Language` section or a `# Context map` title. These words remain ordinary authored prose; unversioned input keeps historical detection rules. Use scripts/records.ts create, read, check and status as described in [Domain record contracts](references/contracts.md). Status values are `proposed`, `accepted`, `deprecated` or `superseded by ADR-NNNN`. Keep existing links, comments and decisions when changing status. Never overwrite an existing numbered ADR during creation.
+
+
+
+

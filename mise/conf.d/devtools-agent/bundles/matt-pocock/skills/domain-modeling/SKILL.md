@@ -93,3 +93,22 @@ Before reading or writing workflow or domain artifacts, use the `agent-core:shar
 
 For a write under a shared `ALIGNMENT_ROOT`, use the `agent-core:shared-context` skill to resolve tracker, workflow, source, and ADR targets. Use that skill to update the source index only after a source directory changes and to apply the publishing procedure after the write.
 Follow [ALIGNMENT-ROOT.md](../../ALIGNMENT-ROOT.md) for the complete rule.
+
+## Record operations
+
+Before creating, reading or changing a domain record, read [Domain record contracts](references/contracts.md). Use the installed scripts/records.ts command after shared-context resolves the alignment root and target. New records use v2. Read-only commands accept the documented unversioned v1 shapes without changing bytes. Authorised mutation uses the shared contract upgrader before the content change. Unknown identities and unsafe YAML stop the operation. Preserve historical records.
+
+Use create for new records, append for approved new terms or navigation links, correct for an approved correction to an existing definition, and status for an approved ADR status change. Retain original decisions. Resolve each new ADR path and update the index with a separate approved append. These operations do not grant publication authority.
+
+```sh
+OWNER=/absolute/installed/domain-modeling
+"$OWNER/scripts/records.ts" check --root "$ALIGNMENT_ROOT" --artifact CONTEXT.md
+"$OWNER/scripts/records.ts" append --root "$ALIGNMENT_ROOT" --artifact CONTEXT.md --request /absolute/approved-term.json
+"$OWNER/scripts/records.ts" correct --root "$ALIGNMENT_ROOT" --artifact CONTEXT.md --request /absolute/approved-correction.json
+"$OWNER/scripts/records.ts" status --root "$ALIGNMENT_ROOT" --artifact docs/adr/0001-example.md --request /absolute/approved-status.json
+```
+
+Glossary append inserts approved new terms inside Language, before its next same-or-higher heading. Grouped entries remain inside Language. Trailing sections remain unchanged. Duplicate canonical terms reject without writing. Navigation and ADR append still write at EOF.
+
+Append request example: `{"text":"**Invoice**:\nA request for payment after delivery.\n_Avoid_: Bill\n"}`. Correction request example: `{"term":"Invoice","from":"request for payment after delivery","to":"request for payment for delivered goods"}`. Select one literal prose span; the command preserves labels, links and comments. Status request example: `{"status":"superseded by ADR-0002"}`. Creation takes `{"content":"<complete Markdown>"}` and writes the current identity without reformatting authored content. See [upgrade rules](references/upgrades.md) for explicit conversion.
+

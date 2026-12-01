@@ -3,6 +3,10 @@
 ## Structure
 
 ```md
+---
+schemaVersion: domain-glossary/v2
+---
+
 # {Context Name}
 
 {One or two sentence description of what this context is and why it exists.}
@@ -22,6 +26,14 @@ A person or organization that places orders.
 _Avoid_: Client, buyer, account
 ```
 
+## New terms
+
+Use the owning `append` command for approved new terms. For example, `{"text":"**Credit**:\nA reduction.\n"}` inserts Credit inside Language before a trailing `## Notes` section. The term remains available to `correct`. Same-or-higher headings end Language; nested grouping headings do not. Duplicate canonical terms fail without changing the source.
+
+## Corrections
+
+Use the owning `correct` command for approved changes to existing definitions. Supply the canonical `term` and one exact, nonempty, single-line prose span as `from`, with its replacement as `to`. See [Record operations](SKILL.md#record-operations) for the command. The operation upgrades historical input safely and preserves unrelated authored bytes.
+
 ## Rules
 
 - **Be opinionated.** When multiple words exist for the same concept, pick the best one and list the others under `_Avoid_`.
@@ -38,6 +50,10 @@ Resolve `ALIGNMENT_ROOT` with the shared-context CLI before reading or writing t
 **Multiple contexts:** A `CONTEXT-MAP.md` at the active alignment root lists the contexts, where they live, and how they relate to each other:
 
 ```md
+---
+schemaVersion: domain-navigation/v2
+---
+
 # Context Map
 
 ## Contexts
@@ -60,3 +76,11 @@ The skill infers which structure applies:
 - If neither exists, create `CONTEXT.md` at the alignment root lazily when the first term is resolved
 
 When multiple contexts exist, infer which one the current topic relates to. If unclear, ask.
+
+## Versioned records
+
+New glossaries declare `schemaVersion: domain-glossary/v2` in YAML frontmatter. New context maps declare `schemaVersion: domain-navigation/v2`. Keep `type`, `title` and other authored metadata when present. The templates above show current output. Their unversioned historical forms remain supported v1 input. Use scripts/records.ts create, read, check and append as described in [Domain record contracts](references/contracts.md). Ordinary term definitions and relationship prose have no separate version. Resolve domain files below `domains/<domain>/CONTEXT.md`, not the source-tree locations in the historical map example above.
+
+
+
+
