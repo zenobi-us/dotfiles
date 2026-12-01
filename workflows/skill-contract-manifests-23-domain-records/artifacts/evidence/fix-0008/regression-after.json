@@ -1,0 +1,16 @@
+{
+  "argv": [
+    "mise",
+    "exec",
+    "--",
+    "bun",
+    "test",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.test.ts",
+    "--test-name-pattern",
+    "block status|canonical labels|approved glossary"
+  ],
+  "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+  "exit_code": 0,
+  "stdout": "bun test v1.4.4 (38afee6c8)\n",
+  "stderr": "\nmise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.test.ts:\n(pass) block status changes preserve indicators, comments, final boundaries and decision bytes [85609.04ms]\n(pass) canonical labels exclude inline emphasis and sections outside Language [4464.54ms]\n(pass) approved glossary corrections upgrade first and preserve unrelated authored content [64641.88ms]\n\n 3 pass\n 5 filtered out\n 0 fail\n 90 expect() calls\nRan 3 tests across 1 file. [155.16s]\n"
+}

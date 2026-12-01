@@ -1,0 +1,28 @@
+{
+  "source_commit": "3c8dd6be14e0b1d0a99ec197cea0fc699a739b40",
+  "source_tree": "4308990e17ca1b72d9b5d8f0152a262a82216174",
+  "checks": [
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts",
+        "status",
+        "--root",
+        "/tmp/domain-fix-smoke-NnZV9d",
+        "--artifact",
+        "docs/adr/0002-scalar.md",
+        "--request",
+        "/tmp/domain-fix-smoke-NnZV9d/request.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+      "exit_code": 1,
+      "source_commit": "3c8dd6be14e0b1d0a99ec197cea0fc699a739b40",
+      "source_tree": "4308990e17ca1b72d9b5d8f0152a262a82216174",
+      "request": {
+        "status": "accepted"
+      },
+      "stdout": "",
+      "stderr": "Record requires exactly one nonempty level-one title.\n"
+    }
+  ],
+  "fixture_removed": true
+}

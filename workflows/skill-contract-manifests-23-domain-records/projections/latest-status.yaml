@@ -2,33 +2,10 @@
   schemaVersion: worktree-latest-status/v2,
   workflow_id: skill-contract-manifests-23-domain-records,
   ticket: tracker/tickets/skill-contract-manifests-23-domain-records.md,
-  state: REVIEW_FAILED,
-  latest_receipt: review-complete-0006,
-  latest_source_commit: 0ccc07bb34f5acbddf701f287a26f171324bd014,
-  latest_source_tree: 7366e7b2f8192f52557ee88750d429955a4f69b2,
-  latest_review_verdict: FAILURE,
-  open_findings:
-    [
-      {
-          id: DOMAIN-STD-001,
-          severity: P2,
-          file: mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/owner.ts,
-          line: 116,
-          ref: artifacts/reviews/review-review-0005.md
-        },
-      {
-          id: DOMAIN-SPEC-001,
-          severity: P2,
-          file: mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts,
-          line: 24,
-          ref: artifacts/reviews/review-review-0005.md
-        },
-      {
-          id: DOMAIN-SPEC-002,
-          severity: P2,
-          file: mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/owner.ts,
-          line: 70,
-          ref: artifacts/reviews/review-review-0005.md
-        }
-    ]
+  state: FIXED,
+  latest_receipt: fix-0008,
+  latest_source_commit: 3c8dd6be14e0b1d0a99ec197cea0fc699a739b40,
+  latest_source_tree: 4308990e17ca1b72d9b5d8f0152a262a82216174,
+  latest_review_verdict: null,
+  open_findings: []
 }

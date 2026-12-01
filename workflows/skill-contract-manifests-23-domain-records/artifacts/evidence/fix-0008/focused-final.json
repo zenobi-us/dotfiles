@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "mise",
+    "exec",
+    "--",
+    "bun",
+    "test",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.test.ts"
+  ],
+  "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+  "exit_code": 0,
+  "stdout": "bun test v1.4.4 (38afee6c8)\n",
+  "stderr": "\nmise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.test.ts:\n(pass) all historical and current families preserve authored bytes through reads, conversion and append [58651.61ms]\n(pass) creation is exclusive; legacy status upgrades without changing comments, decisions or links [8199.84ms]\n(pass) unsafe input and invalid mutations leave exact source bytes [16127.84ms]\n(pass) bulk reports actual partial persistence and preserves rejected bytes [3771.00ms]\n(pass) all current producers read their minimal outputs; absent status insertion preserves decision bytes [18279.51ms]\n(pass) block status changes preserve indicators, comments, final boundaries and decision bytes [66474.53ms]\n(pass) canonical labels exclude inline emphasis and sections outside Language [3459.71ms]\n(pass) approved glossary corrections upgrade first and preserve unrelated authored content [60172.52ms]\n\n 8 pass\n 0 fail\n 201 expect() calls\nRan 8 tests across 1 file. [235.19s]\n"
+}

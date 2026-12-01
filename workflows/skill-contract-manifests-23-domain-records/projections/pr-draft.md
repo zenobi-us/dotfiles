@@ -66,3 +66,29 @@ Supporting start receipt: [start-0001](../events/start-0001.yaml).
 Verdict: **FAILURE** for source `0ccc07bb34f5acbddf701f287a26f171324bd014`. Standards: one blocking P2; Spec: two blocking P2 findings. See the [immutable review](../artifacts/reviews/review-review-0005.md), [result receipt](../events/review-0005.yaml), [parent completion](../events/review-complete-0006.yaml), and [validation evidence](../artifacts/evidence/review-0005-validation.json).
 
 Existing suite: five tests, 111 assertions passed. Public manifest validation and parent ADR smoke passed. Real CLI fixtures expose blocking defects. No source changes, fixes, merge or push. Reviewer and axis tabs closed; process shutdown confirmed after approved scoped cleanup. Next action: fix the current recorded findings.
+
+
+## Fix fix-0008 — current source
+
+This section supersedes earlier current-status statements and preserves their history. [Fix result](../events/fix-0008.yaml), [immutable snapshot](../artifacts/snapshots/pr-draft-fix-0008.md), [consumed review](../artifacts/reviews/review-review-0005.md), [parent authorisation](../events/fix-start-0007.yaml).
+
+Source: 3c8dd6be14e0b1d0a99ec197cea0fc699a739b40; tree: 4308990e17ca1b72d9b5d8f0152a262a82216174. State: FIXED. Latest review verdict for this source: null. Review history remains review-0005 FAILURE for the prior source; fresh review is required.
+
+Resolved: DOMAIN-STD-001 scalar boundaries; DOMAIN-SPEC-001 existing-definition corrections; DOMAIN-SPEC-002 canonical labels inside Language. All retain NO ADR. Unresolved findings and open questions: none.
+
+Changed files:
+- mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json
+- mise/conf.d/devtools-agent/bundles/matt-pocock/.claude-plugin/plugin.json
+- mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/CHANGELOG.md
+- mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/CONTEXT-FORMAT.md
+- mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/SKILL.md
+- mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/references/contracts.md
+- mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/owner.ts
+- mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.test.ts
+- mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts
+
+The two plugin metadata changes are hook-only 0.1.19 → 0.1.20 increments. Product changes stay inside domain-modeling.
+
+Verification: 8 tests, 201 assertions passed; public manifest validation passed; independent public smoke passed 14 commands. Rejections and unrelated authored content remained byte-identical. The initial standalone fixture-encoding failure and expected before-fix regression failures remain in immutable logs. See [focused suite](../artifacts/evidence/fix-0008/focused-final.json), [manifest](../artifacts/evidence/fix-0008/manifest-final.json), [smoke](../artifacts/evidence/fix-0008/owning-smoke-corrected-final.json), and the snapshot for complete evidence links.
+
+No review launch, merge, rebase, push or ticket completion occurred. All command processes were awaited; no services or child agents were launched. Parent completion and terminal closure remain with the parent.
