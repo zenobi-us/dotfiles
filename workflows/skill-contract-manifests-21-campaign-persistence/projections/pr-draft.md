@@ -1,15 +1,15 @@
 ---
 schemaVersion: worktree-pr-draft/v1
 workflow_id: skill-contract-manifests-21-campaign-persistence
-receipt_id: fix-complete-0039
+receipt_id: review-start-0040
 source_commit: 86b0bff21b164d97bdc497cdc9a3bce0b4b93131
 source_tree: 3e75bbfede76b1c92e7b3d0759ecb45c911fcdf0
 ---
-# Campaign persistence fix — attempt 6
+# Campaign persistence — review attempt 7
 
 ## Current source and status
 
-State: FIXED. Latest fix result: fix-0038. Branch: feature/skill-contract-manifests-21-campaign-persistence. Base: master.
+State: REVIEWING. Formal review attempt7 is active. Latest fix result: fix-0038. Branch: feature/skill-contract-manifests-21-campaign-persistence. Base: master.
 Commit: 86b0bff21b164d97bdc497cdc9a3bce0b4b93131. Tree: 3e75bbfede76b1c92e7b3d0759ecb45c911fcdf0.
 P-003 and P-010 are resolved by this source-fix claim. No selected finding remains open. The changed source requires a fresh independent formal review. No SUCCESS verdict applies. This fix does not authorize merge, rebase, push, tracker completion or integration.
 
@@ -94,3 +94,10 @@ Canonical outputs: events/fix-0038.yaml, artifacts/snapshots/pr-draft-fix-0038.m
 The publication hold was respected until domain23 owner explicitly reported finish/publication and released it. A readable temporary control file recovered dropped native message text. Campaign publication occurred once afterward; domain artifacts, plugin versions and unrelated edits stay outside exact-path metadata commits. No campaign integration, push, tracker mutation or completion.
 
 No static typecheck or live GM claim. P-003/P-010 are resolved implementation claims, not formal SUCCESS. Changed source needs a fresh independent review. All six historical formal reviews remain source-bound and unchanged.
+
+
+## Formal review attempt 7: review-start-0040
+
+[Start](../events/review-start-0040.yaml) freezes `86b0bff21b164d97bdc497cdc9a3bce0b4b93131` / tree `3e75bbfede76b1c92e7b3d0759ecb45c911fcdf0` against observed base `74886aa630fd560e8a501448316c86a43e5342b1`. A fresh reviewer checks all13 owner paths and every acceptance criterion through separate Standards and Spec axes plus real owning commands. Both full owner comparisons are byte-identical (94390 bytes; SHA256 `2f3dab0b831e23461f92e22d8080dbbe72688447a723a47ebd594369cadbb872`).
+
+Fix0038 claims P-003/P-010 resolved; its snapshot and checksum-bound evidence remain immutable. All six earlier formal verdicts stay source-bound. Review attempt7 has no verdict yet. Same parent retains the claim. Latest source sessions are stopped; no reservations, blockers or observed overlaps prevent dispatch. Domain23 publication hold is released. Unrelated edits and domain records are preserved. Source remains read-only; no integration, campaign push or ticket completion is authorized.
