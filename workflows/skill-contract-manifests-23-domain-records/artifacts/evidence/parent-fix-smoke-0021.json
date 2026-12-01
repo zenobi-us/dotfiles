@@ -1,0 +1,155 @@
+{
+  "source_commit": "7c4f743aac5bbc31fe48cd4f75de7df4d7bc2efa",
+  "source_tree": "19c8cd670452a7bd6387a092a620b18d12fc5ac6",
+  "checks": [
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts",
+        "create",
+        "--root",
+        "/tmp/domain-parent-identity-1Vp9Ua",
+        "--artifact",
+        "docs/adr/0003-language.md",
+        "--request",
+        "/tmp/domain-parent-identity-1Vp9Ua/create.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+      "exit_code": 0,
+      "stdout": "{\"artifact\":\"/tmp/domain-parent-identity-1Vp9Ua/docs/adr/0003-language.md\",\"contract\":\"architecture-decision/v2\",\"changed\":true}\n",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts",
+        "check",
+        "--root",
+        "/tmp/domain-parent-identity-1Vp9Ua",
+        "--artifact",
+        "docs/adr/0003-language.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+      "exit_code": 0,
+      "stdout": "{\"artifact\":\"/tmp/domain-parent-identity-1Vp9Ua/docs/adr/0003-language.md\",\"family\":\"architecture-decision\",\"contract\":\"architecture-decision/v2\",\"historical\":false}\n",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts",
+        "read",
+        "--root",
+        "/tmp/domain-parent-identity-1Vp9Ua",
+        "--artifact",
+        "docs/adr/0003-language.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+      "exit_code": 0,
+      "stdout": "---\nschemaVersion: architecture-decision/v2\nstatus: proposed\n# authored\ncustom: preserved\n---\n# Use Rust\n\n## Language\nWe choose Rust because memory safety matters.\n",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts",
+        "status",
+        "--root",
+        "/tmp/domain-parent-identity-1Vp9Ua",
+        "--artifact",
+        "docs/adr/0003-language.md",
+        "--request",
+        "/tmp/domain-parent-identity-1Vp9Ua/status.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+      "exit_code": 0,
+      "stdout": "{\"artifact\":\"/tmp/domain-parent-identity-1Vp9Ua/docs/adr/0003-language.md\",\"changed\":true,\"from\":\"architecture-decision/v2\",\"to\":\"architecture-decision/v2\",\"status\":\"completed\"}\n",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts",
+        "read",
+        "--root",
+        "/tmp/domain-parent-identity-1Vp9Ua",
+        "--artifact",
+        "docs/adr/0003-language.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+      "exit_code": 0,
+      "stdout": "---\nschemaVersion: architecture-decision/v2\nstatus: accepted\n# authored\ncustom: preserved\n---\n# Use Rust\n\n## Language\nWe choose Rust because memory safety matters.\n",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts",
+        "create",
+        "--root",
+        "/tmp/domain-parent-identity-1Vp9Ua",
+        "--artifact",
+        "docs/adr/0004-context-map.md",
+        "--request",
+        "/tmp/domain-parent-identity-1Vp9Ua/create.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+      "exit_code": 0,
+      "stdout": "{\"artifact\":\"/tmp/domain-parent-identity-1Vp9Ua/docs/adr/0004-context-map.md\",\"contract\":\"architecture-decision/v2\",\"changed\":true}\n",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts",
+        "check",
+        "--root",
+        "/tmp/domain-parent-identity-1Vp9Ua",
+        "--artifact",
+        "docs/adr/0004-context-map.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+      "exit_code": 0,
+      "stdout": "{\"artifact\":\"/tmp/domain-parent-identity-1Vp9Ua/docs/adr/0004-context-map.md\",\"family\":\"architecture-decision\",\"contract\":\"architecture-decision/v2\",\"historical\":false}\n",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts",
+        "read",
+        "--root",
+        "/tmp/domain-parent-identity-1Vp9Ua",
+        "--artifact",
+        "docs/adr/0004-context-map.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+      "exit_code": 0,
+      "stdout": "---\nschemaVersion: architecture-decision/v2\nstatus: proposed\n# authored\ncustom: preserved\n---\n# Context map\n\nWe retain this name because users know it.\n",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts",
+        "status",
+        "--root",
+        "/tmp/domain-parent-identity-1Vp9Ua",
+        "--artifact",
+        "docs/adr/0004-context-map.md",
+        "--request",
+        "/tmp/domain-parent-identity-1Vp9Ua/status.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+      "exit_code": 0,
+      "stdout": "{\"artifact\":\"/tmp/domain-parent-identity-1Vp9Ua/docs/adr/0004-context-map.md\",\"changed\":true,\"from\":\"architecture-decision/v2\",\"to\":\"architecture-decision/v2\",\"status\":\"completed\"}\n",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts",
+        "read",
+        "--root",
+        "/tmp/domain-parent-identity-1Vp9Ua",
+        "--artifact",
+        "docs/adr/0004-context-map.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+      "exit_code": 0,
+      "stdout": "---\nschemaVersion: architecture-decision/v2\nstatus: accepted\n# authored\ncustom: preserved\n---\n# Context map\n\nWe retain this name because users know it.\n",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+    }
+  ],
+  "summary": "Both explicit ADR prose variants create/check/read/status successfully; exact bytes preserved except approved scalar."
+}

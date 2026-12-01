@@ -57,3 +57,8 @@ Verdict: **FAILURE** for source `7cc4b89ff041029dc6d702ad2d17676bf17421b7`. Stan
 Nine tests/233 assertions and public manifest validation pass; real ADR fixtures expose explicit-identity interpretation failure. Source unchanged. Reviewer and axis tabs closed; process shutdown confirmed after approved cleanup. Next action: fix current finding. No merge or push.
 
 
+
+
+## Parent validation fix-complete-0021
+
+Verified [fix-0020](../events/fix-0020.yaml) and [completion](../events/fix-complete-0021.yaml) for source `7c4f743aac5bbc31fe48cd4f75de7df4d7bc2efa`. DOMAIN-SPEC-004 resolved; prior reviews remain historical. [Parent smoke](../artifacts/evidence/parent-fix-smoke-0021.json) confirms both explicit ADR prose variants create/check/read/status correctly while preserving unrelated bytes. Twelve tests/302 assertions and manifest validation passed. Fixer tab closed; process shutdown confirmed after scoped approved cleanup. Fresh review required; no current SUCCESS verdict, merge or push.

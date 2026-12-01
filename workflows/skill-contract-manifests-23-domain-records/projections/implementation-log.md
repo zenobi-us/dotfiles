@@ -102,3 +102,8 @@ Both prose variants failed before the fix and passed afterward. Final scoped sui
 
 Hook-only marketplace and Matt Pocock plugin version increments 0.1.21 to 0.1.22 remain integration hazards. No review launch, new phase, rebase, merge, push or tracker changes. Parent owns acknowledgement, tab closure and phase completion.
 
+
+
+## Parent validation fix-complete-0021
+
+Verified [fix-0020](../events/fix-0020.yaml) and [completion](../events/fix-complete-0021.yaml) for source `7c4f743aac5bbc31fe48cd4f75de7df4d7bc2efa`. DOMAIN-SPEC-004 resolved; prior reviews remain historical. [Parent smoke](../artifacts/evidence/parent-fix-smoke-0021.json) confirms both explicit ADR prose variants create/check/read/status correctly while preserving unrelated bytes. Twelve tests/302 assertions and manifest validation passed. Fixer tab closed; process shutdown confirmed after scoped approved cleanup. Fresh review required; no current SUCCESS verdict, merge or push.
