@@ -1,0 +1,652 @@
+{
+  "inspection": {
+    "historyValid": true,
+    "source": {
+      "state": "available",
+      "path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences",
+      "branch": "feature/skill-contract-manifests-19-godot-preferences",
+      "commit": "662d61fec22157eb87a76fc8474291799872a69d",
+      "tree": "7b8c08a168d9cf2d6063522019a698b0590acbf0",
+      "dirty": false,
+      "candidates": 1
+    },
+    "diagnostics": [],
+    "decision": {
+      "action": "review",
+      "mode": "retry",
+      "label": "Review changed source",
+      "reason": "The source changed after the recorded review, including any failed verdict. Review the current clean source before fixing or finishing.",
+      "requiredApproval": true,
+      "parentReceipt": "workflows/skill-contract-manifests-19-godot-preferences/events/fix-complete-0015.yaml",
+      "inputs": [
+        "tracker/tickets/skill-contract-manifests-19-godot-preferences.md",
+        "workflows/skill-contract-manifests-19-godot-preferences/events/fix-complete-0015.yaml",
+        "workflows/skill-contract-manifests-19-godot-preferences/artifacts/evidence/fix-0014/parent-validation.json",
+        "workflows/skill-contract-manifests-19-godot-preferences/events/fix-0014.yaml",
+        "workflows/skill-contract-manifests-19-godot-preferences/artifacts/evidence/fix-0014/commands.json",
+        "workflows/skill-contract-manifests-19-godot-preferences/artifacts/evidence/fix-0014/persisted-content.json",
+        "workflows/skill-contract-manifests-19-godot-preferences/artifacts/evidence/fix-0014/source.json",
+        "workflows/skill-contract-manifests-19-godot-preferences/artifacts/evidence/fix-0014/resources.json",
+        "workflows/skill-contract-manifests-19-godot-preferences/artifacts/snapshots/pr-draft-fix-0014.md",
+        "workflows/skill-contract-manifests-19-godot-preferences/events/fix-start-0013.yaml",
+        "workflows/skill-contract-manifests-19-godot-preferences/events/review-complete-0012.yaml",
+        "workflows/skill-contract-manifests-19-godot-preferences/artifacts/evidence/review-0011/parent-validation.json",
+        "workflows/skill-contract-manifests-19-godot-preferences/artifacts/evidence/review-0011/parent-cleanup.json",
+        "workflows/skill-contract-manifests-19-godot-preferences/events/review-0011.yaml",
+        "workflows/skill-contract-manifests-19-godot-preferences/artifacts/reviews/review-review-0011.md",
+        "workflows/skill-contract-manifests-19-godot-preferences/artifacts/evidence/review-0011/commands.json",
+        "workflows/skill-contract-manifests-19-godot-preferences/artifacts/evidence/review-0011/persisted-content.json",
+        "workflows/skill-contract-manifests-19-godot-preferences/artifacts/evidence/review-0011/source-identities.json",
+        "workflows/skill-contract-manifests-19-godot-preferences/artifacts/evidence/review-0011/source.diff",
+        "workflows/skill-contract-manifests-19-godot-preferences/artifacts/evidence/review-0011/inspection.json",
+        "workflows/skill-contract-manifests-19-godot-preferences/artifacts/evidence/review-0011/axis-launches.json",
+        "workflows/skill-contract-manifests-19-godot-preferences/artifacts/evidence/review-0011/axis-reports.json",
+        "workflows/skill-contract-manifests-19-godot-preferences/artifacts/evidence/review-0011/resources.json",
+        "workflows/skill-contract-manifests-19-godot-preferences/artifacts/evidence/review-0011/shutdown-final.json",
+        "workflows/skill-contract-manifests-19-godot-preferences/artifacts/evidence/review-0011/spec3-probe.ts",
+        "workflows/skill-contract-manifests-19-godot-preferences/events/review-start-0010.yaml",
+        "workflows/skill-contract-manifests-19-godot-preferences/events/fix-complete-0009.yaml",
+        "workflows/skill-contract-manifests-19-godot-preferences/artifacts/evidence/fix-0008/parent-validation.json",
+        "workflows/skill-contract-manifests-19-godot-preferences/events/fix-0008.yaml",
+        "workflows/skill-contract-manifests-19-godot-preferences/artifacts/evidence/fix-0008/commands.json",
+        "workflows/skill-contract-manifests-19-godot-preferences/artifacts/evidence/fix-0008/persisted-content.json",
+        "workflows/skill-contract-manifests-19-godot-preferences/artifacts/evidence/fix-0008/resources.json",
+        "workflows/skill-contract-manifests-19-godot-preferences/artifacts/evidence/fix-0008/source.json",
+        "workflows/skill-contract-manifests-19-godot-preferences/artifacts/snapshots/pr-draft-fix-0008.md",
+        "workflows/skill-contract-manifests-19-godot-preferences/events/fix-start-0007.yaml",
+        "workflows/skill-contract-manifests-19-godot-preferences/events/review-complete-0006.yaml",
+        "workflows/skill-contract-manifests-19-godot-preferences/artifacts/evidence/review-0005/parent-validation.json",
+        "workflows/skill-contract-manifests-19-godot-preferences/events/review-0005.yaml",
+        "workflows/skill-contract-manifests-19-godot-preferences/artifacts/reviews/review-review-0005.md",
+        "workflows/skill-contract-manifests-19-godot-preferences/artifacts/evidence/review-0005/commands.json",
+        "workflows/skill-contract-manifests-19-godot-preferences/artifacts/evidence/review-0005/persisted-content.json",
+        "workflows/skill-contract-manifests-19-godot-preferences/artifacts/evidence/review-0005/resources.json",
+        "workflows/skill-contract-manifests-19-godot-preferences/events/review-start-0004.yaml",
+        "workflows/skill-contract-manifests-19-godot-preferences/events/start-complete-0003.yaml",
+        "workflows/skill-contract-manifests-19-godot-preferences/artifacts/evidence/implementation-0002/parent-validation.json",
+        "workflows/skill-contract-manifests-19-godot-preferences/events/implementation-0002.yaml",
+        "workflows/skill-contract-manifests-19-godot-preferences/artifacts/evidence/implementation-0002/commands.json",
+        "workflows/skill-contract-manifests-19-godot-preferences/artifacts/evidence/implementation-0002/persisted-content.json",
+        "workflows/skill-contract-manifests-19-godot-preferences/artifacts/evidence/implementation-0002/resources.json",
+        "workflows/skill-contract-manifests-19-godot-preferences/artifacts/evidence/implementation-0002/changed-files.json",
+        "workflows/skill-contract-manifests-19-godot-preferences/artifacts/evidence/implementation-0002/typecheck-config.json",
+        "workflows/skill-contract-manifests-19-godot-preferences/artifacts/snapshots/pr-draft-implementation-0002.md",
+        "workflows/skill-contract-manifests-19-godot-preferences/events/start-0001.yaml"
+      ]
+    }
+  },
+  "coordination": {
+    "proposed": {
+      "ticket": {
+        "id": "skill-contract-manifests-19-godot-preferences",
+        "title": "Adopt contracts in shared Godot mentor preferences",
+        "documentType": "enhancement",
+        "fields": {
+          "blocked_by": [],
+          "id": "skill-contract-manifests-19-godot-preferences",
+          "parent": "skill-contract-manifests",
+          "schemaVersion": "tracker-ticket/v2",
+          "sequence": 19,
+          "title": "Adopt contracts in shared Godot mentor preferences",
+          "triage": "ready-for-agent",
+          "type": "enhancement",
+          "work_status": "claimed"
+        },
+        "ref": "tracker/tickets/skill-contract-manifests-19-godot-preferences.md",
+        "backend": "local-markdown",
+        "status": "claimed",
+        "blockedBy": [],
+        "body": "## What to build\n\ngodot-mentor owns the per-developer, per-project preference JSON. godot-brainstorming and project consume the same definition.\n\nImplement this owner-specific slice under the existing initiative. Preserve its scope limits and contract ownership.\n\n## Acceptance criteria\n\n- [ ] Define canonical project-path normalisation, the path-derived storage key, collision checks, allowed values, and the meaning of project, mode, level, language, and optional section_offer.\n- [ ] Update preference producers and readers together. Merge authorised changes without losing unrelated keys. Do not move personal preferences into a game repository.\n- [ ] Exercise actual preference reads and authorised writes with current and supported historical fixture states. Reject unsupported identities without changing the source.\n- [ ] Declare the shared owner in each affected skill manifest. Keep mentor restoration behaviour outside this ticket.\n- [ ] Declare actual produced and accepted contracts independently. Resolve every declaration through the public manifest validator. Do not invent a competing shared or external definition.\n- [ ] Update the owning guidance and examples with the delivered behaviour. Keep ordinary prose and opaque assets exempt unless actual consumers rely on their structure.\n\n## Scope boundaries\n\nKeep this slice within the named owner. Establish actual consumer requirements before adding identifiers. Historical acceptance does not imply an upgrade path. Use only declared lossless upgrades before an otherwise authorised mutation. Preserve immutable records and external formats.\n\n## Verification\n\nUse actual owning commands, not helper tests alone. Exercise current records, each explicitly supported historical input, authorised mutation where applicable, and rejected unsupported or unsafe operations. Check persisted content and byte preservation. Use isolated fixtures; do not mutate personal data, production services, or historical evidence for validation.\n\n## Evidence\n\nDerived from approved group `godot-preference-contract` in the [recovery owner assessment](../../workflows/skill-contract-manifests-18-manifest-coverage/artifacts/evidence/manifest-coverage-recovery-0006/owner-requests.json). This assessment is bound to source commit `32f03b1de98d9a5de018ab21106e22fbc6395c65`. Verify the cited producer and consumer evidence before implementation.\n\nKeep Cyberpunk/Cyberwise requests retired. Do not recreate their deleted skills.\n\n## Comments\n\n\n- 2026-11-30T08:49:25.118Z — Review FAILURE. Commit: `e286b535992582b448654b4c5975f6660f81f463`. Tree: `60d9df3edea29e36a6e73d4352ac2262c564e509`. [Review artifact](../../workflows/skill-contract-manifests-19-godot-preferences/artifacts/reviews/review-review-0005.md).\n\n- 2026-11-30T21:39:35.859068Z — Review FAILURE. Commit: `718bd1df693d564556b37c13cbb68b8bcf439a44`. Tree: `6a7f88a761747efff68f5f17f973edc9c19ea025`. [Review artifact](../../workflows/skill-contract-manifests-19-godot-preferences/artifacts/reviews/review-review-0011.md)."
+      },
+      "initiatives": [
+        {
+          "id": "skill-contract-manifests",
+          "ref": "tracker/initiatives/skill-contract-manifests/index.md"
+        }
+      ],
+      "scope": {
+        "state": "declared",
+        "plannedScope": "known",
+        "paths": [
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-brainstorming",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-mentor",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/project"
+        ],
+        "evidence": [
+          {
+            "ref": "tracker/tickets/skill-contract-manifests-19-godot-preferences.md",
+            "paths": [
+              "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-brainstorming",
+              "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-mentor",
+              "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/project"
+            ],
+            "kind": "declared"
+          }
+        ]
+      },
+      "reservations": [],
+      "ownership": "unknown",
+      "owners": [
+        {
+          "ref": "workflows/skill-contract-manifests-19-godot-preferences/events/fix-complete-0015.yaml",
+          "workspacePath": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences",
+          "sourceBranch": "feature/skill-contract-manifests-19-godot-preferences",
+          "sessionId": "01a22b6d-35d2-7429-84b0-6f16c0be159c",
+          "agent": "omp",
+          "muxer": "herdr-app",
+          "paneId": "t2wc"
+        },
+        {
+          "ref": "workflows/skill-contract-manifests-19-godot-preferences/events/fix-start-0007.yaml",
+          "workspacePath": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences",
+          "sourceBranch": "feature/skill-contract-manifests-19-godot-preferences",
+          "sessionId": "01a22b6d-35d2-7429-84b0-6f16c0be159c",
+          "agent": "omp",
+          "muxer": "herdr-app",
+          "paneId": "t2wc"
+        }
+      ],
+      "sourceObservations": [
+        {
+          "checkout": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+          "source": {
+            "state": "available",
+            "path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences",
+            "branch": "feature/skill-contract-manifests-19-godot-preferences",
+            "commit": "662d61fec22157eb87a76fc8474291799872a69d",
+            "candidates": 1
+          },
+          "errors": []
+        },
+        {
+          "checkout": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+          "source": {
+            "state": "available",
+            "path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences",
+            "branch": "feature/skill-contract-manifests-19-godot-preferences",
+            "commit": "662d61fec22157eb87a76fc8474291799872a69d",
+            "candidates": 1
+          },
+          "errors": []
+        }
+      ],
+      "receiptRefs": [
+        "workflows/skill-contract-manifests-19-godot-preferences/events/fix-complete-0015.yaml",
+        "workflows/skill-contract-manifests-19-godot-preferences/events/fix-0014.yaml",
+        "workflows/skill-contract-manifests-19-godot-preferences/events/fix-start-0013.yaml",
+        "workflows/skill-contract-manifests-19-godot-preferences/events/review-complete-0012.yaml",
+        "workflows/skill-contract-manifests-19-godot-preferences/events/review-0011.yaml",
+        "workflows/skill-contract-manifests-19-godot-preferences/events/review-start-0010.yaml",
+        "workflows/skill-contract-manifests-19-godot-preferences/events/fix-complete-0009.yaml",
+        "workflows/skill-contract-manifests-19-godot-preferences/events/fix-0008.yaml",
+        "workflows/skill-contract-manifests-19-godot-preferences/events/fix-start-0007.yaml",
+        "workflows/skill-contract-manifests-19-godot-preferences/events/review-complete-0006.yaml",
+        "workflows/skill-contract-manifests-19-godot-preferences/events/review-0005.yaml",
+        "workflows/skill-contract-manifests-19-godot-preferences/events/review-start-0004.yaml",
+        "workflows/skill-contract-manifests-19-godot-preferences/events/start-complete-0003.yaml",
+        "workflows/skill-contract-manifests-19-godot-preferences/events/implementation-0002.yaml",
+        "workflows/skill-contract-manifests-19-godot-preferences/events/start-0001.yaml"
+      ]
+    },
+    "hardBlockers": [],
+    "inventoryComplete": false,
+    "comparisons": [
+      {
+        "ticketRef": "tracker/tickets/collect-evidence-feedback-07-drafts.md",
+        "assessment": "cleanup-only",
+        "overlaps": []
+      },
+      {
+        "ticketRef": "tracker/tickets/collect-evidence-feedback-09-history.md",
+        "assessment": "cleanup-only",
+        "overlaps": []
+      },
+      {
+        "ticketRef": "tracker/tickets/herdr-context-header-filters.md",
+        "assessment": "unknown-scope",
+        "overlaps": []
+      },
+      {
+        "ticketRef": "tracker/tickets/jira-tracker-mirror-04-closure-incremental.md",
+        "assessment": "unknown-scope",
+        "overlaps": []
+      },
+      {
+        "ticketRef": "tracker/tickets/muxer-subagents-herdr-app-hc-spawn.md",
+        "assessment": "distinct-observed-paths",
+        "overlaps": []
+      },
+      {
+        "ticketRef": "tracker/tickets/muxer-subagents-herdr-app-wsl.md",
+        "assessment": "unknown-scope",
+        "overlaps": []
+      },
+      {
+        "ticketRef": "tracker/tickets/pi-ink-bridge-01-pen-prototype.md",
+        "assessment": "cleanup-only",
+        "overlaps": []
+      },
+      {
+        "ticketRef": "tracker/tickets/pi-ink-bridge-03-pair-device.md",
+        "assessment": "unknown-scope",
+        "overlaps": []
+      },
+      {
+        "ticketRef": "tracker/tickets/pi-shared-context-ux-02-initiatives.md",
+        "assessment": "unknown-scope",
+        "overlaps": []
+      },
+      {
+        "ticketRef": "tracker/tickets/pi-shared-context-ux-03-mixed-items.md",
+        "assessment": "unknown-scope",
+        "overlaps": []
+      },
+      {
+        "ticketRef": "tracker/tickets/pi-shared-context-ux-04-descriptions.md",
+        "assessment": "unknown-scope",
+        "overlaps": []
+      },
+      {
+        "ticketRef": "tracker/tickets/pi-shared-context-ux-05-events.md",
+        "assessment": "unknown-scope",
+        "overlaps": []
+      },
+      {
+        "ticketRef": "tracker/tickets/pi-shared-context-ux-06-queues.md",
+        "assessment": "unknown-scope",
+        "overlaps": []
+      },
+      {
+        "ticketRef": "tracker/tickets/skill-contract-manifests-08-worktree.md",
+        "assessment": "cleanup-only",
+        "overlaps": []
+      },
+      {
+        "ticketRef": "tracker/tickets/skill-contract-manifests-18-manifest-coverage.md",
+        "assessment": "overlap-risk",
+        "overlaps": [
+          {
+            "proposed": "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-brainstorming",
+            "active": "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-brainstorming/contracts.json"
+          },
+          {
+            "proposed": "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-mentor",
+            "active": "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-mentor/contracts.json"
+          }
+        ]
+      },
+      {
+        "ticketRef": "tracker/tickets/skill-contract-manifests-21-campaign-persistence.md",
+        "assessment": "distinct-observed-paths",
+        "overlaps": []
+      },
+      {
+        "ticketRef": "tracker/tickets/skill-contract-manifests-23-domain-records.md",
+        "assessment": "distinct-observed-paths",
+        "overlaps": []
+      },
+      {
+        "ticketRef": "tracker/tickets/worktree-receipt-recovery-04-repair.md",
+        "assessment": "unknown-scope",
+        "overlaps": []
+      }
+    ],
+    "assessmentRequired": true,
+    "errors": [
+      "/tmp/herdr-remote-cache-prototype: linked checkout identity unavailable: ENOENT: no such file or directory, realpath '/tmp/herdr-remote-cache-prototype'",
+      "tracker/tickets/collect-evidence-feedback-01-web.md: unpublished or inconsistent linked ticket copies differ from the designated context record.",
+      "tracker/tickets/collect-evidence-feedback-02-tui.md: unpublished or inconsistent linked ticket copies differ from the designated context record.",
+      "tracker/tickets/collect-evidence-feedback-03-gui.md: unpublished or inconsistent linked ticket copies differ from the designated context record.",
+      "tracker/tickets/collect-evidence-feedback-04-viewer.md: unpublished or inconsistent linked ticket copies differ from the designated context record.",
+      "tracker/tickets/collect-evidence-feedback-05-pins.md: unpublished or inconsistent linked ticket copies differ from the designated context record.",
+      "tracker/tickets/collect-evidence-feedback-06-edits.md: unpublished or inconsistent linked ticket copies differ from the designated context record.",
+      "tracker/tickets/collect-evidence-feedback-07-drafts.md: unpublished or inconsistent linked ticket copies differ from the designated context record.",
+      "tracker/tickets/collect-evidence-feedback-08-video.md: unpublished or inconsistent linked ticket copies differ from the designated context record.",
+      "tracker/tickets/collect-evidence-feedback-09-history.md: unpublished or inconsistent linked ticket copies differ from the designated context record.",
+      "tracker/tickets/collect-evidence-feedback-10-request.md: unpublished or inconsistent linked ticket copies differ from the designated context record.",
+      "tracker/tickets/herdr-context-header-filters.md: unpublished or inconsistent linked ticket copies differ from the designated context record.",
+      "tracker/tickets/herdr-context-panels.md: unpublished or inconsistent linked ticket copies differ from the designated context record.",
+      "tracker/tickets/jira-tracker-mirror-04-closure-incremental.md: unpublished or inconsistent linked ticket copies differ from the designated context record.",
+      "tracker/tickets/muxer-subagents-herdr-app-hc-spawn.md: unpublished or inconsistent linked ticket copies differ from the designated context record.",
+      "tracker/tickets/pi-ink-bridge-01-pen-prototype.md: unpublished or inconsistent linked ticket copies differ from the designated context record.",
+      "tracker/tickets/pi-ink-bridge-02-install-client.md: unpublished or inconsistent linked ticket copies differ from the designated context record.",
+      "tracker/tickets/pi-ink-bridge-03-pair-device.md: unpublished or inconsistent linked ticket copies differ from the designated context record.",
+      "tracker/tickets/skill-contract-manifests-02-historical-definitions.md: unpublished or inconsistent linked ticket copies differ from the designated context record.",
+      "tracker/tickets/skill-contract-manifests-03-safe-upgrades.md: unpublished or inconsistent linked ticket copies differ from the designated context record.",
+      "tracker/tickets/skill-contract-manifests-04-tracker.md: unpublished or inconsistent linked ticket copies differ from the designated context record.",
+      "tracker/tickets/skill-contract-manifests-05-result-delivery.md: unpublished or inconsistent linked ticket copies differ from the designated context record.",
+      "tracker/tickets/skill-contract-manifests-06-muxer-handoffs.md: unpublished or inconsistent linked ticket copies differ from the designated context record.",
+      "tracker/tickets/skill-contract-manifests-07-shared-context.md: unpublished or inconsistent linked ticket copies differ from the designated context record.",
+      "tracker/tickets/skill-contract-manifests-08-worktree.md: unpublished or inconsistent linked ticket copies differ from the designated context record.",
+      "tracker/tickets/skill-contract-manifests-09-evidence.md: unpublished or inconsistent linked ticket copies differ from the designated context record.",
+      "tracker/tickets/skill-contract-manifests-10-authoring.md: unpublished or inconsistent linked ticket copies differ from the designated context record.",
+      "tracker/tickets/skill-contract-manifests-11-artifact-sharing.md: unpublished or inconsistent linked ticket copies differ from the designated context record.",
+      "tracker/tickets/skill-contract-manifests-12-backlog-grooming.md: unpublished or inconsistent linked ticket copies differ from the designated context record.",
+      "tracker/tickets/skill-contract-manifests-13-twg-benchmark.md: unpublished or inconsistent linked ticket copies differ from the designated context record.",
+      "tracker/tickets/skill-contract-manifests-14-homeassistant.md: unpublished or inconsistent linked ticket copies differ from the designated context record.",
+      "tracker/tickets/skill-contract-manifests-15-plain-language.md: unpublished or inconsistent linked ticket copies differ from the designated context record.",
+      "tracker/tickets/skill-contract-manifests-16-web-design-metadata.md: unpublished or inconsistent linked ticket copies differ from the designated context record.",
+      "tracker/tickets/skill-contract-manifests-17-report-generation.md: unpublished or inconsistent linked ticket copies differ from the designated context record.",
+      "tracker/tickets/skill-contract-manifests-18-manifest-coverage.md: unpublished or inconsistent linked ticket copies differ from the designated context record.",
+      "tracker/tickets/skill-contract-manifests-19-godot-preferences.md: unpublished or inconsistent linked ticket copies differ from the designated context record.",
+      "tracker/tickets/skill-contract-manifests-21-campaign-persistence.md: unpublished or inconsistent linked ticket copies differ from the designated context record.",
+      "tracker/tickets/skill-contract-manifests-22-review-body-boundary.md: unpublished or inconsistent linked ticket copies differ from the designated context record.",
+      "tracker/tickets/skill-contract-manifests-23-domain-records.md: unpublished or inconsistent linked ticket copies differ from the designated context record.",
+      "tracker/tickets/worktree-receipt-recovery-01-validation.md: unpublished or inconsistent linked ticket copies differ from the designated context record.",
+      "tracker/tickets/worktree-receipt-recovery-02-identity.md: unpublished or inconsistent linked ticket copies differ from the designated context record.",
+      "tracker/tickets/worktree-receipt-recovery-03-blockers.md: unpublished or inconsistent linked ticket copies differ from the designated context record.",
+      "tracker/tickets/worktree-receipt-recovery-04-repair.md: unpublished or inconsistent linked ticket copies differ from the designated context record.",
+      "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-observed-0112.yaml: [noncanonical_goal_event_kind] Goal event kinds must use lowercase underscore-separated names; preserve this event and append an authorized reconciliation.",
+      "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-reconciled-0113.yaml: [noncanonical_goal_event_kind] Goal event kinds must use lowercase underscore-separated names; preserve this event and append an authorized reconciliation.",
+      "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-reconciled-0122.yaml: [noncanonical_goal_event_kind] Goal event kinds must use lowercase underscore-separated names; preserve this event and append an authorized reconciliation.",
+      "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-reconciled-0123.yaml: [noncanonical_goal_event_kind] Goal event kinds must use lowercase underscore-separated names; preserve this event and append an authorized reconciliation.",
+      "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-reconciled-0124.yaml: [noncanonical_goal_event_kind] Goal event kinds must use lowercase underscore-separated names; preserve this event and append an authorized reconciliation.",
+      "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-reconciled-0130.yaml: [noncanonical_goal_event_kind] Goal event kinds must use lowercase underscore-separated names; preserve this event and append an authorized reconciliation.",
+      "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-reconciled-0136.yaml: [noncanonical_goal_event_kind] Goal event kinds must use lowercase underscore-separated names; preserve this event and append an authorized reconciliation.",
+      "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-reconciled-0146.yaml: [noncanonical_goal_event_kind] Goal event kinds must use lowercase underscore-separated names; preserve this event and append an authorized reconciliation.",
+      "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-reconciled-0147.yaml: [noncanonical_goal_event_kind] Goal event kinds must use lowercase underscore-separated names; preserve this event and append an authorized reconciliation.",
+      "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-reconciled-0148.yaml: [noncanonical_goal_event_kind] Goal event kinds must use lowercase underscore-separated names; preserve this event and append an authorized reconciliation.",
+      "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-reconciled-0159.yaml: [noncanonical_goal_event_kind] Goal event kinds must use lowercase underscore-separated names; preserve this event and append an authorized reconciliation.",
+      "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-reconciled-0160.yaml: [noncanonical_goal_event_kind] Goal event kinds must use lowercase underscore-separated names; preserve this event and append an authorized reconciliation.",
+      "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-reconciled-0162.yaml: [noncanonical_goal_event_kind] Goal event kinds must use lowercase underscore-separated names; preserve this event and append an authorized reconciliation.",
+      "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-reconciled-0170.yaml: [noncanonical_goal_event_kind] Goal event kinds must use lowercase underscore-separated names; preserve this event and append an authorized reconciliation.",
+      "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-reconciled-0171.yaml: [noncanonical_goal_event_kind] Goal event kinds must use lowercase underscore-separated names; preserve this event and append an authorized reconciliation.",
+      "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-reconciled-0178.yaml: [noncanonical_goal_event_kind] Goal event kinds must use lowercase underscore-separated names; preserve this event and append an authorized reconciliation.",
+      "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-reconciled-0179.yaml: [noncanonical_goal_event_kind] Goal event kinds must use lowercase underscore-separated names; preserve this event and append an authorized reconciliation.",
+      "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-reconciled-0186.yaml: [noncanonical_goal_event_kind] Goal event kinds must use lowercase underscore-separated names; preserve this event and append an authorized reconciliation.",
+      "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-started-0111.yaml: [noncanonical_goal_event_kind] Goal event kinds must use lowercase underscore-separated names; preserve this event and append an authorized reconciliation.",
+      "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-started-0119.yaml: [noncanonical_goal_event_kind] Goal event kinds must use lowercase underscore-separated names; preserve this event and append an authorized reconciliation.",
+      "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-started-0120.yaml: [noncanonical_goal_event_kind] Goal event kinds must use lowercase underscore-separated names; preserve this event and append an authorized reconciliation.",
+      "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-started-0121.yaml: [noncanonical_goal_event_kind] Goal event kinds must use lowercase underscore-separated names; preserve this event and append an authorized reconciliation.",
+      "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-started-0129.yaml: [noncanonical_goal_event_kind] Goal event kinds must use lowercase underscore-separated names; preserve this event and append an authorized reconciliation.",
+      "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-started-0135.yaml: [noncanonical_goal_event_kind] Goal event kinds must use lowercase underscore-separated names; preserve this event and append an authorized reconciliation.",
+      "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-started-0142.yaml: [noncanonical_goal_event_kind] Goal event kinds must use lowercase underscore-separated names; preserve this event and append an authorized reconciliation.",
+      "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-started-0143.yaml: [noncanonical_goal_event_kind] Goal event kinds must use lowercase underscore-separated names; preserve this event and append an authorized reconciliation.",
+      "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-started-0144.yaml: [noncanonical_goal_event_kind] Goal event kinds must use lowercase underscore-separated names; preserve this event and append an authorized reconciliation.",
+      "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-started-0156.yaml: [noncanonical_goal_event_kind] Goal event kinds must use lowercase underscore-separated names; preserve this event and append an authorized reconciliation.",
+      "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-started-0157.yaml: [noncanonical_goal_event_kind] Goal event kinds must use lowercase underscore-separated names; preserve this event and append an authorized reconciliation.",
+      "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-started-0158.yaml: [noncanonical_goal_event_kind] Goal event kinds must use lowercase underscore-separated names; preserve this event and append an authorized reconciliation.",
+      "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-started-0168.yaml: [noncanonical_goal_event_kind] Goal event kinds must use lowercase underscore-separated names; preserve this event and append an authorized reconciliation.",
+      "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-started-0169.yaml: [noncanonical_goal_event_kind] Goal event kinds must use lowercase underscore-separated names; preserve this event and append an authorized reconciliation.",
+      "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-started-0176.yaml: [noncanonical_goal_event_kind] Goal event kinds must use lowercase underscore-separated names; preserve this event and append an authorized reconciliation.",
+      "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-started-0177.yaml: [noncanonical_goal_event_kind] Goal event kinds must use lowercase underscore-separated names; preserve this event and append an authorized reconciliation.",
+      "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-started-0185.yaml: [noncanonical_goal_event_kind] Goal event kinds must use lowercase underscore-separated names; preserve this event and append an authorized reconciliation.",
+      "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-started-0193.yaml: [noncanonical_goal_event_kind] Goal event kinds must use lowercase underscore-separated names; preserve this event and append an authorized reconciliation.",
+      "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-started-0196.yaml: [noncanonical_goal_event_kind] Goal event kinds must use lowercase underscore-separated names; preserve this event and append an authorized reconciliation.",
+      "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-started-0199.yaml: [noncanonical_goal_event_kind] Goal event kinds must use lowercase underscore-separated names; preserve this event and append an authorized reconciliation.",
+      "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-started-0202.yaml: [noncanonical_goal_event_kind] Goal event kinds must use lowercase underscore-separated names; preserve this event and append an authorized reconciliation.",
+      "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-started-0205.yaml: [noncanonical_goal_event_kind] Goal event kinds must use lowercase underscore-separated names; preserve this event and append an authorized reconciliation.",
+      "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-started-0208.yaml: [noncanonical_goal_event_kind] Goal event kinds must use lowercase underscore-separated names; preserve this event and append an authorized reconciliation.",
+      "workflows/goal-pi-shared-context-tui-ux-spec/events/limits-renewed-0150.yaml: [noncanonical_goal_event_kind] Goal event kinds must use lowercase underscore-separated names; preserve this event and append an authorized reconciliation.",
+      "workflows/goal-pi-shared-context-tui-ux-spec/events/limits-renewed-0164.yaml: [noncanonical_goal_event_kind] Goal event kinds must use lowercase underscore-separated names; preserve this event and append an authorized reconciliation.",
+      "workflows/goal-pi-shared-context-tui-ux-spec/events/limits-renewed-0181.yaml: [noncanonical_goal_event_kind] Goal event kinds must use lowercase underscore-separated names; preserve this event and append an authorized reconciliation."
+    ]
+  },
+  "desktop_inventory": {
+    "spaces": [
+      {
+        "id": "spe45e3a290a7169a83b0357ebf63b9682",
+        "name": "Dotfiles",
+        "folder": "/run/media/zenobius/Store/Projects/Mine/Github/finance",
+        "machine": null,
+        "active": true,
+        "tabs": [
+          {
+            "id": "tbe54ef9a9c03991c5c02d91d7247a167c",
+            "name": "OMP",
+            "active": true,
+            "settled": false,
+            "terminals": [
+              {
+                "terminal": "t2wc",
+                "pane": "p593bdb9414e5e2bece2ffd32b23aa331",
+                "status": "working",
+                "app": "omp",
+                "name": null,
+                "sub_agents": []
+              },
+              {
+                "terminal": "t2wd",
+                "pane": "p53938a4737f7c7266a85183e26186656",
+                "status": "working",
+                "app": "omp",
+                "name": null,
+                "sub_agents": []
+              },
+              {
+                "terminal": "t2xf",
+                "pane": "pcce980eb0af9e12f809f0d70f7811a8e",
+                "status": "working",
+                "app": "omp",
+                "name": null,
+                "sub_agents": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sp8abe24df91f54a4ea5fce939bffe9d0f",
+        "name": "feature-skill-contract-manifests-23-domain-records",
+        "folder": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+        "machine": null,
+        "active": false,
+        "tabs": [
+          {
+            "id": "tbbbda13354796ad848cfd355df1f3c15e",
+            "name": "skill-contract-manifests-23-domain-records · review 2",
+            "active": true,
+            "settled": false,
+            "terminals": [
+              {
+                "terminal": "t2yn",
+                "pane": "p19e84def2fcbb9dece1ec2325ca78aba",
+                "status": "working",
+                "app": "omp",
+                "name": null,
+                "sub_agents": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "spca1c0868790ec1d450089b3788844696",
+        "name": "finance",
+        "folder": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+        "machine": null,
+        "active": false,
+        "tabs": [
+          {
+            "id": "tbfb2960b90a0820f66d7835405342e851",
+            "name": "1",
+            "active": true,
+            "settled": false,
+            "terminals": [
+              {
+                "terminal": "t1yk",
+                "pane": "p3f03a96212d38abe75e76f2c3118a3e3",
+                "status": null,
+                "app": null,
+                "name": null,
+                "sub_agents": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "spfc73af3306768ff31c4d6084d01dbdfe",
+        "name": "serverfiles",
+        "folder": "/run/media/zenobius/Store/Projects/Mine/Github/finance",
+        "machine": null,
+        "active": false,
+        "tabs": [
+          {
+            "id": "tb5a7fba06a9a7805c438ad5d0c234a067",
+            "name": "1",
+            "active": true,
+            "settled": false,
+            "terminals": [
+              {
+                "terminal": "t2w9",
+                "pane": "pb5d3b592e4472542dc8c30ca4c9b3ef1",
+                "status": "working",
+                "app": "omp",
+                "name": null,
+                "sub_agents": []
+              },
+              {
+                "terminal": "t2yc",
+                "pane": "pbf9da9fa9aab400c281346cd7c4768ba",
+                "status": "idle",
+                "app": "omp",
+                "name": null,
+                "sub_agents": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sp6ea778c6bf0cea6e12ea4aa68ee3c2dc",
+        "name": "nvim",
+        "folder": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+        "machine": null,
+        "active": false,
+        "tabs": [
+          {
+            "id": "tbe7ef56c7ec8782261b57393603647803",
+            "name": "1",
+            "active": true,
+            "settled": false,
+            "terminals": [
+              {
+                "terminal": "t2jq",
+                "pane": "pf430dc89dd2e1ee6ad933fc4c98fe816",
+                "status": "done",
+                "app": "omp",
+                "name": null,
+                "sub_agents": []
+              },
+              {
+                "terminal": "t2jr",
+                "pane": "p0dac007a175dddfb20433520d9a0946a",
+                "status": null,
+                "app": null,
+                "name": null,
+                "sub_agents": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sp0217442c89c88e8cce5a23551c1d11dd",
+        "name": "bazzite-workstation",
+        "folder": "/run/media/zenobius/Store/Projects/Mine/Github/serverfiles",
+        "machine": null,
+        "active": false,
+        "tabs": [
+          {
+            "id": "tb17597c342e66d5d49cb641db9e3a902e",
+            "name": "1",
+            "active": true,
+            "settled": false,
+            "terminals": [
+              {
+                "terminal": "t2tt",
+                "pane": "p4cf697bc47f5f966725d6ffdd6ec29fb",
+                "status": null,
+                "app": null,
+                "name": null,
+                "sub_agents": []
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "recent": [
+      {
+        "name": "flux-production-architecture-05-production-nfs",
+        "folder": "/run/media/zenobius/Store/Projects/Mine/Github/serverfiles.worktrees/flux-production-architecture-05-production-nfs"
+      },
+      {
+        "name": "feature-skill-contract-manifests-21-campaign-persistence",
+        "folder": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence"
+      },
+      {
+        "name": "feature-skill-contract-manifests-19-godot-preferences",
+        "folder": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences"
+      },
+      {
+        "name": "resolve-skill-contract-manifests-17-report-generation-finish",
+        "folder": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolve-skill-contract-manifests-17-report-generation-finish"
+      },
+      {
+        "name": "feature-skill-contract-manifests-22-review-body-boundary",
+        "folder": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-22-review-body-boundary"
+      },
+      {
+        "name": "feature-skill-contract-manifests-17-report-generation",
+        "folder": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-17-report-generation"
+      },
+      {
+        "name": "recovery-skill-contract-manifests-16-web-design-metadata",
+        "folder": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/recovery-skill-contract-manifests-16-web-design-metadata"
+      },
+      {
+        "name": "feature-skill-contract-manifests-16-web-design-metadata",
+        "folder": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-16-web-design-metadata"
+      },
+      {
+        "name": "shells-zsh",
+        "folder": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/mise/conf.d/shells-zsh"
+      },
+      {
+        "name": "commands-terminal",
+        "folder": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/mise/conf.d/commands-terminal"
+      },
+      {
+        "name": "flux-production-architecture-03-local-nfs",
+        "folder": "/run/media/zenobius/Store/Projects/Mine/Github/serverfiles.worktrees/flux-production-architecture-03-local-nfs"
+      },
+      {
+        "name": "flux-production-architecture-04-production-k0s",
+        "folder": "/var/home/zenobius/Applications/serverfiles.worktrees/flux-production-architecture-04-production-k0s"
+      },
+      {
+        "name": "feature-skill-contract-manifests-15-plain-language",
+        "folder": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-15-plain-language"
+      },
+      {
+        "name": "feature-skill-contract-manifests-14-homeassistant",
+        "folder": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-14-homeassistant"
+      },
+      {
+        "name": "resolve-skill-contract-manifests-11-artifact-sharing-finish",
+        "folder": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolve-skill-contract-manifests-11-artifact-sharing-finish"
+      },
+      {
+        "name": "flux-production-architecture-02-release-gate",
+        "folder": "/run/media/zenobius/Store/Projects/Mine/Github/serverfiles.worktrees/flux-production-architecture-02-release-gate"
+      },
+      {
+        "name": "feature-skill-contract-manifests-18-manifest-coverage",
+        "folder": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-18-manifest-coverage"
+      },
+      {
+        "name": "feature-skill-contract-manifests-11-artifact-sharing",
+        "folder": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-11-artifact-sharing"
+      },
+      {
+        "name": "flux-production-architecture-01-shared-configuration",
+        "folder": "/var/home/zenobius/Applications/serverfiles.worktrees/flux-production-architecture-01-shared-configuration"
+      }
+    ]
+  },
+  "ownership_evidence": "Same continuing parent 01a22b6d-35d2-7429-84b0-6f16c0be159c / t2wc matches both observed owners. Current user explicitly requests review. No proposed reservation and no source-worktree agent in the desktop inventory. Prior fixer delivery acknowledged, terminal removed, and shutdown confirmed in fix-complete-0015 and its checksum-bound parent evidence. No transfer or takeover.",
+  "coordination_assessment": "No hard blockers. Canonical context ticket and both source observations agree on 662d61fe. Inventory is incomplete from stale linked tracker copies, an absent unrelated prototype, and retained noncanonical goal events. Ticket 18 overlaps mentor/brainstorming manifests; this is read-only review of frozen source, not an overlapping edit. Other current observed source paths are distinct or unknown, not assumed compatible. Generated plugin/marketplace version metadata is shared; parent uses exact path-scoped --only publication commits and no source changes. Recheck compatibility at integration.",
+  "source_and_publication_share_git_common_directory": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/.git"
+}
