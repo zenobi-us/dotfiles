@@ -38,11 +38,11 @@ Twelve tests, 302 assertions; all six manifest definitions and three procedures 
 
 ## Review history
 
-- [review-0005](../reviews/review-review-0005.md): FAILURE, historical original source.
-- [review-0011](../reviews/review-review-0011.md): FAILURE, historical first fix.
-- [review-0017](../reviews/review-review-0017.md): FAILURE, historical second fix.
-- [review-0023](../reviews/review-review-0023.md): SUCCESS for7c4f743a.
-- [review-0029](../reviews/review-review-0029.md): current SUCCESS for0a8701e27e4126adc406a8432aa477bd6a44ce8e. Standards0 blockers; Spec0 blockers.
+- [review-0005](../artifacts/reviews/review-review-0005.md): FAILURE, historical original source.
+- [review-0011](../artifacts/reviews/review-review-0011.md): FAILURE, historical first fix.
+- [review-0017](../artifacts/reviews/review-review-0017.md): FAILURE, historical second fix.
+- [review-0023](../artifacts/reviews/review-review-0023.md): SUCCESS for7c4f743a.
+- [review-0029](../artifacts/reviews/review-review-0029.md): current SUCCESS for0a8701e27e4126adc406a8432aa477bd6a44ce8e. Standards0 blockers; Spec0 blockers.
 
 ## Findings and questions
 
