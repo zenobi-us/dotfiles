@@ -370,10 +370,11 @@ test("removed source permits finish recovery only after exact squash mapping and
   expect(recoveryDecision(ticket, { tickets: [ticket] }, workflow)).toMatchObject({ action: "finish", mode: "reconcile", requiredApproval: true });
 });
 
-test("v2 finish remains complete after independent remote advancement and reports missing verification objects without merging", async () => {
+test.each(["direct", "pull-request"] as const)("%s finish remains complete after independent remote advancement and reports missing verification objects without merging", async (via) => {
   const { context, ticket, root } = await fixture();
   const repo = context.repositoryRoot;
   const git = (...args: string[]) => run("git", ["-C", repo, ...args]);
+  await git("remote", "add", "origin", context.origin);
   await git("switch", "-c", "feature/T-1");
   await put(join(repo, "product.ts"), "export const product = 1;\n");
   await git("add", "product.ts"); await git("commit", "-m", "T-1 source");
@@ -384,10 +385,10 @@ test("v2 finish remains complete after independent remote advancement and report
   await git("add", "other.ts"); await git("commit", "-m", "Other initiative");
   const plan = await prepareIntegration(repo, sourceCommit, "main", "merge", exec);
   const merged = await git("commit-tree", plan.expected_merge_tree, "-p", plan.base_before, "-p", sourceCommit, "-m", "T-1 integration");
-  await git("merge", "--ff-only", merged);
+  if (via === "direct") await git("merge", "--ff-only", merged);
   const remote = join(root, "remote.git");
   await run("git", ["init", "--bare", "--quiet", "-b", "main", remote]);
-  await git("remote", "add", "origin", remote); await git("push", "origin", "main");
+  await git("remote", "set-url", "origin", remote); await git("push", "origin", `${merged}:refs/heads/main`);
   ticket.status = "completed";
   const common = {
     schema: "worktree-receipt/v2", workflow_id: ticket.id, attempt: 1, repository: repo,
@@ -416,6 +417,10 @@ test("v2 finish remains complete after independent remote advancement and report
     merged_commit: merged, merged_tree: plan.expected_merge_tree, merged_parents: [plan.base_before, sourceCommit],
     candidate_branch: "integration/T-1", candidate_workspace: join(root, "removed-candidate"),
     remote: "origin", remote_ref: "refs/heads/main", pushed: true, ticket_completed: true, worktree_removed: true, workspace_closed: true,
+    ...(via === "pull-request" ? {
+      integration_via: via, pull_request_url: "https://github.com/example/repo/pull/1", pull_request_number: 1,
+      pull_request_head: sourceCommit, pull_request_base: "main", pull_request_state: "merged", pull_request_merge_commit: merged,
+    } : {}),
     validation_results: [{ argv: ["bun", "test"], cwd: repo, exit_code: 0, source_commit: merged, source_tree: plan.expected_merge_tree }],
   }));
   const readOnly: Exec = async (command, args, cwd) => command === "wt"
@@ -445,7 +450,7 @@ test("v2 finish remains complete after independent remote advancement and report
   await git("fetch", "origin", "refs/heads/main");
   workflow = await loadTicketWorkflow(context, ticket, readOnly);
   expect(recoveryDecision(ticket, { tickets: [ticket] }, workflow).mode).toBe("complete");
-  expect(await git("rev-parse", "main")).toBe(merged);
+  expect(await git("rev-parse", "main")).toBe(via === "direct" ? merged : plan.base_before);
 }, 60_000);
 
 test("lifecycle statuses cannot replace review results or authorize a zero-attempt result", async () => {
@@ -864,8 +869,10 @@ test("approved relocation supplements recover a moved base without rewriting his
   const original = JSON.stringify(historical);
   await put(join(base, ref), original);
   const completionRef = "workflows/T-1/events/complete.json";
-  const completionBytes = JSON.stringify({ ...historical, receipt_id: "complete-2", parent_receipt: "start-1",
-    event: "phase-complete", status: "blocked", result_missing: true, created_at: "2026-10-02T00:00:00Z" });
+  const completionBytes = JSON.stringify({
+    ...historical, receipt_id: "complete-2", parent_receipt: "start-1",
+    event: "phase-complete", status: "blocked", result_missing: true, created_at: "2026-10-02T00:00:00Z"
+  });
   await put(join(base, completionRef), completionBytes);
   const inventory: Exec = async (command, args, cwd) => command === "wt"
     ? { code: 0, stdout: JSON.stringify({ schema: 2, items: [{ branch: "feature/T-1", worktree: { path: source } }] }) }
@@ -905,9 +912,11 @@ test("approved relocation supplements recover a moved base without rewriting his
   ]) {
     const bytes = JSON.stringify(changed);
     await put(join(base, ref), bytes);
-    await put(repairFile, JSON.stringify({ ...repair, history_supplements: [
-      { ...supplements[0], sha256: createHash("sha256").update(bytes).digest("hex") }, supplements[1],
-    ] }));
+    await put(repairFile, JSON.stringify({
+      ...repair, history_supplements: [
+        { ...supplements[0], sha256: createHash("sha256").update(bytes).digest("hex") }, supplements[1],
+      ]
+    }));
     expect((await loadTicketWorkflow(context, ticket, inventory)).inspection?.historyValid).toBe(false);
   }
   await put(join(base, ref), original);

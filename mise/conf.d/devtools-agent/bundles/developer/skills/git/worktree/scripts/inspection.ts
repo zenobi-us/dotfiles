@@ -166,6 +166,7 @@ async function inspectFinish(context: SharedAgentContext, ticket: TicketRecord, 
       await verifyIntegration(context.repositoryRoot, {
         schema: "worktree-integration/v2",
         integration_method: field("integration_method") as "merge" | "squash",
+        integration_via: field("integration_via") as "direct" | "pull-request" | undefined,
         reviewed_source_commit: mapping.reviewed_source_commit!,
         reviewed_source_tree: mapping.reviewed_source_tree!,
         base_branch: finish.baseBranch,
@@ -173,7 +174,7 @@ async function inspectFinish(context: SharedAgentContext, ticket: TicketRecord, 
         expected_merge_tree: mapping.expected_merge_tree!,
       }, mapping.merged_commit!, exec);
     }
-    await run(exec, "git", ["-C", context.repositoryRoot, "merge-base", "--is-ancestor", mapping.merged_commit!, finish.baseBranch]);
+    if (field("integration_via") !== "pull-request") await run(exec, "git", ["-C", context.repositoryRoot, "merge-base", "--is-ancestor", mapping.merged_commit!, finish.baseBranch]);
     inspection.finishIntegrated = true;
     const remote = field("remote");
     const remoteRef = field("remote_ref");

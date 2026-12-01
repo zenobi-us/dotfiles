@@ -138,7 +138,7 @@ const app = new Crust("write-worktree-result").meta({ description: "Write one im
       }
     } else if (flags["repair-authorization"]) throw new Error("Repair authorization applies only to retained full v1 envelopes");
     if (strictReceipt(receipt) && receipt.phase === "finish" && receipt.merged_commit != null && receipt.status !== "FINISH_FAILED") {
-      await verifyIntegration(flags.repository, { schema: "worktree-integration/v2", integration_method: receipt.integration_method as "merge" | "squash", reviewed_source_commit: String(receipt.reviewed_source_commit), reviewed_source_tree: String(receipt.reviewed_source_tree), base_branch: String(receipt.base_branch), base_before: String(receipt.base_before), expected_merge_tree: String(receipt.expected_merge_tree) }, String(receipt.merged_commit), async (command, args) => {
+      await verifyIntegration(flags.repository, { schema: "worktree-integration/v2", integration_method: receipt.integration_method as "merge" | "squash", integration_via: receipt.integration_via as "direct" | "pull-request" | undefined, reviewed_source_commit: String(receipt.reviewed_source_commit), reviewed_source_tree: String(receipt.reviewed_source_tree), base_branch: String(receipt.base_branch), base_before: String(receipt.base_before), expected_merge_tree: String(receipt.expected_merge_tree) }, String(receipt.merged_commit), async (command, args) => {
         const result = Bun.spawnSync([command, ...args], { stdout: "pipe", stderr: "pipe" });
         return { code: result.exitCode, stdout: new TextDecoder().decode(result.exitCode ? result.stderr : result.stdout) };
       });

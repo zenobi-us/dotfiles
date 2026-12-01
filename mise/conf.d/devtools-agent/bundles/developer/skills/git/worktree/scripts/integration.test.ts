@@ -2,7 +2,7 @@ import { afterEach, expect, test } from "bun:test";
 import { mkdtemp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { applyIntegration, prepareIntegration, publishIntegration, verifyIntegration, withIntegrationReservation } from "./integration";
+import { applyIntegration, prepareIntegration, publishIntegration, pullRequestIntegration, verifyIntegration, withIntegrationReservation } from "./integration";
 import { validateReceiptContract } from "./receipt-contract";
 import type { Exec } from "../../../../../agent-core/skills/shared-context/scripts/shared-context/lib";
 
@@ -130,4 +130,233 @@ test.each(["merge", "squash"] as const)("actual Worktrunk %s integration preserv
     expect(await git(repo, "rev-parse", `${source}^{tree}`)).toBe(plan.reviewed_source_tree);
     await verifyIntegration(repo, plan, String(result.merged_commit), isolatedExec);
   }
+}, 60_000);
+
+async function hostedFixture(method: "merge" | "squash") {
+  const fixtureData = await fixture();
+  const { root, repo } = fixtureData;
+  let source = fixtureData.source;
+  await writeFile(join(repo, "second.txt"), "accepted B\n");
+  await git(repo, "add", "."); await git(repo, "commit", "--quiet", "-m", "B");
+  const base = await git(repo, "rev-parse", "main");
+  const reviewedTree = (await git(repo, "merge-tree", "--write-tree", base, source)).split("\n")[0]!;
+  source = await git(repo, "commit-tree", reviewedTree, "-p", base, "-m", "reviewed source on current base");
+  await git(repo, "update-ref", "refs/heads/feature/A", source, fixtureData.source);
+  const remote = join(root, "remote.git");
+  const initialized = await exec("git", ["init", "--bare", "--quiet", "-b", "main", remote]);
+  if (initialized.code) throw new Error(initialized.stdout);
+  await git(repo, "remote", "add", "origin", remote);
+  await git(repo, "push", "origin", `${base}:refs/heads/main`);
+  const testMerge = await git(repo, "commit-tree", reviewedTree, "-p", base, "-p", source, "-m", "GitHub test merge");
+  await git(repo, "push", "origin", `${testMerge}:refs/pull/7/merge`);
+  const alignment = join(root, "alignment");
+  await mkdir(join(alignment, "docs/agents"), { recursive: true });
+  const policyFile = join(alignment, "docs/agents/issue-tracker.md");
+  await writeFile(policyFile, `---\nintegration-method: ${method}\nintegration-via: pull-request\n---\n# Tracker\n`);
+  const config = join(root, "wt.toml");
+  await writeFile(config, `pre-merge = 'test "{{ target_worktree_path }}" = "${repo}" && test {{ args | length }} -eq 0'\n`);
+  const host = { pending: true, created: 0, merges: 0, exists: false, head: source, base, baseBranch: "main", url: "https://github.com/example/product.git", pushUrls: [] as string[], actual: "", wrongTree: false, protected: true, testMerge, successfulTest: "", advanceBaseOnMerge: false };
+  const checkedHeads: string[] = [];
+  const hostedExec: Exec = async (command, argv, cwd) => {
+    if (command.endsWith("/scripts/shared-context/cli.ts")) {
+      expect(cwd).toBe(repo);
+      return { code: 0, stdout: JSON.stringify({ path: alignment }) };
+    }
+    if (command === "git" && argv.includes("get-url")) return { code: 0, stdout: argv.includes("--push") && host.pushUrls.length ? host.pushUrls.join("\n") : host.url };
+    if (command === "git" && argv.includes("push") && argv.some(arg => arg.endsWith(":refs/heads/main"))) throw new Error("Forbidden direct target push");
+    if (command === "wt" && argv.includes("merge")) throw new Error("Forbidden direct target update");
+    if (command === "gh") {
+      const pr = { number: 7, html_url: "https://github.com/example/product/pull/7", state: host.actual ? "closed" : "open", merged: Boolean(host.actual), merged_at: host.actual ? "2026-01-01T00:00:00Z" : null, merge_commit_sha: host.actual || host.testMerge, head: { sha: host.head, ref: "feature/A", repo: { full_name: "example/product" } }, base: { sha: host.base, ref: host.baseBranch, repo: { full_name: "example/product" } } };
+      if (argv[0] === "api") {
+        const path = argv.find(arg => arg.startsWith("repos/"))!;
+        if (path.includes("/protection")) return { code: 0, stdout: JSON.stringify(host.protected ? { required_status_checks: { strict: true, contexts: ["worktree/integration"], checks: [] }, enforce_admins: { enabled: true } } : {}) };
+        if (path.includes(`/commits/${source}/statuses`)) return { code: 0, stdout: JSON.stringify([[]]) };
+        if (path.includes(`/commits/${source}/check-runs`)) return { code: 0, stdout: JSON.stringify([{ total_count: 0, check_runs: [] }]) };
+        if (path.includes("/statuses/")) {
+          expect(path.endsWith("/" + host.testMerge)).toBe(true);
+          if (argv.some(arg => arg === "state=success")) host.successfulTest = host.testMerge;
+          return { code: 0, stdout: "{}" };
+        }
+        if (path.includes("pulls?")) {
+          const { merged: _, ...listed } = pr;
+          return { code: 0, stdout: JSON.stringify([host.exists ? [listed] : []]) };
+        }
+        return { code: 0, stdout: JSON.stringify(pr) };
+      }
+      if (argv[1] === "create") {
+        host.created++; host.exists = true;
+        expect(await git(remote, "rev-parse", "feature/A")).toBe(source);
+        return { code: 0, stdout: pr.html_url };
+      }
+      if (argv[1] === "merge") {
+        expect(argv).toContain(`--${method}`);
+        expect(argv[argv.indexOf("--match-head-commit") + 1]).toBe(source);
+        expect(argv).not.toContain("--admin"); expect(argv).not.toContain("--auto");
+        host.merges++;
+        if (host.advanceBaseOnMerge) {
+          host.base = await git(repo, "commit-tree", await git(repo, "rev-parse", `${base}^{tree}`), "-p", base, "-m", "Other writer advances base");
+          await git(repo, "push", "origin", `${host.base}:refs/heads/main`);
+          host.testMerge = await git(repo, "commit-tree", reviewedTree, "-p", host.base, "-p", source, "-m", "New GitHub test merge");
+        }
+        if (host.successfulTest !== host.testMerge) return { code: 1, stdout: "Required worktree/integration status missing for current test merge" };
+        if (host.pending) return { code: 1, stdout: "Required approval pending" };
+        const tree = host.wrongTree ? await git(repo, "rev-parse", `${base}^{tree}`) : (await git(repo, "merge-tree", "--write-tree", base, source)).split("\n")[0]!;
+        host.actual = await git(repo, "commit-tree", tree, "-p", base, ...(method === "merge" ? ["-p", source] : []), "-m", "host merge metadata");
+        await git(repo, "push", "origin", `${host.actual}:refs/heads/main`);
+        return { code: 0, stdout: "Merged" };
+      }
+      throw new Error("Unexpected hosted command");
+    }
+    if (command === process.execPath && cwd) checkedHeads.push(await git(cwd, "rev-parse", "HEAD"));
+    return exec(command, command === "wt" ? ["--config", config, ...argv] : command === "git" ? argv.map(arg => arg === host.url ? "origin" : arg) : argv, cwd);
+  };
+  const checked = await hostedExec("wt", ["-C", repo, "switch", "feature/A", "--no-cd", "--no-hooks"]);
+  if (checked.code) throw new Error(checked.stdout);
+  const listing = await hostedExec("wt", ["-C", repo, "list", "--format=json"]);
+  const inventory = JSON.parse(listing.stdout);
+  const rows = Array.isArray(inventory) ? inventory : inventory.items;
+  const row = rows.find((item: { branch: string }) => item.branch === "feature/A");
+  const sourceWorkspace: string = row.worktree?.path ?? row.path;
+  const plan = await prepareIntegration(repo, source, "main", undefined, hostedExec);
+  const checks = [{ argv: [process.execPath, "-e", 'if(await Bun.file("first.txt").text()!=="reviewed A\\n"||await Bun.file("second.txt").text()!=="accepted B\\n")process.exit(1)'] }];
+  const finish = (commands = checks) => pullRequestIntegration(repo, sourceWorkspace, plan, commands, "feat: reviewed source", { remote: "origin", sourceBranch: "feature/A" }, hostedExec);
+  return { ...fixtureData, source, base, remote, host, checkedHeads, hostedExec, plan, sourceWorkspace, finish, checks, policyFile };
+}
+
+test.each(["merge", "squash"] as const)("PR %s finish preserves pending resources and reconciles actual host metadata", async method => {
+  const f = await hostedFixture(method);
+  const pending = await f.finish();
+  expect(pending).toMatchObject({ status: "pending", pushed: false, pull_request_state: "open" });
+  expect(pending.merged_commit).toBeUndefined();
+  expect(await git(f.repo, "rev-parse", "main")).toBe(f.base);
+  expect(await git(f.remote, "rev-parse", "main")).toBe(f.base);
+  const synthetic = await git(String(pending.candidate_workspace), "rev-parse", "HEAD");
+  f.host.pending = false;
+  const merged = await f.finish();
+  expect(merged).toMatchObject({ integration_via: "pull-request", pushed: true, integration_reachable: true, pull_request_state: "merged", pull_request_number: 7, pull_request_head: f.source, pull_request_base: "main", merged_commit: f.host.actual, pull_request_merge_commit: f.host.actual });
+  expect(f.host.actual).not.toBe(synthetic);
+  const validation = merged.validation_results as { source_commit: string; source_tree: string; exit_code: number }[];
+  expect(validation.every(check => check.source_commit === f.host.actual && check.source_tree === f.plan.expected_merge_tree && check.exit_code === 0)).toBe(true);
+  expect(f.checkedHeads).toContain(synthetic); expect(f.checkedHeads).toContain(f.host.actual);
+  expect(await git(f.repo, "rev-parse", "main")).toBe(f.base);
+  expect(await git(f.repo, "rev-parse", "feature/A")).toBe(f.source);
+  expect(await git(f.repo, "rev-parse", String(merged.reviewed_source_ref))).toBe(f.source);
+  await verifyIntegration(f.repo, f.plan, f.host.actual, f.hostedExec);
+  const recovered = await f.finish();
+  expect(recovered.merged_commit).toBe(f.host.actual);
+  expect(f.host.created).toBe(1); expect(f.host.merges).toBe(2);
+}, 60_000);
+
+test("configured method and PR-only route reject direct bypass, including stale plans", async () => {
+  const f = await hostedFixture("squash");
+  await expect(prepareIntegration(f.repo, f.source, "main", "merge", f.hostedExec)).rejects.toThrow("conflicts with tracker policy");
+  await expect(applyIntegration(f.repo, f.sourceWorkspace, { ...f.plan, integration_via: undefined }, f.checks, "message", f.hostedExec)).rejects.toThrow("use pull-request");
+  await expect(publishIntegration(f.repo, { ...f.plan, integration_via: undefined }, f.source, { remote: "origin", ref: "refs/heads/main" }, f.hostedExec)).rejects.toThrow("use pull-request");
+  expect(await git(f.remote, "rev-parse", "main")).toBe(f.base);
+  expect(f.host.created).toBe(0);
+}, 60_000);
+
+test("unsupported PR hosts fail without target or source publication", async () => {
+  const f = await hostedFixture("merge");
+  f.host.url = "git@gitlab.com:example/product.git";
+  await expect(f.finish()).rejects.toThrow("GitLab and other hosts are unsupported");
+  expect(f.host.created).toBe(0);
+  expect(await git(f.remote, "rev-parse", "main")).toBe(f.base);
+  const source = await exec("git", ["-C", f.remote, "show-ref", "--verify", "--quiet", "refs/heads/feature/A"]);
+  expect(source.code).toBe(1);
+}, 60_000);
+
+test("PR validation failure preserves target, and actual-host failure cannot reuse synthetic evidence", async () => {
+  const f = await hostedFixture("merge");
+  await expect(f.finish([{ argv: [process.execPath, "-e", "process.exit(3)"] }])).rejects.toThrow("Integration validation failed");
+  expect(f.host.merges).toBe(0);
+  expect(await git(f.remote, "rev-parse", "main")).toBe(f.base);
+  f.host.pending = false;
+  const actualFailure = [{ argv: [process.execPath, "-e", 'const result=Bun.spawnSync(["git","log","-1","--format=%s"]);if(new TextDecoder().decode(result.stdout).includes("host merge metadata"))process.exit(4)'] }];
+  await expect(f.finish(actualFailure)).rejects.toThrow("Integration validation failed");
+  expect(await git(f.remote, "rev-parse", "main")).toBe(f.host.actual);
+  const recovered = await f.finish();
+  expect(recovered.merged_commit).toBe(f.host.actual);
+  expect(f.host.merges).toBe(1);
+}, 60_000);
+
+test("PR source/base mismatch and unexpected host tree stop completion", async () => {
+  const f = await hostedFixture("merge");
+  await f.finish();
+  f.host.head = f.base;
+  await expect(f.finish()).rejects.toThrow("different head");
+  f.host.head = f.source; f.host.baseBranch = "release";
+  await expect(f.finish()).rejects.toThrow("source/head/base identity");
+  f.host.baseBranch = "main"; f.host.base = f.source;
+  await expect(f.finish()).rejects.toThrow("base advanced");
+  f.host.base = f.base; f.host.pending = false; f.host.wrongTree = true;
+  await expect(f.finish()).rejects.toThrow("Integration does not match");
+  expect(await git(f.repo, "rev-parse", "main")).toBe(f.base);
+}, 60_000);
+
+test.each(["integration-method", "integration-via"])("explicit null %s policy is invalid, not a legacy default", async field => {
+  const f = await hostedFixture("merge");
+  await writeFile(f.policyFile, `---\nintegration-method: ${field === "integration-method" ? "null" : "merge"}\nintegration-via: ${field === "integration-via" ? "null" : "pull-request"}\n---\n# Tracker\n`);
+  await expect(prepareIntegration(f.repo, f.source, "main", undefined, f.hostedExec)).rejects.toThrow("must be");
+  expect(await git(f.remote, "rev-parse", "main")).toBe(f.base);
+}, 60_000);
+
+test("PR publication rejects split push destinations before publishing source", async () => {
+  const f = await hostedFixture("merge");
+  f.host.pushUrls = [f.host.url, "git@github.com:unrelated/private.git"];
+  await expect(f.finish()).rejects.toThrow("every effective push URL");
+  expect(f.host.created).toBe(0);
+  expect((await exec("git", ["-C", f.remote, "show-ref", "--verify", "--quiet", "refs/heads/feature/A"])).code).toBe(1);
+}, 60_000);
+
+test("PR validation rechecks the publication destination before hosted mutation", async () => {
+  const f = await hostedFixture("merge");
+  const changing: Exec = async (command, argv, cwd) => {
+    const result = await f.hostedExec(command, argv, cwd);
+    if (command === process.execPath) f.host.pushUrls = ["git@github.com:unrelated/private.git"];
+    return result;
+  };
+  await expect(pullRequestIntegration(f.repo, f.sourceWorkspace, f.plan, f.checks, "feat: reviewed source", { remote: "origin", sourceBranch: "feature/A" }, changing)).rejects.toThrow("every effective push URL");
+  expect(f.host.merges).toBe(0);
+  expect(await git(f.remote, "rev-parse", "main")).toBe(f.base);
+}, 60_000);
+
+test("PR candidate checks cannot change the reviewed source and still merge", async () => {
+  const f = await hostedFixture("merge");
+  const changed = join(f.sourceWorkspace, "unreviewed.txt");
+  await expect(f.finish([{ argv: [process.execPath, "-e", `await Bun.write(${JSON.stringify(changed)}, "preserve this source change");`] }])).rejects.toThrow("reviewed source changed");
+  expect(f.host.merges).toBe(0);
+  expect(await git(f.remote, "rev-parse", "main")).toBe(f.base);
+  expect(await readFile(changed, "utf8")).toBe("preserve this source change");
+}, 60_000);
+
+test("PR actual-commit checks preserve source changes and do not report completion", async () => {
+  const f = await hostedFixture("squash");
+  f.host.pending = false;
+  const changed = join(f.sourceWorkspace, "after-host.txt");
+  const check = `const p=Bun.spawnSync(["git","log","-1","--format=%s"]);if(new TextDecoder().decode(p.stdout).includes("host merge metadata"))await Bun.write(${JSON.stringify(changed)}, "preserve after host merge");`;
+  await expect(f.finish([{ argv: [process.execPath, "-e", check] }])).rejects.toThrow("reviewed source changed");
+  expect(await git(f.remote, "rev-parse", "main")).toBe(f.host.actual);
+  expect(await readFile(changed, "utf8")).toBe("preserve after host merge");
+}, 60_000);
+
+test("PR merge stays pending without protected required integration checks", async () => {
+  const f = await hostedFixture("merge");
+  f.host.protected = false; f.host.pending = false;
+  const pending = await f.finish();
+  expect(pending.status).toBe("pending");
+  expect(pending.merged_commit).toBeUndefined();
+  expect(f.host.merges).toBe(0);
+  expect(await git(f.remote, "rev-parse", "main")).toBe(f.base);
+}, 60_000);
+
+test("host-required merge checks reject a base advance after local validation", async () => {
+  const f = await hostedFixture("merge");
+  f.host.pending = false; f.host.advanceBaseOnMerge = true;
+  const pending = await f.finish();
+  expect(pending.status).toBe("pending");
+  expect(pending.merged_commit).toBeUndefined();
+  expect(f.host.actual).toBe("");
+  expect(await git(f.remote, "show", "main:first.txt")).toBe("original");
+  expect(await git(f.repo, "rev-parse", "feature/A")).toBe(f.source);
 }, 60_000);

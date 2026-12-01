@@ -13,6 +13,13 @@
     "workflow": {"type": "object", "required": ["store", "root", "ref"]},
     "inputs": {"type": "array", "items": {"$ref": "#/$defs/reference"}},
     "outputs": {"type": "array", "items": {"$ref": "#/$defs/reference"}},
+    "integration_via": {"enum": ["direct", "pull-request"], "default": "direct"},
+    "pull_request_url": {"type": "string", "pattern": "^https://[^/\\s]+/\\S+$"},
+    "pull_request_number": {"type": "integer", "minimum": 1},
+    "pull_request_head": {"type": "string", "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$"},
+    "pull_request_base": {"type": "string", "minLength": 1},
+    "pull_request_state": {"enum": ["open", "merged", "closed"]},
+    "pull_request_merge_commit": {"type": "string", "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$"},
     "findings": {"type": "array", "items": {
       "type": "object", "required": ["id", "severity", "file", "line", "ref"],
       "properties": {"id": {"type": "string"}, "severity": {"type": "string"}, "file": {"type": "string"}, "line": {"type": "integer", "minimum": 1}, "ref": {"type": "string"}},

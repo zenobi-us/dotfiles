@@ -13,6 +13,19 @@ export function validateReceiptContract(fields: Record<string, unknown>): void {
     if (!Array.isArray(fields.integration_checks) || fields.integration_checks.length === 0 || fields.integration_checks.some(check => !check || typeof check !== "object" || !Array.isArray(check.argv) || check.argv.length === 0 || check.argv.some((arg: unknown) => typeof arg !== "string"))) throw new Error("V2 review requires non-empty integration_checks argv commands.");
   }
   if (fields.phase !== "finish") return;
+  if (fields.integration_via !== undefined && fields.integration_via !== "direct" && fields.integration_via !== "pull-request") throw new Error("Finish integration_via must be direct or pull-request.");
+  if (fields.integration_via === "pull-request" && fields.status !== "FINISH_FAILED") {
+    const integrated = fields.merged_commit != null;
+    if (!integrated && (fields.pushed === true || fields.ticket_completed === true || fields.worktree_removed === true || fields.workspace_closed === true)) throw new Error("A pending pull request cannot complete publication, ticket completion or cleanup.");
+    if (integrated && (
+      typeof fields.pull_request_url !== "string" || !/^https:\/\/[^/\s]+\/\S+$/.test(fields.pull_request_url)
+      || !Number.isSafeInteger(fields.pull_request_number) || Number(fields.pull_request_number) < 1
+      || fields.pull_request_head !== fields.reviewed_source_commit
+      || fields.pull_request_base !== fields.base_branch
+      || fields.pull_request_state !== "merged"
+      || fields.pull_request_merge_commit !== fields.merged_commit
+    )) throw new Error("Pull-request integration requires a merged PR matching the reviewed source, target branch and actual integration commit.");
+  }
   if (fields.status === "FINISHED") {
     for (const key of ["pushed", "ticket_completed", "worktree_removed", "workspace_closed"]) if (fields[key] !== true) throw new Error(`A FINISHED receipt requires top-level ${key}: true.`);
   }

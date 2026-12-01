@@ -22,6 +22,10 @@
         "squash"
       ]
     },
+    "integration_via": {
+      "enum": ["direct", "pull-request"],
+      "description": "Execution route selected from tracker policy. Retained plans without this field use direct."
+    },
     "reviewed_source_commit": {
       "type": "string",
       "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$"
