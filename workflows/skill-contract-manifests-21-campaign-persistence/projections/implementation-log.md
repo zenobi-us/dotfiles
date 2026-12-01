@@ -200,3 +200,33 @@ Final suite: 11 tests, 1364 assertions. The precommit matrix and final source-bo
 - **Limits:** No static typecheck or live GM. Axes use explicit human contexts and unversioned prose; reports remain separate. No old review body or verdict reused.
 - **Lifecycle:** Formal delivery acknowledged; main and both axis terminals removed. All 17 registered owned identities independently stopped. The suspended main OMP needed exact boot/start/run-bound TERM/CONT after terminal closure; no unrelated signal. Ticket verdict appended, claim retained. Source clean/unchanged. No merge, rebase, push or completion.
 - **Next:** Fix P-003 and P-010, then obtain a fresh independent review of the new source.
+
+
+## fix-0038 — attempt 6
+
+Source: 86b0bff21b164d97bdc497cdc9a3bce0b4b93131; tree: 3e75bbfede76b1c92e7b3d0759ecb45c911fcdf0. Consumed fix-start-0037, review-0035 and review-complete-0036. P-003 and P-010 are resolved by this fix claim. No selected finding remains open. This changed source needs fresh independent formal review; no current SUCCESS applies.
+
+The common mutation guard uses the actual saved line prefix for identity boundaries and retains exact existing comments across supported bodies and scalars. Comment bytes/order/count and heading context remain protected. Source/destination validation, true declaration rejection, privacy, safety/adult consistency and stale writes remain unchanged. Owner definitions, guidance, changelog and behavioral regressions describe the shared boundary.
+
+Final owner suite ran once: 13 pass, 0 fail, 2720 assertions. Public manifest validation and v1/v2 resolution returned exit0. Final actual-command matrix:760 checks,912 commands,all pass. This includes historical/current exact persistence, original PC Motivation and all affected body/scalar preserving updates, private/default reloads, real archives and installed runtime, plus rejection controls. Precommit proof:756 checks/902 commands. Two incorrect harness expectations and all original/corrected logs remain in evidence; neither caused a safety bypass.
+
+Fresh Standards and Spec axes read the complete source comparison. Standards' initial public-function documentation finding is resolved on the exact final source. No remaining hard Standards or actionable Spec finding remains; two optional duplication smells are unchanged. These source-only reports are not formal review. Native turn2 completion is recorded. Normal axis closure left two suspended OMPs; parent-approved exact PID/boot/start/run checks and SIGCONT/SIGTERM stopped them. Bound pidfd exits, observer stopped states and independent /proc absence are retained. Main terminal remains for parent.
+
+All six earlier formal FAILURE reviews and their exact source identities remain above and in the new immutable draft. All89 prior event/snapshot/review/referenced-evidence files remain byte-identical. Review-0035's partially unresolved P-003 and P-010 findings supersede earlier overbroad closure claims without rewriting history. No static typecheck, LSP retry or live GM execution is claimed.
+
+Source commits:6d1b560a (guard/tests/guidance),9a34787f (remove only own generated global bundle bumps),86b0bff2 (public function contracts). History was not rewritten. The generated-version hook alone was skipped for its own bump removal and the comment-only commit; campaign guards were not bypassed. No tracker/claim/completion, formal review, integration, merge, rebase or push occurred. Parent retains acknowledgement, metadata commits, main closure and fix-complete-0039.
+
+References:events/fix-0038.yaml;artifacts/snapshots/pr-draft-fix-0038.md;artifacts/evidence/fix-0038/validation.json,command-smoke.json,precommit-smoke.json,auxiliary.json,history-preservation.json. Mutable current views are projections,not checksum-bound artifacts.
+
+Publication waited for the parent's explicit file-backed release after domain23 completion. Exact clean source and all prior immutable hashes were rechecked. No source changes, suite rerun or master commit followed the hold.
+
+
+## Parent completion: fix-complete-0039
+
+[Completion](../events/fix-complete-0039.yaml) records exact authoritative receipt/artifact/source validation, formal delivery acknowledgement and confirmed main/axis shutdown. All 21 registered run-owned identities are stopped. Main closure needed no extra signal; only the two exact approved auxiliary identities received CONT/TERM.
+
+[Independent parent proof](../artifacts/evidence/parent-fix-smoke-0039.json) passes 60 actual commands on both accepted inputs: exact retained comments in PC/SITUATION/Location/Lines; inline schema-like scalar prose with and without comments; full persisted bytes and declared historical prefix; safe private/default reloads; no-write rejection for stale, introduced/changed/removed/reordered/extra/fragment comments, new headings and true declarations. Final suite: 13 tests / 2,720 assertions. Final runtime matrix: all 760 checks across 912 commands pass.
+
+The publication hold was respected until domain23 owner explicitly reported finish/publication and released it. A readable temporary control file recovered dropped native message text. Campaign publication occurred once afterward; domain artifacts, plugin versions and unrelated edits stay outside exact-path metadata commits. No campaign integration, push, tracker mutation or completion.
+
+No static typecheck or live GM claim. P-003/P-010 are resolved implementation claims, not formal SUCCESS. Changed source needs a fresh independent review. All six historical formal reviews remain source-bound and unchanged.
