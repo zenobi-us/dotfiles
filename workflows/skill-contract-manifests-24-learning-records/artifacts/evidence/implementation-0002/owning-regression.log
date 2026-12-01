@@ -1,0 +1,16 @@
+{
+  "argv": [
+    "mise",
+    "exec",
+    "--",
+    "bun",
+    "test",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/teach/scripts/workspace.test.ts"
+  ],
+  "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-24-learning-records",
+  "exit_code": 0,
+  "source_commit": "4b7a7a21e600265ec14a027158aa0e8a2cbf194d",
+  "source_tree": "a94f71ec4ac74a0fd8fe6d7f72175a7e18fce515",
+  "stdout": "bun test v1.4.4 (38afee6c8)\n",
+  "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-24-learning-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n\nmise/conf.d/devtools-agent/bundles/matt-pocock/skills/teach/scripts/workspace.test.ts:\n(pass) upgrade retains frontmatter meaning with mixed line endings [21783.51ms]\n\n 1 pass\n 0 fail\n 1 expect() calls\nRan 1 test across 1 file. [21.83s]\n"
+}

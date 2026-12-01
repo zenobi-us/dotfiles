@@ -1,0 +1,90 @@
+[
+  {
+    "scenario": "unknown-explicit",
+    "argv": [
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-24-learning-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/teach/scripts/workspace.ts",
+      "append",
+      "--workspace",
+      "/tmp/teach-refusal-proof-i6gobc5u/unknown-explicit",
+      "--record",
+      "MISSION.md",
+      "--request",
+      "/tmp/teach-refusal-proof-i6gobc5u/append.json"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-24-learning-records",
+    "exit_code": 1,
+    "source_commit": "4b7a7a21e600265ec14a027158aa0e8a2cbf194d",
+    "source_tree": "a94f71ec4ac74a0fd8fe6d7f72175a7e18fce515",
+    "before_sha256": "3e5d9ee5f4d62a34dd8d0beb009a027d8a2f639497b42070b3785dd61b15b7c4",
+    "after_sha256": "3e5d9ee5f4d62a34dd8d0beb009a027d8a2f639497b42070b3785dd61b15b7c4",
+    "bytes": 220,
+    "stdout": "",
+    "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-24-learning-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\nUnsupported, malformed, or ambiguous teach record. No bytes changed.\n"
+  },
+  {
+    "scenario": "immutable",
+    "argv": [
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-24-learning-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/teach/scripts/workspace.ts",
+      "append",
+      "--workspace",
+      "/tmp/teach-refusal-proof-i6gobc5u/immutable",
+      "--record",
+      "MISSION.md",
+      "--request",
+      "/tmp/teach-refusal-proof-i6gobc5u/append.json"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-24-learning-records",
+    "exit_code": 1,
+    "source_commit": "4b7a7a21e600265ec14a027158aa0e8a2cbf194d",
+    "source_tree": "a94f71ec4ac74a0fd8fe6d7f72175a7e18fce515",
+    "before_sha256": "cef066268d746abbcc3bb1dedbe5c55878baf9a20b5ff26f3e1dcbf9da3fa16a",
+    "after_sha256": "cef066268d746abbcc3bb1dedbe5c55878baf9a20b5ff26f3e1dcbf9da3fa16a",
+    "bytes": 202,
+    "stdout": "",
+    "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-24-learning-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\nImmutable artifact requires a historical reader; conversion is forbidden.\n"
+  },
+  {
+    "scenario": "ambiguous-envelope",
+    "argv": [
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-24-learning-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/teach/scripts/workspace.ts",
+      "append",
+      "--workspace",
+      "/tmp/teach-refusal-proof-i6gobc5u/ambiguous-envelope",
+      "--record",
+      "MISSION.md",
+      "--request",
+      "/tmp/teach-refusal-proof-i6gobc5u/append.json"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-24-learning-records",
+    "exit_code": 1,
+    "source_commit": "4b7a7a21e600265ec14a027158aa0e8a2cbf194d",
+    "source_tree": "a94f71ec4ac74a0fd8fe6d7f72175a7e18fce515",
+    "before_sha256": "65e8a632a96819feb3e5b510706e65b78f0eb0126a6997ab0fbab2bee640db3b",
+    "after_sha256": "65e8a632a96819feb3e5b510706e65b78f0eb0126a6997ab0fbab2bee640db3b",
+    "bytes": 186,
+    "stdout": "",
+    "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-24-learning-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\nConversion changed meaning or authored content.\n"
+  },
+  {
+    "scenario": "invalid-destination",
+    "argv": [
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-24-learning-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/teach/scripts/workspace.ts",
+      "append",
+      "--workspace",
+      "/tmp/teach-refusal-proof-i6gobc5u/invalid-destination",
+      "--record",
+      "MISSION.md",
+      "--request",
+      "/tmp/teach-refusal-proof-i6gobc5u/append.json"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-24-learning-records",
+    "exit_code": 1,
+    "source_commit": "4b7a7a21e600265ec14a027158aa0e8a2cbf194d",
+    "source_tree": "a94f71ec4ac74a0fd8fe6d7f72175a7e18fce515",
+    "before_sha256": "576877561af32eb5c58b5c12f5c9581b18516ae21aca055a0ac0bde62978cfa7",
+    "after_sha256": "576877561af32eb5c58b5c12f5c9581b18516ae21aca055a0ac0bde62978cfa7",
+    "bytes": 178,
+    "stdout": "",
+    "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-24-learning-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\nFailed mutation content validation.\n"
+  }
+]

@@ -1,0 +1,20 @@
+  files - Fetching git status
+  files - Fetching staged files
+  files - Fetching staged files (13 files)
+✔ files - Fetching staged files (13 files)
+❯ bundle-versions
+  bundle-versions – 13 files –  – mise run checks:agent-bundle-versions -- fix --staged
+  bundle-versions – [checks:agent-bundle-versions] $ /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-24-learning-records/mise/tasks/checks/agent-bundle-versions.ts fix --staged
+  bundle-versions – bundle-versions: set matt-pocock to 0.1.25
+❯ bundle-versions – 2 files modified – mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json, mise/conf.d/devtools-agent/bundles/matt-pocock/.claude-plugin/plugin.json
+✔ bundle-versions – 2 files modified – mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json, mise/conf.d/devtools-agent/bundles/matt-pocock/.claude-plugin/plugin.json
+[feature/skill-contract-manifests-24-learning-records 4b7a7a21] feat(teach): adopt skill-contract-manifests-24-learning-records
+ 15 files changed, 509 insertions(+), 2 deletions(-)
+ create mode 100644 mise/conf.d/devtools-agent/bundles/matt-pocock/skills/teach/CHANGELOG.md
+ create mode 100644 mise/conf.d/devtools-agent/bundles/matt-pocock/skills/teach/WORKSPACE-CONTRACTS.md
+ create mode 100644 mise/conf.d/devtools-agent/bundles/matt-pocock/skills/teach/contracts.json
+ create mode 100644 mise/conf.d/devtools-agent/bundles/matt-pocock/skills/teach/contracts/records.json
+ create mode 100644 mise/conf.d/devtools-agent/bundles/matt-pocock/skills/teach/contracts/upgrade.txt
+ create mode 100644 mise/conf.d/devtools-agent/bundles/matt-pocock/skills/teach/scripts/records.ts
+ create mode 100644 mise/conf.d/devtools-agent/bundles/matt-pocock/skills/teach/scripts/workspace.test.ts
+ create mode 100755 mise/conf.d/devtools-agent/bundles/matt-pocock/skills/teach/scripts/workspace.ts
