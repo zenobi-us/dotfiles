@@ -1,0 +1,70 @@
+{
+  "run": {
+    "schemaVersion": "muxer-spawn/v2",
+    "runId": "5bc522b7-0837-49dc-8da7-1ebe1b6dd8f4",
+    "target": "t33k",
+    "parentRunId": "f2d69946-5391-4f8a-813c-40e3497900d7",
+    "operationId": "5bc522b7-0837-49dc-8da7-1ebe1b6dd8f4",
+    "contextFile": "/var/home/zenobius/.local/state/result-delivery/runs/5bc522b7-0837-49dc-8da7-1ebe1b6dd8f4/context.json",
+    "deliveryContext": {
+      "schemaVersion": "result-delivery/v2",
+      "kind": "context",
+      "audience": "agent",
+      "mode": "artifact-reference",
+      "runId": "5bc522b7-0837-49dc-8da7-1ebe1b6dd8f4",
+      "operationId": "5bc522b7-0837-49dc-8da7-1ebe1b6dd8f4",
+      "target": {
+        "path": "/var/home/zenobius/.local/state/result-delivery/runs/5bc522b7-0837-49dc-8da7-1ebe1b6dd8f4/result.json",
+        "ref": "file:///var/home/zenobius/.local/state/result-delivery/runs/5bc522b7-0837-49dc-8da7-1ebe1b6dd8f4/result.json",
+        "schema": "code-review-axis/v1"
+      }
+    },
+    "resultTarget": {
+      "path": "/var/home/zenobius/.local/state/result-delivery/runs/5bc522b7-0837-49dc-8da7-1ebe1b6dd8f4/result.json",
+      "ref": "file:///var/home/zenobius/.local/state/result-delivery/runs/5bc522b7-0837-49dc-8da7-1ebe1b6dd8f4/result.json",
+      "schema": "code-review-axis/v1"
+    },
+    "muxer": "herdr-app",
+    "agent": "omp",
+    "depth": 2
+  },
+  "payload": {
+    "axis": "spec",
+    "findings": [
+      {
+        "description": "Public metadata projection stops at a newline inside an opaque comment and loses visible scalar text after that comment. Supported multiline-comment Location values can therefore reload blank or truncated.",
+        "file": "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign-owner.ts",
+        "line": 26,
+        "requiredChange": "Project the complete validated scalar range after removing comments, without printing unknown header content.",
+        "severity": "P2",
+        "validationScenario": "Create and reload v1/v2 campaigns with multiline comments before and inside Location; assert full visible values, no private text, and unchanged file bytes. Repeat after an authorized update."
+      }
+    ],
+    "report": "## Spec\n\nReviewed commit: e0e53b94782c13505889f30af46f271d3ed6801a. Scope: all 13 campaign-persistence files.\n\nCandidate finding — P2: Public metadata loses visible text after multiline comments.\nFile: mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign-owner.ts:24–26.\n\nRequirement: “Update actual campaign creation, reading, and authorised update operations with compatible declarations and historical readers.” The owner contracts also require that “comments are removed before player projection.”\n\n`publicHeader()` masks comments but retains their internal newlines. `playerView()` then selects each metadata field only through its first newline. A supported value such as `**Location:** <!-- private\nmemory -->North gate` therefore produces a blank Location value. `Old <!-- private\nmemory -->harbour` produces only `Old`, without `harbour`. Validation and updates explicitly accept these multiline-comment scalars. The player reload silently drops established public state. The multiline-scalar tests compare output against the same truncated baseline and do not catch this loss.\n\nRequired change: Select each complete validated scalar range, remove its comments, and print all remaining visible value text. Keep unknown header content private.\n\nValidation scenario: Through the owning CLI, create and reload v1/v2 fixtures with a multiline comment before and inside Location. Assert the complete visible value, no private comment text, and unchanged stored bytes. Repeat after an authorized Location update.\n\nSource-only review. No builds, tests, or runtime verification ran. Main reviewer must validate this candidate. No additional evidence-backed spec findings.",
+    "schemaVersion": "code-review-axis/v1"
+  },
+  "transport": {
+    "kind": "result",
+    "operationId": "5bc522b7-0837-49dc-8da7-1ebe1b6dd8f4",
+    "ref": "file:///var/home/zenobius/.local/state/result-delivery/runs/5bc522b7-0837-49dc-8da7-1ebe1b6dd8f4/result.json",
+    "result": {
+      "axis": "spec",
+      "findings": [
+        {
+          "description": "Public metadata projection stops at a newline inside an opaque comment and loses visible scalar text after that comment. Supported multiline-comment Location values can therefore reload blank or truncated.",
+          "file": "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign-owner.ts",
+          "line": 26,
+          "requiredChange": "Project the complete validated scalar range after removing comments, without printing unknown header content.",
+          "severity": "P2",
+          "validationScenario": "Create and reload v1/v2 campaigns with multiline comments before and inside Location; assert full visible values, no private text, and unchanged file bytes. Repeat after an authorized update."
+        }
+      ],
+      "report": "## Spec\n\nReviewed commit: e0e53b94782c13505889f30af46f271d3ed6801a. Scope: all 13 campaign-persistence files.\n\nCandidate finding — P2: Public metadata loses visible text after multiline comments.\nFile: mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign-owner.ts:24–26.\n\nRequirement: “Update actual campaign creation, reading, and authorised update operations with compatible declarations and historical readers.” The owner contracts also require that “comments are removed before player projection.”\n\n`publicHeader()` masks comments but retains their internal newlines. `playerView()` then selects each metadata field only through its first newline. A supported value such as `**Location:** <!-- private\nmemory -->North gate` therefore produces a blank Location value. `Old <!-- private\nmemory -->harbour` produces only `Old`, without `harbour`. Validation and updates explicitly accept these multiline-comment scalars. The player reload silently drops established public state. The multiline-scalar tests compare output against the same truncated baseline and do not catch this loss.\n\nRequired change: Select each complete validated scalar range, remove its comments, and print all remaining visible value text. Keep unknown header content private.\n\nValidation scenario: Through the owning CLI, create and reload v1/v2 fixtures with a multiline comment before and inside Location. Assert the complete visible value, no private comment text, and unchanged stored bytes. Repeat after an authorized Location update.\n\nSource-only review. No builds, tests, or runtime verification ran. Main reviewer must validate this candidate. No additional evidence-backed spec findings.",
+      "schemaVersion": "code-review-axis/v1"
+    },
+    "resultSchema": "code-review-axis/v1",
+    "runId": "5bc522b7-0837-49dc-8da7-1ebe1b6dd8f4",
+    "schemaVersion": "result-delivery/v2",
+    "sha256": "614b15f289b1e57dba2a37a34ceaae14fabd2e8e6bffee835328affd5e9a7919"
+  }
+}

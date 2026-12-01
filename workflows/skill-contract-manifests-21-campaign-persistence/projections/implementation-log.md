@@ -287,3 +287,15 @@ Source: `e0e53b94782c13505889f30af46f271d3ed6801a`; tree: `0a638770dab85df50121f
 Final owner suite:14pass/0fail/4556assertions. All24 original multiline updates now succeed;706full-feature checks and1126boundary/package commands with1762assertions pass. Synthetic recovery/resume has14passing assertions, not live GM execution. Spec retains its unchanged playerView suffix INFERENCE verbatim outside selected P-010. No static typecheck or projection change is claimed.
 
 Native main sequence2 completed. Both axes closed normally. Parent hc kill/rm removed only the main fixer tab; initially observed helper residues exited naturally. All17 registered run-owned identities are stopped. No additional signals or new cleanup approval were needed. Parent separately verified104 explicitly referenced prior immutable files; child history proof covers all105 prior immutable files. All seven formal review artifacts remain source-bound and unchanged. Exact campaign workflow metadata paths only are committed locally. No source integration, push, tracker mutation, claim change or ticket completion. Domain23 artifacts/current plugin versions and unrelated edits remain preserved.
+
+## Review attempt 8 — current FAILURE
+
+Frozen source `e0e53b94782c13505889f30af46f271d3ed6801a`, tree `0a638770dab85df50121f5389f7efedb02cedefb`, base `b1e1bf286e716e32e50ad018975c791ee11acde8`. The complete 13-file feature was reviewed. Both independent axes report one P2 reader defect, indexed as P-011. Full findings appear only in [the immutable review](../artifacts/reviews/review-review-0047.md).
+
+Reviewer checks: 14 tests and 4,556 assertions pass. Manifest validation and both definitions resolve. The actual owning-command smoke passes 132 of 148 assertions; all 16 failures demonstrate P-011. Parent smoke passes 22 command checks for preserving multiline updates and rejection. It does not cover the omitted public suffixes. No private saved-byte loss or disclosure was observed.
+
+Current open finding: P-011. P-010 remains resolved on this source; earlier FAILURE histories remain unchanged. No new source changes. Merge, remote push and ticket completion remain pending. Static TypeScript/LSP prerequisites remain unavailable and were not retried.
+
+References: [start](../events/review-start-0046.yaml), [result](../events/review-0047.yaml), [completion](../events/review-complete-0048.yaml), [reviewer checks](../artifacts/evidence/review-0047/validation.json), [reviewer command evidence](../artifacts/evidence/review-0047/command-smoke.json), [parent smoke](../artifacts/evidence/parent-review-smoke-0048.json), [verified lifecycle and preserved history](../artifacts/evidence/parent-review-verification-0048.json). Both axes and main acknowledged, closed and process shutdown confirmed.
+
+Next action requires the fresh inspector decision. Current usable FAILURE requires an authorized fix for P-011, then a fresh review of changed source.

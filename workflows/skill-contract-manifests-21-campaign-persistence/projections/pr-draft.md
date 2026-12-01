@@ -1,18 +1,30 @@
 ---
 schemaVersion: worktree-pr-draft/v1
 workflow_id: skill-contract-manifests-21-campaign-persistence
-receipt_id: fix-complete-0045
+receipt_id: review-complete-0048
 source_commit: e0e53b94782c13505889f30af46f271d3ed6801a
 source_tree: 0a638770dab85df50121f5389f7efedb02cedefb
 ---
-# Campaign persistence fix — attempt 7
+# Campaign persistence review — attempt 8
+## Review attempt 8 — current FAILURE
+
+Frozen source `e0e53b94782c13505889f30af46f271d3ed6801a`, tree `0a638770dab85df50121f5389f7efedb02cedefb`, base `b1e1bf286e716e32e50ad018975c791ee11acde8`. The complete 13-file feature was reviewed. Both independent axes report one P2 reader defect, indexed as P-011. Full findings appear only in [the immutable review](../artifacts/reviews/review-review-0047.md).
+
+Reviewer checks: 14 tests and 4,556 assertions pass. Manifest validation and both definitions resolve. The actual owning-command smoke passes 132 of 148 assertions; all 16 failures demonstrate P-011. Parent smoke passes 22 command checks for preserving multiline updates and rejection. It does not cover the omitted public suffixes. No private saved-byte loss or disclosure was observed.
+
+Current open finding: P-011. P-010 remains resolved on this source; earlier FAILURE histories remain unchanged. No new source changes. Merge, remote push and ticket completion remain pending. Static TypeScript/LSP prerequisites remain unavailable and were not retried.
+
+References: [start](../events/review-start-0046.yaml), [result](../events/review-0047.yaml), [completion](../events/review-complete-0048.yaml), [reviewer checks](../artifacts/evidence/review-0047/validation.json), [reviewer command evidence](../artifacts/evidence/review-0047/command-smoke.json), [parent smoke](../artifacts/evidence/parent-review-smoke-0048.json), [verified lifecycle and preserved history](../artifacts/evidence/parent-review-verification-0048.json). Both axes and main acknowledged, closed and process shutdown confirmed.
+
+Next action requires the fresh inspector decision. Current usable FAILURE requires an authorized fix for P-011, then a fresh review of changed source.
+
 
 Record the selected P-010 resolution and its exact-source proof for the parent and the next independent reviewer.
 Date: 2026-12-01T22:33:58.567719+00:00. Reader: campaign workflow owner and reviewer.
 
-## Overview
+## Prior fix overview
 
-State: FIXED for selected P-010 only. Source commit: `e0e53b94782c13505889f30af46f271d3ed6801a`. Tree: `0a638770dab85df50121f5389f7efedb02cedefb`. Branch: `feature/skill-contract-manifests-21-campaign-persistence`. Base branch: `master`.
+Prior fix status: FIXED for selected P-010 only. Source commit: `e0e53b94782c13505889f30af46f271d3ed6801a`. Tree: `0a638770dab85df50121f5389f7efedb02cedefb`. Branch: `feature/skill-contract-manifests-21-campaign-persistence`. Base branch: `master`.
 
 The complete raw scalar now includes multiline opaque comments. All selected acceptance checks passed on the clean committed source. No selected finding remains unresolved. No formal SUCCESS verdict applies to this new source. The parent owns acknowledgement, metadata commits, main closure and fix-complete-0045. No integration, rebase, push, claim change or ticket completion occurred.
 

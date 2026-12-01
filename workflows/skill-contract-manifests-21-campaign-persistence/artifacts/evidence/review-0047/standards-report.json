@@ -1,0 +1,70 @@
+{
+  "run": {
+    "schemaVersion": "muxer-spawn/v2",
+    "runId": "06d94686-5ab7-4180-b22e-a154d2a8d0b3",
+    "target": "t33m",
+    "parentRunId": "f2d69946-5391-4f8a-813c-40e3497900d7",
+    "operationId": "06d94686-5ab7-4180-b22e-a154d2a8d0b3",
+    "contextFile": "/var/home/zenobius/.local/state/result-delivery/runs/06d94686-5ab7-4180-b22e-a154d2a8d0b3/context.json",
+    "deliveryContext": {
+      "schemaVersion": "result-delivery/v2",
+      "kind": "context",
+      "audience": "agent",
+      "mode": "artifact-reference",
+      "runId": "06d94686-5ab7-4180-b22e-a154d2a8d0b3",
+      "operationId": "06d94686-5ab7-4180-b22e-a154d2a8d0b3",
+      "target": {
+        "path": "/var/home/zenobius/.local/state/result-delivery/runs/06d94686-5ab7-4180-b22e-a154d2a8d0b3/result.json",
+        "ref": "file:///var/home/zenobius/.local/state/result-delivery/runs/06d94686-5ab7-4180-b22e-a154d2a8d0b3/result.json",
+        "schema": "code-review-axis/v1"
+      }
+    },
+    "resultTarget": {
+      "path": "/var/home/zenobius/.local/state/result-delivery/runs/06d94686-5ab7-4180-b22e-a154d2a8d0b3/result.json",
+      "ref": "file:///var/home/zenobius/.local/state/result-delivery/runs/06d94686-5ab7-4180-b22e-a154d2a8d0b3/result.json",
+      "schema": "code-review-axis/v1"
+    },
+    "muxer": "herdr-app",
+    "agent": "omp",
+    "depth": 2
+  },
+  "payload": {
+    "axis": "standards",
+    "findings": [
+      {
+        "description": "Player metadata projection truncates supported scalar values at newlines inside opaque comments, losing visible text after the comment. This violates campaign-v1.json:9 and campaign-v2.json:9.",
+        "file": "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign-owner.ts",
+        "line": 26,
+        "requiredChange": "Select validated original scalar ranges and remove complete comments before projecting their visible values.",
+        "severity": "P2",
+        "validationScenario": "Read v1/v2 Location values containing multiline comments before and inside visible text; require the complete visible value, no private text, and unchanged bytes, including after authorized update."
+      }
+    ],
+    "report": "## Standards\n\nReviewed commit: e0e53b94782c13505889f30af46f271d3ed6801a. Scope: all 13 ttrpg-gm feature files. Source-only review; no runtime checks ran.\n\n### P2 — Preserve visible scalar text after multiline comments\n\nFile: `mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign-owner.ts`, lines 24–26.\n\nHard contract violation: `contracts/campaign-v1.json:9` and `contracts/campaign-v2.json:9` require comments to be removed before player projection. `publicHeader()` instead preserves comment-internal newlines. The metadata regex then stops at the first newline. A supported Location value such as `North <!-- private\\nnote --> gate` therefore prints only `North` and padding. It drops the visible `gate`. With the comment first, the reader can omit the entire visible value. The scalar validator and update selector explicitly support these multiline comments.\n\nRequired change: select the validated scalar range from the original header, then remove complete comments from that range for player output. Keep structural discovery comment-aware, and preserve private file bytes.\n\nValidation scenario: For both v1 and v2, place a multiline opaque comment before and inside a Location value. Read through `campaign.ts read`. Assert the complete visible Location, absence of private comment text, and unchanged saved bytes. Repeat after an authorized Location update. Existing multiline-scalar tests compare two already-truncated projections and do not assert the complete visible value.\n\nNo additional evidence-backed smell findings.",
+    "schemaVersion": "code-review-axis/v1"
+  },
+  "transport": {
+    "kind": "result",
+    "operationId": "06d94686-5ab7-4180-b22e-a154d2a8d0b3",
+    "ref": "file:///var/home/zenobius/.local/state/result-delivery/runs/06d94686-5ab7-4180-b22e-a154d2a8d0b3/result.json",
+    "result": {
+      "axis": "standards",
+      "findings": [
+        {
+          "description": "Player metadata projection truncates supported scalar values at newlines inside opaque comments, losing visible text after the comment. This violates campaign-v1.json:9 and campaign-v2.json:9.",
+          "file": "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign-owner.ts",
+          "line": 26,
+          "requiredChange": "Select validated original scalar ranges and remove complete comments before projecting their visible values.",
+          "severity": "P2",
+          "validationScenario": "Read v1/v2 Location values containing multiline comments before and inside visible text; require the complete visible value, no private text, and unchanged bytes, including after authorized update."
+        }
+      ],
+      "report": "## Standards\n\nReviewed commit: e0e53b94782c13505889f30af46f271d3ed6801a. Scope: all 13 ttrpg-gm feature files. Source-only review; no runtime checks ran.\n\n### P2 — Preserve visible scalar text after multiline comments\n\nFile: `mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign-owner.ts`, lines 24–26.\n\nHard contract violation: `contracts/campaign-v1.json:9` and `contracts/campaign-v2.json:9` require comments to be removed before player projection. `publicHeader()` instead preserves comment-internal newlines. The metadata regex then stops at the first newline. A supported Location value such as `North <!-- private\\nnote --> gate` therefore prints only `North` and padding. It drops the visible `gate`. With the comment first, the reader can omit the entire visible value. The scalar validator and update selector explicitly support these multiline comments.\n\nRequired change: select the validated scalar range from the original header, then remove complete comments from that range for player output. Keep structural discovery comment-aware, and preserve private file bytes.\n\nValidation scenario: For both v1 and v2, place a multiline opaque comment before and inside a Location value. Read through `campaign.ts read`. Assert the complete visible Location, absence of private comment text, and unchanged saved bytes. Repeat after an authorized Location update. Existing multiline-scalar tests compare two already-truncated projections and do not assert the complete visible value.\n\nNo additional evidence-backed smell findings.",
+      "schemaVersion": "code-review-axis/v1"
+    },
+    "resultSchema": "code-review-axis/v1",
+    "runId": "06d94686-5ab7-4180-b22e-a154d2a8d0b3",
+    "schemaVersion": "result-delivery/v2",
+    "sha256": "bd22c6cb9dacdf2bac8fb12eda791a5ed5e08cc4395f4592b323b5a0b7f5eca2"
+  }
+}
