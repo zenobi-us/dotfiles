@@ -1,0 +1,421 @@
+{
+  "source_commit": "74d9c5436d8721822581cf75bdc4aa932ee9faee",
+  "source_tree": "27af390bb0bfb59c37ba27c131b896de40c190f3",
+  "review_receipt": "review-0035",
+  "executed_at": "2026-12-01T21:14:24.866238+10:30",
+  "commands": [
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "mq",
+        "--allow-http-import",
+        "--no-lockfile",
+        "-I",
+        "raw",
+        "-F",
+        "raw",
+        "import \"github.com/harehare/okf.mq\" | . | replace(., \"<!-- INTERNAL_STATE\\nGAUGES:\\n  stress: [0-100]\\n  fragmentation: [0-100]\\n  morality: [-100 to +100]\\n  desire: [0-100 or N/A]\\n\\nSETTINGS:\\n  adult_mode: false\\n  last_saved: [ISO timestamp]\\n-->\", \"<!-- INTERNAL_STATE\\n## Private memory\\nREVIEW6_MEMORY_PRIVATE\\n### Memory detail\\nKeep this text.\\nGAUGES:\\n  stress: [0-100]\\n  fragmentation: [0-100]\\n  morality: [-100 to +100]\\n  desire: [0-100 or N/A]\\n\\nSETTINGS:\\n  adult_mode: false\\n  last_saved: [ISO timestamp]\\n-->\") | replace(., \"[Brief recap of what just happened]\", \"PUBLIC_RECAP_REVIEW6\\n### Next Session Hooks\\nSee ## Next Session Hooks\") | add(., \"\\n### Current Situation\\nSee ## Current Situation\\nREVIEW6_LORE_PRIVATE\\n\")",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/examples/campaign-v2.md",
+        "-o",
+        "/tmp/campaign-parent-review6-0036-wi35u2fx/draft.md",
+        "--no-clobber"
+      ],
+      "cwd": "/tmp/campaign-parent-review6-0036-wi35u2fx",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "create",
+        "parent-review6",
+        "/tmp/campaign-parent-review6-0036-wi35u2fx/draft.md"
+      ],
+      "cwd": "/tmp/campaign-parent-review6-0036-wi35u2fx",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "Campaign created.\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "read",
+        "parent-review6",
+        "--gm"
+      ],
+      "cwd": "/tmp/campaign-parent-review6-0036-wi35u2fx",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "<!-- schemaVersion: ttrpg-campaign/v2 -->\n# Ash Harbour - Session Summary\n\n**Character:** [Name]\n**Location:** [Current place]\n**Session:** [X]\n**Universe:** [Name or \"Custom\"]\n**Adult Mode:** disabled\n\n## Current Situation\nPUBLIC_RECAP_REVIEW6\n### Next Session Hooks\nSee ## Next Session Hooks\n\n<!-- INTERNAL_STATE\n## Private memory\nREVIEW6_MEMORY_PRIVATE\n### Memory detail\nKeep this text.\nGAUGES:\n  stress: [0-100]\n  fragmentation: [0-100]\n  morality: [-100 to +100]\n  desire: [0-100 or N/A]\n\nSETTINGS:\n  adult_mode: false\n  last_saved: [ISO timestamp]\n-->\n\n## Player Character\n<!-- PC_START -->\n**Name:** [Name]\n**Origin:** [Background]\n**Appearance:** [Visual identity]\n**Motivation:** [Drive]\n**Moral Line:** [Won't cross]\n**Hidden Weakness:** [Vulnerability]\n<!-- PC_END -->\n\n## World State\n<!-- FACTION_START -->\n- **[Faction]** | Power: [X]/10 | Attitude: [Hostile/Neutral/Friendly] | Territory: [Area]\n<!-- FACTION_END -->\n\n## Companions\n<!-- COMPANION_START -->\n- **[Name]** | Trust: [X]/10 | Status: [Alive/Injured/Missing] | Location: [With player/Elsewhere]\n  - Last interaction: [Note]\n  - Hidden agenda: [What player doesn't know]\n<!-- COMPANION_END -->\n\n## NPC-NPC Relationships\n<!-- NPC_NPC_START -->\n- **[NPC A]** \u2194 **[NPC B]**: [Type] - [Note]\n<!-- NPC_NPC_END -->\n\n## Locations Discovered\n<!-- LOCATION_START -->\n- **[Location]** | Status: [Safe/Dangerous/Unknown] | Owner: [Faction/NPC]\n  - NPCs present: [Who]\n  - Secrets: [Undiscovered]\n<!-- LOCATION_END -->\n\n## Active Objectives\n<!-- QUEST_START -->\n- **[Objective]** | Type: [Main/Side/Personal] | Status: [Active/Complete/Failed]\n  - Goal: [What]\n  - Stakes: [What's at risk]\n  - Progress: [Current state]\n<!-- QUEST_END -->\n\n## Inventory & Resources\n<!-- INVENTORY_START -->\n**Currency:** [Amount]\n**Key Items:** [List with significance]\n**Weapons/Gear:** [Equipment and condition]\n<!-- INVENTORY_END -->\n\n## Key Decisions & Consequences\n<!-- CONSEQUENCE_START -->\n1. **[Decision]**\n   - World: [Effect]\n   - Relationships: [Effect]\n   - Delayed: [What comes next]\n<!-- CONSEQUENCE_END -->\n\n## Pending Consequences\n<!-- DELAYED_START -->\n- **Session [X]:** [Trigger] \u2192 [Effect]\n<!-- DELAYED_END -->\n\n## Safety Settings\n**Lines:** [Topics never included]\n**Veils:** [Topics off-screen only]\n\n## Next Session Hooks\n- [Unresolved threat]\n- [Opportunity]\n- [Character thread]\n- [Approaching consequence]\n\n## GM Notes\nThe temple schema: seven doors surround a pit.\n\n### Current Situation\nSee ## Current Situation\nREVIEW6_LORE_PRIVATE\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "read",
+        "parent-review6"
+      ],
+      "cwd": "/tmp/campaign-parent-review6-0036-wi35u2fx",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "# Ash Harbour - Session Summary\n**Character:** [Name]\n**Location:** [Current place]\n**Session:** [X]\n**Universe:** [Name or \"Custom\"]\n**Adult Mode:** disabled\n\n## Current Situation\nPUBLIC_RECAP_REVIEW6\n### Next Session Hooks\nSee ## Next Session Hooks\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "mq",
+        "--allow-http-import",
+        "--no-lockfile",
+        "-I",
+        "raw",
+        "-F",
+        "raw",
+        "import \"github.com/harehare/okf.mq\" | replace(., \"## Private memory\\nREVIEW6_MEMORY_PRIVATE\\n### Memory detail\\nKeep this text.\\nGAUGES:\\n  stress: [0-100]\\n  fragmentation: [0-100]\\n  morality: [-100 to +100]\\n  desire: [0-100 or N/A]\\n\\nSETTINGS:\\n  adult_mode: false\\n  last_saved: [ISO timestamp]\\n\", \"## Private memory\\nREVIEW6_MEMORY_PRIVATE\\n### Memory detail\\nKeep this text.\\nGAUGES:\\n  stress: 42\\n  fragmentation: [0-100]\\n  morality: [-100 to +100]\\n  desire: [0-100 or N/A]\\n\\nSETTINGS:\\n  adult_mode: false\\n  last_saved: [ISO timestamp]\\n\")",
+        "/tmp/campaign-parent-review6-0036-wi35u2fx/draft.md",
+        "-o",
+        "/tmp/campaign-parent-review6-0036-wi35u2fx/expected.md",
+        "--no-clobber"
+      ],
+      "cwd": "/tmp/campaign-parent-review6-0036-wi35u2fx",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "update",
+        "parent-review6",
+        "/tmp/campaign-parent-review6-0036-wi35u2fx/request.json"
+      ],
+      "cwd": "/tmp/campaign-parent-review6-0036-wi35u2fx",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "Campaign saved.\n",
+      "stderr": "",
+      "request": {
+        "section": "INTERNAL_STATE",
+        "expected": "## Private memory\nREVIEW6_MEMORY_PRIVATE\n### Memory detail\nKeep this text.\nGAUGES:\n  stress: [0-100]\n  fragmentation: [0-100]\n  morality: [-100 to +100]\n  desire: [0-100 or N/A]\n\nSETTINGS:\n  adult_mode: false\n  last_saved: [ISO timestamp]\n",
+        "text": "## Private memory\nREVIEW6_MEMORY_PRIVATE\n### Memory detail\nKeep this text.\nGAUGES:\n  stress: 42\n  fragmentation: [0-100]\n  morality: [-100 to +100]\n  desire: [0-100 or N/A]\n\nSETTINGS:\n  adult_mode: false\n  last_saved: [ISO timestamp]\n"
+      }
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "read",
+        "parent-review6",
+        "--gm"
+      ],
+      "cwd": "/tmp/campaign-parent-review6-0036-wi35u2fx",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "<!-- schemaVersion: ttrpg-campaign/v2 -->\n# Ash Harbour - Session Summary\n\n**Character:** [Name]\n**Location:** [Current place]\n**Session:** [X]\n**Universe:** [Name or \"Custom\"]\n**Adult Mode:** disabled\n\n## Current Situation\nPUBLIC_RECAP_REVIEW6\n### Next Session Hooks\nSee ## Next Session Hooks\n\n<!-- INTERNAL_STATE\n## Private memory\nREVIEW6_MEMORY_PRIVATE\n### Memory detail\nKeep this text.\nGAUGES:\n  stress: 42\n  fragmentation: [0-100]\n  morality: [-100 to +100]\n  desire: [0-100 or N/A]\n\nSETTINGS:\n  adult_mode: false\n  last_saved: [ISO timestamp]\n-->\n\n## Player Character\n<!-- PC_START -->\n**Name:** [Name]\n**Origin:** [Background]\n**Appearance:** [Visual identity]\n**Motivation:** [Drive]\n**Moral Line:** [Won't cross]\n**Hidden Weakness:** [Vulnerability]\n<!-- PC_END -->\n\n## World State\n<!-- FACTION_START -->\n- **[Faction]** | Power: [X]/10 | Attitude: [Hostile/Neutral/Friendly] | Territory: [Area]\n<!-- FACTION_END -->\n\n## Companions\n<!-- COMPANION_START -->\n- **[Name]** | Trust: [X]/10 | Status: [Alive/Injured/Missing] | Location: [With player/Elsewhere]\n  - Last interaction: [Note]\n  - Hidden agenda: [What player doesn't know]\n<!-- COMPANION_END -->\n\n## NPC-NPC Relationships\n<!-- NPC_NPC_START -->\n- **[NPC A]** \u2194 **[NPC B]**: [Type] - [Note]\n<!-- NPC_NPC_END -->\n\n## Locations Discovered\n<!-- LOCATION_START -->\n- **[Location]** | Status: [Safe/Dangerous/Unknown] | Owner: [Faction/NPC]\n  - NPCs present: [Who]\n  - Secrets: [Undiscovered]\n<!-- LOCATION_END -->\n\n## Active Objectives\n<!-- QUEST_START -->\n- **[Objective]** | Type: [Main/Side/Personal] | Status: [Active/Complete/Failed]\n  - Goal: [What]\n  - Stakes: [What's at risk]\n  - Progress: [Current state]\n<!-- QUEST_END -->\n\n## Inventory & Resources\n<!-- INVENTORY_START -->\n**Currency:** [Amount]\n**Key Items:** [List with significance]\n**Weapons/Gear:** [Equipment and condition]\n<!-- INVENTORY_END -->\n\n## Key Decisions & Consequences\n<!-- CONSEQUENCE_START -->\n1. **[Decision]**\n   - World: [Effect]\n   - Relationships: [Effect]\n   - Delayed: [What comes next]\n<!-- CONSEQUENCE_END -->\n\n## Pending Consequences\n<!-- DELAYED_START -->\n- **Session [X]:** [Trigger] \u2192 [Effect]\n<!-- DELAYED_END -->\n\n## Safety Settings\n**Lines:** [Topics never included]\n**Veils:** [Topics off-screen only]\n\n## Next Session Hooks\n- [Unresolved threat]\n- [Opportunity]\n- [Character thread]\n- [Approaching consequence]\n\n## GM Notes\nThe temple schema: seven doors surround a pit.\n\n### Current Situation\nSee ## Current Situation\nREVIEW6_LORE_PRIVATE\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "read",
+        "parent-review6"
+      ],
+      "cwd": "/tmp/campaign-parent-review6-0036-wi35u2fx",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "# Ash Harbour - Session Summary\n**Character:** [Name]\n**Location:** [Current place]\n**Session:** [X]\n**Universe:** [Name or \"Custom\"]\n**Adult Mode:** disabled\n\n## Current Situation\nPUBLIC_RECAP_REVIEW6\n### Next Session Hooks\nSee ## Next Session Hooks\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "update",
+        "parent-review6",
+        "/tmp/campaign-parent-review6-0036-wi35u2fx/request.json"
+      ],
+      "cwd": "/tmp/campaign-parent-review6-0036-wi35u2fx",
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout": "",
+      "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n",
+      "request": {
+        "section": "INTERNAL_STATE",
+        "expected": "## Private memory\nREVIEW6_MEMORY_PRIVATE\n### Memory detail\nKeep this text.\nGAUGES:\n  stress: [0-100]\n  fragmentation: [0-100]\n  morality: [-100 to +100]\n  desire: [0-100 or N/A]\n\nSETTINGS:\n  adult_mode: false\n  last_saved: [ISO timestamp]\n",
+        "text": "## Private memory\nREVIEW6_MEMORY_PRIVATE\n### Memory detail\nKeep this text.\nGAUGES:\n  stress: 42\n  fragmentation: [0-100]\n  morality: [-100 to +100]\n  desire: [0-100 or N/A]\n\nSETTINGS:\n  adult_mode: false\n  last_saved: [ISO timestamp]\n"
+      }
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "update",
+        "parent-review6",
+        "/tmp/campaign-parent-review6-0036-wi35u2fx/request.json"
+      ],
+      "cwd": "/tmp/campaign-parent-review6-0036-wi35u2fx",
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout": "",
+      "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n",
+      "request": {
+        "section": "INTERNAL_STATE",
+        "expected": "## Private memory\nREVIEW6_MEMORY_PRIVATE\n### Memory detail\nKeep this text.\nGAUGES:\n  stress: 42\n  fragmentation: [0-100]\n  morality: [-100 to +100]\n  desire: [0-100 or N/A]\n\nSETTINGS:\n  adult_mode: false\n  last_saved: [ISO timestamp]\n",
+        "text": "## Private memory\nREVIEW6_MEMORY_PRIVATE\n### Memory detail\nKeep this text.\nGAUGES:\n  stress: 42\n  fragmentation: [0-100]\n  morality: [-100 to +100]\n  desire: [0-100 or N/A]\n\nSETTINGS:\n  adult_mode: false\n  last_saved: [ISO timestamp]\n## Introduced heading\n"
+      }
+    }
+  ],
+  "limits": "Synthetic owning CLI scenario only, not static typecheck or live GM execution.",
+  "status": "passed",
+  "checks": [
+    "Complete create and GM output match exact saved bytes",
+    "Private comment headings and deeper/inline section-name occurrences remain opaque",
+    "Gauge-only update retains heading text/order and private prose; every unrelated byte preserved",
+    "Default output excludes all private markers before/after update",
+    "Stale and introduced-heading updates reject with no stdout or changes"
+  ],
+  "cleanup": "All synthetic campaigns, requests and expected documents removed.",
+  "lifecycle": {
+    "run_id": "82faeeac-d0e3-4fe1-b6d2-53a353cc8e53",
+    "main_terminal": "t30z",
+    "auxiliary_terminals": [
+      "t310",
+      "t311"
+    ],
+    "terminals_absent": true,
+    "delivery_sha256": "e5524d9a4d89c3dad81ef5f95596c99d15af6ff7a906a6dbcf38a6021e281b11",
+    "acknowledged": true,
+    "extra_owned_main_closure_actions": [
+      {
+        "pid": 1497698,
+        "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+        "startTicks": "21011161",
+        "runId": "82faeeac-d0e3-4fe1-b6d2-53a353cc8e53",
+        "signals": [
+          "TERM",
+          "CONT"
+        ],
+        "reason": "Complete normal closure of this completed owned reviewer after terminal removal left it suspended."
+      }
+    ],
+    "final_resources": {
+      "schemaVersion": "muxer-resource-report/v2",
+      "manifest": {
+        "schemaVersion": "muxer-run/v2",
+        "runId": "82faeeac-d0e3-4fe1-b6d2-53a353cc8e53",
+        "muxer": "herdr-app",
+        "agent": "omp",
+        "target": "t30z",
+        "createdAt": "2026-12-01T10:30:35.371Z",
+        "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence",
+        "operationId": "82faeeac-d0e3-4fe1-b6d2-53a353cc8e53"
+      },
+      "resources": {
+        "schemaVersion": "muxer-resources/v2",
+        "runId": "82faeeac-d0e3-4fe1-b6d2-53a353cc8e53",
+        "observedAt": "2026-12-01T10:46:24.923Z",
+        "processes": [
+          {
+            "pid": 1497698,
+            "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+            "startTicks": "21011161",
+            "command": "omp",
+            "parentPid": 1497356,
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence",
+            "state": "stopped"
+          },
+          {
+            "pid": 1498724,
+            "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+            "startTicks": "21016039",
+            "command": "python",
+            "parentPid": 1497698,
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence",
+            "state": "stopped"
+          },
+          {
+            "pid": 1501654,
+            "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+            "startTicks": "21021586",
+            "command": "omp",
+            "parentPid": 1501043,
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence",
+            "state": "stopped"
+          },
+          {
+            "pid": 1501658,
+            "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+            "startTicks": "21021586",
+            "command": "omp",
+            "parentPid": 1501053,
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence",
+            "state": "stopped"
+          },
+          {
+            "pid": 1502684,
+            "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+            "startTicks": "21022006",
+            "command": "bun",
+            "parentPid": 1498724,
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence",
+            "state": "stopped"
+          },
+          {
+            "pid": 1541187,
+            "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+            "startTicks": "21040478",
+            "command": "bun",
+            "parentPid": 1498724,
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence",
+            "state": "stopped"
+          },
+          {
+            "pid": 1543189,
+            "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+            "startTicks": "21041531",
+            "command": "python",
+            "parentPid": 1497698,
+            "cwd": "/tmp",
+            "state": "stopped"
+          },
+          {
+            "pid": 1568546,
+            "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+            "startTicks": "21047195",
+            "command": "python",
+            "parentPid": 1497698,
+            "cwd": "/tmp",
+            "state": "stopped"
+          },
+          {
+            "pid": 1573820,
+            "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+            "startTicks": "21047942",
+            "command": "bun",
+            "parentPid": 1568546,
+            "cwd": "/tmp/review6-82faeeac",
+            "state": "stopped"
+          },
+          {
+            "pid": 1573499,
+            "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+            "startTicks": "21047888",
+            "command": "bun",
+            "parentPid": 1498724,
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence",
+            "state": "stopped"
+          },
+          {
+            "pid": 1578860,
+            "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+            "startTicks": "21048664",
+            "command": "bun",
+            "parentPid": 1568546,
+            "cwd": "/tmp/review6-82faeeac",
+            "state": "stopped"
+          },
+          {
+            "pid": 1578406,
+            "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+            "startTicks": "21048609",
+            "command": "bun",
+            "parentPid": 1498724,
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence",
+            "state": "stopped"
+          },
+          {
+            "pid": 1600580,
+            "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+            "startTicks": "21053175",
+            "command": "bun",
+            "parentPid": 1498724,
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence",
+            "state": "stopped"
+          },
+          {
+            "pid": 1615382,
+            "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+            "startTicks": "21062579",
+            "command": "bun",
+            "parentPid": 1498724,
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence",
+            "state": "stopped"
+          },
+          {
+            "pid": 1618484,
+            "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+            "startTicks": "21084306",
+            "command": "python",
+            "parentPid": 1497698,
+            "cwd": "/tmp",
+            "state": "stopped"
+          },
+          {
+            "pid": 1618688,
+            "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+            "startTicks": "21084348",
+            "command": "bun",
+            "parentPid": 1618484,
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence",
+            "state": "stopped"
+          },
+          {
+            "pid": 1619462,
+            "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+            "startTicks": "21088640",
+            "command": "bun",
+            "parentPid": 1497698,
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence",
+            "state": "stopped"
+          }
+        ],
+        "shutdown": "confirmed"
+      }
+    }
+  }
+}
