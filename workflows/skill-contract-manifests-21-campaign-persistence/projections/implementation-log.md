@@ -299,3 +299,47 @@ Current open finding: P-011. P-010 remains resolved on this source; earlier FAIL
 References: [start](../events/review-start-0046.yaml), [result](../events/review-0047.yaml), [completion](../events/review-complete-0048.yaml), [reviewer checks](../artifacts/evidence/review-0047/validation.json), [reviewer command evidence](../artifacts/evidence/review-0047/command-smoke.json), [parent smoke](../artifacts/evidence/parent-review-smoke-0048.json), [verified lifecycle and preserved history](../artifacts/evidence/parent-review-verification-0048.json). Both axes and main acknowledged, closed and process shutdown confirmed.
 
 Next action requires the fresh inspector decision. Current usable FAILURE requires an authorized fix for P-011, then a fresh review of changed source.
+
+
+## fix-0051
+
+# Campaign persistence fix — P-011
+
+State: FIXED for selected P-011 only. No current formal SUCCESS or merge approval.
+
+## Problem and implementation
+
+The comment mask retained internal LF, so player scalar matching lost visible suffixes. Player output now selects complete validated scalar ranges from original bytes and removes complete comments. Structural discovery, strict field allowlist, hidden/unknown-header privacy and update losslessness remain unchanged. No contract or ADR change applies.
+
+## Changed files
+
+Commit: 349089c7727fadb01a23a5e5497a74f311981a2c. Tree: 5adcfd03631757b61b37dcf9861b578477f2ae13.
+
+- mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign-owner.ts
+- mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.test.ts
+- mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/session-management.md
+- mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/CHANGELOG.md
+
+## Verification
+
+- Owner suite: 14 passed, 0 failed, 4,628 assertions. Explicit public values cover both versions, all four affected public fields and multiline comments at start, middle and end. Safety metadata remains private.
+- Public manifest validate and resolve ttrpg-campaign/v1 and v2: passed.
+- Actual campaign create/read/update/upgrade and archive smoke: 101 commands, 148 checks, zero failures. Complete public suffixes, exact GM reloads and unchanged rejected stale/unsupported writes passed.
+- Evidence: [validation](../artifacts/evidence/fix-0051/validation.json), [command smoke and retained source](../artifacts/evidence/fix-0051/command-smoke.json). Temporary runnable harness removed.
+
+## Findings and limits
+
+Consumed [review-0047](../artifacts/reviews/review-review-0047.md). Resolved: P-011. Unresolved selected findings: none. Known unavailable TypeScript/LSP prerequisites were not retried. Synthetic campaigns only; no live GM conversation or visual proof. No services launched. Parent owns independent acceptance, acknowledgement, main-session closure and fix-complete-0052. No merge, push, tracker completion or new review occurred.
+
+## Canonical records
+
+Inputs: events/fix-start-0050.yaml, events/ownership-approval-0049.yaml, events/review-0047.yaml, events/fix-0044.yaml, artifacts/snapshots/pr-draft-fix-0044.md.
+Output: events/fix-0051.yaml; artifacts/snapshots/pr-draft-fix-0051.md.
+
+
+
+## Parent verification — fix-complete-0052
+
+Parent independently exercised 156 real campaign commands and 228 checks. Complete visible metadata survived multiline comments for both accepted versions and all four public scalar fields. Private reloads remained exact, authorized changes preserved unrelated bytes, and stale writes rejected without changes. All 137 earlier immutable workflow objects retained their checksums.
+
+[Completion receipt](../events/fix-complete-0052.yaml); [command evidence](../artifacts/evidence/parent-fix-smoke-0052.json); [history proof](../artifacts/evidence/parent-fix-history-0052.json); [lifecycle proof](../artifacts/evidence/parent-fix-lifecycle-0052.json). Delivery acknowledged; fresh fixer terminal removed and all five registered process identities stopped. No integration or remote publication. Source 349089c7727fadb01a23a5e5497a74f311981a2c requires a new formal review.

@@ -1,10 +1,45 @@
 ---
 schemaVersion: worktree-pr-draft/v1
 workflow_id: skill-contract-manifests-21-campaign-persistence
-receipt_id: review-complete-0048
-source_commit: e0e53b94782c13505889f30af46f271d3ed6801a
-source_tree: 0a638770dab85df50121f5389f7efedb02cedefb
+receipt_id: fix-0051
+source_commit: 349089c7727fadb01a23a5e5497a74f311981a2c
+source_tree: 5adcfd03631757b61b37dcf9861b578477f2ae13
 ---
+# Campaign persistence fix — P-011
+
+State: FIXED for selected P-011 only. No current formal SUCCESS or merge approval.
+
+## Problem and implementation
+
+The comment mask retained internal LF, so player scalar matching lost visible suffixes. Player output now selects complete validated scalar ranges from original bytes and removes complete comments. Structural discovery, strict field allowlist, hidden/unknown-header privacy and update losslessness remain unchanged. No contract or ADR change applies.
+
+## Changed files
+
+Commit: 349089c7727fadb01a23a5e5497a74f311981a2c. Tree: 5adcfd03631757b61b37dcf9861b578477f2ae13.
+
+- mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign-owner.ts
+- mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.test.ts
+- mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/session-management.md
+- mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/CHANGELOG.md
+
+## Verification
+
+- Owner suite: 14 passed, 0 failed, 4,628 assertions. Explicit public values cover both versions, all four affected public fields and multiline comments at start, middle and end. Safety metadata remains private.
+- Public manifest validate and resolve ttrpg-campaign/v1 and v2: passed.
+- Actual campaign create/read/update/upgrade and archive smoke: 101 commands, 148 checks, zero failures. Complete public suffixes, exact GM reloads and unchanged rejected stale/unsupported writes passed.
+- Evidence: [validation](../artifacts/evidence/fix-0051/validation.json), [command smoke and retained source](../artifacts/evidence/fix-0051/command-smoke.json). Temporary runnable harness removed.
+
+## Findings and limits
+
+Consumed [review-0047](../artifacts/reviews/review-review-0047.md). Resolved: P-011. Unresolved selected findings: none. Known unavailable TypeScript/LSP prerequisites were not retried. Synthetic campaigns only; no live GM conversation or visual proof. No services launched. Parent owns independent acceptance, acknowledgement, main-session closure and fix-complete-0052. No merge, push, tracker completion or new review occurred.
+
+## Canonical records
+
+Inputs: events/fix-start-0050.yaml, events/ownership-approval-0049.yaml, events/review-0047.yaml, events/fix-0044.yaml, artifacts/snapshots/pr-draft-fix-0044.md.
+Output: events/fix-0051.yaml; artifacts/snapshots/pr-draft-fix-0051.md.
+
+## Retained history
+
 # Campaign persistence review — attempt 8
 ## Review attempt 8 — current FAILURE
 
@@ -135,3 +170,9 @@ Publication uses the designated surviving checkout `/run/media/zenobius/Store/Pr
 Final owner suite:14pass/0fail/4556assertions. All24 original multiline updates now succeed;706full-feature checks and1126boundary/package commands with1762assertions pass. Synthetic recovery/resume has14passing assertions, not live GM execution. Spec retains its unchanged playerView suffix INFERENCE verbatim outside selected P-010. No static typecheck or projection change is claimed.
 
 Native main sequence2 completed. Both axes closed normally. Parent hc kill/rm removed only the main fixer tab; initially observed helper residues exited naturally. All17 registered run-owned identities are stopped. No additional signals or new cleanup approval were needed. Parent separately verified104 explicitly referenced prior immutable files; child history proof covers all105 prior immutable files. All seven formal review artifacts remain source-bound and unchanged. Exact campaign workflow metadata paths only are committed locally. No source integration, push, tracker mutation, claim change or ticket completion. Domain23 artifacts/current plugin versions and unrelated edits remain preserved.
+
+## Parent verification — fix-complete-0052
+
+Parent independently exercised 156 real campaign commands and 228 checks. Complete visible metadata survived multiline comments for both accepted versions and all four public scalar fields. Private reloads remained exact, authorized changes preserved unrelated bytes, and stale writes rejected without changes. All 137 earlier immutable workflow objects retained their checksums.
+
+[Completion receipt](../events/fix-complete-0052.yaml); [command evidence](../artifacts/evidence/parent-fix-smoke-0052.json); [history proof](../artifacts/evidence/parent-fix-history-0052.json); [lifecycle proof](../artifacts/evidence/parent-fix-lifecycle-0052.json). Delivery acknowledged; fresh fixer terminal removed and all five registered process identities stopped. No integration or remote publication. Source 349089c7727fadb01a23a5e5497a74f311981a2c requires a new formal review.

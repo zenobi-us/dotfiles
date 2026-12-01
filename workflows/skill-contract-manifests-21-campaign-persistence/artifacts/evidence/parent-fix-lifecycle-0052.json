@@ -1,0 +1,141 @@
+{
+  "run_id": "841660fe-bec0-42c4-bf87-bbdd89d8d63a",
+  "before": {
+    "schemaVersion": "muxer-resource-report/v2",
+    "manifest": {
+      "schemaVersion": "muxer-run/v2",
+      "runId": "841660fe-bec0-42c4-bf87-bbdd89d8d63a",
+      "muxer": "herdr-app",
+      "agent": "omp",
+      "target": "t33y",
+      "createdAt": "2026-12-01T23:21:38.189Z",
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence",
+      "operationId": "841660fe-bec0-42c4-bf87-bbdd89d8d63a"
+    },
+    "resources": {
+      "schemaVersion": "muxer-resources/v2",
+      "runId": "841660fe-bec0-42c4-bf87-bbdd89d8d63a",
+      "observedAt": "2026-12-01T23:30:23.133Z",
+      "processes": [
+        {
+          "pid": 3856882,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "25637476",
+          "command": "omp",
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence",
+          "state": "running"
+        },
+        {
+          "pid": 3858851,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "25638258",
+          "command": "omp",
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence",
+          "state": "running"
+        },
+        {
+          "pid": 3876444,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "25645279",
+          "command": "omp daemon brok",
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence",
+          "state": "running"
+        },
+        {
+          "pid": 3876470,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "25645285",
+          "command": "omp",
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence",
+          "state": "running"
+        },
+        {
+          "pid": 3894125,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "25651745",
+          "command": "bun",
+          "parentPid": 3858851,
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence",
+          "state": "stopped"
+        }
+      ],
+      "shutdown": "pending"
+    }
+  },
+  "after": {
+    "schemaVersion": "muxer-resource-report/v2",
+    "manifest": {
+      "schemaVersion": "muxer-run/v2",
+      "runId": "841660fe-bec0-42c4-bf87-bbdd89d8d63a",
+      "muxer": "herdr-app",
+      "agent": "omp",
+      "target": "t33y",
+      "createdAt": "2026-12-01T23:21:38.189Z",
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence",
+      "operationId": "841660fe-bec0-42c4-bf87-bbdd89d8d63a"
+    },
+    "resources": {
+      "schemaVersion": "muxer-resources/v2",
+      "runId": "841660fe-bec0-42c4-bf87-bbdd89d8d63a",
+      "observedAt": "2026-12-01T23:30:57.876Z",
+      "processes": [
+        {
+          "pid": 3856882,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "25637476",
+          "command": "omp",
+          "parentPid": 3855830,
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence",
+          "state": "stopped"
+        },
+        {
+          "pid": 3858851,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "25638258",
+          "command": "omp",
+          "parentPid": 3856882,
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence",
+          "state": "stopped"
+        },
+        {
+          "pid": 3876444,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "25645279",
+          "command": "omp daemon brok",
+          "parentPid": 3856882,
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence",
+          "state": "stopped"
+        },
+        {
+          "pid": 3876470,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "25645285",
+          "command": "omp",
+          "parentPid": 3876444,
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence",
+          "state": "stopped"
+        },
+        {
+          "pid": 3894125,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "25651745",
+          "command": "bun",
+          "parentPid": 3858851,
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence",
+          "state": "stopped"
+        }
+      ],
+      "shutdown": "confirmed"
+    }
+  },
+  "child_terminal": "t33y",
+  "child_closed": true,
+  "delivery_acknowledged": true,
+  "delivery_sha256": "761522ef8fe037fd92408b268c4014f39744c95e584a07b0706acf6b480c1d09",
+  "wait_observation": "Router wait returned running/timeOut check-ins. Child delivered result, sent parent ready message and yielded; parent verified authoritative result before normal child closure.",
+  "initial_launch_failure": {
+    "run_id": "230f7a11-c764-44f8-a206-978648437510",
+    "target": "",
+    "reason": "Eval subprocess did not inherit HC_TERMINAL_ID; no terminal created. Retained empty registry unconfirmed, no observed resource to close. Actual child launched once through parent terminal."
+  }
+}
