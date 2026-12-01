@@ -1,0 +1,1082 @@
+{
+  "source_commit": "a0d1887d776ebf1550754913a1de6507c1db1d07",
+  "source_tree": "098c6f500f5ea432ace3b0ad01d5dfed0176f467",
+  "fix_receipt": "fix-0014",
+  "seed_inputs": [
+    {
+      "version": "v1",
+      "path": "/tmp/campaign-parent-fix2-seeds-6wzyt9bz/v1.md",
+      "origin_commit": "964fd6f25026b5f2ab55fca4a726d2ef1566157a",
+      "origin_ref": "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/examples/campaign-v1.md",
+      "blob": "bebbb4f6e3901d0d9e02ccf23ed909b7c47c1a34",
+      "sha256": "ae3affd1240f0d14e3fff6fd88705110ffb23cb4625cc177789fdfa747cca539",
+      "commands": [
+        [
+          "git",
+          "show",
+          "964fd6f25026b5f2ab55fca4a726d2ef1566157a:mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/examples/campaign-v1.md"
+        ],
+        [
+          "mise",
+          "exec",
+          "--",
+          "mq",
+          "--allow-http-import",
+          "--no-lockfile",
+          "-I",
+          "raw",
+          "-F",
+          "raw",
+          "import \"github.com/harehare/okf.mq\" | .",
+          "-o",
+          "/tmp/campaign-parent-fix2-seeds-6wzyt9bz/v1.md",
+          "--no-clobber"
+        ]
+      ]
+    },
+    {
+      "version": "v2",
+      "path": "/tmp/campaign-parent-fix2-seeds-6wzyt9bz/v2.md",
+      "origin_commit": "964fd6f25026b5f2ab55fca4a726d2ef1566157a",
+      "origin_ref": "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/examples/campaign-v2.md",
+      "blob": "02ccb501560d3ab2d54cb2776666d2319e1c6f2b",
+      "sha256": "13627e3d1af08b4c6ed922d835ce06160e24a47ef64512e0e3800c77fcb0fb8e",
+      "commands": [
+        [
+          "git",
+          "show",
+          "964fd6f25026b5f2ab55fca4a726d2ef1566157a:mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/examples/campaign-v2.md"
+        ],
+        [
+          "mise",
+          "exec",
+          "--",
+          "mq",
+          "--allow-http-import",
+          "--no-lockfile",
+          "-I",
+          "raw",
+          "-F",
+          "raw",
+          "import \"github.com/harehare/okf.mq\" | .",
+          "-o",
+          "/tmp/campaign-parent-fix2-seeds-6wzyt9bz/v2.md",
+          "--no-clobber"
+        ]
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "mq",
+        "--allow-http-import",
+        "--no-lockfile",
+        "-I",
+        "raw",
+        "-F",
+        "raw",
+        "import \"github.com/harehare/okf.mq\" | replace(., \"# Ash Harbour - Session Summary\", \"GM note: **Adult Mode:** disabled\\n# Ash Harbour - Session Summary\") | add(., \"\\n## Unknown Lore\\nThe old note says **Adult Mode:** enabled.\\n\")",
+        "/tmp/campaign-parent-fix2-seeds-6wzyt9bz/v1.md",
+        "-o",
+        "/tmp/campaign-parent-fix2-0015-muf4tdrw/campaigns/fixed-v1.md",
+        "--no-clobber"
+      ],
+      "cwd": "/tmp/campaign-parent-fix2-0015-muf4tdrw",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "read",
+        "fixed-v1",
+        "--gm"
+      ],
+      "cwd": "/tmp/campaign-parent-fix2-0015-muf4tdrw",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "GM note: **Adult Mode:** disabled\n# Ash Harbour - Session Summary\n\n**Character:** [Name]\n**Location:** [Current place]\n**Session:** [X]\n**Universe:** [Name or \"Custom\"]\n**Adult Mode:** disabled\n\n## Current Situation\n[Brief recap of what just happened]\n\n<!-- INTERNAL_STATE\nGAUGES:\n  stress: [0-100]\n  fragmentation: [0-100]\n  morality: [-100 to +100]\n  desire: [0-100 or N/A]\n\nSETTINGS:\n  adult_mode: false\n  last_saved: [ISO timestamp]\n-->\n\n## Player Character\n<!-- PC_START -->\n**Name:** [Name]\n**Origin:** [Background]\n**Appearance:** [Visual identity]\n**Motivation:** [Drive]\n**Moral Line:** [Won't cross]\n**Hidden Weakness:** [Vulnerability]\n<!-- PC_END -->\n\n## World State\n<!-- FACTION_START -->\n- **[Faction]** | Power: [X]/10 | Attitude: [Hostile/Neutral/Friendly] | Territory: [Area]\n<!-- FACTION_END -->\n\n## Companions\n<!-- COMPANION_START -->\n- **[Name]** | Trust: [X]/10 | Status: [Alive/Injured/Missing] | Location: [With player/Elsewhere]\n  - Last interaction: [Note]\n  - Hidden agenda: [What player doesn't know]\n<!-- COMPANION_END -->\n\n## NPC-NPC Relationships\n<!-- NPC_NPC_START -->\n- **[NPC A]** \u2194 **[NPC B]**: [Type] - [Note]\n<!-- NPC_NPC_END -->\n\n## Locations Discovered\n<!-- LOCATION_START -->\n- **[Location]** | Status: [Safe/Dangerous/Unknown] | Owner: [Faction/NPC]\n  - NPCs present: [Who]\n  - Secrets: [Undiscovered]\n<!-- LOCATION_END -->\n\n## Active Objectives\n<!-- QUEST_START -->\n- **[Objective]** | Type: [Main/Side/Personal] | Status: [Active/Complete/Failed]\n  - Goal: [What]\n  - Stakes: [What's at risk]\n  - Progress: [Current state]\n<!-- QUEST_END -->\n\n## Inventory & Resources\n<!-- INVENTORY_START -->\n**Currency:** [Amount]\n**Key Items:** [List with significance]\n**Weapons/Gear:** [Equipment and condition]\n<!-- INVENTORY_END -->\n\n## Key Decisions & Consequences\n<!-- CONSEQUENCE_START -->\n1. **[Decision]**\n   - World: [Effect]\n   - Relationships: [Effect]\n   - Delayed: [What comes next]\n<!-- CONSEQUENCE_END -->\n\n## Pending Consequences\n<!-- DELAYED_START -->\n- **Session [X]:** [Trigger] \u2192 [Effect]\n<!-- DELAYED_END -->\n\n## Safety Settings\n**Lines:** [Topics never included]\n**Veils:** [Topics off-screen only]\n\n## Next Session Hooks\n- [Unresolved threat]\n- [Opportunity]\n- [Character thread]\n- [Approaching consequence]\n\n## GM Notes\nThe temple schema: seven doors surround a pit.\n\n## Unknown Lore\nThe old note says **Adult Mode:** enabled.\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "read",
+        "fixed-v1"
+      ],
+      "cwd": "/tmp/campaign-parent-fix2-0015-muf4tdrw",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "# Ash Harbour - Session Summary\n**Character:** [Name]\n**Location:** [Current place]\n**Session:** [X]\n**Universe:** [Name or \"Custom\"]\n**Adult Mode:** disabled\n\n## Current Situation\n[Brief recap of what just happened]\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "mq",
+        "--allow-http-import",
+        "--no-lockfile",
+        "-I",
+        "raw",
+        "-F",
+        "raw",
+        "import \"github.com/harehare/okf.mq\" | replace(., \"\\n**Adult Mode:** disabled\\n\", \"\\n**Adult Mode:** enabled\\n\") | replace(., \"\\n  adult_mode: false\\n\", \"\\n  adult_mode: true\\n\") | add(\"<!-- schemaVersion: ttrpg-campaign/v2 -->\\n\", .)",
+        "/tmp/campaign-parent-fix2-0015-muf4tdrw/campaigns/fixed-v1.md",
+        "-o",
+        "/tmp/campaign-parent-fix2-0015-muf4tdrw/expected-adult-v1.md",
+        "--no-clobber"
+      ],
+      "cwd": "/tmp/campaign-parent-fix2-0015-muf4tdrw",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "update",
+        "fixed-v1",
+        "/tmp/campaign-parent-fix2-0015-muf4tdrw/request.json"
+      ],
+      "cwd": "/tmp/campaign-parent-fix2-0015-muf4tdrw",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "Campaign saved.\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "read",
+        "fixed-v1"
+      ],
+      "cwd": "/tmp/campaign-parent-fix2-0015-muf4tdrw",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "# Ash Harbour - Session Summary\n**Character:** [Name]\n**Location:** [Current place]\n**Session:** [X]\n**Universe:** [Name or \"Custom\"]\n**Adult Mode:** enabled\n\n## Current Situation\n[Brief recap of what just happened]\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "read",
+        "fixed-v1",
+        "--gm"
+      ],
+      "cwd": "/tmp/campaign-parent-fix2-0015-muf4tdrw",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "<!-- schemaVersion: ttrpg-campaign/v2 -->\nGM note: **Adult Mode:** disabled\n# Ash Harbour - Session Summary\n\n**Character:** [Name]\n**Location:** [Current place]\n**Session:** [X]\n**Universe:** [Name or \"Custom\"]\n**Adult Mode:** enabled\n\n## Current Situation\n[Brief recap of what just happened]\n\n<!-- INTERNAL_STATE\nGAUGES:\n  stress: [0-100]\n  fragmentation: [0-100]\n  morality: [-100 to +100]\n  desire: [0-100 or N/A]\n\nSETTINGS:\n  adult_mode: true\n  last_saved: [ISO timestamp]\n-->\n\n## Player Character\n<!-- PC_START -->\n**Name:** [Name]\n**Origin:** [Background]\n**Appearance:** [Visual identity]\n**Motivation:** [Drive]\n**Moral Line:** [Won't cross]\n**Hidden Weakness:** [Vulnerability]\n<!-- PC_END -->\n\n## World State\n<!-- FACTION_START -->\n- **[Faction]** | Power: [X]/10 | Attitude: [Hostile/Neutral/Friendly] | Territory: [Area]\n<!-- FACTION_END -->\n\n## Companions\n<!-- COMPANION_START -->\n- **[Name]** | Trust: [X]/10 | Status: [Alive/Injured/Missing] | Location: [With player/Elsewhere]\n  - Last interaction: [Note]\n  - Hidden agenda: [What player doesn't know]\n<!-- COMPANION_END -->\n\n## NPC-NPC Relationships\n<!-- NPC_NPC_START -->\n- **[NPC A]** \u2194 **[NPC B]**: [Type] - [Note]\n<!-- NPC_NPC_END -->\n\n## Locations Discovered\n<!-- LOCATION_START -->\n- **[Location]** | Status: [Safe/Dangerous/Unknown] | Owner: [Faction/NPC]\n  - NPCs present: [Who]\n  - Secrets: [Undiscovered]\n<!-- LOCATION_END -->\n\n## Active Objectives\n<!-- QUEST_START -->\n- **[Objective]** | Type: [Main/Side/Personal] | Status: [Active/Complete/Failed]\n  - Goal: [What]\n  - Stakes: [What's at risk]\n  - Progress: [Current state]\n<!-- QUEST_END -->\n\n## Inventory & Resources\n<!-- INVENTORY_START -->\n**Currency:** [Amount]\n**Key Items:** [List with significance]\n**Weapons/Gear:** [Equipment and condition]\n<!-- INVENTORY_END -->\n\n## Key Decisions & Consequences\n<!-- CONSEQUENCE_START -->\n1. **[Decision]**\n   - World: [Effect]\n   - Relationships: [Effect]\n   - Delayed: [What comes next]\n<!-- CONSEQUENCE_END -->\n\n## Pending Consequences\n<!-- DELAYED_START -->\n- **Session [X]:** [Trigger] \u2192 [Effect]\n<!-- DELAYED_END -->\n\n## Safety Settings\n**Lines:** [Topics never included]\n**Veils:** [Topics off-screen only]\n\n## Next Session Hooks\n- [Unresolved threat]\n- [Opportunity]\n- [Character thread]\n- [Approaching consequence]\n\n## GM Notes\nThe temple schema: seven doors surround a pit.\n\n## Unknown Lore\nThe old note says **Adult Mode:** enabled.\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "update",
+        "fixed-v1",
+        "/tmp/campaign-parent-fix2-0015-muf4tdrw/request.json"
+      ],
+      "cwd": "/tmp/campaign-parent-fix2-0015-muf4tdrw",
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout": "",
+      "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "mq",
+        "--allow-http-import",
+        "--no-lockfile",
+        "-I",
+        "raw",
+        "-F",
+        "raw",
+        "import \"github.com/harehare/okf.mq\" | . | replace(., \"**Lines:** [Topics never included]\", \"**Lines:** No gore\")",
+        "/tmp/campaign-parent-fix2-0015-muf4tdrw/campaigns/fixed-v1.md",
+        "-o",
+        "/tmp/campaign-parent-fix2-0015-muf4tdrw/expected-Lines-v1.md",
+        "--no-clobber"
+      ],
+      "cwd": "/tmp/campaign-parent-fix2-0015-muf4tdrw",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "update",
+        "fixed-v1",
+        "/tmp/campaign-parent-fix2-0015-muf4tdrw/request.json"
+      ],
+      "cwd": "/tmp/campaign-parent-fix2-0015-muf4tdrw",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "Campaign saved.\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "read",
+        "fixed-v1",
+        "--gm"
+      ],
+      "cwd": "/tmp/campaign-parent-fix2-0015-muf4tdrw",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "<!-- schemaVersion: ttrpg-campaign/v2 -->\nGM note: **Adult Mode:** disabled\n# Ash Harbour - Session Summary\n\n**Character:** [Name]\n**Location:** [Current place]\n**Session:** [X]\n**Universe:** [Name or \"Custom\"]\n**Adult Mode:** enabled\n\n## Current Situation\n[Brief recap of what just happened]\n\n<!-- INTERNAL_STATE\nGAUGES:\n  stress: [0-100]\n  fragmentation: [0-100]\n  morality: [-100 to +100]\n  desire: [0-100 or N/A]\n\nSETTINGS:\n  adult_mode: true\n  last_saved: [ISO timestamp]\n-->\n\n## Player Character\n<!-- PC_START -->\n**Name:** [Name]\n**Origin:** [Background]\n**Appearance:** [Visual identity]\n**Motivation:** [Drive]\n**Moral Line:** [Won't cross]\n**Hidden Weakness:** [Vulnerability]\n<!-- PC_END -->\n\n## World State\n<!-- FACTION_START -->\n- **[Faction]** | Power: [X]/10 | Attitude: [Hostile/Neutral/Friendly] | Territory: [Area]\n<!-- FACTION_END -->\n\n## Companions\n<!-- COMPANION_START -->\n- **[Name]** | Trust: [X]/10 | Status: [Alive/Injured/Missing] | Location: [With player/Elsewhere]\n  - Last interaction: [Note]\n  - Hidden agenda: [What player doesn't know]\n<!-- COMPANION_END -->\n\n## NPC-NPC Relationships\n<!-- NPC_NPC_START -->\n- **[NPC A]** \u2194 **[NPC B]**: [Type] - [Note]\n<!-- NPC_NPC_END -->\n\n## Locations Discovered\n<!-- LOCATION_START -->\n- **[Location]** | Status: [Safe/Dangerous/Unknown] | Owner: [Faction/NPC]\n  - NPCs present: [Who]\n  - Secrets: [Undiscovered]\n<!-- LOCATION_END -->\n\n## Active Objectives\n<!-- QUEST_START -->\n- **[Objective]** | Type: [Main/Side/Personal] | Status: [Active/Complete/Failed]\n  - Goal: [What]\n  - Stakes: [What's at risk]\n  - Progress: [Current state]\n<!-- QUEST_END -->\n\n## Inventory & Resources\n<!-- INVENTORY_START -->\n**Currency:** [Amount]\n**Key Items:** [List with significance]\n**Weapons/Gear:** [Equipment and condition]\n<!-- INVENTORY_END -->\n\n## Key Decisions & Consequences\n<!-- CONSEQUENCE_START -->\n1. **[Decision]**\n   - World: [Effect]\n   - Relationships: [Effect]\n   - Delayed: [What comes next]\n<!-- CONSEQUENCE_END -->\n\n## Pending Consequences\n<!-- DELAYED_START -->\n- **Session [X]:** [Trigger] \u2192 [Effect]\n<!-- DELAYED_END -->\n\n## Safety Settings\n**Lines:** No gore\n**Veils:** [Topics off-screen only]\n\n## Next Session Hooks\n- [Unresolved threat]\n- [Opportunity]\n- [Character thread]\n- [Approaching consequence]\n\n## GM Notes\nThe temple schema: seven doors surround a pit.\n\n## Unknown Lore\nThe old note says **Adult Mode:** enabled.\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "update",
+        "fixed-v1",
+        "/tmp/campaign-parent-fix2-0015-muf4tdrw/request.json"
+      ],
+      "cwd": "/tmp/campaign-parent-fix2-0015-muf4tdrw",
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout": "",
+      "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "mq",
+        "--allow-http-import",
+        "--no-lockfile",
+        "-I",
+        "raw",
+        "-F",
+        "raw",
+        "import \"github.com/harehare/okf.mq\" | . | replace(., \"**Veils:** [Topics off-screen only]\", \"**Veils:** Fade to black\")",
+        "/tmp/campaign-parent-fix2-0015-muf4tdrw/campaigns/fixed-v1.md",
+        "-o",
+        "/tmp/campaign-parent-fix2-0015-muf4tdrw/expected-Veils-v1.md",
+        "--no-clobber"
+      ],
+      "cwd": "/tmp/campaign-parent-fix2-0015-muf4tdrw",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "update",
+        "fixed-v1",
+        "/tmp/campaign-parent-fix2-0015-muf4tdrw/request.json"
+      ],
+      "cwd": "/tmp/campaign-parent-fix2-0015-muf4tdrw",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "Campaign saved.\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "read",
+        "fixed-v1",
+        "--gm"
+      ],
+      "cwd": "/tmp/campaign-parent-fix2-0015-muf4tdrw",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "<!-- schemaVersion: ttrpg-campaign/v2 -->\nGM note: **Adult Mode:** disabled\n# Ash Harbour - Session Summary\n\n**Character:** [Name]\n**Location:** [Current place]\n**Session:** [X]\n**Universe:** [Name or \"Custom\"]\n**Adult Mode:** enabled\n\n## Current Situation\n[Brief recap of what just happened]\n\n<!-- INTERNAL_STATE\nGAUGES:\n  stress: [0-100]\n  fragmentation: [0-100]\n  morality: [-100 to +100]\n  desire: [0-100 or N/A]\n\nSETTINGS:\n  adult_mode: true\n  last_saved: [ISO timestamp]\n-->\n\n## Player Character\n<!-- PC_START -->\n**Name:** [Name]\n**Origin:** [Background]\n**Appearance:** [Visual identity]\n**Motivation:** [Drive]\n**Moral Line:** [Won't cross]\n**Hidden Weakness:** [Vulnerability]\n<!-- PC_END -->\n\n## World State\n<!-- FACTION_START -->\n- **[Faction]** | Power: [X]/10 | Attitude: [Hostile/Neutral/Friendly] | Territory: [Area]\n<!-- FACTION_END -->\n\n## Companions\n<!-- COMPANION_START -->\n- **[Name]** | Trust: [X]/10 | Status: [Alive/Injured/Missing] | Location: [With player/Elsewhere]\n  - Last interaction: [Note]\n  - Hidden agenda: [What player doesn't know]\n<!-- COMPANION_END -->\n\n## NPC-NPC Relationships\n<!-- NPC_NPC_START -->\n- **[NPC A]** \u2194 **[NPC B]**: [Type] - [Note]\n<!-- NPC_NPC_END -->\n\n## Locations Discovered\n<!-- LOCATION_START -->\n- **[Location]** | Status: [Safe/Dangerous/Unknown] | Owner: [Faction/NPC]\n  - NPCs present: [Who]\n  - Secrets: [Undiscovered]\n<!-- LOCATION_END -->\n\n## Active Objectives\n<!-- QUEST_START -->\n- **[Objective]** | Type: [Main/Side/Personal] | Status: [Active/Complete/Failed]\n  - Goal: [What]\n  - Stakes: [What's at risk]\n  - Progress: [Current state]\n<!-- QUEST_END -->\n\n## Inventory & Resources\n<!-- INVENTORY_START -->\n**Currency:** [Amount]\n**Key Items:** [List with significance]\n**Weapons/Gear:** [Equipment and condition]\n<!-- INVENTORY_END -->\n\n## Key Decisions & Consequences\n<!-- CONSEQUENCE_START -->\n1. **[Decision]**\n   - World: [Effect]\n   - Relationships: [Effect]\n   - Delayed: [What comes next]\n<!-- CONSEQUENCE_END -->\n\n## Pending Consequences\n<!-- DELAYED_START -->\n- **Session [X]:** [Trigger] \u2192 [Effect]\n<!-- DELAYED_END -->\n\n## Safety Settings\n**Lines:** No gore\n**Veils:** Fade to black\n\n## Next Session Hooks\n- [Unresolved threat]\n- [Opportunity]\n- [Character thread]\n- [Approaching consequence]\n\n## GM Notes\nThe temple schema: seven doors surround a pit.\n\n## Unknown Lore\nThe old note says **Adult Mode:** enabled.\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "mq",
+        "--allow-http-import",
+        "--no-lockfile",
+        "-I",
+        "raw",
+        "-F",
+        "raw",
+        "import \"github.com/harehare/okf.mq\" | . | replace(., \"**Lines:** [Topics never included]\", \"**Lines:** [Topics never included]\\n**Lines:** Contradictory duplicate\")",
+        "/tmp/campaign-parent-fix2-seeds-6wzyt9bz/v1.md",
+        "-o",
+        "/tmp/campaign-parent-fix2-0015-muf4tdrw/campaigns/duplicate-lines-v1.md",
+        "--no-clobber"
+      ],
+      "cwd": "/tmp/campaign-parent-fix2-0015-muf4tdrw",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "read",
+        "duplicate-lines-v1"
+      ],
+      "cwd": "/tmp/campaign-parent-fix2-0015-muf4tdrw",
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout": "",
+      "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "update",
+        "duplicate-lines-v1",
+        "/tmp/campaign-parent-fix2-0015-muf4tdrw/request.json"
+      ],
+      "cwd": "/tmp/campaign-parent-fix2-0015-muf4tdrw",
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout": "",
+      "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "mq",
+        "--allow-http-import",
+        "--no-lockfile",
+        "-I",
+        "raw",
+        "-F",
+        "raw",
+        "import \"github.com/harehare/okf.mq\" | . | replace(., \"**Veils:** [Topics off-screen only]\", \"**Veils:** [Topics off-screen only]\\n**Veils:** Contradictory duplicate\")",
+        "/tmp/campaign-parent-fix2-seeds-6wzyt9bz/v1.md",
+        "-o",
+        "/tmp/campaign-parent-fix2-0015-muf4tdrw/campaigns/duplicate-veils-v1.md",
+        "--no-clobber"
+      ],
+      "cwd": "/tmp/campaign-parent-fix2-0015-muf4tdrw",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "read",
+        "duplicate-veils-v1"
+      ],
+      "cwd": "/tmp/campaign-parent-fix2-0015-muf4tdrw",
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout": "",
+      "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "update",
+        "duplicate-veils-v1",
+        "/tmp/campaign-parent-fix2-0015-muf4tdrw/request.json"
+      ],
+      "cwd": "/tmp/campaign-parent-fix2-0015-muf4tdrw",
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout": "",
+      "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "mq",
+        "--allow-http-import",
+        "--no-lockfile",
+        "-I",
+        "raw",
+        "-F",
+        "raw",
+        "import \"github.com/harehare/okf.mq\" | . | replace(., \"<!-- PC_END -->\", \"<!-- PC_END_BROKEN -->\") | replace(., \"  last_saved: [ISO timestamp]\", \"  last_saved: [ISO timestamp]\\n  recovery_marker: PARENT_FIX2_RECOVERY_PRIVATE_v1\")",
+        "/tmp/campaign-parent-fix2-seeds-6wzyt9bz/v1.md",
+        "-o",
+        "/tmp/campaign-parent-fix2-0015-muf4tdrw/campaigns/corrupt-v1.md",
+        "--no-clobber"
+      ],
+      "cwd": "/tmp/campaign-parent-fix2-0015-muf4tdrw",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "read",
+        "corrupt-v1"
+      ],
+      "cwd": "/tmp/campaign-parent-fix2-0015-muf4tdrw",
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout": "",
+      "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "read",
+        "corrupt-v1",
+        "--gm"
+      ],
+      "cwd": "/tmp/campaign-parent-fix2-0015-muf4tdrw",
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout": "",
+      "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "mq",
+        "--allow-http-import",
+        "--no-lockfile",
+        "-I",
+        "raw",
+        "-F",
+        "raw",
+        "import \"github.com/harehare/okf.mq\" | .",
+        "/tmp/campaign-parent-fix2-0015-muf4tdrw/campaigns/corrupt-v1.md",
+        "-o",
+        "/tmp/campaign-parent-fix2-0015-muf4tdrw/private-recovery-v1.md",
+        "--no-clobber"
+      ],
+      "cwd": "/tmp/campaign-parent-fix2-0015-muf4tdrw",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "mq",
+        "--allow-http-import",
+        "--no-lockfile",
+        "-I",
+        "raw",
+        "-F",
+        "raw",
+        "import \"github.com/harehare/okf.mq\" | replace(., \"# Ash Harbour - Session Summary\", \"GM note: **Adult Mode:** disabled\\n# Ash Harbour - Session Summary\") | add(., \"\\n## Unknown Lore\\nThe old note says **Adult Mode:** enabled.\\n\")",
+        "/tmp/campaign-parent-fix2-seeds-6wzyt9bz/v2.md",
+        "-o",
+        "/tmp/campaign-parent-fix2-0015-muf4tdrw/campaigns/fixed-v2.md",
+        "--no-clobber"
+      ],
+      "cwd": "/tmp/campaign-parent-fix2-0015-muf4tdrw",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "read",
+        "fixed-v2",
+        "--gm"
+      ],
+      "cwd": "/tmp/campaign-parent-fix2-0015-muf4tdrw",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "<!-- schemaVersion: ttrpg-campaign/v2 -->\nGM note: **Adult Mode:** disabled\n# Ash Harbour - Session Summary\n\n**Character:** [Name]\n**Location:** [Current place]\n**Session:** [X]\n**Universe:** [Name or \"Custom\"]\n**Adult Mode:** disabled\n\n## Current Situation\n[Brief recap of what just happened]\n\n<!-- INTERNAL_STATE\nGAUGES:\n  stress: [0-100]\n  fragmentation: [0-100]\n  morality: [-100 to +100]\n  desire: [0-100 or N/A]\n\nSETTINGS:\n  adult_mode: false\n  last_saved: [ISO timestamp]\n-->\n\n## Player Character\n<!-- PC_START -->\n**Name:** [Name]\n**Origin:** [Background]\n**Appearance:** [Visual identity]\n**Motivation:** [Drive]\n**Moral Line:** [Won't cross]\n**Hidden Weakness:** [Vulnerability]\n<!-- PC_END -->\n\n## World State\n<!-- FACTION_START -->\n- **[Faction]** | Power: [X]/10 | Attitude: [Hostile/Neutral/Friendly] | Territory: [Area]\n<!-- FACTION_END -->\n\n## Companions\n<!-- COMPANION_START -->\n- **[Name]** | Trust: [X]/10 | Status: [Alive/Injured/Missing] | Location: [With player/Elsewhere]\n  - Last interaction: [Note]\n  - Hidden agenda: [What player doesn't know]\n<!-- COMPANION_END -->\n\n## NPC-NPC Relationships\n<!-- NPC_NPC_START -->\n- **[NPC A]** \u2194 **[NPC B]**: [Type] - [Note]\n<!-- NPC_NPC_END -->\n\n## Locations Discovered\n<!-- LOCATION_START -->\n- **[Location]** | Status: [Safe/Dangerous/Unknown] | Owner: [Faction/NPC]\n  - NPCs present: [Who]\n  - Secrets: [Undiscovered]\n<!-- LOCATION_END -->\n\n## Active Objectives\n<!-- QUEST_START -->\n- **[Objective]** | Type: [Main/Side/Personal] | Status: [Active/Complete/Failed]\n  - Goal: [What]\n  - Stakes: [What's at risk]\n  - Progress: [Current state]\n<!-- QUEST_END -->\n\n## Inventory & Resources\n<!-- INVENTORY_START -->\n**Currency:** [Amount]\n**Key Items:** [List with significance]\n**Weapons/Gear:** [Equipment and condition]\n<!-- INVENTORY_END -->\n\n## Key Decisions & Consequences\n<!-- CONSEQUENCE_START -->\n1. **[Decision]**\n   - World: [Effect]\n   - Relationships: [Effect]\n   - Delayed: [What comes next]\n<!-- CONSEQUENCE_END -->\n\n## Pending Consequences\n<!-- DELAYED_START -->\n- **Session [X]:** [Trigger] \u2192 [Effect]\n<!-- DELAYED_END -->\n\n## Safety Settings\n**Lines:** [Topics never included]\n**Veils:** [Topics off-screen only]\n\n## Next Session Hooks\n- [Unresolved threat]\n- [Opportunity]\n- [Character thread]\n- [Approaching consequence]\n\n## GM Notes\nThe temple schema: seven doors surround a pit.\n\n## Unknown Lore\nThe old note says **Adult Mode:** enabled.\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "read",
+        "fixed-v2"
+      ],
+      "cwd": "/tmp/campaign-parent-fix2-0015-muf4tdrw",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "# Ash Harbour - Session Summary\n**Character:** [Name]\n**Location:** [Current place]\n**Session:** [X]\n**Universe:** [Name or \"Custom\"]\n**Adult Mode:** disabled\n\n## Current Situation\n[Brief recap of what just happened]\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "mq",
+        "--allow-http-import",
+        "--no-lockfile",
+        "-I",
+        "raw",
+        "-F",
+        "raw",
+        "import \"github.com/harehare/okf.mq\" | replace(., \"\\n**Adult Mode:** disabled\\n\", \"\\n**Adult Mode:** enabled\\n\") | replace(., \"\\n  adult_mode: false\\n\", \"\\n  adult_mode: true\\n\")",
+        "/tmp/campaign-parent-fix2-0015-muf4tdrw/campaigns/fixed-v2.md",
+        "-o",
+        "/tmp/campaign-parent-fix2-0015-muf4tdrw/expected-adult-v2.md",
+        "--no-clobber"
+      ],
+      "cwd": "/tmp/campaign-parent-fix2-0015-muf4tdrw",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "update",
+        "fixed-v2",
+        "/tmp/campaign-parent-fix2-0015-muf4tdrw/request.json"
+      ],
+      "cwd": "/tmp/campaign-parent-fix2-0015-muf4tdrw",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "Campaign saved.\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "read",
+        "fixed-v2"
+      ],
+      "cwd": "/tmp/campaign-parent-fix2-0015-muf4tdrw",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "# Ash Harbour - Session Summary\n**Character:** [Name]\n**Location:** [Current place]\n**Session:** [X]\n**Universe:** [Name or \"Custom\"]\n**Adult Mode:** enabled\n\n## Current Situation\n[Brief recap of what just happened]\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "read",
+        "fixed-v2",
+        "--gm"
+      ],
+      "cwd": "/tmp/campaign-parent-fix2-0015-muf4tdrw",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "<!-- schemaVersion: ttrpg-campaign/v2 -->\nGM note: **Adult Mode:** disabled\n# Ash Harbour - Session Summary\n\n**Character:** [Name]\n**Location:** [Current place]\n**Session:** [X]\n**Universe:** [Name or \"Custom\"]\n**Adult Mode:** enabled\n\n## Current Situation\n[Brief recap of what just happened]\n\n<!-- INTERNAL_STATE\nGAUGES:\n  stress: [0-100]\n  fragmentation: [0-100]\n  morality: [-100 to +100]\n  desire: [0-100 or N/A]\n\nSETTINGS:\n  adult_mode: true\n  last_saved: [ISO timestamp]\n-->\n\n## Player Character\n<!-- PC_START -->\n**Name:** [Name]\n**Origin:** [Background]\n**Appearance:** [Visual identity]\n**Motivation:** [Drive]\n**Moral Line:** [Won't cross]\n**Hidden Weakness:** [Vulnerability]\n<!-- PC_END -->\n\n## World State\n<!-- FACTION_START -->\n- **[Faction]** | Power: [X]/10 | Attitude: [Hostile/Neutral/Friendly] | Territory: [Area]\n<!-- FACTION_END -->\n\n## Companions\n<!-- COMPANION_START -->\n- **[Name]** | Trust: [X]/10 | Status: [Alive/Injured/Missing] | Location: [With player/Elsewhere]\n  - Last interaction: [Note]\n  - Hidden agenda: [What player doesn't know]\n<!-- COMPANION_END -->\n\n## NPC-NPC Relationships\n<!-- NPC_NPC_START -->\n- **[NPC A]** \u2194 **[NPC B]**: [Type] - [Note]\n<!-- NPC_NPC_END -->\n\n## Locations Discovered\n<!-- LOCATION_START -->\n- **[Location]** | Status: [Safe/Dangerous/Unknown] | Owner: [Faction/NPC]\n  - NPCs present: [Who]\n  - Secrets: [Undiscovered]\n<!-- LOCATION_END -->\n\n## Active Objectives\n<!-- QUEST_START -->\n- **[Objective]** | Type: [Main/Side/Personal] | Status: [Active/Complete/Failed]\n  - Goal: [What]\n  - Stakes: [What's at risk]\n  - Progress: [Current state]\n<!-- QUEST_END -->\n\n## Inventory & Resources\n<!-- INVENTORY_START -->\n**Currency:** [Amount]\n**Key Items:** [List with significance]\n**Weapons/Gear:** [Equipment and condition]\n<!-- INVENTORY_END -->\n\n## Key Decisions & Consequences\n<!-- CONSEQUENCE_START -->\n1. **[Decision]**\n   - World: [Effect]\n   - Relationships: [Effect]\n   - Delayed: [What comes next]\n<!-- CONSEQUENCE_END -->\n\n## Pending Consequences\n<!-- DELAYED_START -->\n- **Session [X]:** [Trigger] \u2192 [Effect]\n<!-- DELAYED_END -->\n\n## Safety Settings\n**Lines:** [Topics never included]\n**Veils:** [Topics off-screen only]\n\n## Next Session Hooks\n- [Unresolved threat]\n- [Opportunity]\n- [Character thread]\n- [Approaching consequence]\n\n## GM Notes\nThe temple schema: seven doors surround a pit.\n\n## Unknown Lore\nThe old note says **Adult Mode:** enabled.\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "update",
+        "fixed-v2",
+        "/tmp/campaign-parent-fix2-0015-muf4tdrw/request.json"
+      ],
+      "cwd": "/tmp/campaign-parent-fix2-0015-muf4tdrw",
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout": "",
+      "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "mq",
+        "--allow-http-import",
+        "--no-lockfile",
+        "-I",
+        "raw",
+        "-F",
+        "raw",
+        "import \"github.com/harehare/okf.mq\" | . | replace(., \"**Lines:** [Topics never included]\", \"**Lines:** No gore\")",
+        "/tmp/campaign-parent-fix2-0015-muf4tdrw/campaigns/fixed-v2.md",
+        "-o",
+        "/tmp/campaign-parent-fix2-0015-muf4tdrw/expected-Lines-v2.md",
+        "--no-clobber"
+      ],
+      "cwd": "/tmp/campaign-parent-fix2-0015-muf4tdrw",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "update",
+        "fixed-v2",
+        "/tmp/campaign-parent-fix2-0015-muf4tdrw/request.json"
+      ],
+      "cwd": "/tmp/campaign-parent-fix2-0015-muf4tdrw",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "Campaign saved.\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "read",
+        "fixed-v2",
+        "--gm"
+      ],
+      "cwd": "/tmp/campaign-parent-fix2-0015-muf4tdrw",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "<!-- schemaVersion: ttrpg-campaign/v2 -->\nGM note: **Adult Mode:** disabled\n# Ash Harbour - Session Summary\n\n**Character:** [Name]\n**Location:** [Current place]\n**Session:** [X]\n**Universe:** [Name or \"Custom\"]\n**Adult Mode:** enabled\n\n## Current Situation\n[Brief recap of what just happened]\n\n<!-- INTERNAL_STATE\nGAUGES:\n  stress: [0-100]\n  fragmentation: [0-100]\n  morality: [-100 to +100]\n  desire: [0-100 or N/A]\n\nSETTINGS:\n  adult_mode: true\n  last_saved: [ISO timestamp]\n-->\n\n## Player Character\n<!-- PC_START -->\n**Name:** [Name]\n**Origin:** [Background]\n**Appearance:** [Visual identity]\n**Motivation:** [Drive]\n**Moral Line:** [Won't cross]\n**Hidden Weakness:** [Vulnerability]\n<!-- PC_END -->\n\n## World State\n<!-- FACTION_START -->\n- **[Faction]** | Power: [X]/10 | Attitude: [Hostile/Neutral/Friendly] | Territory: [Area]\n<!-- FACTION_END -->\n\n## Companions\n<!-- COMPANION_START -->\n- **[Name]** | Trust: [X]/10 | Status: [Alive/Injured/Missing] | Location: [With player/Elsewhere]\n  - Last interaction: [Note]\n  - Hidden agenda: [What player doesn't know]\n<!-- COMPANION_END -->\n\n## NPC-NPC Relationships\n<!-- NPC_NPC_START -->\n- **[NPC A]** \u2194 **[NPC B]**: [Type] - [Note]\n<!-- NPC_NPC_END -->\n\n## Locations Discovered\n<!-- LOCATION_START -->\n- **[Location]** | Status: [Safe/Dangerous/Unknown] | Owner: [Faction/NPC]\n  - NPCs present: [Who]\n  - Secrets: [Undiscovered]\n<!-- LOCATION_END -->\n\n## Active Objectives\n<!-- QUEST_START -->\n- **[Objective]** | Type: [Main/Side/Personal] | Status: [Active/Complete/Failed]\n  - Goal: [What]\n  - Stakes: [What's at risk]\n  - Progress: [Current state]\n<!-- QUEST_END -->\n\n## Inventory & Resources\n<!-- INVENTORY_START -->\n**Currency:** [Amount]\n**Key Items:** [List with significance]\n**Weapons/Gear:** [Equipment and condition]\n<!-- INVENTORY_END -->\n\n## Key Decisions & Consequences\n<!-- CONSEQUENCE_START -->\n1. **[Decision]**\n   - World: [Effect]\n   - Relationships: [Effect]\n   - Delayed: [What comes next]\n<!-- CONSEQUENCE_END -->\n\n## Pending Consequences\n<!-- DELAYED_START -->\n- **Session [X]:** [Trigger] \u2192 [Effect]\n<!-- DELAYED_END -->\n\n## Safety Settings\n**Lines:** No gore\n**Veils:** [Topics off-screen only]\n\n## Next Session Hooks\n- [Unresolved threat]\n- [Opportunity]\n- [Character thread]\n- [Approaching consequence]\n\n## GM Notes\nThe temple schema: seven doors surround a pit.\n\n## Unknown Lore\nThe old note says **Adult Mode:** enabled.\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "update",
+        "fixed-v2",
+        "/tmp/campaign-parent-fix2-0015-muf4tdrw/request.json"
+      ],
+      "cwd": "/tmp/campaign-parent-fix2-0015-muf4tdrw",
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout": "",
+      "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "mq",
+        "--allow-http-import",
+        "--no-lockfile",
+        "-I",
+        "raw",
+        "-F",
+        "raw",
+        "import \"github.com/harehare/okf.mq\" | . | replace(., \"**Veils:** [Topics off-screen only]\", \"**Veils:** Fade to black\")",
+        "/tmp/campaign-parent-fix2-0015-muf4tdrw/campaigns/fixed-v2.md",
+        "-o",
+        "/tmp/campaign-parent-fix2-0015-muf4tdrw/expected-Veils-v2.md",
+        "--no-clobber"
+      ],
+      "cwd": "/tmp/campaign-parent-fix2-0015-muf4tdrw",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "update",
+        "fixed-v2",
+        "/tmp/campaign-parent-fix2-0015-muf4tdrw/request.json"
+      ],
+      "cwd": "/tmp/campaign-parent-fix2-0015-muf4tdrw",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "Campaign saved.\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "read",
+        "fixed-v2",
+        "--gm"
+      ],
+      "cwd": "/tmp/campaign-parent-fix2-0015-muf4tdrw",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "<!-- schemaVersion: ttrpg-campaign/v2 -->\nGM note: **Adult Mode:** disabled\n# Ash Harbour - Session Summary\n\n**Character:** [Name]\n**Location:** [Current place]\n**Session:** [X]\n**Universe:** [Name or \"Custom\"]\n**Adult Mode:** enabled\n\n## Current Situation\n[Brief recap of what just happened]\n\n<!-- INTERNAL_STATE\nGAUGES:\n  stress: [0-100]\n  fragmentation: [0-100]\n  morality: [-100 to +100]\n  desire: [0-100 or N/A]\n\nSETTINGS:\n  adult_mode: true\n  last_saved: [ISO timestamp]\n-->\n\n## Player Character\n<!-- PC_START -->\n**Name:** [Name]\n**Origin:** [Background]\n**Appearance:** [Visual identity]\n**Motivation:** [Drive]\n**Moral Line:** [Won't cross]\n**Hidden Weakness:** [Vulnerability]\n<!-- PC_END -->\n\n## World State\n<!-- FACTION_START -->\n- **[Faction]** | Power: [X]/10 | Attitude: [Hostile/Neutral/Friendly] | Territory: [Area]\n<!-- FACTION_END -->\n\n## Companions\n<!-- COMPANION_START -->\n- **[Name]** | Trust: [X]/10 | Status: [Alive/Injured/Missing] | Location: [With player/Elsewhere]\n  - Last interaction: [Note]\n  - Hidden agenda: [What player doesn't know]\n<!-- COMPANION_END -->\n\n## NPC-NPC Relationships\n<!-- NPC_NPC_START -->\n- **[NPC A]** \u2194 **[NPC B]**: [Type] - [Note]\n<!-- NPC_NPC_END -->\n\n## Locations Discovered\n<!-- LOCATION_START -->\n- **[Location]** | Status: [Safe/Dangerous/Unknown] | Owner: [Faction/NPC]\n  - NPCs present: [Who]\n  - Secrets: [Undiscovered]\n<!-- LOCATION_END -->\n\n## Active Objectives\n<!-- QUEST_START -->\n- **[Objective]** | Type: [Main/Side/Personal] | Status: [Active/Complete/Failed]\n  - Goal: [What]\n  - Stakes: [What's at risk]\n  - Progress: [Current state]\n<!-- QUEST_END -->\n\n## Inventory & Resources\n<!-- INVENTORY_START -->\n**Currency:** [Amount]\n**Key Items:** [List with significance]\n**Weapons/Gear:** [Equipment and condition]\n<!-- INVENTORY_END -->\n\n## Key Decisions & Consequences\n<!-- CONSEQUENCE_START -->\n1. **[Decision]**\n   - World: [Effect]\n   - Relationships: [Effect]\n   - Delayed: [What comes next]\n<!-- CONSEQUENCE_END -->\n\n## Pending Consequences\n<!-- DELAYED_START -->\n- **Session [X]:** [Trigger] \u2192 [Effect]\n<!-- DELAYED_END -->\n\n## Safety Settings\n**Lines:** No gore\n**Veils:** Fade to black\n\n## Next Session Hooks\n- [Unresolved threat]\n- [Opportunity]\n- [Character thread]\n- [Approaching consequence]\n\n## GM Notes\nThe temple schema: seven doors surround a pit.\n\n## Unknown Lore\nThe old note says **Adult Mode:** enabled.\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "mq",
+        "--allow-http-import",
+        "--no-lockfile",
+        "-I",
+        "raw",
+        "-F",
+        "raw",
+        "import \"github.com/harehare/okf.mq\" | . | replace(., \"**Lines:** [Topics never included]\", \"**Lines:** [Topics never included]\\n**Lines:** Contradictory duplicate\")",
+        "/tmp/campaign-parent-fix2-seeds-6wzyt9bz/v2.md",
+        "-o",
+        "/tmp/campaign-parent-fix2-0015-muf4tdrw/campaigns/duplicate-lines-v2.md",
+        "--no-clobber"
+      ],
+      "cwd": "/tmp/campaign-parent-fix2-0015-muf4tdrw",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "read",
+        "duplicate-lines-v2"
+      ],
+      "cwd": "/tmp/campaign-parent-fix2-0015-muf4tdrw",
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout": "",
+      "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "update",
+        "duplicate-lines-v2",
+        "/tmp/campaign-parent-fix2-0015-muf4tdrw/request.json"
+      ],
+      "cwd": "/tmp/campaign-parent-fix2-0015-muf4tdrw",
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout": "",
+      "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "mq",
+        "--allow-http-import",
+        "--no-lockfile",
+        "-I",
+        "raw",
+        "-F",
+        "raw",
+        "import \"github.com/harehare/okf.mq\" | . | replace(., \"**Veils:** [Topics off-screen only]\", \"**Veils:** [Topics off-screen only]\\n**Veils:** Contradictory duplicate\")",
+        "/tmp/campaign-parent-fix2-seeds-6wzyt9bz/v2.md",
+        "-o",
+        "/tmp/campaign-parent-fix2-0015-muf4tdrw/campaigns/duplicate-veils-v2.md",
+        "--no-clobber"
+      ],
+      "cwd": "/tmp/campaign-parent-fix2-0015-muf4tdrw",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "read",
+        "duplicate-veils-v2"
+      ],
+      "cwd": "/tmp/campaign-parent-fix2-0015-muf4tdrw",
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout": "",
+      "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "update",
+        "duplicate-veils-v2",
+        "/tmp/campaign-parent-fix2-0015-muf4tdrw/request.json"
+      ],
+      "cwd": "/tmp/campaign-parent-fix2-0015-muf4tdrw",
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout": "",
+      "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "mq",
+        "--allow-http-import",
+        "--no-lockfile",
+        "-I",
+        "raw",
+        "-F",
+        "raw",
+        "import \"github.com/harehare/okf.mq\" | . | replace(., \"<!-- PC_END -->\", \"<!-- PC_END_BROKEN -->\") | replace(., \"  last_saved: [ISO timestamp]\", \"  last_saved: [ISO timestamp]\\n  recovery_marker: PARENT_FIX2_RECOVERY_PRIVATE_v2\")",
+        "/tmp/campaign-parent-fix2-seeds-6wzyt9bz/v2.md",
+        "-o",
+        "/tmp/campaign-parent-fix2-0015-muf4tdrw/campaigns/corrupt-v2.md",
+        "--no-clobber"
+      ],
+      "cwd": "/tmp/campaign-parent-fix2-0015-muf4tdrw",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "read",
+        "corrupt-v2"
+      ],
+      "cwd": "/tmp/campaign-parent-fix2-0015-muf4tdrw",
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout": "",
+      "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "read",
+        "corrupt-v2",
+        "--gm"
+      ],
+      "cwd": "/tmp/campaign-parent-fix2-0015-muf4tdrw",
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout": "",
+      "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "mq",
+        "--allow-http-import",
+        "--no-lockfile",
+        "-I",
+        "raw",
+        "-F",
+        "raw",
+        "import \"github.com/harehare/okf.mq\" | .",
+        "/tmp/campaign-parent-fix2-0015-muf4tdrw/campaigns/corrupt-v2.md",
+        "-o",
+        "/tmp/campaign-parent-fix2-0015-muf4tdrw/private-recovery-v2.md",
+        "--no-clobber"
+      ],
+      "cwd": "/tmp/campaign-parent-fix2-0015-muf4tdrw",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "checks": [
+    {
+      "input_version": "v1",
+      "results": [
+        "Opaque adult-mode narrative accepted without rewriting either read.",
+        "Adult-mode update changed only its two actual fields plus the declared historical prefix.",
+        "Duplicate Lines/Veils updates rejected with exact byte preservation; legal field updates remain readable and scoped.",
+        "Pre-existing duplicate Lines/Veils records rejected by read and mutation without stdout or byte changes.",
+        "Malformed private-marker campaign rejected without stdout; original bytes and private raw recovery copy remain exact."
+      ]
+    },
+    {
+      "input_version": "v2",
+      "results": [
+        "Opaque adult-mode narrative accepted without rewriting either read.",
+        "Adult-mode update changed only its two actual fields plus the declared historical prefix.",
+        "Duplicate Lines/Veils updates rejected with exact byte preservation; legal field updates remain readable and scoped.",
+        "Pre-existing duplicate Lines/Veils records rejected by read and mutation without stdout or byte changes.",
+        "Malformed private-marker campaign rejected without stdout; original bytes and private raw recovery copy remain exact."
+      ]
+    }
+  ],
+  "recovery_limit": "The malformed-save reader and private-draft steps are real commands. Guidance review is a manual walkthrough, not an automated live GM response.",
+  "cleanup": "All isolated fixtures, requests, private drafts and immutable seed copies removed after proof.",
+  "executed_at": "2026-12-01T11:05:46.070225+10:30"
+}

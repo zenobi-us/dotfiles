@@ -2,40 +2,10 @@
   schemaVersion: worktree-latest-status/v2,
   workflow_id: skill-contract-manifests-21-campaign-persistence,
   ticket: tracker/tickets/skill-contract-manifests-21-campaign-persistence.md,
-  state: FIXING,
-  latest_receipt: fix-start-0013,
-  latest_source_commit: 964fd6f25026b5f2ab55fca4a726d2ef1566157a,
-  latest_source_tree: 3c645656fbd39bf7e5a7b18751e5886ffac1142e,
-  latest_review_verdict: FAILURE,
-  open_findings:
-    [
-      {
-          file: mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign-owner.ts,
-          id: S-002,
-          line: 61,
-          ref: artifacts/reviews/review-review-0011.md,
-          severity: P2
-        },
-      {
-          file: mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/session-management.md,
-          id: P-004,
-          line: 248,
-          ref: artifacts/reviews/review-review-0011.md,
-          severity: P2
-        },
-      {
-          file: mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign-owner.ts,
-          id: P-005,
-          line: 70,
-          ref: artifacts/reviews/review-review-0011.md,
-          severity: P2
-        },
-      {
-          file: mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign-owner.ts,
-          id: R-001,
-          line: 93,
-          ref: artifacts/reviews/review-review-0011.md,
-          severity: P2
-        }
-    ]
+  state: FIXED,
+  latest_receipt: fix-complete-0015,
+  latest_source_commit: a0d1887d776ebf1550754913a1de6507c1db1d07,
+  latest_source_tree: 098c6f500f5ea432ace3b0ad01d5dfed0176f467,
+  latest_review_verdict: null,
+  open_findings: []
 }

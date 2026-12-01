@@ -77,3 +77,24 @@ Fix result `fix-0008`, parent completion `fix-complete-0009`, their evidence and
 - **Limits:** No static typecheck; the known LSP prerequisite failure was not repeated. P-004 is inspected recovery guidance, not an observed interactive disclosure.
 - **Lifecycle:** Typed delivery acknowledged. Main and both auxiliary reviewer terminals closed; owned-process shutdown independently confirmed. Source remains clean and unchanged. Ticket verdict comment appended; held claim retained.
 - **Integration:** No merge, push, source mutation or ticket completion. Fix the current usable FAILURE findings before a new independent review.
+
+
+## fix-0014
+
+Source: a0d1887d776ebf1550754913a1de6507c1db1d07; tree: 098c6f500f5ea432ace3b0ad01d5dfed0176f467. Commits eb4bd735 and a0d1887d.
+
+- **Changed files:** scripts/campaign-owner.ts, scripts/campaign.test.ts, session-management.md, CHANGELOG.md under the existing ttrpg-gm owner.
+- **Resolution claims:** S-002, R-001, P-005, P-004. No unresolved IDs. Exact metadata ranges, unique safety fields, byte-preserving rejection, and private-only recovery guidance.
+- **Validation:** Final source command suite passes 7 tests and 524 assertions. Manifest validation and public v1/v2 resolution pass. Real owning commands, archive extraction/runtime paths, synthetic corruption and guidance walkthrough pass. [Full validation](../artifacts/evidence/fix-0014/validation.json), [command probes](../artifacts/evidence/fix-0014/command-smoke.json), [auxiliary closure](../artifacts/evidence/fix-0014/auxiliary.json).
+- **Independent axes:** Fresh concurrent read-only Standards and Spec checks report no actionable findings. Results acknowledged; terminals removed; resource shutdown confirmed. These checks are not a formal worktree review.
+- **History:** Consumed [review-0011](../events/review-0011.yaml) and [review-complete-0012](../events/review-complete-0012.yaml). Prior review-0005 and all original receipt/snapshot bytes remain unchanged.
+- **Status:** FIXED; current-source review verdict null. Parent owns main fixer closure, fix-complete-0015 and publication commits. No merge, rebase, push, claim transfer or ticket completion.
+- **Limits and questions:** No static typecheck; known LSP prerequisite failure not repeated. Recovery is a guidance walkthrough, not automated live GM execution. No open implementation questions.
+
+[Fix result](../events/fix-0014.yaml) · [immutable draft](../artifacts/snapshots/pr-draft-fix-0014.md).
+
+## Parent completion: fix-complete-0015
+
+Parent acknowledged [fix-0014](../events/fix-0014.yaml) and recorded [fix-complete-0015](../events/fix-complete-0015.yaml). The [50-command parent smoke](../artifacts/evidence/parent-fix-smoke-0015.json) confirms v1/v2 field boundaries, rejected-byte preservation and malformed-save privacy on this exact source. Main fixer and both auxiliary sessions are closed; owned-process shutdown is confirmed. No merge, rebase, push, claim transfer or ticket completion occurred. Ticket remains claimed. No open implementation questions. Fresh independent review is required before integration.
+
+Exact source: `a0d1887d776ebf1550754913a1de6507c1db1d07`; tree: `098c6f500f5ea432ace3b0ad01d5dfed0176f467`. All four current finding IDs have fix evidence; no unresolved implementation IDs remain. Current-source formal review verdict stays null. Recovery guidance was inspected and walked with synthetic malformed saves; no automated live GM behavior is claimed. Earlier review artifacts and snapshots remain unchanged.

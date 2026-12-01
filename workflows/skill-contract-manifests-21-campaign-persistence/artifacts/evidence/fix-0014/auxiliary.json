@@ -1,0 +1,88 @@
+{
+  "axes": [
+    {
+      "axis": "Standards",
+      "run": "4db63cd5-ad96-43dd-9336-9943aeadfb9a",
+      "terminal": "t2y8",
+      "context": "/var/home/zenobius/.local/state/result-delivery/runs/4db63cd5-ad96-43dd-9336-9943aeadfb9a/context.json",
+      "envelope": {
+        "kind": "result",
+        "operationId": "4db63cd5-ad96-43dd-9336-9943aeadfb9a",
+        "ref": "file:///var/home/zenobius/.local/state/result-delivery/runs/4db63cd5-ad96-43dd-9336-9943aeadfb9a/result.json",
+        "result": {
+          "axis": "Standards",
+          "findings": [],
+          "limitations": "Read-only source inspection; no runtime execution.",
+          "schemaVersion": "axis-review/v1",
+          "summary": "No actionable Standards findings in the scoped unstaged patch. Source inspection shows that adult-mode validation and mutation select the visible header field and INTERNAL_STATE SETTINGS field, while preserving unrelated notes. Safety-field selection requires one visible Lines and Veils entry within Safety Settings; the shared save path validates mutated content before persistence. Recovery guidance retains the corrupt source and private draft, and restricts player chat to independently validated public recap and public questions. The manifest retains v2 production and v1/v2 acceptance; upgrade and installed-runtime integration remain unchanged. These are source-based conclusions, not exercised runtime evidence."
+        },
+        "resultSchema": "axis-review/v1",
+        "runId": "4db63cd5-ad96-43dd-9336-9943aeadfb9a",
+        "schemaVersion": "result-delivery/v2",
+        "sha256": "57a95b5c09da4fdd5741e0ce93c329930918b5eee4c7b7707dd38d026a3e6c9a"
+      },
+      "acknowledged": true,
+      "terminal_removed": true,
+      "shutdown": {
+        "schemaVersion": "muxer-resources/v2",
+        "runId": "4db63cd5-ad96-43dd-9336-9943aeadfb9a",
+        "observedAt": "2026-12-01T00:30:56.334Z",
+        "processes": [
+          {
+            "pid": 4113276,
+            "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+            "startTicks": "17377802",
+            "command": "omp",
+            "parentPid": 4112662,
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence",
+            "state": "stopped"
+          }
+        ],
+        "shutdown": "confirmed"
+      }
+    },
+    {
+      "axis": "Spec",
+      "run": "da812369-232d-47bb-b5e2-a23837e095aa",
+      "terminal": "t2y7",
+      "context": "/var/home/zenobius/.local/state/result-delivery/runs/da812369-232d-47bb-b5e2-a23837e095aa/context.json",
+      "envelope": {
+        "kind": "result",
+        "operationId": "da812369-232d-47bb-b5e2-a23837e095aa",
+        "ref": "file:///var/home/zenobius/.local/state/result-delivery/runs/da812369-232d-47bb-b5e2-a23837e095aa/result.json",
+        "result": {
+          "axis": "Spec",
+          "findings": [],
+          "limitations": "Read-only source inspection; no runtime execution.",
+          "schemaVersion": "axis-review/v1",
+          "summary": "No actionable Spec findings in the scoped unstaged patch. Source inspection indicates S-002 selects visible Adult Mode and INTERNAL_STATE SETTINGS; R-001 replaces only those two selected values and preserves earlier misleading GM notes; P-005 requires unique visible Lines and Veils within Safety Settings; P-004 keeps corrupt sources and recovery drafts private and permits only independently validated public recap and public questions in chat. Manifest declarations remain v2 production and v1/v2 acceptance. Lossless conversion and installed runtime loading remain unchanged. Added regression cases were inspected, not executed. These are source-based conclusions, not exercised behavioral evidence."
+        },
+        "resultSchema": "axis-review/v1",
+        "runId": "da812369-232d-47bb-b5e2-a23837e095aa",
+        "schemaVersion": "result-delivery/v2",
+        "sha256": "186af574b8e543460c7a9535f1d6cc6b55a0756494d9a96979bdf59e0c271110"
+      },
+      "acknowledged": true,
+      "terminal_removed": true,
+      "shutdown": {
+        "schemaVersion": "muxer-resources/v2",
+        "runId": "da812369-232d-47bb-b5e2-a23837e095aa",
+        "observedAt": "2026-12-01T00:30:56.899Z",
+        "processes": [
+          {
+            "pid": 4113200,
+            "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+            "startTicks": "17377800",
+            "command": "omp",
+            "parentPid": 4112649,
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence",
+            "state": "stopped"
+          }
+        ],
+        "shutdown": "confirmed"
+      }
+    }
+  ],
+  "approved_cleanup": "Parent t2wd explicitly approved PID 4113276 boot 5991de78-8389-4819-a4c0-3afc5e717e55 startTicks 17377802. Fresh identity matched; state T; TERM then CONT sent. Final owner resource observation confirms shutdown.",
+  "limitation": "Auxiliary source-only patch checks, not formal independent worktree review."
+}
