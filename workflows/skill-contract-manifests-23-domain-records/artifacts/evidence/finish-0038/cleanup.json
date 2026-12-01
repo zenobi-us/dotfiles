@@ -1,0 +1,46 @@
+{
+  "authorization": "Finish playbook authorises only named published/verified source and candidate branches with min-age=0s; no force, no unrelated removal.",
+  "argv": [
+    "/home/zenobius/.omp/agent/bundles/developer/skills/git/cleanup-merged/scripts/cleanup-merged.ts",
+    "remove",
+    "integration/a1b9c1d2-eeb6-4769-bc7e-ad35b46b5b7b",
+    "resolution/skill-contract-manifests-23-domain-records-base",
+    "--min-age=0s"
+  ],
+  "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+  "exit_code": 0,
+  "result": {
+    "removed": [
+      "integration/a1b9c1d2-eeb6-4769-bc7e-ad35b46b5b7b",
+      "resolution/skill-contract-manifests-23-domain-records-base"
+    ],
+    "refused": []
+  },
+  "owned_application_spaces": [],
+  "observations": [
+    {
+      "workspace": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-23-domain-records-base",
+      "absent": true,
+      "branch_deletion_verified_by": "cleanup-merged full removal and post-removal inventory checks"
+    },
+    {
+      "workspace": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-a1b9c1d2-eeb6-4769-bc7e-ad35b46b5b7b",
+      "absent": true,
+      "branch_deletion_verified_by": "cleanup-merged full removal and post-removal inventory checks"
+    }
+  ],
+  "preserved_historical_sources": [
+    {
+      "branch": "feature/skill-contract-manifests-23-domain-records",
+      "workspace": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+      "present": true,
+      "reason": "Original-source preservation during approved transitions; not a cleanup preview candidate. No forced deletion."
+    },
+    {
+      "branch": "resolution/skill-contract-manifests-23-domain-records",
+      "workspace": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-23-domain-records",
+      "present": true,
+      "reason": "Original-source preservation during approved transitions; not a cleanup preview candidate. No forced deletion."
+    }
+  ]
+}
