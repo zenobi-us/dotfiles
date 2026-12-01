@@ -1,0 +1,410 @@
+{
+  "candidate": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-0b845306-794c-411b-8a75-3e408ac458bd",
+  "commands": [
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-0b845306-794c-411b-8a75-3e408ac458bd/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-mentor/scripts/preferences.ts",
+        "read",
+        "/tmp/godot-integration-19-Q5byQr/game"
+      ],
+      "cwd": "/tmp",
+      "HOME": "/tmp/godot-integration-19-Q5byQr/home",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout": "{\"schemaVersion\":\"godot-project-preferences/v1\",\"project\":\"/tmp/godot-integration-19-Q5byQr/game\",\"mode\":\"mentor\",\"level\":\"beginner\",\"language\":\"gdscript\",\"extra\":{\"nested\":[\"authored\",42,true,null],\"text\":\"preserve\"}}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "bash",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-0b845306-794c-411b-8a75-3e408ac458bd/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/project/scripts/session_start.sh"
+      ],
+      "cwd": "/tmp/godot-integration-19-Q5byQr/game",
+      "HOME": "/tmp/godot-integration-19-Q5byQr/home",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout": "{\n  \"additionalContext\": \"<GODOT-PROJECT-CONTEXT>\\n**GodotPrompter is active in this Godot project.**\\n\\nWorkflow plugins decide *how you work*; GodotPrompter decides *what you build*. Both apply.\\n\\n**RULE: before implementing any Godot system, invoke the matching `godot-prompter:*` skill.**\\nApplies to subagents writing Godot code too.\\n\\n| Building… | Start with |\\n|---|---|\\n| Movement, input, cameras | `player-controller`, `input-handling`, `camera-system` |\\n| Architecture | `state-machine`, `event-bus`, `scene-organization`, `component-system`, `resource-pattern`, `dependency-injection` |\\n| Gameplay systems | `inventory-system`, `dialogue-system`, `ability-system`, `save-load` |\\n| Enemy AI | `ai-navigation` |\\n| UI, HUD, i18n | `godot-ui`, `hud-system`, `responsive-ui`, `localization` |\\n| Animation, tweens, audio | `animation-system`, `tween-animation`, `audio-system` |\\n| Physics, 2D, 3D | `physics-system`, `2d-essentials`, `3d-essentials` |\\n| Shaders, VFX, procgen, math | `shader-basics`, `particles-vfx`, `procedural-generation`, `math-essentials` |\\n| Multiplayer | `multiplayer-basics`, `multiplayer-sync`, `dedicated-server` |\\n| Mobile, XR, native, threads | `mobile-development`, `xr-development`, `gdextension`, `multithreading` |\\n| Editor tools, assets | `addon-development`, `assets-pipeline` |\\n| GDScript / C# idioms | `gdscript-patterns`, `gdscript-advanced`, `csharp-godot`, `csharp-signals` |\\n| Test, debug, profile, review | `godot-testing`, `godot-debugging`, `godot-optimization`, `godot-code-review` |\\n| Setup, design, export | `godot-project-setup`, `godot-brainstorming`, `export-pipeline` |\\n| Teaching while building | `godot-mentor` |\\n| Addons (if installed) | `limboai`, `beehave`, `popochiu`, `dialogue-manager`, `phantom-camera` |\\n\\nFull index: invoke `godot-prompter:using-godot-prompter`.\\n\\n**Red flags — you are rationalizing:**\\n\\n| Thought | Reality |\\n|---|---|\\n| \\\"I know how CharacterBody2D works\\\" | Knowing the class ≠ knowing the pattern. Invoke. |\\n| \\\"It's a two-line script\\\" | Two-line scripts still pick node types. Invoke. |\\n| \\\"The plan says what to build\\\" | The plan says what. The skill says how. Invoke. |\\n| \\\"I loaded a Godot skill already\\\" | Different system, different skill. |\\n| \\\"The user wants a quick fix\\\" | Quick fixes set architecture. Invoke. |\\n\\n**Mentor mode is ACTIVE for this project.** Load the matching `godot-prompter:*` domain skill\\nfirst, then deliver it through these five beats:\\n\\n1. **Concept** — the Godot idea, and *why this node/API* rather than the obvious alternative.\\n2. **Editor** — the GUI half: nodes to add, Inspector properties to set, exports to wire.\\n3. **Code** — annotated GDScript, then the C# equivalent.\\n4. **Verify** — run it: what should happen, the likeliest failure, and the fix.\\n5. **Next** — *one* suggested extension. Not five.\\n\\n**Editor beat boundary (v1.13.0):** describe node trees, Inspector property names and values,\\nexported-variable wiring, resource assignment, and autoload registration by path. Do **not**\\ngive menu paths, dock layouts, toolbar positions, or other version-specific UI chrome — those\\nmove between Godot versions and are the most-hallucinated part of any answer. If a click-path\\nis genuinely required, name the panel it lives in and let the user find it.\\n\\n**Explanation, not scope.** Explain what was asked for. Do not add features in order to have\\nmore to teach.\\n\\n**Off-ramp.** \\\"just give me the code\\\" / \\\"skip the explanation\\\" → drop to normal delivery and\\nuse the owner command in section 3 to save `\\\"mode\\\": \\\"normal\\\"`.\\n\\nMentor state file for this project: `/tmp/godot-integration-19-Q5byQr/home/.godot-prompter/state/ba51de42b69e8895.json`. Change preferences only through the godot-mentor owner command.\\n\\nNo agent instructions file in this project carries a `## GodotPrompter` section (`CLAUDE.md`, `AGENTS.md`, `GEMINI.md`, `.github/copilot-instructions.md` and the rule directories were all checked). Subagents do not receive this card — that file is what they read. Offer once, and only with the user's agreement, to add a short section telling agents to check for a matching `godot-prompter:*` skill before implementing any Godot system; add it to `/tmp/godot-integration-19-Q5byQr/game/CLAUDE.md`. Do not add it silently. If the user declines, do not ask again. Use the installed godot-mentor owner command `scripts/preferences.ts merge PROJECT '{\\\"section_offer\\\":\\\"declined\\\"}'` by absolute path, with this project's canonical root. It validates identity and preserves existing keys. Do not edit `/tmp/godot-integration-19-Q5byQr/home/.godot-prompter/state/ba51de42b69e8895.json` directly.\\n</GODOT-PROJECT-CONTEXT>\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-0b845306-794c-411b-8a75-3e408ac458bd/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-mentor/scripts/preferences.ts",
+        "merge",
+        "/tmp/godot-integration-19-Q5byQr/game/./",
+        "{\"language\":\"csharp\"}"
+      ],
+      "cwd": "/tmp",
+      "HOME": "/tmp/godot-integration-19-Q5byQr/home",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout": "{\"schemaVersion\":\"godot-project-preferences/v1\",\"project\":\"/tmp/godot-integration-19-Q5byQr/game\",\"mode\":\"mentor\",\"level\":\"beginner\",\"language\":\"csharp\",\"extra\":{\"nested\":[\"authored\",42,true,null],\"text\":\"preserve\"}}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-0b845306-794c-411b-8a75-3e408ac458bd/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-mentor/scripts/preferences.ts",
+        "read",
+        "/tmp/godot-integration-19-Q5byQr/game"
+      ],
+      "cwd": "/tmp",
+      "HOME": "/tmp/godot-integration-19-Q5byQr/home",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout": "{\"project\":\"/tmp/godot-integration-19-Q5byQr/game\",\"mode\":\"mentor\",\"level\":\"intermediate\",\"language\":\"csharp\",\"extra\":{\"nested\":[\"authored\",42,true,null],\"text\":\"preserve\"}}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "bash",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-0b845306-794c-411b-8a75-3e408ac458bd/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/project/scripts/session_start.sh"
+      ],
+      "cwd": "/tmp/godot-integration-19-Q5byQr/game",
+      "HOME": "/tmp/godot-integration-19-Q5byQr/home",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout": "{\n  \"additionalContext\": \"<GODOT-PROJECT-CONTEXT>\\n**GodotPrompter is active in this Godot project.**\\n\\nWorkflow plugins decide *how you work*; GodotPrompter decides *what you build*. Both apply.\\n\\n**RULE: before implementing any Godot system, invoke the matching `godot-prompter:*` skill.**\\nApplies to subagents writing Godot code too.\\n\\n| Building… | Start with |\\n|---|---|\\n| Movement, input, cameras | `player-controller`, `input-handling`, `camera-system` |\\n| Architecture | `state-machine`, `event-bus`, `scene-organization`, `component-system`, `resource-pattern`, `dependency-injection` |\\n| Gameplay systems | `inventory-system`, `dialogue-system`, `ability-system`, `save-load` |\\n| Enemy AI | `ai-navigation` |\\n| UI, HUD, i18n | `godot-ui`, `hud-system`, `responsive-ui`, `localization` |\\n| Animation, tweens, audio | `animation-system`, `tween-animation`, `audio-system` |\\n| Physics, 2D, 3D | `physics-system`, `2d-essentials`, `3d-essentials` |\\n| Shaders, VFX, procgen, math | `shader-basics`, `particles-vfx`, `procedural-generation`, `math-essentials` |\\n| Multiplayer | `multiplayer-basics`, `multiplayer-sync`, `dedicated-server` |\\n| Mobile, XR, native, threads | `mobile-development`, `xr-development`, `gdextension`, `multithreading` |\\n| Editor tools, assets | `addon-development`, `assets-pipeline` |\\n| GDScript / C# idioms | `gdscript-patterns`, `gdscript-advanced`, `csharp-godot`, `csharp-signals` |\\n| Test, debug, profile, review | `godot-testing`, `godot-debugging`, `godot-optimization`, `godot-code-review` |\\n| Setup, design, export | `godot-project-setup`, `godot-brainstorming`, `export-pipeline` |\\n| Teaching while building | `godot-mentor` |\\n| Addons (if installed) | `limboai`, `beehave`, `popochiu`, `dialogue-manager`, `phantom-camera` |\\n\\nFull index: invoke `godot-prompter:using-godot-prompter`.\\n\\n**Red flags — you are rationalizing:**\\n\\n| Thought | Reality |\\n|---|---|\\n| \\\"I know how CharacterBody2D works\\\" | Knowing the class ≠ knowing the pattern. Invoke. |\\n| \\\"It's a two-line script\\\" | Two-line scripts still pick node types. Invoke. |\\n| \\\"The plan says what to build\\\" | The plan says what. The skill says how. Invoke. |\\n| \\\"I loaded a Godot skill already\\\" | Different system, different skill. |\\n| \\\"The user wants a quick fix\\\" | Quick fixes set architecture. Invoke. |\\n\\n**Mentor mode is ACTIVE for this project.** Load the matching `godot-prompter:*` domain skill\\nfirst, then deliver it through these five beats:\\n\\n1. **Concept** — the Godot idea, and *why this node/API* rather than the obvious alternative.\\n2. **Editor** — the GUI half: nodes to add, Inspector properties to set, exports to wire.\\n3. **Code** — annotated GDScript, then the C# equivalent.\\n4. **Verify** — run it: what should happen, the likeliest failure, and the fix.\\n5. **Next** — *one* suggested extension. Not five.\\n\\n**Editor beat boundary (v1.13.0):** describe node trees, Inspector property names and values,\\nexported-variable wiring, resource assignment, and autoload registration by path. Do **not**\\ngive menu paths, dock layouts, toolbar positions, or other version-specific UI chrome — those\\nmove between Godot versions and are the most-hallucinated part of any answer. If a click-path\\nis genuinely required, name the panel it lives in and let the user find it.\\n\\n**Explanation, not scope.** Explain what was asked for. Do not add features in order to have\\nmore to teach.\\n\\n**Off-ramp.** \\\"just give me the code\\\" / \\\"skip the explanation\\\" → drop to normal delivery and\\nuse the owner command in section 3 to save `\\\"mode\\\": \\\"normal\\\"`.\\n\\nMentor state file for this project: `/tmp/godot-integration-19-Q5byQr/home/.godot-prompter/state/ba51de42b69e8895.json`. Change preferences only through the godot-mentor owner command.\\n\\nNo agent instructions file in this project carries a `## GodotPrompter` section (`CLAUDE.md`, `AGENTS.md`, `GEMINI.md`, `.github/copilot-instructions.md` and the rule directories were all checked). Subagents do not receive this card — that file is what they read. Offer once, and only with the user's agreement, to add a short section telling agents to check for a matching `godot-prompter:*` skill before implementing any Godot system; add it to `/tmp/godot-integration-19-Q5byQr/game/CLAUDE.md`. Do not add it silently. If the user declines, do not ask again. Use the installed godot-mentor owner command `scripts/preferences.ts merge PROJECT '{\\\"section_offer\\\":\\\"declined\\\"}'` by absolute path, with this project's canonical root. It validates identity and preserves existing keys. Do not edit `/tmp/godot-integration-19-Q5byQr/home/.godot-prompter/state/ba51de42b69e8895.json` directly.\\n</GODOT-PROJECT-CONTEXT>\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-0b845306-794c-411b-8a75-3e408ac458bd/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-mentor/scripts/preferences.ts",
+        "merge",
+        "/tmp/godot-integration-19-Q5byQr/game/./",
+        "{\"language\":\"csharp\"}"
+      ],
+      "cwd": "/tmp",
+      "HOME": "/tmp/godot-integration-19-Q5byQr/home",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout": "{\"project\":\"/tmp/godot-integration-19-Q5byQr/game\",\"mode\":\"mentor\",\"level\":\"intermediate\",\"language\":\"csharp\",\"extra\":{\"nested\":[\"authored\",42,true,null],\"text\":\"preserve\"},\"schemaVersion\":\"godot-project-preferences/v1\"}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-0b845306-794c-411b-8a75-3e408ac458bd/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-mentor/scripts/preferences.ts",
+        "read",
+        "/tmp/godot-integration-19-Q5byQr/game"
+      ],
+      "cwd": "/tmp",
+      "HOME": "/tmp/godot-integration-19-Q5byQr/home",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout": "{\"project\":\"/tmp/godot-integration-19-Q5byQr/game\",\"section_offer\":\"declined\",\"extra\":{\"nested\":[\"authored\",42,true,null],\"text\":\"preserve\"}}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "bash",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-0b845306-794c-411b-8a75-3e408ac458bd/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/project/scripts/session_start.sh"
+      ],
+      "cwd": "/tmp/godot-integration-19-Q5byQr/game",
+      "HOME": "/tmp/godot-integration-19-Q5byQr/home",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout": "{\n  \"additionalContext\": \"<GODOT-PROJECT-CONTEXT>\\n**GodotPrompter is active in this Godot project.**\\n\\nWorkflow plugins decide *how you work*; GodotPrompter decides *what you build*. Both apply.\\n\\n**RULE: before implementing any Godot system, invoke the matching `godot-prompter:*` skill.**\\nApplies to subagents writing Godot code too.\\n\\n| Building… | Start with |\\n|---|---|\\n| Movement, input, cameras | `player-controller`, `input-handling`, `camera-system` |\\n| Architecture | `state-machine`, `event-bus`, `scene-organization`, `component-system`, `resource-pattern`, `dependency-injection` |\\n| Gameplay systems | `inventory-system`, `dialogue-system`, `ability-system`, `save-load` |\\n| Enemy AI | `ai-navigation` |\\n| UI, HUD, i18n | `godot-ui`, `hud-system`, `responsive-ui`, `localization` |\\n| Animation, tweens, audio | `animation-system`, `tween-animation`, `audio-system` |\\n| Physics, 2D, 3D | `physics-system`, `2d-essentials`, `3d-essentials` |\\n| Shaders, VFX, procgen, math | `shader-basics`, `particles-vfx`, `procedural-generation`, `math-essentials` |\\n| Multiplayer | `multiplayer-basics`, `multiplayer-sync`, `dedicated-server` |\\n| Mobile, XR, native, threads | `mobile-development`, `xr-development`, `gdextension`, `multithreading` |\\n| Editor tools, assets | `addon-development`, `assets-pipeline` |\\n| GDScript / C# idioms | `gdscript-patterns`, `gdscript-advanced`, `csharp-godot`, `csharp-signals` |\\n| Test, debug, profile, review | `godot-testing`, `godot-debugging`, `godot-optimization`, `godot-code-review` |\\n| Setup, design, export | `godot-project-setup`, `godot-brainstorming`, `export-pipeline` |\\n| Teaching while building | `godot-mentor` |\\n| Addons (if installed) | `limboai`, `beehave`, `popochiu`, `dialogue-manager`, `phantom-camera` |\\n\\nFull index: invoke `godot-prompter:using-godot-prompter`.\\n\\n**Red flags — you are rationalizing:**\\n\\n| Thought | Reality |\\n|---|---|\\n| \\\"I know how CharacterBody2D works\\\" | Knowing the class ≠ knowing the pattern. Invoke. |\\n| \\\"It's a two-line script\\\" | Two-line scripts still pick node types. Invoke. |\\n| \\\"The plan says what to build\\\" | The plan says what. The skill says how. Invoke. |\\n| \\\"I loaded a Godot skill already\\\" | Different system, different skill. |\\n| \\\"The user wants a quick fix\\\" | Quick fixes set architecture. Invoke. |\\n</GODOT-PROJECT-CONTEXT>\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-0b845306-794c-411b-8a75-3e408ac458bd/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-mentor/scripts/preferences.ts",
+        "merge",
+        "/tmp/godot-integration-19-Q5byQr/game/./",
+        "{\"language\":\"csharp\"}"
+      ],
+      "cwd": "/tmp",
+      "HOME": "/tmp/godot-integration-19-Q5byQr/home",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout": "{\"project\":\"/tmp/godot-integration-19-Q5byQr/game\",\"section_offer\":\"declined\",\"extra\":{\"nested\":[\"authored\",42,true,null],\"text\":\"preserve\"},\"schemaVersion\":\"godot-project-preferences/v1\",\"language\":\"csharp\"}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-0b845306-794c-411b-8a75-3e408ac458bd/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-mentor/scripts/preferences.ts",
+        "read",
+        "/tmp/godot-integration-19-Q5byQr/game"
+      ],
+      "cwd": "/tmp",
+      "HOME": "/tmp/godot-integration-19-Q5byQr/home",
+      "exit_code": 1,
+      "expected_exit": 1,
+      "stdout": "",
+      "stderr": "Unsupported or invalid preference contract.\n"
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-0b845306-794c-411b-8a75-3e408ac458bd/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-mentor/scripts/preferences.ts",
+        "merge",
+        "/tmp/godot-integration-19-Q5byQr/game",
+        "{\"mode\":\"normal\"}"
+      ],
+      "cwd": "/tmp",
+      "HOME": "/tmp/godot-integration-19-Q5byQr/home",
+      "exit_code": 1,
+      "expected_exit": 1,
+      "stdout": "",
+      "stderr": "Unsupported explicit contract identifier; legacy detection is forbidden.\n"
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-0b845306-794c-411b-8a75-3e408ac458bd/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-mentor/scripts/preferences.ts",
+        "read",
+        "/tmp/godot-integration-19-Q5byQr/game"
+      ],
+      "cwd": "/tmp",
+      "HOME": "/tmp/godot-integration-19-Q5byQr/home",
+      "exit_code": 1,
+      "expected_exit": 1,
+      "stdout": "",
+      "stderr": "Unsupported or invalid preference contract.\n"
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-0b845306-794c-411b-8a75-3e408ac458bd/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-mentor/scripts/preferences.ts",
+        "merge",
+        "/tmp/godot-integration-19-Q5byQr/game",
+        "{\"mode\":\"normal\"}"
+      ],
+      "cwd": "/tmp",
+      "HOME": "/tmp/godot-integration-19-Q5byQr/home",
+      "exit_code": 1,
+      "expected_exit": 1,
+      "stdout": "",
+      "stderr": "Failed source content validation.\n"
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-0b845306-794c-411b-8a75-3e408ac458bd/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-mentor/scripts/preferences.ts",
+        "read",
+        "/tmp/godot-integration-19-Q5byQr/game"
+      ],
+      "cwd": "/tmp",
+      "HOME": "/tmp/godot-integration-19-Q5byQr/home",
+      "exit_code": 1,
+      "expected_exit": 1,
+      "stdout": "",
+      "stderr": "Preference project does not match the requested project; possible storage-key collision.\n"
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-0b845306-794c-411b-8a75-3e408ac458bd/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-mentor/scripts/preferences.ts",
+        "merge",
+        "/tmp/godot-integration-19-Q5byQr/game",
+        "{\"mode\":\"normal\"}"
+      ],
+      "cwd": "/tmp",
+      "HOME": "/tmp/godot-integration-19-Q5byQr/home",
+      "exit_code": 1,
+      "expected_exit": 1,
+      "stdout": "",
+      "stderr": "Immutable artifact requires a historical reader; conversion is forbidden.\n"
+    },
+    {
+      "argv": [
+        "git",
+        "init",
+        "--quiet",
+        "/tmp/godot-integration-19-Q5byQr/repository"
+      ],
+      "cwd": "/tmp",
+      "HOME": "/tmp/godot-integration-19-Q5byQr/home",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-0b845306-794c-411b-8a75-3e408ac458bd/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-mentor/scripts/preferences.ts",
+        "merge",
+        "/tmp/godot-integration-19-Q5byQr/repository/source",
+        "{\"mode\":\"mentor\"}"
+      ],
+      "cwd": "/tmp",
+      "HOME": "/tmp/godot-integration-19-Q5byQr/repository/personal",
+      "exit_code": 1,
+      "expected_exit": 1,
+      "stdout": "",
+      "stderr": "Preference storage must be outside the game project and its repository.\n"
+    }
+  ],
+  "fixtures": [
+    {
+      "name": "current",
+      "original": {
+        "schemaVersion": "godot-project-preferences/v1",
+        "project": "/tmp/godot-integration-19-Q5byQr/game",
+        "mode": "mentor",
+        "level": "beginner",
+        "language": "gdscript",
+        "extra": {
+          "nested": [
+            "authored",
+            42,
+            true,
+            null
+          ],
+          "text": "preserve"
+        }
+      },
+      "persisted": {
+        "schemaVersion": "godot-project-preferences/v1",
+        "project": "/tmp/godot-integration-19-Q5byQr/game",
+        "mode": "mentor",
+        "level": "beginner",
+        "language": "csharp",
+        "extra": {
+          "nested": [
+            "authored",
+            42,
+            true,
+            null
+          ],
+          "text": "preserve"
+        }
+      }
+    },
+    {
+      "name": "legacy mentor",
+      "original": {
+        "project": "/tmp/godot-integration-19-Q5byQr/game",
+        "mode": "mentor",
+        "level": "intermediate",
+        "language": "csharp",
+        "extra": {
+          "nested": [
+            "authored",
+            42,
+            true,
+            null
+          ],
+          "text": "preserve"
+        }
+      },
+      "persisted": {
+        "project": "/tmp/godot-integration-19-Q5byQr/game",
+        "mode": "mentor",
+        "level": "intermediate",
+        "language": "csharp",
+        "extra": {
+          "nested": [
+            "authored",
+            42,
+            true,
+            null
+          ],
+          "text": "preserve"
+        },
+        "schemaVersion": "godot-project-preferences/v1"
+      }
+    },
+    {
+      "name": "legacy refusal",
+      "original": {
+        "project": "/tmp/godot-integration-19-Q5byQr/game",
+        "section_offer": "declined",
+        "extra": {
+          "nested": [
+            "authored",
+            42,
+            true,
+            null
+          ],
+          "text": "preserve"
+        }
+      },
+      "persisted": {
+        "project": "/tmp/godot-integration-19-Q5byQr/game",
+        "section_offer": "declined",
+        "extra": {
+          "nested": [
+            "authored",
+            42,
+            true,
+            null
+          ],
+          "text": "preserve"
+        },
+        "schemaVersion": "godot-project-preferences/v1",
+        "language": "csharp"
+      }
+    },
+    {
+      "name": "unknown identity",
+      "unchanged": true,
+      "persisted": {
+        "schemaVersion": "godot-project-preferences/v99",
+        "project": "/tmp/godot-integration-19-Q5byQr/game",
+        "mode": "mentor",
+        "extra": {
+          "nested": [
+            "authored",
+            42,
+            true,
+            null
+          ],
+          "text": "preserve"
+        }
+      }
+    },
+    {
+      "name": "explicit legacy identity",
+      "unchanged": true,
+      "persisted": {
+        "schemaVersion": "godot-project-preferences-legacy/v1",
+        "project": "/tmp/godot-integration-19-Q5byQr/game",
+        "mode": "mentor",
+        "extra": {
+          "nested": [
+            "authored",
+            42,
+            true,
+            null
+          ],
+          "text": "preserve"
+        }
+      }
+    },
+    {
+      "name": "collision",
+      "unchanged": true,
+      "persisted": {
+        "schemaVersion": "godot-project-preferences/v1",
+        "project": "/tmp/godot-integration-19-Q5byQr/other-game",
+        "mode": "mentor",
+        "extra": {
+          "nested": [
+            "authored",
+            42,
+            true,
+            null
+          ],
+          "text": "preserve"
+        }
+      }
+    }
+  ]
+}
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
++ [
++   '.bun'
++ ]
+- []
+
+    at /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-19-godot-preferences/artifacts/evidence/finish-0019/candidate-smoke.mjs:75:10

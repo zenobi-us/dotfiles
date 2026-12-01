@@ -1,0 +1,154 @@
+{
+  "observed_base_and_remote": {
+    "argv": [
+      "git",
+      "rev-parse",
+      "master",
+      "origin/master"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "exit_code": 0,
+    "stdout": "5371b3786493cc688e3741361371daae9f41f514\nf9174ba57b6bd40e5136646721d8f83070d95c26\n",
+    "stderr": ""
+  },
+  "candidate_ancestor_of_master": {
+    "argv": [
+      "git",
+      "merge-base",
+      "--is-ancestor",
+      "fe89a1237e568de5dfcdc5465adb11ad60be4ead",
+      "master"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": ""
+  },
+  "retained_candidate": {
+    "commit": "fe89a1237e568de5dfcdc5465adb11ad60be4ead",
+    "branch": "integration/0b845306-794c-411b-8a75-3e408ac458bd",
+    "workspace": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-0b845306-794c-411b-8a75-3e408ac458bd"
+  },
+  "phase_owned_shutdown": [
+    {
+      "schemaVersion": "muxer-resource-report/v2",
+      "manifest": {
+        "schemaVersion": "muxer-run/v2",
+        "runId": "d408db6c-3714-4ec3-8407-8aedae3d8384",
+        "muxer": "herdr-app",
+        "agent": "omp",
+        "target": "t2ys",
+        "createdAt": "2026-12-01T02:44:19.110Z",
+        "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences",
+        "operationId": "d408db6c-3714-4ec3-8407-8aedae3d8384"
+      },
+      "resources": {
+        "schemaVersion": "muxer-resources/v2",
+        "runId": "d408db6c-3714-4ec3-8407-8aedae3d8384",
+        "observedAt": "2026-12-01T05:31:42.420Z",
+        "processes": [
+          {
+            "pid": 336066,
+            "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+            "startTicks": "18213555",
+            "command": "omp",
+            "parentPid": 335509,
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences",
+            "state": "stopped"
+          },
+          {
+            "pid": 337298,
+            "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+            "startTicks": "18214239",
+            "command": "omp",
+            "parentPid": 336066,
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences",
+            "state": "stopped"
+          }
+        ],
+        "shutdown": "confirmed"
+      }
+    },
+    {
+      "schemaVersion": "muxer-resource-report/v2",
+      "manifest": {
+        "schemaVersion": "muxer-run/v2",
+        "runId": "8fef8b11-d1bb-498e-a176-22b47273fc0e",
+        "muxer": "herdr-app",
+        "agent": "omp",
+        "target": "t2yw",
+        "createdAt": "2026-12-01T02:45:53.744Z",
+        "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences",
+        "operationId": "8fef8b11-d1bb-498e-a176-22b47273fc0e",
+        "parentRunId": "d408db6c-3714-4ec3-8407-8aedae3d8384"
+      },
+      "resources": {
+        "schemaVersion": "muxer-resources/v2",
+        "runId": "8fef8b11-d1bb-498e-a176-22b47273fc0e",
+        "observedAt": "2026-12-01T05:31:42.902Z",
+        "processes": [
+          {
+            "pid": 357501,
+            "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+            "startTicks": "18223052",
+            "command": "omp",
+            "parentPid": 356489,
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences",
+            "state": "stopped"
+          },
+          {
+            "pid": 384132,
+            "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+            "startTicks": "18233904",
+            "command": "python",
+            "parentPid": 357501,
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences",
+            "state": "stopped"
+          }
+        ],
+        "shutdown": "confirmed"
+      }
+    },
+    {
+      "schemaVersion": "muxer-resource-report/v2",
+      "manifest": {
+        "schemaVersion": "muxer-run/v2",
+        "runId": "e7d5d1bc-f0f3-49f5-8cae-5a147a600af2",
+        "muxer": "herdr-app",
+        "agent": "omp",
+        "target": "t2yv",
+        "createdAt": "2026-12-01T02:45:53.744Z",
+        "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences",
+        "operationId": "e7d5d1bc-f0f3-49f5-8cae-5a147a600af2",
+        "parentRunId": "d408db6c-3714-4ec3-8407-8aedae3d8384"
+      },
+      "resources": {
+        "schemaVersion": "muxer-resources/v2",
+        "runId": "e7d5d1bc-f0f3-49f5-8cae-5a147a600af2",
+        "observedAt": "2026-12-01T05:31:43.378Z",
+        "processes": [
+          {
+            "pid": 357414,
+            "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+            "startTicks": "18223048",
+            "command": "omp",
+            "parentPid": 356462,
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences",
+            "state": "stopped"
+          },
+          {
+            "pid": 388740,
+            "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+            "startTicks": "18236137",
+            "command": "python",
+            "parentPid": 357414,
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences",
+            "state": "stopped"
+          }
+        ],
+        "shutdown": "confirmed"
+      }
+    }
+  ],
+  "failure": "Smoke asserted all HOME children absent, but Bun creates its own .bun cache. Preference storage must be checked specifically. No source change is required."
+}
