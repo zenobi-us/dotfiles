@@ -10,9 +10,10 @@ import { attachTabletRequest } from "./tablet-gateway";
 import { addDevice } from "./installation-client";
 
 declare const __dirname: string | undefined;
-const EXTENSION_DIR = typeof __dirname === "string"
-  ? __dirname
-  : resolve(homedir(), ".omp", "agent", "extensions", "image-annotator");
+const EXTENSION_DIR =
+  typeof __dirname === "string"
+    ? __dirname
+    : resolve(homedir(), ".omp", "agent", "extensions", "image-annotator");
 const STATIC_DIR = resolve(EXTENSION_DIR, "dist");
 const STATIC_CONTENT_TYPES: Record<string, string> = {
   ".css": "text/css; charset=utf-8",
@@ -44,7 +45,6 @@ interface ImageToolResult {
   isError?: boolean;
 }
 
-
 interface ExtensionContext {
   mode: "tui" | "rpc" | "json" | "print";
   hasUI?: boolean;
@@ -66,7 +66,13 @@ interface ExtensionAPI {
     parameters: unknown;
     loadMode: "essential";
     deferrable: false;
-    execute(id: string, params: ImageToolParameters, signal: AbortSignal | undefined, onUpdate: ((result: { content: TextContent[] }) => void) | undefined, ctx: ExtensionContext): Promise<ImageToolResult>;
+    execute(
+      id: string,
+      params: ImageToolParameters,
+      signal: AbortSignal | undefined,
+      onUpdate: ((result: { content: TextContent[] }) => void) | undefined,
+      ctx: ExtensionContext,
+    ): Promise<ImageToolResult>;
   }): void;
   registerCommand(
     name: string,
@@ -74,10 +80,18 @@ interface ExtensionAPI {
   ): void;
   on(
     event: "input",
-    handler: (event: { source: string; text: string; images?: ImageContent[] }, ctx: ExtensionContext) => Promise<{ action: "continue" | "handled" }>,
+    handler: (
+      event: { source: string; text: string; images?: ImageContent[] },
+      ctx: ExtensionContext,
+    ) => Promise<{ action: "continue" | "handled" }>,
   ): void;
   on(
-    event: "session_start" | "session_switch" | "session_branch" | "session_tree" | "session_shutdown",
+    event:
+      | "session_start"
+      | "session_switch"
+      | "session_branch"
+      | "session_tree"
+      | "session_shutdown",
     handler: (event: unknown, ctx: ExtensionContext) => void | Promise<void>,
   ): void;
   sendUserMessage(content: ({ type: "text"; text: string } | ImageContent)[]): Promise<void> | void;
@@ -103,14 +117,21 @@ export interface AnnotatorResult {
   originalPdfPath?: string;
 }
 
-
 export default function imageAnnotatorExtension(pi: ExtensionAPI): void {
   let latestImage: ImageContent | undefined;
   let sessionController = new AbortController();
   const requestSignal = (ctx: ExtensionContext, signal?: AbortSignal) =>
-    AbortSignal.any([sessionController.signal, ...[signal, ctx.signal].filter((value): value is AbortSignal => !!value)]);
+    AbortSignal.any([
+      sessionController.signal,
+      ...[signal, ctx.signal].filter((value): value is AbortSignal => !!value),
+    ]);
 
-  for (const event of ["session_start", "session_switch", "session_branch", "session_tree"] as const) {
+  for (const event of [
+    "session_start",
+    "session_switch",
+    "session_branch",
+    "session_tree",
+  ] as const) {
     pi.on(event, () => {
       latestImage = undefined;
       sessionController.abort();
@@ -118,9 +139,14 @@ export default function imageAnnotatorExtension(pi: ExtensionAPI): void {
     });
   }
 
-  const sourceFor = async (action: ImageToolParameters["action"], path: string | undefined, cwd: string) => {
+  const sourceFor = async (
+    action: ImageToolParameters["action"],
+    path: string | undefined,
+    cwd: string,
+  ) => {
     if (action === "new") {
-      if (path) throw new Error("Use annotate to edit an existing image, or omit path for a new canvas.");
+      if (path)
+        throw new Error("Use annotate to edit an existing image, or omit path for a new canvas.");
       return undefined;
     }
     if (path) return readImageFile(path, cwd);
@@ -131,7 +157,8 @@ export default function imageAnnotatorExtension(pi: ExtensionAPI): void {
   pi.registerTool({
     name: "image_editor",
     label: "Image editor",
-    description: "Open an interactive browser canvas when the user asks to draw a new image or annotate an image, screenshot, or photo. Use action=new for a blank canvas. Use action=annotate with an image file path, or omit path to use the latest user attachment in this session. This is a manual drawing editor, not AI image generation. Waits without a time limit for the user to click Done or Cancel and returns the completed PNG.",
+    description:
+      "Open an interactive browser canvas when the user asks to draw a new image or annotate an image, screenshot, or photo. Use action=new for a blank canvas. Use action=annotate with an image file path, or omit path to use the latest user attachment in this session. This is a manual drawing editor, not AI image generation. Waits without a time limit for the user to click Done or Cancel and returns the completed PNG.",
     parameters: pi.zod.object({
       action: pi.zod.enum(["new", "annotate"]),
       path: pi.zod.string().optional(),
@@ -142,23 +169,41 @@ export default function imageAnnotatorExtension(pi: ExtensionAPI): void {
       try {
         const boundSignal = requestSignal(ctx, signal);
         const source = await sourceFor(params.action, params.path, ctx.cwd);
-        onUpdate?.({ content: [{ type: "text", text: "Opening the image editor. Waiting for the user to finish or cancel." }] });
+        onUpdate?.({
+          content: [
+            {
+              type: "text",
+              text: "Opening the image editor. Waiting for the user to finish or cancel.",
+            },
+          ],
+        });
         const result = await openAnnotator(source, ctx, boundSignal);
-        if (!result) return { content: [{ type: "text", text: "Image editing cancelled; no image was produced." }], details: { action: params.action, status: "cancelled" } };
+        if (!result)
+          return {
+            content: [{ type: "text", text: "Image editing cancelled; no image was produced." }],
+            details: { action: params.action, status: "cancelled" },
+          };
         return {
           content: [
-            { type: "text", text: `${params.action === "new" ? "The user created this image." : "The user annotated this image."}${result.originalPdfPath ? ` Full annotated PDF retained at: ${result.originalPdfPath}` : ""}` },
+            {
+              type: "text",
+              text: `${params.action === "new" ? "The user created this image." : "The user annotated this image."}${result.originalPdfPath ? ` Full annotated PDF retained at: ${result.originalPdfPath}` : ""}`,
+            },
             { type: "image", data: result.data.toString("base64"), mimeType: "image/png" },
           ],
           details: { action: params.action, status: "completed" },
         };
       } catch (error) {
-        return { content: [{ type: "text", text: errorMessage(error) }], details: { action: params.action, status: "error" }, isError: true };
+        return {
+          content: [{ type: "text", text: errorMessage(error) }],
+          details: { action: params.action, status: "error" },
+          isError: true,
+        };
       }
     },
   });
 
-  pi.registerCommand("annotate", {
+  pi.registerCommand("image-annotator", {
     description: "Use /annotate add-device to obtain trusted tablet installation instructions.",
     handler: async (args, ctx) => {
       if (args.trim() !== "add-device") {
@@ -174,17 +219,24 @@ export default function imageAnnotatorExtension(pi: ExtensionAPI): void {
   });
 
   pi.registerCommand("image", {
-    description: "Use /image new [prompt] or /image annotate [imagepath] [prompt] to edit an image.",
+    description:
+      "Use /image new [prompt] or /image annotate [imagepath] [prompt] to edit an image.",
     handler: async (args, ctx) => {
       try {
         const boundSignal = requestSignal(ctx);
         const match = /^(new|annotate)(?:\s+([\s\S]*))?$/.exec(args.trim());
         if (!match) {
-          ctx.ui.notify("Usage: /image new [prompt] or /image annotate [imagepath] [prompt]. Omit imagepath to use the latest attached image.", "warning");
+          ctx.ui.notify(
+            "Usage: /image new [prompt] or /image annotate [imagepath] [prompt]. Omit imagepath to use the latest attached image.",
+            "warning",
+          );
           return;
         }
         const action = match[1] as ImageToolParameters["action"];
-        const parsed = action === "annotate" ? parseArguments(match[2] ?? "") : { prompt: match[2]?.trim() || undefined, path: undefined };
+        const parsed =
+          action === "annotate"
+            ? parseArguments(match[2] ?? "")
+            : { prompt: match[2]?.trim() || undefined, path: undefined };
         const source = await sourceFor(action, parsed.path, ctx.cwd);
         const result = await openAnnotator(source, ctx, boundSignal);
         if (result) await sendImage(pi, result, parsed.prompt);
@@ -208,14 +260,14 @@ export default function imageAnnotatorExtension(pi: ExtensionAPI): void {
       }
       const source = imageContent(pastedImage, "pasted-image");
       const result = await openAnnotator(source, ctx, boundSignal);
-      if (result) await sendImage(pi, result, match[1]?.trim() || undefined, event.images?.slice(1));
+      if (result)
+        await sendImage(pi, result, match[1]?.trim() || undefined, event.images?.slice(1));
     } catch (error) {
       ctx.ui.notify(errorMessage(error), "error");
     }
     return { action: "handled" };
   });
 }
-
 
 function parseArguments(args: string): { path?: string; prompt?: string } {
   const trimmed = args.trim();
@@ -265,19 +317,27 @@ function imageContent(image: ImageContent, name: string): SourceImage {
 }
 
 function validateImageSignature(data: Buffer, mimeType: string): void {
-  const matches = mimeType === "image/png"
-    ? data.length >= 8 && data.subarray(0, 8).equals(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]))
-    : mimeType === "image/jpeg"
-      ? data.length >= 3 && data[0] === 0xff && data[1] === 0xd8 && data[2] === 0xff
-      : mimeType === "image/webp"
-        ? data.length >= 12 && data.toString("ascii", 0, 4) === "RIFF" && data.toString("ascii", 8, 12) === "WEBP"
-        : mimeType === "image/gif"
-          ? data.length >= 6 && ["GIF87a", "GIF89a"].includes(data.toString("ascii", 0, 6))
-          : false;
+  const matches =
+    mimeType === "image/png"
+      ? data.length >= 8 &&
+      data.subarray(0, 8).equals(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]))
+      : mimeType === "image/jpeg"
+        ? data.length >= 3 && data[0] === 0xff && data[1] === 0xd8 && data[2] === 0xff
+        : mimeType === "image/webp"
+          ? data.length >= 12 &&
+          data.toString("ascii", 0, 4) === "RIFF" &&
+          data.toString("ascii", 8, 12) === "WEBP"
+          : mimeType === "image/gif"
+            ? data.length >= 6 && ["GIF87a", "GIF89a"].includes(data.toString("ascii", 0, 6))
+            : false;
   if (!matches) throw new Error("The file content does not match its image type.");
 }
 
-async function openAnnotator(source: SourceImage | undefined, ctx: ExtensionContext, signal = ctx.signal): Promise<AnnotatorResult | undefined> {
+async function openAnnotator(
+  source: SourceImage | undefined,
+  ctx: ExtensionContext,
+  signal = ctx.signal,
+): Promise<AnnotatorResult | undefined> {
   if (ctx.mode !== "tui") throw new Error("Image editing needs OMP's interactive terminal mode.");
   if (signal?.aborted) throw new Error("Image editing was cancelled.");
   const token = randomBytes(32).toString("hex");
@@ -358,8 +418,11 @@ export async function createAnnotationServer(
         tablet?.close(),
         new Promise<void>((resolveClose, rejectClose) => {
           httpServer.closeAllConnections();
-          if (!httpServer.listening) { resolveClose(); return; }
-          httpServer.close((error) => error ? rejectClose(error) : resolveClose());
+          if (!httpServer.listening) {
+            resolveClose();
+            return;
+          }
+          httpServer.close((error) => (error ? rejectClose(error) : resolveClose()));
         }),
       ]);
     },
@@ -379,8 +442,13 @@ export async function createAnnotationServer(
       }
       if (await pdf.handle(request, response, requestUrl.pathname, readRequest)) return;
       if (request.method === "GET" && requestUrl.pathname === "/api/source") {
-        response.writeHead(200, { "content-type": "application/json", "cache-control": "no-store" });
-        response.end(JSON.stringify(source ? { data: source.data, mimeType: source.mimeType } : null));
+        response.writeHead(200, {
+          "content-type": "application/json",
+          "cache-control": "no-store",
+        });
+        response.end(
+          JSON.stringify(source ? { data: source.data, mimeType: source.mimeType } : null),
+        );
         return;
       }
       if (request.method === "POST" && requestUrl.pathname === "/api/cancel") {
@@ -436,7 +504,8 @@ export async function createAnnotationServer(
       servedPath = resolve(STATIC_DIR, "index.html");
       data = await readFile(servedPath);
     }
-    const contentType = STATIC_CONTENT_TYPES[extname(servedPath).toLowerCase()] ?? "application/octet-stream";
+    const contentType =
+      STATIC_CONTENT_TYPES[extname(servedPath).toLowerCase()] ?? "application/octet-stream";
     response.writeHead(200, { "content-type": contentType, "cache-control": "no-store" });
     response.end(request.method === "HEAD" ? undefined : data);
   }
@@ -460,11 +529,12 @@ async function readRequest(request: IncomingMessage, maxBytes: number): Promise<
 }
 
 async function openBrowser(url: string): Promise<void> {
-  const [command, args] = process.platform === "win32"
-    ? ["cmd", ["/d", "/s", "/c", "start", "", url]]
-    : process.platform === "darwin"
-      ? ["open", [url]]
-      : ["xdg-open", [url]];
+  const [command, args] =
+    process.platform === "win32"
+      ? ["cmd", ["/d", "/s", "/c", "start", "", url]]
+      : process.platform === "darwin"
+        ? ["open", [url]]
+        : ["xdg-open", [url]];
   const child = spawn(command, args, { detached: true, stdio: "ignore", windowsHide: true });
   try {
     await new Promise<void>((resolveSpawn, rejectSpawn) => {
