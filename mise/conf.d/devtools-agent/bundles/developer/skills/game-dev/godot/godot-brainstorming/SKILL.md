@@ -241,7 +241,7 @@ See [references/example-chest.md](references/example-chest.md) for a fully worke
 
 When preparing for implementation (Step 4), add the following section to the file this project uses for agent instructions. Check for an existing `## GodotPrompter` heading in **all** of `CLAUDE.md`, `CLAUDE.local.md`, `.claude/CLAUDE.md`, `AGENTS.md`, `GEMINI.md`, `.github/copilot-instructions.md`, and the `.claude/rules/` and `.cursor/rules/` directories — if it is present anywhere, skip.
 
-A previous refusal counts as an answer. The SessionStart hook records one as `"section_offer": "declined"` in this project's `~/.godot-prompter/state/<hash>.json` (`godot-prompter:godot-mentor` documents the file and how the hash is computed) — if that key is set, do not ask again. Record a refusal there yourself, merged into any existing keys, when the user declines here.
+A previous refusal counts as an answer. Read [the godot-mentor preference contract](../godot-mentor/references/preferences.md). Resolve GODOT_MENTOR_ROOT from that installed skill's SKILL.md directory. From any working directory, run its absolute `scripts/preferences.ts read PROJECT section_offer` command. If it prints declined, do not offer again. Only after the user refuses, run `scripts/preferences.ts merge PROJECT '{"section_offer":"declined"}'` by absolute path. The owner validates project identity, upgrades supported legacy state, and preserves unrelated keys. Do not write the JSON directly or bypass a rejected identity.
 
 Write it to the file the project already maintains, not to a second one:
 

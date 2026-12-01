@@ -18,6 +18,10 @@ project's agent instructions mention GodotPrompter.
 - `godot-mentor` — mentor-mode behaviour and per-project state.
 - `godot-project-setup` — project structure and initial configuration.
 
+## Preference reader
+
+The shell hook uses [godot-mentor's preference owner](../godot-mentor/references/preferences.md) for reads and authorized refusal writes. Its produces list is empty for preferences; its accepts list names current and supported unversioned state independently. Read errors do not authorize rewriting the file. The TypeScript hook does not currently read or restore preferences; keep that behavior unchanged.
+
 ## Session-start rules
 
 - Run only when a `project.godot` file can be found.

@@ -132,10 +132,7 @@ if [ -n "$GODOT_VERSION" ]; then
 fi
 
 # --- 4. Mentor mode (state lives in HOME, never in the user's repo) ---------------------------
-# The state key must be identical whether bash or the agent computes it. Under Git Bash the
-# same directory is "/c/Users/x/game" to bash but "C:\Users\x\game" to Node — hashing the raw
-# path would produce two different keys and mentor mode would silently never restore on
-# Windows. Canonical form: absolute, forward slashes, native drive letter (C:/Users/x/game).
+# Instruction-file paths must use native drive spelling outside Git Bash.
 canonical_path() {
   if command -v cygpath >/dev/null 2>&1; then
     cygpath -m "$1"
@@ -146,29 +143,14 @@ canonical_path() {
 
 MENTOR_CARD=""
 STATE_FILE=""
-# Everything in this block is best-effort: a sanitized environment with no HOME, or a system
-# with neither sha256sum nor shasum, must never cost the user the session card. Under `set -u`
-# a bare ${HOME} aborts the whole hook, so it is defaulted explicitly.
+# The owner validates contract and project identity. Hook reads never upgrade state.
+PREFERENCES="${GODOT_ROOT}/godot-mentor/scripts/preferences.ts"
 if [ -n "${HOME:-}" ]; then
-  state_key="$(canonical_path "$PROJECT_ROOT")"
-  state_hash=""
-  if command -v sha256sum >/dev/null 2>&1; then
-    state_hash="$(printf '%s' "$state_key" | sha256sum 2>/dev/null | cut -c1-16 || true)"
-  elif command -v shasum >/dev/null 2>&1; then
-    state_hash="$(printf '%s' "$state_key" | shasum -a 256 2>/dev/null | cut -c1-16 || true)"
-  fi
-  if [ -n "$state_hash" ]; then
-    # Canonical HOME, not the raw one: the agent is told to WRITE this path, and under Git Bash
-    # $HOME is "/c/Users/you" — a spelling every non-bash tool the agent might reach for fails on.
-    STATE_FILE="$(canonical_path "$HOME")/.godot-prompter/state/${state_hash}.json"
-    # Match the "mode" key specifically — a loose grep false-positives on
-    # {"mode":"normal","last_mode":"mentor"}.
-    if [ -f "$STATE_FILE" ] && grep -qE '"mode"[[:space:]]*:[[:space:]]*"mentor"' "$STATE_FILE"; then
-      MENTOR_CARD="$(extract_card "${GODOT_ROOT}/godot-mentor/SKILL.md" 'MENTOR-CARD')"
-      # Name the file in the injected card. After a /clear the agent has the card but NOT the
-      # skill, so without this it cannot find the state file to honour the off-ramp.
-      [ -n "$MENTOR_CARD" ] && MENTOR_CARD="${MENTOR_CARD}"$'\n\n'"Mentor state file for this project: \`${STATE_FILE}\`"
-    fi
+  STATE_FILE="$("$PREFERENCES" path "$PROJECT_ROOT")" || STATE_FILE=""
+  if [ -n "$STATE_FILE" ] && mentor_mode="$("$PREFERENCES" read "$PROJECT_ROOT" mode)" \
+     && [ "$mentor_mode" = "mentor" ]; then
+    MENTOR_CARD="$(extract_card "${GODOT_ROOT}/godot-mentor/SKILL.md" 'MENTOR-CARD')"
+    [ -n "$MENTOR_CARD" ] && MENTOR_CARD="${MENTOR_CARD}"$'\n\n'"Mentor state file for this project: \`${STATE_FILE}\`. Change preferences only through the godot-mentor owner command."
   fi
 fi
 
@@ -233,8 +215,8 @@ fi
 # A refusal has to survive the session, or "offer once" is unenforceable: SessionStart fires again
 # on every start, resume, /clear and compaction, and the agent has no memory of last time.
 OFFER_DECLINED=""
-if [ -n "$STATE_FILE" ] && [ -f "$STATE_FILE" ] \
-   && grep -qE '"section_offer"[[:space:]]*:[[:space:]]*"declined"' "$STATE_FILE"; then
+if [ -n "$STATE_FILE" ] && section_offer="$("$PREFERENCES" read "$PROJECT_ROOT" section_offer)" \
+   && [ "$section_offer" = "declined" ]; then
   OFFER_DECLINED=1
 fi
 
@@ -261,7 +243,7 @@ if [ -z "$OFFER_DECLINED" ] \
       ;;
   esac
   if [ -n "$STATE_FILE" ]; then
-    OFFER_LINE="${OFFER_LINE} If the user declines, do not ask again — merge \`\"section_offer\": \"declined\"\` into \`${STATE_FILE}\` (create the file and its directory if absent, and keep any existing keys), which suppresses this offer from the next session on."
+    OFFER_LINE="${OFFER_LINE} If the user declines, do not ask again. Use the installed godot-mentor owner command \`scripts/preferences.ts merge PROJECT '{\"section_offer\":\"declined\"}'\` by absolute path, with this project's canonical root. It validates identity and preserves existing keys. Do not edit \`${STATE_FILE}\` directly."
   else
     OFFER_LINE="${OFFER_LINE} Do not ask again if declined."
   fi

@@ -1,0 +1,15 @@
+{
+  "schemaVersion": "skill-contract-manifest/v1",
+  "produces": [
+    "godot-project-preferences/v1"
+  ],
+  "accepts": [
+    "godot-project-preferences/v1",
+    "godot-project-preferences-legacy/v1"
+  ],
+  "contracts": {
+    "godot-project-preferences/v1": "file:../godot-mentor/references/preferences.md",
+    "godot-project-preferences-legacy/v1": "file:../godot-mentor/references/preferences-legacy.md"
+  },
+  "upgrades": []
+}

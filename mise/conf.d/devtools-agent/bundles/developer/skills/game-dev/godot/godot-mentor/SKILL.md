@@ -45,76 +45,18 @@ is genuinely required, name the panel it lives in and let the user find it.
 more to teach.
 
 **Off-ramp.** "just give me the code" / "skip the explanation" → drop to normal delivery and
-set `"mode": "normal"` in the state file.
+use the owner command in section 3 to save `"mode": "normal"`.
 <!-- MENTOR-CARD-END -->
 
 ## 3. Turning it on and off
 
-State lives in the **user's home directory**, keyed by project path — never in the user's game
-repository:
+godot-mentor owns the shared personal preference contract. Read [the preference definition and commands](references/preferences.md) before reading or changing state. It defines canonical paths, storage keys, collision checks, fields, historical acceptance, and authorized merges.
 
-```
-~/.godot-prompter/state/<first-16-hex-of-sha256(CANONICAL project path)>.json
-```
+Resolve `GODOT_MENTOR_ROOT` from this installed SKILL.md directory. Run its absolute `scripts/preferences.ts` entrypoint from any working directory. Use `read PROJECT` before activation. After the user selects a level, use `merge PROJECT PATCH_JSON` to save mode, level, and language. Use the same command to set mode to normal when the user asks to stop teaching. Never edit preference JSON directly.
 
-**Canonical path form — get this exactly right or the hook will not find the file.** Absolute,
-**forward slashes**, native drive letter:
+Ask for level once on activation when it is absent. Keep unknown metadata. Keep personal state under the user's home directory, never in a game repository. Read Godot version and renderer live from project.godot.
 
-| Platform | Canonical form |
-|---|---|
-| Windows | `C:/Users/you/game` — not `C:\Users\you\game`, and not `/c/Users/you/game` |
-| macOS / Linux | `/home/you/game` |
-
-The same directory has two spellings on Windows: bash sees `/c/Users/you/game`, most tools see
-`C:\Users\you\game`. Hashing the raw path yields a different key on each side and mentor mode
-silently never restores. The hook normalizes with `cygpath -m`; match that form when you write.
-
-Compute the key exactly like the hook does:
-
-```bash
-# $P is the canonical project path, e.g. C:/Users/you/game
-printf '%s' "$P" | sha256sum | cut -c1-16      # or: shasum -a 256
-```
-
-The failure mode is silent — a wrong key just means mentor mode never comes back — so verify the
-file lands where the hook looks before relying on it.
-
-```json
-{
-  "project": "C:/Users/you/game",
-  "mode": "mentor",
-  "level": "beginner",
-  "language": "gdscript"
-}
-```
-
-> `project` is shown in the Windows canonical form because that is the platform where getting it
-> wrong fails silently. On macOS / Linux it is just the absolute path, e.g. `/home/you/game`.
-
-| Key | Values | Meaning |
-|---|---|---|
-| `project` | absolute path | Which project this state belongs to; guards hash collisions |
-| `mode` | `mentor` \| `normal` | Whether the five beats apply |
-| `level` | `beginner` \| `intermediate` | How much of Beat 1 and Beat 2 to spell out |
-| `language` | `gdscript` \| `csharp` | Which example leads |
-| `section_offer` | `declined` | Set when the user refuses the `## GodotPrompter` instructions section, so the hook stops offering it |
-
-**Why not in the project?** A teaching level is a per-*developer* preference. In-repo it would
-be committed by default (Godot's `.gitignore` does not cover it), conflict on every pull between
-developers at different levels, and require asking permission to create a directory in someone's
-game repo. None of that arises in `$HOME`.
-
-**Godot version and renderer are deliberately NOT stored.** They are read live from
-`project.godot` on every session start, so they cannot go stale after an engine upgrade.
-
-Ask for `level` **once**, on activation, then remember it. Never re-ask each turn. Merge into an
-existing state file rather than clobbering unrelated keys.
-
-The SessionStart hook re-reads this file, so mentor mode survives `/clear` and compaction. It
-does **not** reach subagents — `SessionStart` does not fire on subagent dispatch; a
-`## GodotPrompter` section in the project's agent instructions file (`CLAUDE.md`, or `AGENTS.md` /
-`GEMINI.md` in an agent-agnostic repo) is what subagents read. On Codex and Antigravity (no hooks)
-this skill still works; it just does not self-restore after a reset.
+The shell SessionStart hook reads these preferences. The TypeScript hook currently does not restore mentor mode. This change does not add restoration behavior. Subagents still need the project's GodotPrompter instructions section.
 
 ## 4. Calibrating depth
 
