@@ -1,0 +1,30 @@
+[
+  {
+    "axis": "Standards",
+    "findings": [
+      {
+        "classification": "judgment",
+        "defect": "Possible Duplicated Code: field-read validation repeats the preference field registry already owned by state.ts. A future field addition can pass record and patch validation but fail field reads if this second list is missed. This is a maintainability judgment, not a current contract failure.",
+        "file": "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-mentor/scripts/preferences.ts",
+        "hunk_quote": "else if (argument && ![\"mode\", \"level\", \"language\", \"section_offer\"].includes(argument))",
+        "id": "STANDARDS-1",
+        "line": 47,
+        "related_location": "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-mentor/scripts/state.ts:7-12,66-70",
+        "required_change": "Import the existing fields registry and use Object.hasOwn(fields, argument) for field-read validation. Keep the current error message. Add parameterized field-read coverage for the supported fields.",
+        "severity": "P3",
+        "standard": "Code-review smell baseline: ‘Duplicated Code — the same logic shape appears in more than one hunk or file in the change. → extract the shared shape, call it from both.’",
+        "validation_command": "mise exec -- bun test mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-mentor/scripts/preferences.test.ts"
+      }
+    ],
+    "report": "Reviewed the complete 16-file diff from abfde79f94df05e518876a67aa350a84d0a5c91d, including all four commits. No hard documented-standard violation found. One non-blocking baseline judgment follows. NO ADR: the ADR index contains only the unrelated Pi Ink cleanup decision. Applied AGENTS.md, CONTEXT-MAP.md, CONTEXT.md, domain guidance, owner preference guidance, and initiative contract decisions. Builds, lint, tests, and formatters were not run, as instructed. This is a source review, not runtime proof.",
+    "schemaVersion": "code-review-axis/v1",
+    "source_commit": "662d61fec22157eb87a76fc8474291799872a69d"
+  },
+  {
+    "axis": "Spec",
+    "findings": [],
+    "report": "Spec verdict: PASS. No actionable specification findings.\n\nReviewed the complete abfde79f94df05e518876a67aa350a84d0a5c91d...662d61fec22157eb87a76fc8474291799872a69d change, including all four commits, against the canonical ticket /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/tracker/tickets/skill-contract-manifests-19-godot-preferences.md, its initiative, approved Godot owner assessment, and owning guidance.\n\nStatic inspection covers lexical canonical identity and storage keys; collision rejection; personal-storage containment for owner-command writes; preservation of unrelated metadata; declared legacy conversion before authorized mutation; explicit legacy-tag and unknown-identity rejection; independent production/acceptance declarations; shared owner references; and shell integration. The TypeScript hook remains unchanged, as required by the restoration scope boundary.\n\nNO ADR: the ADR index contains no Godot decision. The ticket, initiative decisions, and owner contract supply the applicable requirements.\n\nValidation: read-only source, diff, manifest, guidance, and fixture inspection only. No build, lint, test, formatter, or runtime scenario was executed, as requested. Runtime acceptance and public manifest-validator execution remain with the parent. No source or workflow records were changed.",
+    "schemaVersion": "code-review-axis/v1",
+    "source_commit": "662d61fec22157eb87a76fc8474291799872a69d"
+  }
+]

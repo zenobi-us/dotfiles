@@ -1,7 +1,7 @@
 ---
 schemaVersion: worktree-pr-draft/v1
 workflow_id: skill-contract-manifests-19-godot-preferences
-receipt_id: fix-complete-0015
+receipt_id: review-complete-0018
 source_commit: 662d61fec22157eb87a76fc8474291799872a69d
 source_tree: 7b8c08a168d9cf2d6063522019a698b0590acbf0
 ---
@@ -33,7 +33,7 @@ The unchanged SPEC-3 probe exits 0. Both forbidden owner merges exit 1 and neith
 
 [review-0005](../events/review-0005.yaml) and its [immutable artifact](../artifacts/reviews/review-review-0005.md) remain unchanged. [fix-0008](../events/fix-0008.yaml) and [snapshot](../artifacts/snapshots/pr-draft-fix-0008.md) resolved SPEC-1 and SPEC-2. [review-0011](../events/review-0011.yaml) returned FAILURE for 718bd1df693d564556b37c13cbb68b8bcf439a44. Its [immutable artifact](../artifacts/reviews/review-review-0011.md), [review-complete-0012](../events/review-complete-0012.yaml), and [fix-start-0013](../events/fix-start-0013.yaml) remain authoritative history.
 
-Resolved selected finding: SPEC-3. Unresolved selected findings: none. State: FIXED. The prior FAILURE is stale for this changed source. A fresh independent review is required. No review success is claimed.
+Resolved selected finding: SPEC-3. Unresolved selected findings: none. State: REVIEW_PASSED. The prior FAILURE is stale for this changed source. Independent review completed; see review-0017 below. The current source now has an independent SUCCESS verdict.
 
 ## Resources and publication
 
@@ -58,4 +58,13 @@ None.
 
 ## Parent closure
 
-[fix-complete-0015](../events/fix-complete-0015.yaml) records parent validation of clean source `662d61fec22157eb87a76fc8474291799872a69d`: 10 tests, 85 assertions, and both unchanged SPEC-3 acceptance scenarios. [Parent proof](../artifacts/evidence/fix-0014/parent-validation.json) binds source, delivery, artifact checksums, and confirmed resource shutdown. Delivery acknowledged; fixer terminal removed. Fresh independent review remains required. No merge or push.
+[fix-complete-0015](../events/fix-complete-0015.yaml) records parent validation of clean source `662d61fec22157eb87a76fc8474291799872a69d`: 10 tests, 85 assertions, and both unchanged SPEC-3 acceptance scenarios. [Parent proof](../artifacts/evidence/fix-0014/parent-validation.json) binds source, delivery, artifact checksums, and confirmed resource shutdown. Delivery acknowledged; fixer terminal removed. Independent review completed; see review-0017 below. No merge or push.
+
+
+## Current independent review: review-0017
+
+[review-0017](../events/review-0017.yaml): **SUCCESS** for clean source `662d61fec22157eb87a76fc8474291799872a69d`, tree `7b8c08a168d9cf2d6063522019a698b0590acbf0`, against frozen base `abfde79f94df05e518876a67aa350a84d0a5c91d`. [Immutable review](../artifacts/reviews/review-review-0017.md). Standards: one non-blocking P3 recommendation (`STANDARDS-1`, duplicated field registry); Spec: zero findings. Prior `SPEC-1`, `SPEC-2`, and `SPEC-3` are resolved. No blocking findings remain.
+
+[review-complete-0018](../events/review-complete-0018.yaml) records verified delivery and ten artifact checksums, parent validation, canonical tracker verdict publication, and confirmed reviewer/axis shutdown. [Parent proof](../artifacts/evidence/review-0017/parent-validation.json) retains the parent suite (10 tests, 85 assertions) and both containment scenarios. [Review commands](../artifacts/evidence/review-0017/commands.json) retain public manifest, owner read/write, byte-preservation, and shell-consumer checks. Native Windows is unverified.
+
+Source review only. Source and worktree are preserved. No merge or push occurred. Integration must recheck compatibility with the current base, including shared manifests and generated metadata.

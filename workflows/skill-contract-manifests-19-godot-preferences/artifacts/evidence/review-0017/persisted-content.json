@@ -1,0 +1,96 @@
+[
+  {
+    "name": "current",
+    "original": "{\n  \"schemaVersion\": \"godot-project-preferences/v1\",\n  \"project\": \"/tmp/godot-review17-xoABRd/game\",\n  \"mode\": \"mentor\",\n  \"section_offer\": \"declined\",\n  \"extra\": {\n    \"nested\": [\n      \"keep\",\n      42,\n      true,\n      null\n    ]\n  }\n}\n",
+    "read": "{\"schemaVersion\":\"godot-project-preferences/v1\",\"project\":\"/tmp/godot-review17-xoABRd/game\",\"mode\":\"mentor\",\"section_offer\":\"declined\",\"extra\":{\"nested\":[\"keep\",42,true,null]}}\n",
+    "shell": "{\n  \"additionalContext\": \"<GODOT-PROJECT-CONTEXT>\\n**GodotPrompter is active in this Godot project.**\\n\\nWorkflow plugins decide *how you work*; GodotPrompter decides *what you build*. Both apply.\\n\\n**RULE: before implementing any Godot system, invoke the matching `godot-prompter:*` skill.**\\nApplies to subagents writing Godot code too.\\n\\n| Building… | Start with |\\n|---|---|\\n| Movement, input, cameras | `player-controller`, `input-handling`, `camera-system` |\\n| Architecture | `state-machine`, `event-bus`, `scene-organization`, `component-system`, `resource-pattern`, `dependency-injection` |\\n| Gameplay systems | `inventory-system`, `dialogue-system`, `ability-system`, `save-load` |\\n| Enemy AI | `ai-navigation` |\\n| UI, HUD, i18n | `godot-ui`, `hud-system`, `responsive-ui`, `localization` |\\n| Animation, tweens, audio | `animation-system`, `tween-animation`, `audio-system` |\\n| Physics, 2D, 3D | `physics-system`, `2d-essentials`, `3d-essentials` |\\n| Shaders, VFX, procgen, math | `shader-basics`, `particles-vfx`, `procedural-generation`, `math-essentials` |\\n| Multiplayer | `multiplayer-basics`, `multiplayer-sync`, `dedicated-server` |\\n| Mobile, XR, native, threads | `mobile-development`, `xr-development`, `gdextension`, `multithreading` |\\n| Editor tools, assets | `addon-development`, `assets-pipeline` |\\n| GDScript / C# idioms | `gdscript-patterns`, `gdscript-advanced`, `csharp-godot`, `csharp-signals` |\\n| Test, debug, profile, review | `godot-testing`, `godot-debugging`, `godot-optimization`, `godot-code-review` |\\n| Setup, design, export | `godot-project-setup`, `godot-brainstorming`, `export-pipeline` |\\n| Teaching while building | `godot-mentor` |\\n| Addons (if installed) | `limboai`, `beehave`, `popochiu`, `dialogue-manager`, `phantom-camera` |\\n\\nFull index: invoke `godot-prompter:using-godot-prompter`.\\n\\n**Red flags — you are rationalizing:**\\n\\n| Thought | Reality |\\n|---|---|\\n| \\\"I know how CharacterBody2D works\\\" | Knowing the class ≠ knowing the pattern. Invoke. |\\n| \\\"It's a two-line script\\\" | Two-line scripts still pick node types. Invoke. |\\n| \\\"The plan says what to build\\\" | The plan says what. The skill says how. Invoke. |\\n| \\\"I loaded a Godot skill already\\\" | Different system, different skill. |\\n| \\\"The user wants a quick fix\\\" | Quick fixes set architecture. Invoke. |\\n\\n**Mentor mode is ACTIVE for this project.** Load the matching `godot-prompter:*` domain skill\\nfirst, then deliver it through these five beats:\\n\\n1. **Concept** — the Godot idea, and *why this node/API* rather than the obvious alternative.\\n2. **Editor** — the GUI half: nodes to add, Inspector properties to set, exports to wire.\\n3. **Code** — annotated GDScript, then the C# equivalent.\\n4. **Verify** — run it: what should happen, the likeliest failure, and the fix.\\n5. **Next** — *one* suggested extension. Not five.\\n\\n**Editor beat boundary (v1.13.0):** describe node trees, Inspector property names and values,\\nexported-variable wiring, resource assignment, and autoload registration by path. Do **not**\\ngive menu paths, dock layouts, toolbar positions, or other version-specific UI chrome — those\\nmove between Godot versions and are the most-hallucinated part of any answer. If a click-path\\nis genuinely required, name the panel it lives in and let the user find it.\\n\\n**Explanation, not scope.** Explain what was asked for. Do not add features in order to have\\nmore to teach.\\n\\n**Off-ramp.** \\\"just give me the code\\\" / \\\"skip the explanation\\\" → drop to normal delivery and\\nuse the owner command in section 3 to save `\\\"mode\\\": \\\"normal\\\"`.\\n\\nMentor state file for this project: `/tmp/godot-review17-xoABRd/home/.godot-prompter/state/495df1307a30606a.json`. Change preferences only through the godot-mentor owner command.\\n</GODOT-PROJECT-CONTEXT>\"\n}\n",
+    "persisted": "{\n  \"schemaVersion\": \"godot-project-preferences/v1\",\n  \"project\": \"/tmp/godot-review17-xoABRd/game\",\n  \"mode\": \"mentor\",\n  \"section_offer\": \"declined\",\n  \"extra\": {\n    \"nested\": [\n      \"keep\",\n      42,\n      true,\n      null\n    ]\n  },\n  \"language\": \"csharp\"\n}\n"
+  },
+  {
+    "name": "legacy mentor",
+    "original": "{\n  \"project\": \"/tmp/godot-review17-xoABRd/game\",\n  \"mode\": \"mentor\",\n  \"level\": \"beginner\",\n  \"language\": \"gdscript\",\n  \"extra\": {\n    \"authored\": \"retain\"\n  }\n}\n",
+    "read": "{\"project\":\"/tmp/godot-review17-xoABRd/game\",\"mode\":\"mentor\",\"level\":\"beginner\",\"language\":\"gdscript\",\"extra\":{\"authored\":\"retain\"}}\n",
+    "shell": "{\n  \"additionalContext\": \"<GODOT-PROJECT-CONTEXT>\\n**GodotPrompter is active in this Godot project.**\\n\\nWorkflow plugins decide *how you work*; GodotPrompter decides *what you build*. Both apply.\\n\\n**RULE: before implementing any Godot system, invoke the matching `godot-prompter:*` skill.**\\nApplies to subagents writing Godot code too.\\n\\n| Building… | Start with |\\n|---|---|\\n| Movement, input, cameras | `player-controller`, `input-handling`, `camera-system` |\\n| Architecture | `state-machine`, `event-bus`, `scene-organization`, `component-system`, `resource-pattern`, `dependency-injection` |\\n| Gameplay systems | `inventory-system`, `dialogue-system`, `ability-system`, `save-load` |\\n| Enemy AI | `ai-navigation` |\\n| UI, HUD, i18n | `godot-ui`, `hud-system`, `responsive-ui`, `localization` |\\n| Animation, tweens, audio | `animation-system`, `tween-animation`, `audio-system` |\\n| Physics, 2D, 3D | `physics-system`, `2d-essentials`, `3d-essentials` |\\n| Shaders, VFX, procgen, math | `shader-basics`, `particles-vfx`, `procedural-generation`, `math-essentials` |\\n| Multiplayer | `multiplayer-basics`, `multiplayer-sync`, `dedicated-server` |\\n| Mobile, XR, native, threads | `mobile-development`, `xr-development`, `gdextension`, `multithreading` |\\n| Editor tools, assets | `addon-development`, `assets-pipeline` |\\n| GDScript / C# idioms | `gdscript-patterns`, `gdscript-advanced`, `csharp-godot`, `csharp-signals` |\\n| Test, debug, profile, review | `godot-testing`, `godot-debugging`, `godot-optimization`, `godot-code-review` |\\n| Setup, design, export | `godot-project-setup`, `godot-brainstorming`, `export-pipeline` |\\n| Teaching while building | `godot-mentor` |\\n| Addons (if installed) | `limboai`, `beehave`, `popochiu`, `dialogue-manager`, `phantom-camera` |\\n\\nFull index: invoke `godot-prompter:using-godot-prompter`.\\n\\n**Red flags — you are rationalizing:**\\n\\n| Thought | Reality |\\n|---|---|\\n| \\\"I know how CharacterBody2D works\\\" | Knowing the class ≠ knowing the pattern. Invoke. |\\n| \\\"It's a two-line script\\\" | Two-line scripts still pick node types. Invoke. |\\n| \\\"The plan says what to build\\\" | The plan says what. The skill says how. Invoke. |\\n| \\\"I loaded a Godot skill already\\\" | Different system, different skill. |\\n| \\\"The user wants a quick fix\\\" | Quick fixes set architecture. Invoke. |\\n\\n**Mentor mode is ACTIVE for this project.** Load the matching `godot-prompter:*` domain skill\\nfirst, then deliver it through these five beats:\\n\\n1. **Concept** — the Godot idea, and *why this node/API* rather than the obvious alternative.\\n2. **Editor** — the GUI half: nodes to add, Inspector properties to set, exports to wire.\\n3. **Code** — annotated GDScript, then the C# equivalent.\\n4. **Verify** — run it: what should happen, the likeliest failure, and the fix.\\n5. **Next** — *one* suggested extension. Not five.\\n\\n**Editor beat boundary (v1.13.0):** describe node trees, Inspector property names and values,\\nexported-variable wiring, resource assignment, and autoload registration by path. Do **not**\\ngive menu paths, dock layouts, toolbar positions, or other version-specific UI chrome — those\\nmove between Godot versions and are the most-hallucinated part of any answer. If a click-path\\nis genuinely required, name the panel it lives in and let the user find it.\\n\\n**Explanation, not scope.** Explain what was asked for. Do not add features in order to have\\nmore to teach.\\n\\n**Off-ramp.** \\\"just give me the code\\\" / \\\"skip the explanation\\\" → drop to normal delivery and\\nuse the owner command in section 3 to save `\\\"mode\\\": \\\"normal\\\"`.\\n\\nMentor state file for this project: `/tmp/godot-review17-xoABRd/home/.godot-prompter/state/495df1307a30606a.json`. Change preferences only through the godot-mentor owner command.\\n\\nNo agent instructions file in this project carries a `## GodotPrompter` section (`CLAUDE.md`, `AGENTS.md`, `GEMINI.md`, `.github/copilot-instructions.md` and the rule directories were all checked). Subagents do not receive this card — that file is what they read. Offer once, and only with the user's agreement, to add a short section telling agents to check for a matching `godot-prompter:*` skill before implementing any Godot system; add it to `/tmp/godot-review17-xoABRd/game/CLAUDE.md`. Do not add it silently. If the user declines, do not ask again. Use the installed godot-mentor owner command `scripts/preferences.ts merge PROJECT '{\\\"section_offer\\\":\\\"declined\\\"}'` by absolute path, with this project's canonical root. It validates identity and preserves existing keys. Do not edit `/tmp/godot-review17-xoABRd/home/.godot-prompter/state/495df1307a30606a.json` directly.\\n</GODOT-PROJECT-CONTEXT>\"\n}\n",
+    "persisted": "{\n  \"project\": \"/tmp/godot-review17-xoABRd/game\",\n  \"mode\": \"mentor\",\n  \"level\": \"beginner\",\n  \"language\": \"csharp\",\n  \"extra\": {\n    \"authored\": \"retain\"\n  },\n  \"schemaVersion\": \"godot-project-preferences/v1\"\n}\n"
+  },
+  {
+    "name": "legacy refusal",
+    "original": "{\n  \"project\": \"/tmp/godot-review17-xoABRd/game\",\n  \"section_offer\": \"declined\",\n  \"extra\": {\n    \"authored\": [\n      \"retain\"\n    ]\n  }\n}\n",
+    "read": "{\"project\":\"/tmp/godot-review17-xoABRd/game\",\"section_offer\":\"declined\",\"extra\":{\"authored\":[\"retain\"]}}\n",
+    "shell": "{\n  \"additionalContext\": \"<GODOT-PROJECT-CONTEXT>\\n**GodotPrompter is active in this Godot project.**\\n\\nWorkflow plugins decide *how you work*; GodotPrompter decides *what you build*. Both apply.\\n\\n**RULE: before implementing any Godot system, invoke the matching `godot-prompter:*` skill.**\\nApplies to subagents writing Godot code too.\\n\\n| Building… | Start with |\\n|---|---|\\n| Movement, input, cameras | `player-controller`, `input-handling`, `camera-system` |\\n| Architecture | `state-machine`, `event-bus`, `scene-organization`, `component-system`, `resource-pattern`, `dependency-injection` |\\n| Gameplay systems | `inventory-system`, `dialogue-system`, `ability-system`, `save-load` |\\n| Enemy AI | `ai-navigation` |\\n| UI, HUD, i18n | `godot-ui`, `hud-system`, `responsive-ui`, `localization` |\\n| Animation, tweens, audio | `animation-system`, `tween-animation`, `audio-system` |\\n| Physics, 2D, 3D | `physics-system`, `2d-essentials`, `3d-essentials` |\\n| Shaders, VFX, procgen, math | `shader-basics`, `particles-vfx`, `procedural-generation`, `math-essentials` |\\n| Multiplayer | `multiplayer-basics`, `multiplayer-sync`, `dedicated-server` |\\n| Mobile, XR, native, threads | `mobile-development`, `xr-development`, `gdextension`, `multithreading` |\\n| Editor tools, assets | `addon-development`, `assets-pipeline` |\\n| GDScript / C# idioms | `gdscript-patterns`, `gdscript-advanced`, `csharp-godot`, `csharp-signals` |\\n| Test, debug, profile, review | `godot-testing`, `godot-debugging`, `godot-optimization`, `godot-code-review` |\\n| Setup, design, export | `godot-project-setup`, `godot-brainstorming`, `export-pipeline` |\\n| Teaching while building | `godot-mentor` |\\n| Addons (if installed) | `limboai`, `beehave`, `popochiu`, `dialogue-manager`, `phantom-camera` |\\n\\nFull index: invoke `godot-prompter:using-godot-prompter`.\\n\\n**Red flags — you are rationalizing:**\\n\\n| Thought | Reality |\\n|---|---|\\n| \\\"I know how CharacterBody2D works\\\" | Knowing the class ≠ knowing the pattern. Invoke. |\\n| \\\"It's a two-line script\\\" | Two-line scripts still pick node types. Invoke. |\\n| \\\"The plan says what to build\\\" | The plan says what. The skill says how. Invoke. |\\n| \\\"I loaded a Godot skill already\\\" | Different system, different skill. |\\n| \\\"The user wants a quick fix\\\" | Quick fixes set architecture. Invoke. |\\n</GODOT-PROJECT-CONTEXT>\"\n}\n",
+    "persisted": "{\n  \"project\": \"/tmp/godot-review17-xoABRd/game\",\n  \"section_offer\": \"declined\",\n  \"extra\": {\n    \"authored\": [\n      \"retain\"\n    ]\n  },\n  \"schemaVersion\": \"godot-project-preferences/v1\",\n  \"language\": \"csharp\"\n}\n"
+  },
+  {
+    "name": "rejected",
+    "original": "{\n  \"schemaVersion\": \"godot-project-preferences-legacy/v1\",\n  \"project\": \"/tmp/godot-review17-xoABRd/game\",\n  \"mode\": \"mentor\"\n}",
+    "read_exit": 1,
+    "merge_exit": 1,
+    "persisted": "{\n  \"schemaVersion\": \"godot-project-preferences-legacy/v1\",\n  \"project\": \"/tmp/godot-review17-xoABRd/game\",\n  \"mode\": \"mentor\"\n}"
+  },
+  {
+    "name": "rejected",
+    "original": "{\n  \"schemaVersion\": \"godot-project-preferences/v99\",\n  \"project\": \"/tmp/godot-review17-xoABRd/game\",\n  \"mode\": \"mentor\"\n}",
+    "read_exit": 1,
+    "merge_exit": 1,
+    "persisted": "{\n  \"schemaVersion\": \"godot-project-preferences/v99\",\n  \"project\": \"/tmp/godot-review17-xoABRd/game\",\n  \"mode\": \"mentor\"\n}"
+  },
+  {
+    "name": "rejected",
+    "original": "{\n  \"schemaVersion\": null,\n  \"project\": \"/tmp/godot-review17-xoABRd/game\",\n  \"mode\": \"mentor\"\n}",
+    "read_exit": 1,
+    "merge_exit": 1,
+    "persisted": "{\n  \"schemaVersion\": null,\n  \"project\": \"/tmp/godot-review17-xoABRd/game\",\n  \"mode\": \"mentor\"\n}"
+  },
+  {
+    "name": "rejected",
+    "original": "{\n  \"schema\": \"godot-project-preferences/v1\",\n  \"project\": \"/tmp/godot-review17-xoABRd/game\",\n  \"mode\": \"mentor\"\n}",
+    "read_exit": 1,
+    "merge_exit": 1,
+    "persisted": "{\n  \"schema\": \"godot-project-preferences/v1\",\n  \"project\": \"/tmp/godot-review17-xoABRd/game\",\n  \"mode\": \"mentor\"\n}"
+  },
+  {
+    "name": "rejected",
+    "original": "{\n  \"project\": \"/tmp/godot-review17-xoABRd/game-other\",\n  \"mode\": \"mentor\"\n}",
+    "read_exit": 1,
+    "merge_exit": 1,
+    "persisted": "{\n  \"project\": \"/tmp/godot-review17-xoABRd/game-other\",\n  \"mode\": \"mentor\"\n}"
+  },
+  {
+    "name": "rejected",
+    "original": "{\n  \"project\": \"/tmp/godot-review17-xoABRd/game\",\n  \"mode\": \"expert\"\n}",
+    "read_exit": 1,
+    "merge_exit": 1,
+    "persisted": "{\n  \"project\": \"/tmp/godot-review17-xoABRd/game\",\n  \"mode\": \"expert\"\n}"
+  },
+  {
+    "name": "rejected",
+    "original": "{\n  \"section_offer\": \"declined\"\n}",
+    "read_exit": 1,
+    "merge_exit": 1,
+    "persisted": "{\n  \"section_offer\": \"declined\"\n}"
+  },
+  {
+    "name": "SPEC-1 canonical",
+    "spelling": "/tmp/../c/game",
+    "persisted": "{\"schemaVersion\":\"godot-project-preferences/v1\",\"project\":\"C:/game\",\"mode\":\"mentor\"}\n"
+  },
+  {
+    "name": "SPEC-1 canonical",
+    "spelling": "C:/game",
+    "persisted": "{\"schemaVersion\":\"godot-project-preferences/v1\",\"project\":\"C:/game\",\"mode\":\"mentor\"}\n"
+  },
+  {
+    "name": "SPEC-1 canonical",
+    "spelling": "c:\\game\\",
+    "persisted": "{\"schemaVersion\":\"godot-project-preferences/v1\",\"project\":\"C:/game\",\"mode\":\"mentor\"}\n"
+  },
+  {
+    "name": "immutable",
+    "original": "{\"schemaVersion\":\"godot-project-preferences/v1\",\"project\":\"/tmp/godot-review17-xoABRd/game\",\"mode\":\"mentor\",\"immutable\":true}",
+    "persisted": "{\"schemaVersion\":\"godot-project-preferences/v1\",\"project\":\"/tmp/godot-review17-xoABRd/game\",\"mode\":\"mentor\",\"immutable\":true}"
+  },
+  {
+    "name": "fresh refusal plus activation",
+    "persisted": "{\n  \"schemaVersion\": \"godot-project-preferences/v1\",\n  \"project\": \"/tmp/godot-review17-xoABRd/game\",\n  \"section_offer\": \"declined\",\n  \"mode\": \"mentor\",\n  \"level\": \"intermediate\",\n  \"language\": \"csharp\"\n}\n"
+  }
+]

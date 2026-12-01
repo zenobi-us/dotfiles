@@ -1,0 +1,316 @@
+[
+  {
+    "id": "implementation-0002",
+    "status": "completed",
+    "source_commit": "e286b535992582b448654b4c5975f6660f81f463",
+    "source_tree": "60d9df3edea29e36a6e73d4352ac2262c564e509",
+    "parent_receipt": "start-0001",
+    "checks": [
+      {
+        "ref": "workflows/skill-contract-manifests-19-godot-preferences/artifacts/evidence/implementation-0002/commands.json",
+        "expected": "8b720de515019656e8220e3b529b11e31ea7b9b924b39f654b50bf77fd402b42",
+        "actual": "8b720de515019656e8220e3b529b11e31ea7b9b924b39f654b50bf77fd402b42",
+        "bytes": 143251
+      },
+      {
+        "ref": "workflows/skill-contract-manifests-19-godot-preferences/artifacts/evidence/implementation-0002/persisted-content.json",
+        "expected": "d2bcc400ad2a88b294a210335cc615a007f206976f1c8977aa153a99e39789a2",
+        "actual": "d2bcc400ad2a88b294a210335cc615a007f206976f1c8977aa153a99e39789a2",
+        "bytes": 11981
+      },
+      {
+        "ref": "workflows/skill-contract-manifests-19-godot-preferences/artifacts/evidence/implementation-0002/resources.json",
+        "expected": "42ab2d2031325c9be02cc80626516a1de2bda181e335a678f6de56bda4f76f47",
+        "actual": "42ab2d2031325c9be02cc80626516a1de2bda181e335a678f6de56bda4f76f47",
+        "bytes": 2957
+      },
+      {
+        "ref": "workflows/skill-contract-manifests-19-godot-preferences/artifacts/evidence/implementation-0002/changed-files.json",
+        "expected": "32f17de2ae6e877230f0d1dc9fbac6c93d1fe2abc204a46559128370dae5e330",
+        "actual": "32f17de2ae6e877230f0d1dc9fbac6c93d1fe2abc204a46559128370dae5e330",
+        "bytes": 1986
+      },
+      {
+        "ref": "workflows/skill-contract-manifests-19-godot-preferences/artifacts/evidence/implementation-0002/typecheck-config.json",
+        "expected": "32337c127c0cba1d03391b397594c8ae090e60edb7754bc2d60845222a26e8c7",
+        "actual": "32337c127c0cba1d03391b397594c8ae090e60edb7754bc2d60845222a26e8c7",
+        "bytes": 1354
+      },
+      {
+        "ref": "workflows/skill-contract-manifests-19-godot-preferences/artifacts/snapshots/pr-draft-implementation-0002.md",
+        "expected": "86cc7fd3d04ae48ff05c09006e46f0d19a1a11d67eb5be9b228b7e7b863f8b20",
+        "actual": "86cc7fd3d04ae48ff05c09006e46f0d19a1a11d67eb5be9b228b7e7b863f8b20",
+        "bytes": 4729
+      }
+    ]
+  },
+  {
+    "id": "start-complete-0003",
+    "status": "completed",
+    "source_commit": "e286b535992582b448654b4c5975f6660f81f463",
+    "source_tree": "60d9df3edea29e36a6e73d4352ac2262c564e509",
+    "parent_receipt": "implementation-0002",
+    "checks": [
+      {
+        "ref": "workflows/skill-contract-manifests-19-godot-preferences/artifacts/evidence/implementation-0002/parent-validation.json",
+        "expected": "9ba8ae273451debe20f42523604427ff4de52c6ddf1a1e1066cc2e05b812763f",
+        "actual": "9ba8ae273451debe20f42523604427ff4de52c6ddf1a1e1066cc2e05b812763f",
+        "bytes": 44630
+      }
+    ]
+  },
+  {
+    "id": "review-0005",
+    "status": "completed",
+    "source_commit": "e286b535992582b448654b4c5975f6660f81f463",
+    "source_tree": "60d9df3edea29e36a6e73d4352ac2262c564e509",
+    "verdict": "FAILURE",
+    "parent_receipt": "review-start-0004",
+    "checks": [
+      {
+        "ref": "workflows/skill-contract-manifests-19-godot-preferences/artifacts/reviews/review-review-0005.md",
+        "expected": "0239004ec3781b27e2f7a9aea7097f24ceac370e8e7b61b0ae9477b6dfa9e942",
+        "actual": "0239004ec3781b27e2f7a9aea7097f24ceac370e8e7b61b0ae9477b6dfa9e942",
+        "bytes": 18845
+      },
+      {
+        "ref": "workflows/skill-contract-manifests-19-godot-preferences/artifacts/evidence/review-0005/commands.json",
+        "expected": "38e2e5b01993184b5117f7c6bbd9af7dfa68c42a420147daf89d6172814e3bfa",
+        "actual": "38e2e5b01993184b5117f7c6bbd9af7dfa68c42a420147daf89d6172814e3bfa",
+        "bytes": 46510
+      },
+      {
+        "ref": "workflows/skill-contract-manifests-19-godot-preferences/artifacts/evidence/review-0005/persisted-content.json",
+        "expected": "eb95959bc377d9aebfea8ee169734ea7f310d9445d72beb8655c7351b5b4ece3",
+        "actual": "eb95959bc377d9aebfea8ee169734ea7f310d9445d72beb8655c7351b5b4ece3",
+        "bytes": 1024
+      },
+      {
+        "ref": "workflows/skill-contract-manifests-19-godot-preferences/artifacts/evidence/review-0005/resources.json",
+        "expected": "be5d82fac8fc21cc933dc86d3768f1ff90ed702f08f0367306ac08d1be2a627f",
+        "actual": "be5d82fac8fc21cc933dc86d3768f1ff90ed702f08f0367306ac08d1be2a627f",
+        "bytes": 1566
+      }
+    ]
+  },
+  {
+    "id": "review-complete-0006",
+    "status": "completed",
+    "source_commit": "e286b535992582b448654b4c5975f6660f81f463",
+    "source_tree": "60d9df3edea29e36a6e73d4352ac2262c564e509",
+    "parent_receipt": "review-0005",
+    "checks": [
+      {
+        "ref": "workflows/skill-contract-manifests-19-godot-preferences/artifacts/evidence/review-0005/parent-validation.json",
+        "expected": "85e34f6d1a4a48fa061bfe022aafa5556edebc42c995824f88e6526f4eddeb82",
+        "actual": "85e34f6d1a4a48fa061bfe022aafa5556edebc42c995824f88e6526f4eddeb82",
+        "bytes": 5594
+      }
+    ]
+  },
+  {
+    "id": "fix-0008",
+    "status": "completed",
+    "source_commit": "718bd1df693d564556b37c13cbb68b8bcf439a44",
+    "source_tree": "6a7f88a761747efff68f5f17f973edc9c19ea025",
+    "parent_receipt": "fix-start-0007",
+    "checks": [
+      {
+        "ref": "workflows/skill-contract-manifests-19-godot-preferences/artifacts/evidence/fix-0008/commands.json",
+        "expected": "f6477d97bf77c96f79b103294fa29d66665b915d03f2a26d65717caaa834bc30",
+        "actual": "f6477d97bf77c96f79b103294fa29d66665b915d03f2a26d65717caaa834bc30",
+        "bytes": 51501
+      },
+      {
+        "ref": "workflows/skill-contract-manifests-19-godot-preferences/artifacts/evidence/fix-0008/persisted-content.json",
+        "expected": "70331e56484bd754cf7cf9538d18cbc590ab177b06c8a763d902ad486666c4c9",
+        "actual": "70331e56484bd754cf7cf9538d18cbc590ab177b06c8a763d902ad486666c4c9",
+        "bytes": 4780
+      },
+      {
+        "ref": "workflows/skill-contract-manifests-19-godot-preferences/artifacts/evidence/fix-0008/resources.json",
+        "expected": "c27a59fba67c3a97cb152481a4da116513921a57d8ce6e200bec68c667d2d729",
+        "actual": "c27a59fba67c3a97cb152481a4da116513921a57d8ce6e200bec68c667d2d729",
+        "bytes": 2650
+      },
+      {
+        "ref": "workflows/skill-contract-manifests-19-godot-preferences/artifacts/evidence/fix-0008/source.json",
+        "expected": "dab23b3f57210d01c3caeddd184239a99bf5d1b51b10ef33edcb0055a9477f86",
+        "actual": "dab23b3f57210d01c3caeddd184239a99bf5d1b51b10ef33edcb0055a9477f86",
+        "bytes": 921
+      },
+      {
+        "ref": "workflows/skill-contract-manifests-19-godot-preferences/artifacts/snapshots/pr-draft-fix-0008.md",
+        "expected": "717de2fd8ce621ac0342ac08e8e61ff68dace267674420fb2b2b7692843b5c5f",
+        "actual": "717de2fd8ce621ac0342ac08e8e61ff68dace267674420fb2b2b7692843b5c5f",
+        "bytes": 3977
+      }
+    ]
+  },
+  {
+    "id": "fix-complete-0009",
+    "status": "completed",
+    "source_commit": "718bd1df693d564556b37c13cbb68b8bcf439a44",
+    "source_tree": "6a7f88a761747efff68f5f17f973edc9c19ea025",
+    "parent_receipt": "fix-0008",
+    "checks": [
+      {
+        "ref": "workflows/skill-contract-manifests-19-godot-preferences/artifacts/evidence/fix-0008/parent-validation.json",
+        "expected": "d299e693499b805f9ebae4105720bda1fd4716f27d762c248b3f6a7cf04792d2",
+        "actual": "d299e693499b805f9ebae4105720bda1fd4716f27d762c248b3f6a7cf04792d2",
+        "bytes": 9739
+      }
+    ]
+  },
+  {
+    "id": "review-0011",
+    "status": "completed",
+    "source_commit": "718bd1df693d564556b37c13cbb68b8bcf439a44",
+    "source_tree": "6a7f88a761747efff68f5f17f973edc9c19ea025",
+    "verdict": "FAILURE",
+    "parent_receipt": "review-start-0010",
+    "checks": [
+      {
+        "ref": "workflows/skill-contract-manifests-19-godot-preferences/artifacts/reviews/review-review-0011.md",
+        "expected": "8468d141d7fd811fe60b82870217c126d81446c491a9549b94962b81df61f628",
+        "actual": "8468d141d7fd811fe60b82870217c126d81446c491a9549b94962b81df61f628",
+        "bytes": 12187
+      },
+      {
+        "ref": "workflows/skill-contract-manifests-19-godot-preferences/artifacts/evidence/review-0011/commands.json",
+        "expected": "fd77076a8b2e44b16202c01fdb39a459be4c2890cb7e32eb379b2327837580cb",
+        "actual": "fd77076a8b2e44b16202c01fdb39a459be4c2890cb7e32eb379b2327837580cb",
+        "bytes": 116199
+      },
+      {
+        "ref": "workflows/skill-contract-manifests-19-godot-preferences/artifacts/evidence/review-0011/persisted-content.json",
+        "expected": "d013e53e32d5a1026808e3c04a4bab191d392c327a2301c193dc480a0966b989",
+        "actual": "d013e53e32d5a1026808e3c04a4bab191d392c327a2301c193dc480a0966b989",
+        "bytes": 4488
+      },
+      {
+        "ref": "workflows/skill-contract-manifests-19-godot-preferences/artifacts/evidence/review-0011/source-identities.json",
+        "expected": "f43e3b0bdc489e82f49f71e09f6ea4c7c7a786ff626bd7bb8458618a2b614a23",
+        "actual": "f43e3b0bdc489e82f49f71e09f6ea4c7c7a786ff626bd7bb8458618a2b614a23",
+        "bytes": 917
+      },
+      {
+        "ref": "workflows/skill-contract-manifests-19-godot-preferences/artifacts/evidence/review-0011/source.diff",
+        "expected": "9cbd5857e3b46342264ce7df3bfea55ff1b816f8681a9132109fbd980cf9c9be",
+        "actual": "9cbd5857e3b46342264ce7df3bfea55ff1b816f8681a9132109fbd980cf9c9be",
+        "bytes": 44687
+      },
+      {
+        "ref": "workflows/skill-contract-manifests-19-godot-preferences/artifacts/evidence/review-0011/inspection.json",
+        "expected": "fb064b39e470426905787580cb29979c2bce074143e562fd0bb16f56b7d80ffc",
+        "actual": "fb064b39e470426905787580cb29979c2bce074143e562fd0bb16f56b7d80ffc",
+        "bytes": 319543
+      },
+      {
+        "ref": "workflows/skill-contract-manifests-19-godot-preferences/artifacts/evidence/review-0011/axis-launches.json",
+        "expected": "12739b5e249fbe77e4227a57b106fe7659f3d7738c3c5e7e4b0d1555cfce9ab3",
+        "actual": "12739b5e249fbe77e4227a57b106fe7659f3d7738c3c5e7e4b0d1555cfce9ab3",
+        "bytes": 2669
+      },
+      {
+        "ref": "workflows/skill-contract-manifests-19-godot-preferences/artifacts/evidence/review-0011/axis-reports.json",
+        "expected": "fa9407cb137f266e0c9c68a3746b99c06d3d21c25aa2355962ecb3869338ef58",
+        "actual": "fa9407cb137f266e0c9c68a3746b99c06d3d21c25aa2355962ecb3869338ef58",
+        "bytes": 3042
+      },
+      {
+        "ref": "workflows/skill-contract-manifests-19-godot-preferences/artifacts/evidence/review-0011/resources.json",
+        "expected": "2c894376216774fe414deaf5447ec8e6787d5b85ea13a4b5bdef0841ed8d003f",
+        "actual": "2c894376216774fe414deaf5447ec8e6787d5b85ea13a4b5bdef0841ed8d003f",
+        "bytes": 21883
+      },
+      {
+        "ref": "workflows/skill-contract-manifests-19-godot-preferences/artifacts/evidence/review-0011/shutdown-final.json",
+        "expected": "95d0e957a9e6bd641a69612515bcbf65fe4e84b16f5a39a9bdc113c924574270",
+        "actual": "95d0e957a9e6bd641a69612515bcbf65fe4e84b16f5a39a9bdc113c924574270",
+        "bytes": 3128
+      },
+      {
+        "ref": "workflows/skill-contract-manifests-19-godot-preferences/artifacts/evidence/review-0011/spec3-probe.ts",
+        "expected": "2778872d040f30ca7c347c0673250ccdebc999d72a350364b20a1f1ea31d1a8d",
+        "actual": "2778872d040f30ca7c347c0673250ccdebc999d72a350364b20a1f1ea31d1a8d",
+        "bytes": 2180
+      }
+    ]
+  },
+  {
+    "id": "review-complete-0012",
+    "status": "completed",
+    "source_commit": "718bd1df693d564556b37c13cbb68b8bcf439a44",
+    "source_tree": "6a7f88a761747efff68f5f17f973edc9c19ea025",
+    "parent_receipt": "review-0011",
+    "checks": [
+      {
+        "ref": "workflows/skill-contract-manifests-19-godot-preferences/artifacts/evidence/review-0011/parent-validation.json",
+        "expected": "3ae387fb7b638a4a85331c5863798e893119f525f6c57542cf17fad3a89c9c80",
+        "actual": "3ae387fb7b638a4a85331c5863798e893119f525f6c57542cf17fad3a89c9c80",
+        "bytes": 10654
+      },
+      {
+        "ref": "workflows/skill-contract-manifests-19-godot-preferences/artifacts/evidence/review-0011/parent-cleanup.json",
+        "expected": "c6b8b9fa8591512ece4bc6e068a71b424b69a4ec13bf9046542696b30114d014",
+        "actual": "c6b8b9fa8591512ece4bc6e068a71b424b69a4ec13bf9046542696b30114d014",
+        "bytes": 487
+      }
+    ]
+  },
+  {
+    "id": "fix-0014",
+    "status": "completed",
+    "source_commit": "662d61fec22157eb87a76fc8474291799872a69d",
+    "source_tree": "7b8c08a168d9cf2d6063522019a698b0590acbf0",
+    "parent_receipt": "fix-start-0013",
+    "checks": [
+      {
+        "ref": "workflows/skill-contract-manifests-19-godot-preferences/artifacts/evidence/fix-0014/commands.json",
+        "expected": "c9c50486c1b8ee8f6d486a2ff20b62f258e38627de145081d214192f64040472",
+        "actual": "c9c50486c1b8ee8f6d486a2ff20b62f258e38627de145081d214192f64040472",
+        "bytes": 53678
+      },
+      {
+        "ref": "workflows/skill-contract-manifests-19-godot-preferences/artifacts/evidence/fix-0014/persisted-content.json",
+        "expected": "39233816d529ff7f5e39be6d0c4a62d381f300ce2b018168288bc619348fa4ac",
+        "actual": "39233816d529ff7f5e39be6d0c4a62d381f300ce2b018168288bc619348fa4ac",
+        "bytes": 9190
+      },
+      {
+        "ref": "workflows/skill-contract-manifests-19-godot-preferences/artifacts/evidence/fix-0014/source.json",
+        "expected": "807e290f33ac215e5afe2af34989fec6da8661fe0135e7c0a218d4396a77de52",
+        "actual": "807e290f33ac215e5afe2af34989fec6da8661fe0135e7c0a218d4396a77de52",
+        "bytes": 1484
+      },
+      {
+        "ref": "workflows/skill-contract-manifests-19-godot-preferences/artifacts/evidence/fix-0014/resources.json",
+        "expected": "5dabbb5af2023ef9d599ddce10f34453645014da4eed08d38e0e6a1f02dd0df3",
+        "actual": "5dabbb5af2023ef9d599ddce10f34453645014da4eed08d38e0e6a1f02dd0df3",
+        "bytes": 2677
+      },
+      {
+        "ref": "workflows/skill-contract-manifests-19-godot-preferences/artifacts/snapshots/pr-draft-fix-0014.md",
+        "expected": "ba11d877ea76ecf69f84dde569fd3f144572a54926acedd69a04ed0fc9963d1c",
+        "actual": "ba11d877ea76ecf69f84dde569fd3f144572a54926acedd69a04ed0fc9963d1c",
+        "bytes": 4340
+      }
+    ]
+  },
+  {
+    "id": "fix-complete-0015",
+    "status": "completed",
+    "source_commit": "662d61fec22157eb87a76fc8474291799872a69d",
+    "source_tree": "7b8c08a168d9cf2d6063522019a698b0590acbf0",
+    "parent_receipt": "fix-0014",
+    "checks": [
+      {
+        "ref": "workflows/skill-contract-manifests-19-godot-preferences/artifacts/evidence/fix-0014/parent-validation.json",
+        "expected": "c19a1e415ee8357dba1de7352cb364e1f6db3c17ca615b85f42cb33750dcf9c9",
+        "actual": "c19a1e415ee8357dba1de7352cb364e1f6db3c17ca615b85f42cb33750dcf9c9",
+        "bytes": 6206
+      }
+    ]
+  }
+]

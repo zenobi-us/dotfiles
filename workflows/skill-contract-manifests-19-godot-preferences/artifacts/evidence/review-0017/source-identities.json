@@ -1,0 +1,53 @@
+[
+  {
+    "argv": [
+      "git",
+      "rev-parse",
+      "--show-toplevel",
+      "--git-common-dir",
+      "HEAD",
+      "HEAD^{tree}"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences",
+    "exit_code": 0,
+    "stdout": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences\n/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/.git\n662d61fec22157eb87a76fc8474291799872a69d\n7b8c08a168d9cf2d6063522019a698b0590acbf0\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "rev-parse",
+      "--show-toplevel",
+      "--git-common-dir",
+      "HEAD",
+      "HEAD^{tree}"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "exit_code": 0,
+    "stdout": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles\n.git\n40fe0df05e1493dfdb40908f4929d36d4c690686\n76d755ea60fb650da702fccfb1ae20a1bbe76bf7\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "status",
+      "--porcelain"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "log",
+      "abfde79f94df05e518876a67aa350a84d0a5c91d..662d61fec22157eb87a76fc8474291799872a69d",
+      "--format=%H %s"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences",
+    "exit_code": 0,
+    "stdout": "662d61fec22157eb87a76fc8474291799872a69d fix: tracker/tickets/skill-contract-manifests-19-godot-preferences.md SPEC-3\n718bd1df693d564556b37c13cbb68b8bcf439a44 fix: tracker/tickets/skill-contract-manifests-19-godot-preferences.md SPEC-2\n36ff88f60b83ac32a0255a494abbead76e38cded fix: tracker/tickets/skill-contract-manifests-19-godot-preferences.md SPEC-1\ne286b535992582b448654b4c5975f6660f81f463 feat: tracker/tickets/skill-contract-manifests-19-godot-preferences.md\n",
+    "stderr": ""
+  }
+]

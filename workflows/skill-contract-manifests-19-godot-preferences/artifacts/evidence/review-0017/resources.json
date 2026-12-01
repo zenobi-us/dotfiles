@@ -1,0 +1,149 @@
+[
+  {
+    "step": "ack",
+    "run": "8fef8b11-d1bb-498e-a176-22b47273fc0e",
+    "argv": [
+      "/home/zenobius/.omp/agent/bundles/agent-core/skills/result-delivery/scripts/router.ts",
+      "ack",
+      "--context",
+      "/var/home/zenobius/.local/state/result-delivery/runs/8fef8b11-d1bb-498e-a176-22b47273fc0e/context.json",
+      "--sha256",
+      "040429c6948c45e90f98dab97f08dc99acf94bc595371512146f970d99c9ff1d"
+    ],
+    "cwd": "/tmp",
+    "exit_code": 0,
+    "stdout": "{\"schemaVersion\":\"result-delivery/v2\",\"kind\":\"acknowledgement\",\"runId\":\"8fef8b11-d1bb-498e-a176-22b47273fc0e\",\"operationId\":\"8fef8b11-d1bb-498e-a176-22b47273fc0e\",\"sha256\":\"040429c6948c45e90f98dab97f08dc99acf94bc595371512146f970d99c9ff1d\",\"ref\":\"file:///var/home/zenobius/.local/state/result-delivery/runs/8fef8b11-d1bb-498e-a176-22b47273fc0e/result.json\",\"resultSchema\":\"code-review-axis/v1\"}\n",
+    "stderr": ""
+  },
+  {
+    "step": "before closure",
+    "run": "8fef8b11-d1bb-498e-a176-22b47273fc0e",
+    "argv": [
+      "/home/zenobius/.omp/agent/bundles/agent-core/skills/muxer-subagents/scripts/router.ts",
+      "resources",
+      "8fef8b11-d1bb-498e-a176-22b47273fc0e"
+    ],
+    "cwd": "/tmp",
+    "exit_code": 1,
+    "stdout": "{\"schemaVersion\":\"muxer-resource-report/v2\",\"manifest\":{\"schemaVersion\":\"muxer-run/v2\",\"runId\":\"8fef8b11-d1bb-498e-a176-22b47273fc0e\",\"muxer\":\"herdr-app\",\"agent\":\"omp\",\"target\":\"t2yw\",\"createdAt\":\"2026-12-01T02:45:53.744Z\",\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences\",\"operationId\":\"8fef8b11-d1bb-498e-a176-22b47273fc0e\",\"parentRunId\":\"d408db6c-3714-4ec3-8407-8aedae3d8384\"},\"resources\":{\"schemaVersion\":\"muxer-resources/v2\",\"runId\":\"8fef8b11-d1bb-498e-a176-22b47273fc0e\",\"observedAt\":\"2026-12-01T02:49:03.364Z\",\"processes\":[{\"pid\":357501,\"bootId\":\"5991de78-8389-4819-a4c0-3afc5e717e55\",\"startTicks\":\"18223052\",\"command\":\"omp\",\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences\",\"state\":\"running\"},{\"pid\":384132,\"bootId\":\"5991de78-8389-4819-a4c0-3afc5e717e55\",\"startTicks\":\"18233904\",\"command\":\"python\",\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences\",\"state\":\"running\"}],\"shutdown\":\"pending\"}}\n",
+    "stderr": ""
+  },
+  {
+    "step": "normal terminal stop",
+    "run": "8fef8b11-d1bb-498e-a176-22b47273fc0e",
+    "argv": [
+      "hc",
+      "kill",
+      "t2yw"
+    ],
+    "cwd": "/tmp",
+    "exit_code": 0,
+    "stdout": "{\"address\":\"t2yw\",\"argv\":[\"/usr/bin/zsh\",\"-ic\",\"\\\"$@\\\"; exec \\\"$0\\\" -i\",\"/usr/bin/zsh\",\"env\",\"MUXER_SUBAGENT_DEPTH=2\",\"XDG_STATE_HOME=/home/zenobius/.local/state\",\"RESULT_DELIVERY_CONTEXT=/var/home/zenobius/.local/state/result-delivery/runs/8fef8b11-d1bb-498e-a176-22b47273fc0e/context.json\",\"MUXER_SUBAGENT_RUN_ID=8fef8b11-d1bb-498e-a176-22b47273fc0e\",\"MUXER_SUBAGENT_ROLE=child\",\"MUXER_SUBAGENT_PARENT_RUN_ID=d408db6c-3714-4ec3-8407-8aedae3d8384\",\"omp\",\"--\",\"@/home/zenobius/.local/state/muxer-subagents/runs/8fef8b11-d1bb-498e-a176-22b47273fc0e/prompt.md\"],\"cols\":237,\"created_ms\":1796093153796,\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences\",\"die_with_parent\":false,\"exit_code\":1,\"finished_ms\":1796093343450,\"identity\":\"ghostty\",\"keep\":true,\"labels\":{\"herdr.seen\":\"1\",\"herdr.space\":\"sp2a5d02d8643733e382738d2b03e53c7d\",\"herdr.tab\":\"tbc9e854a590353d418755dca8ab34c5f9\",\"where\":\"feature-skill-contract-manifests-19-godot-preferences / skill-contract-manifests-19 · standards\"},\"name\":null,\"notify\":true,\"parent\":null,\"pid\":356489,\"reason\":\"killed\",\"reported\":true,\"rm\":false,\"rows\":83,\"screen\":\"exact\",\"signal\":null,\"state\":\"finished\",\"status\":null,\"status_ms\":1796093343449,\"template\":null,\"title\":\"π > 🤖 GODOT: Review Godot preferences standards\",\"turn\":1}\n",
+    "stderr": ""
+  },
+  {
+    "step": "terminal removal",
+    "run": "8fef8b11-d1bb-498e-a176-22b47273fc0e",
+    "argv": [
+      "hc",
+      "rm",
+      "t2yw"
+    ],
+    "cwd": "/tmp",
+    "exit_code": 0,
+    "stdout": "{\"removed\":\"t2yw\"}\n",
+    "stderr": ""
+  },
+  {
+    "step": "after closure",
+    "run": "8fef8b11-d1bb-498e-a176-22b47273fc0e",
+    "argv": [
+      "/home/zenobius/.omp/agent/bundles/agent-core/skills/muxer-subagents/scripts/router.ts",
+      "resources",
+      "8fef8b11-d1bb-498e-a176-22b47273fc0e"
+    ],
+    "cwd": "/tmp",
+    "exit_code": 0,
+    "stdout": "{\"schemaVersion\":\"muxer-resource-report/v2\",\"manifest\":{\"schemaVersion\":\"muxer-run/v2\",\"runId\":\"8fef8b11-d1bb-498e-a176-22b47273fc0e\",\"muxer\":\"herdr-app\",\"agent\":\"omp\",\"target\":\"t2yw\",\"createdAt\":\"2026-12-01T02:45:53.744Z\",\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences\",\"operationId\":\"8fef8b11-d1bb-498e-a176-22b47273fc0e\",\"parentRunId\":\"d408db6c-3714-4ec3-8407-8aedae3d8384\"},\"resources\":{\"schemaVersion\":\"muxer-resources/v2\",\"runId\":\"8fef8b11-d1bb-498e-a176-22b47273fc0e\",\"observedAt\":\"2026-12-01T02:49:03.800Z\",\"processes\":[{\"pid\":357501,\"bootId\":\"5991de78-8389-4819-a4c0-3afc5e717e55\",\"startTicks\":\"18223052\",\"command\":\"omp\",\"parentPid\":356489,\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences\",\"state\":\"stopped\"},{\"pid\":384132,\"bootId\":\"5991de78-8389-4819-a4c0-3afc5e717e55\",\"startTicks\":\"18233904\",\"command\":\"python\",\"parentPid\":357501,\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences\",\"state\":\"stopped\"}],\"shutdown\":\"confirmed\"}}\n",
+    "stderr": ""
+  },
+  {
+    "step": "ack",
+    "run": "e7d5d1bc-f0f3-49f5-8cae-5a147a600af2",
+    "argv": [
+      "/home/zenobius/.omp/agent/bundles/agent-core/skills/result-delivery/scripts/router.ts",
+      "ack",
+      "--context",
+      "/var/home/zenobius/.local/state/result-delivery/runs/e7d5d1bc-f0f3-49f5-8cae-5a147a600af2/context.json",
+      "--sha256",
+      "90d24e32030ad42e830331a9a8912fea09b7befb4aada6b1703e722d7ca8ec9d"
+    ],
+    "cwd": "/tmp",
+    "exit_code": 0,
+    "stdout": "{\"schemaVersion\":\"result-delivery/v2\",\"kind\":\"acknowledgement\",\"runId\":\"e7d5d1bc-f0f3-49f5-8cae-5a147a600af2\",\"operationId\":\"e7d5d1bc-f0f3-49f5-8cae-5a147a600af2\",\"sha256\":\"90d24e32030ad42e830331a9a8912fea09b7befb4aada6b1703e722d7ca8ec9d\",\"ref\":\"file:///var/home/zenobius/.local/state/result-delivery/runs/e7d5d1bc-f0f3-49f5-8cae-5a147a600af2/result.json\",\"resultSchema\":\"code-review-axis/v1\"}\n",
+    "stderr": ""
+  },
+  {
+    "step": "before closure",
+    "run": "e7d5d1bc-f0f3-49f5-8cae-5a147a600af2",
+    "argv": [
+      "/home/zenobius/.omp/agent/bundles/agent-core/skills/muxer-subagents/scripts/router.ts",
+      "resources",
+      "e7d5d1bc-f0f3-49f5-8cae-5a147a600af2"
+    ],
+    "cwd": "/tmp",
+    "exit_code": 1,
+    "stdout": "{\"schemaVersion\":\"muxer-resource-report/v2\",\"manifest\":{\"schemaVersion\":\"muxer-run/v2\",\"runId\":\"e7d5d1bc-f0f3-49f5-8cae-5a147a600af2\",\"muxer\":\"herdr-app\",\"agent\":\"omp\",\"target\":\"t2yv\",\"createdAt\":\"2026-12-01T02:45:53.744Z\",\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences\",\"operationId\":\"e7d5d1bc-f0f3-49f5-8cae-5a147a600af2\",\"parentRunId\":\"d408db6c-3714-4ec3-8407-8aedae3d8384\"},\"resources\":{\"schemaVersion\":\"muxer-resources/v2\",\"runId\":\"e7d5d1bc-f0f3-49f5-8cae-5a147a600af2\",\"observedAt\":\"2026-12-01T02:49:04.398Z\",\"processes\":[{\"pid\":357414,\"bootId\":\"5991de78-8389-4819-a4c0-3afc5e717e55\",\"startTicks\":\"18223048\",\"command\":\"omp\",\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences\",\"state\":\"running\"},{\"pid\":388740,\"bootId\":\"5991de78-8389-4819-a4c0-3afc5e717e55\",\"startTicks\":\"18236137\",\"command\":\"python\",\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences\",\"state\":\"running\"}],\"shutdown\":\"pending\"}}\n",
+    "stderr": ""
+  },
+  {
+    "step": "normal terminal stop",
+    "run": "e7d5d1bc-f0f3-49f5-8cae-5a147a600af2",
+    "argv": [
+      "hc",
+      "kill",
+      "t2yv"
+    ],
+    "cwd": "/tmp",
+    "exit_code": 0,
+    "stdout": "{\"address\":\"t2yv\",\"argv\":[\"/usr/bin/zsh\",\"-ic\",\"\\\"$@\\\"; exec \\\"$0\\\" -i\",\"/usr/bin/zsh\",\"env\",\"MUXER_SUBAGENT_DEPTH=2\",\"XDG_STATE_HOME=/home/zenobius/.local/state\",\"RESULT_DELIVERY_CONTEXT=/var/home/zenobius/.local/state/result-delivery/runs/e7d5d1bc-f0f3-49f5-8cae-5a147a600af2/context.json\",\"MUXER_SUBAGENT_RUN_ID=e7d5d1bc-f0f3-49f5-8cae-5a147a600af2\",\"MUXER_SUBAGENT_ROLE=child\",\"MUXER_SUBAGENT_PARENT_RUN_ID=d408db6c-3714-4ec3-8407-8aedae3d8384\",\"omp\",\"--\",\"@/home/zenobius/.local/state/muxer-subagents/runs/e7d5d1bc-f0f3-49f5-8cae-5a147a600af2/prompt.md\"],\"cols\":237,\"created_ms\":1796093153768,\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences\",\"die_with_parent\":false,\"exit_code\":1,\"finished_ms\":1796093344482,\"identity\":\"ghostty\",\"keep\":true,\"labels\":{\"herdr.seen\":\"0\",\"herdr.space\":\"sp2a5d02d8643733e382738d2b03e53c7d\",\"herdr.tab\":\"tbb578708761dc170971bb3780243bad93\",\"where\":\"feature-skill-contract-manifests-19-godot-preferences / skill-contract-manifests-19 · spec\"},\"name\":null,\"notify\":true,\"parent\":null,\"pid\":356462,\"reason\":\"killed\",\"reported\":true,\"rm\":false,\"rows\":83,\"screen\":\"exact\",\"signal\":null,\"state\":\"finished\",\"status\":null,\"status_ms\":1796093344482,\"template\":null,\"title\":\"π > 🤖 GODOT: Review Godot preferences spec compliance\",\"turn\":1}\n",
+    "stderr": ""
+  },
+  {
+    "step": "terminal removal",
+    "run": "e7d5d1bc-f0f3-49f5-8cae-5a147a600af2",
+    "argv": [
+      "hc",
+      "rm",
+      "t2yv"
+    ],
+    "cwd": "/tmp",
+    "exit_code": 0,
+    "stdout": "{\"removed\":\"t2yv\"}\n",
+    "stderr": ""
+  },
+  {
+    "step": "after closure",
+    "run": "e7d5d1bc-f0f3-49f5-8cae-5a147a600af2",
+    "argv": [
+      "/home/zenobius/.omp/agent/bundles/agent-core/skills/muxer-subagents/scripts/router.ts",
+      "resources",
+      "e7d5d1bc-f0f3-49f5-8cae-5a147a600af2"
+    ],
+    "cwd": "/tmp",
+    "exit_code": 0,
+    "stdout": "{\"schemaVersion\":\"muxer-resource-report/v2\",\"manifest\":{\"schemaVersion\":\"muxer-run/v2\",\"runId\":\"e7d5d1bc-f0f3-49f5-8cae-5a147a600af2\",\"muxer\":\"herdr-app\",\"agent\":\"omp\",\"target\":\"t2yv\",\"createdAt\":\"2026-12-01T02:45:53.744Z\",\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences\",\"operationId\":\"e7d5d1bc-f0f3-49f5-8cae-5a147a600af2\",\"parentRunId\":\"d408db6c-3714-4ec3-8407-8aedae3d8384\"},\"resources\":{\"schemaVersion\":\"muxer-resources/v2\",\"runId\":\"e7d5d1bc-f0f3-49f5-8cae-5a147a600af2\",\"observedAt\":\"2026-12-01T02:49:04.856Z\",\"processes\":[{\"pid\":357414,\"bootId\":\"5991de78-8389-4819-a4c0-3afc5e717e55\",\"startTicks\":\"18223048\",\"command\":\"omp\",\"parentPid\":356462,\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences\",\"state\":\"stopped\"},{\"pid\":388740,\"bootId\":\"5991de78-8389-4819-a4c0-3afc5e717e55\",\"startTicks\":\"18236137\",\"command\":\"python\",\"parentPid\":357414,\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences\",\"state\":\"stopped\"}],\"shutdown\":\"confirmed\"}}\n",
+    "stderr": ""
+  },
+  {
+    "step": "desktop after closure",
+    "argv": [
+      "herdr-app",
+      "ls"
+    ],
+    "cwd": "/tmp",
+    "exit_code": 0,
+    "stdout": "{\n  \"spaces\": [\n    {\n      \"id\": \"spe45e3a290a7169a83b0357ebf63b9682\",\n      \"name\": \"Dotfiles\",\n      \"folder\": \"/run/media/zenobius/Store/Projects/Mine/Github/finance\",\n      \"machine\": null,\n      \"active\": true,\n      \"tabs\": [\n        {\n          \"id\": \"tbe54ef9a9c03991c5c02d91d7247a167c\",\n          \"name\": \"OMP\",\n          \"active\": true,\n          \"settled\": false,\n          \"terminals\": [\n            {\n              \"terminal\": \"t2wc\",\n              \"pane\": \"p593bdb9414e5e2bece2ffd32b23aa331\",\n              \"status\": \"working\",\n              \"app\": \"omp\",\n              \"name\": null,\n              \"sub_agents\": []\n            },\n            {\n              \"terminal\": \"t2wd\",\n              \"pane\": \"p53938a4737f7c7266a85183e26186656\",\n              \"status\": \"working\",\n              \"app\": \"omp\",\n              \"name\": null,\n              \"sub_agents\": []\n            },\n            {\n              \"terminal\": \"t2xf\",\n              \"pane\": \"pcce980eb0af9e12f809f0d70f7811a8e\",\n              \"status\": \"working\",\n              \"app\": \"omp\",\n              \"name\": null,\n              \"sub_agents\": []\n            }\n          ]\n        }\n      ]\n    },\n    {\n      \"id\": \"sp8abe24df91f54a4ea5fce939bffe9d0f\",\n      \"name\": \"feature-skill-contract-manifests-23-domain-records\",\n      \"folder\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records\",\n      \"machine\": null,\n      \"active\": false,\n      \"tabs\": [\n        {\n          \"id\": \"tbbbda13354796ad848cfd355df1f3c15e\",\n          \"name\": \"skill-contract-manifests-23-domain-records · review 2\",\n          \"active\": true,\n          \"settled\": false,\n          \"terminals\": [\n            {\n              \"terminal\": \"t2yn\",\n              \"pane\": \"p19e84def2fcbb9dece1ec2325ca78aba\",\n              \"status\": \"working\",\n              \"app\": \"omp\",\n              \"name\": null,\n              \"sub_agents\": []\n            }\n          ]\n        }\n      ]\n    },\n    {\n      \"id\": \"sp2a5d02d8643733e382738d2b03e53c7d\",\n      \"name\": \"feature-skill-contract-manifests-19-godot-preferences\",\n      \"folder\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences\",\n      \"machine\": null,\n      \"active\": false,\n      \"tabs\": [\n        {\n          \"id\": \"tb4bcd4165bd7b67d2011c007f2d2f21a7\",\n          \"name\": \"skill-contract-manifests-19-godot-preferences · review 3\",\n          \"active\": true,\n          \"settled\": false,\n          \"terminals\": [\n            {\n              \"terminal\": \"t2ys\",\n              \"pane\": \"pf704b5fbb44703169dddc5f77a59f8b1\",\n              \"status\": \"working\",\n              \"app\": \"omp\",\n              \"name\": null,\n              \"sub_agents\": []\n            }\n          ]\n        }\n      ]\n    },\n    {\n      \"id\": \"sp7c75148cb5aed467e6a4b412eb08ad2e\",\n      \"name\": \"feature-skill-contract-manifests-21-campaign-persistence\",\n      \"folder\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence\",\n      \"machine\": null,\n      \"active\": false,\n      \"tabs\": [\n        {\n          \"id\": \"tb149dd9f345283bcf80f534b356c377b7\",\n          \"name\": \"skill-contract-manifests-21-campaign-persistence · fix\",\n          \"active\": true,\n          \"settled\": false,\n          \"terminals\": [\n            {\n              \"terminal\": \"t2yx\",\n              \"pane\": \"p659e5b61dd260f3096fc68a05490373f\",\n              \"status\": \"working\",\n              \"app\": \"omp\",\n              \"name\": null,\n              \"sub_agents\": []\n            }\n          ]\n        }\n      ]\n    },\n    {\n      \"id\": \"spca1c0868790ec1d450089b3788844696\",\n      \"name\": \"finance\",\n      \"folder\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles\",\n      \"machine\": null,\n      \"active\": false,\n      \"tabs\": [\n        {\n          \"id\": \"tbfb2960b90a0820f66d7835405342e851\",\n          \"name\": \"1\",\n          \"active\": true,\n          \"settled\": false,\n          \"terminals\": [\n            {\n              \"terminal\": \"t1yk\",\n              \"pane\": \"p3f03a96212d38abe75e76f2c3118a3e3\",\n              \"status\": null,\n              \"app\": null,\n              \"name\": null,\n              \"sub_agents\": []\n            }\n          ]\n        }\n      ]\n    },\n    {\n      \"id\": \"spfc73af3306768ff31c4d6084d01dbdfe\",\n      \"name\": \"serverfiles\",\n      \"folder\": \"/run/media/zenobius/Store/Projects/Mine/Github/finance\",\n      \"machine\": null,\n      \"active\": false,\n      \"tabs\": [\n        {\n          \"id\": \"tb5a7fba06a9a7805c438ad5d0c234a067\",\n          \"name\": \"1\",\n          \"active\": true,\n          \"settled\": false,\n          \"terminals\": [\n            {\n              \"terminal\": \"t2w9\",\n              \"pane\": \"pb5d3b592e4472542dc8c30ca4c9b3ef1\",\n              \"status\": \"idle\",\n              \"app\": \"omp\",\n              \"name\": null,\n              \"sub_agents\": []\n            },\n            {\n              \"terminal\": \"t2yc\",\n              \"pane\": \"pbf9da9fa9aab400c281346cd7c4768ba\",\n              \"status\": \"idle\",\n              \"app\": \"omp\",\n              \"name\": null,\n              \"sub_agents\": []\n            }\n          ]\n        }\n      ]\n    },\n    {\n      \"id\": \"sp6ea778c6bf0cea6e12ea4aa68ee3c2dc\",\n      \"name\": \"nvim\",\n      \"folder\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles\",\n      \"machine\": null,\n      \"active\": false,\n      \"tabs\": [\n        {\n          \"id\": \"tbe7ef56c7ec8782261b57393603647803\",\n          \"name\": \"1\",\n          \"active\": true,\n          \"settled\": false,\n          \"terminals\": [\n            {\n              \"terminal\": \"t2jq\",\n              \"pane\": \"pf430dc89dd2e1ee6ad933fc4c98fe816\",\n              \"status\": \"idle\",\n              \"app\": \"omp\",\n              \"name\": null,\n              \"sub_agents\": []\n            },\n            {\n              \"terminal\": \"t2jr\",\n              \"pane\": \"p0dac007a175dddfb20433520d9a0946a\",\n              \"status\": null,\n              \"app\": null,\n              \"name\": null,\n              \"sub_agents\": []\n            }\n          ]\n        }\n      ]\n    },\n    {\n      \"id\": \"sp0217442c89c88e8cce5a23551c1d11dd\",\n      \"name\": \"bazzite-workstation\",\n      \"folder\": \"/run/media/zenobius/Store/Projects/Mine/Github/serverfiles\",\n      \"machine\": null,\n      \"active\": false,\n      \"tabs\": [\n        {\n          \"id\": \"tb17597c342e66d5d49cb641db9e3a902e\",\n          \"name\": \"1\",\n          \"active\": true,\n          \"settled\": false,\n          \"terminals\": [\n            {\n              \"terminal\": \"t2tt\",\n              \"pane\": \"p4cf697bc47f5f966725d6ffdd6ec29fb\",\n              \"status\": null,\n              \"app\": null,\n              \"name\": null,\n              \"sub_agents\": []\n            }\n          ]\n        }\n      ]\n    }\n  ],\n  \"recent\": [\n    {\n      \"name\": \"flux-production-architecture-05-production-nfs\",\n      \"folder\": \"/run/media/zenobius/Store/Projects/Mine/Github/serverfiles.worktrees/flux-production-architecture-05-production-nfs\"\n    },\n    {\n      \"name\": \"resolve-skill-contract-manifests-17-report-generation-finish\",\n      \"folder\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolve-skill-contract-manifests-17-report-generation-finish\"\n    },\n    {\n      \"name\": \"feature-skill-contract-manifests-22-review-body-boundary\",\n      \"folder\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-22-review-body-boundary\"\n    },\n    {\n      \"name\": \"feature-skill-contract-manifests-17-report-generation\",\n      \"folder\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-17-report-generation\"\n    },\n    {\n      \"name\": \"recovery-skill-contract-manifests-16-web-design-metadata\",\n      \"folder\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/recovery-skill-contract-manifests-16-web-design-metadata\"\n    },\n    {\n      \"name\": \"feature-skill-contract-manifests-16-web-design-metadata\",\n      \"folder\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-16-web-design-metadata\"\n    },\n    {\n      \"name\": \"shells-zsh\",\n      \"folder\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/mise/conf.d/shells-zsh\"\n    },\n    {\n      \"name\": \"commands-terminal\",\n      \"folder\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/mise/conf.d/commands-terminal\"\n    },\n    {\n      \"name\": \"flux-production-architecture-03-local-nfs\",\n      \"folder\": \"/run/media/zenobius/Store/Projects/Mine/Github/serverfiles.worktrees/flux-production-architecture-03-local-nfs\"\n    },\n    {\n      \"name\": \"flux-production-architecture-04-production-k0s\",\n      \"folder\": \"/var/home/zenobius/Applications/serverfiles.worktrees/flux-production-architecture-04-production-k0s\"\n    },\n    {\n      \"name\": \"feature-skill-contract-manifests-15-plain-language\",\n      \"folder\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-15-plain-language\"\n    },\n    {\n      \"name\": \"feature-skill-contract-manifests-14-homeassistant\",\n      \"folder\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-14-homeassistant\"\n    },\n    {\n      \"name\": \"resolve-skill-contract-manifests-11-artifact-sharing-finish\",\n      \"folder\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolve-skill-contract-manifests-11-artifact-sharing-finish\"\n    },\n    {\n      \"name\": \"flux-production-architecture-02-release-gate\",\n      \"folder\": \"/run/media/zenobius/Store/Projects/Mine/Github/serverfiles.worktrees/flux-production-architecture-02-release-gate\"\n    },\n    {\n      \"name\": \"feature-skill-contract-manifests-18-manifest-coverage\",\n      \"folder\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-18-manifest-coverage\"\n    },\n    {\n      \"name\": \"feature-skill-contract-manifests-11-artifact-sharing\",\n      \"folder\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-11-artifact-sharing\"\n    },\n    {\n      \"name\": \"flux-production-architecture-01-shared-configuration\",\n      \"folder\": \"/var/home/zenobius/Applications/serverfiles.worktrees/flux-production-architecture-01-shared-configuration\"\n    }\n  ]\n}\n",
+    "stderr": ""
+  }
+]
