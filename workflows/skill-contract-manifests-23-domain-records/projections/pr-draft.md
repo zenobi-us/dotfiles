@@ -41,3 +41,8 @@ State: FIXED. Latest review verdict for this new source: null. Resolved finding 
 ## Resources
 
 No services or child agents were started. All command processes were awaited. Parent validation, acknowledgement, tab closure and phase completion remain with the parent.
+
+
+## Parent validation fix-complete-0015
+
+Verified [fix-0014](../events/fix-0014.yaml) and [parent completion](../events/fix-complete-0015.yaml) for source `7cc4b89ff041029dc6d702ad2d17676bf17421b7`. DOMAIN-SPEC-003 resolved; previous reviews remain historical. [Parent public-command smoke](../artifacts/evidence/parent-fix-smoke-0015.json) confirms insertion before Notes, subsequent correction and byte-preserving duplicate rejection. Fixer tab closed; owned process shutdown confirmed. Fresh review required; no current SUCCESS verdict, merge or push.

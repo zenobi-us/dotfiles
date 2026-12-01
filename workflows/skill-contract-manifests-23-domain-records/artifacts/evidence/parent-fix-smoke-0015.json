@@ -1,0 +1,116 @@
+{
+  "source_commit": "7cc4b89ff041029dc6d702ad2d17676bf17421b7",
+  "source_tree": "75f9cb82c96aee1e835009daa6fb3d2eb01c16a7",
+  "checks": [
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "mq",
+        "--allow-http-import",
+        "-I",
+        "null",
+        "-F",
+        "raw",
+        "--argjson",
+        "body",
+        "\"# Sales\\n\\n## Language\\n\\n**Invoice**:\\nA request for payment.\\n\\n## Notes\\nKeep this note.\\n\"",
+        "-o",
+        "/tmp/domain-parent-append-F4IgHh/CONTEXT.md",
+        "import \"github.com/harehare/okf.mq\" | body"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts",
+        "append",
+        "--root",
+        "/tmp/domain-parent-append-F4IgHh",
+        "--artifact",
+        "CONTEXT.md",
+        "--request",
+        "/tmp/domain-parent-append-F4IgHh/append.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+      "exit_code": 0,
+      "stdout": "{\"artifact\":\"/tmp/domain-parent-append-F4IgHh/CONTEXT.md\",\"changed\":true,\"from\":\"domain-glossary/v1\",\"to\":\"domain-glossary/v2\",\"status\":\"completed\"}\n",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts",
+        "correct",
+        "--root",
+        "/tmp/domain-parent-append-F4IgHh",
+        "--artifact",
+        "CONTEXT.md",
+        "--request",
+        "/tmp/domain-parent-append-F4IgHh/correct.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+      "exit_code": 0,
+      "stdout": "{\"artifact\":\"/tmp/domain-parent-append-F4IgHh/CONTEXT.md\",\"changed\":true,\"from\":\"domain-glossary/v2\",\"to\":\"domain-glossary/v2\",\"status\":\"completed\"}\n",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "mq",
+        "--allow-http-import",
+        "-I",
+        "raw",
+        "-F",
+        "raw",
+        "import \"github.com/harehare/okf.mq\" | .",
+        "/tmp/domain-parent-append-F4IgHh/CONTEXT.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+      "exit_code": 0,
+      "stdout": "---\nschemaVersion: domain-glossary/v2\n---\n\n# Sales\n\n## Language\n\n**Invoice**:\nA request for payment.\n\n\n**Credit**:\nA adjustment.\n\n## Notes\nKeep this note.\n",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts",
+        "append",
+        "--root",
+        "/tmp/domain-parent-append-F4IgHh",
+        "--artifact",
+        "CONTEXT.md",
+        "--request",
+        "/tmp/domain-parent-append-F4IgHh/duplicate.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\nFailed mutation content validation.\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "mq",
+        "--allow-http-import",
+        "-I",
+        "raw",
+        "-F",
+        "raw",
+        "import \"github.com/harehare/okf.mq\" | .",
+        "/tmp/domain-parent-append-F4IgHh/CONTEXT.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+      "exit_code": 0,
+      "stdout": "---\nschemaVersion: domain-glossary/v2\n---\n\n# Sales\n\n## Language\n\n**Invoice**:\nA request for payment.\n\n\n**Credit**:\nA adjustment.\n\n## Notes\nKeep this note.\n",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+    }
+  ],
+  "summary": "Append inserts Credit inside Language; correction succeeds; Notes unchanged; duplicate rejects with byte equality."
+}

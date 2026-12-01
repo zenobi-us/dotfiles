@@ -78,3 +78,8 @@ This entry supersedes earlier current-status statements and retains their histor
 Source: 7cc4b89ff041029dc6d702ad2d17676bf17421b7; tree: 75f9cb82c96aee1e835009daa6fb3d2eb01c16a7. State: FIXED. Latest review verdict: null. Resolved: DOMAIN-SPEC-003, NO ADR. Unresolved findings and questions: none. Glossary append inserts inside Language before same-or-higher trailing headings. Non-glossary EOF append remains unchanged. Prior fixes remain intact.
 
 Verification: failing-before/passing-after public regression; final suite 9 tests, 233 assertions; manifest validation; six public shebang commands and persisted-content/byte-equality checks passed. Isolated fixtures removed. Hook-only plugin version increments 0.1.20 to 0.1.21 are integration hazards. No review, merge, rebase, push or tracker status change. Parent owns acknowledgement, closure and completion.
+
+
+## Parent validation fix-complete-0015
+
+Verified [fix-0014](../events/fix-0014.yaml) and [parent completion](../events/fix-complete-0015.yaml) for source `7cc4b89ff041029dc6d702ad2d17676bf17421b7`. DOMAIN-SPEC-003 resolved; previous reviews remain historical. [Parent public-command smoke](../artifacts/evidence/parent-fix-smoke-0015.json) confirms insertion before Notes, subsequent correction and byte-preserving duplicate rejection. Fixer tab closed; owned process shutdown confirmed. Fresh review required; no current SUCCESS verdict, merge or push.
