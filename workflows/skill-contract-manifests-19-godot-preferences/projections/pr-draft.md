@@ -38,7 +38,7 @@ Both exact review correctness probes exit 0. Owner suite: 9 pass, 0 fail, 73 ass
 
 [implementation-0002](../events/implementation-0002.yaml) and [original snapshot](../artifacts/snapshots/pr-draft-implementation-0002.md) retain implementation history. [review-0005](../events/review-0005.yaml) returned FAILURE for e286b535992582b448654b4c5975f6660f81f463. Its [immutable review](../artifacts/reviews/review-review-0005.md) remains unchanged. [review-complete-0006](../events/review-complete-0006.yaml) closed that review. [fix-start-0007](../events/fix-start-0007.yaml) authorized this scoped fix.
 
-Resolved findings: SPEC-1, SPEC-2. Unresolved selected findings: none. Latest reviewer verdict: FAILURE, stale for this changed source. State: FIXED; fresh independent review required. No review success is claimed.
+Resolved findings: SPEC-1, SPEC-2. Unresolved selected findings: none. Latest reviewer verdict: FAILURE from review-0011 for this source; open finding SPEC-3. State: REVIEW_FAILED; SPEC-3 requires a fix. No review success is claimed.
 
 ## Merge and resources
 
@@ -61,3 +61,9 @@ None.
 ## Parent completion
 
 [fix-complete-0009](../events/fix-complete-0009.yaml) validates the clean source and five artifact hashes. Parent regression suite: 9 pass, 73 assertions. Owner path roundtrip, explicit legacy rejection with unchanged bytes, and untagged legacy preservation pass. Delivery acknowledged. [Parent evidence](../artifacts/evidence/fix-0008/parent-validation.json). Fresh independent review is required.
+
+## Independent review 2
+
+[review-0011](../events/review-0011.yaml): FAILURE for `718bd1df693d564556b37c13cbb68b8bcf439a44`, against frozen base `29dcd93c625ccbde488c843eb9f86f04c972125a`. Standards: no findings. Spec: SPEC-3 remains blocking; prior SPEC-1 and SPEC-2 are resolved.
+[Immutable review](../artifacts/reviews/review-review-0011.md) holds complete findings and validation. Parent suite: 9 pass, 73 assertions; owner smoke passes. [review-complete-0012](../events/review-complete-0012.yaml) records validation and confirmed shutdown after scoped approved cleanup. [Parent evidence](../artifacts/evidence/review-0011/parent-validation.json).
+Source unchanged. Not merged or pushed. Next phase: fresh fixer for SPEC-3.

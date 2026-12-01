@@ -1,0 +1,27 @@
+{
+  "Standards": {
+    "axis": "Standards",
+    "findings": [],
+    "report": "No actionable documented-standard violations or baseline code smells found in the reviewed changes. The three manifests keep produced and accepted contracts separate and reference the godot-mentor owner definition. The owner adapter uses the shared upgrade writer rather than a second upgrade implementation. Current and historical validation remain distinct; explicit legacy tags are rejected. The path fix reprocesses drive prefixes exposed by normalization. Preference guidance, owner commands, shell readers, and generated plugin versions agree. Reviewed all 16 changed files, including both fixes. This was a read-only source review. No build, lint, test, formatter, or behavioral checks ran; the parent owns verification. NO ADR: the supplied ADR index contains no Godot-specific decision.",
+    "schemaVersion": "review-axis/v1",
+    "source_commit": "718bd1df693d564556b37c13cbb68b8bcf439a44"
+  },
+  "Spec": {
+    "axis": "Spec",
+    "findings": [
+      {
+        "adr": "NO ADR: No Godot ADR exists. The ticket's explicit storage boundary governs this finding.",
+        "description": "Ticket line 22 requires: ‘Do not move personal preferences into a game repository.’ The guard checks only the selected project directory. [INFERENCE] For a repository containing source/project.godot, HOME=$REPO/personal writes preferences into $REPO/personal/.godot-prompter/state because that sibling is outside $REPO/source. A state-directory symlink into a repository sibling has the same gap.",
+        "file": "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-mentor/scripts/preferences.ts",
+        "id": "SPEC-3",
+        "line": 29,
+        "required_change": "Check the physical storage destination against the containing game repository, not only the engine project directory. Reject both direct and symlinked repository destinations before creating state. Keep valid external HOME storage working.",
+        "severity": "P2",
+        "validation_command": "HOME=\"$REPO/personal\" \"$OWNER/scripts/preferences.ts\" merge \"$REPO/source\" '{\"mode\":\"mentor\"}' # Existing Git game repository with source/project.godot; expect rejection and no state creation. Repeat with external HOME whose state directory links into $REPO/personal."
+      }
+    ],
+    "report": "Static review of the full frozen diff and both fixes. The explicit legacy-identity rejection and exposed-drive-prefix normalization fixes address their documented cases. Shared definitions, independent production/acceptance declarations, collision checks, authorized merges, and historical handling are present. One remaining repository-storage boundary gap. Mentor restoration stays outside this review. No source changes or build, lint, test, formatter, or runtime checks were run, as instructed. Parent must verify the proposed rejection scenario.",
+    "schemaVersion": "review-axis/v1",
+    "source_commit": "718bd1df693d564556b37c13cbb68b8bcf439a44"
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "cleanup": "cleanup_pending",
+  "Standards": {
+    "schemaVersion": "muxer-resource-report/v2",
+    "manifest": {
+      "schemaVersion": "muxer-run/v2",
+      "runId": "60fbf2f1-3d8c-45d7-861e-445a22be9e5a",
+      "muxer": "herdr-app",
+      "agent": "omp",
+      "target": "t2xv",
+      "createdAt": "2026-11-30T21:34:10.501Z",
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences",
+      "operationId": "60fbf2f1-3d8c-45d7-861e-445a22be9e5a",
+      "parentRunId": "c4047af3-5c78-4d97-bdf6-f81e7ace11a9"
+    },
+    "resources": {
+      "schemaVersion": "muxer-resources/v2",
+      "runId": "60fbf2f1-3d8c-45d7-861e-445a22be9e5a",
+      "observedAt": "2026-11-30T21:39:50.909Z",
+      "processes": [
+        {
+          "pid": 3778599,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "16352691",
+          "command": "omp",
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences",
+          "state": "running"
+        }
+      ],
+      "shutdown": "pending"
+    }
+  },
+  "Spec": {
+    "schemaVersion": "muxer-resource-report/v2",
+    "manifest": {
+      "schemaVersion": "muxer-run/v2",
+      "runId": "dd954f40-527e-4c2e-9b2e-0bd5bebdd595",
+      "muxer": "herdr-app",
+      "agent": "omp",
+      "target": "t2xw",
+      "createdAt": "2026-11-30T21:34:10.506Z",
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences",
+      "operationId": "dd954f40-527e-4c2e-9b2e-0bd5bebdd595",
+      "parentRunId": "c4047af3-5c78-4d97-bdf6-f81e7ace11a9"
+    },
+    "resources": {
+      "schemaVersion": "muxer-resources/v2",
+      "runId": "dd954f40-527e-4c2e-9b2e-0bd5bebdd595",
+      "observedAt": "2026-11-30T21:37:46.910Z",
+      "processes": [
+        {
+          "pid": 3778682,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "16352699",
+          "command": "omp",
+          "parentPid": 3777702,
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences",
+          "state": "stopped"
+        },
+        {
+          "pid": 3810294,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "16364969",
+          "command": "omp",
+          "parentPid": 3778682,
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences",
+          "state": "stopped"
+        }
+      ],
+      "shutdown": "confirmed"
+    }
+  },
+  "parent_instruction": "No out-of-band signal approval is available. Preserve the surviving Standards process. Finish publication; acceptance is separate from cleanup.",
+  "process_status": {
+    "pid": 3778599,
+    "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+    "startTicks": "16352691",
+    "proc_state": "T (stopped)"
+  },
+  "services_started": false,
+  "review_terminal": "left open for parent closure"
+}

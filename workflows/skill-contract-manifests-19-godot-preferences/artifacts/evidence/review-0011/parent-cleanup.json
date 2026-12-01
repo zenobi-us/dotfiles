@@ -1,0 +1,14 @@
+{
+  "pid": 3778599,
+  "expected_boot_id": "5991de78-8389-4819-a4c0-3afc5e717e55",
+  "expected_start_ticks": 16352691,
+  "signals": [
+    "SIGTERM",
+    "SIGCONT"
+  ],
+  "observed_boot_id": "5991de78-8389-4819-a4c0-3afc5e717e55",
+  "observed_start_ticks": 16352691,
+  "observed_state": "T",
+  "outcome": "exited",
+  "authorization": "User selected Terminate exact worker. Approved SIGTERM and SIGCONT only if suspended, after boot/start-tick verification; no other process authorized."
+}

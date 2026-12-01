@@ -25,3 +25,5 @@ Validation: 9 owner tests pass; 73 assertions. Both exact review probes, bash sy
 Prior review-0005 FAILURE remains recorded but stale. Fresh review required. Open questions: none.
 
 Parent closure: [fix-complete-0009](../events/fix-complete-0009.yaml). Parent suite and owner smoke passed. Fixer terminal closed; owned process shutdown confirmed. Transport acknowledged. Source remains `718bd1df693d564556b37c13cbb68b8bcf439a44`; fresh review required.
+
+Review 2: [review-0011](../events/review-0011.yaml) is FAILURE for unchanged source `718bd1df693d564556b37c13cbb68b8bcf439a44`. Prior SPEC-1/SPEC-2 are resolved; SPEC-3 remains blocking. [Review artifact](../artifacts/reviews/review-review-0011.md). [review-complete-0012](../events/review-complete-0012.yaml) records parent validation, acknowledged delivery, and confirmed resource shutdown after approved exact-worker cleanup.

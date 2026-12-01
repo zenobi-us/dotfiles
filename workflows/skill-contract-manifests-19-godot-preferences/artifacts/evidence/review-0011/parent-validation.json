@@ -1,0 +1,260 @@
+{
+  "source_commit": "718bd1df693d564556b37c13cbb68b8bcf439a44",
+  "source_tree": "6a7f88a761747efff68f5f17f973edc9c19ea025",
+  "review_base_commit": "29dcd93c625ccbde488c843eb9f86f04c972125a",
+  "event_matches_transport": true,
+  "verified_artifacts": [
+    {
+      "bytes": 12187,
+      "kind": "review",
+      "media_type": "text/markdown",
+      "ref": "workflows/skill-contract-manifests-19-godot-preferences/artifacts/reviews/review-review-0011.md",
+      "sha256": "8468d141d7fd811fe60b82870217c126d81446c491a9549b94962b81df61f628",
+      "store": "repository"
+    },
+    {
+      "bytes": 116199,
+      "kind": "evidence",
+      "media_type": "application/json",
+      "ref": "workflows/skill-contract-manifests-19-godot-preferences/artifacts/evidence/review-0011/commands.json",
+      "sha256": "fd77076a8b2e44b16202c01fdb39a459be4c2890cb7e32eb379b2327837580cb",
+      "store": "repository"
+    },
+    {
+      "bytes": 4488,
+      "kind": "evidence",
+      "media_type": "application/json",
+      "ref": "workflows/skill-contract-manifests-19-godot-preferences/artifacts/evidence/review-0011/persisted-content.json",
+      "sha256": "d013e53e32d5a1026808e3c04a4bab191d392c327a2301c193dc480a0966b989",
+      "store": "repository"
+    },
+    {
+      "bytes": 917,
+      "kind": "evidence",
+      "media_type": "application/json",
+      "ref": "workflows/skill-contract-manifests-19-godot-preferences/artifacts/evidence/review-0011/source-identities.json",
+      "sha256": "f43e3b0bdc489e82f49f71e09f6ea4c7c7a786ff626bd7bb8458618a2b614a23",
+      "store": "repository"
+    },
+    {
+      "bytes": 44687,
+      "kind": "evidence",
+      "media_type": "text/plain",
+      "ref": "workflows/skill-contract-manifests-19-godot-preferences/artifacts/evidence/review-0011/source.diff",
+      "sha256": "9cbd5857e3b46342264ce7df3bfea55ff1b816f8681a9132109fbd980cf9c9be",
+      "store": "repository"
+    },
+    {
+      "bytes": 319543,
+      "kind": "evidence",
+      "media_type": "application/json",
+      "ref": "workflows/skill-contract-manifests-19-godot-preferences/artifacts/evidence/review-0011/inspection.json",
+      "sha256": "fb064b39e470426905787580cb29979c2bce074143e562fd0bb16f56b7d80ffc",
+      "store": "repository"
+    },
+    {
+      "bytes": 2669,
+      "kind": "evidence",
+      "media_type": "application/json",
+      "ref": "workflows/skill-contract-manifests-19-godot-preferences/artifacts/evidence/review-0011/axis-launches.json",
+      "sha256": "12739b5e249fbe77e4227a57b106fe7659f3d7738c3c5e7e4b0d1555cfce9ab3",
+      "store": "repository"
+    },
+    {
+      "bytes": 3042,
+      "kind": "evidence",
+      "media_type": "application/json",
+      "ref": "workflows/skill-contract-manifests-19-godot-preferences/artifacts/evidence/review-0011/axis-reports.json",
+      "sha256": "fa9407cb137f266e0c9c68a3746b99c06d3d21c25aa2355962ecb3869338ef58",
+      "store": "repository"
+    },
+    {
+      "bytes": 21883,
+      "kind": "evidence",
+      "media_type": "application/json",
+      "ref": "workflows/skill-contract-manifests-19-godot-preferences/artifacts/evidence/review-0011/resources.json",
+      "sha256": "2c894376216774fe414deaf5447ec8e6787d5b85ea13a4b5bdef0841ed8d003f",
+      "store": "repository"
+    },
+    {
+      "bytes": 3128,
+      "kind": "evidence",
+      "media_type": "application/json",
+      "ref": "workflows/skill-contract-manifests-19-godot-preferences/artifacts/evidence/review-0011/shutdown-final.json",
+      "sha256": "95d0e957a9e6bd641a69612515bcbf65fe4e84b16f5a39a9bdc113c924574270",
+      "store": "repository"
+    },
+    {
+      "bytes": 2180,
+      "kind": "evidence",
+      "media_type": "text/plain",
+      "ref": "workflows/skill-contract-manifests-19-godot-preferences/artifacts/evidence/review-0011/spec3-probe.ts",
+      "sha256": "2778872d040f30ca7c347c0673250ccdebc999d72a350364b20a1f1ea31d1a8d",
+      "store": "repository"
+    }
+  ],
+  "transport_sha256": "dc0192d5f18f6ee83eae8b17fd450fcc90b885a66726216a6d59fb51d464149d",
+  "source_inspection": {
+    "historyValid": true,
+    "dirty": false,
+    "commit": "718bd1df693d564556b37c13cbb68b8bcf439a44",
+    "tree": "6a7f88a761747efff68f5f17f973edc9c19ea025"
+  },
+  "parent_regression": {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "test",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-mentor/scripts/preferences.test.ts"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences",
+    "exit_code": 0,
+    "tests_passed": 9,
+    "assertions": 73
+  },
+  "parent_owner_smoke": [
+    {
+      "argv": [
+        "/home/zenobius/.local/share/mise/installs/bun/latest/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-mentor/scripts/preferences.ts",
+        "merge",
+        "/tmp/godot-review2-parent-game",
+        "{\"mode\":\"normal\",\"language\":\"gdscript\"}"
+      ],
+      "cwd": "/tmp",
+      "exit_code": 0,
+      "stdout": "{\"schemaVersion\":\"godot-project-preferences/v1\",\"project\":\"/tmp/godot-review2-parent-game\",\"mode\":\"normal\",\"language\":\"gdscript\"}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/home/zenobius/.local/share/mise/installs/bun/latest/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-mentor/scripts/preferences.ts",
+        "read",
+        "/tmp/godot-review2-parent-game",
+        "mode"
+      ],
+      "cwd": "/tmp",
+      "exit_code": 0,
+      "stdout": "normal\n",
+      "stderr": ""
+    }
+  ],
+  "review_validation_metadata": "Child validation_results contain aggregate summaries; exact command/cwd/exit/source-bound evidence is preserved in its integration_checks and checksum-bound commands.json. Parent completion records conforming command-level validation entries without rewriting the child event.",
+  "parent_resource_shutdown": {
+    "schemaVersion": "muxer-resource-report/v2",
+    "manifest": {
+      "schemaVersion": "muxer-run/v2",
+      "runId": "c4047af3-5c78-4d97-bdf6-f81e7ace11a9",
+      "muxer": "herdr-app",
+      "agent": "omp",
+      "target": "t2xq",
+      "createdAt": "2026-11-30T21:32:24.649Z",
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences",
+      "operationId": "c4047af3-5c78-4d97-bdf6-f81e7ace11a9"
+    },
+    "resources": {
+      "schemaVersion": "muxer-resources/v2",
+      "runId": "c4047af3-5c78-4d97-bdf6-f81e7ace11a9",
+      "observedAt": "2026-12-01T00:14:53.302Z",
+      "processes": [
+        {
+          "pid": 3768705,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "16342073",
+          "command": "omp",
+          "parentPid": 3768390,
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences",
+          "state": "stopped"
+        },
+        {
+          "pid": 3771016,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "16344572",
+          "command": "python",
+          "parentPid": 3768705,
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences",
+          "state": "stopped"
+        },
+        {
+          "pid": 3830591,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "16373374",
+          "command": "omp daemon brok",
+          "parentPid": 3768705,
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences",
+          "state": "stopped"
+        },
+        {
+          "pid": 3830626,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "16373379",
+          "command": "omp",
+          "parentPid": 3830591,
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences",
+          "state": "stopped"
+        }
+      ],
+      "shutdown": "confirmed"
+    }
+  },
+  "standards_axis_shutdown": {
+    "schemaVersion": "muxer-resource-report/v2",
+    "manifest": {
+      "schemaVersion": "muxer-run/v2",
+      "runId": "60fbf2f1-3d8c-45d7-861e-445a22be9e5a",
+      "muxer": "herdr-app",
+      "agent": "omp",
+      "target": "t2xv",
+      "createdAt": "2026-11-30T21:34:10.501Z",
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences",
+      "operationId": "60fbf2f1-3d8c-45d7-861e-445a22be9e5a",
+      "parentRunId": "c4047af3-5c78-4d97-bdf6-f81e7ace11a9"
+    },
+    "resources": {
+      "schemaVersion": "muxer-resources/v2",
+      "runId": "60fbf2f1-3d8c-45d7-861e-445a22be9e5a",
+      "observedAt": "2026-12-01T00:14:53.299Z",
+      "processes": [
+        {
+          "pid": 3778599,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "16352691",
+          "command": "omp",
+          "parentPid": 3777675,
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences",
+          "state": "stopped"
+        }
+      ],
+      "shutdown": "confirmed"
+    }
+  },
+  "approved_cleanup": {
+    "pid": 3778599,
+    "expected_boot_id": "5991de78-8389-4819-a4c0-3afc5e717e55",
+    "expected_start_ticks": 16352691,
+    "signals": [
+      "SIGTERM",
+      "SIGCONT"
+    ],
+    "observed_boot_id": "5991de78-8389-4819-a4c0-3afc5e717e55",
+    "observed_start_ticks": 16352691,
+    "observed_state": "T",
+    "outcome": "exited",
+    "authorization": "User selected Terminate exact worker. Approved SIGTERM and SIGCONT only if suspended, after boot/start-tick verification; no other process authorized."
+  },
+  "terminal_removed": true,
+  "tab_removal_observed": true,
+  "verdict": "FAILURE",
+  "resolved_prior_findings": [
+    "SPEC-1",
+    "SPEC-2"
+  ],
+  "current_findings": [
+    "SPEC-3"
+  ],
+  "publication_note": "Dispatch commit a8e5aa32 also preserved concurrently staged domain-records review-start-0004; owner notified, no history rewrite. Remaining commits are explicit-path scoped.",
+  "pushed": false
+}

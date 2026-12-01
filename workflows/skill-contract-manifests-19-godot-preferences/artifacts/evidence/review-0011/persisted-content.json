@@ -1,0 +1,66 @@
+[
+  {
+    "scenario": "current",
+    "original": "{\"project\": \"/tmp/godot-review-0011-pb9uinlv/game\", \"schemaVersion\": \"godot-project-preferences/v1\", \"mode\": \"mentor\", \"section_offer\": \"declined\", \"custom\": {\"notes\": [\"keep\", 42, true, null], \"unicode\": \"Δ\"}}",
+    "persisted": "{\n  \"project\": \"/tmp/godot-review-0011-pb9uinlv/game\",\n  \"schemaVersion\": \"godot-project-preferences/v1\",\n  \"mode\": \"mentor\",\n  \"section_offer\": \"declined\",\n  \"custom\": {\n    \"notes\": [\n      \"keep\",\n      42,\n      true,\n      null\n    ],\n    \"unicode\": \"Δ\"\n  },\n  \"language\": \"csharp\"\n}\n",
+    "read_unchanged": true,
+    "hook_unchanged": true
+  },
+  {
+    "scenario": "legacy-mentor",
+    "original": "{\"project\": \"/tmp/godot-review-0011-pb9uinlv/game\", \"mode\": \"mentor\", \"level\": \"beginner\", \"language\": \"gdscript\", \"custom\": {\"notes\": [\"keep\", 42, true, null], \"unicode\": \"Δ\"}}",
+    "persisted": "{\n  \"project\": \"/tmp/godot-review-0011-pb9uinlv/game\",\n  \"mode\": \"mentor\",\n  \"level\": \"beginner\",\n  \"language\": \"csharp\",\n  \"custom\": {\n    \"notes\": [\n      \"keep\",\n      42,\n      true,\n      null\n    ],\n    \"unicode\": \"Δ\"\n  },\n  \"schemaVersion\": \"godot-project-preferences/v1\"\n}\n",
+    "read_unchanged": true,
+    "hook_unchanged": true
+  },
+  {
+    "scenario": "legacy-refusal",
+    "original": "{\"project\": \"/tmp/godot-review-0011-pb9uinlv/game\", \"section_offer\": \"declined\", \"custom\": {\"notes\": [\"keep\", 42, true, null], \"unicode\": \"Δ\"}}",
+    "persisted": "{\n  \"project\": \"/tmp/godot-review-0011-pb9uinlv/game\",\n  \"section_offer\": \"declined\",\n  \"custom\": {\n    \"notes\": [\n      \"keep\",\n      42,\n      true,\n      null\n    ],\n    \"unicode\": \"Δ\"\n  },\n  \"schemaVersion\": \"godot-project-preferences/v1\",\n  \"language\": \"csharp\"\n}\n",
+    "read_unchanged": true,
+    "hook_unchanged": true
+  },
+  {
+    "scenario": "unknown",
+    "original": "{\"schemaVersion\": \"godot-project-preferences/v99\", \"project\": \"/tmp/godot-review-0011-pb9uinlv/game\", \"mode\": \"mentor\"}",
+    "persisted": "{\"schemaVersion\": \"godot-project-preferences/v99\", \"project\": \"/tmp/godot-review-0011-pb9uinlv/game\", \"mode\": \"mentor\"}",
+    "byte_preservation": true
+  },
+  {
+    "scenario": "tagged-legacy",
+    "original": "{\"schemaVersion\": \"godot-project-preferences-legacy/v1\", \"project\": \"/tmp/godot-review-0011-pb9uinlv/game\", \"mode\": \"mentor\"}",
+    "persisted": "{\"schemaVersion\": \"godot-project-preferences-legacy/v1\", \"project\": \"/tmp/godot-review-0011-pb9uinlv/game\", \"mode\": \"mentor\"}",
+    "byte_preservation": true
+  },
+  {
+    "scenario": "collision",
+    "original": "{\"schemaVersion\": \"godot-project-preferences/v1\", \"project\": \"/tmp/godot-review-0011-pb9uinlv/game-other\", \"mode\": \"mentor\"}",
+    "persisted": "{\"schemaVersion\": \"godot-project-preferences/v1\", \"project\": \"/tmp/godot-review-0011-pb9uinlv/game-other\", \"mode\": \"mentor\"}",
+    "byte_preservation": true
+  },
+  {
+    "scenario": "malformed-identity",
+    "original": "{\"schemaVersion\": null, \"project\": \"/tmp/godot-review-0011-pb9uinlv/game\", \"mode\": \"mentor\"}",
+    "persisted": "{\"schemaVersion\": null, \"project\": \"/tmp/godot-review-0011-pb9uinlv/game\", \"mode\": \"mentor\"}",
+    "byte_preservation": true
+  },
+  {
+    "scenario": "schema-field",
+    "original": "{\"schema\": \"godot-project-preferences/v1\", \"project\": \"/tmp/godot-review-0011-pb9uinlv/game\", \"mode\": \"mentor\"}",
+    "persisted": "{\"schema\": \"godot-project-preferences/v1\", \"project\": \"/tmp/godot-review-0011-pb9uinlv/game\", \"mode\": \"mentor\"}",
+    "byte_preservation": true
+  },
+  {
+    "scenario": "SPEC-3 direct HOME",
+    "expected_exit": 1,
+    "actual_exit": 0,
+    "file": "/tmp/godot-review-0011-pb9uinlv/repository/personal/.godot-prompter/state/f60b3bf2d91c06d8.json",
+    "persisted": "{\n  \"schemaVersion\": \"godot-project-preferences/v1\",\n  \"project\": \"/tmp/godot-review-0011-pb9uinlv/repository/source\",\n  \"mode\": \"mentor\"\n}\n"
+  },
+  {
+    "scenario": "SPEC-3 symlink HOME",
+    "expected_exit": 1,
+    "actual_exit": 0,
+    "persisted": "{\n  \"schemaVersion\": \"godot-project-preferences/v1\",\n  \"project\": \"/tmp/godot-review-0011-pb9uinlv/repository/source\",\n  \"mode\": \"mentor\",\n  \"language\": \"csharp\"\n}\n"
+  }
+]

@@ -1,0 +1,30 @@
+[
+  {
+    "argv": [
+      "git",
+      "rev-parse",
+      "HEAD",
+      "HEAD^{tree}",
+      "--path-format=absolute",
+      "--git-common-dir"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences",
+    "exit_code": 0,
+    "stdout": "718bd1df693d564556b37c13cbb68b8bcf439a44\n6a7f88a761747efff68f5f17f973edc9c19ea025\n/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/.git\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "rev-parse",
+      "HEAD",
+      "HEAD^{tree}",
+      "--path-format=absolute",
+      "--git-common-dir"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "exit_code": 0,
+    "stdout": "cb14ec3c1fa7165f2582bf7be4780c970fa1b10f\n813f8b6c18f09a05aeb70d3b6c1585d0f7dfe827\n/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/.git\n",
+    "stderr": ""
+  }
+]

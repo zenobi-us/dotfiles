@@ -1,0 +1,678 @@
+diff --git a/mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json b/mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json
+index b07de691..96d485b4 100644
+--- a/mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json
++++ b/mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json
+@@ -20,7 +20,7 @@
+       "name": "developer",
+       "source": "./developer",
+       "description": "Code writing, git workflow, testing, and language/quality experts",
+-      "version": "0.2.86"
++      "version": "0.2.89"
+     },
+     {
+       "name": "matt-pocock",
+diff --git a/mise/conf.d/devtools-agent/bundles/developer/.claude-plugin/plugin.json b/mise/conf.d/devtools-agent/bundles/developer/.claude-plugin/plugin.json
+index 1c0a21c4..c90effb1 100644
+--- a/mise/conf.d/devtools-agent/bundles/developer/.claude-plugin/plugin.json
++++ b/mise/conf.d/devtools-agent/bundles/developer/.claude-plugin/plugin.json
+@@ -1,7 +1,7 @@
+ {
+   "name": "developer",
+   "description": "Code writing, git workflow, testing, and language/quality experts",
+-  "version": "0.2.86",
++  "version": "0.2.89",
+   "skills": [
+     "./skills/atlassian/",
+     "./skills/better-auth/",
+diff --git a/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-brainstorming/SKILL.md b/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-brainstorming/SKILL.md
+index 7dd97827..89a980ed 100644
+--- a/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-brainstorming/SKILL.md
++++ b/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-brainstorming/SKILL.md
+@@ -241,7 +241,7 @@ See [references/example-chest.md](references/example-chest.md) for a fully worke
+ 
+ When preparing for implementation (Step 4), add the following section to the file this project uses for agent instructions. Check for an existing `## GodotPrompter` heading in **all** of `CLAUDE.md`, `CLAUDE.local.md`, `.claude/CLAUDE.md`, `AGENTS.md`, `GEMINI.md`, `.github/copilot-instructions.md`, and the `.claude/rules/` and `.cursor/rules/` directories — if it is present anywhere, skip.
+ 
+-A previous refusal counts as an answer. The SessionStart hook records one as `"section_offer": "declined"` in this project's `~/.godot-prompter/state/<hash>.json` (`godot-prompter:godot-mentor` documents the file and how the hash is computed) — if that key is set, do not ask again. Record a refusal there yourself, merged into any existing keys, when the user declines here.
++A previous refusal counts as an answer. Read [the godot-mentor preference contract](../godot-mentor/references/preferences.md). Resolve GODOT_MENTOR_ROOT from that installed skill's SKILL.md directory. From any working directory, run its absolute `scripts/preferences.ts read PROJECT section_offer` command. If it prints declined, do not offer again. Only after the user refuses, run `scripts/preferences.ts merge PROJECT '{"section_offer":"declined"}'` by absolute path. The owner validates project identity, upgrades supported legacy state, and preserves unrelated keys. Do not write the JSON directly or bypass a rejected identity.
+ 
+ Write it to the file the project already maintains, not to a second one:
+ 
+diff --git a/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-brainstorming/contracts.json b/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-brainstorming/contracts.json
+new file mode 100644
+index 00000000..728a6318
+--- /dev/null
++++ b/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-brainstorming/contracts.json
+@@ -0,0 +1,15 @@
++{
++  "schemaVersion": "skill-contract-manifest/v1",
++  "produces": [
++    "godot-project-preferences/v1"
++  ],
++  "accepts": [
++    "godot-project-preferences/v1",
++    "godot-project-preferences-legacy/v1"
++  ],
++  "contracts": {
++    "godot-project-preferences/v1": "file:../godot-mentor/references/preferences.md",
++    "godot-project-preferences-legacy/v1": "file:../godot-mentor/references/preferences-legacy.md"
++  },
++  "upgrades": []
++}
+diff --git a/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-mentor/SKILL.md b/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-mentor/SKILL.md
+index 2b693cd6..b7ac94df 100644
+--- a/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-mentor/SKILL.md
++++ b/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-mentor/SKILL.md
+@@ -45,76 +45,18 @@ is genuinely required, name the panel it lives in and let the user find it.
+ more to teach.
+ 
+ **Off-ramp.** "just give me the code" / "skip the explanation" → drop to normal delivery and
+-set `"mode": "normal"` in the state file.
++use the owner command in section 3 to save `"mode": "normal"`.
+ <!-- MENTOR-CARD-END -->
+ 
+ ## 3. Turning it on and off
+ 
+-State lives in the **user's home directory**, keyed by project path — never in the user's game
+-repository:
++godot-mentor owns the shared personal preference contract. Read [the preference definition and commands](references/preferences.md) before reading or changing state. It defines canonical paths, storage keys, collision checks, fields, historical acceptance, and authorized merges.
+ 
+-```
+-~/.godot-prompter/state/<first-16-hex-of-sha256(CANONICAL project path)>.json
+-```
+-
+-**Canonical path form — get this exactly right or the hook will not find the file.** Absolute,
+-**forward slashes**, native drive letter:
+-
+-| Platform | Canonical form |
+-|---|---|
+-| Windows | `C:/Users/you/game` — not `C:\Users\you\game`, and not `/c/Users/you/game` |
+-| macOS / Linux | `/home/you/game` |
+-
+-The same directory has two spellings on Windows: bash sees `/c/Users/you/game`, most tools see
+-`C:\Users\you\game`. Hashing the raw path yields a different key on each side and mentor mode
+-silently never restores. The hook normalizes with `cygpath -m`; match that form when you write.
+-
+-Compute the key exactly like the hook does:
+-
+-```bash
+-# $P is the canonical project path, e.g. C:/Users/you/game
+-printf '%s' "$P" | sha256sum | cut -c1-16      # or: shasum -a 256
+-```
++Resolve `GODOT_MENTOR_ROOT` from this installed SKILL.md directory. Run its absolute `scripts/preferences.ts` entrypoint from any working directory. Use `read PROJECT` before activation. After the user selects a level, use `merge PROJECT PATCH_JSON` to save mode, level, and language. Use the same command to set mode to normal when the user asks to stop teaching. Never edit preference JSON directly.
+ 
+-The failure mode is silent — a wrong key just means mentor mode never comes back — so verify the
+-file lands where the hook looks before relying on it.
++Ask for level once on activation when it is absent. Keep unknown metadata. Keep personal state under the user's home directory, never in a game repository. Read Godot version and renderer live from project.godot.
+ 
+-```json
+-{
+-  "project": "C:/Users/you/game",
+-  "mode": "mentor",
+-  "level": "beginner",
+-  "language": "gdscript"
+-}
+-```
+-
+-> `project` is shown in the Windows canonical form because that is the platform where getting it
+-> wrong fails silently. On macOS / Linux it is just the absolute path, e.g. `/home/you/game`.
+-
+-| Key | Values | Meaning |
+-|---|---|---|
+-| `project` | absolute path | Which project this state belongs to; guards hash collisions |
+-| `mode` | `mentor` \| `normal` | Whether the five beats apply |
+-| `level` | `beginner` \| `intermediate` | How much of Beat 1 and Beat 2 to spell out |
+-| `language` | `gdscript` \| `csharp` | Which example leads |
+-| `section_offer` | `declined` | Set when the user refuses the `## GodotPrompter` instructions section, so the hook stops offering it |
+-
+-**Why not in the project?** A teaching level is a per-*developer* preference. In-repo it would
+-be committed by default (Godot's `.gitignore` does not cover it), conflict on every pull between
+-developers at different levels, and require asking permission to create a directory in someone's
+-game repo. None of that arises in `$HOME`.
+-
+-**Godot version and renderer are deliberately NOT stored.** They are read live from
+-`project.godot` on every session start, so they cannot go stale after an engine upgrade.
+-
+-Ask for `level` **once**, on activation, then remember it. Never re-ask each turn. Merge into an
+-existing state file rather than clobbering unrelated keys.
+-
+-The SessionStart hook re-reads this file, so mentor mode survives `/clear` and compaction. It
+-does **not** reach subagents — `SessionStart` does not fire on subagent dispatch; a
+-`## GodotPrompter` section in the project's agent instructions file (`CLAUDE.md`, or `AGENTS.md` /
+-`GEMINI.md` in an agent-agnostic repo) is what subagents read. On Codex and Antigravity (no hooks)
+-this skill still works; it just does not self-restore after a reset.
++The shell SessionStart hook reads these preferences. The TypeScript hook currently does not restore mentor mode. This change does not add restoration behavior. Subagents still need the project's GodotPrompter instructions section.
+ 
+ ## 4. Calibrating depth
+ 
+diff --git a/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-mentor/contracts.json b/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-mentor/contracts.json
+new file mode 100644
+index 00000000..a8215310
+--- /dev/null
++++ b/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-mentor/contracts.json
+@@ -0,0 +1,21 @@
++{
++  "schemaVersion": "skill-contract-manifest/v1",
++  "produces": [
++    "godot-project-preferences/v1"
++  ],
++  "accepts": [
++    "godot-project-preferences/v1",
++    "godot-project-preferences-legacy/v1"
++  ],
++  "contracts": {
++    "godot-project-preferences/v1": "file:references/preferences.md",
++    "godot-project-preferences-legacy/v1": "file:references/preferences-legacy.md"
++  },
++  "upgrades": [
++    {
++      "from": "godot-project-preferences-legacy/v1",
++      "to": "godot-project-preferences/v1",
++      "procedure": "file:references/upgrade-preferences.md"
++    }
++  ]
++}
+diff --git a/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-mentor/references/preferences-legacy.md b/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-mentor/references/preferences-legacy.md
+new file mode 100644
+index 00000000..b2779aff
+--- /dev/null
++++ b/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-mentor/references/preferences-legacy.md
+@@ -0,0 +1,5 @@
++# Historical Godot project preferences
++
++The godot-mentor skill owns `godot-project-preferences-legacy/v1`. This identifier names an unversioned historical shape, not a produced output. No schemaVersion or schema field is present. The object has a canonical project field and at least one valid mode, level, language, or section_offer field. Allowed values and meanings match [current preferences](preferences.md). Unknown keys remain authored metadata.
++
++The explicit legacy detector accepts exactly this shape. Projectless refusal files cannot prove collision identity and are rejected. Noncanonical project paths require a user decision; do not silently relocate or rewrite them. An explicit legacy identifier is not supported on disk. Read-only operations preserve original bytes. An authorized merge uses the declared lossless upgrade before it applies the requested fields.
+diff --git a/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-mentor/references/preferences.md b/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-mentor/references/preferences.md
+new file mode 100644
+index 00000000..1a0dea78
+--- /dev/null
++++ b/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-mentor/references/preferences.md
+@@ -0,0 +1,54 @@
++# Godot project preferences v1
++
++The godot-mentor skill owns `godot-project-preferences/v1`. Use `scripts/preferences.ts` from the installed owner directory. Resolve that directory from its SKILL.md location. Commands accept any working directory and use the current user's home directory.
++
++## Identity and storage
++
++Canonicalize project paths lexically. Convert backslashes to forward slashes and Git Bash `/c/` prefixes to `C:/`. Uppercase the drive letter. Collapse repeated separators, dot segments, and parent segments. If this exposes a Git Bash drive prefix, convert that prefix too. Normalization must be idempotent: /tmp/../c/game and /c/game both become C:/game. Remove trailing separators except at filesystem roots. Require an absolute POSIX path or a native drive path. Reject UNC paths and NUL characters. Preserve component case, Unicode spelling, and symlink spelling. Do not resolve symlinks: project aliases deliberately have separate preference identities. Pass the project root, not a child directory.
++
++Validate each complete new record before opening its destination. Hash the UTF-8 canonical project path without a newline with SHA-256. Use the first 16 lowercase hexadecimal characters. Store `<key>.json` only under `~/.godot-prompter/state/`. The command rejects storage inside the selected project. Do not place personal preferences in a game repository.
++
++On every read and mutation, require exact equality between the stored `project` and requested canonical path. A filename match alone proves nothing. Reject collisions without overwriting or relocating the file. Refuse final-component symlinks, hard links, and nonregular files.
++
++## Content
++
++JSON object with `schemaVersion: godot-project-preferences/v1` and canonical `project`. At least one preference field must be present. Fields may be absent when only the instructions offer has been answered.
++
++| Field | Allowed values | Meaning when present | Meaning when absent |
++| --- | --- | --- | --- |
++| project | Canonical absolute path | Project identity and collision guard | Invalid |
++| mode | mentor, normal | Apply or stop the five teaching beats | Normal delivery |
++| level | beginner, intermediate | Teaching detail | Ask once when activating mentor mode |
++| language | gdscript, csharp | Leading example language, not project engine language | GDScript leads |
++| section_offer | declined | User refused the instructions section | No stored refusal; check instructions before offering |
++
++Unknown keys are developer-authored metadata. Preserve them, including nested values. Do not store engine version or renderer here. A `schema` field is not an alias for `schemaVersion`. Explicit unknown or malformed identities fail; they never use legacy detection. Numeric metadata must survive JSON parsing and serialization exactly; otherwise mutation stops. An `immutable: true` record can be read but cannot be changed.
++
++## Owner operations
++
++Run the installed entrypoint by absolute path; its mise shebang selects Bun. The shared skill-contracts skill must be installed with this owner.
++
++```sh
++"$GODOT_MENTOR_ROOT/scripts/preferences.ts" read "$PROJECT"
++"$GODOT_MENTOR_ROOT/scripts/preferences.ts" read "$PROJECT" section_offer
++# Only after the user asks to activate teaching and selects the level:
++"$GODOT_MENTOR_ROOT/scripts/preferences.ts" merge "$PROJECT" '{"mode":"mentor","level":"beginner","language":"gdscript"}'
++# Only after the user refuses the instructions section:
++"$GODOT_MENTOR_ROOT/scripts/preferences.ts" merge "$PROJECT" '{"section_offer":"declined"}'
++# Only after the user asks to stop teaching:
++"$GODOT_MENTOR_ROOT/scripts/preferences.ts" merge "$PROJECT" '{"mode":"normal"}'
++```
++
++`path PROJECT` prints the storage path. `read PROJECT` prints the stored object or JSON null when absent. A field read prints its value or an empty line when absent. Reads never add defaults or upgrade state. `merge` accepts only the four preference fields and their allowed values. It preserves all other keys. New records use v1. Existing records use the shared safe-upgrade writer before mutation. Output is the resulting stored object. Exit 0 means the operation completed; exit 1 means rejection or a reported persistence/cleanup error. Authorization comes from the calling workflow, not the command name.
++
++The shell project reader uses this command. Brainstorming uses it to read and save refusal. The TypeScript session hook does not currently restore mentor state; this contract does not change that behavior.
++
++## Inventory
++
++| Boundary | Input/output | Owner and validator | Compatibility and upgrades |
++| --- | --- | --- | --- |
++| Personal preference JSON | Mentor and brainstorming read/write; project reads | godot-mentor, scripts/state.ts | Current v1 and exactly detected unversioned legacy; declared legacy-to-v1 upgrade |
++| Owner stdout object | Stored preference object or null | Same owner and definition | No independent record family |
++| Field/path stdout | Plain command projection | Owner command | Not a persistent record |
++| Teaching prose, design examples, plans | Human guidance | Existing skills | No structural consumer; exempt |
++| project.godot and host hook envelopes | Existing external boundaries | Godot and host owners | Unchanged in this slice; no competing definition |
+diff --git a/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-mentor/references/upgrade-preferences.md b/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-mentor/references/upgrade-preferences.md
+new file mode 100644
+index 00000000..dff3b8b9
+--- /dev/null
++++ b/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-mentor/references/upgrade-preferences.md
+@@ -0,0 +1,7 @@
++# Upgrade historical preferences
++
++Procedure from `godot-project-preferences-legacy/v1` to `godot-project-preferences/v1`, owned by godot-mentor.
++
++Use the installed `scripts/owner.ts` adapter through the shared skill-contracts safeUpgrade API. Validate the legacy shape and canonical project identity first. Copy every existing field unchanged and add only `schemaVersion: godot-project-preferences/v1`. Compare preserved content without schemaVersion. Validate the destination before applying the authorized preference merge and before committing bytes. This procedure does not grant mutation authority.
++
++Only mutable personal state at the project-derived filename can be changed. Reject unknown identities, unsupported shapes, collisions, immutable records, and metadata that cannot round-trip. Rejections preserve the source bytes. Read-only operations never call this procedure. No bulk conversion is exposed by the preference command.
+diff --git a/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-mentor/scripts/owner.ts b/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-mentor/scripts/owner.ts
+new file mode 100644
+index 00000000..067bcb07
+--- /dev/null
++++ b/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-mentor/scripts/owner.ts
+@@ -0,0 +1,32 @@
++// The shared upgrade writer owns persistence; this adapter owns preference meaning.
++import { join, resolve } from "node:path";
++import { homedir } from "node:os";
++import { realpath } from "node:fs/promises";
++import type { UpgradeOwner } from "../../../../../../agent-core/skills/skill-contracts/scripts/upgrades.ts";
++import { current, legacy, parse, identity, validate, checked, patch, storageKey, canonicalProject } from "./state.ts";
++
++export default {
++  identify(content) { const value = parse(content); return Object.hasOwn(value, "schemaVersion") ? identity(value) : null; },
++  detectLegacy(content) { return validate(legacy, content) ? [legacy] : []; },
++  validate,
++  preservation(_contract, content) { const { schemaVersion, ...authored } = parse(content); return authored; },
++  async mutable(file, content) {
++    const value = parse(content);
++    if (typeof value.project !== "string" || canonicalProject(value.project) !== value.project) return false;
++    const directory = await realpath(join(homedir(), ".godot-prompter/state"));
++    return resolve(file) === join(directory, `${storageKey(value.project)}.json`) && value.immutable !== true;
++  },
++  destinations(operation) {
++    if (!["merge", "upgrade"].includes(operation)) throw new Error("Unsupported preference operation.");
++    return [current];
++  },
++  convert(procedure, from, to, content) {
++    if (procedure !== "file:references/upgrade-preferences.md" || from !== legacy || to !== current) throw new Error("Unsupported preference upgrade.");
++    return { content: JSON.stringify({ ...parse(content), schemaVersion: current }, null, 2) + "\n", lossless: true, requiresDecision: false };
++  },
++  mutate(operation, contract, content, request) {
++    if (operation !== "merge" || contract !== current || !request || typeof request !== "object" || !("project" in request) || typeof request.project !== "string" || !("patch" in request)) throw new Error("Merge requires project and patch.");
++    const value = checked(content, canonicalProject(request.project));
++    return JSON.stringify({ ...value, ...patch(request.patch) }, null, 2) + "\n";
++  },
++} satisfies UpgradeOwner;
+diff --git a/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-mentor/scripts/preferences.test.ts b/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-mentor/scripts/preferences.test.ts
+new file mode 100644
+index 00000000..b44c83d4
+--- /dev/null
++++ b/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-mentor/scripts/preferences.test.ts
+@@ -0,0 +1,117 @@
++// Exercise persisted state through the owner command, not adapter mock calls.
++import { test, expect } from "bun:test";
++import { mkdtemp, mkdir, readFile, writeFile, rm, symlink } from "node:fs/promises";
++import { tmpdir } from "node:os";
++import { join, resolve } from "node:path";
++import { createHash } from "node:crypto";
++
++async function fixture(run: (f: { project: string; home: string; file: string; command: (...args: string[]) => Promise<{ code: number; out: string }> }) => Promise<void>): Promise<void> {
++  const root = await mkdtemp(join(tmpdir(), "godot-preference-test-"));
++  const project = join(root, "game"), home = join(root, "home");
++  const directory = join(home, ".godot-prompter/state");
++  await mkdir(project, { recursive: true });
++  await mkdir(directory, { recursive: true });
++  const file = join(directory, createHash("sha256").update(project).digest("hex").slice(0, 16) + ".json");
++  async function command(...args: string[]): Promise<{ code: number; out: string }> {
++    const child = Bun.spawn([process.execPath, resolve(import.meta.dir, "preferences.ts"), ...args], { cwd: project, env: { ...process.env, HOME: home }, stdout: "pipe", stderr: "pipe" });
++    const [code, out] = await Promise.all([child.exited, new Response(child.stdout).text(), new Response(child.stderr).text()]);
++    return { code, out };
++  }
++  try { await run({ project, home, file, command }); } finally { await rm(root, { recursive: true, force: true }); }
++}
++
++test("new refusal remains personal and later activation preserves it", async () => fixture(async ({ project, file, command }) => {
++  expect(await command("read", project)).toEqual({ code: 0, out: "null\n" });
++  expect((await command("merge", project, '{"section_offer":"declined"}')).code).toBe(0);
++  expect((await command("merge", project + "/./", '{"mode":"mentor","level":"intermediate","language":"csharp"}')).code).toBe(0);
++  expect(JSON.parse(await readFile(file, "utf8"))).toEqual({ schemaVersion: "godot-project-preferences/v1", project, section_offer: "declined", mode: "mentor", level: "intermediate", language: "csharp" });
++}));
++
++for (const preferences of [{ mode: "mentor", level: "beginner", language: "gdscript" }, { section_offer: "declined" }]) {
++  test(`legacy ${Object.keys(preferences).join("/")} reads unchanged and upgrades only on merge`, async () => fixture(async ({ project, file, command }) => {
++    const original = JSON.stringify({ project, ...preferences, extra: { tags: ["keep", 42], text: "authored" } });
++    await writeFile(file, original);
++    expect((await command("read", project)).code).toBe(0);
++    expect(await readFile(file, "utf8")).toBe(original);
++    expect((await command("merge", project, '{"mode":"normal"}')).code).toBe(0);
++    expect(JSON.parse(await readFile(file, "utf8"))).toEqual({ project, ...preferences, extra: { tags: ["keep", 42], text: "authored" }, schemaVersion: "godot-project-preferences/v1", mode: "normal" });
++  }));
++}
++
++test("current merge preserves nested metadata and refusal", async () => fixture(async ({ project, file, command }) => {
++  await writeFile(file, JSON.stringify({ schemaVersion: "godot-project-preferences/v1", project, mode: "mentor", section_offer: "declined", extra: { nested: [true, null, "notes"] } }));
++  expect((await command("merge", project, '{"language":"csharp"}')).code).toBe(0);
++  expect(JSON.parse(await readFile(file, "utf8"))).toEqual({ schemaVersion: "godot-project-preferences/v1", project, mode: "mentor", section_offer: "declined", extra: { nested: [true, null, "notes"] }, language: "csharp" });
++}));
++
++test("explicit legacy tags reject reads and authorized merges without changing bytes", async () => fixture(async ({ project, file, command }) => {
++  const original = JSON.stringify({ schemaVersion: "godot-project-preferences-legacy/v1", project, mode: "mentor", extra: { authored: ["keep", 42] } }, null, 2) + "\n";
++  await writeFile(file, original);
++  expect((await command("read", project)).code).toBe(1);
++  expect(await readFile(file, "utf8")).toBe(original);
++  expect((await command("merge", project, '{"mode":"normal"}')).code).toBe(1);
++  expect(await readFile(file, "utf8")).toBe(original);
++}));
++
++test("unknown identities, collisions, invalid fields and unsafe metadata preserve bytes", async () => fixture(async ({ project, file, command }) => {
++  for (const value of [
++    { schemaVersion: "godot-project-preferences/v99", project, mode: "mentor" },
++    { schemaVersion: null, project, mode: "mentor" },
++    { project: project + "-other", mode: "mentor" },
++    { mode: "mentor" },
++    { project, mode: "expert" },
++    { project, mode: "mentor", immutable: true },
++  ]) {
++    const bytes = JSON.stringify(value);
++    await writeFile(file, bytes);
++    expect((await command("merge", project, '{"mode":"normal"}')).code).toBe(1);
++    expect(await readFile(file, "utf8")).toBe(bytes);
++    if (!("immutable" in value)) expect((await command("read", project)).code).toBe(1);
++  }
++  const bytes = `{"project":${JSON.stringify(project)},"mode":"mentor","large":9007199254740993}`;
++  await writeFile(file, bytes);
++  expect((await command("merge", project, '{"mode":"normal"}')).code).toBe(1);
++  expect(await readFile(file, "utf8")).toBe(bytes);
++  const valid = JSON.stringify({ project, mode: "mentor" });
++  await writeFile(file, valid);
++  expect((await command("merge", project, '{"project":"/different"}')).code).toBe(1);
++  expect(await readFile(file, "utf8")).toBe(valid);
++}));
++
++test("native and Git Bash spellings share keys; relative and UNC paths fail", async () => fixture(async ({ command }) => {
++  const native = await command("path", "c:\\Users\\you\\game\\..\\game\\");
++  expect(native.code).toBe(0);
++  expect(await command("path", "/c/Users/you/./game/")).toEqual(native);
++  expect((await command("path", "game")).code).toBe(1);
++  expect((await command("path", "\\\\server\\game")).code).toBe(1);
++}));
++
++test("parent segments exposing a drive prefix create readable canonical state", async () => fixture(async ({ home, command }) => {
++  for (const [input, canonical] of [
++    ["/tmp/../c/game", "C:/game"],
++    ["/var/../d/other/./game/", "D:/other/game"],
++    ["/tmp/../c/", "C:/"],
++    ["/tmp/../projects/game", "/projects/game"],
++  ]) {
++    const key = createHash("sha256").update(canonical).digest("hex").slice(0, 16);
++    const file = join(home, ".godot-prompter/state", key + ".json");
++    expect(await command("path", input)).toEqual(await command("path", canonical));
++    expect((await command("merge", input, '{"mode":"mentor"}')).code).toBe(0);
++    const expected = { schemaVersion: "godot-project-preferences/v1", project: canonical, mode: "mentor" };
++    expect(JSON.parse(await readFile(file, "utf8"))).toEqual(expected);
++    for (const spelling of [input, canonical]) {
++      const result = await command("read", spelling);
++      expect(result.code).toBe(0);
++      expect(JSON.parse(result.out)).toEqual(expected);
++    }
++  }
++}));
++
++test("symlink state cannot overwrite another file", async () => fixture(async ({ project, file, command }) => {
++  const target = file + ".other";
++  await writeFile(target, JSON.stringify({ project, mode: "mentor" }));
++  await symlink(target, file);
++  const original = await readFile(target, "utf8");
++  expect((await command("merge", project, '{"mode":"normal"}')).code).toBe(1);
++  expect(await readFile(target, "utf8")).toBe(original);
++}));
+diff --git a/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-mentor/scripts/preferences.ts b/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-mentor/scripts/preferences.ts
+new file mode 100755
+index 00000000..1e26015e
+--- /dev/null
++++ b/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-mentor/scripts/preferences.ts
+@@ -0,0 +1,69 @@
++#!/usr/bin/env -S mise x -- bun --install=fallback
++// One command serves mentor writes, brainstorming refusals, and project preference reads.
++import { mkdir, open, readFile, lstat, realpath } from "node:fs/promises";
++import { homedir } from "node:os";
++import { basename, join, relative, resolve, sep } from "node:path";
++import { safeUpgrade } from "../../../../../../agent-core/skills/skill-contracts/scripts/upgrades.ts";
++import { loadContracts } from "../../../../../../agent-core/skills/skill-contracts/scripts/contracts.ts";
++import { canonicalProject, storageKey, current, checked, parse, patch } from "./state.ts";
++
++async function main(): Promise<void> {
++  const [operation, rawProject, argument, ...extra] = process.argv.slice(2);
++  if (!rawProject || extra.length || !["path", "read", "merge"].includes(operation)) throw new Error("Usage: preferences.ts path PROJECT | read PROJECT [FIELD] | merge PROJECT PATCH_JSON");
++  const project = canonicalProject(rawProject);
++  const skill = resolve(import.meta.dir, "..");
++  await loadContracts(skill);
++  const directory = join(homedir(), ".godot-prompter/state");
++  const file = join(directory, `${storageKey(project)}.json`);
++  if (operation === "path") { if (argument) throw new Error("path takes only PROJECT."); console.log(file); return; }
++  if (operation === "merge") {
++    if (!argument) throw new Error("merge requires PATCH_JSON after user authorization.");
++    const changes = patch(parse(argument));
++    const content = JSON.stringify({ schemaVersion: current, project, ...changes }, null, 2) + "\n";
++    checked(content, project);
++    // Resolve existing ancestors before mkdir, so rejected storage creates no project state.
++    const physicalProject = await realpath(project).catch((error: NodeJS.ErrnoException) => {
++      if (error.code !== "ENOENT") throw error;
++      return project;
++    });
++    assertOutsideProject(physicalProject, await physicalTarget(directory));
++    await mkdir(directory, { recursive: true, mode: 0o700 });
++    assertOutsideProject(physicalProject, await realpath(directory));
++    try {
++      const output = await open(file, "wx", 0o600);
++      try { await output.writeFile(content); await output.sync(); } finally { await output.close(); }
++    } catch (error) {
++      if ((error as NodeJS.ErrnoException).code !== "EEXIST") throw error;
++      const result = await safeUpgrade({ skill, owner: "file:scripts/owner.ts", artifact: file, operation: "merge", request: { project, patch: changes } });
++      if (result.status !== "completed") throw new Error("Preference write persisted but cleanup failed.");
++    }
++  } else if (argument && !["mode", "level", "language", "section_offer"].includes(argument)) throw new Error("read FIELD must name a preference field.");
++  let content: string;
++  try {
++    const stat = await lstat(file);
++    if (!stat.isFile() || stat.nlink !== 1) throw new Error("Preferences must be a regular, non-symlink, singly linked file.");
++    content = await readFile(file, "utf8");
++  } catch (error) {
++    if ((error as NodeJS.ErrnoException).code === "ENOENT" && operation === "read") { console.log(argument ? "" : "null"); return; }
++    throw error;
++  }
++  const value = checked(content, project);
++  console.log(operation === "read" && argument ? value[argument] ?? "" : JSON.stringify(value));
++}
++
++async function physicalTarget(directory: string): Promise<string> {
++  try { return await realpath(directory); }
++  catch (error) {
++    if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
++    const parent = resolve(directory, "..");
++    if (parent === directory) throw error;
++    return join(await physicalTarget(parent), basename(directory));
++  }
++}
++
++function assertOutsideProject(project: string, directory: string): void {
++  const child = relative(project, directory);
++  if (!child.startsWith(`..${sep}`) && child !== "..") throw new Error("Preference storage must be outside the game project.");
++}
++
++if (import.meta.main) main().catch(error => { console.error(error instanceof Error ? error.message : "Preference operation failed."); process.exitCode = 1; });
+diff --git a/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-mentor/scripts/state.ts b/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-mentor/scripts/state.ts
+new file mode 100644
+index 00000000..09935370
+--- /dev/null
++++ b/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-mentor/scripts/state.ts
+@@ -0,0 +1,72 @@
++// Shared preference identity and validation. Readers never rewrite historical state.
++import { createHash } from "node:crypto";
++import { posix } from "node:path";
++
++export const current = "godot-project-preferences/v1";
++export const legacy = "godot-project-preferences-legacy/v1";
++export const fields = {
++  mode: ["mentor", "normal"],
++  level: ["beginner", "intermediate"],
++  language: ["gdscript", "csharp"],
++  section_offer: ["declined"],
++} as const;
++
++export function canonicalProject(input: string): string {
++  let value = input.replaceAll("\\", "/");
++  if (value.includes("\0")) throw new Error("Project path must not contain NUL characters.");
++  if (/^\/[a-zA-Z]\//.test(value)) value = `${value[1].toUpperCase()}:${value.slice(2)}`;
++  if (/^[a-zA-Z]:\//.test(value)) {
++    value = value[0].toUpperCase() + value.slice(1);
++    const tail = posix.normalize(value.slice(2));
++    return value.slice(0, 2) + (tail === "/" ? tail : tail.replace(/\/$/, ""));
++  }
++  if (!value.startsWith("/") || value.startsWith("//") || value.includes("\0")) throw new Error("Project must be an absolute POSIX or native drive path; UNC paths are unsupported.");
++  const normalized = posix.normalize(value);
++  return /^\/[a-zA-Z]\//.test(normalized) ? canonicalProject(normalized) : normalized.replace(/\/$/, "") || "/";
++}
++
++export function storageKey(project: string): string {
++  return createHash("sha256").update(canonicalProject(project), "utf8").digest("hex").slice(0, 16);
++}
++
++export function parse(content: string): Record<string, unknown> {
++  const value = JSON.parse(content, (_key: string, value: unknown, context?: { source?: string }) => {
++    // Refuse numeric spellings that JSON.stringify cannot preserve exactly.
++    if (typeof value === "number" && (!Number.isFinite(value) || !context?.source || JSON.stringify(value) !== context.source)) throw new Error("Preference metadata contains a number that cannot round-trip exactly.");
++    return value;
++  });
++  if (!value || typeof value !== "object" || Array.isArray(value)) throw new Error("Preferences must be a JSON object.");
++  return value;
++}
++
++export function identity(value: Record<string, unknown>): string {
++  if (!Object.hasOwn(value, "schemaVersion")) return legacy;
++  if (typeof value.schemaVersion !== "string") throw new Error("schemaVersion must be a supported contract identifier.");
++  return value.schemaVersion;
++}
++
++export function validate(contract: string, content: string): boolean {
++  const value = parse(content);
++  if (![current, legacy].includes(contract) || identity(value) !== contract || Object.hasOwn(value, "schema")) return false;
++  if (contract === legacy && Object.hasOwn(value, "schemaVersion")) return false;
++  if (typeof value.project !== "string" || canonicalProject(value.project) !== value.project) return false;
++  for (const [key, allowed] of Object.entries(fields)) {
++    if (Object.hasOwn(value, key) && !(allowed as readonly unknown[]).includes(value[key])) return false;
++  }
++  return Object.keys(fields).some(key => Object.hasOwn(value, key));
++}
++
++export function checked(content: string, project: string): Record<string, unknown> {
++  const value = parse(content);
++  if (!validate(identity(value), content)) throw new Error("Unsupported or invalid preference contract.");
++  if (value.project !== project) throw new Error("Preference project does not match the requested project; possible storage-key collision.");
++  return value;
++}
++
++export function patch(value: unknown): Record<string, unknown> {
++  if (!value || typeof value !== "object" || Array.isArray(value) || !Object.keys(value).length) throw new Error("Merge requires a nonempty preference object.");
++  for (const [key, item] of Object.entries(value)) {
++    if (!Object.hasOwn(fields, key) || !(fields[key as keyof typeof fields] as readonly unknown[]).includes(item)) throw new Error("Merge accepts only valid mode, level, language, or section_offer values.");
++  }
++  return value as Record<string, unknown>;
++}
+diff --git a/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/project/SKILL.md b/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/project/SKILL.md
+index bbe45ca6..3d129767 100644
+--- a/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/project/SKILL.md
++++ b/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/project/SKILL.md
+@@ -18,6 +18,10 @@ project's agent instructions mention GodotPrompter.
+ - `godot-mentor` — mentor-mode behaviour and per-project state.
+ - `godot-project-setup` — project structure and initial configuration.
+ 
++## Preference reader
++
++The shell hook uses [godot-mentor's preference owner](../godot-mentor/references/preferences.md) for reads and authorized refusal writes. Its produces list is empty for preferences; its accepts list names current and supported unversioned state independently. Read errors do not authorize rewriting the file. The TypeScript hook does not currently read or restore preferences; keep that behavior unchanged.
++
+ ## Session-start rules
+ 
+ - Run only when a `project.godot` file can be found.
+diff --git a/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/project/contracts.json b/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/project/contracts.json
+new file mode 100644
+index 00000000..6987e4f9
+--- /dev/null
++++ b/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/project/contracts.json
+@@ -0,0 +1,13 @@
++{
++  "schemaVersion": "skill-contract-manifest/v1",
++  "produces": [],
++  "accepts": [
++    "godot-project-preferences/v1",
++    "godot-project-preferences-legacy/v1"
++  ],
++  "contracts": {
++    "godot-project-preferences/v1": "file:../godot-mentor/references/preferences.md",
++    "godot-project-preferences-legacy/v1": "file:../godot-mentor/references/preferences-legacy.md"
++  },
++  "upgrades": []
++}
+diff --git a/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/project/scripts/session_start.sh b/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/project/scripts/session_start.sh
+index ec532d8f..64ce9df2 100755
+--- a/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/project/scripts/session_start.sh
++++ b/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/project/scripts/session_start.sh
+@@ -132,10 +132,7 @@ if [ -n "$GODOT_VERSION" ]; then
+ fi
+ 
+ # --- 4. Mentor mode (state lives in HOME, never in the user's repo) ---------------------------
+-# The state key must be identical whether bash or the agent computes it. Under Git Bash the
+-# same directory is "/c/Users/x/game" to bash but "C:\Users\x\game" to Node — hashing the raw
+-# path would produce two different keys and mentor mode would silently never restore on
+-# Windows. Canonical form: absolute, forward slashes, native drive letter (C:/Users/x/game).
++# Instruction-file paths must use native drive spelling outside Git Bash.
+ canonical_path() {
+   if command -v cygpath >/dev/null 2>&1; then
+     cygpath -m "$1"
+@@ -146,29 +143,14 @@ canonical_path() {
+ 
+ MENTOR_CARD=""
+ STATE_FILE=""
+-# Everything in this block is best-effort: a sanitized environment with no HOME, or a system
+-# with neither sha256sum nor shasum, must never cost the user the session card. Under `set -u`
+-# a bare ${HOME} aborts the whole hook, so it is defaulted explicitly.
++# The owner validates contract and project identity. Hook reads never upgrade state.
++PREFERENCES="${GODOT_ROOT}/godot-mentor/scripts/preferences.ts"
+ if [ -n "${HOME:-}" ]; then
+-  state_key="$(canonical_path "$PROJECT_ROOT")"
+-  state_hash=""
+-  if command -v sha256sum >/dev/null 2>&1; then
+-    state_hash="$(printf '%s' "$state_key" | sha256sum 2>/dev/null | cut -c1-16 || true)"
+-  elif command -v shasum >/dev/null 2>&1; then
+-    state_hash="$(printf '%s' "$state_key" | shasum -a 256 2>/dev/null | cut -c1-16 || true)"
+-  fi
+-  if [ -n "$state_hash" ]; then
+-    # Canonical HOME, not the raw one: the agent is told to WRITE this path, and under Git Bash
+-    # $HOME is "/c/Users/you" — a spelling every non-bash tool the agent might reach for fails on.
+-    STATE_FILE="$(canonical_path "$HOME")/.godot-prompter/state/${state_hash}.json"
+-    # Match the "mode" key specifically — a loose grep false-positives on
+-    # {"mode":"normal","last_mode":"mentor"}.
+-    if [ -f "$STATE_FILE" ] && grep -qE '"mode"[[:space:]]*:[[:space:]]*"mentor"' "$STATE_FILE"; then
+-      MENTOR_CARD="$(extract_card "${GODOT_ROOT}/godot-mentor/SKILL.md" 'MENTOR-CARD')"
+-      # Name the file in the injected card. After a /clear the agent has the card but NOT the
+-      # skill, so without this it cannot find the state file to honour the off-ramp.
+-      [ -n "$MENTOR_CARD" ] && MENTOR_CARD="${MENTOR_CARD}"$'\n\n'"Mentor state file for this project: \`${STATE_FILE}\`"
+-    fi
++  STATE_FILE="$("$PREFERENCES" path "$PROJECT_ROOT")" || STATE_FILE=""
++  if [ -n "$STATE_FILE" ] && mentor_mode="$("$PREFERENCES" read "$PROJECT_ROOT" mode)" \
++     && [ "$mentor_mode" = "mentor" ]; then
++    MENTOR_CARD="$(extract_card "${GODOT_ROOT}/godot-mentor/SKILL.md" 'MENTOR-CARD')"
++    [ -n "$MENTOR_CARD" ] && MENTOR_CARD="${MENTOR_CARD}"$'\n\n'"Mentor state file for this project: \`${STATE_FILE}\`. Change preferences only through the godot-mentor owner command."
+   fi
+ fi
+ 
+@@ -233,8 +215,8 @@ fi
+ # A refusal has to survive the session, or "offer once" is unenforceable: SessionStart fires again
+ # on every start, resume, /clear and compaction, and the agent has no memory of last time.
+ OFFER_DECLINED=""
+-if [ -n "$STATE_FILE" ] && [ -f "$STATE_FILE" ] \
+-   && grep -qE '"section_offer"[[:space:]]*:[[:space:]]*"declined"' "$STATE_FILE"; then
++if [ -n "$STATE_FILE" ] && section_offer="$("$PREFERENCES" read "$PROJECT_ROOT" section_offer)" \
++   && [ "$section_offer" = "declined" ]; then
+   OFFER_DECLINED=1
+ fi
+ 
+@@ -261,7 +243,7 @@ if [ -z "$OFFER_DECLINED" ] \
+       ;;
+   esac
+   if [ -n "$STATE_FILE" ]; then
+-    OFFER_LINE="${OFFER_LINE} If the user declines, do not ask again — merge \`\"section_offer\": \"declined\"\` into \`${STATE_FILE}\` (create the file and its directory if absent, and keep any existing keys), which suppresses this offer from the next session on."
++    OFFER_LINE="${OFFER_LINE} If the user declines, do not ask again. Use the installed godot-mentor owner command \`scripts/preferences.ts merge PROJECT '{\"section_offer\":\"declined\"}'\` by absolute path, with this project's canonical root. It validates identity and preserves existing keys. Do not edit \`${STATE_FILE}\` directly."
+   else
+     OFFER_LINE="${OFFER_LINE} Do not ask again if declined."
+   fi

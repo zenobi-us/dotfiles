@@ -1,0 +1,60 @@
+{
+  "Standards": {
+    "schemaVersion": "muxer-spawn/v2",
+    "runId": "60fbf2f1-3d8c-45d7-861e-445a22be9e5a",
+    "target": "t2xv",
+    "parentRunId": "c4047af3-5c78-4d97-bdf6-f81e7ace11a9",
+    "operationId": "60fbf2f1-3d8c-45d7-861e-445a22be9e5a",
+    "contextFile": "/var/home/zenobius/.local/state/result-delivery/runs/60fbf2f1-3d8c-45d7-861e-445a22be9e5a/context.json",
+    "deliveryContext": {
+      "schemaVersion": "result-delivery/v2",
+      "kind": "context",
+      "audience": "agent",
+      "mode": "artifact-reference",
+      "runId": "60fbf2f1-3d8c-45d7-861e-445a22be9e5a",
+      "operationId": "60fbf2f1-3d8c-45d7-861e-445a22be9e5a",
+      "target": {
+        "path": "/var/home/zenobius/.local/state/result-delivery/runs/60fbf2f1-3d8c-45d7-861e-445a22be9e5a/result.json",
+        "ref": "file:///var/home/zenobius/.local/state/result-delivery/runs/60fbf2f1-3d8c-45d7-861e-445a22be9e5a/result.json",
+        "schema": "review-axis/v1"
+      }
+    },
+    "resultTarget": {
+      "path": "/var/home/zenobius/.local/state/result-delivery/runs/60fbf2f1-3d8c-45d7-861e-445a22be9e5a/result.json",
+      "ref": "file:///var/home/zenobius/.local/state/result-delivery/runs/60fbf2f1-3d8c-45d7-861e-445a22be9e5a/result.json",
+      "schema": "review-axis/v1"
+    },
+    "muxer": "herdr-app",
+    "agent": "omp",
+    "depth": 2
+  },
+  "Spec": {
+    "schemaVersion": "muxer-spawn/v2",
+    "runId": "dd954f40-527e-4c2e-9b2e-0bd5bebdd595",
+    "target": "t2xw",
+    "parentRunId": "c4047af3-5c78-4d97-bdf6-f81e7ace11a9",
+    "operationId": "dd954f40-527e-4c2e-9b2e-0bd5bebdd595",
+    "contextFile": "/var/home/zenobius/.local/state/result-delivery/runs/dd954f40-527e-4c2e-9b2e-0bd5bebdd595/context.json",
+    "deliveryContext": {
+      "schemaVersion": "result-delivery/v2",
+      "kind": "context",
+      "audience": "agent",
+      "mode": "artifact-reference",
+      "runId": "dd954f40-527e-4c2e-9b2e-0bd5bebdd595",
+      "operationId": "dd954f40-527e-4c2e-9b2e-0bd5bebdd595",
+      "target": {
+        "path": "/var/home/zenobius/.local/state/result-delivery/runs/dd954f40-527e-4c2e-9b2e-0bd5bebdd595/result.json",
+        "ref": "file:///var/home/zenobius/.local/state/result-delivery/runs/dd954f40-527e-4c2e-9b2e-0bd5bebdd595/result.json",
+        "schema": "review-axis/v1"
+      }
+    },
+    "resultTarget": {
+      "path": "/var/home/zenobius/.local/state/result-delivery/runs/dd954f40-527e-4c2e-9b2e-0bd5bebdd595/result.json",
+      "ref": "file:///var/home/zenobius/.local/state/result-delivery/runs/dd954f40-527e-4c2e-9b2e-0bd5bebdd595/result.json",
+      "schema": "review-axis/v1"
+    },
+    "muxer": "herdr-app",
+    "agent": "omp",
+    "depth": 2
+  }
+}
