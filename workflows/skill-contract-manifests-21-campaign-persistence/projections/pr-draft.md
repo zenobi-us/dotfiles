@@ -1,7 +1,7 @@
 ---
 schemaVersion: worktree-pr-draft/v1
 workflow_id: skill-contract-manifests-21-campaign-persistence
-receipt_id: fix-complete-0027
+receipt_id: review-complete-0030
 source_commit: 57285f1ff17ff58c3a9cd7510c29555a739317b1
 source_tree: 6a0ca608085c4b9a469732912901f851ed0b915b
 ---
@@ -12,7 +12,7 @@ source_tree: 6a0ca608085c4b9a469732912901f851ed0b915b
 Branch: feature/skill-contract-manifests-21-campaign-persistence. Base: master.
 Commit: 57285f1ff17ff58c3a9cd7510c29555a739317b1. Tree: 6a0ca608085c4b9a469732912901f851ed0b915b.
 The clean source descends from reviewed a8c8b7e38483706ed8cc92a875f87a090cf512c0.
-P-008 is the only selected finding. The fix is a resolution claim that needs a new independent formal review. No SUCCESS verdict applies to this source.
+Independent review review-0029 confirms all twelve earlier IDs, including P-008, resolved on this source, but returns FAILURE for new P-009. Fix P-009 before another review. No SUCCESS verdict applies.
 
 ## Full feature context
 
@@ -78,4 +78,15 @@ Produced: events/fix-0026.yaml, artifacts/snapshots/pr-draft-fix-0026.md, artifa
 
 The first parent harness incorrectly expected v1 creation to save v1 bytes; creation actually produces declared v2. Its bare assertion failed and its temporary full logs were not retained. [Honest error record](../artifacts/evidence/parent-fix-harness-error-0027.json) preserves that limit. Corrected proof passes with full logs; no source defect is inferred from the harness error.
 
-No static typecheck or live GM claim. Ticket remains claimed. No merge, rebase, push or completion. Fresh formal review is required because source changed.
+No static typecheck or live GM claim. Ticket remains claimed. No merge, rebase, push or completion. Current review review-0029 is FAILURE; fix P-009 before another independent review.
+
+
+## Independent review: review-0029
+
+- **Verdict:** FAILURE on `57285f1ff17ff58c3a9cd7510c29555a739317b1`, tree `6a0ca608085c4b9a469732912901f851ed0b915b`, reviewed `2026-12-01T08:29:38.628Z`. [Artifact](../artifacts/reviews/review-review-0029.md), [result](../events/review-0029.yaml), [completion](../events/review-complete-0030.yaml).
+- **Standards:** No hard violations; one low nonblocking duplication heuristic. **Spec source axis:** No findings. **Main runtime:** P-009 (medium), NO ADR. Accepted INTERNAL_STATE bodies cannot persist a gauge-only change while retaining an existing opaque heading. Plain controls save; rejected writes preserve bytes and print no state. Full finding remains only in the immutable artifact.
+- **Prior findings:** All twelve earlier IDs, including P-008, resolved on this exact source. Four historical review artifacts and all prior receipts/snapshots remain unchanged.
+- **Validation:** Suite once: 10 tests / 692 assertions. Manifest and v1/v2 resolution pass. Reviewer records 191 campaign commands, 293 checks and 12 targeted reproduction commands; passing continued-harness exit does not remove P-009. [Parent nine-command smoke](../artifacts/evidence/parent-review-smoke-0030.json) passes exact create/reload, privacy, hooks and stale-write boundaries. Full three-dot/direct diff equality is independently verified.
+- **Limits:** No static typecheck or live GM. Axes use explicit human contexts and unversioned prose under parent transport amendment. A supplementary Standards correction turn hit a provider limit; no retry or missing result is claimed. Both complete diff forms are byte-identical, so full scope remains covered.
+- **Lifecycle:** Formal delivery acknowledged; main and both manual axis terminals closed. All eight main-run-owned process identities independently observed stopped. Ticket verdict appended without claim change. Source clean and unchanged. No merge, rebase, push or completion.
+- **Next:** Fix P-009, then review the changed source in a new independent session.

@@ -1,0 +1,230 @@
+{
+  "source_commit": "57285f1ff17ff58c3a9cd7510c29555a739317b1",
+  "source_tree": "6a0ca608085c4b9a469732912901f851ed0b915b",
+  "review_receipt": "review-0029",
+  "executed_at": "2026-12-01T19:00:21.893041+10:30",
+  "commands": [
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "mq",
+        "--allow-http-import",
+        "--no-lockfile",
+        "-I",
+        "raw",
+        "-F",
+        "raw",
+        "import \"github.com/harehare/okf.mq\" | . | replace(., \"[Brief recap of what just happened]\", \"PUBLIC_RECAP_REVIEW5\\n### Next Session Hooks\\nSee ## Next Session Hooks\") | replace(., \"- [Unresolved threat]\\n- [Opportunity]\\n- [Character thread]\\n- [Approaching consequence]\\n\\n\", \"- The gate is shut.\\n<!-- REVIEW5_HOOK_PRIVATE\\n## Current Situation\\n-->\\n\\n\") | replace(., \"<!-- INTERNAL_STATE\\n\", \"<!-- REVIEW5_OPAQUE_PRIVATE\\n## Header-private heading\\n-->\\n<!-- INTERNAL_STATE\\n\") | add(., \"\\n### Current Situation\\nSee ## Current Situation\\nREVIEW5_LORE_PRIVATE\\n\")",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/examples/campaign-v2.md",
+        "-o",
+        "/tmp/campaign-parent-review5-0030-lfv_tb24/draft.md",
+        "--no-clobber"
+      ],
+      "cwd": "/tmp/campaign-parent-review5-0030-lfv_tb24",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "create",
+        "parent-review5",
+        "/tmp/campaign-parent-review5-0030-lfv_tb24/draft.md"
+      ],
+      "cwd": "/tmp/campaign-parent-review5-0030-lfv_tb24",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "Campaign created.\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "read",
+        "parent-review5",
+        "--gm"
+      ],
+      "cwd": "/tmp/campaign-parent-review5-0030-lfv_tb24",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "<!-- schemaVersion: ttrpg-campaign/v2 -->\n# Ash Harbour - Session Summary\n\n**Character:** [Name]\n**Location:** [Current place]\n**Session:** [X]\n**Universe:** [Name or \"Custom\"]\n**Adult Mode:** disabled\n\n## Current Situation\nPUBLIC_RECAP_REVIEW5\n### Next Session Hooks\nSee ## Next Session Hooks\n\n<!-- REVIEW5_OPAQUE_PRIVATE\n## Header-private heading\n-->\n<!-- INTERNAL_STATE\nGAUGES:\n  stress: [0-100]\n  fragmentation: [0-100]\n  morality: [-100 to +100]\n  desire: [0-100 or N/A]\n\nSETTINGS:\n  adult_mode: false\n  last_saved: [ISO timestamp]\n-->\n\n## Player Character\n<!-- PC_START -->\n**Name:** [Name]\n**Origin:** [Background]\n**Appearance:** [Visual identity]\n**Motivation:** [Drive]\n**Moral Line:** [Won't cross]\n**Hidden Weakness:** [Vulnerability]\n<!-- PC_END -->\n\n## World State\n<!-- FACTION_START -->\n- **[Faction]** | Power: [X]/10 | Attitude: [Hostile/Neutral/Friendly] | Territory: [Area]\n<!-- FACTION_END -->\n\n## Companions\n<!-- COMPANION_START -->\n- **[Name]** | Trust: [X]/10 | Status: [Alive/Injured/Missing] | Location: [With player/Elsewhere]\n  - Last interaction: [Note]\n  - Hidden agenda: [What player doesn't know]\n<!-- COMPANION_END -->\n\n## NPC-NPC Relationships\n<!-- NPC_NPC_START -->\n- **[NPC A]** \u2194 **[NPC B]**: [Type] - [Note]\n<!-- NPC_NPC_END -->\n\n## Locations Discovered\n<!-- LOCATION_START -->\n- **[Location]** | Status: [Safe/Dangerous/Unknown] | Owner: [Faction/NPC]\n  - NPCs present: [Who]\n  - Secrets: [Undiscovered]\n<!-- LOCATION_END -->\n\n## Active Objectives\n<!-- QUEST_START -->\n- **[Objective]** | Type: [Main/Side/Personal] | Status: [Active/Complete/Failed]\n  - Goal: [What]\n  - Stakes: [What's at risk]\n  - Progress: [Current state]\n<!-- QUEST_END -->\n\n## Inventory & Resources\n<!-- INVENTORY_START -->\n**Currency:** [Amount]\n**Key Items:** [List with significance]\n**Weapons/Gear:** [Equipment and condition]\n<!-- INVENTORY_END -->\n\n## Key Decisions & Consequences\n<!-- CONSEQUENCE_START -->\n1. **[Decision]**\n   - World: [Effect]\n   - Relationships: [Effect]\n   - Delayed: [What comes next]\n<!-- CONSEQUENCE_END -->\n\n## Pending Consequences\n<!-- DELAYED_START -->\n- **Session [X]:** [Trigger] \u2192 [Effect]\n<!-- DELAYED_END -->\n\n## Safety Settings\n**Lines:** [Topics never included]\n**Veils:** [Topics off-screen only]\n\n## Next Session Hooks\n- The gate is shut.\n<!-- REVIEW5_HOOK_PRIVATE\n## Current Situation\n-->\n\n## GM Notes\nThe temple schema: seven doors surround a pit.\n\n### Current Situation\nSee ## Current Situation\nREVIEW5_LORE_PRIVATE\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "read",
+        "parent-review5"
+      ],
+      "cwd": "/tmp/campaign-parent-review5-0030-lfv_tb24",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "# Ash Harbour - Session Summary\n**Character:** [Name]\n**Location:** [Current place]\n**Session:** [X]\n**Universe:** [Name or \"Custom\"]\n**Adult Mode:** disabled\n\n## Current Situation\nPUBLIC_RECAP_REVIEW5\n### Next Session Hooks\nSee ## Next Session Hooks\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "mq",
+        "--allow-http-import",
+        "--no-lockfile",
+        "-I",
+        "raw",
+        "-F",
+        "raw",
+        "import \"github.com/harehare/okf.mq\" | replace(., \"- The gate is shut.\\n<!-- REVIEW5_HOOK_PRIVATE\\n## Current Situation\\n-->\\n\\n\", \"- The gate is open.\\n<!-- REVIEW5_HOOK_PRIVATE\\n## Current Situation\\n-->\\n\\n\")",
+        "/tmp/campaign-parent-review5-0030-lfv_tb24/draft.md",
+        "-o",
+        "/tmp/campaign-parent-review5-0030-lfv_tb24/expected.md",
+        "--no-clobber"
+      ],
+      "cwd": "/tmp/campaign-parent-review5-0030-lfv_tb24",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "update",
+        "parent-review5",
+        "/tmp/campaign-parent-review5-0030-lfv_tb24/request.json"
+      ],
+      "cwd": "/tmp/campaign-parent-review5-0030-lfv_tb24",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "Campaign saved.\n",
+      "stderr": "",
+      "request": {
+        "section": "Next Session Hooks",
+        "expected": "- The gate is shut.\n<!-- REVIEW5_HOOK_PRIVATE\n## Current Situation\n-->\n\n",
+        "text": "- The gate is open.\n<!-- REVIEW5_HOOK_PRIVATE\n## Current Situation\n-->\n\n"
+      }
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "read",
+        "parent-review5",
+        "--gm"
+      ],
+      "cwd": "/tmp/campaign-parent-review5-0030-lfv_tb24",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "<!-- schemaVersion: ttrpg-campaign/v2 -->\n# Ash Harbour - Session Summary\n\n**Character:** [Name]\n**Location:** [Current place]\n**Session:** [X]\n**Universe:** [Name or \"Custom\"]\n**Adult Mode:** disabled\n\n## Current Situation\nPUBLIC_RECAP_REVIEW5\n### Next Session Hooks\nSee ## Next Session Hooks\n\n<!-- REVIEW5_OPAQUE_PRIVATE\n## Header-private heading\n-->\n<!-- INTERNAL_STATE\nGAUGES:\n  stress: [0-100]\n  fragmentation: [0-100]\n  morality: [-100 to +100]\n  desire: [0-100 or N/A]\n\nSETTINGS:\n  adult_mode: false\n  last_saved: [ISO timestamp]\n-->\n\n## Player Character\n<!-- PC_START -->\n**Name:** [Name]\n**Origin:** [Background]\n**Appearance:** [Visual identity]\n**Motivation:** [Drive]\n**Moral Line:** [Won't cross]\n**Hidden Weakness:** [Vulnerability]\n<!-- PC_END -->\n\n## World State\n<!-- FACTION_START -->\n- **[Faction]** | Power: [X]/10 | Attitude: [Hostile/Neutral/Friendly] | Territory: [Area]\n<!-- FACTION_END -->\n\n## Companions\n<!-- COMPANION_START -->\n- **[Name]** | Trust: [X]/10 | Status: [Alive/Injured/Missing] | Location: [With player/Elsewhere]\n  - Last interaction: [Note]\n  - Hidden agenda: [What player doesn't know]\n<!-- COMPANION_END -->\n\n## NPC-NPC Relationships\n<!-- NPC_NPC_START -->\n- **[NPC A]** \u2194 **[NPC B]**: [Type] - [Note]\n<!-- NPC_NPC_END -->\n\n## Locations Discovered\n<!-- LOCATION_START -->\n- **[Location]** | Status: [Safe/Dangerous/Unknown] | Owner: [Faction/NPC]\n  - NPCs present: [Who]\n  - Secrets: [Undiscovered]\n<!-- LOCATION_END -->\n\n## Active Objectives\n<!-- QUEST_START -->\n- **[Objective]** | Type: [Main/Side/Personal] | Status: [Active/Complete/Failed]\n  - Goal: [What]\n  - Stakes: [What's at risk]\n  - Progress: [Current state]\n<!-- QUEST_END -->\n\n## Inventory & Resources\n<!-- INVENTORY_START -->\n**Currency:** [Amount]\n**Key Items:** [List with significance]\n**Weapons/Gear:** [Equipment and condition]\n<!-- INVENTORY_END -->\n\n## Key Decisions & Consequences\n<!-- CONSEQUENCE_START -->\n1. **[Decision]**\n   - World: [Effect]\n   - Relationships: [Effect]\n   - Delayed: [What comes next]\n<!-- CONSEQUENCE_END -->\n\n## Pending Consequences\n<!-- DELAYED_START -->\n- **Session [X]:** [Trigger] \u2192 [Effect]\n<!-- DELAYED_END -->\n\n## Safety Settings\n**Lines:** [Topics never included]\n**Veils:** [Topics off-screen only]\n\n## Next Session Hooks\n- The gate is open.\n<!-- REVIEW5_HOOK_PRIVATE\n## Current Situation\n-->\n\n## GM Notes\nThe temple schema: seven doors surround a pit.\n\n### Current Situation\nSee ## Current Situation\nREVIEW5_LORE_PRIVATE\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "read",
+        "parent-review5"
+      ],
+      "cwd": "/tmp/campaign-parent-review5-0030-lfv_tb24",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "# Ash Harbour - Session Summary\n**Character:** [Name]\n**Location:** [Current place]\n**Session:** [X]\n**Universe:** [Name or \"Custom\"]\n**Adult Mode:** disabled\n\n## Current Situation\nPUBLIC_RECAP_REVIEW5\n### Next Session Hooks\nSee ## Next Session Hooks\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "update",
+        "parent-review5",
+        "/tmp/campaign-parent-review5-0030-lfv_tb24/request.json"
+      ],
+      "cwd": "/tmp/campaign-parent-review5-0030-lfv_tb24",
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout": "",
+      "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n",
+      "request": {
+        "section": "Next Session Hooks",
+        "expected": "- The gate is shut.\n<!-- REVIEW5_HOOK_PRIVATE\n## Current Situation\n-->\n\n",
+        "text": "- The gate is open.\n<!-- REVIEW5_HOOK_PRIVATE\n## Current Situation\n-->\n\n"
+      }
+    }
+  ],
+  "limits": "Isolated synthetic actual CLI scenario, not live GM execution or static typecheck.",
+  "status": "passed",
+  "checks": [
+    "Create and GM reload preserve exact full bytes",
+    "Deeper and inline headings before/after actual sections do not match section names",
+    "Private comment headings do not select sections",
+    "Public projection excludes all private markers and hooks",
+    "Hooks update preserves existing opaque comment, following GM Notes and unrelated bytes",
+    "Stale request rejects with no stdout or write"
+  ],
+  "cleanup": "All synthetic campaigns, requests and expected documents removed.",
+  "diff_equivalence": [
+    {
+      "argv": [
+        "git",
+        "diff",
+        "880c3969b69af04489882bf1d973d94a7bd48593...57285f1ff17ff58c3a9cd7510c29555a739317b1",
+        "--",
+        "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence",
+      "exit_code": 0,
+      "bytes": 81484,
+      "sha256": "79421715ce14d0f64edea6abc48db4266d1d730b6e7f703d29add0a8e1336bf8"
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "880c3969b69af04489882bf1d973d94a7bd48593",
+        "57285f1ff17ff58c3a9cd7510c29555a739317b1",
+        "--",
+        "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence",
+      "exit_code": 0,
+      "bytes": 81484,
+      "sha256": "79421715ce14d0f64edea6abc48db4266d1d730b6e7f703d29add0a8e1336bf8"
+    }
+  ]
+}
