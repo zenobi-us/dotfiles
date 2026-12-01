@@ -1,76 +1,81 @@
 ---
 schemaVersion: worktree-pr-draft/v1
 workflow_id: skill-contract-manifests-21-campaign-persistence
-receipt_id: review-complete-0024
-source_commit: a8c8b7e38483706ed8cc92a875f87a090cf512c0
-source_tree: a0de2f71dd385d52c070387f2c98066865aaa4c0
+receipt_id: fix-complete-0027
+source_commit: 57285f1ff17ff58c3a9cd7510c29555a739317b1
+source_tree: 6a0ca608085c4b9a469732912901f851ed0b915b
 ---
-# Campaign persistence fix — attempt 3
+# Campaign persistence fix — attempt 4
 
-## Source
+## Current source and status
 
 Branch: feature/skill-contract-manifests-21-campaign-persistence. Base: master.
-Source commits: 34f62e66, 01dccb90 and a8c8b7e3. Source is clean and descends from the reviewed a0d1887d776ebf1550754913a1de6507c1db1d07.
+Commit: 57285f1ff17ff58c3a9cd7510c29555a739317b1. Tree: 6a0ca608085c4b9a469732912901f851ed0b915b.
+The clean source descends from reviewed a8c8b7e38483706ed8cc92a875f87a090cf512c0.
+P-008 is the only selected finding. The fix is a resolution claim that needs a new independent formal review. No SUCCESS verdict applies to this source.
 
-## Resolution claims
+## Full feature context
 
-- S-003: resolved by comment-masked visible section selection, retaining original extraction bytes.
-- P-007: resolved by exact expected-content checks and bounded Next Session Hooks replacement with verbatim opaque comment retention.
-- P-006: resolved by a default-player-projection-only resume template and private GM reload instructions.
+The ttrpg-gm owner persists complete campaign Markdown through scripts/campaign.ts. Creation produces ttrpg-campaign/v2. Readers accept complete unversioned ttrpg-campaign/v1 and declared v2 without changing bytes. The public manifest declares production and acceptance separately and resolves the authoritative owner definitions. Explicit upgrade and authorized mutation use only the declared lossless v1-to-v2 conversion.
 
-Independent review review-0023 confirms all eleven prior finding IDs resolved on this source, but returns FAILURE for new P-008. Fix P-008 before another fresh review. Earlier artifacts and events remain authoritative for their original sources.
+Default reads expose only the validated title, visible metadata and public Current Situation. Explicit GM reads return the exact private saved bytes. Authorized updates require exact expected content and preserve unrelated narrative, hidden state, safety settings and unknown sections. Identity ambiguity, malformed structure, stale writes and delimiter injections fail without changing the save. Extracted .skill packages load the authoritative installed shared runtime through SKILL_CONTRACTS_ROOT.
 
-## Changed files
+The previous eleven resolution claims remain preserved: S-001, P-001, P-002, P-003, S-002, R-001, P-005, P-004, S-003, P-006 and P-007. They cover title/metadata privacy, installed runtime, narrative identity, exact adult header/SETTINGS changes, unique safety fields, private corruption recovery, comment-aware boundaries, public-only resume, and bounded hooks with retained comments and following unknown sections.
 
-- `mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/CHANGELOG.md`
-- `mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/SKILL.md`
-- `mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/contracts/campaign-v1.json`
-- `mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/contracts/campaign-v2.json`
+## P-008 resolution claim
+
+The private section locator now selects and counts complete line-start level-two headings in comment-masked content. Deeper headings and inline occurrences do not match, including occurrences before the real section. Header field and public header boundaries use that same locator. The mask and original extraction offsets remain unchanged. Real duplicate, missing and reversed required sections still fail.
+
+No new Markdown dialect, shared abstraction, compatibility shim, contract version or unrelated runtime change was added. No ADR applies.
+
+## Changed files in this fix
+
 - `mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign-owner.ts`
 - `mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.test.ts`
-- `mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts`
 - `mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/session-management.md`
+- `mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/CHANGELOG.md`
 
-## Validation
+The source commit is fix: skill-contract-manifests-21-campaign-persistence headings. Only these four owner files remain in it. Own hook-generated global bundle bumps were removed before the final target was pinned.
 
-Final commit: a8c8b7e38483706ed8cc92a875f87a090cf512c0. Final tree: a0de2f71dd385d52c070387f2c98066865aaa4c0.
+## Validation on this exact source
 
-- Scoped campaign command suite: 9 pass, 0 fail, 638 assertions.
-- Public manifest validation and public v1/v2 resolution: all exit 0.
-- Final synthetic command proof: 79 commands and two walkthroughs. Both supported inputs exercised through real create/read/update/upgrade. Reads preserve exact bytes; upgrades add only the declared prefix. Hooks preserve unrelated bytes and opaque comments; stale, structural, identity and delimiter injections reject.
-- Actual package.ts archive creation/extraction and installed SKILL_CONTRACTS_ROOT commands pass. Missing and invalid runtimes leave saves unchanged.
-- Resume walkthrough fills the corrected template from default player output only. Private gauge, companion, faction and pending markers remain private.
-- Standards and Spec source-only auxiliary checks report no findings. Both owned sessions are acknowledged, removed and independently observed stopped.
+- Owner suite ran once after the final edits and source-only checks: 10 tests pass, 0 fail, 692 assertions.
+- Public owner manifest validation and v1/v2 resolution all exit 0. The installed worktree manifest also validates.
+- Final isolated synthetic proof runs 114 real commands. Both v1/v2 inputs accept deeper and inline occurrences before/after real boundaries through create, default read, private GM read, update and upgrade.
+- Full reads preserve exact saved bytes. V1 upgrades add only the declared identity prefix. Location and hooks updates replace only the selected bytes. Opaque private headings, retained hook comments and following unknown sections survive.
+- Public/private sentinel separation holds. True duplicate, missing and reversed sections, stale writes and injected headings reject with no stdout and no save changes.
+- Actual package.ts creates a .skill archive. Extraction and create/read/update from outside the repository pass with the documented installed SKILL_CONTRACTS_ROOT. The suite covers both versions and missing/invalid runtimes.
+- Fresh source-only Standards and Spec axes report no findings for this commit/tree. They are auxiliary checks, not formal worktree approval. Their deliveries are acknowledged. Resource observations remain in the auxiliary artifact.
 
-Full logs: ../artifacts/evidence/fix-0020/final-source-validation.json and ../artifacts/evidence/fix-0020/final-source-command-smoke.json. Auxiliary records: ../artifacts/evidence/fix-0020/final-auxiliary.json.
+Evidence: [validation](../artifacts/evidence/fix-0026/validation.json), [final command proof](../artifacts/evidence/fix-0026/command-smoke.json), [precommit proof](../artifacts/evidence/fix-0026/precommit-smoke.json), [harness and limits](../artifacts/evidence/fix-0026/acceptance.json), [auxiliary checks](../artifacts/evidence/fix-0026/auxiliary.json), and [history checksums](../artifacts/evidence/fix-0026/history-preservation.json).
 
-## Limits and retained errors
+## Historical formal reviews
 
-No live GM execution, resume engine or static typechecking is claimed. The TypeScript installation prerequisite remains unavailable. The initial precommit smoke harness used hooks-to-EOF rather than the next visible heading; its rejection is retained in precommit-smoke.json. Correcting that harness produced passing precommit and final proofs. The first auxiliary deliveries predate final edits and remain retained. Two fresh final-source axes bind commit a8c8b7e38483706ed8cc92a875f87a090cf512c0 and diff SHA256 96574ae85dd90b3fe99d748bae30d7270c21d053d7f25942a3737ff322ce8de4; both report no findings. The final boundary guard rejects nonempty unterminated hook replacements when another section follows. The commit hook initially generated bundle version bumps; they were removed before the final source commits. No global-version changes remain.
+All four reviews remain authoritative only for their original source. No historical event, review or snapshot is rewritten.
 
-## Canonical references
+| Review | Verdict | Immutable artifact |
+| --- | --- | --- |
+| review-0005 | FAILURE | [review-review-0005.md](../artifacts/reviews/review-review-0005.md) |
+| review-0011 | FAILURE | [review-review-0011.md](../artifacts/reviews/review-review-0011.md) |
+| review-0017 | FAILURE | [review-review-0017.md](../artifacts/reviews/review-review-0017.md) |
+| review-0023 | FAILURE | [review-review-0023.md](../artifacts/reviews/review-review-0023.md) |
 
-Consumed: events/fix-start-0019.yaml, events/review-0017.yaml, events/review-complete-0018.yaml and artifacts/reviews/review-review-0017.md.
-Produced: events/fix-0020.yaml, artifacts/snapshots/pr-draft-fix-0020.md, artifacts/evidence/fix-0020/, manifest.yaml and projections/.
+The first three reviews led to the eleven retained fixes. Review-0023 confirmed those fixes and selected P-008. Its actual failure reproduction is the accepted baseline; this fixer did not rerun the known pre-fix failures.
 
-Parent completion: [fix-complete-0021](../events/fix-complete-0021.yaml). Typed delivery acknowledged; main and auxiliary terminals closed; owned-process shutdown independently confirmed. Parent 52-command proof passes on the exact clean source. Workflow metadata published locally. Review review-0023 now records FAILURE for P-008; no merge, push or ticket completion.
+## Limits and ownership
 
+No static typecheck or live GM execution is claimed. The known TypeScript installation prerequisite remains unavailable. No formal review, merge, rebase, push, tracker mutation, claim transfer or ticket completion occurred. The original parent retains the claim. Typed delivery is acknowledged; main and auxiliary sessions are closed with confirmed shutdown. Parent completion is fix-complete-0027.
 
-## Review history
+## Canonical inputs and outputs
 
-- [review-0005](../events/review-0005.yaml): FAILURE on 0e94094fd2a33de6396b4954f08f3f1ef0a550cc; [immutable artifact](../artifacts/reviews/review-review-0005.md).
-- [review-0011](../events/review-0011.yaml): FAILURE on 964fd6f25026b5f2ab55fca4a726d2ef1566157a; [immutable artifact](../artifacts/reviews/review-review-0011.md).
-- [review-0017](../events/review-0017.yaml): FAILURE on a0d1887d776ebf1550754913a1de6507c1db1d07; [immutable artifact](../artifacts/reviews/review-review-0017.md). All eight earlier IDs resolved on that reviewed source; its three new IDs are addressed by this fix.
-
-All historical events and immutable snapshots are retained. None of these verdicts approves the new source.
+Consumed: events/fix-start-0025.yaml, events/review-0023.yaml, events/review-complete-0024.yaml, events/implementation-0002.yaml, events/fix-0020.yaml, events/fix-complete-0021.yaml, artifacts/snapshots/pr-draft-fix-0020.md and owner-request-4 evidence.
+Produced: events/fix-0026.yaml, artifacts/snapshots/pr-draft-fix-0026.md, artifacts/evidence/fix-0026/, manifest.yaml, projections/latest-status.yaml, projections/pr-draft.md and projections/implementation-log.md.
 
 
-## Independent review: review-0023
+## Parent completion: fix-complete-0027
 
-- **Verdict:** FAILURE at `a8c8b7e38483706ed8cc92a875f87a090cf512c0` on `2026-12-01T05:42:40.748Z`. [Artifact](../artifacts/reviews/review-review-0023.md), [result](../events/review-0023.yaml), [completion](../events/review-complete-0024.yaml).
-- **Standards:** No blockers. **Spec:** P-008 (medium), NO ADR. Unanchored section matching rejects valid deeper headings and inline narrative. Full finding and reproduction remain in the immutable artifact.
-- **Prior findings:** All eleven previous IDs resolved on this exact source. Three historical review artifacts and all snapshots remain unchanged.
-- **Validation:** 9 tests / 638 assertions; manifest and v1/v2 resolution pass. Reviewer logged 142 ordinary commands and 24 targeted observations, including 20 defect-reproducing rejected commands. [Parent proof](../artifacts/evidence/parent-review-smoke-0024.json): nine commands pass exact creation/reload, bounded hooks, private/public separation and stale-write preservation. Passing scenarios do not remove P-008.
-- **Limits:** No static typecheck or live GM execution. Guidance walkthroughs are synthetic; no new privacy leak observed. Temporary handoff path duplication was corrected; canonical routing used.
-- **Lifecycle:** Delivery acknowledged. Main and both auxiliary terminals removed; owned-process shutdown independently confirmed. Source clean and unchanged. Ticket verdict appended, held claim retained. No merge, rebase, push or completion.
-- **Next:** Fix P-008, then obtain a fresh review of the changed source.
+[Completion](../events/fix-complete-0027.yaml) records typed delivery acknowledgement, independent artifact/source checks and confirmed closure of main and auxiliary sessions. [Corrected independent proof](../artifacts/evidence/parent-fix-smoke-0027.json) passes 76 commands for both inputs, deeper/inline narrative before/after real headings, exact create/GM/public/upgrade/hooks behavior and true duplicate/missing/reversed rejection.
+
+The first parent harness incorrectly expected v1 creation to save v1 bytes; creation actually produces declared v2. Its bare assertion failed and its temporary full logs were not retained. [Honest error record](../artifacts/evidence/parent-fix-harness-error-0027.json) preserves that limit. Corrected proof passes with full logs; no source defect is inferred from the harness error.
+
+No static typecheck or live GM claim. Ticket remains claimed. No merge, rebase, push or completion. Fresh formal review is required because source changed.

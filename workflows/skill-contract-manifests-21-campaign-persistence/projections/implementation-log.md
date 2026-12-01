@@ -137,3 +137,24 @@ Independent evidence: [parent smoke](../artifacts/evidence/parent-fix-smoke-0021
 - **Limits:** No static typecheck or live GM execution. Guidance walkthroughs are synthetic; no new privacy leak observed. Temporary handoff path duplication was corrected; canonical routing used.
 - **Lifecycle:** Delivery acknowledged. Main and both auxiliary terminals removed; owned-process shutdown independently confirmed. Source clean and unchanged. Ticket verdict appended, held claim retained. No merge, rebase, push or completion.
 - **Next:** Fix P-008, then obtain a fresh review of the changed source.
+
+
+## fix-0026
+
+Source: 57285f1ff17ff58c3a9cd7510c29555a739317b1; tree: 6a0ca608085c4b9a469732912901f851ed0b915b. [Result](../events/fix-0026.yaml), [immutable draft](../artifacts/snapshots/pr-draft-fix-0026.md).
+
+- **Selected claim:** P-008 resolved by complete visible level-two heading selection and consistent header boundaries. No unresolved selected IDs. Preserve all eleven prior fixes.
+- **Validation:** Owner suite once: 10 pass, 0 fail, 692 assertions. Public manifest and v1/v2 resolution pass. Final synthetic proof: 114 commands, exact bytes, both versions, public/private separation, bounded hooks with comments and unknown following sections, malformed/stale/injection rejection, actual archive extraction and installed runtime. [Validation](../artifacts/evidence/fix-0026/validation.json), [command proof](../artifacts/evidence/fix-0026/command-smoke.json).
+- **Auxiliary checks:** Fresh Standards and Spec axes report no findings for the exact committed source. Delivered results acknowledged. Source-only, not formal worktree approval. [Lifecycle evidence](../artifacts/evidence/fix-0026/auxiliary.json).
+- **History:** All four formal reviews remain above and in the new draft. Old events, reviews and snapshots remain byte-identical. [Checksums](../artifacts/evidence/fix-0026/history-preservation.json).
+- **Limits:** No static typecheck or live GM execution. No formal review or SUCCESS claim. Parent retains claim, acknowledgement, main closure, metadata commit and fix-complete-0027. No tracker mutation, merge, rebase or push.
+- **Next:** A new independent formal review must evaluate this changed source.
+
+
+## Parent completion: fix-complete-0027
+
+[Completion](../events/fix-complete-0027.yaml) records typed delivery acknowledgement, independent artifact/source checks and confirmed closure of main and auxiliary sessions. [Corrected independent proof](../artifacts/evidence/parent-fix-smoke-0027.json) passes 76 commands for both inputs, deeper/inline narrative before/after real headings, exact create/GM/public/upgrade/hooks behavior and true duplicate/missing/reversed rejection.
+
+The first parent harness incorrectly expected v1 creation to save v1 bytes; creation actually produces declared v2. Its bare assertion failed and its temporary full logs were not retained. [Honest error record](../artifacts/evidence/parent-fix-harness-error-0027.json) preserves that limit. Corrected proof passes with full logs; no source defect is inferred from the harness error.
+
+No static typecheck or live GM claim. Ticket remains claimed. No merge, rebase, push or completion. Fresh formal review is required because source changed.

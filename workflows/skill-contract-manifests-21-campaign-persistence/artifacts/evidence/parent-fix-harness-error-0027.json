@@ -1,0 +1,10 @@
+{
+  "status": "harness-error",
+  "stage": "parent first proof, v1 deeper create exact-byte assertion",
+  "observed": "The owning create command completed successfully; the parent then failed its assertion that saved bytes equal the raw v1 input. No source defect is established by that assertion.",
+  "cause": "Incorrect parent expectation: campaign.ts create converts accepted v1 to produced v2 using the declared prefix before saving (lines39-46).",
+  "limit": "The first helper removed its temporary fixture and seed copies in finally. Its command stdout, exact differing hashes and local frame were not retained; no invented values are supplied.",
+  "next": "Correct expected create output, keep separate historical read/upgrade coverage, and retain all subsequent commands even on failure.",
+  "source_commit": "57285f1ff17ff58c3a9cd7510c29555a739317b1",
+  "source_tree": "6a0ca608085c4b9a469732912901f851ed0b915b"
+}
