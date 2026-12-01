@@ -46,3 +46,10 @@ No services or child agents were started. All command processes were awaited. Pa
 ## Parent validation fix-complete-0015
 
 Verified [fix-0014](../events/fix-0014.yaml) and [parent completion](../events/fix-complete-0015.yaml) for source `7cc4b89ff041029dc6d702ad2d17676bf17421b7`. DOMAIN-SPEC-003 resolved; previous reviews remain historical. [Parent public-command smoke](../artifacts/evidence/parent-fix-smoke-0015.json) confirms insertion before Notes, subsequent correction and byte-preserving duplicate rejection. Fixer tab closed; owned process shutdown confirmed. Fresh review required; no current SUCCESS verdict, merge or push.
+
+
+## Review review-0017
+
+Verdict: **FAILURE** for source `7cc4b89ff041029dc6d702ad2d17676bf17421b7`. Standards: zero blockers. Spec: DOMAIN-SPEC-004 P2. Earlier DOMAIN-STD-001 and DOMAIN-SPEC-001/002/003 resolved. See [immutable review](../artifacts/reviews/review-review-0017.md), [result](../events/review-0017.yaml), [completion](../events/review-complete-0018.yaml) and [validation](../artifacts/evidence/review-0017/validation.json).
+
+Nine tests/233 assertions and public manifest validation pass; real ADR fixtures expose explicit-identity interpretation failure. Source unchanged. Reviewer and axis tabs closed; process shutdown confirmed after approved cleanup. Next action: fix current finding. No merge or push.

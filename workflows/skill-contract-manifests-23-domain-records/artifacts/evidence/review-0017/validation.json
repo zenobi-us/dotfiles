@@ -1,0 +1,1442 @@
+{
+  "source_commit": "7cc4b89ff041029dc6d702ad2d17676bf17421b7",
+  "source_tree": "75f9cb82c96aee1e835009daa6fb3d2eb01c16a7",
+  "review_base_commit": "3c85b9271b4f39a3c57f1f7ea71e2b52818e2946",
+  "commands": [
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "mq",
+        "--allow-http-import",
+        "--no-lockfile",
+        "-I",
+        "raw",
+        "-F",
+        "raw",
+        "-o",
+        "/tmp/domain-review-0017-5agftM/CONTEXT.md",
+        "--no-clobber",
+        "import \"github.com/harehare/okf.mq\" | ."
+      ],
+      "cwd": "/tmp/domain-review-0017-5agftM",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts",
+        "read",
+        "--root",
+        "/tmp/domain-review-0017-5agftM",
+        "--artifact",
+        "CONTEXT.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+      "exit_code": 0,
+      "stdout": "---\n# keep metadata\ncustom: 'spelling'\n---\n\n# Sales\n\n## Language\n\n### Documents\n\n**Invoice**:\nA café **required** payment request. [Details](invoice.md).\n<!-- keep comment -->\n\n**Memo**:\nA **required** note.\n\n## Notes\n\nKeep this note. [Link](notes.md).\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts",
+        "append",
+        "--root",
+        "/tmp/domain-review-0017-5agftM",
+        "--artifact",
+        "CONTEXT.md",
+        "--request",
+        "/tmp/domain-review-0017-5agftM/request.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Failed mutation content validation.\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts",
+        "append",
+        "--root",
+        "/tmp/domain-review-0017-5agftM",
+        "--artifact",
+        "CONTEXT.md",
+        "--request",
+        "/tmp/domain-review-0017-5agftM/request.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+      "exit_code": 0,
+      "stdout": "{\"artifact\":\"/tmp/domain-review-0017-5agftM/CONTEXT.md\",\"changed\":true,\"from\":\"domain-glossary/v1\",\"to\":\"domain-glossary/v2\",\"status\":\"completed\"}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts",
+        "correct",
+        "--root",
+        "/tmp/domain-review-0017-5agftM",
+        "--artifact",
+        "CONTEXT.md",
+        "--request",
+        "/tmp/domain-review-0017-5agftM/request.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+      "exit_code": 0,
+      "stdout": "{\"artifact\":\"/tmp/domain-review-0017-5agftM/CONTEXT.md\",\"changed\":true,\"from\":\"domain-glossary/v2\",\"to\":\"domain-glossary/v2\",\"status\":\"completed\"}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts",
+        "correct",
+        "--root",
+        "/tmp/domain-review-0017-5agftM",
+        "--artifact",
+        "CONTEXT.md",
+        "--request",
+        "/tmp/domain-review-0017-5agftM/request.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+      "exit_code": 0,
+      "stdout": "{\"artifact\":\"/tmp/domain-review-0017-5agftM/CONTEXT.md\",\"changed\":true,\"from\":\"domain-glossary/v2\",\"to\":\"domain-glossary/v2\",\"status\":\"completed\"}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts",
+        "correct",
+        "--root",
+        "/tmp/domain-review-0017-5agftM",
+        "--artifact",
+        "CONTEXT.md",
+        "--request",
+        "/tmp/domain-review-0017-5agftM/request.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Correction must match exactly one prose span in the selected definition; links, comments and labels are not editable.\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts",
+        "correct",
+        "--root",
+        "/tmp/domain-review-0017-5agftM",
+        "--artifact",
+        "CONTEXT.md",
+        "--request",
+        "/tmp/domain-review-0017-5agftM/request.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Correction must match exactly one prose span in the selected definition; links, comments and labels are not editable.\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "mq",
+        "--allow-http-import",
+        "--no-lockfile",
+        "-I",
+        "raw",
+        "-F",
+        "raw",
+        "-o",
+        "/tmp/domain-review-0017-5agftM/CONTEXT.md",
+        "--no-clobber",
+        "import \"github.com/harehare/okf.mq\" | ."
+      ],
+      "cwd": "/tmp/domain-review-0017-5agftM",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts",
+        "read",
+        "--root",
+        "/tmp/domain-review-0017-5agftM",
+        "--artifact",
+        "CONTEXT.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+      "exit_code": 0,
+      "stdout": "---\nschemaVersion: domain-glossary/v2\n# keep metadata\ncustom: 'spelling'\n---\n\n# Sales\n\n## Language\n\n### Documents\n\n**Invoice**:\nA café **required** payment request. [Details](invoice.md).\n<!-- keep comment -->\n\n**Memo**:\nA **required** note.\n\n## Notes\n\nKeep this note. [Link](notes.md).\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts",
+        "append",
+        "--root",
+        "/tmp/domain-review-0017-5agftM",
+        "--artifact",
+        "CONTEXT.md",
+        "--request",
+        "/tmp/domain-review-0017-5agftM/request.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Failed mutation content validation.\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts",
+        "append",
+        "--root",
+        "/tmp/domain-review-0017-5agftM",
+        "--artifact",
+        "CONTEXT.md",
+        "--request",
+        "/tmp/domain-review-0017-5agftM/request.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+      "exit_code": 0,
+      "stdout": "{\"artifact\":\"/tmp/domain-review-0017-5agftM/CONTEXT.md\",\"changed\":true,\"from\":\"domain-glossary/v2\",\"to\":\"domain-glossary/v2\",\"status\":\"completed\"}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts",
+        "correct",
+        "--root",
+        "/tmp/domain-review-0017-5agftM",
+        "--artifact",
+        "CONTEXT.md",
+        "--request",
+        "/tmp/domain-review-0017-5agftM/request.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+      "exit_code": 0,
+      "stdout": "{\"artifact\":\"/tmp/domain-review-0017-5agftM/CONTEXT.md\",\"changed\":true,\"from\":\"domain-glossary/v2\",\"to\":\"domain-glossary/v2\",\"status\":\"completed\"}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts",
+        "correct",
+        "--root",
+        "/tmp/domain-review-0017-5agftM",
+        "--artifact",
+        "CONTEXT.md",
+        "--request",
+        "/tmp/domain-review-0017-5agftM/request.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+      "exit_code": 0,
+      "stdout": "{\"artifact\":\"/tmp/domain-review-0017-5agftM/CONTEXT.md\",\"changed\":true,\"from\":\"domain-glossary/v2\",\"to\":\"domain-glossary/v2\",\"status\":\"completed\"}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts",
+        "correct",
+        "--root",
+        "/tmp/domain-review-0017-5agftM",
+        "--artifact",
+        "CONTEXT.md",
+        "--request",
+        "/tmp/domain-review-0017-5agftM/request.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Correction must match exactly one prose span in the selected definition; links, comments and labels are not editable.\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts",
+        "correct",
+        "--root",
+        "/tmp/domain-review-0017-5agftM",
+        "--artifact",
+        "CONTEXT.md",
+        "--request",
+        "/tmp/domain-review-0017-5agftM/request.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Correction must match exactly one prose span in the selected definition; links, comments and labels are not editable.\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "mq",
+        "--allow-http-import",
+        "--no-lockfile",
+        "-I",
+        "raw",
+        "-F",
+        "raw",
+        "-o",
+        "/tmp/domain-review-0017-5agftM/docs/adr/0002-scalar.md",
+        "--no-clobber",
+        "import \"github.com/harehare/okf.mq\" | ."
+      ],
+      "cwd": "/tmp/domain-review-0017-5agftM",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts",
+        "status",
+        "--root",
+        "/tmp/domain-review-0017-5agftM",
+        "--artifact",
+        "docs/adr/0002-scalar.md",
+        "--request",
+        "/tmp/domain-review-0017-5agftM/request.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+      "exit_code": 0,
+      "stdout": "{\"artifact\":\"/tmp/domain-review-0017-5agftM/docs/adr/0002-scalar.md\",\"changed\":true,\"from\":\"architecture-decision/v1\",\"to\":\"architecture-decision/v2\",\"status\":\"completed\"}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts",
+        "status",
+        "--root",
+        "/tmp/domain-review-0017-5agftM",
+        "--artifact",
+        "docs/adr/0002-scalar.md",
+        "--request",
+        "/tmp/domain-review-0017-5agftM/request.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Unsupported operation or request fields.\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "mq",
+        "--allow-http-import",
+        "--no-lockfile",
+        "-I",
+        "raw",
+        "-F",
+        "raw",
+        "-o",
+        "/tmp/domain-review-0017-5agftM/docs/adr/0002-scalar.md",
+        "--no-clobber",
+        "import \"github.com/harehare/okf.mq\" | ."
+      ],
+      "cwd": "/tmp/domain-review-0017-5agftM",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts",
+        "status",
+        "--root",
+        "/tmp/domain-review-0017-5agftM",
+        "--artifact",
+        "docs/adr/0002-scalar.md",
+        "--request",
+        "/tmp/domain-review-0017-5agftM/request.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+      "exit_code": 0,
+      "stdout": "{\"artifact\":\"/tmp/domain-review-0017-5agftM/docs/adr/0002-scalar.md\",\"changed\":true,\"from\":\"architecture-decision/v2\",\"to\":\"architecture-decision/v2\",\"status\":\"completed\"}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts",
+        "status",
+        "--root",
+        "/tmp/domain-review-0017-5agftM",
+        "--artifact",
+        "docs/adr/0002-scalar.md",
+        "--request",
+        "/tmp/domain-review-0017-5agftM/request.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Unsupported operation or request fields.\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "mq",
+        "--allow-http-import",
+        "--no-lockfile",
+        "-I",
+        "raw",
+        "-F",
+        "raw",
+        "-o",
+        "/tmp/domain-review-0017-5agftM/docs/adr/0003-language.md",
+        "--no-clobber",
+        "import \"github.com/harehare/okf.mq\" | ."
+      ],
+      "cwd": "/tmp/domain-review-0017-5agftM",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts",
+        "check",
+        "--root",
+        "/tmp/domain-review-0017-5agftM",
+        "--artifact",
+        "docs/adr/0003-language.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Unsupported record identity or record kind.\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts",
+        "read",
+        "--root",
+        "/tmp/domain-review-0017-5agftM",
+        "--artifact",
+        "docs/adr/0003-language.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Unsupported record identity or record kind.\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts",
+        "status",
+        "--root",
+        "/tmp/domain-review-0017-5agftM",
+        "--artifact",
+        "docs/adr/0003-language.md",
+        "--request",
+        "/tmp/domain-review-0017-5agftM/request.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Unsupported record identity or record kind.\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts",
+        "create",
+        "--root",
+        "/tmp/domain-review-0017-5agftM",
+        "--artifact",
+        "docs/adr/0004-language.md",
+        "--request",
+        "/tmp/domain-review-0017-5agftM/request.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Unsupported record identity or record kind.\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "mq",
+        "--allow-http-import",
+        "--no-lockfile",
+        "-I",
+        "raw",
+        "-F",
+        "raw",
+        "-o",
+        "/tmp/domain-review-0017-5agftM/docs/adr/0003-title.md",
+        "--no-clobber",
+        "import \"github.com/harehare/okf.mq\" | ."
+      ],
+      "cwd": "/tmp/domain-review-0017-5agftM",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts",
+        "check",
+        "--root",
+        "/tmp/domain-review-0017-5agftM",
+        "--artifact",
+        "docs/adr/0003-title.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Unsupported record identity or record kind.\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts",
+        "read",
+        "--root",
+        "/tmp/domain-review-0017-5agftM",
+        "--artifact",
+        "docs/adr/0003-title.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Unsupported record identity or record kind.\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts",
+        "status",
+        "--root",
+        "/tmp/domain-review-0017-5agftM",
+        "--artifact",
+        "docs/adr/0003-title.md",
+        "--request",
+        "/tmp/domain-review-0017-5agftM/request.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Unsupported record identity or record kind.\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts",
+        "create",
+        "--root",
+        "/tmp/domain-review-0017-5agftM",
+        "--artifact",
+        "docs/adr/0004-title.md",
+        "--request",
+        "/tmp/domain-review-0017-5agftM/request.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Unsupported record identity or record kind.\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "mq",
+        "--allow-http-import",
+        "--no-lockfile",
+        "-I",
+        "raw",
+        "-F",
+        "raw",
+        "-o",
+        "/tmp/domain-review-0017-5agftM/CONTEXT-MAP.md",
+        "--no-clobber",
+        "import \"github.com/harehare/okf.mq\" | ."
+      ],
+      "cwd": "/tmp/domain-review-0017-5agftM",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts",
+        "read",
+        "--root",
+        "/tmp/domain-review-0017-5agftM",
+        "--artifact",
+        "CONTEXT-MAP.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+      "exit_code": 0,
+      "stdout": "# Context Map\n\n- [Sales](CONTEXT.md)\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts",
+        "upgrade",
+        "--root",
+        "/tmp/domain-review-0017-5agftM",
+        "--artifact",
+        "CONTEXT-MAP.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+      "exit_code": 0,
+      "stdout": "{\"artifact\":\"/tmp/domain-review-0017-5agftM/CONTEXT-MAP.md\",\"changed\":true,\"from\":\"domain-navigation/v1\",\"to\":\"domain-navigation/v2\",\"status\":\"completed\"}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts",
+        "append",
+        "--root",
+        "/tmp/domain-review-0017-5agftM",
+        "--artifact",
+        "CONTEXT-MAP.md",
+        "--request",
+        "/tmp/domain-review-0017-5agftM/request.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+      "exit_code": 0,
+      "stdout": "{\"artifact\":\"/tmp/domain-review-0017-5agftM/CONTEXT-MAP.md\",\"changed\":true,\"from\":\"domain-navigation/v2\",\"to\":\"domain-navigation/v2\",\"status\":\"completed\"}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts",
+        "create",
+        "--root",
+        "/tmp/domain-review-0017-5agftM",
+        "--artifact",
+        "CONTEXT-MAP.md",
+        "--request",
+        "/tmp/domain-review-0017-5agftM/request.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+      "exit_code": 0,
+      "stdout": "{\"artifact\":\"/tmp/domain-review-0017-5agftM/CONTEXT-MAP.md\",\"contract\":\"domain-navigation/v2\",\"changed\":true}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts",
+        "read",
+        "--root",
+        "/tmp/domain-review-0017-5agftM",
+        "--artifact",
+        "CONTEXT-MAP.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+      "exit_code": 0,
+      "stdout": "---\nschemaVersion: domain-navigation/v2\n---\n\n# Context Map\n\n- [Sales](CONTEXT.md)\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "mq",
+        "--allow-http-import",
+        "--no-lockfile",
+        "-I",
+        "raw",
+        "-F",
+        "raw",
+        "-o",
+        "/tmp/domain-review-0017-5agftM/docs/adr/index.md",
+        "--no-clobber",
+        "import \"github.com/harehare/okf.mq\" | ."
+      ],
+      "cwd": "/tmp/domain-review-0017-5agftM",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts",
+        "read",
+        "--root",
+        "/tmp/domain-review-0017-5agftM",
+        "--artifact",
+        "docs/adr/index.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+      "exit_code": 0,
+      "stdout": "# Architecture decisions\n\n- [Queue](0001-queue.md)\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts",
+        "upgrade",
+        "--root",
+        "/tmp/domain-review-0017-5agftM",
+        "--artifact",
+        "docs/adr/index.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+      "exit_code": 0,
+      "stdout": "{\"artifact\":\"/tmp/domain-review-0017-5agftM/docs/adr/index.md\",\"changed\":true,\"from\":\"domain-navigation/v1\",\"to\":\"domain-navigation/v2\",\"status\":\"completed\"}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts",
+        "append",
+        "--root",
+        "/tmp/domain-review-0017-5agftM",
+        "--artifact",
+        "docs/adr/index.md",
+        "--request",
+        "/tmp/domain-review-0017-5agftM/request.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+      "exit_code": 0,
+      "stdout": "{\"artifact\":\"/tmp/domain-review-0017-5agftM/docs/adr/index.md\",\"changed\":true,\"from\":\"domain-navigation/v2\",\"to\":\"domain-navigation/v2\",\"status\":\"completed\"}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts",
+        "create",
+        "--root",
+        "/tmp/domain-review-0017-5agftM",
+        "--artifact",
+        "docs/adr/index.md",
+        "--request",
+        "/tmp/domain-review-0017-5agftM/request.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+      "exit_code": 0,
+      "stdout": "{\"artifact\":\"/tmp/domain-review-0017-5agftM/docs/adr/index.md\",\"contract\":\"domain-navigation/v2\",\"changed\":true}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts",
+        "read",
+        "--root",
+        "/tmp/domain-review-0017-5agftM",
+        "--artifact",
+        "docs/adr/index.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+      "exit_code": 0,
+      "stdout": "---\nschemaVersion: domain-navigation/v2\n---\n\n# Architecture decisions\n\n- [Queue](0001-queue.md)\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "mq",
+        "--allow-http-import",
+        "--no-lockfile",
+        "-I",
+        "raw",
+        "-F",
+        "raw",
+        "-o",
+        "/tmp/domain-review-0017-5agftM/docs/adr/0001-queue.md",
+        "--no-clobber",
+        "import \"github.com/harehare/okf.mq\" | ."
+      ],
+      "cwd": "/tmp/domain-review-0017-5agftM",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts",
+        "read",
+        "--root",
+        "/tmp/domain-review-0017-5agftM",
+        "--artifact",
+        "docs/adr/0001-queue.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+      "exit_code": 0,
+      "stdout": "# Queue\n\nWe choose durable requests. [Reason](reason.md).\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts",
+        "upgrade",
+        "--root",
+        "/tmp/domain-review-0017-5agftM",
+        "--artifact",
+        "docs/adr/0001-queue.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+      "exit_code": 0,
+      "stdout": "{\"artifact\":\"/tmp/domain-review-0017-5agftM/docs/adr/0001-queue.md\",\"changed\":true,\"from\":\"architecture-decision/v1\",\"to\":\"architecture-decision/v2\",\"status\":\"completed\"}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts",
+        "append",
+        "--root",
+        "/tmp/domain-review-0017-5agftM",
+        "--artifact",
+        "docs/adr/0001-queue.md",
+        "--request",
+        "/tmp/domain-review-0017-5agftM/request.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+      "exit_code": 0,
+      "stdout": "{\"artifact\":\"/tmp/domain-review-0017-5agftM/docs/adr/0001-queue.md\",\"changed\":true,\"from\":\"architecture-decision/v2\",\"to\":\"architecture-decision/v2\",\"status\":\"completed\"}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts",
+        "create",
+        "--root",
+        "/tmp/domain-review-0017-5agftM",
+        "--artifact",
+        "docs/adr/0001-queue.md",
+        "--request",
+        "/tmp/domain-review-0017-5agftM/request.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+      "exit_code": 0,
+      "stdout": "{\"artifact\":\"/tmp/domain-review-0017-5agftM/docs/adr/0001-queue.md\",\"contract\":\"architecture-decision/v2\",\"changed\":true}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts",
+        "read",
+        "--root",
+        "/tmp/domain-review-0017-5agftM",
+        "--artifact",
+        "docs/adr/0001-queue.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+      "exit_code": 0,
+      "stdout": "---\nschemaVersion: architecture-decision/v2\n---\n\n# Queue\n\nWe choose durable requests. [Reason](reason.md).\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "mq",
+        "--allow-http-import",
+        "--no-lockfile",
+        "-I",
+        "raw",
+        "-F",
+        "raw",
+        "-o",
+        "/tmp/domain-review-0017-5agftM/CONTEXT.md",
+        "--no-clobber",
+        "import \"github.com/harehare/okf.mq\" | ."
+      ],
+      "cwd": "/tmp/domain-review-0017-5agftM",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts",
+        "append",
+        "--root",
+        "/tmp/domain-review-0017-5agftM",
+        "--artifact",
+        "CONTEXT.md",
+        "--request",
+        "/tmp/domain-review-0017-5agftM/request.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Unsupported explicit domain record identifier.\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "mq",
+        "--allow-http-import",
+        "--no-lockfile",
+        "-I",
+        "raw",
+        "-F",
+        "raw",
+        "import \"github.com/harehare/okf.mq\" | .",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/CONTEXT.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+      "exit_code": 0,
+      "stdout": "---\ndescription: Confirmed vocabulary for ideas and planned work\ntitle: Engineering context\ntype: Concept\n---\n\n# Engineering context\n\nThis context describes ideas and their conversion into planned work for one repository.\n\n## Language\n\n**Idea**:\nA short record of user intent for one repository, before that intent becomes planned work. An idea has an original sentence, context, concepts, and separate exploration suggestions.\n_Avoid_: Draft ticket, unfinished initiative\n\n**Concept**:\nOne identifiable part of an idea that the user wants to pursue. The concept checklist defines the scope that conversion must cover.\n_Avoid_: Implementation task, agent suggestion\n\n**Exploration suggestion**:\nAn agent-proposed direction for future research or grilling. It is not part of conversion scope unless the user approves it as a concept.\n_Avoid_: Requirement, confirmed intent\n\n**Research record**:\nA separate record of findings and their sources for an idea or selected concepts.\n\n**Grilling record**:\nA separate record of questions, answers, and confirmed conclusions for an idea or selected concepts.\n\n**Clarification**:\nA question that needs a confirmed resolution through grilling before the affected concept can enter conversion.\n\n**Coverage**:\nThe user-confirmed relationship between a concept and the initiative or ticket records that cover its intent. Coverage means planned work, not completed implementation.\n_Avoid_: Implementation progress\n\n**Conversion**:\nThe explicit creation or update of initiatives or tickets from an idea after required grilling. Conversion is complete when destination records have confirmed coverage of every concept.\n_Avoid_: Implementation, delivery\n\n**Initiative**:\nA complete specification that can group executable tickets.\n_Avoid_: Specification ticket\n\n**Ticket**:\nAn executable record of planned work.\n\n**Open idea**:\nAn idea without confirmed coverage of every concept.\n\n**Done idea**:\nAn idea whose destination records have confirmed coverage of every concept. Its implementation can remain incomplete.\n_Avoid_: Shipped feature\n\n**Archived idea**:\nAn idea that the user explicitly sets aside without conversion.\n\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts",
+        "read",
+        "--root",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+        "--artifact",
+        "CONTEXT.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+      "exit_code": 0,
+      "stdout": "---\ndescription: Confirmed vocabulary for ideas and planned work\ntitle: Engineering context\ntype: Concept\n---\n\n# Engineering context\n\nThis context describes ideas and their conversion into planned work for one repository.\n\n## Language\n\n**Idea**:\nA short record of user intent for one repository, before that intent becomes planned work. An idea has an original sentence, context, concepts, and separate exploration suggestions.\n_Avoid_: Draft ticket, unfinished initiative\n\n**Concept**:\nOne identifiable part of an idea that the user wants to pursue. The concept checklist defines the scope that conversion must cover.\n_Avoid_: Implementation task, agent suggestion\n\n**Exploration suggestion**:\nAn agent-proposed direction for future research or grilling. It is not part of conversion scope unless the user approves it as a concept.\n_Avoid_: Requirement, confirmed intent\n\n**Research record**:\nA separate record of findings and their sources for an idea or selected concepts.\n\n**Grilling record**:\nA separate record of questions, answers, and confirmed conclusions for an idea or selected concepts.\n\n**Clarification**:\nA question that needs a confirmed resolution through grilling before the affected concept can enter conversion.\n\n**Coverage**:\nThe user-confirmed relationship between a concept and the initiative or ticket records that cover its intent. Coverage means planned work, not completed implementation.\n_Avoid_: Implementation progress\n\n**Conversion**:\nThe explicit creation or update of initiatives or tickets from an idea after required grilling. Conversion is complete when destination records have confirmed coverage of every concept.\n_Avoid_: Implementation, delivery\n\n**Initiative**:\nA complete specification that can group executable tickets.\n_Avoid_: Specification ticket\n\n**Ticket**:\nAn executable record of planned work.\n\n**Open idea**:\nAn idea without confirmed coverage of every concept.\n\n**Done idea**:\nAn idea whose destination records have confirmed coverage of every concept. Its implementation can remain incomplete.\n_Avoid_: Shipped feature\n\n**Archived idea**:\nAn idea that the user explicitly sets aside without conversion.\n\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "mq",
+        "--allow-http-import",
+        "--no-lockfile",
+        "-I",
+        "raw",
+        "-F",
+        "raw",
+        "import \"github.com/harehare/okf.mq\" | .",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/CONTEXT-MAP.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+      "exit_code": 0,
+      "stdout": "---\ndescription: Stable entry points and ownership for repository context\ntitle: Context map\ntype: Index\n---\n\n# Context map\n\nUse this file for stable entry points. Do not list individual workflow receipts here.\n\n## Entry points\n\n- [Agent configuration](docs/agents/)\n- [Architecture decisions](docs/adr/index.md)\n- [Issue tracker configuration](docs/agents/issue-tracker.md)\n- [Domain configuration](docs/agents/domain.md)\n\nThe issue tracker uses Local Markdown. Read the [tracker index](tracker/index.md) for ticket and initiative navigation. Read `CONTEXT.md` when it exists. Keep architecture decisions under `docs/adr/`. Resolve workflow and source paths through the shared-context CLI when needed.\n\n## Ownership\n\n| Area | Owner | Property |\n|---|---|---|\n| `docs/agents/` | Repository agent configuration | Authored configuration |\n| `docs/adr/` | Domain and architecture skills | Canonical decisions |\n| `tracker/` | Matt Pocock ticket skill | Canonical local tickets when configured |\n| `workflows/*/events/` | Worktree skill | Authoritative and append-only |\n| `workflows/*/artifacts/` | Worktree skill | Immutable outputs |\n| `workflows/*/projections/` | Worktree skill | Generated and replaceable |\n| `sources/` | Shared-context skill | External and local source copies |\n| `domains/` | Domain skill | Stable domain vocabulary and rules |\n\n\n## Domain language\n\n- [Engineering glossary](CONTEXT.md) defines ideas, concepts, and conversion into planned work.\n\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts",
+        "read",
+        "--root",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+        "--artifact",
+        "CONTEXT-MAP.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+      "exit_code": 0,
+      "stdout": "---\ndescription: Stable entry points and ownership for repository context\ntitle: Context map\ntype: Index\n---\n\n# Context map\n\nUse this file for stable entry points. Do not list individual workflow receipts here.\n\n## Entry points\n\n- [Agent configuration](docs/agents/)\n- [Architecture decisions](docs/adr/index.md)\n- [Issue tracker configuration](docs/agents/issue-tracker.md)\n- [Domain configuration](docs/agents/domain.md)\n\nThe issue tracker uses Local Markdown. Read the [tracker index](tracker/index.md) for ticket and initiative navigation. Read `CONTEXT.md` when it exists. Keep architecture decisions under `docs/adr/`. Resolve workflow and source paths through the shared-context CLI when needed.\n\n## Ownership\n\n| Area | Owner | Property |\n|---|---|---|\n| `docs/agents/` | Repository agent configuration | Authored configuration |\n| `docs/adr/` | Domain and architecture skills | Canonical decisions |\n| `tracker/` | Matt Pocock ticket skill | Canonical local tickets when configured |\n| `workflows/*/events/` | Worktree skill | Authoritative and append-only |\n| `workflows/*/artifacts/` | Worktree skill | Immutable outputs |\n| `workflows/*/projections/` | Worktree skill | Generated and replaceable |\n| `sources/` | Shared-context skill | External and local source copies |\n| `domains/` | Domain skill | Stable domain vocabulary and rules |\n\n\n## Domain language\n\n- [Engineering glossary](CONTEXT.md) defines ideas, concepts, and conversion into planned work.\n\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "mq",
+        "--allow-http-import",
+        "--no-lockfile",
+        "-I",
+        "raw",
+        "-F",
+        "raw",
+        "import \"github.com/harehare/okf.mq\" | .",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/docs/adr/index.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+      "exit_code": 0,
+      "stdout": "# Architecture decisions\n\nUse this directory for ADRs that record resolved architecture decisions. Use the shared-context CLI to resolve an ADR path before writing it. Add a link here when an ADR is created.\n\nRead the [domain configuration](../agents/domain.md) for domain document rules.\n\n\n- [Pi Ink cleanup trust boundary](0001-pi-ink-cleanup-trust-boundary.md) — Accepted trusted, exclusive-operation model; device execution still requires separate approval.\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts",
+        "read",
+        "--root",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+        "--artifact",
+        "docs/adr/index.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+      "exit_code": 0,
+      "stdout": "# Architecture decisions\n\nUse this directory for ADRs that record resolved architecture decisions. Use the shared-context CLI to resolve an ADR path before writing it. Add a link here when an ADR is created.\n\nRead the [domain configuration](../agents/domain.md) for domain document rules.\n\n\n- [Pi Ink cleanup trust boundary](0001-pi-ink-cleanup-trust-boundary.md) — Accepted trusted, exclusive-operation model; device execution still requires separate approval.\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "mq",
+        "--allow-http-import",
+        "--no-lockfile",
+        "-I",
+        "raw",
+        "-F",
+        "raw",
+        "import \"github.com/harehare/okf.mq\" | .",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/docs/adr/0001-pi-ink-cleanup-trust-boundary.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+      "exit_code": 0,
+      "stdout": "---\ndate: 2026-11-04\nstatus: accepted\ntitle: Pi Ink cleanup trust boundary\ntype: Decision\n---\n\n# Pi Ink cleanup uses a trusted, exclusive operation\n\nUse cable-connected SSH for the bounded Pi Ink config-identity operation. Protect against operator mistakes, unexpected files, symlinks, and stale identities. Assume no other privileged process deliberately replaces files during the operation; the owner must provide exclusive access. This avoids requiring another descriptor-safe executor to deploy the reader.\n\n## Operation limits\n\n1. Create a new root-only helper directory. If its path is occupied, stop. Transfer the pinned ARM64 reader and verify its hash. Do not overwrite existing files or change their permissions.\n2. Run the reader once. Obtain only the two config hashes and approved metadata. Keep the reader’s no-symlink, ownership, size, and file-identity checks. Do not print or copy config values.\n3. After the reader process stops, verify helper identity. Remove only that helper and its proven-empty directory. If process state or identity is uncertain, preserve them.\n4. On failure, stop. Do not retry, broaden investigation, restart services, or delete older experiment files. Older experiment cleanup requires a separate fixed manifest and approval.\n\n## Decision boundary\n\nThe owner confirmed this design on 4 November 2026. Design confirmation does not authorize device access, staging, execution, or deletion. Obtain separate exact execution approval before a tablet connection. This decision does not change the ticket acceptance criteria or clear production blockers.\n\nThis decision replaces only the separate descriptor-safe deployment-executor prerequisite in the [earlier device proposal](../../workflows/pi-ink-bridge-01-pen-prototype/artifacts/evidence/offline-reader-0029/device-proposal.json). Preserve that proposal as historical evidence. No reader source or binary change is required by this decision. A concrete deployment script must still be prepared and reviewed before execution approval.\n\nSee the [confirmed design record](../../workflows/pi-ink-bridge-01-pen-prototype/artifacts/evidence/cleanup-design-confirmed-20261104/confirmation.json) for the scope and confirmation sequence.\n\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts",
+        "read",
+        "--root",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+        "--artifact",
+        "docs/adr/0001-pi-ink-cleanup-trust-boundary.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+      "exit_code": 0,
+      "stdout": "---\ndate: 2026-11-04\nstatus: accepted\ntitle: Pi Ink cleanup trust boundary\ntype: Decision\n---\n\n# Pi Ink cleanup uses a trusted, exclusive operation\n\nUse cable-connected SSH for the bounded Pi Ink config-identity operation. Protect against operator mistakes, unexpected files, symlinks, and stale identities. Assume no other privileged process deliberately replaces files during the operation; the owner must provide exclusive access. This avoids requiring another descriptor-safe executor to deploy the reader.\n\n## Operation limits\n\n1. Create a new root-only helper directory. If its path is occupied, stop. Transfer the pinned ARM64 reader and verify its hash. Do not overwrite existing files or change their permissions.\n2. Run the reader once. Obtain only the two config hashes and approved metadata. Keep the reader’s no-symlink, ownership, size, and file-identity checks. Do not print or copy config values.\n3. After the reader process stops, verify helper identity. Remove only that helper and its proven-empty directory. If process state or identity is uncertain, preserve them.\n4. On failure, stop. Do not retry, broaden investigation, restart services, or delete older experiment files. Older experiment cleanup requires a separate fixed manifest and approval.\n\n## Decision boundary\n\nThe owner confirmed this design on 4 November 2026. Design confirmation does not authorize device access, staging, execution, or deletion. Obtain separate exact execution approval before a tablet connection. This decision does not change the ticket acceptance criteria or clear production blockers.\n\nThis decision replaces only the separate descriptor-safe deployment-executor prerequisite in the [earlier device proposal](../../workflows/pi-ink-bridge-01-pen-prototype/artifacts/evidence/offline-reader-0029/device-proposal.json). Preserve that proposal as historical evidence. No reader source or binary change is required by this decision. A concrete deployment script must still be prepared and reviewed before execution approval.\n\nSee the [confirmed design record](../../workflows/pi-ink-bridge-01-pen-prototype/artifacts/evidence/cleanup-design-confirmed-20261104/confirmation.json) for the scope and confirmation sequence.\n\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "mq",
+        "--allow-http-import",
+        "--no-lockfile",
+        "-I",
+        "yaml",
+        "-F",
+        "json",
+        "import \"github.com/harehare/okf.mq\" | .",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-23-domain-records/events/implementation-0002.yaml"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "exit_code": 0,
+      "stdout": "{\n  \"status\": \"completed\",\n  \"inputs\": [\n    {\n      \"kind\": \"ticket\",\n      \"ref\": \"tracker/tickets/skill-contract-manifests-23-domain-records.md\"\n    },\n    {\n      \"kind\": \"initiative\",\n      \"ref\": \"tracker/initiatives/skill-contract-manifests/index.md\"\n    },\n    {\n      \"kind\": \"receipt\",\n      \"ref\": \"workflows/skill-contract-manifests-23-domain-records/events/start-0001.yaml\"\n    }\n  ],\n  \"outputs\": [\n    {\n      \"kind\": \"artifact\",\n      \"ref\": \"artifacts/evidence/manifest-implementation-0002.log\",\n      \"sha256\": \"fc2ee3e866a519db95173402cfca40d85e572856ff01bd8593549663632d85aa\",\n      \"bytes\": 66379,\n      \"media_type\": \"text/plain\"\n    },\n    {\n      \"kind\": \"artifact\",\n      \"ref\": \"artifacts/evidence/owning-smoke-implementation-0002.log\",\n      \"sha256\": \"50d3188951f57ede82c880e766eaa0257ac88cc2cceca3886c18f3625739f5c5\",\n      \"bytes\": 41750,\n      \"media_type\": \"text/plain\"\n    },\n    {\n      \"kind\": \"artifact\",\n      \"ref\": \"artifacts/evidence/regression-implementation-0002.log\",\n      \"sha256\": \"ffcf6523e93bd5368d297fdb7cc9417636bb1e1edb5bbf35af1f40876cfbe811\",\n      \"bytes\": 1007,\n      \"media_type\": \"text/plain\"\n    },\n    {\n      \"kind\": \"artifact\",\n      \"ref\": \"artifacts/snapshots/pr-draft-implementation-0002.md\",\n      \"sha256\": \"a633b71c170bf6af42cbf9e68c19c4d08548d71f4016011a6aad28be253d1f2a\",\n      \"bytes\": 5465,\n      \"media_type\": \"text/markdown\"\n    }\n  ],\n  \"changed_files\": [\n    \"mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json\",\n    \"mise/conf.d/devtools-agent/bundles/matt-pocock/.claude-plugin/plugin.json\",\n    \"mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/ADR-FORMAT.md\",\n    \"mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/CHANGELOG.md\",\n    \"mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/CONTEXT-FORMAT.md\",\n    \"mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/SKILL.md\",\n    \"mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/contracts.json\",\n    \"mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/references/contracts.md\",\n    \"mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/references/upgrades.md\",\n    \"mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/owner.ts\",\n    \"mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.test.ts\",\n    \"mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts\"\n  ],\n  \"scope_paths\": [\n    \"mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling\",\n    \"mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json\",\n    \"mise/conf.d/devtools-agent/bundles/matt-pocock/.claude-plugin/plugin.json\"\n  ],\n  \"implementation_summary\": \"Added glossary, navigation and ADR contracts with historical readers, byte-preserving current creation, authorised mutation and shared lossless upgrades. Updated guidance and examples. Repository commit hook bumped plugin metadata to 0.1.19. Final tests: 5 passed, 111 assertions. Public declarations and actual owner smoke passed.\",\n  \"validation_results\": [\n    {\n      \"argv\": [\n        \"/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts\",\n        \"validate\",\n        \"--skill\",\n        \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling\"\n      ],\n      \"cwd\": \"/tmp\",\n      \"exit_code\": 0,\n      \"source_commit\": \"0ccc07bb34f5acbddf701f287a26f171324bd014\",\n      \"source_tree\": \"7366e7b2f8192f52557ee88750d429955a4f69b2\",\n      \"ref\": \"artifacts/evidence/manifest-implementation-0002.log\",\n      \"summary\": \"manifest passed.\"\n    },\n    {\n      \"argv\": [\n        \"mise\",\n        \"exec\",\n        \"--\",\n        \"bun\",\n        \"--install=fallback\",\n        \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts\",\n        \"read\",\n        \"--root\",\n        \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records\",\n        \"--artifact\",\n        \"CONTEXT.md\"\n      ],\n      \"cwd\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records\",\n      \"exit_code\": 0,\n      \"source_commit\": \"0ccc07bb34f5acbddf701f287a26f171324bd014\",\n      \"source_tree\": \"7366e7b2f8192f52557ee88750d429955a4f69b2\",\n      \"ref\": \"artifacts/evidence/owning-smoke-implementation-0002.log\",\n      \"summary\": \"Read/create/check all four live record shapes; append glossary, change ADR status, reject unsafe status, preserve original source bytes. Full argv matrix is in the log.\"\n    },\n    {\n      \"argv\": [\n        \"mise\",\n        \"exec\",\n        \"--\",\n        \"bun\",\n        \"test\",\n        \"mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.test.ts\"\n      ],\n      \"cwd\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records\",\n      \"exit_code\": 0,\n      \"source_commit\": \"0ccc07bb34f5acbddf701f287a26f171324bd014\",\n      \"source_tree\": \"7366e7b2f8192f52557ee88750d429955a4f69b2\",\n      \"ref\": \"artifacts/evidence/regression-implementation-0002.log\",\n      \"summary\": \"regression passed.\"\n    }\n  ],\n  \"open_questions\": [],\n  \"schemaVersion\": \"worktree-receipt/v4\",\n  \"receipt_id\": \"implementation-0002\",\n  \"event\": \"phase-result\",\n  \"phase\": \"implementation\",\n  \"attempt\": 1,\n  \"parent_receipt\": \"start-0001\",\n  \"repository\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles\",\n  \"worktree\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records\",\n  \"workspace_path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records\",\n  \"source_branch\": \"feature/skill-contract-manifests-23-domain-records\",\n  \"base_branch\": \"master\",\n  \"source_commit\": \"0ccc07bb34f5acbddf701f287a26f171324bd014\",\n  \"source_tree\": \"7366e7b2f8192f52557ee88750d429955a4f69b2\",\n  \"ticket\": {\n    \"backend\": \"local-markdown\",\n    \"id\": \"skill-contract-manifests-23-domain-records\",\n    \"ref\": \"tracker/tickets/skill-contract-manifests-23-domain-records.md\"\n  },\n  \"ticket_ref\": \"tracker/tickets/skill-contract-manifests-23-domain-records.md\",\n  \"workflow_id\": \"skill-contract-manifests-23-domain-records\",\n  \"workflow\": {\n    \"store\": \"repository\",\n    \"root\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles\",\n    \"ref\": \"workflows/skill-contract-manifests-23-domain-records\"\n  },\n  \"muxer\": \"herdr-app\",\n  \"agent\": \"omp\",\n  \"pane_id\": \"t2xk\",\n  \"session_id\": \"herdr-app:t2xk\",\n  \"created_at\": \"2026-11-30T11:40:32.012Z\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "mq",
+        "--allow-http-import",
+        "--no-lockfile",
+        "-I",
+        "yaml",
+        "-F",
+        "json",
+        "import \"github.com/harehare/okf.mq\" | .",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-23-domain-records/events/fix-0014.yaml"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "exit_code": 0,
+      "stdout": "{\n  \"status\": \"completed\",\n  \"inputs\": [\n    {\n      \"kind\": \"ticket\",\n      \"ref\": \"tracker/tickets/skill-contract-manifests-23-domain-records.md\"\n    },\n    {\n      \"kind\": \"receipt\",\n      \"ref\": \"workflows/skill-contract-manifests-23-domain-records/events/review-0011.yaml\"\n    },\n    {\n      \"kind\": \"receipt\",\n      \"ref\": \"workflows/skill-contract-manifests-23-domain-records/events/fix-start-0013.yaml\"\n    },\n    {\n      \"kind\": \"artifact\",\n      \"ref\": \"artifacts/reviews/review-review-0011.md\",\n      \"sha256\": \"7f1a3315bb6a2c8dc573a7b003d0f8d662591b480672d5c0b58b6b112f168a47\",\n      \"bytes\": 9959,\n      \"media_type\": \"text/markdown\"\n    }\n  ],\n  \"outputs\": [\n    {\n      \"kind\": \"artifact\",\n      \"ref\": \"artifacts/evidence/fix-0014/validation.json\",\n      \"sha256\": \"093326131fc56304fcecf5fad1def207c7f61f850013843680f4b749b4ce80c6\",\n      \"bytes\": 55523,\n      \"media_type\": \"application/json\"\n    },\n    {\n      \"kind\": \"artifact\",\n      \"ref\": \"artifacts/snapshots/pr-draft-fix-0014.md\",\n      \"sha256\": \"010fa8783b3f67bdf41a7569e0c78830c30b7767df6dbbf0abe142eb43b3a222\",\n      \"bytes\": 3949,\n      \"media_type\": \"text/markdown\"\n    }\n  ],\n  \"evidence\": {\n    \"store\": \"repository\",\n    \"ref\": \"workflows/skill-contract-manifests-23-domain-records/artifacts/evidence/fix-0014\"\n  },\n  \"consumed_review_receipts\": [\n    \"review-0011\"\n  ],\n  \"resolved_finding_ids\": [\n    \"DOMAIN-SPEC-003\"\n  ],\n  \"unresolved_finding_ids\": [],\n  \"changed_files\": [\n    \"mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json\",\n    \"mise/conf.d/devtools-agent/bundles/matt-pocock/.claude-plugin/plugin.json\",\n    \"mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/CHANGELOG.md\",\n    \"mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/CONTEXT-FORMAT.md\",\n    \"mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/SKILL.md\",\n    \"mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/references/contracts.md\",\n    \"mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/owner.ts\",\n    \"mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.test.ts\"\n  ],\n  \"scope_paths\": [\n    \"mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling\",\n    \"mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json\",\n    \"mise/conf.d/devtools-agent/bundles/matt-pocock/.claude-plugin/plugin.json\"\n  ],\n  \"validation_results\": [\n    {\n      \"argv\": [\n        \"mise\",\n        \"exec\",\n        \"--\",\n        \"bun\",\n        \"test\",\n        \"mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.test.ts\"\n      ],\n      \"cwd\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records\",\n      \"exit_code\": 0,\n      \"source_commit\": \"7cc4b89ff041029dc6d702ad2d17676bf17421b7\",\n      \"source_tree\": \"75f9cb82c96aee1e835009daa6fb3d2eb01c16a7\",\n      \"summary\": \"focused-final; expected rejection for duplicate commands\",\n      \"ref\": \"artifacts/evidence/fix-0014/validation.json\"\n    },\n    {\n      \"argv\": [\n        \"/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts\",\n        \"validate\",\n        \"--skill\",\n        \"mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling\"\n      ],\n      \"cwd\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records\",\n      \"exit_code\": 0,\n      \"source_commit\": \"7cc4b89ff041029dc6d702ad2d17676bf17421b7\",\n      \"source_tree\": \"75f9cb82c96aee1e835009daa6fb3d2eb01c16a7\",\n      \"summary\": \"manifest-final; expected rejection for duplicate commands\",\n      \"ref\": \"artifacts/evidence/fix-0014/validation.json\"\n    },\n    {\n      \"argv\": [\n        \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts\",\n        \"append\",\n        \"--root\",\n        \"/tmp/domain-fix-0014-Hj8E6w\",\n        \"--artifact\",\n        \"CONTEXT.md\",\n        \"--request\",\n        \"/tmp/domain-fix-0014-Hj8E6w/append.json\"\n      ],\n      \"cwd\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records\",\n      \"exit_code\": 0,\n      \"source_commit\": \"7cc4b89ff041029dc6d702ad2d17676bf17421b7\",\n      \"source_tree\": \"75f9cb82c96aee1e835009daa6fb3d2eb01c16a7\",\n      \"summary\": \"public-append-historical; expected rejection for duplicate commands\",\n      \"ref\": \"artifacts/evidence/fix-0014/validation.json\"\n    },\n    {\n      \"argv\": [\n        \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts\",\n        \"correct\",\n        \"--root\",\n        \"/tmp/domain-fix-0014-Hj8E6w\",\n        \"--artifact\",\n        \"CONTEXT.md\",\n        \"--request\",\n        \"/tmp/domain-fix-0014-Hj8E6w/correct.json\"\n      ],\n      \"cwd\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records\",\n      \"exit_code\": 0,\n      \"source_commit\": \"7cc4b89ff041029dc6d702ad2d17676bf17421b7\",\n      \"source_tree\": \"75f9cb82c96aee1e835009daa6fb3d2eb01c16a7\",\n      \"summary\": \"public-correct-historical; expected rejection for duplicate commands\",\n      \"ref\": \"artifacts/evidence/fix-0014/validation.json\"\n    },\n    {\n      \"argv\": [\n        \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts\",\n        \"append\",\n        \"--root\",\n        \"/tmp/domain-fix-0014-Hj8E6w\",\n        \"--artifact\",\n        \"CONTEXT.md\",\n        \"--request\",\n        \"/tmp/domain-fix-0014-Hj8E6w/duplicate.json\"\n      ],\n      \"cwd\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records\",\n      \"exit_code\": 1,\n      \"source_commit\": \"7cc4b89ff041029dc6d702ad2d17676bf17421b7\",\n      \"source_tree\": \"75f9cb82c96aee1e835009daa6fb3d2eb01c16a7\",\n      \"summary\": \"public-duplicate-historical; expected rejection for duplicate commands\",\n      \"ref\": \"artifacts/evidence/fix-0014/validation.json\"\n    },\n    {\n      \"argv\": [\n        \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts\",\n        \"append\",\n        \"--root\",\n        \"/tmp/domain-fix-0014-Hj8E6w\",\n        \"--artifact\",\n        \"CONTEXT.md\",\n        \"--request\",\n        \"/tmp/domain-fix-0014-Hj8E6w/append.json\"\n      ],\n      \"cwd\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records\",\n      \"exit_code\": 0,\n      \"source_commit\": \"7cc4b89ff041029dc6d702ad2d17676bf17421b7\",\n      \"source_tree\": \"75f9cb82c96aee1e835009daa6fb3d2eb01c16a7\",\n      \"summary\": \"public-append-current; expected rejection for duplicate commands\",\n      \"ref\": \"artifacts/evidence/fix-0014/validation.json\"\n    },\n    {\n      \"argv\": [\n        \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts\",\n        \"correct\",\n        \"--root\",\n        \"/tmp/domain-fix-0014-Hj8E6w\",\n        \"--artifact\",\n        \"CONTEXT.md\",\n        \"--request\",\n        \"/tmp/domain-fix-0014-Hj8E6w/correct.json\"\n      ],\n      \"cwd\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records\",\n      \"exit_code\": 0,\n      \"source_commit\": \"7cc4b89ff041029dc6d702ad2d17676bf17421b7\",\n      \"source_tree\": \"75f9cb82c96aee1e835009daa6fb3d2eb01c16a7\",\n      \"summary\": \"public-correct-current; expected rejection for duplicate commands\",\n      \"ref\": \"artifacts/evidence/fix-0014/validation.json\"\n    },\n    {\n      \"argv\": [\n        \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts\",\n        \"append\",\n        \"--root\",\n        \"/tmp/domain-fix-0014-Hj8E6w\",\n        \"--artifact\",\n        \"CONTEXT.md\",\n        \"--request\",\n        \"/tmp/domain-fix-0014-Hj8E6w/duplicate.json\"\n      ],\n      \"cwd\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records\",\n      \"exit_code\": 1,\n      \"source_commit\": \"7cc4b89ff041029dc6d702ad2d17676bf17421b7\",\n      \"source_tree\": \"75f9cb82c96aee1e835009daa6fb3d2eb01c16a7\",\n      \"summary\": \"public-duplicate-current; expected rejection for duplicate commands\",\n      \"ref\": \"artifacts/evidence/fix-0014/validation.json\"\n    }\n  ],\n  \"implementation_summary\": \"Resolved DOMAIN-SPEC-003 (NO ADR). Glossary append inserts inside Language before same-or-higher trailing headings. Grouped entries, metadata, comments, links, spelling and prior fixes are preserved. Other families retain EOF append. Public regression failed before and passed after; committed suite passed 9 tests/233 assertions and public manifest validation. Six public shebang commands verified persisted terms and byte-equal duplicate rejection.\",\n  \"draft_snapshot\": \"artifacts/snapshots/pr-draft-fix-0014.md\",\n  \"projections\": [\n    \"projections/pr-draft.md\",\n    \"projections/implementation-log.md\",\n    \"projections/latest-status.yaml\",\n    \"manifest.yaml\"\n  ],\n  \"integration_hazards\": [\n    \"Hook-only marketplace and Matt Pocock plugin version increments 0.1.20 to 0.1.21 overlap other streams; reconcile during integration.\"\n  ],\n  \"questions\": [],\n  \"shutdown\": \"No services or child agents started; all command processes awaited; isolated fixtures removed. Parent owns tab closure and completion.\",\n  \"schemaVersion\": \"worktree-receipt/v4\",\n  \"receipt_id\": \"fix-0014\",\n  \"event\": \"phase-result\",\n  \"phase\": \"fix\",\n  \"attempt\": 2,\n  \"parent_receipt\": \"fix-start-0013\",\n  \"repository\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles\",\n  \"worktree\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records\",\n  \"workspace_path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records\",\n  \"source_branch\": \"feature/skill-contract-manifests-23-domain-records\",\n  \"base_branch\": \"master\",\n  \"source_commit\": \"7cc4b89ff041029dc6d702ad2d17676bf17421b7\",\n  \"source_tree\": \"75f9cb82c96aee1e835009daa6fb3d2eb01c16a7\",\n  \"ticket\": {\n    \"backend\": \"local-markdown\",\n    \"id\": \"skill-contract-manifests-23-domain-records\",\n    \"ref\": \"tracker/tickets/skill-contract-manifests-23-domain-records.md\"\n  },\n  \"ticket_ref\": \"tracker/tickets/skill-contract-manifests-23-domain-records.md\",\n  \"workflow_id\": \"skill-contract-manifests-23-domain-records\",\n  \"workflow\": {\n    \"store\": \"repository\",\n    \"root\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles\",\n    \"ref\": \"workflows/skill-contract-manifests-23-domain-records\"\n  },\n  \"muxer\": \"herdr-app\",\n  \"agent\": \"omp\",\n  \"pane_id\": \"t2zc\",\n  \"session_id\": \"herdr-app:t2zc\",\n  \"created_at\": \"2026-12-01T05:43:12.855Z\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "mq",
+        "--allow-http-import",
+        "--no-lockfile",
+        "-I",
+        "yaml",
+        "-F",
+        "json",
+        "import \"github.com/harehare/okf.mq\" | .",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-23-domain-records/events/review-0005.yaml"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "exit_code": 0,
+      "stdout": "{\n  \"status\": \"completed\",\n  \"verdict\": \"FAILURE\",\n  \"inputs\": [\n    {\n      \"kind\": \"ticket\",\n      \"ref\": \"tracker/tickets/skill-contract-manifests-23-domain-records.md\"\n    },\n    {\n      \"kind\": \"initiative\",\n      \"ref\": \"tracker/initiatives/skill-contract-manifests/index.md\"\n    },\n    {\n      \"kind\": \"receipt\",\n      \"ref\": \"workflows/skill-contract-manifests-23-domain-records/events/review-start-0004.yaml\"\n    },\n    {\n      \"kind\": \"receipt\",\n      \"ref\": \"workflows/skill-contract-manifests-23-domain-records/events/implementation-0002.yaml\"\n    },\n    {\n      \"kind\": \"receipt\",\n      \"ref\": \"workflows/skill-contract-manifests-23-domain-records/events/start-complete-0003.yaml\"\n    },\n    {\n      \"kind\": \"artifact\",\n      \"ref\": \"artifacts/snapshots/pr-draft-implementation-0002.md\",\n      \"sha256\": \"a633b71c170bf6af42cbf9e68c19c4d08548d71f4016011a6aad28be253d1f2a\",\n      \"bytes\": 5465,\n      \"media_type\": \"text/markdown\"\n    },\n    {\n      \"kind\": \"workflow\",\n      \"ref\": \"workflows/skill-contract-manifests-18-manifest-coverage\"\n    }\n  ],\n  \"outputs\": [\n    {\n      \"kind\": \"artifact\",\n      \"ref\": \"artifacts/reviews/review-review-0005.md\",\n      \"sha256\": \"4eb0a251f912128ad6929ec5e4dbb098e481f2883ea695e2a8ff48d221463345\",\n      \"bytes\": 13188,\n      \"media_type\": \"text/markdown\"\n    },\n    {\n      \"kind\": \"artifact\",\n      \"ref\": \"artifacts/evidence/review-0005-validation.json\",\n      \"sha256\": \"ae985c07b37af90dbf940adaf131b44fc07e9c67f4b46419bd66cfaaba628418\",\n      \"bytes\": 91989,\n      \"media_type\": \"application/json\"\n    }\n  ],\n  \"review_base_commit\": \"29dcd93c625ccbde488c843eb9f86f04c972125a\",\n  \"changed_scope\": [\n    \"mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling\",\n    \"mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json\",\n    \"mise/conf.d/devtools-agent/bundles/matt-pocock/.claude-plugin/plugin.json\"\n  ],\n  \"affected_contracts\": [\n    \"domain-glossary/v1\",\n    \"domain-glossary/v2\",\n    \"domain-navigation/v1\",\n    \"domain-navigation/v2\",\n    \"architecture-decision/v1\",\n    \"architecture-decision/v2\",\n    \"skill-contract-manifest/v1\",\n    \"plugin version metadata\"\n  ],\n  \"integration_checks\": [\n    {\n      \"argv\": [\n        \"mise\",\n        \"exec\",\n        \"--\",\n        \"bun\",\n        \"test\",\n        \"mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.test.ts\"\n      ]\n    },\n    {\n      \"argv\": [\n        \"/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts\",\n        \"validate\",\n        \"--skill\",\n        \"mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling\"\n      ]\n    }\n  ],\n  \"findings\": [\n    {\n      \"id\": \"DOMAIN-STD-001\",\n      \"severity\": \"P2\",\n      \"file\": \"mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/owner.ts\",\n      \"line\": 116,\n      \"ref\": \"artifacts/reviews/review-review-0005.md\"\n    },\n    {\n      \"id\": \"DOMAIN-SPEC-001\",\n      \"severity\": \"P2\",\n      \"file\": \"mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts\",\n      \"line\": 24,\n      \"ref\": \"artifacts/reviews/review-review-0005.md\"\n    },\n    {\n      \"id\": \"DOMAIN-SPEC-002\",\n      \"severity\": \"P2\",\n      \"file\": \"mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/owner.ts\",\n      \"line\": 70,\n      \"ref\": \"artifacts/reviews/review-review-0005.md\"\n    }\n  ],\n  \"validation_results\": [\n    {\n      \"argv\": [\n        \"mise\",\n        \"exec\",\n        \"--\",\n        \"bun\",\n        \"test\",\n        \"mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.test.ts\"\n      ],\n      \"cwd\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records\",\n      \"exit_code\": 0,\n      \"source_commit\": \"0ccc07bb34f5acbddf701f287a26f171324bd014\",\n      \"source_tree\": \"7366e7b2f8192f52557ee88750d429955a4f69b2\",\n      \"ref\": \"artifacts/evidence/review-0005-validation.json\"\n    },\n    {\n      \"argv\": [\n        \"/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts\",\n        \"validate\",\n        \"--skill\",\n        \"mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling\"\n      ],\n      \"cwd\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records\",\n      \"exit_code\": 0,\n      \"source_commit\": \"0ccc07bb34f5acbddf701f287a26f171324bd014\",\n      \"source_tree\": \"7366e7b2f8192f52557ee88750d429955a4f69b2\",\n      \"ref\": \"artifacts/evidence/review-0005-validation.json\"\n    },\n    {\n      \"argv\": [\n        \"mise\",\n        \"exec\",\n        \"--\",\n        \"bun\",\n        \"--install=fallback\",\n        \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts\",\n        \"read\",\n        \"--root\",\n        \"/tmp/domain-review-fwvifux4\",\n        \"--artifact\",\n        \"CONTEXT.md\"\n      ],\n      \"cwd\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records\",\n      \"exit_code\": 0,\n      \"source_commit\": \"0ccc07bb34f5acbddf701f287a26f171324bd014\",\n      \"source_tree\": \"7366e7b2f8192f52557ee88750d429955a4f69b2\",\n      \"ref\": \"artifacts/evidence/review-0005-validation.json\"\n    },\n    {\n      \"argv\": [\n        \"mise\",\n        \"exec\",\n        \"--\",\n        \"bun\",\n        \"--install=fallback\",\n        \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts\",\n        \"upgrade\",\n        \"--root\",\n        \"/tmp/domain-review-fwvifux4\",\n        \"--artifact\",\n        \"CONTEXT.md\"\n      ],\n      \"cwd\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records\",\n      \"exit_code\": 0,\n      \"source_commit\": \"0ccc07bb34f5acbddf701f287a26f171324bd014\",\n      \"source_tree\": \"7366e7b2f8192f52557ee88750d429955a4f69b2\",\n      \"ref\": \"artifacts/evidence/review-0005-validation.json\"\n    },\n    {\n      \"argv\": [\n        \"mise\",\n        \"exec\",\n        \"--\",\n        \"bun\",\n        \"--install=fallback\",\n        \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts\",\n        \"read\",\n        \"--root\",\n        \"/tmp/domain-review-fwvifux4\",\n        \"--artifact\",\n        \"CONTEXT-MAP.md\"\n      ],\n      \"cwd\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records\",\n      \"exit_code\": 0,\n      \"source_commit\": \"0ccc07bb34f5acbddf701f287a26f171324bd014\",\n      \"source_tree\": \"7366e7b2f8192f52557ee88750d429955a4f69b2\",\n      \"ref\": \"artifacts/evidence/review-0005-validation.json\"\n    },\n    {\n      \"argv\": [\n        \"mise\",\n        \"exec\",\n        \"--\",\n        \"bun\",\n        \"--install=fallback\",\n        \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts\",\n        \"upgrade\",\n        \"--root\",\n        \"/tmp/domain-review-fwvifux4\",\n        \"--artifact\",\n        \"CONTEXT-MAP.md\"\n      ],\n      \"cwd\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records\",\n      \"exit_code\": 0,\n      \"source_commit\": \"0ccc07bb34f5acbddf701f287a26f171324bd014\",\n      \"source_tree\": \"7366e7b2f8192f52557ee88750d429955a4f69b2\",\n      \"ref\": \"artifacts/evidence/review-0005-validation.json\"\n    },\n    {\n      \"argv\": [\n        \"mise\",\n        \"exec\",\n        \"--\",\n        \"bun\",\n        \"--install=fallback\",\n        \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts\",\n        \"read\",\n        \"--root\",\n        \"/tmp/domain-review-fwvifux4\",\n        \"--artifact\",\n        \"docs/adr/index.md\"\n      ],\n      \"cwd\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records\",\n      \"exit_code\": 0,\n      \"source_commit\": \"0ccc07bb34f5acbddf701f287a26f171324bd014\",\n      \"source_tree\": \"7366e7b2f8192f52557ee88750d429955a4f69b2\",\n      \"ref\": \"artifacts/evidence/review-0005-validation.json\"\n    },\n    {\n      \"argv\": [\n        \"mise\",\n        \"exec\",\n        \"--\",\n        \"bun\",\n        \"--install=fallback\",\n        \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts\",\n        \"upgrade\",\n        \"--root\",\n        \"/tmp/domain-review-fwvifux4\",\n        \"--artifact\",\n        \"docs/adr/index.md\"\n      ],\n      \"cwd\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records\",\n      \"exit_code\": 0,\n      \"source_commit\": \"0ccc07bb34f5acbddf701f287a26f171324bd014\",\n      \"source_tree\": \"7366e7b2f8192f52557ee88750d429955a4f69b2\",\n      \"ref\": \"artifacts/evidence/review-0005-validation.json\"\n    },\n    {\n      \"argv\": [\n        \"mise\",\n        \"exec\",\n        \"--\",\n        \"bun\",\n        \"--install=fallback\",\n        \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts\",\n        \"read\",\n        \"--root\",\n        \"/tmp/domain-review-fwvifux4\",\n        \"--artifact\",\n        \"docs/adr/0001-queue.md\"\n      ],\n      \"cwd\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records\",\n      \"exit_code\": 0,\n      \"source_commit\": \"0ccc07bb34f5acbddf701f287a26f171324bd014\",\n      \"source_tree\": \"7366e7b2f8192f52557ee88750d429955a4f69b2\",\n      \"ref\": \"artifacts/evidence/review-0005-validation.json\"\n    },\n    {\n      \"argv\": [\n        \"mise\",\n        \"exec\",\n        \"--\",\n        \"bun\",\n        \"--install=fallback\",\n        \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts\",\n        \"upgrade\",\n        \"--root\",\n        \"/tmp/domain-review-fwvifux4\",\n        \"--artifact\",\n        \"docs/adr/0001-queue.md\"\n      ],\n      \"cwd\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records\",\n      \"exit_code\": 0,\n      \"source_commit\": \"0ccc07bb34f5acbddf701f287a26f171324bd014\",\n      \"source_tree\": \"7366e7b2f8192f52557ee88750d429955a4f69b2\",\n      \"ref\": \"artifacts/evidence/review-0005-validation.json\"\n    },\n    {\n      \"argv\": [\n        \"mise\",\n        \"exec\",\n        \"--\",\n        \"bun\",\n        \"--install=fallback\",\n        \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts\",\n        \"status\",\n        \"--root\",\n        \"/tmp/domain-review-fwvifux4\",\n        \"--artifact\",\n        \"docs/adr/0001-queue.md\",\n        \"--request\",\n        \"/tmp/domain-review-fwvifux4/request.json\"\n      ],\n      \"cwd\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records\",\n      \"exit_code\": 0,\n      \"source_commit\": \"0ccc07bb34f5acbddf701f287a26f171324bd014\",\n      \"source_tree\": \"7366e7b2f8192f52557ee88750d429955a4f69b2\",\n      \"ref\": \"artifacts/evidence/review-0005-validation.json\"\n    },\n    {\n      \"argv\": [\n        \"mise\",\n        \"exec\",\n        \"--\",\n        \"bun\",\n        \"--install=fallback\",\n        \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts\",\n        \"status\",\n        \"--root\",\n        \"/tmp/domain-review-fwvifux4\",\n        \"--artifact\",\n        \"docs/adr/0001-queue.md\",\n        \"--request\",\n        \"/tmp/domain-review-fwvifux4/request.json\"\n      ],\n      \"cwd\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records\",\n      \"exit_code\": 1,\n      \"source_commit\": \"0ccc07bb34f5acbddf701f287a26f171324bd014\",\n      \"source_tree\": \"7366e7b2f8192f52557ee88750d429955a4f69b2\",\n      \"ref\": \"artifacts/evidence/review-0005-validation.json\"\n    },\n    {\n      \"argv\": [\n        \"mise\",\n        \"exec\",\n        \"--\",\n        \"bun\",\n        \"--install=fallback\",\n        \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts\",\n        \"check\",\n        \"--root\",\n        \"/tmp/domain-review-fwvifux4\",\n        \"--artifact\",\n        \"CONTEXT.md\"\n      ],\n      \"cwd\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records\",\n      \"exit_code\": 1,\n      \"source_commit\": \"0ccc07bb34f5acbddf701f287a26f171324bd014\",\n      \"source_tree\": \"7366e7b2f8192f52557ee88750d429955a4f69b2\",\n      \"ref\": \"artifacts/evidence/review-0005-validation.json\"\n    },\n    {\n      \"argv\": [\n        \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts\",\n        \"check\",\n        \"--root\",\n        \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records\",\n        \"--artifact\",\n        \"CONTEXT.md\"\n      ],\n      \"cwd\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records\",\n      \"exit_code\": 0,\n      \"source_commit\": \"0ccc07bb34f5acbddf701f287a26f171324bd014\",\n      \"source_tree\": \"7366e7b2f8192f52557ee88750d429955a4f69b2\",\n      \"ref\": \"artifacts/evidence/review-0005-validation.json\"\n    },\n    {\n      \"argv\": [\n        \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts\",\n        \"check\",\n        \"--root\",\n        \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records\",\n        \"--artifact\",\n        \"CONTEXT-MAP.md\"\n      ],\n      \"cwd\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records\",\n      \"exit_code\": 0,\n      \"source_commit\": \"0ccc07bb34f5acbddf701f287a26f171324bd014\",\n      \"source_tree\": \"7366e7b2f8192f52557ee88750d429955a4f69b2\",\n      \"ref\": \"artifacts/evidence/review-0005-validation.json\"\n    },\n    {\n      \"argv\": [\n        \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts\",\n        \"check\",\n        \"--root\",\n        \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records\",\n        \"--artifact\",\n        \"docs/adr/index.md\"\n      ],\n      \"cwd\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records\",\n      \"exit_code\": 0,\n      \"source_commit\": \"0ccc07bb34f5acbddf701f287a26f171324bd014\",\n      \"source_tree\": \"7366e7b2f8192f52557ee88750d429955a4f69b2\",\n      \"ref\": \"artifacts/evidence/review-0005-validation.json\"\n    },\n    {\n      \"argv\": [\n        \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts\",\n        \"check\",\n        \"--root\",\n        \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records\",\n        \"--artifact\",\n        \"docs/adr/0001-pi-ink-cleanup-trust-boundary.md\"\n      ],\n      \"cwd\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records\",\n      \"exit_code\": 0,\n      \"source_commit\": \"0ccc07bb34f5acbddf701f287a26f171324bd014\",\n      \"source_tree\": \"7366e7b2f8192f52557ee88750d429955a4f69b2\",\n      \"ref\": \"artifacts/evidence/review-0005-validation.json\"\n    },\n    {\n      \"argv\": [\n        \"mise\",\n        \"exec\",\n        \"--\",\n        \"bun\",\n        \"--install=fallback\",\n        \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts\",\n        \"append\",\n        \"--root\",\n        \"/tmp/domain-review-fwvifux4\",\n        \"--artifact\",\n        \"CONTEXT.md\",\n        \"--request\",\n        \"/tmp/domain-review-fwvifux4/request.json\"\n      ],\n      \"cwd\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records\",\n      \"exit_code\": 1,\n      \"source_commit\": \"0ccc07bb34f5acbddf701f287a26f171324bd014\",\n      \"source_tree\": \"7366e7b2f8192f52557ee88750d429955a4f69b2\",\n      \"ref\": \"artifacts/evidence/review-0005-validation.json\"\n    },\n    {\n      \"argv\": [\n        \"mise\",\n        \"exec\",\n        \"--\",\n        \"bun\",\n        \"--install=fallback\",\n        \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts\",\n        \"create\",\n        \"--root\",\n        \"/tmp/domain-review-fwvifux4\",\n        \"--artifact\",\n        \"domains/sales/CONTEXT.md\",\n        \"--request\",\n        \"/tmp/domain-review-fwvifux4/request.json\"\n      ],\n      \"cwd\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records\",\n      \"exit_code\": 0,\n      \"source_commit\": \"0ccc07bb34f5acbddf701f287a26f171324bd014\",\n      \"source_tree\": \"7366e7b2f8192f52557ee88750d429955a4f69b2\",\n      \"ref\": \"artifacts/evidence/review-0005-validation.json\"\n    },\n    {\n      \"argv\": [\n        \"mise\",\n        \"exec\",\n        \"--\",\n        \"bun\",\n        \"--install=fallback\",\n        \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts\",\n        \"upgrade\",\n        \"--root\",\n        \"/tmp/domain-review-fwvifux4\",\n        \"--artifact\",\n        \"CONTEXT.md\"\n      ],\n      \"cwd\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records\",\n      \"exit_code\": 1,\n      \"source_commit\": \"0ccc07bb34f5acbddf701f287a26f171324bd014\",\n      \"source_tree\": \"7366e7b2f8192f52557ee88750d429955a4f69b2\",\n      \"ref\": \"artifacts/evidence/review-0005-validation.json\"\n    },\n    {\n      \"argv\": [\n        \"mise\",\n        \"exec\",\n        \"--\",\n        \"bun\",\n        \"--install=fallback\",\n        \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts\",\n        \"create\",\n        \"--root\",\n        \"/tmp/domain-review-fwvifux4\",\n        \"--artifact\",\n        \"CONTEXT.md\",\n        \"--request\",\n        \"/tmp/domain-review-fwvifux4/request.json\"\n      ],\n      \"cwd\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records\",\n      \"exit_code\": 0,\n      \"source_commit\": \"0ccc07bb34f5acbddf701f287a26f171324bd014\",\n      \"source_tree\": \"7366e7b2f8192f52557ee88750d429955a4f69b2\",\n      \"ref\": \"artifacts/evidence/review-0005-validation.json\"\n    },\n    {\n      \"argv\": [\n        \"mise\",\n        \"exec\",\n        \"--\",\n        \"bun\",\n        \"--install=fallback\",\n        \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts\",\n        \"create\",\n        \"--root\",\n        \"/tmp/domain-review-fwvifux4\",\n        \"--artifact\",\n        \"CONTEXT.md\",\n        \"--request\",\n        \"/tmp/domain-review-fwvifux4/request.json\"\n      ],\n      \"cwd\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records\",\n      \"exit_code\": 1,\n      \"source_commit\": \"0ccc07bb34f5acbddf701f287a26f171324bd014\",\n      \"source_tree\": \"7366e7b2f8192f52557ee88750d429955a4f69b2\",\n      \"ref\": \"artifacts/evidence/review-0005-validation.json\"\n    },\n    {\n      \"argv\": [\n        \"mise\",\n        \"exec\",\n        \"--\",\n        \"bun\",\n        \"--install=fallback\",\n        \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts\",\n        \"append\",\n        \"--root\",\n        \"/tmp/domain-review-fwvifux4\",\n        \"--artifact\",\n        \"CONTEXT.md\",\n        \"--request\",\n        \"/tmp/domain-review-fwvifux4/request.json\"\n      ],\n      \"cwd\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records\",\n      \"exit_code\": 0,\n      \"source_commit\": \"0ccc07bb34f5acbddf701f287a26f171324bd014\",\n      \"source_tree\": \"7366e7b2f8192f52557ee88750d429955a4f69b2\",\n      \"ref\": \"artifacts/evidence/review-0005-validation.json\"\n    },\n    {\n      \"argv\": [\n        \"mise\",\n        \"exec\",\n        \"--\",\n        \"bun\",\n        \"--install=fallback\",\n        \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts\",\n        \"append\",\n        \"--root\",\n        \"/tmp/domain-review-fwvifux4\",\n        \"--artifact\",\n        \"CONTEXT.md\",\n        \"--request\",\n        \"/tmp/domain-review-fwvifux4/request.json\"\n      ],\n      \"cwd\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records\",\n      \"exit_code\": 1,\n      \"source_commit\": \"0ccc07bb34f5acbddf701f287a26f171324bd014\",\n      \"source_tree\": \"7366e7b2f8192f52557ee88750d429955a4f69b2\",\n      \"ref\": \"artifacts/evidence/review-0005-validation.json\"\n    },\n    {\n      \"argv\": [\n        \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts\",\n        \"--help\"\n      ],\n      \"cwd\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records\",\n      \"exit_code\": 0,\n      \"source_commit\": \"0ccc07bb34f5acbddf701f287a26f171324bd014\",\n      \"source_tree\": \"7366e7b2f8192f52557ee88750d429955a4f69b2\",\n      \"ref\": \"artifacts/evidence/review-0005-validation.json\"\n    },\n    {\n      \"argv\": [\n        \"mise\",\n        \"exec\",\n        \"--\",\n        \"bun\",\n        \"--install=fallback\",\n        \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts\",\n        \"update\",\n        \"--root\",\n        \"/tmp/domain-review-fwvifux4\",\n        \"--artifact\",\n        \"CONTEXT.md\",\n        \"--request\",\n        \"/tmp/domain-review-fwvifux4/request.json\"\n      ],\n      \"cwd\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records\",\n      \"exit_code\": 1,\n      \"source_commit\": \"0ccc07bb34f5acbddf701f287a26f171324bd014\",\n      \"source_tree\": \"7366e7b2f8192f52557ee88750d429955a4f69b2\",\n      \"ref\": \"artifacts/evidence/review-0005-validation.json\"\n    },\n    {\n      \"argv\": [\n        \"mise\",\n        \"exec\",\n        \"--\",\n        \"bun\",\n        \"--install=fallback\",\n        \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts\",\n        \"create\",\n        \"--root\",\n        \"/tmp/domain-review-fwvifux4\",\n        \"--artifact\",\n        \"docs/adr/0002-scalar.md\",\n        \"--request\",\n        \"/tmp/domain-review-fwvifux4/request.json\"\n      ],\n      \"cwd\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records\",\n      \"exit_code\": 0,\n      \"source_commit\": \"0ccc07bb34f5acbddf701f287a26f171324bd014\",\n      \"source_tree\": \"7366e7b2f8192f52557ee88750d429955a4f69b2\",\n      \"ref\": \"artifacts/evidence/review-0005-validation.json\"\n    },\n    {\n      \"argv\": [\n        \"mise\",\n        \"exec\",\n        \"--\",\n        \"bun\",\n        \"--install=fallback\",\n        \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts\",\n        \"status\",\n        \"--root\",\n        \"/tmp/domain-review-fwvifux4\",\n        \"--artifact\",\n        \"docs/adr/0002-scalar.md\",\n        \"--request\",\n        \"/tmp/domain-review-fwvifux4/request.json\"\n      ],\n      \"cwd\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records\",\n      \"exit_code\": 1,\n      \"source_commit\": \"0ccc07bb34f5acbddf701f287a26f171324bd014\",\n      \"source_tree\": \"7366e7b2f8192f52557ee88750d429955a4f69b2\",\n      \"ref\": \"artifacts/evidence/review-0005-validation.json\"\n    },\n    {\n      \"argv\": [\n        \"mise\",\n        \"exec\",\n        \"--\",\n        \"bun\",\n        \"--install=fallback\",\n        \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts\",\n        \"create\",\n        \"--root\",\n        \"/tmp/domain-review-fwvifux4\",\n        \"--artifact\",\n        \"docs/adr/0003-scalar.md\",\n        \"--request\",\n        \"/tmp/domain-review-fwvifux4/request.json\"\n      ],\n      \"cwd\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records\",\n      \"exit_code\": 0,\n      \"source_commit\": \"0ccc07bb34f5acbddf701f287a26f171324bd014\",\n      \"source_tree\": \"7366e7b2f8192f52557ee88750d429955a4f69b2\",\n      \"ref\": \"artifacts/evidence/review-0005-validation.json\"\n    },\n    {\n      \"argv\": [\n        \"mise\",\n        \"exec\",\n        \"--\",\n        \"bun\",\n        \"--install=fallback\",\n        \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts\",\n        \"status\",\n        \"--root\",\n        \"/tmp/domain-review-fwvifux4\",\n        \"--artifact\",\n        \"docs/adr/0003-scalar.md\",\n        \"--request\",\n        \"/tmp/domain-review-fwvifux4/request.json\"\n      ],\n      \"cwd\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records\",\n      \"exit_code\": 1,\n      \"source_commit\": \"0ccc07bb34f5acbddf701f287a26f171324bd014\",\n      \"source_tree\": \"7366e7b2f8192f52557ee88750d429955a4f69b2\",\n      \"ref\": \"artifacts/evidence/review-0005-validation.json\"\n    },\n    {\n      \"argv\": [\n        \"mise\",\n        \"exec\",\n        \"--\",\n        \"bun\",\n        \"--install=fallback\",\n        \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts\",\n        \"create\",\n        \"--root\",\n        \"/tmp/domain-review-fwvifux4\",\n        \"--artifact\",\n        \"docs/adr/0004-scalar.md\",\n        \"--request\",\n        \"/tmp/domain-review-fwvifux4/request.json\"\n      ],\n      \"cwd\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records\",\n      \"exit_code\": 0,\n      \"source_commit\": \"0ccc07bb34f5acbddf701f287a26f171324bd014\",\n      \"source_tree\": \"7366e7b2f8192f52557ee88750d429955a4f69b2\",\n      \"ref\": \"artifacts/evidence/review-0005-validation.json\"\n    },\n    {\n      \"argv\": [\n        \"mise\",\n        \"exec\",\n        \"--\",\n        \"bun\",\n        \"--install=fallback\",\n        \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts\",\n        \"status\",\n        \"--root\",\n        \"/tmp/domain-review-fwvifux4\",\n        \"--artifact\",\n        \"docs/adr/0004-scalar.md\",\n        \"--request\",\n        \"/tmp/domain-review-fwvifux4/request.json\"\n      ],\n      \"cwd\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records\",\n      \"exit_code\": 1,\n      \"source_commit\": \"0ccc07bb34f5acbddf701f287a26f171324bd014\",\n      \"source_tree\": \"7366e7b2f8192f52557ee88750d429955a4f69b2\",\n      \"ref\": \"artifacts/evidence/review-0005-validation.json\"\n    }\n  ],\n  \"source_unchanged\": true,\n  \"review_summary\": \"Standards: one P2. Spec: two P2. Required suite and manifest validation pass; owning-command fixtures confirm blocking defects. Source remains frozen and clean. Both owned axis sessions stopped; reviewer session remains for parent.\",\n  \"axis_panes_closed\": true,\n  \"axis_shutdown\": \"confirmed\",\n  \"schemaVersion\": \"worktree-receipt/v4\",\n  \"receipt_id\": \"review-0005\",\n  \"event\": \"phase-result\",\n  \"phase\": \"review\",\n  \"attempt\": 1,\n  \"parent_receipt\": \"review-start-0004\",\n  \"repository\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles\",\n  \"worktree\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records\",\n  \"workspace_path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records\",\n  \"source_branch\": \"feature/skill-contract-manifests-23-domain-records\",\n  \"base_branch\": \"master\",\n  \"source_commit\": \"0ccc07bb34f5acbddf701f287a26f171324bd014\",\n  \"source_tree\": \"7366e7b2f8192f52557ee88750d429955a4f69b2\",\n  \"ticket\": {\n    \"backend\": \"local-markdown\",\n    \"id\": \"skill-contract-manifests-23-domain-records\",\n    \"ref\": \"tracker/tickets/skill-contract-manifests-23-domain-records.md\"\n  },\n  \"ticket_ref\": \"tracker/tickets/skill-contract-manifests-23-domain-records.md\",\n  \"workflow_id\": \"skill-contract-manifests-23-domain-records\",\n  \"workflow\": {\n    \"store\": \"repository\",\n    \"root\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles\",\n    \"ref\": \"workflows/skill-contract-manifests-23-domain-records\"\n  },\n  \"muxer\": \"herdr-app\",\n  \"agent\": \"omp\",\n  \"pane_id\": \"t2xt\",\n  \"session_id\": \"herdr-app:t2xt\",\n  \"created_at\": \"2026-11-30T21:46:18.044Z\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "mq",
+        "--allow-http-import",
+        "--no-lockfile",
+        "-I",
+        "yaml",
+        "-F",
+        "json",
+        "import \"github.com/harehare/okf.mq\" | .",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-23-domain-records/events/review-0011.yaml"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "exit_code": 0,
+      "stdout": "{\n  \"status\": \"completed\",\n  \"verdict\": \"FAILURE\",\n  \"review_base_commit\": \"ee2580c7fb0bec9bd89eb16c0bc23210fc779008\",\n  \"changed_scope\": [\n    \"mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling\",\n    \"mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json\",\n    \"mise/conf.d/devtools-agent/bundles/matt-pocock/.claude-plugin/plugin.json\"\n  ],\n  \"affected_contracts\": [\n    \"domain-glossary/v1\",\n    \"domain-glossary/v2\",\n    \"domain-navigation/v1\",\n    \"domain-navigation/v2\",\n    \"architecture-decision/v1\",\n    \"architecture-decision/v2\",\n    \"skill-contract-manifest/v1\",\n    \"plugin version metadata\"\n  ],\n  \"integration_checks\": [\n    {\n      \"argv\": [\n        \"mise\",\n        \"exec\",\n        \"--\",\n        \"bun\",\n        \"test\",\n        \"mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.test.ts\"\n      ]\n    },\n    {\n      \"argv\": [\n        \"/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts\",\n        \"validate\",\n        \"--skill\",\n        \"mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling\"\n      ]\n    }\n  ],\n  \"findings\": [\n    {\n      \"id\": \"DOMAIN-SPEC-003\",\n      \"severity\": \"P2\",\n      \"file\": \"mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/owner.ts\",\n      \"line\": 155,\n      \"ref\": \"artifacts/reviews/review-review-0011.md\"\n    }\n  ],\n  \"validation_results\": [\n    {\n      \"argv\": [\n        \"mise\",\n        \"exec\",\n        \"--\",\n        \"bun\",\n        \"test\",\n        \"mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.test.ts\"\n      ],\n      \"cwd\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records\",\n      \"exit_code\": 0,\n      \"source_commit\": \"3c8dd6be14e0b1d0a99ec197cea0fc699a739b40\",\n      \"source_tree\": \"4308990e17ca1b72d9b5d8f0152a262a82216174\",\n      \"summary\": \"Eight tests pass; 201 assertions.\",\n      \"ref\": \"artifacts/evidence/review-0011-regression.log\"\n    },\n    {\n      \"argv\": [\n        \"/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts\",\n        \"validate\",\n        \"--skill\",\n        \"mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling\"\n      ],\n      \"cwd\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records\",\n      \"exit_code\": 0,\n      \"source_commit\": \"3c8dd6be14e0b1d0a99ec197cea0fc699a739b40\",\n      \"source_tree\": \"4308990e17ca1b72d9b5d8f0152a262a82216174\",\n      \"summary\": \"All six definitions and three upgrade procedures resolve.\",\n      \"ref\": \"artifacts/evidence/review-0011-manifest.log\"\n    },\n    {\n      \"argv\": [\n        \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts\",\n        \"correct\",\n        \"--root\",\n        \"/tmp/domain-review2-bWIxuW/fixtures\",\n        \"--artifact\",\n        \"CONTEXT.md\",\n        \"--request\",\n        \"/tmp/domain-review2-bWIxuW/fixtures/correct.json\"\n      ],\n      \"cwd\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records\",\n      \"exit_code\": 1,\n      \"source_commit\": \"3c8dd6be14e0b1d0a99ec197cea0fc699a739b40\",\n      \"source_tree\": \"4308990e17ca1b72d9b5d8f0152a262a82216174\",\n      \"summary\": \"Expected unsafe request rejection; bytes preserved.\",\n      \"ref\": \"artifacts/evidence/review-0011-validation.json\"\n    },\n    {\n      \"argv\": [\n        \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts\",\n        \"correct\",\n        \"--root\",\n        \"/tmp/domain-review2-bWIxuW/legacy\",\n        \"--artifact\",\n        \"CONTEXT.md\",\n        \"--request\",\n        \"/tmp/domain-review2-bWIxuW/legacy/request.json\"\n      ],\n      \"cwd\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records\",\n      \"exit_code\": 0,\n      \"source_commit\": \"3c8dd6be14e0b1d0a99ec197cea0fc699a739b40\",\n      \"source_tree\": \"4308990e17ca1b72d9b5d8f0152a262a82216174\",\n      \"summary\": \"Authorised operation and byte preservation passed.\",\n      \"ref\": \"artifacts/evidence/review-0011-validation.json\"\n    },\n    {\n      \"argv\": [\n        \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts\",\n        \"status\",\n        \"--root\",\n        \"/tmp/domain-review2-bWIxuW/legacy\",\n        \"--artifact\",\n        \"docs/adr/0001-queue.md\",\n        \"--request\",\n        \"/tmp/domain-review2-bWIxuW/legacy/request.json\"\n      ],\n      \"cwd\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records\",\n      \"exit_code\": 0,\n      \"source_commit\": \"3c8dd6be14e0b1d0a99ec197cea0fc699a739b40\",\n      \"source_tree\": \"4308990e17ca1b72d9b5d8f0152a262a82216174\",\n      \"summary\": \"Authorised operation and byte preservation passed.\",\n      \"ref\": \"artifacts/evidence/review-0011-validation.json\"\n    },\n    {\n      \"argv\": [\n        \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts\",\n        \"status\",\n        \"--root\",\n        \"/tmp/domain-review2-bWIxuW/legacy\",\n        \"--artifact\",\n        \"docs/adr/0001-queue.md\",\n        \"--request\",\n        \"/tmp/domain-review2-bWIxuW/legacy/request.json\"\n      ],\n      \"cwd\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records\",\n      \"exit_code\": 1,\n      \"source_commit\": \"3c8dd6be14e0b1d0a99ec197cea0fc699a739b40\",\n      \"source_tree\": \"4308990e17ca1b72d9b5d8f0152a262a82216174\",\n      \"summary\": \"Expected unsafe request rejection; bytes preserved.\",\n      \"ref\": \"artifacts/evidence/review-0011-validation.json\"\n    },\n    {\n      \"argv\": [\n        \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts\",\n        \"correct\",\n        \"--root\",\n        \"/tmp/domain-review2-bWIxuW/current\",\n        \"--artifact\",\n        \"CONTEXT.md\",\n        \"--request\",\n        \"/tmp/domain-review2-bWIxuW/current/request.json\"\n      ],\n      \"cwd\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records\",\n      \"exit_code\": 0,\n      \"source_commit\": \"3c8dd6be14e0b1d0a99ec197cea0fc699a739b40\",\n      \"source_tree\": \"4308990e17ca1b72d9b5d8f0152a262a82216174\",\n      \"summary\": \"Authorised operation and byte preservation passed.\",\n      \"ref\": \"artifacts/evidence/review-0011-validation.json\"\n    },\n    {\n      \"argv\": [\n        \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts\",\n        \"status\",\n        \"--root\",\n        \"/tmp/domain-review2-bWIxuW/current\",\n        \"--artifact\",\n        \"docs/adr/0001-queue.md\",\n        \"--request\",\n        \"/tmp/domain-review2-bWIxuW/current/request.json\"\n      ],\n      \"cwd\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records\",\n      \"exit_code\": 0,\n      \"source_commit\": \"3c8dd6be14e0b1d0a99ec197cea0fc699a739b40\",\n      \"source_tree\": \"4308990e17ca1b72d9b5d8f0152a262a82216174\",\n      \"summary\": \"Authorised operation and byte preservation passed.\",\n      \"ref\": \"artifacts/evidence/review-0011-validation.json\"\n    },\n    {\n      \"argv\": [\n        \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts\",\n        \"status\",\n        \"--root\",\n        \"/tmp/domain-review2-bWIxuW/current\",\n        \"--artifact\",\n        \"docs/adr/0001-queue.md\",\n        \"--request\",\n        \"/tmp/domain-review2-bWIxuW/current/request.json\"\n      ],\n      \"cwd\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records\",\n      \"exit_code\": 1,\n      \"source_commit\": \"3c8dd6be14e0b1d0a99ec197cea0fc699a739b40\",\n      \"source_tree\": \"4308990e17ca1b72d9b5d8f0152a262a82216174\",\n      \"summary\": \"Expected unsafe request rejection; bytes preserved.\",\n      \"ref\": \"artifacts/evidence/review-0011-validation.json\"\n    },\n    {\n      \"argv\": [\n        \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts\",\n        \"append\",\n        \"--root\",\n        \"/tmp/domain-review2-bWIxuW/append-legacy\",\n        \"--artifact\",\n        \"CONTEXT.md\",\n        \"--request\",\n        \"/tmp/domain-review2-bWIxuW/append-legacy/request.json\"\n      ],\n      \"cwd\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records\",\n      \"exit_code\": 0,\n      \"source_commit\": \"3c8dd6be14e0b1d0a99ec197cea0fc699a739b40\",\n      \"source_tree\": \"4308990e17ca1b72d9b5d8f0152a262a82216174\",\n      \"summary\": \"Append boundary finding scenario; observed actual exit.\",\n      \"ref\": \"artifacts/evidence/review-0011-validation.json\"\n    },\n    {\n      \"argv\": [\n        \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts\",\n        \"append\",\n        \"--root\",\n        \"/tmp/domain-review2-bWIxuW/append-legacy\",\n        \"--artifact\",\n        \"CONTEXT.md\",\n        \"--request\",\n        \"/tmp/domain-review2-bWIxuW/append-legacy/request.json\"\n      ],\n      \"cwd\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records\",\n      \"exit_code\": 0,\n      \"source_commit\": \"3c8dd6be14e0b1d0a99ec197cea0fc699a739b40\",\n      \"source_tree\": \"4308990e17ca1b72d9b5d8f0152a262a82216174\",\n      \"summary\": \"Append boundary finding scenario; observed actual exit.\",\n      \"ref\": \"artifacts/evidence/review-0011-validation.json\"\n    },\n    {\n      \"argv\": [\n        \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts\",\n        \"correct\",\n        \"--root\",\n        \"/tmp/domain-review2-bWIxuW/append-legacy\",\n        \"--artifact\",\n        \"CONTEXT.md\",\n        \"--request\",\n        \"/tmp/domain-review2-bWIxuW/append-legacy/request.json\"\n      ],\n      \"cwd\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records\",\n      \"exit_code\": 1,\n      \"source_commit\": \"3c8dd6be14e0b1d0a99ec197cea0fc699a739b40\",\n      \"source_tree\": \"4308990e17ca1b72d9b5d8f0152a262a82216174\",\n      \"summary\": \"Append boundary finding scenario; observed actual exit.\",\n      \"ref\": \"artifacts/evidence/review-0011-validation.json\"\n    },\n    {\n      \"argv\": [\n        \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts\",\n        \"append\",\n        \"--root\",\n        \"/tmp/domain-review2-bWIxuW/append-current\",\n        \"--artifact\",\n        \"CONTEXT.md\",\n        \"--request\",\n        \"/tmp/domain-review2-bWIxuW/append-current/request.json\"\n      ],\n      \"cwd\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records\",\n      \"exit_code\": 0,\n      \"source_commit\": \"3c8dd6be14e0b1d0a99ec197cea0fc699a739b40\",\n      \"source_tree\": \"4308990e17ca1b72d9b5d8f0152a262a82216174\",\n      \"summary\": \"Append boundary finding scenario; observed actual exit.\",\n      \"ref\": \"artifacts/evidence/review-0011-validation.json\"\n    },\n    {\n      \"argv\": [\n        \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts\",\n        \"append\",\n        \"--root\",\n        \"/tmp/domain-review2-bWIxuW/append-current\",\n        \"--artifact\",\n        \"CONTEXT.md\",\n        \"--request\",\n        \"/tmp/domain-review2-bWIxuW/append-current/request.json\"\n      ],\n      \"cwd\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records\",\n      \"exit_code\": 0,\n      \"source_commit\": \"3c8dd6be14e0b1d0a99ec197cea0fc699a739b40\",\n      \"source_tree\": \"4308990e17ca1b72d9b5d8f0152a262a82216174\",\n      \"summary\": \"Append boundary finding scenario; observed actual exit.\",\n      \"ref\": \"artifacts/evidence/review-0011-validation.json\"\n    },\n    {\n      \"argv\": [\n        \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts\",\n        \"correct\",\n        \"--root\",\n        \"/tmp/domain-review2-bWIxuW/append-current\",\n        \"--artifact\",\n        \"CONTEXT.md\",\n        \"--request\",\n        \"/tmp/domain-review2-bWIxuW/append-current/request.json\"\n      ],\n      \"cwd\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records\",\n      \"exit_code\": 1,\n      \"source_commit\": \"3c8dd6be14e0b1d0a99ec197cea0fc699a739b40\",\n      \"source_tree\": \"4308990e17ca1b72d9b5d8f0152a262a82216174\",\n      \"summary\": \"Append boundary finding scenario; observed actual exit.\",\n      \"ref\": \"artifacts/evidence/review-0011-validation.json\"\n    }\n  ],\n  \"inputs\": [\n    {\n      \"kind\": \"ticket\",\n      \"ref\": \"tracker/tickets/skill-contract-manifests-23-domain-records.md\"\n    },\n    {\n      \"kind\": \"initiative\",\n      \"ref\": \"tracker/initiatives/skill-contract-manifests/index.md\"\n    },\n    {\n      \"kind\": \"receipt\",\n      \"ref\": \"workflows/skill-contract-manifests-23-domain-records/events/implementation-0002.yaml\"\n    },\n    {\n      \"kind\": \"receipt\",\n      \"ref\": \"workflows/skill-contract-manifests-23-domain-records/events/start-complete-0003.yaml\"\n    },\n    {\n      \"kind\": \"receipt\",\n      \"ref\": \"workflows/skill-contract-manifests-23-domain-records/events/review-0005.yaml\"\n    },\n    {\n      \"kind\": \"receipt\",\n      \"ref\": \"workflows/skill-contract-manifests-23-domain-records/events/fix-0008.yaml\"\n    },\n    {\n      \"kind\": \"receipt\",\n      \"ref\": \"workflows/skill-contract-manifests-23-domain-records/events/fix-complete-0009.yaml\"\n    },\n    {\n      \"kind\": \"receipt\",\n      \"ref\": \"workflows/skill-contract-manifests-23-domain-records/events/review-start-0010.yaml\"\n    },\n    {\n      \"kind\": \"artifact\",\n      \"ref\": \"artifacts/reviews/review-review-0005.md\",\n      \"sha256\": \"4eb0a251f912128ad6929ec5e4dbb098e481f2883ea695e2a8ff48d221463345\",\n      \"bytes\": 13188,\n      \"media_type\": \"text/markdown\"\n    },\n    {\n      \"kind\": \"artifact\",\n      \"ref\": \"artifacts/snapshots/pr-draft-fix-0008.md\",\n      \"sha256\": \"786a898cad5f2db2acd40f80c2ffbf9f570d5563905628fa5fd77d3be6e9768d\",\n      \"bytes\": 4955,\n      \"media_type\": \"text/markdown\"\n    }\n  ],\n  \"outputs\": [\n    {\n      \"kind\": \"artifact\",\n      \"ref\": \"artifacts/reviews/review-review-0011.md\",\n      \"sha256\": \"7f1a3315bb6a2c8dc573a7b003d0f8d662591b480672d5c0b58b6b112f168a47\",\n      \"bytes\": 9959,\n      \"media_type\": \"text/markdown\"\n    },\n    {\n      \"kind\": \"artifact\",\n      \"ref\": \"artifacts/evidence/review-0011-validation.json\",\n      \"sha256\": \"c7d0be602d6b9454dd27acba9e7db8d5882e5d91d68a59e81f9ee8a79b585d6a\",\n      \"bytes\": 136898,\n      \"media_type\": \"application/json\"\n    },\n    {\n      \"kind\": \"artifact\",\n      \"ref\": \"artifacts/evidence/review-0011-regression.log\",\n      \"sha256\": \"d45040557ade903d865b50151a4591b52a0f6e805637cb217a54baa88c40620b\",\n      \"bytes\": 390,\n      \"media_type\": \"text/plain\"\n    },\n    {\n      \"kind\": \"artifact\",\n      \"ref\": \"artifacts/evidence/review-0011-manifest.log\",\n      \"sha256\": \"8cfe90f167d6ff1032d91af0d4f77e834806bf66911111f4c27c4aa607327998\",\n      \"bytes\": 38861,\n      \"media_type\": \"text/plain\"\n    }\n  ],\n  \"source_unchanged\": true,\n  \"axis_panes_closed\": true,\n  \"axis_shutdown\": \"confirmed\",\n  \"review_summary\": \"Standards: zero blockers. Spec: one P2 confirmed through public CLI on historical/current fixtures. Prior three findings resolved. Required suite and manifest pass. Manual axis shutdown verified through app and tagged-process absence; router manifests unavailable.\",\n  \"schemaVersion\": \"worktree-receipt/v4\",\n  \"receipt_id\": \"review-0011\",\n  \"event\": \"phase-result\",\n  \"phase\": \"review\",\n  \"attempt\": 2,\n  \"parent_receipt\": \"review-start-0010\",\n  \"repository\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles\",\n  \"worktree\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records\",\n  \"workspace_path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records\",\n  \"source_branch\": \"feature/skill-contract-manifests-23-domain-records\",\n  \"base_branch\": \"master\",\n  \"source_commit\": \"3c8dd6be14e0b1d0a99ec197cea0fc699a739b40\",\n  \"source_tree\": \"4308990e17ca1b72d9b5d8f0152a262a82216174\",\n  \"ticket\": {\n    \"backend\": \"local-markdown\",\n    \"id\": \"skill-contract-manifests-23-domain-records\",\n    \"ref\": \"tracker/tickets/skill-contract-manifests-23-domain-records.md\"\n  },\n  \"ticket_ref\": \"tracker/tickets/skill-contract-manifests-23-domain-records.md\",\n  \"workflow_id\": \"skill-contract-manifests-23-domain-records\",\n  \"workflow\": {\n    \"store\": \"repository\",\n    \"root\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles\",\n    \"ref\": \"workflows/skill-contract-manifests-23-domain-records\"\n  },\n  \"muxer\": \"herdr-app\",\n  \"agent\": \"omp\",\n  \"pane_id\": \"t2yn\",\n  \"session_id\": \"herdr-app:t2yn\",\n  \"created_at\": \"2026-12-01T02:50:57.023Z\"\n}\n",
+      "stderr": ""
+    }
+  ],
+  "assertions": [
+    {
+      "name": "historical/current readonly false",
+      "passed": true
+    },
+    {
+      "name": "duplicate unchanged false",
+      "passed": true
+    },
+    {
+      "name": "append inserts before Notes false",
+      "passed": true
+    },
+    {
+      "name": "appended term addressable false",
+      "passed": true
+    },
+    {
+      "name": "Unicode targeted correction false",
+      "passed": true
+    },
+    {
+      "name": "link correction rejects unchanged false",
+      "passed": true
+    },
+    {
+      "name": "comment correction rejects unchanged false",
+      "passed": true
+    },
+    {
+      "name": "historical/current readonly true",
+      "passed": true
+    },
+    {
+      "name": "duplicate unchanged true",
+      "passed": true
+    },
+    {
+      "name": "append inserts before Notes true",
+      "passed": true
+    },
+    {
+      "name": "appended term addressable true",
+      "passed": true
+    },
+    {
+      "name": "Unicode targeted correction true",
+      "passed": true
+    },
+    {
+      "name": "link correction rejects unchanged true",
+      "passed": true
+    },
+    {
+      "name": "comment correction rejects unchanged true",
+      "passed": true
+    },
+    {
+      "name": "block scalar preserves bytes false",
+      "passed": true
+    },
+    {
+      "name": "invalid status unchanged false",
+      "passed": true
+    },
+    {
+      "name": "block scalar preserves bytes true",
+      "passed": true
+    },
+    {
+      "name": "invalid status unchanged true",
+      "passed": true
+    },
+    {
+      "name": "explicit ADR rejection unchanged languagecheck",
+      "passed": true
+    },
+    {
+      "name": "explicit ADR rejection unchanged languageread",
+      "passed": true
+    },
+    {
+      "name": "explicit ADR rejection unchanged languagestatus",
+      "passed": true
+    },
+    {
+      "name": "explicit ADR create rejects language",
+      "passed": true
+    },
+    {
+      "name": "explicit ADR rejection unchanged titlecheck",
+      "passed": true
+    },
+    {
+      "name": "explicit ADR rejection unchanged titleread",
+      "passed": true
+    },
+    {
+      "name": "explicit ADR rejection unchanged titlestatus",
+      "passed": true
+    },
+    {
+      "name": "explicit ADR create rejects title",
+      "passed": true
+    },
+    {
+      "name": "historical read bytes CONTEXT-MAP.md",
+      "passed": true
+    },
+    {
+      "name": "lossless upgrade CONTEXT-MAP.md",
+      "passed": true
+    },
+    {
+      "name": "append preserves navigation/decision CONTEXT-MAP.md",
+      "passed": true
+    },
+    {
+      "name": "current producer CONTEXT-MAP.md",
+      "passed": true
+    },
+    {
+      "name": "current consumer CONTEXT-MAP.md",
+      "passed": true
+    },
+    {
+      "name": "historical read bytes docs/adr/index.md",
+      "passed": true
+    },
+    {
+      "name": "lossless upgrade docs/adr/index.md",
+      "passed": true
+    },
+    {
+      "name": "append preserves navigation/decision docs/adr/index.md",
+      "passed": true
+    },
+    {
+      "name": "current producer docs/adr/index.md",
+      "passed": true
+    },
+    {
+      "name": "current consumer docs/adr/index.md",
+      "passed": true
+    },
+    {
+      "name": "historical read bytes docs/adr/0001-queue.md",
+      "passed": true
+    },
+    {
+      "name": "lossless upgrade docs/adr/0001-queue.md",
+      "passed": true
+    },
+    {
+      "name": "append preserves navigation/decision docs/adr/0001-queue.md",
+      "passed": true
+    },
+    {
+      "name": "current producer docs/adr/0001-queue.md",
+      "passed": true
+    },
+    {
+      "name": "current consumer docs/adr/0001-queue.md",
+      "passed": true
+    },
+    {
+      "name": "unknown unchanged",
+      "passed": true
+    },
+    {
+      "name": "real repository historical reader CONTEXT.md",
+      "passed": true
+    },
+    {
+      "name": "real repository historical reader CONTEXT-MAP.md",
+      "passed": true
+    },
+    {
+      "name": "real repository historical reader docs/adr/index.md",
+      "passed": true
+    },
+    {
+      "name": "real repository historical reader docs/adr/0001-pi-ink-cleanup-trust-boundary.md",
+      "passed": true
+    },
+    {
+      "name": "retained artifact checksum equality",
+      "passed": true
+    }
+  ],
+  "fixtureCases": [
+    {
+      "path": "docs/adr/0003-language.md",
+      "content": "---\nschemaVersion: architecture-decision/v2\n---\n\n# Use Rust\n\n## Language\n\nWe choose Rust because memory safety matters.\n",
+      "operations": [
+        "check",
+        "read",
+        "status",
+        "create"
+      ],
+      "statusRequest": {
+        "status": "accepted"
+      }
+    },
+    {
+      "path": "docs/adr/0003-title.md",
+      "content": "---\nschemaVersion: architecture-decision/v2\n---\n\n# Context map\n\nWe retain this name because users know it.\n",
+      "operations": [
+        "check",
+        "read",
+        "status",
+        "create"
+      ],
+      "statusRequest": {
+        "status": "accepted"
+      }
+    }
+  ],
+  "historyChecks": [
+    {
+      "receipt": "implementation-0002",
+      "ref": "artifacts/evidence/manifest-implementation-0002.log",
+      "sha256": "fc2ee3e866a519db95173402cfca40d85e572856ff01bd8593549663632d85aa",
+      "bytes": 66379,
+      "matched": true
+    },
+    {
+      "receipt": "implementation-0002",
+      "ref": "artifacts/evidence/owning-smoke-implementation-0002.log",
+      "sha256": "50d3188951f57ede82c880e766eaa0257ac88cc2cceca3886c18f3625739f5c5",
+      "bytes": 41750,
+      "matched": true
+    },
+    {
+      "receipt": "implementation-0002",
+      "ref": "artifacts/evidence/regression-implementation-0002.log",
+      "sha256": "ffcf6523e93bd5368d297fdb7cc9417636bb1e1edb5bbf35af1f40876cfbe811",
+      "bytes": 1007,
+      "matched": true
+    },
+    {
+      "receipt": "implementation-0002",
+      "ref": "artifacts/snapshots/pr-draft-implementation-0002.md",
+      "sha256": "a633b71c170bf6af42cbf9e68c19c4d08548d71f4016011a6aad28be253d1f2a",
+      "bytes": 5465,
+      "matched": true
+    },
+    {
+      "receipt": "fix-0014",
+      "ref": "artifacts/evidence/fix-0014/validation.json",
+      "sha256": "093326131fc56304fcecf5fad1def207c7f61f850013843680f4b749b4ce80c6",
+      "bytes": 55523,
+      "matched": true
+    },
+    {
+      "receipt": "fix-0014",
+      "ref": "artifacts/snapshots/pr-draft-fix-0014.md",
+      "sha256": "010fa8783b3f67bdf41a7569e0c78830c30b7767df6dbbf0abe142eb43b3a222",
+      "bytes": 3949,
+      "matched": true
+    },
+    {
+      "receipt": "review-0005",
+      "ref": "artifacts/reviews/review-review-0005.md",
+      "sha256": "4eb0a251f912128ad6929ec5e4dbb098e481f2883ea695e2a8ff48d221463345",
+      "bytes": 13188,
+      "matched": true
+    },
+    {
+      "receipt": "review-0005",
+      "ref": "artifacts/evidence/review-0005-validation.json",
+      "sha256": "ae985c07b37af90dbf940adaf131b44fc07e9c67f4b46419bd66cfaaba628418",
+      "bytes": 91989,
+      "matched": true
+    },
+    {
+      "receipt": "review-0011",
+      "ref": "artifacts/reviews/review-review-0011.md",
+      "sha256": "7f1a3315bb6a2c8dc573a7b003d0f8d662591b480672d5c0b58b6b112f168a47",
+      "bytes": 9959,
+      "matched": true
+    },
+    {
+      "receipt": "review-0011",
+      "ref": "artifacts/evidence/review-0011-validation.json",
+      "sha256": "c7d0be602d6b9454dd27acba9e7db8d5882e5d91d68a59e81f9ee8a79b585d6a",
+      "bytes": 136898,
+      "matched": true
+    },
+    {
+      "receipt": "review-0011",
+      "ref": "artifacts/evidence/review-0011-regression.log",
+      "sha256": "d45040557ade903d865b50151a4591b52a0f6e805637cb217a54baa88c40620b",
+      "bytes": 390,
+      "matched": true
+    },
+    {
+      "receipt": "review-0011",
+      "ref": "artifacts/evidence/review-0011-manifest.log",
+      "sha256": "8cfe90f167d6ff1032d91af0d4f77e834806bf66911111f4c27c4aa607327998",
+      "bytes": 38861,
+      "matched": true
+    }
+  ],
+  "resourceBefore": [
+    {
+      "axis": "Standards",
+      "runId": "df32b068-e9c2-4273-93b7-37a862eb612f",
+      "terminal": "t2zn",
+      "processes": [
+        {
+          "pid": 791111,
+          "stat": "791111 (omp) S 790579 791111 790579 34826 791111 4194304 141690 260509 0 0 595 78 1276 655 20 0 67 0 19848618 8068108288 86821 18446744073709551615 27526656 109269568 140726265618096 0 0 0 0 16781312 1744848635 0 0 0 17 13 0 0 0 0 0 109273664 286560256 949497856 140726265626712 140726265626780 140726265626780 140726265659307 0\n"
+        }
+      ]
+    },
+    {
+      "axis": "Spec",
+      "runId": "8403ebd7-5535-47b1-8eac-41f872ebda55",
+      "terminal": "t2zp",
+      "processes": [
+        {
+          "pid": 791191,
+          "stat": "791191 (omp) S 790593 791191 790593 34828 791191 4194304 155383 178049 0 0 673 87 959 467 20 0 70 0 19848621 8051478528 89495 18446744073709551615 27526656 109269568 140730073351216 0 0 0 0 16781312 1744848635 0 0 0 17 4 0 0 0 0 0 109273664 286560256 939945984 140730073354328 140730073354396 140730073354396 140730073386923 0\n"
+        }
+      ]
+    }
+  ],
+  "resourceAfter": [
+    {
+      "axis": "Standards",
+      "runId": "df32b068-e9c2-4273-93b7-37a862eb612f",
+      "terminal": "t2zn",
+      "taggedProcesses": [],
+      "priorStopped": [
+        {
+          "pid": 791111,
+          "stopped": true
+        }
+      ],
+      "shutdown": "confirmed"
+    },
+    {
+      "axis": "Spec",
+      "runId": "8403ebd7-5535-47b1-8eac-41f872ebda55",
+      "terminal": "t2zp",
+      "taggedProcesses": [],
+      "priorStopped": [
+        {
+          "pid": 791191,
+          "stopped": true
+        }
+      ],
+      "shutdown": "confirmed"
+    }
+  ],
+  "resourceNote": "Manual prose sessions have no router run manifests. Native hc done observed; hc kill/rm removed tabs. Process identity and tagged-process checks confirmed shutdown. No Python eval helpers started."
+}
