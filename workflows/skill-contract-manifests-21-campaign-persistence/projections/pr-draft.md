@@ -1,7 +1,7 @@
 ---
 schemaVersion: worktree-pr-draft/v1
 workflow_id: skill-contract-manifests-21-campaign-persistence
-receipt_id: review-complete-0042
+receipt_id: fix-start-0043
 source_commit: 86b0bff21b164d97bdc497cdc9a3bce0b4b93131
 source_tree: 3e75bbfede76b1c92e7b3d0759ecb45c911fcdf0
 ---
@@ -9,7 +9,7 @@ source_tree: 3e75bbfede76b1c92e7b3d0759ecb45c911fcdf0
 
 ## Current source and status
 
-State: REVIEW_FAILED. Formal review attempt7 completed with FAILURE. Latest fix result: fix-0038. Branch: feature/skill-contract-manifests-21-campaign-persistence. Base: master.
+State: FIXING. Fix attempt7 is active for P-010. Latest fix result: fix-0038. Branch: feature/skill-contract-manifests-21-campaign-persistence. Base: master.
 Commit: 86b0bff21b164d97bdc497cdc9a3bce0b4b93131. Tree: 3e75bbfede76b1c92e7b3d0759ecb45c911fcdf0.
 Formal review-0041 resolves P-003 on exercised contexts but keeps P-010 partially unresolved and blocking. No SUCCESS applies. The source stays unchanged. Parent review-complete-0042 records acknowledged delivery and confirmed shutdown of all13 owned identities. No automatic fix, integration, push or ticket completion is authorized.
 
@@ -119,3 +119,10 @@ Delivery is independently validated and acknowledged. Both source-only axes clos
 Normal main-pane closure left one suspended OMP and its registered Python child. The user explicitly approved only their exact boot/start identities. Fresh identity/run or lineage checks and bound pidfds preceded SIGCONT then SIGTERM to the main OMP. The Python child exited without a direct signal. Both pidfd exit events were observed; all13 registered run-owned identities are stopped. No SIGKILL or unrelated signal occurred. The source-only axes closed normally earlier.
 
 Current verdict: FAILURE on unchanged86b0bff2. P-010 is the only blocking finding; P-003 and the other12 prior findings are resolved for exercised cases. All seven formal review artifacts retain their source-bound identities and original bytes. Only exact campaign workflow/tracker metadata paths are committed locally. Domain23 artifacts, current plugin versions and unrelated edits remain outside these commits. No campaign source change, automatic fix, integration, push or ticket completion.
+
+
+## Fix attempt 7: fix-start-0043
+
+[Start](../events/fix-start-0043.yaml) consumes current [review-0041](../events/review-0041.yaml) and [completion](../events/review-complete-0042.yaml). A fresh independent fixer resolves only P-010 on source `86b0bff21b164d97bdc497cdc9a3bce0b4b93131` / `3e75bbfede76b1c92e7b3d0759ecb45c911fcdf0`. Accepted multiline opaque comments must remain whole in scalar update ranges. Existing historical acceptance, private/default behavior, exact unselected bytes and all thirteen other exercised finding dispositions remain protected.
+
+The24 reported accepted-read/rejected-update pairs are authoritative failing-before evidence, not rerun merely to confirm. New-source acceptance must exercise the complete cases and boundary controls. Same parent retains claim; prior reviewer/axes all13 owned identities stopped. Fresh coordination reports no reservations, blockers or overlaps; unrelated unknown inventory remains incomplete. No takeover, master publication hold, automatic review, integration, push or ticket completion. Domain artifacts/current plugin versions and unrelated edits are preserved.
