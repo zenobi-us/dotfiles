@@ -63,3 +63,10 @@ No review launch, merge, rebase, push or ticket completion occurred. All command
 ## Parent validation fix-complete-0009
 
 Verified [fix-0008](../events/fix-0008.yaml) and [completion](../events/fix-complete-0009.yaml) for source `3c8dd6be14e0b1d0a99ec197cea0fc699a739b40`. All three finding IDs resolved; prior review retained as historical. [Independent parent smoke](../artifacts/evidence/parent-fix-smoke-0009.json) exercised correction, inline emphasis validation and block-scalar status preservation. Fixer tab closed and process shutdown confirmed. A fresh review is required; no current SUCCESS verdict, merge or push.
+
+
+## Review review-0011
+
+Verdict: **FAILURE** for source `3c8dd6be14e0b1d0a99ec197cea0fc699a739b40`. Standards: zero blockers. Spec: one P2, DOMAIN-SPEC-003. Prior DOMAIN-STD-001, DOMAIN-SPEC-001 and DOMAIN-SPEC-002 are resolved. See the [immutable review](../artifacts/reviews/review-review-0011.md), [result](../events/review-0011.yaml), [completion](../events/review-complete-0012.yaml) and [validation](../artifacts/evidence/review-0011-validation.json).
+
+Eight tests/201 assertions and public manifest validation passed; isolated CLI fixtures exposed the new append boundary defect. Source unchanged. Reviewer and axis panes closed; shutdown confirmed. Next action: fix current recorded finding. No merge or push.
