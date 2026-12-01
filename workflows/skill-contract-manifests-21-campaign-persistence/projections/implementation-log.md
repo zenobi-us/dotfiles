@@ -108,3 +108,21 @@ Exact source: `a0d1887d776ebf1550754913a1de6507c1db1d07`; tree: `098c6f500f5ea43
 - **Limits:** No static typecheck. Resume disclosure remains INFERENCE; no live GM response was exercised. Standards auxiliary commit metadata contains the tree hash; its original delivery is preserved, and the primary reviewer independently verified the source and reproduced S-003.
 - **Lifecycle:** Delivery acknowledged; main and both auxiliary reviewer terminals closed; owned-process shutdown independently confirmed. Source remains clean and unchanged. Ticket verdict comment appended; held claim retained. No merge, rebase, push or ticket completion.
 - **Next:** Fix the current usable FAILURE findings, then obtain a fresh independent review of the changed source.
+
+
+## fix-0020
+
+Source: a8c8b7e38483706ed8cc92a875f87a090cf512c0; tree: a0de2f71dd385d52c070387f2c98066865aaa4c0. Source commits 34f62e66, 01dccb90 and a8c8b7e3.
+
+- **Resolution claims:** S-003, P-006 and P-007 resolved. No unresolved implementation IDs. See [result](../events/fix-0020.yaml) and [immutable draft](../artifacts/snapshots/pr-draft-fix-0020.md). Full consumed findings remain only in the original [review artifact](../artifacts/reviews/review-review-0017.md).
+- **Validation:** Final source suite: 9 tests, 638 assertions, no failures. Public manifest validation and v1/v2 resolution pass. Final synthetic proof contains 79 commands and two walkthroughs, including real archive creation/extraction and installed runtime behavior. [Final validation](../artifacts/evidence/fix-0020/final-source-validation.json) and [command proof](../artifacts/evidence/fix-0020/final-source-command-smoke.json).
+- **Self-review:** Fresh final-source Standards and Spec axes report no findings and bind the exact committed source and diff SHA256. Earlier auxiliary deliveries remain retained separately. Both auxiliary sessions acknowledged, removed and observed stopped. Not formal worktree approval.
+- **Limits:** No static typecheck or live GM execution. Resume validation is a public-projection-only synthetic walkthrough. The initial harness range error remains in precommit-smoke.json; corrected final proof passes. Automatic bundle version bumps were removed before final commits.
+- **Status:** FIXED; new-source formal review verdict null. Consumed review-0017 and review-complete-0018. Parent owns publication commits, fix-complete-0021, main terminal closure and the next formal review. No tracker mutation, merge, rebase or push.
+
+
+## fix-complete-0021
+
+Parent completion: [fix-complete-0021](../events/fix-complete-0021.yaml). Typed delivery acknowledged; main and auxiliary terminals closed; owned-process shutdown independently confirmed. Parent 52-command proof passes on the exact clean source. Workflow metadata published locally. Fresh formal review is required; no new-source verdict, merge, push or ticket completion.
+
+Independent evidence: [parent smoke](../artifacts/evidence/parent-fix-smoke-0021.json). No static typecheck or live GM execution. Retained comments, private headings, bounded hooks, stale writes, visible ambiguity and injection boundaries exercised for v1/v2. Historical snapshots and review events remain unchanged.

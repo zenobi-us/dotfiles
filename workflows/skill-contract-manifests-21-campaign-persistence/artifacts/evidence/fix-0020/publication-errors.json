@@ -1,0 +1,17 @@
+[
+  {
+    "argv": [
+      "/home/zenobius/.omp/agent/bundles/developer/skills/git/worktree/scripts/write-result.ts",
+      "--repository",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "--phase-context",
+      "/tmp/campaign-fix20-context.json",
+      "--input",
+      "/tmp/campaign-fix20-outcome.json"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "exit_code": 1,
+    "stderr": "Artifact reference must name a file under the resolved workflow artifacts or evidence run.",
+    "outcome": "Pre-publication rejection; fix-0020.yaml absent. Mutable view paths belong in projection_paths and manifest_path, not artifact outputs."
+  }
+]

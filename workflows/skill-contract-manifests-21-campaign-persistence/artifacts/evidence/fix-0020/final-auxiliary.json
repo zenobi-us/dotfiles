@@ -1,0 +1,247 @@
+{
+  "source_commit": "a8c8b7e38483706ed8cc92a875f87a090cf512c0",
+  "source_tree": "a0de2f71dd385d52c070387f2c98066865aaa4c0",
+  "axes": [
+    {
+      "axis": "Standards",
+      "schemaVersion": "muxer-spawn/v2",
+      "runId": "16109d72-025f-437b-85d0-06a0b254ed6f",
+      "target": "t2z4",
+      "parentRunId": "7dc8ba7d-e065-443c-83fd-9d111e9dca6a",
+      "operationId": "16109d72-025f-437b-85d0-06a0b254ed6f",
+      "contextFile": "/var/home/zenobius/.local/state/result-delivery/runs/16109d72-025f-437b-85d0-06a0b254ed6f/context.json",
+      "deliveryContext": {
+        "schemaVersion": "result-delivery/v2",
+        "kind": "context",
+        "audience": "agent",
+        "mode": "artifact-reference",
+        "runId": "16109d72-025f-437b-85d0-06a0b254ed6f",
+        "operationId": "16109d72-025f-437b-85d0-06a0b254ed6f",
+        "target": {
+          "path": "/var/home/zenobius/.local/state/result-delivery/runs/16109d72-025f-437b-85d0-06a0b254ed6f/result.json",
+          "ref": "file:///var/home/zenobius/.local/state/result-delivery/runs/16109d72-025f-437b-85d0-06a0b254ed6f/result.json",
+          "schema": "axis-review/v1"
+        }
+      },
+      "resultTarget": {
+        "path": "/var/home/zenobius/.local/state/result-delivery/runs/16109d72-025f-437b-85d0-06a0b254ed6f/result.json",
+        "ref": "file:///var/home/zenobius/.local/state/result-delivery/runs/16109d72-025f-437b-85d0-06a0b254ed6f/result.json",
+        "schema": "axis-review/v1"
+      },
+      "muxer": "herdr-app",
+      "agent": "omp",
+      "depth": 2,
+      "report": {
+        "axis": "Standards",
+        "diff_sha256": "96574ae85dd90b3fe99d748bae30d7270c21d053d7f25942a3737ff322ce8de4",
+        "findings": [],
+        "limitations": "Source-only self-review; no runtime proof",
+        "schemaVersion": "axis-review/v1",
+        "source_commit": "a8c8b7e38483706ed8cc92a875f87a090cf512c0",
+        "source_tree": "a0de2f71dd385d52c070387f2c98066865aaa4c0",
+        "summary": "No documented-standard violations or actionable judgement-only smells found in the pinned owner-scoped diff. Reviewed comment-masked section selection, bounded exact-expected hook replacement, opaque-comment retention, the following-section LF guard, public-only resume guidance, and preservation of earlier safety, privacy, identity, recovery and runtime boundaries. Source tree and diff hash match the assigned identities."
+      },
+      "envelope": {
+        "kind": "result",
+        "operationId": "16109d72-025f-437b-85d0-06a0b254ed6f",
+        "ref": "file:///var/home/zenobius/.local/state/result-delivery/runs/16109d72-025f-437b-85d0-06a0b254ed6f/result.json",
+        "result": {
+          "axis": "Standards",
+          "diff_sha256": "96574ae85dd90b3fe99d748bae30d7270c21d053d7f25942a3737ff322ce8de4",
+          "findings": [],
+          "limitations": "Source-only self-review; no runtime proof",
+          "schemaVersion": "axis-review/v1",
+          "source_commit": "a8c8b7e38483706ed8cc92a875f87a090cf512c0",
+          "source_tree": "a0de2f71dd385d52c070387f2c98066865aaa4c0",
+          "summary": "No documented-standard violations or actionable judgement-only smells found in the pinned owner-scoped diff. Reviewed comment-masked section selection, bounded exact-expected hook replacement, opaque-comment retention, the following-section LF guard, public-only resume guidance, and preservation of earlier safety, privacy, identity, recovery and runtime boundaries. Source tree and diff hash match the assigned identities."
+        },
+        "resultSchema": "axis-review/v1",
+        "runId": "16109d72-025f-437b-85d0-06a0b254ed6f",
+        "schemaVersion": "result-delivery/v2",
+        "sha256": "193fd15d9b478778e3d9ffc9038112b4d3bc1c4f5999a25a8cffdf1cb277666f"
+      },
+      "beforeClose": {
+        "schemaVersion": "muxer-resource-report/v2",
+        "manifest": {
+          "schemaVersion": "muxer-run/v2",
+          "runId": "16109d72-025f-437b-85d0-06a0b254ed6f",
+          "muxer": "herdr-app",
+          "agent": "omp",
+          "target": "t2z4",
+          "createdAt": "2026-12-01T03:04:42.406Z",
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence",
+          "operationId": "16109d72-025f-437b-85d0-06a0b254ed6f",
+          "parentRunId": "7dc8ba7d-e065-443c-83fd-9d111e9dca6a"
+        },
+        "resources": {
+          "schemaVersion": "muxer-resources/v2",
+          "runId": "16109d72-025f-437b-85d0-06a0b254ed6f",
+          "observedAt": "2026-12-01T03:07:12.998Z",
+          "processes": [
+            {
+              "pid": 434412,
+              "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+              "startTicks": "18335870",
+              "command": "omp",
+              "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence",
+              "state": "running"
+            }
+          ],
+          "shutdown": "pending"
+        }
+      },
+      "afterClose": {
+        "schemaVersion": "muxer-resource-report/v2",
+        "manifest": {
+          "schemaVersion": "muxer-run/v2",
+          "runId": "16109d72-025f-437b-85d0-06a0b254ed6f",
+          "muxer": "herdr-app",
+          "agent": "omp",
+          "target": "t2z4",
+          "createdAt": "2026-12-01T03:04:42.406Z",
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence",
+          "operationId": "16109d72-025f-437b-85d0-06a0b254ed6f",
+          "parentRunId": "7dc8ba7d-e065-443c-83fd-9d111e9dca6a"
+        },
+        "resources": {
+          "schemaVersion": "muxer-resources/v2",
+          "runId": "16109d72-025f-437b-85d0-06a0b254ed6f",
+          "observedAt": "2026-12-01T03:07:13.633Z",
+          "processes": [
+            {
+              "pid": 434412,
+              "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+              "startTicks": "18335870",
+              "command": "omp",
+              "parentPid": 433824,
+              "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence",
+              "state": "stopped"
+            }
+          ],
+          "shutdown": "confirmed"
+        }
+      }
+    },
+    {
+      "axis": "Spec",
+      "schemaVersion": "muxer-spawn/v2",
+      "runId": "e0c70543-09ae-42c4-a786-19dc932c16a8",
+      "target": "t2z5",
+      "parentRunId": "7dc8ba7d-e065-443c-83fd-9d111e9dca6a",
+      "operationId": "e0c70543-09ae-42c4-a786-19dc932c16a8",
+      "contextFile": "/var/home/zenobius/.local/state/result-delivery/runs/e0c70543-09ae-42c4-a786-19dc932c16a8/context.json",
+      "deliveryContext": {
+        "schemaVersion": "result-delivery/v2",
+        "kind": "context",
+        "audience": "agent",
+        "mode": "artifact-reference",
+        "runId": "e0c70543-09ae-42c4-a786-19dc932c16a8",
+        "operationId": "e0c70543-09ae-42c4-a786-19dc932c16a8",
+        "target": {
+          "path": "/var/home/zenobius/.local/state/result-delivery/runs/e0c70543-09ae-42c4-a786-19dc932c16a8/result.json",
+          "ref": "file:///var/home/zenobius/.local/state/result-delivery/runs/e0c70543-09ae-42c4-a786-19dc932c16a8/result.json",
+          "schema": "axis-review/v1"
+        }
+      },
+      "resultTarget": {
+        "path": "/var/home/zenobius/.local/state/result-delivery/runs/e0c70543-09ae-42c4-a786-19dc932c16a8/result.json",
+        "ref": "file:///var/home/zenobius/.local/state/result-delivery/runs/e0c70543-09ae-42c4-a786-19dc932c16a8/result.json",
+        "schema": "axis-review/v1"
+      },
+      "muxer": "herdr-app",
+      "agent": "omp",
+      "depth": 2,
+      "report": {
+        "axis": "Spec",
+        "diff_sha256": "96574ae85dd90b3fe99d748bae30d7270c21d053d7f25942a3737ff322ce8de4",
+        "findings": [],
+        "limitations": "Source-only self-review; no runtime proof",
+        "schemaVersion": "axis-review/v1",
+        "source_commit": "a8c8b7e38483706ed8cc92a875f87a090cf512c0",
+        "source_tree": "a0de2f71dd385d52c070387f2c98066865aaa4c0",
+        "summary": "No Spec findings in the exact scoped diff against the canonical ticket and initiative. S-003 uses offset-preserving comment masking for visible section selection. P-006 restricts player resumes to the default player projection or independently validated public recap. P-007 provides exact-expected bounded hook replacement, preserves opaque comments in order and outside bytes, and rejects stale writes, structural injections and nonempty unterminated replacements before a following section. The eight earlier safeguards remain intact in source. Commit tree and diff SHA-256 match the assigned identities. No tests, builds, lint, formatters or typechecking were run."
+      },
+      "envelope": {
+        "kind": "result",
+        "operationId": "e0c70543-09ae-42c4-a786-19dc932c16a8",
+        "ref": "file:///var/home/zenobius/.local/state/result-delivery/runs/e0c70543-09ae-42c4-a786-19dc932c16a8/result.json",
+        "result": {
+          "axis": "Spec",
+          "diff_sha256": "96574ae85dd90b3fe99d748bae30d7270c21d053d7f25942a3737ff322ce8de4",
+          "findings": [],
+          "limitations": "Source-only self-review; no runtime proof",
+          "schemaVersion": "axis-review/v1",
+          "source_commit": "a8c8b7e38483706ed8cc92a875f87a090cf512c0",
+          "source_tree": "a0de2f71dd385d52c070387f2c98066865aaa4c0",
+          "summary": "No Spec findings in the exact scoped diff against the canonical ticket and initiative. S-003 uses offset-preserving comment masking for visible section selection. P-006 restricts player resumes to the default player projection or independently validated public recap. P-007 provides exact-expected bounded hook replacement, preserves opaque comments in order and outside bytes, and rejects stale writes, structural injections and nonempty unterminated replacements before a following section. The eight earlier safeguards remain intact in source. Commit tree and diff SHA-256 match the assigned identities. No tests, builds, lint, formatters or typechecking were run."
+        },
+        "resultSchema": "axis-review/v1",
+        "runId": "e0c70543-09ae-42c4-a786-19dc932c16a8",
+        "schemaVersion": "result-delivery/v2",
+        "sha256": "49adbd9d1ae84b23371f231f73620f4cc4aa4f9fb0cc2ae555b4e5c67bb0a6ff"
+      },
+      "beforeClose": {
+        "schemaVersion": "muxer-resource-report/v2",
+        "manifest": {
+          "schemaVersion": "muxer-run/v2",
+          "runId": "e0c70543-09ae-42c4-a786-19dc932c16a8",
+          "muxer": "herdr-app",
+          "agent": "omp",
+          "target": "t2z5",
+          "createdAt": "2026-12-01T03:04:42.410Z",
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence",
+          "operationId": "e0c70543-09ae-42c4-a786-19dc932c16a8",
+          "parentRunId": "7dc8ba7d-e065-443c-83fd-9d111e9dca6a"
+        },
+        "resources": {
+          "schemaVersion": "muxer-resources/v2",
+          "runId": "e0c70543-09ae-42c4-a786-19dc932c16a8",
+          "observedAt": "2026-12-01T03:06:59.044Z",
+          "processes": [
+            {
+              "pid": 434417,
+              "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+              "startTicks": "18335871",
+              "command": "omp",
+              "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence",
+              "state": "running"
+            }
+          ],
+          "shutdown": "pending"
+        }
+      },
+      "afterClose": {
+        "schemaVersion": "muxer-resource-report/v2",
+        "manifest": {
+          "schemaVersion": "muxer-run/v2",
+          "runId": "e0c70543-09ae-42c4-a786-19dc932c16a8",
+          "muxer": "herdr-app",
+          "agent": "omp",
+          "target": "t2z5",
+          "createdAt": "2026-12-01T03:04:42.410Z",
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence",
+          "operationId": "e0c70543-09ae-42c4-a786-19dc932c16a8",
+          "parentRunId": "7dc8ba7d-e065-443c-83fd-9d111e9dca6a"
+        },
+        "resources": {
+          "schemaVersion": "muxer-resources/v2",
+          "runId": "e0c70543-09ae-42c4-a786-19dc932c16a8",
+          "observedAt": "2026-12-01T03:06:59.718Z",
+          "processes": [
+            {
+              "pid": 434417,
+              "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+              "startTicks": "18335871",
+              "command": "omp",
+              "parentPid": 433834,
+              "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence",
+              "state": "stopped"
+            }
+          ],
+          "shutdown": "confirmed"
+        }
+      }
+    }
+  ],
+  "limitation": "Source-only self-review; not formal worktree approval."
+}

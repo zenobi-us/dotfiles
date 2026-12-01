@@ -1,0 +1,241 @@
+{
+  "patch_sha256": "11f0b1159e2cd07d5647d80133a4711bf93a8c5107cd5f76108dab28635592f1",
+  "source_commit": "a0d1887d776ebf1550754913a1de6507c1db1d07",
+  "axes": [
+    {
+      "axis": "Standards",
+      "schemaVersion": "muxer-spawn/v2",
+      "runId": "1475f997-8b65-4e67-a828-1a45c6a00845",
+      "target": "t2z2",
+      "parentRunId": "7dc8ba7d-e065-443c-83fd-9d111e9dca6a",
+      "operationId": "1475f997-8b65-4e67-a828-1a45c6a00845",
+      "contextFile": "/var/home/zenobius/.local/state/result-delivery/runs/1475f997-8b65-4e67-a828-1a45c6a00845/context.json",
+      "deliveryContext": {
+        "schemaVersion": "result-delivery/v2",
+        "kind": "context",
+        "audience": "agent",
+        "mode": "artifact-reference",
+        "runId": "1475f997-8b65-4e67-a828-1a45c6a00845",
+        "operationId": "1475f997-8b65-4e67-a828-1a45c6a00845",
+        "target": {
+          "path": "/var/home/zenobius/.local/state/result-delivery/runs/1475f997-8b65-4e67-a828-1a45c6a00845/result.json",
+          "ref": "file:///var/home/zenobius/.local/state/result-delivery/runs/1475f997-8b65-4e67-a828-1a45c6a00845/result.json",
+          "schema": "axis-review/v1"
+        }
+      },
+      "resultTarget": {
+        "path": "/var/home/zenobius/.local/state/result-delivery/runs/1475f997-8b65-4e67-a828-1a45c6a00845/result.json",
+        "ref": "file:///var/home/zenobius/.local/state/result-delivery/runs/1475f997-8b65-4e67-a828-1a45c6a00845/result.json",
+        "schema": "axis-review/v1"
+      },
+      "muxer": "herdr-app",
+      "agent": "omp",
+      "depth": 2,
+      "report": {
+        "axis": "Standards",
+        "findings": [],
+        "limitations": "Source-only self-review; no runtime proof",
+        "schemaVersion": "axis-review/v1",
+        "source_commit": "a0d1887d776ebf1550754913a1de6507c1db1d07",
+        "summary": "No actionable Standards findings in the scoped owner diff. Section boundaries reuse offset-preserving comment masking. Hook updates compare exact selected bytes, retain opaque comments in order, and reject new structure or identity. Resume guidance separates public projection from private GM state. Existing identity, safety, privacy and preservation guards remain in place. Baseline smells were assessed as judgement calls; none warrants a finding."
+      },
+      "envelope": {
+        "kind": "result",
+        "operationId": "1475f997-8b65-4e67-a828-1a45c6a00845",
+        "ref": "file:///var/home/zenobius/.local/state/result-delivery/runs/1475f997-8b65-4e67-a828-1a45c6a00845/result.json",
+        "result": {
+          "axis": "Standards",
+          "findings": [],
+          "limitations": "Source-only self-review; no runtime proof",
+          "schemaVersion": "axis-review/v1",
+          "source_commit": "a0d1887d776ebf1550754913a1de6507c1db1d07",
+          "summary": "No actionable Standards findings in the scoped owner diff. Section boundaries reuse offset-preserving comment masking. Hook updates compare exact selected bytes, retain opaque comments in order, and reject new structure or identity. Resume guidance separates public projection from private GM state. Existing identity, safety, privacy and preservation guards remain in place. Baseline smells were assessed as judgement calls; none warrants a finding."
+        },
+        "resultSchema": "axis-review/v1",
+        "runId": "1475f997-8b65-4e67-a828-1a45c6a00845",
+        "schemaVersion": "result-delivery/v2",
+        "sha256": "3bfd34dd40b8f28a49c434d1172439ff71d777476cb3c7fde6ce98cdd7e012d2"
+      },
+      "beforeClose": {
+        "schemaVersion": "muxer-resource-report/v2",
+        "manifest": {
+          "schemaVersion": "muxer-run/v2",
+          "runId": "1475f997-8b65-4e67-a828-1a45c6a00845",
+          "muxer": "herdr-app",
+          "agent": "omp",
+          "target": "t2z2",
+          "createdAt": "2026-12-01T02:53:45.630Z",
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence",
+          "operationId": "1475f997-8b65-4e67-a828-1a45c6a00845",
+          "parentRunId": "7dc8ba7d-e065-443c-83fd-9d111e9dca6a"
+        },
+        "resources": {
+          "schemaVersion": "muxer-resources/v2",
+          "runId": "1475f997-8b65-4e67-a828-1a45c6a00845",
+          "observedAt": "2026-12-01T02:57:27.341Z",
+          "processes": [
+            {
+              "pid": 413265,
+              "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+              "startTicks": "18270199",
+              "command": "omp",
+              "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence",
+              "state": "running"
+            }
+          ],
+          "shutdown": "pending"
+        }
+      },
+      "screen": "│ … (99 earlier lines, showing 10 of 109) ⟦Ctrl+O: Expand⟧                                                             │\n│ recap supports it. Keep private persisted hook…[+21]                                                                 │\n│   @@ -161,51 +161,36 @@ Inform the player. Retain the private draft locally. Show only the player-safe r             │\n│   -When resuming, present:                                                                                           │\n│   +Reload the full save with `campaign.ts read <name> --gm` for private GM continuity only. Keep gauges, companion   │\n│ relationships, faction attitudes and pending co…[+65]                                                                │\n│   -```markdown                                                                                                       │\n│   -## CAMPAIGN SUMMARY: [Campaign Name]                                                                              │\n│   -**Session [X]** | **[Universe]**                                                                                  │\n│   -                                                                                                                  │\n│   […45 changed lines elided…]                                                                                        │\n╰─── Wall: 0.01s · Timeout: 30s · Artifact: 16 · Minimized: git 28.3KB → 7.3KB ────────────────────────────────────────╯\n\n 2026-12-01 13:26:37  ⤵ 245  ⤴ 73  💾 71K  ⏱ 3.3s  ⚡ 16.1/s\n\n╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮\n│   mise exec -- mq --allow-http-import --no-lockfile -I raw -F raw import \"github.com/harehare/okf.mq\" | .            │\n│ mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/CHANGELOG.md                                   │\n│ mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/session-management.md  360ms                   │\n├─── Output ───────────────────────────────────────────────────────────────────────────────────────────────────────────┤\n│ … (91 earlier lines, showing 10 of 101) ⟦Ctrl+O: Expand⟧                                                             │\n│ <!-- FACTION_START -->                                                                                               │\n│ - **[Faction]** | Power: [X]/10 | Attitude: [Hostile/Neutral/Friendly] | Territory: [Area]                           │\n│ <!-- FACTION_END -->                                                                                                 │\n│ ## Companions                                                                                                        │\n│ <!-- COMPANION_START -->                                                                                             │\n│ - **[Name]** | Trust: [X]/10 | Status: [Alive/Injured/Missing] | Location: [With player/Elsewhere]                   │\n│   - Last interaction: [Note]                                                                                         │\n│   - Hidden agenda: [What player doesn't know]                                                                        │\n│ <!-- COMPANION_END -->                                                                                               │\n│ […128ln elided…]                                                                                                     │\n╰─── Wall: 0.36s · Timeout: 30s · Artifact: 18 · Minimized: pipeline 12.6KB → 5.3KB ───────────────────────────────────╯\n\n 2026-12-01 13:26:42  ⤵ 2.2K  ⤴ 155  💾 71K  ⏱ 1.3s  ⚡ 36.2/s\n\n╭─── ✔ Read artifact://18:170-230 ─────────────────────────────────────────────────────────────────────────────────────╮\n│ 169 ### Implicit Triggers (Natural Pause Points)                                                                     │\n│ 170 - After a major story beat (chapter end, boss defeat, betrayal reveal)                                           │\n│ 171 - After a significant choice with pending consequences                                                           │\n│ 172 - Safe location reached, night falls, natural break                                                              │\n│ 173                                                                                                                  │\n│ 174 ### On Session End                                                                                               │\n│ 175 1. Generate Consequence Report for any unresolved choices                                                        │\n│ 176 2. Use the owning create or authorized update command. Refresh persisted hooks with section `Next Session Hooks` │\n│     and its exact prior body as `expected`. Preserve existing opaque comments, unknown fields and safety settings.   │\n│ 177 3. Provide a brief player-facing hook only if the default player projection or an independently validated public │\n│     recap supports it. Keep private persisted hooks out of player chat.                                              │\n│ 178 4. Confirm: \"Campaign saved. See you next time, [character name].\"                                               │\n│ 179                                                                                                                  │\n│ 180 ### If Save Fails                                                                                                │\n│     … 53 more lines ⟦Ctrl+O: Expand⟧                                                                                 │\n├─── Output ───────────────────────────────────────────────────────────────────────────────────────────────────────────┤\n│ ⟦Resolved path:                                                                                                      │\n│ ~/.omp/agent/sessions/--run-media-zenobius-Store-Projects-Mine-Github-Dotfiles.worktrees-feature-skill-contract-mani │\n│ fests-21-campaign-persistence--/2026-12-01T02-53-47-961Z_01a22f85-ce39-737a-8cbf-b9b056221944/18.bash-original.log⟧  │\n│ ⟦Showing lines 169-233 of 274. Use :234 to continue⟧                                                                 │\n╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯\n\n 2026-12-01 13:26:46  ⤵ 1.4K  ⤴ 30  💾 74K  ⏱ 1.9s  ⚡ 12.1/s\n\n No Standards findings after inspecting the latest changelog and public-only resume options.\n\n Reviewed diff SHA256: 11f0b1159e2cd07d5647d80133a4711bf93a8c5107cd5f76108dab28635592f1.\n\n The delivered artifact is immutable and predates these documentation changes. A new delivery context is required for\n an updated artifact. No checks run.\n\n 2026-12-01 13:26:49  ⤵ 746  ⤴ 149  💾 75K  ⏱ 1.4s  ⚡ 24.4/s\n\n                                                                                                           ⚡ 31.8 tok/s\n\n──────────────────────────────────────────── 🎲 REVIEW: Review the referenced prompt · 🪙 66K · S0.23 · ◫ 15.1%/500K ⟲ ─\n❯\n────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────\n ◑ GPT-6.1 Sol · 📁 …tract-manifests-21-campaign-persistence\n",
+      "afterClose": {
+        "schemaVersion": "muxer-resource-report/v2",
+        "manifest": {
+          "schemaVersion": "muxer-run/v2",
+          "runId": "1475f997-8b65-4e67-a828-1a45c6a00845",
+          "muxer": "herdr-app",
+          "agent": "omp",
+          "target": "t2z2",
+          "createdAt": "2026-12-01T02:53:45.630Z",
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence",
+          "operationId": "1475f997-8b65-4e67-a828-1a45c6a00845",
+          "parentRunId": "7dc8ba7d-e065-443c-83fd-9d111e9dca6a"
+        },
+        "resources": {
+          "schemaVersion": "muxer-resources/v2",
+          "runId": "1475f997-8b65-4e67-a828-1a45c6a00845",
+          "observedAt": "2026-12-01T02:57:27.993Z",
+          "processes": [
+            {
+              "pid": 413265,
+              "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+              "startTicks": "18270199",
+              "command": "omp",
+              "parentPid": 412657,
+              "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence",
+              "state": "stopped"
+            }
+          ],
+          "shutdown": "confirmed"
+        }
+      }
+    },
+    {
+      "axis": "Spec",
+      "schemaVersion": "muxer-spawn/v2",
+      "runId": "d1dcffb0-7fe0-4bbb-97bf-a207b4776bc0",
+      "target": "t2z3",
+      "parentRunId": "7dc8ba7d-e065-443c-83fd-9d111e9dca6a",
+      "operationId": "d1dcffb0-7fe0-4bbb-97bf-a207b4776bc0",
+      "contextFile": "/var/home/zenobius/.local/state/result-delivery/runs/d1dcffb0-7fe0-4bbb-97bf-a207b4776bc0/context.json",
+      "deliveryContext": {
+        "schemaVersion": "result-delivery/v2",
+        "kind": "context",
+        "audience": "agent",
+        "mode": "artifact-reference",
+        "runId": "d1dcffb0-7fe0-4bbb-97bf-a207b4776bc0",
+        "operationId": "d1dcffb0-7fe0-4bbb-97bf-a207b4776bc0",
+        "target": {
+          "path": "/var/home/zenobius/.local/state/result-delivery/runs/d1dcffb0-7fe0-4bbb-97bf-a207b4776bc0/result.json",
+          "ref": "file:///var/home/zenobius/.local/state/result-delivery/runs/d1dcffb0-7fe0-4bbb-97bf-a207b4776bc0/result.json",
+          "schema": "axis-review/v1"
+        }
+      },
+      "resultTarget": {
+        "path": "/var/home/zenobius/.local/state/result-delivery/runs/d1dcffb0-7fe0-4bbb-97bf-a207b4776bc0/result.json",
+        "ref": "file:///var/home/zenobius/.local/state/result-delivery/runs/d1dcffb0-7fe0-4bbb-97bf-a207b4776bc0/result.json",
+        "schema": "axis-review/v1"
+      },
+      "muxer": "herdr-app",
+      "agent": "omp",
+      "depth": 2,
+      "report": {
+        "axis": "Spec",
+        "findings": [],
+        "limitations": "Source-only self-review; no runtime proof",
+        "schemaVersion": "axis-review/v1",
+        "source_commit": "a0d1887d776ebf1550754913a1de6507c1db1d07",
+        "summary": "No Spec findings in the scoped owner patch. S-003 uses offset-preserving comment masking for section boundaries. P-007 adds exact-expected bounded Next Session Hooks updates, preserves existing comments in order, and rejects new structure, delimiters and identity declarations. P-006 limits player resumes to the default projection or independently validated public material. Source inspection found no regression in earlier privacy, safety, identity, historical-read or byte-preservation repairs. No scope creep found."
+      },
+      "envelope": {
+        "kind": "result",
+        "operationId": "d1dcffb0-7fe0-4bbb-97bf-a207b4776bc0",
+        "ref": "file:///var/home/zenobius/.local/state/result-delivery/runs/d1dcffb0-7fe0-4bbb-97bf-a207b4776bc0/result.json",
+        "result": {
+          "axis": "Spec",
+          "findings": [],
+          "limitations": "Source-only self-review; no runtime proof",
+          "schemaVersion": "axis-review/v1",
+          "source_commit": "a0d1887d776ebf1550754913a1de6507c1db1d07",
+          "summary": "No Spec findings in the scoped owner patch. S-003 uses offset-preserving comment masking for section boundaries. P-007 adds exact-expected bounded Next Session Hooks updates, preserves existing comments in order, and rejects new structure, delimiters and identity declarations. P-006 limits player resumes to the default projection or independently validated public material. Source inspection found no regression in earlier privacy, safety, identity, historical-read or byte-preservation repairs. No scope creep found."
+        },
+        "resultSchema": "axis-review/v1",
+        "runId": "d1dcffb0-7fe0-4bbb-97bf-a207b4776bc0",
+        "schemaVersion": "result-delivery/v2",
+        "sha256": "f11655540eb879198e47f88d92a51ea97a77f4d106098fa0b28de26d06d18aa8"
+      },
+      "beforeClose": {
+        "schemaVersion": "muxer-resource-report/v2",
+        "manifest": {
+          "schemaVersion": "muxer-run/v2",
+          "runId": "d1dcffb0-7fe0-4bbb-97bf-a207b4776bc0",
+          "muxer": "herdr-app",
+          "agent": "omp",
+          "target": "t2z3",
+          "createdAt": "2026-12-01T02:53:45.630Z",
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence",
+          "operationId": "d1dcffb0-7fe0-4bbb-97bf-a207b4776bc0",
+          "parentRunId": "7dc8ba7d-e065-443c-83fd-9d111e9dca6a"
+        },
+        "resources": {
+          "schemaVersion": "muxer-resources/v2",
+          "runId": "d1dcffb0-7fe0-4bbb-97bf-a207b4776bc0",
+          "observedAt": "2026-12-01T02:57:28.541Z",
+          "processes": [
+            {
+              "pid": 413266,
+              "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+              "startTicks": "18270199",
+              "command": "omp",
+              "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence",
+              "state": "running"
+            }
+          ],
+          "shutdown": "pending"
+        }
+      },
+      "screen": "│ <!-- FACTION_START -->                                                                                               │\n│ - **[Faction]** | Power: [X]/10 | Attitude: [Hostile/Neutral/Friendly] | Territory: [Area]                           │\n│ <!-- FACTION_END -->                                                                                                 │\n│ ## Companions                                                                                                        │\n│ <!-- COMPANION_START -->                                                                                             │\n│ - **[Name]** | Trust: [X]/10 | Status: [Alive/Injured/Missing] | Location: [With player/Elsewhere]                   │\n│   - Last interaction: [Note]                                                                                         │\n│   - Hidden agenda: [What player doesn't know]                                                                        │\n│ <!-- COMPANION_END -->                                                                                               │\n│ […128ln elided…]                                                                                                     │\n╰─── Wall: 0.40s · Timeout: 300s · Artifact: 19 · Minimized: pipeline 12.6KB → 5.3KB ──────────────────────────────────╯\n\n 2026-12-01 13:26:40  ⤵ 2.1K  ⤴ 166  💾 62K  ⏱ 2.7s  ⚡ 19.8/s\n\n Inspecting remaining artifact lines\n\n╭─── ✔ Read artifact://19:150-215:raw ─────────────────────────────────────────────────────────────────────────────────╮\n│ 150 ## Safety Settings                                                                                               │\n│ 151 **Lines:** [Topics never included]                                                                               │\n│ 152 **Veils:** [Topics off-screen only]                                                                              │\n│ 153                                                                                                                  │\n│ 154 ## Next Session Hooks                                                                                            │\n│ 155 - [Unresolved threat]                                                                                            │\n│ 156 - [Opportunity]                                                                                                  │\n│ 157 - [Character thread]                                                                                             │\n│ 158 - [Approaching consequence]                                                                                      │\n│ 159 ```                                                                                                              │\n│ 160                                                                                                                  │\n│ 161 ---                                                                                                              │\n│     … 54 more lines ⟦Ctrl+O: Expand⟧                                                                                 │\n├─── Output ───────────────────────────────────────────────────────────────────────────────────────────────────────────┤\n│ ⟦Resolved path:                                                                                                      │\n│ ~/.omp/agent/sessions/--run-media-zenobius-Store-Projects-Mine-Github-Dotfiles.worktrees-feature-skill-contract-mani │\n│ fests-21-campaign-persistence--/2026-12-01T02-53-47-963Z_01a22f85-ce3b-703c-bb8e-75ecb429c1d5/19.bash-original.log⟧  │\n╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯\n\n 2026-12-01 13:26:49  ⤵ 1.3K  ⤴ 55  💾 64K  ⏱ 1.4s  ⚡ 9.2/s\n\n╭─── ✔ Read artifact://19:215-245:raw ─────────────────────────────────────────────────────────────────────────────────╮\n│ 215 ### Player Options After Summary                                                                                 │\n│ 216 - \"Ready to continue\" → resume from last scene                                                                   │\n│ 217 - \"Remind me about [thing]\" → provide only details present in public material                                    │\n│ 218 - \"What were my options?\" → recap only choices established in public material                                    │\n│ 219 - \"Let's start fresh\" → offer new campaign                                                                       │\n│ 220                                                                                                                  │\n│ 221 ---                                                                                                              │\n│ 222                                                                                                                  │\n│ 223 ## Error Recovery                                                                                                │\n│ 224                                                                                                                  │\n│ 225 ### Continuity Error                                                                                             │\n│ 226 ```                                                                                                              │\n│     … 19 more lines ⟦Ctrl+O: Expand⟧                                                                                 │\n├─── Output ───────────────────────────────────────────────────────────────────────────────────────────────────────────┤\n│ ⟦Resolved path:                                                                                                      │\n│ ~/.omp/agent/sessions/--run-media-zenobius-Store-Projects-Mine-Github-Dotfiles.worktrees-feature-skill-contract-mani │\n│ fests-21-campaign-persistence--/2026-12-01T02-53-47-963Z_01a22f85-ce3b-703c-bb8e-75ecb429c1d5/19.bash-original.log⟧  │\n╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯\n\n 2026-12-01 13:26:55  ⤵ 677  ⤴ 32  💾 65K  ⏱ 2.9s  ⚡ 9.8/s\n\n Latest changelog and public-only resume options inspected. No additional Spec findings.\n\n Final diff SHA256: 11f0b1159e2cd07d5647d80133a4711bf93a8c5107cd5f76108dab28635592f1.\n\n Existing immutable result predates these final documentation edits. A revised artifact requires a fresh delivery\n context. No tests/build/lint/formatters run.\n\n 2026-12-01 13:26:58  ⤵ 416  ⤴ 151  💾 66K  ⏱ 2.3s  ⚡ 17.2/s\n\n                                                                                                           ⚡ 23.5 tok/s\n\n────────────────────────────────────────── 🎲 SPEC: Review campaign persistence spec · 🪙 56K · S0.21 · ◫ 13.2%/500K ⟲ ─\n❯\n────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────\n ◑ GPT-6.1 Sol · 📁 …tract-manifests-21-campaign-persistence\n",
+      "afterClose": {
+        "schemaVersion": "muxer-resource-report/v2",
+        "manifest": {
+          "schemaVersion": "muxer-run/v2",
+          "runId": "d1dcffb0-7fe0-4bbb-97bf-a207b4776bc0",
+          "muxer": "herdr-app",
+          "agent": "omp",
+          "target": "t2z3",
+          "createdAt": "2026-12-01T02:53:45.630Z",
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence",
+          "operationId": "d1dcffb0-7fe0-4bbb-97bf-a207b4776bc0",
+          "parentRunId": "7dc8ba7d-e065-443c-83fd-9d111e9dca6a"
+        },
+        "resources": {
+          "schemaVersion": "muxer-resources/v2",
+          "runId": "d1dcffb0-7fe0-4bbb-97bf-a207b4776bc0",
+          "observedAt": "2026-12-01T02:57:29.172Z",
+          "processes": [
+            {
+              "pid": 413266,
+              "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+              "startTicks": "18270199",
+              "command": "omp",
+              "parentPid": 412667,
+              "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence",
+              "state": "stopped"
+            }
+          ],
+          "shutdown": "confirmed"
+        }
+      }
+    }
+  ],
+  "limitation": "Source-only self-review, not formal worktree review approval."
+}
