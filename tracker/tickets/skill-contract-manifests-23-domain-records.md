@@ -7,7 +7,7 @@ sequence: 23
 title: Adopt contracts in domain records
 triage: ready-for-agent
 type: enhancement
-work_status: "claimed"
+work_status: "completed"
 ---
 
 ## What to build
@@ -18,12 +18,12 @@ Implement this owner-specific slice under the existing initiative. Preserve its 
 
 ## Acceptance criteria
 
-- [ ] Inventory the context and ADR formats and identify which structure consumers rely on. Keep ordinary explanatory prose outside independent versioning.
-- [ ] Define the applicable owner contracts, validators, compatibility rules, and manifest declarations. Reference external and shared owners rather than copying definitions.
-- [ ] Update record creation, reading, and authorised mutation together. Preserve domain terms, authored decisions, comments, and existing links.
-- [ ] Exercise actual context and ADR operations on current and supported historical fixtures. Reject unsupported or unsafe changes without rewriting artifacts.
-- [ ] Declare actual produced and accepted contracts independently. Resolve every declaration through the public manifest validator. Do not invent a competing shared or external definition.
-- [ ] Update the owning guidance and examples with the delivered behaviour. Keep ordinary prose and opaque assets exempt unless actual consumers rely on their structure.
+- [x] Inventory the context and ADR formats and identify which structure consumers rely on. Keep ordinary explanatory prose outside independent versioning.
+- [x] Define the applicable owner contracts, validators, compatibility rules, and manifest declarations. Reference external and shared owners rather than copying definitions.
+- [x] Update record creation, reading, and authorised mutation together. Preserve domain terms, authored decisions, comments, and existing links.
+- [x] Exercise actual context and ADR operations on current and supported historical fixtures. Reject unsupported or unsafe changes without rewriting artifacts.
+- [x] Declare actual produced and accepted contracts independently. Resolve every declaration through the public manifest validator. Do not invent a competing shared or external definition.
+- [x] Update the owning guidance and examples with the delivered behaviour. Keep ordinary prose and opaque assets exempt unless actual consumers rely on their structure.
 
 ## Scope boundaries
 
@@ -80,3 +80,9 @@ Verdict: **SUCCESS**. Reviewed commit: `0a8701e27e4126adc406a8432aa477bd6a44ce8e
 Verdict: **SUCCESS**. Reviewed commit: `bc55cb3b76295e450cc0959042882d04b531c7e5`; tree: `fd29cd59a5e3f851032b51f707f6785bc6cff2e0`.
 
 [Immutable review](../../workflows/skill-contract-manifests-23-domain-records/artifacts/reviews/review-review-0034.md).
+
+### Completion 2026-12-01T12:31:45.148Z
+
+Integrated reviewed source `bc55cb3b76295e450cc0959042882d04b531c7e5` by squash commit `d4ab6fdce5aad700747e30fa4b5788aef145e02a`. All candidate-bound integration checks passed. Published to `origin refs/heads/master`; integration reachability verified from `d4ab6fdce5aad700747e30fa4b5788aef145e02a`.
+
+[Source review](../../workflows/skill-contract-manifests-23-domain-records/artifacts/reviews/review-review-0034.md) · [Publication checkpoint](../../workflows/skill-contract-manifests-23-domain-records/events/finish-pushed-0039.yaml).

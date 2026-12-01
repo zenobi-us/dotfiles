@@ -1,0 +1,32 @@
+{
+  "review_receipt": "review-0034",
+  "review_completion": "review-complete-0035",
+  "review_base_commit": "c228d9843b89f50599d2949c3c6d9a72dc69504c",
+  "base_before": "c255baeeba6199251c0e47c68d0ff3ee56e78b8c",
+  "source": {
+    "worktree": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-23-domain-records-base",
+    "branch": "resolution/skill-contract-manifests-23-domain-records-base",
+    "base_branch": "master",
+    "commit": "bc55cb3b76295e450cc0959042882d04b531c7e5",
+    "tree": "fd29cd59a5e3f851032b51f707f6785bc6cff2e0"
+  },
+  "scope": [
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling",
+    "mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/.claude-plugin/plugin.json",
+    "mise/conf.d/devtools-agent/bundles/developer/.claude-plugin/plugin.json",
+    "mise/conf.d/devtools-agent/bundles/agent-core/.claude-plugin/plugin.json"
+  ],
+  "affected_contracts": [
+    "domain-glossary/v1",
+    "domain-glossary/v2",
+    "domain-navigation/v1",
+    "domain-navigation/v2",
+    "architecture-decision/v1",
+    "architecture-decision/v2",
+    "skill-contract-manifest/v1",
+    "plugin version metadata"
+  ],
+  "assessment": "Current base descends from acceptedc228d984. Base changes since source review are this workflow approval/review artifacts and tracker comments, not product contracts. Prior accepted dependency and user changes were merged into source and independently reviewed. All142/159 immutable files preserved; no product conflict. Squash policy comes from user Worktrunk config. Candidate-bound focused suite, public manifest, three-bundle metadata and real navigation reader required. Uncommitted base mise.toml is unrelated, unchanged by product cutover, and must remain untouched.",
+  "coordination": "Current parent owns exact source and approvals. No reservations or hard blockers from refreshed coordination. Global historical/linked-copy inventory limits retained. Campaign owner explicitly holds master metadata/push while source work continues. Review/axis resources shutdown confirmed."
+}
