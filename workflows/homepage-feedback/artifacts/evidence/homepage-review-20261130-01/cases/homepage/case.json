@@ -1,0 +1,122 @@
+{
+  "kind": "case",
+  "id": "homepage",
+  "order": 1,
+  "purpose": "Review the public Dotfiles homepage in its initial state",
+  "preconditions": [],
+  "expected": {
+    "pass": "The requested homepage URL remains loaded and main content is visible, with a full-page image for human feedback.",
+    "fail": "The requested homepage does not load or main content is not visible."
+  },
+  "steps": [
+    {
+      "id": "homepage.1",
+      "order": 1,
+      "purpose": "Open the public Dotfiles homepage without signing in.",
+      "actions": {
+        "do": "navigate",
+        "says": "Open the public Dotfiles homepage without signing in.",
+        "to": "https://zenobi-us.github.io/dotfiles/"
+      },
+      "expected": null,
+      "observed": [
+        "Page loaded."
+      ],
+      "assertionResult": "not-applicable"
+    },
+    {
+      "id": "homepage.2",
+      "order": 2,
+      "purpose": "Confirm the browser remains on the requested homepage.",
+      "actions": {
+        "do": "expect",
+        "says": "Confirm the browser remains on the requested homepage.",
+        "url": "^https://zenobi-us\\.github\\.io/dotfiles/?$"
+      },
+      "expected": {
+        "text": null,
+        "visible": null,
+        "url": "^https://zenobi-us\\.github\\.io/dotfiles/?$"
+      },
+      "observed": [
+        "URL matched: https://zenobi-us.github.io/dotfiles/"
+      ],
+      "assertionResult": "passed"
+    },
+    {
+      "id": "homepage.3",
+      "order": 3,
+      "purpose": "Confirm the homepage main content is visible.",
+      "actions": {
+        "do": "expect",
+        "says": "Confirm the homepage main content is visible.",
+        "locator": "main",
+        "visible": true
+      },
+      "expected": {
+        "text": null,
+        "visible": true,
+        "url": null
+      },
+      "observed": [
+        "Present, as required."
+      ],
+      "assertionResult": "passed"
+    },
+    {
+      "id": "homepage.4",
+      "order": 4,
+      "purpose": "Capture the complete homepage for feedback without activating any controls.",
+      "actions": {
+        "do": "wait",
+        "says": "Capture the complete homepage for feedback without activating any controls.",
+        "locator": "main",
+        "shot": "homepage-initial"
+      },
+      "expected": null,
+      "observed": [
+        "Rendered."
+      ],
+      "assertionResult": "not-applicable"
+    }
+  ],
+  "events": "source/cases/homepage/events.jsonl",
+  "assets": [
+    {
+      "schemaVersion": "collect-evidence/v2",
+      "kind": "asset",
+      "id": "homepage.4.capture-001",
+      "caseId": "homepage",
+      "stepId": "homepage.4",
+      "path": "cases/homepage/media/step-004-step-homepage-004-homepage-initial--capture-001--capture-001.png",
+      "captureSequence": 1,
+      "sha256": "8974dde7c511d52d39d74a2746dd1eeb29be0e74774ed4c46ad3753244da0bf3",
+      "mediaType": "image/png",
+      "width": 1280,
+      "height": 3809,
+      "capturedAt": "2026-11-30T08:03:38.829Z",
+      "viewport": {
+        "width": 1280,
+        "height": 720,
+        "deviceScaleFactor": 1
+      },
+      "surface": "web",
+      "driver": "playwright",
+      "driverVersion": "0.1.22",
+      "captureMethod": "playwright-screenshot",
+      "url": "https://zenobi-us.github.io/dotfiles/"
+    }
+  ],
+  "errors": [],
+  "limits": [
+    "Capture time and viewport are unknown when the driver did not record them.",
+    "Only executed expect evidence with assertionPassed=true can establish a passing assertion."
+  ],
+  "sideEffects": "not-recorded",
+  "schemaVersion": "collect-feedback/v2",
+  "sessionId": "homepage-review-20261130-01",
+  "source": {
+    "runId": "homepage-20261130-01",
+    "caseId": "homepage"
+  }
+}

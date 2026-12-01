@@ -1,0 +1,78 @@
+{
+  "schemaVersion": "collect-feedback/v2",
+  "kind": "session",
+  "id": "homepage-review-20261130-01",
+  "createdAt": "2026-11-30T08:03:40.988Z",
+  "source": {
+    "schemaVersion": "collect-evidence/v2",
+    "kind": "run",
+    "id": "homepage-20261130-01",
+    "status": "sealed",
+    "startedAt": "2026-11-30T08:03:36.331Z",
+    "finishedAt": "2026-11-30T08:03:39.660Z",
+    "surface": "web",
+    "driver": "playwright",
+    "driverVersion": "0.1.22",
+    "plan": "plan.json",
+    "cases": [
+      {
+        "id": "homepage",
+        "path": "cases/homepage/case.json"
+      }
+    ],
+    "files": [
+      {
+        "path": "cases/homepage/case.json",
+        "sha256": "4af9fb0e175d65affbadcf6137c1662fab98f166011f2e4bf6ad02e42b9ae55d"
+      },
+      {
+        "path": "cases/homepage/events.jsonl",
+        "sha256": "0c3c918bc809b8fcfb8b2ee2b1fd618778087d99608ce4917f9a34b7f1364d43"
+      },
+      {
+        "path": "cases/homepage/index.md",
+        "sha256": "631e691c241e4004396e81791defe32d73e80370a40f1f343420c6588840a197"
+      },
+      {
+        "path": "cases/homepage/media/step-004-step-homepage-004-homepage-initial--capture-001--capture-001.png",
+        "sha256": "8974dde7c511d52d39d74a2746dd1eeb29be0e74774ed4c46ad3753244da0bf3"
+      },
+      {
+        "path": "index.md",
+        "sha256": "e61f3343a39433eb95afa0c98710d7203e70c921bacdfede4763fb2b7fb40c14"
+      },
+      {
+        "path": "native/plan.ts",
+        "sha256": "3464db81e01756c798ecdbb770efac323c3bff524bf5da056d2725927380ec65"
+      },
+      {
+        "path": "native/report/shots/step-homepage-004-homepage-initial--capture-001.png",
+        "sha256": "8974dde7c511d52d39d74a2746dd1eeb29be0e74774ed4c46ad3753244da0bf3"
+      },
+      {
+        "path": "native/runs/case-homepage.log",
+        "sha256": "de54deffc65e44224dfd9128c6d1796d0c8513bb8624dc7752c5c423d3404164"
+      },
+      {
+        "path": "native/workflows/homepage-feedback-test-homepage.js",
+        "sha256": "71ce8f6391db6787f2e9ba357d0490ef694d0b1b869bbf3e077972229b4d6f82"
+      },
+      {
+        "path": "plan.json",
+        "sha256": "804ee13029c29135715e6a7e1b4fe5e1376b4940b4a79e72053e189b7661c0fb"
+      },
+      {
+        "path": "plan.ts",
+        "sha256": "3464db81e01756c798ecdbb770efac323c3bff524bf5da056d2725927380ec65"
+      }
+    ],
+    "runId": "homepage-20261130-01",
+    "manifestSha256": "354d25e4cb84b425da5840fbed24389ec334ccd3a4fd75570663343dbd84c43c"
+  },
+  "cases": [
+    {
+      "id": "homepage",
+      "path": "cases/homepage/case.json"
+    }
+  ]
+}
