@@ -1,0 +1,2457 @@
+{
+  "coordination": {
+    "schemaVersion": "worktree-coordination/v2",
+    "repository": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "inventoryComplete": false,
+    "proposed": {
+      "ticket": {
+        "id": "skill-contract-manifests-19-godot-preferences",
+        "title": "Adopt contracts in shared Godot mentor preferences",
+        "documentType": "enhancement",
+        "fields": {
+          "blocked_by": [],
+          "id": "skill-contract-manifests-19-godot-preferences",
+          "parent": "skill-contract-manifests",
+          "schemaVersion": "tracker-ticket/v2",
+          "sequence": 19,
+          "title": "Adopt contracts in shared Godot mentor preferences",
+          "triage": "ready-for-agent",
+          "type": "enhancement",
+          "work_status": "claimed"
+        },
+        "ref": "tracker/tickets/skill-contract-manifests-19-godot-preferences.md",
+        "backend": "local-markdown",
+        "status": "claimed",
+        "blockedBy": [],
+        "body": "## What to build\n\ngodot-mentor owns the per-developer, per-project preference JSON. godot-brainstorming and project consume the same definition.\n\nImplement this owner-specific slice under the existing initiative. Preserve its scope limits and contract ownership.\n\n## Acceptance criteria\n\n- [ ] Define canonical project-path normalisation, the path-derived storage key, collision checks, allowed values, and the meaning of project, mode, level, language, and optional section_offer.\n- [ ] Update preference producers and readers together. Merge authorised changes without losing unrelated keys. Do not move personal preferences into a game repository.\n- [ ] Exercise actual preference reads and authorised writes with current and supported historical fixture states. Reject unsupported identities without changing the source.\n- [ ] Declare the shared owner in each affected skill manifest. Keep mentor restoration behaviour outside this ticket.\n- [ ] Declare actual produced and accepted contracts independently. Resolve every declaration through the public manifest validator. Do not invent a competing shared or external definition.\n- [ ] Update the owning guidance and examples with the delivered behaviour. Keep ordinary prose and opaque assets exempt unless actual consumers rely on their structure.\n\n## Scope boundaries\n\nKeep this slice within the named owner. Establish actual consumer requirements before adding identifiers. Historical acceptance does not imply an upgrade path. Use only declared lossless upgrades before an otherwise authorised mutation. Preserve immutable records and external formats.\n\n## Verification\n\nUse actual owning commands, not helper tests alone. Exercise current records, each explicitly supported historical input, authorised mutation where applicable, and rejected unsupported or unsafe operations. Check persisted content and byte preservation. Use isolated fixtures; do not mutate personal data, production services, or historical evidence for validation.\n\n## Evidence\n\nDerived from approved group `godot-preference-contract` in the [recovery owner assessment](../../workflows/skill-contract-manifests-18-manifest-coverage/artifacts/evidence/manifest-coverage-recovery-0006/owner-requests.json). This assessment is bound to source commit `32f03b1de98d9a5de018ab21106e22fbc6395c65`. Verify the cited producer and consumer evidence before implementation.\n\nKeep Cyberpunk/Cyberwise requests retired. Do not recreate their deleted skills.\n\n## Comments\n\n\n- 2026-11-30T08:49:25.118Z — Review FAILURE. Commit: `e286b535992582b448654b4c5975f6660f81f463`. Tree: `60d9df3edea29e36a6e73d4352ac2262c564e509`. [Review artifact](../../workflows/skill-contract-manifests-19-godot-preferences/artifacts/reviews/review-review-0005.md).\n\n- 2026-11-30T21:39:35.859068Z — Review FAILURE. Commit: `718bd1df693d564556b37c13cbb68b8bcf439a44`. Tree: `6a7f88a761747efff68f5f17f973edc9c19ea025`. [Review artifact](../../workflows/skill-contract-manifests-19-godot-preferences/artifacts/reviews/review-review-0011.md).\n\n\n- 2026-12-01T02:52:14.693Z — Review SUCCESS. Commit: `662d61fec22157eb87a76fc8474291799872a69d`. Tree: `7b8c08a168d9cf2d6063522019a698b0590acbf0`. [Review artifact](../../workflows/skill-contract-manifests-19-godot-preferences/artifacts/reviews/review-review-0017.md)."
+      },
+      "initiatives": [
+        {
+          "id": "skill-contract-manifests",
+          "ref": "tracker/initiatives/skill-contract-manifests/index.md"
+        }
+      ],
+      "scope": {
+        "state": "declared",
+        "plannedScope": "known",
+        "paths": [
+          "mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json",
+          "mise/conf.d/devtools-agent/bundles/developer/.claude-plugin/plugin.json",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-brainstorming",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-mentor",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/project"
+        ],
+        "evidence": [
+          {
+            "ref": "tracker/tickets/skill-contract-manifests-19-godot-preferences.md",
+            "paths": [
+              "mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json",
+              "mise/conf.d/devtools-agent/bundles/developer/.claude-plugin/plugin.json",
+              "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-brainstorming",
+              "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-mentor",
+              "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/project"
+            ],
+            "kind": "declared"
+          }
+        ]
+      },
+      "reservations": [],
+      "ownership": "unknown",
+      "owners": [
+        {
+          "ref": "workflows/skill-contract-manifests-19-godot-preferences/events/review-complete-0018.yaml",
+          "workspacePath": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences",
+          "sourceBranch": "feature/skill-contract-manifests-19-godot-preferences",
+          "sessionId": "01a22b6d-35d2-7429-84b0-6f16c0be159c",
+          "agent": "omp",
+          "muxer": "herdr-app",
+          "paneId": "t2wc"
+        },
+        {
+          "ref": "workflows/skill-contract-manifests-19-godot-preferences/events/fix-start-0007.yaml",
+          "workspacePath": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences",
+          "sourceBranch": "feature/skill-contract-manifests-19-godot-preferences",
+          "sessionId": "01a22b6d-35d2-7429-84b0-6f16c0be159c",
+          "agent": "omp",
+          "muxer": "herdr-app",
+          "paneId": "t2wc"
+        }
+      ],
+      "sourceObservations": [
+        {
+          "checkout": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+          "source": {
+            "state": "available",
+            "path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences",
+            "branch": "feature/skill-contract-manifests-19-godot-preferences",
+            "commit": "662d61fec22157eb87a76fc8474291799872a69d",
+            "candidates": 1
+          },
+          "errors": []
+        },
+        {
+          "checkout": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+          "source": {
+            "state": "available",
+            "path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences",
+            "branch": "feature/skill-contract-manifests-19-godot-preferences",
+            "commit": "662d61fec22157eb87a76fc8474291799872a69d",
+            "candidates": 1
+          },
+          "errors": []
+        }
+      ],
+      "receiptRefs": [
+        "workflows/skill-contract-manifests-19-godot-preferences/events/review-complete-0018.yaml",
+        "workflows/skill-contract-manifests-19-godot-preferences/events/review-0017.yaml",
+        "workflows/skill-contract-manifests-19-godot-preferences/events/review-start-0016.yaml",
+        "workflows/skill-contract-manifests-19-godot-preferences/events/fix-complete-0015.yaml",
+        "workflows/skill-contract-manifests-19-godot-preferences/events/fix-0014.yaml",
+        "workflows/skill-contract-manifests-19-godot-preferences/events/fix-start-0013.yaml",
+        "workflows/skill-contract-manifests-19-godot-preferences/events/review-complete-0012.yaml",
+        "workflows/skill-contract-manifests-19-godot-preferences/events/review-0011.yaml",
+        "workflows/skill-contract-manifests-19-godot-preferences/events/review-start-0010.yaml",
+        "workflows/skill-contract-manifests-19-godot-preferences/events/fix-complete-0009.yaml",
+        "workflows/skill-contract-manifests-19-godot-preferences/events/fix-0008.yaml",
+        "workflows/skill-contract-manifests-19-godot-preferences/events/fix-start-0007.yaml",
+        "workflows/skill-contract-manifests-19-godot-preferences/events/review-complete-0006.yaml",
+        "workflows/skill-contract-manifests-19-godot-preferences/events/review-0005.yaml",
+        "workflows/skill-contract-manifests-19-godot-preferences/events/review-start-0004.yaml",
+        "workflows/skill-contract-manifests-19-godot-preferences/events/start-complete-0003.yaml",
+        "workflows/skill-contract-manifests-19-godot-preferences/events/implementation-0002.yaml",
+        "workflows/skill-contract-manifests-19-godot-preferences/events/start-0001.yaml"
+      ]
+    },
+    "checkouts": [
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-18-manifest-coverage",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-08-worktree",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-receipt-recovery-04-repair",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-collect-evidence-feedback-09-history",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-collect-evidence-feedback-07-drafts",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-muxer-subagents-herdr-app-hc-spawn",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-pi-ink-bridge-03-pair-device",
+      "/var/home/zenobius/.omp/wt/cleanup-6fe6fe2",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/prototype-pi-ink-bridge-01-pen-prototype"
+    ],
+    "hardBlockers": [],
+    "comparisons": [
+      {
+        "ticketRef": "tracker/tickets/collect-evidence-feedback-07-drafts.md",
+        "assessment": "cleanup-only",
+        "overlaps": []
+      },
+      {
+        "ticketRef": "tracker/tickets/collect-evidence-feedback-09-history.md",
+        "assessment": "cleanup-only",
+        "overlaps": [
+          {
+            "proposed": "mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json",
+            "active": "mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json"
+          },
+          {
+            "proposed": "mise/conf.d/devtools-agent/bundles/developer/.claude-plugin/plugin.json",
+            "active": "mise/conf.d/devtools-agent/bundles/developer/.claude-plugin/plugin.json"
+          }
+        ]
+      },
+      {
+        "ticketRef": "tracker/tickets/herdr-context-header-filters.md",
+        "assessment": "unknown-scope",
+        "overlaps": []
+      },
+      {
+        "ticketRef": "tracker/tickets/jira-tracker-mirror-04-closure-incremental.md",
+        "assessment": "unknown-scope",
+        "overlaps": []
+      },
+      {
+        "ticketRef": "tracker/tickets/muxer-subagents-herdr-app-hc-spawn.md",
+        "assessment": "overlap-risk",
+        "overlaps": [
+          {
+            "proposed": "mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json",
+            "active": "mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json"
+          },
+          {
+            "proposed": "mise/conf.d/devtools-agent/bundles/developer/.claude-plugin/plugin.json",
+            "active": "mise/conf.d/devtools-agent/bundles/developer/.claude-plugin/plugin.json"
+          }
+        ]
+      },
+      {
+        "ticketRef": "tracker/tickets/muxer-subagents-herdr-app-wsl.md",
+        "assessment": "unknown-scope",
+        "overlaps": []
+      },
+      {
+        "ticketRef": "tracker/tickets/pi-ink-bridge-01-pen-prototype.md",
+        "assessment": "cleanup-only",
+        "overlaps": []
+      },
+      {
+        "ticketRef": "tracker/tickets/pi-ink-bridge-03-pair-device.md",
+        "assessment": "unknown-scope",
+        "overlaps": []
+      },
+      {
+        "ticketRef": "tracker/tickets/pi-shared-context-ux-02-initiatives.md",
+        "assessment": "unknown-scope",
+        "overlaps": []
+      },
+      {
+        "ticketRef": "tracker/tickets/pi-shared-context-ux-03-mixed-items.md",
+        "assessment": "unknown-scope",
+        "overlaps": []
+      },
+      {
+        "ticketRef": "tracker/tickets/pi-shared-context-ux-04-descriptions.md",
+        "assessment": "unknown-scope",
+        "overlaps": []
+      },
+      {
+        "ticketRef": "tracker/tickets/pi-shared-context-ux-05-events.md",
+        "assessment": "unknown-scope",
+        "overlaps": []
+      },
+      {
+        "ticketRef": "tracker/tickets/pi-shared-context-ux-06-queues.md",
+        "assessment": "unknown-scope",
+        "overlaps": []
+      },
+      {
+        "ticketRef": "tracker/tickets/skill-contract-manifests-08-worktree.md",
+        "assessment": "cleanup-only",
+        "overlaps": []
+      },
+      {
+        "ticketRef": "tracker/tickets/skill-contract-manifests-18-manifest-coverage.md",
+        "assessment": "overlap-risk",
+        "overlaps": [
+          {
+            "proposed": "mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json",
+            "active": "mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json"
+          },
+          {
+            "proposed": "mise/conf.d/devtools-agent/bundles/developer/.claude-plugin/plugin.json",
+            "active": "mise/conf.d/devtools-agent/bundles/developer/.claude-plugin/plugin.json"
+          },
+          {
+            "proposed": "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-brainstorming",
+            "active": "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-brainstorming/contracts.json"
+          },
+          {
+            "proposed": "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-mentor",
+            "active": "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-mentor/contracts.json"
+          }
+        ]
+      },
+      {
+        "ticketRef": "tracker/tickets/skill-contract-manifests-21-campaign-persistence.md",
+        "assessment": "distinct-observed-paths",
+        "overlaps": []
+      },
+      {
+        "ticketRef": "tracker/tickets/skill-contract-manifests-23-domain-records.md",
+        "assessment": "overlap-risk",
+        "overlaps": [
+          {
+            "proposed": "mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json",
+            "active": "mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json"
+          }
+        ]
+      },
+      {
+        "ticketRef": "tracker/tickets/worktree-receipt-recovery-04-repair.md",
+        "assessment": "overlap-risk",
+        "overlaps": [
+          {
+            "proposed": "mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json",
+            "active": "mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json"
+          },
+          {
+            "proposed": "mise/conf.d/devtools-agent/bundles/developer/.claude-plugin/plugin.json",
+            "active": "mise/conf.d/devtools-agent/bundles/developer/.claude-plugin/plugin.json"
+          }
+        ]
+      }
+    ],
+    "errors": [
+      "/tmp/herdr-remote-cache-prototype: linked checkout identity unavailable: ENOENT: no such file or directory, realpath '/tmp/herdr-remote-cache-prototype'",
+      "tracker/tickets/collect-evidence-feedback-01-web.md: unpublished or inconsistent linked ticket copies differ from the designated context record.",
+      "tracker/tickets/collect-evidence-feedback-02-tui.md: unpublished or inconsistent linked ticket copies differ from the designated context record.",
+      "tracker/tickets/collect-evidence-feedback-03-gui.md: unpublished or inconsistent linked ticket copies differ from the designated context record.",
+      "tracker/tickets/collect-evidence-feedback-04-viewer.md: unpublished or inconsistent linked ticket copies differ from the designated context record.",
+      "tracker/tickets/collect-evidence-feedback-05-pins.md: unpublished or inconsistent linked ticket copies differ from the designated context record.",
+      "tracker/tickets/collect-evidence-feedback-06-edits.md: unpublished or inconsistent linked ticket copies differ from the designated context record.",
+      "tracker/tickets/collect-evidence-feedback-07-drafts.md: unpublished or inconsistent linked ticket copies differ from the designated context record.",
+      "tracker/tickets/collect-evidence-feedback-08-video.md: unpublished or inconsistent linked ticket copies differ from the designated context record.",
+      "tracker/tickets/collect-evidence-feedback-09-history.md: unpublished or inconsistent linked ticket copies differ from the designated context record.",
+      "tracker/tickets/collect-evidence-feedback-10-request.md: unpublished or inconsistent linked ticket copies differ from the designated context record.",
+      "tracker/tickets/herdr-context-header-filters.md: unpublished or inconsistent linked ticket copies differ from the designated context record.",
+      "tracker/tickets/herdr-context-panels.md: unpublished or inconsistent linked ticket copies differ from the designated context record.",
+      "tracker/tickets/jira-tracker-mirror-04-closure-incremental.md: unpublished or inconsistent linked ticket copies differ from the designated context record.",
+      "tracker/tickets/muxer-subagents-herdr-app-hc-spawn.md: unpublished or inconsistent linked ticket copies differ from the designated context record.",
+      "tracker/tickets/pi-ink-bridge-01-pen-prototype.md: unpublished or inconsistent linked ticket copies differ from the designated context record.",
+      "tracker/tickets/pi-ink-bridge-02-install-client.md: unpublished or inconsistent linked ticket copies differ from the designated context record.",
+      "tracker/tickets/pi-ink-bridge-03-pair-device.md: unpublished or inconsistent linked ticket copies differ from the designated context record.",
+      "tracker/tickets/skill-contract-manifests-02-historical-definitions.md: unpublished or inconsistent linked ticket copies differ from the designated context record.",
+      "tracker/tickets/skill-contract-manifests-03-safe-upgrades.md: unpublished or inconsistent linked ticket copies differ from the designated context record.",
+      "tracker/tickets/skill-contract-manifests-04-tracker.md: unpublished or inconsistent linked ticket copies differ from the designated context record.",
+      "tracker/tickets/skill-contract-manifests-05-result-delivery.md: unpublished or inconsistent linked ticket copies differ from the designated context record.",
+      "tracker/tickets/skill-contract-manifests-06-muxer-handoffs.md: unpublished or inconsistent linked ticket copies differ from the designated context record.",
+      "tracker/tickets/skill-contract-manifests-07-shared-context.md: unpublished or inconsistent linked ticket copies differ from the designated context record.",
+      "tracker/tickets/skill-contract-manifests-08-worktree.md: unpublished or inconsistent linked ticket copies differ from the designated context record.",
+      "tracker/tickets/skill-contract-manifests-09-evidence.md: unpublished or inconsistent linked ticket copies differ from the designated context record.",
+      "tracker/tickets/skill-contract-manifests-10-authoring.md: unpublished or inconsistent linked ticket copies differ from the designated context record.",
+      "tracker/tickets/skill-contract-manifests-11-artifact-sharing.md: unpublished or inconsistent linked ticket copies differ from the designated context record.",
+      "tracker/tickets/skill-contract-manifests-12-backlog-grooming.md: unpublished or inconsistent linked ticket copies differ from the designated context record.",
+      "tracker/tickets/skill-contract-manifests-13-twg-benchmark.md: unpublished or inconsistent linked ticket copies differ from the designated context record.",
+      "tracker/tickets/skill-contract-manifests-14-homeassistant.md: unpublished or inconsistent linked ticket copies differ from the designated context record.",
+      "tracker/tickets/skill-contract-manifests-15-plain-language.md: unpublished or inconsistent linked ticket copies differ from the designated context record.",
+      "tracker/tickets/skill-contract-manifests-16-web-design-metadata.md: unpublished or inconsistent linked ticket copies differ from the designated context record.",
+      "tracker/tickets/skill-contract-manifests-17-report-generation.md: unpublished or inconsistent linked ticket copies differ from the designated context record.",
+      "tracker/tickets/skill-contract-manifests-18-manifest-coverage.md: unpublished or inconsistent linked ticket copies differ from the designated context record.",
+      "tracker/tickets/skill-contract-manifests-19-godot-preferences.md: unpublished or inconsistent linked ticket copies differ from the designated context record.",
+      "tracker/tickets/skill-contract-manifests-21-campaign-persistence.md: unpublished or inconsistent linked ticket copies differ from the designated context record.",
+      "tracker/tickets/skill-contract-manifests-22-review-body-boundary.md: unpublished or inconsistent linked ticket copies differ from the designated context record.",
+      "tracker/tickets/skill-contract-manifests-23-domain-records.md: unpublished or inconsistent linked ticket copies differ from the designated context record.",
+      "tracker/tickets/worktree-receipt-recovery-01-validation.md: unpublished or inconsistent linked ticket copies differ from the designated context record.",
+      "tracker/tickets/worktree-receipt-recovery-02-identity.md: unpublished or inconsistent linked ticket copies differ from the designated context record.",
+      "tracker/tickets/worktree-receipt-recovery-03-blockers.md: unpublished or inconsistent linked ticket copies differ from the designated context record.",
+      "tracker/tickets/worktree-receipt-recovery-04-repair.md: unpublished or inconsistent linked ticket copies differ from the designated context record.",
+      "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-observed-0112.yaml: [noncanonical_goal_event_kind] Goal event kinds must use lowercase underscore-separated names; preserve this event and append an authorized reconciliation.",
+      "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-reconciled-0113.yaml: [noncanonical_goal_event_kind] Goal event kinds must use lowercase underscore-separated names; preserve this event and append an authorized reconciliation.",
+      "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-reconciled-0122.yaml: [noncanonical_goal_event_kind] Goal event kinds must use lowercase underscore-separated names; preserve this event and append an authorized reconciliation.",
+      "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-reconciled-0123.yaml: [noncanonical_goal_event_kind] Goal event kinds must use lowercase underscore-separated names; preserve this event and append an authorized reconciliation.",
+      "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-reconciled-0124.yaml: [noncanonical_goal_event_kind] Goal event kinds must use lowercase underscore-separated names; preserve this event and append an authorized reconciliation.",
+      "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-reconciled-0130.yaml: [noncanonical_goal_event_kind] Goal event kinds must use lowercase underscore-separated names; preserve this event and append an authorized reconciliation.",
+      "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-reconciled-0136.yaml: [noncanonical_goal_event_kind] Goal event kinds must use lowercase underscore-separated names; preserve this event and append an authorized reconciliation.",
+      "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-reconciled-0146.yaml: [noncanonical_goal_event_kind] Goal event kinds must use lowercase underscore-separated names; preserve this event and append an authorized reconciliation.",
+      "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-reconciled-0147.yaml: [noncanonical_goal_event_kind] Goal event kinds must use lowercase underscore-separated names; preserve this event and append an authorized reconciliation.",
+      "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-reconciled-0148.yaml: [noncanonical_goal_event_kind] Goal event kinds must use lowercase underscore-separated names; preserve this event and append an authorized reconciliation.",
+      "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-reconciled-0159.yaml: [noncanonical_goal_event_kind] Goal event kinds must use lowercase underscore-separated names; preserve this event and append an authorized reconciliation.",
+      "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-reconciled-0160.yaml: [noncanonical_goal_event_kind] Goal event kinds must use lowercase underscore-separated names; preserve this event and append an authorized reconciliation.",
+      "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-reconciled-0162.yaml: [noncanonical_goal_event_kind] Goal event kinds must use lowercase underscore-separated names; preserve this event and append an authorized reconciliation.",
+      "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-reconciled-0170.yaml: [noncanonical_goal_event_kind] Goal event kinds must use lowercase underscore-separated names; preserve this event and append an authorized reconciliation.",
+      "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-reconciled-0171.yaml: [noncanonical_goal_event_kind] Goal event kinds must use lowercase underscore-separated names; preserve this event and append an authorized reconciliation.",
+      "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-reconciled-0178.yaml: [noncanonical_goal_event_kind] Goal event kinds must use lowercase underscore-separated names; preserve this event and append an authorized reconciliation.",
+      "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-reconciled-0179.yaml: [noncanonical_goal_event_kind] Goal event kinds must use lowercase underscore-separated names; preserve this event and append an authorized reconciliation.",
+      "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-reconciled-0186.yaml: [noncanonical_goal_event_kind] Goal event kinds must use lowercase underscore-separated names; preserve this event and append an authorized reconciliation.",
+      "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-started-0111.yaml: [noncanonical_goal_event_kind] Goal event kinds must use lowercase underscore-separated names; preserve this event and append an authorized reconciliation.",
+      "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-started-0119.yaml: [noncanonical_goal_event_kind] Goal event kinds must use lowercase underscore-separated names; preserve this event and append an authorized reconciliation.",
+      "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-started-0120.yaml: [noncanonical_goal_event_kind] Goal event kinds must use lowercase underscore-separated names; preserve this event and append an authorized reconciliation.",
+      "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-started-0121.yaml: [noncanonical_goal_event_kind] Goal event kinds must use lowercase underscore-separated names; preserve this event and append an authorized reconciliation.",
+      "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-started-0129.yaml: [noncanonical_goal_event_kind] Goal event kinds must use lowercase underscore-separated names; preserve this event and append an authorized reconciliation.",
+      "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-started-0135.yaml: [noncanonical_goal_event_kind] Goal event kinds must use lowercase underscore-separated names; preserve this event and append an authorized reconciliation.",
+      "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-started-0142.yaml: [noncanonical_goal_event_kind] Goal event kinds must use lowercase underscore-separated names; preserve this event and append an authorized reconciliation.",
+      "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-started-0143.yaml: [noncanonical_goal_event_kind] Goal event kinds must use lowercase underscore-separated names; preserve this event and append an authorized reconciliation.",
+      "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-started-0144.yaml: [noncanonical_goal_event_kind] Goal event kinds must use lowercase underscore-separated names; preserve this event and append an authorized reconciliation.",
+      "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-started-0156.yaml: [noncanonical_goal_event_kind] Goal event kinds must use lowercase underscore-separated names; preserve this event and append an authorized reconciliation.",
+      "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-started-0157.yaml: [noncanonical_goal_event_kind] Goal event kinds must use lowercase underscore-separated names; preserve this event and append an authorized reconciliation.",
+      "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-started-0158.yaml: [noncanonical_goal_event_kind] Goal event kinds must use lowercase underscore-separated names; preserve this event and append an authorized reconciliation.",
+      "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-started-0168.yaml: [noncanonical_goal_event_kind] Goal event kinds must use lowercase underscore-separated names; preserve this event and append an authorized reconciliation.",
+      "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-started-0169.yaml: [noncanonical_goal_event_kind] Goal event kinds must use lowercase underscore-separated names; preserve this event and append an authorized reconciliation.",
+      "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-started-0176.yaml: [noncanonical_goal_event_kind] Goal event kinds must use lowercase underscore-separated names; preserve this event and append an authorized reconciliation.",
+      "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-started-0177.yaml: [noncanonical_goal_event_kind] Goal event kinds must use lowercase underscore-separated names; preserve this event and append an authorized reconciliation.",
+      "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-started-0185.yaml: [noncanonical_goal_event_kind] Goal event kinds must use lowercase underscore-separated names; preserve this event and append an authorized reconciliation.",
+      "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-started-0193.yaml: [noncanonical_goal_event_kind] Goal event kinds must use lowercase underscore-separated names; preserve this event and append an authorized reconciliation.",
+      "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-started-0196.yaml: [noncanonical_goal_event_kind] Goal event kinds must use lowercase underscore-separated names; preserve this event and append an authorized reconciliation.",
+      "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-started-0199.yaml: [noncanonical_goal_event_kind] Goal event kinds must use lowercase underscore-separated names; preserve this event and append an authorized reconciliation.",
+      "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-started-0202.yaml: [noncanonical_goal_event_kind] Goal event kinds must use lowercase underscore-separated names; preserve this event and append an authorized reconciliation.",
+      "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-started-0205.yaml: [noncanonical_goal_event_kind] Goal event kinds must use lowercase underscore-separated names; preserve this event and append an authorized reconciliation.",
+      "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-started-0208.yaml: [noncanonical_goal_event_kind] Goal event kinds must use lowercase underscore-separated names; preserve this event and append an authorized reconciliation.",
+      "workflows/goal-pi-shared-context-tui-ux-spec/events/limits-renewed-0150.yaml: [noncanonical_goal_event_kind] Goal event kinds must use lowercase underscore-separated names; preserve this event and append an authorized reconciliation.",
+      "workflows/goal-pi-shared-context-tui-ux-spec/events/limits-renewed-0164.yaml: [noncanonical_goal_event_kind] Goal event kinds must use lowercase underscore-separated names; preserve this event and append an authorized reconciliation.",
+      "workflows/goal-pi-shared-context-tui-ux-spec/events/limits-renewed-0181.yaml: [noncanonical_goal_event_kind] Goal event kinds must use lowercase underscore-separated names; preserve this event and append an authorized reconciliation."
+    ],
+    "reservationObservations": [],
+    "streams": [
+      {
+        "ref": "tracker/tickets/collect-evidence-feedback-07-drafts.md",
+        "scope": [],
+        "ownership": "unknown",
+        "owners": [
+          {
+            "ref": "workflows/collect-evidence-feedback-07-drafts/events/finish-cleanup-pending-0020.yaml",
+            "workspacePath": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolve-collect-evidence-feedback-07-drafts",
+            "sourceBranch": "resolve/collect-evidence-feedback-07-drafts",
+            "sessionId": "herdr-app:t12h",
+            "agent": "omp",
+            "muxer": "herdr-app",
+            "paneId": null
+          },
+          {
+            "ref": "tracker/tickets/collect-evidence-feedback-07-drafts.md",
+            "workspacePath": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-collect-evidence-feedback-07-drafts",
+            "sourceBranch": "feature/collect-evidence-feedback-07-drafts"
+          }
+        ],
+        "reservations": []
+      },
+      {
+        "ref": "tracker/tickets/collect-evidence-feedback-09-history.md",
+        "scope": [
+          "mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json",
+          "mise/conf.d/devtools-agent/bundles/developer/.claude-plugin/plugin.json",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/browsers/collect-evidence/references/evidence-schema.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/browsers/collect-evidence/scripts/browser-evidence/pipeline.ts",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/browsers/collect-evidence/scripts/browser-evidence/records.ts",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/browsers/collect-evidence/scripts/collect-evidence.ts",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/browsers/collect-feedback/CHANGELOG.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/browsers/collect-feedback/SKILL.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/browsers/collect-feedback/how-to-browse-evidence.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/browsers/collect-feedback/references/viewer-contract.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/browsers/collect-feedback/scripts/collect-feedback/annotations.ts",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/browsers/collect-feedback/scripts/collect-feedback/commands.ts",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/browsers/collect-feedback/scripts/collect-feedback/records.ts",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/browsers/collect-feedback/scripts/collect-feedback/test/historical-fixture.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/browsers/collect-feedback/scripts/collect-feedback/test/historical-run/cases/original/case.json",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/browsers/collect-feedback/scripts/collect-feedback/test/historical-run/cases/original/events.jsonl",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/browsers/collect-feedback/scripts/collect-feedback/test/historical-run/cases/original/index.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/browsers/collect-feedback/scripts/collect-feedback/test/historical-run/cases/original/media/step-002-step-original-002-original--capture-001--capture-001.png",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/browsers/collect-feedback/scripts/collect-feedback/test/historical-run/cases/original/media/step-002-step-original-002-original--capture-002--capture-002.png",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/browsers/collect-feedback/scripts/collect-feedback/test/historical-run/index.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/browsers/collect-feedback/scripts/collect-feedback/test/historical-run/native/plan.ts",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/browsers/collect-feedback/scripts/collect-feedback/test/historical-run/native/report/shots/step-original-002-original--capture-001.png",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/browsers/collect-feedback/scripts/collect-feedback/test/historical-run/native/report/shots/step-original-002-original--capture-002.png",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/browsers/collect-feedback/scripts/collect-feedback/test/historical-run/native/runs/case-original.log",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/browsers/collect-feedback/scripts/collect-feedback/test/historical-run/native/workflows/smoke-test-original.js",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/browsers/collect-feedback/scripts/collect-feedback/test/historical-run/plan.json",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/browsers/collect-feedback/scripts/collect-feedback/test/historical-run/plan.ts",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/browsers/collect-feedback/scripts/collect-feedback/test/historical-run/run.json",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/browsers/collect-feedback/scripts/collect-feedback/test/history-workflow.test.ts",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/browsers/collect-feedback/scripts/collect-feedback/test/workflow.test.ts",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/browsers/collect-feedback/viewer/index.html",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/browsers/collect-feedback/viewer/src/main.tsx",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/browsers/collect-feedback/viewer/src/types.ts",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/devtools/writing-reports/CHANGELOG.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/devtools/writing-reports/SKILL.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/devtools/writing-reports/scripts/report-cli.ts",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/devtools/writing-reports/scripts/test/report-cli.test.ts",
+          "tracker/tickets/collect-evidence-feedback-09-history.md"
+        ],
+        "ownership": "unknown",
+        "owners": [
+          {
+            "ref": "workflows/collect-evidence-feedback-09-history/events/finish-cleanup-pending-0047.yaml",
+            "workspacePath": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-collect-evidence-feedback-09-history",
+            "sourceBranch": "feature/collect-evidence-feedback-09-history",
+            "sessionId": "herdr-app:t1g1",
+            "agent": "omp",
+            "muxer": "herdr-app",
+            "paneId": null
+          }
+        ],
+        "reservations": []
+      },
+      {
+        "ref": "tracker/tickets/herdr-context-header-filters.md",
+        "scope": [],
+        "ownership": "unknown",
+        "owners": [],
+        "reservations": []
+      },
+      {
+        "ref": "tracker/tickets/jira-tracker-mirror-04-closure-incremental.md",
+        "scope": [],
+        "ownership": "unknown",
+        "owners": [],
+        "reservations": []
+      },
+      {
+        "ref": "tracker/tickets/muxer-subagents-herdr-app-hc-spawn.md",
+        "scope": [
+          "mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json",
+          "mise/conf.d/devtools-agent/bundles/agent-core/.claude-plugin/plugin.json",
+          "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents",
+          "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/SKILL.md",
+          "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/references/muxers/herdr-app.md",
+          "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/modules/muxer-herdr-app.ts",
+          "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/router.ts",
+          "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/spawn.test.ts",
+          "mise/conf.d/devtools-agent/bundles/developer/.claude-plugin/plugin.json",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/receipts.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/inspect.test.ts",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/workflow.ts",
+          "tracker/tickets/collect-evidence-feedback-06-edits.md",
+          "workflows/collect-evidence-feedback-06-edits/artifacts/evidence/edits-recovery-0001/cases/original/annotations/9170d7da-9696-46bd-b795-5350cf15e8d6.json",
+          "workflows/collect-evidence-feedback-06-edits/artifacts/evidence/edits-recovery-0001/cases/original/case.json",
+          "workflows/collect-evidence-feedback-06-edits/artifacts/evidence/edits-recovery-0001/cases/original/media/step-002-step-original-002-original--capture-001--capture-001.png",
+          "workflows/collect-evidence-feedback-06-edits/artifacts/evidence/edits-recovery-0001/cases/original/media/step-002-step-original-002-original--capture-002--capture-002.png",
+          "workflows/collect-evidence-feedback-06-edits/artifacts/evidence/edits-recovery-0001/cases/original/notes.md",
+          "workflows/collect-evidence-feedback-06-edits/artifacts/evidence/edits-recovery-0001/index.md",
+          "workflows/collect-evidence-feedback-06-edits/artifacts/evidence/edits-recovery-0001/session.json",
+          "workflows/collect-evidence-feedback-06-edits/artifacts/evidence/edits-recovery-0001/source/cases/original/case.json",
+          "workflows/collect-evidence-feedback-06-edits/artifacts/evidence/edits-recovery-0001/source/cases/original/events.jsonl",
+          "workflows/collect-evidence-feedback-06-edits/artifacts/evidence/edits-recovery-0001/source/cases/original/index.md",
+          "workflows/collect-evidence-feedback-06-edits/artifacts/evidence/edits-recovery-0001/source/cases/original/media/step-002-step-original-002-original--capture-001--capture-001.png",
+          "workflows/collect-evidence-feedback-06-edits/artifacts/evidence/edits-recovery-0001/source/cases/original/media/step-002-step-original-002-original--capture-002--capture-002.png",
+          "workflows/collect-evidence-feedback-06-edits/artifacts/evidence/edits-recovery-0001/source/index.md",
+          "workflows/collect-evidence-feedback-06-edits/artifacts/evidence/edits-recovery-0001/source/native/plan.ts",
+          "workflows/collect-evidence-feedback-06-edits/artifacts/evidence/edits-recovery-0001/source/native/report/shots/step-original-002-original--capture-001.png",
+          "workflows/collect-evidence-feedback-06-edits/artifacts/evidence/edits-recovery-0001/source/native/report/shots/step-original-002-original--capture-002.png",
+          "workflows/collect-evidence-feedback-06-edits/artifacts/evidence/edits-recovery-0001/source/native/runs/case-original.log",
+          "workflows/collect-evidence-feedback-06-edits/artifacts/evidence/edits-recovery-0001/source/native/workflows/smoke-test-original.js",
+          "workflows/collect-evidence-feedback-06-edits/artifacts/evidence/edits-recovery-0001/source/plan.json",
+          "workflows/collect-evidence-feedback-06-edits/artifacts/evidence/edits-recovery-0001/source/plan.ts",
+          "workflows/collect-evidence-feedback-06-edits/artifacts/evidence/edits-recovery-0001/source/run.json",
+          "workflows/collect-evidence-feedback-06-edits/artifacts/evidence/edits-review-0001/cases/original/annotations/9170d7da-9696-46bd-b795-5350cf15e8d6.json",
+          "workflows/collect-evidence-feedback-06-edits/artifacts/evidence/edits-review-0001/cases/original/case.json",
+          "workflows/collect-evidence-feedback-06-edits/artifacts/evidence/edits-review-0001/cases/original/media/step-002-step-original-002-original--capture-001--capture-001.png",
+          "workflows/collect-evidence-feedback-06-edits/artifacts/evidence/edits-review-0001/cases/original/media/step-002-step-original-002-original--capture-002--capture-002.png",
+          "workflows/collect-evidence-feedback-06-edits/artifacts/evidence/edits-review-0001/cases/original/notes.md",
+          "workflows/collect-evidence-feedback-06-edits/artifacts/evidence/edits-review-0001/index.md",
+          "workflows/collect-evidence-feedback-06-edits/artifacts/evidence/edits-review-0001/session.json",
+          "workflows/collect-evidence-feedback-06-edits/artifacts/evidence/edits-review-0001/source/cases/original/case.json",
+          "workflows/collect-evidence-feedback-06-edits/artifacts/evidence/edits-review-0001/source/cases/original/events.jsonl",
+          "workflows/collect-evidence-feedback-06-edits/artifacts/evidence/edits-review-0001/source/cases/original/index.md",
+          "workflows/collect-evidence-feedback-06-edits/artifacts/evidence/edits-review-0001/source/cases/original/media/step-002-step-original-002-original--capture-001--capture-001.png",
+          "workflows/collect-evidence-feedback-06-edits/artifacts/evidence/edits-review-0001/source/cases/original/media/step-002-step-original-002-original--capture-002--capture-002.png",
+          "workflows/collect-evidence-feedback-06-edits/artifacts/evidence/edits-review-0001/source/index.md",
+          "workflows/collect-evidence-feedback-06-edits/artifacts/evidence/edits-review-0001/source/native/plan.ts",
+          "workflows/collect-evidence-feedback-06-edits/artifacts/evidence/edits-review-0001/source/native/report/shots/step-original-002-original--capture-001.png",
+          "workflows/collect-evidence-feedback-06-edits/artifacts/evidence/edits-review-0001/source/native/report/shots/step-original-002-original--capture-002.png",
+          "workflows/collect-evidence-feedback-06-edits/artifacts/evidence/edits-review-0001/source/native/runs/case-original.log",
+          "workflows/collect-evidence-feedback-06-edits/artifacts/evidence/edits-review-0001/source/native/workflows/smoke-test-original.js",
+          "workflows/collect-evidence-feedback-06-edits/artifacts/evidence/edits-review-0001/source/plan.json",
+          "workflows/collect-evidence-feedback-06-edits/artifacts/evidence/edits-review-0001/source/plan.ts",
+          "workflows/collect-evidence-feedback-06-edits/artifacts/evidence/edits-review-0001/source/run.json",
+          "workflows/collect-evidence-feedback-06-edits/artifacts/evidence/edits-source-0001/cases/original/case.json",
+          "workflows/collect-evidence-feedback-06-edits/artifacts/evidence/edits-source-0001/cases/original/events.jsonl",
+          "workflows/collect-evidence-feedback-06-edits/artifacts/evidence/edits-source-0001/cases/original/index.md",
+          "workflows/collect-evidence-feedback-06-edits/artifacts/evidence/edits-source-0001/cases/original/media/step-002-step-original-002-original--capture-001--capture-001.png",
+          "workflows/collect-evidence-feedback-06-edits/artifacts/evidence/edits-source-0001/cases/original/media/step-002-step-original-002-original--capture-002--capture-002.png",
+          "workflows/collect-evidence-feedback-06-edits/artifacts/evidence/edits-source-0001/index.md",
+          "workflows/collect-evidence-feedback-06-edits/artifacts/evidence/edits-source-0001/native/plan.ts",
+          "workflows/collect-evidence-feedback-06-edits/artifacts/evidence/edits-source-0001/native/report/shots/step-original-002-original--capture-001.png",
+          "workflows/collect-evidence-feedback-06-edits/artifacts/evidence/edits-source-0001/native/report/shots/step-original-002-original--capture-002.png",
+          "workflows/collect-evidence-feedback-06-edits/artifacts/evidence/edits-source-0001/native/runs/case-original.log",
+          "workflows/collect-evidence-feedback-06-edits/artifacts/evidence/edits-source-0001/native/workflows/smoke-test-original.js",
+          "workflows/collect-evidence-feedback-06-edits/artifacts/evidence/edits-source-0001/plan.json",
+          "workflows/collect-evidence-feedback-06-edits/artifacts/evidence/edits-source-0001/plan.ts",
+          "workflows/collect-evidence-feedback-06-edits/artifacts/evidence/edits-source-0001/run.json",
+          "workflows/collect-evidence-feedback-06-edits/artifacts/reviews/review-review-0005.md",
+          "workflows/collect-evidence-feedback-06-edits/artifacts/reviews/review-review-0013.md",
+          "workflows/collect-evidence-feedback-06-edits/artifacts/snapshots/browser-conflict-implementation-0002.webp",
+          "workflows/collect-evidence-feedback-06-edits/artifacts/snapshots/browser-parent-0003.png",
+          "workflows/collect-evidence-feedback-06-edits/artifacts/snapshots/browser-recovered-save-implementation-0002.webp",
+          "workflows/collect-evidence-feedback-06-edits/artifacts/snapshots/browser-recovery-conflict-implementation-0002.webp",
+          "workflows/collect-evidence-feedback-06-edits/artifacts/snapshots/browser-restart-implementation-0002.webp",
+          "workflows/collect-evidence-feedback-06-edits/artifacts/snapshots/browser-undo-implementation-0002.webp",
+          "workflows/collect-evidence-feedback-06-edits/artifacts/snapshots/export-fix-0009.json",
+          "workflows/collect-evidence-feedback-06-edits/artifacts/snapshots/export-implementation-0002.json",
+          "workflows/collect-evidence-feedback-06-edits/artifacts/snapshots/export-recovery-implementation-0002.json",
+          "workflows/collect-evidence-feedback-06-edits/artifacts/snapshots/omp-sshots-15cc9194da6d3645.webp",
+          "workflows/collect-evidence-feedback-06-edits/artifacts/snapshots/omp-sshots-15cc919c982d3646.webp",
+          "workflows/collect-evidence-feedback-06-edits/artifacts/snapshots/omp-sshots-15cc91b159ad3647.webp",
+          "workflows/collect-evidence-feedback-06-edits/artifacts/snapshots/omp-sshots-15cc91b1a02d3648.webp",
+          "workflows/collect-evidence-feedback-06-edits/artifacts/snapshots/pr-draft-fix-0009.md",
+          "workflows/collect-evidence-feedback-06-edits/artifacts/snapshots/pr-draft-implementation-0002.md",
+          "workflows/collect-evidence-feedback-06-edits/artifacts/snapshots/spec-review-implementation-0002.json",
+          "workflows/collect-evidence-feedback-06-edits/artifacts/snapshots/standards-review-implementation-0002.json",
+          "workflows/collect-evidence-feedback-06-edits/artifacts/snapshots/takeover-approval-0006-original.yaml",
+          "workflows/collect-evidence-feedback-06-edits/events/fix-0009.yaml",
+          "workflows/collect-evidence-feedback-06-edits/events/fix-complete-0010.yaml",
+          "workflows/collect-evidence-feedback-06-edits/events/fix-start-0008.yaml",
+          "workflows/collect-evidence-feedback-06-edits/events/history-repair-0015.yaml",
+          "workflows/collect-evidence-feedback-06-edits/events/implementation-0002.yaml",
+          "workflows/collect-evidence-feedback-06-edits/events/review-0005.yaml",
+          "workflows/collect-evidence-feedback-06-edits/events/review-0013.yaml",
+          "workflows/collect-evidence-feedback-06-edits/events/review-complete-0007.yaml",
+          "workflows/collect-evidence-feedback-06-edits/events/review-complete-0014.yaml",
+          "workflows/collect-evidence-feedback-06-edits/events/review-start-0004.yaml",
+          "workflows/collect-evidence-feedback-06-edits/events/review-start-0012.yaml",
+          "workflows/collect-evidence-feedback-06-edits/events/review-takeover-0011.yaml",
+          "workflows/collect-evidence-feedback-06-edits/events/start-0001.yaml",
+          "workflows/collect-evidence-feedback-06-edits/events/start-complete-0003.yaml",
+          "workflows/collect-evidence-feedback-06-edits/events/takeover-approval-0006.yaml",
+          "workflows/collect-evidence-feedback-06-edits/manifest.yaml",
+          "workflows/collect-evidence-feedback-06-edits/projections/implementation-log.md",
+          "workflows/collect-evidence-feedback-06-edits/projections/latest-status.yaml",
+          "workflows/collect-evidence-feedback-06-edits/projections/pr-draft.md"
+        ],
+        "ownership": "unknown",
+        "owners": [
+          {
+            "ref": "workflows/muxer-subagents-herdr-app-hc-spawn/events/implementation-recovery-0005.yaml",
+            "workspacePath": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-muxer-subagents-herdr-app-hc-spawn",
+            "sourceBranch": "feature/muxer-subagents-herdr-app-hc-spawn",
+            "sessionId": "herdr-app:t1m2",
+            "agent": "omp",
+            "muxer": "herdr-app",
+            "paneId": "t1m2"
+          },
+          {
+            "ref": "workflows/muxer-subagents-herdr-app-hc-spawn/events/start-complete-0003.yaml",
+            "workspacePath": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-muxer-subagents-herdr-app-hc-spawn",
+            "sourceBranch": "feature/muxer-subagents-herdr-app-hc-spawn",
+            "sessionId": "herdr-app:t10s",
+            "agent": "omp",
+            "muxer": "herdr-app",
+            "paneId": null
+          }
+        ],
+        "reservations": []
+      },
+      {
+        "ref": "tracker/tickets/muxer-subagents-herdr-app-wsl.md",
+        "scope": [],
+        "ownership": "unknown",
+        "owners": [],
+        "reservations": []
+      },
+      {
+        "ref": "tracker/tickets/pi-ink-bridge-01-pen-prototype.md",
+        "scope": [
+          "README.md",
+          "bun.lock",
+          "mise/conf.d/devtools-omp/extensions/image-annotator/.gitignore",
+          "mise/conf.d/devtools-omp/extensions/image-annotator/coordinator-discovery.ts",
+          "mise/conf.d/devtools-omp/extensions/image-annotator/coordinator.ts",
+          "mise/conf.d/devtools-omp/extensions/image-annotator/index.ts",
+          "mise/conf.d/devtools-omp/extensions/image-annotator/package.json",
+          "mise/conf.d/devtools-omp/extensions/image-annotator/pdf-session.ts",
+          "mise/conf.d/devtools-omp/extensions/image-annotator/pdf-worker.py",
+          "mise/conf.d/devtools-omp/extensions/image-annotator/pi-ink-bridge-pen-prototype/Root.qml",
+          "mise/conf.d/devtools-omp/extensions/image-annotator/pi-ink-bridge-pen-prototype/activate-tablet.sh",
+          "mise/conf.d/devtools-omp/extensions/image-annotator/pi-ink-bridge-pen-prototype/application.qrc",
+          "mise/conf.d/devtools-omp/extensions/image-annotator/pi-ink-bridge-pen-prototype/manifest.json",
+          "mise/conf.d/devtools-omp/extensions/image-annotator/pi-ink-bridge-pen-prototype/pen-backend/main.go",
+          "mise/conf.d/devtools-omp/extensions/image-annotator/pi-ink-bridge-pen-prototype/png-writer/main.go",
+          "mise/conf.d/devtools-omp/extensions/image-annotator/pi-ink-bridge-pen-prototype/server.go",
+          "mise/conf.d/devtools-omp/extensions/image-annotator/scripts/provision-tablet.sh",
+          "mise/conf.d/devtools-omp/extensions/image-annotator/src/PdfImport.tsx",
+          "mise/conf.d/devtools-omp/extensions/image-annotator/src/main.tsx",
+          "mise/conf.d/devtools-omp/extensions/image-annotator/src/style.css",
+          "mise/conf.d/devtools-omp/extensions/image-annotator/tablet-adapter/.gitignore",
+          "mise/conf.d/devtools-omp/extensions/image-annotator/tablet-adapter/Makefile",
+          "mise/conf.d/devtools-omp/extensions/image-annotator/tablet-adapter/main.cpp",
+          "mise/conf.d/devtools-omp/extensions/image-annotator/tablet-adapter/pi-ink-loopback.xovi",
+          "mise/conf.d/devtools-omp/extensions/image-annotator/tablet-client/build.sh",
+          "mise/conf.d/devtools-omp/extensions/image-annotator/tablet-client/client_test.go",
+          "mise/conf.d/devtools-omp/extensions/image-annotator/tablet-client/diagnostics.go",
+          "mise/conf.d/devtools-omp/extensions/image-annotator/tablet-client/diagnostics_test.go",
+          "mise/conf.d/devtools-omp/extensions/image-annotator/tablet-client/discovery.go",
+          "mise/conf.d/devtools-omp/extensions/image-annotator/tablet-client/discovery_test.go",
+          "mise/conf.d/devtools-omp/extensions/image-annotator/tablet-client/folders_test.go",
+          "mise/conf.d/devtools-omp/extensions/image-annotator/tablet-client/go.mod",
+          "mise/conf.d/devtools-omp/extensions/image-annotator/tablet-client/go.sum",
+          "mise/conf.d/devtools-omp/extensions/image-annotator/tablet-client/install.sh",
+          "mise/conf.d/devtools-omp/extensions/image-annotator/tablet-client/main.go",
+          "mise/conf.d/devtools-omp/extensions/image-annotator/tablet-client/mdns.go",
+          "mise/conf.d/devtools-omp/extensions/image-annotator/tablet-client/mdns_records.go",
+          "mise/conf.d/devtools-omp/extensions/image-annotator/tablet-client/mdns_records_test.go",
+          "mise/conf.d/devtools-omp/extensions/image-annotator/tablet-client/operations.go",
+          "mise/conf.d/devtools-omp/extensions/image-annotator/tablet-client/pairing.go",
+          "mise/conf.d/devtools-omp/extensions/image-annotator/tablet-client/runtime.go",
+          "mise/conf.d/devtools-omp/extensions/image-annotator/tablet-client/state.go",
+          "mise/conf.d/devtools-omp/extensions/image-annotator/tablet-client/stock.go",
+          "mise/conf.d/devtools-omp/extensions/image-annotator/tablet-client/stock_test.go",
+          "mise/conf.d/devtools-omp/extensions/image-annotator/tablet-client/switch_test.go",
+          "mise/conf.d/devtools-omp/extensions/image-annotator/tablet-client/transport.go",
+          "mise/conf.d/devtools-omp/extensions/image-annotator/tablet-client/update.go",
+          "mise/conf.d/devtools-omp/extensions/image-annotator/tablet-client/update_test.go",
+          "mise/conf.d/devtools-omp/extensions/image-annotator/tablet-gateway.ts",
+          "mise/conf.d/devtools-omp/extensions/image-annotator/tablet-qml/PiInkToolbar.qml",
+          "mise/conf.d/devtools-omp/extensions/image-annotator/tablet-qml/activation-proposal.json",
+          "mise/conf.d/devtools-omp/extensions/image-annotator/tablet-qml/pi-ink-bridge.qmd",
+          "mise/conf.d/devtools-omp/extensions/image-annotator/test/coordinator-identity.test.ts",
+          "mise/conf.d/devtools-omp/extensions/image-annotator/test/editing-session.test.ts",
+          "mise/conf.d/devtools-omp/extensions/image-annotator/test/pdf-fixtures.py",
+          "mise/conf.d/devtools-omp/extensions/image-annotator/test/pdf-samples.py",
+          "mise/conf.d/devtools-omp/extensions/image-annotator/test/pdf-submission.test.ts",
+          "mise/conf.d/devtools-omp/extensions/image-annotator/test/tablet-gateway.test.ts",
+          "mise/conf.d/devtools-omp/extensions/image-annotator/test/tablet-install.test.ts",
+          "mise/conf.d/devtools-omp/extensions/image-annotator/test/tablet-pairing.test.ts",
+          "tracker/initiatives/pi-ink-bridge/index.md",
+          "tracker/initiatives/pi-ink-bridge/latency-research.md",
+          "tracker/tickets/pi-ink-bridge-01-pen-prototype.md",
+          "workflows/pi-ink-bridge-01-pen-prototype/artifacts/evidence/pen-round-trip-002/findings.json",
+          "workflows/pi-ink-bridge-01-pen-prototype/artifacts/evidence/pen-round-trip-002/restoration.json",
+          "workflows/pi-ink-bridge-01-pen-prototype/artifacts/evidence/pen-round-trip-002/result-summary.json",
+          "workflows/pi-ink-bridge-01-pen-prototype/artifacts/evidence/pen-round-trip-002/result.png",
+          "workflows/pi-ink-bridge-01-pen-prototype/artifacts/evidence/pen-round-trip-002/strokes.json",
+          "workflows/pi-ink-bridge-01-pen-prototype/artifacts/evidence/stock-editor-cable-free-001/findings.json",
+          "workflows/pi-ink-bridge-01-pen-prototype/artifacts/evidence/stock-editor-cable-free-001/restoration.json",
+          "workflows/pi-ink-bridge-01-pen-prototype/artifacts/evidence/stock-editor-cable-free-001/samples.json",
+          "workflows/pi-ink-bridge-01-pen-prototype/artifacts/evidence/stock-editor-hooks-001/final-inspection.json",
+          "workflows/pi-ink-bridge-01-pen-prototype/artifacts/evidence/stock-editor-hooks-001/findings.json",
+          "workflows/pi-ink-bridge-01-pen-prototype/artifacts/evidence/stock-editor-hooks-001/installation-preflight.json",
+          "workflows/pi-ink-bridge-01-pen-prototype/artifacts/evidence/stock-editor-round-trip-001/cable-check-final.txt",
+          "workflows/pi-ink-bridge-01-pen-prototype/artifacts/evidence/stock-editor-round-trip-001/cable-check.txt",
+          "workflows/pi-ink-bridge-01-pen-prototype/artifacts/evidence/stock-editor-round-trip-001/findings.json",
+          "workflows/pi-ink-bridge-01-pen-prototype/artifacts/evidence/stock-editor-round-trip-001/pixel-comparison.json",
+          "workflows/pi-ink-bridge-01-pen-prototype/artifacts/evidence/stock-editor-round-trip-001/restoration.json",
+          "workflows/pi-ink-bridge-01-pen-prototype/artifacts/evidence/stock-editor-round-trip-001/result.pdf",
+          "workflows/pi-ink-bridge-01-pen-prototype/artifacts/evidence/stock-editor-round-trip-001/result.png",
+          "workflows/pi-ink-bridge-01-pen-prototype/artifacts/evidence/stock-editor-round-trip-001/source.pdf",
+          "workflows/pi-ink-bridge-01-pen-prototype/artifacts/evidence/stock-editor-round-trip-001/source.png",
+          "workflows/pi-ink-bridge-01-pen-prototype/artifacts/evidence/stock-editor-round-trip-001/unmarked-export.pdf",
+          "workflows/pi-ink-bridge-01-pen-prototype/artifacts/snapshots/pr-draft-implementation-0002.md",
+          "workflows/pi-ink-bridge-01-pen-prototype/events/implementation-0002.yaml",
+          "workflows/pi-ink-bridge-01-pen-prototype/events/start-0001.yaml",
+          "workflows/pi-ink-bridge-01-pen-prototype/manifest.yaml",
+          "workflows/pi-ink-bridge-01-pen-prototype/projections/implementation-log.md",
+          "workflows/pi-ink-bridge-01-pen-prototype/projections/latest-status.yaml",
+          "workflows/pi-ink-bridge-01-pen-prototype/projections/pr-draft.md"
+        ],
+        "ownership": "unknown",
+        "owners": [
+          {
+            "ref": "workflows/pi-ink-bridge-01-pen-prototype/events/finish-0068.yaml",
+            "workspacePath": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/closeout-pi-ink-bridge-01",
+            "sourceBranch": "closeout/pi-ink-bridge-01",
+            "sessionId": "01a1a5dd-2a9e-72c4-8797-c9988749391e",
+            "agent": "omp",
+            "muxer": "herdr",
+            "paneId": null
+          },
+          {
+            "ref": "tracker/tickets/pi-ink-bridge-01-pen-prototype.md",
+            "workspacePath": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/prototype-pi-ink-bridge-01-pen-prototype",
+            "sourceBranch": "prototype/pi-ink-bridge-01-pen-prototype"
+          },
+          {
+            "ref": "workflows/pi-ink-bridge-01-pen-prototype/events/implementation-0002.yaml",
+            "workspacePath": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/prototype-pi-ink-bridge-01-pen-prototype",
+            "sourceBranch": "prototype/pi-ink-bridge-01-pen-prototype",
+            "sessionId": "01a199e2-33c1-70d3-a2bc-b342f4e500ee",
+            "agent": "omp",
+            "muxer": "herdr",
+            "paneId": "w80:p1"
+          }
+        ],
+        "reservations": []
+      },
+      {
+        "ref": "tracker/tickets/pi-ink-bridge-03-pair-device.md",
+        "scope": [
+          "README.md",
+          "mise/conf.d/devtools-omp/extensions/image-annotator/device-pairing.ts",
+          "mise/conf.d/devtools-omp/extensions/image-annotator/installation-client.ts",
+          "mise/conf.d/devtools-omp/extensions/image-annotator/installation-service.ts",
+          "mise/conf.d/devtools-omp/extensions/image-annotator/tablet-appload/Connections.qml",
+          "mise/conf.d/devtools-omp/extensions/image-annotator/tablet-client/appload.go",
+          "mise/conf.d/devtools-omp/extensions/image-annotator/tablet-client/appload_pairing.go",
+          "mise/conf.d/devtools-omp/extensions/image-annotator/tablet-client/appload_pairing_test.go",
+          "mise/conf.d/devtools-omp/extensions/image-annotator/tablet-client/appload_test.go",
+          "mise/conf.d/devtools-omp/extensions/image-annotator/tablet-client/build.sh",
+          "mise/conf.d/devtools-omp/extensions/image-annotator/tablet-client/state.go",
+          "mise/conf.d/devtools-omp/extensions/image-annotator/test/device-pairing.test.ts",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/boot-reconciliation-proposal-0031/proposal.json",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/deployment-0023/before-inspection.json",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/deployment-0023/desktop-result.json",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/deployment-0023/desktop-start.json",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/deployment-0023/execution-intent.json",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/deployment-0023/findings.json",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/deployment-0023/outcome.json",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/deployment-0023/tablet-stage-result.json",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/deployment-0023/tablet-stage-start.json",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/device-preflight-0010/execution-intent.json",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/device-preflight-0010/findings.json",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/device-preflight-0010/preflight.sh",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/device-preflight-0010/result.json",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/device-preflight-0012/execution-intent.json",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/device-preflight-0012/findings.json",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/device-preflight-0012/operation-1-result.json",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/device-preflight-0012/operation-1-start.json",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/device-preflight-0012/outcome.json",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/failure-inspection-0018/execution-intent.json",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/failure-inspection-0018/findings.json",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/failure-inspection-0018/history-envelope-incident.json",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/failure-inspection-0018/operation-1-result.json",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/failure-inspection-0018/operation-1-start.json",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/failure-inspection-0018/operation-2-result.json",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/failure-inspection-0018/operation-2-start.json",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/failure-inspection-0018/outcome.json",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/failure-inspection-proposal-0017/inspect-and-clean.sh",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/failure-inspection-proposal-0017/proposal.json",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/host-pairing-0002/desktop-approved.webp",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/host-pairing-0002/desktop-revoked.webp",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/host-pairing-0002/qml-approved-image-fixed.png",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/host-pairing-0002/qml-approved-image.png",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/host-pairing-0002/qml-pending-fixed.png",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/host-pairing-0002/qml-pending.png",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/host-pairing-0002/qml-revocation.json",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/host-pairing-0002/qml-revoked.png",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/host-pairing-0002/qml-smoke-fixed.json",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/host-pairing-0002/qml-smoke.json",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/host-pairing-0002/verification.json",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/input-ref-repair-0019/after-inspection.json",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/input-ref-repair-0019/before-inspection.json",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/input-ref-repair-0019/references--receipts.md",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/input-ref-repair-0019/repair-intent.json",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/input-ref-repair-0019/scripts--inspect.test.ts",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/input-ref-repair-0019/scripts--workflow.ts",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/input-ref-repair-0019/tooling-sha256.json",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/input-ref-repair-0019/verification.json",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/metadata-reader-proposal-0011/known_hosts",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/metadata-reader-proposal-0011/metadata-reader-arm64",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/metadata-reader-proposal-0011/proposal.json",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/metadata-reader-proposal-0011/reader.go",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/metadata-reader-proposal-0011/stage-run-reader.sh",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/metadata-reader-proposal-0011/verification.json",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/portable-stage-0029/before-inspection.json",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/portable-stage-0029/cutover-result.json",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/portable-stage-0029/cutover-start.json",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/portable-stage-0029/desktop-readiness.json",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/portable-stage-0029/execution-intent.json",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/portable-stage-0029/outcome.json",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/portable-stage-0029/probe-result.json",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/portable-stage-0029/probe-start.json",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/portable-stage-0029/rollback-result.json",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/portable-stage-0029/rollback-start.json",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/portable-stage-0029/stage-result.json",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/portable-stage-0029/stage-start.json",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/portable-stage-proposal-0028/bootstrap.sh",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/portable-stage-proposal-0028/dropbear-upstream.json",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/portable-stage-proposal-0028/framing-smoke.json",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/portable-stage-proposal-0028/inspect-body.sh",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/portable-stage-proposal-0028/inspect-v2.sh",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/portable-stage-proposal-0028/inspect.sh",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/portable-stage-proposal-0028/proposal.json",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/process-inspection-0014/execution-intent.json",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/process-inspection-0014/findings.json",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/process-inspection-0014/result.json",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/process-inspection-proposal-0013/inspect-process.sh",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/process-inspection-proposal-0013/proposal.json",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/runtime-layout-0021/before-inspection.json",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/runtime-layout-0021/execution-intent.json",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/runtime-layout-0021/findings.json",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/runtime-layout-0021/operation-1-result.json",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/runtime-layout-0021/operation-1-start.json",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/runtime-layout-0021/operation-2-result.json",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/runtime-layout-0021/operation-2-start.json",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/runtime-layout-0021/outcome.json",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/runtime-layout-proposal-0019/host-verification.json",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/runtime-layout-proposal-0019/inspect-runtime.sh",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/runtime-layout-proposal-0019/proposal.json",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/runtime-layout-proposal-0019/stage-run-reader.sh",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/stage-recovery-0026/before-inspection.json",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/stage-recovery-0026/execution-intent.json",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/stage-recovery-0026/outcome.json",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/stage-recovery-0026/probe-result.json",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/stage-recovery-0026/probe-start.json",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/stage-recovery-proposal-0025/bootstrap.sh",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/stage-recovery-proposal-0025/framing-smoke.json",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/stage-recovery-proposal-0025/inspect-body.sh",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/stage-recovery-proposal-0025/inspect.sh",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/stage-recovery-proposal-0025/proposal.json",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/stop-and-preflight-0016/execution-intent.json",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/stop-and-preflight-0016/findings.json",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/stop-and-preflight-0016/operation-1-result.json",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/stop-and-preflight-0016/operation-1-start.json",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/stop-and-preflight-0016/outcome.json",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/stop-and-preflight-proposal-0015/proposal.json",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/stop-and-preflight-proposal-0015/stage-run-stop.sh",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/stop-and-preflight-proposal-0015/stop-arm64",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/stop-and-preflight-proposal-0015/stop.go",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/stop-and-preflight-proposal-0015/verification.json",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/upgrade-proposal-0022/before-proposal-inspection.json",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/upgrade-proposal-0022/client.zip",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/upgrade-proposal-0022/desktop-build.json",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/upgrade-proposal-0022/desktop-deploy.ts",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/upgrade-proposal-0022/desktop-observation.json",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/upgrade-proposal-0022/desktop-old-runtime.json",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/upgrade-proposal-0022/desktop-run-checked.ts",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/upgrade-proposal-0022/desktop-run.ts",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/upgrade-proposal-0022/desktop-smoke-result.json",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/upgrade-proposal-0022/desktop-spec.json",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/upgrade-proposal-0022/device-core.sh",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/upgrade-proposal-0022/device-cutover-body.sh",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/upgrade-proposal-0022/device-cutover-v2.sh",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/upgrade-proposal-0022/device-cutover.sh",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/upgrade-proposal-0022/device-rollback-body.sh",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/upgrade-proposal-0022/device-rollback-v2.sh",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/upgrade-proposal-0022/device-rollback.sh",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/upgrade-proposal-0022/device-smoke-result.json",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/upgrade-proposal-0022/device-stage-body.sh",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/upgrade-proposal-0022/device-stage-v2.sh",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/upgrade-proposal-0022/device-stage.sh",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/upgrade-proposal-0022/device-start-body.sh",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/upgrade-proposal-0022/device-start-v2.sh",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/upgrade-proposal-0022/device-start-v3.sh",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/upgrade-proposal-0022/device-start.sh",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/upgrade-proposal-0022/executor-sha256.json",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/upgrade-proposal-0022/preservation-check.json",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/upgrade-proposal-0022/preserved-source-status.json",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/upgrade-proposal-0022/production-install.sh",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/upgrade-proposal-0022/proposal.json",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/upgrade-proposal-0022/public-metadata-smoke.json",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/upgrade-proposal-0022/public-metadata.json",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/upgrade-proposal-0022/service.js",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/upgrade-proposal-0022/transport.zip",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/evidence/upgrade-proposal-0022/verification.json",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/snapshots/offline-upgrade-implementation-0008.json",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/snapshots/pr-draft-implementation-0002.md",
+          "workflows/pi-ink-bridge-03-pair-device/artifacts/snapshots/pr-draft-implementation-0008.md",
+          "workflows/pi-ink-bridge-03-pair-device/events/implementation-0002.yaml",
+          "workflows/pi-ink-bridge-03-pair-device/events/implementation-0008.yaml",
+          "workflows/pi-ink-bridge-03-pair-device/events/start-0001.json",
+          "workflows/pi-ink-bridge-03-pair-device/events/start-0005.json",
+          "workflows/pi-ink-bridge-03-pair-device/events/start-0007.json",
+          "workflows/pi-ink-bridge-03-pair-device/events/start-boot-reconciliation-proposal-0031.json",
+          "workflows/pi-ink-bridge-03-pair-device/events/start-complete-0003.json",
+          "workflows/pi-ink-bridge-03-pair-device/events/start-complete-0006.json",
+          "workflows/pi-ink-bridge-03-pair-device/events/start-complete-0009.json",
+          "workflows/pi-ink-bridge-03-pair-device/events/start-deployment-0023.json",
+          "workflows/pi-ink-bridge-03-pair-device/events/start-deployment-blocked-0024.json",
+          "workflows/pi-ink-bridge-03-pair-device/events/start-failure-inspection-0018.json",
+          "workflows/pi-ink-bridge-03-pair-device/events/start-failure-proposal-0017.json",
+          "workflows/pi-ink-bridge-03-pair-device/events/start-input-ref-repair-0019.json",
+          "workflows/pi-ink-bridge-03-pair-device/events/start-portable-stage-0029.json",
+          "workflows/pi-ink-bridge-03-pair-device/events/start-portable-stage-blocked-0030.json",
+          "workflows/pi-ink-bridge-03-pair-device/events/start-portable-stage-proposal-0028.json",
+          "workflows/pi-ink-bridge-03-pair-device/events/start-preflight-0010.json",
+          "workflows/pi-ink-bridge-03-pair-device/events/start-preflight-0012.json",
+          "workflows/pi-ink-bridge-03-pair-device/events/start-preflight-proposal-0011.json",
+          "workflows/pi-ink-bridge-03-pair-device/events/start-process-inspection-0014.json",
+          "workflows/pi-ink-bridge-03-pair-device/events/start-process-proposal-0013.json",
+          "workflows/pi-ink-bridge-03-pair-device/events/start-publication-0004.json",
+          "workflows/pi-ink-bridge-03-pair-device/events/start-runtime-layout-0021.json",
+          "workflows/pi-ink-bridge-03-pair-device/events/start-runtime-layout-proposal-0020.json",
+          "workflows/pi-ink-bridge-03-pair-device/events/start-stage-recovery-0026.json",
+          "workflows/pi-ink-bridge-03-pair-device/events/start-stage-recovery-blocked-0027.json",
+          "workflows/pi-ink-bridge-03-pair-device/events/start-stage-recovery-proposal-0025.json",
+          "workflows/pi-ink-bridge-03-pair-device/events/start-stop-preflight-0016.json",
+          "workflows/pi-ink-bridge-03-pair-device/events/start-stop-proposal-0015.json",
+          "workflows/pi-ink-bridge-03-pair-device/events/start-upgrade-proposal-0022.json",
+          "workflows/pi-ink-bridge-03-pair-device/manifest.yaml",
+          "workflows/pi-ink-bridge-03-pair-device/projections/implementation-log.md",
+          "workflows/pi-ink-bridge-03-pair-device/projections/latest-status.yaml",
+          "workflows/pi-ink-bridge-03-pair-device/projections/pr-draft.md"
+        ],
+        "ownership": "unknown",
+        "owners": [
+          {
+            "ref": "workflows/pi-ink-bridge-03-pair-device/events/start-boot-reconciliation-proposal-0031.json",
+            "workspacePath": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-pi-ink-bridge-03-pair-device",
+            "sourceBranch": "feature/pi-ink-bridge-03-pair-device",
+            "sessionId": "/home/zenobius/.omp/agent/sessions/--run-media-zenobius-Store-Projects-Mine-Github-Dotfiles--/2026-11-09T05-57-24-308Z_01a1bee1-fed4-76c0-bf08-1afc2b28c238.jsonl",
+            "agent": "omp",
+            "muxer": "herdr",
+            "paneId": "w64:pY"
+          }
+        ],
+        "reservations": []
+      },
+      {
+        "ref": "tracker/tickets/pi-shared-context-ux-02-initiatives.md",
+        "scope": [],
+        "ownership": "unknown",
+        "owners": [
+          {
+            "ref": "workflows/pi-shared-context-ux-02-initiatives/events/finish-artifact-correction-0049.json",
+            "workspacePath": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-pi-shared-context-ux-02-initiatives",
+            "sourceBranch": "feature/pi-shared-context-ux-02-initiatives",
+            "sessionId": "01a17af1-75e3-7666-a181-6c52c2834cb2",
+            "agent": "omp",
+            "muxer": "herdr",
+            "paneId": "w64:pT"
+          }
+        ],
+        "reservations": [
+          {
+            "ref": "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-reserved-0004.yaml",
+            "runId": "ux-rest-7ec8ff00-4758-43aa-94fb-7baf30d40135",
+            "phase": "implement"
+          },
+          {
+            "ref": "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-reserved-0007.yaml",
+            "runId": "ux-rest-7ec8ff00-4758-43aa-94fb-7baf30d40135",
+            "phase": "implementation"
+          },
+          {
+            "ref": "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-reserved-0014.yaml",
+            "runId": "ux-rest-7ec8ff00-4758-43aa-94fb-7baf30d40135",
+            "phase": "review"
+          },
+          {
+            "ref": "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-reserved-0015.yaml",
+            "runId": "ux-rest-7ec8ff00-4758-43aa-94fb-7baf30d40135",
+            "phase": "review-standards"
+          },
+          {
+            "ref": "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-reserved-0016.yaml",
+            "runId": "ux-rest-7ec8ff00-4758-43aa-94fb-7baf30d40135",
+            "phase": "review-spec"
+          },
+          {
+            "ref": "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-reserved-0024.yaml",
+            "runId": "ux-rest-7ec8ff00-4758-43aa-94fb-7baf30d40135",
+            "phase": "fix"
+          },
+          {
+            "ref": "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-reserved-0028.yaml",
+            "runId": "ux-rest-7ec8ff00-4758-43aa-94fb-7baf30d40135",
+            "phase": "review"
+          },
+          {
+            "ref": "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-reserved-0029.yaml",
+            "runId": "ux-rest-7ec8ff00-4758-43aa-94fb-7baf30d40135",
+            "phase": "review-standards"
+          },
+          {
+            "ref": "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-reserved-0030.yaml",
+            "runId": "ux-rest-7ec8ff00-4758-43aa-94fb-7baf30d40135",
+            "phase": "review-spec"
+          },
+          {
+            "ref": "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-reserved-0038.yaml",
+            "runId": "ux-rest-7ec8ff00-4758-43aa-94fb-7baf30d40135",
+            "phase": "fix"
+          },
+          {
+            "ref": "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-reserved-0045.yaml",
+            "runId": "ux-rest-7ec8ff00-4758-43aa-94fb-7baf30d40135",
+            "phase": "review"
+          },
+          {
+            "ref": "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-reserved-0046.yaml",
+            "runId": "ux-rest-7ec8ff00-4758-43aa-94fb-7baf30d40135",
+            "phase": "review-standards"
+          },
+          {
+            "ref": "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-reserved-0047.yaml",
+            "runId": "ux-rest-7ec8ff00-4758-43aa-94fb-7baf30d40135",
+            "phase": "review-spec"
+          },
+          {
+            "ref": "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-reserved-0055.yaml",
+            "runId": "ux-rest-7ec8ff00-4758-43aa-94fb-7baf30d40135",
+            "phase": "finish"
+          }
+        ]
+      },
+      {
+        "ref": "tracker/tickets/pi-shared-context-ux-03-mixed-items.md",
+        "scope": [],
+        "ownership": "unknown",
+        "owners": [
+          {
+            "ref": "workflows/pi-shared-context-ux-03-mixed-items/events/finish-complete-0024.json",
+            "workspacePath": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-pi-shared-context-ux-03-mixed-items",
+            "sourceBranch": "feature/pi-shared-context-ux-03-mixed-items",
+            "sessionId": "01a17af1-75e3-7666-a181-6c52c2834cb2",
+            "agent": "omp",
+            "muxer": "herdr",
+            "paneId": "w64:pT"
+          }
+        ],
+        "reservations": [
+          {
+            "ref": "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-reserved-0059.yaml",
+            "runId": "ux-rest-7ec8ff00-4758-43aa-94fb-7baf30d40135",
+            "phase": "implementation"
+          },
+          {
+            "ref": "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-reserved-0064.yaml",
+            "runId": "ux-rest-7ec8ff00-4758-43aa-94fb-7baf30d40135",
+            "phase": "implementation"
+          },
+          {
+            "ref": "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-reserved-0067.yaml",
+            "runId": "ux-rest-7ec8ff00-4758-43aa-94fb-7baf30d40135",
+            "phase": "review"
+          },
+          {
+            "ref": "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-reserved-0068.yaml",
+            "runId": "ux-rest-7ec8ff00-4758-43aa-94fb-7baf30d40135",
+            "phase": "review-standards"
+          },
+          {
+            "ref": "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-reserved-0069.yaml",
+            "runId": "ux-rest-7ec8ff00-4758-43aa-94fb-7baf30d40135",
+            "phase": "review-spec"
+          },
+          {
+            "ref": "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-reserved-0076.yaml",
+            "runId": "ux-rest-7ec8ff00-4758-43aa-94fb-7baf30d40135",
+            "phase": "finish"
+          }
+        ]
+      },
+      {
+        "ref": "tracker/tickets/pi-shared-context-ux-04-descriptions.md",
+        "scope": [],
+        "ownership": "unknown",
+        "owners": [
+          {
+            "ref": "workflows/pi-shared-context-ux-04-descriptions/events/finish-complete-0021.json",
+            "workspacePath": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-pi-shared-context-ux-04-descriptions",
+            "sourceBranch": "feature/pi-shared-context-ux-04-descriptions",
+            "sessionId": "01a17af1-75e3-7666-a181-6c52c2834cb2",
+            "agent": "omp",
+            "muxer": "herdr",
+            "paneId": "w64:pT"
+          }
+        ],
+        "reservations": [
+          {
+            "ref": "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-reserved-0081.yaml",
+            "runId": "ux-rest-7ec8ff00-4758-43aa-94fb-7baf30d40135",
+            "phase": "implementation"
+          },
+          {
+            "ref": "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-reserved-0084.yaml",
+            "runId": "ux-rest-7ec8ff00-4758-43aa-94fb-7baf30d40135",
+            "phase": "review"
+          },
+          {
+            "ref": "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-reserved-0085.yaml",
+            "runId": "ux-rest-7ec8ff00-4758-43aa-94fb-7baf30d40135",
+            "phase": "review-standards"
+          },
+          {
+            "ref": "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-reserved-0086.yaml",
+            "runId": "ux-rest-7ec8ff00-4758-43aa-94fb-7baf30d40135",
+            "phase": "review-spec"
+          },
+          {
+            "ref": "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-reserved-0093.yaml",
+            "runId": "ux-rest-7ec8ff00-4758-43aa-94fb-7baf30d40135",
+            "phase": "finish"
+          }
+        ]
+      },
+      {
+        "ref": "tracker/tickets/pi-shared-context-ux-05-events.md",
+        "scope": [],
+        "ownership": "unknown",
+        "owners": [
+          {
+            "ref": "workflows/pi-shared-context-ux-05-events/events/finish-artifact-correction-0079.json",
+            "workspacePath": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-pi-shared-context-ux-05-events",
+            "sourceBranch": "feature/pi-shared-context-ux-05-events",
+            "sessionId": "01a17af1-75e3-7666-a181-6c52c2834cb2",
+            "agent": "omp",
+            "muxer": "herdr",
+            "paneId": "w64:pT"
+          }
+        ],
+        "reservations": [
+          {
+            "ref": "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-reserved-0097.yaml",
+            "runId": "ux-rest-7ec8ff00-4758-43aa-94fb-7baf30d40135",
+            "phase": "implementation"
+          },
+          {
+            "ref": "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-reserved-0102.yaml",
+            "runId": "ux-rest-7ec8ff00-4758-43aa-94fb-7baf30d40135",
+            "phase": "validate"
+          },
+          {
+            "ref": "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-reserved-0106.yaml",
+            "runId": "ux-rest-7ec8ff00-4758-43aa-94fb-7baf30d40135",
+            "phase": "validate"
+          },
+          {
+            "ref": "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-reserved-0110.yaml",
+            "runId": "ux-rest-7ec8ff00-4758-43aa-94fb-7baf30d40135",
+            "phase": "validate"
+          },
+          {
+            "ref": "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-reserved-0115.yaml",
+            "runId": "ux-rest-7ec8ff00-4758-43aa-94fb-7baf30d40135",
+            "phase": "review"
+          },
+          {
+            "ref": "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-reserved-0116.yaml",
+            "runId": "ux-rest-7ec8ff00-4758-43aa-94fb-7baf30d40135",
+            "phase": "review-standards"
+          },
+          {
+            "ref": "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-reserved-0117.yaml",
+            "runId": "ux-rest-7ec8ff00-4758-43aa-94fb-7baf30d40135",
+            "phase": "review-spec"
+          },
+          {
+            "ref": "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-reserved-0127.yaml",
+            "runId": "ux-rest-7ec8ff00-4758-43aa-94fb-7baf30d40135",
+            "phase": "validate"
+          },
+          {
+            "ref": "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-reserved-0133.yaml",
+            "runId": "ux-rest-7ec8ff00-4758-43aa-94fb-7baf30d40135",
+            "phase": "validate"
+          },
+          {
+            "ref": "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-reserved-0138.yaml",
+            "runId": "ux-rest-7ec8ff00-4758-43aa-94fb-7baf30d40135",
+            "phase": "review"
+          },
+          {
+            "ref": "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-reserved-0139.yaml",
+            "runId": "ux-rest-7ec8ff00-4758-43aa-94fb-7baf30d40135",
+            "phase": "review-standards"
+          },
+          {
+            "ref": "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-reserved-0140.yaml",
+            "runId": "ux-rest-7ec8ff00-4758-43aa-94fb-7baf30d40135",
+            "phase": "review-spec"
+          },
+          {
+            "ref": "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-reserved-0151.yaml",
+            "runId": "ux-rest-7ec8ff00-4758-43aa-94fb-7baf30d40135",
+            "phase": "review"
+          },
+          {
+            "ref": "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-reserved-0152.yaml",
+            "runId": "ux-rest-7ec8ff00-4758-43aa-94fb-7baf30d40135",
+            "phase": "review-standards"
+          },
+          {
+            "ref": "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-reserved-0153.yaml",
+            "runId": "ux-rest-7ec8ff00-4758-43aa-94fb-7baf30d40135",
+            "phase": "review-spec"
+          },
+          {
+            "ref": "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-reserved-0165.yaml",
+            "runId": "ux-rest-7ec8ff00-4758-43aa-94fb-7baf30d40135",
+            "phase": "review-spec"
+          },
+          {
+            "ref": "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-reserved-0166.yaml",
+            "runId": "ux-rest-7ec8ff00-4758-43aa-94fb-7baf30d40135",
+            "phase": "review-spec"
+          },
+          {
+            "ref": "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-reserved-0172.yaml",
+            "runId": "ux-rest-7ec8ff00-4758-43aa-94fb-7baf30d40135",
+            "phase": "review-spec"
+          },
+          {
+            "ref": "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-reserved-0173.yaml",
+            "runId": "ux-rest-7ec8ff00-4758-43aa-94fb-7baf30d40135",
+            "phase": "review"
+          },
+          {
+            "ref": "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-reserved-0182.yaml",
+            "runId": "ux-rest-7ec8ff00-4758-43aa-94fb-7baf30d40135",
+            "phase": "review"
+          },
+          {
+            "ref": "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-reserved-0188.yaml",
+            "runId": "ux-rest-7ec8ff00-4758-43aa-94fb-7baf30d40135",
+            "phase": "finish"
+          }
+        ]
+      },
+      {
+        "ref": "tracker/tickets/pi-shared-context-ux-06-queues.md",
+        "scope": [],
+        "ownership": "unknown",
+        "owners": [
+          {
+            "ref": "workflows/pi-shared-context-ux-06-queues/events/finish-finished-0097.json",
+            "workspacePath": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-pi-shared-context-ux-06-queues",
+            "sourceBranch": "feature/pi-shared-context-ux-06-queues",
+            "sessionId": "01a189e7-31ca-75f9-8c9e-8a9b61c1fe44",
+            "agent": "omp",
+            "muxer": "herdr",
+            "paneId": "w64:pT"
+          }
+        ],
+        "reservations": [
+          {
+            "ref": "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-reserved-0192.yaml",
+            "runId": "ux-rest-7ec8ff00-4758-43aa-94fb-7baf30d40135",
+            "phase": "start"
+          },
+          {
+            "ref": "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-reserved-0195.yaml",
+            "runId": "ux-rest-7ec8ff00-4758-43aa-94fb-7baf30d40135",
+            "phase": "implementation"
+          },
+          {
+            "ref": "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-reserved-0198.yaml",
+            "runId": "ux-rest-7ec8ff00-4758-43aa-94fb-7baf30d40135",
+            "phase": "implementation"
+          },
+          {
+            "ref": "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-reserved-0201.yaml",
+            "runId": "ux-rest-7ec8ff00-4758-43aa-94fb-7baf30d40135",
+            "phase": "implementation"
+          },
+          {
+            "ref": "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-reserved-0204.yaml",
+            "runId": "ux-rest-7ec8ff00-4758-43aa-94fb-7baf30d40135",
+            "phase": "implementation"
+          },
+          {
+            "ref": "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-reserved-0207.yaml",
+            "runId": "ux-rest-7ec8ff00-4758-43aa-94fb-7baf30d40135",
+            "phase": "implementation"
+          },
+          {
+            "ref": "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-reserved-0211.yaml",
+            "runId": "ux-rest-7ec8ff00-4758-43aa-94fb-7baf30d40135",
+            "phase": "implementation"
+          },
+          {
+            "ref": "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-reserved-0215.yaml",
+            "runId": "ux-rest-7ec8ff00-4758-43aa-94fb-7baf30d40135",
+            "phase": "review-standards"
+          },
+          {
+            "ref": "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-reserved-0216.yaml",
+            "runId": "ux-rest-7ec8ff00-4758-43aa-94fb-7baf30d40135",
+            "phase": "review-spec"
+          },
+          {
+            "ref": "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-reserved-0221.yaml",
+            "runId": "ux-rest-7ec8ff00-4758-43aa-94fb-7baf30d40135",
+            "phase": "review-standards"
+          },
+          {
+            "ref": "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-reserved-0222.yaml",
+            "runId": "ux-rest-7ec8ff00-4758-43aa-94fb-7baf30d40135",
+            "phase": "review-spec"
+          },
+          {
+            "ref": "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-reserved-0227.yaml",
+            "runId": "ux-rest-7ec8ff00-4758-43aa-94fb-7baf30d40135",
+            "phase": "review-spec"
+          },
+          {
+            "ref": "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-reserved-0233.yaml",
+            "runId": "ux-rest-7ec8ff00-4758-43aa-94fb-7baf30d40135",
+            "phase": "review-standards"
+          },
+          {
+            "ref": "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-reserved-0234.yaml",
+            "runId": "ux-rest-7ec8ff00-4758-43aa-94fb-7baf30d40135",
+            "phase": "review-spec"
+          },
+          {
+            "ref": "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-reserved-0239.yaml",
+            "runId": "ux-rest-7ec8ff00-4758-43aa-94fb-7baf30d40135",
+            "phase": "review-standards"
+          },
+          {
+            "ref": "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-reserved-0244.yaml",
+            "runId": "ux-rest-7ec8ff00-4758-43aa-94fb-7baf30d40135",
+            "phase": "review-standards"
+          },
+          {
+            "ref": "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-reserved-0245.yaml",
+            "runId": "ux-rest-7ec8ff00-4758-43aa-94fb-7baf30d40135",
+            "phase": "review-spec"
+          },
+          {
+            "ref": "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-reserved-0250.yaml",
+            "runId": "ux-rest-7ec8ff00-4758-43aa-94fb-7baf30d40135",
+            "phase": "review-spec"
+          },
+          {
+            "ref": "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-reserved-0255.yaml",
+            "runId": "ux-rest-7ec8ff00-4758-43aa-94fb-7baf30d40135",
+            "phase": "review-standards"
+          },
+          {
+            "ref": "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-reserved-0256.yaml",
+            "runId": "ux-rest-7ec8ff00-4758-43aa-94fb-7baf30d40135",
+            "phase": "review-spec"
+          },
+          {
+            "ref": "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-reserved-0261.yaml",
+            "runId": "ux-rest-7ec8ff00-4758-43aa-94fb-7baf30d40135",
+            "phase": "review-spec"
+          },
+          {
+            "ref": "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-reserved-0266.yaml",
+            "runId": "ux-rest-7ec8ff00-4758-43aa-94fb-7baf30d40135",
+            "phase": "review-spec"
+          },
+          {
+            "ref": "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-reserved-0270.yaml",
+            "runId": "ux-rest-7ec8ff00-4758-43aa-94fb-7baf30d40135",
+            "phase": "review-spec"
+          },
+          {
+            "ref": "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-reserved-0274.yaml",
+            "runId": "ux-rest-7ec8ff00-4758-43aa-94fb-7baf30d40135",
+            "phase": "review"
+          },
+          {
+            "ref": "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-reserved-0279.yaml",
+            "runId": "ux-rest-7ec8ff00-4758-43aa-94fb-7baf30d40135",
+            "phase": "finish"
+          }
+        ]
+      },
+      {
+        "ref": "tracker/tickets/skill-contract-manifests-08-worktree.md",
+        "scope": [],
+        "ownership": "unknown",
+        "owners": [
+          {
+            "ref": "workflows/skill-contract-manifests-08-worktree/events/finish-0054.yaml",
+            "workspacePath": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolve-skill-contract-manifests-08-worktree-finish",
+            "sourceBranch": "resolve/skill-contract-manifests-08-worktree-finish",
+            "sessionId": "session-8DBsNM",
+            "agent": "omp",
+            "muxer": "herdr-app",
+            "paneId": "t201"
+          },
+          {
+            "ref": "tracker/tickets/skill-contract-manifests-08-worktree.md",
+            "workspacePath": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-08-worktree",
+            "sourceBranch": "feature/skill-contract-manifests-08-worktree"
+          }
+        ],
+        "reservations": []
+      },
+      {
+        "ref": "tracker/tickets/skill-contract-manifests-18-manifest-coverage.md",
+        "scope": [
+          "mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json",
+          "mise/conf.d/devtools-agent/bundles/agent-core/.claude-plugin/plugin.json",
+          "mise/conf.d/devtools-agent/bundles/agent-core/skills/asd-ste100/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/agent-core/skills/explain/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/agent-core/skills/iso-24495-1/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/agent-core/skills/iso-24495-2/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/agent-core/skills/iso-24495-3/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/agent-core/skills/iso-24495-5/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/agent-core/skills/iso-24495-code/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/agent-core/skills/iso-24495/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/agent-core/skills/lynx-web-search/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/agent-core/skills/mq-query/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/agent-core/skills/review-documentation/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/agent-core/skills/searxng-web-search/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/how-to-validate-contracts.md",
+          "mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-hunter/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/agent-core/skills/sop-authoring/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/agent-core/skills/sop-maintenance/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/agent-core/skills/sop-rfc2119/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/agent-core/skills/sop-structure/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/creator/.claude-plugin/plugin.json",
+          "mise/conf.d/devtools-agent/bundles/creator/skills/comfy-build/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/creator/skills/comfy-debug/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/creator/skills/comfy-deploy/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/creator/skills/comfy-relay/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/creator/skills/comfy/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/creator/skills/generate-images-with-takumi/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/creator/skills/html-artifact/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/creator/skills/minimax-music-gen/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/developer/.claude-plugin/plugin.json",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/browsers/a11y-debugging/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/browsers/agent-browser/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/browsers/chrome-devtools-cli/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/browsers/chrome-devtools/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/browsers/cookie-debugging/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/browsers/debug-optimize-lcp/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/browsers/firefox-devtools/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/browsers/memory-leak-debugging/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/browsers/surf/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/devtools/bats-testing/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/devtools/code-comments/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/devtools/codemapper/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/devtools/create-new-bun-package-repo/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/devtools/creating-cli-tools/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/devtools/dead-code-sweep/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/devtools/outline-wiki-reports/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/devtools/release-please/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/devtools/termscope/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberpunk-help/Get-Cp2077HelpContext.ps1",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberpunk-help/SKILL.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberpunk-help/get_cp2077_help_context.py",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberpunk-help/get_cp2077_help_context.ts",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-backstory/SKILL.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-backstory/agents/openai.yaml",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-backstory/references/formats.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-backstory/references/interview.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-conflicts/SKILL.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-conflicts/agents/openai.yaml",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-conflicts/data/ATTRIBUTION.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-conflicts/data/resource-paths-2.31.cwpx",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-conflicts/references/archives.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-conflicts/references/load-order.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-conflicts/tools/Find-QuestConflicts.ps1",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-conflicts/tools/Repair-LoadOrder.ps1",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-conflicts/tools/Resolve-ResourcePath.ps1",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-crashes/SKILL.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-crashes/agents/openai.yaml",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-crashes/references/bisecting.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-crashes/references/crashes.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-crashes/references/diagnosis.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-crashes/tools/Compare-InputSnapshot.ps1",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-crashes/tools/Compare-InstallSnapshot.ps1",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-crashes/tools/Invoke-BisectRound.ps1",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-crashes/tools/New-InputSnapshot.ps1",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-crashes/tools/New-InstallSnapshot.ps1",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-crashes/tools/Register-CrashWatch.ps1",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-crashes/tools/Save-CrashSnapshot.ps1",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-crashes/tools/Watch-CrashDump.ps1",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-crashes/tools/Watch-Crashes.ps1",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-feedback/SKILL.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-feedback/agents/openai.yaml",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-feedback/tools/New-ProblemReport.ps1",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-hotkeys/SKILL.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-hotkeys/agents/openai.yaml",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-hotkeys/references/input-bindings.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-hotkeys/tools/DeviceGeometry.ps1",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-hotkeys/tools/Get-Hotkeys.ps1",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-hotkeys/tools/Get-MouseProfile.ps1",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-hotkeys/tools/KeyIdentity.ps1",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-hotkeys/tools/New-HotkeySheet.ps1",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-modbase/SKILL.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-modbase/agents/openai.yaml",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-modbase/tools/Get-ModInventory.ps1",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-modbase/tools/New-ModStubs.ps1",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-netsec/SKILL.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-netsec/agents/openai.yaml",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-netsec/tools/New-GapWaypoints.ps1",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-recommends/SKILL.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-recommends/agents/openai.yaml",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-recommends/tools/ModPreference.ps1",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-recommends/tools/Test-Capabilities.ps1",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-reports/SKILL.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-reports/agents/openai.yaml",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-reports/references/report-design.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-reports/tools/Compare-Collection.ps1",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-reports/tools/Measure-PageFit.ps1",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-reports/tools/ModManifestHtml.ps1",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-reports/tools/New-ArchiveAnatomy.ps1",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-reports/tools/New-ModCredits.ps1",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-reports/tools/New-ModDossier.ps1",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-reports/tools/New-ModManifest.ps1",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-reports/tools/New-SystemProfile.ps1",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-reports/tools/NexusCredential.ps1",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-reports/tools/Show-ViewportProbe.ps1",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-reshade/SKILL.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-reshade/agents/openai.yaml",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-reshade/references/reshade.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-saves/SKILL.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-saves/agents/openai.yaml",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-saves/references/saves-and-appearance.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-saves/tools/Decode-Preset.ps1",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-saves/tools/Expand-Save.ps1",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-saves/tools/preset-groups.csv",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-sitebuilder/SKILL.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-sitebuilder/agents/openai.yaml",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-sitebuilder/themes/_base.css",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-sitebuilder/themes/default.css",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-sitebuilder/themes/index.css",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-sitebuilder/themes/valkyrie.css",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-sitebuilder/themes/vanish.css",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-sitebuilder/themes/venom.css",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-sitebuilder/themes/vindicator.css",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-sitebuilder/tools/ConvertFrom-Markdown.ps1",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-sitebuilder/tools/New-CharacterSite.ps1",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-tweaks/SKILL.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-tweaks/agents/openai.yaml",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-tweaks/references/cet-lua.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-tweaks/references/redscript.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-tweaks/references/tweakdb-and-text.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/SKILL.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/agents/openai.yaml",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/tools/Initialize-UserWiki.ps1",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/tools/Test-Wiki.ps1",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/authoring/a-mod-can-remove-vanilla-behaviour-silently.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/authoring/a-yaml-error-disables-the-whole-file.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/authoring/addressing-a-world-object-from-redscript.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/authoring/archivexl-node-deletions.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/authoring/detecting-a-player-action-from-an-interaction.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/authoring/finding-in-game-text.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/authoring/finding-the-real-record-id.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/authoring/index.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/authoring/localization-strings-live-inside-archives.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/authoring/mod-declared-journal-and-quest-resources.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/authoring/reading-the-shipped-script-dump.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/authoring/shipping-your-own-lockeys.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/authoring/the-cet-console-is-a-sandbox.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/authoring/tweakxl-error-signatures.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/authoring/tweakxl-records-are-last-wins.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/authoring/vendor-stock-and-pricing.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/canon/a-lifepath-character-can-reappear-outside-its-lifepath.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/canon/a-weapon-can-exist-only-in-a-shard.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/canon/arasaka-naming-and-the-american-branch.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/canon/hong-kong-the-ghost-world.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/canon/humanity-in-the-tabletop-and-how-mods-deviate.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/canon/index.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/canon/jackie-dies-before-johnny-exists.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/canon/match-the-document-to-the-world.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/canon/muzzle-slots-and-suppression.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/canon/search-the-mail-and-the-shards-first.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/canon/streetkid-and-nomad-anchors.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/canon/the-build-facts-that-gate-a-concept.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/canon/the-corpo-prologue.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/canon/the-dates-the-game-puts-on-the-board.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/canon/the-endings-are-named-for-tarot.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/canon/trace-the-footnote-before-repeating-the-wiki.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/canon/verify-the-technical-detail-the-fiction-leans-on.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/canon/what-happens-to-jackies-remains.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/canon/what-the-game-does-not-settle.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/canon/where-lifepath-canon-lives.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/canon/why-a-veteran-starts-at-level-one.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/canon/writing-an-in-world-intelligence-document.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/conflicts/a-missing-creator-option-is-a-stale-list.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/conflicts/a-precedence-change-creates-casualties.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/conflicts/an-archive-that-contributes-nothing.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/conflicts/an-entry-and-a-file-can-disagree.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/conflicts/earlier-wins-and-nothing-in-the-game-writes-the-list.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/conflicts/editing-serialized-red4-json.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/conflicts/every-new-archive-starts-last.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/conflicts/index.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/conflicts/modlist-has-no-comment-syntax.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/conflicts/quest-graph-interceptions.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/conflicts/rdar-index-is-plain-data.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/conflicts/resolving-a-hash-to-a-path.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/conflicts/scaling-a-placed-prop.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/conflicts/visual-bugs-that-are-not-conflicts.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/conflicts/what-reordering-can-and-cannot-fix.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/diagnosis/a-failing-round-narrows-nothing.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/diagnosis/a-hang-and-a-crash-are-different-faults.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/diagnosis/index.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/diagnosis/memory-is-usually-a-red-herring.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/diagnosis/reading-a-noisy-tweak-log.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/diagnosis/sizing-a-bisect-to-the-list.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/diagnosis/the-game-swallows-its-own-crash.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/diagnosis/the-games-own-crash-report.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/diagnosis/which-log-carries-which-symptom.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/diagnosis/writing-a-guard-mod.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/engine/archivexl-resource-patching.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/engine/cet-lua-runtime.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/engine/cet-mod-loading.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/engine/compile-testing-redscript.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/engine/compiled-script-bundle.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/engine/index.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/engine/looted-items-can-arrive-broken.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/engine/network-membership-has-two-functions.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/engine/option-registry-is-the-authority.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/engine/reading-a-redscript-failure.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/engine/redscript-log-names-the-wrong-run.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/engine/two-load-order-domains.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/engine/vendor-buy-filters-and-shared-records.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/formats/acu-preset.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/formats/appearance-in-a-save.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/formats/character-document-formats.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/formats/cyberpunk-save-container.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/formats/index.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/formats/reshade-addon-build.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/formats/stacked-shader-packs.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/gameplay/a-base-record-is-not-a-base-tier-item.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/gameplay/a-marked-hostile-is-never-a-civilian.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/gameplay/a-scripted-sequence-is-on-rails.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/gameplay/a-stuck-stat-modifier-has-no-icon.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/gameplay/bleed-has-no-resistance-only-immunity.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/gameplay/character-creation-attribute-points.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/gameplay/checking-a-gameplay-claim-against-the-shipped-scripts.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/gameplay/clothing-and-quality-after-2-0.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/gameplay/cyberware-capacity-is-the-humanity-stat.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/gameplay/cyberware-is-ripperdoc-gated.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/gameplay/cyberware-names-are-flavour-not-specification.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/gameplay/index.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/gameplay/the-consumable-quick-slot-takes-only-health-items.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/gameplay/the-monowire-quickhack-slot-is-a-relic-milestone.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/gameplay/violence-against-civilians-is-economically-inert.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/gameplay/weapon-class-decides-what-a-shot-does-to-the-world.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/index.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/input/a-binding-store-can-empty-itself.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/input/a-mod-can-repurpose-a-vanilla-mapping.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/input/a-peripheral-profile-is-a-layer.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/input/a-phantom-input-device-poisons-the-bind-dialog.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/input/describing-a-device-physical-geometry.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/input/five-binding-stores.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/input/index.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/input/input-contexts-are-not-categories.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/input/one-key-four-spellings.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/input/packed-key-codes.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/install/a-mod-page-can-be-unreachable-to-tooling.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/install/auditing-dependencies.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/install/how-the-install-is-assembled.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/install/index.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/install/never-write-into-a-managers-staging-folder.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/install/overriding-another-authors-mod.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/install/platform-cloud-saves-may-ignore-convention.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/install/selecting-mods-by-layer.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/install/staging-folder-names.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/install/the-adult-flag-is-per-page-and-author-set.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/install/the-deployment-manifest.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/install/two-builds-of-one-filename.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/install/what-survives-a-purge.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/install/where-the-game-keeps-its-saves.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/log.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/patterns/a-mod-armed-by-game-state-fails-three-ways.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/patterns/defaults-can-be-written-by-code.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/patterns/index.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/patterns/live-state-is-not-defaults.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/patterns/override-flag-silences-the-filter-chain.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/patterns/record-enumeration-leaks-templates.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/patterns/shared-core-announces-its-addons.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/process/a-capacity-read-from-the-wrong-api.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/process/a-file-category-comes-from-the-api.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/process/a-fit-measurement-can-be-true-and-useless.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/process/a-passing-check-is-not-a-true-claim.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/process/a-third-party-ui-cannot-be-recalled.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/process/a-workaround-outlives-the-fault.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/process/an-empty-result-is-not-a-finding.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/process/asking-for-the-viewport.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/process/check-the-base-game-before-claiming-it.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/process/do-the-work-do-not-propose-it.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/process/evidence-that-does-not-discriminate.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/process/generated-output-is-personal-data.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/process/index.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/process/proving-absence-in-a-huge-file.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/process/proximity-is-not-evidence-without-a-base-rate.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/process/running-a-documentation-pass.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/process/the-deployment-manifest-says-who-ships-what.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/process/writing-a-generator-that-cannot-eat-its-own-source.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/rendering/a-fill-light-belongs-near-the-camera-axis.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/rendering/an-axis-label-is-not-a-3d-convention.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/rendering/an-hdr-retrofit-layer-changes-what-shaders-see.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/rendering/bloom-has-no-toggle-in-the-options.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/rendering/capture-formats-and-what-they-clip.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/rendering/composing-in-the-gameplay-renderer.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/rendering/environmental-light-silhouettes-a-subject.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/rendering/frame-generation-is-smoothness-not-latency.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/rendering/hdr-and-sdr-are-two-different-calibrations.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/rendering/hdr-delivery-is-a-negotiation.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/rendering/importing-a-picture-into-the-game.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/rendering/index.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/rendering/judging-a-visual-change.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/rendering/light-range-does-more-than-intensity.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/rendering/measuring-what-a-shader-chain-costs.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/rendering/one-grain-pass-and-one-grain-model.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/rendering/ordering-the-effect-chain.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/rendering/sharpening-recovers-detail-it-never-invents-it.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/rendering/smoothness-is-variance-not-average.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/rendering/stage-order-decides-where-a-fix-belongs.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/rendering/telling-bloom-from-what-is-not-bloom.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/rendering/the-display-is-the-last-stage.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise-wiki/wiki/rendering/the-player-has-no-head-in-ray-traced-reflections.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise/SKILL.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise/agents/openai.yaml",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise/endpoint.actions.json",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise/references/cetmonkey.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise/references/environment.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise/references/script-cache.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise/tools/Get-ToolIndex.ps1",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise/tools/ModFileBackup.ps1",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise/tools/ModPatchWatch.ps1",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise/tools/New-UpstreamManifest.ps1",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise/tools/Start-CwEndpoint.ps1",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise/tools/Test-InstallReady.ps1",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise/tools/Test-ModPresent.ps1",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise/tools/Test-ScriptsLive.ps1",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise/tools/Test-Upstream.ps1",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise/tools/UpstreamGuard.ps1",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/cyberwise/upstream.manifest",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/2d-essentials/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/3d-essentials/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/ability-system/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/addon-development/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/ai-navigation/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/animation-system/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/assets-pipeline/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/audio-system/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/beehave/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/camera-system/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/component-system/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/csharp-godot/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/csharp-signals/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/dedicated-server/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/dependency-injection/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/dialogue-manager/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/dialogue-system/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/event-bus/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/export-pipeline/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/gdextension/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/gdscript-advanced/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/gdscript-patterns/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-brainstorming/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-code-review/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-debugging/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-mentor/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-optimization/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-project-setup/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-testing/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-ui/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/hud-system/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/input-handling/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/inventory-system/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/limboai/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/localization/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/math-essentials/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/mobile-development/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/multiplayer-basics/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/multiplayer-sync/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/multithreading/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/particles-vfx/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/phantom-camera/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/physics-system/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/player-controller/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/popochiu/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/procedural-generation/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/resource-pattern/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/responsive-ui/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/save-load/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/scene-organization/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/shader-basics/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/state-machine/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/tween-animation/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/using-godot-prompter/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/xr-development/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/shader-effects/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/shader-fundamentals/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/shader-noise/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/shader-router/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/webgl/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/git/commit/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktrunk/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/shells/creating-herdr-app-mods/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/shells/neovim/lazy-nvim-optimization/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/shells/neovim/neovim-best-practices/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/shells/zellij/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/software-design/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/uidev/basic-design-principles/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/uidev/cyberpunk-ui/SKILL.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/uidev/feature-arch/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/uidev/framer-motion-animator/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/uidev/frontend-design/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/uidev/frontend-patterns/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/uidev/gsap-framer-scroll-animation/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/uidev/playwright/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/uidev/react-doctor/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/uidev/react-hook-form/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/uidev/react-patterns/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/uidev/react/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/uidev/shadcn-installing-components/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/uidev/shadcn/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/uidev/tailwind/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/uidev/tanstack-query/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/uidev/test-driven-development/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/uidev/typescript/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/uidev/ui-design/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/uidev/ux-preview/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/uidev/vitest/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/matt-pocock/.claude-plugin/plugin.json",
+          "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/ask-matt/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/codebase-design/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/diagnosing-bugs/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/feature-request/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/grill-me/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/grill-with-docs/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/grilling/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/handoff/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/implement/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/improve-codebase-architecture/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/prototype/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/research/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/resolving-merge-conflicts/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/setup-matt-pocock-skills/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/tdd/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/to-questionnaire/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/to-spec/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/to-tickets/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/wait-what/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/wayfinder/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/wizard/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/writing-for-agents/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/platform/.claude-plugin/plugin.json",
+          "mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-worker-builder/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/d1-drizzle-schema/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/d1-migration/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/tanstack-start/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/vite-flare-starter/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/platform/skills/devtools/github-settings-as-code/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/platform/skills/devtools/mise/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/platform/skills/devtools/mise/writing-mise-file-tasks/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/platform/skills/devtools/moonrepo/adding-new-tasks/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/platform/skills/devtools/moonrepo/create-project/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/platform/skills/devtools/moonrepo/optimise-tasks/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/platform/skills/devtools/moonrepo/project-generators/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/platform/skills/devtools/moonrepo/proto-non-wasm-plugin/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/platform/skills/devtools/moonrepo/run-tasks/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/platform/skills/devtools/moonrepo/with-bun/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/platform/skills/devtools/pi-mono/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/platform/skills/devtools/pi-mono/creating-pi-extensions/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/platform/skills/devtools/pi-mono/downloading-pi-extensions/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/platform/skills/devtools/pi-mono/working-with-pi-coding-agent-shared-sessions/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/platform/skills/homeassistant/homeassistant-router/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/writing/.claude-plugin/plugin.json",
+          "mise/conf.d/devtools-agent/bundles/writing/skills/better-writing/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/writing/skills/business/aussie-business-english/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/writing/skills/business/award-application/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/writing/skills/business/nz-business-english/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/writing/skills/business/proposal-writer/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/writing/skills/business/resume-cover-letter/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/writing/skills/business/strategy-document/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/writing/skills/business/uk-business-english/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/writing/skills/business/us-business-english/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/arc-cartographer/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/ask-narrative/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/grill-with-narrative-rules/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-publishing-manager/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-session-recorder/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-style-editor/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/plot-doctor/contracts.json"
+        ],
+        "ownership": "unknown",
+        "owners": [
+          {
+            "ref": "workflows/skill-contract-manifests-18-manifest-coverage/events/start-complete-0007.yaml",
+            "workspacePath": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-18-manifest-coverage",
+            "sourceBranch": "feature/skill-contract-manifests-18-manifest-coverage",
+            "sessionId": "01a2076b-a857-70ba-9cd3-6feab72cc866",
+            "agent": "omp",
+            "muxer": "herdr-app",
+            "paneId": "t22q"
+          }
+        ],
+        "reservations": []
+      },
+      {
+        "ref": "tracker/tickets/skill-contract-manifests-21-campaign-persistence.md",
+        "scope": [
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/CHANGELOG.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/SKILL.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/contracts/campaign-v1.json",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/contracts/campaign-v2.json",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/contracts/upgrade-v1-v2.json",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/examples/campaign-v1.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/examples/campaign-v2.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/package.ts",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign-owner.ts",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.test.ts",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/session-management.md"
+        ],
+        "ownership": "unknown",
+        "owners": [
+          {
+            "ref": "workflows/skill-contract-manifests-21-campaign-persistence/events/fix-complete-0021.yaml",
+            "workspacePath": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence",
+            "sourceBranch": "feature/skill-contract-manifests-21-campaign-persistence",
+            "sessionId": "01a22b6d-657f-7207-bca7-30e91da11bd8",
+            "agent": "omp",
+            "muxer": "herdr-app",
+            "paneId": "t2wd"
+          },
+          {
+            "ref": "workflows/skill-contract-manifests-21-campaign-persistence/events/fix-start-0007.yaml",
+            "workspacePath": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence",
+            "sourceBranch": "feature/skill-contract-manifests-21-campaign-persistence",
+            "sessionId": "01a22b6d-657f-7207-bca7-30e91da11bd8",
+            "agent": "omp",
+            "muxer": "herdr-app",
+            "paneId": "t2wd"
+          }
+        ],
+        "reservations": []
+      },
+      {
+        "ref": "tracker/tickets/skill-contract-manifests-23-domain-records.md",
+        "scope": [
+          "mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json",
+          "mise/conf.d/devtools-agent/bundles/matt-pocock/.claude-plugin/plugin.json",
+          "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling",
+          "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/ADR-FORMAT.md",
+          "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/CHANGELOG.md",
+          "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/CONTEXT-FORMAT.md",
+          "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/SKILL.md",
+          "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/references/contracts.md",
+          "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/references/upgrades.md",
+          "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/owner.ts",
+          "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.test.ts",
+          "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/records.ts"
+        ],
+        "ownership": "unknown",
+        "owners": [
+          {
+            "ref": "workflows/skill-contract-manifests-23-domain-records/events/fix-start-0013.yaml",
+            "workspacePath": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+            "sourceBranch": "feature/skill-contract-manifests-23-domain-records",
+            "sessionId": "herdr-app:t2xf",
+            "agent": "omp",
+            "muxer": "herdr-app",
+            "paneId": "t2xf"
+          }
+        ],
+        "reservations": []
+      },
+      {
+        "ref": "tracker/tickets/worktree-receipt-recovery-04-repair.md",
+        "scope": [
+          "mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json",
+          "mise/conf.d/devtools-agent/bundles/developer/.claude-plugin/plugin.json",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/receipts.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/path-repair.ts",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/publication-lock.ts",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/repair.test.ts",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/repair.ts",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/workflow.ts",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/write-result.ts"
+        ],
+        "ownership": "unknown",
+        "owners": [
+          {
+            "ref": "workflows/worktree-receipt-recovery-04-repair/events/review-complete-0015.yaml",
+            "workspacePath": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-receipt-recovery-04-repair",
+            "sourceBranch": "feature/worktree-receipt-recovery-04-repair",
+            "sessionId": "herdr-app:t1w3",
+            "agent": "omp",
+            "muxer": "herdr-app",
+            "paneId": null
+          }
+        ],
+        "reservations": []
+      }
+    ]
+  },
+  "desktop": {
+    "spaces": [
+      {
+        "id": "spe45e3a290a7169a83b0357ebf63b9682",
+        "name": "Dotfiles",
+        "folder": "/run/media/zenobius/Store/Projects/Mine/Github/finance",
+        "machine": null,
+        "active": true,
+        "tabs": [
+          {
+            "id": "tbe54ef9a9c03991c5c02d91d7247a167c",
+            "name": "OMP",
+            "active": false,
+            "settled": false,
+            "terminals": [
+              {
+                "terminal": "t2wc",
+                "pane": "p593bdb9414e5e2bece2ffd32b23aa331",
+                "status": "working",
+                "app": "omp",
+                "name": null,
+                "sub_agents": []
+              },
+              {
+                "terminal": "t2wd",
+                "pane": "p53938a4737f7c7266a85183e26186656",
+                "status": "working",
+                "app": "omp",
+                "name": null,
+                "sub_agents": []
+              },
+              {
+                "terminal": "t2xf",
+                "pane": "pcce980eb0af9e12f809f0d70f7811a8e",
+                "status": "working",
+                "app": "omp",
+                "name": null,
+                "sub_agents": []
+              }
+            ]
+          },
+          {
+            "id": "tbd93f089cb0500de598c82d3e9d0e245d",
+            "name": "OMP",
+            "active": true,
+            "settled": false,
+            "terminals": [
+              {
+                "terminal": "t2zb",
+                "pane": "paf5ad8c33987a92fb8d58dcf5b545a8d",
+                "status": "done",
+                "app": "omp",
+                "name": null,
+                "sub_agents": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sp636ef5e4cfb95c02c7b31dcae457e3d6",
+        "name": "feature-skill-contract-manifests-23-domain-records",
+        "folder": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-23-domain-records",
+        "machine": null,
+        "active": false,
+        "tabs": [
+          {
+            "id": "tb68ea10032563af9bfd7c92f794a0ea39",
+            "name": "skill-contract-manifests-23-domain-records · fix 2",
+            "active": true,
+            "settled": false,
+            "terminals": [
+              {
+                "terminal": "t2zc",
+                "pane": "p4a8624b08c9cd52c9d407ca0d101afa6",
+                "status": "working",
+                "app": "omp",
+                "name": null,
+                "sub_agents": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "spca1c0868790ec1d450089b3788844696",
+        "name": "finance",
+        "folder": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+        "machine": null,
+        "active": false,
+        "tabs": [
+          {
+            "id": "tbfb2960b90a0820f66d7835405342e851",
+            "name": "1",
+            "active": true,
+            "settled": false,
+            "terminals": [
+              {
+                "terminal": "t1yk",
+                "pane": "p3f03a96212d38abe75e76f2c3118a3e3",
+                "status": null,
+                "app": null,
+                "name": null,
+                "sub_agents": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "spfc73af3306768ff31c4d6084d01dbdfe",
+        "name": "serverfiles",
+        "folder": "/run/media/zenobius/Store/Projects/Mine/Github/finance",
+        "machine": null,
+        "active": false,
+        "tabs": [
+          {
+            "id": "tb5a7fba06a9a7805c438ad5d0c234a067",
+            "name": "1",
+            "active": true,
+            "settled": false,
+            "terminals": [
+              {
+                "terminal": "t2z1",
+                "pane": "p8c31f9b68e6af6ffbeccbdb1ae7cee1e",
+                "status": "blocked",
+                "app": "omp",
+                "name": null,
+                "sub_agents": []
+              },
+              {
+                "terminal": "t2z8",
+                "pane": "pb69d059d04391514e29c81b9c216f418",
+                "status": null,
+                "app": null,
+                "name": null,
+                "sub_agents": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sp6ea778c6bf0cea6e12ea4aa68ee3c2dc",
+        "name": "nvim",
+        "folder": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+        "machine": null,
+        "active": false,
+        "tabs": [
+          {
+            "id": "tbe7ef56c7ec8782261b57393603647803",
+            "name": "1",
+            "active": true,
+            "settled": false,
+            "terminals": [
+              {
+                "terminal": "t2jq",
+                "pane": "pf430dc89dd2e1ee6ad933fc4c98fe816",
+                "status": "idle",
+                "app": "omp",
+                "name": null,
+                "sub_agents": []
+              },
+              {
+                "terminal": "t2jr",
+                "pane": "p0dac007a175dddfb20433520d9a0946a",
+                "status": null,
+                "app": null,
+                "name": null,
+                "sub_agents": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sp0217442c89c88e8cce5a23551c1d11dd",
+        "name": "bazzite-workstation",
+        "folder": "/run/media/zenobius/Store/Projects/Mine/Github/serverfiles",
+        "machine": null,
+        "active": false,
+        "tabs": [
+          {
+            "id": "tb17597c342e66d5d49cb641db9e3a902e",
+            "name": "1",
+            "active": true,
+            "settled": false,
+            "terminals": [
+              {
+                "terminal": "t2tt",
+                "pane": "p4cf697bc47f5f966725d6ffdd6ec29fb",
+                "status": null,
+                "app": null,
+                "name": null,
+                "sub_agents": []
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "recent": [
+      {
+        "name": "flux-production-architecture-05-production-nfs",
+        "folder": "/run/media/zenobius/Store/Projects/Mine/Github/serverfiles.worktrees/flux-production-architecture-05-production-nfs"
+      },
+      {
+        "name": "feature-skill-contract-manifests-21-campaign-persistence",
+        "folder": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence"
+      },
+      {
+        "name": "feature-skill-contract-manifests-19-godot-preferences",
+        "folder": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences"
+      },
+      {
+        "name": "resolve-skill-contract-manifests-17-report-generation-finish",
+        "folder": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolve-skill-contract-manifests-17-report-generation-finish"
+      },
+      {
+        "name": "feature-skill-contract-manifests-22-review-body-boundary",
+        "folder": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-22-review-body-boundary"
+      },
+      {
+        "name": "feature-skill-contract-manifests-17-report-generation",
+        "folder": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-17-report-generation"
+      },
+      {
+        "name": "recovery-skill-contract-manifests-16-web-design-metadata",
+        "folder": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/recovery-skill-contract-manifests-16-web-design-metadata"
+      },
+      {
+        "name": "feature-skill-contract-manifests-16-web-design-metadata",
+        "folder": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-16-web-design-metadata"
+      },
+      {
+        "name": "shells-zsh",
+        "folder": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/mise/conf.d/shells-zsh"
+      },
+      {
+        "name": "commands-terminal",
+        "folder": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/mise/conf.d/commands-terminal"
+      },
+      {
+        "name": "flux-production-architecture-03-local-nfs",
+        "folder": "/run/media/zenobius/Store/Projects/Mine/Github/serverfiles.worktrees/flux-production-architecture-03-local-nfs"
+      },
+      {
+        "name": "flux-production-architecture-04-production-k0s",
+        "folder": "/var/home/zenobius/Applications/serverfiles.worktrees/flux-production-architecture-04-production-k0s"
+      },
+      {
+        "name": "feature-skill-contract-manifests-15-plain-language",
+        "folder": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-15-plain-language"
+      },
+      {
+        "name": "feature-skill-contract-manifests-14-homeassistant",
+        "folder": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-14-homeassistant"
+      },
+      {
+        "name": "resolve-skill-contract-manifests-11-artifact-sharing-finish",
+        "folder": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolve-skill-contract-manifests-11-artifact-sharing-finish"
+      },
+      {
+        "name": "flux-production-architecture-02-release-gate",
+        "folder": "/run/media/zenobius/Store/Projects/Mine/Github/serverfiles.worktrees/flux-production-architecture-02-release-gate"
+      },
+      {
+        "name": "feature-skill-contract-manifests-18-manifest-coverage",
+        "folder": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-18-manifest-coverage"
+      },
+      {
+        "name": "feature-skill-contract-manifests-11-artifact-sharing",
+        "folder": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-11-artifact-sharing"
+      },
+      {
+        "name": "flux-production-architecture-01-shared-configuration",
+        "folder": "/var/home/zenobius/Applications/serverfiles.worktrees/flux-production-architecture-01-shared-configuration"
+      }
+    ]
+  },
+  "phase_owned_shutdown": [
+    {
+      "schemaVersion": "muxer-resource-report/v2",
+      "manifest": {
+        "schemaVersion": "muxer-run/v2",
+        "runId": "d408db6c-3714-4ec3-8407-8aedae3d8384",
+        "muxer": "herdr-app",
+        "agent": "omp",
+        "target": "t2ys",
+        "createdAt": "2026-12-01T02:44:19.110Z",
+        "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences",
+        "operationId": "d408db6c-3714-4ec3-8407-8aedae3d8384"
+      },
+      "resources": {
+        "schemaVersion": "muxer-resources/v2",
+        "runId": "d408db6c-3714-4ec3-8407-8aedae3d8384",
+        "observedAt": "2026-12-01T05:31:42.420Z",
+        "processes": [
+          {
+            "pid": 336066,
+            "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+            "startTicks": "18213555",
+            "command": "omp",
+            "parentPid": 335509,
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences",
+            "state": "stopped"
+          },
+          {
+            "pid": 337298,
+            "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+            "startTicks": "18214239",
+            "command": "omp",
+            "parentPid": 336066,
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences",
+            "state": "stopped"
+          }
+        ],
+        "shutdown": "confirmed"
+      }
+    },
+    {
+      "schemaVersion": "muxer-resource-report/v2",
+      "manifest": {
+        "schemaVersion": "muxer-run/v2",
+        "runId": "8fef8b11-d1bb-498e-a176-22b47273fc0e",
+        "muxer": "herdr-app",
+        "agent": "omp",
+        "target": "t2yw",
+        "createdAt": "2026-12-01T02:45:53.744Z",
+        "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences",
+        "operationId": "8fef8b11-d1bb-498e-a176-22b47273fc0e",
+        "parentRunId": "d408db6c-3714-4ec3-8407-8aedae3d8384"
+      },
+      "resources": {
+        "schemaVersion": "muxer-resources/v2",
+        "runId": "8fef8b11-d1bb-498e-a176-22b47273fc0e",
+        "observedAt": "2026-12-01T05:31:42.902Z",
+        "processes": [
+          {
+            "pid": 357501,
+            "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+            "startTicks": "18223052",
+            "command": "omp",
+            "parentPid": 356489,
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences",
+            "state": "stopped"
+          },
+          {
+            "pid": 384132,
+            "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+            "startTicks": "18233904",
+            "command": "python",
+            "parentPid": 357501,
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences",
+            "state": "stopped"
+          }
+        ],
+        "shutdown": "confirmed"
+      }
+    },
+    {
+      "schemaVersion": "muxer-resource-report/v2",
+      "manifest": {
+        "schemaVersion": "muxer-run/v2",
+        "runId": "e7d5d1bc-f0f3-49f5-8cae-5a147a600af2",
+        "muxer": "herdr-app",
+        "agent": "omp",
+        "target": "t2yv",
+        "createdAt": "2026-12-01T02:45:53.744Z",
+        "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences",
+        "operationId": "e7d5d1bc-f0f3-49f5-8cae-5a147a600af2",
+        "parentRunId": "d408db6c-3714-4ec3-8407-8aedae3d8384"
+      },
+      "resources": {
+        "schemaVersion": "muxer-resources/v2",
+        "runId": "e7d5d1bc-f0f3-49f5-8cae-5a147a600af2",
+        "observedAt": "2026-12-01T05:31:43.378Z",
+        "processes": [
+          {
+            "pid": 357414,
+            "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+            "startTicks": "18223048",
+            "command": "omp",
+            "parentPid": 356462,
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences",
+            "state": "stopped"
+          },
+          {
+            "pid": 388740,
+            "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+            "startTicks": "18236137",
+            "command": "python",
+            "parentPid": 357414,
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-19-godot-preferences",
+            "state": "stopped"
+          }
+        ],
+        "shutdown": "confirmed"
+      }
+    }
+  ],
+  "assessment": "Same continuing parent matches both proposed owners; user explicitly authorizes finish. No proposed reservation, hard blocker or live source-workspace session. All three review-owned runs have confirmed shutdown. Inventory is incomplete from retained stale linked tickets, an absent unrelated prototype and historical goal diagnostics; no global compatibility claim. Shared generated metadata and ticket-18 manifest overlap remain risks, but base changes since frozen review are tracker/workflow artifacts only: no affected producer, consumer, schema, dependency or generated-output path changed. Recheck exact base under integration reservation. Use configured Worktrunk squash policy, preserve reviewed source ref, validate isolated combined candidate, and never commit unrelated working-tree changes.",
+  "review_base_commit": "abfde79f94df05e518876a67aa350a84d0a5c91d",
+  "base_delta": {
+    "argv": [
+      "git",
+      "diff",
+      "--name-status",
+      "abfde79f94df05e518876a67aa350a84d0a5c91d..master"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "exit_code": 0,
+    "stdout": "M\ttracker/tickets/skill-contract-manifests-19-godot-preferences.md\nM\ttracker/tickets/skill-contract-manifests-23-domain-records.md\nA\tworkflows/skill-contract-manifests-19-godot-preferences/artifacts/evidence/review-0017/axis-launches.json\nA\tworkflows/skill-contract-manifests-19-godot-preferences/artifacts/evidence/review-0017/axis-reports.json\nA\tworkflows/skill-contract-manifests-19-godot-preferences/artifacts/evidence/review-0017/commands.json\nA\tworkflows/skill-contract-manifests-19-godot-preferences/artifacts/evidence/review-0017/dispatch-observation.json\nA\tworkflows/skill-contract-manifests-19-godot-preferences/artifacts/evidence/review-0017/inspection.json\nA\tworkflows/skill-contract-manifests-19-godot-preferences/artifacts/evidence/review-0017/parent-validation.json\nA\tworkflows/skill-contract-manifests-19-godot-preferences/artifacts/evidence/review-0017/persisted-content.json\nA\tworkflows/skill-contract-manifests-19-godot-preferences/artifacts/evidence/review-0017/resources.json\nA\tworkflows/skill-contract-manifests-19-godot-preferences/artifacts/evidence/review-0017/retained-provenance.json\nA\tworkflows/skill-contract-manifests-19-godot-preferences/artifacts/evidence/review-0017/source-identities.json\nA\tworkflows/skill-contract-manifests-19-godot-preferences/artifacts/evidence/review-0017/source.diff\nA\tworkflows/skill-contract-manifests-19-godot-preferences/artifacts/reviews/review-review-0017.md\nA\tworkflows/skill-contract-manifests-19-godot-preferences/events/review-0017.yaml\nA\tworkflows/skill-contract-manifests-19-godot-preferences/events/review-complete-0018.yaml\nA\tworkflows/skill-contract-manifests-19-godot-preferences/events/review-start-0016.yaml\nM\tworkflows/skill-contract-manifests-19-godot-preferences/manifest.yaml\nM\tworkflows/skill-contract-manifests-19-godot-preferences/projections/implementation-log.md\nM\tworkflows/skill-contract-manifests-19-godot-preferences/projections/latest-status.yaml\nM\tworkflows/skill-contract-manifests-19-godot-preferences/projections/pr-draft.md\nA\tworkflows/skill-contract-manifests-21-campaign-persistence/artifacts/evidence/fix-0020/auxiliary-app-shutdown.json\nA\tworkflows/skill-contract-manifests-21-campaign-persistence/artifacts/evidence/fix-0020/auxiliary.json\nA\tworkflows/skill-contract-manifests-21-campaign-persistence/artifacts/evidence/fix-0020/boundary-precommit-smoke.json\nA\tworkflows/skill-contract-manifests-21-campaign-persistence/artifacts/evidence/fix-0020/final-auxiliary-app-shutdown.json\nA\tworkflows/skill-contract-manifests-21-campaign-persistence/artifacts/evidence/fix-0020/final-auxiliary.json\nA\tworkflows/skill-contract-manifests-21-campaign-persistence/artifacts/evidence/fix-0020/final-command-smoke.json\nA\tworkflows/skill-contract-manifests-21-campaign-persistence/artifacts/evidence/fix-0020/final-source-command-smoke.json\nA\tworkflows/skill-contract-manifests-21-campaign-persistence/artifacts/evidence/fix-0020/final-source-validation.json\nA\tworkflows/skill-contract-manifests-21-campaign-persistence/artifacts/evidence/fix-0020/final-validation.json\nA\tworkflows/skill-contract-manifests-21-campaign-persistence/artifacts/evidence/fix-0020/history-preservation.json\nA\tworkflows/skill-contract-manifests-21-campaign-persistence/artifacts/evidence/fix-0020/precommit-smoke-corrected.json\nA\tworkflows/skill-contract-manifests-21-campaign-persistence/artifacts/evidence/fix-0020/precommit-smoke.json\nA\tworkflows/skill-contract-manifests-21-campaign-persistence/artifacts/evidence/fix-0020/publication-errors.json\nA\tworkflows/skill-contract-manifests-21-campaign-persistence/artifacts/evidence/parent-fix-smoke-0021.json\nA\tworkflows/skill-contract-manifests-21-campaign-persistence/artifacts/snapshots/pr-draft-fix-0020.md\nA\tworkflows/skill-contract-manifests-21-campaign-persistence/events/fix-0020.yaml\nA\tworkflows/skill-contract-manifests-21-campaign-persistence/events/fix-complete-0021.yaml\nA\tworkflows/skill-contract-manifests-21-campaign-persistence/events/fix-start-0019.yaml\nA\tworkflows/skill-contract-manifests-21-campaign-persistence/events/review-start-0022.yaml\nM\tworkflows/skill-contract-manifests-21-campaign-persistence/manifest.yaml\nM\tworkflows/skill-contract-manifests-21-campaign-persistence/projections/implementation-log.md\nM\tworkflows/skill-contract-manifests-21-campaign-persistence/projections/latest-status.yaml\nM\tworkflows/skill-contract-manifests-21-campaign-persistence/projections/pr-draft.md\nA\tworkflows/skill-contract-manifests-23-domain-records/artifacts/evidence/review-0011-manifest.log\nA\tworkflows/skill-contract-manifests-23-domain-records/artifacts/evidence/review-0011-regression.log\nA\tworkflows/skill-contract-manifests-23-domain-records/artifacts/evidence/review-0011-validation.json\nA\tworkflows/skill-contract-manifests-23-domain-records/artifacts/reviews/review-review-0011.md\nA\tworkflows/skill-contract-manifests-23-domain-records/events/fix-start-0013.yaml\nA\tworkflows/skill-contract-manifests-23-domain-records/events/review-0011.yaml\nA\tworkflows/skill-contract-manifests-23-domain-records/events/review-complete-0012.yaml\nM\tworkflows/skill-contract-manifests-23-domain-records/manifest.yaml\nM\tworkflows/skill-contract-manifests-23-domain-records/projections/implementation-log.md\nM\tworkflows/skill-contract-manifests-23-domain-records/projections/latest-status.yaml\nM\tworkflows/skill-contract-manifests-23-domain-records/projections/pr-draft.md\n",
+    "stderr": ""
+  },
+  "affected_contract_base_delta": {
+    "argv": [
+      "git",
+      "diff",
+      "--name-only",
+      "abfde79f94df05e518876a67aa350a84d0a5c91d..master",
+      "--",
+      "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-mentor",
+      "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-brainstorming",
+      "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/project",
+      "mise/conf.d/devtools-agent/bundles/developer/.claude-plugin/plugin.json",
+      "mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "unrelated_working_file_sha256": {
+    "artifacts/skills-getting-started.html": "e8d3ce9ed247af907398f84c83ca2f69d2398647b69915bb77ee527d0c325081",
+    "mise/conf.d/devtools-omp/extensions/image-annotator/index.ts": "0f111a29fc9ca9a4baed0c5e9b280cfb4d6fc37e693d05b20209d3074e341ec5",
+    "mise/conf.d/devtools-omp/models.yaml": "6c817fcc89e2813fa8b23e9384887fa867bde2cf5d899c229a2c9765c4295e2e"
+  },
+  "remote_sync": {
+    "remote": "origin",
+    "ref": "refs/heads/master",
+    "local_ahead": 21,
+    "remote_ahead": 0
+  },
+  "method": "squash",
+  "method_reason": "User Worktrunk merge configuration sets squash=true; no project override."
+}
