@@ -1,7 +1,7 @@
 ---
 schemaVersion: worktree-pr-draft/v1
 workflow_id: skill-contract-manifests-21-campaign-persistence
-receipt_id: review-start-0040
+receipt_id: review-0041
 source_commit: 86b0bff21b164d97bdc497cdc9a3bce0b4b93131
 source_tree: 3e75bbfede76b1c92e7b3d0759ecb45c911fcdf0
 ---
@@ -9,9 +9,9 @@ source_tree: 3e75bbfede76b1c92e7b3d0759ecb45c911fcdf0
 
 ## Current source and status
 
-State: REVIEWING. Formal review attempt7 is active. Latest fix result: fix-0038. Branch: feature/skill-contract-manifests-21-campaign-persistence. Base: master.
+State: REVIEW_FAILED. Formal review attempt7 completed with FAILURE. Latest fix result: fix-0038. Branch: feature/skill-contract-manifests-21-campaign-persistence. Base: master.
 Commit: 86b0bff21b164d97bdc497cdc9a3bce0b4b93131. Tree: 3e75bbfede76b1c92e7b3d0759ecb45c911fcdf0.
-P-003 and P-010 are resolved by this source-fix claim. No selected finding remains open. The changed source requires a fresh independent formal review. No SUCCESS verdict applies. This fix does not authorize merge, rebase, push, tracker completion or integration.
+Formal review-0041 resolves P-003 on exercised contexts but keeps P-010 partially unresolved and blocking. No SUCCESS applies. The source stays unchanged. Parent lifecycle completion awaits scoped residual-process cleanup approval. No automatic fix, integration, push or ticket completion is authorized.
 
 ## Full feature context
 
@@ -101,3 +101,12 @@ No static typecheck or live GM claim. P-003/P-010 are resolved implementation cl
 [Start](../events/review-start-0040.yaml) freezes `86b0bff21b164d97bdc497cdc9a3bce0b4b93131` / tree `3e75bbfede76b1c92e7b3d0759ecb45c911fcdf0` against observed base `74886aa630fd560e8a501448316c86a43e5342b1`. A fresh reviewer checks all13 owner paths and every acceptance criterion through separate Standards and Spec axes plus real owning commands. Both full owner comparisons are byte-identical (94390 bytes; SHA256 `2f3dab0b831e23461f92e22d8080dbbe72688447a723a47ebd594369cadbb872`).
 
 Fix0038 claims P-003/P-010 resolved; its snapshot and checksum-bound evidence remain immutable. All six earlier formal verdicts stay source-bound. Review attempt7 has no verdict yet. Same parent retains the claim. Latest source sessions are stopped; no reservations, blockers or observed overlaps prevent dispatch. Domain23 publication hold is released. Unrelated edits and domain records are preserved. Source remains read-only; no integration, campaign push or ticket completion is authorized.
+
+
+## Formal review result: review-0041
+
+[Review](../artifacts/reviews/review-review-0041.md) and [result](../events/review-0041.yaml) bind the unchanged source86b0bff2. Verdict: FAILURE. Standards identifies one P2 finding mapped to P-010; Spec has no source-only blocker. P-003 and the other12 historical findings are resolved for exercised cases. P-010 remains partially unresolved: accepted multiline-comment scalar values cannot perform a preserving update. Full finding, commands and evidence live only in the immutable review artifact.
+
+The suite ran once:13pass/0fail/2720assertions. Corrected matrix:706checks passed; original42 harness-control errors remain retained.24 multiline cases reproduce P-010. Recovery/resume walkthrough:14checks passed, not live GM execution. Independent parent single-line acceptance:14 campaign commands plus4 MQ fixture commands passed; this does not clear P-010. No static typecheck is claimed.
+
+Delivery is independently validated and acknowledged. Both source-only axes closed normally. Main pane removal succeeded, but the exact main OMP identity and its registered Python child remain alive after normal closure. Scoped additional-signal approval is required before parent completion. No SIGKILL or unrelated signals. Acceptance is recorded separately from pending cleanup. No automatic fix, integration, push or ticket completion. All six earlier formal review bodies remain unchanged.
