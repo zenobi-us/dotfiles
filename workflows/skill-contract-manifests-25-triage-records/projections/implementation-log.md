@@ -15,3 +15,7 @@ Receipts: [start-0001](../events/start-0001.yaml), [implementation-0002](../even
 ## Independent review: review-0005
 
 SUCCESS for source 6cc5fc5911e2d849dd6e77fbfd5eb99bc5b782f1. No source changes or blocking findings. Five focused tests and all seven public contract resolutions passed. Actual handoff retained evidence and the unanswered question. Reviewer shutdown is confirmed. See [review receipt](../events/review-0005.yaml), [immutable review](../artifacts/reviews/review-review-0005.md), and [parent completion](../events/review-complete-0006.yaml). Integration remains pending.
+
+## Finish: finish-complete-0016
+
+Squash integration bc3c50b664a793709534597b6e41338f6f716d7a passed candidate-bound tests, manifest validation and the actual needs-info handoff. Published to origin/master. Ticket completion is committed and published. Worktrunk removed the source and all three recorded candidates. Earlier dependency-layout validation failures remain in evidence. Unrelated worktrees and user edits were preserved. See [finish receipt](../events/finish-complete-0016.yaml) and [integration evidence](../artifacts/evidence/finish-0007/integration-0011.json).

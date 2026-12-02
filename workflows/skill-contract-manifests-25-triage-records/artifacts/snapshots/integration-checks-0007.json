@@ -1,0 +1,29 @@
+[
+  {
+    "argv": [
+      "env",
+      "BUN_OPTIONS=--install=fallback",
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "test",
+      "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/triage/scripts/records.test.ts"
+    ]
+  },
+  {
+    "argv": [
+      "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/triage/scripts/router.ts",
+      "handoff",
+      "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/triage/examples/needs-info.md"
+    ]
+  },
+  {
+    "argv": [
+      "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+      "validate",
+      "--skill",
+      "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/triage"
+    ]
+  }
+]

@@ -1,0 +1,39 @@
+[
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "-e",
+      "import {mkdirSync,symlinkSync} from \"node:fs\"; const dir=\"mise/conf.d/devtools-agent/bundles/agent-core/node_modules\"; mkdirSync(dir,{recursive:true}); for(const name of [\"ajv@^8.17.1\",\"yaml@^2.8.1\",\"ajv\",\"yaml\"]) symlinkSync(\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/mise/conf.d/devtools-agent/bundles/agent-core/node_modules\"+\"/\"+name,dir+\"/\"+name);"
+    ]
+  },
+  {
+    "argv": [
+      "env",
+      "BUN_OPTIONS=--install=fallback",
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "test",
+      "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/triage/scripts/records.test.ts"
+    ]
+  },
+  {
+    "argv": [
+      "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/triage/scripts/router.ts",
+      "handoff",
+      "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/triage/examples/needs-info.md"
+    ]
+  },
+  {
+    "argv": [
+      "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+      "validate",
+      "--skill",
+      "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/triage"
+    ]
+  }
+]

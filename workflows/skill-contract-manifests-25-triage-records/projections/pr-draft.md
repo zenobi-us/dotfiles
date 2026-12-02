@@ -72,7 +72,7 @@ SUCCESS for 6cc5fc5911e2d849dd6e77fbfd5eb99bc5b782f1.
 
 ## Merge status
 
-Not merged or pushed. The live ticket remains claimed. Independent review passed. No fix or finish phase started.
+FINISHED. Squash commit bc3c50b664a793709534597b6e41338f6f716d7a passed candidate-bound checks and was pushed to origin/master. The ticket is completed and published. The source worktree and all three recorded integration candidates were removed. [Finish receipt](../events/finish-complete-0016.yaml).
 
 ## Canonical inputs and outputs
 
