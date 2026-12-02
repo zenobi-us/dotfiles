@@ -1,0 +1,201 @@
+{
+  "assertions": "read-only bytes; safe append upgrade with full metadata/body; repeat append; create; refuse overwrite/invalid mutation/unsupported or competing identities/immutable/evidence; BOM CRLF upgrade",
+  "commands": [
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/scripts/router.ts",
+        "read",
+        "/tmp/character-independent-review-qgch6_e0/legacy.md"
+      ],
+      "cwd": "/tmp",
+      "exit_code": 0,
+      "stdout": "{\n  \"contract\": \"character-record/v1\",\n  \"metadata\": {\n    \"id\": \"character.reviewer\",\n    \"kind\": \"character\",\n    \"name\": \"Reviewer\",\n    \"status\": \"draft\",\n    \"canon\": \"original\",\n    \"voice\": \"Never say never\",\n    \"relationships\": [\n      {\n        \"person\": \"character.ira\",\n        \"debt\": 2\n      }\n    ],\n    \"backstory\": \"../timeline/flood.md\",\n    \"unknown\": {\n      \"count\": 9007199254740992,\n      \"source\": \"book:42\"\n    }\n  },\n  \"body\": \"# Reviewer\\n\\n## Dialogue\\n\\\"Keep the door open.\\\"\\n\\n[Related](../characters/ira.md)\\n\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/scripts/router.ts",
+        "append-note",
+        "/tmp/character-independent-review-qgch6_e0/legacy.md",
+        "/tmp/character-independent-review-qgch6_e0/note.json"
+      ],
+      "cwd": "/tmp",
+      "exit_code": 0,
+      "stdout": "{\"artifact\":\"/tmp/character-independent-review-qgch6_e0/legacy.md\",\"changed\":true,\"from\":\"character-record/v1\",\"to\":\"character-record/v2\",\"status\":\"completed\"}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/scripts/router.ts",
+        "append-note",
+        "/tmp/character-independent-review-qgch6_e0/legacy.md",
+        "/tmp/character-independent-review-qgch6_e0/note.json"
+      ],
+      "cwd": "/tmp",
+      "exit_code": 0,
+      "stdout": "{\"artifact\":\"/tmp/character-independent-review-qgch6_e0/legacy.md\",\"changed\":true,\"from\":\"character-record/v2\",\"to\":\"character-record/v2\",\"status\":\"completed\"}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/scripts/router.ts",
+        "create",
+        "/tmp/character-independent-review-qgch6_e0/draft.md",
+        "/tmp/character-independent-review-qgch6_e0/new.md"
+      ],
+      "cwd": "/tmp",
+      "exit_code": 0,
+      "stdout": "{\"created\":\"/tmp/character-independent-review-qgch6_e0/new.md\",\"contract\":\"character-record/v2\"}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/scripts/router.ts",
+        "create",
+        "/tmp/character-independent-review-qgch6_e0/draft.md",
+        "/tmp/character-independent-review-qgch6_e0/new.md"
+      ],
+      "cwd": "/tmp",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "EEXIST: file already exists, open '/tmp/character-independent-review-qgch6_e0/new.md'\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/scripts/router.ts",
+        "append-note",
+        "/tmp/character-independent-review-qgch6_e0/legacy.md",
+        "/tmp/character-independent-review-qgch6_e0/note.json"
+      ],
+      "cwd": "/tmp",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "append-note requires only a nonblank note string.\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/scripts/router.ts",
+        "read",
+        "/tmp/character-independent-review-qgch6_e0/legacy.md"
+      ],
+      "cwd": "/tmp",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Character record does not match a supported owner definition. Preserve local templates for their owner.\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/scripts/router.ts",
+        "append-note",
+        "/tmp/character-independent-review-qgch6_e0/legacy.md",
+        "/tmp/character-independent-review-qgch6_e0/note.json"
+      ],
+      "cwd": "/tmp",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Unsupported explicit contract identifier; legacy detection is forbidden.\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/scripts/router.ts",
+        "read",
+        "/tmp/character-independent-review-qgch6_e0/legacy.md"
+      ],
+      "cwd": "/tmp",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "An unsupported reserved identity field is present; preserve the original record.\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/scripts/router.ts",
+        "append-note",
+        "/tmp/character-independent-review-qgch6_e0/legacy.md",
+        "/tmp/character-independent-review-qgch6_e0/note.json"
+      ],
+      "cwd": "/tmp",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "An unsupported reserved identity field is present; preserve the original record.\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/scripts/router.ts",
+        "read",
+        "/tmp/character-independent-review-qgch6_e0/legacy.md"
+      ],
+      "cwd": "/tmp",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "An unsupported reserved identity field is present; preserve the original record.\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/scripts/router.ts",
+        "append-note",
+        "/tmp/character-independent-review-qgch6_e0/legacy.md",
+        "/tmp/character-independent-review-qgch6_e0/note.json"
+      ],
+      "cwd": "/tmp",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "An unsupported reserved identity field is present; preserve the original record.\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/scripts/router.ts",
+        "read",
+        "/tmp/character-independent-review-qgch6_e0/legacy.md"
+      ],
+      "cwd": "/tmp",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Character frontmatter is invalid or has duplicate keys.\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/scripts/router.ts",
+        "append-note",
+        "/tmp/character-independent-review-qgch6_e0/legacy.md",
+        "/tmp/character-independent-review-qgch6_e0/note.json"
+      ],
+      "cwd": "/tmp",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Character frontmatter is invalid or has duplicate keys.\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/scripts/router.ts",
+        "upgrade",
+        "/tmp/character-independent-review-qgch6_e0/legacy.md"
+      ],
+      "cwd": "/tmp",
+      "exit_code": 0,
+      "stdout": "{\"artifact\":\"/tmp/character-independent-review-qgch6_e0/legacy.md\",\"changed\":true,\"from\":\"character-record/v1\",\"to\":\"character-record/v2\",\"status\":\"completed\"}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/scripts/router.ts",
+        "upgrade",
+        "/tmp/character-independent-review-qgch6_e0/legacy.md"
+      ],
+      "cwd": "/tmp",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Immutable artifact requires a historical reader; conversion is forbidden.\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/scripts/router.ts",
+        "upgrade",
+        "/tmp/character-independent-review-qgch6_e0/evidence/historical.md"
+      ],
+      "cwd": "/tmp",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Immutable artifact requires a historical reader; conversion is forbidden.\n"
+    }
+  ]
+}

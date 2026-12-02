@@ -1,0 +1,40 @@
+{
+  "kind": "result",
+  "operationId": "9890c16f-2ba6-4fff-b0ea-07345a5a9417",
+  "ref": "file:///var/home/zenobius/.local/state/result-delivery/runs/9890c16f-2ba6-4fff-b0ea-07345a5a9417/result.json",
+  "result": {
+    "axis": "Spec",
+    "commands": [
+      "git diff 4219747c91c3d8e6a7065e0acc8ebac77896c46b da268f2e4de6f1e3c54f7a7ccb81049072247465 -- mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer mise/conf.d/devtools-agent/bundles/writing/.claude-plugin/plugin.json mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json",
+      "git show 4219747c91c3d8e6a7065e0acc8ebac77896c46b:mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/SKILL.md | mise exec -- mq --allow-http-import --lockfile /tmp/character-axis-spec.lock -I raw -F raw 'import \"github.com/harehare/okf.mq\" | .'",
+      "mise exec -- mq --allow-http-import --lockfile /tmp/character-axis-spec.lock -I raw -F raw 'import \"github.com/harehare/okf.mq\" | .' <ticket, initiative, frozen snapshot, owner guidance, references, examples, context map, context and ADR index>",
+      "mise exec -- bun /tmp/character-axis-spec-smoke.ts: 30 actual public manifest and owner CLI commands from an isolated foreign working directory; expected exit statuses and persisted-byte assertions passed. Reader output revealed SPEC-01. Output captured in artifact://13."
+    ],
+    "findings": [
+      {
+        "adr": "NO ADR",
+        "endLine": 44,
+        "evidence": "Actual router.ts read commands accept both historical and current fallback facets containing serial: 9007199254740993, but return metadata.serial as 9007199254740992. parseDocument uses JavaScript numbers before toJS and router JSON serialization. Both contracts allow arbitrary extension metadata. Stored bytes remain intact, but the public loading operation silently changes the extension value.",
+        "file": "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/scripts/records.ts",
+        "id": "SPEC-01",
+        "line": 42,
+        "required_change": "Keep unsupported numeric precision lossless in the reader output. Define an exact representation for extension values that JSON numbers cannot preserve, or expose the original extension YAML without converting it through lossy JavaScript numbers. Keep the stored-byte preservation behavior.",
+        "requirement": "Update real character creation, loading, and authorised changes together while preserving voice, relationships, authored narrative, references, and unrelated fields.",
+        "severity": "P2",
+        "title": "Preserve unknown numeric metadata when loading records",
+        "validation": "Run actual read operations against v1 and v2 fallback fixtures with serial: 9007199254740993 and nested large integers. Verify exact extension values in the public output and unchanged source bytes. Retain current create, append-note and upgrade byte-preservation checks."
+      }
+    ],
+    "limits": [
+      "Read-only Spec-axis review of commit da268f2e4de6f1e3c54f7a7ccb81049072247465 against 4219747c91c3d8e6a7065e0acc8ebac77896c46b. No Standards-axis review.",
+      "No source, tracker or workflow changes. No tests, formatters or nested agents. Temporary CLI fixture directory removed.",
+      "Checked evidence-path and filesystem protections by source inspection only. Did not exercise race conditions or explicit shared bulk-upgrade operations. No applicable character-record ADR appeared in the ADR index."
+    ],
+    "report": "Spec: one P2 finding (SPEC-01; NO ADR). The ticket requires creation, loading and authorised changes to preserve unrelated fields. The public reader rounds accepted extension metadata: serial: 9007199254740993 becomes 9007199254740992 in v1 and v2 read output. Fix the lossless representation at records.ts:42-44 and verify public CLI output, not only stored bytes.\n\nThe remaining reviewed requirements are covered. The owner limits contracts to consumed fallback frontmatter; backstory, dialogue, relationships and references remain authored Markdown. Workspace metadata remains externally owned. Production declares only v2; acceptance independently includes unversioned historical v1 and explicit v2. Both definitions and the upgrade procedure resolve through the public validator. Creation, read, append-note and explicit upgrade work through actual commands. LF and BOM/CRLF historical upgrades preserve all original bytes except the inserted identity line. Refused future, explicit-v1, competing and duplicate identities, unmatched legacy records and immutable mutations leave bytes unchanged. No additional scope-creep finding.",
+    "schemaVersion": "code-review-axis/v1"
+  },
+  "resultSchema": "code-review-axis/v1",
+  "runId": "9890c16f-2ba6-4fff-b0ea-07345a5a9417",
+  "schemaVersion": "result-delivery/v2",
+  "sha256": "c795339423ac971b6d43f76277b29317ae339708fbc583422c58bc66cfc9ab8c"
+}

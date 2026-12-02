@@ -1,0 +1,82 @@
+{
+  "argv": [
+    "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/scripts/router.ts",
+    "read",
+    "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/examples/historical.md"
+  ],
+  "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records",
+  "exit_code": 0,
+  "stdout": "{\n  \"contract\": \"character-record/v1\",\n  \"metadata\": {\n    \"id\": \"character.mara-vale\",\n    \"kind\": \"character\",\n    \"name\": \"Mara Vale\",\n    \"status\": \"draft\",\n    \"canon\": \"original\",\n    \"custom\": {\n      \"source\": \"notebook:12\",\n      \"debt\": \"Ira holds the key\"\n    }\n  },\n  \"body\": \"## Identity\\nMara keeps the harbour signal station.\\n\\n## Character engine\\nShe wants to reopen the harbour. She fears abandoning another crew.\\n\\n## Backstory\\nThe flood stranded her sister. Mara believes she left too soon.\\nSee [the flood](../timeline/flood.md).\\n\\n## Relationships\\n[Ira](ira.md) can repair the radio but wants a public apology.\\n\\n## Voice and behavior\\nMara gives short instructions. Under pressure, she asks who is still outside.\\n\\n## Personal arc\\nShe must choose between waiting for everyone and saving those already aboard.\\n\\n## Story links\\n[The last signal](../stories/last-signal.md)\\n\\n\"\n}\n",
+  "stderr": "",
+  "source_commit": "da268f2e4de6f1e3c54f7a7ccb81049072247465",
+  "source_tree": "595e6e1629f7c168efe4980e05dc3435963fb252",
+  "nested_shutdown": [
+    {
+      "run": "4bd0e3d8-7139-4926-b488-5cad3148a19a",
+      "resources": {
+        "schemaVersion": "muxer-resources/v2",
+        "runId": "4bd0e3d8-7139-4926-b488-5cad3148a19a",
+        "observedAt": "2026-12-02T22:20:45.643Z",
+        "processes": [
+          {
+            "pid": 2453340,
+            "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+            "startTicks": "33863031",
+            "command": "omp",
+            "parentPid": 2452778,
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records",
+            "state": "stopped"
+          },
+          {
+            "pid": 2456912,
+            "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+            "startTicks": "33869451",
+            "command": "omp",
+            "parentPid": 2453340,
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records",
+            "state": "stopped"
+          }
+        ],
+        "shutdown": "confirmed"
+      }
+    },
+    {
+      "run": "9890c16f-2ba6-4fff-b0ea-07345a5a9417",
+      "resources": {
+        "schemaVersion": "muxer-resources/v2",
+        "runId": "9890c16f-2ba6-4fff-b0ea-07345a5a9417",
+        "observedAt": "2026-12-02T22:20:46.121Z",
+        "processes": [
+          {
+            "pid": 2453489,
+            "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+            "startTicks": "33863092",
+            "command": "omp",
+            "parentPid": 2452946,
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records",
+            "state": "stopped"
+          },
+          {
+            "pid": 2458658,
+            "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+            "startTicks": "33873953",
+            "command": "omp daemon brok",
+            "parentPid": 2453489,
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records",
+            "state": "stopped"
+          },
+          {
+            "pid": 2458685,
+            "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+            "startTicks": "33873959",
+            "command": "omp",
+            "parentPid": 2458658,
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records",
+            "state": "stopped"
+          }
+        ],
+        "shutdown": "confirmed"
+      }
+    }
+  ]
+}

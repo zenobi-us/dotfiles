@@ -1,0 +1,39 @@
+{
+  "kind": "result",
+  "operationId": "4bd0e3d8-7139-4926-b488-5cad3148a19a",
+  "ref": "file:///var/home/zenobius/.local/state/result-delivery/runs/4bd0e3d8-7139-4926-b488-5cad3148a19a/result.json",
+  "result": {
+    "axis": "standards",
+    "commands": [
+      "git diff 4219747c91c3d8e6a7065e0acc8ebac77896c46b da268f2e4de6f1e3c54f7a7ccb81049072247465 -- mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer mise/conf.d/devtools-agent/bundles/writing/.claude-plugin/plugin.json mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json",
+      "mise exec -- mq --allow-http-import --lockfile /tmp/character-axis-standards.lock -I raw -F raw 'import \"github.com/harehare/okf.mq\" | .' <documented standards and owner SKILL.md>",
+      "Throwaway Bun.spawn scenarios invoked scripts/router.ts read, upgrade, append-note, unknown-version upgrade, and immutable upgrade against temporary artifacts; removed fixtures afterward."
+    ],
+    "findings": [
+      {
+        "adr": "NO ADR",
+        "classification": "correctness risk; not a documented-standard breach or Fowler smell",
+        "evidence": "The actual read CLI returned metadata.custom = 9007199254740992 for the authored YAML custom: 9007199254740993. parseDocument(...).toJS() converts the YAML integer to an unsafe JavaScript number before JSON output. The file itself remains unchanged, and upgrade preserves its numeric lexeme.",
+        "file": "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/scripts/records.ts",
+        "id": "STD-1",
+        "lines": "44; reader output at router.ts:18",
+        "requiredChange": "Provide a lossless reader representation for extension metadata, such as its original YAML text alongside parsed owner fields, or reject unsupported numeric representations instead of silently returning a different value.",
+        "severity": "P2",
+        "title": "Reader silently rounds authored numeric metadata",
+        "validation": "Read a fallback facet containing custom: 9007199254740993 and a negative-zero numeric field. Verify that the output preserves the authored values or explicitly refuses the lossy representation. Confirm unchanged artifact bytes."
+      }
+    ],
+    "limits": [
+      "Standards axis only; no originating-spec assessment.",
+      "No source edits, test-suite runs, formatting, commits, tracker changes, or workflow artifacts.",
+      "Read precision loss reproduced for an unsafe integer. Negative-zero validation is recommended, not claimed as exercised.",
+      "No concurrency, dependency-installation, or full filesystem threat-model audit."
+    ],
+    "report": "Hard documented violations: none found. No relevant ADR applies; ADR 0001 concerns Pi Ink cleanup. No actionable Fowler smell found.\n\nSTD-1 \u2014 P2 correctness risk, NO ADR. scripts/records.ts:44 converts all YAML metadata through toJS(); router.ts:18 serializes the result. A targeted read returned custom: 9007199254740992 for authored custom: 9007199254740993. Unknown extension metadata can therefore change meaning in reader output, even though persistence remains byte-safe. Expose a lossless metadata representation or refuse values the reader cannot represent. Validate an unsafe integer and negative zero through the actual CLI. This is a correctness concern, not a hard documented-standard breach.\n\nObserved CLI checks passed for historical read without writes, exact upgrade insertion, exact note append, unknown-version refusal, and immutable-record refusal. Both refused operations retained identical bytes. Upgrade preserved the unsafe integer's original lexeme.",
+    "schemaVersion": "code-review-axis/v1"
+  },
+  "resultSchema": "code-review-axis/v1",
+  "runId": "4bd0e3d8-7139-4926-b488-5cad3148a19a",
+  "schemaVersion": "result-delivery/v2",
+  "sha256": "762e4513f7af02b5ef385b0fce2897d065b6d6783c9493f7cc770ab1edbb4259"
+}
