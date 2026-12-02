@@ -1,0 +1,66 @@
+{
+  "schemaVersion": "worktree-goal/v2",
+  "run_id": "manifests-blockers-20261203-01a236ca",
+  "repository": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+  "workflow": {
+    "store": "repository",
+    "root": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7"
+  },
+  "initiative_ref": null,
+  "frozen_ticket_refs": [
+    "tracker/tickets/skill-contract-manifests-20-godot-session-decision.md",
+    "tracker/tickets/skill-contract-manifests-26-canon-records.md",
+    "tracker/tickets/skill-contract-manifests-27-character-records.md",
+    "tracker/tickets/skill-contract-manifests-28-continuity-records.md",
+    "tracker/tickets/skill-contract-manifests-29-faction-records.md",
+    "tracker/tickets/skill-contract-manifests-30-narrative-workspace.md",
+    "tracker/tickets/skill-contract-manifests-31-story-records.md",
+    "tracker/tickets/skill-contract-manifests-32-world-records.md",
+    "tracker/tickets/skill-contract-manifests-33-cleanup-records.md",
+    "tracker/tickets/skill-contract-manifests-34-pr-results.md",
+    "tracker/tickets/skill-contract-manifests-35-release-metadata.md",
+    "tracker/tickets/skill-contract-manifests-36-comfy-director.md",
+    "tracker/tickets/skill-contract-manifests-37-cloudflare-interchange.md",
+    "tracker/tickets/skill-contract-manifests-38-research-records.md"
+  ],
+  "coordinator": {
+    "session_id": "01a236ca-b378-7465-966c-27e5714167fc",
+    "muxer": "herdr-app",
+    "pane_id": "t369",
+    "agent": "omp"
+  },
+  "event_id": "dispatch-reserved-0007",
+  "parent_event": "dispatch-reconciled-0006",
+  "kind": "dispatch_reserved",
+  "created_at": "2026-12-02T14:02:08.921Z",
+  "ticket_ref": "tracker/tickets/skill-contract-manifests-26-canon-records.md",
+  "phase": "review",
+  "attempt": 1,
+  "source_commit": "ea1bf1cb80b20d16ddaa1cb9b59798aefac1983b",
+  "source_tree": "04b4ea27a22a022e6e2bfa2dd9790fa4cbc7e9e3",
+  "scope_paths": [
+    "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward",
+    "mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json",
+    "mise/conf.d/devtools-agent/bundles/writing/.claude-plugin/plugin.json"
+  ],
+  "consumed_receipt_refs": [
+    "workflows/skill-contract-manifests-26-canon-records/events/start-complete-0003.yaml"
+  ],
+  "remaining_allowances": {
+    "dispatches": 88,
+    "fixes": null
+  },
+  "coordination": {
+    "assessment": "Proceed with exact-source independent review. Current coordinator owns the completed start/result chain; implementation run stopped and pane removed. Ticket25 integrated triage changes in separate owner paths; its marketplace change targets matt-pocock while this source changes writing version only. Godot report is read-only to its owners and writes separate evidence. Unrelated invalid goal kinds remain unmodified. Base-only metadata advancement does not invalidate source review.",
+    "inputs": [
+      "tracker/tickets/skill-contract-manifests-26-canon-records.md",
+      "workflows/skill-contract-manifests-26-canon-records/events/start-complete-0003.yaml",
+      "workflows/skill-contract-manifests-26-canon-records/events/implementation-0002.yaml",
+      "tracker/tickets/skill-contract-manifests-25-triage-records.md",
+      "tracker/tickets/skill-contract-manifests-20-godot-session-decision.md"
+    ],
+    "inventory_complete": false,
+    "remaining_uncertainty": "Reassess current base and any shared metadata overlap before integration; source review freezes only this commit/tree."
+  }
+}
