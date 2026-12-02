@@ -1,0 +1,29 @@
+[
+  {
+    "argv": [
+      "python3",
+      "-c",
+      "import os,subprocess,sys; sys.exit(subprocess.call([sys.argv[1],\"check\",\"--repository\",os.getcwd(),\"--ticket\",sys.argv[2]]))",
+      "/home/zenobius/.omp/agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/records.ts",
+      "skill-contract-manifests-20-godot-session-decision"
+    ]
+  },
+  {
+    "argv": [
+      "python3",
+      "-c",
+      "import os,subprocess,sys; sys.exit(subprocess.call([sys.argv[1],\"check\",\"--repository\",os.getcwd(),\"--ticket\",sys.argv[2]]))",
+      "/home/zenobius/.omp/agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/records.ts",
+      "skill-contract-manifests-39-godot-session-docs"
+    ]
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "python3",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-20-godot-session-decision/artifacts/snapshots/integration-smoke-finish-0012.py"
+    ]
+  }
+]

@@ -1,0 +1,45 @@
+{
+  "review_base_commit": "74f3056f7c81caa8a85b31b49b99116fd645e754",
+  "current_base_commit": "1c435950d318553c74669e946b081792b30f3bc5",
+  "decision": "Compatible metadata-only decision integration; preserve all accepted base changes.",
+  "scope": [
+    "workflows/skill-contract-manifests-20-godot-session-decision",
+    "tracker/tickets/skill-contract-manifests-20-godot-session-decision.md",
+    "tracker/tickets/skill-contract-manifests-39-godot-session-docs.md",
+    "tracker/initiatives/skill-contract-manifests/index.md"
+  ],
+  "hazards": [
+    "Concurrent canon workflow commits advance master; helper must reject a stale prepared base.",
+    "Unrelated dirty herdr-app UI remains unstaged.",
+    "No hook or preference contract changes enter integration."
+  ],
+  "checks": [
+    {
+      "argv": [
+        "python3",
+        "-c",
+        "import os,subprocess,sys; sys.exit(subprocess.call([sys.argv[1],\"check\",\"--repository\",os.getcwd(),\"--ticket\",sys.argv[2]]))",
+        "/home/zenobius/.omp/agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/records.ts",
+        "skill-contract-manifests-20-godot-session-decision"
+      ]
+    },
+    {
+      "argv": [
+        "python3",
+        "-c",
+        "import os,subprocess,sys; sys.exit(subprocess.call([sys.argv[1],\"check\",\"--repository\",os.getcwd(),\"--ticket\",sys.argv[2]]))",
+        "/home/zenobius/.omp/agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/records.ts",
+        "skill-contract-manifests-39-godot-session-docs"
+      ]
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "python3",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-20-godot-session-decision/artifacts/snapshots/integration-smoke-finish-0012.py"
+      ]
+    }
+  ]
+}
