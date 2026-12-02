@@ -119,3 +119,25 @@ Verdict: FAILURE. Reviewed source: `e589d890c6a108e04a15a6c076a375826bf3afd6`. P
 [Immutable review](../artifacts/reviews/review-review-0017.md). [Review result](../events/review-0017.yaml). [Parent completion](../events/review-complete-0018.yaml).
 
 Source remains unchanged. A fresh fix is required before another review. No integration or push occurred in this phase.
+
+## fix-0020
+
+Parent: [fix-start-0019](../events/fix-start-0019.yaml). Result: [fix-0020](../events/fix-0020.yaml). Consumed review: [review-0017](../events/review-0017.yaml). Full findings remain in the [immutable review](../artifacts/reviews/review-review-0017.md).
+
+Source: `b33cb851a7eef09c6c10c9c6f5a8bee6f9f8abf9`, tree `c5d7a65fdb97293c97621a9f3e9451f2a60ca6b1`. STD-03 is resolved by exact physical parent ownership after workspace-root normalization. Existing containment checks and shared upgrade behavior remain. Earlier STD-01, SPEC-01, STD-02 and SPEC-02 fixes remain covered.
+
+Changed paths:
+- **Changed path:** `mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json`
+- **Changed path:** `mise/conf.d/devtools-agent/bundles/matt-pocock/.claude-plugin/plugin.json`
+- **Changed path:** `mise/conf.d/devtools-agent/bundles/matt-pocock/skills/teach/CHANGELOG.md`
+- **Changed path:** `mise/conf.d/devtools-agent/bundles/matt-pocock/skills/teach/WORKSPACE-CONTRACTS.md`
+- **Changed path:** `mise/conf.d/devtools-agent/bundles/matt-pocock/skills/teach/scripts/workspace.test.ts`
+- **Changed path:** `mise/conf.d/devtools-agent/bundles/matt-pocock/skills/teach/scripts/workspace.ts`
+
+Seven owning tests passed with 100 assertions. Public manifest validation passed. Eight actual CLI scenarios passed, including six expected exit-1 refusals with byte equality and two direct successes. Caller state and stale mq.lock stayed unchanged. Full commands, source identities and logs are in [validation evidence](../artifacts/evidence/fix-0020/validation-results.json). The required hook advanced only matt-pocock plugin/marketplace version entries to 0.1.31.
+
+[Immutable draft](../artifacts/snapshots/pr-draft-fix-0020.md). Source is committed and clean. Prior review FAILURE is stale; no verdict covers this commit. No selected finding or open question remains. Fresh independent review is required. No review, merge, push, ticket completion, claim change, reset or rebase ran. Temporary fixtures were removed; no service was launched. Parent owns acknowledgement, child shutdown and fix completion.
+
+## Parent completion of fix-0020
+
+[fix-complete-0021](../events/fix-complete-0021.yaml) records validated source, immutable artifact checks, parent owning smoke, delivered-result verification, child closure and confirmed process shutdown. [Parent owning smoke](../artifacts/evidence/fix-0020/parent-smoke-0021.json). Fresh independent review must cover this new source.

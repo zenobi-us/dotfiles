@@ -1,71 +1,77 @@
 ---
 schemaVersion: worktree-pr-draft/v1
 workflow_id: skill-contract-manifests-24-learning-records
-receipt_id: fix-0014
-source_commit: e589d890c6a108e04a15a6c076a375826bf3afd6
-source_tree: 64dbf00b35d5d93d0a9c8beda561ddf203f8246e
+receipt_id: fix-0020
+source_commit: b33cb851a7eef09c6c10c9c6f5a8bee6f9f8abf9
+source_tree: c5d7a65fdb97293c97621a9f3e9451f2a60ca6b1
 ---
-# Teach review fixes
+
+# Teach physical parent ownership fix
+
+## Ticket and problem
+
+Ticket: [Adopt contracts in learning workspace records](../../../../tracker/tickets/skill-contract-manifests-24-learning-records.md).
+Initiative: [Skill contract manifests](../../../../tracker/initiatives/skill-contract-manifests/index.md).
+
+STD-03 allowed append and upgrade to reach unrelated nested records through a symlinked learning-records directory. Creation already refused this alias. The reported independent CLI failure is the reproduction evidence; this phase did not repeat the faulty-source probe.
 
 ## Implementation
 
-STD-02: records.ts disables mq lockfiles without changing the OKF import or permissions. Resume and unsupported conversion preserve both empty caller directories and existing stale caller locks.
+The owning contained() boundary now requires the resolved parent to equal the declared parent after workspace-root normalization. Append, revision, and bulk selection share this check. Existing lexical ownership and realpath containment checks remain. The shared upgrade engine is unchanged.
 
-SPEC-02: workspace.ts selects only direct learning-records/ children before validation and numbering. Nested lookalikes are ignored. Malformed direct records still fail. Nested mutation and conversion remain refused.
+The new owning CLI regression checks inside and outside parent aliases, creation consistency, exact refusal bytes, caller-state preservation, and successful direct conversion and append through a normalized workspace-root alias. All six earlier tests remain.
 
-## Source
+## Source and changed files
 
-Commit: e589d890c6a108e04a15a6c076a375826bf3afd6. Tree: 64dbf00b35d5d93d0a9c8beda561ddf203f8246e. Branch: feature/skill-contract-manifests-24-learning-records. Base: master.
+Commit: `b33cb851a7eef09c6c10c9c6f5a8bee6f9f8abf9`. Tree: `c5d7a65fdb97293c97621a9f3e9451f2a60ca6b1`.
+Branch: `feature/skill-contract-manifests-24-learning-records`. Base: `master`.
 
-Atomic source commits: a386c6174f28e89a4f76836471764a0924e0eae5 and e589d890c6a108e04a15a6c076a375826bf3afd6. Required hooks changed only matt-pocock plugin and marketplace version entries outside teach.
+- **Changed path:** `mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json`
+- **Changed path:** `mise/conf.d/devtools-agent/bundles/matt-pocock/.claude-plugin/plugin.json`
+- **Changed path:** `mise/conf.d/devtools-agent/bundles/matt-pocock/skills/teach/CHANGELOG.md`
+- **Changed path:** `mise/conf.d/devtools-agent/bundles/matt-pocock/skills/teach/WORKSPACE-CONTRACTS.md`
+- **Changed path:** `mise/conf.d/devtools-agent/bundles/matt-pocock/skills/teach/scripts/workspace.test.ts`
+- **Changed path:** `mise/conf.d/devtools-agent/bundles/matt-pocock/skills/teach/scripts/workspace.ts`
 
-## Changed files
-
-- mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json
-- mise/conf.d/devtools-agent/bundles/matt-pocock/.claude-plugin/plugin.json
-- mise/conf.d/devtools-agent/bundles/matt-pocock/skills/teach/CHANGELOG.md
-- mise/conf.d/devtools-agent/bundles/matt-pocock/skills/teach/WORKSPACE-CONTRACTS.md
-- mise/conf.d/devtools-agent/bundles/matt-pocock/skills/teach/scripts/records.ts
-- mise/conf.d/devtools-agent/bundles/matt-pocock/skills/teach/scripts/workspace.test.ts
-- mise/conf.d/devtools-agent/bundles/matt-pocock/skills/teach/scripts/workspace.ts
+The required commit hook advanced only matt-pocock plugin and marketplace version entries to 0.1.31. No other bundle entry changed. Source is committed and clean. Workflow and evidence writes remain in the designated publication checkout, outside source.
 
 ## Validation
 
-Six owning tests passed with 62 assertions. Public skill-contracts manifest validation passed. Real owning CLI proof ran from an isolated caller against a separate workspace: resume returned owned records only, unsupported conversion preserved bytes and caller contents, existing caller lock remained unchanged, direct learning-record creation allocated 0002 despite nested 999999, and nested conversion and mutation refused unchanged. Full argv, cwd, exit codes and source hashes are in [evidence](../evidence/fix-0014/owning-smoke.log).
+- **Owning suite:** Seven tests passed, zero failed, 100 assertions, 204.49 seconds. [Full log](../evidence/fix-0020/workspace-tests.log).
+- **Public manifest validation:** All declared definitions and upgrade procedures resolved. [Full log](../evidence/fix-0020/manifest-validation.log).
+- **Actual owning CLI:** Eight scenarios passed. Inside and outside parent aliases each refused upgrade, append, and creation with exit 1. Targets remained byte-identical. Direct upgrade and append through a workspace-root alias exited 0 and retained authored metadata and explanation bytes. Caller files and stale mq.lock remained unchanged. [Full log](../evidence/fix-0020/owning-smoke.log).
+- **Source binding:** [Exact argv, cwd, exits and source hashes](../evidence/fix-0020/validation-results.json). [Final clean source](../evidence/fix-0020/source-final.json).
 
-The first test invocation lost its tool VM at the default deadline. The subsequent complete scoped invocation passed. Temporary smoke workspaces were removed. No service was started.
+The retained suite also covers root records, historical titles, structural ambiguity refusal, mixed line endings, unknown metadata, caller lock isolation, nested discovery and direct numbering. No unrelated repository-wide check ran. Temporary fixtures were removed. No service was launched.
 
-## Review history and next action
+## Implementation and fix history
 
-Consumes [review-0011](../../events/review-0011.yaml) and its [immutable findings](../reviews/review-review-0011.md). STD-02 and SPEC-02 are resolved. Previous STD-01 and SPEC-01 behavior remains covered by the four retained tests. All earlier events and artifacts remain unchanged. The source changed; the prior FAILURE verdict is stale. No verdict exists for this new source. Fresh independent review is required.
+- **Initial implementation:** [implementation-0002](../../events/implementation-0002.yaml), [draft](pr-draft-implementation-0002.md).
+- **First fix:** [fix-0008](../../events/fix-0008.yaml), [draft](pr-draft-fix-0008.md). STD-01 and SPEC-01 resolved.
+- **Second fix:** [fix-0014](../../events/fix-0014.yaml), [draft](pr-draft-fix-0014.md). STD-02 and SPEC-02 resolved.
+- **Current fix:** [fix-0020](../../events/fix-0020.yaml), parent [fix-start-0019](../../events/fix-start-0019.yaml). Consumes review-0017; STD-03 resolved. No unresolved selected finding remains.
 
-## Open questions
+## Review history
 
-None for the selected findings. Parent completion and independent review remain required. No review, merge, push, ticket completion, claim change, reset or rebase occurred. Source is committed and clean. All workflow publication is outside source.
+| Review | Exact reviewed source | Verdict | Immutable findings |
+|---|---|---|---|
+| [review-0005](../../events/review-0005.yaml) | 4f5f8715a45208905dd069bb92f5576acecd6b89 | FAILURE | [Findings](../reviews/review-review-0005.md) |
+| [review-0011](../../events/review-0011.yaml) | 18abf6d247f6919195120af440d0bc5c8c5a9606 | FAILURE | [Findings](../reviews/review-review-0011.md) |
+| [review-0017](../../events/review-0017.yaml) | e589d890c6a108e04a15a6c076a375826bf3afd6 | FAILURE | [Findings](../reviews/review-review-0017.md) |
 
-## Canonical references
+Latest reviewer verdict: FAILURE on the prior source. It is stale for this changed source. No SUCCESS verdict exists for the new commit. Immutable findings and historical receipt bytes remain unchanged and single-copy.
 
-- Ticket: tracker/tickets/skill-contract-manifests-24-learning-records.md
-- Initiative: tracker/initiatives/skill-contract-manifests/index.md
-- Consumed start: events/fix-start-0013.yaml
-- Produced result: events/fix-0014.yaml
-- Previous draft: artifacts/snapshots/pr-draft-fix-0008.md
-- Validation: artifacts/evidence/fix-0014/workspace-tests.log, manifest-validation.log, owning-smoke.log, source-final.json
+## Open questions and merge status
 
+No open question remains for STD-03. Fresh independent review is required. Parent validation, acknowledgement, child closure, and fix-complete-0021 remain parent operations. No review, merge, push, claim change, ticket completion, reset, or rebase occurred. The generic inspector reports unknown ownership for the active parent start; this is its explicitly assigned fresh child, not a takeover.
 
-## Retained review history
+## Canonical outputs
 
-- Review attempt 1: FAILURE at `4f5f8715a45208905dd069bb92f5576acecd6b89`; [review-0005](../events/review-0005.yaml) and [immutable findings](../artifacts/reviews/review-review-0005.md). STD-01 and SPEC-01 were resolved by fix-0008.
-- Review attempt 2: FAILURE at `18abf6d247f6919195120af440d0bc5c8c5a9606`; [review-0011](../events/review-0011.yaml) and [immutable findings](../artifacts/reviews/review-review-0011.md). STD-02 and SPEC-02 are addressed by fix-0014. Neither historical verdict covers the current changed source.
+- **Result:** events/fix-0020.yaml.
+- **Snapshot:** artifacts/snapshots/pr-draft-fix-0020.md.
+- **Views:** manifest.yaml, projections/pr-draft.md, projections/implementation-log.md, projections/latest-status.yaml.
+- **Evidence:** artifacts/evidence/fix-0020/.
 
-## Parent completion of fix-0014
+## Parent completion of fix-0020
 
-[fix-complete-0015](../events/fix-complete-0015.yaml) records verified source/evidence, actual owning checks, delivery validation and confirmed child shutdown. [Parent owning smoke](../artifacts/evidence/fix-0014/parent-smoke-0015.json). New source is clean and requires fresh independent review.
-
-## Review attempt 3
-
-Verdict: FAILURE. Reviewed source: `e589d890c6a108e04a15a6c076a375826bf3afd6`. Prior STD-01, SPEC-01, STD-02 and SPEC-02 are resolved. Standards has one current blocker, STD-03; Spec has no blockers.
-
-[Immutable review](../artifacts/reviews/review-review-0017.md). [Review result](../events/review-0017.yaml). [Parent completion](../events/review-complete-0018.yaml).
-
-Source remains unchanged. A fresh fix is required before another review. No integration or push occurred in this phase.
+[fix-complete-0021](../events/fix-complete-0021.yaml) records validated source, immutable artifact checks, parent owning smoke, delivered-result verification, child closure and confirmed process shutdown. [Parent owning smoke](../artifacts/evidence/fix-0020/parent-smoke-0021.json). Fresh independent review must cover this new source.

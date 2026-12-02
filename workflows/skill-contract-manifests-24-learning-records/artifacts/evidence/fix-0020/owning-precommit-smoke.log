@@ -1,0 +1,58 @@
+{"argv": ["/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-24-learning-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/teach/scripts/workspace.ts", "upgrade", "--artifacts", "/tmp/teach-std03-yuh4nf6f/caller/selected.json", "--workspace", "/tmp/teach-std03-yuh4nf6f/workspace"], "cwd": "/tmp/teach-std03-yuh4nf6f/caller", "exit_code": 1, "summary": "Expected exit 1; persisted-byte and caller-state assertions passed."}
+STDOUT
+
+STDERR
+Record parent directory must not be a symlink.
+
+
+{"argv": ["/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-24-learning-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/teach/scripts/workspace.ts", "append", "--record", "learning-records/0001-note.md", "--request", "/tmp/teach-std03-yuh4nf6f/caller/request.json", "--workspace", "/tmp/teach-std03-yuh4nf6f/workspace"], "cwd": "/tmp/teach-std03-yuh4nf6f/caller", "exit_code": 1, "summary": "Expected exit 1; persisted-byte and caller-state assertions passed."}
+STDOUT
+
+STDERR
+Record parent directory must not be a symlink.
+
+
+{"argv": ["/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-24-learning-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/teach/scripts/workspace.ts", "create", "learning-record", "--from", "/tmp/teach-std03-yuh4nf6f/workspace/other-project/learning-records/0001-note.md", "--slug", "next", "--workspace", "/tmp/teach-std03-yuh4nf6f/workspace"], "cwd": "/tmp/teach-std03-yuh4nf6f/caller", "exit_code": 1, "summary": "Expected exit 1; persisted-byte and caller-state assertions passed."}
+STDOUT
+
+STDERR
+The learning-records directory must not be a symlink.
+
+
+{"argv": ["/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-24-learning-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/teach/scripts/workspace.ts", "upgrade", "--artifacts", "/tmp/teach-std03-yuh4nf6f/caller/selected.json", "--workspace", "/tmp/teach-std03-yuh4nf6f/workspace"], "cwd": "/tmp/teach-std03-yuh4nf6f/caller", "exit_code": 1, "summary": "Expected exit 1; persisted-byte and caller-state assertions passed."}
+STDOUT
+
+STDERR
+Record must stay inside the selected workspace.
+
+
+{"argv": ["/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-24-learning-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/teach/scripts/workspace.ts", "append", "--record", "learning-records/0001-note.md", "--request", "/tmp/teach-std03-yuh4nf6f/caller/request.json", "--workspace", "/tmp/teach-std03-yuh4nf6f/workspace"], "cwd": "/tmp/teach-std03-yuh4nf6f/caller", "exit_code": 1, "summary": "Expected exit 1; persisted-byte and caller-state assertions passed."}
+STDOUT
+
+STDERR
+Record must stay inside the selected workspace.
+
+
+{"argv": ["/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-24-learning-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/teach/scripts/workspace.ts", "create", "learning-record", "--from", "/tmp/teach-std03-yuh4nf6f/outside/learning-records/0001-note.md", "--slug", "next", "--workspace", "/tmp/teach-std03-yuh4nf6f/workspace"], "cwd": "/tmp/teach-std03-yuh4nf6f/caller", "exit_code": 1, "summary": "Expected exit 1; persisted-byte and caller-state assertions passed."}
+STDOUT
+
+STDERR
+The learning-records directory must not be a symlink.
+
+
+{"argv": ["/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-24-learning-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/teach/scripts/workspace.ts", "upgrade", "--artifacts", "/tmp/teach-std03-yuh4nf6f/caller/selected.json", "--workspace", "/tmp/teach-std03-yuh4nf6f/workspace-alias"], "cwd": "/tmp/teach-std03-yuh4nf6f/caller", "exit_code": 0, "summary": "Expected exit 0; persisted-byte and caller-state assertions passed."}
+STDOUT
+completed: learning-records/0001-note.md; changed=true.
+Upgrade completed.
+
+STDERR
+
+
+{"argv": ["/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-24-learning-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/teach/scripts/workspace.ts", "append", "--record", "learning-records/0001-note.md", "--request", "/tmp/teach-std03-yuh4nf6f/caller/request.json", "--workspace", "/tmp/teach-std03-yuh4nf6f/workspace-alias"], "cwd": "/tmp/teach-std03-yuh4nf6f/caller", "exit_code": 0, "summary": "Expected exit 0; persisted-byte and caller-state assertions passed."}
+STDOUT
+completed: learning-records/0001-note.md; changed=true.
+
+STDERR
+
+
+PASS: inside/outside alias upgrade, append and creation refuse unchanged; direct upgrade/append through normalized workspace root preserve authored bytes and caller state.
