@@ -1,0 +1,76 @@
+{
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "exit_code": 0,
+      "stdout": "ddbea27da61a01296d31cfd65a54e41a0c5cff45\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "ls-remote",
+        "origin",
+        "refs/heads/master"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "exit_code": 0,
+      "stdout": "ddbea27da61a01296d31cfd65a54e41a0c5cff45\trefs/heads/master\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "merge-base",
+        "--is-ancestor",
+        "e1f6ab608d6a30964e4a87337442d8ad0d17c9af",
+        "ddbea27da61a01296d31cfd65a54e41a0c5cff45"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "merge-base",
+        "--is-ancestor",
+        "ddbea27da61a01296d31cfd65a54e41a0c5cff45",
+        "ddbea27da61a01296d31cfd65a54e41a0c5cff45"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "readback": {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "mq",
+      "--allow-http-import",
+      "-I",
+      "raw",
+      "-F",
+      "json",
+      "import \"github.com/harehare/okf.mq\" | okf::okf_parse(.)[\"frontmatter\"][\"work_status\"]",
+      "tracker/tickets/skill-contract-manifests-27-character-records.md"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "exit_code": 0,
+    "stdout": "\"completed\"\n",
+    "stderr": ""
+  },
+  "tracker_commit": "ddbea27da61a01296d31cfd65a54e41a0c5cff45",
+  "remote_tip": "ddbea27da61a01296d31cfd65a54e41a0c5cff45",
+  "integration_reachable": true,
+  "tracker_reachable": true
+}

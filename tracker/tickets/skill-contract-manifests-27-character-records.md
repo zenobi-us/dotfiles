@@ -59,3 +59,9 @@ Keep Cyberpunk/Cyberwise requests retired. Do not recreate their deleted skills.
 - Reviewed tree: `ebc4da229fa8a837eb1c0f68bb4dfc3cb9e6e1e7`
 - Timestamp: 2026-12-02T22:46:13.849Z
 - Artifact: [Independent re-review](../../workflows/skill-contract-manifests-27-character-records/artifacts/reviews/review-review-0011.md)
+
+
+## Worktree finish
+
+- Integration: `e1f6ab608d6a30964e4a87337442d8ad0d17c9af` (squash; origin/master)
+- Terminal completion: [finish-complete-0020](../../workflows/skill-contract-manifests-27-character-records/events/finish-complete-0020.yaml)

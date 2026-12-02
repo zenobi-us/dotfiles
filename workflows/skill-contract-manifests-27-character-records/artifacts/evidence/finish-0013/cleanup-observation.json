@@ -1,0 +1,122 @@
+{
+  "observed_at": "2026-12-02T23:00:44.836Z",
+  "worktrunk_inventory": {
+    "schema": 2,
+    "repo": {
+      "default_branch": "master",
+      "forge": {
+        "url": "https://github.com/zenobi-us/dotfiles",
+        "provider": "github",
+        "host": "github.com",
+        "owner": "zenobi-us",
+        "name": "dotfiles",
+        "remote": "origin"
+      }
+    },
+    "collected": {
+      "ci": false,
+      "summary": false
+    },
+    "items": [
+      {
+        "branch": "master",
+        "head": {
+          "sha": "ddbea27da61a01296d31cfd65a54e41a0c5cff45",
+          "short_sha": "ddbea27d",
+          "subject": "chore(tracker): complete skill-contract-manifests-27-character-records",
+          "committed_at": "2026-12-02T22:57:10Z"
+        },
+        "worktree": {
+          "path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+          "main": true,
+          "current": true,
+          "previous": true,
+          "detached": false,
+          "branch_mismatch": false,
+          "duplicate_branch": false,
+          "changes": {
+            "staged": false,
+            "modified": false,
+            "untracked": true,
+            "renamed": false,
+            "deleted": false,
+            "conflicted": false,
+            "diff": {
+              "added": 549,
+              "deleted": 0
+            }
+          }
+        },
+        "upstream": {
+          "remote": "origin",
+          "branch": "master",
+          "ahead": 0,
+          "behind": 0
+        },
+        "display": {
+          "state": "is_main",
+          "symbols": "?^|",
+          "statusline": "master  \u001b[36m?\u001b[39m\u001b[2m^\u001b[22m\u001b[2m|\u001b[22m  @\u001b[32m+549\u001b[0m"
+        }
+      }
+    ]
+  },
+  "absent_workspaces": [
+    "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records",
+    "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-5ff96bbf-3437-47d1-a94a-05a257fc1a08"
+  ],
+  "app": {
+    "query": [
+      "herdr-app",
+      "ls"
+    ],
+    "result_keys": [
+      "spaces",
+      "recent"
+    ],
+    "owned_live_workspace_matches": [],
+    "source_and_candidate_absent": true,
+    "recent_history_retained": true
+  },
+  "phase_resources": [
+    {
+      "run_id": "e68fdfca-2955-456c-8612-a9ef2c313142",
+      "shutdown": "confirmed"
+    },
+    {
+      "run_id": "02ca829c-2e90-4f39-8050-a348ce5160ad",
+      "shutdown": "confirmed"
+    },
+    {
+      "run_id": "4bd0e3d8-7139-4926-b488-5cad3148a19a",
+      "shutdown": "confirmed"
+    },
+    {
+      "run_id": "9890c16f-2ba6-4fff-b0ea-07345a5a9417",
+      "shutdown": "confirmed"
+    },
+    {
+      "run_id": "058d32d1-4198-4434-bb25-feed4661da45",
+      "shutdown": "confirmed"
+    },
+    {
+      "run_id": "c03e9058-bb03-48ea-823d-8690e37dedd3",
+      "shutdown": "confirmed"
+    },
+    {
+      "run_id": "75104fb4-6eda-4d92-97f7-0b850ebe8155",
+      "shutdown": "confirmed"
+    },
+    {
+      "run_id": "dd60b65f-4524-4ccd-9af6-fefdbef9def1",
+      "shutdown": "confirmed"
+    }
+  ],
+  "removal": {
+    "removed": [
+      "feature/skill-contract-manifests-27-character-records",
+      "integration/5ff96bbf-3437-47d1-a94a-05a257fc1a08"
+    ],
+    "refused": []
+  }
+}
