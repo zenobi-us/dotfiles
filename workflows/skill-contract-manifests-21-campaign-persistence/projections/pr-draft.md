@@ -1,10 +1,22 @@
 ---
 schemaVersion: worktree-pr-draft/v1
 workflow_id: skill-contract-manifests-21-campaign-persistence
-receipt_id: review-complete-0061
+receipt_id: finish-0068
 source_commit: 609b04badea598883fa7b5aab6292748c7161517
 source_tree: 6e70e07e52df1efd65616f7cbcfdc7aa92954260
 ---
+# Campaign persistence — FINISHED
+
+Ticket `tracker/tickets/skill-contract-manifests-21-campaign-persistence.md` is completed and published. Reviewed source `609b04badea598883fa7b5aab6292748c7161517` passed independent [review-0060](../artifacts/reviews/review-review-0060.md). It was integrated by squash as `eaf47afc482f59e8cff1f5f90a10f0fc3de57534`, tree `5db1950b9c0360a0035a58784929a918e4f4ebc5`, onto master with parent `b2093155e6037cea9b97f5123b86f9dd1f31153b`. Publication is verified on origin/master. Source review and integration mapping remain separate.
+
+Six candidate-bound checks passed: normal pre-merge hook invocation, owner suite, public manifest validation, both campaign definition resolutions and real campaign save/reload operations. The owning-command matrix passed 176 commands and 168 assertions on the actual integrated candidate. Full untruncated available outputs and exact argv are in [integration evidence](../artifacts/evidence/finish-0062/helper-apply-0064.json), [owning-command evidence](../artifacts/evidence/finish-0062/owning-smoke.json) and check-01.log through check-06.log.
+
+[Prepared integration plan](../artifacts/snapshots/integration-plan-0063.json), [compatibility assessment](../artifacts/snapshots/integration-assessment-0063.json), [published boundary](../events/finish-pushed-0065.yaml), [tracker publication](../artifacts/evidence/finish-0062/tracker-publication.json), [cleanup proof](../artifacts/evidence/finish-0062/cleanup-0067.json), [terminal finish receipt](../events/finish-0068.yaml).
+
+Cleanup removed only the recorded source feature branch/worktree and integration candidate branch/worktree. No resources were refused. Recorded desktop workspaces are absent. The reviewed commit remains retained at `refs/worktree-reviews/609b04badea598883fa7b5aab6292748c7161517`. All 183 prior immutable objects retain their checksums. The preexisting uncommitted `docs/agents/issue-tracker.md` policy is unchanged. Ticket24 work remains untouched. No remaining finish action.
+
+## Retained source-bound history
+
 # Campaign persistence review — attempt 10
 
 Current verdict: SUCCESS for source `609b04badea598883fa7b5aab6292748c7161517`, tree `6e70e07e52df1efd65616f7cbcfdc7aa92954260`, against exact base `ce27d24c681f9e1fab94409ea30eb0fbaa52de85`. Standards: zero findings. Spec: zero findings. The full 13-file feature was reviewed. No current blocking finding remains.

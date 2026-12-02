@@ -1,0 +1,19 @@
+{
+  "argv": [
+    "/home/zenobius/.omp/agent/bundles/developer/skills/git/cleanup-merged/scripts/cleanup-merged.ts",
+    "remove",
+    "feature/skill-contract-manifests-21-campaign-persistence",
+    "integration/f9a8c9e2-32cd-44fa-9464-3c50e6e05c1f",
+    "--min-age=0s"
+  ],
+  "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+  "exit_code": 0,
+  "stdout": "{\n  \"removed\": [\n    \"feature/skill-contract-manifests-21-campaign-persistence\",\n    \"integration/f9a8c9e2-32cd-44fa-9464-3c50e6e05c1f\"\n  ],\n  \"refused\": []\n}\n",
+  "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n",
+  "pre_remove_hook_ports": [
+    11177,
+    19891
+  ],
+  "pre_remove_hook_listeners": "",
+  "app_workspaces_absent_before": true
+}
