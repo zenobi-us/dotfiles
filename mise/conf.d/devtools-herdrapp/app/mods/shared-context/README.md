@@ -19,3 +19,7 @@ The mod retains context/tracker views, fetches target-side query results, and di
 - **Source:** [app/preferences/shared-context.json](../../preferences/shared-context.json)
 
 [Module overview](../../../README.md)
+
+The ticket header shows each prerequisite in **Blocked by** with the same status
+icon, label, and colour as the file tree. Completed prerequisites show DONE.
+Missing prerequisites show UNKNOWN and remain unavailable to open.

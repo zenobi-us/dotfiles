@@ -2,8 +2,8 @@
 import { div } from "gpui-kit";
 import { h_flex, v_flex } from "gpui-base";
 import { theme } from "herdr";
-import { button, typeColor, typeIcon } from "./ui.js";
-import { itemType } from "./tree.js";
+import { button, typeColor, typeIcon, ticketStateBadge } from "./ui.js";
+import { itemType, ticketDisplayState } from "./tree.js";
 import { workflowBadge, badgePalette } from "./header-model.js";
 import { initiativeProgressHeader } from "./progress.js";
 import { recordActionControl } from "./action-menu.js";
@@ -43,11 +43,14 @@ export function compactHeader(view, record) {
       .child(div().text_size(10).text_color(t.muted).child("Blocked by"))
       .children(record.blockedBy.map(id => {
         const prerequisite = view.snapshot.tickets.find(item => item.id === id);
-        return h_flex().min_w(0).gap(6).items_start()
+        const state = prerequisite ? ticketDisplayState(prerequisite, view.snapshot.states?.[id]) : "UNKNOWN";
+        return h_flex().min_w(0).gap(6).items_center()
           .child(div().flex_none().text_size(10).text_color(t.muted).child("•"))
-          .child(button(`prerequisite:${record.ref}:${id}`, id, (_event, cx) => view.choose(prerequisite, "ticket", cx), { disabled: !prerequisite, height: "auto", label: prerequisite ? `Open blocking ticket ${id}: ${prerequisite.title}` : `Missing blocking ticket ${id}` })
-            .min_w(0).max_w("100%").px(0).py(2).whitespace_normal().text_size(10).text_color(t.accent).bg("#00000000")
-            .tooltip(prerequisite?.title ?? "This prerequisite is missing. Refresh or correct the canonical record."));
+          .child(v_flex().flex_1().min_w(0).items_start()
+            .child(button(`prerequisite:${record.ref}:${id}`, id, (_event, cx) => view.choose(prerequisite, "ticket", cx), { disabled: !prerequisite, height: "auto", label: prerequisite ? `Open blocking ticket ${id}: ${prerequisite.title}` : `Missing blocking ticket ${id}` })
+              .min_w(0).max_w("100%").px(0).py(2).whitespace_normal().text_size(10).text_color(t.accent).bg("#00000000")
+              .tooltip(prerequisite?.title ?? "This prerequisite is missing. Refresh or correct the canonical record.")))
+          .child(ticketStateBadge(state, t, "Unavailable"));
       }))));
   return v_flex().id(`record-header:${record.ref}`).flex_none().min_h(0).h(Math.min(view.headerContentHeight ?? maximumHeight, maximumHeight)).overflow_y_scrollbar().child(content);
 }
