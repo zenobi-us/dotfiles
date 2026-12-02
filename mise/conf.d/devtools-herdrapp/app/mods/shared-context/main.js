@@ -9,7 +9,7 @@ import { currentLocation, initObservation, scheduleObservation, startRefreshReso
 import { targetKey, RefreshQueue } from "./refresh-model.js";
 import { loadPreferences, DEFAULTS } from "./preferences.js";
 import { dependencyRows, revealPath, itemType } from "./tree.js";
-import { button, icon, note, select, typeColor, typeIcon } from "./ui.js";
+import { button, icon, note, select, typeColor, typeIcon, ticketStateBadge } from "./ui.js";
 import { graphView, initGraphMenu, renderGraphMenu } from "./graph-view.js";
 import { compactHeader } from "./header.js";
 import { initHeaderControls, clearHeaderControls, renderHeaderReason } from "./header-controls.js";
@@ -26,8 +26,6 @@ import { agentActivitySummary } from "./agent-model.js";
 
 import { openMetadata, initMetadata, renderMetadata } from "./metadata.js";
 import { openSettings, initSettings, renderSettings } from "./settings.js";
-function statusColor(value, t) { return value === "READY" ? t.ansi4 : value === "DONE" ? t.ansi2 : ["REVIEW", "FIX", "FINISH", "SUBMIT"].includes(value) ? t.ansi3 : ["ERROR", "BLOCKED", "UNKNOWN"].includes(value) ? t.blocked : t.dim; }
-function stateIcon(state) { return state === "READY" ? "▷" : state === "DONE" ? "✓" : ["BLOCKED", "ERROR", "UNKNOWN"].includes(state) ? "⊘" : "◉"; }
 
 export default class SharedContext extends View {
   init(_given, cx) {
@@ -503,7 +501,7 @@ export default class SharedContext extends View {
             .child(h_flex().pl(23).gap(7).items_center().min_w(0).child(div().flex_1().min_w(0).truncate().text_size(10).text_color(t.muted).child(row.record.id))
               .when(liveAgents.length > 0, el => el.child(agentDots(`tree-live-agents:${row.path}`, liveAgents, this.preferences.motion, t)))
               .when(Boolean(row.stale), el => el.child(div().flex_none().text_size(10).text_color(t.ansi3).child("stale")))
-              .when(!group, el => el.child(div().flex_none().text_size(10).text_color(row.state ? statusColor(row.state, t) : t.dim).child(row.state ? `${stateIcon(row.state)} ${row.state}` : `${row.children} tickets`)))
+              .when(!group, el => el.child(ticketStateBadge(row.state, t, `${row.children} tickets`)))
               .when(Boolean(row.reference), el => el.child(div().text_color(t.accent).child("↗"))))
             .when(group, el => el.child(v_flex().w_full().min_w(0).pl(23).child(initiativeProgressRow(this.progress.get(row.record.id), t))))))
         .when(group, el => el.child(button(`initiative-graph:${row.record.id}`, "⑂", (_event, cx) => { cx.stop_propagation(); this.openInitiativeGraph(row.record, cx); }, { label: `Open dependency graph for ${row.record.title}`, disabled }).w(28).px(0).text_color(typeColor("initiative", t)).tooltip("Initiative dependency graph")));

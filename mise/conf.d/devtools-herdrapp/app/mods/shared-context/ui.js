@@ -5,6 +5,11 @@ import { theme } from "herdr";
 export function icon(name, size = 14) { return svg(`mods/shared-context/icons/${name}.svg`).size(size).flex_none(); }
 export function typeColor(type, t) { return ({ initiative: t.ansi5, ticket: t.ansi4, prototype: t.ansi3, research: t.ansi6, planning: t.ansi13, record: t.ansi14 })[type] ?? t.muted; }
 export function typeIcon(type) { return ({ initiative: "◇", ticket: "▤", prototype: "△", research: "⌕", planning: "▱", record: "▧" })[type] ?? "▧"; }
+export function ticketStateBadge(state, t, fallback = "") {
+  const color = state === "READY" ? t.ansi4 : state === "DONE" ? t.ansi2 : ["REVIEW", "FIX", "FINISH", "SUBMIT"].includes(state) ? t.ansi3 : ["ERROR", "BLOCKED", "UNKNOWN"].includes(state) ? t.blocked : t.dim;
+  const symbol = state === "READY" ? "▷" : state === "DONE" ? "✓" : ["BLOCKED", "ERROR", "UNKNOWN"].includes(state) ? "⊘" : "◉";
+  return div().flex_none().text_size(10).text_color(color).child(state ? `${symbol} ${state}` : fallback);
+}
 export function button(id, label, action, options = {}) {
   const t = theme(), disabled = Boolean(options.disabled);
   return Button.new(id).h(options.height ?? 32).px(8).rounded(0).bg(options.primary && !disabled ? t.solid : t.raised).text_color(disabled ? t.dim : options.primary ? t.solid_foreground : t.muted).text_size(13).font_family("JetBrains Mono").disabled(disabled).accessibility_label(options.label ?? label).on_click(action).child(label);
