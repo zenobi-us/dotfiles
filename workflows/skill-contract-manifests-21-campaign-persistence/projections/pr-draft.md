@@ -1,10 +1,22 @@
 ---
 schemaVersion: worktree-pr-draft/v1
 workflow_id: skill-contract-manifests-21-campaign-persistence
-receipt_id: fix-complete-0058
+receipt_id: review-complete-0061
 source_commit: 609b04badea598883fa7b5aab6292748c7161517
 source_tree: 6e70e07e52df1efd65616f7cbcfdc7aa92954260
 ---
+# Campaign persistence review — attempt 10
+
+Current verdict: SUCCESS for source `609b04badea598883fa7b5aab6292748c7161517`, tree `6e70e07e52df1efd65616f7cbcfdc7aa92954260`, against exact base `ce27d24c681f9e1fab94409ea30eb0fbaa52de85`. Standards: zero findings. Spec: zero findings. The full 13-file feature was reviewed. No current blocking finding remains.
+
+The owner suite passed 15 tests and 5,276 assertions. Public manifest validation and both campaign definition resolutions passed. Actual commands covered current/historical reads, exact authorized updates, rejection preservation, upgrade and packaged operation. The first reviewer smoke selected an overbroad hooks range in eight assertions. Those operations correctly rejected. A separate corrected eight-command/eight-check proof passed without source changes. The original trace remains immutable. Independent parent smoke passed 176 commands and 168 checks, including all four invalid/valid scalar boundaries and both accepted versions.
+
+[Review artifact](../artifacts/reviews/review-review-0060.md), [review result](../events/review-0060.yaml), [parent completion](../events/review-complete-0061.yaml), [corrected hooks proof](../artifacts/evidence/review-0060/hooks-smoke-corrected.json), [parent command proof](../artifacts/evidence/parent-review-smoke-0061.json), [acceptance and lifecycle](../artifacts/evidence/parent-review-verification-0061.json).
+
+All 172 earlier immutable objects retain their checksums. Both independent axes and main reviewer were acknowledged and closed, with registered shutdown confirmed. Source remains exact and clean. No merge, push, claim change or ticket completion. Integration remains separate under the current squash/direct policy. Known TypeScript/LSP prerequisites remain unavailable.
+
+## Retained source-bound history
+
 # Campaign persistence fix — P-012
 
 State: FIXED for selected P-012 only. No current formal SUCCESS or merge approval.

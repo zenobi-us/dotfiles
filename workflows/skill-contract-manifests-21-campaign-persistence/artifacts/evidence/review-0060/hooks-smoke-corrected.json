@@ -1,0 +1,181 @@
+{
+  "source_commit": "609b04badea598883fa7b5aab6292748c7161517",
+  "source_tree": "6e70e07e52df1efd65616f7cbcfdc7aa92954260",
+  "execution": {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "/tmp/review-0060-hooks.ts",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence",
+      "/tmp/review-0060-hooks-result.json"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence",
+    "stdout": "{\"commands\":8,\"checks\":8,\"failures\":[]}\n",
+    "stderr": "",
+    "exit_code": 0
+  },
+  "harness_source": "import {mkdtemp,writeFile,readFile,rm} from 'node:fs/promises';import {tmpdir} from 'node:os';import {join} from 'node:path';\nconst source=process.argv[2],skill=join(source,'mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm'),root=await mkdtemp(join(tmpdir(),'review0060-hooks-'));const logs:any[]=[],checks:any[]=[];const env={...process.env,TTRPG_CAMPAIGNS:root};function run(argv:string[]){const p=Bun.spawnSync(argv,{cwd:source,env});const r={argv,cwd:source,exit_code:p.exitCode,stdout:p.stdout.toString(),stderr:p.stderr.toString()};logs.push(r);return r;}try{for(const version of ['v1','v2']){const original=JSON.parse(run(['mise','exec','--','mq','--allow-http-import','-I','raw','-F','json','import \"github.com/harehare/okf.mq\" | .',join(skill,`examples/campaign-${version}.md`)]).stdout);const start=original.indexOf('## Next Session Hooks\\n')+'## Next Session Hooks\\n'.length,next=original.indexOf('\\n## ',start),end=next<0?original.length:next+1,expected=original.slice(start,end),text='\\nAuthorized hook\\n';const path=join(root,`${version}.md`),request=join(root,'request.json');await writeFile(path,original);await writeFile(request,JSON.stringify({section:'Next Session Hooks',expected,text}));const command=[process.execPath,'--install=fallback',join(skill,'scripts/campaign.ts')];const wanted=(version==='v1'?'<!-- schemaVersion: ttrpg-campaign/v2 -->\\n':'')+original.slice(0,start)+text+original.slice(end);checks.push({passed:run([...command,'update',version,request]).exit_code===0,label:`${version} exact hooks update`},{passed:await readFile(path,'utf8')===wanted,label:`${version} preserves actual GM Notes suffix`},{passed:run([...command,'read',version,'--gm']).stdout===wanted,label:`${version} exact GM reload`},{passed:run([...command,'update',version,request]).exit_code===1&&await readFile(path,'utf8')===wanted,label:`${version} stale unchanged`});}}finally{await rm(root,{recursive:true,force:true});}await writeFile(process.argv[3],JSON.stringify({commands:logs,checks,failures:checks.filter(x=>!x.passed)},null,2));console.log(JSON.stringify({commands:logs.length,checks:checks.length,failures:checks.filter(x=>!x.passed)}));process.exitCode=checks.some(x=>!x.passed)?1:0;\n",
+  "result": {
+    "commands": [
+      {
+        "argv": [
+          "mise",
+          "exec",
+          "--",
+          "mq",
+          "--allow-http-import",
+          "-I",
+          "raw",
+          "-F",
+          "json",
+          "import \"github.com/harehare/okf.mq\" | .",
+          "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/examples/campaign-v1.md"
+        ],
+        "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence",
+        "exit_code": 0,
+        "stdout": "\"# Ash Harbour - Session Summary\\n\\n**Character:** [Name]\\n**Location:** [Current place]\\n**Session:** [X]\\n**Universe:** [Name or \\\"Custom\\\"]\\n**Adult Mode:** disabled\\n\\n## Current Situation\\n[Brief recap of what just happened]\\n\\n<!-- INTERNAL_STATE\\nGAUGES:\\n  stress: [0-100]\\n  fragmentation: [0-100]\\n  morality: [-100 to +100]\\n  desire: [0-100 or N/A]\\n\\nSETTINGS:\\n  adult_mode: false\\n  last_saved: [ISO timestamp]\\n-->\\n\\n## Player Character\\n<!-- PC_START -->\\n**Name:** [Name]\\n**Origin:** [Background]\\n**Appearance:** [Visual identity]\\n**Motivation:** [Drive]\\n**Moral Line:** [Won't cross]\\n**Hidden Weakness:** [Vulnerability]\\n<!-- PC_END -->\\n\\n## World State\\n<!-- FACTION_START -->\\n- **[Faction]** | Power: [X]/10 | Attitude: [Hostile/Neutral/Friendly] | Territory: [Area]\\n<!-- FACTION_END -->\\n\\n## Companions\\n<!-- COMPANION_START -->\\n- **[Name]** | Trust: [X]/10 | Status: [Alive/Injured/Missing] | Location: [With player/Elsewhere]\\n  - Last interaction: [Note]\\n  - Hidden agenda: [What player doesn't know]\\n<!-- COMPANION_END -->\\n\\n## NPC-NPC Relationships\\n<!-- NPC_NPC_START -->\\n- **[NPC A]** ↔ **[NPC B]**: [Type] - [Note]\\n<!-- NPC_NPC_END -->\\n\\n## Locations Discovered\\n<!-- LOCATION_START -->\\n- **[Location]** | Status: [Safe/Dangerous/Unknown] | Owner: [Faction/NPC]\\n  - NPCs present: [Who]\\n  - Secrets: [Undiscovered]\\n<!-- LOCATION_END -->\\n\\n## Active Objectives\\n<!-- QUEST_START -->\\n- **[Objective]** | Type: [Main/Side/Personal] | Status: [Active/Complete/Failed]\\n  - Goal: [What]\\n  - Stakes: [What's at risk]\\n  - Progress: [Current state]\\n<!-- QUEST_END -->\\n\\n## Inventory & Resources\\n<!-- INVENTORY_START -->\\n**Currency:** [Amount]\\n**Key Items:** [List with significance]\\n**Weapons/Gear:** [Equipment and condition]\\n<!-- INVENTORY_END -->\\n\\n## Key Decisions & Consequences\\n<!-- CONSEQUENCE_START -->\\n1. **[Decision]**\\n   - World: [Effect]\\n   - Relationships: [Effect]\\n   - Delayed: [What comes next]\\n<!-- CONSEQUENCE_END -->\\n\\n## Pending Consequences\\n<!-- DELAYED_START -->\\n- **Session [X]:** [Trigger] → [Effect]\\n<!-- DELAYED_END -->\\n\\n## Safety Settings\\n**Lines:** [Topics never included]\\n**Veils:** [Topics off-screen only]\\n\\n## Next Session Hooks\\n- [Unresolved threat]\\n- [Opportunity]\\n- [Character thread]\\n- [Approaching consequence]\\n\\n## GM Notes\\nThe temple schema: seven doors surround a pit.\\n\"\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+          "--install=fallback",
+          "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+          "update",
+          "v1",
+          "/tmp/review0060-hooks-mBTVj4/request.json"
+        ],
+        "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence",
+        "exit_code": 0,
+        "stdout": "Campaign saved.\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+          "--install=fallback",
+          "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+          "read",
+          "v1",
+          "--gm"
+        ],
+        "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence",
+        "exit_code": 0,
+        "stdout": "<!-- schemaVersion: ttrpg-campaign/v2 -->\n# Ash Harbour - Session Summary\n\n**Character:** [Name]\n**Location:** [Current place]\n**Session:** [X]\n**Universe:** [Name or \"Custom\"]\n**Adult Mode:** disabled\n\n## Current Situation\n[Brief recap of what just happened]\n\n<!-- INTERNAL_STATE\nGAUGES:\n  stress: [0-100]\n  fragmentation: [0-100]\n  morality: [-100 to +100]\n  desire: [0-100 or N/A]\n\nSETTINGS:\n  adult_mode: false\n  last_saved: [ISO timestamp]\n-->\n\n## Player Character\n<!-- PC_START -->\n**Name:** [Name]\n**Origin:** [Background]\n**Appearance:** [Visual identity]\n**Motivation:** [Drive]\n**Moral Line:** [Won't cross]\n**Hidden Weakness:** [Vulnerability]\n<!-- PC_END -->\n\n## World State\n<!-- FACTION_START -->\n- **[Faction]** | Power: [X]/10 | Attitude: [Hostile/Neutral/Friendly] | Territory: [Area]\n<!-- FACTION_END -->\n\n## Companions\n<!-- COMPANION_START -->\n- **[Name]** | Trust: [X]/10 | Status: [Alive/Injured/Missing] | Location: [With player/Elsewhere]\n  - Last interaction: [Note]\n  - Hidden agenda: [What player doesn't know]\n<!-- COMPANION_END -->\n\n## NPC-NPC Relationships\n<!-- NPC_NPC_START -->\n- **[NPC A]** ↔ **[NPC B]**: [Type] - [Note]\n<!-- NPC_NPC_END -->\n\n## Locations Discovered\n<!-- LOCATION_START -->\n- **[Location]** | Status: [Safe/Dangerous/Unknown] | Owner: [Faction/NPC]\n  - NPCs present: [Who]\n  - Secrets: [Undiscovered]\n<!-- LOCATION_END -->\n\n## Active Objectives\n<!-- QUEST_START -->\n- **[Objective]** | Type: [Main/Side/Personal] | Status: [Active/Complete/Failed]\n  - Goal: [What]\n  - Stakes: [What's at risk]\n  - Progress: [Current state]\n<!-- QUEST_END -->\n\n## Inventory & Resources\n<!-- INVENTORY_START -->\n**Currency:** [Amount]\n**Key Items:** [List with significance]\n**Weapons/Gear:** [Equipment and condition]\n<!-- INVENTORY_END -->\n\n## Key Decisions & Consequences\n<!-- CONSEQUENCE_START -->\n1. **[Decision]**\n   - World: [Effect]\n   - Relationships: [Effect]\n   - Delayed: [What comes next]\n<!-- CONSEQUENCE_END -->\n\n## Pending Consequences\n<!-- DELAYED_START -->\n- **Session [X]:** [Trigger] → [Effect]\n<!-- DELAYED_END -->\n\n## Safety Settings\n**Lines:** [Topics never included]\n**Veils:** [Topics off-screen only]\n\n## Next Session Hooks\n\nAuthorized hook\n## GM Notes\nThe temple schema: seven doors surround a pit.\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+          "--install=fallback",
+          "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+          "update",
+          "v1",
+          "/tmp/review0060-hooks-mBTVj4/request.json"
+        ],
+        "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence",
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n"
+      },
+      {
+        "argv": [
+          "mise",
+          "exec",
+          "--",
+          "mq",
+          "--allow-http-import",
+          "-I",
+          "raw",
+          "-F",
+          "json",
+          "import \"github.com/harehare/okf.mq\" | .",
+          "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/examples/campaign-v2.md"
+        ],
+        "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence",
+        "exit_code": 0,
+        "stdout": "\"<!-- schemaVersion: ttrpg-campaign/v2 -->\\n# Ash Harbour - Session Summary\\n\\n**Character:** [Name]\\n**Location:** [Current place]\\n**Session:** [X]\\n**Universe:** [Name or \\\"Custom\\\"]\\n**Adult Mode:** disabled\\n\\n## Current Situation\\n[Brief recap of what just happened]\\n\\n<!-- INTERNAL_STATE\\nGAUGES:\\n  stress: [0-100]\\n  fragmentation: [0-100]\\n  morality: [-100 to +100]\\n  desire: [0-100 or N/A]\\n\\nSETTINGS:\\n  adult_mode: false\\n  last_saved: [ISO timestamp]\\n-->\\n\\n## Player Character\\n<!-- PC_START -->\\n**Name:** [Name]\\n**Origin:** [Background]\\n**Appearance:** [Visual identity]\\n**Motivation:** [Drive]\\n**Moral Line:** [Won't cross]\\n**Hidden Weakness:** [Vulnerability]\\n<!-- PC_END -->\\n\\n## World State\\n<!-- FACTION_START -->\\n- **[Faction]** | Power: [X]/10 | Attitude: [Hostile/Neutral/Friendly] | Territory: [Area]\\n<!-- FACTION_END -->\\n\\n## Companions\\n<!-- COMPANION_START -->\\n- **[Name]** | Trust: [X]/10 | Status: [Alive/Injured/Missing] | Location: [With player/Elsewhere]\\n  - Last interaction: [Note]\\n  - Hidden agenda: [What player doesn't know]\\n<!-- COMPANION_END -->\\n\\n## NPC-NPC Relationships\\n<!-- NPC_NPC_START -->\\n- **[NPC A]** ↔ **[NPC B]**: [Type] - [Note]\\n<!-- NPC_NPC_END -->\\n\\n## Locations Discovered\\n<!-- LOCATION_START -->\\n- **[Location]** | Status: [Safe/Dangerous/Unknown] | Owner: [Faction/NPC]\\n  - NPCs present: [Who]\\n  - Secrets: [Undiscovered]\\n<!-- LOCATION_END -->\\n\\n## Active Objectives\\n<!-- QUEST_START -->\\n- **[Objective]** | Type: [Main/Side/Personal] | Status: [Active/Complete/Failed]\\n  - Goal: [What]\\n  - Stakes: [What's at risk]\\n  - Progress: [Current state]\\n<!-- QUEST_END -->\\n\\n## Inventory & Resources\\n<!-- INVENTORY_START -->\\n**Currency:** [Amount]\\n**Key Items:** [List with significance]\\n**Weapons/Gear:** [Equipment and condition]\\n<!-- INVENTORY_END -->\\n\\n## Key Decisions & Consequences\\n<!-- CONSEQUENCE_START -->\\n1. **[Decision]**\\n   - World: [Effect]\\n   - Relationships: [Effect]\\n   - Delayed: [What comes next]\\n<!-- CONSEQUENCE_END -->\\n\\n## Pending Consequences\\n<!-- DELAYED_START -->\\n- **Session [X]:** [Trigger] → [Effect]\\n<!-- DELAYED_END -->\\n\\n## Safety Settings\\n**Lines:** [Topics never included]\\n**Veils:** [Topics off-screen only]\\n\\n## Next Session Hooks\\n- [Unresolved threat]\\n- [Opportunity]\\n- [Character thread]\\n- [Approaching consequence]\\n\\n## GM Notes\\nThe temple schema: seven doors surround a pit.\\n\"\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+          "--install=fallback",
+          "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+          "update",
+          "v2",
+          "/tmp/review0060-hooks-mBTVj4/request.json"
+        ],
+        "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence",
+        "exit_code": 0,
+        "stdout": "Campaign saved.\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+          "--install=fallback",
+          "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+          "read",
+          "v2",
+          "--gm"
+        ],
+        "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence",
+        "exit_code": 0,
+        "stdout": "<!-- schemaVersion: ttrpg-campaign/v2 -->\n# Ash Harbour - Session Summary\n\n**Character:** [Name]\n**Location:** [Current place]\n**Session:** [X]\n**Universe:** [Name or \"Custom\"]\n**Adult Mode:** disabled\n\n## Current Situation\n[Brief recap of what just happened]\n\n<!-- INTERNAL_STATE\nGAUGES:\n  stress: [0-100]\n  fragmentation: [0-100]\n  morality: [-100 to +100]\n  desire: [0-100 or N/A]\n\nSETTINGS:\n  adult_mode: false\n  last_saved: [ISO timestamp]\n-->\n\n## Player Character\n<!-- PC_START -->\n**Name:** [Name]\n**Origin:** [Background]\n**Appearance:** [Visual identity]\n**Motivation:** [Drive]\n**Moral Line:** [Won't cross]\n**Hidden Weakness:** [Vulnerability]\n<!-- PC_END -->\n\n## World State\n<!-- FACTION_START -->\n- **[Faction]** | Power: [X]/10 | Attitude: [Hostile/Neutral/Friendly] | Territory: [Area]\n<!-- FACTION_END -->\n\n## Companions\n<!-- COMPANION_START -->\n- **[Name]** | Trust: [X]/10 | Status: [Alive/Injured/Missing] | Location: [With player/Elsewhere]\n  - Last interaction: [Note]\n  - Hidden agenda: [What player doesn't know]\n<!-- COMPANION_END -->\n\n## NPC-NPC Relationships\n<!-- NPC_NPC_START -->\n- **[NPC A]** ↔ **[NPC B]**: [Type] - [Note]\n<!-- NPC_NPC_END -->\n\n## Locations Discovered\n<!-- LOCATION_START -->\n- **[Location]** | Status: [Safe/Dangerous/Unknown] | Owner: [Faction/NPC]\n  - NPCs present: [Who]\n  - Secrets: [Undiscovered]\n<!-- LOCATION_END -->\n\n## Active Objectives\n<!-- QUEST_START -->\n- **[Objective]** | Type: [Main/Side/Personal] | Status: [Active/Complete/Failed]\n  - Goal: [What]\n  - Stakes: [What's at risk]\n  - Progress: [Current state]\n<!-- QUEST_END -->\n\n## Inventory & Resources\n<!-- INVENTORY_START -->\n**Currency:** [Amount]\n**Key Items:** [List with significance]\n**Weapons/Gear:** [Equipment and condition]\n<!-- INVENTORY_END -->\n\n## Key Decisions & Consequences\n<!-- CONSEQUENCE_START -->\n1. **[Decision]**\n   - World: [Effect]\n   - Relationships: [Effect]\n   - Delayed: [What comes next]\n<!-- CONSEQUENCE_END -->\n\n## Pending Consequences\n<!-- DELAYED_START -->\n- **Session [X]:** [Trigger] → [Effect]\n<!-- DELAYED_END -->\n\n## Safety Settings\n**Lines:** [Topics never included]\n**Veils:** [Topics off-screen only]\n\n## Next Session Hooks\n\nAuthorized hook\n## GM Notes\nThe temple schema: seven doors surround a pit.\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+          "--install=fallback",
+          "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+          "update",
+          "v2",
+          "/tmp/review0060-hooks-mBTVj4/request.json"
+        ],
+        "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence",
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n"
+      }
+    ],
+    "checks": [
+      {
+        "passed": true,
+        "label": "v1 exact hooks update"
+      },
+      {
+        "passed": true,
+        "label": "v1 preserves actual GM Notes suffix"
+      },
+      {
+        "passed": true,
+        "label": "v1 exact GM reload"
+      },
+      {
+        "passed": true,
+        "label": "v1 stale unchanged"
+      },
+      {
+        "passed": true,
+        "label": "v2 exact hooks update"
+      },
+      {
+        "passed": true,
+        "label": "v2 preserves actual GM Notes suffix"
+      },
+      {
+        "passed": true,
+        "label": "v2 exact GM reload"
+      },
+      {
+        "passed": true,
+        "label": "v2 stale unchanged"
+      }
+    ],
+    "failures": []
+  }
+}
