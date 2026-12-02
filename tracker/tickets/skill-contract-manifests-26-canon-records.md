@@ -7,7 +7,7 @@ sequence: 26
 title: Adopt contracts in canon source records
 triage: ready-for-agent
 type: enhancement
-work_status: "claimed"
+work_status: "completed"
 ---
 
 ## What to build
@@ -53,3 +53,9 @@ Verdict: FAILURE. Reviewed commit: ea1bf1cb80b20d16ddaa1cb9b59798aefac1983b. Rev
 Verdict: SUCCESS. Reviewed commit: 394a4d98d2a170db1c884c145d4d8bd8d5362b64. Reviewed tree: 58f29cf94623c4c3902f570a388a2c62f06fceb1. Timestamp: 2026-12-02T14:35:30.612Z.
 
 [Immutable review](../../workflows/skill-contract-manifests-26-canon-records/artifacts/reviews/review-review-0011.md).
+
+### Published integration
+
+Completed after independent SUCCESS review [review-0011](../../workflows/skill-contract-manifests-26-canon-records/artifacts/reviews/review-review-0011.md) and candidate-bound validation on squash 8339c81c3aa15d77279cc1c5dc83fd7d6f45a77d, published to origin/master.
+
+[Publication checkpoint](../../workflows/skill-contract-manifests-26-canon-records/events/finish-pushed-0016.yaml). Owned source and candidate cleanup remains pending until the terminal finish receipt.
