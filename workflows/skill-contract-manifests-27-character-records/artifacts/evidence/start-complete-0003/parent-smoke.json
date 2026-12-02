@@ -1,0 +1,77 @@
+{
+  "source_commit": "da268f2e4de6f1e3c54f7a7ccb81049072247465",
+  "source_tree": "595e6e1629f7c168efe4980e05dc3435963fb252",
+  "commands": [
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/scripts/router.ts",
+        "read",
+        "/tmp/character-parent-smoke-6OOBS3/historical.md"
+      ],
+      "stdout": "{\n  \"contract\": \"character-record/v1\",\n  \"metadata\": {\n    \"id\": \"character.mara-vale\",\n    \"kind\": \"character\",\n    \"name\": \"Mara Vale\",\n    \"status\": \"draft\",\n    \"canon\": \"original\",\n    \"custom\": {\n      \"source\": \"notebook:12\",\n      \"debt\": \"Ira holds the key\"\n    }\n  },\n  \"body\": \"## Identity\\nMara keeps the harbour signal station.\\n\\n## Character engine\\nShe wants to reopen the harbour. She fears abandoning another crew.\\n\\n## Backstory\\nThe flood stranded her sister. Mara believes she left too soon.\\nSee [the flood](../timeline/flood.md).\\n\\n## Relationships\\n[Ira](ira.md) can repair the radio but wants a public apology.\\n\\n## Voice and behavior\\nMara gives short instructions. Under pressure, she asks who is still outside.\\n\\n## Personal arc\\nShe must choose between waiting for everyone and saving those already aboard.\\n\\n## Story links\\n[The last signal](../stories/last-signal.md)\\n\\n\"\n}\n",
+      "stderr": "",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/scripts/router.ts",
+        "append-note",
+        "/tmp/character-parent-smoke-6OOBS3/historical.md",
+        "/tmp/character-parent-smoke-6OOBS3/request.json"
+      ],
+      "stdout": "{\"artifact\":\"/tmp/character-parent-smoke-6OOBS3/historical.md\",\"changed\":true,\"from\":\"character-record/v1\",\"to\":\"character-record/v2\",\"status\":\"completed\"}\n",
+      "stderr": "",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/scripts/router.ts",
+        "read",
+        "/tmp/character-parent-smoke-6OOBS3/historical.md"
+      ],
+      "stdout": "{\n  \"contract\": \"character-record/v2\",\n  \"metadata\": {\n    \"schemaVersion\": \"character-record/v2\",\n    \"id\": \"character.mara-vale\",\n    \"kind\": \"character\",\n    \"name\": \"Mara Vale\",\n    \"status\": \"draft\",\n    \"canon\": \"original\",\n    \"custom\": {\n      \"source\": \"notebook:12\",\n      \"debt\": \"Ira holds the key\"\n    }\n  },\n  \"body\": \"## Identity\\nMara keeps the harbour signal station.\\n\\n## Character engine\\nShe wants to reopen the harbour. She fears abandoning another crew.\\n\\n## Backstory\\nThe flood stranded her sister. Mara believes she left too soon.\\nSee [the flood](../timeline/flood.md).\\n\\n## Relationships\\n[Ira](ira.md) can repair the radio but wants a public apology.\\n\\n## Voice and behavior\\nMara gives short instructions. Under pressure, she asks who is still outside.\\n\\n## Personal arc\\nShe must choose between waiting for everyone and saving those already aboard.\\n\\n## Story links\\n[The last signal](../stories/last-signal.md)\\n\\n\\nApproved parent smoke: Mara refuses Ira’s bargain without abandoning the ferry.\\n\"\n}\n",
+      "stderr": "",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/scripts/router.ts",
+        "create",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/examples/current.md",
+        "/tmp/character-parent-smoke-6OOBS3/current.md"
+      ],
+      "stdout": "{\"created\":\"/tmp/character-parent-smoke-6OOBS3/current.md\",\"contract\":\"character-record/v2\"}\n",
+      "stderr": "",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/scripts/router.ts",
+        "create",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/examples/current.md",
+        "/tmp/character-parent-smoke-6OOBS3/current.md"
+      ],
+      "stdout": "",
+      "stderr": "EEXIST: file already exists, open '/tmp/character-parent-smoke-6OOBS3/current.md'\n",
+      "exit_code": 1
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/scripts/router.ts",
+        "append-note",
+        "/tmp/character-parent-smoke-6OOBS3/current.md",
+        "/tmp/character-parent-smoke-6OOBS3/invalid.json"
+      ],
+      "stdout": "",
+      "stderr": "append-note requires only a nonblank note string.\n",
+      "exit_code": 1
+    }
+  ],
+  "checks": [
+    "Historical read preserved bytes",
+    "Historical authorised append upgraded declared identity and preserved every original metadata field and full body",
+    "Current creation passed",
+    "Existing current destination refused byte-identically",
+    "Invalid current mutation refused byte-identically"
+  ]
+}

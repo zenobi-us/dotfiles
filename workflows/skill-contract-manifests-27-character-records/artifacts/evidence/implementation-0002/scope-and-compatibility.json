@@ -1,0 +1,48 @@
+{
+  "source_commit": "da268f2e4de6f1e3c54f7a7ccb81049072247465",
+  "source_tree": "595e6e1629f7c168efe4980e05dc3435963fb252",
+  "authoritative_ticket": "tracker/tickets/skill-contract-manifests-27-character-records.md",
+  "evidence_pin": "32f03b1de98d9a5de018ab21106e22fbc6395c65",
+  "approved_group": "owner-request-10",
+  "original_request_index": 23,
+  "assessment_sha256": "0e884e1462725776b786c6e486de0bc0d949bab2e49e3e3618ca7be5a57869ae",
+  "producer_evidence": [
+    "SKILL.md#facet-storage",
+    "SKILL.md#character-record"
+  ],
+  "consumer_evidence": [
+    "SKILL.md#repository-anchors",
+    "SKILL.md#process",
+    "references/causal-backstory.md",
+    "references/dialogue-as-action.md",
+    "continuity-keeper/SKILL.md",
+    "story-architect/SKILL.md"
+  ],
+  "boundary": "Only owner fallback character facet metadata has an independent persistent identity. Dialogue and backstory references define prose design rules, not separate wire formats. Character body, links and unknown authored YAML stay opaque and byte-preserved. Repository-specific templates remain under their existing owner; this slice declares no narrative-workspace, canon-source or timeline contract support.",
+  "compatibility": "Produces character-record/v2 only. Accepts current v2 and exactly the unversioned historical fallback detected as character-record/v1. Explicit v1 labels were not a historical output and are refused. One declared lossless upgrade inserts the v2 identity before authorised append-note or explicit upgrade. Read-only access never converts.",
+  "limitations": [
+    "The owning automated mutation appends an authorised note; it does not rewrite authored prose or silently change voice, relationships, fate, or local templates.",
+    "Language-server diagnostics were unavailable: all typescript-language-server instances failed. Runtime commands and the complete owner regression suite passed.",
+    "Initial direct helper tests could not resolve pinned package imports under bun test. Permanent tests now exercise the actual mise-shebang owner CLI; no dependency installation changed the source tree."
+  ],
+  "changed_files": [
+    "mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json",
+    "mise/conf.d/devtools-agent/bundles/writing/.claude-plugin/plugin.json",
+    "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/SKILL.md",
+    "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/contracts.json",
+    "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/examples/current.md",
+    "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/examples/historical.md",
+    "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/references/character-record-v1.schema.json",
+    "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/references/character-record-v2.schema.json",
+    "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/references/upgrade-character-v1-v2.txt",
+    "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/scripts/owner.ts",
+    "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/scripts/records.test.ts",
+    "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/scripts/records.ts",
+    "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/scripts/router.ts"
+  ],
+  "metadata_hooks": {
+    "mise/conf.d/devtools-agent/bundles/writing/.claude-plugin/plugin.json": "0.1.4",
+    "mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json": "writing 0.1.4"
+  },
+  "open_questions": []
+}

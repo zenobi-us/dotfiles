@@ -1,0 +1,369 @@
+{
+  "status": "passed",
+  "checks": [
+    {
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer"
+      ],
+      "cwd": "/tmp/character-owner-smoke-hwzfr976",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "{\n  \"manifest\": {\n    \"schemaVersion\": \"skill-contract-manifest/v1\",\n    \"produces\": [\n      \"character-record/v2\"\n    ],\n    \"accepts\": [\n      \"character-record/v1\",\n      \"character-record/v2\"\n    ],\n    \"contracts\": {\n      \"character-record/v1\": \"file:references/character-record-v1.schema.json\",\n      \"character-record/v2\": \"file:references/character-record-v2.schema.json\"\n    },\n    \"upgrades\": [\n      {\n        \"from\": \"character-record/v1\",\n        \"to\": \"character-record/v2\",\n        \"procedure\": \"file:references/upgrade-character-v1-v2.txt\"\n      }\n    ]\n  },\n  \"definitions\": {\n    \"character-record/v1\": {\n      \"reference\": \"file:references/character-record-v1.schema.json\",\n      \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/references/character-record-v1.schema.json\",\n      \"content\": \"{\\n  \\\"$schema\\\": \\\"http://json-schema.org/draft-07/schema#\\\",\\n  \\\"title\\\": \\\"Character record v1\\\",\\n  \\\"description\\\": \\\"Historical unversioned owner fallback facet metadata. Repository-specific templates are not inferred.\\\",\\n  \\\"type\\\": \\\"object\\\",\\n  \\\"required\\\": [\\n    \\\"metadata\\\",\\n    \\\"body\\\"\\n  ],\\n  \\\"additionalProperties\\\": false,\\n  \\\"properties\\\": {\\n    \\\"metadata\\\": {\\n      \\\"type\\\": \\\"object\\\",\\n      \\\"required\\\": [\\n        \\\"id\\\",\\n        \\\"kind\\\",\\n        \\\"name\\\",\\n        \\\"status\\\",\\n        \\\"canon\\\"\\n      ],\\n      \\\"properties\\\": {\\n        \\\"schema\\\": false,\\n        \\\"schema_version\\\": false,\\n        \\\"contract\\\": false,\\n        \\\"contractVersion\\\": false,\\n        \\\"immutable\\\": { \\\"type\\\": \\\"boolean\\\" },\\n        \\\"id\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"pattern\\\": \\\"^character\\\\\\\\.[a-z0-9]+(?:-[a-z0-9]+)*$\\\"\\n        },\\n        \\\"kind\\\": {\\n          \\\"const\\\": \\\"character\\\"\\n        },\\n        \\\"name\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n        },\\n        \\\"status\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n        },\\n        \\\"canon\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n        }\\n      },\\n      \\\"additionalProperties\\\": true,\\n      \\\"not\\\": {\\n        \\\"required\\\": [\\n          \\\"schemaVersion\\\"\\n        ]\\n      }\\n    },\\n    \\\"body\\\": {\\n      \\\"type\\\": \\\"string\\\"\\n    }\\n  }\\n}\\n\"\n    },\n    \"character-record/v2\": {\n      \"reference\": \"file:references/character-record-v2.schema.json\",\n      \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/references/character-record-v2.schema.json\",\n      \"content\": \"{\\n  \\\"$schema\\\": \\\"http://json-schema.org/draft-07/schema#\\\",\\n  \\\"title\\\": \\\"Character record v2\\\",\\n  \\\"description\\\": \\\"Owner fallback facet metadata. Body is opaque authored Markdown; backstory, dialogue, relationships and links retain their authored form.\\\",\\n  \\\"type\\\": \\\"object\\\",\\n  \\\"required\\\": [\\n    \\\"metadata\\\",\\n    \\\"body\\\"\\n  ],\\n  \\\"additionalProperties\\\": false,\\n  \\\"properties\\\": {\\n    \\\"metadata\\\": {\\n      \\\"type\\\": \\\"object\\\",\\n      \\\"required\\\": [\\n        \\\"id\\\",\\n        \\\"kind\\\",\\n        \\\"name\\\",\\n        \\\"status\\\",\\n        \\\"canon\\\",\\n        \\\"schemaVersion\\\"\\n      ],\\n      \\\"properties\\\": {\\n        \\\"schema\\\": false,\\n        \\\"schema_version\\\": false,\\n        \\\"contract\\\": false,\\n        \\\"contractVersion\\\": false,\\n        \\\"immutable\\\": { \\\"type\\\": \\\"boolean\\\" },\\n        \\\"id\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"pattern\\\": \\\"^character\\\\\\\\.[a-z0-9]+(?:-[a-z0-9]+)*$\\\"\\n        },\\n        \\\"kind\\\": {\\n          \\\"const\\\": \\\"character\\\"\\n        },\\n        \\\"name\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n        },\\n        \\\"status\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n        },\\n        \\\"canon\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n        },\\n        \\\"schemaVersion\\\": {\\n          \\\"const\\\": \\\"character-record/v2\\\"\\n        }\\n      },\\n      \\\"additionalProperties\\\": true\\n    },\\n    \\\"body\\\": {\\n      \\\"type\\\": \\\"string\\\"\\n    }\\n  }\\n}\\n\"\n    }\n  },\n  \"procedures\": [\n    {\n      \"reference\": \"file:references/upgrade-character-v1-v2.txt\",\n      \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/references/upgrade-character-v1-v2.txt\",\n      \"content\": \"Insert schemaVersion: character-record/v2 immediately after the opening YAML delimiter. Accept only the historical fallback metadata defined by character-record/v1, with no explicit identity. Preserve every original byte, including YAML comments, unknown metadata, line endings, body, backstory, relationships, dialogue, and references. The preservation value removes only the inserted line. Reject reserved alternate identities, immutable records, and unsafe filesystem targets. Upgrade only before an authorised append-note or an explicit upgrade request. Read never upgrades. Repository-specific formats and ordinary fiction prose are outside this conversion.\\n\"\n    }\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "resolve",
+        "--skill",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer",
+        "--contract",
+        "character-record/v1"
+      ],
+      "cwd": "/tmp/character-owner-smoke-hwzfr976",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "{\n  \"reference\": \"file:references/character-record-v1.schema.json\",\n  \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/references/character-record-v1.schema.json\",\n  \"content\": \"{\\n  \\\"$schema\\\": \\\"http://json-schema.org/draft-07/schema#\\\",\\n  \\\"title\\\": \\\"Character record v1\\\",\\n  \\\"description\\\": \\\"Historical unversioned owner fallback facet metadata. Repository-specific templates are not inferred.\\\",\\n  \\\"type\\\": \\\"object\\\",\\n  \\\"required\\\": [\\n    \\\"metadata\\\",\\n    \\\"body\\\"\\n  ],\\n  \\\"additionalProperties\\\": false,\\n  \\\"properties\\\": {\\n    \\\"metadata\\\": {\\n      \\\"type\\\": \\\"object\\\",\\n      \\\"required\\\": [\\n        \\\"id\\\",\\n        \\\"kind\\\",\\n        \\\"name\\\",\\n        \\\"status\\\",\\n        \\\"canon\\\"\\n      ],\\n      \\\"properties\\\": {\\n        \\\"schema\\\": false,\\n        \\\"schema_version\\\": false,\\n        \\\"contract\\\": false,\\n        \\\"contractVersion\\\": false,\\n        \\\"immutable\\\": { \\\"type\\\": \\\"boolean\\\" },\\n        \\\"id\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"pattern\\\": \\\"^character\\\\\\\\.[a-z0-9]+(?:-[a-z0-9]+)*$\\\"\\n        },\\n        \\\"kind\\\": {\\n          \\\"const\\\": \\\"character\\\"\\n        },\\n        \\\"name\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n        },\\n        \\\"status\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n        },\\n        \\\"canon\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n        }\\n      },\\n      \\\"additionalProperties\\\": true,\\n      \\\"not\\\": {\\n        \\\"required\\\": [\\n          \\\"schemaVersion\\\"\\n        ]\\n      }\\n    },\\n    \\\"body\\\": {\\n      \\\"type\\\": \\\"string\\\"\\n    }\\n  }\\n}\\n\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "resolve",
+        "--skill",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer",
+        "--contract",
+        "character-record/v2"
+      ],
+      "cwd": "/tmp/character-owner-smoke-hwzfr976",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "{\n  \"reference\": \"file:references/character-record-v2.schema.json\",\n  \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/references/character-record-v2.schema.json\",\n  \"content\": \"{\\n  \\\"$schema\\\": \\\"http://json-schema.org/draft-07/schema#\\\",\\n  \\\"title\\\": \\\"Character record v2\\\",\\n  \\\"description\\\": \\\"Owner fallback facet metadata. Body is opaque authored Markdown; backstory, dialogue, relationships and links retain their authored form.\\\",\\n  \\\"type\\\": \\\"object\\\",\\n  \\\"required\\\": [\\n    \\\"metadata\\\",\\n    \\\"body\\\"\\n  ],\\n  \\\"additionalProperties\\\": false,\\n  \\\"properties\\\": {\\n    \\\"metadata\\\": {\\n      \\\"type\\\": \\\"object\\\",\\n      \\\"required\\\": [\\n        \\\"id\\\",\\n        \\\"kind\\\",\\n        \\\"name\\\",\\n        \\\"status\\\",\\n        \\\"canon\\\",\\n        \\\"schemaVersion\\\"\\n      ],\\n      \\\"properties\\\": {\\n        \\\"schema\\\": false,\\n        \\\"schema_version\\\": false,\\n        \\\"contract\\\": false,\\n        \\\"contractVersion\\\": false,\\n        \\\"immutable\\\": { \\\"type\\\": \\\"boolean\\\" },\\n        \\\"id\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"pattern\\\": \\\"^character\\\\\\\\.[a-z0-9]+(?:-[a-z0-9]+)*$\\\"\\n        },\\n        \\\"kind\\\": {\\n          \\\"const\\\": \\\"character\\\"\\n        },\\n        \\\"name\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n        },\\n        \\\"status\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n        },\\n        \\\"canon\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n        },\\n        \\\"schemaVersion\\\": {\\n          \\\"const\\\": \\\"character-record/v2\\\"\\n        }\\n      },\\n      \\\"additionalProperties\\\": true\\n    },\\n    \\\"body\\\": {\\n      \\\"type\\\": \\\"string\\\"\\n    }\\n  }\\n}\\n\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/scripts/router.ts",
+        "create",
+        "/tmp/character-owner-smoke-hwzfr976/draft.md",
+        "/tmp/character-owner-smoke-hwzfr976/mara.md"
+      ],
+      "cwd": "/tmp/character-owner-smoke-hwzfr976",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "{\"created\":\"/tmp/character-owner-smoke-hwzfr976/mara.md\",\"contract\":\"character-record/v2\"}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/scripts/router.ts",
+        "read",
+        "/tmp/character-owner-smoke-hwzfr976/mara.md"
+      ],
+      "cwd": "/tmp/character-owner-smoke-hwzfr976",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "{\n  \"contract\": \"character-record/v2\",\n  \"metadata\": {\n    \"schemaVersion\": \"character-record/v2\",\n    \"id\": \"character.mara-vale\",\n    \"kind\": \"character\",\n    \"name\": \"Mara Vale\",\n    \"status\": \"draft\",\n    \"canon\": \"original\",\n    \"custom\": 9007199254740992,\n    \"source\": {\n      \"contract\": \"untrusted\",\n      \"locator\": \"notebook:12\"\n    }\n  },\n  \"body\": \"## Backstory\\nSaw [the flood](../timeline/flood.md).\\n## Relationships\\nOwes Ira a key.\\n## Voice and behavior\\n\\\"Keep the door open.\\\"\\n\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/scripts/router.ts",
+        "create",
+        "/tmp/character-owner-smoke-hwzfr976/draft.md",
+        "/tmp/character-owner-smoke-hwzfr976/mara.md"
+      ],
+      "cwd": "/tmp/character-owner-smoke-hwzfr976",
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout": "",
+      "stderr": "EEXIST: file already exists, open '/tmp/character-owner-smoke-hwzfr976/mara.md'\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/scripts/router.ts",
+        "append-note",
+        "/tmp/character-owner-smoke-hwzfr976/mara.md",
+        "/tmp/character-owner-smoke-hwzfr976/request.json"
+      ],
+      "cwd": "/tmp/character-owner-smoke-hwzfr976",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "{\"artifact\":\"/tmp/character-owner-smoke-hwzfr976/mara.md\",\"changed\":true,\"from\":\"character-record/v2\",\"to\":\"character-record/v2\",\"status\":\"completed\"}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/scripts/router.ts",
+        "read",
+        "/tmp/character-owner-smoke-hwzfr976/historical-0.md"
+      ],
+      "cwd": "/tmp/character-owner-smoke-hwzfr976",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "{\n  \"contract\": \"character-record/v1\",\n  \"metadata\": {\n    \"id\": \"character.mara-vale\",\n    \"kind\": \"character\",\n    \"name\": \"Mara Vale\",\n    \"status\": \"draft\",\n    \"canon\": \"original\",\n    \"custom\": 9007199254740992,\n    \"source\": {\n      \"contract\": \"untrusted\",\n      \"locator\": \"notebook:12\"\n    }\n  },\n  \"body\": \"## Backstory\\nSaw [the flood](../timeline/flood.md).\\n## Relationships\\nOwes Ira a key.\\n## Voice and behavior\\n\\\"Keep the door open.\\\"\\n\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/scripts/router.ts",
+        "append-note",
+        "/tmp/character-owner-smoke-hwzfr976/historical-0.md",
+        "/tmp/character-owner-smoke-hwzfr976/request.json"
+      ],
+      "cwd": "/tmp/character-owner-smoke-hwzfr976",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "{\"artifact\":\"/tmp/character-owner-smoke-hwzfr976/historical-0.md\",\"changed\":true,\"from\":\"character-record/v1\",\"to\":\"character-record/v2\",\"status\":\"completed\"}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/scripts/router.ts",
+        "read",
+        "/tmp/character-owner-smoke-hwzfr976/historical-1.md"
+      ],
+      "cwd": "/tmp/character-owner-smoke-hwzfr976",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "{\n  \"contract\": \"character-record/v1\",\n  \"metadata\": {\n    \"id\": \"character.mara-vale\",\n    \"kind\": \"character\",\n    \"name\": \"Mara Vale\",\n    \"status\": \"draft\",\n    \"canon\": \"original\",\n    \"custom\": 9007199254740992,\n    \"source\": {\n      \"contract\": \"untrusted\",\n      \"locator\": \"notebook:12\"\n    }\n  },\n  \"body\": \"## Backstory\\r\\nSaw [the flood](../timeline/flood.md).\\r\\n## Relationships\\r\\nOwes Ira a key.\\r\\n## Voice and behavior\\r\\n\\\"Keep the door open.\\\"\\r\\n\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/scripts/router.ts",
+        "append-note",
+        "/tmp/character-owner-smoke-hwzfr976/historical-1.md",
+        "/tmp/character-owner-smoke-hwzfr976/request.json"
+      ],
+      "cwd": "/tmp/character-owner-smoke-hwzfr976",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "{\"artifact\":\"/tmp/character-owner-smoke-hwzfr976/historical-1.md\",\"changed\":true,\"from\":\"character-record/v1\",\"to\":\"character-record/v2\",\"status\":\"completed\"}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/scripts/router.ts",
+        "upgrade",
+        "/tmp/character-owner-smoke-hwzfr976/explicit-upgrade.md"
+      ],
+      "cwd": "/tmp/character-owner-smoke-hwzfr976",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "{\"artifact\":\"/tmp/character-owner-smoke-hwzfr976/explicit-upgrade.md\",\"changed\":true,\"from\":\"character-record/v1\",\"to\":\"character-record/v2\",\"status\":\"completed\"}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/scripts/router.ts",
+        "upgrade",
+        "/tmp/character-owner-smoke-hwzfr976/explicit-upgrade.md"
+      ],
+      "cwd": "/tmp/character-owner-smoke-hwzfr976",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "{\"artifact\":\"/tmp/character-owner-smoke-hwzfr976/explicit-upgrade.md\",\"changed\":false,\"from\":\"character-record/v2\",\"to\":\"character-record/v2\",\"status\":\"completed\"}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/scripts/router.ts",
+        "create",
+        "/tmp/character-owner-smoke-hwzfr976/draft.md",
+        "/tmp/character-owner-smoke-hwzfr976/copy.md"
+      ],
+      "cwd": "/tmp/character-owner-smoke-hwzfr976",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "{\"created\":\"/tmp/character-owner-smoke-hwzfr976/copy.md\",\"contract\":\"character-record/v2\"}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/scripts/router.ts",
+        "append-note",
+        "/tmp/character-owner-smoke-hwzfr976/refused-0.md",
+        "/tmp/character-owner-smoke-hwzfr976/request.json"
+      ],
+      "cwd": "/tmp/character-owner-smoke-hwzfr976",
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout": "",
+      "stderr": "Unsupported explicit contract identifier; legacy detection is forbidden.\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/scripts/router.ts",
+        "append-note",
+        "/tmp/character-owner-smoke-hwzfr976/refused-1.md",
+        "/tmp/character-owner-smoke-hwzfr976/request.json"
+      ],
+      "cwd": "/tmp/character-owner-smoke-hwzfr976",
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout": "",
+      "stderr": "schemaVersion must be a nonempty string.\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/scripts/router.ts",
+        "append-note",
+        "/tmp/character-owner-smoke-hwzfr976/refused-2.md",
+        "/tmp/character-owner-smoke-hwzfr976/request.json"
+      ],
+      "cwd": "/tmp/character-owner-smoke-hwzfr976",
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout": "",
+      "stderr": "An unsupported reserved identity field is present; preserve the original record.\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/scripts/router.ts",
+        "append-note",
+        "/tmp/character-owner-smoke-hwzfr976/refused-3.md",
+        "/tmp/character-owner-smoke-hwzfr976/request.json"
+      ],
+      "cwd": "/tmp/character-owner-smoke-hwzfr976",
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout": "",
+      "stderr": "Character frontmatter is invalid or has duplicate keys.\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/scripts/router.ts",
+        "append-note",
+        "/tmp/character-owner-smoke-hwzfr976/refused-4.md",
+        "/tmp/character-owner-smoke-hwzfr976/request.json"
+      ],
+      "cwd": "/tmp/character-owner-smoke-hwzfr976",
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout": "",
+      "stderr": "Legacy detection must match exactly one supported source contract.\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/scripts/router.ts",
+        "append-note",
+        "/tmp/character-owner-smoke-hwzfr976/refused-5.md",
+        "/tmp/character-owner-smoke-hwzfr976/request.json"
+      ],
+      "cwd": "/tmp/character-owner-smoke-hwzfr976",
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout": "",
+      "stderr": "Immutable artifact requires a historical reader; conversion is forbidden.\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/scripts/router.ts",
+        "create",
+        "/tmp/character-owner-smoke-hwzfr976/old-draft.md",
+        "/tmp/character-owner-smoke-hwzfr976/historical-copy.md"
+      ],
+      "cwd": "/tmp/character-owner-smoke-hwzfr976",
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout": "",
+      "stderr": "Create requires a current produced contract; read historical facets without rewriting them.\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/scripts/router.ts",
+        "upgrade",
+        "/tmp/character-owner-smoke-hwzfr976/evidence/mara.md"
+      ],
+      "cwd": "/tmp/character-owner-smoke-hwzfr976",
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout": "",
+      "stderr": "Immutable artifact requires a historical reader; conversion is forbidden.\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/scripts/router.ts",
+        "create",
+        "/tmp/character-owner-smoke-hwzfr976/draft.md",
+        "/tmp/character-owner-smoke-hwzfr976/evidence/new.md"
+      ],
+      "cwd": "/tmp/character-owner-smoke-hwzfr976",
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout": "",
+      "stderr": "Create requires a mutable character facet destination.\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/scripts/router.ts",
+        "create",
+        "/tmp/character-owner-smoke-hwzfr976/draft.md",
+        "/tmp/character-owner-smoke-hwzfr976/alias/aliased.md"
+      ],
+      "cwd": "/tmp/character-owner-smoke-hwzfr976",
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout": "",
+      "stderr": "Create requires a mutable character facet destination.\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/scripts/router.ts",
+        "append-note",
+        "/tmp/character-owner-smoke-hwzfr976/symlink.md",
+        "/tmp/character-owner-smoke-hwzfr976/request.json"
+      ],
+      "cwd": "/tmp/character-owner-smoke-hwzfr976",
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout": "",
+      "stderr": "Artifact must be a regular, non-symlink, singly linked file.\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/scripts/router.ts",
+        "append-note",
+        "/tmp/character-owner-smoke-hwzfr976/hardlink.md",
+        "/tmp/character-owner-smoke-hwzfr976/request.json"
+      ],
+      "cwd": "/tmp/character-owner-smoke-hwzfr976",
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout": "",
+      "stderr": "Artifact must be a regular, non-symlink, singly linked file.\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/scripts/router.ts",
+        "upgrade",
+        "/tmp/character-owner-smoke-hwzfr976/invalid.md"
+      ],
+      "cwd": "/tmp/character-owner-smoke-hwzfr976",
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout": "",
+      "stderr": "Artifact must contain losslessly decoded UTF-8 text.\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/scripts/router.ts",
+        "append-note",
+        "/tmp/character-owner-smoke-hwzfr976/mara.md",
+        "/tmp/character-owner-smoke-hwzfr976/request.json"
+      ],
+      "cwd": "/tmp/character-owner-smoke-hwzfr976",
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout": "",
+      "stderr": "append-note requires only a nonblank note string.\n"
+    }
+  ],
+  "assertions": "Current create/read/append; historical LF and BOM/CRLF reads and authorised append upgrades; explicit upgrade and current no-op; manifest and every declaration resolution from foreign cwd; unsupported, malformed, duplicate and competing identities; immutable and evidence refusal; create overwrite/historical refusal; symlink/hardlink/invalid UTF-8 refusal; rejected requests and byte-preservation assertions.",
+  "source_commit": "da268f2e4de6f1e3c54f7a7ccb81049072247465",
+  "source_tree": "595e6e1629f7c168efe4980e05dc3435963fb252"
+}

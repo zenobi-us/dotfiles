@@ -1,0 +1,20 @@
+$ mise exec -- bun test mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/scripts/records.test.ts
+cwd: /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records
+source_commit: da268f2e4de6f1e3c54f7a7ccb81049072247465
+source_tree: 595e6e1629f7c168efe4980e05dc3435963fb252
+exit_code: 0
+
+bun test v1.4.4 (38afee6c8)
+mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.
+
+mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/scripts/records.test.ts:
+(pass) upgrade preserves all authored bytes including BOM, CRLF and unknown numeric lexemes [2987.87ms]
+(pass) unknown, malformed and competing explicit identities refuse reads and writes without changing bytes [10073.27ms]
+(pass) extension attribution cannot override the source contract or authored body [516.05ms]
+(pass) authorised append upgrades once and preserves existing voice, relationships and metadata [1013.90ms]
+(pass) immutable content and historical evidence refuse conversions [964.97ms]
+
+ 5 pass
+ 0 fail
+ 53 expect() calls
+Ran 5 tests across 1 file. [15.60s]
