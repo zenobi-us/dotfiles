@@ -1,0 +1,86 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "canon-source-record/v1",
+  "description": "Historical unversioned owning template; read only. No lossless upgrade declared.",
+  "type": "object",
+  "required": [
+    "metadata",
+    "body"
+  ],
+  "properties": {
+    "metadata": {
+      "type": "object",
+      "required": [
+        "id",
+        "kind",
+        "canon",
+        "title",
+        "publisher",
+        "accessed"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^source\\.[a-z0-9][a-z0-9.-]*$"
+        },
+        "kind": {
+          "const": "source"
+        },
+        "canon": {
+          "enum": [
+            "official-primary",
+            "official-secondary",
+            "official-other",
+            "original",
+            "secondary",
+            "unverified"
+          ]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "publisher": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "url": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "file": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "accessed": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "schemaVersion": {
+          "not": {}
+        }
+      },
+      "additionalProperties": true,
+      "anyOf": [
+        {
+          "required": [
+            "url"
+          ]
+        },
+        {
+          "required": [
+            "file"
+          ]
+        }
+      ]
+    },
+    "body": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}

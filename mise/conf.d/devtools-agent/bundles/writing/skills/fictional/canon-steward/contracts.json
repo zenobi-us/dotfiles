@@ -1,0 +1,20 @@
+{
+  "schemaVersion": "skill-contract-manifest/v1",
+  "produces": [
+    "canon-source-record/v2",
+    "canon-reconciliation/v2"
+  ],
+  "accepts": [
+    "canon-source-record/v1",
+    "canon-source-record/v2",
+    "canon-reconciliation/v1",
+    "canon-reconciliation/v2"
+  ],
+  "contracts": {
+    "canon-source-record/v1": "file:references/canon-source-record-v1.schema.json",
+    "canon-source-record/v2": "file:references/canon-source-record-v2.schema.json",
+    "canon-reconciliation/v1": "file:references/canon-reconciliation-v1.schema.json",
+    "canon-reconciliation/v2": "file:references/canon-reconciliation-v2.schema.json"
+  },
+  "upgrades": []
+}

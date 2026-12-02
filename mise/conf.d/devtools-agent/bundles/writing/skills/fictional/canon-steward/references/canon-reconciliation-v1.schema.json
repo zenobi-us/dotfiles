@@ -1,0 +1,26 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "canon-reconciliation/v1",
+  "description": "Historical unversioned owning template; read only. No lossless upgrade declared.",
+  "type": "object",
+  "required": [
+    "metadata",
+    "body"
+  ],
+  "properties": {
+    "metadata": {
+      "type": "object",
+      "required": [],
+      "properties": {
+        "schemaVersion": {
+          "not": {}
+        }
+      },
+      "additionalProperties": true
+    },
+    "body": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}

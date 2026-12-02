@@ -17,6 +17,8 @@ Do not use it to write a story, design original setting material, or decide an u
 
 ## References
 
+Read `references/contracts.md` before creating, reading, checking or changing source records and reconciliation notes. It defines current frontmatter, historical readers, commands and refusal rules.
+
 Read `references/source-use-for-character-and-lore.md` when source facts affect a character, faction, place, event, or story.
 
 ## Repository Anchors
@@ -47,32 +49,46 @@ Do not treat `secondary` or `unverified` facts as official.
 
 ## Source Record
 
-Create one Markdown source record in `docs/sources/` for each external source that contributes facts. Use a short stable filename.
+Create one Markdown source record in `docs/sources/` for each external source that contributes facts. Use a short stable filename. New records use `canon-source-record/v2`; validate the reviewed draft with the owning `create` command in `references/contracts.md`.
 
 ```markdown
 ---
-id: source.official-example
+schemaVersion: canon-source-record/v2
+id: source.harbour-register
 kind: source
 canon: official-primary
-title: Example Source
+title: Harbour Register
 publisher: Example Publisher
-url: https://example.com/source
-accessed: 2026-08-30
+file: harbour-register.pdf
+accessed: 2026-12-03
+claims:
+  - id: gate-closure
+    text: The harbour gate closes at sunset.
+    canon: official-primary
+    kind: source-claim
+    locator: 'page 4'
+    uncertainty: null
+    era: 'Year 12'
+    used_by: [place.harbour]
+  - id: motive
+    text: The closure may protect the council rather than the harbour.
+    canon: unverified
+    kind: interpretation
+    locator: 'page 4'
+    uncertainty: Project interpretation; the source gives no motive.
+    era: 'Year 12'
+    used_by: [character.keeper]
 ---
-
-# Example Source
+# Harbour Register
 
 ## Scope
-
-_Record the source sections used by this repository._
+Gate rules in Year 12. This is an invented example, not licensed source text.
 
 ## Summary
+The register describes an evening closure.
 
-_Write a short paraphrase. Do not reproduce the source._
-
-## Used claims
-
-- _Claim ID — short paraphrase — page, section, or URL locator._
+## Commentary
+Keep the council motive separate from the source claim.
 ```
 
 Record the exact title, publisher, URL or file name, access date, and page or section locator when available. Do not invent a locator. State when a locator is unavailable.
@@ -97,26 +113,29 @@ When a fact is uncertain, write the uncertainty beside the fact. Do not turn an 
 
 When two sources conflict, preserve both claims first.
 
-Record a reconciliation note in `docs/canon/<slug>-reconciliation.md`:
+Record a reconciliation note in `docs/canon/<slug>-reconciliation.md`. New notes use `canon-reconciliation/v2`; run the owning `check-conflict` command with both source records before applying a project decision:
 
 ```markdown
+---
+schemaVersion: canon-reconciliation/v2
+claims:
+  - source: source.harbour-register
+    claim: gate-closure
+  - source: source.harbour-guide
+    claim: gate-closure
+status: unresolved
+selected: null
+handling: null
+consequence: Stories must not assume that the gate is open at night.
+evidence: []
+---
 # Canon Reconciliation
 
 ## Conflict
+The register and guide disagree about night access.
 
-_Record the two claims and their source locators._
-
-## Current handling
-
-_Record the selected project rule, if one exists._
-
-## Status
-
-- _resolved, provisional, or unresolved_
-
-## Consequence
-
-_Record what stories must do while the conflict remains._
+## Commentary
+No project rule chooses a claim. Preserve both citations and uncertainty notes.
 ```
 
 Select a claim only when the project context, an ADR, or stronger source evidence supports the choice. If no evidence selects a claim, mark the conflict `unresolved` and leave the project context unchanged.
