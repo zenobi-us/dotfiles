@@ -1,0 +1,296 @@
+[
+  {
+    "argv": [
+      "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+      "validate",
+      "--skill",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-24-learning-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/teach"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-24-learning-records",
+    "exit_code": 0,
+    "source_commit": "e589d890c6a108e04a15a6c076a375826bf3afd6",
+    "source_tree": "64dbf00b35d5d93d0a9c8beda561ddf203f8246e",
+    "ref": "artifacts/evidence/review-0017/manifest-validation.log"
+  },
+  {
+    "argv": [
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-24-learning-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/teach/scripts/workspace.ts",
+      "upgrade",
+      "--workspace",
+      "/tmp/teach-review-0017-p9JSxa/alias-course",
+      "--artifacts",
+      "/tmp/teach-review-0017-p9JSxa/alias-selection.json"
+    ],
+    "cwd": "/tmp/teach-review-0017-p9JSxa/caller",
+    "exit_code": 0,
+    "source_commit": "e589d890c6a108e04a15a6c076a375826bf3afd6",
+    "source_tree": "64dbf00b35d5d93d0a9c8beda561ddf203f8246e",
+    "ref": "artifacts/evidence/review-0017/finding-std03-upgrade.log"
+  },
+  {
+    "argv": [
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-24-learning-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/teach/scripts/workspace.ts",
+      "append",
+      "--workspace",
+      "/tmp/teach-review-0017-p9JSxa/alias-course",
+      "--record",
+      "learning-records/0001-note.md",
+      "--request",
+      "/tmp/teach-review-0017-p9JSxa/append.json"
+    ],
+    "cwd": "/tmp/teach-review-0017-p9JSxa/caller",
+    "exit_code": 0,
+    "source_commit": "e589d890c6a108e04a15a6c076a375826bf3afd6",
+    "source_tree": "64dbf00b35d5d93d0a9c8beda561ddf203f8246e",
+    "ref": "artifacts/evidence/review-0017/finding-std03-append.log"
+  },
+  {
+    "argv": [
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-24-learning-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/teach/scripts/workspace.ts",
+      "create",
+      "mission",
+      "--workspace",
+      "/tmp/teach-review-0017-p9JSxa/course",
+      "--from",
+      "/tmp/teach-review-0017-p9JSxa/inputs/mission.md"
+    ],
+    "cwd": "/tmp/teach-review-0017-p9JSxa/caller",
+    "exit_code": 0,
+    "source_commit": "e589d890c6a108e04a15a6c076a375826bf3afd6",
+    "source_tree": "64dbf00b35d5d93d0a9c8beda561ddf203f8246e",
+    "ref": "artifacts/evidence/review-0017/owning-create-mission.log"
+  },
+  {
+    "argv": [
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-24-learning-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/teach/scripts/workspace.ts",
+      "create",
+      "resources",
+      "--workspace",
+      "/tmp/teach-review-0017-p9JSxa/course",
+      "--from",
+      "/tmp/teach-review-0017-p9JSxa/inputs/resources.md"
+    ],
+    "cwd": "/tmp/teach-review-0017-p9JSxa/caller",
+    "exit_code": 0,
+    "source_commit": "e589d890c6a108e04a15a6c076a375826bf3afd6",
+    "source_tree": "64dbf00b35d5d93d0a9c8beda561ddf203f8246e",
+    "ref": "artifacts/evidence/review-0017/owning-create-resources.log"
+  },
+  {
+    "argv": [
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-24-learning-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/teach/scripts/workspace.ts",
+      "create",
+      "glossary",
+      "--workspace",
+      "/tmp/teach-review-0017-p9JSxa/course",
+      "--from",
+      "/tmp/teach-review-0017-p9JSxa/inputs/glossary.md"
+    ],
+    "cwd": "/tmp/teach-review-0017-p9JSxa/caller",
+    "exit_code": 0,
+    "source_commit": "e589d890c6a108e04a15a6c076a375826bf3afd6",
+    "source_tree": "64dbf00b35d5d93d0a9c8beda561ddf203f8246e",
+    "ref": "artifacts/evidence/review-0017/owning-create-glossary.log"
+  },
+  {
+    "argv": [
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-24-learning-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/teach/scripts/workspace.ts",
+      "create",
+      "learning-record",
+      "--workspace",
+      "/tmp/teach-review-0017-p9JSxa/course",
+      "--from",
+      "/tmp/teach-review-0017-p9JSxa/inputs/learning-record.md",
+      "--slug",
+      "owned"
+    ],
+    "cwd": "/tmp/teach-review-0017-p9JSxa/caller",
+    "exit_code": 0,
+    "source_commit": "e589d890c6a108e04a15a6c076a375826bf3afd6",
+    "source_tree": "64dbf00b35d5d93d0a9c8beda561ddf203f8246e",
+    "ref": "artifacts/evidence/review-0017/owning-create-learning-record.log"
+  },
+  {
+    "argv": [
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-24-learning-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/teach/scripts/workspace.ts",
+      "resume",
+      "--workspace",
+      "/tmp/teach-review-0017-p9JSxa/course"
+    ],
+    "cwd": "/tmp/teach-review-0017-p9JSxa/caller",
+    "exit_code": 0,
+    "source_commit": "e589d890c6a108e04a15a6c076a375826bf3afd6",
+    "source_tree": "64dbf00b35d5d93d0a9c8beda561ddf203f8246e",
+    "ref": "artifacts/evidence/review-0017/owning-resume-current.log"
+  },
+  {
+    "argv": [
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-24-learning-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/teach/scripts/workspace.ts",
+      "create",
+      "learning-record",
+      "--workspace",
+      "/tmp/teach-review-0017-p9JSxa/course",
+      "--from",
+      "/tmp/teach-review-0017-p9JSxa/inputs/learning-record.md",
+      "--slug",
+      "next"
+    ],
+    "cwd": "/tmp/teach-review-0017-p9JSxa/caller",
+    "exit_code": 0,
+    "source_commit": "e589d890c6a108e04a15a6c076a375826bf3afd6",
+    "source_tree": "64dbf00b35d5d93d0a9c8beda561ddf203f8246e",
+    "ref": "artifacts/evidence/review-0017/owning-numbering-stale-lock.log"
+  },
+  {
+    "argv": [
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-24-learning-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/teach/scripts/workspace.ts",
+      "resume",
+      "--workspace",
+      "/tmp/teach-review-0017-p9JSxa/history"
+    ],
+    "cwd": "/tmp/teach-review-0017-p9JSxa/caller",
+    "exit_code": 0,
+    "source_commit": "e589d890c6a108e04a15a6c076a375826bf3afd6",
+    "source_tree": "64dbf00b35d5d93d0a9c8beda561ddf203f8246e",
+    "ref": "artifacts/evidence/review-0017/owning-resume-historical.log"
+  },
+  {
+    "argv": [
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-24-learning-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/teach/scripts/workspace.ts",
+      "revise",
+      "--workspace",
+      "/tmp/teach-review-0017-p9JSxa/history",
+      "--record",
+      "MISSION.md",
+      "--request",
+      "/tmp/teach-review-0017-p9JSxa/confirmed.json"
+    ],
+    "cwd": "/tmp/teach-review-0017-p9JSxa/caller",
+    "exit_code": 0,
+    "source_commit": "e589d890c6a108e04a15a6c076a375826bf3afd6",
+    "source_tree": "64dbf00b35d5d93d0a9c8beda561ddf203f8246e",
+    "ref": "artifacts/evidence/review-0017/owning-confirmed-historical-revise.log"
+  },
+  {
+    "argv": [
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-24-learning-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/teach/scripts/workspace.ts",
+      "append",
+      "--workspace",
+      "/tmp/teach-review-0017-p9JSxa/history",
+      "--record",
+      "learning-records/0001-owned.md",
+      "--request",
+      "/tmp/teach-review-0017-p9JSxa/append.json"
+    ],
+    "cwd": "/tmp/teach-review-0017-p9JSxa/caller",
+    "exit_code": 0,
+    "source_commit": "e589d890c6a108e04a15a6c076a375826bf3afd6",
+    "source_tree": "64dbf00b35d5d93d0a9c8beda561ddf203f8246e",
+    "ref": "artifacts/evidence/review-0017/owning-historical-supersession.log"
+  },
+  {
+    "argv": [
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-24-learning-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/teach/scripts/workspace.ts",
+      "upgrade",
+      "--workspace",
+      "/tmp/teach-review-0017-p9JSxa/history",
+      "--artifacts",
+      "/tmp/teach-review-0017-p9JSxa/selected.json"
+    ],
+    "cwd": "/tmp/teach-review-0017-p9JSxa/caller",
+    "exit_code": 0,
+    "source_commit": "e589d890c6a108e04a15a6c076a375826bf3afd6",
+    "source_tree": "64dbf00b35d5d93d0a9c8beda561ddf203f8246e",
+    "ref": "artifacts/evidence/review-0017/owning-bulk-historical.log"
+  },
+  {
+    "argv": [
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-24-learning-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/teach/scripts/workspace.ts",
+      "upgrade",
+      "--workspace",
+      "/tmp/teach-review-0017-p9JSxa/history",
+      "--artifacts",
+      "/tmp/teach-review-0017-p9JSxa/selected.json"
+    ],
+    "cwd": "/tmp/teach-review-0017-p9JSxa/caller",
+    "exit_code": 0,
+    "source_commit": "e589d890c6a108e04a15a6c076a375826bf3afd6",
+    "source_tree": "64dbf00b35d5d93d0a9c8beda561ddf203f8246e",
+    "ref": "artifacts/evidence/review-0017/owning-current-upgrade-noop.log"
+  },
+  {
+    "argv": [
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-24-learning-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/teach/scripts/workspace.ts",
+      "append",
+      "--workspace",
+      "/tmp/teach-review-0017-p9JSxa/history",
+      "--record",
+      "MISSION.md",
+      "--request",
+      "/tmp/teach-review-0017-p9JSxa/unconfirmed.json"
+    ],
+    "cwd": "/tmp/teach-review-0017-p9JSxa/caller",
+    "exit_code": 1,
+    "source_commit": "e589d890c6a108e04a15a6c076a375826bf3afd6",
+    "source_tree": "64dbf00b35d5d93d0a9c8beda561ddf203f8246e",
+    "ref": "artifacts/evidence/review-0017/owning-unconfirmed-refusal.log"
+  },
+  {
+    "argv": [
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-24-learning-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/teach/scripts/workspace.ts",
+      "upgrade",
+      "--workspace",
+      "/tmp/teach-review-0017-p9JSxa/course",
+      "--artifacts",
+      "/tmp/teach-review-0017-p9JSxa/nested.json"
+    ],
+    "cwd": "/tmp/teach-review-0017-p9JSxa/caller",
+    "exit_code": 1,
+    "source_commit": "e589d890c6a108e04a15a6c076a375826bf3afd6",
+    "source_tree": "64dbf00b35d5d93d0a9c8beda561ddf203f8246e",
+    "ref": "artifacts/evidence/review-0017/owning-nested-refusal.log"
+  },
+  {
+    "argv": [
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-24-learning-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/teach/scripts/workspace.ts",
+      "resume",
+      "--workspace",
+      "/tmp/teach-review-0017-p9JSxa/course"
+    ],
+    "cwd": "/tmp/teach-review-0017-p9JSxa/caller",
+    "exit_code": 1,
+    "source_commit": "e589d890c6a108e04a15a6c076a375826bf3afd6",
+    "source_tree": "64dbf00b35d5d93d0a9c8beda561ddf203f8246e",
+    "ref": "artifacts/evidence/review-0017/owning-direct-malformed-refusal.log"
+  },
+  {
+    "argv": [
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-24-learning-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/teach/scripts/workspace.ts",
+      "upgrade",
+      "--workspace",
+      "/tmp/teach-review-0017-p9JSxa/future",
+      "--artifacts",
+      "/tmp/teach-review-0017-p9JSxa/future-selected.json"
+    ],
+    "cwd": "/tmp/teach-review-0017-p9JSxa/caller",
+    "exit_code": 1,
+    "source_commit": "e589d890c6a108e04a15a6c076a375826bf3afd6",
+    "source_tree": "64dbf00b35d5d93d0a9c8beda561ddf203f8246e",
+    "ref": "artifacts/evidence/review-0017/owning-unsupported-refusal.log"
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "test",
+      "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/teach/scripts/workspace.test.ts"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-24-learning-records",
+    "exit_code": 0,
+    "source_commit": "e589d890c6a108e04a15a6c076a375826bf3afd6",
+    "source_tree": "64dbf00b35d5d93d0a9c8beda561ddf203f8246e",
+    "ref": "artifacts/evidence/review-0017/workspace-tests.log"
+  }
+]

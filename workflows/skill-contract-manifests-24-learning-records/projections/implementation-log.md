@@ -111,3 +111,11 @@ None for the selected findings. Parent completion and independent review remain 
 ## Parent completion of fix-0014
 
 [fix-complete-0015](../events/fix-complete-0015.yaml) records verified source/evidence, actual owning checks, delivery validation and confirmed child shutdown. [Parent owning smoke](../artifacts/evidence/fix-0014/parent-smoke-0015.json). New source is clean and requires fresh independent review.
+
+## Review attempt 3
+
+Verdict: FAILURE. Reviewed source: `e589d890c6a108e04a15a6c076a375826bf3afd6`. Prior STD-01, SPEC-01, STD-02 and SPEC-02 are resolved. Standards has one current blocker, STD-03; Spec has no blockers.
+
+[Immutable review](../artifacts/reviews/review-review-0017.md). [Review result](../events/review-0017.yaml). [Parent completion](../events/review-complete-0018.yaml).
+
+Source remains unchanged. A fresh fix is required before another review. No integration or push occurred in this phase.

@@ -1,0 +1,18 @@
+{"argv":["mise","exec","--","bun","test","mise/conf.d/devtools-agent/bundles/matt-pocock/skills/teach/scripts/workspace.test.ts"],"cwd":"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-24-learning-records","exit_code":0,"source_commit":"e589d890c6a108e04a15a6c076a375826bf3afd6","source_tree":"64dbf00b35d5d93d0a9c8beda561ddf203f8246e"}
+STDOUT
+bun test v1.4.4 (38afee6c8)
+
+STDERR
+
+mise/conf.d/devtools-agent/bundles/matt-pocock/skills/teach/scripts/workspace.test.ts:
+(pass) upgrade retains frontmatter meaning with mixed line endings [19545.63ms]
+(pass) upgrade refuses overlapping legacy detectors without changing bytes [4186.80ms]
+(pass) workspace writes reject nested owner lookalikes and preserve direct root records [63788.98ms]
+(pass) resume accepts historical learning titles and current equivalents without rewriting history [75879.01ms]
+(pass) resume and refused conversion neither use nor change caller lock state [7097.67ms]
+(pass) discovery ignores nested learning records before validation and numbering [19496.92ms]
+
+ 6 pass
+ 0 fail
+ 62 expect() calls
+Ran 6 tests across 1 file. [190.05s]
