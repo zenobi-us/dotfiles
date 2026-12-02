@@ -45,3 +45,5 @@ Keep Cyberpunk/Cyberwise requests retired. Do not recreate their deleted skills.
 - Review FAILURE — reviewed commit `4f5f8715a45208905dd069bb92f5576acecd6b89`, tree `9e1e5de276a44ff6c988dfa3c1072cc162ef8071`, timestamp `2026-12-02T00:12:08.673Z`. [Immutable review](../../workflows/skill-contract-manifests-24-learning-records/artifacts/reviews/review-review-0005.md).
 
 - Review FAILURE — reviewed commit `18abf6d247f6919195120af440d0bc5c8c5a9606`, tree `d6e4274996be5aa1b1c26e1e318b7e259a5140e7`, timestamp `2026-12-02T01:08:33.823Z`. [Immutable review](../../workflows/skill-contract-manifests-24-learning-records/artifacts/reviews/review-review-0011.md).
+
+- Review FAILURE — reviewed commit `e589d890c6a108e04a15a6c076a375826bf3afd6`, tree `64dbf00b35d5d93d0a9c8beda561ddf203f8246e`, timestamp `2026-12-02T09:23:17.706Z`. [Immutable review](../../workflows/skill-contract-manifests-24-learning-records/artifacts/reviews/review-review-0017.md).
