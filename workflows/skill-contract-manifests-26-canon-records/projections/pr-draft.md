@@ -1,20 +1,14 @@
----
-schemaVersion: worktree-pr-draft/v1
-workflow_id: skill-contract-manifests-26-canon-records
-receipt_id: fix-0008
-source_commit: 394a4d98d2a170db1c884c145d4d8bd8d5362b64
-source_tree: 58f29cf94623c4c3902f570a388a2c62f06fceb1
----
-
 # Adopt contracts in canon source records
 
 ## Problem
-Canon source and reconciliation records need authoritative contracts and safe consumers.
+Provide authoritative canon source and reconciliation contracts with safe real consumers.
 
 ## Implementation
 Added owner source-record and reconciliation contracts, current content validators, read-only historical readers, exclusive creation, citation-resolving conflict checks and shared-safe append-only commentary. Updated examples and guidance. No historical conversion is declared.
 
-Source commit: ea1bf1cb80b20d16ddaa1cb9b59798aefac1983b. Source tree: 04b4ea27a22a022e6e2bfa2dd9790fa4cbc7e9e3.
+Fix: Project only declared claim fields into conflict reports; preserve resolved citation and source attribution. Reject obsolete schema identity in the common parser before reader, legacy detection and shared mutation interpretation. Keep stored extensions and authored bytes intact.
+
+Current reviewed source: 394a4d98d2a170db1c884c145d4d8bd8d5362b64; tree 58f29cf94623c4c3902f570a388a2c62f06fceb1.
 
 ## Changed files
 - mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json
@@ -37,56 +31,30 @@ Source commit: ea1bf1cb80b20d16ddaa1cb9b59798aefac1983b. Source tree: 04b4ea27a2
 - mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward/scripts/router.ts
 
 ## Validation
-Implementation: owning CLI smoke and 8 regression tests (46 assertions) passed. Parent exercised exclusive creation, refused historical writes with byte preservation and authorised current commentary. Independent review reproduced attribution collisions and mixed identity acceptance despite the passing baseline.
+Current source passes 10 tests and 107 assertions. The fresh reviewer exercised 60 owning/public-contract commands and 41 explicit behavioral and preservation checks. Parent confirmed mixed identity refuses read and mutation without byte changes. Integration checks remain required on the combined candidate.
 
 ## Review history
-- [review-0005](../artifacts/reviews/review-review-0005.md): FAILURE for ea1bf1cb80b20d16ddaa1cb9b59798aefac1983b. Standards S1; Spec SPEC-1 and SPEC-2.
-- [Review completion](../events/review-complete-0006.yaml): result/artifacts verified; reviewer and nested processes stopped.
+- [review-0005](../artifacts/reviews/review-review-0005.md): FAILURE on ea1bf1cb80b20d16ddaa1cb9b59798aefac1983b; findings S1, SPEC-1 and SPEC-2.
+- [fix-0008](../events/fix-0008.yaml): resolved all three IDs; new source 394a4d98d2a170db1c884c145d4d8bd8d5362b64.
+- [review-0011](../artifacts/reviews/review-review-0011.md): SUCCESS on current source; Standards and Spec report zero findings.
 
 ## Resolved findings
-S1, SPEC-1 and SPEC-2 resolved by fix-0008; independent review pending.
+S1, SPEC-1 and SPEC-2. Historical full findings remain only in review-review-0005.md.
 
 ## Remaining findings
-None reported by the fixer. The immutable review retains the original findings.
+None.
 
 ## Latest reviewer verdict
-FAILURE for the prior source. The fixed source requires fresh independent review.
+SUCCESS, bound to 394a4d98d2a170db1c884c145d4d8bd8d5362b64.
 
 ## Merge status
-Not integrated. Tracker remains claimed.
+Not integrated or completed. Parent must validate and publish the current-base candidate, then complete the tracker and clean up.
 
 ## Durable references
-- [Implementation](../events/implementation-0002.yaml)
 - [Implementation completion](../events/start-complete-0003.yaml)
-- [Implementation draft](../artifacts/snapshots/pr-draft-implementation-0002.md)
-- [Review result](../events/review-0005.yaml)
-- [Review runtime evidence](../artifacts/evidence/review-0005/commands.json)
-- [Parent smoke evidence](../artifacts/evidence/parent-smoke-0001.json)
-
-## Fix fix-0008
-
-Source commit: 394a4d98d2a170db1c884c145d4d8bd8d5362b64. Source tree: 58f29cf94623c4c3902f570a388a2c62f06fceb1.
-
-Resolved S1 and SPEC-1 by projecting declared claim fields. Resolved SPEC-2 by rejecting the obsolete schema field in the parser used by readers, detection and the shared owner adapter. Stored extensions and authored text remain unchanged.
-
-### Changed files
-- mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json
-- mise/conf.d/devtools-agent/bundles/writing/.claude-plugin/plugin.json
-- mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward/references/contracts.md
-- mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward/scripts/records.test.ts
-- mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward/scripts/records.ts
-
-### Validation
-Both new regressions failed before the fix. The committed source passes 10 tests with 107 assertions. Thirty source-bound commands exercise current creation, authorised commentary, conflict attribution, historical readers, mixed and malformed identities, the direct shared upgrade adapter and all public contract declarations. Refused mutations preserve bytes. Isolated fixtures were removed.
-
-- [Validation metadata](../artifacts/evidence/fix-0008/validation.json)
-- [Full commands and logs](../artifacts/evidence/fix-0008/commands.json)
-- [Failing-before regression log](../artifacts/evidence/fix-0008/red.log)
-- [Byte checks](../artifacts/evidence/fix-0008/byte-checks.json)
-- [Hook metadata](../artifacts/evidence/fix-0008/hook-metadata.log)
-- [Consumed review](../events/review-0005.yaml)
-- [Fix authorization](../events/fix-start-0007.yaml)
-- [Fix result](../events/fix-0008.yaml)
-
-### Open questions
-None. Fresh independent review is required. No merge, push or tracker completion was performed.
+- [Fix completion](../events/fix-complete-0009.yaml)
+- [Latest review result](../events/review-0011.yaml)
+- [Latest review completion](../events/review-complete-0012.yaml)
+- [Current implementation draft](../artifacts/snapshots/pr-draft-fix-0008.md)
+- [Latest runtime checks](../artifacts/evidence/review-0011/commands.json)
+- [Parent post-fix proof](../artifacts/evidence/parent-fix-smoke-0001.json)

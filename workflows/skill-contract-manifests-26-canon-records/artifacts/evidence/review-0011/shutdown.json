@@ -1,0 +1,73 @@
+[
+  {
+    "schemaVersion": "muxer-resource-report/v2",
+    "manifest": {
+      "schemaVersion": "muxer-run/v2",
+      "runId": "e9999394-24d3-457f-b7e1-a1bca7194421",
+      "muxer": "herdr-app",
+      "agent": "omp",
+      "target": "t38j",
+      "createdAt": "2026-12-02T14:29:52.406Z",
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records",
+      "operationId": "e9999394-24d3-457f-b7e1-a1bca7194421",
+      "parentRunId": "73708739-a726-4ef3-9a18-a12f70cfc786"
+    },
+    "resources": {
+      "schemaVersion": "muxer-resources/v2",
+      "runId": "e9999394-24d3-457f-b7e1-a1bca7194421",
+      "observedAt": "2026-12-02T14:34:10.113Z",
+      "processes": [
+        {
+          "pid": 2322515,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "31086894",
+          "command": "omp",
+          "parentPid": 2321825,
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records",
+          "state": "stopped"
+        }
+      ],
+      "shutdown": "confirmed"
+    }
+  },
+  {
+    "schemaVersion": "muxer-resource-report/v2",
+    "manifest": {
+      "schemaVersion": "muxer-run/v2",
+      "runId": "5da71414-a8bb-4e64-9dad-0cc0382e9910",
+      "muxer": "herdr-app",
+      "agent": "omp",
+      "target": "t38k",
+      "createdAt": "2026-12-02T14:29:52.410Z",
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records",
+      "operationId": "5da71414-a8bb-4e64-9dad-0cc0382e9910",
+      "parentRunId": "73708739-a726-4ef3-9a18-a12f70cfc786"
+    },
+    "resources": {
+      "schemaVersion": "muxer-resources/v2",
+      "runId": "5da71414-a8bb-4e64-9dad-0cc0382e9910",
+      "observedAt": "2026-12-02T14:34:10.665Z",
+      "processes": [
+        {
+          "pid": 2322595,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "31086900",
+          "command": "omp",
+          "parentPid": 2321859,
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records",
+          "state": "stopped"
+        },
+        {
+          "pid": 2330434,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "31096660",
+          "command": "omp",
+          "parentPid": 2322595,
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records",
+          "state": "stopped"
+        }
+      ],
+      "shutdown": "confirmed"
+    }
+  }
+]
