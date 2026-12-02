@@ -1,0 +1,85 @@
+{
+  "schemaVersion": "worktree-goal/v2",
+  "run_id": "manifests-blockers-20261203-01a236ca",
+  "repository": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+  "workflow": {
+    "store": "repository",
+    "root": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7"
+  },
+  "initiative_ref": null,
+  "frozen_ticket_refs": [
+    "tracker/tickets/skill-contract-manifests-20-godot-session-decision.md",
+    "tracker/tickets/skill-contract-manifests-26-canon-records.md",
+    "tracker/tickets/skill-contract-manifests-27-character-records.md",
+    "tracker/tickets/skill-contract-manifests-28-continuity-records.md",
+    "tracker/tickets/skill-contract-manifests-29-faction-records.md",
+    "tracker/tickets/skill-contract-manifests-30-narrative-workspace.md",
+    "tracker/tickets/skill-contract-manifests-31-story-records.md",
+    "tracker/tickets/skill-contract-manifests-32-world-records.md",
+    "tracker/tickets/skill-contract-manifests-33-cleanup-records.md",
+    "tracker/tickets/skill-contract-manifests-34-pr-results.md",
+    "tracker/tickets/skill-contract-manifests-35-release-metadata.md",
+    "tracker/tickets/skill-contract-manifests-36-comfy-director.md",
+    "tracker/tickets/skill-contract-manifests-37-cloudflare-interchange.md",
+    "tracker/tickets/skill-contract-manifests-38-research-records.md"
+  ],
+  "coordinator": {
+    "session_id": "01a236ca-b378-7465-966c-27e5714167fc",
+    "muxer": "herdr-app",
+    "pane_id": "t369",
+    "agent": "omp"
+  },
+  "event_id": "checkpoint-0035",
+  "parent_event": "dispatch-reconciled-0034",
+  "kind": "checkpoint",
+  "created_at": "2026-12-02T23:09:42.781Z",
+  "status": "capped",
+  "reason": "Recorded token allowance exceeded. Runtime goal has no configured token cap; this checkpoint preserves original baseline and actual observed consumption. No further mutating phase is authorised until explicit renewal or removal.",
+  "accounting": {
+    "session_id": "01a236ca-b378-7465-966c-27e5714167fc",
+    "observed_tokens_used": 1638580,
+    "baseline_tokens_used": 137558,
+    "configured_runtime_budget": null,
+    "approved_token_budget": 500000,
+    "consumed_tokens": 1501022,
+    "remaining_tokens": 0,
+    "source": "OMP goal get"
+  },
+  "dispatches_consumed": 10,
+  "remaining_dispatches": 80,
+  "outstanding_dispatches": [],
+  "active_owned_runs": [],
+  "verified_completed_ticket_refs": [
+    "tracker/tickets/skill-contract-manifests-20-godot-session-decision.md",
+    "tracker/tickets/skill-contract-manifests-26-canon-records.md",
+    "tracker/tickets/skill-contract-manifests-27-character-records.md"
+  ],
+  "remaining_ticket_refs": [
+    "tracker/tickets/skill-contract-manifests-28-continuity-records.md",
+    "tracker/tickets/skill-contract-manifests-29-faction-records.md",
+    "tracker/tickets/skill-contract-manifests-30-narrative-workspace.md",
+    "tracker/tickets/skill-contract-manifests-31-story-records.md",
+    "tracker/tickets/skill-contract-manifests-32-world-records.md",
+    "tracker/tickets/skill-contract-manifests-33-cleanup-records.md",
+    "tracker/tickets/skill-contract-manifests-34-pr-results.md",
+    "tracker/tickets/skill-contract-manifests-35-release-metadata.md",
+    "tracker/tickets/skill-contract-manifests-36-comfy-director.md",
+    "tracker/tickets/skill-contract-manifests-37-cloudflare-interchange.md",
+    "tracker/tickets/skill-contract-manifests-38-research-records.md"
+  ],
+  "last_valid_receipts": [
+    "workflows/skill-contract-manifests-20-godot-session-decision/events/finish-finished-0018.yaml",
+    "workflows/skill-contract-manifests-26-canon-records/events/finish-complete-0020.yaml",
+    "workflows/skill-contract-manifests-27-character-records/events/finish-complete-0020.yaml"
+  ],
+  "next_action": {
+    "ticket_ref": "tracker/tickets/skill-contract-manifests-28-continuity-records.md",
+    "action": "start",
+    "mode": "begin",
+    "readiness": "ready-for-agent",
+    "work_status": "unclaimed",
+    "source_workspace": null,
+    "gate": "Explicit token allowance renewal/removal before claim, worktree creation or child dispatch."
+  }
+}
