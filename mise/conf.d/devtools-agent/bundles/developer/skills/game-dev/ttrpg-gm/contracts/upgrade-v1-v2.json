@@ -1,0 +1,8 @@
+{
+  "from": "ttrpg-campaign/v1",
+  "to": "ttrpg-campaign/v2",
+  "procedure": "Validate full unversioned template. Prepend exactly <!-- schemaVersion: ttrpg-campaign/v2 --> and LF. Preserve all original bytes. Validate v2 and compare preservation snapshots with only this prefix removed.",
+  "authorization": "Only before an authorized update or explicit upgrade. Reads and installation do not convert.",
+  "rejections": "Reject unknown or mixed identity, malformed comments, duplicate or reversed delimiters, missing sections, unsafe encodings, mismatched adult settings and immutable artifact paths. Preserve source bytes.",
+  "implementation": "scripts/campaign-owner.ts; shared skill-contracts safeUpgrade owns atomic persistence."
+}

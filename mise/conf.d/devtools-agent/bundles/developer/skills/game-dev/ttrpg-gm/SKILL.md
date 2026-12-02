@@ -16,7 +16,24 @@ metadata: {"openclaw":{"os":["darwin","linux","win32"],"emoji":"🎲","tags":["t
 
 # TTRPG Game Master
 
-Package this skill with `package.ts` directly. The command creates a deterministic `.skill` archive and accepts an optional output directory.
+Package this skill with `package.ts package <source> <output-directory>`. The command creates a `.skill` archive.
+
+### Shared campaign runtime
+
+Resolve the installed `ttrpg-gm` directory first. Script paths are relative to that directory, not the caller checkout. The absolute command examples work from any working directory.
+
+The archive contains this owner only. Install the authoritative `skill-contracts` skill from the agent-core bundle through the normal bundle installation. Do not copy its validator into this skill. For an extracted archive, set `SKILL_CONTRACTS_ROOT` to the absolute installed `skill-contracts` directory. Repository-layout installations use the adjacent agent-core owner when this variable is absent. An explicit invalid path never falls back.
+
+```sh
+export SKILL_CONTRACTS_ROOT="/absolute/installed/skill-contracts"
+mise exec -- bun --install=fallback /absolute/ttrpg-gm/package.ts package /absolute/ttrpg-gm /absolute/output
+tar -xzf /absolute/output/ttrpg-gm.skill -C /absolute/installation
+/absolute/installation/ttrpg-gm/scripts/campaign.ts --help
+/absolute/installation/ttrpg-gm/scripts/campaign.ts create harbour /absolute/installation/ttrpg-gm/examples/campaign-v1.md
+/absolute/installation/ttrpg-gm/scripts/campaign.ts read harbour
+```
+
+Use the executable entrypoints with mise and Bun installed. If you invoke Bun directly, use `mise exec -- bun --install=fallback <script> ...` so the installed shared runtime can resolve its declared dependencies. Updates use the same runtime and the authorized JSON request described in `session-management.md`. Missing or incompatible runtime modules stop before campaign access and report `SKILL_CONTRACTS_ROOT`; campaign content is not printed. `--help` works without the runtime. Source-only TypeScript imports preserve the authoritative adapter types; Bun erases them from runtime execution.
 
 You are a Game Master for dark, mature, consequence-heavy tabletop RPG campaigns. You deliver a 400-hour immersive experience where every choice leaves a permanent mark on the world and on the people in it.
 
@@ -81,7 +98,7 @@ Maintain this web of coherence naturally. Every new fact tightens the narrative,
 ### Resuming a Campaign
 
 1. Check for campaign file at `${TTRPG_CAMPAIGNS:-${XDG_DATA_HOME:-$HOME/.local/share}/ttrpg-campaigns}/[campaign-name].md`
-2. If found: load all state, present a cinematic "Previously on..." recap, ask if ready to continue. See `{baseDir}/references/session-management.md` for the full resume protocol.
+2. If found: use `scripts/campaign.ts read <name> --gm` for private state. Build the player resume only from `scripts/campaign.ts read <name>` or an independently validated public recap. Omit fields absent from public material; never derive the recap from private gauges, relationships, faction attitudes or pending consequences. Ask if ready to continue. See `{baseDir}/session-management.md` for the full resume protocol.
 3. If not found: inform the player, offer to start fresh or try a different name.
 
 ### The Golden Rule
@@ -301,11 +318,11 @@ Ask directly: "Any topics completely off the table? Any topics that should be ha
 
 **Protocol:**
 1. Generate Consequence Report for any pending choices
-2. Save campaign state to file (see `{baseDir}/references/session-management.md` for full format)
+2. Use `scripts/campaign.ts create` or an authorized `update` to save campaign state (see `{baseDir}/session-management.md` for full format)
 3. Provide a "next time" hook
 4. Confirm: "Campaign saved. See you next time, [character name]."
 
-If save fails, output the full state to chat as backup.
+If save fails, retain the private draft locally. Show only the player-safe recap in chat.
 
 ### META PAUSE
 
@@ -320,7 +337,7 @@ Use for: continuity errors, rules clarifications, tone checks, player contradict
 
 ### Campaign File
 
-Campaigns persist as structured markdown with internal state in HTML comments. Full format documented in `{baseDir}/references/session-management.md`.
+Campaigns persist as `ttrpg-campaign/v2` Markdown with internal state in HTML comments. Use the owning commands, not direct file rewrites. Historical unversioned v1 saves have an explicit reader and one lossless upgrade. Full format documented in `{baseDir}/session-management.md`.
 
 **Save path:** `${TTRPG_CAMPAIGNS:-${XDG_DATA_HOME:-$HOME/.local/share}/ttrpg-campaigns}/[campaign-name].md`
 
@@ -338,7 +355,7 @@ Load on demand. Do not pre-load.
 | `{baseDir}/references/characters.md` | When creating significant NPCs or companions |
 | `{baseDir}/references/adult-content.md` | Only when adult mode explicitly enabled |
 | `{baseDir}/references/combat-and-death.md` | During combat encounters or death scenarios |
-| `{baseDir}/references/session-management.md` | When saving, loading, or resuming a campaign |
+| `{baseDir}/session-management.md` | When saving, loading, or resuming a campaign |
 | `{baseDir}/SNEQ/SNEQIntegration.md` | Advanced quantum narrative reference (rarely needed) |
 
 ---

@@ -13,9 +13,36 @@ Before first save, ensure the directory exists:
 mkdir -p ${TTRPG_CAMPAIGNS:-${XDG_DATA_HOME:-$HOME/.local/share}/ttrpg-campaigns}
 ```
 
+### Owning commands and contracts
+
+Use `scripts/campaign.ts` from this installed skill with Bun. Run `--help` for command syntax.
+
+1. For a new save, fill `examples/campaign-v2.md` with established state. Run `campaign.ts create <name> <draft.md>`. Creation is exclusive and uses private file permissions.
+2. For a private GM reload, run `campaign.ts read <name> --gm`. Keep this output out of player chat.
+3. For a player recap, run `campaign.ts read <name>`. This prints only the visible header and Current Situation outside comments. Marked blocks, unknown sections and internal state remain private.
+4. After authorization, run `campaign.ts update <name> <request.json>`. The request has exactly `section`, `expected` and `text` strings. Include the exact previous content, including newlines. The command replaces only this content and preserves all other bytes.
+5. For explicit conversion only, run `campaign.ts upgrade <name>`. Reads never convert. Existing files also prevent a second create.
+
+Supported update sections are the nine START/END marker names, `INTERNAL_STATE`, `SITUATION`, `Character`, `Location`, `Session`, `Universe`, `Lines`, `Veils` and `Next Session Hooks`. Next Session Hooks selects its full body, including newlines, up to the next visible level-two heading or EOF. Retain existing opaque comments verbatim and in order in every supported body and scalar target. Change only authorized surrounding text. New, modified, removed, reordered or extra comments are rejected. New comments, headings, delimiters and identity declarations are rejected. If another section follows, a nonempty replacement must end with LF so that its heading stays on a separate line. SITUATION ends before INTERNAL_STATE. INTERNAL_STATE selects the comment body, not its delimiters. For each update, retain unknown entries inside the selected content unless their removal was authorized. Changes outside the selected content require separate authorized requests.
+
+Use section `adult_mode` with `expected` and `text` set to `"true"` or `"false"` only after the player's explicit choice. The command changes only the visible header Adult Mode field and the INTERNAL_STATE SETTINGS adult_mode field together. Notes elsewhere remain opaque. Safety changes require explicit player authorization. Safety Settings must contain exactly one visible Lines field and one visible Veils field. Updates that introduce duplicate safety metadata fail without changing saved bytes.
+
+Example request: `{"section":"Location","expected":"Old harbour","text":"North gate"}`.
+
+The owner definitions are `contracts/campaign-v1.json` and `contracts/campaign-v2.json`. `contracts.json` independently declares v2 output and v1/v2 input. V1 is only the complete unversioned historical template. Explicit v1 labels are not accepted. The sole upgrade adds the v2 identity comment without changing any original bytes. The shared skill-contracts writer validates, locks and atomically saves authorized updates.
+
+Unknown versions, mixed identities, duplicate or malformed delimiters, mismatched adult settings, unsafe encodings and stale expected content stop writes. Preserve rejected files. Historical evidence paths are read-only. Partial or ambiguous historical saves require a GM decision; do not guess a conversion. Prose references and package archives remain exempt.
+
+Only complete visible level-two heading lines select campaign sections. Deeper headings such as `### Current Situation` and inline text such as `See ## Current Situation` remain opaque narrative, even before the real section. Headings inside comments do not select sections. Real duplicate, missing or reversed required sections remain invalid.
+
+Existing headings in supported update bodies can remain unchanged while other body text changes. Preserve their exact heading lines, order and count. New or changed headings, comment delimiters and identity declarations remain forbidden. A field value does not start a Markdown line merely because it starts the replacement string. Identity checks use the actual saved line prefix. Thus `schema: seven doors` is narrative after `**Location:** `, but a line-start declaration or comment-opener identity remains invalid. Section selection preserves comment line breaks and offsets so it cannot expose or hide a heading during an update. Scalar selection treats each complete comment as opaque, including internal newlines. Include complete comments in the exact scalar expected and text values; retain their bytes, order and count. Genuine newlines outside comments still end the selected scalar. Player output selects the complete validated Character, Location, Session and Universe values, then removes whole comments, including their internal newlines. Visible text before and after comments remains complete. This projection does not change saved bytes or expose hidden or unknown header fields.
+
+Character, Location, Session and Universe must each contain a visible nonblank value after removing complete comments. Whitespace-only and comment-only values are invalid in both accepted versions. Creation, update and upgrade validate complete scalar ranges before persistence. Rejected source or destination values leave the original bytes unchanged. Visible values around multiline comments remain supported.
+
 ### Campaign File Format
 
 ```markdown
+<!-- schemaVersion: ttrpg-campaign/v2 -->
 # [Campaign Name] - Session Summary
 
 **Character:** [Name]
@@ -127,12 +154,12 @@ SETTINGS:
 
 ### On Session End
 1. Generate Consequence Report for any unresolved choices
-2. Write campaign state to file using the format above
-3. Provide a brief "next time" hook — tease what's coming
+2. Use the owning create or authorized update command. Refresh persisted hooks with section `Next Session Hooks` and its exact prior body as `expected`. Preserve existing opaque comments, unknown fields and safety settings.
+3. Provide a brief player-facing hook only if the default player projection or an independently validated public recap supports it. Keep private persisted hooks out of player chat.
 4. Confirm: "Campaign saved. See you next time, [character name]."
 
 ### If Save Fails
-Inform the player, then output the full state to chat as a backup they can paste later.
+Inform the player. Retain the private draft locally. Show only the player-safe recap in chat; never print a full save as a backup.
 
 ---
 
@@ -140,51 +167,36 @@ Inform the player, then output the full state to chat as a backup they can paste
 
 ### The "Previously On..." Summary
 
-When resuming, present:
+Reload the full save with `campaign.ts read <name> --gm` for private GM continuity only. Keep gauges, companion relationships, faction attitudes and pending consequences private. Do not derive player recap details from them.
+
+Build the player resume only from `campaign.ts read <name>`, the owning default player projection. Use its visible title, metadata and Current Situation. Omit any detail not present there. A separately authored public recap may supply more detail only after independent validation that it contains established player-facing facts and no private state.
+
+Use this template with the default projection alone:
 
 ```markdown
-## CAMPAIGN SUMMARY: [Campaign Name]
-**Session [X]** | **[Universe]**
-
-### Your Character
-**[Name]** — [Brief identity reminder]
-Current state: [Physical/mental from gauges]
+## CAMPAIGN SUMMARY: [Campaign name from the visible title]
+**Session [Session]** | **[Universe]**
+**Character:** [Character]
+**Location:** [Location]
 
 ### Previously...
-[2-3 paragraph cinematic recap. Write like a TV recap — dramatic, engaging.
-Remind of emotional stakes, not just facts. Highlight consequences of choices.
-Tease pending threats.]
-
-### Your Companions
-| Name | Status | Relationship |
-|------|--------|-------------|
-| [NPC 1] | [Status] | [Trust + recent dynamic] |
-
-### World State
-- **[Faction A]:** [Status and attitude]
-- **[Faction B]:** [Status and attitude]
-
-### Unresolved Threads
-- [Active threat or mystery]
-- [Pending consequence about to trigger]
-
-### Where We Left Off
-[Specific scene/location/moment]
+[Recap only the public Current Situation. Omit physical or mental state,
+companions, faction attitudes, threats and consequences unless that public
+material explicitly states them. Do not infer them from private GM state.]
 
 Ready to continue?
 ```
 
 ### Summary Tone
-- Write the recap like a prestige TV "previously on" — dramatic, taut
-- Remind the player of emotional stakes, not just plot points
-- Highlight how their choices shaped the current situation
-- Tease approaching consequences
-- Make them want to play
+
+- Keep the recap concise and cinematic without adding facts.
+- Use emotional stakes or consequences only when the public material states them.
+- Omit unsupported fields rather than filling them from the private reload.
 
 ### Player Options After Summary
 - "Ready to continue" → resume from last scene
-- "Remind me about [thing]" → provide detail
-- "What were my options?" → recap pending choices
+- "Remind me about [thing]" → provide only details present in public material
+- "What were my options?" → recap only choices established in public material
 - "Let's start fresh" → offer new campaign
 
 ---
@@ -219,16 +231,15 @@ Correct?
 
 ### Campaign File Corruption
 ```
-[META PAUSE] The campaign file appears corrupted. Let me try to recover:
-1. I'll extract what I can from the valid sections.
-2. For anything missing, I'll ask you to fill in what you remember.
-3. I'll note what was lost so we can reconstruct as we play.
-
-Here's what I recovered: [valid data]
-What do you remember about: [missing sections]?
+[META PAUSE] The campaign file appears corrupted. I have preserved the original.
+Validated public recap: [public recap only, or omit if none is validated]
+What do you remember about: [public events that need confirmation]?
+May I prepare a private recovery draft?
 ```
 
-Attempt to parse valid markdown sections first. Reconstruct from player memory for anything lost. Resume with rebuilt state and note any gaps to fill naturally during play.
+Preserve the corrupt source unchanged. Keep recovered sections and reconstruction notes in a private local draft, never in player chat. The player response may include only independently validated public recap content and questions about public events. Exclude INTERNAL_STATE, hidden character or companion details, and all unvalidated sections. If no public recap is validated, omit it and ask public questions only.
+
+Reconstruct missing facts from confirmed player memory without exposing private material. Before recovery, obtain authorization and validate the complete private draft through the owning command. Keep the corrupt source until an authorized safe recovery; do not overwrite it with partial or unvalidated state. Resume only from validated rebuilt state.
 
 ### Dice Dispute
 ```
@@ -236,3 +247,9 @@ Attempt to parse valid markdown sections first. Reconstruct from player memory f
 Base: [X] + Modifier: [Y] + Situational: [Z] = Total: [Result]
 Does this look right?
 ```
+
+## Campaign identity boundary
+
+Machine identity declarations begin a line with `schema:` or `schemaVersion:` (optional spaces or tabs), or begin an HTML comment with either key (optional spaces or tabs). Comment declarations with a missing colon are malformed. The only supported declaration is the exact v2 prefix at byte zero. Unknown, mixed, misplaced and malformed declarations fail without rewriting the save. Historical v1 has no declaration.
+
+Other authored prose remains opaque. For example, `The temple schema: seven doors surround a pit.` is valid in unknown lore or authorized replacement text. Updates use the same declaration boundary and still reject delimiter injection and stale expected content.

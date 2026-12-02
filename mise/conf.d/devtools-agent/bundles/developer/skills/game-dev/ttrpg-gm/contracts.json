@@ -1,0 +1,10 @@
+{
+  "schemaVersion": "skill-contract-manifest/v1",
+  "produces": ["ttrpg-campaign/v2"],
+  "accepts": ["ttrpg-campaign/v1", "ttrpg-campaign/v2"],
+  "contracts": {
+    "ttrpg-campaign/v1": "file:contracts/campaign-v1.json",
+    "ttrpg-campaign/v2": "file:contracts/campaign-v2.json"
+  },
+  "upgrades": [{"from": "ttrpg-campaign/v1", "to": "ttrpg-campaign/v2", "procedure": "file:contracts/upgrade-v1-v2.json"}]
+}

@@ -1,0 +1,21 @@
+{
+  "contract": "ttrpg-campaign/v2",
+  "owner": "ttrpg-gm",
+  "mediaType": "text/markdown; charset=utf-8",
+  "validator": "scripts/campaign-owner.ts",
+  "encoding": "Lossless UTF-8, LF only. No NUL.",
+  "structure": [
+    "One visible # <name> - Session Summary title in the header before Current Situation.",
+    "One visible Character, Location, Session, Universe and Adult Mode bold metadata line in that header. Hidden-only fields are invalid; comments are removed before player projection. Adult Mode is enabled or disabled.",
+    "Ordered unique visible level-two sections: Current Situation; Player Character; World State; Companions; NPC-NPC Relationships; Locations Discovered; Active Objectives; Inventory & Resources; Key Decisions & Consequences; Pending Consequences; Safety Settings; Next Session Hooks. Headings inside HTML comments do not define sections or boundaries.",
+    "One INTERNAL_STATE HTML comment within Current Situation. GAUGES and SETTINGS are opaque authored text; SETTINGS contains one two-space-indented adult_mode boolean matching Adult Mode.",
+    "One ordered pair of PC, FACTION, COMPANION, NPC_NPC, LOCATION, QUEST, INVENTORY, CONSEQUENCE and DELAYED START/END HTML comments inside their respective sections.",
+    "Safety Settings contains Lines and Veils bold metadata. Preserve both.",
+    "Comments must balance and cannot nest. Unknown comments, fields and narrative remain opaque and must be preserved."
+  ],
+  "privacy": "Only title, five metadata lines and Current Situation outside comments are player-facing. All remaining sections and unknown content are GM-only. Never display a full save as a backup in player chat.",
+  "updates": "Authorized replacement uses section, expected and text strings only. Sections are the nine marker names, INTERNAL_STATE body, SITUATION text before INTERNAL_STATE, Character, Location, Session, Universe, Lines, Veils or Next Session Hooks. Next Session Hooks selects its full body up to the next visible level-two heading or EOF. If another section follows, a nonempty hooks replacement must end with LF to preserve its heading boundary. All selected bodies and scalars retain existing opaque comments verbatim, in order and with the same count. New, modified, removed or reordered comments and delimiters are forbidden. Existing heading lines retain their text, order and count; new headings and identity declarations are forbidden. Check identity and heading boundaries in the actual insertion context, preserving comment line breaks when masking. adult_mode uses true/false strings and changes both settings together. Compare exact selected bytes. Preserve every byte outside the selected content, including unknown fields. Replacing selected content requires authorization for all changes within it. Historical artifacts are read-only. Reject malformed or ambiguous content before writing.",
+  "exemptions": "Ordinary prose references and packaged tar assets have no campaign identity.",
+  "identity": "Exactly one <!-- schemaVersion: ttrpg-campaign/v2 --> followed by LF at byte zero. A machine declaration is a schema or schemaVersion key with a colon at the start of a line (optional spaces/tabs), or either key immediately after an HTML comment opener (optional spaces/tabs). Comment declarations with missing colons are malformed. No schema field or other schemaVersion declaration is permitted. Other prose is opaque.",
+  "reader": "Current output for create, update and upgrade."
+}
