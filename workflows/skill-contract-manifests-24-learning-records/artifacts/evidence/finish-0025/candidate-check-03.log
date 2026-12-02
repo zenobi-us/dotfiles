@@ -1,0 +1,393 @@
+{
+  "status": "passed",
+  "candidate": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-66dac5ad-7f61-4f13-b136-9890ca987c68",
+  "checks": [
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "mq",
+        "--no-lockfile",
+        "--allow-http-import",
+        "-I",
+        "raw",
+        "-F",
+        "raw",
+        "--no-clobber",
+        "-o",
+        "/tmp/teach-integrated-chx54_k_/mission.md",
+        "import \"github.com/harehare/okf.mq\" | ."
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-66dac5ad-7f61-4f13-b136-9890ca987c68/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/teach/scripts/workspace.ts",
+        "create",
+        "mission",
+        "--workspace",
+        "/tmp/teach-integrated-chx54_k_/course",
+        "--from",
+        "/tmp/teach-integrated-chx54_k_/mission.md"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "mq",
+        "--no-lockfile",
+        "--allow-http-import",
+        "-I",
+        "null",
+        "-F",
+        "json",
+        "--allow-read=/tmp/teach-integrated-chx54_k_/course/MISSION.md",
+        "import \"github.com/harehare/okf.mq\" | read_file(\"/tmp/teach-integrated-chx54_k_/course/MISSION.md\")"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "mq",
+        "--no-lockfile",
+        "--allow-http-import",
+        "-I",
+        "null",
+        "-F",
+        "json",
+        "--allow-read=/tmp/teach-integrated-chx54_k_/mission.md",
+        "import \"github.com/harehare/okf.mq\" | read_file(\"/tmp/teach-integrated-chx54_k_/mission.md\")"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "mq",
+        "--no-lockfile",
+        "--allow-http-import",
+        "-I",
+        "raw",
+        "-F",
+        "raw",
+        "--no-clobber",
+        "-o",
+        "/tmp/teach-integrated-chx54_k_/resources.md",
+        "import \"github.com/harehare/okf.mq\" | ."
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-66dac5ad-7f61-4f13-b136-9890ca987c68/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/teach/scripts/workspace.ts",
+        "create",
+        "resources",
+        "--workspace",
+        "/tmp/teach-integrated-chx54_k_/course",
+        "--from",
+        "/tmp/teach-integrated-chx54_k_/resources.md"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "mq",
+        "--no-lockfile",
+        "--allow-http-import",
+        "-I",
+        "null",
+        "-F",
+        "json",
+        "--allow-read=/tmp/teach-integrated-chx54_k_/course/RESOURCES.md",
+        "import \"github.com/harehare/okf.mq\" | read_file(\"/tmp/teach-integrated-chx54_k_/course/RESOURCES.md\")"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "mq",
+        "--no-lockfile",
+        "--allow-http-import",
+        "-I",
+        "null",
+        "-F",
+        "json",
+        "--allow-read=/tmp/teach-integrated-chx54_k_/resources.md",
+        "import \"github.com/harehare/okf.mq\" | read_file(\"/tmp/teach-integrated-chx54_k_/resources.md\")"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "mq",
+        "--no-lockfile",
+        "--allow-http-import",
+        "-I",
+        "raw",
+        "-F",
+        "raw",
+        "--no-clobber",
+        "-o",
+        "/tmp/teach-integrated-chx54_k_/glossary.md",
+        "import \"github.com/harehare/okf.mq\" | ."
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-66dac5ad-7f61-4f13-b136-9890ca987c68/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/teach/scripts/workspace.ts",
+        "create",
+        "glossary",
+        "--workspace",
+        "/tmp/teach-integrated-chx54_k_/course",
+        "--from",
+        "/tmp/teach-integrated-chx54_k_/glossary.md"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "mq",
+        "--no-lockfile",
+        "--allow-http-import",
+        "-I",
+        "null",
+        "-F",
+        "json",
+        "--allow-read=/tmp/teach-integrated-chx54_k_/course/GLOSSARY.md",
+        "import \"github.com/harehare/okf.mq\" | read_file(\"/tmp/teach-integrated-chx54_k_/course/GLOSSARY.md\")"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "mq",
+        "--no-lockfile",
+        "--allow-http-import",
+        "-I",
+        "null",
+        "-F",
+        "json",
+        "--allow-read=/tmp/teach-integrated-chx54_k_/glossary.md",
+        "import \"github.com/harehare/okf.mq\" | read_file(\"/tmp/teach-integrated-chx54_k_/glossary.md\")"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "mq",
+        "--no-lockfile",
+        "--allow-http-import",
+        "-I",
+        "raw",
+        "-F",
+        "raw",
+        "--no-clobber",
+        "-o",
+        "/tmp/teach-integrated-chx54_k_/learning-record.md",
+        "import \"github.com/harehare/okf.mq\" | ."
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-66dac5ad-7f61-4f13-b136-9890ca987c68/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/teach/scripts/workspace.ts",
+        "create",
+        "learning-record",
+        "--workspace",
+        "/tmp/teach-integrated-chx54_k_/course",
+        "--from",
+        "/tmp/teach-integrated-chx54_k_/learning-record.md",
+        "--slug",
+        "resources"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "mq",
+        "--no-lockfile",
+        "--allow-http-import",
+        "-I",
+        "null",
+        "-F",
+        "json",
+        "--allow-read=/tmp/teach-integrated-chx54_k_/course/learning-records/0001-resources.md",
+        "import \"github.com/harehare/okf.mq\" | read_file(\"/tmp/teach-integrated-chx54_k_/course/learning-records/0001-resources.md\")"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "mq",
+        "--no-lockfile",
+        "--allow-http-import",
+        "-I",
+        "null",
+        "-F",
+        "json",
+        "--allow-read=/tmp/teach-integrated-chx54_k_/learning-record.md",
+        "import \"github.com/harehare/okf.mq\" | read_file(\"/tmp/teach-integrated-chx54_k_/learning-record.md\")"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-66dac5ad-7f61-4f13-b136-9890ca987c68/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/teach/scripts/workspace.ts",
+        "resume",
+        "--workspace",
+        "/tmp/teach-integrated-chx54_k_/course"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "mq",
+        "--no-lockfile",
+        "--allow-http-import",
+        "-I",
+        "null",
+        "-F",
+        "json",
+        "--allow-read=/tmp/teach-integrated-chx54_k_/course/learning-records/0001-resources.md",
+        "import \"github.com/harehare/okf.mq\" | read_file(\"/tmp/teach-integrated-chx54_k_/course/learning-records/0001-resources.md\")"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-66dac5ad-7f61-4f13-b136-9890ca987c68/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/teach/scripts/workspace.ts",
+        "append",
+        "--workspace",
+        "/tmp/teach-integrated-chx54_k_/course",
+        "--record",
+        "learning-records/0001-resources.md",
+        "--request",
+        "/tmp/teach-integrated-chx54_k_/caller/append.json"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "mq",
+        "--no-lockfile",
+        "--allow-http-import",
+        "-I",
+        "null",
+        "-F",
+        "json",
+        "--allow-read=/tmp/teach-integrated-chx54_k_/course/learning-records/0001-resources.md",
+        "import \"github.com/harehare/okf.mq\" | read_file(\"/tmp/teach-integrated-chx54_k_/course/learning-records/0001-resources.md\")"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "mq",
+        "--no-lockfile",
+        "--allow-http-import",
+        "-I",
+        "raw",
+        "-F",
+        "raw",
+        "--no-clobber",
+        "-o",
+        "/tmp/teach-integrated-chx54_k_/historical/MISSION.md",
+        "import \"github.com/harehare/okf.mq\" | ."
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-66dac5ad-7f61-4f13-b136-9890ca987c68/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/teach/scripts/workspace.ts",
+        "upgrade",
+        "--workspace",
+        "/tmp/teach-integrated-chx54_k_/historical",
+        "--artifacts",
+        "/tmp/teach-integrated-chx54_k_/caller/selected.json"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "mq",
+        "--no-lockfile",
+        "--allow-http-import",
+        "-I",
+        "null",
+        "-F",
+        "json",
+        "--allow-read=/tmp/teach-integrated-chx54_k_/historical/MISSION.md",
+        "import \"github.com/harehare/okf.mq\" | read_file(\"/tmp/teach-integrated-chx54_k_/historical/MISSION.md\")"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-66dac5ad-7f61-4f13-b136-9890ca987c68/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/teach/scripts/workspace.ts",
+        "append",
+        "--workspace",
+        "/tmp/teach-integrated-chx54_k_/aliased",
+        "--record",
+        "learning-records/0001-resources.md",
+        "--request",
+        "/tmp/teach-integrated-chx54_k_/caller/append.json"
+      ],
+      "exit_code": 1
+    }
+  ],
+  "preserved": [
+    "authored input",
+    "resume bytes",
+    "learning history",
+    "refused alias target",
+    "caller lock",
+    "developer catalogue entry"
+  ],
+  "fixtures_removed": true
+}
