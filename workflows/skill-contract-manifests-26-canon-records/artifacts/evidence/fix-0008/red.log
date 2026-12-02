@@ -1,0 +1,44 @@
+bun test v1.4.4 (38afee6c8)
+
+mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward/scripts/records.test.ts:
+43 |   await writeFile(source, original);
+44 |   const before = JSON.parse(run("read", source).stdout);
+45 |   const result = run("check-conflict", conflict, source, other);
+46 |   expect(result.code).toBe(0);
+47 |   const claim = JSON.parse(result.stdout).claims[0];
+48 |   expect([claim.source, claim.claim]).toEqual(["source.harbour-register", "gate-closure"]);
+                                           ^
+error: expect(received).toEqual(expected)
+
+  [
+-   "source.harbour-register",
+-   "gate-closure",
++   "source.forged",
++   "invented",
+  ]
+
+- Expected  - 2
++ Received  + 2
+
+      at <anonymous> (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward/scripts/records.test.ts:48:39)
+(fail) claim extensions cannot replace resolved citation identity or attribution [334.55ms]
+70 |     for (const identity of ["unexpected-record/v999", "canon-source-record/v2", "null", "''"]) {
+71 |       const content = original.startsWith("---\n")
+72 |         ? original.replace("---\n", `---\nschema: ${identity}\n`)
+73 |         : `---\nschema: ${identity}\n---\n${original}`;
+74 |       await writeFile(path, content);
+75 |       expect(run("read", path).code).toBe(1);
+                                          ^
+error: expect(received).toBe(expected)
+
+Expected: 1
+Received: 0
+
+      at <anonymous> (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward/scripts/records.test.ts:75:38)
+(fail) obsolete identity fields reject current and historical records without changing bytes [156.65ms]
+
+ 0 pass
+ 8 filtered out
+ 2 fail
+ 3 expect() calls
+Ran 2 tests across 1 file. [549.00ms]

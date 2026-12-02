@@ -1,0 +1,145 @@
+[
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "mq",
+      "--allow-http-import",
+      "-I",
+      "raw",
+      "-F",
+      "json",
+      "import \"github.com/harehare/okf.mq\" | .",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward/examples/current-source.md"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records",
+    "exit_code": 0,
+    "stdout": "\"---\\nschemaVersion: canon-source-record/v2\\nid: source.harbour-register\\nkind: source\\ncanon: official-primary\\ntitle: Harbour Register\\npublisher: Example Publisher\\nfile: harbour-register.pdf\\naccessed: 2026-12-03\\nclaims:\\n  - id: gate-closure\\n    text: The harbour gate closes at sunset.\\n    canon: official-primary\\n    kind: source-claim\\n    locator: 'page 4'\\n    uncertainty: null\\n    era: 'Year 12'\\n    used_by: [place.harbour]\\n  - id: motive\\n    text: The closure may protect the council rather than the harbour.\\n    canon: unverified\\n    kind: interpretation\\n    locator: 'page 4'\\n    uncertainty: Project interpretation; the source gives no motive.\\n    era: 'Year 12'\\n    used_by: [character.keeper]\\n---\\n# Harbour Register\\n\\n## Scope\\nGate rules in Year 12. This is an invented example, not licensed source text.\\n\\n## Summary\\nThe register describes an evening closure.\\n\\n## Commentary\\nKeep the council motive separate from the source claim.\\n\"\n",
+    "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "mq",
+      "--allow-http-import",
+      "-I",
+      "raw",
+      "-F",
+      "json",
+      "import \"github.com/harehare/okf.mq\" | .",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward/examples/other-source.md"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records",
+    "exit_code": 0,
+    "stdout": "\"---\\nschemaVersion: canon-source-record/v2\\nid: source.harbour-guide\\nkind: source\\ncanon: secondary\\ntitle: Harbour Guide\\npublisher: Example Guide Author\\nurl: https://example.com/harbour\\naccessed: 2026-12-03\\nclaims:\\n  - id: gate-closure\\n    text: The harbour gate remains open at night.\\n    canon: secondary\\n    kind: source-claim\\n    locator: 'section Gate hours'\\n    uncertainty: The guide does not identify its primary evidence.\\n    era: 'Year 12'\\n    used_by: [place.harbour]\\n---\\n# Harbour Guide\\n\\nThis invented guide conflicts with the invented register. It remains secondary.\\n\"\n",
+    "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "mq",
+      "--allow-http-import",
+      "-I",
+      "raw",
+      "-F",
+      "json",
+      "import \"github.com/harehare/okf.mq\" | .",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward/examples/current-conflict.md"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records",
+    "exit_code": 0,
+    "stdout": "\"---\\nschemaVersion: canon-reconciliation/v2\\nclaims:\\n  - source: source.harbour-register\\n    claim: gate-closure\\n  - source: source.harbour-guide\\n    claim: gate-closure\\nstatus: unresolved\\nselected: null\\nhandling: null\\nconsequence: Stories must not assume that the gate is open at night.\\nevidence: []\\n---\\n# Canon Reconciliation\\n\\n## Conflict\\nThe register and guide disagree about night access.\\n\\n## Commentary\\nNo project rule chooses a claim. Preserve both citations and uncertainty notes.\\n\"\n",
+    "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "mq",
+      "--allow-http-import",
+      "-I",
+      "raw",
+      "-F",
+      "json",
+      "import \"github.com/harehare/okf.mq\" | .",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward/examples/historical-source.md"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records",
+    "exit_code": 0,
+    "stdout": "\"---\\nid: source.old-register\\nkind: source\\ncanon: official-primary\\ntitle: Old Register\\npublisher: Example Publisher\\nfile: old-register.pdf\\naccessed: 2026-08-30\\ncustom_attribution: Retain this authored field.\\n---\\n# Old Register\\n\\n## Scope\\nHarbour rules.\\n\\n## Summary\\nA short paraphrase.\\n\\n## Used claims\\n- old-gate \u2014 The gate closes at dusk. \u2014 page 7; interpretation disputed.\\n\"\n",
+    "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "mq",
+      "--allow-http-import",
+      "-I",
+      "raw",
+      "-F",
+      "json",
+      "import \"github.com/harehare/okf.mq\" | .",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward/examples/historical-conflict.md"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records",
+    "exit_code": 0,
+    "stdout": "\"# Canon Reconciliation\\n\\n## Conflict\\nOld Register page 7 and Harbour Guide section Gate hours disagree.\\n\\n## Current handling\\nNo rule chooses a claim.\\n\\n## Status\\n- unresolved\\n\\n## Consequence\\nKeep both accounts visible.\\n\"\n",
+    "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+  },
+  {
+    "argv": [
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward/scripts/router.ts",
+      "create",
+      "/tmp/canon-fix-smoke-kmp_6tyw/current-source.md",
+      "/tmp/canon-fix-smoke-kmp_6tyw/created.md"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records",
+    "exit_code": 0,
+    "stdout": "{\"created\":\"/tmp/canon-fix-smoke-kmp_6tyw/created.md\",\"contract\":\"canon-source-record/v2\"}\n",
+    "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+  },
+  {
+    "argv": [
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward/scripts/router.ts",
+      "append-note",
+      "/tmp/canon-fix-smoke-kmp_6tyw/created.md",
+      "/tmp/canon-fix-smoke-kmp_6tyw/request.json"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records",
+    "exit_code": 0,
+    "stdout": "{\"artifact\":\"/tmp/canon-fix-smoke-kmp_6tyw/created.md\",\"changed\":true,\"from\":\"canon-source-record/v2\",\"to\":\"canon-source-record/v2\",\"status\":\"completed\"}\n",
+    "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+  },
+  {
+    "argv": [
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward/scripts/router.ts",
+      "check-conflict",
+      "/tmp/canon-fix-smoke-kmp_6tyw/current-conflict.md",
+      "/tmp/canon-fix-smoke-kmp_6tyw/current-source.md",
+      "/tmp/canon-fix-smoke-kmp_6tyw/other-source.md"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records",
+    "exit_code": 0,
+    "stdout": "{\n  \"status\": \"unresolved\",\n  \"selected\": null,\n  \"handling\": null,\n  \"consequence\": \"Stories must not assume that the gate is open at night.\",\n  \"evidence\": [],\n  \"claims\": [\n    {\n      \"source\": \"source.harbour-register\",\n      \"claim\": \"gate-closure\",\n      \"title\": \"Harbour Register\",\n      \"publisher\": \"Example Publisher\",\n      \"file\": \"harbour-register.pdf\",\n      \"accessed\": \"2026-12-03\",\n      \"id\": \"gate-closure\",\n      \"text\": \"The harbour gate closes at sunset.\",\n      \"canon\": \"official-primary\",\n      \"kind\": \"source-claim\",\n      \"locator\": \"page 4\",\n      \"uncertainty\": null,\n      \"era\": \"Year 12\",\n      \"used_by\": [\n        \"place.harbour\"\n      ]\n    },\n    {\n      \"source\": \"source.harbour-guide\",\n      \"claim\": \"gate-closure\",\n      \"title\": \"Harbour Guide\",\n      \"publisher\": \"Example Guide Author\",\n      \"url\": \"https://example.com/harbour\",\n      \"accessed\": \"2026-12-03\",\n      \"id\": \"gate-closure\",\n      \"text\": \"The harbour gate remains open at night.\",\n      \"canon\": \"secondary\",\n      \"kind\": \"source-claim\",\n      \"locator\": \"section Gate hours\",\n      \"uncertainty\": \"The guide does not identify its primary evidence.\",\n      \"era\": \"Year 12\",\n      \"used_by\": [\n        \"place.harbour\"\n      ]\n    }\n  ]\n}\n",
+    "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+  },
+  {
+    "argv": [
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward/scripts/router.ts",
+      "read",
+      "/tmp/canon-fix-smoke-kmp_6tyw/current-source.md"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records",
+    "exit_code": 0,
+    "stdout": "{\n  \"contract\": \"canon-source-record/v2\",\n  \"metadata\": {\n    \"schemaVersion\": \"canon-source-record/v2\",\n    \"id\": \"source.harbour-register\",\n    \"kind\": \"source\",\n    \"canon\": \"official-primary\",\n    \"title\": \"Harbour Register\",\n    \"publisher\": \"Example Publisher\",\n    \"file\": \"harbour-register.pdf\",\n    \"accessed\": \"2026-12-03\",\n    \"claims\": [\n      {\n        \"id\": \"gate-closure\",\n        \"source\": \"source.forged\",\n        \"claim\": \"invented\",\n        \"title\": \"Forged title\",\n        \"publisher\": \"Forged publisher\",\n        \"url\": \"https://forged.example\",\n        \"file\": \"forged.txt\",\n        \"accessed\": \"1900-01-01\",\n        \"text\": \"The harbour gate closes at sunset.\",\n        \"canon\": \"official-primary\",\n        \"kind\": \"source-claim\",\n        \"locator\": \"page 4\",\n        \"uncertainty\": null,\n        \"era\": \"Year 12\",\n        \"used_by\": [\n          \"place.harbour\"\n        ]\n      },\n      {\n        \"id\": \"motive\",\n        \"source\": \"source.forged\",\n        \"claim\": \"invented\",\n        \"title\": \"Forged title\",\n        \"publisher\": \"Forged publisher\",\n        \"url\": \"https://forged.example\",\n        \"file\": \"forged.txt\",\n        \"accessed\": \"1900-01-01\",\n        \"text\": \"The closure may protect the council rather than the harbour.\",\n        \"canon\": \"unverified\",\n        \"kind\": \"interpretation\",\n        \"locator\": \"page 4\",\n        \"uncertainty\": \"Project interpretation; the source gives no motive.\",\n        \"era\": \"Year 12\",\n        \"used_by\": [\n          \"character.keeper\"\n        ]\n      }\n    ]\n  },\n  \"body\": \"# Harbour Register\\n\\n## Scope\\nGate rules in Year 12. This is an invented example, not licensed source text.\\n\\n## Summary\\nThe register describes an evening closure.\\n\\n## Commentary\\nKeep the council motive separate from the source claim.\\n\"\n}\n",
+    "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+  }
+]

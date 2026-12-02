@@ -1,0 +1,394 @@
+[
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "mq",
+      "--allow-http-import",
+      "-I",
+      "raw",
+      "-F",
+      "json",
+      "import \"github.com/harehare/okf.mq\" | .",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward/examples/current-source.md"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records",
+    "exit_code": 0,
+    "stdout": "\"---\\nschemaVersion: canon-source-record/v2\\nid: source.harbour-register\\nkind: source\\ncanon: official-primary\\ntitle: Harbour Register\\npublisher: Example Publisher\\nfile: harbour-register.pdf\\naccessed: 2026-12-03\\nclaims:\\n  - id: gate-closure\\n    text: The harbour gate closes at sunset.\\n    canon: official-primary\\n    kind: source-claim\\n    locator: 'page 4'\\n    uncertainty: null\\n    era: 'Year 12'\\n    used_by: [place.harbour]\\n  - id: motive\\n    text: The closure may protect the council rather than the harbour.\\n    canon: unverified\\n    kind: interpretation\\n    locator: 'page 4'\\n    uncertainty: Project interpretation; the source gives no motive.\\n    era: 'Year 12'\\n    used_by: [character.keeper]\\n---\\n# Harbour Register\\n\\n## Scope\\nGate rules in Year 12. This is an invented example, not licensed source text.\\n\\n## Summary\\nThe register describes an evening closure.\\n\\n## Commentary\\nKeep the council motive separate from the source claim.\\n\"\n",
+    "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "mq",
+      "--allow-http-import",
+      "-I",
+      "raw",
+      "-F",
+      "json",
+      "import \"github.com/harehare/okf.mq\" | .",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward/examples/other-source.md"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records",
+    "exit_code": 0,
+    "stdout": "\"---\\nschemaVersion: canon-source-record/v2\\nid: source.harbour-guide\\nkind: source\\ncanon: secondary\\ntitle: Harbour Guide\\npublisher: Example Guide Author\\nurl: https://example.com/harbour\\naccessed: 2026-12-03\\nclaims:\\n  - id: gate-closure\\n    text: The harbour gate remains open at night.\\n    canon: secondary\\n    kind: source-claim\\n    locator: 'section Gate hours'\\n    uncertainty: The guide does not identify its primary evidence.\\n    era: 'Year 12'\\n    used_by: [place.harbour]\\n---\\n# Harbour Guide\\n\\nThis invented guide conflicts with the invented register. It remains secondary.\\n\"\n",
+    "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "mq",
+      "--allow-http-import",
+      "-I",
+      "raw",
+      "-F",
+      "json",
+      "import \"github.com/harehare/okf.mq\" | .",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward/examples/current-conflict.md"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records",
+    "exit_code": 0,
+    "stdout": "\"---\\nschemaVersion: canon-reconciliation/v2\\nclaims:\\n  - source: source.harbour-register\\n    claim: gate-closure\\n  - source: source.harbour-guide\\n    claim: gate-closure\\nstatus: unresolved\\nselected: null\\nhandling: null\\nconsequence: Stories must not assume that the gate is open at night.\\nevidence: []\\n---\\n# Canon Reconciliation\\n\\n## Conflict\\nThe register and guide disagree about night access.\\n\\n## Commentary\\nNo project rule chooses a claim. Preserve both citations and uncertainty notes.\\n\"\n",
+    "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "mq",
+      "--allow-http-import",
+      "-I",
+      "raw",
+      "-F",
+      "json",
+      "import \"github.com/harehare/okf.mq\" | .",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward/examples/historical-source.md"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records",
+    "exit_code": 0,
+    "stdout": "\"---\\nid: source.old-register\\nkind: source\\ncanon: official-primary\\ntitle: Old Register\\npublisher: Example Publisher\\nfile: old-register.pdf\\naccessed: 2026-08-30\\ncustom_attribution: Retain this authored field.\\n---\\n# Old Register\\n\\n## Scope\\nHarbour rules.\\n\\n## Summary\\nA short paraphrase.\\n\\n## Used claims\\n- old-gate \u2014 The gate closes at dusk. \u2014 page 7; interpretation disputed.\\n\"\n",
+    "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "mq",
+      "--allow-http-import",
+      "-I",
+      "raw",
+      "-F",
+      "json",
+      "import \"github.com/harehare/okf.mq\" | .",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward/examples/historical-conflict.md"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records",
+    "exit_code": 0,
+    "stdout": "\"# Canon Reconciliation\\n\\n## Conflict\\nOld Register page 7 and Harbour Guide section Gate hours disagree.\\n\\n## Current handling\\nNo rule chooses a claim.\\n\\n## Status\\n- unresolved\\n\\n## Consequence\\nKeep both accounts visible.\\n\"\n",
+    "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+  },
+  {
+    "argv": [
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward/scripts/router.ts",
+      "create",
+      "/tmp/canon-fix-smoke-i9lfgl3q/current-source.md",
+      "/tmp/canon-fix-smoke-i9lfgl3q/created.md"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records",
+    "exit_code": 0,
+    "stdout": "{\"created\":\"/tmp/canon-fix-smoke-i9lfgl3q/created.md\",\"contract\":\"canon-source-record/v2\"}\n",
+    "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+  },
+  {
+    "argv": [
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward/scripts/router.ts",
+      "append-note",
+      "/tmp/canon-fix-smoke-i9lfgl3q/created.md",
+      "/tmp/canon-fix-smoke-i9lfgl3q/request.json"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records",
+    "exit_code": 0,
+    "stdout": "{\"artifact\":\"/tmp/canon-fix-smoke-i9lfgl3q/created.md\",\"changed\":true,\"from\":\"canon-source-record/v2\",\"to\":\"canon-source-record/v2\",\"status\":\"completed\"}\n",
+    "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+  },
+  {
+    "argv": [
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward/scripts/router.ts",
+      "check-conflict",
+      "/tmp/canon-fix-smoke-i9lfgl3q/current-conflict.md",
+      "/tmp/canon-fix-smoke-i9lfgl3q/current-source.md",
+      "/tmp/canon-fix-smoke-i9lfgl3q/other-source.md"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records",
+    "exit_code": 0,
+    "stdout": "{\n  \"status\": \"unresolved\",\n  \"selected\": null,\n  \"handling\": null,\n  \"consequence\": \"Stories must not assume that the gate is open at night.\",\n  \"evidence\": [],\n  \"claims\": [\n    {\n      \"source\": \"source.harbour-register\",\n      \"claim\": \"gate-closure\",\n      \"title\": \"Harbour Register\",\n      \"publisher\": \"Example Publisher\",\n      \"file\": \"harbour-register.pdf\",\n      \"accessed\": \"2026-12-03\",\n      \"id\": \"gate-closure\",\n      \"text\": \"The harbour gate closes at sunset.\",\n      \"canon\": \"official-primary\",\n      \"kind\": \"source-claim\",\n      \"locator\": \"page 4\",\n      \"uncertainty\": null,\n      \"era\": \"Year 12\",\n      \"used_by\": [\n        \"place.harbour\"\n      ]\n    },\n    {\n      \"source\": \"source.harbour-guide\",\n      \"claim\": \"gate-closure\",\n      \"title\": \"Harbour Guide\",\n      \"publisher\": \"Example Guide Author\",\n      \"url\": \"https://example.com/harbour\",\n      \"accessed\": \"2026-12-03\",\n      \"id\": \"gate-closure\",\n      \"text\": \"The harbour gate remains open at night.\",\n      \"canon\": \"secondary\",\n      \"kind\": \"source-claim\",\n      \"locator\": \"section Gate hours\",\n      \"uncertainty\": \"The guide does not identify its primary evidence.\",\n      \"era\": \"Year 12\",\n      \"used_by\": [\n        \"place.harbour\"\n      ]\n    }\n  ]\n}\n",
+    "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+  },
+  {
+    "argv": [
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward/scripts/router.ts",
+      "read",
+      "/tmp/canon-fix-smoke-i9lfgl3q/current-source.md"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records",
+    "exit_code": 0,
+    "stdout": "{\n  \"contract\": \"canon-source-record/v2\",\n  \"metadata\": {\n    \"schemaVersion\": \"canon-source-record/v2\",\n    \"id\": \"source.harbour-register\",\n    \"kind\": \"source\",\n    \"canon\": \"official-primary\",\n    \"title\": \"Harbour Register\",\n    \"publisher\": \"Example Publisher\",\n    \"file\": \"harbour-register.pdf\",\n    \"accessed\": \"2026-12-03\",\n    \"claims\": [\n      {\n        \"id\": \"gate-closure\",\n        \"source\": \"source.forged\",\n        \"claim\": \"invented\",\n        \"title\": \"Forged title\",\n        \"publisher\": \"Forged publisher\",\n        \"url\": \"https://forged.example\",\n        \"file\": \"forged.txt\",\n        \"accessed\": \"1900-01-01\",\n        \"text\": \"The harbour gate closes at sunset.\",\n        \"canon\": \"official-primary\",\n        \"kind\": \"source-claim\",\n        \"locator\": \"page 4\",\n        \"uncertainty\": null,\n        \"era\": \"Year 12\",\n        \"used_by\": [\n          \"place.harbour\"\n        ]\n      },\n      {\n        \"id\": \"motive\",\n        \"source\": \"source.forged\",\n        \"claim\": \"invented\",\n        \"title\": \"Forged title\",\n        \"publisher\": \"Forged publisher\",\n        \"url\": \"https://forged.example\",\n        \"file\": \"forged.txt\",\n        \"accessed\": \"1900-01-01\",\n        \"text\": \"The closure may protect the council rather than the harbour.\",\n        \"canon\": \"unverified\",\n        \"kind\": \"interpretation\",\n        \"locator\": \"page 4\",\n        \"uncertainty\": \"Project interpretation; the source gives no motive.\",\n        \"era\": \"Year 12\",\n        \"used_by\": [\n          \"character.keeper\"\n        ]\n      }\n    ]\n  },\n  \"body\": \"# Harbour Register\\n\\n## Scope\\nGate rules in Year 12. This is an invented example, not licensed source text.\\n\\n## Summary\\nThe register describes an evening closure.\\n\\n## Commentary\\nKeep the council motive separate from the source claim.\\n\"\n}\n",
+    "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+  },
+  {
+    "argv": [
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward/scripts/router.ts",
+      "read",
+      "/tmp/canon-fix-smoke-i9lfgl3q/current-source.md"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\nThe schema identity field is unsupported; preserve the original record.\n"
+  },
+  {
+    "argv": [
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward/scripts/router.ts",
+      "append-note",
+      "/tmp/canon-fix-smoke-i9lfgl3q/current-source.md",
+      "/tmp/canon-fix-smoke-i9lfgl3q/request.json"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\nThe schema identity field is unsupported; preserve the original record.\n"
+  },
+  {
+    "argv": [
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward/scripts/router.ts",
+      "read",
+      "/tmp/canon-fix-smoke-i9lfgl3q/current-conflict.md"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\nThe schema identity field is unsupported; preserve the original record.\n"
+  },
+  {
+    "argv": [
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward/scripts/router.ts",
+      "append-note",
+      "/tmp/canon-fix-smoke-i9lfgl3q/current-conflict.md",
+      "/tmp/canon-fix-smoke-i9lfgl3q/request.json"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\nThe schema identity field is unsupported; preserve the original record.\n"
+  },
+  {
+    "argv": [
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward/scripts/router.ts",
+      "read",
+      "/tmp/canon-fix-smoke-i9lfgl3q/historical-source.md"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\nThe schema identity field is unsupported; preserve the original record.\n"
+  },
+  {
+    "argv": [
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward/scripts/router.ts",
+      "append-note",
+      "/tmp/canon-fix-smoke-i9lfgl3q/historical-source.md",
+      "/tmp/canon-fix-smoke-i9lfgl3q/request.json"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\nThe schema identity field is unsupported; preserve the original record.\n"
+  },
+  {
+    "argv": [
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward/scripts/router.ts",
+      "read",
+      "/tmp/canon-fix-smoke-i9lfgl3q/historical-conflict.md"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\nThe schema identity field is unsupported; preserve the original record.\n"
+  },
+  {
+    "argv": [
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward/scripts/router.ts",
+      "append-note",
+      "/tmp/canon-fix-smoke-i9lfgl3q/historical-conflict.md",
+      "/tmp/canon-fix-smoke-i9lfgl3q/request.json"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\nThe schema identity field is unsupported; preserve the original record.\n"
+  },
+  {
+    "argv": [
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward/scripts/router.ts",
+      "read",
+      "/tmp/canon-fix-smoke-i9lfgl3q/historical-source.md"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records",
+    "exit_code": 0,
+    "stdout": "{\n  \"contract\": \"canon-source-record/v1\",\n  \"metadata\": {\n    \"id\": \"source.old-register\",\n    \"kind\": \"source\",\n    \"canon\": \"official-primary\",\n    \"title\": \"Old Register\",\n    \"publisher\": \"Example Publisher\",\n    \"file\": \"old-register.pdf\",\n    \"accessed\": \"2026-08-30\",\n    \"custom_attribution\": \"Retain this authored field.\"\n  },\n  \"body\": \"# Old Register\\n\\n## Scope\\nHarbour rules.\\n\\n## Summary\\nA short paraphrase.\\n\\n## Used claims\\n- old-gate \u2014 The gate closes at dusk. \u2014 page 7; interpretation disputed.\\n\"\n}\n",
+    "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+  },
+  {
+    "argv": [
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward/scripts/router.ts",
+      "append-note",
+      "/tmp/canon-fix-smoke-i9lfgl3q/historical-source.md",
+      "/tmp/canon-fix-smoke-i9lfgl3q/request.json"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\nNo declared upgrade path for this operation.\n"
+  },
+  {
+    "argv": [
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward/scripts/router.ts",
+      "read",
+      "/tmp/canon-fix-smoke-i9lfgl3q/historical-conflict.md"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records",
+    "exit_code": 0,
+    "stdout": "{\n  \"contract\": \"canon-reconciliation/v1\",\n  \"metadata\": {},\n  \"body\": \"# Canon Reconciliation\\n\\n## Conflict\\nOld Register page 7 and Harbour Guide section Gate hours disagree.\\n\\n## Current handling\\nNo rule chooses a claim.\\n\\n## Status\\n- unresolved\\n\\n## Consequence\\nKeep both accounts visible.\\n\"\n}\n",
+    "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+  },
+  {
+    "argv": [
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward/scripts/router.ts",
+      "append-note",
+      "/tmp/canon-fix-smoke-i9lfgl3q/historical-conflict.md",
+      "/tmp/canon-fix-smoke-i9lfgl3q/request.json"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\nNo declared upgrade path for this operation.\n"
+  },
+  {
+    "argv": [
+      "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+      "safe-upgrade",
+      "--skill",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward",
+      "--owner",
+      "file:scripts/owner.ts",
+      "--artifact",
+      "/tmp/canon-fix-smoke-i9lfgl3q/current-source.md",
+      "--operation",
+      "append-note",
+      "--request",
+      "/tmp/canon-fix-smoke-i9lfgl3q/request.json"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\nThe schema identity field is unsupported; preserve the original record.\n"
+  },
+  {
+    "argv": [
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward/scripts/router.ts",
+      "read",
+      "/tmp/canon-fix-smoke-i9lfgl3q/current-source.md"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\nExplicit identity is unsupported; historical templates must be unversioned.\n"
+  },
+  {
+    "argv": [
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward/scripts/router.ts",
+      "append-note",
+      "/tmp/canon-fix-smoke-i9lfgl3q/current-source.md",
+      "/tmp/canon-fix-smoke-i9lfgl3q/request.json"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\nUnsupported explicit contract identifier; legacy detection is forbidden.\n"
+  },
+  {
+    "argv": [
+      "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+      "validate",
+      "--skill",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records",
+    "exit_code": 0,
+    "stdout": "{\n  \"manifest\": {\n    \"schemaVersion\": \"skill-contract-manifest/v1\",\n    \"produces\": [\n      \"canon-source-record/v2\",\n      \"canon-reconciliation/v2\"\n    ],\n    \"accepts\": [\n      \"canon-source-record/v1\",\n      \"canon-source-record/v2\",\n      \"canon-reconciliation/v1\",\n      \"canon-reconciliation/v2\"\n    ],\n    \"contracts\": {\n      \"canon-source-record/v1\": \"file:references/canon-source-record-v1.schema.json\",\n      \"canon-source-record/v2\": \"file:references/canon-source-record-v2.schema.json\",\n      \"canon-reconciliation/v1\": \"file:references/canon-reconciliation-v1.schema.json\",\n      \"canon-reconciliation/v2\": \"file:references/canon-reconciliation-v2.schema.json\"\n    },\n    \"upgrades\": []\n  },\n  \"definitions\": {\n    \"canon-source-record/v1\": {\n      \"reference\": \"file:references/canon-source-record-v1.schema.json\",\n      \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward/references/canon-source-record-v1.schema.json\",\n      \"content\": \"{\\n  \\\"$schema\\\": \\\"http://json-schema.org/draft-07/schema#\\\",\\n  \\\"title\\\": \\\"canon-source-record/v1\\\",\\n  \\\"description\\\": \\\"Historical unversioned owning template; read only. No lossless upgrade declared.\\\",\\n  \\\"type\\\": \\\"object\\\",\\n  \\\"required\\\": [\\n    \\\"metadata\\\",\\n    \\\"body\\\"\\n  ],\\n  \\\"properties\\\": {\\n    \\\"metadata\\\": {\\n      \\\"type\\\": \\\"object\\\",\\n      \\\"required\\\": [\\n        \\\"id\\\",\\n        \\\"kind\\\",\\n        \\\"canon\\\",\\n        \\\"title\\\",\\n        \\\"publisher\\\",\\n        \\\"accessed\\\"\\n      ],\\n      \\\"properties\\\": {\\n        \\\"id\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"pattern\\\": \\\"^source\\\\\\\\.[a-z0-9][a-z0-9.-]*$\\\"\\n        },\\n        \\\"kind\\\": {\\n          \\\"const\\\": \\\"source\\\"\\n        },\\n        \\\"canon\\\": {\\n          \\\"enum\\\": [\\n            \\\"official-primary\\\",\\n            \\\"official-secondary\\\",\\n            \\\"official-other\\\",\\n            \\\"original\\\",\\n            \\\"secondary\\\",\\n            \\\"unverified\\\"\\n          ]\\n        },\\n        \\\"title\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"minLength\\\": 1,\\n          \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n        },\\n        \\\"publisher\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"minLength\\\": 1,\\n          \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n        },\\n        \\\"url\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"minLength\\\": 1,\\n          \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n        },\\n        \\\"file\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"minLength\\\": 1,\\n          \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n        },\\n        \\\"accessed\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"pattern\\\": \\\"^\\\\\\\\d{4}-\\\\\\\\d{2}-\\\\\\\\d{2}$\\\"\\n        },\\n        \\\"schemaVersion\\\": {\\n          \\\"not\\\": {}\\n        }\\n      },\\n      \\\"additionalProperties\\\": true,\\n      \\\"anyOf\\\": [\\n        {\\n          \\\"required\\\": [\\n            \\\"url\\\"\\n          ]\\n        },\\n        {\\n          \\\"required\\\": [\\n            \\\"file\\\"\\n          ]\\n        }\\n      ]\\n    },\\n    \\\"body\\\": {\\n      \\\"type\\\": \\\"string\\\"\\n    }\\n  },\\n  \\\"additionalProperties\\\": false\\n}\\n\"\n    },\n    \"canon-source-record/v2\": {\n      \"reference\": \"file:references/canon-source-record-v2.schema.json\",\n      \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward/references/canon-source-record-v2.schema.json\",\n      \"content\": \"{\\n  \\\"$schema\\\": \\\"http://json-schema.org/draft-07/schema#\\\",\\n  \\\"title\\\": \\\"canon-source-record/v2\\\",\\n  \\\"description\\\": \\\"Current Markdown frontmatter. Body is authored commentary, not executable canon policy.\\\",\\n  \\\"type\\\": \\\"object\\\",\\n  \\\"required\\\": [\\n    \\\"metadata\\\",\\n    \\\"body\\\"\\n  ],\\n  \\\"properties\\\": {\\n    \\\"metadata\\\": {\\n      \\\"type\\\": \\\"object\\\",\\n      \\\"required\\\": [\\n        \\\"id\\\",\\n        \\\"kind\\\",\\n        \\\"canon\\\",\\n        \\\"title\\\",\\n        \\\"publisher\\\",\\n        \\\"accessed\\\",\\n        \\\"schemaVersion\\\",\\n        \\\"claims\\\"\\n      ],\\n      \\\"properties\\\": {\\n        \\\"id\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"pattern\\\": \\\"^source\\\\\\\\.[a-z0-9][a-z0-9.-]*$\\\"\\n        },\\n        \\\"kind\\\": {\\n          \\\"const\\\": \\\"source\\\"\\n        },\\n        \\\"canon\\\": {\\n          \\\"enum\\\": [\\n            \\\"official-primary\\\",\\n            \\\"official-secondary\\\",\\n            \\\"official-other\\\",\\n            \\\"original\\\",\\n            \\\"secondary\\\",\\n            \\\"unverified\\\"\\n          ]\\n        },\\n        \\\"title\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"minLength\\\": 1,\\n          \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n        },\\n        \\\"publisher\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"minLength\\\": 1,\\n          \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n        },\\n        \\\"url\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"minLength\\\": 1,\\n          \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n        },\\n        \\\"file\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"minLength\\\": 1,\\n          \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n        },\\n        \\\"accessed\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"pattern\\\": \\\"^\\\\\\\\d{4}-\\\\\\\\d{2}-\\\\\\\\d{2}$\\\"\\n        },\\n        \\\"schemaVersion\\\": {\\n          \\\"const\\\": \\\"canon-source-record/v2\\\"\\n        },\\n        \\\"immutable\\\": {\\n          \\\"type\\\": \\\"boolean\\\"\\n        },\\n        \\\"claims\\\": {\\n          \\\"type\\\": \\\"array\\\",\\n          \\\"items\\\": {\\n            \\\"type\\\": \\\"object\\\",\\n            \\\"required\\\": [\\n              \\\"id\\\",\\n              \\\"text\\\",\\n              \\\"canon\\\",\\n              \\\"kind\\\",\\n              \\\"locator\\\",\\n              \\\"uncertainty\\\",\\n              \\\"era\\\",\\n              \\\"used_by\\\"\\n            ],\\n            \\\"properties\\\": {\\n              \\\"id\\\": {\\n                \\\"type\\\": \\\"string\\\",\\n                \\\"minLength\\\": 1,\\n                \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n              },\\n              \\\"text\\\": {\\n                \\\"type\\\": \\\"string\\\",\\n                \\\"minLength\\\": 1,\\n                \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n              },\\n              \\\"canon\\\": {\\n                \\\"enum\\\": [\\n                  \\\"official-primary\\\",\\n                  \\\"official-secondary\\\",\\n                  \\\"official-other\\\",\\n                  \\\"original\\\",\\n                  \\\"secondary\\\",\\n                  \\\"unverified\\\"\\n                ]\\n              },\\n              \\\"kind\\\": {\\n                \\\"enum\\\": [\\n                  \\\"source-claim\\\",\\n                  \\\"interpretation\\\",\\n                  \\\"original-addition\\\"\\n                ]\\n              },\\n              \\\"locator\\\": {\\n                \\\"anyOf\\\": [\\n                  {\\n                    \\\"type\\\": \\\"string\\\",\\n                    \\\"minLength\\\": 1,\\n                    \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n                  },\\n                  {\\n                    \\\"type\\\": \\\"null\\\"\\n                  }\\n                ]\\n              },\\n              \\\"uncertainty\\\": {\\n                \\\"anyOf\\\": [\\n                  {\\n                    \\\"type\\\": \\\"string\\\",\\n                    \\\"minLength\\\": 1,\\n                    \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n                  },\\n                  {\\n                    \\\"type\\\": \\\"null\\\"\\n                  }\\n                ]\\n              },\\n              \\\"era\\\": {\\n                \\\"anyOf\\\": [\\n                  {\\n                    \\\"type\\\": \\\"string\\\",\\n                    \\\"minLength\\\": 1,\\n                    \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n                  },\\n                  {\\n                    \\\"type\\\": \\\"null\\\"\\n                  }\\n                ]\\n              },\\n              \\\"used_by\\\": {\\n                \\\"type\\\": \\\"array\\\",\\n                \\\"items\\\": {\\n                  \\\"type\\\": \\\"string\\\",\\n                  \\\"minLength\\\": 1,\\n                  \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n                },\\n                \\\"uniqueItems\\\": true\\n              }\\n            },\\n            \\\"additionalProperties\\\": true\\n          }\\n        }\\n      },\\n      \\\"additionalProperties\\\": true,\\n      \\\"anyOf\\\": [\\n        {\\n          \\\"required\\\": [\\n            \\\"url\\\"\\n          ]\\n        },\\n        {\\n          \\\"required\\\": [\\n            \\\"file\\\"\\n          ]\\n        }\\n      ]\\n    },\\n    \\\"body\\\": {\\n      \\\"type\\\": \\\"string\\\"\\n    }\\n  },\\n  \\\"additionalProperties\\\": false\\n}\\n\"\n    },\n    \"canon-reconciliation/v1\": {\n      \"reference\": \"file:references/canon-reconciliation-v1.schema.json\",\n      \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward/references/canon-reconciliation-v1.schema.json\",\n      \"content\": \"{\\n  \\\"$schema\\\": \\\"http://json-schema.org/draft-07/schema#\\\",\\n  \\\"title\\\": \\\"canon-reconciliation/v1\\\",\\n  \\\"description\\\": \\\"Historical unversioned owning template; read only. No lossless upgrade declared.\\\",\\n  \\\"type\\\": \\\"object\\\",\\n  \\\"required\\\": [\\n    \\\"metadata\\\",\\n    \\\"body\\\"\\n  ],\\n  \\\"properties\\\": {\\n    \\\"metadata\\\": {\\n      \\\"type\\\": \\\"object\\\",\\n      \\\"required\\\": [],\\n      \\\"properties\\\": {\\n        \\\"schemaVersion\\\": {\\n          \\\"not\\\": {}\\n        }\\n      },\\n      \\\"additionalProperties\\\": true\\n    },\\n    \\\"body\\\": {\\n      \\\"type\\\": \\\"string\\\"\\n    }\\n  },\\n  \\\"additionalProperties\\\": false\\n}\\n\"\n    },\n    \"canon-reconciliation/v2\": {\n      \"reference\": \"file:references/canon-reconciliation-v2.schema.json\",\n      \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward/references/canon-reconciliation-v2.schema.json\",\n      \"content\": \"{\\n  \\\"$schema\\\": \\\"http://json-schema.org/draft-07/schema#\\\",\\n  \\\"title\\\": \\\"canon-reconciliation/v2\\\",\\n  \\\"description\\\": \\\"Current Markdown frontmatter. Body is authored commentary, not executable canon policy.\\\",\\n  \\\"type\\\": \\\"object\\\",\\n  \\\"required\\\": [\\n    \\\"metadata\\\",\\n    \\\"body\\\"\\n  ],\\n  \\\"properties\\\": {\\n    \\\"metadata\\\": {\\n      \\\"type\\\": \\\"object\\\",\\n      \\\"required\\\": [\\n        \\\"schemaVersion\\\",\\n        \\\"claims\\\",\\n        \\\"status\\\",\\n        \\\"selected\\\",\\n        \\\"handling\\\",\\n        \\\"consequence\\\",\\n        \\\"evidence\\\"\\n      ],\\n      \\\"properties\\\": {\\n        \\\"schemaVersion\\\": {\\n          \\\"const\\\": \\\"canon-reconciliation/v2\\\"\\n        },\\n        \\\"immutable\\\": {\\n          \\\"type\\\": \\\"boolean\\\"\\n        },\\n        \\\"claims\\\": {\\n          \\\"type\\\": \\\"array\\\",\\n          \\\"minItems\\\": 2,\\n          \\\"uniqueItems\\\": true,\\n          \\\"items\\\": {\\n            \\\"type\\\": \\\"object\\\",\\n            \\\"required\\\": [\\n              \\\"source\\\",\\n              \\\"claim\\\"\\n            ],\\n            \\\"properties\\\": {\\n              \\\"source\\\": {\\n                \\\"type\\\": \\\"string\\\",\\n                \\\"minLength\\\": 1,\\n                \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n              },\\n              \\\"claim\\\": {\\n                \\\"type\\\": \\\"string\\\",\\n                \\\"minLength\\\": 1,\\n                \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n              }\\n            },\\n            \\\"additionalProperties\\\": false\\n          }\\n        },\\n        \\\"status\\\": {\\n          \\\"enum\\\": [\\n            \\\"resolved\\\",\\n            \\\"provisional\\\",\\n            \\\"unresolved\\\"\\n          ]\\n        },\\n        \\\"selected\\\": {\\n          \\\"anyOf\\\": [\\n            {\\n              \\\"type\\\": \\\"object\\\",\\n              \\\"required\\\": [\\n                \\\"source\\\",\\n                \\\"claim\\\"\\n              ],\\n              \\\"properties\\\": {\\n                \\\"source\\\": {\\n                  \\\"type\\\": \\\"string\\\",\\n                  \\\"minLength\\\": 1,\\n                  \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n                },\\n                \\\"claim\\\": {\\n                  \\\"type\\\": \\\"string\\\",\\n                  \\\"minLength\\\": 1,\\n                  \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n                }\\n              },\\n              \\\"additionalProperties\\\": false\\n            },\\n            {\\n              \\\"type\\\": \\\"null\\\"\\n            }\\n          ]\\n        },\\n        \\\"handling\\\": {\\n          \\\"anyOf\\\": [\\n            {\\n              \\\"type\\\": \\\"string\\\",\\n              \\\"minLength\\\": 1,\\n              \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n            },\\n            {\\n              \\\"type\\\": \\\"null\\\"\\n            }\\n          ]\\n        },\\n        \\\"consequence\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"minLength\\\": 1,\\n          \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n        },\\n        \\\"evidence\\\": {\\n          \\\"type\\\": \\\"array\\\",\\n          \\\"items\\\": {\\n            \\\"type\\\": \\\"string\\\",\\n            \\\"minLength\\\": 1,\\n            \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n          },\\n          \\\"uniqueItems\\\": true\\n        }\\n      },\\n      \\\"additionalProperties\\\": true\\n    },\\n    \\\"body\\\": {\\n      \\\"type\\\": \\\"string\\\"\\n    }\\n  },\\n  \\\"additionalProperties\\\": false\\n}\\n\"\n    }\n  },\n  \"procedures\": []\n}\n",
+    "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+  },
+  {
+    "argv": [
+      "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+      "resolve",
+      "--skill",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward",
+      "--contract",
+      "canon-source-record/v1"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records",
+    "exit_code": 0,
+    "stdout": "{\n  \"reference\": \"file:references/canon-source-record-v1.schema.json\",\n  \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward/references/canon-source-record-v1.schema.json\",\n  \"content\": \"{\\n  \\\"$schema\\\": \\\"http://json-schema.org/draft-07/schema#\\\",\\n  \\\"title\\\": \\\"canon-source-record/v1\\\",\\n  \\\"description\\\": \\\"Historical unversioned owning template; read only. No lossless upgrade declared.\\\",\\n  \\\"type\\\": \\\"object\\\",\\n  \\\"required\\\": [\\n    \\\"metadata\\\",\\n    \\\"body\\\"\\n  ],\\n  \\\"properties\\\": {\\n    \\\"metadata\\\": {\\n      \\\"type\\\": \\\"object\\\",\\n      \\\"required\\\": [\\n        \\\"id\\\",\\n        \\\"kind\\\",\\n        \\\"canon\\\",\\n        \\\"title\\\",\\n        \\\"publisher\\\",\\n        \\\"accessed\\\"\\n      ],\\n      \\\"properties\\\": {\\n        \\\"id\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"pattern\\\": \\\"^source\\\\\\\\.[a-z0-9][a-z0-9.-]*$\\\"\\n        },\\n        \\\"kind\\\": {\\n          \\\"const\\\": \\\"source\\\"\\n        },\\n        \\\"canon\\\": {\\n          \\\"enum\\\": [\\n            \\\"official-primary\\\",\\n            \\\"official-secondary\\\",\\n            \\\"official-other\\\",\\n            \\\"original\\\",\\n            \\\"secondary\\\",\\n            \\\"unverified\\\"\\n          ]\\n        },\\n        \\\"title\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"minLength\\\": 1,\\n          \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n        },\\n        \\\"publisher\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"minLength\\\": 1,\\n          \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n        },\\n        \\\"url\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"minLength\\\": 1,\\n          \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n        },\\n        \\\"file\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"minLength\\\": 1,\\n          \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n        },\\n        \\\"accessed\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"pattern\\\": \\\"^\\\\\\\\d{4}-\\\\\\\\d{2}-\\\\\\\\d{2}$\\\"\\n        },\\n        \\\"schemaVersion\\\": {\\n          \\\"not\\\": {}\\n        }\\n      },\\n      \\\"additionalProperties\\\": true,\\n      \\\"anyOf\\\": [\\n        {\\n          \\\"required\\\": [\\n            \\\"url\\\"\\n          ]\\n        },\\n        {\\n          \\\"required\\\": [\\n            \\\"file\\\"\\n          ]\\n        }\\n      ]\\n    },\\n    \\\"body\\\": {\\n      \\\"type\\\": \\\"string\\\"\\n    }\\n  },\\n  \\\"additionalProperties\\\": false\\n}\\n\"\n}\n",
+    "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+  },
+  {
+    "argv": [
+      "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+      "resolve",
+      "--skill",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward",
+      "--contract",
+      "canon-source-record/v2"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records",
+    "exit_code": 0,
+    "stdout": "{\n  \"reference\": \"file:references/canon-source-record-v2.schema.json\",\n  \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward/references/canon-source-record-v2.schema.json\",\n  \"content\": \"{\\n  \\\"$schema\\\": \\\"http://json-schema.org/draft-07/schema#\\\",\\n  \\\"title\\\": \\\"canon-source-record/v2\\\",\\n  \\\"description\\\": \\\"Current Markdown frontmatter. Body is authored commentary, not executable canon policy.\\\",\\n  \\\"type\\\": \\\"object\\\",\\n  \\\"required\\\": [\\n    \\\"metadata\\\",\\n    \\\"body\\\"\\n  ],\\n  \\\"properties\\\": {\\n    \\\"metadata\\\": {\\n      \\\"type\\\": \\\"object\\\",\\n      \\\"required\\\": [\\n        \\\"id\\\",\\n        \\\"kind\\\",\\n        \\\"canon\\\",\\n        \\\"title\\\",\\n        \\\"publisher\\\",\\n        \\\"accessed\\\",\\n        \\\"schemaVersion\\\",\\n        \\\"claims\\\"\\n      ],\\n      \\\"properties\\\": {\\n        \\\"id\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"pattern\\\": \\\"^source\\\\\\\\.[a-z0-9][a-z0-9.-]*$\\\"\\n        },\\n        \\\"kind\\\": {\\n          \\\"const\\\": \\\"source\\\"\\n        },\\n        \\\"canon\\\": {\\n          \\\"enum\\\": [\\n            \\\"official-primary\\\",\\n            \\\"official-secondary\\\",\\n            \\\"official-other\\\",\\n            \\\"original\\\",\\n            \\\"secondary\\\",\\n            \\\"unverified\\\"\\n          ]\\n        },\\n        \\\"title\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"minLength\\\": 1,\\n          \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n        },\\n        \\\"publisher\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"minLength\\\": 1,\\n          \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n        },\\n        \\\"url\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"minLength\\\": 1,\\n          \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n        },\\n        \\\"file\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"minLength\\\": 1,\\n          \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n        },\\n        \\\"accessed\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"pattern\\\": \\\"^\\\\\\\\d{4}-\\\\\\\\d{2}-\\\\\\\\d{2}$\\\"\\n        },\\n        \\\"schemaVersion\\\": {\\n          \\\"const\\\": \\\"canon-source-record/v2\\\"\\n        },\\n        \\\"immutable\\\": {\\n          \\\"type\\\": \\\"boolean\\\"\\n        },\\n        \\\"claims\\\": {\\n          \\\"type\\\": \\\"array\\\",\\n          \\\"items\\\": {\\n            \\\"type\\\": \\\"object\\\",\\n            \\\"required\\\": [\\n              \\\"id\\\",\\n              \\\"text\\\",\\n              \\\"canon\\\",\\n              \\\"kind\\\",\\n              \\\"locator\\\",\\n              \\\"uncertainty\\\",\\n              \\\"era\\\",\\n              \\\"used_by\\\"\\n            ],\\n            \\\"properties\\\": {\\n              \\\"id\\\": {\\n                \\\"type\\\": \\\"string\\\",\\n                \\\"minLength\\\": 1,\\n                \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n              },\\n              \\\"text\\\": {\\n                \\\"type\\\": \\\"string\\\",\\n                \\\"minLength\\\": 1,\\n                \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n              },\\n              \\\"canon\\\": {\\n                \\\"enum\\\": [\\n                  \\\"official-primary\\\",\\n                  \\\"official-secondary\\\",\\n                  \\\"official-other\\\",\\n                  \\\"original\\\",\\n                  \\\"secondary\\\",\\n                  \\\"unverified\\\"\\n                ]\\n              },\\n              \\\"kind\\\": {\\n                \\\"enum\\\": [\\n                  \\\"source-claim\\\",\\n                  \\\"interpretation\\\",\\n                  \\\"original-addition\\\"\\n                ]\\n              },\\n              \\\"locator\\\": {\\n                \\\"anyOf\\\": [\\n                  {\\n                    \\\"type\\\": \\\"string\\\",\\n                    \\\"minLength\\\": 1,\\n                    \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n                  },\\n                  {\\n                    \\\"type\\\": \\\"null\\\"\\n                  }\\n                ]\\n              },\\n              \\\"uncertainty\\\": {\\n                \\\"anyOf\\\": [\\n                  {\\n                    \\\"type\\\": \\\"string\\\",\\n                    \\\"minLength\\\": 1,\\n                    \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n                  },\\n                  {\\n                    \\\"type\\\": \\\"null\\\"\\n                  }\\n                ]\\n              },\\n              \\\"era\\\": {\\n                \\\"anyOf\\\": [\\n                  {\\n                    \\\"type\\\": \\\"string\\\",\\n                    \\\"minLength\\\": 1,\\n                    \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n                  },\\n                  {\\n                    \\\"type\\\": \\\"null\\\"\\n                  }\\n                ]\\n              },\\n              \\\"used_by\\\": {\\n                \\\"type\\\": \\\"array\\\",\\n                \\\"items\\\": {\\n                  \\\"type\\\": \\\"string\\\",\\n                  \\\"minLength\\\": 1,\\n                  \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n                },\\n                \\\"uniqueItems\\\": true\\n              }\\n            },\\n            \\\"additionalProperties\\\": true\\n          }\\n        }\\n      },\\n      \\\"additionalProperties\\\": true,\\n      \\\"anyOf\\\": [\\n        {\\n          \\\"required\\\": [\\n            \\\"url\\\"\\n          ]\\n        },\\n        {\\n          \\\"required\\\": [\\n            \\\"file\\\"\\n          ]\\n        }\\n      ]\\n    },\\n    \\\"body\\\": {\\n      \\\"type\\\": \\\"string\\\"\\n    }\\n  },\\n  \\\"additionalProperties\\\": false\\n}\\n\"\n}\n",
+    "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+  },
+  {
+    "argv": [
+      "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+      "resolve",
+      "--skill",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward",
+      "--contract",
+      "canon-reconciliation/v1"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records",
+    "exit_code": 0,
+    "stdout": "{\n  \"reference\": \"file:references/canon-reconciliation-v1.schema.json\",\n  \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward/references/canon-reconciliation-v1.schema.json\",\n  \"content\": \"{\\n  \\\"$schema\\\": \\\"http://json-schema.org/draft-07/schema#\\\",\\n  \\\"title\\\": \\\"canon-reconciliation/v1\\\",\\n  \\\"description\\\": \\\"Historical unversioned owning template; read only. No lossless upgrade declared.\\\",\\n  \\\"type\\\": \\\"object\\\",\\n  \\\"required\\\": [\\n    \\\"metadata\\\",\\n    \\\"body\\\"\\n  ],\\n  \\\"properties\\\": {\\n    \\\"metadata\\\": {\\n      \\\"type\\\": \\\"object\\\",\\n      \\\"required\\\": [],\\n      \\\"properties\\\": {\\n        \\\"schemaVersion\\\": {\\n          \\\"not\\\": {}\\n        }\\n      },\\n      \\\"additionalProperties\\\": true\\n    },\\n    \\\"body\\\": {\\n      \\\"type\\\": \\\"string\\\"\\n    }\\n  },\\n  \\\"additionalProperties\\\": false\\n}\\n\"\n}\n",
+    "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+  },
+  {
+    "argv": [
+      "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+      "resolve",
+      "--skill",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward",
+      "--contract",
+      "canon-reconciliation/v2"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records",
+    "exit_code": 0,
+    "stdout": "{\n  \"reference\": \"file:references/canon-reconciliation-v2.schema.json\",\n  \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward/references/canon-reconciliation-v2.schema.json\",\n  \"content\": \"{\\n  \\\"$schema\\\": \\\"http://json-schema.org/draft-07/schema#\\\",\\n  \\\"title\\\": \\\"canon-reconciliation/v2\\\",\\n  \\\"description\\\": \\\"Current Markdown frontmatter. Body is authored commentary, not executable canon policy.\\\",\\n  \\\"type\\\": \\\"object\\\",\\n  \\\"required\\\": [\\n    \\\"metadata\\\",\\n    \\\"body\\\"\\n  ],\\n  \\\"properties\\\": {\\n    \\\"metadata\\\": {\\n      \\\"type\\\": \\\"object\\\",\\n      \\\"required\\\": [\\n        \\\"schemaVersion\\\",\\n        \\\"claims\\\",\\n        \\\"status\\\",\\n        \\\"selected\\\",\\n        \\\"handling\\\",\\n        \\\"consequence\\\",\\n        \\\"evidence\\\"\\n      ],\\n      \\\"properties\\\": {\\n        \\\"schemaVersion\\\": {\\n          \\\"const\\\": \\\"canon-reconciliation/v2\\\"\\n        },\\n        \\\"immutable\\\": {\\n          \\\"type\\\": \\\"boolean\\\"\\n        },\\n        \\\"claims\\\": {\\n          \\\"type\\\": \\\"array\\\",\\n          \\\"minItems\\\": 2,\\n          \\\"uniqueItems\\\": true,\\n          \\\"items\\\": {\\n            \\\"type\\\": \\\"object\\\",\\n            \\\"required\\\": [\\n              \\\"source\\\",\\n              \\\"claim\\\"\\n            ],\\n            \\\"properties\\\": {\\n              \\\"source\\\": {\\n                \\\"type\\\": \\\"string\\\",\\n                \\\"minLength\\\": 1,\\n                \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n              },\\n              \\\"claim\\\": {\\n                \\\"type\\\": \\\"string\\\",\\n                \\\"minLength\\\": 1,\\n                \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n              }\\n            },\\n            \\\"additionalProperties\\\": false\\n          }\\n        },\\n        \\\"status\\\": {\\n          \\\"enum\\\": [\\n            \\\"resolved\\\",\\n            \\\"provisional\\\",\\n            \\\"unresolved\\\"\\n          ]\\n        },\\n        \\\"selected\\\": {\\n          \\\"anyOf\\\": [\\n            {\\n              \\\"type\\\": \\\"object\\\",\\n              \\\"required\\\": [\\n                \\\"source\\\",\\n                \\\"claim\\\"\\n              ],\\n              \\\"properties\\\": {\\n                \\\"source\\\": {\\n                  \\\"type\\\": \\\"string\\\",\\n                  \\\"minLength\\\": 1,\\n                  \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n                },\\n                \\\"claim\\\": {\\n                  \\\"type\\\": \\\"string\\\",\\n                  \\\"minLength\\\": 1,\\n                  \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n                }\\n              },\\n              \\\"additionalProperties\\\": false\\n            },\\n            {\\n              \\\"type\\\": \\\"null\\\"\\n            }\\n          ]\\n        },\\n        \\\"handling\\\": {\\n          \\\"anyOf\\\": [\\n            {\\n              \\\"type\\\": \\\"string\\\",\\n              \\\"minLength\\\": 1,\\n              \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n            },\\n            {\\n              \\\"type\\\": \\\"null\\\"\\n            }\\n          ]\\n        },\\n        \\\"consequence\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"minLength\\\": 1,\\n          \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n        },\\n        \\\"evidence\\\": {\\n          \\\"type\\\": \\\"array\\\",\\n          \\\"items\\\": {\\n            \\\"type\\\": \\\"string\\\",\\n            \\\"minLength\\\": 1,\\n            \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n          },\\n          \\\"uniqueItems\\\": true\\n        }\\n      },\\n      \\\"additionalProperties\\\": true\\n    },\\n    \\\"body\\\": {\\n      \\\"type\\\": \\\"string\\\"\\n    }\\n  },\\n  \\\"additionalProperties\\\": false\\n}\\n\"\n}\n",
+    "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+  }
+]

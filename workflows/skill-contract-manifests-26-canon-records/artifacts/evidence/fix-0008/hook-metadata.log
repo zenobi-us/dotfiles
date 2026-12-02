@@ -1,0 +1,30 @@
+commit 394a4d98d2a170db1c884c145d4d8bd8d5362b64
+Author: Zeno Jiricek <airtonix@users.noreply.github.com>
+Date:   Thu Dec 3 00:49:38 2026 +1030
+
+    fix: skill-contract-manifests-26-canon-records protect provenance
+
+diff --git a/mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json b/mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json
+index 9c44e36e..88871452 100644
+--- a/mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json
++++ b/mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json
+@@ -44,7 +44,7 @@
+       "name": "writing",
+       "source": "./writing",
+       "description": "Business English writing styles and professional document writing skills",
+-      "version": "0.1.2"
++      "version": "0.1.3"
+     }
+   ]
+ }
+diff --git a/mise/conf.d/devtools-agent/bundles/writing/.claude-plugin/plugin.json b/mise/conf.d/devtools-agent/bundles/writing/.claude-plugin/plugin.json
+index 96969d58..a381477b 100644
+--- a/mise/conf.d/devtools-agent/bundles/writing/.claude-plugin/plugin.json
++++ b/mise/conf.d/devtools-agent/bundles/writing/.claude-plugin/plugin.json
+@@ -1,5 +1,5 @@
+ {
+   "name": "writing",
+   "description": "Business English writing styles and professional document writing skills",
+-  "version": "0.1.2"
++  "version": "0.1.3"
+ }

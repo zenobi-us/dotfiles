@@ -1,3 +1,11 @@
+---
+schemaVersion: worktree-pr-draft/v1
+workflow_id: skill-contract-manifests-26-canon-records
+receipt_id: fix-0008
+source_commit: 394a4d98d2a170db1c884c145d4d8bd8d5362b64
+source_tree: 58f29cf94623c4c3902f570a388a2c62f06fceb1
+---
+
 # Adopt contracts in canon source records
 
 ## Problem
@@ -36,13 +44,13 @@ Implementation: owning CLI smoke and 8 regression tests (46 assertions) passed. 
 - [Review completion](../events/review-complete-0006.yaml): result/artifacts verified; reviewer and nested processes stopped.
 
 ## Resolved findings
-None.
+S1, SPEC-1 and SPEC-2 resolved by fix-0008; independent review pending.
 
 ## Remaining findings
-S1, SPEC-1, SPEC-2. Full findings remain only in the immutable review artifact.
+None reported by the fixer. The immutable review retains the original findings.
 
 ## Latest reviewer verdict
-FAILURE. Source must be fixed and independently reviewed again.
+FAILURE for the prior source. The fixed source requires fresh independent review.
 
 ## Merge status
 Not integrated. Tracker remains claimed.
@@ -54,3 +62,31 @@ Not integrated. Tracker remains claimed.
 - [Review result](../events/review-0005.yaml)
 - [Review runtime evidence](../artifacts/evidence/review-0005/commands.json)
 - [Parent smoke evidence](../artifacts/evidence/parent-smoke-0001.json)
+
+## Fix fix-0008
+
+Source commit: 394a4d98d2a170db1c884c145d4d8bd8d5362b64. Source tree: 58f29cf94623c4c3902f570a388a2c62f06fceb1.
+
+Resolved S1 and SPEC-1 by projecting declared claim fields. Resolved SPEC-2 by rejecting the obsolete schema field in the parser used by readers, detection and the shared owner adapter. Stored extensions and authored text remain unchanged.
+
+### Changed files
+- mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json
+- mise/conf.d/devtools-agent/bundles/writing/.claude-plugin/plugin.json
+- mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward/references/contracts.md
+- mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward/scripts/records.test.ts
+- mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward/scripts/records.ts
+
+### Validation
+Both new regressions failed before the fix. The committed source passes 10 tests with 107 assertions. Thirty source-bound commands exercise current creation, authorised commentary, conflict attribution, historical readers, mixed and malformed identities, the direct shared upgrade adapter and all public contract declarations. Refused mutations preserve bytes. Isolated fixtures were removed.
+
+- [Validation metadata](../artifacts/evidence/fix-0008/validation.json)
+- [Full commands and logs](../artifacts/evidence/fix-0008/commands.json)
+- [Failing-before regression log](../artifacts/evidence/fix-0008/red.log)
+- [Byte checks](../artifacts/evidence/fix-0008/byte-checks.json)
+- [Hook metadata](../artifacts/evidence/fix-0008/hook-metadata.log)
+- [Consumed review](../events/review-0005.yaml)
+- [Fix authorization](../events/fix-start-0007.yaml)
+- [Fix result](../events/fix-0008.yaml)
+
+### Open questions
+None. Fresh independent review is required. No merge, push or tracker completion was performed.

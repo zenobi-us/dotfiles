@@ -1,0 +1,35 @@
+{
+  "checks": [
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward/scripts/router.ts",
+        "read",
+        "/tmp/manifest-goal-dwWMbC/mixed-identity.md"
+      ],
+      "cwd": "/tmp",
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout": "",
+      "stderr": "The schema identity field is unsupported; preserve the original record.\n",
+      "source_commit": "394a4d98d2a170db1c884c145d4d8bd8d5362b64",
+      "source_tree": "58f29cf94623c4c3902f570a388a2c62f06fceb1"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward/scripts/router.ts",
+        "append-note",
+        "/tmp/manifest-goal-dwWMbC/mixed-identity.md",
+        "/tmp/manifest-goal-dwWMbC/identity-note.json"
+      ],
+      "cwd": "/tmp",
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout": "",
+      "stderr": "The schema identity field is unsupported; preserve the original record.\n",
+      "source_commit": "394a4d98d2a170db1c884c145d4d8bd8d5362b64",
+      "source_tree": "58f29cf94623c4c3902f570a388a2c62f06fceb1"
+    }
+  ],
+  "before_sha256": "ad935297032d8cfba861add0c926c57097a0b8e6234b41b506233ceda4b55e77",
+  "after_sha256": "ad935297032d8cfba861add0c926c57097a0b8e6234b41b506233ceda4b55e77"
+}

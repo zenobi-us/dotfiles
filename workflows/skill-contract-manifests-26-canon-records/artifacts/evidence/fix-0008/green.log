@@ -1,0 +1,19 @@
+bun test v1.4.4 (38afee6c8)
+mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.
+
+mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward/scripts/records.test.ts:
+(pass) conflict check retains both source boundaries, citations and uncertainty [182.19ms]
+(pass) claim extensions cannot replace resolved citation identity or attribution [663.42ms]
+(pass) obsolete identity fields reject current and historical records without changing bytes [4820.30ms]
+(pass) missing citations and duplicate source IDs cannot establish a conflict decision [317.93ms]
+(pass) a selected claim requires preserved competing claims and project evidence [457.46ms]
+(pass) uncertainty and original additions cannot become unsupported official facts [446.70ms]
+(pass) authorised commentary retains all preexisting bytes and cannot replace metadata [634.17ms]
+(pass) both historical templates read without conversion and reject mutation [878.42ms]
+(pass) unknown, ambiguous, relabelled and immutable inputs preserve bytes [989.52ms]
+(pass) create publishes current bytes exclusively and refuses existing records [312.39ms]
+
+ 10 pass
+ 0 fail
+ 107 expect() calls
+Ran 10 tests across 1 file. [9.76s]
