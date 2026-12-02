@@ -1,0 +1,609 @@
+diff --git a/mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json b/mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json
+index 098afbab..99108b89 100644
+--- a/mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json
++++ b/mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json
+@@ -44,7 +44,7 @@
+       "name": "writing",
+       "source": "./writing",
+       "description": "Business English writing styles and professional document writing skills",
+-      "version": "0.1.3"
++      "version": "0.1.5"
+     }
+   ]
+ }
+diff --git a/mise/conf.d/devtools-agent/bundles/writing/.claude-plugin/plugin.json b/mise/conf.d/devtools-agent/bundles/writing/.claude-plugin/plugin.json
+index a381477b..6a1b9b26 100644
+--- a/mise/conf.d/devtools-agent/bundles/writing/.claude-plugin/plugin.json
++++ b/mise/conf.d/devtools-agent/bundles/writing/.claude-plugin/plugin.json
+@@ -1,5 +1,5 @@
+ {
+   "name": "writing",
+   "description": "Business English writing styles and professional document writing skills",
+-  "version": "0.1.3"
++  "version": "0.1.5"
+ }
+diff --git a/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/SKILL.md b/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/SKILL.md
+index a5263dee..714a6ac9 100644
+--- a/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/SKILL.md
++++ b/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/SKILL.md
+@@ -25,6 +25,31 @@ Use `continuity-keeper` after a major character change affects existing stories,
+ 
+ Do not use this skill to write finished prose, create a complete setting, or invent a detailed biography that does not affect story choices.
+ 
++## Persistent character operations
++
++Use the absolute installed `scripts/router.ts` entrypoint for owner fallback facets. Read `contracts.json` before interpreting metadata. The shared `skill-contracts` validator resolves every declaration. New facets produce `character-record/v2`. The reader independently accepts current v2 and the historical unversioned fallback as `character-record/v1`.
++
++The contract covers frontmatter identity, kind, name, status, and canon labels. Keep backstory, dialogue, relationships, secrets, references, and other narrative text as authored Markdown. The two reference guides are prose, not persistent structured contracts. Workspace anchors remain owned by the repository; do not redefine their formats here.
++
++Run these commands from the story repository. Replace `$CHARACTER_DESIGNER_ROOT` with the absolute installed skill directory:
++
++```sh
++"$CHARACTER_DESIGNER_ROOT/scripts/router.ts" read characters/mara-vale.md
++"$CHARACTER_DESIGNER_ROOT/scripts/router.ts" create /tmp/mara-draft.md characters/mara-vale.md
++"$CHARACTER_DESIGNER_ROOT/scripts/router.ts" append-note characters/mara-vale.md /tmp/character-note.json
++"$CHARACTER_DESIGNER_ROOT/scripts/router.ts" upgrade characters/mara-vale.md
++```
++
++Creation requires a validated v2 draft and a new mutable destination. It never overwrites an existing file. The note request contains only `{"note":"## New pressure\nThe creditor returns."}`. An append preserves every existing byte. It does not silently revise beliefs, relationships, voice, or fate. Obtain the story owner's authority before adding a note or upgrading a facet. Other narrative revisions remain authored work, not an executable conversion.
++
++The sole lossless upgrade inserts the current identifier into an unversioned fallback facet. It preserves YAML comments, unknown fields, numeric lexemes, line endings, and all body text. It runs before an authorised append or an explicit upgrade. Read never converts. Immutable facets, historical evidence paths, unsupported local templates, malformed identifiers, and alternate reserved identity fields stop writes. An explicit v1 label is not a historical format. Unknown explicit identities never fall back to legacy detection.
++
++Use repository metadata and templates when they differ from this fallback. Their owners must declare compatibility before these commands can read or change them. Do not relabel a local template to bypass validation.
++
++Read returns JSON with `contract`, `metadataYaml`, and `body`. `metadataYaml` is the exact YAML text between the delimiter lines. It excludes the delimiters, the optional BOM, and the line ending immediately before the closing delimiter. It preserves comments, unknown fields, nested values, numeric spelling, and internal line endings. For example, `9007199254740993` and `-0` remain YAML text, not rounded JSON numbers. `body` is the exact text after the closing delimiter line. Consumers must use `metadataYaml` instead of the former decoded `metadata` map. Parse it only with a representation that preserves the values you need. Owner validation uses decoded fields internally; those values are not reader output. Extension fields cannot replace `contract` or `body`.
++
++See `examples/current.md` for a current facet and `examples/historical.md` for the supported historical fallback.
++
+ ## References
+ 
+ Read `references/causal-backstory.md` for formative events, beliefs, coping behavior, and personal arcs.
+@@ -189,6 +214,7 @@ If the repository defines no character metadata, use this minimum:
+ 
+ ```yaml
+ ---
++schemaVersion: character-record/v2
+ id: character.mara-vale
+ kind: character
+ name: Mara Vale
+@@ -352,7 +378,7 @@ Give the character a choice that creates a cost. Do not make the arc a result of
+ 
+ ### 8. Create or update the facet
+ 
+-Write the character file with stable metadata and links.
++For owner fallback facets, use the owning create or append-note command. Load existing fallback facets with read first. Keep local templates under their repository owner. Write stable metadata and links.
+ 
+ Add timeline events for formative events only when their date or sequence matters to shared continuity.
+ 
+@@ -474,3 +500,4 @@ The character design is complete only when:
+         v
+ [Report character and dependencies]
+ ```
++
+diff --git a/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/contracts.json b/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/contracts.json
+new file mode 100644
+index 00000000..67459045
+--- /dev/null
++++ b/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/contracts.json
+@@ -0,0 +1,21 @@
++{
++  "schemaVersion": "skill-contract-manifest/v1",
++  "produces": [
++    "character-record/v2"
++  ],
++  "accepts": [
++    "character-record/v1",
++    "character-record/v2"
++  ],
++  "contracts": {
++    "character-record/v1": "file:references/character-record-v1.schema.json",
++    "character-record/v2": "file:references/character-record-v2.schema.json"
++  },
++  "upgrades": [
++    {
++      "from": "character-record/v1",
++      "to": "character-record/v2",
++      "procedure": "file:references/upgrade-character-v1-v2.txt"
++    }
++  ]
++}
+diff --git a/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/examples/current.md b/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/examples/current.md
+new file mode 100644
+index 00000000..a14ac654
+--- /dev/null
++++ b/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/examples/current.md
+@@ -0,0 +1,35 @@
++---
++schemaVersion: character-record/v2
++id: character.mara-vale
++kind: character
++name: Mara Vale
++status: draft
++canon: original
++# Keep authored extensions and references.
++serial: 9007199254740993
++zero: -0
++measurements: {serial: 18446744073709551617, zero: -0.0}
++custom: {source: "notebook:12", debt: "Ira holds the key"}
++---
++## Identity
++Mara keeps the harbour signal station.
++
++## Character engine
++She wants to reopen the harbour. She fears abandoning another crew.
++
++## Backstory
++The flood stranded her sister. Mara believes she left too soon.
++See [the flood](../timeline/flood.md).
++
++## Relationships
++[Ira](ira.md) can repair the radio but wants a public apology.
++
++## Voice and behavior
++Mara gives short instructions. Under pressure, she asks who is still outside.
++
++## Personal arc
++She must choose between waiting for everyone and saving those already aboard.
++
++## Story links
++[The last signal](../stories/last-signal.md)
++
+diff --git a/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/examples/historical.md b/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/examples/historical.md
+new file mode 100644
+index 00000000..f3c5c3e1
+--- /dev/null
++++ b/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/examples/historical.md
+@@ -0,0 +1,34 @@
++---
++id: character.mara-vale
++kind: character
++name: Mara Vale
++status: draft
++canon: original
++# Keep authored extensions and references.
++serial: 9007199254740993
++zero: -0
++measurements: {serial: 18446744073709551617, zero: -0.0}
++custom: {source: "notebook:12", debt: "Ira holds the key"}
++---
++## Identity
++Mara keeps the harbour signal station.
++
++## Character engine
++She wants to reopen the harbour. She fears abandoning another crew.
++
++## Backstory
++The flood stranded her sister. Mara believes she left too soon.
++See [the flood](../timeline/flood.md).
++
++## Relationships
++[Ira](ira.md) can repair the radio but wants a public apology.
++
++## Voice and behavior
++Mara gives short instructions. Under pressure, she asks who is still outside.
++
++## Personal arc
++She must choose between waiting for everyone and saving those already aboard.
++
++## Story links
++[The last signal](../stories/last-signal.md)
++
+diff --git a/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/references/character-record-v1.schema.json b/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/references/character-record-v1.schema.json
+new file mode 100644
+index 00000000..3e8dbc7d
+--- /dev/null
++++ b/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/references/character-record-v1.schema.json
+@@ -0,0 +1,58 @@
++{
++  "$schema": "http://json-schema.org/draft-07/schema#",
++  "title": "Character record v1",
++  "description": "Historical unversioned owner fallback facet metadata. Repository-specific templates are not inferred.",
++  "type": "object",
++  "required": [
++    "metadata",
++    "body"
++  ],
++  "additionalProperties": false,
++  "properties": {
++    "metadata": {
++      "type": "object",
++      "required": [
++        "id",
++        "kind",
++        "name",
++        "status",
++        "canon"
++      ],
++      "properties": {
++        "schema": false,
++        "schema_version": false,
++        "contract": false,
++        "contractVersion": false,
++        "immutable": { "type": "boolean" },
++        "id": {
++          "type": "string",
++          "pattern": "^character\\.[a-z0-9]+(?:-[a-z0-9]+)*$"
++        },
++        "kind": {
++          "const": "character"
++        },
++        "name": {
++          "type": "string",
++          "pattern": "\\S"
++        },
++        "status": {
++          "type": "string",
++          "pattern": "\\S"
++        },
++        "canon": {
++          "type": "string",
++          "pattern": "\\S"
++        }
++      },
++      "additionalProperties": true,
++      "not": {
++        "required": [
++          "schemaVersion"
++        ]
++      }
++    },
++    "body": {
++      "type": "string"
++    }
++  }
++}
+diff --git a/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/references/character-record-v2.schema.json b/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/references/character-record-v2.schema.json
+new file mode 100644
+index 00000000..7d7c8176
+--- /dev/null
++++ b/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/references/character-record-v2.schema.json
+@@ -0,0 +1,57 @@
++{
++  "$schema": "http://json-schema.org/draft-07/schema#",
++  "title": "Character record v2",
++  "description": "Owner fallback facet metadata. Body is opaque authored Markdown; backstory, dialogue, relationships and links retain their authored form.",
++  "type": "object",
++  "required": [
++    "metadata",
++    "body"
++  ],
++  "additionalProperties": false,
++  "properties": {
++    "metadata": {
++      "type": "object",
++      "required": [
++        "id",
++        "kind",
++        "name",
++        "status",
++        "canon",
++        "schemaVersion"
++      ],
++      "properties": {
++        "schema": false,
++        "schema_version": false,
++        "contract": false,
++        "contractVersion": false,
++        "immutable": { "type": "boolean" },
++        "id": {
++          "type": "string",
++          "pattern": "^character\\.[a-z0-9]+(?:-[a-z0-9]+)*$"
++        },
++        "kind": {
++          "const": "character"
++        },
++        "name": {
++          "type": "string",
++          "pattern": "\\S"
++        },
++        "status": {
++          "type": "string",
++          "pattern": "\\S"
++        },
++        "canon": {
++          "type": "string",
++          "pattern": "\\S"
++        },
++        "schemaVersion": {
++          "const": "character-record/v2"
++        }
++      },
++      "additionalProperties": true
++    },
++    "body": {
++      "type": "string"
++    }
++  }
++}
+diff --git a/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/references/upgrade-character-v1-v2.txt b/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/references/upgrade-character-v1-v2.txt
+new file mode 100644
+index 00000000..5caa90a4
+--- /dev/null
++++ b/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/references/upgrade-character-v1-v2.txt
+@@ -0,0 +1 @@
++Insert schemaVersion: character-record/v2 immediately after the opening YAML delimiter. Accept only the historical fallback metadata defined by character-record/v1, with no explicit identity. Preserve every original byte, including YAML comments, unknown metadata, line endings, body, backstory, relationships, dialogue, and references. The preservation value removes only the inserted line. Reject reserved alternate identities, immutable records, and unsafe filesystem targets. Upgrade only before an authorised append-note or an explicit upgrade request. Read never upgrades. Repository-specific formats and ordinary fiction prose are outside this conversion.
+diff --git a/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/scripts/owner.ts b/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/scripts/owner.ts
+new file mode 100644
+index 00000000..1e3381a3
+--- /dev/null
++++ b/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/scripts/owner.ts
+@@ -0,0 +1,33 @@
++// The shared writer owns persistence; these pure hooks preserve authored character content.
++import type { UpgradeOwner } from "../../../../../agent-core/skills/skill-contracts/scripts/upgrades.ts";
++import { detectLegacy, identify, parseRecord, preservedContent, readRecord, upgradeRecord } from "./records.ts";
++
++const owner: UpgradeOwner = {
++  identify,
++  detectLegacy,
++  validate(contract, content) {
++    try { return readRecord(content).contract === contract; } catch { return false; }
++  },
++  preservation: preservedContent,
++  mutable(path, content) {
++    return !/(?:^|\/)(?:events|receipts|artifacts|snapshots|evidence)(?:\/|$)/.test(path)
++      && parseRecord(content).metadata.immutable !== true;
++  },
++  destinations(operation) {
++    if (!["append-note", "upgrade"].includes(operation)) throw new Error("Supported operations are append-note and explicit upgrade.");
++    return ["character-record/v2"];
++  },
++  convert(procedure, from, to, content) {
++    if (procedure !== "file:references/upgrade-character-v1-v2.txt" || from !== "character-record/v1" || to !== "character-record/v2") throw new Error("No declared character conversion matches this operation.");
++    return { content: upgradeRecord(content), lossless: true, requiresDecision: false };
++  },
++  mutate(operation, _contract, content, request) {
++    if (operation !== "append-note" || !request || typeof request !== "object" || Array.isArray(request)) throw new Error("append-note requires a JSON object with only a note string.");
++    const fields = Object.keys(request);
++    const note = (request as Record<string, unknown>).note;
++    if (fields.length !== 1 || fields[0] !== "note" || typeof note !== "string" || !note.trim()) throw new Error("append-note requires only a nonblank note string.");
++    const newline = parseRecord(content).newline;
++    return `${content}${content.endsWith("\n") ? newline : newline + newline}${note}${newline}`;
++  },
++};
++export default owner;
+diff --git a/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/scripts/records.test.ts b/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/scripts/records.test.ts
+new file mode 100644
+index 00000000..a3d3ca96
+--- /dev/null
++++ b/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/scripts/records.test.ts
+@@ -0,0 +1,112 @@
++// Regression coverage protects identity selection and authored bytes during character conversion.
++import { expect, test } from "bun:test";
++import { mkdtemp, readFile, rm, writeFile, mkdir } from "node:fs/promises";
++import { tmpdir } from "node:os";
++import { join } from "node:path";
++import { fileURLToPath } from "node:url";
++
++const router = fileURLToPath(new URL("./router.ts", import.meta.url));
++
++const legacy = "---\nid: character.mara-vale\nkind: character\nname: Mara Vale\nstatus: draft\ncanon: original\n# Keep this authored comment.\nsource: {contract: unrelated, locator: 'book:12'}\ncustom: 9007199254740993\n---\n## Relationships\nOwes [Ira](ira.md) a favour.\n\n## Voice and behavior\n\"Leave the door open.\"\n\n## Backstory\nRemembers [the flood](../timeline/flood.md).\n";
++
++test("upgrade preserves all authored bytes including BOM, CRLF and unknown numeric lexemes", async () => {
++  for (const original of [legacy, "\uFEFF" + legacy.replaceAll("\n", "\r\n")]) {
++    await fixture(original, async (path) => {
++      const read = await run("read", path);
++      expect(read.code).toBe(0);
++      expect(JSON.parse(read.stdout).contract).toBe("character-record/v1");
++      expect(await readFile(path, "utf8")).toBe(original);
++      expect((await run("upgrade", path)).code).toBe(0);
++      const converted = await readFile(path, "utf8");
++      expect(converted.replace(/^((?:\uFEFF)?---\r?\n)schemaVersion: character-record\/v2\r?\n/, "$1")).toBe(original);
++      expect(JSON.parse((await run("read", path)).stdout).contract).toBe("character-record/v2");
++    });
++  }
++}, 20000);
++
++test("reader returns exact numeric metadata at every depth for both accepted contracts", async () => {
++  const extension = "serial: 9007199254740993\nzero: -0\nnested:\n  serial: 18446744073709551617\n  zero: -0.0\n  values: [9007199254740995, -0, 1.234567890123456789]\n";
++  for (const identity of ["", "schemaVersion: character-record/v2\n"]) {
++    for (const newline of ["\n", "\r\n"]) {
++      const original = legacy.replace("---\n", `---\n${identity}${extension}`).replaceAll("\n", newline);
++      await fixture(original, async path => {
++        const read = await run("read", path);
++        expect(read.code).toBe(0);
++        const record = JSON.parse(read.stdout);
++        expect(record.metadataYaml).toBe(original.slice(3 + newline.length, original.indexOf(`${newline}---`, 4)));
++        expect(record.body).toBe(original.slice(original.indexOf(`${newline}---`, 4) + newline.length + 3 + newline.length));
++        expect(await readFile(path, "utf8")).toBe(original);
++      });
++    }
++  }
++}, 20000);
++
++test("unknown, malformed and competing explicit identities refuse reads and writes without changing bytes", async () => {
++  const fields = [
++    ...["future-character/v3", "null", "42", "character-record/v1", "''"].map(value => `schemaVersion: ${value}`),
++    ...["schema", "schema_version", "contract", "contractVersion"].map(field => `${field}: character-record/v2`),
++    "schemaVersion: character-record/v2\nschemaVersion: character-record/v2",
++  ];
++  for (const field of fields) {
++    const original = legacy.replace("---\n", `---\n${field}\n`);
++    await fixture(original, async path => {
++      expect((await run("read", path)).code).toBe(1);
++      expect((await run("upgrade", path)).code).toBe(1);
++      expect(await readFile(path, "utf8")).toBe(original);
++    });
++  }
++}, 30000);
++
++test("extension attribution cannot override the source contract or authored body", async () => {
++  await fixture(legacy.replace("canon: original", "canon: original\ncontractHint: misleading\nbody: forged\nmetadata: forged"), async path => {
++    const record = JSON.parse((await run("read", path)).stdout);
++    expect(record.contract).toBe("character-record/v1");
++    expect(record.body).toContain("## Relationships");
++    expect(record.metadataYaml).toContain("contractHint: misleading");
++  });
++});
++
++test("authorised append upgrades once and preserves existing voice, relationships and metadata", async () => {
++  await fixture(legacy, async (path, dir) => {
++    const request = join(dir, "request.json");
++    await writeFile(request, JSON.stringify({ note: "## New pressure\nThe creditor returns." }));
++    expect((await run("append-note", path, request)).code).toBe(0);
++    const current = await readFile(path, "utf8");
++    expect(current.replace("schemaVersion: character-record/v2\n", "")).toBe(legacy + "\n## New pressure\nThe creditor returns.\n");
++    await writeFile(request, JSON.stringify({ note: "note", canon: "official" }));
++    expect((await run("append-note", path, request)).code).toBe(1);
++    expect(await readFile(path, "utf8")).toBe(current);
++  });
++});
++
++test("immutable content and historical evidence refuse conversions", async () => {
++  await fixture(legacy.replace("canon: original", "canon: original\nimmutable: true"), async path => {
++    const original = await readFile(path, "utf8");
++    expect((await run("upgrade", path)).code).toBe(1);
++    expect(await readFile(path, "utf8")).toBe(original);
++  });
++  await fixture(legacy, async (_path, dir) => {
++    await mkdir(join(dir, "evidence"));
++    const path = join(dir, "evidence", "mara.md");
++    await writeFile(path, legacy);
++    expect((await run("upgrade", path)).code).toBe(1);
++    expect(await readFile(path, "utf8")).toBe(legacy);
++  });
++});
++
++async function run(...args: string[]): Promise<{ code: number; stdout: string }> {
++  const child = Bun.spawn([router, ...args], { stdout: "pipe", stderr: "pipe" });
++  const [code, stdout] = await Promise.all([child.exited, new Response(child.stdout).text(), new Response(child.stderr).text()]);
++  return { code, stdout };
++}
++
++async function fixture(content: string, check: (path: string, directory: string) => Promise<void>): Promise<void> {
++  const directory = await mkdtemp(join(tmpdir(), "character-record-test-"));
++  try {
++    const path = join(directory, "mara.md");
++    await writeFile(path, content);
++    await check(path, directory);
++  } finally {
++    await rm(directory, { recursive: true, force: true });
++  }
++}
+diff --git a/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/scripts/records.ts b/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/scripts/records.ts
+new file mode 100644
+index 00000000..dc247c2a
+--- /dev/null
++++ b/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/scripts/records.ts
+@@ -0,0 +1,66 @@
++// Character metadata selects interpretation; authored Markdown and YAML remain byte-preserved.
++import Ajv from "ajv@8.17.1";
++import { parseDocument } from "yaml@2.8.1";
++import { readFileSync } from "node:fs";
++
++export interface CharacterRecord {
++  contract: string;
++  metadataYaml: string;
++  body: string;
++}
++const validators = new Map([1, 2].map(version => {
++  const schema = JSON.parse(readFileSync(new URL(`../references/character-record-v${version}.schema.json`, import.meta.url), "utf8"));
++  return [`character-record/v${version}`, new Ajv({ strict: false }).compile(schema)] as const;
++}));
++
++export function readRecord(content: string): CharacterRecord {
++  const parsed = parseRecord(content);
++  const explicit = identify(content);
++  const contract = explicit ?? detectLegacy(content)[0];
++  if (!contract || !validators.get(contract)?.({ metadata: parsed.metadata, body: parsed.body })) {
++    throw new Error("Character record does not match a supported owner definition. Preserve local templates for their owner.");
++  }
++  return { contract, metadataYaml: parsed.metadataYaml, body: parsed.body };
++}
++
++export function identify(content: string): string | null {
++  const { metadata } = parseRecord(content);
++  if (!Object.hasOwn(metadata, "schemaVersion")) return null;
++  if (typeof metadata.schemaVersion !== "string" || !metadata.schemaVersion) throw new Error("schemaVersion must be a nonempty string.");
++  return metadata.schemaVersion;
++}
++
++export function detectLegacy(content: string): string[] {
++  const parsed = parseRecord(content);
++  if (Object.hasOwn(parsed.metadata, "schemaVersion")) return [];
++  return validators.get("character-record/v1")!({ metadata: parsed.metadata, body: parsed.body }) ? ["character-record/v1"] : [];
++}
++
++export function parseRecord(content: string): { metadata: Record<string, unknown>; metadataYaml: string; body: string; prefix: string; newline: string } {
++  const header = /^(?:\uFEFF)?---(\r?\n)([\s\S]*?)\r?\n---(?:\r?\n|$)/.exec(content);
++  if (!header) throw new Error("Character facet requires closed YAML frontmatter.");
++  const document = parseDocument(header[2]!, { uniqueKeys: true });
++  if (document.errors.length) throw new Error("Character frontmatter is invalid or has duplicate keys.");
++  // Use decoded values only for owner validation and mutation guards, never as reader output.
++  // The exact YAML slice preserves extension numbers that JavaScript and JSON cannot represent.
++  const metadata = document.toJS({ maxAliasCount: 0 });
++  if (!metadata || typeof metadata !== "object" || Array.isArray(metadata)) throw new Error("Character frontmatter must be a mapping.");
++  // Alternate identity fields cannot override source attribution or disguise future formats as legacy.
++  for (const field of ["schema", "schema_version", "contract", "contractVersion"]) {
++    if (Object.hasOwn(metadata, field)) throw new Error("An unsupported reserved identity field is present; preserve the original record.");
++  }
++  if (Object.hasOwn(metadata, "immutable") && typeof metadata.immutable !== "boolean") throw new Error("immutable must be a boolean.");
++  return { metadata, metadataYaml: header[2]!, body: content.slice(header[0].length), prefix: header[0], newline: header[1]! };
++}
++
++export function upgradeRecord(content: string): string {
++  if (readRecord(content).contract !== "character-record/v1") throw new Error("Only an unversioned fallback character facet can upgrade.");
++  const opening = /^(?:\uFEFF)?---\r?\n/.exec(content)![0];
++  return `${opening}schemaVersion: character-record/v2${parseRecord(content).newline}${content.slice(opening.length)}`;
++}
++
++export function preservedContent(contract: string, content: string): string {
++  if (contract === "character-record/v1") return content;
++  // Conversion inserts this one exact line. Comparing the rest as bytes avoids lossy YAML round trips.
++  return content.replace(/^((?:\uFEFF)?---\r?\n)schemaVersion: character-record\/v2\r?\n/, "$1");
++}
+diff --git a/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/scripts/router.ts b/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/scripts/router.ts
+new file mode 100755
+index 00000000..6fee877d
+--- /dev/null
++++ b/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/scripts/router.ts
+@@ -0,0 +1,50 @@
++#!/usr/bin/env -S mise x -- bun --install=fallback
++// Character commands resolve owner declarations before reading, creating or safely changing facets.
++import { readFile, writeFile, realpath } from "node:fs/promises";
++import { dirname, basename, join } from "node:path";
++import { fileURLToPath } from "node:url";
++import { loadContracts } from "../../../../../agent-core/skills/skill-contracts/scripts/contracts.ts";
++import { safeUpgrade } from "../../../../../agent-core/skills/skill-contracts/scripts/upgrades.ts";
++import owner from "./owner.ts";
++import { readRecord } from "./records.ts";
++
++const skill = fileURLToPath(new URL("..", import.meta.url));
++
++async function main(): Promise<void> {
++  const [command, ...paths] = process.argv.slice(2);
++  const contracts = await loadContracts(skill);
++  if (command === "read" && paths.length === 1) {
++    // Exact YAML avoids changing extension numbers when the result is serialized as JSON.
++    console.log(JSON.stringify(readRecord(await text(paths[0]!)), null, 2));
++  } else if (command === "create" && paths.length === 2) {
++    const content = await text(paths[0]!);
++    const record = readRecord(content);
++    if (!contracts.manifest.produces.includes(record.contract)) throw new Error("Create requires a current produced contract; read historical facets without rewriting them.");
++    if (!await owner.mutable(paths[1]!, content)) throw new Error("Create requires a mutable character facet destination.");
++    const destination = join(await realpath(dirname(paths[1]!)), basename(paths[1]!));
++    if (!await owner.mutable(destination, content)) throw new Error("Create requires a mutable character facet destination.");
++    await writeFile(destination, content, { flag: "wx" });
++    console.log(JSON.stringify({ created: paths[1], contract: record.contract }));
++  } else if ((command === "append-note" && paths.length === 2) || (command === "upgrade" && paths.length === 1)) {
++    const result = await safeUpgrade({ skill, owner: "file:scripts/owner.ts", artifact: paths[0]!, operation: command, ...(command === "append-note" ? { request: JSON.parse(await text(paths[1]!)) } : {}) });
++    console.log(JSON.stringify(result));
++    if (result.status !== "completed") process.exitCode = 1;
++  } else {
++    throw new Error("Usage: router.ts read <record> | create <draft> <new-path> | append-note <record> <request.json> | upgrade <record>");
++  }
++}
++
++async function text(path: string): Promise<string> {
++  const bytes = await readFile(path);
++  const content = bytes.toString("utf8");
++  if (!Buffer.from(content).equals(bytes)) throw new Error("Character record must contain losslessly decoded UTF-8 text.");
++  return content;
++}
++
++if (import.meta.main) {
++  try { await main(); }
++  catch (error) {
++    console.error(error instanceof Error ? error.message : "Character operation failed.");
++    process.exitCode = 1;
++  }
++}

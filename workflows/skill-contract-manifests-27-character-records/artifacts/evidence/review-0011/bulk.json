@@ -1,0 +1,19 @@
+[
+  {
+    "argv": [
+      "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+      "bulk-upgrade",
+      "--skill",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer",
+      "--owner",
+      "file:scripts/owner.ts",
+      "--artifacts",
+      "/tmp/character-bulk-review-0011-udbgt_d1/paths.json"
+    ],
+    "cwd": "/tmp",
+    "exit_code": 1,
+    "stdout": "{\n  \"status\": \"partial\",\n  \"results\": [\n    {\n      \"artifact\": \"/tmp/character-bulk-review-0011-udbgt_d1/mara.md\",\n      \"changed\": true,\n      \"from\": \"character-record/v1\",\n      \"to\": \"character-record/v2\",\n      \"status\": \"completed\"\n    },\n    {\n      \"artifact\": \"/tmp/character-bulk-review-0011-udbgt_d1/immutable.md\",\n      \"status\": \"failed\",\n      \"changed\": false,\n      \"error\": \"Immutable artifact requires a historical reader; conversion is forbidden.\"\n    }\n  ]\n}\n",
+    "stderr": "",
+    "assertions": "Mutable historical record upgraded exactly once; immutable bytes unchanged; partial exit 1."
+  }
+]
