@@ -1,0 +1,22 @@
+$ ["mise", "exec", "--", "bun", "test", "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/teach/scripts/workspace.test.ts"]
+cwd: /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-24-learning-records
+exit_code: 0
+STDOUT
+bun test v1.4.4 (38afee6c8)
+
+STDERR
+mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-24-learning-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.
+
+mise/conf.d/devtools-agent/bundles/matt-pocock/skills/teach/scripts/workspace.test.ts:
+(pass) upgrade retains frontmatter meaning with mixed line endings [19176.60ms]
+(pass) upgrade refuses overlapping legacy detectors without changing bytes [4247.41ms]
+(pass) workspace writes reject nested owner lookalikes and preserve direct root records [64614.70ms]
+(pass) resume accepts historical learning titles and current equivalents without rewriting history [78573.41ms]
+(pass) resume and refused conversion neither use nor change caller lock state [7407.05ms]
+(pass) discovery ignores nested learning records before validation and numbering [20615.03ms]
+(pass) workspace writes reject aliased record parents but normalize the workspace root [16534.20ms]
+
+ 7 pass
+ 0 fail
+ 100 expect() calls
+Ran 7 tests across 1 file. [211.21s]

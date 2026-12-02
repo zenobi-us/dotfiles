@@ -1,0 +1,41 @@
+{
+  "checks": [
+    {
+      "scenario": "inside-upgrade",
+      "unchanged": true,
+      "sha256": "3cd8bc6bfa0f9cef2e7b273feeee5ffb457353e41f6101d6de100aef34cf31d5"
+    },
+    {
+      "scenario": "inside-append",
+      "unchanged": true,
+      "sha256": "3cd8bc6bfa0f9cef2e7b273feeee5ffb457353e41f6101d6de100aef34cf31d5"
+    },
+    {
+      "scenario": "inside-create",
+      "unchanged": true,
+      "sha256": "3cd8bc6bfa0f9cef2e7b273feeee5ffb457353e41f6101d6de100aef34cf31d5"
+    },
+    {
+      "scenario": "outside-upgrade",
+      "unchanged": true,
+      "sha256": "3cd8bc6bfa0f9cef2e7b273feeee5ffb457353e41f6101d6de100aef34cf31d5"
+    },
+    {
+      "scenario": "outside-append",
+      "unchanged": true,
+      "sha256": "3cd8bc6bfa0f9cef2e7b273feeee5ffb457353e41f6101d6de100aef34cf31d5"
+    },
+    {
+      "scenario": "outside-create",
+      "unchanged": true,
+      "sha256": "3cd8bc6bfa0f9cef2e7b273feeee5ffb457353e41f6101d6de100aef34cf31d5"
+    },
+    {
+      "scenario": "root-alias-direct-upgrade-and-append",
+      "exact_expected_bytes": true
+    }
+  ],
+  "historical_resume_unchanged": true,
+  "metadata_and_body_exact": true,
+  "caller_lock_unchanged": true
+}
