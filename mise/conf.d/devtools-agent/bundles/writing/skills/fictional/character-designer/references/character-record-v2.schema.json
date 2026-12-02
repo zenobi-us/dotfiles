@@ -1,0 +1,57 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Character record v2",
+  "description": "Owner fallback facet metadata. Body is opaque authored Markdown; backstory, dialogue, relationships and links retain their authored form.",
+  "type": "object",
+  "required": [
+    "metadata",
+    "body"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "metadata": {
+      "type": "object",
+      "required": [
+        "id",
+        "kind",
+        "name",
+        "status",
+        "canon",
+        "schemaVersion"
+      ],
+      "properties": {
+        "schema": false,
+        "schema_version": false,
+        "contract": false,
+        "contractVersion": false,
+        "immutable": { "type": "boolean" },
+        "id": {
+          "type": "string",
+          "pattern": "^character\\.[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "kind": {
+          "const": "character"
+        },
+        "name": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "status": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "canon": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "schemaVersion": {
+          "const": "character-record/v2"
+        }
+      },
+      "additionalProperties": true
+    },
+    "body": {
+      "type": "string"
+    }
+  }
+}

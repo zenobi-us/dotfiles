@@ -1,0 +1,21 @@
+{
+  "schemaVersion": "skill-contract-manifest/v1",
+  "produces": [
+    "character-record/v2"
+  ],
+  "accepts": [
+    "character-record/v1",
+    "character-record/v2"
+  ],
+  "contracts": {
+    "character-record/v1": "file:references/character-record-v1.schema.json",
+    "character-record/v2": "file:references/character-record-v2.schema.json"
+  },
+  "upgrades": [
+    {
+      "from": "character-record/v1",
+      "to": "character-record/v2",
+      "procedure": "file:references/upgrade-character-v1-v2.txt"
+    }
+  ]
+}

@@ -25,6 +25,31 @@ Use `continuity-keeper` after a major character change affects existing stories,
 
 Do not use this skill to write finished prose, create a complete setting, or invent a detailed biography that does not affect story choices.
 
+## Persistent character operations
+
+Use the absolute installed `scripts/router.ts` entrypoint for owner fallback facets. Read `contracts.json` before interpreting metadata. The shared `skill-contracts` validator resolves every declaration. New facets produce `character-record/v2`. The reader independently accepts current v2 and the historical unversioned fallback as `character-record/v1`.
+
+The contract covers frontmatter identity, kind, name, status, and canon labels. Keep backstory, dialogue, relationships, secrets, references, and other narrative text as authored Markdown. The two reference guides are prose, not persistent structured contracts. Workspace anchors remain owned by the repository; do not redefine their formats here.
+
+Run these commands from the story repository. Replace `$CHARACTER_DESIGNER_ROOT` with the absolute installed skill directory:
+
+```sh
+"$CHARACTER_DESIGNER_ROOT/scripts/router.ts" read characters/mara-vale.md
+"$CHARACTER_DESIGNER_ROOT/scripts/router.ts" create /tmp/mara-draft.md characters/mara-vale.md
+"$CHARACTER_DESIGNER_ROOT/scripts/router.ts" append-note characters/mara-vale.md /tmp/character-note.json
+"$CHARACTER_DESIGNER_ROOT/scripts/router.ts" upgrade characters/mara-vale.md
+```
+
+Creation requires a validated v2 draft and a new mutable destination. It never overwrites an existing file. The note request contains only `{"note":"## New pressure\nThe creditor returns."}`. An append preserves every existing byte. It does not silently revise beliefs, relationships, voice, or fate. Obtain the story owner's authority before adding a note or upgrading a facet. Other narrative revisions remain authored work, not an executable conversion.
+
+The sole lossless upgrade inserts the current identifier into an unversioned fallback facet. It preserves YAML comments, unknown fields, numeric lexemes, line endings, and all body text. It runs before an authorised append or an explicit upgrade. Read never converts. Immutable facets, historical evidence paths, unsupported local templates, malformed identifiers, and alternate reserved identity fields stop writes. An explicit v1 label is not a historical format. Unknown explicit identities never fall back to legacy detection.
+
+Use repository metadata and templates when they differ from this fallback. Their owners must declare compatibility before these commands can read or change them. Do not relabel a local template to bypass validation.
+
+Read returns JSON with `contract`, `metadataYaml`, and `body`. `metadataYaml` is the exact YAML text between the delimiter lines. It excludes the delimiters, the optional BOM, and the line ending immediately before the closing delimiter. It preserves comments, unknown fields, nested values, numeric spelling, and internal line endings. For example, `9007199254740993` and `-0` remain YAML text, not rounded JSON numbers. `body` is the exact text after the closing delimiter line. Consumers must use `metadataYaml` instead of the former decoded `metadata` map. Parse it only with a representation that preserves the values you need. Owner validation uses decoded fields internally; those values are not reader output. Extension fields cannot replace `contract` or `body`.
+
+See `examples/current.md` for a current facet and `examples/historical.md` for the supported historical fallback.
+
 ## References
 
 Read `references/causal-backstory.md` for formative events, beliefs, coping behavior, and personal arcs.
@@ -189,6 +214,7 @@ If the repository defines no character metadata, use this minimum:
 
 ```yaml
 ---
+schemaVersion: character-record/v2
 id: character.mara-vale
 kind: character
 name: Mara Vale
@@ -352,7 +378,7 @@ Give the character a choice that creates a cost. Do not make the arc a result of
 
 ### 8. Create or update the facet
 
-Write the character file with stable metadata and links.
+For owner fallback facets, use the owning create or append-note command. Load existing fallback facets with read first. Keep local templates under their repository owner. Write stable metadata and links.
 
 Add timeline events for formative events only when their date or sequence matters to shared continuity.
 
@@ -474,3 +500,4 @@ The character design is complete only when:
         v
 [Report character and dependencies]
 ```
+
