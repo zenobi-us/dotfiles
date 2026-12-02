@@ -1,5 +1,7 @@
 ---
 backend: local-markdown
+integration-method: squash
+integration-via: direct
 initiative-root: tracker/initiatives
 issue-root: tracker/tickets
 ---
