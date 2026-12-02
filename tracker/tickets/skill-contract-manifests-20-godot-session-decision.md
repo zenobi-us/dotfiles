@@ -7,8 +7,8 @@ schemaVersion: tracker-ticket/v2
 sequence: 20
 title: Resolve the Godot mentor restoration mismatch
 triage: ready-for-agent
-type: research
-work_status: unclaimed
+type: task
+work_status: "claimed"
 ---
 
 ## What to build
@@ -17,6 +17,7 @@ Decide whether session start restores mentor preferences or whether the guidance
 
 Implement this owner-specific slice under the existing initiative. Preserve its scope limits and contract ownership.
 
+Produce a research report using the research skill.
 ## Acceptance criteria
 
 - [ ] Compare the documented restoration promise with the actual hook and record the mismatch with executable evidence.
