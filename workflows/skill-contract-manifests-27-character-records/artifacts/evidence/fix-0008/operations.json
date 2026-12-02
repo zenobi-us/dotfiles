@@ -1,0 +1,441 @@
+{
+  "source_commit": "40153d4683f0b5d0987afe93578a43d7d3bab63f",
+  "source_tree": "ebc4da229fa8a837eb1c0f68bb4dfc3cb9e6e1e7",
+  "operations": [
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/scripts/router.ts",
+        "read",
+        "/tmp/character-fix-committed-oxir4pjb/facet-1-1.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records",
+      "exit_code": 0,
+      "stdout": "{\n  \"contract\": \"character-record/v1\",\n  \"metadataYaml\": \"id: character.mara-vale\\nkind: character\\nname: Mara Vale\\nstatus: draft\\ncanon: original\\n# Exact extension data.\\nserial: 9007199254740993\\nzero: -0\\nnested:\\n  serial: 18446744073709551617\\n  zero: -0.0\\n  values: [9007199254740995, -0, 1.234567890123456789]\\ncustom: {source: \\\"notebook:12\\\", debt: \\\"Ira holds the key\\\"}\",\n  \"body\": \"## Voice\\n\\\"Leave the door open.\\\"\\n\\n## Relationships\\nOwes [Ira](ira.md) a favour.\\n\\n## Backstory\\nSee [the flood](../timeline/flood.md).\\n\"\n}\n",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/scripts/router.ts",
+        "upgrade",
+        "/tmp/character-fix-committed-oxir4pjb/facet-1-1.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records",
+      "exit_code": 0,
+      "stdout": "{\"artifact\":\"/tmp/character-fix-committed-oxir4pjb/facet-1-1.md\",\"changed\":true,\"from\":\"character-record/v1\",\"to\":\"character-record/v2\",\"status\":\"completed\"}\n",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/scripts/router.ts",
+        "append-note",
+        "/tmp/character-fix-committed-oxir4pjb/facet-1-1.md",
+        "/tmp/character-fix-committed-oxir4pjb/note.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records",
+      "exit_code": 0,
+      "stdout": "{\"artifact\":\"/tmp/character-fix-committed-oxir4pjb/facet-1-1.md\",\"changed\":true,\"from\":\"character-record/v2\",\"to\":\"character-record/v2\",\"status\":\"completed\"}\n",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/scripts/router.ts",
+        "read",
+        "/tmp/character-fix-committed-oxir4pjb/facet-1-1.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records",
+      "exit_code": 0,
+      "stdout": "{\n  \"contract\": \"character-record/v2\",\n  \"metadataYaml\": \"schemaVersion: character-record/v2\\nid: character.mara-vale\\nkind: character\\nname: Mara Vale\\nstatus: draft\\ncanon: original\\n# Exact extension data.\\nserial: 9007199254740993\\nzero: -0\\nnested:\\n  serial: 18446744073709551617\\n  zero: -0.0\\n  values: [9007199254740995, -0, 1.234567890123456789]\\ncustom: {source: \\\"notebook:12\\\", debt: \\\"Ira holds the key\\\"}\",\n  \"body\": \"## Voice\\n\\\"Leave the door open.\\\"\\n\\n## Relationships\\nOwes [Ira](ira.md) a favour.\\n\\n## Backstory\\nSee [the flood](../timeline/flood.md).\\n\\n## Pressure\\nIra returns.\\n\"\n}\n",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/scripts/router.ts",
+        "read",
+        "/tmp/character-fix-committed-oxir4pjb/facet-1-2.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records",
+      "exit_code": 0,
+      "stdout": "{\n  \"contract\": \"character-record/v1\",\n  \"metadataYaml\": \"id: character.mara-vale\\r\\nkind: character\\r\\nname: Mara Vale\\r\\nstatus: draft\\r\\ncanon: original\\r\\n# Exact extension data.\\r\\nserial: 9007199254740993\\r\\nzero: -0\\r\\nnested:\\r\\n  serial: 18446744073709551617\\r\\n  zero: -0.0\\r\\n  values: [9007199254740995, -0, 1.234567890123456789]\\r\\ncustom: {source: \\\"notebook:12\\\", debt: \\\"Ira holds the key\\\"}\",\n  \"body\": \"## Voice\\r\\n\\\"Leave the door open.\\\"\\r\\n\\r\\n## Relationships\\r\\nOwes [Ira](ira.md) a favour.\\r\\n\\r\\n## Backstory\\r\\nSee [the flood](../timeline/flood.md).\\r\\n\"\n}\n",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/scripts/router.ts",
+        "upgrade",
+        "/tmp/character-fix-committed-oxir4pjb/facet-1-2.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records",
+      "exit_code": 0,
+      "stdout": "{\"artifact\":\"/tmp/character-fix-committed-oxir4pjb/facet-1-2.md\",\"changed\":true,\"from\":\"character-record/v1\",\"to\":\"character-record/v2\",\"status\":\"completed\"}\n",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/scripts/router.ts",
+        "append-note",
+        "/tmp/character-fix-committed-oxir4pjb/facet-1-2.md",
+        "/tmp/character-fix-committed-oxir4pjb/note.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records",
+      "exit_code": 0,
+      "stdout": "{\"artifact\":\"/tmp/character-fix-committed-oxir4pjb/facet-1-2.md\",\"changed\":true,\"from\":\"character-record/v2\",\"to\":\"character-record/v2\",\"status\":\"completed\"}\n",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/scripts/router.ts",
+        "read",
+        "/tmp/character-fix-committed-oxir4pjb/facet-1-2.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records",
+      "exit_code": 0,
+      "stdout": "{\n  \"contract\": \"character-record/v2\",\n  \"metadataYaml\": \"schemaVersion: character-record/v2\\r\\nid: character.mara-vale\\r\\nkind: character\\r\\nname: Mara Vale\\r\\nstatus: draft\\r\\ncanon: original\\r\\n# Exact extension data.\\r\\nserial: 9007199254740993\\r\\nzero: -0\\r\\nnested:\\r\\n  serial: 18446744073709551617\\r\\n  zero: -0.0\\r\\n  values: [9007199254740995, -0, 1.234567890123456789]\\r\\ncustom: {source: \\\"notebook:12\\\", debt: \\\"Ira holds the key\\\"}\",\n  \"body\": \"## Voice\\r\\n\\\"Leave the door open.\\\"\\r\\n\\r\\n## Relationships\\r\\nOwes [Ira](ira.md) a favour.\\r\\n\\r\\n## Backstory\\r\\nSee [the flood](../timeline/flood.md).\\r\\n\\r\\n## Pressure\\nIra returns.\\r\\n\"\n}\n",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/scripts/router.ts",
+        "read",
+        "/tmp/character-fix-committed-oxir4pjb/facet-2-1.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records",
+      "exit_code": 0,
+      "stdout": "{\n  \"contract\": \"character-record/v2\",\n  \"metadataYaml\": \"schemaVersion: character-record/v2\\nid: character.mara-vale\\nkind: character\\nname: Mara Vale\\nstatus: draft\\ncanon: original\\n# Exact extension data.\\nserial: 9007199254740993\\nzero: -0\\nnested:\\n  serial: 18446744073709551617\\n  zero: -0.0\\n  values: [9007199254740995, -0, 1.234567890123456789]\\ncustom: {source: \\\"notebook:12\\\", debt: \\\"Ira holds the key\\\"}\",\n  \"body\": \"## Voice\\n\\\"Leave the door open.\\\"\\n\\n## Relationships\\nOwes [Ira](ira.md) a favour.\\n\\n## Backstory\\nSee [the flood](../timeline/flood.md).\\n\"\n}\n",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/scripts/router.ts",
+        "create",
+        "/tmp/character-fix-committed-oxir4pjb/facet-2-1.md",
+        "/tmp/character-fix-committed-oxir4pjb/created-1.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records",
+      "exit_code": 0,
+      "stdout": "{\"created\":\"/tmp/character-fix-committed-oxir4pjb/created-1.md\",\"contract\":\"character-record/v2\"}\n",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/scripts/router.ts",
+        "create",
+        "/tmp/character-fix-committed-oxir4pjb/facet-2-1.md",
+        "/tmp/character-fix-committed-oxir4pjb/created-1.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\nEEXIST: file already exists, open '/tmp/character-fix-committed-oxir4pjb/created-1.md'\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/scripts/router.ts",
+        "append-note",
+        "/tmp/character-fix-committed-oxir4pjb/facet-2-1.md",
+        "/tmp/character-fix-committed-oxir4pjb/note.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records",
+      "exit_code": 0,
+      "stdout": "{\"artifact\":\"/tmp/character-fix-committed-oxir4pjb/facet-2-1.md\",\"changed\":true,\"from\":\"character-record/v2\",\"to\":\"character-record/v2\",\"status\":\"completed\"}\n",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/scripts/router.ts",
+        "read",
+        "/tmp/character-fix-committed-oxir4pjb/facet-2-1.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records",
+      "exit_code": 0,
+      "stdout": "{\n  \"contract\": \"character-record/v2\",\n  \"metadataYaml\": \"schemaVersion: character-record/v2\\nid: character.mara-vale\\nkind: character\\nname: Mara Vale\\nstatus: draft\\ncanon: original\\n# Exact extension data.\\nserial: 9007199254740993\\nzero: -0\\nnested:\\n  serial: 18446744073709551617\\n  zero: -0.0\\n  values: [9007199254740995, -0, 1.234567890123456789]\\ncustom: {source: \\\"notebook:12\\\", debt: \\\"Ira holds the key\\\"}\",\n  \"body\": \"## Voice\\n\\\"Leave the door open.\\\"\\n\\n## Relationships\\nOwes [Ira](ira.md) a favour.\\n\\n## Backstory\\nSee [the flood](../timeline/flood.md).\\n\\n## Pressure\\nIra returns.\\n\"\n}\n",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/scripts/router.ts",
+        "read",
+        "/tmp/character-fix-committed-oxir4pjb/facet-2-2.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records",
+      "exit_code": 0,
+      "stdout": "{\n  \"contract\": \"character-record/v2\",\n  \"metadataYaml\": \"schemaVersion: character-record/v2\\r\\nid: character.mara-vale\\r\\nkind: character\\r\\nname: Mara Vale\\r\\nstatus: draft\\r\\ncanon: original\\r\\n# Exact extension data.\\r\\nserial: 9007199254740993\\r\\nzero: -0\\r\\nnested:\\r\\n  serial: 18446744073709551617\\r\\n  zero: -0.0\\r\\n  values: [9007199254740995, -0, 1.234567890123456789]\\r\\ncustom: {source: \\\"notebook:12\\\", debt: \\\"Ira holds the key\\\"}\",\n  \"body\": \"## Voice\\r\\n\\\"Leave the door open.\\\"\\r\\n\\r\\n## Relationships\\r\\nOwes [Ira](ira.md) a favour.\\r\\n\\r\\n## Backstory\\r\\nSee [the flood](../timeline/flood.md).\\r\\n\"\n}\n",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/scripts/router.ts",
+        "create",
+        "/tmp/character-fix-committed-oxir4pjb/facet-2-2.md",
+        "/tmp/character-fix-committed-oxir4pjb/created-2.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records",
+      "exit_code": 0,
+      "stdout": "{\"created\":\"/tmp/character-fix-committed-oxir4pjb/created-2.md\",\"contract\":\"character-record/v2\"}\n",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/scripts/router.ts",
+        "create",
+        "/tmp/character-fix-committed-oxir4pjb/facet-2-2.md",
+        "/tmp/character-fix-committed-oxir4pjb/created-2.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\nEEXIST: file already exists, open '/tmp/character-fix-committed-oxir4pjb/created-2.md'\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/scripts/router.ts",
+        "append-note",
+        "/tmp/character-fix-committed-oxir4pjb/facet-2-2.md",
+        "/tmp/character-fix-committed-oxir4pjb/note.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records",
+      "exit_code": 0,
+      "stdout": "{\"artifact\":\"/tmp/character-fix-committed-oxir4pjb/facet-2-2.md\",\"changed\":true,\"from\":\"character-record/v2\",\"to\":\"character-record/v2\",\"status\":\"completed\"}\n",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/scripts/router.ts",
+        "read",
+        "/tmp/character-fix-committed-oxir4pjb/facet-2-2.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records",
+      "exit_code": 0,
+      "stdout": "{\n  \"contract\": \"character-record/v2\",\n  \"metadataYaml\": \"schemaVersion: character-record/v2\\r\\nid: character.mara-vale\\r\\nkind: character\\r\\nname: Mara Vale\\r\\nstatus: draft\\r\\ncanon: original\\r\\n# Exact extension data.\\r\\nserial: 9007199254740993\\r\\nzero: -0\\r\\nnested:\\r\\n  serial: 18446744073709551617\\r\\n  zero: -0.0\\r\\n  values: [9007199254740995, -0, 1.234567890123456789]\\r\\ncustom: {source: \\\"notebook:12\\\", debt: \\\"Ira holds the key\\\"}\",\n  \"body\": \"## Voice\\r\\n\\\"Leave the door open.\\\"\\r\\n\\r\\n## Relationships\\r\\nOwes [Ira](ira.md) a favour.\\r\\n\\r\\n## Backstory\\r\\nSee [the flood](../timeline/flood.md).\\r\\n\\r\\n## Pressure\\nIra returns.\\r\\n\"\n}\n",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/scripts/router.ts",
+        "read",
+        "/tmp/character-fix-committed-oxir4pjb/future.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\nCharacter record does not match a supported owner definition. Preserve local templates for their owner.\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/scripts/router.ts",
+        "upgrade",
+        "/tmp/character-fix-committed-oxir4pjb/future.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\nUnsupported explicit contract identifier; legacy detection is forbidden.\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/scripts/router.ts",
+        "append-note",
+        "/tmp/character-fix-committed-oxir4pjb/future.md",
+        "/tmp/character-fix-committed-oxir4pjb/note.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\nUnsupported explicit contract identifier; legacy detection is forbidden.\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/scripts/router.ts",
+        "read",
+        "/tmp/character-fix-committed-oxir4pjb/explicit-v1.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\nCharacter record does not match a supported owner definition. Preserve local templates for their owner.\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/scripts/router.ts",
+        "upgrade",
+        "/tmp/character-fix-committed-oxir4pjb/explicit-v1.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\nFailed source content validation.\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/scripts/router.ts",
+        "append-note",
+        "/tmp/character-fix-committed-oxir4pjb/explicit-v1.md",
+        "/tmp/character-fix-committed-oxir4pjb/note.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\nFailed source content validation.\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/scripts/router.ts",
+        "read",
+        "/tmp/character-fix-committed-oxir4pjb/competing.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\nAn unsupported reserved identity field is present; preserve the original record.\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/scripts/router.ts",
+        "upgrade",
+        "/tmp/character-fix-committed-oxir4pjb/competing.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\nAn unsupported reserved identity field is present; preserve the original record.\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/scripts/router.ts",
+        "append-note",
+        "/tmp/character-fix-committed-oxir4pjb/competing.md",
+        "/tmp/character-fix-committed-oxir4pjb/note.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\nAn unsupported reserved identity field is present; preserve the original record.\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/scripts/router.ts",
+        "read",
+        "/tmp/character-fix-committed-oxir4pjb/duplicate.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\nCharacter frontmatter is invalid or has duplicate keys.\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/scripts/router.ts",
+        "upgrade",
+        "/tmp/character-fix-committed-oxir4pjb/duplicate.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\nCharacter frontmatter is invalid or has duplicate keys.\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/scripts/router.ts",
+        "append-note",
+        "/tmp/character-fix-committed-oxir4pjb/duplicate.md",
+        "/tmp/character-fix-committed-oxir4pjb/note.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\nCharacter frontmatter is invalid or has duplicate keys.\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/scripts/router.ts",
+        "upgrade",
+        "/tmp/character-fix-committed-oxir4pjb/immutable.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\nImmutable artifact requires a historical reader; conversion is forbidden.\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/scripts/router.ts",
+        "append-note",
+        "/tmp/character-fix-committed-oxir4pjb/immutable.md",
+        "/tmp/character-fix-committed-oxir4pjb/note.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\nImmutable artifact requires a historical reader; conversion is forbidden.\n"
+    },
+    {
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer"
+      ],
+      "cwd": "/tmp/character-fix-committed-oxir4pjb",
+      "exit_code": 0,
+      "stdout": "{\n  \"manifest\": {\n    \"schemaVersion\": \"skill-contract-manifest/v1\",\n    \"produces\": [\n      \"character-record/v2\"\n    ],\n    \"accepts\": [\n      \"character-record/v1\",\n      \"character-record/v2\"\n    ],\n    \"contracts\": {\n      \"character-record/v1\": \"file:references/character-record-v1.schema.json\",\n      \"character-record/v2\": \"file:references/character-record-v2.schema.json\"\n    },\n    \"upgrades\": [\n      {\n        \"from\": \"character-record/v1\",\n        \"to\": \"character-record/v2\",\n        \"procedure\": \"file:references/upgrade-character-v1-v2.txt\"\n      }\n    ]\n  },\n  \"definitions\": {\n    \"character-record/v1\": {\n      \"reference\": \"file:references/character-record-v1.schema.json\",\n      \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/references/character-record-v1.schema.json\",\n      \"content\": \"{\\n  \\\"$schema\\\": \\\"http://json-schema.org/draft-07/schema#\\\",\\n  \\\"title\\\": \\\"Character record v1\\\",\\n  \\\"description\\\": \\\"Historical unversioned owner fallback facet metadata. Repository-specific templates are not inferred.\\\",\\n  \\\"type\\\": \\\"object\\\",\\n  \\\"required\\\": [\\n    \\\"metadata\\\",\\n    \\\"body\\\"\\n  ],\\n  \\\"additionalProperties\\\": false,\\n  \\\"properties\\\": {\\n    \\\"metadata\\\": {\\n      \\\"type\\\": \\\"object\\\",\\n      \\\"required\\\": [\\n        \\\"id\\\",\\n        \\\"kind\\\",\\n        \\\"name\\\",\\n        \\\"status\\\",\\n        \\\"canon\\\"\\n      ],\\n      \\\"properties\\\": {\\n        \\\"schema\\\": false,\\n        \\\"schema_version\\\": false,\\n        \\\"contract\\\": false,\\n        \\\"contractVersion\\\": false,\\n        \\\"immutable\\\": { \\\"type\\\": \\\"boolean\\\" },\\n        \\\"id\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"pattern\\\": \\\"^character\\\\\\\\.[a-z0-9]+(?:-[a-z0-9]+)*$\\\"\\n        },\\n        \\\"kind\\\": {\\n          \\\"const\\\": \\\"character\\\"\\n        },\\n        \\\"name\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n        },\\n        \\\"status\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n        },\\n        \\\"canon\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n        }\\n      },\\n      \\\"additionalProperties\\\": true,\\n      \\\"not\\\": {\\n        \\\"required\\\": [\\n          \\\"schemaVersion\\\"\\n        ]\\n      }\\n    },\\n    \\\"body\\\": {\\n      \\\"type\\\": \\\"string\\\"\\n    }\\n  }\\n}\\n\"\n    },\n    \"character-record/v2\": {\n      \"reference\": \"file:references/character-record-v2.schema.json\",\n      \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/references/character-record-v2.schema.json\",\n      \"content\": \"{\\n  \\\"$schema\\\": \\\"http://json-schema.org/draft-07/schema#\\\",\\n  \\\"title\\\": \\\"Character record v2\\\",\\n  \\\"description\\\": \\\"Owner fallback facet metadata. Body is opaque authored Markdown; backstory, dialogue, relationships and links retain their authored form.\\\",\\n  \\\"type\\\": \\\"object\\\",\\n  \\\"required\\\": [\\n    \\\"metadata\\\",\\n    \\\"body\\\"\\n  ],\\n  \\\"additionalProperties\\\": false,\\n  \\\"properties\\\": {\\n    \\\"metadata\\\": {\\n      \\\"type\\\": \\\"object\\\",\\n      \\\"required\\\": [\\n        \\\"id\\\",\\n        \\\"kind\\\",\\n        \\\"name\\\",\\n        \\\"status\\\",\\n        \\\"canon\\\",\\n        \\\"schemaVersion\\\"\\n      ],\\n      \\\"properties\\\": {\\n        \\\"schema\\\": false,\\n        \\\"schema_version\\\": false,\\n        \\\"contract\\\": false,\\n        \\\"contractVersion\\\": false,\\n        \\\"immutable\\\": { \\\"type\\\": \\\"boolean\\\" },\\n        \\\"id\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"pattern\\\": \\\"^character\\\\\\\\.[a-z0-9]+(?:-[a-z0-9]+)*$\\\"\\n        },\\n        \\\"kind\\\": {\\n          \\\"const\\\": \\\"character\\\"\\n        },\\n        \\\"name\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n        },\\n        \\\"status\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n        },\\n        \\\"canon\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n        },\\n        \\\"schemaVersion\\\": {\\n          \\\"const\\\": \\\"character-record/v2\\\"\\n        }\\n      },\\n      \\\"additionalProperties\\\": true\\n    },\\n    \\\"body\\\": {\\n      \\\"type\\\": \\\"string\\\"\\n    }\\n  }\\n}\\n\"\n    }\n  },\n  \"procedures\": [\n    {\n      \"reference\": \"file:references/upgrade-character-v1-v2.txt\",\n      \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/references/upgrade-character-v1-v2.txt\",\n      \"content\": \"Insert schemaVersion: character-record/v2 immediately after the opening YAML delimiter. Accept only the historical fallback metadata defined by character-record/v1, with no explicit identity. Preserve every original byte, including YAML comments, unknown metadata, line endings, body, backstory, relationships, dialogue, and references. The preservation value removes only the inserted line. Reject reserved alternate identities, immutable records, and unsafe filesystem targets. Upgrade only before an authorised append-note or an explicit upgrade request. Read never upgrades. Repository-specific formats and ordinary fiction prose are outside this conversion.\\n\"\n    }\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "resolve",
+        "--skill",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer",
+        "--contract",
+        "character-record/v1"
+      ],
+      "cwd": "/tmp/character-fix-committed-oxir4pjb",
+      "exit_code": 0,
+      "stdout": "{\n  \"reference\": \"file:references/character-record-v1.schema.json\",\n  \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/references/character-record-v1.schema.json\",\n  \"content\": \"{\\n  \\\"$schema\\\": \\\"http://json-schema.org/draft-07/schema#\\\",\\n  \\\"title\\\": \\\"Character record v1\\\",\\n  \\\"description\\\": \\\"Historical unversioned owner fallback facet metadata. Repository-specific templates are not inferred.\\\",\\n  \\\"type\\\": \\\"object\\\",\\n  \\\"required\\\": [\\n    \\\"metadata\\\",\\n    \\\"body\\\"\\n  ],\\n  \\\"additionalProperties\\\": false,\\n  \\\"properties\\\": {\\n    \\\"metadata\\\": {\\n      \\\"type\\\": \\\"object\\\",\\n      \\\"required\\\": [\\n        \\\"id\\\",\\n        \\\"kind\\\",\\n        \\\"name\\\",\\n        \\\"status\\\",\\n        \\\"canon\\\"\\n      ],\\n      \\\"properties\\\": {\\n        \\\"schema\\\": false,\\n        \\\"schema_version\\\": false,\\n        \\\"contract\\\": false,\\n        \\\"contractVersion\\\": false,\\n        \\\"immutable\\\": { \\\"type\\\": \\\"boolean\\\" },\\n        \\\"id\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"pattern\\\": \\\"^character\\\\\\\\.[a-z0-9]+(?:-[a-z0-9]+)*$\\\"\\n        },\\n        \\\"kind\\\": {\\n          \\\"const\\\": \\\"character\\\"\\n        },\\n        \\\"name\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n        },\\n        \\\"status\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n        },\\n        \\\"canon\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n        }\\n      },\\n      \\\"additionalProperties\\\": true,\\n      \\\"not\\\": {\\n        \\\"required\\\": [\\n          \\\"schemaVersion\\\"\\n        ]\\n      }\\n    },\\n    \\\"body\\\": {\\n      \\\"type\\\": \\\"string\\\"\\n    }\\n  }\\n}\\n\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "resolve",
+        "--skill",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer",
+        "--contract",
+        "character-record/v2"
+      ],
+      "cwd": "/tmp/character-fix-committed-oxir4pjb",
+      "exit_code": 0,
+      "stdout": "{\n  \"reference\": \"file:references/character-record-v2.schema.json\",\n  \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/references/character-record-v2.schema.json\",\n  \"content\": \"{\\n  \\\"$schema\\\": \\\"http://json-schema.org/draft-07/schema#\\\",\\n  \\\"title\\\": \\\"Character record v2\\\",\\n  \\\"description\\\": \\\"Owner fallback facet metadata. Body is opaque authored Markdown; backstory, dialogue, relationships and links retain their authored form.\\\",\\n  \\\"type\\\": \\\"object\\\",\\n  \\\"required\\\": [\\n    \\\"metadata\\\",\\n    \\\"body\\\"\\n  ],\\n  \\\"additionalProperties\\\": false,\\n  \\\"properties\\\": {\\n    \\\"metadata\\\": {\\n      \\\"type\\\": \\\"object\\\",\\n      \\\"required\\\": [\\n        \\\"id\\\",\\n        \\\"kind\\\",\\n        \\\"name\\\",\\n        \\\"status\\\",\\n        \\\"canon\\\",\\n        \\\"schemaVersion\\\"\\n      ],\\n      \\\"properties\\\": {\\n        \\\"schema\\\": false,\\n        \\\"schema_version\\\": false,\\n        \\\"contract\\\": false,\\n        \\\"contractVersion\\\": false,\\n        \\\"immutable\\\": { \\\"type\\\": \\\"boolean\\\" },\\n        \\\"id\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"pattern\\\": \\\"^character\\\\\\\\.[a-z0-9]+(?:-[a-z0-9]+)*$\\\"\\n        },\\n        \\\"kind\\\": {\\n          \\\"const\\\": \\\"character\\\"\\n        },\\n        \\\"name\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n        },\\n        \\\"status\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n        },\\n        \\\"canon\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n        },\\n        \\\"schemaVersion\\\": {\\n          \\\"const\\\": \\\"character-record/v2\\\"\\n        }\\n      },\\n      \\\"additionalProperties\\\": true\\n    },\\n    \\\"body\\\": {\\n      \\\"type\\\": \\\"string\\\"\\n    }\\n  }\\n}\\n\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/scripts/router.ts",
+        "read",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/examples/current.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records",
+      "exit_code": 0,
+      "stdout": "{\n  \"contract\": \"character-record/v2\",\n  \"metadataYaml\": \"schemaVersion: character-record/v2\\nid: character.mara-vale\\nkind: character\\nname: Mara Vale\\nstatus: draft\\ncanon: original\\n# Keep authored extensions and references.\\nserial: 9007199254740993\\nzero: -0\\nmeasurements: {serial: 18446744073709551617, zero: -0.0}\\ncustom: {source: \\\"notebook:12\\\", debt: \\\"Ira holds the key\\\"}\",\n  \"body\": \"## Identity\\nMara keeps the harbour signal station.\\n\\n## Character engine\\nShe wants to reopen the harbour. She fears abandoning another crew.\\n\\n## Backstory\\nThe flood stranded her sister. Mara believes she left too soon.\\nSee [the flood](../timeline/flood.md).\\n\\n## Relationships\\n[Ira](ira.md) can repair the radio but wants a public apology.\\n\\n## Voice and behavior\\nMara gives short instructions. Under pressure, she asks who is still outside.\\n\\n## Personal arc\\nShe must choose between waiting for everyone and saving those already aboard.\\n\\n## Story links\\n[The last signal](../stories/last-signal.md)\\n\\n\"\n}\n",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/scripts/router.ts",
+        "read",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/examples/historical.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records",
+      "exit_code": 0,
+      "stdout": "{\n  \"contract\": \"character-record/v1\",\n  \"metadataYaml\": \"id: character.mara-vale\\nkind: character\\nname: Mara Vale\\nstatus: draft\\ncanon: original\\n# Keep authored extensions and references.\\nserial: 9007199254740993\\nzero: -0\\nmeasurements: {serial: 18446744073709551617, zero: -0.0}\\ncustom: {source: \\\"notebook:12\\\", debt: \\\"Ira holds the key\\\"}\",\n  \"body\": \"## Identity\\nMara keeps the harbour signal station.\\n\\n## Character engine\\nShe wants to reopen the harbour. She fears abandoning another crew.\\n\\n## Backstory\\nThe flood stranded her sister. Mara believes she left too soon.\\nSee [the flood](../timeline/flood.md).\\n\\n## Relationships\\n[Ira](ira.md) can repair the radio but wants a public apology.\\n\\n## Voice and behavior\\nMara gives short instructions. Under pressure, she asks who is still outside.\\n\\n## Personal arc\\nShe must choose between waiting for everyone and saving those already aboard.\\n\\n## Story links\\n[The last signal](../stories/last-signal.md)\\n\\n\"\n}\n",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+    }
+  ],
+  "checks": [
+    "Exact metadataYaml and body for both accepted versions at LF and BOM-CRLF",
+    "Create/upgrade/append persist exact expected bytes",
+    "Unsupported and immutable writes refuse with byte equality",
+    "Manifest and both definitions resolve from foreign cwd",
+    "Both published examples retain numeric spelling"
+  ],
+  "isolated_fixtures_removed": true
+}

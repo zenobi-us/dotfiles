@@ -1,0 +1,38 @@
+{
+  "source_commit": "40153d4683f0b5d0987afe93578a43d7d3bab63f",
+  "source_tree": "ebc4da229fa8a837eb1c0f68bb4dfc3cb9e6e1e7",
+  "consumed_review_receipts": [
+    "review-0005"
+  ],
+  "resolved_finding_ids": [
+    "STD-1",
+    "SPEC-01"
+  ],
+  "unresolved_finding_ids": [],
+  "changed_files": [
+    "mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json",
+    "mise/conf.d/devtools-agent/bundles/writing/.claude-plugin/plugin.json",
+    "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/SKILL.md",
+    "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/examples/current.md",
+    "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/examples/historical.md",
+    "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/scripts/records.test.ts",
+    "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/scripts/records.ts",
+    "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/scripts/router.ts"
+  ],
+  "representation": {
+    "contract": "validated source attribution",
+    "metadataYaml": "Exact frontmatter slice without delimiters, BOM, or newline immediately before closing delimiter; no decoded metadata map",
+    "body": "Exact body after closing delimiter line"
+  },
+  "compatibility": "Stored v1/v2 contracts unchanged. Public reader clean cutover from metadata map to metadataYaml; owner tests and guidance migrated. Owner create/upgrade/append consume contract or internal validation fields only. No shim. Historical workflow evidence unchanged.",
+  "lsp_limit": "references request failed: TypeScript initialization could not find a valid TypeScript installation. Scoped searches identified owner.ts/router.ts and the test consumer. No source TypeScript package installed or changed.",
+  "scope_exception": "Required commit hook updated writing plugin and marketplace metadata. Parent must recheck shared generated metadata at integration.",
+  "validation": {
+    "tests": 6,
+    "assertions": 69,
+    "cli_commands": 37,
+    "source_commit": "40153d4683f0b5d0987afe93578a43d7d3bab63f",
+    "source_tree": "ebc4da229fa8a837eb1c0f68bb4dfc3cb9e6e1e7"
+  },
+  "review_status": "Fix completed, not reviewed or accepted. Previous FAILURE review links retained. Fresh independent review required."
+}

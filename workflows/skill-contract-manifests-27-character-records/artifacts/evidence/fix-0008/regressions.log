@@ -1,0 +1,15 @@
+bun test v1.4.4 (38afee6c8)
+mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.
+
+mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/scripts/records.test.ts:
+(pass) upgrade preserves all authored bytes including BOM, CRLF and unknown numeric lexemes [2933.70ms]
+(pass) reader returns exact numeric metadata at every depth for both accepted contracts [1906.63ms]
+(pass) unknown, malformed and competing explicit identities refuse reads and writes without changing bytes [9591.74ms]
+(pass) extension attribution cannot override the source contract or authored body [467.37ms]
+(pass) authorised append upgrades once and preserves existing voice, relationships and metadata [953.00ms]
+(pass) immutable content and historical evidence refuse conversions [962.05ms]
+
+ 6 pass
+ 0 fail
+ 69 expect() calls
+Ran 6 tests across 1 file. [16.82s]

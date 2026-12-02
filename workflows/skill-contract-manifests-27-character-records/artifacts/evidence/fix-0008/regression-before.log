@@ -1,0 +1,25 @@
+bun test v1.4.4 (38afee6c8)
+
+mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/scripts/records.test.ts:
+31 |       const original = legacy.replace("---\n", `---\n${identity}${extension}`).replaceAll("\n", newline);
+32 |       await fixture(original, async path => {
+33 |         const read = await run("read", path);
+34 |         expect(read.code).toBe(0);
+35 |         const record = JSON.parse(read.stdout);
+36 |         expect(record.metadataYaml).toBe(original.slice(3 + newline.length, original.indexOf(`${newline}---`, 4)));
+                                         ^
+error: expect(received).toBe(expected)
+
+Expected: "serial: 9007199254740993\nzero: -0\nnested:\n  serial: 18446744073709551617\n  zero: -0.0\n  values: [9007199254740995, -0, 1.234567890123456789]\nid: character.mara-vale\nkind: character\nname: Mara Vale\nstatus: draft\ncanon: original\n# Keep this authored comment.\nsource: {contract: unrelated, locator: 'book:12'}\ncustom: 9007199254740993"
+Received: undefined
+
+      at <anonymous> (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/scripts/records.test.ts:36:37)
+      at async fixture (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/scripts/records.test.ts:108:11)
+      at async <anonymous> (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/scripts/records.test.ts:32:13)
+(fail) reader returns exact numeric metadata at every depth for both accepted contracts [490.72ms]
+
+ 0 pass
+ 5 filtered out
+ 1 fail
+ 2 expect() calls
+Ran 1 test across 1 file. [530.00ms]
