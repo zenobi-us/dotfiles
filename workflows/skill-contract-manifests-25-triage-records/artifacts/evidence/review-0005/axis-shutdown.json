@@ -1,0 +1,90 @@
+[
+  {
+    "run_id": "c2967389-ad19-41d1-a2bf-c56f74e1b6b0",
+    "terminal": "t375",
+    "before": {
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/muxer-subagents/scripts/router.ts",
+        "resources",
+        "c2967389-ad19-41d1-a2bf-c56f74e1b6b0"
+      ],
+      "exit_code": 1,
+      "stdout": "{\"schemaVersion\":\"muxer-resource-report/v2\",\"manifest\":{\"schemaVersion\":\"muxer-run/v2\",\"runId\":\"c2967389-ad19-41d1-a2bf-c56f74e1b6b0\",\"muxer\":\"herdr-app\",\"agent\":\"omp\",\"target\":\"t375\",\"createdAt\":\"2026-12-02T13:39:03.989Z\",\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-25-triage-records\",\"operationId\":\"c2967389-ad19-41d1-a2bf-c56f74e1b6b0\",\"parentRunId\":\"6512141d-659e-4a01-8e9f-77dbca6fae2c\"},\"resources\":{\"schemaVersion\":\"muxer-resources/v2\",\"runId\":\"c2967389-ad19-41d1-a2bf-c56f74e1b6b0\",\"observedAt\":\"2026-12-02T13:42:56.041Z\",\"processes\":[{\"pid\":2107712,\"bootId\":\"5991de78-8389-4819-a4c0-3afc5e717e55\",\"startTicks\":\"30782049\",\"command\":\"omp\",\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-25-triage-records\",\"state\":\"running\"},{\"pid\":2110283,\"bootId\":\"5991de78-8389-4819-a4c0-3afc5e717e55\",\"startTicks\":\"30789227\",\"command\":\"omp\",\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-25-triage-records\",\"state\":\"running\"}],\"shutdown\":\"pending\"}}\n",
+      "stderr": ""
+    },
+    "kill": {
+      "argv": [
+        "hc",
+        "kill",
+        "t375"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"address\":\"t375\",\"argv\":[\"/usr/bin/zsh\",\"-ic\",\"\\\"$@\\\"; exec \\\"$0\\\" -i\",\"/usr/bin/zsh\",\"env\",\"MUXER_SUBAGENT_DEPTH=2\",\"XDG_STATE_HOME=/home/zenobius/.local/state\",\"RESULT_DELIVERY_CONTEXT=/var/home/zenobius/.local/state/result-delivery/runs/c2967389-ad19-41d1-a2bf-c56f74e1b6b0/context.json\",\"MUXER_SUBAGENT_RUN_ID=c2967389-ad19-41d1-a2bf-c56f74e1b6b0\",\"MUXER_SUBAGENT_ROLE=child\",\"MUXER_SUBAGENT_PARENT_RUN_ID=6512141d-659e-4a01-8e9f-77dbca6fae2c\",\"omp\",\"--\",\"@/home/zenobius/.local/state/muxer-subagents/runs/c2967389-ad19-41d1-a2bf-c56f74e1b6b0/prompt.md\"],\"cols\":120,\"created_ms\":1796218744055,\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-25-triage-records\",\"die_with_parent\":false,\"exit_code\":1,\"finished_ms\":1796218976134,\"identity\":\"ghostty 1.3.2-dev\",\"keep\":true,\"labels\":{\"herdr.seen\":\"0\",\"herdr.space\":\"sp9c0d28109e004ec519ea4a850afd095a\",\"herdr.tab\":\"tb9aa5557a6bb5c7cbfc0086614c05ff5c\",\"where\":\"feature-skill-contract-manifests-25-triage-records / skill-contract-manifests-25-triage-records · Standards\"},\"name\":null,\"notify\":true,\"parent\":null,\"pid\":2107105,\"reason\":\"killed\",\"reported\":true,\"rm\":false,\"rows\":40,\"screen\":\"exact\",\"signal\":null,\"state\":\"finished\",\"status\":null,\"status_ms\":1796218976134,\"template\":null,\"title\":\"π > 📜 TRIAGE: Review triage record standards\",\"turn\":1}\n",
+      "stderr": ""
+    },
+    "remove": {
+      "argv": [
+        "hc",
+        "rm",
+        "t375"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"removed\":\"t375\"}\n",
+      "stderr": ""
+    },
+    "after": {
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/muxer-subagents/scripts/router.ts",
+        "resources",
+        "c2967389-ad19-41d1-a2bf-c56f74e1b6b0"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"schemaVersion\":\"muxer-resource-report/v2\",\"manifest\":{\"schemaVersion\":\"muxer-run/v2\",\"runId\":\"c2967389-ad19-41d1-a2bf-c56f74e1b6b0\",\"muxer\":\"herdr-app\",\"agent\":\"omp\",\"target\":\"t375\",\"createdAt\":\"2026-12-02T13:39:03.989Z\",\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-25-triage-records\",\"operationId\":\"c2967389-ad19-41d1-a2bf-c56f74e1b6b0\",\"parentRunId\":\"6512141d-659e-4a01-8e9f-77dbca6fae2c\"},\"resources\":{\"schemaVersion\":\"muxer-resources/v2\",\"runId\":\"c2967389-ad19-41d1-a2bf-c56f74e1b6b0\",\"observedAt\":\"2026-12-02T13:42:56.839Z\",\"processes\":[{\"pid\":2107712,\"bootId\":\"5991de78-8389-4819-a4c0-3afc5e717e55\",\"startTicks\":\"30782049\",\"command\":\"omp\",\"parentPid\":2107105,\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-25-triage-records\",\"state\":\"stopped\"},{\"pid\":2110283,\"bootId\":\"5991de78-8389-4819-a4c0-3afc5e717e55\",\"startTicks\":\"30789227\",\"command\":\"omp\",\"parentPid\":2107712,\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-25-triage-records\",\"state\":\"stopped\"}],\"shutdown\":\"confirmed\"}}\n",
+      "stderr": ""
+    }
+  },
+  {
+    "run_id": "e283ddc9-28f2-451b-bb7f-704e8d1239d1",
+    "terminal": "t374",
+    "before": {
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/muxer-subagents/scripts/router.ts",
+        "resources",
+        "e283ddc9-28f2-451b-bb7f-704e8d1239d1"
+      ],
+      "exit_code": 1,
+      "stdout": "{\"schemaVersion\":\"muxer-resource-report/v2\",\"manifest\":{\"schemaVersion\":\"muxer-run/v2\",\"runId\":\"e283ddc9-28f2-451b-bb7f-704e8d1239d1\",\"muxer\":\"herdr-app\",\"agent\":\"omp\",\"target\":\"t374\",\"createdAt\":\"2026-12-02T13:39:03.978Z\",\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-25-triage-records\",\"operationId\":\"e283ddc9-28f2-451b-bb7f-704e8d1239d1\",\"parentRunId\":\"6512141d-659e-4a01-8e9f-77dbca6fae2c\"},\"resources\":{\"schemaVersion\":\"muxer-resources/v2\",\"runId\":\"e283ddc9-28f2-451b-bb7f-704e8d1239d1\",\"observedAt\":\"2026-12-02T13:42:57.521Z\",\"processes\":[{\"pid\":2107632,\"bootId\":\"5991de78-8389-4819-a4c0-3afc5e717e55\",\"startTicks\":\"30782045\",\"command\":\"omp\",\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-25-triage-records\",\"state\":\"running\"}],\"shutdown\":\"pending\"}}\n",
+      "stderr": ""
+    },
+    "kill": {
+      "argv": [
+        "hc",
+        "kill",
+        "t374"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"address\":\"t374\",\"argv\":[\"/usr/bin/zsh\",\"-ic\",\"\\\"$@\\\"; exec \\\"$0\\\" -i\",\"/usr/bin/zsh\",\"env\",\"MUXER_SUBAGENT_DEPTH=2\",\"XDG_STATE_HOME=/home/zenobius/.local/state\",\"RESULT_DELIVERY_CONTEXT=/var/home/zenobius/.local/state/result-delivery/runs/e283ddc9-28f2-451b-bb7f-704e8d1239d1/context.json\",\"MUXER_SUBAGENT_RUN_ID=e283ddc9-28f2-451b-bb7f-704e8d1239d1\",\"MUXER_SUBAGENT_ROLE=child\",\"MUXER_SUBAGENT_PARENT_RUN_ID=6512141d-659e-4a01-8e9f-77dbca6fae2c\",\"omp\",\"--\",\"@/home/zenobius/.local/state/muxer-subagents/runs/e283ddc9-28f2-451b-bb7f-704e8d1239d1/prompt.md\"],\"cols\":120,\"created_ms\":1796218743997,\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-25-triage-records\",\"die_with_parent\":false,\"exit_code\":1,\"finished_ms\":1796218977572,\"identity\":\"ghostty 1.3.2-dev\",\"keep\":true,\"labels\":{\"herdr.seen\":\"0\",\"herdr.space\":\"sp9c0d28109e004ec519ea4a850afd095a\",\"herdr.tab\":\"tb8e402a3c0263b32b82cfb0b9805351fd\",\"where\":\"feature-skill-contract-manifests-25-triage-records / skill-contract-manifests-25-triage-records · Spec\"},\"name\":null,\"notify\":true,\"parent\":null,\"pid\":2107068,\"reason\":\"killed\",\"reported\":true,\"rm\":false,\"rows\":40,\"screen\":\"exact\",\"signal\":null,\"state\":\"finished\",\"status\":null,\"status_ms\":1796218977572,\"template\":null,\"title\":\"π > 📋 TRIAGE: Review triage record contracts\",\"turn\":1}\n",
+      "stderr": ""
+    },
+    "remove": {
+      "argv": [
+        "hc",
+        "rm",
+        "t374"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"removed\":\"t374\"}\n",
+      "stderr": ""
+    },
+    "after": {
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/muxer-subagents/scripts/router.ts",
+        "resources",
+        "e283ddc9-28f2-451b-bb7f-704e8d1239d1"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"schemaVersion\":\"muxer-resource-report/v2\",\"manifest\":{\"schemaVersion\":\"muxer-run/v2\",\"runId\":\"e283ddc9-28f2-451b-bb7f-704e8d1239d1\",\"muxer\":\"herdr-app\",\"agent\":\"omp\",\"target\":\"t374\",\"createdAt\":\"2026-12-02T13:39:03.978Z\",\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-25-triage-records\",\"operationId\":\"e283ddc9-28f2-451b-bb7f-704e8d1239d1\",\"parentRunId\":\"6512141d-659e-4a01-8e9f-77dbca6fae2c\"},\"resources\":{\"schemaVersion\":\"muxer-resources/v2\",\"runId\":\"e283ddc9-28f2-451b-bb7f-704e8d1239d1\",\"observedAt\":\"2026-12-02T13:42:58.318Z\",\"processes\":[{\"pid\":2107632,\"bootId\":\"5991de78-8389-4819-a4c0-3afc5e717e55\",\"startTicks\":\"30782045\",\"command\":\"omp\",\"parentPid\":2107068,\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-25-triage-records\",\"state\":\"stopped\"}],\"shutdown\":\"confirmed\"}}\n",
+      "stderr": ""
+    }
+  }
+]
