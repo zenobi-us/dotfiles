@@ -165,6 +165,8 @@ Git history availability does not prove that a definition or upgrade is safe. Th
 - [Adopt contracts in Cloudflare interchange records](../../tickets/skill-contract-manifests-37-cloudflare-interchange.md)
 - [Adopt contracts in structured research records](../../tickets/skill-contract-manifests-38-research-records.md)
 
+- [Correct Godot session restoration documentation](../../tickets/skill-contract-manifests-39-godot-session-docs.md)
+
 ## Comments
 
 The user confirmed the shared design and the acceptance boundaries before publication.

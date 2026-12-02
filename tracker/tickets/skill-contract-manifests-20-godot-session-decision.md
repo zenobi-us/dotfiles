@@ -20,10 +20,10 @@ Implement this owner-specific slice under the existing initiative. Preserve its 
 Produce a research report using the research skill.
 ## Acceptance criteria
 
-- [ ] Compare the documented restoration promise with the actual hook and record the mismatch with executable evidence.
-- [ ] Present the restoration and documentation-only choices, their host compatibility, privacy, permission, and fallback effects. Obtain the operator decision before changing behaviour.
-- [ ] Record the approved decision and acceptance checks for implementation. If implementation needs separate work, publish its scoped follow-up through the ticket skill.
-- [ ] Keep preference JSON ownership with godot-mentor. Do not change stored preferences or implement restoration as part of this decision ticket.
+- [x] Compare the documented restoration promise with the actual hook and record the mismatch with executable evidence.
+- [x] Present the restoration and documentation-only choices, their host compatibility, privacy, permission, and fallback effects. Obtain the operator decision before changing behaviour.
+- [x] Record the approved decision and acceptance checks for implementation. If implementation needs separate work, publish its scoped follow-up through the ticket skill.
+- [x] Keep preference JSON ownership with godot-mentor. Do not change stored preferences or implement restoration as part of this decision ticket.
 
 ## Scope boundaries
 
@@ -41,3 +41,22 @@ Keep Cyberpunk/Cyberwise requests retired. Do not recreate their deleted skills.
 
 ## Comments
 
+
+
+### Operator decision: documentation only
+
+The operator selected **Correct documentation only** through the parent questionnaire, as relayed by pane `t351`.
+The approved description is exact:
+
+> Remove unsupported restoration promises. Leave hooks, preferences, and existing shell behavior unchanged.
+
+The [immutable decision artifact](../../workflows/skill-contract-manifests-20-godot-session-decision/artifacts/evidence/implementation-0002/operator-decision-documentation-only-0002.md) records the answer, scope, and acceptance checks.
+It corrects a relative link in the first decision artifact without changing either the original research report or the delivered result.
+The [research report](../../workflows/skill-contract-manifests-20-godot-session-decision/artifacts/evidence/implementation-0002/research-report.md) and actual-path probes supply the mismatch, alternatives, host effects, privacy effects, permission effects, fallback effects, and byte-preservation evidence.
+
+Published [documentation-only follow-up](skill-contract-manifests-39-godot-session-docs.md) because this decision phase permits research and decision records, not source edits.
+That follow-up owns removal of unsupported promises and explicitly excludes hooks, preferences, permissions, and restoration implementation.
+The decision deliverable now has its approved answer and scoped acceptance checks.
+The assigned `implementation-0002` result was already delivered as blocked before this answer arrived. It remains unchanged.
+The parent must reconcile that result and append the approved decision through its workflow operation.
+Ticket status remains `claimed`; this comment does not complete, merge, or publish source implementation.
