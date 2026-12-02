@@ -7,7 +7,7 @@ sequence: 25
 title: Adopt contracts in triage handoff records
 triage: ready-for-agent
 type: enhancement
-work_status: "claimed"
+work_status: "completed"
 ---
 
 ## What to build
