@@ -1,0 +1,48 @@
+{
+  "schemaVersion": "muxer-resource-report/v2",
+  "manifest": {
+    "schemaVersion": "muxer-run/v2",
+    "runId": "6cab9538-9239-49a9-8303-060704d01677",
+    "muxer": "herdr-app",
+    "agent": "omp",
+    "target": "t35f",
+    "createdAt": "2026-12-02T11:07:30.366Z",
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-24-learning-records",
+    "operationId": "6cab9538-9239-49a9-8303-060704d01677"
+  },
+  "resources": {
+    "schemaVersion": "muxer-resources/v2",
+    "runId": "6cab9538-9239-49a9-8303-060704d01677",
+    "observedAt": "2026-12-02T12:32:48.993Z",
+    "processes": [
+      {
+        "pid": 1551643,
+        "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+        "startTicks": "29872661",
+        "command": "omp",
+        "parentPid": 1551305,
+        "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-24-learning-records",
+        "state": "stopped"
+      },
+      {
+        "pid": 1552087,
+        "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+        "startTicks": "29873458",
+        "command": "omp",
+        "parentPid": 1551643,
+        "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-24-learning-records",
+        "state": "stopped"
+      },
+      {
+        "pid": 1555862,
+        "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+        "startTicks": "29885163",
+        "command": "python",
+        "parentPid": 1551643,
+        "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-24-learning-records",
+        "state": "stopped"
+      }
+    ],
+    "shutdown": "confirmed"
+  }
+}

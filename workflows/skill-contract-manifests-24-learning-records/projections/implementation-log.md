@@ -149,3 +149,13 @@ Verdict: SUCCESS. Reviewed source: `b33cb851a7eef09c6c10c9c6f5a8bee6f9f8abf9`. S
 [Immutable review](../artifacts/reviews/review-review-0023.md). [Review result](../events/review-0023.yaml). [Parent completion](../events/review-complete-0024.yaml).
 
 Source remains unchanged and clean. Integration is the next phase; this review did not merge or push source or complete the ticket.
+
+## Finish
+
+Reviewed source `b33cb851a7eef09c6c10c9c6f5a8bee6f9f8abf9` passed independent Standards and Spec review. Squash integration `971b325182bfb03b8b40a97fcc9f8b6812afe97d` was validated in its isolated candidate and published to `origin/master`. The canonical ticket is completed and published in `bb31b4d0ef1771f579f0129fda7a3b08bed2381f`.
+
+Candidate pre-merge hooks, owning regressions, public manifest validation and real create/resume/append/historical-upgrade/refused-alias operations passed. Authored history, refused targets, caller lock and the developer catalogue entry remained intact.
+
+Only the recorded source and candidate branches/workspaces were removed; no cleanup refusals remain. The squash reviewed-source retention ref remains. Unrelated dirty settings and Herdr files retain their original bytes.
+
+[Terminal finish receipt](../events/finish-0031.yaml). [Candidate plan](../artifacts/snapshots/integration-plan-finish-0025.json). [Integration evidence](../artifacts/evidence/finish-0025/integration-apply.json). [Tracker publication](../artifacts/evidence/finish-0025/tracker-publication.json). [Cleanup verification](../artifacts/evidence/finish-0025/cleanup-verification.json).
