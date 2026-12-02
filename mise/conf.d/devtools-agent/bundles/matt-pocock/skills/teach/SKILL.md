@@ -28,12 +28,25 @@ Follow [ALIGNMENT-ROOT.md](../../ALIGNMENT-ROOT.md) for the complete rule.
 
 The user has asked you to teach them something. This is a stateful request - they intend to learn the topic over multiple sessions.
 
+## Record operations
+
+Resolve the installed directory that contains this `SKILL.md` as `TEACH_SKILL_ROOT`.
+Run its absolute `scripts/workspace.ts` entrypoint from the teaching workspace.
+The mise shebang selects Bun. Keep the adjacent agent-core skill-contracts installation available.
+Read [Workspace contracts](WORKSPACE-CONTRACTS.md) before creating, resuming, or changing records.
+
+- **Resume first:** Run `"$TEACH_SKILL_ROOT/scripts/workspace.ts" resume --workspace "$PWD"`. This reads current and supported historical records without writing them. If a record fails validation, stop interpretation and preserve it.
+- **Create records:** Use `create` with an explicit kind and authored Markdown input. The command emits current identifiers and allocates learning-record numbers. Do not hand-write persisted record envelopes.
+- **Change records:** Use `append` or `revise` with an explicit JSON request. These operations use shared safe upgrades before mutation. Confirm mission changes with the learner. Append learning-record supersession notes; never erase learning history.
+- **Convert selected records:** Use `upgrade` only for an explicitly selected list. Acceptance does not authorize conversion. Report partial outcomes, including records that did not change.
+
 ## Teaching Workspace
 
 Treat the current directory as a teaching workspace. The state of their learning is captured in this directory in several files:
 
 - `MISSION.md`: A document capturing the _reason_ the user is interested in the topic. This should be used to ground all teaching. Use the format in [MISSION-FORMAT.md](./MISSION-FORMAT.md).
 - `./reference/*.html`: A directory of reference materials. These are the compressed learnings from the lessons - cheat sheets, reference algorithms, syntax, yoga poses, glossaries. They are the raw units of learning. They should be beautiful documents which print out well, and are designed for quick reference.
+- `GLOSSARY.md`: Canonical learner-understood terms, explanations, and aliases to avoid. Use [GLOSSARY-FORMAT.md](GLOSSARY-FORMAT.md).
 - `RESOURCES.md`: A list of resources which can be explored to ground your teaching in contextual knowledge, or to acquire knowledge and wisdom. Use the format in [RESOURCES-FORMAT.md](./RESOURCES-FORMAT.md).
 - `./learning-records/*.md`: A directory of learning records, which capture what the user has learned. These are loosely equivalent to architectural decision records in software development - they capture non-obvious lessons and key insights that may need to be revised later, or drive future sessions. These should be used to calculate the zone of proximal development. They are titled `0001-<dash-case-name>.md`, where the number increments each time. Use `agent-core:mq-query` to locate, read, filter, and summarise these Markdown records. Load its matching task reference and required upstream reference first. Do not use `grep`, `find`, `rg`, `fd`, `ls`, shell globs, or an ad hoc Markdown parser for this work. Use the format in [LEARNING-RECORD-FORMAT.md](./LEARNING-RECORD-FORMAT.md).
 - `./lessons/*.html`: A directory of lessons. A **lesson** is a single, self-contained HTML output that teaches one tightly-scoped thing tied to the mission. This is the primary unit of teaching in this workspace.
@@ -159,3 +172,4 @@ Glossaries, in particular, are an essential reference. Once one is created, it s
 ## `NOTES.md`
 
 The user will sometimes express preferences of how they want to be taught, or things you should keep in mind. This is the place to record those preferences, so you can refer back to them when designing lessons or working with the user.
+

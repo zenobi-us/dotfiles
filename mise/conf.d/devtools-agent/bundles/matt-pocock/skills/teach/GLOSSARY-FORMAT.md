@@ -5,6 +5,9 @@
 ## Structure
 
 ```md
+---
+schemaVersion: teach-glossary/v2
+---
 # {Topic} Glossary
 
 {One or two sentence description of the topic this glossary covers.}
@@ -33,3 +36,8 @@ _Avoid_: Effort score, intensity rating
 - **Group under subheadings** when natural clusters emerge (e.g. `## Anatomy`, `## Programming`). A flat list is fine when terms cohere.
 - **Flag ambiguities explicitly.** If a term is used loosely in the wider field, note the resolution: "In this workspace, 'set' always means a working set; warm-ups are tracked separately."
 - **Revise as understanding deepens.** A definition the user wrote in week one may be wrong by week six. Update in place; do not leave stale entries.
+
+## Persistence
+
+Use the owning commands in [Workspace contracts](WORKSPACE-CONTRACTS.md). Create emits v2. Resume accepts the documented unversioned template as v1 without writing it. Other explicit versions fail. Unknown fields and all other authored content remain intact during the declared upgrade.
+

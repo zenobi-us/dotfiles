@@ -5,6 +5,9 @@
 ## Template
 
 ```md
+---
+schemaVersion: teach-mission/v2
+---
 # Mission: {Topic}
 
 ## Why
@@ -29,3 +32,8 @@
 - **Push back on vagueness.** If the user cannot articulate why, interview them before writing anything. A bad mission is worse than no mission.
 - **Revise when reality shifts.** Missions change. When the user's goal moves, update this file: don't leave a stale mission steering future sessions.
 - **Keep it short.** If `MISSION.md` runs past a screen, it has stopped being a compass and started being a plan.
+
+## Persistence
+
+Use the owning commands in [Workspace contracts](WORKSPACE-CONTRACTS.md). Create emits v2. Resume accepts the documented unversioned template as v1 without writing it. Other explicit versions fail. Unknown fields and all other authored content remain intact during the declared upgrade.
+

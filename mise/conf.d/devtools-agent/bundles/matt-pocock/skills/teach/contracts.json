@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "skill-contract-manifest/v1",
+  "produces": [
+    "teach-mission/v2",
+    "teach-resources/v2",
+    "teach-glossary/v2",
+    "teach-learning-record/v2"
+  ],
+  "accepts": [
+    "teach-mission/v1",
+    "teach-mission/v2",
+    "teach-resources/v1",
+    "teach-resources/v2",
+    "teach-glossary/v1",
+    "teach-glossary/v2",
+    "teach-learning-record/v1",
+    "teach-learning-record/v2"
+  ],
+  "contracts": {
+    "teach-mission/v1": "file:contracts/records.json",
+    "teach-mission/v2": "file:contracts/records.json",
+    "teach-resources/v1": "file:contracts/records.json",
+    "teach-resources/v2": "file:contracts/records.json",
+    "teach-glossary/v1": "file:contracts/records.json",
+    "teach-glossary/v2": "file:contracts/records.json",
+    "teach-learning-record/v1": "file:contracts/records.json",
+    "teach-learning-record/v2": "file:contracts/records.json"
+  },
+  "upgrades": [
+    {
+      "from": "teach-mission/v1",
+      "to": "teach-mission/v2",
+      "procedure": "file:contracts/upgrade.txt"
+    },
+    {
+      "from": "teach-resources/v1",
+      "to": "teach-resources/v2",
+      "procedure": "file:contracts/upgrade.txt"
+    },
+    {
+      "from": "teach-glossary/v1",
+      "to": "teach-glossary/v2",
+      "procedure": "file:contracts/upgrade.txt"
+    },
+    {
+      "from": "teach-learning-record/v1",
+      "to": "teach-learning-record/v2",
+      "procedure": "file:contracts/upgrade.txt"
+    }
+  ]
+}

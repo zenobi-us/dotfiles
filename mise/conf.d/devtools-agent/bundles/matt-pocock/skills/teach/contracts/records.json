@@ -1,0 +1,34 @@
+{
+  "owner": "teach",
+  "validator": "scripts/records.ts default UpgradeOwner; readContract for read-only use",
+  "encoding": "Losslessly decoded UTF-8 Markdown. mq with okf.mq parses frontmatter; mq Markdown nodes validate headings. Unknown frontmatter, comments, body, order, whitespace and explanations remain authored content.",
+  "versions": {
+    "v1": "Historical unversioned templates from MISSION-FORMAT.md, RESOURCES-FORMAT.md, GLOSSARY-FORMAT.md and LEARNING-RECORD-FORMAT.md at baseline 1871e4cf2a16bbe9845eeebeec137868a7196426. Neither schemaVersion nor schema may be present. These identifiers name detector results only, not previously produced explicit identifiers.",
+    "v2": "Explicit schemaVersion: teach-{kind}/v2 in YAML mapping frontmatter. No schema key. Same domain sections and interpretation as v1. New creation emits only v2. Unknown explicit identifiers, null identifiers, malformed frontmatter and mismatched path/content fail. No read-only conversion."
+  },
+  "records": {
+    "mission": {
+      "path": "MISSION.md",
+      "shape": "Exactly one nonempty H1 beginning Mission: followed by a space. Exactly one each H2: Why, Success looks like, Constraints, Out of scope.",
+      "meaning": "Learner goal, observable success, constraints, exclusions. Learner confirmation is mandatory before mission mutation."
+    },
+    "resources": {
+      "path": "RESOURCES.md",
+      "shape": "Exactly one nonempty H1 ending in Resources, preceded by a space. Exactly one each H2: Knowledge, Wisdom (Communities).",
+      "meaning": "Trusted sources, annotations, communities and learner opt-out choices; optional Gaps and all other authored content remain intact."
+    },
+    "glossary": {
+      "path": "GLOSSARY.md",
+      "shape": "Exactly one nonempty H1 ending in Glossary, preceded by a space. At least one H2 for Terms or a topic group.",
+      "meaning": "Canonical learner-understood terms, explanations and aliases to avoid; body entries remain authored prose."
+    },
+    "learning-record": {
+      "path": "learning-records/NNNN-slug.md; four or more decimal digits, lowercase dash-case slug",
+      "shape": "Exactly one nonempty H1 with any short title and at least one nonempty prose Text node. No title words are reserved. A complete mission, resources or glossary shape is not a learning record. Optional sections and historical Status statements remain prose.",
+      "meaning": "Established understanding, evidence, implications and prior knowledge. Never erase learning history. Append supersession notes; never replace or delete records."
+    }
+  },
+  "compatibility": "Exactly one legacy detector match required. Evaluate mission, resources and glossary shapes independently; overlapping specialized shapes are ambiguous and must stop without a filename or priority fallback. The generic learning-record shape applies only when none of those complete shapes matches, not based on title words alone. Only owned workspace record paths are selected; detection alone does not authorize files. Explicit v1 labels are not historical evidence and are refused. Acceptance does not itself authorize any mutation. immutable: true and paths under events, artifacts, snapshots or evidence require read-only access.",
+  "preservation": "Declared v1 to v2 conversion inserts the canonical identity envelope or one schemaVersion line immediately after existing frontmatter opening. It preserves every other source byte and compares authored YAML values before and after. Mixed line endings must not move metadata into prose. Empty existing frontmatter is intentionally refused if the comparison cannot distinguish it from an absent envelope. Ordinary prose and opaque assets outside the four paths are not contracts.",
+  "commands": "scripts/workspace.ts create, resume, append, revise and upgrade. Command output is human-readable diagnostics and record prose, not a machine result contract."
+}

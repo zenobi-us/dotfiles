@@ -7,10 +7,15 @@ They are the teaching equivalent of ADRs: they capture non-obvious lessons, key 
 ## Template
 
 ```md
+---
+schemaVersion: teach-learning-record/v2
+---
 # {Short title of what was learned or established}
 
 {1-3 sentences: what was learned (or what prior knowledge was established), and why it matters for future sessions.}
 ```
+
+Titles have no reserved prefixes or suffixes. For example, `Managing Resources`, `My Glossary`, and `Mission: understanding ownership` are valid titles when followed by explanatory prose. A complete mission, resources, or glossary structure is not a learning record. Overlapping specialized structures remain ambiguous and are refused.
 
 That is the whole format. A learning record can be a single paragraph. The value is recording _that_ this is now known and _why_ it changes what to teach next, not in filling out sections.
 
@@ -44,3 +49,8 @@ Write one when any of these is true:
 ## Supersession
 
 When a later record contradicts an earlier one (the user's understanding deepened or corrected), mark the old record `Status: superseded by LR-NNNN` rather than deleting it. The history of how understanding evolved is itself useful signal.
+
+## Persistence
+
+Use the owning commands in [Workspace contracts](WORKSPACE-CONTRACTS.md). Create emits v2. Resume accepts the documented unversioned template as v1 without writing it. Other explicit versions fail. Unknown fields and all other authored content remain intact during the declared upgrade.
+

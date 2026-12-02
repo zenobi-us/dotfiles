@@ -5,6 +5,9 @@
 ## Structure
 
 ```md
+---
+schemaVersion: teach-resources/v2
+---
 # {Topic} Resources
 
 ## Knowledge
@@ -30,3 +33,8 @@
 - **Surface gaps explicitly.** If no good resource exists for an area the mission needs, write a `## Gaps` section listing what is missing. This drives future search.
 - **Prune ruthlessly.** A resource that turned out to be wrong, shallow, or off-mission should be removed, not buried. Better five sharp sources than thirty mediocre ones.
 - **Record community preferences.** If the user has opted out of joining communities, note it here so future sessions don't keep proposing them.
+
+## Persistence
+
+Use the owning commands in [Workspace contracts](WORKSPACE-CONTRACTS.md). Create emits v2. Resume accepts the documented unversioned template as v1 without writing it. Other explicit versions fail. Unknown fields and all other authored content remain intact during the declared upgrade.
+
