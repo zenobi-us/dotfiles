@@ -84,3 +84,11 @@ None for the selected fixes. Fresh independent review and parent phase completio
 ## Parent fix completion
 
 [fix-complete-0009](../events/fix-complete-0009.yaml) records verified source, artifact checks, owning CLI smoke, child closure, and confirmed process shutdown. [Parent smoke evidence](../artifacts/evidence/fix-0008/parent-smoke-0009.json). Fresh independent review is next; no verdict covers this source.
+
+## Review attempt 2
+
+Verdict: FAILURE. Reviewed source: `18abf6d247f6919195120af440d0bc5c8c5a9606`. Earlier findings STD-01 and SPEC-01 are resolved. Current open findings: STD-02 and SPEC-02.
+
+[Immutable review](../artifacts/reviews/review-review-0011.md). [Review result](../events/review-0011.yaml). [Parent completion](../events/review-complete-0012.yaml).
+
+Source remains unchanged. A fresh fix is required. No merge or push occurred.
