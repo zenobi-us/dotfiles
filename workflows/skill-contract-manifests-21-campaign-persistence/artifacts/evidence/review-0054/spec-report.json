@@ -1,0 +1,58 @@
+{
+  "spawn": {
+    "schemaVersion": "muxer-spawn/v2",
+    "runId": "0d3fdbde-319f-412d-94f3-3e8719fe6fd7",
+    "target": "t348",
+    "parentRunId": "c5eefaba-ae10-4fe5-bcda-76286c3ff215",
+    "operationId": "0d3fdbde-319f-412d-94f3-3e8719fe6fd7",
+    "contextFile": "/var/home/zenobius/.local/state/result-delivery/runs/0d3fdbde-319f-412d-94f3-3e8719fe6fd7/context.json",
+    "deliveryContext": {
+      "schemaVersion": "result-delivery/v2",
+      "kind": "context",
+      "audience": "agent",
+      "mode": "artifact-reference",
+      "runId": "0d3fdbde-319f-412d-94f3-3e8719fe6fd7",
+      "operationId": "0d3fdbde-319f-412d-94f3-3e8719fe6fd7",
+      "target": {
+        "path": "/var/home/zenobius/.local/state/result-delivery/runs/0d3fdbde-319f-412d-94f3-3e8719fe6fd7/result.json",
+        "ref": "file:///var/home/zenobius/.local/state/result-delivery/runs/0d3fdbde-319f-412d-94f3-3e8719fe6fd7/result.json",
+        "schema": "code-review-axis/v1"
+      }
+    },
+    "resultTarget": {
+      "path": "/var/home/zenobius/.local/state/result-delivery/runs/0d3fdbde-319f-412d-94f3-3e8719fe6fd7/result.json",
+      "ref": "file:///var/home/zenobius/.local/state/result-delivery/runs/0d3fdbde-319f-412d-94f3-3e8719fe6fd7/result.json",
+      "schema": "code-review-axis/v1"
+    },
+    "muxer": "herdr-app",
+    "agent": "omp",
+    "depth": 2
+  },
+  "read": {
+    "argv": [
+      "/home/zenobius/.omp/agent/bundles/agent-core/skills/result-delivery/scripts/router.ts",
+      "read",
+      "--context",
+      "/var/home/zenobius/.local/state/result-delivery/runs/0d3fdbde-319f-412d-94f3-3e8719fe6fd7/context.json"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence",
+    "exit_code": 0,
+    "stdout": "{\n  \"axis\": \"spec\",\n  \"findings\": [\n    {\n      \"description\": \"Requirement: \u2018Update actual campaign creation, reading, and authorised update operations with compatible declarations and historical readers.\u2019 Both owner definitions additionally require \u2018Hidden-only fields are invalid.\u2019 The metadata regex accepts spaces, including spaces from masked comments, but validation checks only the Adult Mode scalar range. [INFERENCE from source] Creating a save with a comment-only Character value, or updating Location to one space, succeeds; subsequent default read fails when playerView reaches fieldRange's nonblank check. Creation and mutation therefore accept content their public reader rejects.\",\n      \"file\": \"mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign-owner.ts\",\n      \"line\": 52,\n      \"requiredChange\": \"Validate the complete Character, Location, Session and Universe scalar ranges during owner.validate. Require visible nonblank content after masking complete comments, using the same range rules as playerView. Preserve valid multiline comments and reject invalid source or destination content before persistence.\",\n      \"severity\": \"P2\",\n      \"validationScenario\": \"For both unversioned v1 and current v2, use real owning commands with each of the four public scalars set to whitespace-only or comment-only values. Creation, upgrade and interpretation-dependent operations must reject invalid sources unchanged. Authorized updates that remove all visible scalar text must reject before saving and preserve original bytes. Retain successful player reloads for visible text before and after multiline comments.\"\n    }\n  ],\n  \"report\": \"FAILURE \u2014 one P2 finding. Reviewed all 13 feature files at commit 349089c7727fadb01a23a5e5497a74f311981a2c against base 01f0d60a65a7931985244dde94ef14c614fa781d. Read the complete canonical ticket and initiative, original campaign template, owner-request-4 evidence, both owner definitions, and the shared upgrade consumer. Scope includes every supported update target, comment and heading privacy, historical identity, rejected inputs, and installed-runtime lookup.\\n\\nP2: Creation and mutation validation accept required public metadata that the default reader rejects. The ticket requires compatible creation and reading operations. Both campaign definitions also state: \u2018Hidden-only fields are invalid.\u2019 campaign-owner.ts:52 counts whitespace left by comment masking as a valid value. It does not apply headerFieldRange to Character, Location, Session or Universe during validation. An authorized Location replacement containing one space therefore passes destination validation and persists. A hidden-only comment value also passes creation validation. playerView later calls headerFieldRange, whose fieldRange rejects whitespace-only masked values at line 160. [INFERENCE from source] These successful writes produce saves that cannot generate the required player reload. Validate all four public scalar ranges before accepting or saving a campaign.\\n\\nThe latest multiline-comment projection removes complete comments and retains visible suffixes in source. No additional spec finding was identified. Verification was source-only as requested; no campaign commands, tests, builds, lint, or formatters ran.\",\n  \"schemaVersion\": \"code-review-axis/v1\"\n}\n",
+    "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+  },
+  "payload": {
+    "axis": "spec",
+    "findings": [
+      {
+        "description": "Requirement: \u2018Update actual campaign creation, reading, and authorised update operations with compatible declarations and historical readers.\u2019 Both owner definitions additionally require \u2018Hidden-only fields are invalid.\u2019 The metadata regex accepts spaces, including spaces from masked comments, but validation checks only the Adult Mode scalar range. [INFERENCE from source] Creating a save with a comment-only Character value, or updating Location to one space, succeeds; subsequent default read fails when playerView reaches fieldRange's nonblank check. Creation and mutation therefore accept content their public reader rejects.",
+        "file": "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign-owner.ts",
+        "line": 52,
+        "requiredChange": "Validate the complete Character, Location, Session and Universe scalar ranges during owner.validate. Require visible nonblank content after masking complete comments, using the same range rules as playerView. Preserve valid multiline comments and reject invalid source or destination content before persistence.",
+        "severity": "P2",
+        "validationScenario": "For both unversioned v1 and current v2, use real owning commands with each of the four public scalars set to whitespace-only or comment-only values. Creation, upgrade and interpretation-dependent operations must reject invalid sources unchanged. Authorized updates that remove all visible scalar text must reject before saving and preserve original bytes. Retain successful player reloads for visible text before and after multiline comments."
+      }
+    ],
+    "report": "FAILURE \u2014 one P2 finding. Reviewed all 13 feature files at commit 349089c7727fadb01a23a5e5497a74f311981a2c against base 01f0d60a65a7931985244dde94ef14c614fa781d. Read the complete canonical ticket and initiative, original campaign template, owner-request-4 evidence, both owner definitions, and the shared upgrade consumer. Scope includes every supported update target, comment and heading privacy, historical identity, rejected inputs, and installed-runtime lookup.\n\nP2: Creation and mutation validation accept required public metadata that the default reader rejects. The ticket requires compatible creation and reading operations. Both campaign definitions also state: \u2018Hidden-only fields are invalid.\u2019 campaign-owner.ts:52 counts whitespace left by comment masking as a valid value. It does not apply headerFieldRange to Character, Location, Session or Universe during validation. An authorized Location replacement containing one space therefore passes destination validation and persists. A hidden-only comment value also passes creation validation. playerView later calls headerFieldRange, whose fieldRange rejects whitespace-only masked values at line 160. [INFERENCE from source] These successful writes produce saves that cannot generate the required player reload. Validate all four public scalar ranges before accepting or saving a campaign.\n\nThe latest multiline-comment projection removes complete comments and retains visible suffixes in source. No additional spec finding was identified. Verification was source-only as requested; no campaign commands, tests, builds, lint, or formatters ran.",
+    "schemaVersion": "code-review-axis/v1"
+  }
+}

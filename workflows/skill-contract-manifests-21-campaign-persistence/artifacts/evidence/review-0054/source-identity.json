@@ -1,0 +1,60 @@
+{
+  "source": {
+    "argv": [
+      "git",
+      "rev-parse",
+      "HEAD",
+      "HEAD^{tree}"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence",
+    "exit_code": 0,
+    "stdout": "349089c7727fadb01a23a5e5497a74f311981a2c\n5adcfd03631757b61b37dcf9861b578477f2ae13\n",
+    "stderr": ""
+  },
+  "branch": {
+    "argv": [
+      "git",
+      "branch",
+      "--show-current"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence",
+    "exit_code": 0,
+    "stdout": "feature/skill-contract-manifests-21-campaign-persistence\n",
+    "stderr": ""
+  },
+  "clean": {
+    "argv": [
+      "git",
+      "status",
+      "--porcelain"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "source_common": {
+    "argv": [
+      "git",
+      "rev-parse",
+      "--path-format=absolute",
+      "--git-common-dir"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence",
+    "exit_code": 0,
+    "stdout": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/.git\n",
+    "stderr": ""
+  },
+  "publication_common": {
+    "argv": [
+      "git",
+      "rev-parse",
+      "--path-format=absolute",
+      "--git-common-dir"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "exit_code": 0,
+    "stdout": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/.git\n",
+    "stderr": ""
+  }
+}

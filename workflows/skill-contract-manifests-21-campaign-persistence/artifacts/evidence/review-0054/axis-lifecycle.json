@@ -1,0 +1,188 @@
+{
+  "standards": {
+    "read": {
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/muxer-subagents/scripts/router.ts",
+        "read",
+        "83e646a8-053c-4c5c-8e7d-795e44bc05d0"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence",
+      "exit_code": 0,
+      "stdout": "{\"schemaVersion\":\"muxer-evidence/v1\",\"manifest\":{\"schemaVersion\":\"muxer-run/v2\",\"runId\":\"83e646a8-053c-4c5c-8e7d-795e44bc05d0\",\"muxer\":\"herdr-app\",\"agent\":\"omp\",\"target\":\"t349\",\"createdAt\":\"2026-12-02T00:06:19.655Z\",\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence\",\"operationId\":\"83e646a8-053c-4c5c-8e7d-795e44bc05d0\",\"parentRunId\":\"c5eefaba-ae10-4fe5-bcda-76286c3ff215\"},\"signal\":{\"schemaVersion\":\"muxer-completion/v2\",\"runId\":\"83e646a8-053c-4c5c-8e7d-795e44bc05d0\",\"sequence\":2,\"state\":\"completed\",\"source\":\"agent\",\"timestamp\":\"2026-12-02T00:08:31.479Z\"},\"resources\":{\"schemaVersion\":\"muxer-resources/v2\",\"runId\":\"83e646a8-053c-4c5c-8e7d-795e44bc05d0\",\"observedAt\":\"2026-12-02T00:08:31.636Z\",\"processes\":[{\"pid\":142801,\"bootId\":\"5991de78-8389-4819-a4c0-3afc5e717e55\",\"startTicks\":\"25905618\",\"command\":\"omp\",\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence\",\"state\":\"running\"}],\"shutdown\":\"pending\"},\"completions\":[{\"schemaVersion\":\"muxer-completion/v2\",\"runId\":\"83e646a8-053c-4c5c-8e7d-795e44bc05d0\",\"sequence\":0,\"state\":\"starting\",\"source\":\"launcher\",\"timestamp\":\"2026-12-02T00:06:19.657Z\"},{\"schemaVersion\":\"muxer-completion/v2\",\"runId\":\"83e646a8-053c-4c5c-8e7d-795e44bc05d0\",\"sequence\":1,\"state\":\"running\",\"source\":\"launcher\",\"timestamp\":\"2026-12-02T00:06:19.729Z\"},{\"schemaVersion\":\"muxer-completion/v2\",\"runId\":\"83e646a8-053c-4c5c-8e7d-795e44bc05d0\",\"sequence\":2,\"state\":\"completed\",\"source\":\"agent\",\"timestamp\":\"2026-12-02T00:08:31.479Z\"}],\"processes\":[{\"schemaVersion\":\"muxer-owned-process/v2\",\"runId\":\"83e646a8-053c-4c5c-8e7d-795e44bc05d0\",\"pid\":142801,\"bootId\":\"5991de78-8389-4819-a4c0-3afc5e717e55\",\"startTicks\":\"25905618\",\"command\":\"omp\",\"parentPid\":142022,\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence\",\"state\":\"running\"}]}\n",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+    },
+    "before": {
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/muxer-subagents/scripts/router.ts",
+        "resources",
+        "83e646a8-053c-4c5c-8e7d-795e44bc05d0"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence",
+      "exit_code": 1,
+      "stdout": "{\"schemaVersion\":\"muxer-resource-report/v2\",\"manifest\":{\"schemaVersion\":\"muxer-run/v2\",\"runId\":\"83e646a8-053c-4c5c-8e7d-795e44bc05d0\",\"muxer\":\"herdr-app\",\"agent\":\"omp\",\"target\":\"t349\",\"createdAt\":\"2026-12-02T00:06:19.655Z\",\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence\",\"operationId\":\"83e646a8-053c-4c5c-8e7d-795e44bc05d0\",\"parentRunId\":\"c5eefaba-ae10-4fe5-bcda-76286c3ff215\"},\"resources\":{\"schemaVersion\":\"muxer-resources/v2\",\"runId\":\"83e646a8-053c-4c5c-8e7d-795e44bc05d0\",\"observedAt\":\"2026-12-02T00:08:48.088Z\",\"processes\":[{\"pid\":142801,\"bootId\":\"5991de78-8389-4819-a4c0-3afc5e717e55\",\"startTicks\":\"25905618\",\"command\":\"omp\",\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence\",\"state\":\"running\"}],\"shutdown\":\"pending\"}}\n",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+    },
+    "completed": {
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/muxer-subagents/scripts/router.ts",
+        "read",
+        "83e646a8-053c-4c5c-8e7d-795e44bc05d0"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence",
+      "exit_code": 0,
+      "stdout": "{\"schemaVersion\":\"muxer-evidence/v1\",\"manifest\":{\"schemaVersion\":\"muxer-run/v2\",\"runId\":\"83e646a8-053c-4c5c-8e7d-795e44bc05d0\",\"muxer\":\"herdr-app\",\"agent\":\"omp\",\"target\":\"t349\",\"createdAt\":\"2026-12-02T00:06:19.655Z\",\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence\",\"operationId\":\"83e646a8-053c-4c5c-8e7d-795e44bc05d0\",\"parentRunId\":\"c5eefaba-ae10-4fe5-bcda-76286c3ff215\"},\"signal\":{\"schemaVersion\":\"muxer-completion/v2\",\"runId\":\"83e646a8-053c-4c5c-8e7d-795e44bc05d0\",\"sequence\":2,\"state\":\"completed\",\"source\":\"agent\",\"timestamp\":\"2026-12-02T00:08:31.479Z\"},\"resources\":{\"schemaVersion\":\"muxer-resources/v2\",\"runId\":\"83e646a8-053c-4c5c-8e7d-795e44bc05d0\",\"observedAt\":\"2026-12-02T00:08:48.088Z\",\"processes\":[{\"pid\":142801,\"bootId\":\"5991de78-8389-4819-a4c0-3afc5e717e55\",\"startTicks\":\"25905618\",\"command\":\"omp\",\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence\",\"state\":\"running\"}],\"shutdown\":\"pending\"},\"completions\":[{\"schemaVersion\":\"muxer-completion/v2\",\"runId\":\"83e646a8-053c-4c5c-8e7d-795e44bc05d0\",\"sequence\":0,\"state\":\"starting\",\"source\":\"launcher\",\"timestamp\":\"2026-12-02T00:06:19.657Z\"},{\"schemaVersion\":\"muxer-completion/v2\",\"runId\":\"83e646a8-053c-4c5c-8e7d-795e44bc05d0\",\"sequence\":1,\"state\":\"running\",\"source\":\"launcher\",\"timestamp\":\"2026-12-02T00:06:19.729Z\"},{\"schemaVersion\":\"muxer-completion/v2\",\"runId\":\"83e646a8-053c-4c5c-8e7d-795e44bc05d0\",\"sequence\":2,\"state\":\"completed\",\"source\":\"agent\",\"timestamp\":\"2026-12-02T00:08:31.479Z\"}],\"processes\":[{\"schemaVersion\":\"muxer-owned-process/v2\",\"runId\":\"83e646a8-053c-4c5c-8e7d-795e44bc05d0\",\"pid\":142801,\"bootId\":\"5991de78-8389-4819-a4c0-3afc5e717e55\",\"startTicks\":\"25905618\",\"command\":\"omp\",\"parentPid\":142022,\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence\",\"state\":\"running\"}]}\n",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+    },
+    "before_close": {
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/muxer-subagents/scripts/router.ts",
+        "resources",
+        "83e646a8-053c-4c5c-8e7d-795e44bc05d0"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence",
+      "exit_code": 1,
+      "stdout": "{\"schemaVersion\":\"muxer-resource-report/v2\",\"manifest\":{\"schemaVersion\":\"muxer-run/v2\",\"runId\":\"83e646a8-053c-4c5c-8e7d-795e44bc05d0\",\"muxer\":\"herdr-app\",\"agent\":\"omp\",\"target\":\"t349\",\"createdAt\":\"2026-12-02T00:06:19.655Z\",\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence\",\"operationId\":\"83e646a8-053c-4c5c-8e7d-795e44bc05d0\",\"parentRunId\":\"c5eefaba-ae10-4fe5-bcda-76286c3ff215\"},\"resources\":{\"schemaVersion\":\"muxer-resources/v2\",\"runId\":\"83e646a8-053c-4c5c-8e7d-795e44bc05d0\",\"observedAt\":\"2026-12-02T00:20:58.176Z\",\"processes\":[{\"pid\":142801,\"bootId\":\"5991de78-8389-4819-a4c0-3afc5e717e55\",\"startTicks\":\"25905618\",\"command\":\"omp\",\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence\",\"state\":\"running\"}],\"shutdown\":\"pending\"}}\n",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+    },
+    "ack": {
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/result-delivery/scripts/router.ts",
+        "ack",
+        "--context",
+        "/var/home/zenobius/.local/state/result-delivery/runs/83e646a8-053c-4c5c-8e7d-795e44bc05d0/context.json",
+        "--sha256",
+        "e520c803daf4215a381cc182f29be3154c9d166358488af1473e16131b446c77"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence",
+      "exit_code": 0,
+      "stdout": "{\"schemaVersion\":\"result-delivery/v2\",\"kind\":\"acknowledgement\",\"runId\":\"83e646a8-053c-4c5c-8e7d-795e44bc05d0\",\"operationId\":\"83e646a8-053c-4c5c-8e7d-795e44bc05d0\",\"sha256\":\"e520c803daf4215a381cc182f29be3154c9d166358488af1473e16131b446c77\",\"ref\":\"file:///var/home/zenobius/.local/state/result-delivery/runs/83e646a8-053c-4c5c-8e7d-795e44bc05d0/result.json\",\"resultSchema\":\"code-review-axis/v1\"}\n",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+    },
+    "kill": {
+      "argv": [
+        "hc",
+        "kill",
+        "t349"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence",
+      "exit_code": 0,
+      "stdout": "{\"address\":\"t349\",\"argv\":[\"/usr/bin/zsh\",\"-ic\",\"\\\"$@\\\"; exec \\\"$0\\\" -i\",\"/usr/bin/zsh\",\"env\",\"MUXER_SUBAGENT_DEPTH=2\",\"XDG_STATE_HOME=/home/zenobius/.local/state\",\"RESULT_DELIVERY_CONTEXT=/var/home/zenobius/.local/state/result-delivery/runs/83e646a8-053c-4c5c-8e7d-795e44bc05d0/context.json\",\"MUXER_SUBAGENT_RUN_ID=83e646a8-053c-4c5c-8e7d-795e44bc05d0\",\"MUXER_SUBAGENT_ROLE=child\",\"MUXER_SUBAGENT_PARENT_RUN_ID=c5eefaba-ae10-4fe5-bcda-76286c3ff215\",\"omp\",\"--\",\"@/home/zenobius/.local/state/muxer-subagents/runs/83e646a8-053c-4c5c-8e7d-795e44bc05d0/prompt.md\"],\"cols\":120,\"created_ms\":1796169979702,\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence\",\"die_with_parent\":false,\"exit_code\":1,\"finished_ms\":1796170858850,\"identity\":\"ghostty 1.3.2-dev\",\"keep\":true,\"labels\":{\"herdr.seen\":\"0\",\"herdr.space\":\"sp97c8102be9fb6c8b3eab8c2d5ea3afd1\",\"herdr.tab\":\"tbe51586fd742f403f94e01f410ad61b6b\",\"where\":\"feature-skill-contract-manifests-21-campaign-persistence / skill-contract-manifests-21-campaign-persistence \u00b7 standards\"},\"name\":null,\"notify\":true,\"parent\":null,\"pid\":142022,\"reason\":\"killed\",\"reported\":true,\"rm\":false,\"rows\":40,\"screen\":\"exact\",\"signal\":null,\"state\":\"finished\",\"status\":null,\"status_ms\":1796170858850,\"template\":null,\"title\":\"\u03c0 > \ud83c\udfb2 REVIEW: Review campaign persistence standards\",\"turn\":1}\n",
+      "stderr": ""
+    },
+    "remove": {
+      "argv": [
+        "hc",
+        "rm",
+        "t349"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence",
+      "exit_code": 0,
+      "stdout": "{\"removed\":\"t349\"}\n",
+      "stderr": ""
+    },
+    "after_close": {
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/muxer-subagents/scripts/router.ts",
+        "resources",
+        "83e646a8-053c-4c5c-8e7d-795e44bc05d0"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence",
+      "exit_code": 0,
+      "stdout": "{\"schemaVersion\":\"muxer-resource-report/v2\",\"manifest\":{\"schemaVersion\":\"muxer-run/v2\",\"runId\":\"83e646a8-053c-4c5c-8e7d-795e44bc05d0\",\"muxer\":\"herdr-app\",\"agent\":\"omp\",\"target\":\"t349\",\"createdAt\":\"2026-12-02T00:06:19.655Z\",\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence\",\"operationId\":\"83e646a8-053c-4c5c-8e7d-795e44bc05d0\",\"parentRunId\":\"c5eefaba-ae10-4fe5-bcda-76286c3ff215\"},\"resources\":{\"schemaVersion\":\"muxer-resources/v2\",\"runId\":\"83e646a8-053c-4c5c-8e7d-795e44bc05d0\",\"observedAt\":\"2026-12-02T00:20:59.574Z\",\"processes\":[{\"pid\":142801,\"bootId\":\"5991de78-8389-4819-a4c0-3afc5e717e55\",\"startTicks\":\"25905618\",\"command\":\"omp\",\"parentPid\":142022,\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence\",\"state\":\"stopped\"}],\"shutdown\":\"confirmed\"}}\n",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+    }
+  },
+  "spec": {
+    "read": {
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/muxer-subagents/scripts/router.ts",
+        "read",
+        "0d3fdbde-319f-412d-94f3-3e8719fe6fd7"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence",
+      "exit_code": 0,
+      "stdout": "{\"schemaVersion\":\"muxer-evidence/v1\",\"manifest\":{\"schemaVersion\":\"muxer-run/v2\",\"runId\":\"0d3fdbde-319f-412d-94f3-3e8719fe6fd7\",\"muxer\":\"herdr-app\",\"agent\":\"omp\",\"target\":\"t348\",\"createdAt\":\"2026-12-02T00:06:19.654Z\",\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence\",\"operationId\":\"0d3fdbde-319f-412d-94f3-3e8719fe6fd7\",\"parentRunId\":\"c5eefaba-ae10-4fe5-bcda-76286c3ff215\"},\"signal\":{\"schemaVersion\":\"muxer-completion/v2\",\"runId\":\"0d3fdbde-319f-412d-94f3-3e8719fe6fd7\",\"sequence\":1,\"state\":\"running\",\"source\":\"launcher\",\"timestamp\":\"2026-12-02T00:06:19.693Z\"},\"resources\":{\"schemaVersion\":\"muxer-resources/v2\",\"runId\":\"0d3fdbde-319f-412d-94f3-3e8719fe6fd7\",\"observedAt\":\"2026-12-02T00:08:41.936Z\",\"processes\":[{\"pid\":142720,\"bootId\":\"5991de78-8389-4819-a4c0-3afc5e717e55\",\"startTicks\":\"25905616\",\"command\":\"omp\",\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence\",\"state\":\"running\"}],\"shutdown\":\"pending\"},\"completions\":[{\"schemaVersion\":\"muxer-completion/v2\",\"runId\":\"0d3fdbde-319f-412d-94f3-3e8719fe6fd7\",\"sequence\":0,\"state\":\"starting\",\"source\":\"launcher\",\"timestamp\":\"2026-12-02T00:06:19.656Z\"},{\"schemaVersion\":\"muxer-completion/v2\",\"runId\":\"0d3fdbde-319f-412d-94f3-3e8719fe6fd7\",\"sequence\":1,\"state\":\"running\",\"source\":\"launcher\",\"timestamp\":\"2026-12-02T00:06:19.693Z\"}],\"processes\":[{\"schemaVersion\":\"muxer-owned-process/v2\",\"runId\":\"0d3fdbde-319f-412d-94f3-3e8719fe6fd7\",\"pid\":142720,\"bootId\":\"5991de78-8389-4819-a4c0-3afc5e717e55\",\"startTicks\":\"25905616\",\"command\":\"omp\",\"parentPid\":142012,\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence\",\"state\":\"running\"}]}\n",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+    },
+    "before": {
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/muxer-subagents/scripts/router.ts",
+        "resources",
+        "0d3fdbde-319f-412d-94f3-3e8719fe6fd7"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence",
+      "exit_code": 1,
+      "stdout": "{\"schemaVersion\":\"muxer-resource-report/v2\",\"manifest\":{\"schemaVersion\":\"muxer-run/v2\",\"runId\":\"0d3fdbde-319f-412d-94f3-3e8719fe6fd7\",\"muxer\":\"herdr-app\",\"agent\":\"omp\",\"target\":\"t348\",\"createdAt\":\"2026-12-02T00:06:19.654Z\",\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence\",\"operationId\":\"0d3fdbde-319f-412d-94f3-3e8719fe6fd7\",\"parentRunId\":\"c5eefaba-ae10-4fe5-bcda-76286c3ff215\"},\"resources\":{\"schemaVersion\":\"muxer-resources/v2\",\"runId\":\"0d3fdbde-319f-412d-94f3-3e8719fe6fd7\",\"observedAt\":\"2026-12-02T00:09:03.222Z\",\"processes\":[{\"pid\":142720,\"bootId\":\"5991de78-8389-4819-a4c0-3afc5e717e55\",\"startTicks\":\"25905616\",\"command\":\"omp\",\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence\",\"state\":\"running\"}],\"shutdown\":\"pending\"}}\n",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+    },
+    "completed": {
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/muxer-subagents/scripts/router.ts",
+        "read",
+        "0d3fdbde-319f-412d-94f3-3e8719fe6fd7"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence",
+      "exit_code": 0,
+      "stdout": "{\"schemaVersion\":\"muxer-evidence/v1\",\"manifest\":{\"schemaVersion\":\"muxer-run/v2\",\"runId\":\"0d3fdbde-319f-412d-94f3-3e8719fe6fd7\",\"muxer\":\"herdr-app\",\"agent\":\"omp\",\"target\":\"t348\",\"createdAt\":\"2026-12-02T00:06:19.654Z\",\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence\",\"operationId\":\"0d3fdbde-319f-412d-94f3-3e8719fe6fd7\",\"parentRunId\":\"c5eefaba-ae10-4fe5-bcda-76286c3ff215\"},\"signal\":{\"schemaVersion\":\"muxer-completion/v2\",\"runId\":\"0d3fdbde-319f-412d-94f3-3e8719fe6fd7\",\"sequence\":2,\"state\":\"completed\",\"source\":\"agent\",\"timestamp\":\"2026-12-02T00:20:38.855Z\"},\"resources\":{\"schemaVersion\":\"muxer-resources/v2\",\"runId\":\"0d3fdbde-319f-412d-94f3-3e8719fe6fd7\",\"observedAt\":\"2026-12-02T00:20:39.020Z\",\"processes\":[{\"pid\":142720,\"bootId\":\"5991de78-8389-4819-a4c0-3afc5e717e55\",\"startTicks\":\"25905616\",\"command\":\"omp\",\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence\",\"state\":\"running\"}],\"shutdown\":\"pending\"},\"completions\":[{\"schemaVersion\":\"muxer-completion/v2\",\"runId\":\"0d3fdbde-319f-412d-94f3-3e8719fe6fd7\",\"sequence\":0,\"state\":\"starting\",\"source\":\"launcher\",\"timestamp\":\"2026-12-02T00:06:19.656Z\"},{\"schemaVersion\":\"muxer-completion/v2\",\"runId\":\"0d3fdbde-319f-412d-94f3-3e8719fe6fd7\",\"sequence\":1,\"state\":\"running\",\"source\":\"launcher\",\"timestamp\":\"2026-12-02T00:06:19.693Z\"},{\"schemaVersion\":\"muxer-completion/v2\",\"runId\":\"0d3fdbde-319f-412d-94f3-3e8719fe6fd7\",\"sequence\":2,\"state\":\"completed\",\"source\":\"agent\",\"timestamp\":\"2026-12-02T00:20:38.855Z\"}],\"processes\":[{\"schemaVersion\":\"muxer-owned-process/v2\",\"runId\":\"0d3fdbde-319f-412d-94f3-3e8719fe6fd7\",\"pid\":142720,\"bootId\":\"5991de78-8389-4819-a4c0-3afc5e717e55\",\"startTicks\":\"25905616\",\"command\":\"omp\",\"parentPid\":142012,\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence\",\"state\":\"running\"}]}\n",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+    },
+    "before_close": {
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/muxer-subagents/scripts/router.ts",
+        "resources",
+        "0d3fdbde-319f-412d-94f3-3e8719fe6fd7"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence",
+      "exit_code": 1,
+      "stdout": "{\"schemaVersion\":\"muxer-resource-report/v2\",\"manifest\":{\"schemaVersion\":\"muxer-run/v2\",\"runId\":\"0d3fdbde-319f-412d-94f3-3e8719fe6fd7\",\"muxer\":\"herdr-app\",\"agent\":\"omp\",\"target\":\"t348\",\"createdAt\":\"2026-12-02T00:06:19.654Z\",\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence\",\"operationId\":\"0d3fdbde-319f-412d-94f3-3e8719fe6fd7\",\"parentRunId\":\"c5eefaba-ae10-4fe5-bcda-76286c3ff215\"},\"resources\":{\"schemaVersion\":\"muxer-resources/v2\",\"runId\":\"0d3fdbde-319f-412d-94f3-3e8719fe6fd7\",\"observedAt\":\"2026-12-02T00:21:00.749Z\",\"processes\":[{\"pid\":142720,\"bootId\":\"5991de78-8389-4819-a4c0-3afc5e717e55\",\"startTicks\":\"25905616\",\"command\":\"omp\",\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence\",\"state\":\"running\"}],\"shutdown\":\"pending\"}}\n",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+    },
+    "ack": {
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/result-delivery/scripts/router.ts",
+        "ack",
+        "--context",
+        "/var/home/zenobius/.local/state/result-delivery/runs/0d3fdbde-319f-412d-94f3-3e8719fe6fd7/context.json",
+        "--sha256",
+        "1be4ec8ba33e7def06af8463b04d7548b2cebef46a5911f39b03689d271ebbff"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence",
+      "exit_code": 0,
+      "stdout": "{\"schemaVersion\":\"result-delivery/v2\",\"kind\":\"acknowledgement\",\"runId\":\"0d3fdbde-319f-412d-94f3-3e8719fe6fd7\",\"operationId\":\"0d3fdbde-319f-412d-94f3-3e8719fe6fd7\",\"sha256\":\"1be4ec8ba33e7def06af8463b04d7548b2cebef46a5911f39b03689d271ebbff\",\"ref\":\"file:///var/home/zenobius/.local/state/result-delivery/runs/0d3fdbde-319f-412d-94f3-3e8719fe6fd7/result.json\",\"resultSchema\":\"code-review-axis/v1\"}\n",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+    },
+    "kill": {
+      "argv": [
+        "hc",
+        "kill",
+        "t348"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence",
+      "exit_code": 0,
+      "stdout": "{\"address\":\"t348\",\"argv\":[\"/usr/bin/zsh\",\"-ic\",\"\\\"$@\\\"; exec \\\"$0\\\" -i\",\"/usr/bin/zsh\",\"env\",\"MUXER_SUBAGENT_DEPTH=2\",\"XDG_STATE_HOME=/home/zenobius/.local/state\",\"RESULT_DELIVERY_CONTEXT=/var/home/zenobius/.local/state/result-delivery/runs/0d3fdbde-319f-412d-94f3-3e8719fe6fd7/context.json\",\"MUXER_SUBAGENT_RUN_ID=0d3fdbde-319f-412d-94f3-3e8719fe6fd7\",\"MUXER_SUBAGENT_ROLE=child\",\"MUXER_SUBAGENT_PARENT_RUN_ID=c5eefaba-ae10-4fe5-bcda-76286c3ff215\",\"omp\",\"--\",\"@/home/zenobius/.local/state/muxer-subagents/runs/0d3fdbde-319f-412d-94f3-3e8719fe6fd7/prompt.md\"],\"cols\":120,\"created_ms\":1796169979670,\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence\",\"die_with_parent\":false,\"exit_code\":1,\"finished_ms\":1796170861449,\"identity\":\"ghostty 1.3.2-dev\",\"keep\":true,\"labels\":{\"herdr.seen\":\"0\",\"herdr.space\":\"sp97c8102be9fb6c8b3eab8c2d5ea3afd1\",\"herdr.tab\":\"tb5716f8b894230df789ea4214d558551d\",\"where\":\"feature-skill-contract-manifests-21-campaign-persistence / skill-contract-manifests-21-campaign-persistence \u00b7 spec\"},\"name\":null,\"notify\":true,\"parent\":null,\"pid\":142012,\"reason\":\"killed\",\"reported\":true,\"rm\":false,\"rows\":40,\"screen\":\"exact\",\"signal\":null,\"state\":\"finished\",\"status\":null,\"status_ms\":1796170861448,\"template\":null,\"title\":\"\u03c0 > \ud83c\udfb2 SPEC: Review campaign persistence spec\",\"turn\":1}\n",
+      "stderr": ""
+    },
+    "remove": {
+      "argv": [
+        "hc",
+        "rm",
+        "t348"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence",
+      "exit_code": 0,
+      "stdout": "{\"removed\":\"t348\"}\n",
+      "stderr": ""
+    },
+    "after_close": {
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/muxer-subagents/scripts/router.ts",
+        "resources",
+        "0d3fdbde-319f-412d-94f3-3e8719fe6fd7"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence",
+      "exit_code": 0,
+      "stdout": "{\"schemaVersion\":\"muxer-resource-report/v2\",\"manifest\":{\"schemaVersion\":\"muxer-run/v2\",\"runId\":\"0d3fdbde-319f-412d-94f3-3e8719fe6fd7\",\"muxer\":\"herdr-app\",\"agent\":\"omp\",\"target\":\"t348\",\"createdAt\":\"2026-12-02T00:06:19.654Z\",\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence\",\"operationId\":\"0d3fdbde-319f-412d-94f3-3e8719fe6fd7\",\"parentRunId\":\"c5eefaba-ae10-4fe5-bcda-76286c3ff215\"},\"resources\":{\"schemaVersion\":\"muxer-resources/v2\",\"runId\":\"0d3fdbde-319f-412d-94f3-3e8719fe6fd7\",\"observedAt\":\"2026-12-02T00:21:02.191Z\",\"processes\":[{\"pid\":142720,\"bootId\":\"5991de78-8389-4819-a4c0-3afc5e717e55\",\"startTicks\":\"25905616\",\"command\":\"omp\",\"parentPid\":142012,\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence\",\"state\":\"stopped\"}],\"shutdown\":\"confirmed\"}}\n",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+    }
+  }
+}

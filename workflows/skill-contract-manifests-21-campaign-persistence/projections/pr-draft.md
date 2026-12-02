@@ -1,10 +1,24 @@
 ---
 schemaVersion: worktree-pr-draft/v1
 workflow_id: skill-contract-manifests-21-campaign-persistence
-receipt_id: fix-0051
+receipt_id: review-complete-0055
 source_commit: 349089c7727fadb01a23a5e5497a74f311981a2c
 source_tree: 5adcfd03631757b61b37dcf9861b578477f2ae13
 ---
+# Campaign persistence review — attempt 9
+
+Current verdict: FAILURE for source `349089c7727fadb01a23a5e5497a74f311981a2c`, tree `5adcfd03631757b61b37dcf9861b578477f2ae13`, against base `01f0d60a65a7931985244dde94ef14c614fa781d`.
+
+Standards reports no findings. Spec reports one P2 finding, P-012. Successful create/update operations accept blank or comment-only Character, Location, Session and Universe values. The default player reload then rejects the saved campaign. Thirty-two actual-command cases confirm the mismatch. Private GM bytes remain intact. P-011 remains resolved.
+
+Owner suite: 14 tests and 4,628 assertions pass. Public manifest validation and both contract resolutions pass. Corrected reviewer smoke: 416 commands and 492 checks pass. Parent smoke: 156 commands and 228 checks pass for nonblank values. These positive checks do not contradict the invalid-scalar proof. The initial reviewer harness trace remains unchanged beside its corrected result.
+
+[Review artifact](../artifacts/reviews/review-review-0054.md), [review result](../events/review-0054.yaml), [parent completion](../events/review-complete-0055.yaml), [focused boundary proof](../artifacts/evidence/review-0054/scalar-boundary-proof.json), [parent smoke](../artifacts/evidence/parent-review-smoke-0055.json), [acceptance and lifecycle](../artifacts/evidence/parent-review-verification-0055.json).
+
+All 147 earlier immutable objects retain their checksums. All reviewer results were acknowledged. Both axes and main terminals closed, with registered shutdown confirmed. Source remains unchanged. No merge, push or ticket completion. A fresh fix must address P-012 before another review.
+
+## Retained history
+
 # Campaign persistence fix — P-011
 
 State: FIXED for selected P-011 only. No current formal SUCCESS or merge approval.

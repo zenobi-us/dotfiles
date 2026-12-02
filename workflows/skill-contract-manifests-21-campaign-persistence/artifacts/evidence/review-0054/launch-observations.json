@@ -1,0 +1,32 @@
+{
+  "failed_allocations": {
+    "91fdf495-8e29-4289-9b2b-7d9667056607": {
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/muxer-subagents/scripts/router.ts",
+        "read",
+        "91fdf495-8e29-4289-9b2b-7d9667056607"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence",
+      "exit_code": 0,
+      "stdout": "{\"schemaVersion\":\"muxer-evidence/v1\",\"manifest\":{\"schemaVersion\":\"muxer-run/v2\",\"runId\":\"91fdf495-8e29-4289-9b2b-7d9667056607\",\"muxer\":\"herdr-app\",\"agent\":\"omp\",\"target\":\"\",\"createdAt\":\"2026-12-02T00:06:02.521Z\",\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence\",\"operationId\":\"91fdf495-8e29-4289-9b2b-7d9667056607\"},\"signal\":{\"schemaVersion\":\"muxer-completion/v2\",\"runId\":\"91fdf495-8e29-4289-9b2b-7d9667056607\",\"sequence\":1,\"state\":\"failed\",\"source\":\"launcher\",\"timestamp\":\"2026-12-02T00:06:02.528Z\",\"detail\":\"Launch did not confirm a target; resource cleanup is pending.\"},\"resources\":{\"schemaVersion\":\"muxer-resources/v2\",\"runId\":\"91fdf495-8e29-4289-9b2b-7d9667056607\",\"observedAt\":\"2026-12-02T00:06:02.618Z\",\"processes\":[],\"shutdown\":\"unconfirmed\"},\"completions\":[{\"schemaVersion\":\"muxer-completion/v2\",\"runId\":\"91fdf495-8e29-4289-9b2b-7d9667056607\",\"sequence\":0,\"state\":\"starting\",\"source\":\"launcher\",\"timestamp\":\"2026-12-02T00:06:02.524Z\"},{\"schemaVersion\":\"muxer-completion/v2\",\"runId\":\"91fdf495-8e29-4289-9b2b-7d9667056607\",\"sequence\":1,\"state\":\"failed\",\"source\":\"launcher\",\"timestamp\":\"2026-12-02T00:06:02.528Z\",\"detail\":\"Launch did not confirm a target; resource cleanup is pending.\"}],\"processes\":[]}\n",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+    },
+    "eff84453-5a08-4b50-a576-cc11badc71a4": {
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/muxer-subagents/scripts/router.ts",
+        "read",
+        "eff84453-5a08-4b50-a576-cc11badc71a4"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence",
+      "exit_code": 0,
+      "stdout": "{\"schemaVersion\":\"muxer-evidence/v1\",\"manifest\":{\"schemaVersion\":\"muxer-run/v2\",\"runId\":\"eff84453-5a08-4b50-a576-cc11badc71a4\",\"muxer\":\"herdr-app\",\"agent\":\"omp\",\"target\":\"\",\"createdAt\":\"2026-12-02T00:06:02.522Z\",\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence\",\"operationId\":\"eff84453-5a08-4b50-a576-cc11badc71a4\"},\"signal\":{\"schemaVersion\":\"muxer-completion/v2\",\"runId\":\"eff84453-5a08-4b50-a576-cc11badc71a4\",\"sequence\":1,\"state\":\"failed\",\"source\":\"launcher\",\"timestamp\":\"2026-12-02T00:06:02.528Z\",\"detail\":\"Launch did not confirm a target; resource cleanup is pending.\"},\"resources\":{\"schemaVersion\":\"muxer-resources/v2\",\"runId\":\"eff84453-5a08-4b50-a576-cc11badc71a4\",\"observedAt\":\"2026-12-02T00:06:02.620Z\",\"processes\":[],\"shutdown\":\"unconfirmed\"},\"completions\":[{\"schemaVersion\":\"muxer-completion/v2\",\"runId\":\"eff84453-5a08-4b50-a576-cc11badc71a4\",\"sequence\":0,\"state\":\"starting\",\"source\":\"launcher\",\"timestamp\":\"2026-12-02T00:06:02.524Z\"},{\"schemaVersion\":\"muxer-completion/v2\",\"runId\":\"eff84453-5a08-4b50-a576-cc11badc71a4\",\"sequence\":1,\"state\":\"failed\",\"source\":\"launcher\",\"timestamp\":\"2026-12-02T00:06:02.528Z\",\"detail\":\"Launch did not confirm a target; resource cleanup is pending.\"}],\"processes\":[]}\n",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+    }
+  },
+  "reason": "Eval did not inherit HC_TERMINAL_ID. Both failures preceded terminal allocation. Fresh corrected launches used observed parent identity.",
+  "current_main_terminal": "t345",
+  "axis_shutdown": {
+    "standards": "confirmed",
+    "spec": "confirmed"
+  }
+}

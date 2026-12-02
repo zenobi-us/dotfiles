@@ -343,3 +343,17 @@ Output: events/fix-0051.yaml; artifacts/snapshots/pr-draft-fix-0051.md.
 Parent independently exercised 156 real campaign commands and 228 checks. Complete visible metadata survived multiline comments for both accepted versions and all four public scalar fields. Private reloads remained exact, authorized changes preserved unrelated bytes, and stale writes rejected without changes. All 137 earlier immutable workflow objects retained their checksums.
 
 [Completion receipt](../events/fix-complete-0052.yaml); [command evidence](../artifacts/evidence/parent-fix-smoke-0052.json); [history proof](../artifacts/evidence/parent-fix-history-0052.json); [lifecycle proof](../artifacts/evidence/parent-fix-lifecycle-0052.json). Delivery acknowledged; fresh fixer terminal removed and all five registered process identities stopped. No integration or remote publication. Source 349089c7727fadb01a23a5e5497a74f311981a2c requires a new formal review.
+
+
+# Campaign persistence review — attempt 9
+
+Current verdict: FAILURE for source `349089c7727fadb01a23a5e5497a74f311981a2c`, tree `5adcfd03631757b61b37dcf9861b578477f2ae13`, against base `01f0d60a65a7931985244dde94ef14c614fa781d`.
+
+Standards reports no findings. Spec reports one P2 finding, P-012. Successful create/update operations accept blank or comment-only Character, Location, Session and Universe values. The default player reload then rejects the saved campaign. Thirty-two actual-command cases confirm the mismatch. Private GM bytes remain intact. P-011 remains resolved.
+
+Owner suite: 14 tests and 4,628 assertions pass. Public manifest validation and both contract resolutions pass. Corrected reviewer smoke: 416 commands and 492 checks pass. Parent smoke: 156 commands and 228 checks pass for nonblank values. These positive checks do not contradict the invalid-scalar proof. The initial reviewer harness trace remains unchanged beside its corrected result.
+
+[Review artifact](../artifacts/reviews/review-review-0054.md), [review result](../events/review-0054.yaml), [parent completion](../events/review-complete-0055.yaml), [focused boundary proof](../artifacts/evidence/review-0054/scalar-boundary-proof.json), [parent smoke](../artifacts/evidence/parent-review-smoke-0055.json), [acceptance and lifecycle](../artifacts/evidence/parent-review-verification-0055.json).
+
+All 147 earlier immutable objects retain their checksums. All reviewer results were acknowledged. Both axes and main terminals closed, with registered shutdown confirmed. Source remains unchanged. No merge, push or ticket completion. A fresh fix must address P-012 before another review.
+

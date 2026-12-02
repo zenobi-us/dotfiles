@@ -1,0 +1,49 @@
+{
+  "spawn": {
+    "schemaVersion": "muxer-spawn/v2",
+    "runId": "83e646a8-053c-4c5c-8e7d-795e44bc05d0",
+    "target": "t349",
+    "parentRunId": "c5eefaba-ae10-4fe5-bcda-76286c3ff215",
+    "operationId": "83e646a8-053c-4c5c-8e7d-795e44bc05d0",
+    "contextFile": "/var/home/zenobius/.local/state/result-delivery/runs/83e646a8-053c-4c5c-8e7d-795e44bc05d0/context.json",
+    "deliveryContext": {
+      "schemaVersion": "result-delivery/v2",
+      "kind": "context",
+      "audience": "agent",
+      "mode": "artifact-reference",
+      "runId": "83e646a8-053c-4c5c-8e7d-795e44bc05d0",
+      "operationId": "83e646a8-053c-4c5c-8e7d-795e44bc05d0",
+      "target": {
+        "path": "/var/home/zenobius/.local/state/result-delivery/runs/83e646a8-053c-4c5c-8e7d-795e44bc05d0/result.json",
+        "ref": "file:///var/home/zenobius/.local/state/result-delivery/runs/83e646a8-053c-4c5c-8e7d-795e44bc05d0/result.json",
+        "schema": "code-review-axis/v1"
+      }
+    },
+    "resultTarget": {
+      "path": "/var/home/zenobius/.local/state/result-delivery/runs/83e646a8-053c-4c5c-8e7d-795e44bc05d0/result.json",
+      "ref": "file:///var/home/zenobius/.local/state/result-delivery/runs/83e646a8-053c-4c5c-8e7d-795e44bc05d0/result.json",
+      "schema": "code-review-axis/v1"
+    },
+    "muxer": "herdr-app",
+    "agent": "omp",
+    "depth": 2
+  },
+  "read": {
+    "argv": [
+      "/home/zenobius/.omp/agent/bundles/agent-core/skills/result-delivery/scripts/router.ts",
+      "read",
+      "--context",
+      "/var/home/zenobius/.local/state/result-delivery/runs/83e646a8-053c-4c5c-8e7d-795e44bc05d0/context.json"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence",
+    "exit_code": 0,
+    "stdout": "{\n  \"axis\": \"standards\",\n  \"findings\": [],\n  \"report\": \"Standards: PASS. No actionable findings.\\n\\nReviewed all 13 feature files for commit 349089c7727fadb01a23a5e5497a74f311981a2c, tree 5adcfd03631757b61b37dcf9861b578477f2ae13, against base 01f0d60a65a7931985244dde94ef14c614fa781d. Scope included the full owner, CLI, regression source, package changes, manifest, both campaign definitions, upgrade definition, both examples, SKILL.md, session-management.md and changelog. Both requested diff comparisons were inspected.\\n\\nApplied AGENTS.md, CONTEXT-MAP.md, CONTEXT.md, writing-skills contract-authoring and installed-path rules, skill-contracts manifest and upgrade rules, code-comments guidance, and the supplied smell baseline. The owner uses the shared manifest resolver and persistence layer rather than a second implementation. Input and output support remain separate. Definitions document legacy detection, conversion authority, private output and byte-preserving updates. Installed-runtime instructions explain absolute paths and dependency selection.\\n\\nNo documented-standard breach or sufficiently justified smell requires a change. Repeated regression setup keeps scenarios isolated; separate v1/v2 definitions retain their version-specific identity rules.\\n\\nValidation was source-only, as requested. No tests, builds, lint checks or formatters ran. Runtime correctness and unavailable TypeScript/LSP checks are not claimed. No source, tracker or workflow records changed.\",\n  \"schemaVersion\": \"code-review-axis/v1\"\n}\n",
+    "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+  },
+  "payload": {
+    "axis": "standards",
+    "findings": [],
+    "report": "Standards: PASS. No actionable findings.\n\nReviewed all 13 feature files for commit 349089c7727fadb01a23a5e5497a74f311981a2c, tree 5adcfd03631757b61b37dcf9861b578477f2ae13, against base 01f0d60a65a7931985244dde94ef14c614fa781d. Scope included the full owner, CLI, regression source, package changes, manifest, both campaign definitions, upgrade definition, both examples, SKILL.md, session-management.md and changelog. Both requested diff comparisons were inspected.\n\nApplied AGENTS.md, CONTEXT-MAP.md, CONTEXT.md, writing-skills contract-authoring and installed-path rules, skill-contracts manifest and upgrade rules, code-comments guidance, and the supplied smell baseline. The owner uses the shared manifest resolver and persistence layer rather than a second implementation. Input and output support remain separate. Definitions document legacy detection, conversion authority, private output and byte-preserving updates. Installed-runtime instructions explain absolute paths and dependency selection.\n\nNo documented-standard breach or sufficiently justified smell requires a change. Repeated regression setup keeps scenarios isolated; separate v1/v2 definitions retain their version-specific identity rules.\n\nValidation was source-only, as requested. No tests, builds, lint checks or formatters ran. Runtime correctness and unavailable TypeScript/LSP checks are not claimed. No source, tracker or workflow records changed.",
+    "schemaVersion": "code-review-axis/v1"
+  }
+}
