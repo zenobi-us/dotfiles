@@ -1,0 +1,45 @@
+{
+  "status": "unresolved",
+  "selected": null,
+  "handling": null,
+  "consequence": "Stories must not assume that the gate is open at night.",
+  "evidence": [],
+  "claims": [
+    {
+      "source": "source.harbour-register",
+      "claim": "gate-closure",
+      "title": "Harbour Register",
+      "publisher": "Example Publisher",
+      "file": "harbour-register.pdf",
+      "accessed": "2026-12-03",
+      "id": "gate-closure",
+      "text": "The harbour gate closes at sunset.",
+      "canon": "official-primary",
+      "kind": "source-claim",
+      "locator": "page 4",
+      "uncertainty": null,
+      "era": "Year 12",
+      "used_by": [
+        "place.harbour"
+      ]
+    },
+    {
+      "source": "source.harbour-guide",
+      "claim": "gate-closure",
+      "title": "Harbour Guide",
+      "publisher": "Example Guide Author",
+      "url": "https://example.com/harbour",
+      "accessed": "2026-12-03",
+      "id": "gate-closure",
+      "text": "The harbour gate remains open at night.",
+      "canon": "secondary",
+      "kind": "source-claim",
+      "locator": "section Gate hours",
+      "uncertainty": "The guide does not identify its primary evidence.",
+      "era": "Year 12",
+      "used_by": [
+        "place.harbour"
+      ]
+    }
+  ]
+}

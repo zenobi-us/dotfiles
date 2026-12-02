@@ -1,0 +1,22 @@
+[
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "--install=fallback",
+      "test",
+      "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward/scripts/records.test.ts"
+    ]
+  },
+  {
+    "argv": [
+      "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward/scripts/router.ts",
+      "check-conflict",
+      "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward/examples/current-conflict.md",
+      "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward/examples/current-source.md",
+      "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward/examples/other-source.md"
+    ]
+  }
+]
