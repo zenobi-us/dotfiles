@@ -1,0 +1,36 @@
+{
+  "source_commit": "18abf6d247f6919195120af440d0bc5c8c5a9606",
+  "source_tree": "d6e4274996be5aa1b1c26e1e318b7e259a5140e7",
+  "checks": [
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-24-learning-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/teach/scripts/workspace.ts",
+        "resume",
+        "--workspace",
+        "/tmp/teach-parent-fix-_32k4ri8/course"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-24-learning-records",
+      "exit_code": 0,
+      "summary": "Historical Managing Resources learning record resumes unchanged.",
+      "source_commit": "18abf6d247f6919195120af440d0bc5c8c5a9606",
+      "source_tree": "d6e4274996be5aa1b1c26e1e318b7e259a5140e7"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-24-learning-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/teach/scripts/workspace.ts",
+        "upgrade",
+        "--workspace",
+        "/tmp/teach-parent-fix-_32k4ri8/course",
+        "--artifacts",
+        "/tmp/teach-parent-fix-_32k4ri8/selected.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-24-learning-records",
+      "exit_code": 1,
+      "summary": "Nested unrelated mission upgrade refused; bytes preserved.",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-24-learning-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\nSelect a root workspace record or a direct learning-records/NNNN-slug.md record.",
+      "source_commit": "18abf6d247f6919195120af440d0bc5c8c5a9606",
+      "source_tree": "d6e4274996be5aa1b1c26e1e318b7e259a5140e7"
+    }
+  ],
+  "temporary_workspaces_removed": true
+}

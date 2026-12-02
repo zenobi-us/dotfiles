@@ -1,0 +1,83 @@
+{
+  "argv": [
+    "mise",
+    "exec",
+    "--",
+    "bun",
+    "/tmp/teach-fix-0008-smoke.ts",
+    "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-24-learning-records"
+  ],
+  "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-24-learning-records",
+  "source_commit": "18abf6d247f6919195120af440d0bc5c8c5a9606",
+  "source_tree": "d6e4274996be5aa1b1c26e1e318b7e259a5140e7",
+  "exit_code": 0
+}
+STDOUT
+{
+  "argv": [
+    "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-24-learning-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/teach/scripts/workspace.ts",
+    "upgrade",
+    "--artifacts",
+    "/tmp/teach-fix-0008-NAYXYf/selected.json",
+    "--workspace",
+    "/tmp/teach-fix-0008-NAYXYf"
+  ],
+  "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-24-learning-records",
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "Select a root workspace record or a direct learning-records/NNNN-slug.md record.\n"
+}
+{"record":"other-project/MISSION.md","byte_equal":true,"sha256":"e01f625c203e6100484793d0f91ffd71b50ada21dcc977373b33dcf69226f767"}
+{
+  "argv": [
+    "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-24-learning-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/teach/scripts/workspace.ts",
+    "resume",
+    "--workspace",
+    "/tmp/teach-fix-0008-NAYXYf"
+  ],
+  "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-24-learning-records",
+  "exit_code": 0,
+  "stdout": "\n--- MISSION.md (teach-mission/v1; read-only) ---\n---\nlearner_choice: no-community\nunknown: {explanation: keep}\n---\n# Mission: Rust\n\n## Why\nShip a command.\n\n## Success looks like\nA teammate uses it.\n\n## Constraints\nNo meetings.\n\n## Out of scope\nWeb services.\n\n\n--- learning-records/0001-ownership.md (teach-learning-record/v1; read-only) ---\n---\nlearner_choice: no-community\nunknown: {explanation: keep}\n---\n# Managing Resources\n\nI can explain why closing file handles releases ownership.\n\n\n--- learning-records/0002-ownership.md (teach-learning-record/v2; read-only) ---\n---\nschemaVersion: teach-learning-record/v2\nlearner_choice: no-community\nunknown: {explanation: keep}\n---\n# Managing Resources\n\nI can explain why closing file handles releases ownership.\n\n\n--- learning-records/0003-ownership.md (teach-learning-record/v1; read-only) ---\n---\nlearner_choice: no-community\nunknown: {explanation: keep}\n---\n# My Glossary\n\nI can explain why closing file handles releases ownership.\n\n\n--- learning-records/0004-ownership.md (teach-learning-record/v2; read-only) ---\n---\nschemaVersion: teach-learning-record/v2\nlearner_choice: no-community\nunknown: {explanation: keep}\n---\n# My Glossary\n\nI can explain why closing file handles releases ownership.\n\n\n--- learning-records/0005-ownership.md (teach-learning-record/v1; read-only) ---\n---\nlearner_choice: no-community\nunknown: {explanation: keep}\n---\n# Mission: understanding ownership\n\nI can explain why closing file handles releases ownership.\n\n\n--- learning-records/0006-ownership.md (teach-learning-record/v2; read-only) ---\n---\nschemaVersion: teach-learning-record/v2\nlearner_choice: no-community\nunknown: {explanation: keep}\n---\n# Mission: understanding ownership\n\nI can explain why closing file handles releases ownership.\n\n",
+  "stderr": ""
+}
+{"record":"MISSION.md","byte_equal":true,"sha256":"e01f625c203e6100484793d0f91ffd71b50ada21dcc977373b33dcf69226f767"}
+{"record":"learning-records/0001-ownership.md","byte_equal":true,"sha256":"9f5de9248e05762e6fd1216eb29c4a7ea889c8aca5d128dd14dd4a8e75f943d0"}
+{"record":"learning-records/0002-ownership.md","byte_equal":true,"sha256":"f316c2110599ee42700eecd5d4066148b23708ca7426788de2b71b67988cd95b"}
+{"record":"learning-records/0003-ownership.md","byte_equal":true,"sha256":"34ff25b6021830b90bd6e9056ded9331ffa647329d2996a1c8aa66256cd14642"}
+{"record":"learning-records/0004-ownership.md","byte_equal":true,"sha256":"653ecbed706e44f42347a042125681c599c1b48ea8dabe426cce86229fc2225f"}
+{"record":"learning-records/0005-ownership.md","byte_equal":true,"sha256":"88fd0b1553e40426ecbb25f3d9ff62cf0768b5d1ac057ea01e1f5ff978d873ab"}
+{"record":"learning-records/0006-ownership.md","byte_equal":true,"sha256":"7a23c7f8b67404f8cb1c5d5ec2faca5942fed3eaee7c0859fd2818eb80f584a2"}
+{
+  "argv": [
+    "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-24-learning-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/teach/scripts/workspace.ts",
+    "upgrade",
+    "--artifacts",
+    "/tmp/teach-fix-0008-NAYXYf/selected.json",
+    "--workspace",
+    "/tmp/teach-fix-0008-NAYXYf"
+  ],
+  "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-24-learning-records",
+  "exit_code": 0,
+  "stdout": "completed: learning-records/0001-ownership.md; changed=true.\nUpgrade completed.\n",
+  "stderr": ""
+}
+{"record":"learning-records/0001-ownership.md","byte_equal":true,"sha256":"f316c2110599ee42700eecd5d4066148b23708ca7426788de2b71b67988cd95b"}
+{
+  "argv": [
+    "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-24-learning-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/teach/scripts/workspace.ts",
+    "upgrade",
+    "--artifacts",
+    "/tmp/teach-fix-0008-NAYXYf/selected.json",
+    "--workspace",
+    "/tmp/teach-fix-0008-NAYXYf"
+  ],
+  "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-24-learning-records",
+  "exit_code": 1,
+  "stdout": "failed: learning-records/0007-ambiguous.md; changed=false.\nUpgrade failed.\n",
+  "stderr": ""
+}
+{"record":"learning-records/0007-ambiguous.md","byte_equal":true,"sha256":"7d4335c4e4439a2a720f6887a5319981ee1e7edbc2494863f7dd097c05647857"}
+PASS: nested ownership refusal, historical/current title resume, title upgrade, structural ambiguity refusal, exact persisted bytes.
+Removed temporary fixture.
+
+STDERR

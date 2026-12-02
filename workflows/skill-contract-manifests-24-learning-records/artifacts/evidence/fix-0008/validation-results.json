@@ -1,0 +1,45 @@
+[
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "test",
+      "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/teach/scripts/workspace.test.ts"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-24-learning-records",
+    "source_commit": "18abf6d247f6919195120af440d0bc5c8c5a9606",
+    "source_tree": "d6e4274996be5aa1b1c26e1e318b7e259a5140e7",
+    "exit_code": 0,
+    "ref": "artifacts/evidence/fix-0008/workspace-tests.log"
+  },
+  {
+    "argv": [
+      "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+      "validate",
+      "--skill",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-24-learning-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/teach"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-24-learning-records",
+    "source_commit": "18abf6d247f6919195120af440d0bc5c8c5a9606",
+    "source_tree": "d6e4274996be5aa1b1c26e1e318b7e259a5140e7",
+    "exit_code": 0,
+    "ref": "artifacts/evidence/fix-0008/manifest-validation.log"
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "/tmp/teach-fix-0008-smoke.ts",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-24-learning-records"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-24-learning-records",
+    "source_commit": "18abf6d247f6919195120af440d0bc5c8c5a9606",
+    "source_tree": "d6e4274996be5aa1b1c26e1e318b7e259a5140e7",
+    "exit_code": 0,
+    "ref": "artifacts/evidence/fix-0008/owning-smoke.log"
+  }
+]
