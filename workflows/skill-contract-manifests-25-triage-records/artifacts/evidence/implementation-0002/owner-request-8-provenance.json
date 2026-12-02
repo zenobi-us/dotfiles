@@ -1,0 +1,12 @@
+{
+  "source_ref": "workflows/skill-contract-manifests-18-manifest-coverage/artifacts/evidence/manifest-coverage-recovery-0006/owner-requests.json",
+  "source_sha256": "46aacd5c41af8aab46edf59d6b6dcbbcdebb123f262c1b77690c5a41cc4034a4",
+  "source_bytes": 63156,
+  "snapshot_ref": "workflows/skill-contract-manifests-25-triage-records/artifacts/evidence/implementation-0002/owner-request-8-source-complete.json",
+  "selected_group": "owner-request-8",
+  "publication_preflight": "The result writer refused a file reference outside this workflow. No event or result was published by that failed preflight. The complete input snapshot is byte-identical to the canonical source.",
+  "discarded_partial_snapshot": {
+    "ref": "owner-request-8-source.json",
+    "reason": "The first raw read was paginated. This incomplete snapshot failed checksum verification and was never consumed as authority."
+  }
+}

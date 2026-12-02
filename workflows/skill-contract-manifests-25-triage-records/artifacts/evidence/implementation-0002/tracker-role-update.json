@@ -1,0 +1,16 @@
+{
+  "argv": [
+    "/home/zenobius/.omp/agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/records.ts",
+    "update",
+    "--repository",
+    "/tmp/triage-handoff-MVDCTM/tracker-fixture",
+    "--ticket",
+    "handoff-example",
+    "--request",
+    "/tmp/triage-handoff-MVDCTM/role.json"
+  ],
+  "cwd": "/tmp/triage-handoff-MVDCTM/tracker-fixture",
+  "exit_code": 0,
+  "stdout": "{\n  \"backend\": \"local-markdown\",\n  \"changes\": {\n    \"dependency_edges_added\": [],\n    \"dependency_edges_removed\": [],\n    \"fields\": {\n      \"triage\": {\n        \"after\": \"needs-info\",\n        \"before\": \"needs-triage\"\n      }\n    }\n  },\n  \"initiatives\": [],\n  \"ok\": true,\n  \"operation\": \"update\",\n  \"publication\": {\n    \"details\": [\n      \"Commit and publish the updated record if its store uses Git.\"\n    ],\n    \"status\": \"required\"\n  },\n  \"rendered\": null,\n  \"schemaVersion\": \"tracker-result/v2\",\n  \"tickets\": [\n    {\n      \"blocked_by\": [],\n      \"id\": \"handoff-example\",\n      \"ref\": \"tracker/tickets/handoff-example.md\",\n      \"state\": \"unclaimed\",\n      \"title\": \"Preserve outstanding triage questions\"\n    }\n  ],\n  \"upgrade\": {\n    \"artifact\": \"/tmp/triage-handoff-MVDCTM/tracker-fixture/tracker/tickets/handoff-example.md\",\n    \"changed\": true,\n    \"from\": \"tracker-ticket/v2\",\n    \"status\": \"completed\",\n    \"to\": \"tracker-ticket/v2\"\n  },\n  \"validation\": {\n    \"details\": [\n      \"Validated source, lossless conversion and requested mutation before atomic persistence.\"\n    ],\n    \"status\": \"passed\"\n  }\n}\n",
+  "stderr": ""
+}

@@ -1,0 +1,447 @@
+{
+  "source_commit": "6cc5fc5911e2d849dd6e77fbfd5eb99bc5b782f1",
+  "source_tree": "9bd6f69d90b9a071943009b4900106d45ba3cfc9",
+  "scope": "Full command stdout/stderr, current and historical readers, isolated handoff and rejected persisted updates. Frozen-source checks are named *-frozen.",
+  "artifacts": [
+    {
+      "kind": "artifact",
+      "ref": "workflows/skill-contract-manifests-25-triage-records/artifacts/evidence/implementation-0002/write-status-view.json",
+      "sha256": "665e189afc6db02c7786cd02f94c66c66c6bfd0009f54ff26ffd044f426e642d",
+      "bytes": 866,
+      "media_type": "application/json",
+      "store": "repository"
+    },
+    {
+      "kind": "artifact",
+      "ref": "workflows/skill-contract-manifests-25-triage-records/artifacts/evidence/implementation-0002/write-manifest-view.json",
+      "sha256": "e2d84dc305602d9020a261c5a6cdd38b3fb249d157ac932f5ccdf22806c3265e",
+      "bytes": 829,
+      "media_type": "application/json",
+      "store": "repository"
+    },
+    {
+      "kind": "artifact",
+      "ref": "workflows/skill-contract-manifests-25-triage-records/artifacts/evidence/implementation-0002/execution-notes.json",
+      "sha256": "9b958bd127d0d0af8be0633d5da69283c3e4f7206d3257efd6b5aad9e64a024f",
+      "bytes": 917,
+      "media_type": "application/json",
+      "store": "repository"
+    },
+    {
+      "kind": "artifact",
+      "ref": "workflows/skill-contract-manifests-25-triage-records/artifacts/evidence/implementation-0002/source-summary.json",
+      "sha256": "26a8de5ecf21f0ca3c4fdc10c052f5f1d892880f254a7266285992c9f3a97d0c",
+      "bytes": 2263,
+      "media_type": "application/json",
+      "store": "repository"
+    },
+    {
+      "kind": "artifact",
+      "ref": "workflows/skill-contract-manifests-25-triage-records/artifacts/evidence/implementation-0002/typecheck-frozen.json",
+      "sha256": "dee382d7f227af78466a124f79f46df774b0243548556d1990382760d66d78f6",
+      "bytes": 815,
+      "media_type": "application/json",
+      "store": "repository"
+    },
+    {
+      "kind": "artifact",
+      "ref": "workflows/skill-contract-manifests-25-triage-records/artifacts/evidence/implementation-0002/public-resolve-frozen-triage-out-of-scope-fields-legacy-v1.json",
+      "sha256": "db5cebd7c47c779393dd9448a26d083ba1dabf7a4937aef12faab922b0c98429",
+      "bytes": 11361,
+      "media_type": "application/json",
+      "store": "repository"
+    },
+    {
+      "kind": "artifact",
+      "ref": "workflows/skill-contract-manifests-25-triage-records/artifacts/evidence/implementation-0002/public-resolve-frozen-triage-out-of-scope-legacy-v1.json",
+      "sha256": "91491d6b9ed6c74c4a2b0034eb1490017de028efa672a10789c4ad4a25bc7522",
+      "bytes": 11354,
+      "media_type": "application/json",
+      "store": "repository"
+    },
+    {
+      "kind": "artifact",
+      "ref": "workflows/skill-contract-manifests-25-triage-records/artifacts/evidence/implementation-0002/public-resolve-frozen-triage-needs-info-legacy-v1.json",
+      "sha256": "f7b6a2dec9df88ec259b93000a20fa976f21f32e2311e9f3224f3cc16d04eb9d",
+      "bytes": 11352,
+      "media_type": "application/json",
+      "store": "repository"
+    },
+    {
+      "kind": "artifact",
+      "ref": "workflows/skill-contract-manifests-25-triage-records/artifacts/evidence/implementation-0002/public-resolve-frozen-triage-agent-brief-legacy-v1.json",
+      "sha256": "c663b6086a1dd762ab65d71cb818b967d2162fcfa926a1a565eb2ae7cb70992b",
+      "bytes": 11353,
+      "media_type": "application/json",
+      "store": "repository"
+    },
+    {
+      "kind": "artifact",
+      "ref": "workflows/skill-contract-manifests-25-triage-records/artifacts/evidence/implementation-0002/public-resolve-frozen-triage-out-of-scope-v1.json",
+      "sha256": "0e67c7e567654bd438b5bdc22ad68e4b06a5f2826f2313da6fdf0ee96a9682b0",
+      "bytes": 11347,
+      "media_type": "application/json",
+      "store": "repository"
+    },
+    {
+      "kind": "artifact",
+      "ref": "workflows/skill-contract-manifests-25-triage-records/artifacts/evidence/implementation-0002/public-resolve-frozen-triage-needs-info-v1.json",
+      "sha256": "127f96c09d2f0ebe56ec81517fd132970d2ae119fbc0332f5e2830f77c67ac03",
+      "bytes": 11345,
+      "media_type": "application/json",
+      "store": "repository"
+    },
+    {
+      "kind": "artifact",
+      "ref": "workflows/skill-contract-manifests-25-triage-records/artifacts/evidence/implementation-0002/public-resolve-frozen-triage-agent-brief-v1.json",
+      "sha256": "d1cab6dd1e8b29c233b3827c5a0c5670dc890ee0d3f9efa81b607f0a5f293651",
+      "bytes": 11346,
+      "media_type": "application/json",
+      "store": "repository"
+    },
+    {
+      "kind": "artifact",
+      "ref": "workflows/skill-contract-manifests-25-triage-records/artifacts/evidence/implementation-0002/public-validate-frozen.json",
+      "sha256": "3ab8f54de7598aacf8c63fc3d79c74354f7a2b752d4d92f7e0378f5832213904",
+      "bytes": 78232,
+      "media_type": "application/json",
+      "store": "repository"
+    },
+    {
+      "kind": "artifact",
+      "ref": "workflows/skill-contract-manifests-25-triage-records/artifacts/evidence/implementation-0002/source-diff.json",
+      "sha256": "83082a4d717c491ddbbfd59a0fee82b3a1d5223dde5a05b5573403b3298fc643",
+      "bytes": 47238,
+      "media_type": "application/json",
+      "store": "repository"
+    },
+    {
+      "kind": "artifact",
+      "ref": "workflows/skill-contract-manifests-25-triage-records/artifacts/evidence/implementation-0002/handoff-frozen.json",
+      "sha256": "d9d3221802ad101900a0c57c5db76fe34a45a0deb66cd6897d79504489fd67b3",
+      "bytes": 1091,
+      "media_type": "application/json",
+      "store": "repository"
+    },
+    {
+      "kind": "artifact",
+      "ref": "workflows/skill-contract-manifests-25-triage-records/artifacts/evidence/implementation-0002/focused-tests-frozen.json",
+      "sha256": "af00a3cf60348673377f71dcd6144a620e55a2a3667d23349964efcb9102562f",
+      "bytes": 1036,
+      "media_type": "application/json",
+      "store": "repository"
+    },
+    {
+      "kind": "artifact",
+      "ref": "workflows/skill-contract-manifests-25-triage-records/artifacts/evidence/implementation-0002/typecheck.json",
+      "sha256": "dee382d7f227af78466a124f79f46df774b0243548556d1990382760d66d78f6",
+      "bytes": 815,
+      "media_type": "application/json",
+      "store": "repository"
+    },
+    {
+      "kind": "artifact",
+      "ref": "workflows/skill-contract-manifests-25-triage-records/artifacts/evidence/implementation-0002/public-resolve-triage-out-of-scope-fields-legacy-v1.json",
+      "sha256": "db5cebd7c47c779393dd9448a26d083ba1dabf7a4937aef12faab922b0c98429",
+      "bytes": 11361,
+      "media_type": "application/json",
+      "store": "repository"
+    },
+    {
+      "kind": "artifact",
+      "ref": "workflows/skill-contract-manifests-25-triage-records/artifacts/evidence/implementation-0002/public-resolve-triage-out-of-scope-legacy-v1.json",
+      "sha256": "91491d6b9ed6c74c4a2b0034eb1490017de028efa672a10789c4ad4a25bc7522",
+      "bytes": 11354,
+      "media_type": "application/json",
+      "store": "repository"
+    },
+    {
+      "kind": "artifact",
+      "ref": "workflows/skill-contract-manifests-25-triage-records/artifacts/evidence/implementation-0002/public-resolve-triage-needs-info-legacy-v1.json",
+      "sha256": "f7b6a2dec9df88ec259b93000a20fa976f21f32e2311e9f3224f3cc16d04eb9d",
+      "bytes": 11352,
+      "media_type": "application/json",
+      "store": "repository"
+    },
+    {
+      "kind": "artifact",
+      "ref": "workflows/skill-contract-manifests-25-triage-records/artifacts/evidence/implementation-0002/public-resolve-triage-agent-brief-legacy-v1.json",
+      "sha256": "c663b6086a1dd762ab65d71cb818b967d2162fcfa926a1a565eb2ae7cb70992b",
+      "bytes": 11353,
+      "media_type": "application/json",
+      "store": "repository"
+    },
+    {
+      "kind": "artifact",
+      "ref": "workflows/skill-contract-manifests-25-triage-records/artifacts/evidence/implementation-0002/public-resolve-triage-out-of-scope-v1.json",
+      "sha256": "0e67c7e567654bd438b5bdc22ad68e4b06a5f2826f2313da6fdf0ee96a9682b0",
+      "bytes": 11347,
+      "media_type": "application/json",
+      "store": "repository"
+    },
+    {
+      "kind": "artifact",
+      "ref": "workflows/skill-contract-manifests-25-triage-records/artifacts/evidence/implementation-0002/public-resolve-triage-needs-info-v1.json",
+      "sha256": "127f96c09d2f0ebe56ec81517fd132970d2ae119fbc0332f5e2830f77c67ac03",
+      "bytes": 11345,
+      "media_type": "application/json",
+      "store": "repository"
+    },
+    {
+      "kind": "artifact",
+      "ref": "workflows/skill-contract-manifests-25-triage-records/artifacts/evidence/implementation-0002/public-resolve-triage-agent-brief-v1.json",
+      "sha256": "d1cab6dd1e8b29c233b3827c5a0c5670dc890ee0d3f9efa81b607f0a5f293651",
+      "bytes": 11346,
+      "media_type": "application/json",
+      "store": "repository"
+    },
+    {
+      "kind": "artifact",
+      "ref": "workflows/skill-contract-manifests-25-triage-records/artifacts/evidence/implementation-0002/public-validate.json",
+      "sha256": "3ab8f54de7598aacf8c63fc3d79c74354f7a2b752d4d92f7e0378f5832213904",
+      "bytes": 78232,
+      "media_type": "application/json",
+      "store": "repository"
+    },
+    {
+      "kind": "artifact",
+      "ref": "workflows/skill-contract-manifests-25-triage-records/artifacts/evidence/implementation-0002/resource-shutdown.json",
+      "sha256": "73f407011e016927f8b35b0d4668f3fb52bacc80b07beff81a4af1b90357ac35",
+      "bytes": 201,
+      "media_type": "application/json",
+      "store": "repository"
+    },
+    {
+      "kind": "artifact",
+      "ref": "workflows/skill-contract-manifests-25-triage-records/artifacts/evidence/implementation-0002/scenario-assertions.json",
+      "sha256": "9c4d398270cfcb63800c565565cedaee94a974754200954f4e9c239953ec4e44",
+      "bytes": 1520,
+      "media_type": "application/json",
+      "store": "repository"
+    },
+    {
+      "kind": "artifact",
+      "ref": "workflows/skill-contract-manifests-25-triage-records/artifacts/evidence/implementation-0002/inspect-consumed-handoff.json",
+      "sha256": "e6009f4f7237fc44343a3b597c35229557aecc6fc17e2abecd430ff02b213766",
+      "bytes": 1306,
+      "media_type": "application/json",
+      "store": "repository"
+    },
+    {
+      "kind": "artifact",
+      "ref": "workflows/skill-contract-manifests-25-triage-records/artifacts/evidence/implementation-0002/read-consumed-handoff.json",
+      "sha256": "51c390cbc8f14a05eb37178cd448569313a9d525c6509039887b7e3f86b07c9f",
+      "bytes": 1159,
+      "media_type": "application/json",
+      "store": "repository"
+    },
+    {
+      "kind": "artifact",
+      "ref": "workflows/skill-contract-manifests-25-triage-records/artifacts/evidence/implementation-0002/tracker-role-update.json",
+      "sha256": "fe078248f755150d96275809682f625117ca18e9193b617d8d2568a465389950",
+      "bytes": 1670,
+      "media_type": "application/json",
+      "store": "repository"
+    },
+    {
+      "kind": "artifact",
+      "ref": "workflows/skill-contract-manifests-25-triage-records/artifacts/evidence/implementation-0002/tracker-consumes-handoff.json",
+      "sha256": "e16b1ac206322b9193e433439740ad409c83b42601f0b5fc8e9ae82bf5d695c1",
+      "bytes": 1648,
+      "media_type": "application/json",
+      "store": "repository"
+    },
+    {
+      "kind": "artifact",
+      "ref": "workflows/skill-contract-manifests-25-triage-records/artifacts/evidence/implementation-0002/handoff-notes.json",
+      "sha256": "5c7693a82ca1a9fb56b2fadaeacc831559139e00ddf51a95a456d0dfd11074a7",
+      "bytes": 836,
+      "media_type": "application/json",
+      "store": "repository"
+    },
+    {
+      "kind": "artifact",
+      "ref": "workflows/skill-contract-manifests-25-triage-records/artifacts/evidence/implementation-0002/create-notes.json",
+      "sha256": "140b8099273dae448c340a583d03485fb849a66b97607c2297f33946de739a20",
+      "bytes": 499,
+      "media_type": "application/json",
+      "store": "repository"
+    },
+    {
+      "kind": "artifact",
+      "ref": "workflows/skill-contract-manifests-25-triage-records/artifacts/evidence/implementation-0002/resolve-fixture-ticket.json",
+      "sha256": "11e4a89dafb9746b4889877df70394555f5da90a275e97aaca9ce11a39058ff8",
+      "bytes": 703,
+      "media_type": "application/json",
+      "store": "repository"
+    },
+    {
+      "kind": "artifact",
+      "ref": "workflows/skill-contract-manifests-25-triage-records/artifacts/evidence/implementation-0002/fixture-origin.json",
+      "sha256": "b774c6702cbd399ff31431788f2268717587f7bd24aa00fca0f34afb85ff7e0b",
+      "bytes": 220,
+      "media_type": "application/json",
+      "store": "repository"
+    },
+    {
+      "kind": "artifact",
+      "ref": "workflows/skill-contract-manifests-25-triage-records/artifacts/evidence/implementation-0002/fixture-git-init.json",
+      "sha256": "19170848b6727e622e8c8d421f27f45332f35bb60e89b90206761899911cb528",
+      "bytes": 357,
+      "media_type": "application/json",
+      "store": "repository"
+    },
+    {
+      "kind": "artifact",
+      "ref": "workflows/skill-contract-manifests-25-triage-records/artifacts/evidence/implementation-0002/refused-future.json",
+      "sha256": "57c3715b531cb650d791303afd20afcfe4062f1c230d5bf1b1e6ba3aa409fc42",
+      "bytes": 511,
+      "media_type": "application/json",
+      "store": "repository"
+    },
+    {
+      "kind": "artifact",
+      "ref": "workflows/skill-contract-manifests-25-triage-records/artifacts/evidence/implementation-0002/refused-fields.json",
+      "sha256": "fc4d4a3c857282fdd49beedc719060c2d613fdf4c3f3d28b33eda5968d24d1b2",
+      "bytes": 483,
+      "media_type": "application/json",
+      "store": "repository"
+    },
+    {
+      "kind": "artifact",
+      "ref": "workflows/skill-contract-manifests-25-triage-records/artifacts/evidence/implementation-0002/refused-historical.json",
+      "sha256": "9c6daa720678a7681c09c78081737a464e422a0d6ec17a1853da183a0dac6106",
+      "bytes": 487,
+      "media_type": "application/json",
+      "store": "repository"
+    },
+    {
+      "kind": "artifact",
+      "ref": "workflows/skill-contract-manifests-25-triage-records/artifacts/evidence/implementation-0002/read-appended-current.json",
+      "sha256": "fa47c9161e95691ad756322aa38d57b2fe2b0d0ddf68076e8b43c9691ff1100b",
+      "bytes": 928,
+      "media_type": "application/json",
+      "store": "repository"
+    },
+    {
+      "kind": "artifact",
+      "ref": "workflows/skill-contract-manifests-25-triage-records/artifacts/evidence/implementation-0002/append-current.json",
+      "sha256": "66423373e249843e49b5143592f6d1a56d8861d7a096093497006fec7607331a",
+      "bytes": 511,
+      "media_type": "application/json",
+      "store": "repository"
+    },
+    {
+      "kind": "artifact",
+      "ref": "workflows/skill-contract-manifests-25-triage-records/artifacts/evidence/implementation-0002/refused-overwrite.json",
+      "sha256": "aed74b3756427c7e8541acabcaee9f34812a4b0ecd7312ca6cc0f666ab2ba3a9",
+      "bytes": 503,
+      "media_type": "application/json",
+      "store": "repository"
+    },
+    {
+      "kind": "artifact",
+      "ref": "workflows/skill-contract-manifests-25-triage-records/artifacts/evidence/implementation-0002/handoff-brief.json",
+      "sha256": "7a1ea9fae38a5d65e639ec86244082f87cfd5ed6074e56e2deada518d72c3e7c",
+      "bytes": 1221,
+      "media_type": "application/json",
+      "store": "repository"
+    },
+    {
+      "kind": "artifact",
+      "ref": "workflows/skill-contract-manifests-25-triage-records/artifacts/evidence/implementation-0002/create-brief.json",
+      "sha256": "33316bd670344959520b56d7fb7ffc3d13e77510b37ea010548fa00d2b80ec25",
+      "bytes": 494,
+      "media_type": "application/json",
+      "store": "repository"
+    },
+    {
+      "kind": "artifact",
+      "ref": "workflows/skill-contract-manifests-25-triage-records/artifacts/evidence/implementation-0002/read-out-of-scope.json",
+      "sha256": "5f779a42c8b71089a60fc2da80585cf1acf752028bdbb3777b5a90cd5705a5f5",
+      "bytes": 1002,
+      "media_type": "application/json",
+      "store": "repository"
+    },
+    {
+      "kind": "artifact",
+      "ref": "workflows/skill-contract-manifests-25-triage-records/artifacts/evidence/implementation-0002/read-needs-info.json",
+      "sha256": "df787c886629fe93ab026642ceb30beb4245a86c2045a8d9f4e8b9e28065cef2",
+      "bytes": 976,
+      "media_type": "application/json",
+      "store": "repository"
+    },
+    {
+      "kind": "artifact",
+      "ref": "workflows/skill-contract-manifests-25-triage-records/artifacts/evidence/implementation-0002/read-agent-brief.json",
+      "sha256": "eda7bc67317a15aa6378e1fcf401096f199a3a2f739db746bfc187f2b642ffc8",
+      "bytes": 1362,
+      "media_type": "application/json",
+      "store": "repository"
+    },
+    {
+      "kind": "artifact",
+      "ref": "workflows/skill-contract-manifests-25-triage-records/artifacts/evidence/implementation-0002/read-out-of-scope-fields-legacy.json",
+      "sha256": "a6c0a6c3e99a415a4556a70e64a0f15e6d9c7444d0f6f654c26ffe5447597ef2",
+      "bytes": 854,
+      "media_type": "application/json",
+      "store": "repository"
+    },
+    {
+      "kind": "artifact",
+      "ref": "workflows/skill-contract-manifests-25-triage-records/artifacts/evidence/implementation-0002/read-out-of-scope-legacy.json",
+      "sha256": "bce69526f60a2547fd183dc5ff611f4fb8904ce858bfcfa5540742cf8df8447c",
+      "bytes": 966,
+      "media_type": "application/json",
+      "store": "repository"
+    },
+    {
+      "kind": "artifact",
+      "ref": "workflows/skill-contract-manifests-25-triage-records/artifacts/evidence/implementation-0002/read-needs-info-legacy.json",
+      "sha256": "904cfd59f0f5de97af1a06bef342f16557b8e99786f90401735a222e28069584",
+      "bytes": 895,
+      "media_type": "application/json",
+      "store": "repository"
+    },
+    {
+      "kind": "artifact",
+      "ref": "workflows/skill-contract-manifests-25-triage-records/artifacts/evidence/implementation-0002/read-agent-brief-legacy.json",
+      "sha256": "43dafafa92ccf19d3e1fcad0da72fb2ac49a5863805b4e05344ac35b2b1d3ac6",
+      "bytes": 1190,
+      "media_type": "application/json",
+      "store": "repository"
+    },
+    {
+      "kind": "artifact",
+      "ref": "workflows/skill-contract-manifests-25-triage-records/artifacts/evidence/implementation-0002/focused-tests-0001.json",
+      "sha256": "7edc30791b887ee5171e7adb30da482fd3d5d5bd1e929142eb780a5e220e90f6",
+      "bytes": 1036,
+      "media_type": "application/json",
+      "store": "repository"
+    },
+    {
+      "kind": "artifact",
+      "ref": "workflows/skill-contract-manifests-25-triage-records/artifacts/evidence/implementation-0002/handoff-brief.md",
+      "sha256": "0dc56617d5199777ed4efd09730bac136d87bc6ea0f41655502aa271eae972e6",
+      "bytes": 762,
+      "media_type": "text/markdown",
+      "store": "repository"
+    },
+    {
+      "kind": "artifact",
+      "ref": "workflows/skill-contract-manifests-25-triage-records/artifacts/evidence/implementation-0002/appended-rejection.md",
+      "sha256": "2b8fbe044e7370d2ec8d9b5b6ee3701457e4b9f88a933273f6ea8e0b09a3391c",
+      "bytes": 465,
+      "media_type": "text/markdown",
+      "store": "repository"
+    },
+    {
+      "kind": "artifact",
+      "ref": "workflows/skill-contract-manifests-25-triage-records/artifacts/evidence/implementation-0002/tracker-handoff-fixture.md",
+      "sha256": "a07682924c08b5d610ac00f7b4a25ecc72e2abe2ef69ceb351be3407bfa5c3e0",
+      "bytes": 753,
+      "media_type": "text/markdown",
+      "store": "repository"
+    }
+  ]
+}

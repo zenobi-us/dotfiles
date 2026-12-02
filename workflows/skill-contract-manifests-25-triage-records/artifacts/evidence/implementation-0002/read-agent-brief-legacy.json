@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-25-triage-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/triage/scripts/router.ts",
+    "read",
+    "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-25-triage-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/triage/examples/agent-brief-legacy.md"
+  ],
+  "cwd": "/tmp",
+  "exit_code": 0,
+  "stdout": "## Agent Brief\n\n**Category:** enhancement\n**Summary:** Keep outstanding triage questions visible\n\n**Current behavior:**\nA reporter has not supplied the failing operating system. See [evidence](https://example.org/issues/42#issuecomment-1).\n\n**Desired behavior:**\nKeep each unanswered question visible until the reporter answers it.\n\n**Key interfaces:**\n- Triage notes retain established facts and outstanding questions.\n\n**Acceptance criteria:**\n- [ ] Resuming triage retains the unanswered operating-system question.\n\n**Out of scope:**\n- Changing tracker claim or completion state.\n",
+  "stderr": "Validated triage-agent-brief-legacy/v1; no tracker state was changed.\n"
+}

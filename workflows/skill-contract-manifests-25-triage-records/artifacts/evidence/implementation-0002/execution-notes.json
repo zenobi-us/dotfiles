@@ -1,0 +1,14 @@
+{
+  "corrected_before_freeze": [
+    "The first owning handoff exposed an invalid mq .frontmatter selector; changed it to bracket access.",
+    "The first focused tests lacked workspace alias dependencies; bun install --frozen-lockfile installed them without source changes.",
+    "The ambiguous legacy regression initially failed; candidate-shape detection now rejects mixed historical record boundaries.",
+    "The first standalone tsc command lacked Bun types; the workspace typeRoots argument resolved the type environment.",
+    "A smoke assertion assumed unquoted YAML. Structured mq inspection confirmed the intended fields and preserved comments without source changes."
+  ],
+  "verification_scope": "Full triage owner suite and scoped TypeScript check; not the unrelated repository-wide suite.",
+  "source_frozen": true,
+  "review_started": false,
+  "merge_started": false,
+  "live_tracker_changed": false
+}

@@ -1,0 +1,13 @@
+# Implementation log
+
+## implementation-0002
+
+Source: 6cc5fc5911e2d849dd6e77fbfd5eb99bc5b782f1; tree: 9bd6f69d90b9a071943009b4900106d45ba3cfc9.
+
+Implementation added triage declarations, mq content validators, read/create/handoff commands, guarded current rejection appends, all supported historical examples and owner guidance. Changed files are listed in [the source summary](../artifacts/evidence/implementation-0002/source-summary.json).
+
+The full triage suite passed 5 tests and 26 assertions. The scoped TypeScript check and public validate/resolve commands passed. Actual handoffs preserved evidence and questions. The tracker owner consumed a needs-info handoff in an isolated fixture without changing work_status. Unsupported and historical update refusals preserved bytes. See [the evidence index](../artifacts/evidence/implementation-0002/artifacts-index.json).
+
+No implementation blocker remains. No independent review or merge ran. Historical conversion is deliberately not supported.
+
+Receipts: [start-0001](../events/start-0001.yaml), [implementation-0002](../events/implementation-0002.yaml).

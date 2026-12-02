@@ -1,0 +1,302 @@
+{
+  "requests": [
+    {
+      "evidence_refs": [
+        "SKILL.md: Agent Instructions Injection",
+        "../godot-mentor/SKILL.md: Turning it on and off"
+      ],
+      "owner": "godot/godot-mentor for per-project preference state",
+      "required_action": "Separate owner ticket for the mentor/project preference state shared with godot-mentor and project. Human plans/designs are excluded; they do not justify an empty manifest for the preference writes.",
+      "skill_directory": "developer/skills/game-dev/godot/godot-brainstorming",
+      "kind": "new-persistent-owner",
+      "source_directory": "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-brainstorming",
+      "provenance": {
+        "ref": "workflows/skill-contract-manifests-18-manifest-coverage/artifacts/evidence/manifest-coverage/owner-requests.json",
+        "request_index": 14,
+        "sha256": "0e884e1462725776b786c6e486de0bc0d949bab2e49e3e3618ca7be5a57869ae"
+      }
+    },
+    {
+      "evidence_refs": [
+        "SKILL.md: Turning it on and off"
+      ],
+      "owner": "godot/godot-mentor",
+      "required_action": "Separate owner ticket for the persistent mentor preference contract, its path/hash identity, merge rules and compatibility. No schema injection or automatic conversion in this coverage slice.",
+      "skill_directory": "developer/skills/game-dev/godot/godot-mentor",
+      "kind": "new-persistent-owner",
+      "source_directory": "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-mentor",
+      "provenance": {
+        "ref": "workflows/skill-contract-manifests-18-manifest-coverage/artifacts/evidence/manifest-coverage/owner-requests.json",
+        "request_index": 15,
+        "sha256": "0e884e1462725776b786c6e486de0bc0d949bab2e49e3e3618ca7be5a57869ae"
+      }
+    },
+    {
+      "evidence_refs": [
+        "scripts/session_start.ts:19-30",
+        "SKILL.md: Session-start rules",
+        "../godot-mentor/SKILL.md"
+      ],
+      "owner": "godot/project for host-hook integration; godot/godot-mentor for stated preference state",
+      "required_action": "Separate owner ticket for shared mentor state and explicit supported host SessionStart definitions. The source hook and prose differ on mentor restoration; report without changing behavior or installation hooks.",
+      "skill_directory": "developer/skills/game-dev/godot/project",
+      "kind": "new-persistent-owner",
+      "source_directory": "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/project",
+      "provenance": {
+        "ref": "workflows/skill-contract-manifests-18-manifest-coverage/artifacts/evidence/manifest-coverage/owner-requests.json",
+        "request_index": 16,
+        "sha256": "0e884e1462725776b786c6e486de0bc0d949bab2e49e3e3618ca7be5a57869ae"
+      }
+    },
+    {
+      "evidence_refs": [
+        "session-management.md: Campaign File Format",
+        "SKILL.md: Campaign File",
+        "package.ts"
+      ],
+      "owner": "ttrpg-gm",
+      "required_action": "Separate owner ticket for structured campaign persistence and reader compatibility, including hidden-state/comment delimiters. Preserve authored narrative and safety settings; do not migrate campaigns as a coverage declaration.",
+      "skill_directory": "developer/skills/game-dev/ttrpg-gm",
+      "kind": "new-persistent-owner",
+      "source_directory": "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm",
+      "provenance": {
+        "ref": "workflows/skill-contract-manifests-18-manifest-coverage/artifacts/evidence/manifest-coverage/owner-requests.json",
+        "request_index": 17,
+        "sha256": "0e884e1462725776b786c6e486de0bc0d949bab2e49e3e3618ca7be5a57869ae"
+      }
+    },
+    {
+      "artifacts": [
+        "persisted two-axis review body",
+        "native tracker review comment or immutable artifacts/reviews/review-<receipt-id>.md"
+      ],
+      "definition_refs": [
+        "SKILL.md#aggregate",
+        "SKILL.md#persist-the-review"
+      ],
+      "kind": "ownership-decision",
+      "owner": "code-review / worktree review storage (ticket 08)",
+      "reason": "Review body is an independently consumed durable review with required identity, axes, verdict and timestamp. Worktree owns immutable storage and receipts, but its current manifest has no separate review-body definition. Separate owner decision must establish that definition without duplicating worktree ownership.",
+      "required_action": "Create a separately scoped owner ticket for identity, authoritative definition, content validation, compatibility and migration decisions before declaring support.",
+      "source_relative_skill_directory": "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/code-review",
+      "source_directory": "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/code-review",
+      "qualification": "Worktree ticket 08 is already completed. Resolve review-body prose versus independently structured record classification with its existing owners; do not create a competing worktree definition.",
+      "provenance": {
+        "ref": "workflows/skill-contract-manifests-18-manifest-coverage/artifacts/evidence/manifest-coverage/owner-requests.json",
+        "request_index": 18,
+        "sha256": "0e884e1462725776b786c6e486de0bc0d949bab2e49e3e3618ca7be5a57869ae"
+      }
+    },
+    {
+      "artifacts": [
+        "CONTEXT.md domain glossary",
+        "CONTEXT-MAP.md navigation and relationships",
+        "docs/adr/ numbered decisions and index"
+      ],
+      "definition_refs": [
+        "CONTEXT-FORMAT.md",
+        "ADR-FORMAT.md",
+        "SKILL.md#file-structure"
+      ],
+      "kind": "new-persistent-owner",
+      "owner": "domain-modeling",
+      "reason": "Owns persistent domain vocabulary, context maps and ADR records, with optional status metadata and supersession. No established contract identifiers or content upgrade policy found.",
+      "required_action": "Create a separately scoped owner ticket for identity, authoritative definition, content validation, compatibility and migration decisions before declaring support.",
+      "source_relative_skill_directory": "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling",
+      "source_directory": "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling",
+      "provenance": {
+        "ref": "workflows/skill-contract-manifests-18-manifest-coverage/artifacts/evidence/manifest-coverage/owner-requests.json",
+        "request_index": 19,
+        "sha256": "0e884e1462725776b786c6e486de0bc0d949bab2e49e3e3618ca7be5a57869ae"
+      }
+    },
+    {
+      "artifacts": [
+        "MISSION.md",
+        "RESOURCES.md",
+        "GLOSSARY.md",
+        "learning-records/*.md",
+        "lessons/*.html",
+        "reference/*.html",
+        "files/assets/*"
+      ],
+      "definition_refs": [
+        "MISSION-FORMAT.md",
+        "RESOURCES-FORMAT.md",
+        "GLOSSARY-FORMAT.md",
+        "LEARNING-RECORD-FORMAT.md",
+        "SKILL.md#teaching-workspace"
+      ],
+      "kind": "new-persistent-owner",
+      "owner": "teach",
+      "reason": "Owns persistent learning state used across sessions, including mission constraints, resource categories, canonical terms and superseding numbered learning records. Needs an owner ticket; HTML/CSS/JS outputs also retain their external formats.",
+      "required_action": "Create a separately scoped owner ticket for identity, authoritative definition, content validation, compatibility and migration decisions before declaring support.",
+      "source_relative_skill_directory": "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/teach",
+      "source_directory": "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/teach",
+      "provenance": {
+        "ref": "workflows/skill-contract-manifests-18-manifest-coverage/artifacts/evidence/manifest-coverage/owner-requests.json",
+        "request_index": 20,
+        "sha256": "0e884e1462725776b786c6e486de0bc0d949bab2e49e3e3618ca7be5a57869ae"
+      }
+    },
+    {
+      "artifacts": [
+        ".out-of-scope/<concept>.md rejection knowledge base",
+        "Agent Brief structured tracker comment",
+        "Triage Notes comment"
+      ],
+      "definition_refs": [
+        "OUT-OF-SCOPE.md",
+        "AGENT-BRIEF.md",
+        "SKILL.md#needs-info-template"
+      ],
+      "kind": "new-persistent-owner",
+      "owner": "triage",
+      "reason": "Owns persistent concept-deduplicated rejection records and agent-consumed briefs. Definitions disagree on rejection record fields (relaxed headings versus Decision/Reason/Prior requests example). Tracker owner retains comment storage, not these domain semantics.",
+      "required_action": "Create a separately scoped owner ticket for identity, authoritative definition, content validation, compatibility and migration decisions before declaring support.",
+      "source_relative_skill_directory": "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/triage",
+      "source_directory": "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/triage",
+      "provenance": {
+        "ref": "workflows/skill-contract-manifests-18-manifest-coverage/artifacts/evidence/manifest-coverage/owner-requests.json",
+        "request_index": 21,
+        "sha256": "0e884e1462725776b786c6e486de0bc0d949bab2e49e3e3618ca7be5a57869ae"
+      }
+    },
+    {
+      "artifacts": [
+        "docs/sources/*.md source records",
+        "docs/canon/*-reconciliation.md",
+        "sourced claims and canon labels"
+      ],
+      "definition_refs": [
+        "SKILL.md#source-record",
+        "SKILL.md#canon-layers",
+        "SKILL.md#conflict-rules",
+        "references/source-use-for-character-and-lore.md"
+      ],
+      "kind": "new-persistent-owner",
+      "owner": "canon-steward",
+      "reason": "Owns source metadata, source-locator claims and resolved/provisional/unresolved reconciliation records. No authoritative versioned identity or reader policy exists.",
+      "required_action": "Create a separately scoped owner ticket for identity, authoritative definition, content validation, compatibility and migration decisions before declaring support.",
+      "source_relative_skill_directory": "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward",
+      "source_directory": "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward",
+      "provenance": {
+        "ref": "workflows/skill-contract-manifests-18-manifest-coverage/artifacts/evidence/manifest-coverage/owner-requests.json",
+        "request_index": 22,
+        "sha256": "0e884e1462725776b786c6e486de0bc0d949bab2e49e3e3618ca7be5a57869ae"
+      }
+    },
+    {
+      "artifacts": [
+        "characters/*.md character facets",
+        "character knowledge, debt, secrets and personal arc",
+        "linked timeline updates"
+      ],
+      "definition_refs": [
+        "SKILL.md#facet-storage",
+        "SKILL.md#character-record",
+        "references/causal-backstory.md",
+        "references/dialogue-as-action.md"
+      ],
+      "kind": "new-persistent-owner",
+      "owner": "character-designer",
+      "reason": "Owns reusable character records with stable metadata and cross-record identity; consumes narrative facet, canon and timeline formats whose owner migration is also unresolved.",
+      "required_action": "Create a separately scoped owner ticket for identity, authoritative definition, content validation, compatibility and migration decisions before declaring support.",
+      "source_relative_skill_directory": "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer",
+      "source_directory": "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer",
+      "provenance": {
+        "ref": "workflows/skill-contract-manifests-18-manifest-coverage/artifacts/evidence/manifest-coverage/owner-requests.json",
+        "request_index": 23,
+        "sha256": "0e884e1462725776b786c6e486de0bc0d949bab2e49e3e3618ca7be5a57869ae"
+      }
+    },
+    {
+      "artifacts": [
+        "continuity findings and retained continuity records",
+        "promise/reveal tracking",
+        "connected narrative facet inputs"
+      ],
+      "definition_refs": [
+        "SKILL.md#review-contract",
+        "SKILL.md#review-output",
+        "SKILL.md#record-approved-changes",
+        "references/promise-and-reveal-tracking.md"
+      ],
+      "kind": "new-persistent-owner",
+      "owner": "continuity-keeper",
+      "reason": "Defines severity/status findings with explicit decision owner and preserved historical claims; consumes unresolved narrative record contracts. Separate owner ticket must decide persistence and versioned finding/tracking boundaries.",
+      "required_action": "Create a separately scoped owner ticket for identity, authoritative definition, content validation, compatibility and migration decisions before declaring support.",
+      "source_relative_skill_directory": "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper",
+      "source_directory": "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper",
+      "provenance": {
+        "ref": "workflows/skill-contract-manifests-18-manifest-coverage/artifacts/evidence/manifest-coverage/owner-requests.json",
+        "request_index": 24,
+        "sha256": "0e884e1462725776b786c6e486de0bc0d949bab2e49e3e3618ca7be5a57869ae"
+      }
+    },
+    {
+      "artifacts": [
+        "world/factions/*.md faction facets",
+        "time-bound directed faction relationships",
+        "linked place and timeline updates"
+      ],
+      "definition_refs": [
+        "SKILL.md#facet-storage",
+        "SKILL.md#faction-design-model",
+        "references/social-status-and-agenda.md"
+      ],
+      "kind": "new-persistent-owner",
+      "owner": "faction-designer",
+      "reason": "Owns reusable faction records with metadata, directed relationships and shared continuity semantics; needs separate definition and content-validator decisions.",
+      "required_action": "Create a separately scoped owner ticket for identity, authoritative definition, content validation, compatibility and migration decisions before declaring support.",
+      "source_relative_skill_directory": "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer",
+      "source_directory": "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer",
+      "provenance": {
+        "ref": "workflows/skill-contract-manifests-18-manifest-coverage/artifacts/evidence/manifest-coverage/owner-requests.json",
+        "request_index": 25,
+        "sha256": "0e884e1462725776b786c6e486de0bc0d949bab2e49e3e3618ca7be5a57869ae"
+      }
+    },
+    {
+      "artifacts": [
+        "docs/agents/narrative-domain.md",
+        "docs/agents/narrative-workflow.md",
+        "CONTEXT.md narrative anchors",
+        "Markdown facet metadata"
+      ],
+      "definition_refs": [
+        "SKILL.md#facet-model",
+        "SKILL.md#create-the-domain-document-when-absent",
+        "SKILL.md#create-the-workflow-document-when-absent"
+      ],
+      "kind": "new-persistent-owner",
+      "owner": "narrative-repo-setup",
+      "reason": "Owns persistent narrative facet model and setup configuration. Uses type, stable IDs, status and canon fields, while specialist character/faction defaults use kind. Owner must resolve local-field precedence and validators without replacing existing metadata.",
+      "required_action": "Create a separately scoped owner ticket for identity, authoritative definition, content validation, compatibility and migration decisions before declaring support.",
+      "source_relative_skill_directory": "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup",
+      "source_directory": "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup",
+      "provenance": {
+        "ref": "workflows/skill-contract-manifests-18-manifest-coverage/artifacts/evidence/manifest-coverage/owner-requests.json",
+        "request_index": 26,
+        "sha256": "0e884e1462725776b786c6e486de0bc0d949bab2e49e3e3618ca7be5a57869ae"
+      }
+    },
+    {
+      "artifacts": [
+        "stories/*.md story plans with frontmatter",
+        "shared facet changes",
+        "timeline consequences"
+      ],
+      "definition_refs": [
+        "SKILL.md#story-storage",
+        "SKILL.md#story-contract",
+        "references/dramatic-tension.md"
+      ],
+      "kind": "new-persistent-owner",
+      "owner": "story-architect",
+      "reason": "Owns persistent story-plan metadata and causal arc structure, reused with linked facets and timelines. No established contract identity or owning validator exists.",
+      "required_action": "Create a separately scoped owner ticket for identity, authoritative definition, content validation, compatibility and migration decisions before declaring support.",
+      "source_relative_skill_directory": "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/story-architect",
+      "source_directory": "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/story-architect",
+
+[Showing lines 1-300 of 1136. Use :301 to continue]

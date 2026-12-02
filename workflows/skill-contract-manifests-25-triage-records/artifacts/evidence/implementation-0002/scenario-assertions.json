@@ -1,0 +1,32 @@
+{
+  "scope": "Isolated temporary fixtures only; no live tracker mutation",
+  "refusals": [
+    {
+      "case": "historical",
+      "sha256_before": "3a209fa1f64aaa5d95d0c1b55b1af0581ec6e9bc9c0bb72ddb521afe8e55d769",
+      "sha256_after": "3a209fa1f64aaa5d95d0c1b55b1af0581ec6e9bc9c0bb72ddb521afe8e55d769",
+      "bytes_preserved": true
+    },
+    {
+      "case": "fields",
+      "sha256_before": "7e29b5ab6ebc94a7f67e072e72a15f15cf94e5d70f7378cd4f37728e14b9a8f7",
+      "sha256_after": "7e29b5ab6ebc94a7f67e072e72a15f15cf94e5d70f7378cd4f37728e14b9a8f7",
+      "bytes_preserved": true
+    },
+    {
+      "case": "future",
+      "sha256_before": "9c9f73f130e8447ec7c76639e1fe0ba2d93416da3a395955adcf64c654cf8efb",
+      "sha256_after": "9c9f73f130e8447ec7c76639e1fe0ba2d93416da3a395955adcf64c654cf8efb",
+      "bytes_preserved": true
+    }
+  ],
+  "assertions": [
+    "All seven current/historical reads preserved exact input bytes",
+    "Current request append preserved exact original prefix",
+    "Brief and notes handoffs retained evidence links and explicit unanswered question",
+    "Tracker owner accepted notes comment and updated triage only; work_status remained unclaimed",
+    "No completion, approval, verification, rejection, merge or publication of a real issue was claimed"
+  ],
+  "harness_correction": "Initial raw YAML comparison incorrectly assumed unquoted scalar formatting. A structured mq read confirmed the unchanged unclaimed work_status and updated needs-info triage.",
+  "services_started": []
+}

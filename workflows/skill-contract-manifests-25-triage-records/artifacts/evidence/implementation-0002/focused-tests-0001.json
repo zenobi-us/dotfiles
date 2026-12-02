@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "mise",
+    "exec",
+    "--",
+    "bun",
+    "test",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/triage/scripts/records.test.ts"
+  ],
+  "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-25-triage-records",
+  "exit_code": 0,
+  "stdout": "bun test v1.4.4 (38afee6c8)\n",
+  "stderr": "\nmise/conf.d/devtools-agent/bundles/matt-pocock/skills/triage/scripts/records.test.ts:\n(pass) current briefs require explicit unresolved questions; legacy absence does not invent answers [4714.10ms]\n(pass) notes cannot silently drop outstanding questions [2410.20ms]\n(pass) unknown, malformed and conflicting explicit identities never fall back to legacy [4725.43ms]\n(pass) ambiguous historical rejection shapes are not selected by preference [787.08ms]\n(pass) append preserves authored decision and evidence; unsupported and historical writes preserve all bytes [11552.18ms]\n\n 5 pass\n 0 fail\n 26 expect() calls\nRan 5 tests across 1 file. [24.30s]\n"
+}

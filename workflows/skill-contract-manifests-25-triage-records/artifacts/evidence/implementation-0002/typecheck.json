@@ -1,0 +1,29 @@
+{
+  "argv": [
+    "mise",
+    "exec",
+    "--",
+    "bunx",
+    "tsc",
+    "--noEmit",
+    "--target",
+    "esnext",
+    "--module",
+    "preserve",
+    "--moduleResolution",
+    "bundler",
+    "--allowImportingTsExtensions",
+    "--typeRoots",
+    "mise/conf.d/devtools-agent/bundles/agent-core/node_modules/@types",
+    "--types",
+    "bun",
+    "--skipLibCheck",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/triage/scripts/records.ts",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/triage/scripts/router.ts",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/triage/scripts/records.test.ts"
+  ],
+  "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-25-triage-records",
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": ""
+}
