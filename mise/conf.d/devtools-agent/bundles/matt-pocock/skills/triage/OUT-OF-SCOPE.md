@@ -5,6 +5,8 @@ The `.out-of-scope/` directory in a repo stores persistent records of rejected f
 1. **Institutional memory**: why a feature was rejected, so the reasoning isn't lost when the issue is closed
 2. **Deduplication**: when a new issue comes in that matches a prior rejection, the skill can surface the previous decision instead of re-litigating it
 
+Use [Record contracts](references/contracts.md) for current identity, required fields, historical compatibility and commands. The relaxed heading form below is the current output. The old bold-field form is retained in examples/out-of-scope-fields-legacy.md as historical input only. Create a new record with the owning create command. Append a confirmed prior request with append-request. Historical records have no declared upgrade path, so an attempted append must stop without changing their bytes.
+
 ## Directory structure
 
 ```
@@ -91,7 +93,7 @@ The flow:
 
 1. Maintainer decides a feature request is out of scope
 2. Check if a matching `.out-of-scope/` file already exists
-3. If yes: append the new issue to the "Prior requests" list
+3. If yes: read it with the owning command. For a current live record, use append-request. For a historical record, stop without changes; historical acceptance does not authorise conversion
 4. If no: create a new file with the concept name, decision, reason, and first prior request
 5. Post a comment on the issue explaining the decision and mentioning the `.out-of-scope/` file
 6. Close the issue with the `wontfix` label

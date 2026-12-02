@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "skill-contract-manifest/v1",
+  "produces": [
+    "triage-agent-brief/v1",
+    "triage-needs-info/v1",
+    "triage-out-of-scope/v1"
+  ],
+  "accepts": [
+    "triage-agent-brief/v1",
+    "triage-needs-info/v1",
+    "triage-out-of-scope/v1",
+    "triage-agent-brief-legacy/v1",
+    "triage-needs-info-legacy/v1",
+    "triage-out-of-scope-legacy/v1",
+    "triage-out-of-scope-fields-legacy/v1"
+  ],
+  "contracts": {
+    "triage-agent-brief/v1": "file:references/contracts.md",
+    "triage-needs-info/v1": "file:references/contracts.md",
+    "triage-out-of-scope/v1": "file:references/contracts.md",
+    "triage-agent-brief-legacy/v1": "file:references/contracts.md",
+    "triage-needs-info-legacy/v1": "file:references/contracts.md",
+    "triage-out-of-scope-legacy/v1": "file:references/contracts.md",
+    "triage-out-of-scope-fields-legacy/v1": "file:references/contracts.md"
+  },
+  "upgrades": []
+}

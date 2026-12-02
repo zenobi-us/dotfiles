@@ -4,6 +4,8 @@ An agent brief is a structured comment posted on a GitHub issue or PR when it mo
 
 The brief states **what the agent should do**, which stretches to both surfaces: for an issue, that's building the change from nothing; for a PR, it's what's left to do *to the existing diff*: finish it, close gaps, address review points. Same principles either way; the PR example below shows the difference.
 
+Use [Record contracts](references/contracts.md) for the authoritative fields, current identity, historical readers and owning commands. The templates below describe content. Use create with a newly authored unversioned draft, then handoff to emit the complete validated comment. Publish through reading-and-writing-tickets; content validation does not set readiness. Historical examples without an Unresolved questions field remain read-only inputs.
+
 ## Principles
 
 ### Durability over precision
@@ -65,6 +67,9 @@ Be specific about edge cases and error conditions.
 **Out of scope:**
 - Thing that should NOT be changed or addressed in this issue
 - Adjacent feature that might seem related but is separate
+
+**Unresolved questions:**
+- State each outstanding question, or write None.
 ```
 
 ## Examples
@@ -125,9 +130,9 @@ requested the feature. When triaging new issues, these files should be
 checked for matches.
 
 **Key interfaces:**
-- Markdown file format in `.out-of-scope/`: each file should have a
-  `# Concept Name` heading, a `**Decision:**` line, a `**Reason:**` line,
-  and a `**Prior requests:**` list with issue links
+- Markdown records in `.out-of-scope/`: use the current rejection format
+  in [Record contracts](references/contracts.md). The earlier bold
+  Decision/Reason/Prior requests form is a historical input only.
 - The triage workflow should read all `.out-of-scope/*.md` files early
   and match incoming issues against them by concept similarity
 
