@@ -19,3 +19,15 @@ Which policy do you approve: A, add read-only TypeScript mentor restoration in a
 
 The [research report](../artifacts/evidence/implementation-0002/research-report.md) contains the alternatives and proposed acceptance checks.
 No operator approval was inferred. No follow-up ticket or restoration implementation was produced.
+
+
+## Resolved decision: implementation-0007
+
+[Approval 0004](../events/operator-approval-0004.yaml) records the operator answer: **Correct documentation only**.
+[Approval 0005](../events/operator-approval-0005.yaml) authorized fresh-session finalization under [start-0006](../events/start-0006.yaml).
+The earlier unresolved question above is retained phase history, not the current decision state.
+The [documentation follow-up](../../../tracker/tickets/skill-contract-manifests-39-godot-session-docs.md) owns source edits; this decision phase changes no source or preferences.
+All four decision acceptance boxes are checked. Ticket status remains claimed.
+[Verification](../artifacts/evidence/implementation-0007/finalization-verification.md) confirms nine original artifact checksums, the decision checksum, clean original source and two successful ticket schema checks.
+[Snapshot](../artifacts/snapshots/pr-draft-implementation-0007.md) records the completed decision deliverable. Original blocked result and research evidence remain unchanged.
+

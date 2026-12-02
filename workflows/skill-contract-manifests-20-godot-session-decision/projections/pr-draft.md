@@ -1,60 +1,47 @@
 ---
 schemaVersion: worktree-pr-draft/v1
 workflow_id: skill-contract-manifests-20-godot-session-decision
-receipt_id: implementation-0002
+receipt_id: implementation-0007
 source_commit: 64b00cbd2b05f5a2971ad04c3e50cbbd8dfaf825
 source_tree: ccaf77fcb9e29a9a780efdc4bad9da837975a0db
 ---
-# Godot session decision: research complete, operator answer pending
 
-## Ticket and problem
-
-Ticket: [Resolve the Godot mentor restoration mismatch](../../../tracker/tickets/skill-contract-manifests-20-godot-session-decision.md).
-The project guidance promises mentor restoration through the registered TypeScript hook.
-Actual direct execution fails on permissions. The Bun invocation is silent and contains no preference reader.
+# Finalize the Godot session decision
 
 ## Implementation summary
 
-This phase produced research and executable evidence only.
-It changed no source hook, owner contract, stored preference, or restoration policy.
-Status: blocked on the operator answer. This is not a completed implementation or decision.
+The operator approved **Correct documentation only**:
+
+> Remove unsupported restoration promises. Leave hooks, preferences, and existing shell behavior unchanged.
+
+[Approval 0004](../events/operator-approval-0004.yaml) records the policy answer.
+[Approval 0005](../events/operator-approval-0005.yaml) authorizes this fresh-session finalization through [start-0006](../events/start-0006.yaml).
+The [decision artifact](../artifacts/evidence/implementation-0002/operator-decision-documentation-only-0002.md) records acceptance checks.
+The [documentation-only follow-up](../../../tracker/tickets/skill-contract-manifests-39-godot-session-docs.md) owns source documentation changes. No restoration implementation is authorized.
 
 ## Changed files
 
-The source branch has no changed files.
-Publication adds the research report, probe programs, full JSON logs, source inventory, run metadata, and resource metadata under `artifacts/evidence/implementation-0002/`.
-This snapshot and generated projections record the blocked state.
+Source changes: none. Source commit and tree remain unchanged.
+Publication changes: this snapshot, finalization verification, implementation-0007 receipt, manifest and generated projections only.
+The [decision ticket](../../../tracker/tickets/skill-contract-manifests-20-godot-session-decision.md) remains claimed; this phase does not complete it.
 
 ## Validation results
 
-The [full configured-runtime probe](../artifacts/evidence/implementation-0002/hook-probe.json) contains 26 scenarios and direct launch evidence.
-The [missing-runtime probe](../artifacts/evidence/implementation-0002/hook-probe-no-bun-version.json) proves the ordinary-context fallback.
-All synthetic preference digests, byte counts, and modes match before and after each path.
-The shell restores the mentor card with configured Bun. TypeScript emits no context through Bun.
-No native host session or Windows execution was exercised.
+All nine original artifact checksums and byte counts match their immutable receipt. The approved decision checksum also matches.
+Both selected ticket checks passed, including schema, dependency and initiative membership checks.
+Workflow inspection reports valid history, no receipt diagnostics and the original clean source identity.
+The [verification artifact](../artifacts/evidence/implementation-0007/finalization-verification.md) records exact references and checksum results.
+The retained [actual-path probe](../artifacts/evidence/implementation-0002/hook-probe.json) supplies producer validation, not a new run.
+It exercised 26 cases while preserving fixtures. Direct TypeScript execution failed on permissions; Bun produced no context.
+Shell behavior and missing-runtime fallback remain as observed. Native host consumption was not tested.
 
 ## Open questions
 
-Which policy do you approve: A, add read-only TypeScript mentor restoration in a separate scoped ticket; or B, correct documentation only?
-The [research report](../artifacts/evidence/implementation-0002/research-report.md) gives privacy, permission, fallback, calibration, and host effects.
-It also gives proposed acceptance checks for either choice.
-No answer or follow-up ticket exists yet.
+None for this decision. The report's pending-answer text is historical and superseded only by the approved answer.
 
-## Review history
+## Canonical inputs and outputs
 
-No review was requested or completed. No reviewer verdict exists.
+Inputs: [original report](../artifacts/evidence/implementation-0002/research-report.md), decision artifact, approvals 0004/0005, start-0006, decision ticket and follow-up.
+Outputs: [implementation-0007](../events/implementation-0007.yaml), this immutable snapshot, verification artifact and regenerated projections.
+Original reports, probes, receipts and prior delivered result remain unchanged.
 
-## Resolved and remaining findings
-
-No formal review findings exist. The policy decision remains open.
-The evidence records the launch permission and card-root defects without changing them.
-
-## Merge status
-
-Not merged. No publication to the source branch or remote was requested.
-
-## Consumed and produced records
-
-Consumed: the ticket, initiative, `events/start-0001.yaml`, and source commit `64b00cbd2b05f5a2971ad04c3e50cbbd8dfaf825`.
-Produced: `events/implementation-0002.yaml`, this snapshot, the evidence run, manifest, and projections.
-Read the [start receipt](../events/start-0001.yaml), [implementation receipt](../events/implementation-0002.yaml), and [source inventory](../artifacts/evidence/implementation-0002/source-inventory.json).
