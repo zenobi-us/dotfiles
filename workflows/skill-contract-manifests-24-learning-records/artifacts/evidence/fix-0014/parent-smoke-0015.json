@@ -1,0 +1,53 @@
+{
+  "source_commit": "e589d890c6a108e04a15a6c076a375826bf3afd6",
+  "source_tree": "64dbf00b35d5d93d0a9c8beda561ddf203f8246e",
+  "checks": [
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-24-learning-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/teach/scripts/workspace.ts",
+        "resume",
+        "--workspace",
+        "/tmp/teach-parent-fix2-r2imvn19/course"
+      ],
+      "cwd": "/tmp/teach-parent-fix2-r2imvn19/caller",
+      "exit_code": 0,
+      "source_commit": "e589d890c6a108e04a15a6c076a375826bf3afd6",
+      "source_tree": "64dbf00b35d5d93d0a9c8beda561ddf203f8246e",
+      "summary": "Resume ignores nested record and creates no caller lock."
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-24-learning-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/teach/scripts/workspace.ts",
+        "create",
+        "learning-record",
+        "--workspace",
+        "/tmp/teach-parent-fix2-r2imvn19/course",
+        "--from",
+        "/tmp/teach-parent-fix2-r2imvn19/course/learning-records/0001-owned.md",
+        "--slug",
+        "next"
+      ],
+      "cwd": "/tmp/teach-parent-fix2-r2imvn19/caller",
+      "exit_code": 0,
+      "source_commit": "e589d890c6a108e04a15a6c076a375826bf3afd6",
+      "source_tree": "64dbf00b35d5d93d0a9c8beda561ddf203f8246e",
+      "summary": "Create allocates direct 0002, ignores nested 9999 and preserves caller lock/nested bytes."
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-24-learning-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/teach/scripts/workspace.ts",
+        "upgrade",
+        "--workspace",
+        "/tmp/teach-parent-fix2-r2imvn19/course",
+        "--artifacts",
+        "/tmp/teach-parent-fix2-r2imvn19/selection.json"
+      ],
+      "cwd": "/tmp/teach-parent-fix2-r2imvn19/caller",
+      "exit_code": 1,
+      "source_commit": "e589d890c6a108e04a15a6c076a375826bf3afd6",
+      "source_tree": "64dbf00b35d5d93d0a9c8beda561ddf203f8246e",
+      "summary": "Nested conversion refused; existing caller lock and nested bytes preserved."
+    }
+  ],
+  "fixtures_removed": true
+}

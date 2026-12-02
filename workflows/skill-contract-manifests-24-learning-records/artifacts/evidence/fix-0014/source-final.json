@@ -1,0 +1,30 @@
+{
+  "source_commit": "e589d890c6a108e04a15a6c076a375826bf3afd6",
+  "source_tree": "64dbf00b35d5d93d0a9c8beda561ddf203f8246e",
+  "clean": true,
+  "status": {
+    "argv": [
+      "git",
+      "status",
+      "--porcelain"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-24-learning-records",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "changed_files": [
+    "mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/.claude-plugin/plugin.json",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/teach/CHANGELOG.md",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/teach/WORKSPACE-CONTRACTS.md",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/teach/scripts/records.ts",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/teach/scripts/workspace.test.ts",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/teach/scripts/workspace.ts"
+  ],
+  "commits": [
+    "a386c6174f28e89a4f76836471764a0924e0eae5",
+    "e589d890c6a108e04a15a6c076a375826bf3afd6"
+  ],
+  "notes": "Hook-required matt-pocock plugin and marketplace version bumps only. No rebase, merge, push, review or ticket mutation."
+}

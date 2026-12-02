@@ -1,0 +1,120 @@
+{
+  "source_commit": "e589d890c6a108e04a15a6c076a375826bf3afd6",
+  "source_tree": "64dbf00b35d5d93d0a9c8beda561ddf203f8246e",
+  "commands": [
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-24-learning-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/teach/scripts/workspace.ts",
+        "resume",
+        "--workspace",
+        "/tmp/teach-fix-0014-x59L3m/workspace"
+      ],
+      "cwd": "/tmp/teach-fix-0014-x59L3m/caller",
+      "exit_code": 0,
+      "stdout": "\n--- MISSION.md (teach-mission/v1; read-only) ---\n# Mission: Rust\n\n## Why\nShip a command.\n\n## Success looks like\nA teammate uses it.\n\n## Constraints\nNo meetings.\n\n## Out of scope\nWeb services.\n\n\n--- learning-records/0001-owned.md (teach-learning-record/v1; read-only) ---\n# Owned explanation\n\nI can explain borrowing.\n\n",
+      "stderr": "",
+      "source_commit": "e589d890c6a108e04a15a6c076a375826bf3afd6",
+      "source_tree": "64dbf00b35d5d93d0a9c8beda561ddf203f8246e"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-24-learning-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/teach/scripts/workspace.ts",
+        "upgrade",
+        "--artifacts",
+        "/tmp/teach-fix-0014-x59L3m/selected.json",
+        "--workspace",
+        "/tmp/teach-fix-0014-x59L3m/workspace"
+      ],
+      "cwd": "/tmp/teach-fix-0014-x59L3m/caller",
+      "exit_code": 1,
+      "stdout": "failed: MISSION.md; changed=false.\nUpgrade failed.\n",
+      "stderr": "",
+      "source_commit": "e589d890c6a108e04a15a6c076a375826bf3afd6",
+      "source_tree": "64dbf00b35d5d93d0a9c8beda561ddf203f8246e"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-24-learning-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/teach/scripts/workspace.ts",
+        "resume",
+        "--workspace",
+        "/tmp/teach-fix-0014-x59L3m/workspace"
+      ],
+      "cwd": "/tmp/teach-fix-0014-x59L3m/caller",
+      "exit_code": 0,
+      "stdout": "\n--- MISSION.md (teach-mission/v1; read-only) ---\n# Mission: Rust\n\n## Why\nShip a command.\n\n## Success looks like\nA teammate uses it.\n\n## Constraints\nNo meetings.\n\n## Out of scope\nWeb services.\n\n\n--- learning-records/0001-owned.md (teach-learning-record/v1; read-only) ---\n# Owned explanation\n\nI can explain borrowing.\n\n",
+      "stderr": "",
+      "source_commit": "e589d890c6a108e04a15a6c076a375826bf3afd6",
+      "source_tree": "64dbf00b35d5d93d0a9c8beda561ddf203f8246e"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-24-learning-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/teach/scripts/workspace.ts",
+        "upgrade",
+        "--artifacts",
+        "/tmp/teach-fix-0014-x59L3m/selected.json",
+        "--workspace",
+        "/tmp/teach-fix-0014-x59L3m/workspace"
+      ],
+      "cwd": "/tmp/teach-fix-0014-x59L3m/caller",
+      "exit_code": 1,
+      "stdout": "failed: MISSION.md; changed=false.\nUpgrade failed.\n",
+      "stderr": "",
+      "source_commit": "e589d890c6a108e04a15a6c076a375826bf3afd6",
+      "source_tree": "64dbf00b35d5d93d0a9c8beda561ddf203f8246e"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-24-learning-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/teach/scripts/workspace.ts",
+        "create",
+        "learning-record",
+        "--from",
+        "/tmp/teach-fix-0014-x59L3m/workspace/learning-records/0001-owned.md",
+        "--slug",
+        "next",
+        "--workspace",
+        "/tmp/teach-fix-0014-x59L3m/workspace"
+      ],
+      "cwd": "/tmp/teach-fix-0014-x59L3m/caller",
+      "exit_code": 0,
+      "stdout": "Created learning-records/0002-next.md.\n",
+      "stderr": "",
+      "source_commit": "e589d890c6a108e04a15a6c076a375826bf3afd6",
+      "source_tree": "64dbf00b35d5d93d0a9c8beda561ddf203f8246e"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-24-learning-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/teach/scripts/workspace.ts",
+        "upgrade",
+        "--artifacts",
+        "/tmp/teach-fix-0014-x59L3m/nested.json",
+        "--workspace",
+        "/tmp/teach-fix-0014-x59L3m/workspace"
+      ],
+      "cwd": "/tmp/teach-fix-0014-x59L3m/caller",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Select a root workspace record or a direct learning-records/NNNN-slug.md record.\n",
+      "source_commit": "e589d890c6a108e04a15a6c076a375826bf3afd6",
+      "source_tree": "64dbf00b35d5d93d0a9c8beda561ddf203f8246e"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-24-learning-records/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/teach/scripts/workspace.ts",
+        "append",
+        "--record",
+        "learning-records/other-project/0001-note.md",
+        "--request",
+        "/tmp/teach-fix-0014-x59L3m/request.json",
+        "--workspace",
+        "/tmp/teach-fix-0014-x59L3m/workspace"
+      ],
+      "cwd": "/tmp/teach-fix-0014-x59L3m/caller",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Select a root workspace record or a direct learning-records/NNNN-slug.md record.\n",
+      "source_commit": "e589d890c6a108e04a15a6c076a375826bf3afd6",
+      "source_tree": "64dbf00b35d5d93d0a9c8beda561ddf203f8246e"
+    }
+  ],
+  "summary": "All preservation and ownership assertions passed; expected refusal exits 1."
+}
