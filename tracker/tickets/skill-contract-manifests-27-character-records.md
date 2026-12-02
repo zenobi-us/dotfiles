@@ -7,7 +7,7 @@ sequence: 27
 title: Adopt contracts in character records
 triage: ready-for-agent
 type: enhancement
-work_status: "claimed"
+work_status: "completed"
 ---
 
 ## What to build
@@ -18,12 +18,12 @@ Implement this owner-specific slice under the existing initiative. Preserve its 
 
 ## Acceptance criteria
 
-- [ ] Identify the consumed character record, facet-storage conventions, backstory references, and dialogue-related structures without versioning ordinary fiction prose.
-- [ ] Define applicable owner contracts, validators, compatibility rules, and production and acceptance declarations. Reuse existing workspace owners.
-- [ ] Update real character creation, loading, and authorised changes together while preserving voice, relationships, authored narrative, references, and unrelated fields.
-- [ ] Exercise current and supported historical character records through actual operations. Refused conversions leave stored content unchanged.
-- [ ] Declare actual produced and accepted contracts independently. Resolve every declaration through the public manifest validator. Do not invent a competing shared or external definition.
-- [ ] Update the owning guidance and examples with the delivered behaviour. Keep ordinary prose and opaque assets exempt unless actual consumers rely on their structure.
+- [x] Identify the consumed character record, facet-storage conventions, backstory references, and dialogue-related structures without versioning ordinary fiction prose.
+- [x] Define applicable owner contracts, validators, compatibility rules, and production and acceptance declarations. Reuse existing workspace owners.
+- [x] Update real character creation, loading, and authorised changes together while preserving voice, relationships, authored narrative, references, and unrelated fields.
+- [x] Exercise current and supported historical character records through actual operations. Refused conversions leave stored content unchanged.
+- [x] Declare actual produced and accepted contracts independently. Resolve every declaration through the public manifest validator. Do not invent a competing shared or external definition.
+- [x] Update the owning guidance and examples with the delivered behaviour. Keep ordinary prose and opaque assets exempt unless actual consumers rely on their structure.
 
 ## Scope boundaries
 
