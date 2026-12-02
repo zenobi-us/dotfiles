@@ -1,0 +1,62 @@
+[
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "test",
+      "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.test.ts"
+    ]
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "--install=fallback",
+      "mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+      "validate",
+      "--skill",
+      "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm"
+    ]
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "--install=fallback",
+      "mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+      "resolve",
+      "--skill",
+      "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm",
+      "--contract",
+      "ttrpg-campaign/v1"
+    ]
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "--install=fallback",
+      "mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+      "resolve",
+      "--skill",
+      "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm",
+      "--contract",
+      "ttrpg-campaign/v2"
+    ]
+  },
+  {
+    "argv": [
+      "python",
+      "-c",
+      "import os, subprocess; subprocess.run(['python', '/tmp/campaign-finish-inlhnk9d/integration-smoke.py'] + [os.getcwd(), '/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-21-campaign-persistence/artifacts/evidence/finish-0062/owning-smoke.json'], check=True)"
+    ]
+  }
+]
