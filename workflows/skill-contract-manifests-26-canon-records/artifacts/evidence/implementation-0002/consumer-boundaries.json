@@ -1,0 +1,54 @@
+{
+  "producer_consumer_evidence": [
+    {
+      "path": "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward/SKILL.md",
+      "approved_source_commit": "32f03b1de98d9a5de018ab21106e22fbc6395c65",
+      "launch_commit": "67a7968c62d361ad9423a4ea252569ea78964532",
+      "approved_blob": "0e23c917c035e903ac4136778ee4df8ced2150e1",
+      "launch_blob": "0e23c917c035e903ac4136778ee4df8ced2150e1"
+    },
+    {
+      "path": "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/SKILL.md",
+      "approved_source_commit": "32f03b1de98d9a5de018ab21106e22fbc6395c65",
+      "launch_commit": "67a7968c62d361ad9423a4ea252569ea78964532",
+      "approved_blob": "a5263dee444319c7563c8fe3f5f476652c41c59a",
+      "launch_blob": "a5263dee444319c7563c8fe3f5f476652c41c59a"
+    },
+    {
+      "path": "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/SKILL.md",
+      "approved_source_commit": "32f03b1de98d9a5de018ab21106e22fbc6395c65",
+      "launch_commit": "67a7968c62d361ad9423a4ea252569ea78964532",
+      "approved_blob": "8ff8d63a5dc7871093b83aabee3ad6ea299223aa",
+      "launch_blob": "8ff8d63a5dc7871093b83aabee3ad6ea299223aa"
+    },
+    {
+      "path": "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/SKILL.md",
+      "approved_source_commit": "32f03b1de98d9a5de018ab21106e22fbc6395c65",
+      "launch_commit": "67a7968c62d361ad9423a4ea252569ea78964532",
+      "approved_blob": "db40ff282ecbfdcc7524e88575ee5279641b95f5",
+      "launch_blob": "db40ff282ecbfdcc7524e88575ee5279641b95f5"
+    },
+    {
+      "path": "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/SKILL.md",
+      "approved_source_commit": "32f03b1de98d9a5de018ab21106e22fbc6395c65",
+      "launch_commit": "67a7968c62d361ad9423a4ea252569ea78964532",
+      "approved_blob": "1de9bcbe166f8b0b81182ac3288fe3ba3a112e28",
+      "launch_blob": "1de9bcbe166f8b0b81182ac3288fe3ba3a112e28"
+    }
+  ],
+  "boundary": "The owner templates and extraction workflow supply source metadata, canon layers, cited claims, era, uncertainty, affected facets and conflict status. Narrative skills consume those records through their canon-steward routes. The new owning CLI makes these checks executable.",
+  "exclusions": "Ordinary commentary, other owners' facets, licensed sources and opaque assets have no new identity. Historical prose does not supply a lossless current claim mapping.",
+  "support": {
+    "produces": [
+      "canon-source-record/v2",
+      "canon-reconciliation/v2"
+    ],
+    "accepts": [
+      "canon-source-record/v1",
+      "canon-source-record/v2",
+      "canon-reconciliation/v1",
+      "canon-reconciliation/v2"
+    ],
+    "upgrades": []
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "source_commit": "ea1bf1cb80b20d16ddaa1cb9b59798aefac1983b",
+  "source_tree": "04b4ea27a22a022e6e2bfa2dd9790fa4cbc7e9e3",
+  "cwd": "/tmp/canon-parent-smoke-b2juwq",
+  "checks": [
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward/scripts/router.ts",
+        "create",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward/examples/current-source.md",
+        "/tmp/canon-parent-smoke-b2juwq/current.md"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"created\":\"/tmp/canon-parent-smoke-b2juwq/current.md\",\"contract\":\"canon-source-record/v2\"}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward/scripts/router.ts",
+        "create",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward/examples/other-source.md",
+        "/tmp/canon-parent-smoke-b2juwq/current.md"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "EEXIST: file already exists, open '/tmp/canon-parent-smoke-b2juwq/current.md'\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward/scripts/router.ts",
+        "append-note",
+        "/tmp/canon-parent-smoke-b2juwq/historical.md",
+        "/tmp/canon-parent-smoke-b2juwq/note.json"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "No declared upgrade path for this operation.\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward/scripts/router.ts",
+        "append-note",
+        "/tmp/canon-parent-smoke-b2juwq/current.md",
+        "/tmp/canon-parent-smoke-b2juwq/note.json"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"artifact\":\"/tmp/canon-parent-smoke-b2juwq/current.md\",\"changed\":true,\"from\":\"canon-source-record/v2\",\"to\":\"canon-source-record/v2\",\"status\":\"completed\"}\n",
+      "stderr": ""
+    }
+  ],
+  "assertions": [
+    "Exclusive create failed with EEXIST and preserved exact destination bytes.",
+    "Historical append-note failed and preserved SHA-256.",
+    "Current append-note completed."
+  ]
+}
