@@ -66,9 +66,9 @@ Development failures remain in the evidence. Initial runs exposed subprocess inp
 
 ## Review history
 
-No independent review ran in this implementation session. Latest reviewer verdict: not yet available.
+No independent review ran in this implementation session. Latest reviewer verdict: FAILURE; see Review attempt 1 below.
 Resolved findings: no formal review findings existed. The implementation regression failures described above were fixed.
-Remaining findings: none recorded. This does not assert a review verdict.
+Remaining findings: STD-01 and SPEC-01 from review-0005; full findings remain in the immutable review.
 
 ## Coordination and merge status
 
@@ -111,3 +111,11 @@ None for this implementation. Unsupported or decision-dependent artifacts remain
 - [typecheck-dependencies.json](../artifacts/evidence/implementation-0002/typecheck-dependencies.json)
 - [owning-smoke-final.log](../artifacts/evidence/implementation-0002/owning-smoke-final.log)
 - [owning-smoke.py](../artifacts/evidence/implementation-0002/owning-smoke.py)
+
+## Review attempt 1
+
+Verdict: FAILURE. Reviewed source: `4f5f8715a45208905dd069bb92f5576acecd6b89`. Open findings: `STD-01`, `SPEC-01`.
+
+[Immutable review](../artifacts/reviews/review-review-0005.md). [Review result](../events/review-0005.yaml). [Parent completion](../events/review-complete-0006.yaml).
+
+Source remains unchanged. Fix is required before a new review. No merge or push occurred.

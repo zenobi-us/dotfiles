@@ -13,3 +13,11 @@ Changed files and complete validation history are in the [immutable draft](../ar
 ## Unresolved questions
 
 None. Independent review, merge, publication, ticket completion, and pane closure remain parent operations. No smoke service was started. All finite smoke commands were awaited and temporary workspaces were removed.
+
+## Review attempt 1
+
+Verdict: FAILURE. Reviewed source: `4f5f8715a45208905dd069bb92f5576acecd6b89`. Open findings: `STD-01`, `SPEC-01`.
+
+[Immutable review](../artifacts/reviews/review-review-0005.md). [Review result](../events/review-0005.yaml). [Parent completion](../events/review-complete-0006.yaml).
+
+Source remains unchanged. Fix is required before a new review. No merge or push occurred.
