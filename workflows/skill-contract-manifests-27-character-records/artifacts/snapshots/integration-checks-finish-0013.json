@@ -1,0 +1,35 @@
+[
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "--install=fallback",
+      "test",
+      "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/scripts/records.test.ts"
+    ]
+  },
+  {
+    "argv": [
+      "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/scripts/router.ts",
+      "read",
+      "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/examples/historical.md"
+    ]
+  },
+  {
+    "argv": [
+      "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/scripts/router.ts",
+      "read",
+      "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/examples/current.md"
+    ]
+  },
+  {
+    "argv": [
+      "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+      "validate",
+      "--skill",
+      "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer"
+    ]
+  }
+]
