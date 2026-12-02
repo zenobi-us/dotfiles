@@ -1,6 +1,51 @@
 ---
 schemaVersion: worktree-pr-draft/v1
 workflow_id: skill-contract-manifests-21-campaign-persistence
+receipt_id: fix-complete-0058
+source_commit: 609b04badea598883fa7b5aab6292748c7161517
+source_tree: 6e70e07e52df1efd65616f7cbcfdc7aa92954260
+---
+# Campaign persistence fix — P-012
+
+State: FIXED for selected P-012 only. No current formal SUCCESS or merge approval.
+
+## Problem and implementation
+
+Creation and mutation accepted whitespace-only or comment-only public metadata, but player reload rejected it. Validation now selects the complete Character, Location, Session and Universe scalar ranges with the same headerFieldRange mechanism as the player reader. Values must remain nonblank after masking complete comments. Adult Mode retains its strict paired-setting check. No new contract, conversion or ADR applies.
+
+Source and destination validation reject before persistence. Valid multiline-comment values remain supported, including visible suffixes. The declared valid v1 upgrade still only adds the v2 prefix.
+
+## Changed files
+
+Commit: 609b04badea598883fa7b5aab6292748c7161517. Tree: 6e70e07e52df1efd65616f7cbcfdc7aa92954260.
+
+- mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign-owner.ts
+- mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.test.ts
+- mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/session-management.md
+- mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/CHANGELOG.md
+
+## Verification
+
+- Scoped campaign.test.ts ran once: 15 passed, 0 failed, 5,276 assertions. New regressions cover both accepted versions, all four fields, whitespace-only and inline/multiline comment-only source and destination values, absent rejected creations, unchanged rejected mutation/upgrade bytes, and private error output. Existing multiline positive cases remain green.
+- Public manifest validate and resolve ttrpg-campaign/v1 and v2: all passed.
+- Actual campaign.ts smoke: 108 commands, 212 checks, zero failures. Invalid creation leaves no save. Rejected source update/upgrade and blank destinations preserve exact bytes. Valid update preserves unrelated bytes; player suffixes and exact GM reload pass. Stale requests reject unchanged. Valid v1 upgrade is prefix-only.
+- Evidence: [validation](../artifacts/evidence/fix-0057/validation.json), [command smoke and retained harness source](../artifacts/evidence/fix-0057/command-smoke.json). Runnable throwaway harness and synthetic fixtures removed. These checks ran on the same owner bytes before commit.
+
+## Findings and limits
+
+Consumed [review-0054](../artifacts/reviews/review-review-0054.md). Resolved: P-012. Unresolved selected findings: none. The demonstrated pre-fix review proof was accepted as ground truth and was not rerun unchanged. P-011 positive multiline cases remain covered.
+
+Known TypeScript/LSP prerequisites were not retried. Synthetic saves only; no live GM conversation or visual proof. No services or auxiliary agents launched. Commit skipped only bundle-versions to avoid unrelated global version changes. No merge, rebase, push, tracker completion or new formal review. Parent owns independent acceptance, acknowledgement, main closure and fix-complete-0058.
+
+## Canonical records
+
+Inputs: events/fix-start-0056.yaml, events/review-0054.yaml, events/review-complete-0055.yaml, events/fix-0051.yaml and artifacts/snapshots/pr-draft-fix-0051.md. Output: events/fix-0057.yaml and artifacts/snapshots/pr-draft-fix-0057.md. Workflow metadata is published only in the designated publication checkout.
+
+## Retained history — prior source-bound records
+
+---
+schemaVersion: worktree-pr-draft/v1
+workflow_id: skill-contract-manifests-21-campaign-persistence
 receipt_id: review-complete-0055
 source_commit: 349089c7727fadb01a23a5e5497a74f311981a2c
 source_tree: 5adcfd03631757b61b37dcf9861b578477f2ae13
@@ -190,3 +235,10 @@ Native main sequence2 completed. Both axes closed normally. Parent hc kill/rm re
 Parent independently exercised 156 real campaign commands and 228 checks. Complete visible metadata survived multiline comments for both accepted versions and all four public scalar fields. Private reloads remained exact, authorized changes preserved unrelated bytes, and stale writes rejected without changes. All 137 earlier immutable workflow objects retained their checksums.
 
 [Completion receipt](../events/fix-complete-0052.yaml); [command evidence](../artifacts/evidence/parent-fix-smoke-0052.json); [history proof](../artifacts/evidence/parent-fix-history-0052.json); [lifecycle proof](../artifacts/evidence/parent-fix-lifecycle-0052.json). Delivery acknowledged; fresh fixer terminal removed and all five registered process identities stopped. No integration or remote publication. Source 349089c7727fadb01a23a5e5497a74f311981a2c requires a new formal review.
+
+
+## Parent acceptance — fix-complete-0058
+
+Independent parent smoke ran 176 owning commands and 168 checks. Both accepted versions and all four public fields reject whitespace-only and comment-only source/destination values before persistence. Rejected operations preserve exact bytes; failed create leaves no save. Valid multiline-comment values preserve complete public reloads, exact private state and byte-local authorized updates.
+
+[Parent completion](../events/fix-complete-0058.yaml), [independent command proof](../artifacts/evidence/parent-fix-smoke-0058.json), [artifact/history/lifecycle proof](../artifacts/evidence/parent-fix-verification-0058.json), [immutable fix snapshot](../artifacts/snapshots/pr-draft-fix-0057.md). All 164 earlier immutable objects retain checksums. Delivery acknowledged, fresh fixer terminal removed and all six owned process identities stopped. New source 609b04badea598883fa7b5aab6292748c7161517 requires a fresh formal review. No merge, push or tracker completion.

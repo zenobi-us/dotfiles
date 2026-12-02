@@ -1,0 +1,2126 @@
+{
+  "harness_source": "import { mkdtemp, readFile, writeFile, rm } from 'node:fs/promises';\nimport { tmpdir } from 'node:os';\nimport { resolve } from 'node:path';\nconst src = process.cwd();\nconst owner = resolve(src, 'mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm');\nconst root = await mkdtemp(resolve(tmpdir(), 'fix-0057-'));\nconst commands: unknown[] = [], checks: unknown[] = [];\nfunction check(name: string, passed: boolean) { checks.push({ name, passed }); if (!passed) throw Error(name); }\nfunction run(...args: string[]) { const argv = [process.execPath, resolve(owner,'scripts/campaign.ts'), ...args]; const r = Bun.spawnSync(argv,{cwd:src,env:{...process.env,TTRPG_CAMPAIGNS:root}}); const result={argv,exit_code:r.exitCode,stdout:r.stdout.toString(),stderr:r.stderr.toString()}; commands.push(result); return result; }\nconst file=resolve(root,'save.md'), input=resolve(root,'input.md'), request=resolve(root,'request.json');\nconst prefix='<!-- schemaVersion: ttrpg-campaign/v2 -->\\n';\ntry {\n for (const version of ['v1','v2']) {\n  const original=await readFile(resolve(owner,`examples/campaign-${version}.md`),'utf8');\n  for(const field of ['Character','Location','Session','Universe']) {\n   const marker=`**${field}:** `, start=original.indexOf(marker)+marker.length, end=original.indexOf('\\n',start);\n   for(const blank of [' \\t ', '<!-- private-scalar -->', '<!-- private-scalar\\n**Location:** hidden\\n-->']) {\n    const bad=original.slice(0,start)+blank+original.slice(end);\n    await writeFile(input,bad);\n    const creation=run('create','absent',input);\n    check('invalid creation rejects privately',creation.exit_code===1&&creation.stdout===''&&!creation.stderr.includes('private-scalar'));\n    check('invalid creation creates no save',!await Bun.file(resolve(root,'absent.md')).exists());\n    await writeFile(file,bad);\n    await writeFile(request,JSON.stringify({section:field,expected:blank,text:'Visible'+blank}));\n    for(const args of [['update','save',request],['upgrade','save']]) {\n     const rejected=run(...args);\n     check('invalid source rejects privately',rejected.exit_code===1&&rejected.stdout===''&&!rejected.stderr.includes('private-scalar'));\n     check('invalid source preserves exact bytes',await readFile(file,'utf8')===bad);\n    }\n    const value='Visible'+blank, valid=original.slice(0,start)+value+original.slice(end);\n    await writeFile(file,valid);\n    await writeFile(request,JSON.stringify({section:field,expected:value,text:blank}));\n    const rejected=run('update','save',request);\n    check('blank destination rejects privately',rejected.exit_code===1&&rejected.stdout===''&&!rejected.stderr.includes('private-scalar'));\n    check('blank destination preserves exact bytes',await readFile(file,'utf8')===valid);\n   }\n  }\n  const comment='<!-- private-scalar\\n## Safety Settings\\n-->', value=`Old ${comment} harbour`, replacement=`New ${comment} gate`;\n  const authored=original.replace('**Location:** [Current place]',`**Location:** ${value}`);\n  await writeFile(input,authored);\n  check('valid creation succeeds',run('create',version,input).exit_code===0);\n  const saved=(version==='v1'?prefix:'')+authored;\n  const savePath=resolve(root,version+'.md');\n  check('creation is prefix-only',await readFile(savePath,'utf8')===saved);\n  await writeFile(request,JSON.stringify({section:'Location',expected:value,text:replacement}));\n  check('valid update succeeds',run('update',version,request).exit_code===0);\n  const changed=saved.replace(`**Location:** ${value}`,`**Location:** ${replacement}`);\n  check('update preserves all unrelated bytes',await readFile(savePath,'utf8')===changed);\n  const player=run('read',version);\n  check('complete visible reload excludes secrets',player.exit_code===0&&player.stdout.includes('**Location:** New  gate\\n')&&!player.stdout.includes('private-scalar')&&!player.stdout.includes('GAUGES'));\n  const gm=run('read',version,'--gm');\n  check('GM reload is exact',gm.exit_code===0&&gm.stdout===changed);\n  check('stale request rejects',run('update',version,request).exit_code===1);\n  check('stale request preserves bytes',await readFile(savePath,'utf8')===changed);\n  await writeFile(file,authored);\n  check('explicit upgrade succeeds',run('upgrade','save').exit_code===0);\n  check('upgrade only prepends declared prefix',await readFile(file,'utf8')===saved);\n }\n} finally {\n await writeFile(process.argv[2],JSON.stringify({harness_source:await readFile(import.meta.path,'utf8'),commands,checks,command_count:commands.length,check_count:checks.length,failures:checks.filter((c:any)=>!c.passed).length},null,2));\n await rm(root,{recursive:true,force:true});\n}\nconsole.log(JSON.stringify({commands:commands.length,checks:checks.length,failures:0}));\n",
+  "commands": [
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "create",
+        "absent",
+        "/tmp/fix-0057-dA63pM/input.md"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n"
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "update",
+        "save",
+        "/tmp/fix-0057-dA63pM/request.json"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n"
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "upgrade",
+        "save"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n"
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "update",
+        "save",
+        "/tmp/fix-0057-dA63pM/request.json"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n"
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "create",
+        "absent",
+        "/tmp/fix-0057-dA63pM/input.md"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n"
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "update",
+        "save",
+        "/tmp/fix-0057-dA63pM/request.json"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n"
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "upgrade",
+        "save"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n"
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "update",
+        "save",
+        "/tmp/fix-0057-dA63pM/request.json"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n"
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "create",
+        "absent",
+        "/tmp/fix-0057-dA63pM/input.md"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n"
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "update",
+        "save",
+        "/tmp/fix-0057-dA63pM/request.json"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n"
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "upgrade",
+        "save"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n"
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "update",
+        "save",
+        "/tmp/fix-0057-dA63pM/request.json"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n"
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "create",
+        "absent",
+        "/tmp/fix-0057-dA63pM/input.md"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n"
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "update",
+        "save",
+        "/tmp/fix-0057-dA63pM/request.json"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n"
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "upgrade",
+        "save"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n"
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "update",
+        "save",
+        "/tmp/fix-0057-dA63pM/request.json"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n"
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "create",
+        "absent",
+        "/tmp/fix-0057-dA63pM/input.md"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n"
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "update",
+        "save",
+        "/tmp/fix-0057-dA63pM/request.json"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n"
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "upgrade",
+        "save"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n"
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "update",
+        "save",
+        "/tmp/fix-0057-dA63pM/request.json"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n"
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "create",
+        "absent",
+        "/tmp/fix-0057-dA63pM/input.md"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n"
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "update",
+        "save",
+        "/tmp/fix-0057-dA63pM/request.json"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n"
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "upgrade",
+        "save"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n"
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "update",
+        "save",
+        "/tmp/fix-0057-dA63pM/request.json"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n"
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "create",
+        "absent",
+        "/tmp/fix-0057-dA63pM/input.md"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n"
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "update",
+        "save",
+        "/tmp/fix-0057-dA63pM/request.json"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n"
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "upgrade",
+        "save"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n"
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "update",
+        "save",
+        "/tmp/fix-0057-dA63pM/request.json"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n"
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "create",
+        "absent",
+        "/tmp/fix-0057-dA63pM/input.md"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n"
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "update",
+        "save",
+        "/tmp/fix-0057-dA63pM/request.json"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n"
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "upgrade",
+        "save"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n"
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "update",
+        "save",
+        "/tmp/fix-0057-dA63pM/request.json"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n"
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "create",
+        "absent",
+        "/tmp/fix-0057-dA63pM/input.md"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n"
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "update",
+        "save",
+        "/tmp/fix-0057-dA63pM/request.json"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n"
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "upgrade",
+        "save"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n"
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "update",
+        "save",
+        "/tmp/fix-0057-dA63pM/request.json"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n"
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "create",
+        "absent",
+        "/tmp/fix-0057-dA63pM/input.md"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n"
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "update",
+        "save",
+        "/tmp/fix-0057-dA63pM/request.json"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n"
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "upgrade",
+        "save"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n"
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "update",
+        "save",
+        "/tmp/fix-0057-dA63pM/request.json"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n"
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "create",
+        "absent",
+        "/tmp/fix-0057-dA63pM/input.md"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n"
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "update",
+        "save",
+        "/tmp/fix-0057-dA63pM/request.json"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n"
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "upgrade",
+        "save"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n"
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "update",
+        "save",
+        "/tmp/fix-0057-dA63pM/request.json"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n"
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "create",
+        "absent",
+        "/tmp/fix-0057-dA63pM/input.md"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n"
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "update",
+        "save",
+        "/tmp/fix-0057-dA63pM/request.json"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n"
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "upgrade",
+        "save"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n"
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "update",
+        "save",
+        "/tmp/fix-0057-dA63pM/request.json"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n"
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "create",
+        "v1",
+        "/tmp/fix-0057-dA63pM/input.md"
+      ],
+      "exit_code": 0,
+      "stdout": "Campaign created.\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "update",
+        "v1",
+        "/tmp/fix-0057-dA63pM/request.json"
+      ],
+      "exit_code": 0,
+      "stdout": "Campaign saved.\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "read",
+        "v1"
+      ],
+      "exit_code": 0,
+      "stdout": "# Ash Harbour - Session Summary\n**Character:** [Name]\n**Location:** New  gate\n**Session:** [X]\n**Universe:** [Name or \"Custom\"]\n**Adult Mode:** disabled\n\n## Current Situation\n[Brief recap of what just happened]\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "read",
+        "v1",
+        "--gm"
+      ],
+      "exit_code": 0,
+      "stdout": "<!-- schemaVersion: ttrpg-campaign/v2 -->\n# Ash Harbour - Session Summary\n\n**Character:** [Name]\n**Location:** New <!-- private-scalar\n## Safety Settings\n--> gate\n**Session:** [X]\n**Universe:** [Name or \"Custom\"]\n**Adult Mode:** disabled\n\n## Current Situation\n[Brief recap of what just happened]\n\n<!-- INTERNAL_STATE\nGAUGES:\n  stress: [0-100]\n  fragmentation: [0-100]\n  morality: [-100 to +100]\n  desire: [0-100 or N/A]\n\nSETTINGS:\n  adult_mode: false\n  last_saved: [ISO timestamp]\n-->\n\n## Player Character\n<!-- PC_START -->\n**Name:** [Name]\n**Origin:** [Background]\n**Appearance:** [Visual identity]\n**Motivation:** [Drive]\n**Moral Line:** [Won't cross]\n**Hidden Weakness:** [Vulnerability]\n<!-- PC_END -->\n\n## World State\n<!-- FACTION_START -->\n- **[Faction]** | Power: [X]/10 | Attitude: [Hostile/Neutral/Friendly] | Territory: [Area]\n<!-- FACTION_END -->\n\n## Companions\n<!-- COMPANION_START -->\n- **[Name]** | Trust: [X]/10 | Status: [Alive/Injured/Missing] | Location: [With player/Elsewhere]\n  - Last interaction: [Note]\n  - Hidden agenda: [What player doesn't know]\n<!-- COMPANION_END -->\n\n## NPC-NPC Relationships\n<!-- NPC_NPC_START -->\n- **[NPC A]** ↔ **[NPC B]**: [Type] - [Note]\n<!-- NPC_NPC_END -->\n\n## Locations Discovered\n<!-- LOCATION_START -->\n- **[Location]** | Status: [Safe/Dangerous/Unknown] | Owner: [Faction/NPC]\n  - NPCs present: [Who]\n  - Secrets: [Undiscovered]\n<!-- LOCATION_END -->\n\n## Active Objectives\n<!-- QUEST_START -->\n- **[Objective]** | Type: [Main/Side/Personal] | Status: [Active/Complete/Failed]\n  - Goal: [What]\n  - Stakes: [What's at risk]\n  - Progress: [Current state]\n<!-- QUEST_END -->\n\n## Inventory & Resources\n<!-- INVENTORY_START -->\n**Currency:** [Amount]\n**Key Items:** [List with significance]\n**Weapons/Gear:** [Equipment and condition]\n<!-- INVENTORY_END -->\n\n## Key Decisions & Consequences\n<!-- CONSEQUENCE_START -->\n1. **[Decision]**\n   - World: [Effect]\n   - Relationships: [Effect]\n   - Delayed: [What comes next]\n<!-- CONSEQUENCE_END -->\n\n## Pending Consequences\n<!-- DELAYED_START -->\n- **Session [X]:** [Trigger] → [Effect]\n<!-- DELAYED_END -->\n\n## Safety Settings\n**Lines:** [Topics never included]\n**Veils:** [Topics off-screen only]\n\n## Next Session Hooks\n- [Unresolved threat]\n- [Opportunity]\n- [Character thread]\n- [Approaching consequence]\n\n## GM Notes\nThe temple schema: seven doors surround a pit.\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "update",
+        "v1",
+        "/tmp/fix-0057-dA63pM/request.json"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n"
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "upgrade",
+        "save"
+      ],
+      "exit_code": 0,
+      "stdout": "Campaign saved.\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "create",
+        "absent",
+        "/tmp/fix-0057-dA63pM/input.md"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n"
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "update",
+        "save",
+        "/tmp/fix-0057-dA63pM/request.json"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n"
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "upgrade",
+        "save"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n"
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "update",
+        "save",
+        "/tmp/fix-0057-dA63pM/request.json"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n"
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "create",
+        "absent",
+        "/tmp/fix-0057-dA63pM/input.md"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n"
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "update",
+        "save",
+        "/tmp/fix-0057-dA63pM/request.json"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n"
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "upgrade",
+        "save"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n"
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "update",
+        "save",
+        "/tmp/fix-0057-dA63pM/request.json"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n"
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "create",
+        "absent",
+        "/tmp/fix-0057-dA63pM/input.md"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n"
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "update",
+        "save",
+        "/tmp/fix-0057-dA63pM/request.json"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n"
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "upgrade",
+        "save"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n"
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "update",
+        "save",
+        "/tmp/fix-0057-dA63pM/request.json"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n"
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "create",
+        "absent",
+        "/tmp/fix-0057-dA63pM/input.md"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n"
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "update",
+        "save",
+        "/tmp/fix-0057-dA63pM/request.json"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n"
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "upgrade",
+        "save"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n"
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "update",
+        "save",
+        "/tmp/fix-0057-dA63pM/request.json"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n"
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "create",
+        "absent",
+        "/tmp/fix-0057-dA63pM/input.md"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n"
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "update",
+        "save",
+        "/tmp/fix-0057-dA63pM/request.json"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n"
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "upgrade",
+        "save"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n"
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "update",
+        "save",
+        "/tmp/fix-0057-dA63pM/request.json"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n"
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "create",
+        "absent",
+        "/tmp/fix-0057-dA63pM/input.md"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n"
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "update",
+        "save",
+        "/tmp/fix-0057-dA63pM/request.json"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n"
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "upgrade",
+        "save"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n"
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "update",
+        "save",
+        "/tmp/fix-0057-dA63pM/request.json"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n"
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "create",
+        "absent",
+        "/tmp/fix-0057-dA63pM/input.md"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n"
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "update",
+        "save",
+        "/tmp/fix-0057-dA63pM/request.json"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n"
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "upgrade",
+        "save"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n"
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "update",
+        "save",
+        "/tmp/fix-0057-dA63pM/request.json"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n"
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "create",
+        "absent",
+        "/tmp/fix-0057-dA63pM/input.md"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n"
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "update",
+        "save",
+        "/tmp/fix-0057-dA63pM/request.json"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n"
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "upgrade",
+        "save"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n"
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "update",
+        "save",
+        "/tmp/fix-0057-dA63pM/request.json"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n"
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "create",
+        "absent",
+        "/tmp/fix-0057-dA63pM/input.md"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n"
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "update",
+        "save",
+        "/tmp/fix-0057-dA63pM/request.json"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n"
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "upgrade",
+        "save"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n"
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "update",
+        "save",
+        "/tmp/fix-0057-dA63pM/request.json"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n"
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "create",
+        "absent",
+        "/tmp/fix-0057-dA63pM/input.md"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n"
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "update",
+        "save",
+        "/tmp/fix-0057-dA63pM/request.json"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n"
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "upgrade",
+        "save"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n"
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "update",
+        "save",
+        "/tmp/fix-0057-dA63pM/request.json"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n"
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "create",
+        "absent",
+        "/tmp/fix-0057-dA63pM/input.md"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n"
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "update",
+        "save",
+        "/tmp/fix-0057-dA63pM/request.json"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n"
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "upgrade",
+        "save"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n"
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "update",
+        "save",
+        "/tmp/fix-0057-dA63pM/request.json"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n"
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "create",
+        "absent",
+        "/tmp/fix-0057-dA63pM/input.md"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n"
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "update",
+        "save",
+        "/tmp/fix-0057-dA63pM/request.json"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n"
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "upgrade",
+        "save"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n"
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "update",
+        "save",
+        "/tmp/fix-0057-dA63pM/request.json"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n"
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "create",
+        "v2",
+        "/tmp/fix-0057-dA63pM/input.md"
+      ],
+      "exit_code": 0,
+      "stdout": "Campaign created.\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "update",
+        "v2",
+        "/tmp/fix-0057-dA63pM/request.json"
+      ],
+      "exit_code": 0,
+      "stdout": "Campaign saved.\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "read",
+        "v2"
+      ],
+      "exit_code": 0,
+      "stdout": "# Ash Harbour - Session Summary\n**Character:** [Name]\n**Location:** New  gate\n**Session:** [X]\n**Universe:** [Name or \"Custom\"]\n**Adult Mode:** disabled\n\n## Current Situation\n[Brief recap of what just happened]\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "read",
+        "v2",
+        "--gm"
+      ],
+      "exit_code": 0,
+      "stdout": "<!-- schemaVersion: ttrpg-campaign/v2 -->\n# Ash Harbour - Session Summary\n\n**Character:** [Name]\n**Location:** New <!-- private-scalar\n## Safety Settings\n--> gate\n**Session:** [X]\n**Universe:** [Name or \"Custom\"]\n**Adult Mode:** disabled\n\n## Current Situation\n[Brief recap of what just happened]\n\n<!-- INTERNAL_STATE\nGAUGES:\n  stress: [0-100]\n  fragmentation: [0-100]\n  morality: [-100 to +100]\n  desire: [0-100 or N/A]\n\nSETTINGS:\n  adult_mode: false\n  last_saved: [ISO timestamp]\n-->\n\n## Player Character\n<!-- PC_START -->\n**Name:** [Name]\n**Origin:** [Background]\n**Appearance:** [Visual identity]\n**Motivation:** [Drive]\n**Moral Line:** [Won't cross]\n**Hidden Weakness:** [Vulnerability]\n<!-- PC_END -->\n\n## World State\n<!-- FACTION_START -->\n- **[Faction]** | Power: [X]/10 | Attitude: [Hostile/Neutral/Friendly] | Territory: [Area]\n<!-- FACTION_END -->\n\n## Companions\n<!-- COMPANION_START -->\n- **[Name]** | Trust: [X]/10 | Status: [Alive/Injured/Missing] | Location: [With player/Elsewhere]\n  - Last interaction: [Note]\n  - Hidden agenda: [What player doesn't know]\n<!-- COMPANION_END -->\n\n## NPC-NPC Relationships\n<!-- NPC_NPC_START -->\n- **[NPC A]** ↔ **[NPC B]**: [Type] - [Note]\n<!-- NPC_NPC_END -->\n\n## Locations Discovered\n<!-- LOCATION_START -->\n- **[Location]** | Status: [Safe/Dangerous/Unknown] | Owner: [Faction/NPC]\n  - NPCs present: [Who]\n  - Secrets: [Undiscovered]\n<!-- LOCATION_END -->\n\n## Active Objectives\n<!-- QUEST_START -->\n- **[Objective]** | Type: [Main/Side/Personal] | Status: [Active/Complete/Failed]\n  - Goal: [What]\n  - Stakes: [What's at risk]\n  - Progress: [Current state]\n<!-- QUEST_END -->\n\n## Inventory & Resources\n<!-- INVENTORY_START -->\n**Currency:** [Amount]\n**Key Items:** [List with significance]\n**Weapons/Gear:** [Equipment and condition]\n<!-- INVENTORY_END -->\n\n## Key Decisions & Consequences\n<!-- CONSEQUENCE_START -->\n1. **[Decision]**\n   - World: [Effect]\n   - Relationships: [Effect]\n   - Delayed: [What comes next]\n<!-- CONSEQUENCE_END -->\n\n## Pending Consequences\n<!-- DELAYED_START -->\n- **Session [X]:** [Trigger] → [Effect]\n<!-- DELAYED_END -->\n\n## Safety Settings\n**Lines:** [Topics never included]\n**Veils:** [Topics off-screen only]\n\n## Next Session Hooks\n- [Unresolved threat]\n- [Opportunity]\n- [Character thread]\n- [Approaching consequence]\n\n## GM Notes\nThe temple schema: seven doors surround a pit.\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "update",
+        "v2",
+        "/tmp/fix-0057-dA63pM/request.json"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Campaign operation rejected. Check the contract, delimiters, request and file permissions. Original content is not printed.\n"
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-21-campaign-persistence/mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.ts",
+        "upgrade",
+        "save"
+      ],
+      "exit_code": 0,
+      "stdout": "Campaign unchanged.\n",
+      "stderr": ""
+    }
+  ],
+  "checks": [
+    {
+      "name": "invalid creation rejects privately",
+      "passed": true
+    },
+    {
+      "name": "invalid creation creates no save",
+      "passed": true
+    },
+    {
+      "name": "invalid source rejects privately",
+      "passed": true
+    },
+    {
+      "name": "invalid source preserves exact bytes",
+      "passed": true
+    },
+    {
+      "name": "invalid source rejects privately",
+      "passed": true
+    },
+    {
+      "name": "invalid source preserves exact bytes",
+      "passed": true
+    },
+    {
+      "name": "blank destination rejects privately",
+      "passed": true
+    },
+    {
+      "name": "blank destination preserves exact bytes",
+      "passed": true
+    },
+    {
+      "name": "invalid creation rejects privately",
+      "passed": true
+    },
+    {
+      "name": "invalid creation creates no save",
+      "passed": true
+    },
+    {
+      "name": "invalid source rejects privately",
+      "passed": true
+    },
+    {
+      "name": "invalid source preserves exact bytes",
+      "passed": true
+    },
+    {
+      "name": "invalid source rejects privately",
+      "passed": true
+    },
+    {
+      "name": "invalid source preserves exact bytes",
+      "passed": true
+    },
+    {
+      "name": "blank destination rejects privately",
+      "passed": true
+    },
+    {
+      "name": "blank destination preserves exact bytes",
+      "passed": true
+    },
+    {
+      "name": "invalid creation rejects privately",
+      "passed": true
+    },
+    {
+      "name": "invalid creation creates no save",
+      "passed": true
+    },
+    {
+      "name": "invalid source rejects privately",
+      "passed": true
+    },
+    {
+      "name": "invalid source preserves exact bytes",
+      "passed": true
+    },
+    {
+      "name": "invalid source rejects privately",
+      "passed": true
+    },
+    {
+      "name": "invalid source preserves exact bytes",
+      "passed": true
+    },
+    {
+      "name": "blank destination rejects privately",
+      "passed": true
+    },
+    {
+      "name": "blank destination preserves exact bytes",
+      "passed": true
+    },
+    {
+      "name": "invalid creation rejects privately",
+      "passed": true
+    },
+    {
+      "name": "invalid creation creates no save",
+      "passed": true
+    },
+    {
+      "name": "invalid source rejects privately",
+      "passed": true
+    },
+    {
+      "name": "invalid source preserves exact bytes",
+      "passed": true
+    },
+    {
+      "name": "invalid source rejects privately",
+      "passed": true
+    },
+    {
+      "name": "invalid source preserves exact bytes",
+      "passed": true
+    },
+    {
+      "name": "blank destination rejects privately",
+      "passed": true
+    },
+    {
+      "name": "blank destination preserves exact bytes",
+      "passed": true
+    },
+    {
+      "name": "invalid creation rejects privately",
+      "passed": true
+    },
+    {
+      "name": "invalid creation creates no save",
+      "passed": true
+    },
+    {
+      "name": "invalid source rejects privately",
+      "passed": true
+    },
+    {
+      "name": "invalid source preserves exact bytes",
+      "passed": true
+    },
+    {
+      "name": "invalid source rejects privately",
+      "passed": true
+    },
+    {
+      "name": "invalid source preserves exact bytes",
+      "passed": true
+    },
+    {
+      "name": "blank destination rejects privately",
+      "passed": true
+    },
+    {
+      "name": "blank destination preserves exact bytes",
+      "passed": true
+    },
+    {
+      "name": "invalid creation rejects privately",
+      "passed": true
+    },
+    {
+      "name": "invalid creation creates no save",
+      "passed": true
+    },
+    {
+      "name": "invalid source rejects privately",
+      "passed": true
+    },
+    {
+      "name": "invalid source preserves exact bytes",
+      "passed": true
+    },
+    {
+      "name": "invalid source rejects privately",
+      "passed": true
+    },
+    {
+      "name": "invalid source preserves exact bytes",
+      "passed": true
+    },
+    {
+      "name": "blank destination rejects privately",
+      "passed": true
+    },
+    {
+      "name": "blank destination preserves exact bytes",
+      "passed": true
+    },
+    {
+      "name": "invalid creation rejects privately",
+      "passed": true
+    },
+    {
+      "name": "invalid creation creates no save",
+      "passed": true
+    },
+    {
+      "name": "invalid source rejects privately",
+      "passed": true
+    },
+    {
+      "name": "invalid source preserves exact bytes",
+      "passed": true
+    },
+    {
+      "name": "invalid source rejects privately",
+      "passed": true
+    },
+    {
+      "name": "invalid source preserves exact bytes",
+      "passed": true
+    },
+    {
+      "name": "blank destination rejects privately",
+      "passed": true
+    },
+    {
+      "name": "blank destination preserves exact bytes",
+      "passed": true
+    },
+    {
+      "name": "invalid creation rejects privately",
+      "passed": true
+    },
+    {
+      "name": "invalid creation creates no save",
+      "passed": true
+    },
+    {
+      "name": "invalid source rejects privately",
+      "passed": true
+    },
+    {
+      "name": "invalid source preserves exact bytes",
+      "passed": true
+    },
+    {
+      "name": "invalid source rejects privately",
+      "passed": true
+    },
+    {
+      "name": "invalid source preserves exact bytes",
+      "passed": true
+    },
+    {
+      "name": "blank destination rejects privately",
+      "passed": true
+    },
+    {
+      "name": "blank destination preserves exact bytes",
+      "passed": true
+    },
+    {
+      "name": "invalid creation rejects privately",
+      "passed": true
+    },
+    {
+      "name": "invalid creation creates no save",
+      "passed": true
+    },
+    {
+      "name": "invalid source rejects privately",
+      "passed": true
+    },
+    {
+      "name": "invalid source preserves exact bytes",
+      "passed": true
+    },
+    {
+      "name": "invalid source rejects privately",
+      "passed": true
+    },
+    {
+      "name": "invalid source preserves exact bytes",
+      "passed": true
+    },
+    {
+      "name": "blank destination rejects privately",
+      "passed": true
+    },
+    {
+      "name": "blank destination preserves exact bytes",
+      "passed": true
+    },
+    {
+      "name": "invalid creation rejects privately",
+      "passed": true
+    },
+    {
+      "name": "invalid creation creates no save",
+      "passed": true
+    },
+    {
+      "name": "invalid source rejects privately",
+      "passed": true
+    },
+    {
+      "name": "invalid source preserves exact bytes",
+      "passed": true
+    },
+    {
+      "name": "invalid source rejects privately",
+      "passed": true
+    },
+    {
+      "name": "invalid source preserves exact bytes",
+      "passed": true
+    },
+    {
+      "name": "blank destination rejects privately",
+      "passed": true
+    },
+    {
+      "name": "blank destination preserves exact bytes",
+      "passed": true
+    },
+    {
+      "name": "invalid creation rejects privately",
+      "passed": true
+    },
+    {
+      "name": "invalid creation creates no save",
+      "passed": true
+    },
+    {
+      "name": "invalid source rejects privately",
+      "passed": true
+    },
+    {
+      "name": "invalid source preserves exact bytes",
+      "passed": true
+    },
+    {
+      "name": "invalid source rejects privately",
+      "passed": true
+    },
+    {
+      "name": "invalid source preserves exact bytes",
+      "passed": true
+    },
+    {
+      "name": "blank destination rejects privately",
+      "passed": true
+    },
+    {
+      "name": "blank destination preserves exact bytes",
+      "passed": true
+    },
+    {
+      "name": "invalid creation rejects privately",
+      "passed": true
+    },
+    {
+      "name": "invalid creation creates no save",
+      "passed": true
+    },
+    {
+      "name": "invalid source rejects privately",
+      "passed": true
+    },
+    {
+      "name": "invalid source preserves exact bytes",
+      "passed": true
+    },
+    {
+      "name": "invalid source rejects privately",
+      "passed": true
+    },
+    {
+      "name": "invalid source preserves exact bytes",
+      "passed": true
+    },
+    {
+      "name": "blank destination rejects privately",
+      "passed": true
+    },
+    {
+      "name": "blank destination preserves exact bytes",
+      "passed": true
+    },
+    {
+      "name": "valid creation succeeds",
+      "passed": true
+    },
+    {
+      "name": "creation is prefix-only",
+      "passed": true
+    },
+    {
+      "name": "valid update succeeds",
+      "passed": true
+    },
+    {
+      "name": "update preserves all unrelated bytes",
+      "passed": true
+    },
+    {
+      "name": "complete visible reload excludes secrets",
+      "passed": true
+    },
+    {
+      "name": "GM reload is exact",
+      "passed": true
+    },
+    {
+      "name": "stale request rejects",
+      "passed": true
+    },
+    {
+      "name": "stale request preserves bytes",
+      "passed": true
+    },
+    {
+      "name": "explicit upgrade succeeds",
+      "passed": true
+    },
+    {
+      "name": "upgrade only prepends declared prefix",
+      "passed": true
+    },
+    {
+      "name": "invalid creation rejects privately",
+      "passed": true
+    },
+    {
+      "name": "invalid creation creates no save",
+      "passed": true
+    },
+    {
+      "name": "invalid source rejects privately",
+      "passed": true
+    },
+    {
+      "name": "invalid source preserves exact bytes",
+      "passed": true
+    },
+    {
+      "name": "invalid source rejects privately",
+      "passed": true
+    },
+    {
+      "name": "invalid source preserves exact bytes",
+      "passed": true
+    },
+    {
+      "name": "blank destination rejects privately",
+      "passed": true
+    },
+    {
+      "name": "blank destination preserves exact bytes",
+      "passed": true
+    },
+    {
+      "name": "invalid creation rejects privately",
+      "passed": true
+    },
+    {
+      "name": "invalid creation creates no save",
+      "passed": true
+    },
+    {
+      "name": "invalid source rejects privately",
+      "passed": true
+    },
+    {
+      "name": "invalid source preserves exact bytes",
+      "passed": true
+    },
+    {
+      "name": "invalid source rejects privately",
+      "passed": true
+    },
+    {
+      "name": "invalid source preserves exact bytes",
+      "passed": true
+    },
+    {
+      "name": "blank destination rejects privately",
+      "passed": true
+    },
+    {
+      "name": "blank destination preserves exact bytes",
+      "passed": true
+    },
+    {
+      "name": "invalid creation rejects privately",
+      "passed": true
+    },
+    {
+      "name": "invalid creation creates no save",
+      "passed": true
+    },
+    {
+      "name": "invalid source rejects privately",
+      "passed": true
+    },
+    {
+      "name": "invalid source preserves exact bytes",
+      "passed": true
+    },
+    {
+      "name": "invalid source rejects privately",
+      "passed": true
+    },
+    {
+      "name": "invalid source preserves exact bytes",
+      "passed": true
+    },
+    {
+      "name": "blank destination rejects privately",
+      "passed": true
+    },
+    {
+      "name": "blank destination preserves exact bytes",
+      "passed": true
+    },
+    {
+      "name": "invalid creation rejects privately",
+      "passed": true
+    },
+    {
+      "name": "invalid creation creates no save",
+      "passed": true
+    },
+    {
+      "name": "invalid source rejects privately",
+      "passed": true
+    },
+    {
+      "name": "invalid source preserves exact bytes",
+      "passed": true
+    },
+    {
+      "name": "invalid source rejects privately",
+      "passed": true
+    },
+    {
+      "name": "invalid source preserves exact bytes",
+      "passed": true
+    },
+    {
+      "name": "blank destination rejects privately",
+      "passed": true
+    },
+    {
+      "name": "blank destination preserves exact bytes",
+      "passed": true
+    },
+    {
+      "name": "invalid creation rejects privately",
+      "passed": true
+    },
+    {
+      "name": "invalid creation creates no save",
+      "passed": true
+    },
+    {
+      "name": "invalid source rejects privately",
+      "passed": true
+    },
+    {
+      "name": "invalid source preserves exact bytes",
+      "passed": true
+    },
+    {
+      "name": "invalid source rejects privately",
+      "passed": true
+    },
+    {
+      "name": "invalid source preserves exact bytes",
+      "passed": true
+    },
+    {
+      "name": "blank destination rejects privately",
+      "passed": true
+    },
+    {
+      "name": "blank destination preserves exact bytes",
+      "passed": true
+    },
+    {
+      "name": "invalid creation rejects privately",
+      "passed": true
+    },
+    {
+      "name": "invalid creation creates no save",
+      "passed": true
+    },
+    {
+      "name": "invalid source rejects privately",
+      "passed": true
+    },
+    {
+      "name": "invalid source preserves exact bytes",
+      "passed": true
+    },
+    {
+      "name": "invalid source rejects privately",
+      "passed": true
+    },
+    {
+      "name": "invalid source preserves exact bytes",
+      "passed": true
+    },
+    {
+      "name": "blank destination rejects privately",
+      "passed": true
+    },
+    {
+      "name": "blank destination preserves exact bytes",
+      "passed": true
+    },
+    {
+      "name": "invalid creation rejects privately",
+      "passed": true
+    },
+    {
+      "name": "invalid creation creates no save",
+      "passed": true
+    },
+    {
+      "name": "invalid source rejects privately",
+      "passed": true
+    },
+    {
+      "name": "invalid source preserves exact bytes",
+      "passed": true
+    },
+    {
+      "name": "invalid source rejects privately",
+      "passed": true
+    },
+    {
+      "name": "invalid source preserves exact bytes",
+      "passed": true
+    },
+    {
+      "name": "blank destination rejects privately",
+      "passed": true
+    },
+    {
+      "name": "blank destination preserves exact bytes",
+      "passed": true
+    },
+    {
+      "name": "invalid creation rejects privately",
+      "passed": true
+    },
+    {
+      "name": "invalid creation creates no save",
+      "passed": true
+    },
+    {
+      "name": "invalid source rejects privately",
+      "passed": true
+    },
+    {
+      "name": "invalid source preserves exact bytes",
+      "passed": true
+    },
+    {
+      "name": "invalid source rejects privately",
+      "passed": true
+    },
+    {
+      "name": "invalid source preserves exact bytes",
+      "passed": true
+    },
+    {
+      "name": "blank destination rejects privately",
+      "passed": true
+    },
+    {
+      "name": "blank destination preserves exact bytes",
+      "passed": true
+    },
+    {
+      "name": "invalid creation rejects privately",
+      "passed": true
+    },
+    {
+      "name": "invalid creation creates no save",
+      "passed": true
+    },
+    {
+      "name": "invalid source rejects privately",
+      "passed": true
+    },
+    {
+      "name": "invalid source preserves exact bytes",
+      "passed": true
+    },
+    {
+      "name": "invalid source rejects privately",
+      "passed": true
+    },
+    {
+      "name": "invalid source preserves exact bytes",
+      "passed": true
+    },
+    {
+      "name": "blank destination rejects privately",
+      "passed": true
+    },
+    {
+      "name": "blank destination preserves exact bytes",
+      "passed": true
+    },
+    {
+      "name": "invalid creation rejects privately",
+      "passed": true
+    },
+    {
+      "name": "invalid creation creates no save",
+      "passed": true
+    },
+    {
+      "name": "invalid source rejects privately",
+      "passed": true
+    },
+    {
+      "name": "invalid source preserves exact bytes",
+      "passed": true
+    },
+    {
+      "name": "invalid source rejects privately",
+      "passed": true
+    },
+    {
+      "name": "invalid source preserves exact bytes",
+      "passed": true
+    },
+    {
+      "name": "blank destination rejects privately",
+      "passed": true
+    },
+    {
+      "name": "blank destination preserves exact bytes",
+      "passed": true
+    },
+    {
+      "name": "invalid creation rejects privately",
+      "passed": true
+    },
+    {
+      "name": "invalid creation creates no save",
+      "passed": true
+    },
+    {
+      "name": "invalid source rejects privately",
+      "passed": true
+    },
+    {
+      "name": "invalid source preserves exact bytes",
+      "passed": true
+    },
+    {
+      "name": "invalid source rejects privately",
+      "passed": true
+    },
+    {
+      "name": "invalid source preserves exact bytes",
+      "passed": true
+    },
+    {
+      "name": "blank destination rejects privately",
+      "passed": true
+    },
+    {
+      "name": "blank destination preserves exact bytes",
+      "passed": true
+    },
+    {
+      "name": "invalid creation rejects privately",
+      "passed": true
+    },
+    {
+      "name": "invalid creation creates no save",
+      "passed": true
+    },
+    {
+      "name": "invalid source rejects privately",
+      "passed": true
+    },
+    {
+      "name": "invalid source preserves exact bytes",
+      "passed": true
+    },
+    {
+      "name": "invalid source rejects privately",
+      "passed": true
+    },
+    {
+      "name": "invalid source preserves exact bytes",
+      "passed": true
+    },
+    {
+      "name": "blank destination rejects privately",
+      "passed": true
+    },
+    {
+      "name": "blank destination preserves exact bytes",
+      "passed": true
+    },
+    {
+      "name": "valid creation succeeds",
+      "passed": true
+    },
+    {
+      "name": "creation is prefix-only",
+      "passed": true
+    },
+    {
+      "name": "valid update succeeds",
+      "passed": true
+    },
+    {
+      "name": "update preserves all unrelated bytes",
+      "passed": true
+    },
+    {
+      "name": "complete visible reload excludes secrets",
+      "passed": true
+    },
+    {
+      "name": "GM reload is exact",
+      "passed": true
+    },
+    {
+      "name": "stale request rejects",
+      "passed": true
+    },
+    {
+      "name": "stale request preserves bytes",
+      "passed": true
+    },
+    {
+      "name": "explicit upgrade succeeds",
+      "passed": true
+    },
+    {
+      "name": "upgrade only prepends declared prefix",
+      "passed": true
+    }
+  ],
+  "command_count": 108,
+  "check_count": 212,
+  "failures": 0
+}

@@ -357,3 +357,19 @@ Owner suite: 14 tests and 4,628 assertions pass. Public manifest validation and 
 
 All 147 earlier immutable objects retain their checksums. All reviewer results were acknowledged. Both axes and main terminals closed, with registered shutdown confirmed. Source remains unchanged. No merge, push or ticket completion. A fresh fix must address P-012 before another review.
 
+
+
+## Fix fix-0057 — P-012
+
+Source 609b04badea598883fa7b5aab6292748c7161517, tree 6e70e07e52df1efd65616f7cbcfdc7aa92954260. Reuse complete header scalar ranges for required visible nonblank validation before creation, update and upgrade. Changed files: mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign-owner.ts, mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/scripts/campaign.test.ts, mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/session-management.md, mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/ttrpg-gm/CHANGELOG.md.
+
+Validation: 15 tests, 5,276 assertions; manifest validate and both resolutions passed; actual smoke 108 commands/212 checks, zero failures. Exact rejected bytes, absent failed creations, visible multiline suffixes, unchanged stale writes, exact GM reload and prefix-only valid v1 upgrade passed. No selected unresolved finding or implementation question. Known TypeScript/LSP unavailable. Fresh formal review required; no integration.
+
+[Result](../events/fix-0057.yaml), [snapshot](../artifacts/snapshots/pr-draft-fix-0057.md), [consumed review](../artifacts/reviews/review-review-0054.md), [validation](../artifacts/evidence/fix-0057/validation.json), [command smoke](../artifacts/evidence/fix-0057/command-smoke.json).
+
+
+## Parent acceptance — fix-complete-0058
+
+Independent parent smoke ran 176 owning commands and 168 checks. Both accepted versions and all four public fields reject whitespace-only and comment-only source/destination values before persistence. Rejected operations preserve exact bytes; failed create leaves no save. Valid multiline-comment values preserve complete public reloads, exact private state and byte-local authorized updates.
+
+[Parent completion](../events/fix-complete-0058.yaml), [independent command proof](../artifacts/evidence/parent-fix-smoke-0058.json), [artifact/history/lifecycle proof](../artifacts/evidence/parent-fix-verification-0058.json), [immutable fix snapshot](../artifacts/snapshots/pr-draft-fix-0057.md). All 164 earlier immutable objects retain checksums. Delivery acknowledged, fresh fixer terminal removed and all six owned process identities stopped. New source 609b04badea598883fa7b5aab6292748c7161517 requires a fresh formal review. No merge, push or tracker completion.
