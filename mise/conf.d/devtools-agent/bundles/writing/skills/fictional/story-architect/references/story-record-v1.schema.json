@@ -1,0 +1,31 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Historical unversioned fallback story metadata",
+  "description": "Read-only fallback from story-architect Story Storage at 32f03b1de98d9a5de018ab21106e22fbc6395c65. No canon, ID or type is inferred. The body remains authored Markdown, not a machine arc format. No lossless upgrade is declared.",
+  "type": "object",
+  "required": ["metadata", "body"],
+  "additionalProperties": false,
+  "properties": {
+    "metadata": {
+      "type": "object",
+      "required": ["title", "status", "pov", "time", "location"],
+      "properties": {
+        "schemaVersion": false,
+        "schema": false,
+        "schema_version": false,
+        "contract": false,
+        "contractVersion": false,
+        "id": false,
+        "type": false,
+        "kind": false,
+        "title": {"type": "string", "pattern": "\\S"},
+        "status": {"type": "string", "pattern": "\\S"},
+        "pov": {"type": "string", "pattern": "\\S"},
+        "time": {"type": ["string", "number"]},
+        "location": {"type": "string", "pattern": "\\S"}
+      },
+      "additionalProperties": true
+    },
+    "body": {"type": "string"}
+  }
+}

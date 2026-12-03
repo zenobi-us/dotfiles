@@ -70,27 +70,13 @@ Do not add events that do not change a goal, a relationship, available options, 
 
 Store one Markdown file per story in `stories/` unless `docs/agents/narrative-domain.md` defines another path.
 
-Use the repository's existing frontmatter fields. Do not replace local fields with example fields.
+Use the repository's metadata and template. Before structured creation, reading, or an authorised update, read [story record operations](references/story-records.md). Resolve this installed skill directory as `STORY_ARCHITECT_ROOT`; its commands run from any caller directory.
 
-If the repository defines no story metadata, use this minimum:
+For common type-based workspaces, create explicit `narrative-facet/v1` story records. The authoritative metadata definition belongs to `narrative-repo-setup`. Keep causal arcs, decisions, chronology, and relative links in authored Markdown. Validate narrative quality with the Story Contract and process below, not a heading parser.
 
-```yaml
----
-title: The Dry Run
-status: idea
-pov: Mara Vale
-time: 2045
-location: Arroyo
----
-```
+The documented five-field fallback remains a historical reader, not a new output or automatic migration. Preserve local formats for their owner. Ordinary scene prose and opaque assets need no identity.
 
-Use the story template when it exists. Preserve its headings and add the sections required by this skill.
-
-Use stable story IDs only when the repository defines them. Search titles, filenames, aliases, and links before creating a new story file. Update an existing story when the story already exists.
-
-Use the repository's canon labels. Keep original material separate from sourced material. Record the canon label for the story and for any sourced fact that affects the plan.
-
-Link the story to every character, faction, place, technology, and timeline event that it uses.
+Search titles, filenames, aliases, IDs, and links before creation. Use existing canon labels and separate original material from sourced facts. Link every reused character, faction, place, technology, and timeline event. Preserve template headings and unknown metadata.
 
 ## Design Model
 
