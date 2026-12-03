@@ -59,3 +59,12 @@ Keep Cyberpunk/Cyberwise requests retired. Do not recreate their deleted skills.
 - Timestamp: 2026-12-03T05:32:30.008Z
 - Artifact: [Independent re-review](../../workflows/skill-contract-manifests-29-faction-records/artifacts/reviews/review-review-0011.md)
 - Owned cleanup: pending for tagged Spec broker PID 3429131; integration remains gated on named shutdown approval.
+
+## Worktree finish finish-finished-0022
+
+- Status: FINISHED
+- Integration: `ffb1ead756759f4db7af74b7add7b32380e1b50c` (squash, direct; published on origin/master)
+- Tracker publication: `19a93c30af7abc14ffe844a618fc985c517808c5`
+- Timestamp: 2026-12-03T10:04:58.454Z
+- Terminal receipt: [Verified completion](../../workflows/skill-contract-manifests-29-faction-records/events/finish-complete-0023.yaml)
+- Cleanup: named source/candidate branches and workspaces removed; all eight owned runs stopped. Earlier broker-pending observation is resolved; no signal was sent.
