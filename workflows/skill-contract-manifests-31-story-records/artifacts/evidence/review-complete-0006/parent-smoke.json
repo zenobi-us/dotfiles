@@ -1,0 +1,16 @@
+{
+  "argv": [
+    "mise",
+    "exec",
+    "--",
+    "bun",
+    "-e",
+    "import {mkdtemp,mkdir,rm} from \"node:fs/promises\"; import {tmpdir} from \"node:os\"; import {join} from \"node:path\"; import {strict as assert} from \"node:assert\"; const root=await mkdtemp(join(tmpdir(),\"story-integration-\")),cwd=process.cwd(),owner=join(cwd,\"mise/conf.d/devtools-agent/bundles/writing/skills/fictional/story-architect\"),workspace=join(cwd,\"mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts\"); const run=(script,args)=>{const r=Bun.spawnSync([process.execPath,script,...args],{stdout:\"pipe\",stderr:\"pipe\"}); assert.equal(r.exitCode,0,Buffer.from(r.stderr).toString()); return JSON.parse(Buffer.from(r.stdout).toString());}; try {run(workspace,[\"setup\",root,root]); const target=join(root,\"stories\",\"checked.md\"),router=join(owner,\"scripts/router.ts\"),draft=join(owner,\"examples/current.md\"); run(router,[\"create\",draft,target]); const before=await Bun.file(target).bytes(); assert.deepEqual(before,await Bun.file(draft).bytes()); const metadata=run(router,[\"read\",target]).metadataYaml; const request=join(root,\"note.json\"),note=\"The archive reveal follows the choice.\"; await Bun.write(request,JSON.stringify({note})); run(router,[\"append-note\",target,request]); const after=await Bun.file(target).bytes(); assert.deepEqual(after.subarray(0,before.length),before); assert.ok(Buffer.from(after).toString().includes(note)); assert.equal(run(router,[\"read\",target]).metadataYaml,metadata); const result=run(workspace,[\"reopen\",root,root]); assert.ok(result.facets.some(x=>x.path===target&&x.contract===\"narrative-facet/v1\")); console.log(\"Actual story create/revision preserves authored prefix and metadata; actual workspace recognises the produced story.\");} finally {await rm(root,{recursive:true,force:true});}"
+  ],
+  "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-31-story-records",
+  "stdout": "Actual story create/revision preserves authored prefix and metadata; actual workspace recognises the produced story.\n",
+  "stderr": "",
+  "exit_code": 0,
+  "source_commit": "6d1519c35289c312850949327ee65a82e5c223dc",
+  "source_tree": "b413fadef316ef044b5695730e2acbdf8ae18ddf"
+}

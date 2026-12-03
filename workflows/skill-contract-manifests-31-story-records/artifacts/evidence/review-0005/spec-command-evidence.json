@@ -1,0 +1,336 @@
+{
+  "status": "passed",
+  "checks": [
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-31-story-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+        "setup",
+        "/tmp/story-spec-dddbf08b-VNCcmv",
+        "/tmp/story-spec-dddbf08b-VNCcmv"
+      ],
+      "exit": 0,
+      "stdout": "{\n  \"operation\": \"setup\",\n  \"repository\": \"/tmp/story-spec-dddbf08b-VNCcmv\",\n  \"alignment\": \"/tmp/story-spec-dddbf08b-VNCcmv\",\n  \"facets\": [],\n  \"created\": [\n    \"/tmp/story-spec-dddbf08b-VNCcmv/characters\",\n    \"/tmp/story-spec-dddbf08b-VNCcmv/stories\",\n    \"/tmp/story-spec-dddbf08b-VNCcmv/timeline\",\n    \"/tmp/story-spec-dddbf08b-VNCcmv/world/places\",\n    \"/tmp/story-spec-dddbf08b-VNCcmv/world/factions\",\n    \"/tmp/story-spec-dddbf08b-VNCcmv/world/technology\",\n    \"/tmp/story-spec-dddbf08b-VNCcmv/world/history\",\n    \"/tmp/story-spec-dddbf08b-VNCcmv/world/terms\",\n    \"/tmp/story-spec-dddbf08b-VNCcmv/docs/adr\",\n    \"/tmp/story-spec-dddbf08b-VNCcmv/CONTEXT.md\",\n    \"/tmp/story-spec-dddbf08b-VNCcmv/docs/agents/narrative-domain.md\",\n    \"/tmp/story-spec-dddbf08b-VNCcmv/docs/agents/narrative-workflow.md\",\n    \"/tmp/story-spec-dddbf08b-VNCcmv/AGENTS.md\"\n  ],\n  \"preserved\": [],\n  \"missing\": [\n    \"/tmp/story-spec-dddbf08b-VNCcmv/CONTEXT.md\",\n    \"/tmp/story-spec-dddbf08b-VNCcmv/docs/agents/narrative-domain.md\",\n    \"/tmp/story-spec-dddbf08b-VNCcmv/docs/agents/narrative-workflow.md\"\n  ],\n  \"review\": \"Review authored anchor content and existing instruction pointers manually. No records were converted.\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-31-story-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/story-architect/scripts/router.ts",
+        "create",
+        "/tmp/story-spec-dddbf08b-VNCcmv/draft.md",
+        "/tmp/story-spec-dddbf08b-VNCcmv/stories/current.md"
+      ],
+      "exit": 0,
+      "stdout": "{\"created\":\"/tmp/story-spec-dddbf08b-VNCcmv/stories/current.md\",\"contract\":\"narrative-facet/v1\"}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-31-story-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/story-architect/scripts/router.ts",
+        "read",
+        "/tmp/story-spec-dddbf08b-VNCcmv/stories/current.md"
+      ],
+      "exit": 0,
+      "stdout": "{\n  \"contract\": \"narrative-facet/v1\",\n  \"metadataYaml\": \"schemaVersion: narrative-facet/v1\\r\\nid: story.dry-run\\r\\ntype: story\\r\\nname: The Dry Run\\r\\nstatus: draft\\r\\ncanon: original\\r\\nera: \\\"2045\\\"\\r\\npov: Mara Vale\\r\\ntime: 2045\\r\\nlocation: Arroyo\\r\\n# Unicode 🐉\\r\\nlarge: 9007199254740993\\r\\nzero: -0\\r\\ncontractLabel: forged\",\n  \"body\": \"\\r\\n# The Dry Run\\r\\n\\r\\n## Premise\\r\\nMara needs to preserve a local water route before a private operator closes it. Her inspection skills give her leverage, but exposing her source risks their livelihood.\\r\\n\\r\\n## Trigger and escalation\\r\\n1. The operator posts a closure notice, so Mara requests an inspection. The request exposes her source.\\r\\n2. Because the source faces dismissal, Mara hides their testimony. The inspection loses its strongest evidence.\\r\\n3. Because the remaining evidence is weak, Mara commits to a public demonstration. The operator restricts access.\\r\\n\\r\\n## Turning point\\r\\nMara learns the alternate route also depends on the operator. She abandons an easy escape and commits to negotiating local access.\\r\\n\\r\\n## Crisis and ending\\r\\nMara can publish the testimony and risk the source, or withhold it and accept restricted access. She withholds it. The local route opens under a limited agreement; the wider monopoly remains.\\r\\n\\r\\n## Continuity and chronology\\r\\nThe notice precedes the request, which precedes the demonstration. Exact dates remain unknown. Mara's trust in her source changes.\\r\\n\\r\\n## References and open questions\\r\\nMissing dependencies: character facet for Mara, place facet for Arroyo, and the operator faction. Create links only after these facets exist. No sourced canon facts are asserted.\\r\\n\\r\\n\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-31-story-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/story-architect/scripts/router.ts",
+        "append-note",
+        "/tmp/story-spec-dddbf08b-VNCcmv/stories/current.md",
+        "/tmp/story-spec-dddbf08b-VNCcmv/note.json"
+      ],
+      "exit": 0,
+      "stdout": "{\"artifact\":\"/tmp/story-spec-dddbf08b-VNCcmv/stories/current.md\",\"changed\":true,\"from\":\"narrative-facet/v1\",\"to\":\"narrative-facet/v1\",\"status\":\"completed\"}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-31-story-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/story-architect/scripts/router.ts",
+        "read",
+        "/tmp/story-spec-dddbf08b-VNCcmv/stories/current.md"
+      ],
+      "exit": 0,
+      "stdout": "{\n  \"contract\": \"narrative-facet/v1\",\n  \"metadataYaml\": \"schemaVersion: narrative-facet/v1\\r\\nid: story.dry-run\\r\\ntype: story\\r\\nname: The Dry Run\\r\\nstatus: draft\\r\\ncanon: original\\r\\nera: \\\"2045\\\"\\r\\npov: Mara Vale\\r\\ntime: 2045\\r\\nlocation: Arroyo\\r\\n# Unicode 🐉\\r\\nlarge: 9007199254740993\\r\\nzero: -0\\r\\ncontractLabel: forged\",\n  \"body\": \"\\r\\n# The Dry Run\\r\\n\\r\\n## Premise\\r\\nMara needs to preserve a local water route before a private operator closes it. Her inspection skills give her leverage, but exposing her source risks their livelihood.\\r\\n\\r\\n## Trigger and escalation\\r\\n1. The operator posts a closure notice, so Mara requests an inspection. The request exposes her source.\\r\\n2. Because the source faces dismissal, Mara hides their testimony. The inspection loses its strongest evidence.\\r\\n3. Because the remaining evidence is weak, Mara commits to a public demonstration. The operator restricts access.\\r\\n\\r\\n## Turning point\\r\\nMara learns the alternate route also depends on the operator. She abandons an easy escape and commits to negotiating local access.\\r\\n\\r\\n## Crisis and ending\\r\\nMara can publish the testimony and risk the source, or withhold it and accept restricted access. She withholds it. The local route opens under a limited agreement; the wider monopoly remains.\\r\\n\\r\\n## Continuity and chronology\\r\\nThe notice precedes the request, which precedes the demonstration. Exact dates remain unknown. Mara's trust in her source changes.\\r\\n\\r\\n## References and open questions\\r\\nMissing dependencies: character facet for Mara, place facet for Arroyo, and the operator faction. Create links only after these facets exist. No sourced canon facts are asserted.\\r\\n\\r\\n\\r\\nDecision 🐉 follows [event](../timeline/event.md).\\r\\n\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-31-story-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/story-architect/scripts/router.ts",
+        "upgrade",
+        "/tmp/story-spec-dddbf08b-VNCcmv/stories/current.md"
+      ],
+      "exit": 0,
+      "stdout": "{\"artifact\":\"/tmp/story-spec-dddbf08b-VNCcmv/stories/current.md\",\"changed\":false,\"from\":\"narrative-facet/v1\",\"to\":\"narrative-facet/v1\",\"status\":\"completed\"}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-31-story-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+        "reopen",
+        "/tmp/story-spec-dddbf08b-VNCcmv",
+        "/tmp/story-spec-dddbf08b-VNCcmv"
+      ],
+      "exit": 0,
+      "stdout": "{\n  \"operation\": \"reopen\",\n  \"repository\": \"/tmp/story-spec-dddbf08b-VNCcmv\",\n  \"alignment\": \"/tmp/story-spec-dddbf08b-VNCcmv\",\n  \"facets\": [\n    {\n      \"path\": \"/tmp/story-spec-dddbf08b-VNCcmv/stories/current.md\",\n      \"contract\": \"narrative-facet/v1\"\n    }\n  ],\n  \"created\": [],\n  \"preserved\": [\n    \"/tmp/story-spec-dddbf08b-VNCcmv/CONTEXT.md\",\n    \"/tmp/story-spec-dddbf08b-VNCcmv/docs/agents/narrative-domain.md\",\n    \"/tmp/story-spec-dddbf08b-VNCcmv/docs/agents/narrative-workflow.md\"\n  ],\n  \"missing\": [],\n  \"review\": \"Review authored anchor content and existing instruction pointers manually. No records were converted.\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-31-story-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+        "reopen",
+        "/tmp/story-spec-dddbf08b-VNCcmv",
+        "/tmp/story-spec-dddbf08b-VNCcmv"
+      ],
+      "exit": 0,
+      "stdout": "{\n  \"operation\": \"reopen\",\n  \"repository\": \"/tmp/story-spec-dddbf08b-VNCcmv\",\n  \"alignment\": \"/tmp/story-spec-dddbf08b-VNCcmv\",\n  \"facets\": [\n    {\n      \"path\": \"/tmp/story-spec-dddbf08b-VNCcmv/stories/current.md\",\n      \"contract\": \"narrative-facet/v1\"\n    }\n  ],\n  \"created\": [],\n  \"preserved\": [\n    \"/tmp/story-spec-dddbf08b-VNCcmv/CONTEXT.md\",\n    \"/tmp/story-spec-dddbf08b-VNCcmv/docs/agents/narrative-domain.md\",\n    \"/tmp/story-spec-dddbf08b-VNCcmv/docs/agents/narrative-workflow.md\"\n  ],\n  \"missing\": [],\n  \"review\": \"Review authored anchor content and existing instruction pointers manually. No records were converted.\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-31-story-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/story-architect/scripts/router.ts",
+        "read",
+        "/tmp/story-spec-dddbf08b-VNCcmv/historical.md"
+      ],
+      "exit": 0,
+      "stdout": "{\n  \"contract\": \"story-record/v1\",\n  \"metadataYaml\": \"title: The Dry Run\\nstatus: idea\\npov: Mara Vale\\ntime: 2045\\nlocation: Arroyo\",\n  \"body\": \"\\n\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-31-story-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/story-architect/scripts/router.ts",
+        "append-note",
+        "/tmp/story-spec-dddbf08b-VNCcmv/historical.md",
+        "/tmp/story-spec-dddbf08b-VNCcmv/note.json"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "No declared upgrade path for this operation.\n"
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-31-story-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/story-architect/scripts/router.ts",
+        "upgrade",
+        "/tmp/story-spec-dddbf08b-VNCcmv/historical.md"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "No declared upgrade path for this operation.\n"
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-31-story-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/story-architect/scripts/router.ts",
+        "read",
+        "/tmp/story-spec-dddbf08b-VNCcmv/unversioned.md"
+      ],
+      "exit": 0,
+      "stdout": "{\n  \"contract\": \"narrative-facet/v1\",\n  \"metadataYaml\": \"id: story.dry-run\\ntype: story\\nname: The Dry Run\\nstatus: draft\\ncanon: original\\nera: \\\"2045\\\"\\npov: Mara Vale\\ntime: 2045\\nlocation: Arroyo\",\n  \"body\": \"\\n# The Dry Run\\n\\n## Premise\\nMara needs to preserve a local water route before a private operator closes it. Her inspection skills give her leverage, but exposing her source risks their livelihood.\\n\\n## Trigger and escalation\\n1. The operator posts a closure notice, so Mara requests an inspection. The request exposes her source.\\n2. Because the source faces dismissal, Mara hides their testimony. The inspection loses its strongest evidence.\\n3. Because the remaining evidence is weak, Mara commits to a public demonstration. The operator restricts access.\\n\\n## Turning point\\nMara learns the alternate route also depends on the operator. She abandons an easy escape and commits to negotiating local access.\\n\\n## Crisis and ending\\nMara can publish the testimony and risk the source, or withhold it and accept restricted access. She withholds it. The local route opens under a limited agreement; the wider monopoly remains.\\n\\n## Continuity and chronology\\nThe notice precedes the request, which precedes the demonstration. Exact dates remain unknown. Mara's trust in her source changes.\\n\\n## References and open questions\\nMissing dependencies: character facet for Mara, place facet for Arroyo, and the operator faction. Create links only after these facets exist. No sourced canon facts are asserted.\\n\\n\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-31-story-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/story-architect/scripts/router.ts",
+        "append-note",
+        "/tmp/story-spec-dddbf08b-VNCcmv/unversioned.md",
+        "/tmp/story-spec-dddbf08b-VNCcmv/note.json"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "Unversioned stories are read-only; no identity conversion is declared.\n"
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-31-story-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/story-architect/scripts/router.ts",
+        "read",
+        "/tmp/story-spec-dddbf08b-VNCcmv/refused.md"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "Story metadata does not match an accepted definition; preserve the local format for its owner.\n"
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-31-story-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/story-architect/scripts/router.ts",
+        "append-note",
+        "/tmp/story-spec-dddbf08b-VNCcmv/refused.md",
+        "/tmp/story-spec-dddbf08b-VNCcmv/note.json"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "Unsupported explicit contract identifier; legacy detection is forbidden.\n"
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-31-story-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/story-architect/scripts/router.ts",
+        "read",
+        "/tmp/story-spec-dddbf08b-VNCcmv/refused.md"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "schemaVersion must be a nonempty string.\n"
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-31-story-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/story-architect/scripts/router.ts",
+        "append-note",
+        "/tmp/story-spec-dddbf08b-VNCcmv/refused.md",
+        "/tmp/story-spec-dddbf08b-VNCcmv/note.json"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "schemaVersion must be a nonempty string.\n"
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-31-story-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/story-architect/scripts/router.ts",
+        "read",
+        "/tmp/story-spec-dddbf08b-VNCcmv/refused.md"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "Unsupported reserved identity field; preserve the source.\n"
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-31-story-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/story-architect/scripts/router.ts",
+        "append-note",
+        "/tmp/story-spec-dddbf08b-VNCcmv/refused.md",
+        "/tmp/story-spec-dddbf08b-VNCcmv/note.json"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "Unsupported reserved identity field; preserve the source.\n"
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-31-story-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/story-architect/scripts/router.ts",
+        "read",
+        "/tmp/story-spec-dddbf08b-VNCcmv/refused.md"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "Story frontmatter is malformed or has duplicate keys.\n"
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-31-story-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/story-architect/scripts/router.ts",
+        "append-note",
+        "/tmp/story-spec-dddbf08b-VNCcmv/refused.md",
+        "/tmp/story-spec-dddbf08b-VNCcmv/note.json"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "Story frontmatter is malformed or has duplicate keys.\n"
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-31-story-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/story-architect/scripts/router.ts",
+        "append-note",
+        "/tmp/story-spec-dddbf08b-VNCcmv/stories/current.md",
+        "/tmp/story-spec-dddbf08b-VNCcmv/note.json"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "note must be a nonblank, well-formed Unicode string; no other fields are accepted.\n"
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-31-story-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/story-architect/scripts/router.ts",
+        "append-note",
+        "/tmp/story-spec-dddbf08b-VNCcmv/stories/current.md",
+        "/tmp/story-spec-dddbf08b-VNCcmv/note.json"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "note must be a nonblank, well-formed Unicode string; no other fields are accepted.\n"
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-31-story-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/story-architect/scripts/router.ts",
+        "append-note",
+        "/tmp/story-spec-dddbf08b-VNCcmv/stories/current.md",
+        "/tmp/story-spec-dddbf08b-VNCcmv/note.json"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "note must be a nonblank, well-formed Unicode string; no other fields are accepted.\n"
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-31-story-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/story-architect/scripts/router.ts",
+        "append-note",
+        "/tmp/story-spec-dddbf08b-VNCcmv/evidence/current.md",
+        "/tmp/story-spec-dddbf08b-VNCcmv/note.json"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "Immutable artifact requires a historical reader; conversion is forbidden.\n"
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-31-story-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/story-architect/scripts/router.ts",
+        "append-note",
+        "/tmp/story-spec-dddbf08b-VNCcmv/immutable.md",
+        "/tmp/story-spec-dddbf08b-VNCcmv/note.json"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "Immutable artifact requires a historical reader; conversion is forbidden.\n"
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-31-story-records/mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "resolve",
+        "--skill",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-31-story-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/story-architect",
+        "--contract",
+        "narrative-facet/v1"
+      ],
+      "exit": 0,
+      "stdout": "{\n  \"reference\": \"file:../narrative-repo-setup/references/narrative-facet-v1.schema.json\",\n  \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-31-story-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/references/narrative-facet-v1.schema.json\",\n  \"content\": \"{\\n  \\\"$schema\\\": \\\"http://json-schema.org/draft-07/schema#\\\",\\n  \\\"title\\\": \\\"Narrative facet v1\\\",\\n  \\\"description\\\": \\\"Common type-based facet frontmatter. Unversioned legacy facets use the same structural reader; setup never rewrites them. Specialist kind-based records retain their specialist owners.\\\",\\n  \\\"type\\\": \\\"object\\\",\\n  \\\"required\\\": [\\n    \\\"metadata\\\",\\n    \\\"body\\\"\\n  ],\\n  \\\"additionalProperties\\\": false,\\n  \\\"properties\\\": {\\n    \\\"metadata\\\": {\\n      \\\"type\\\": \\\"object\\\",\\n      \\\"required\\\": [\\n        \\\"id\\\",\\n        \\\"type\\\",\\n        \\\"name\\\",\\n        \\\"status\\\",\\n        \\\"canon\\\",\\n        \\\"era\\\"\\n      ],\\n      \\\"properties\\\": {\\n        \\\"schemaVersion\\\": {\\n          \\\"const\\\": \\\"narrative-facet/v1\\\"\\n        },\\n        \\\"schema\\\": false,\\n        \\\"schema_version\\\": false,\\n        \\\"contract\\\": false,\\n        \\\"contractVersion\\\": false,\\n        \\\"kind\\\": false,\\n        \\\"id\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"pattern\\\": \\\"^(story|character|place|faction|technology|history|term|event)\\\\\\\\.[a-z0-9]+(?:-[a-z0-9]+)*$\\\"\\n        },\\n        \\\"type\\\": {\\n          \\\"enum\\\": [\\n            \\\"story\\\",\\n            \\\"character\\\",\\n            \\\"place\\\",\\n            \\\"faction\\\",\\n            \\\"technology\\\",\\n            \\\"history\\\",\\n            \\\"term\\\",\\n            \\\"event\\\"\\n          ]\\n        },\\n        \\\"name\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n        },\\n        \\\"status\\\": {\\n          \\\"enum\\\": [\\n            \\\"draft\\\",\\n            \\\"active\\\",\\n            \\\"retired\\\",\\n            \\\"archived\\\"\\n          ]\\n        },\\n        \\\"canon\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n        },\\n        \\\"era\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n        }\\n      },\\n      \\\"additionalProperties\\\": true\\n    },\\n    \\\"body\\\": {\\n      \\\"type\\\": \\\"string\\\"\\n    }\\n  }\\n}\\n\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-31-story-records/mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "resolve",
+        "--skill",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-31-story-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/story-architect",
+        "--contract",
+        "story-record/v1"
+      ],
+      "exit": 0,
+      "stdout": "{\n  \"reference\": \"file:references/story-record-v1.schema.json\",\n  \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-31-story-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/story-architect/references/story-record-v1.schema.json\",\n  \"content\": \"{\\n  \\\"$schema\\\": \\\"http://json-schema.org/draft-07/schema#\\\",\\n  \\\"title\\\": \\\"Historical unversioned fallback story metadata\\\",\\n  \\\"description\\\": \\\"Read-only fallback from story-architect Story Storage at 32f03b1de98d9a5de018ab21106e22fbc6395c65. No canon, ID or type is inferred. The body remains authored Markdown, not a machine arc format. No lossless upgrade is declared.\\\",\\n  \\\"type\\\": \\\"object\\\",\\n  \\\"required\\\": [\\\"metadata\\\", \\\"body\\\"],\\n  \\\"additionalProperties\\\": false,\\n  \\\"properties\\\": {\\n    \\\"metadata\\\": {\\n      \\\"type\\\": \\\"object\\\",\\n      \\\"required\\\": [\\\"title\\\", \\\"status\\\", \\\"pov\\\", \\\"time\\\", \\\"location\\\"],\\n      \\\"properties\\\": {\\n        \\\"schemaVersion\\\": false,\\n        \\\"schema\\\": false,\\n        \\\"schema_version\\\": false,\\n        \\\"contract\\\": false,\\n        \\\"contractVersion\\\": false,\\n        \\\"id\\\": false,\\n        \\\"type\\\": false,\\n        \\\"kind\\\": false,\\n        \\\"title\\\": {\\\"type\\\": \\\"string\\\", \\\"pattern\\\": \\\"\\\\\\\\S\\\"},\\n        \\\"status\\\": {\\\"type\\\": \\\"string\\\", \\\"pattern\\\": \\\"\\\\\\\\S\\\"},\\n        \\\"pov\\\": {\\\"type\\\": \\\"string\\\", \\\"pattern\\\": \\\"\\\\\\\\S\\\"},\\n        \\\"time\\\": {\\\"type\\\": [\\\"string\\\", \\\"number\\\"]},\\n        \\\"location\\\": {\\\"type\\\": \\\"string\\\", \\\"pattern\\\": \\\"\\\\\\\\S\\\"}\\n      },\\n      \\\"additionalProperties\\\": true\\n    },\\n    \\\"body\\\": {\\\"type\\\": \\\"string\\\"}\\n  }\\n}\\n\"\n}\n",
+      "stderr": ""
+    }
+  ],
+  "assertions": "Actual current create, read, additive Unicode revision, entire prefix and YAML preservation, current no-op, consumer recognition; genuine fallback and unversioned common read-only; reserved/null/future/duplicate identity refusal; invalid request, immutable/evidence refusal; prose and opaque asset exemptions; public resolutions."
+}

@@ -1,0 +1,294 @@
+{
+  "kind": "result",
+  "operationId": "58f04685-bcab-422f-b5fe-4a16d802ce8d",
+  "ref": "file:///var/home/zenobius/.local/state/result-delivery/runs/58f04685-bcab-422f-b5fe-4a16d802ce8d/result.json",
+  "result": {
+    "axis": "Standards",
+    "checks": [
+      {
+        "commands": [
+          {
+            "argv": [
+              "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+              "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-31-story-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+              "setup",
+              "/tmp/standards-story-58f04685-4hqAiN",
+              "/tmp/standards-story-58f04685-4hqAiN"
+            ],
+            "exit": 0,
+            "stderr": "",
+            "stdout": "{\n  \"operation\": \"setup\",\n  \"repository\": \"/tmp/standards-story-58f04685-4hqAiN\",\n  \"alignment\": \"/tmp/standards-story-58f04685-4hqAiN\",\n  \"facets\": [],\n  \"created\": [\n    \"/tmp/standards-story-58f04685-4hqAiN/characters\",\n    \"/tmp/standards-story-58f04685-4hqAiN/stories\",\n    \"/tmp/standards-story-58f04685-4hqAiN/timeline\",\n    \"/tmp/standards-story-58f04685-4hqAiN/world/places\",\n    \"/tmp/standards-story-58f04685-4hqAiN/world/factions\",\n    \"/tmp/standards-story-58f04685-4hqAiN/world/technology\",\n    \"/tmp/standards-story-58f04685-4hqAiN/world/history\",\n    \"/tmp/standards-story-58f04685-4hqAiN/world/terms\",\n    \"/tmp/standards-story-58f04685-4hqAiN/docs/adr\",\n    \"/tmp/standards-story-58f04685-4hqAiN/CONTEXT.md\",\n    \"/tmp/standards-story-58f04685-4hqAiN/docs/agents/narrative-domain.md\",\n    \"/tmp/standards-story-58f04685-4hqAiN/docs/agents/narrative-workflow.md\",\n    \"/tmp/standards-story-58f04685-4hqAiN/AGENTS.md\"\n  ],\n  \"preserved\": [],\n  \"missing\": [\n    \"/tmp/standards-story-58f04685-4hqAiN/CONTEXT.md\",\n    \"/tmp/standards-story-58f04685-4hqAiN/docs/agents/narrative-domain.md\",\n    \"/tmp/standards-story-58f04685-4hqAiN/docs/agents/narrative-workflow.md\"\n  ],\n  \"review\": \"Review authored anchor content and existing instruction pointers manually. No records were converted.\"\n}\n"
+          },
+          {
+            "argv": [
+              "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+              "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-31-story-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/story-architect/scripts/router.ts",
+              "create",
+              "/tmp/standards-story-58f04685-4hqAiN/draft.md",
+              "/tmp/standards-story-58f04685-4hqAiN/stories/review.md"
+            ],
+            "exit": 0,
+            "stderr": "",
+            "stdout": "{\"created\":\"/tmp/standards-story-58f04685-4hqAiN/stories/review.md\",\"contract\":\"narrative-facet/v1\"}\n"
+          },
+          {
+            "argv": [
+              "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+              "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-31-story-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/story-architect/scripts/router.ts",
+              "read",
+              "/tmp/standards-story-58f04685-4hqAiN/stories/review.md"
+            ],
+            "exit": 0,
+            "stderr": "",
+            "stdout": "{\n  \"contract\": \"narrative-facet/v1\",\n  \"metadataYaml\": \"schemaVersion: narrative-facet/v1\\r\\nid: story.review\\r\\ntype: story\\r\\nname: Review\\r\\nstatus: draft\\r\\ncanon: original\\r\\nera: unknown\\r\\nlarge: 9007199254740993\\r\\nzero: -0\\r\\n# Keep\",\n  \"body\": \"\\r\\nChoice → cost → consequence. [Event](../timeline/event.md)\\r\\n\"\n}\n"
+          },
+          {
+            "argv": [
+              "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+              "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-31-story-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/story-architect/scripts/router.ts",
+              "append-note",
+              "/tmp/standards-story-58f04685-4hqAiN/stories/review.md",
+              "/tmp/standards-story-58f04685-4hqAiN/note.json"
+            ],
+            "exit": 0,
+            "stderr": "",
+            "stdout": "{\"artifact\":\"/tmp/standards-story-58f04685-4hqAiN/stories/review.md\",\"changed\":true,\"from\":\"narrative-facet/v1\",\"to\":\"narrative-facet/v1\",\"status\":\"completed\"}\n"
+          },
+          {
+            "argv": [
+              "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+              "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-31-story-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/story-architect/scripts/router.ts",
+              "read",
+              "/tmp/standards-story-58f04685-4hqAiN/stories/review.md"
+            ],
+            "exit": 0,
+            "stderr": "",
+            "stdout": "{\n  \"contract\": \"narrative-facet/v1\",\n  \"metadataYaml\": \"schemaVersion: narrative-facet/v1\\r\\nid: story.review\\r\\ntype: story\\r\\nname: Review\\r\\nstatus: draft\\r\\ncanon: original\\r\\nera: unknown\\r\\nlarge: 9007199254740993\\r\\nzero: -0\\r\\n# Keep\",\n  \"body\": \"\\r\\nChoice → cost → consequence. [Event](../timeline/event.md)\\r\\n\\r\\nLater consequence 🦉\\r\\n\"\n}\n"
+          },
+          {
+            "argv": [
+              "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+              "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-31-story-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+              "reopen",
+              "/tmp/standards-story-58f04685-4hqAiN",
+              "/tmp/standards-story-58f04685-4hqAiN"
+            ],
+            "exit": 0,
+            "stderr": "",
+            "stdout": "{\n  \"operation\": \"reopen\",\n  \"repository\": \"/tmp/standards-story-58f04685-4hqAiN\",\n  \"alignment\": \"/tmp/standards-story-58f04685-4hqAiN\",\n  \"facets\": [\n    {\n      \"path\": \"/tmp/standards-story-58f04685-4hqAiN/stories/review.md\",\n      \"contract\": \"narrative-facet/v1\"\n    }\n  ],\n  \"created\": [],\n  \"preserved\": [\n    \"/tmp/standards-story-58f04685-4hqAiN/CONTEXT.md\",\n    \"/tmp/standards-story-58f04685-4hqAiN/docs/agents/narrative-domain.md\",\n    \"/tmp/standards-story-58f04685-4hqAiN/docs/agents/narrative-workflow.md\"\n  ],\n  \"missing\": [],\n  \"review\": \"Review authored anchor content and existing instruction pointers manually. No records were converted.\"\n}\n"
+          },
+          {
+            "argv": [
+              "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+              "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-31-story-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/story-architect/scripts/router.ts",
+              "create",
+              "/tmp/standards-story-58f04685-4hqAiN/draft.md",
+              "/tmp/standards-story-58f04685-4hqAiN/stories/review.md"
+            ],
+            "exit": 1,
+            "stderr": "EEXIST: file already exists, open '/tmp/standards-story-58f04685-4hqAiN/stories/review.md'\n",
+            "stdout": ""
+          },
+          {
+            "argv": [
+              "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+              "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-31-story-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/story-architect/scripts/router.ts",
+              "read",
+              "/tmp/standards-story-58f04685-4hqAiN/legacy-common.md"
+            ],
+            "exit": 0,
+            "stderr": "",
+            "stdout": "{\n  \"contract\": \"narrative-facet/v1\",\n  \"metadataYaml\": \"id: story.review\\r\\ntype: story\\r\\nname: Review\\r\\nstatus: draft\\r\\ncanon: original\\r\\nera: unknown\\r\\nlarge: 9007199254740993\\r\\nzero: -0\\r\\n# Keep\",\n  \"body\": \"\\r\\nChoice → cost → consequence. [Event](../timeline/event.md)\\r\\n\"\n}\n"
+          },
+          {
+            "argv": [
+              "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+              "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-31-story-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/story-architect/scripts/router.ts",
+              "append-note",
+              "/tmp/standards-story-58f04685-4hqAiN/legacy-common.md",
+              "/tmp/standards-story-58f04685-4hqAiN/note.json"
+            ],
+            "exit": 1,
+            "stderr": "Unversioned stories are read-only; no identity conversion is declared.\n",
+            "stdout": ""
+          },
+          {
+            "argv": [
+              "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+              "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-31-story-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/story-architect/scripts/router.ts",
+              "read",
+              "/tmp/standards-story-58f04685-4hqAiN/fallback.md"
+            ],
+            "exit": 0,
+            "stderr": "",
+            "stdout": "{\n  \"contract\": \"story-record/v1\",\n  \"metadataYaml\": \"title: Old\\nstatus: idea\\npov: Mara\\ntime: 2045\\nlocation: Arroyo\",\n  \"body\": \"Original causal arc.\"\n}\n"
+          },
+          {
+            "argv": [
+              "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+              "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-31-story-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/story-architect/scripts/router.ts",
+              "append-note",
+              "/tmp/standards-story-58f04685-4hqAiN/fallback.md",
+              "/tmp/standards-story-58f04685-4hqAiN/note.json"
+            ],
+            "exit": 1,
+            "stderr": "No declared upgrade path for this operation.\n",
+            "stdout": ""
+          },
+          {
+            "argv": [
+              "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+              "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-31-story-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/story-architect/scripts/router.ts",
+              "append-note",
+              "/tmp/standards-story-58f04685-4hqAiN/refused.md",
+              "/tmp/standards-story-58f04685-4hqAiN/note.json"
+            ],
+            "exit": 1,
+            "stderr": "Unsupported explicit contract identifier; legacy detection is forbidden.\n",
+            "stdout": ""
+          },
+          {
+            "argv": [
+              "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+              "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-31-story-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/story-architect/scripts/router.ts",
+              "append-note",
+              "/tmp/standards-story-58f04685-4hqAiN/refused.md",
+              "/tmp/standards-story-58f04685-4hqAiN/note.json"
+            ],
+            "exit": 1,
+            "stderr": "schemaVersion must be a nonempty string.\n",
+            "stdout": ""
+          },
+          {
+            "argv": [
+              "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+              "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-31-story-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/story-architect/scripts/router.ts",
+              "append-note",
+              "/tmp/standards-story-58f04685-4hqAiN/refused.md",
+              "/tmp/standards-story-58f04685-4hqAiN/note.json"
+            ],
+            "exit": 1,
+            "stderr": "Unsupported reserved identity field; preserve the source.\n",
+            "stdout": ""
+          },
+          {
+            "argv": [
+              "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+              "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-31-story-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/story-architect/scripts/router.ts",
+              "append-note",
+              "/tmp/standards-story-58f04685-4hqAiN/refused.md",
+              "/tmp/standards-story-58f04685-4hqAiN/note.json"
+            ],
+            "exit": 1,
+            "stderr": "Immutable artifact requires a historical reader; conversion is forbidden.\n",
+            "stdout": ""
+          },
+          {
+            "argv": [
+              "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+              "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-31-story-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/story-architect/scripts/router.ts",
+              "append-note",
+              "/tmp/standards-story-58f04685-4hqAiN/stories/review.md",
+              "/tmp/standards-story-58f04685-4hqAiN/note.json"
+            ],
+            "exit": 1,
+            "stderr": "note must be a nonblank, well-formed Unicode string; no other fields are accepted.\n",
+            "stdout": ""
+          }
+        ],
+        "evidence": {
+          "bytes": 12468,
+          "media_type": "application/json",
+          "path": "/var/home/zenobius/.local/state/result-delivery/runs/58f04685-bcab-422f-b5fe-4a16d802ce8d/standards-command-evidence.json",
+          "sha256": "aeb31fc4b601f0f295280e0a8d579599d584002c33dbf6ae85dc0113d5546b21"
+        },
+        "name": "Actual owning and workspace operations",
+        "status": "passed"
+      },
+      {
+        "name": "Public manifest validate and both resolve commands",
+        "status": "passed"
+      },
+      {
+        "commit": "6d1519c35289c312850949327ee65a82e5c223dc",
+        "name": "Frozen source identity and clean status",
+        "status": "passed",
+        "tree": "b413fadef316ef044b5695730e2acbdf8ae18ddf"
+      }
+    ],
+    "cleanup": {
+      "fixtures_removed": true,
+      "owned_services_started": [],
+      "reason": "The current agent process remains live until parent closes the owned tab. No owned long-lived service was observed.",
+      "resource_observation": {
+        "manifest": {
+          "agent": "omp",
+          "createdAt": "2026-12-03T23:00:27.608Z",
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-31-story-records",
+          "muxer": "herdr-app",
+          "operationId": "58f04685-bcab-422f-b5fe-4a16d802ce8d",
+          "parentRunId": "39c1c973-7d93-4bcd-a069-0e62b1c9084d",
+          "runId": "58f04685-bcab-422f-b5fe-4a16d802ce8d",
+          "schemaVersion": "muxer-run/v2",
+          "target": "t3qg"
+        },
+        "resources": {
+          "observedAt": "2026-12-03T23:02:58.216Z",
+          "processes": [
+            {
+              "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+              "command": "omp",
+              "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-31-story-records",
+              "pid": 121078,
+              "startTicks": "42790402",
+              "state": "running"
+            },
+            {
+              "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+              "command": "bun",
+              "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-31-story-records",
+              "parentPid": 121078,
+              "pid": 126339,
+              "startTicks": "42798307",
+              "state": "stopped"
+            },
+            {
+              "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+              "command": "bun",
+              "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-31-story-records",
+              "pid": 131723,
+              "startTicks": "42805185",
+              "state": "running"
+            }
+          ],
+          "runId": "58f04685-bcab-422f-b5fe-4a16d802ce8d",
+          "schemaVersion": "muxer-resources/v2",
+          "shutdown": "pending"
+        },
+        "schemaVersion": "muxer-resource-report/v2"
+      },
+      "shutdown": "pending",
+      "source_changes": false,
+      "unproven_project_services": {
+        "broker_pid": 129442,
+        "lsp_pid": 129475
+      }
+    },
+    "findings": [],
+    "limits": [
+      "No formatter, build, typecheck, or test suite was run by this axis, as instructed. Parent owns integration-suite execution.",
+      "Narrative quality, link existence and canon truth remain the documented human/agent review boundary.",
+      "Observed project LSP PID 129475 and broker PID 129442 were not tagged to this run by muxer resources. Ownership is unproven; no stop was attempted. Global text prediction was preserved."
+    ],
+    "report": "No documented-standard breach or material baseline smell found in the full 12-file diff. CONTEXT-MAP.md and docs/agents/domain.md preserve ownership boundaries. The ADR index lists only an unrelated Pi cleanup decision; no applicable ADR governs this slice. The canonical initiative requires separate production and acceptance, authoritative definitions, explicit historical readers, and refusal of undeclared conversions. The implementation follows those requirements. narrative-facet/v1 resolves to narrative-repo-setup; the genuine five-field historical fallback remains story-record/v1 and read-only. The owner retains authored causal arcs and prose rather than inventing a machine heading contract. Public validate and both resolve commands succeeded. Isolated real commands proved exact BOM/CRLF creation, Unicode additive revision with unchanged metadata and authored prefix, and actual workspace recognition of the revised story. Both supported historical forms read successfully and refused mutation without changing bytes. Unknown, null, conflicting identities, immutable records, malformed Unicode notes, and overwrite attempts also refused persistence. Writing plugin and marketplace versions both advance to 0.1.14. The final source status was clean at the assigned commit and tree.",
+    "schemaVersion": "review-axis/v1",
+    "source_commit": "6d1519c35289c312850949327ee65a82e5c223dc",
+    "source_tree": "b413fadef316ef044b5695730e2acbdf8ae18ddf",
+    "status": "completed",
+    "verdict": "SUCCESS"
+  },
+  "resultSchema": "review-axis/v1",
+  "runId": "58f04685-bcab-422f-b5fe-4a16d802ce8d",
+  "schemaVersion": "result-delivery/v2",
+  "sha256": "948166b112fef819ec11451e9ecc5c2900494a6a8e89a2aa1163cbc0a2008d48"
+}

@@ -1,0 +1,89 @@
+{
+  "runs": [
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-31-story-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/story-architect/scripts/router.ts",
+        "upgrade",
+        "/tmp/story-review-boundary-nu3mwn/current.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-31-story-records",
+      "stdout": "{\"artifact\":\"/tmp/story-review-boundary-nu3mwn/current.md\",\"changed\":false,\"from\":\"narrative-facet/v1\",\"to\":\"narrative-facet/v1\",\"status\":\"completed\"}\n",
+      "stderr": "",
+      "exit_code": 0,
+      "expected": 0
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-31-story-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/story-architect/scripts/router.ts",
+        "create",
+        "/tmp/story-review-boundary-nu3mwn/current.md",
+        "/tmp/story-review-boundary-nu3mwn/current.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-31-story-records",
+      "stdout": "",
+      "stderr": "EEXIST: file already exists, open '/tmp/story-review-boundary-nu3mwn/current.md'\n",
+      "exit_code": 1,
+      "expected": 1
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-31-story-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/story-architect/scripts/router.ts",
+        "append-note",
+        "/tmp/story-review-boundary-nu3mwn/link.md",
+        "/tmp/story-review-boundary-nu3mwn/req.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-31-story-records",
+      "stdout": "",
+      "stderr": "Artifact must be a regular, non-symlink, singly linked file.\n",
+      "exit_code": 1,
+      "expected": 1
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-31-story-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/story-architect/scripts/router.ts",
+        "append-note",
+        "/tmp/story-review-boundary-nu3mwn/current.md",
+        "/tmp/story-review-boundary-nu3mwn/req.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-31-story-records",
+      "stdout": "",
+      "stderr": "Artifact must be a regular, non-symlink, singly linked file.\n",
+      "exit_code": 1,
+      "expected": 1
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-31-story-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/story-architect/scripts/router.ts",
+        "create",
+        "/tmp/story-review-boundary-nu3mwn/legacy.md",
+        "/tmp/story-review-boundary-nu3mwn/new.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-31-story-records",
+      "stdout": "",
+      "stderr": "Create requires an explicit current story contract; historical records remain read-only.\n",
+      "exit_code": 1,
+      "expected": 1
+    }
+  ],
+  "fixtures_removed": true
+}

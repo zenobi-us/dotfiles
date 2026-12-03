@@ -57,3 +57,7 @@ Native child session: `01a23e0a-1583-7622-9d9e-b738d7b3fa6a`; pane: `t3qc`; assi
 
 See [implementation report](../evidence/implementation-0002/implementation-report.json), [resource observation](../evidence/implementation-0002/resources-after-service-stop.json), and [start receipt](../../events/start-0001.yaml). The result receipt is `events/implementation-0002.yaml`.
 
+
+## Latest accepted source review
+
+SUCCESS for `6d1519c35289c312850949327ee65a82e5c223dc` / tree `b413fadef316ef044b5695730e2acbdf8ae18ddf`. [Independent review](../artifacts/reviews/review-review-0005.md); [parent completion](../events/review-complete-0006.yaml). All six original criteria were independently assessed. Actual story/workspace commands passed; all allocated review processes stopped. Integration is not yet complete.

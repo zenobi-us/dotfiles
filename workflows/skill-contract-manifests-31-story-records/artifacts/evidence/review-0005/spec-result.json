@@ -1,0 +1,133 @@
+{
+  "kind": "result",
+  "operationId": "dddbf08b-3f0b-42c8-8ef5-689159b0f149",
+  "ref": "file:///var/home/zenobius/.local/state/result-delivery/runs/dddbf08b-3f0b-42c8-8ef5-689159b0f149/result.json",
+  "result": {
+    "axis": "Spec",
+    "checks": [
+      {
+        "command_count": 28,
+        "evidence": {
+          "bytes": 28953,
+          "media_type": "application/json",
+          "path": "/var/home/zenobius/.local/state/result-delivery/runs/dddbf08b-3f0b-42c8-8ef5-689159b0f149/spec-smoke.json",
+          "sha256": "ffa0d609a558a1031762055e17da564cdcc0e71ffdc0a237dc4184880186173b"
+        },
+        "name": "Independent actual command scenarios",
+        "status": "passed"
+      },
+      {
+        "name": "Public manifest validation",
+        "status": "passed"
+      },
+      {
+        "commit": "6d1519c35289c312850949327ee65a82e5c223dc",
+        "name": "Source identity and clean worktree",
+        "status": "passed",
+        "tree": "b413fadef316ef044b5695730e2acbdf8ae18ddf"
+      }
+    ],
+    "cleanup": {
+      "broker": {
+        "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+        "pid": 129442,
+        "runId": "dddbf08b-3f0b-42c8-8ef5-689159b0f149",
+        "startTicks": "42803095",
+        "state": "pending natural exit"
+      },
+      "fixtures_removed": true,
+      "lsp": {
+        "exitCode": 143,
+        "id": "21297899-69ab-4bfb-9f6f-319747857770",
+        "pid": 129475,
+        "state": "exited",
+        "stop_command": "omp ps stop omp.lsp.mux --dir SOURCE --json"
+      },
+      "parent_action": "Close the owned axis terminal normally and observe final shutdown; no raw signals.",
+      "resources": {
+        "observedAt": "2026-12-03T23:04:15.587Z",
+        "processes": [
+          {
+            "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+            "command": "omp",
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-31-story-records",
+            "pid": 121081,
+            "startTicks": "42790402",
+            "state": "running"
+          },
+          {
+            "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+            "command": "bun",
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-31-story-records",
+            "parentPid": 121081,
+            "pid": 125969,
+            "startTicks": "42798145",
+            "state": "stopped"
+          },
+          {
+            "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+            "command": "omp daemon brok",
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-31-story-records",
+            "pid": 129442,
+            "startTicks": "42803095",
+            "state": "running"
+          },
+          {
+            "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+            "command": "omp",
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-31-story-records",
+            "parentPid": 129442,
+            "pid": 129475,
+            "startTicks": "42803100",
+            "state": "stopped"
+          },
+          {
+            "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+            "command": "omp",
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-31-story-records",
+            "pid": 132366,
+            "startTicks": "42806763",
+            "state": "running"
+          },
+          {
+            "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+            "command": "bun",
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-31-story-records",
+            "parentPid": 121081,
+            "pid": 133048,
+            "startTicks": "42810029",
+            "state": "stopped"
+          },
+          {
+            "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+            "command": "bun",
+            "cwd": "/tmp",
+            "pid": 133850,
+            "startTicks": "42812951",
+            "state": "running"
+          }
+        ],
+        "runId": "dddbf08b-3f0b-42c8-8ef5-689159b0f149",
+        "schemaVersion": "muxer-resources/v2",
+        "shutdown": "pending"
+      },
+      "source_changes": false,
+      "throwaway_script_removed": true
+    },
+    "findings": [],
+    "limits": [
+      "No build, formatter, or test suite run by this axis, as instructed. Actual owner and consumer commands were exercised.",
+      "The ADR index contains only the unrelated Pi Ink cleanup trust-boundary ADR; no story-specific ADR applies."
+    ],
+    "report": "All six original criteria are satisfied. The owner reuses narrative-repo-setup’s authoritative narrative-facet/v1 definition. Current creation and additive revision preserve the complete authored prefix, metadataYaml, chronology and references, including BOM, CRLF, supplementary Unicode and unknown YAML lexemes. Actual workspace reopen lists the revised story as narrative-facet/v1. Both supported unversioned common records and the genuine original five-field fallback remain readable without invented identity or decisions; their mutation is refused. Unknown, null, dual and duplicate markers fail before fallback. Invalid requests and immutable evidence refuse persistence. Ordinary prose and opaque assets remain exempt. Public validation and both definition resolutions pass. Guidance and examples match actual operation boundaries. No blocking spec defect found.",
+    "schemaVersion": "review-axis/v1",
+    "source_commit": "6d1519c35289c312850949327ee65a82e5c223dc",
+    "source_tree": "b413fadef316ef044b5695730e2acbdf8ae18ddf",
+    "status": "completed",
+    "verdict": "SUCCESS"
+  },
+  "resultSchema": "review-axis/v1",
+  "runId": "dddbf08b-3f0b-42c8-8ef5-689159b0f149",
+  "schemaVersion": "result-delivery/v2",
+  "sha256": "42ec6cef35742b44234f5b168283dce6a63d866f03f0923b467d40b1aa03c7fe"
+}
