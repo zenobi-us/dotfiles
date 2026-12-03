@@ -50,3 +50,12 @@ Keep Cyberpunk/Cyberwise requests retired. Do not recreate their deleted skills.
 - Reviewed tree: `b79b373bf77305a8b88b18e2ffbe101e39536b4a`
 - Timestamp: 2026-12-03T04:51:58.150Z
 - Artifact: [Independent review](../../workflows/skill-contract-manifests-29-faction-records/artifacts/reviews/review-review-0005.md)
+
+## Worktree review review-0011
+
+- Verdict: SUCCESS
+- Reviewed commit: `46adf7a1dee43f76282ba97003b2ca012a0555c1`
+- Reviewed tree: `3bac1d2094c51b63f7450424fc21078904c63be4`
+- Timestamp: 2026-12-03T05:32:30.008Z
+- Artifact: [Independent re-review](../../workflows/skill-contract-manifests-29-faction-records/artifacts/reviews/review-review-0011.md)
+- Owned cleanup: pending for tagged Spec broker PID 3429131; integration remains gated on named shutdown approval.

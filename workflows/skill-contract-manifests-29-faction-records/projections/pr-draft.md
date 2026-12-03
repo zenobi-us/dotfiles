@@ -37,3 +37,9 @@ The child-bound [original snapshot](pr-draft-fix-0008.md) contained a malformed 
 
 ## Publication state
 Source committed clean on its feature branch. No source integration, source push or tracker completion has occurred. Parent owns workflow publication and later phases.
+
+## Latest reviewed state
+
+Code acceptance: SUCCESS for `46adf7a1dee43f76282ba97003b2ca012a0555c1` / tree `3bac1d2094c51b63f7450424fc21078904c63be4`. This supersedes the earlier review-pending state. [Independent re-review](../artifacts/reviews/review-review-0011.md); [parent acceptance](../events/review-complete-0012.yaml). Earlier failed reviews remain historical evidence for their original source.
+
+Integration is not complete. All review tabs and the primary session are closed. One tagged Spec broker, PID 3429131, remains; named shutdown approval and a fresh identity check are required before SIGTERM. No such signal has been authorised.

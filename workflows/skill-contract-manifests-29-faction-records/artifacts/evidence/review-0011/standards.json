@@ -1,0 +1,119 @@
+{
+  "axis": "Standards",
+  "commands": [
+    [
+      "git",
+      "status",
+      "--porcelain=v1"
+    ],
+    [
+      "git",
+      "rev-parse",
+      "HEAD",
+      "HEAD^{tree}"
+    ],
+    [
+      "git",
+      "diff",
+      "--stat",
+      "85a0bf626235ff83aba5b6218cc258441010e5a4...46adf7a1dee43f76282ba97003b2ca012a0555c1"
+    ],
+    [
+      "git",
+      "diff",
+      "85a0bf626235ff83aba5b6218cc258441010e5a4...46adf7a1dee43f76282ba97003b2ca012a0555c1",
+      "--",
+      "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/scripts",
+      "mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json",
+      "mise/conf.d/devtools-agent/bundles/writing/.claude-plugin/plugin.json"
+    ],
+    [
+      "mise",
+      "exec",
+      "--",
+      "mq",
+      "--allow-http-import",
+      "--lockfile",
+      "/tmp/faction-axis-mq.lock",
+      "-I",
+      "raw",
+      "-F",
+      "raw",
+      "import \"github.com/harehare/okf.mq\" | .",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-29-faction-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/examples/current.md"
+    ],
+    [
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-29-faction-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/scripts/router.ts",
+      "append-note",
+      "/tmp/faction-standards-tOxYre/current.md",
+      "/tmp/faction-standards-tOxYre/request.json"
+    ],
+    [
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-29-faction-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/scripts/router.ts",
+      "append-note",
+      "/tmp/faction-standards-tOxYre/current.md",
+      "/tmp/faction-standards-tOxYre/request.json"
+    ],
+    [
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-29-faction-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/scripts/router.ts",
+      "append-note",
+      "/tmp/faction-standards-tOxYre/current.md",
+      "/tmp/faction-standards-tOxYre/request.json"
+    ],
+    [
+      "mise",
+      "exec",
+      "--",
+      "mq",
+      "--allow-http-import",
+      "--lockfile",
+      "/tmp/faction-axis-mq.lock",
+      "-I",
+      "raw",
+      "-F",
+      "raw",
+      "import \"github.com/harehare/okf.mq\" | .",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-29-faction-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/examples/historical.md"
+    ],
+    [
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-29-faction-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/scripts/router.ts",
+      "append-note",
+      "/tmp/faction-standards-tOxYre/historical.md",
+      "/tmp/faction-standards-tOxYre/request.json"
+    ],
+    [
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-29-faction-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/scripts/router.ts",
+      "append-note",
+      "/tmp/faction-standards-tOxYre/historical.md",
+      "/tmp/faction-standards-tOxYre/request.json"
+    ],
+    [
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-29-faction-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/scripts/router.ts",
+      "append-note",
+      "/tmp/faction-standards-tOxYre/historical.md",
+      "/tmp/faction-standards-tOxYre/request.json"
+    ],
+    [
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-29-faction-records/mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+      "validate",
+      "--skill",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-29-faction-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer"
+    ],
+    [
+      "sha256sum",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-29-faction-records/artifacts/snapshots/pr-draft-fix-0008-reconciled-0009.md"
+    ]
+  ],
+  "findings": [],
+  "limits": [
+    "Read-only Standards review; no independent Spec verdict.",
+    "Skipped build, lint, test suites and formatters as instructed; parent owns those checks.",
+    "Runtime smoke covers six append-note operations only; other operation paths were inspected, not independently exercised.",
+    "Used mise-installed mq with github.com/harehare/okf.mq, explicit -I raw -F raw and /tmp/faction-axis-mq.lock for Markdown reads.",
+    "Temporary smoke files were removed. No tracker, receipt, projection, source, test or manifest edits; no commit or push."
+  ],
+  "report": "Standards: PASS. No actionable documented-standard breach or Fowler heuristic finding. NO ADR: the publication ADR index lists no applicable decision. Reviewed the full original change plus repair against the pinned three-dot base, not the repair alone. Workflow-only base differences are outside product scope.\n\nThe fallback adapter preserves the owner boundary documented in SKILL.md and references/records.md. The original base example establishes unversioned v1 provenance. The manifest separates produced v2 from accepted v1/v2 and uses the shared public resolver. Definitions, lossless identity insertion, immutable refusal, exact metadataYaml attribution, opaque extension metadata, resources, agendas, relationships, source notes and prose exemptions agree with the documented boundary. Version-specific schemas remain independent authoritative definitions; their similar field lists do not justify coupling historical meaning.\n\nSPEC-001 was independently exercised through the actual executable router. Four malformed-string operations refused with unchanged current and BOM/CRLF historical bytes. No historical identity line persisted on refusal. Two valid supplementary-string operations completed with exact expected bytes, including historical identity insertion. The fix uses rejection, not sanitisation.\n\nThe active reconciled draft matches its supplied SHA-256. The malformed prior draft remains historical evidence. Source identity and clean status matched the assigned commit/tree at entry. No source or workflow files changed.",
+  "schemaVersion": "code-review-axis/v1",
+  "source_commit": "46adf7a1dee43f76282ba97003b2ca012a0555c1",
+  "source_tree": "3bac1d2094c51b63f7450424fc21078904c63be4"
+}

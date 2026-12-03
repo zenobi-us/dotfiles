@@ -1,0 +1,426 @@
+diff --git a/mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json b/mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json
+index a2a40410..ec377b05 100644
+--- a/mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json
++++ b/mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json
+@@ -44,7 +44,7 @@
+       "name": "writing",
+       "source": "./writing",
+       "description": "Business English writing styles and professional document writing skills",
+-      "version": "0.1.7"
++      "version": "0.1.9"
+     }
+   ]
+ }
+diff --git a/mise/conf.d/devtools-agent/bundles/writing/.claude-plugin/plugin.json b/mise/conf.d/devtools-agent/bundles/writing/.claude-plugin/plugin.json
+index 35306088..65176048 100644
+--- a/mise/conf.d/devtools-agent/bundles/writing/.claude-plugin/plugin.json
++++ b/mise/conf.d/devtools-agent/bundles/writing/.claude-plugin/plugin.json
+@@ -1,5 +1,5 @@
+ {
+   "name": "writing",
+   "description": "Business English writing styles and professional document writing skills",
+-  "version": "0.1.7"
++  "version": "0.1.9"
+ }
+diff --git a/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/contracts.json b/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/contracts.json
+new file mode 100644
+index 00000000..d7f53059
+--- /dev/null
++++ b/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/contracts.json
+@@ -0,0 +1,21 @@
++{
++  "schemaVersion": "skill-contract-manifest/v1",
++  "produces": [
++    "faction-record/v2"
++  ],
++  "accepts": [
++    "faction-record/v1",
++    "faction-record/v2"
++  ],
++  "contracts": {
++    "faction-record/v1": "file:references/faction-record-v1.schema.json",
++    "faction-record/v2": "file:references/faction-record-v2.schema.json"
++  },
++  "upgrades": [
++    {
++      "from": "faction-record/v1",
++      "to": "faction-record/v2",
++      "procedure": "file:references/upgrade-faction-v1-v2.txt"
++    }
++  ]
++}
+diff --git a/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/references/faction-record-v2.schema.json b/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/references/faction-record-v2.schema.json
+new file mode 100644
+index 00000000..34228b93
+--- /dev/null
++++ b/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/references/faction-record-v2.schema.json
+@@ -0,0 +1,64 @@
++{
++  "$schema": "http://json-schema.org/draft-07/schema#",
++  "title": "Faction record v2",
++  "description": "Fallback faction YAML facet with explicit interpretation identity. Body structure remains authored prose.",
++  "type": "object",
++  "required": [
++    "metadata",
++    "body"
++  ],
++  "additionalProperties": false,
++  "properties": {
++    "metadata": {
++      "type": "object",
++      "required": [
++        "id",
++        "kind",
++        "name",
++        "status",
++        "canon",
++        "era",
++        "schemaVersion"
++      ],
++      "properties": {
++        "schema": false,
++        "schema_version": false,
++        "contract": false,
++        "contractVersion": false,
++        "immutable": {
++          "type": "boolean"
++        },
++        "id": {
++          "type": "string",
++          "pattern": "^faction\\.[a-z0-9]+(?:-[a-z0-9]+)*$"
++        },
++        "kind": {
++          "const": "faction"
++        },
++        "name": {
++          "type": "string",
++          "pattern": "\\S"
++        },
++        "status": {
++          "type": "string",
++          "pattern": "\\S"
++        },
++        "canon": {
++          "type": "string",
++          "pattern": "\\S"
++        },
++        "era": {
++          "type": "string",
++          "pattern": "\\S"
++        },
++        "schemaVersion": {
++          "const": "faction-record/v2"
++        }
++      },
++      "additionalProperties": true
++    },
++    "body": {
++      "type": "string"
++    }
++  }
++}
+diff --git a/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/scripts/owner.ts b/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/scripts/owner.ts
+new file mode 100644
+index 00000000..c24099b8
+--- /dev/null
++++ b/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/scripts/owner.ts
+@@ -0,0 +1,34 @@
++// The shared writer owns persistence; these pure hooks preserve authored faction content.
++import type { UpgradeOwner } from "../../../../../agent-core/skills/skill-contracts/scripts/upgrades.ts";
++import { detectLegacy, identify, parseRecord, preservedContent, readRecord, upgradeRecord } from "./records.ts";
++
++const owner: UpgradeOwner = {
++  identify,
++  detectLegacy,
++  validate(contract, content) {
++    try { return readRecord(content).contract === contract; } catch { return false; }
++  },
++  preservation: preservedContent,
++  mutable(path, content) {
++    return !/(?:^|\/)(?:events|receipts|artifacts|snapshots|evidence)(?:\/|$)/.test(path)
++      && parseRecord(content).metadata.immutable !== true;
++  },
++  destinations(operation) {
++    if (!["append-note", "upgrade"].includes(operation)) throw new Error("Supported operations are append-note and explicit upgrade.");
++    return ["faction-record/v2"];
++  },
++  convert(procedure, from, to, content) {
++    if (procedure !== "file:references/upgrade-faction-v1-v2.txt" || from !== "faction-record/v1" || to !== "faction-record/v2") throw new Error("No declared faction conversion matches this operation.");
++    return { content: upgradeRecord(content), lossless: true, requiresDecision: false };
++  },
++  mutate(operation, _contract, content, request) {
++    if (operation !== "append-note" || !request || typeof request !== "object" || Array.isArray(request)) throw new Error("append-note requires a JSON object with only a note string.");
++    const fields = Object.keys(request);
++    const note = (request as Record<string, unknown>).note;
++    if (fields.length !== 1 || fields[0] !== "note" || typeof note !== "string" || !note.trim()) throw new Error("append-note requires only a nonblank note string.");
++    if (!note.isWellFormed()) throw new Error("append-note requires well-formed Unicode without unpaired surrogates.");
++    const newline = parseRecord(content).newline;
++    return `${content}${content.endsWith("\n") ? newline : newline + newline}${note}${newline}`;
++  },
++};
++export default owner;
+\ No newline at end of file
+diff --git a/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/scripts/records.test.ts b/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/scripts/records.test.ts
+new file mode 100644
+index 00000000..567eba1e
+--- /dev/null
++++ b/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/scripts/records.test.ts
+@@ -0,0 +1,128 @@
++// Exercise owning commands so identity and preservation failures remain consumer-visible.
++import { test, expect, afterEach } from "bun:test";
++import { mkdtempSync, readFileSync, writeFileSync, rmSync, mkdirSync, symlinkSync } from "node:fs";
++import { tmpdir } from "node:os";
++import { join } from "node:path";
++import { fileURLToPath } from "node:url";
++
++const root = fileURLToPath(new URL("..", import.meta.url));
++const temporary: string[] = [];
++afterEach(() => { for (const path of temporary.splice(0)) rmSync(path, { recursive: true, force: true }); });
++function fixture(): { directory: string; historical: string; current: string } {
++  const directory = mkdtempSync(join(tmpdir(), "faction-record-"));
++  temporary.push(directory);
++  return { directory, historical: readFileSync(join(root, "examples/historical.md"), "utf8"), current: readFileSync(join(root, "examples/current.md"), "utf8") };
++}
++function run(...args: string[]): { exit: number; output: string; error: string } {
++  const result = Bun.spawnSync([process.execPath, "--install=fallback", join(root, "scripts/router.ts"), ...args]);
++  return { exit: result.exitCode, output: result.stdout.toString(), error: result.stderr.toString() };
++}
++
++test("create/read preserve authored YAML and source identity despite foreign extension metadata", () => {
++  const { directory, current } = fixture();
++  const draft = join(directory, "draft.md");
++  const destination = join(directory, "faction.md");
++  const content = current.replace("custom:\n", "contractSource: foreign\nmetadata: {contract: another-family/v99}\ncustom:\n");
++  writeFileSync(draft, content);
++  expect(run("create", draft, destination).exit).toBe(0);
++  expect(readFileSync(destination, "utf8")).toBe(content);
++  const result = run("read", destination);
++  expect(result.exit).toBe(0);
++  const record = JSON.parse(result.output);
++  expect(record.contract).toBe("faction-record/v2");
++  expect(`---\n${record.metadataYaml}\n---\n${record.body}`).toBe(content);
++  expect(record.metadataYaml).toContain("ledger: 9007199254740993\n  balance: -0");
++  expect(readFileSync(destination, "utf8")).toBe(content);
++  expect(run("create", draft, destination).exit).not.toBe(0);
++  expect(readFileSync(destination, "utf8")).toBe(content);
++});
++
++test("historical reads are inert; authorised mutation preserves all original bytes through upgrade", () => {
++  const { directory, historical } = fixture();
++  const path = join(directory, "faction.md");
++  const request = join(directory, "note.json");
++  const content = "\uFEFF" + historical.replaceAll("\n", "\r\n");
++  writeFileSync(path, content);
++  writeFileSync(request, JSON.stringify({ note: "Approved: repair crews retain independent contracts." }));
++  expect(JSON.parse(run("read", path).output).contract).toBe("faction-record/v1");
++  expect(readFileSync(path, "utf8")).toBe(content);
++  expect(run("append-note", path, request).exit).toBe(0);
++  const expected = content.replace("---\r\n", "---\r\nschemaVersion: faction-record/v2\r\n") + "\r\nApproved: repair crews retain independent contracts.\r\n";
++  expect(readFileSync(path, "utf8")).toBe(expected);
++  expect(run("upgrade", path).exit).toBe(0);
++  expect(readFileSync(path, "utf8")).toBe(expected);
++});
++
++test("append-note rejects ill-formed Unicode atomically and preserves valid supplementary text", () => {
++  const { directory, current, historical } = fixture();
++  const request = join(directory, "note.json");
++  const malformed = ["\uD800", "\uDC00", "\uD800x", "x\uDC00", "\uD800\uD800", "\uDC00\uD800", "\uD834\uDD1E\uDFFF"];
++  for (const [name, content] of [
++    ["current", current],
++    ["historical", "\uFEFF" + historical.replaceAll("\n", "\r\n")],
++  ] as const) {
++    const path = join(directory, `${name}.md`);
++    writeFileSync(path, content);
++    const original = readFileSync(path);
++    for (const note of malformed) {
++      writeFileSync(request, JSON.stringify({ note }));
++      expect(run("append-note", path, request).exit).not.toBe(0);
++      expect(readFileSync(path)).toEqual(original);
++    }
++    const note = "Approved: \uD834\uDD1E \uD840\uDC00 e\u0301 \uFFFD retain their exact text.";
++    writeFileSync(request, JSON.stringify({ note }));
++    expect(run("append-note", path, request).exit).toBe(0);
++    const newline = content.includes("\r\n") ? "\r\n" : "\n";
++    const upgraded = name === "historical"
++      ? content.replace("---\r\n", "---\r\nschemaVersion: faction-record/v2\r\n")
++      : content;
++    expect(readFileSync(path)).toEqual(Buffer.from(upgraded + newline + note + newline));
++  }
++});
++
++test("unknown, conflicting, malformed and unsupported identities cannot fall back or mutate", () => {
++  const { directory, historical, current } = fixture();
++  const path = join(directory, "faction.md");
++  const request = join(directory, "note.json");
++  writeFileSync(request, '{"note":"Approved note."}');
++  const cases = [
++    ...["faction-record/v1", "faction-record/v99", "other-record/v2", "null", "[]", "{}", "1", "''"].map(value => historical.replace("---\n", `---\nschemaVersion: ${value}\n`)),
++    ...["schema", "schema_version", "contract", "contractVersion"].flatMap(field => [historical, current].map(content => content.replace("---\n", `---\n${field}: faction-record/v2\n`))),
++    historical.replace("kind: faction", "kind: place"),
++    historical.replace("era: red\n", ""),
++    historical.replace("status: draft", "status: draft\nstatus: final"),
++    historical.replace("name: Grayline Compact", "name: &name Grayline Compact\nalias: *name"),
++  ];
++  for (const content of cases) {
++    writeFileSync(path, content);
++    expect(run("read", path).exit).not.toBe(0);
++    expect(run("append-note", path, request).exit).not.toBe(0);
++    expect(readFileSync(path, "utf8")).toBe(content);
++  }
++  writeFileSync(path, historical);
++  expect(run("create", path, join(directory, "new.md")).exit).not.toBe(0);
++  writeFileSync(request, '{"note":"Approved note.","agenda":"replace"}');
++  expect(run("append-note", path, request).exit).not.toBe(0);
++  expect(readFileSync(path, "utf8")).toBe(historical);
++}, 30_000);
++
++test("immutable content and ancestor aliases refuse writes while retaining readable history", () => {
++  const { directory, historical, current } = fixture();
++  const immutable = historical.replace("---\n", "---\nimmutable: true\n");
++  const path = join(directory, "immutable.md");
++  writeFileSync(path, immutable);
++  expect(run("read", path).exit).toBe(0);
++  expect(run("upgrade", path).exit).not.toBe(0);
++  expect(readFileSync(path, "utf8")).toBe(immutable);
++  const evidence = join(directory, "evidence");
++  mkdirSync(evidence);
++  const alias = join(directory, "mutable-alias");
++  symlinkSync(evidence, alias);
++  const stored = join(evidence, "faction.md");
++  writeFileSync(stored, historical);
++  expect(run("upgrade", join(alias, "faction.md")).exit).not.toBe(0);
++  expect(readFileSync(stored, "utf8")).toBe(historical);
++  const draft = join(directory, "draft.md");
++  writeFileSync(draft, current);
++  expect(run("create", draft, join(alias, "new.md")).exit).not.toBe(0);
++});
+diff --git a/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/scripts/records.ts b/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/scripts/records.ts
+new file mode 100644
+index 00000000..2d27e553
+--- /dev/null
++++ b/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/scripts/records.ts
+@@ -0,0 +1,66 @@
++// Faction metadata selects interpretation; authored Markdown and YAML remain byte-preserved.
++import Ajv from "ajv@8.17.1";
++import { parseDocument } from "yaml@2.8.1";
++import { readFileSync } from "node:fs";
++
++export interface FactionRecord {
++  contract: string;
++  metadataYaml: string;
++  body: string;
++}
++const validators = new Map([1, 2].map(version => {
++  const schema = JSON.parse(readFileSync(new URL(`../references/faction-record-v${version}.schema.json`, import.meta.url), "utf8"));
++  return [`faction-record/v${version}`, new Ajv({ strict: false }).compile(schema)] as const;
++}));
++
++export function readRecord(content: string): FactionRecord {
++  const parsed = parseRecord(content);
++  const explicit = identify(content);
++  const contract = explicit ?? detectLegacy(content)[0];
++  if (!contract || !validators.get(contract)?.({ metadata: parsed.metadata, body: parsed.body })) {
++    throw new Error("Faction record does not match a supported owner definition. Preserve local templates for their owner.");
++  }
++  return { contract, metadataYaml: parsed.metadataYaml, body: parsed.body };
++}
++
++export function identify(content: string): string | null {
++  const { metadata } = parseRecord(content);
++  if (!Object.hasOwn(metadata, "schemaVersion")) return null;
++  if (typeof metadata.schemaVersion !== "string" || !metadata.schemaVersion) throw new Error("schemaVersion must be a nonempty string.");
++  return metadata.schemaVersion;
++}
++
++export function detectLegacy(content: string): string[] {
++  const parsed = parseRecord(content);
++  if (Object.hasOwn(parsed.metadata, "schemaVersion")) return [];
++  return validators.get("faction-record/v1")!({ metadata: parsed.metadata, body: parsed.body }) ? ["faction-record/v1"] : [];
++}
++
++export function parseRecord(content: string): { metadata: Record<string, unknown>; metadataYaml: string; body: string; prefix: string; newline: string } {
++  const header = /^(?:\uFEFF)?---(\r?\n)([\s\S]*?)\r?\n---(?:\r?\n|$)/.exec(content);
++  if (!header) throw new Error("Faction facet requires closed YAML frontmatter.");
++  const document = parseDocument(header[2]!, { uniqueKeys: true });
++  if (document.errors.length) throw new Error("Faction frontmatter is invalid or has duplicate keys.");
++  // Use decoded values only for owner validation and mutation guards, never as reader output.
++  // The exact YAML slice preserves extension numbers that JavaScript and JSON cannot represent.
++  const metadata = document.toJS({ maxAliasCount: 0 });
++  if (!metadata || typeof metadata !== "object" || Array.isArray(metadata)) throw new Error("Faction frontmatter must be a mapping.");
++  // Alternate identity fields cannot override source attribution or disguise future formats as legacy.
++  for (const field of ["schema", "schema_version", "contract", "contractVersion"]) {
++    if (Object.hasOwn(metadata, field)) throw new Error("An unsupported reserved identity field is present; preserve the original record.");
++  }
++  if (Object.hasOwn(metadata, "immutable") && typeof metadata.immutable !== "boolean") throw new Error("immutable must be a boolean.");
++  return { metadata, metadataYaml: header[2]!, body: content.slice(header[0].length), prefix: header[0], newline: header[1]! };
++}
++
++export function upgradeRecord(content: string): string {
++  if (readRecord(content).contract !== "faction-record/v1") throw new Error("Only an unversioned fallback faction facet can upgrade.");
++  const opening = /^(?:\uFEFF)?---\r?\n/.exec(content)![0];
++  return `${opening}schemaVersion: faction-record/v2${parseRecord(content).newline}${content.slice(opening.length)}`;
++}
++
++export function preservedContent(contract: string, content: string): string {
++  if (contract === "faction-record/v1") return content;
++  // Conversion inserts this one exact line. Comparing the rest as bytes avoids lossy YAML round trips.
++  return content.replace(/^((?:\uFEFF)?---\r?\n)schemaVersion: faction-record\/v2\r?\n/, "$1");
++}
+\ No newline at end of file
+diff --git a/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/scripts/router.ts b/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/scripts/router.ts
+new file mode 100755
+index 00000000..152aa284
+--- /dev/null
++++ b/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/scripts/router.ts
+@@ -0,0 +1,50 @@
++#!/usr/bin/env -S mise x -- bun --install=fallback
++// Faction commands resolve owner declarations before reading, creating or safely changing facets.
++import { readFile, writeFile, realpath } from "node:fs/promises";
++import { dirname, basename, join } from "node:path";
++import { fileURLToPath } from "node:url";
++import { loadContracts } from "../../../../../agent-core/skills/skill-contracts/scripts/contracts.ts";
++import { safeUpgrade } from "../../../../../agent-core/skills/skill-contracts/scripts/upgrades.ts";
++import owner from "./owner.ts";
++import { readRecord } from "./records.ts";
++
++const skill = fileURLToPath(new URL("..", import.meta.url));
++
++async function main(): Promise<void> {
++  const [command, ...paths] = process.argv.slice(2);
++  const contracts = await loadContracts(skill);
++  if (command === "read" && paths.length === 1) {
++    // Exact YAML avoids changing extension numbers when the result is serialized as JSON.
++    console.log(JSON.stringify(readRecord(await text(paths[0]!)), null, 2));
++  } else if (command === "create" && paths.length === 2) {
++    const content = await text(paths[0]!);
++    const record = readRecord(content);
++    if (!contracts.manifest.produces.includes(record.contract)) throw new Error("Create requires a current produced contract; read historical facets without rewriting them.");
++    if (!await owner.mutable(paths[1]!, content)) throw new Error("Create requires a mutable faction facet destination.");
++    const destination = join(await realpath(dirname(paths[1]!)), basename(paths[1]!));
++    if (!await owner.mutable(destination, content)) throw new Error("Create requires a mutable faction facet destination.");
++    await writeFile(destination, content, { flag: "wx" });
++    console.log(JSON.stringify({ created: paths[1], contract: record.contract }));
++  } else if ((command === "append-note" && paths.length === 2) || (command === "upgrade" && paths.length === 1)) {
++    const result = await safeUpgrade({ skill, owner: "file:scripts/owner.ts", artifact: paths[0]!, operation: command, ...(command === "append-note" ? { request: JSON.parse(await text(paths[1]!)) } : {}) });
++    console.log(JSON.stringify(result));
++    if (result.status !== "completed") process.exitCode = 1;
++  } else {
++    throw new Error("Usage: router.ts read <record> | create <draft> <new-path> | append-note <record> <request.json> | upgrade <record>");
++  }
++}
++
++async function text(path: string): Promise<string> {
++  const bytes = await readFile(path);
++  const content = bytes.toString("utf8");
++  if (!Buffer.from(content).equals(bytes)) throw new Error("Faction record must contain losslessly decoded UTF-8 text.");
++  return content;
++}
++
++if (import.meta.main) {
++  try { await main(); }
++  catch (error) {
++    console.error(error instanceof Error ? error.message : "Faction operation failed.");
++    process.exitCode = 1;
++  }
++}
+\ No newline at end of file

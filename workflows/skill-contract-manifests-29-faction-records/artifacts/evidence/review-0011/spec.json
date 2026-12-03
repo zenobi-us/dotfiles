@@ -1,0 +1,28 @@
+{
+  "axis": "Spec",
+  "commands": [
+    "git status --porcelain=v1 && git rev-parse HEAD HEAD^{tree} && git diff --stat 85a0bf626235ff83aba5b6218cc258441010e5a4...46adf7a1dee43f76282ba97003b2ca012a0555c1",
+    "git diff 85a0bf626235ff83aba5b6218cc258441010e5a4...46adf7a1dee43f76282ba97003b2ca012a0555c1",
+    "mise exec -- mq --allow-http-import --lockfile /tmp/faction-axis-mq.lock -I raw -F raw 'import \"github.com/harehare/okf.mq\" | .' <canonical ticket, initiative, domain context, prior review, active draft, owner guidance, examples and consumer guidance>",
+    "git show 85a0bf626235ff83aba5b6218cc258441010e5a4:mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/SKILL.md | mise exec -- mq --allow-http-import --lockfile /tmp/faction-axis-mq.lock -I raw -F raw 'import \"github.com/harehare/okf.mq\" | .'",
+    "Initial relative public-validator invocation from /tmp failed with exit 127; corrected absolute invocation passed.",
+    "<absolute source>/mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts validate --skill <absolute faction-designer root> (cwd /tmp)",
+    "mise exec -- bun /tmp/faction-spec-axis-smoke.mjs: 19 real executable-owner command checks passed; fixtures removed in finally",
+    "Bun.spawnSync([<absolute faction-designer root>/scripts/router.ts, 'upgrade', <temporary current or historical fixture>], {cwd:'/tmp'}): both exact-byte checks passed; fixtures removed in finally",
+    "<absolute source>/mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts resolve --skill <absolute faction-designer root> --contract faction-record/v1 (cwd /tmp): passed",
+    "<absolute source>/mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts resolve --skill <absolute faction-designer root> --contract faction-record/v2 (cwd /tmp): passed",
+    "sha256sum <publication>/workflows/skill-contract-manifests-29-faction-records/artifacts/snapshots/pr-draft-fix-0008-reconciled-0009.md: 025ebdd3d01fcee58971ef7b71ae71f677cf5f5888d06341e94e0fe8efda76e6"
+  ],
+  "findings": [],
+  "limits": [
+    "Build, lint, test suites and formatters were not run, as directed. Existing regression tests were inspected only.",
+    "No nested agents, commits, pushes, workflow receipts or review Markdown files were created.",
+    "No production narrative edits, concurrency/fault injection, or independent bulk-upgrade scenario. Shared path selection and bulk implementation were inspected.",
+    "The prior failing behavior was read from immutable review evidence, not rerun against the old commit. All reported post-fix smoke results are independently observed.",
+    "Full OKF bundle validation was not applicable: this review reads individual specifications and prose, not an OKF bundle."
+  ],
+  "report": "PASS. No actionable Spec findings. Reviewed all six original acceptance criteria, the complete initiative, all 15 product files, historical fallback provenance, owner-request-12, consumer guidance, shared upgrade persistence, prior review, and the active reconciled draft. The canonical ADR index has no applicable ADR.\n\nThe owner identifies fallback fields, social status, agendas, resources, directed relationships, source attribution, storage and consumer boundaries. It preserves repository-owned formats and ordinary prose. Separate declarations produce v2 and accept unversioned v1 plus v2. Public validation and both explicit resolutions passed. The declared upgrade adds only the identity line; historical support does not infer additional upgrade paths. Creation, exact metadataYaml/body reading, approved append and explicit upgrade form a coherent fallback boundary. No competing external definition or scope expansion was found.\n\nSPEC-001 is resolved at owner.ts:29. Independent real-command checks rejected isolated high and low surrogates, embedded malformed text, and a valid pair followed by an unmatched surrogate. Current and BOM/CRLF historical sources remained byte-identical. Historical refusals did not insert schemaVersion. Valid supplementary characters, combining text and literal U+FFFD persisted exactly without normalization or sanitization.\n\nTwenty-one owning command checks passed: exact creation, current/historical inert reads, eight malformed-note refusals, two exact valid-note appends, five unsupported/ambiguous/immutable refusals, canonical immutable-ancestor refusal, and current/historical explicit upgrades. The source was clean at the required commit/tree. The active draft hash matched the supplied SHA-256. No source, tracker, manifest, projection, or workflow edits occurred.",
+  "schemaVersion": "code-review-axis/v1",
+  "source_commit": "46adf7a1dee43f76282ba97003b2ca012a0555c1",
+  "source_tree": "3bac1d2094c51b63f7450424fc21078904c63be4"
+}

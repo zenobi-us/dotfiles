@@ -1,0 +1,612 @@
+{
+  "assertions": [
+    {
+      "assertion": "current read",
+      "passed": true
+    },
+    {
+      "assertion": "current attribution",
+      "passed": true
+    },
+    {
+      "assertion": "current inert read",
+      "passed": true
+    },
+    {
+      "assertion": "current malformed note refusal \"\\ud800\"",
+      "passed": true
+    },
+    {
+      "assertion": "current exact refusal \"\\ud800\"",
+      "passed": true
+    },
+    {
+      "assertion": "current malformed note refusal \"\\udfff\"",
+      "passed": true
+    },
+    {
+      "assertion": "current exact refusal \"\\udfff\"",
+      "passed": true
+    },
+    {
+      "assertion": "current malformed note refusal \"a\\ud800b\"",
+      "passed": true
+    },
+    {
+      "assertion": "current exact refusal \"a\\ud800b\"",
+      "passed": true
+    },
+    {
+      "assertion": "current malformed note refusal \"\\udc00\\ud800\"",
+      "passed": true
+    },
+    {
+      "assertion": "current exact refusal \"\\udc00\\ud800\"",
+      "passed": true
+    },
+    {
+      "assertion": "current malformed note refusal \"𝄞\\ud800\"",
+      "passed": true
+    },
+    {
+      "assertion": "current exact refusal \"𝄞\\ud800\"",
+      "passed": true
+    },
+    {
+      "assertion": "current valid paired append",
+      "passed": true
+    },
+    {
+      "assertion": "current exact note metadata and narrative",
+      "passed": true
+    },
+    {
+      "assertion": "current idempotent upgrade",
+      "passed": true
+    },
+    {
+      "assertion": "historical read",
+      "passed": true
+    },
+    {
+      "assertion": "historical attribution",
+      "passed": true
+    },
+    {
+      "assertion": "historical inert read",
+      "passed": true
+    },
+    {
+      "assertion": "historical malformed note refusal \"\\ud800\"",
+      "passed": true
+    },
+    {
+      "assertion": "historical exact refusal \"\\ud800\"",
+      "passed": true
+    },
+    {
+      "assertion": "historical malformed note refusal \"\\udfff\"",
+      "passed": true
+    },
+    {
+      "assertion": "historical exact refusal \"\\udfff\"",
+      "passed": true
+    },
+    {
+      "assertion": "historical malformed note refusal \"a\\ud800b\"",
+      "passed": true
+    },
+    {
+      "assertion": "historical exact refusal \"a\\ud800b\"",
+      "passed": true
+    },
+    {
+      "assertion": "historical malformed note refusal \"\\udc00\\ud800\"",
+      "passed": true
+    },
+    {
+      "assertion": "historical exact refusal \"\\udc00\\ud800\"",
+      "passed": true
+    },
+    {
+      "assertion": "historical malformed note refusal \"𝄞\\ud800\"",
+      "passed": true
+    },
+    {
+      "assertion": "historical exact refusal \"𝄞\\ud800\"",
+      "passed": true
+    },
+    {
+      "assertion": "historical valid paired append",
+      "passed": true
+    },
+    {
+      "assertion": "historical exact note metadata and narrative",
+      "passed": true
+    },
+    {
+      "assertion": "historical idempotent upgrade",
+      "passed": true
+    },
+    {
+      "assertion": "current create",
+      "passed": true
+    },
+    {
+      "assertion": "created exact bytes",
+      "passed": true
+    },
+    {
+      "assertion": "historical create refused",
+      "passed": true
+    },
+    {
+      "assertion": "explicit historical upgrade",
+      "passed": true
+    },
+    {
+      "assertion": "explicit upgrade preserves remainder",
+      "passed": true
+    },
+    {
+      "assertion": "unknown refusal",
+      "passed": true
+    },
+    {
+      "assertion": "unknown untouched",
+      "passed": true
+    },
+    {
+      "assertion": "ambiguous refusal",
+      "passed": true
+    },
+    {
+      "assertion": "ambiguous untouched",
+      "passed": true
+    },
+    {
+      "assertion": "immutable refusal",
+      "passed": true
+    },
+    {
+      "assertion": "immutable untouched",
+      "passed": true
+    }
+  ],
+  "commands": [
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "mq",
+        "--allow-http-import",
+        "--lockfile",
+        "/tmp/faction-review-mq.lock",
+        "-I",
+        "raw",
+        "-F",
+        "raw",
+        "import \"github.com/harehare/okf.mq\" | .",
+        "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/examples/current.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-29-faction-records",
+      "exit_code": 0,
+      "stdout": "---\nschemaVersion: faction-record/v2\nid: faction.grayline-compact\nkind: faction\nname: Grayline Compact\nstatus: draft\ncanon: original\nera: red\nresources:\n  - Canal tolls; repairs depend on local crews.\nrelationships:\n  - target: faction.river-guild\n    direction: ally\n    reason: Shared access to repair docks.\n    until: The winter crossing reopens.\nagenda:\n  public: Keep the canal open.\n  private: Control the repair contracts.\nrepresentatives:\n  - name: Kera\n    goal: Secure a repair crew.\n    status: elected speaker\nsource_refs:\n  - compact-notes: council ledger, page 4\ncustom:\n  ledger: 9007199254740993\n  balance: -0\n  contract: not-an-identity-at-this-depth\n---\n# Grayline Compact\n\nThe speaker offers dock access in exchange for a repair crew.\n\n## Internal interests\n\nToll keepers want stable fees. Repair crews want independent contracts.\n\n## Source and continuity notes\n\nOriginal project material. Related faction: faction.river-guild (missing dependency).\n",
+      "stderr": "",
+      "source_commit": "46adf7a1dee43f76282ba97003b2ca012a0555c1",
+      "source_tree": "3bac1d2094c51b63f7450424fc21078904c63be4"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "mq",
+        "--allow-http-import",
+        "--lockfile",
+        "/tmp/faction-review-mq.lock",
+        "-I",
+        "raw",
+        "-F",
+        "raw",
+        "import \"github.com/harehare/okf.mq\" | .",
+        "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/examples/historical.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-29-faction-records",
+      "exit_code": 0,
+      "stdout": "---\nid: faction.grayline-compact\nkind: faction\nname: Grayline Compact\nstatus: draft\ncanon: original\nera: red\nresources:\n  - Canal tolls; repairs depend on local crews.\nrelationships:\n  - target: faction.river-guild\n    direction: ally\n    reason: Shared access to repair docks.\n    until: The winter crossing reopens.\nagenda:\n  public: Keep the canal open.\n  private: Control the repair contracts.\nrepresentatives:\n  - name: Kera\n    goal: Secure a repair crew.\n    status: elected speaker\nsource_refs:\n  - compact-notes: council ledger, page 4\ncustom:\n  ledger: 9007199254740993\n  balance: -0\n  contract: not-an-identity-at-this-depth\n---\n# Grayline Compact\n\nThe speaker offers dock access in exchange for a repair crew.\n\n## Internal interests\n\nToll keepers want stable fees. Repair crews want independent contracts.\n\n## Source and continuity notes\n\nOriginal project material. Related faction: faction.river-guild (missing dependency).\n",
+      "stderr": "",
+      "source_commit": "46adf7a1dee43f76282ba97003b2ca012a0555c1",
+      "source_tree": "3bac1d2094c51b63f7450424fc21078904c63be4"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-29-faction-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/scripts/router.ts",
+        "read",
+        "/tmp/faction-rereview-aNgjfR/current.md"
+      ],
+      "cwd": "/tmp/faction-rereview-aNgjfR",
+      "exit_code": 0,
+      "stdout": "{\n  \"contract\": \"faction-record/v2\",\n  \"metadataYaml\": \"schemaVersion: faction-record/v2\\nid: faction.grayline-compact\\nkind: faction\\nname: Grayline Compact\\nstatus: draft\\ncanon: original\\nera: red\\nresources:\\n  - Canal tolls; repairs depend on local crews.\\nrelationships:\\n  - target: faction.river-guild\\n    direction: ally\\n    reason: Shared access to repair docks.\\n    until: The winter crossing reopens.\\nagenda:\\n  public: Keep the canal open.\\n  private: Control the repair contracts.\\nrepresentatives:\\n  - name: Kera\\n    goal: Secure a repair crew.\\n    status: elected speaker\\nsource_refs:\\n  - compact-notes: council ledger, page 4\\ncustom:\\n  ledger: 9007199254740993\\n  balance: -0\\n  contract: not-an-identity-at-this-depth\",\n  \"body\": \"# Grayline Compact\\n\\nThe speaker offers dock access in exchange for a repair crew.\\n\\n## Internal interests\\n\\nToll keepers want stable fees. Repair crews want independent contracts.\\n\\n## Source and continuity notes\\n\\nOriginal project material. Related faction: faction.river-guild (missing dependency).\\n\"\n}\n",
+      "stderr": "",
+      "source_commit": "46adf7a1dee43f76282ba97003b2ca012a0555c1",
+      "source_tree": "3bac1d2094c51b63f7450424fc21078904c63be4"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-29-faction-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/scripts/router.ts",
+        "append-note",
+        "/tmp/faction-rereview-aNgjfR/current.md",
+        "/tmp/faction-rereview-aNgjfR/note.json"
+      ],
+      "cwd": "/tmp/faction-rereview-aNgjfR",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "append-note requires well-formed Unicode without unpaired surrogates.\n",
+      "source_commit": "46adf7a1dee43f76282ba97003b2ca012a0555c1",
+      "source_tree": "3bac1d2094c51b63f7450424fc21078904c63be4"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-29-faction-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/scripts/router.ts",
+        "append-note",
+        "/tmp/faction-rereview-aNgjfR/current.md",
+        "/tmp/faction-rereview-aNgjfR/note.json"
+      ],
+      "cwd": "/tmp/faction-rereview-aNgjfR",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "append-note requires well-formed Unicode without unpaired surrogates.\n",
+      "source_commit": "46adf7a1dee43f76282ba97003b2ca012a0555c1",
+      "source_tree": "3bac1d2094c51b63f7450424fc21078904c63be4"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-29-faction-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/scripts/router.ts",
+        "append-note",
+        "/tmp/faction-rereview-aNgjfR/current.md",
+        "/tmp/faction-rereview-aNgjfR/note.json"
+      ],
+      "cwd": "/tmp/faction-rereview-aNgjfR",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "append-note requires well-formed Unicode without unpaired surrogates.\n",
+      "source_commit": "46adf7a1dee43f76282ba97003b2ca012a0555c1",
+      "source_tree": "3bac1d2094c51b63f7450424fc21078904c63be4"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-29-faction-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/scripts/router.ts",
+        "append-note",
+        "/tmp/faction-rereview-aNgjfR/current.md",
+        "/tmp/faction-rereview-aNgjfR/note.json"
+      ],
+      "cwd": "/tmp/faction-rereview-aNgjfR",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "append-note requires well-formed Unicode without unpaired surrogates.\n",
+      "source_commit": "46adf7a1dee43f76282ba97003b2ca012a0555c1",
+      "source_tree": "3bac1d2094c51b63f7450424fc21078904c63be4"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-29-faction-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/scripts/router.ts",
+        "append-note",
+        "/tmp/faction-rereview-aNgjfR/current.md",
+        "/tmp/faction-rereview-aNgjfR/note.json"
+      ],
+      "cwd": "/tmp/faction-rereview-aNgjfR",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "append-note requires well-formed Unicode without unpaired surrogates.\n",
+      "source_commit": "46adf7a1dee43f76282ba97003b2ca012a0555c1",
+      "source_tree": "3bac1d2094c51b63f7450424fc21078904c63be4"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-29-faction-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/scripts/router.ts",
+        "append-note",
+        "/tmp/faction-rereview-aNgjfR/current.md",
+        "/tmp/faction-rereview-aNgjfR/note.json"
+      ],
+      "cwd": "/tmp/faction-rereview-aNgjfR",
+      "exit_code": 0,
+      "stdout": "{\"artifact\":\"/tmp/faction-rereview-aNgjfR/current.md\",\"changed\":true,\"from\":\"faction-record/v2\",\"to\":\"faction-record/v2\",\"status\":\"completed\"}\n",
+      "stderr": "",
+      "source_commit": "46adf7a1dee43f76282ba97003b2ca012a0555c1",
+      "source_tree": "3bac1d2094c51b63f7450424fc21078904c63be4"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-29-faction-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/scripts/router.ts",
+        "upgrade",
+        "/tmp/faction-rereview-aNgjfR/current.md"
+      ],
+      "cwd": "/tmp/faction-rereview-aNgjfR",
+      "exit_code": 0,
+      "stdout": "{\"artifact\":\"/tmp/faction-rereview-aNgjfR/current.md\",\"changed\":false,\"from\":\"faction-record/v2\",\"to\":\"faction-record/v2\",\"status\":\"completed\"}\n",
+      "stderr": "",
+      "source_commit": "46adf7a1dee43f76282ba97003b2ca012a0555c1",
+      "source_tree": "3bac1d2094c51b63f7450424fc21078904c63be4"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-29-faction-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/scripts/router.ts",
+        "read",
+        "/tmp/faction-rereview-aNgjfR/historical.md"
+      ],
+      "cwd": "/tmp/faction-rereview-aNgjfR",
+      "exit_code": 0,
+      "stdout": "{\n  \"contract\": \"faction-record/v1\",\n  \"metadataYaml\": \"id: faction.grayline-compact\\r\\nkind: faction\\r\\nname: Grayline Compact\\r\\nstatus: draft\\r\\ncanon: original\\r\\nera: red\\r\\nresources:\\r\\n  - Canal tolls; repairs depend on local crews.\\r\\nrelationships:\\r\\n  - target: faction.river-guild\\r\\n    direction: ally\\r\\n    reason: Shared access to repair docks.\\r\\n    until: The winter crossing reopens.\\r\\nagenda:\\r\\n  public: Keep the canal open.\\r\\n  private: Control the repair contracts.\\r\\nrepresentatives:\\r\\n  - name: Kera\\r\\n    goal: Secure a repair crew.\\r\\n    status: elected speaker\\r\\nsource_refs:\\r\\n  - compact-notes: council ledger, page 4\\r\\ncustom:\\r\\n  ledger: 9007199254740993\\r\\n  balance: -0\\r\\n  contract: not-an-identity-at-this-depth\",\n  \"body\": \"# Grayline Compact\\r\\n\\r\\nThe speaker offers dock access in exchange for a repair crew.\\r\\n\\r\\n## Internal interests\\r\\n\\r\\nToll keepers want stable fees. Repair crews want independent contracts.\\r\\n\\r\\n## Source and continuity notes\\r\\n\\r\\nOriginal project material. Related faction: faction.river-guild (missing dependency).\\r\\n\"\n}\n",
+      "stderr": "",
+      "source_commit": "46adf7a1dee43f76282ba97003b2ca012a0555c1",
+      "source_tree": "3bac1d2094c51b63f7450424fc21078904c63be4"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-29-faction-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/scripts/router.ts",
+        "append-note",
+        "/tmp/faction-rereview-aNgjfR/historical.md",
+        "/tmp/faction-rereview-aNgjfR/note.json"
+      ],
+      "cwd": "/tmp/faction-rereview-aNgjfR",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "append-note requires well-formed Unicode without unpaired surrogates.\n",
+      "source_commit": "46adf7a1dee43f76282ba97003b2ca012a0555c1",
+      "source_tree": "3bac1d2094c51b63f7450424fc21078904c63be4"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-29-faction-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/scripts/router.ts",
+        "append-note",
+        "/tmp/faction-rereview-aNgjfR/historical.md",
+        "/tmp/faction-rereview-aNgjfR/note.json"
+      ],
+      "cwd": "/tmp/faction-rereview-aNgjfR",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "append-note requires well-formed Unicode without unpaired surrogates.\n",
+      "source_commit": "46adf7a1dee43f76282ba97003b2ca012a0555c1",
+      "source_tree": "3bac1d2094c51b63f7450424fc21078904c63be4"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-29-faction-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/scripts/router.ts",
+        "append-note",
+        "/tmp/faction-rereview-aNgjfR/historical.md",
+        "/tmp/faction-rereview-aNgjfR/note.json"
+      ],
+      "cwd": "/tmp/faction-rereview-aNgjfR",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "append-note requires well-formed Unicode without unpaired surrogates.\n",
+      "source_commit": "46adf7a1dee43f76282ba97003b2ca012a0555c1",
+      "source_tree": "3bac1d2094c51b63f7450424fc21078904c63be4"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-29-faction-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/scripts/router.ts",
+        "append-note",
+        "/tmp/faction-rereview-aNgjfR/historical.md",
+        "/tmp/faction-rereview-aNgjfR/note.json"
+      ],
+      "cwd": "/tmp/faction-rereview-aNgjfR",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "append-note requires well-formed Unicode without unpaired surrogates.\n",
+      "source_commit": "46adf7a1dee43f76282ba97003b2ca012a0555c1",
+      "source_tree": "3bac1d2094c51b63f7450424fc21078904c63be4"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-29-faction-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/scripts/router.ts",
+        "append-note",
+        "/tmp/faction-rereview-aNgjfR/historical.md",
+        "/tmp/faction-rereview-aNgjfR/note.json"
+      ],
+      "cwd": "/tmp/faction-rereview-aNgjfR",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "append-note requires well-formed Unicode without unpaired surrogates.\n",
+      "source_commit": "46adf7a1dee43f76282ba97003b2ca012a0555c1",
+      "source_tree": "3bac1d2094c51b63f7450424fc21078904c63be4"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-29-faction-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/scripts/router.ts",
+        "append-note",
+        "/tmp/faction-rereview-aNgjfR/historical.md",
+        "/tmp/faction-rereview-aNgjfR/note.json"
+      ],
+      "cwd": "/tmp/faction-rereview-aNgjfR",
+      "exit_code": 0,
+      "stdout": "{\"artifact\":\"/tmp/faction-rereview-aNgjfR/historical.md\",\"changed\":true,\"from\":\"faction-record/v1\",\"to\":\"faction-record/v2\",\"status\":\"completed\"}\n",
+      "stderr": "",
+      "source_commit": "46adf7a1dee43f76282ba97003b2ca012a0555c1",
+      "source_tree": "3bac1d2094c51b63f7450424fc21078904c63be4"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-29-faction-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/scripts/router.ts",
+        "upgrade",
+        "/tmp/faction-rereview-aNgjfR/historical.md"
+      ],
+      "cwd": "/tmp/faction-rereview-aNgjfR",
+      "exit_code": 0,
+      "stdout": "{\"artifact\":\"/tmp/faction-rereview-aNgjfR/historical.md\",\"changed\":false,\"from\":\"faction-record/v2\",\"to\":\"faction-record/v2\",\"status\":\"completed\"}\n",
+      "stderr": "",
+      "source_commit": "46adf7a1dee43f76282ba97003b2ca012a0555c1",
+      "source_tree": "3bac1d2094c51b63f7450424fc21078904c63be4"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-29-faction-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/scripts/router.ts",
+        "create",
+        "/tmp/faction-rereview-aNgjfR/draft.md",
+        "/tmp/faction-rereview-aNgjfR/created.md"
+      ],
+      "cwd": "/tmp/faction-rereview-aNgjfR",
+      "exit_code": 0,
+      "stdout": "{\"created\":\"/tmp/faction-rereview-aNgjfR/created.md\",\"contract\":\"faction-record/v2\"}\n",
+      "stderr": "",
+      "source_commit": "46adf7a1dee43f76282ba97003b2ca012a0555c1",
+      "source_tree": "3bac1d2094c51b63f7450424fc21078904c63be4"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-29-faction-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/scripts/router.ts",
+        "create",
+        "/tmp/faction-rereview-aNgjfR/old.md",
+        "/tmp/faction-rereview-aNgjfR/wrong.md"
+      ],
+      "cwd": "/tmp/faction-rereview-aNgjfR",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Create requires a current produced contract; read historical facets without rewriting them.\n",
+      "source_commit": "46adf7a1dee43f76282ba97003b2ca012a0555c1",
+      "source_tree": "3bac1d2094c51b63f7450424fc21078904c63be4"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-29-faction-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/scripts/router.ts",
+        "upgrade",
+        "/tmp/faction-rereview-aNgjfR/old.md"
+      ],
+      "cwd": "/tmp/faction-rereview-aNgjfR",
+      "exit_code": 0,
+      "stdout": "{\"artifact\":\"/tmp/faction-rereview-aNgjfR/old.md\",\"changed\":true,\"from\":\"faction-record/v1\",\"to\":\"faction-record/v2\",\"status\":\"completed\"}\n",
+      "stderr": "",
+      "source_commit": "46adf7a1dee43f76282ba97003b2ca012a0555c1",
+      "source_tree": "3bac1d2094c51b63f7450424fc21078904c63be4"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-29-faction-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/scripts/router.ts",
+        "upgrade",
+        "/tmp/faction-rereview-aNgjfR/unknown.md"
+      ],
+      "cwd": "/tmp/faction-rereview-aNgjfR",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Unsupported explicit contract identifier; legacy detection is forbidden.\n",
+      "source_commit": "46adf7a1dee43f76282ba97003b2ca012a0555c1",
+      "source_tree": "3bac1d2094c51b63f7450424fc21078904c63be4"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-29-faction-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/scripts/router.ts",
+        "upgrade",
+        "/tmp/faction-rereview-aNgjfR/ambiguous.md"
+      ],
+      "cwd": "/tmp/faction-rereview-aNgjfR",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "An unsupported reserved identity field is present; preserve the original record.\n",
+      "source_commit": "46adf7a1dee43f76282ba97003b2ca012a0555c1",
+      "source_tree": "3bac1d2094c51b63f7450424fc21078904c63be4"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-29-faction-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/scripts/router.ts",
+        "upgrade",
+        "/tmp/faction-rereview-aNgjfR/immutable.md"
+      ],
+      "cwd": "/tmp/faction-rereview-aNgjfR",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Immutable artifact requires a historical reader; conversion is forbidden.\n",
+      "source_commit": "46adf7a1dee43f76282ba97003b2ca012a0555c1",
+      "source_tree": "3bac1d2094c51b63f7450424fc21078904c63be4"
+    }
+  ]
+}
