@@ -1,0 +1,141 @@
+{
+  "observed_at": "2026-12-03T04:16:01.811Z",
+  "worktrunk_inventory": {
+    "schema": 2,
+    "repo": {
+      "default_branch": "master",
+      "forge": {
+        "url": "https://github.com/zenobi-us/dotfiles",
+        "provider": "github",
+        "host": "github.com",
+        "owner": "zenobi-us",
+        "name": "dotfiles",
+        "remote": "origin"
+      }
+    },
+    "collected": {
+      "ci": false,
+      "summary": false
+    },
+    "items": [
+      {
+        "branch": "master",
+        "head": {
+          "sha": "1b38be048c3307df53bcfbd627da4ab089a7fbf3",
+          "short_sha": "1b38be04",
+          "subject": "chore(tracker): complete skill-contract-manifests-28-continuity-records",
+          "committed_at": "2026-12-03T04:14:00Z"
+        },
+        "worktree": {
+          "path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+          "main": true,
+          "current": true,
+          "previous": true,
+          "detached": false,
+          "branch_mismatch": false,
+          "duplicate_branch": false,
+          "changes": {
+            "staged": false,
+            "modified": false,
+            "untracked": true,
+            "renamed": false,
+            "deleted": false,
+            "conflicted": false,
+            "diff": {
+              "added": 528,
+              "deleted": 0
+            }
+          }
+        },
+        "upstream": {
+          "remote": "origin",
+          "branch": "master",
+          "ahead": 0,
+          "behind": 0
+        },
+        "display": {
+          "state": "is_main",
+          "symbols": "?^|",
+          "statusline": "master  \u001b[36m?\u001b[39m\u001b[2m^\u001b[22m\u001b[2m|\u001b[22m  @\u001b[32m+528\u001b[0m"
+        }
+      }
+    ]
+  },
+  "absent_workspaces": [
+    "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records",
+    "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-fc83f20e-bcaa-43e5-bbec-434d1af06017"
+  ],
+  "app": {
+    "argv": [
+      "herdr-app",
+      "ls"
+    ],
+    "owned_live_workspace_matches": [],
+    "recent_history_retained": true
+  },
+  "core": {
+    "argv": [
+      "hc",
+      "ls",
+      "--json"
+    ],
+    "failed_pre_resource_attempt_matches": []
+  },
+  "allocated_runs": [
+    {
+      "run_id": "5f4aa947-bd08-4620-9384-11dd16043d4c",
+      "shutdown": "confirmed"
+    },
+    {
+      "run_id": "ce24455e-fc56-429e-8d93-1541803646e0",
+      "shutdown": "confirmed"
+    },
+    {
+      "run_id": "f1d95e6f-26a1-42ca-974d-0dff4d1e01d2",
+      "shutdown": "confirmed"
+    },
+    {
+      "run_id": "111cbaaa-4a8b-4294-8de9-2be6fd9e2a14",
+      "shutdown": "confirmed"
+    },
+    {
+      "run_id": "cd66cffd-8015-4bf1-87cd-22de051cacb6",
+      "shutdown": "confirmed"
+    },
+    {
+      "run_id": "809ffa1d-408e-46d8-ae03-94e7b0fab697",
+      "shutdown": "confirmed"
+    },
+    {
+      "run_id": "f52ffaae-52d1-47da-af0b-e957fdbcbd8d",
+      "shutdown": "confirmed"
+    },
+    {
+      "run_id": "ab68c9ac-20df-41da-b53a-d130489a805d",
+      "shutdown": "confirmed"
+    }
+  ],
+  "failed_pre_resource_attempts": [
+    {
+      "run_id": "c9887b47-4360-4a59-906e-d2d4557a99dc",
+      "assigned_target": null,
+      "registered_processes": [],
+      "observer_shutdown": "unconfirmed",
+      "live_core_matches": []
+    },
+    {
+      "run_id": "62fc362f-c2ba-43e8-9514-a48e639d9097",
+      "assigned_target": null,
+      "registered_processes": [],
+      "observer_shutdown": "unconfirmed",
+      "live_core_matches": []
+    }
+  ],
+  "removal": {
+    "removed": [
+      "feature/skill-contract-manifests-28-continuity-records",
+      "integration/fc83f20e-bcaa-43e5-bbec-434d1af06017"
+    ],
+    "refused": []
+  }
+}
