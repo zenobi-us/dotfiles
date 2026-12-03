@@ -1,0 +1,74 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Narrative facet v1",
+  "description": "Common type-based facet frontmatter. Unversioned legacy facets use the same structural reader; setup never rewrites them. Specialist kind-based records retain their specialist owners.",
+  "type": "object",
+  "required": [
+    "metadata",
+    "body"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "metadata": {
+      "type": "object",
+      "required": [
+        "id",
+        "type",
+        "name",
+        "status",
+        "canon",
+        "era"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": "narrative-facet/v1"
+        },
+        "schema": false,
+        "schema_version": false,
+        "contract": false,
+        "contractVersion": false,
+        "kind": false,
+        "id": {
+          "type": "string",
+          "pattern": "^(story|character|place|faction|technology|history|term|event)\\.[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "type": {
+          "enum": [
+            "story",
+            "character",
+            "place",
+            "faction",
+            "technology",
+            "history",
+            "term",
+            "event"
+          ]
+        },
+        "name": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "status": {
+          "enum": [
+            "draft",
+            "active",
+            "retired",
+            "archived"
+          ]
+        },
+        "canon": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "era": {
+          "type": "string",
+          "pattern": "\\S"
+        }
+      },
+      "additionalProperties": true
+    },
+    "body": {
+      "type": "string"
+    }
+  }
+}

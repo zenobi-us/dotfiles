@@ -1,249 +1,83 @@
 ---
 name: narrative-repo-setup
-description: Set up a repository for fictional writing skills — choose the repository anchors, create the facet directories and domain documents, preserve existing project files, and report the files created.
+description: Set up or reopen narrative repositories, validate consumed facet metadata, and preserve authored anchors and existing records.
 disable-model-invocation: true
 ---
 
 # Narrative Repository Setup
 
-Set up the repository before the other fictional-writing skills use it. Create a small, composable Markdown model for stories, characters, places, factions, technology, history, terms, and timeline events.
+Use this skill to create missing narrative anchors or reopen an existing workspace. Use specialist skills to write stories, change facets, or reconcile canon.
 
-Do not build a database. Do not copy copyrighted source text. Do not replace existing project instructions or story files.
+## Resolve roots first
 
-## When to Use
+Use shared-context to resolve the active alignment root before running commands. Keep facets in the source repository. Keep CONTEXT.md, docs/agents/, and docs/adr/ at the resolved alignment root. Read existing context and relevant decisions first.
 
-Run this skill once when a repository does not contain the narrative anchors. Run it again only to repair missing anchors or add missing facet directories.
+## Owning commands
 
-Do not use this skill to write a story, design a faction, or resolve a canon conflict.
+Resolve this installed skill directory as NARRATIVE_REPO_SETUP_ROOT. Use the absolute entrypoint from any directory:
 
-## Repository Anchors
-
-Use these files as the single sources of truth:
-
-| Anchor | Purpose |
-|---|---|
-| `CONTEXT.md` | Project premise, scope, tone, core truths, canon boundary, and domain terms. |
-| `docs/adr/` | Decisions that are hard to reverse or surprising without their reason. |
-| `docs/agents/narrative-domain.md` | Facet types, metadata, IDs, links, and status values. |
-| `docs/agents/narrative-workflow.md` | Storage paths, update rules, and the writing lifecycle. |
-| `AGENTS.md` or `CLAUDE.md` | Pointer to the fictional-writing skills and their anchor documents. |
-
-If the repository has an active `ALIGNMENT-ROOT.md` or shared-agent context, resolve `CONTEXT.md`, `docs/adr/`, and `docs/agents/` against that alignment root. Keep facet and story files in the repository root.
-
-## Facet Model
-
-Store one Markdown file per reusable facet. Use these directories:
-
-```text
-characters/
-stories/
-timeline/
-world/
-  places/
-  factions/
-  technology/
-  history/
-  terms/
+```sh
+"$NARRATIVE_REPO_SETUP_ROOT/scripts/router.ts" reopen /absolute/repository /absolute/alignment
+"$NARRATIVE_REPO_SETUP_ROOT/scripts/router.ts" setup /absolute/repository /absolute/alignment
 ```
 
-Use the existing directory layout when it already contains equivalent paths. Do not move files during setup.
+Reopen validates existing facet metadata and reports missing anchors without writing. Setup performs the same validation before creating missing directories and anchors. Both commands refuse unknown explicit identities, conflicting reserved identity fields, malformed facets, duplicate IDs, and ambiguous legacy detection. Failure during validation leaves the workspace unchanged.
 
-Every facet file starts with frontmatter like this:
+Setup preserves every existing anchor and facet byte. It never merges prose, changes existing instruction files, or converts records. If neither AGENTS.md nor CLAUDE.md exists, setup creates AGENTS.md with anchor pointers. Otherwise, review the existing pointer manually. Setup does not create fictional facts or example facets.
 
-```yaml
----
-id: faction.example
-type: faction
-name: Example Faction
-status: active
-canon: original
-era: red
----
+## Existing layouts
+
+The optional final argument is a JSON layout file. Map default relative locations to existing relative locations. Apply the same layout to setup and reopen. Paths remain under their corresponding resolved root. Symlinks and path traversal are refused. Both commands validate the complete destination plan across the resolved roots before any writes. Anchor files must have distinct paths. A file cannot also be a directory or an ancestor of another destination. These rules include AGENTS.md and CLAUDE.md. Facet directories may share paths or nest; each record is read once. Existing equivalent locations are explicit choices, not automatic moves.
+
+```json
+{
+  "characters": "cast",
+  "docs/agents/narrative-domain.md": "docs/narrative-domain.md"
+}
 ```
 
-Use stable IDs in the form `<type>.<slug>`. Link related facets with normal relative Markdown links. Use `status: draft`, `active`, `retired`, or `archived`.
+Supported layout keys are the default directories and anchor paths listed below, plus docs/adr. Existing domain and workflow prose remains authoritative. If a layout differs from the default template, review the generated prose and record the actual paths before writing facts.
 
-Valid types are:
+## Boundaries and ownership
 
-- `story`
-- `character`
-- `place`
-- `faction`
-- `technology`
-- `history`
-- `term`
-- `event`
+| Boundary | Consumer requirement | Owner |
+| --- | --- | --- |
+| Common facet frontmatter | id, type, name, status, canon, era; stable IDs and relative links | narrative-repo-setup |
+| Specialist character and faction frontmatter | Specialist kind-based records | character-designer and faction-designer |
+| Domain document | Authored facet terms, metadata guidance, IDs, and status rules | Project author |
+| Workflow document | Authored storage locations and update rules | Project author |
+| CONTEXT.md and docs/adr/ | Project language, canon boundary, decisions | Project author |
 
-## Process
+The continuity-keeper, character-designer, and faction-designer guidance consumes the domain/workflow anchors. Those anchors are prose, not machine record envelopes. Do not add schemaVersion to prose or opaque assets. Setup does not claim specialist canon, continuity, session, character, or faction contracts as outputs.
 
-### 1. Resolve the roots
+The common narrative-facet/v1 definition describes type-based YAML frontmatter. Types are story, character, place, faction, technology, history, term, and event. Statuses are draft, active, retired, and archived. IDs use <type>.<lowercase-hyphenated-slug>. Related facets use normal relative Markdown links. Unknown extension metadata and authored bodies remain untouched.
 
-Find the Git repository root. Read the root `AGENTS.md`, `CLAUDE.md`, and `README.md` when they exist.
+Unversioned common facets use exactly the same structural reader. Specialist unversioned character-record/v1 and faction-record/v1 readers use the definitions owned by those specialists. Explicit specialist v2 inputs resolve to those same owners. Unknown identities never fall back to legacy detection. Ordinary Markdown without facet metadata is exempt. Empty, scalar, and sequence YAML headers and mappings without facet or identity fields remain ordinary prose. Mapping fields id, type, or kind claim facet metadata. Explicit or reserved identity fields still require strict validation.
 
-Read `ALIGNMENT-ROOT.md` when it exists. If shared-agent context defines an alignment root, use that root for alignment documents.
+Setup produces no versioned domain records; its produced contract list is empty. Accepted contracts are declared independently in contracts.json. There are no upgrade procedures. Neither historical acceptance nor setup permission authorizes conversion.
 
-Read `CONTEXT.md` and relevant files in `docs/adr/` before you edit them. Preserve existing terms and decisions.
+## Default workspace
 
-### 2. Inspect before writing
+| Location | Purpose |
+| --- | --- |
+| characters/ | Character facets |
+| stories/ | Stories and story-specific notes |
+| timeline/ | Dated events and sources |
+| world/places/ | Places |
+| world/factions/ | Factions |
+| world/technology/ | Technology |
+| world/history/ | History |
+| world/terms/ | Terms |
+| CONTEXT.md | Premise, scope, tone, truths, canon boundary, terms |
+| docs/agents/narrative-domain.md | Facet guidance |
+| docs/agents/narrative-workflow.md | Storage and lifecycle guidance |
+| docs/adr/ | Hard-to-reverse decisions |
 
-Check which anchors and directories already exist.
+Templates live in templates/. They contain author prompts, not invented setting facts. Preserve existing anchors even if they lack expected sections. Report missing canon boundaries, domain terms, or unclear paths for human review.
 
-Treat an existing file as authoritative. Do not overwrite it. Do not merge content automatically.
+## Report and verify
 
-If an existing file uses a different but clear location for an anchor, document that location in `docs/agents/narrative-workflow.md` instead of moving the file.
+Report the resolved roots, validated facets and contracts, preserved anchors, created paths, missing anchors, and unresolved path or canon decisions. Review existing instruction pointers manually.
 
-### 3. Create missing directories
+Exercise setup and reopen on isolated fixtures. Compare complete file bytes before and after read-only and refused operations. Validate contracts.json with the public skill-contracts router. Use the owning commands, not helper tests alone.
 
-Create only missing directories:
-
-```text
-characters/
-stories/
-timeline/
-world/places/
-world/factions/
-world/technology/
-world/history/
-world/terms/
-docs/adr/
-docs/agents/
-```
-
-Do not create example stories, characters, factions, or other fictional facts.
-
-### 4. Create `CONTEXT.md` when absent
-
-When `CONTEXT.md` does not exist, create it with this content:
-
-```markdown
-# Narrative Context
-
-This repository stores original fictional writing and its shared setting data.
-
-## Premise
-
-_Record the central situation in one or two sentences._
-
-## Tone
-
-- _Record the intended tone._
-
-## Time and place
-
-- **Era:** _Record the era._
-- **Primary location:** _Record the location._
-- **Scope:** _Record the scope._
-
-## Core truths
-
-- _Record facts that every story must respect._
-
-## Canon boundary
-
-- **Official canon:** _Record which licensed setting material applies._
-- **Original canon:** _Record that this repository's additions are original work._
-- **Conflict rule:** _Record which source takes priority when sources conflict._
-
-## Open questions
-
-- _Record unresolved choices._
-
-## Domain terms
-
-- _Add one approved project term per entry._
-```
-
-When `CONTEXT.md` exists, leave it unchanged. Report that it needs review if it lacks a canon boundary or domain terms.
-
-### 5. Create the domain document when absent
-
-Create `docs/agents/narrative-domain.md` with the facet model, metadata, IDs, links, valid types, and status values from this skill.
-
-State that Markdown facet files are the source of truth. State that `CONTEXT.md` owns project language and `docs/adr/` owns hard-to-reverse decisions.
-
-### 6. Create the workflow document when absent
-
-Create `docs/agents/narrative-workflow.md` with these rules:
-
-```markdown
-# Narrative Workflow
-
-## Source of truth
-
-- `CONTEXT.md` stores project scope, core truths, canon boundaries, and domain terms.
-- `docs/adr/` stores hard-to-reverse decisions.
-- Facet files store reusable setting and story data.
-- `timeline/` stores dated events and their sources.
-- Story files store story-specific arc and continuity notes.
-
-## Storage
-
-- Store characters in `characters/`.
-- Store stories in `stories/`.
-- Store events in `timeline/`.
-- Store places, factions, technology, history, and terms in their directories under `world/`.
-
-## Update rule
-
-Create or update a facet when a story introduces a fact that another story can reuse. Link the facet to the story that introduced it.
-
-Record a dated consequence in `timeline/` when a story changes the shared world.
-
-Record an open question instead of inventing an answer when the source material or project context does not decide the fact.
-
-Run continuity review after a story changes a character, faction, place, technology, or timeline event.
-```
-
-### 7. Add the skill pointer
-
-Add a short `## Fictional writing` section to the existing `AGENTS.md` or `CLAUDE.md`. Do not create the other file when one exists.
-
-Use this text:
-
-```markdown
-## Fictional writing
-
-This repository uses the fictional-writing skills. Read `docs/agents/narrative-domain.md` for facet types and `docs/agents/narrative-workflow.md` for storage and update rules. Read `CONTEXT.md` before changing shared setting facts.
-```
-
-If the file already contains a fictional-writing section, update only stale paths. Do not add a duplicate section.
-
-### 8. Report the result
-
-Report:
-
-- The repository root.
-- The alignment root, when one exists.
-- Existing anchors that were preserved.
-- New anchors and directories.
-- Existing anchors that need human review.
-- Any unresolved path or canon question.
-
-## Common Mistakes
-
-| Mistake | Correct action |
-|---|---|
-| Create a second `CONTEXT.md` | Use the active alignment root and report the path. |
-| Overwrite an existing `CONTEXT.md` | Preserve it and report missing sections. |
-| Put facet data in one large YAML file | Use one Markdown file per reusable facet. |
-| Create sample fictional facts during setup | Create directories and templates only. |
-| Move existing stories or world notes | Keep existing files in place. Record their paths. |
-| Put process rules in `CONTEXT.md` | Put storage rules in `docs/agents/narrative-workflow.md`. |
-| Create an ADR for the setup itself | Create an ADR only when the repository makes a hard-to-reverse decision. |
-| Copy official setting text | Record a source and write a short summary. |
-| Create duplicate skill pointers | Update the existing section. |
-
-## Completion Criteria
-
-The setup is complete only when:
-
-- The active repository and alignment roots are identified.
-- Existing instruction, context, and ADR files are preserved.
-- The required facet directories exist.
-- `CONTEXT.md` exists or its existing path is reported.
-- `docs/agents/narrative-domain.md` exists.
-- `docs/agents/narrative-workflow.md` exists.
-- The active agent instruction file points to the two narrative documents.
-- No fictional facts were invented.
-- No existing project file was overwritten or moved.
-- The report lists every file created, preserved, or requiring review.

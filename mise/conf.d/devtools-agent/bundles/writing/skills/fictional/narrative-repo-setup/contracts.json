@@ -1,0 +1,19 @@
+{
+  "schemaVersion": "skill-contract-manifest/v1",
+  "produces": [],
+  "accepts": [
+    "narrative-facet/v1",
+    "character-record/v1",
+    "character-record/v2",
+    "faction-record/v1",
+    "faction-record/v2"
+  ],
+  "contracts": {
+    "narrative-facet/v1": "file:references/narrative-facet-v1.schema.json",
+    "character-record/v1": "file:../character-designer/references/character-record-v1.schema.json",
+    "character-record/v2": "file:../character-designer/references/character-record-v2.schema.json",
+    "faction-record/v1": "file:../faction-designer/references/faction-record-v1.schema.json",
+    "faction-record/v2": "file:../faction-designer/references/faction-record-v2.schema.json"
+  },
+  "upgrades": []
+}
