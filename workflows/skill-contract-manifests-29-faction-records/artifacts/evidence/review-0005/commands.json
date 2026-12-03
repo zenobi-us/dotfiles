@@ -1,0 +1,97 @@
+[
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "test",
+      "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/scripts/records.test.ts"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-29-faction-records",
+    "exit_code": 0,
+    "stdout": "bun test v1.4.4 (38afee6c8)\n",
+    "stderr": "\nmise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/scripts/records.test.ts:\n(pass) create/read preserve authored YAML and source identity despite foreign extension metadata [458.92ms]\n(pass) historical reads are inert; authorised mutation preserves all original bytes through upgrade [479.57ms]\n(pass) unknown, conflicting, malformed and unsupported identities cannot fall back or mutate [6087.29ms]\n(pass) immutable content and ancestor aliases refuse writes while retaining readable history [612.46ms]\n\n 4 pass\n 0 fail\n 84 expect() calls\nRan 4 tests across 1 file. [7.69s]\n"
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/scripts/router.ts",
+      "read",
+      "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/examples/current.md"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-29-faction-records",
+    "exit_code": 0,
+    "stdout": "{\n  \"contract\": \"faction-record/v2\",\n  \"metadataYaml\": \"schemaVersion: faction-record/v2\\nid: faction.grayline-compact\\nkind: faction\\nname: Grayline Compact\\nstatus: draft\\ncanon: original\\nera: red\\nresources:\\n  - Canal tolls; repairs depend on local crews.\\nrelationships:\\n  - target: faction.river-guild\\n    direction: ally\\n    reason: Shared access to repair docks.\\n    until: The winter crossing reopens.\\nagenda:\\n  public: Keep the canal open.\\n  private: Control the repair contracts.\\nrepresentatives:\\n  - name: Kera\\n    goal: Secure a repair crew.\\n    status: elected speaker\\nsource_refs:\\n  - compact-notes: council ledger, page 4\\ncustom:\\n  ledger: 9007199254740993\\n  balance: -0\\n  contract: not-an-identity-at-this-depth\",\n  \"body\": \"# Grayline Compact\\n\\nThe speaker offers dock access in exchange for a repair crew.\\n\\n## Internal interests\\n\\nToll keepers want stable fees. Repair crews want independent contracts.\\n\\n## Source and continuity notes\\n\\nOriginal project material. Related faction: faction.river-guild (missing dependency).\\n\"\n}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/scripts/router.ts",
+      "read",
+      "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/examples/historical.md"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-29-faction-records",
+    "exit_code": 0,
+    "stdout": "{\n  \"contract\": \"faction-record/v1\",\n  \"metadataYaml\": \"id: faction.grayline-compact\\nkind: faction\\nname: Grayline Compact\\nstatus: draft\\ncanon: original\\nera: red\\nresources:\\n  - Canal tolls; repairs depend on local crews.\\nrelationships:\\n  - target: faction.river-guild\\n    direction: ally\\n    reason: Shared access to repair docks.\\n    until: The winter crossing reopens.\\nagenda:\\n  public: Keep the canal open.\\n  private: Control the repair contracts.\\nrepresentatives:\\n  - name: Kera\\n    goal: Secure a repair crew.\\n    status: elected speaker\\nsource_refs:\\n  - compact-notes: council ledger, page 4\\ncustom:\\n  ledger: 9007199254740993\\n  balance: -0\\n  contract: not-an-identity-at-this-depth\",\n  \"body\": \"# Grayline Compact\\n\\nThe speaker offers dock access in exchange for a repair crew.\\n\\n## Internal interests\\n\\nToll keepers want stable fees. Repair crews want independent contracts.\\n\\n## Source and continuity notes\\n\\nOriginal project material. Related faction: faction.river-guild (missing dependency).\\n\"\n}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-29-faction-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/scripts/router.ts",
+      "read",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-29-faction-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/examples/current.md"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-29-faction-records",
+    "exit_code": 0,
+    "stdout": "{\n  \"contract\": \"faction-record/v2\",\n  \"metadataYaml\": \"schemaVersion: faction-record/v2\\nid: faction.grayline-compact\\nkind: faction\\nname: Grayline Compact\\nstatus: draft\\ncanon: original\\nera: red\\nresources:\\n  - Canal tolls; repairs depend on local crews.\\nrelationships:\\n  - target: faction.river-guild\\n    direction: ally\\n    reason: Shared access to repair docks.\\n    until: The winter crossing reopens.\\nagenda:\\n  public: Keep the canal open.\\n  private: Control the repair contracts.\\nrepresentatives:\\n  - name: Kera\\n    goal: Secure a repair crew.\\n    status: elected speaker\\nsource_refs:\\n  - compact-notes: council ledger, page 4\\ncustom:\\n  ledger: 9007199254740993\\n  balance: -0\\n  contract: not-an-identity-at-this-depth\",\n  \"body\": \"# Grayline Compact\\n\\nThe speaker offers dock access in exchange for a repair crew.\\n\\n## Internal interests\\n\\nToll keepers want stable fees. Repair crews want independent contracts.\\n\\n## Source and continuity notes\\n\\nOriginal project material. Related faction: faction.river-guild (missing dependency).\\n\"\n}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-29-faction-records/mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+      "validate",
+      "--skill",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-29-faction-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-29-faction-records",
+    "exit_code": 0,
+    "stdout": "{\n  \"manifest\": {\n    \"schemaVersion\": \"skill-contract-manifest/v1\",\n    \"produces\": [\n      \"faction-record/v2\"\n    ],\n    \"accepts\": [\n      \"faction-record/v1\",\n      \"faction-record/v2\"\n    ],\n    \"contracts\": {\n      \"faction-record/v1\": \"file:references/faction-record-v1.schema.json\",\n      \"faction-record/v2\": \"file:references/faction-record-v2.schema.json\"\n    },\n    \"upgrades\": [\n      {\n        \"from\": \"faction-record/v1\",\n        \"to\": \"faction-record/v2\",\n        \"procedure\": \"file:references/upgrade-faction-v1-v2.txt\"\n      }\n    ]\n  },\n  \"definitions\": {\n    \"faction-record/v1\": {\n      \"reference\": \"file:references/faction-record-v1.schema.json\",\n      \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-29-faction-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/references/faction-record-v1.schema.json\",\n      \"content\": \"{\\n  \\\"$schema\\\": \\\"http://json-schema.org/draft-07/schema#\\\",\\n  \\\"title\\\": \\\"Faction record v1\\\",\\n  \\\"description\\\": \\\"Historical unversioned fallback YAML facet. No repository-specific formats are inferred.\\\",\\n  \\\"type\\\": \\\"object\\\",\\n  \\\"required\\\": [\\n    \\\"metadata\\\",\\n    \\\"body\\\"\\n  ],\\n  \\\"additionalProperties\\\": false,\\n  \\\"properties\\\": {\\n    \\\"metadata\\\": {\\n      \\\"type\\\": \\\"object\\\",\\n      \\\"required\\\": [\\n        \\\"id\\\",\\n        \\\"kind\\\",\\n        \\\"name\\\",\\n        \\\"status\\\",\\n        \\\"canon\\\",\\n        \\\"era\\\"\\n      ],\\n      \\\"properties\\\": {\\n        \\\"schema\\\": false,\\n        \\\"schema_version\\\": false,\\n        \\\"contract\\\": false,\\n        \\\"contractVersion\\\": false,\\n        \\\"immutable\\\": {\\n          \\\"type\\\": \\\"boolean\\\"\\n        },\\n        \\\"id\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"pattern\\\": \\\"^faction\\\\\\\\.[a-z0-9]+(?:-[a-z0-9]+)*$\\\"\\n        },\\n        \\\"kind\\\": {\\n          \\\"const\\\": \\\"faction\\\"\\n        },\\n        \\\"name\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n        },\\n        \\\"status\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n        },\\n        \\\"canon\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n        },\\n        \\\"era\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n        }\\n      },\\n      \\\"additionalProperties\\\": true,\\n      \\\"not\\\": {\\n        \\\"required\\\": [\\n          \\\"schemaVersion\\\"\\n        ]\\n      }\\n    },\\n    \\\"body\\\": {\\n      \\\"type\\\": \\\"string\\\"\\n    }\\n  }\\n}\\n\"\n    },\n    \"faction-record/v2\": {\n      \"reference\": \"file:references/faction-record-v2.schema.json\",\n      \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-29-faction-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/references/faction-record-v2.schema.json\",\n      \"content\": \"{\\n  \\\"$schema\\\": \\\"http://json-schema.org/draft-07/schema#\\\",\\n  \\\"title\\\": \\\"Faction record v2\\\",\\n  \\\"description\\\": \\\"Fallback faction YAML facet with explicit interpretation identity. Body structure remains authored prose.\\\",\\n  \\\"type\\\": \\\"object\\\",\\n  \\\"required\\\": [\\n    \\\"metadata\\\",\\n    \\\"body\\\"\\n  ],\\n  \\\"additionalProperties\\\": false,\\n  \\\"properties\\\": {\\n    \\\"metadata\\\": {\\n      \\\"type\\\": \\\"object\\\",\\n      \\\"required\\\": [\\n        \\\"id\\\",\\n        \\\"kind\\\",\\n        \\\"name\\\",\\n        \\\"status\\\",\\n        \\\"canon\\\",\\n        \\\"era\\\",\\n        \\\"schemaVersion\\\"\\n      ],\\n      \\\"properties\\\": {\\n        \\\"schema\\\": false,\\n        \\\"schema_version\\\": false,\\n        \\\"contract\\\": false,\\n        \\\"contractVersion\\\": false,\\n        \\\"immutable\\\": {\\n          \\\"type\\\": \\\"boolean\\\"\\n        },\\n        \\\"id\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"pattern\\\": \\\"^faction\\\\\\\\.[a-z0-9]+(?:-[a-z0-9]+)*$\\\"\\n        },\\n        \\\"kind\\\": {\\n          \\\"const\\\": \\\"faction\\\"\\n        },\\n        \\\"name\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n        },\\n        \\\"status\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n        },\\n        \\\"canon\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n        },\\n        \\\"era\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n        },\\n        \\\"schemaVersion\\\": {\\n          \\\"const\\\": \\\"faction-record/v2\\\"\\n        }\\n      },\\n      \\\"additionalProperties\\\": true\\n    },\\n    \\\"body\\\": {\\n      \\\"type\\\": \\\"string\\\"\\n    }\\n  }\\n}\\n\"\n    }\n  },\n  \"procedures\": [\n    {\n      \"reference\": \"file:references/upgrade-faction-v1-v2.txt\",\n      \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-29-faction-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/references/upgrade-faction-v1-v2.txt\",\n      \"content\": \"Owner: faction-designer. Source: faction-record/v1, the historical unversioned fallback Markdown facet. Destination: faction-record/v2.\\nValidate the source against the v1 schema and reject all reserved identity fields. Insert only schemaVersion: faction-record/v2 immediately after the opening YAML delimiter, using its newline style. Preserve every original byte, including BOM, YAML comments, unknown metadata, resources, relationships, agendas, source references and body. Validate the destination against v2. Compare the original bytes with the destination after removing exactly the inserted line.\\nOnly otherwise authorised append-note or explicit upgrade operations may convert mutable records. Reject immutable history and repository-specific formats. Read-only access never converts.\\n\"\n    }\n  ]\n}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-29-faction-records/mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+      "resolve",
+      "--skill",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-29-faction-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer",
+      "--contract",
+      "faction-record/v1"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-29-faction-records",
+    "exit_code": 0,
+    "stdout": "{\n  \"reference\": \"file:references/faction-record-v1.schema.json\",\n  \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-29-faction-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/references/faction-record-v1.schema.json\",\n  \"content\": \"{\\n  \\\"$schema\\\": \\\"http://json-schema.org/draft-07/schema#\\\",\\n  \\\"title\\\": \\\"Faction record v1\\\",\\n  \\\"description\\\": \\\"Historical unversioned fallback YAML facet. No repository-specific formats are inferred.\\\",\\n  \\\"type\\\": \\\"object\\\",\\n  \\\"required\\\": [\\n    \\\"metadata\\\",\\n    \\\"body\\\"\\n  ],\\n  \\\"additionalProperties\\\": false,\\n  \\\"properties\\\": {\\n    \\\"metadata\\\": {\\n      \\\"type\\\": \\\"object\\\",\\n      \\\"required\\\": [\\n        \\\"id\\\",\\n        \\\"kind\\\",\\n        \\\"name\\\",\\n        \\\"status\\\",\\n        \\\"canon\\\",\\n        \\\"era\\\"\\n      ],\\n      \\\"properties\\\": {\\n        \\\"schema\\\": false,\\n        \\\"schema_version\\\": false,\\n        \\\"contract\\\": false,\\n        \\\"contractVersion\\\": false,\\n        \\\"immutable\\\": {\\n          \\\"type\\\": \\\"boolean\\\"\\n        },\\n        \\\"id\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"pattern\\\": \\\"^faction\\\\\\\\.[a-z0-9]+(?:-[a-z0-9]+)*$\\\"\\n        },\\n        \\\"kind\\\": {\\n          \\\"const\\\": \\\"faction\\\"\\n        },\\n        \\\"name\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n        },\\n        \\\"status\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n        },\\n        \\\"canon\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n        },\\n        \\\"era\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n        }\\n      },\\n      \\\"additionalProperties\\\": true,\\n      \\\"not\\\": {\\n        \\\"required\\\": [\\n          \\\"schemaVersion\\\"\\n        ]\\n      }\\n    },\\n    \\\"body\\\": {\\n      \\\"type\\\": \\\"string\\\"\\n    }\\n  }\\n}\\n\"\n}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-29-faction-records/mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+      "resolve",
+      "--skill",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-29-faction-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer",
+      "--contract",
+      "faction-record/v2"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-29-faction-records",
+    "exit_code": 0,
+    "stdout": "{\n  \"reference\": \"file:references/faction-record-v2.schema.json\",\n  \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-29-faction-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/references/faction-record-v2.schema.json\",\n  \"content\": \"{\\n  \\\"$schema\\\": \\\"http://json-schema.org/draft-07/schema#\\\",\\n  \\\"title\\\": \\\"Faction record v2\\\",\\n  \\\"description\\\": \\\"Fallback faction YAML facet with explicit interpretation identity. Body structure remains authored prose.\\\",\\n  \\\"type\\\": \\\"object\\\",\\n  \\\"required\\\": [\\n    \\\"metadata\\\",\\n    \\\"body\\\"\\n  ],\\n  \\\"additionalProperties\\\": false,\\n  \\\"properties\\\": {\\n    \\\"metadata\\\": {\\n      \\\"type\\\": \\\"object\\\",\\n      \\\"required\\\": [\\n        \\\"id\\\",\\n        \\\"kind\\\",\\n        \\\"name\\\",\\n        \\\"status\\\",\\n        \\\"canon\\\",\\n        \\\"era\\\",\\n        \\\"schemaVersion\\\"\\n      ],\\n      \\\"properties\\\": {\\n        \\\"schema\\\": false,\\n        \\\"schema_version\\\": false,\\n        \\\"contract\\\": false,\\n        \\\"contractVersion\\\": false,\\n        \\\"immutable\\\": {\\n          \\\"type\\\": \\\"boolean\\\"\\n        },\\n        \\\"id\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"pattern\\\": \\\"^faction\\\\\\\\.[a-z0-9]+(?:-[a-z0-9]+)*$\\\"\\n        },\\n        \\\"kind\\\": {\\n          \\\"const\\\": \\\"faction\\\"\\n        },\\n        \\\"name\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n        },\\n        \\\"status\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n        },\\n        \\\"canon\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n        },\\n        \\\"era\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n        },\\n        \\\"schemaVersion\\\": {\\n          \\\"const\\\": \\\"faction-record/v2\\\"\\n        }\\n      },\\n      \\\"additionalProperties\\\": true\\n    },\\n    \\\"body\\\": {\\n      \\\"type\\\": \\\"string\\\"\\n    }\\n  }\\n}\\n\"\n}\n",
+    "stderr": ""
+  }
+]

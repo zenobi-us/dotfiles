@@ -1,0 +1,207 @@
+{
+  "assertions": [
+    {
+      "name": "current exact creation",
+      "passed": true
+    },
+    {
+      "name": "historical read inert",
+      "passed": true
+    },
+    {
+      "name": "historical append preserves all bytes plus approved text",
+      "passed": true
+    },
+    {
+      "name": "current upgrade byte identity",
+      "passed": true
+    },
+    {
+      "name": "foreign-extensions authority and exact yaml",
+      "passed": true
+    },
+    {
+      "name": "foreign-extensions no foreign control fields",
+      "passed": true
+    },
+    {
+      "name": "unsupported rejects mutation intact",
+      "passed": true
+    },
+    {
+      "name": "immutable rejects mutation intact",
+      "passed": true
+    },
+    {
+      "name": "cross-family rejects mutation intact",
+      "passed": true
+    },
+    {
+      "name": "conflicting rejects mutation intact",
+      "passed": true
+    }
+  ],
+  "checks": [
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-29-faction-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/scripts/router.ts",
+        "create",
+        "/tmp/faction-review-0005-uQtfp1/draft.md",
+        "/tmp/faction-review-0005-uQtfp1/created.md"
+      ],
+      "cwd": "/tmp/faction-review-0005-uQtfp1",
+      "exit_code": 0,
+      "stdout": "{\"created\":\"/tmp/faction-review-0005-uQtfp1/created.md\",\"contract\":\"faction-record/v2\"}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-29-faction-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/scripts/router.ts",
+        "read",
+        "/tmp/faction-review-0005-uQtfp1/historical.md"
+      ],
+      "cwd": "/tmp/faction-review-0005-uQtfp1",
+      "exit_code": 0,
+      "stdout": "{\n  \"contract\": \"faction-record/v1\",\n  \"metadataYaml\": \"id: faction.grayline-compact\\r\\nkind: faction\\r\\nname: Grayline Compact\\r\\nstatus: draft\\r\\ncanon: original\\r\\nera: red\\r\\nresources:\\r\\n  - Canal tolls; repairs depend on local crews.\\r\\nrelationships:\\r\\n  - target: faction.river-guild\\r\\n    direction: ally\\r\\n    reason: Shared access to repair docks.\\r\\n    until: The winter crossing reopens.\\r\\nagenda:\\r\\n  public: Keep the canal open.\\r\\n  private: Control the repair contracts.\\r\\nrepresentatives:\\r\\n  - name: Kera\\r\\n    goal: Secure a repair crew.\\r\\n    status: elected speaker\\r\\nsource_refs:\\r\\n  - compact-notes: council ledger, page 4\\r\\ncustom:\\r\\n  ledger: 9007199254740993\\r\\n  balance: -0\\r\\n  contract: not-an-identity-at-this-depth\",\n  \"body\": \"# Grayline Compact\\r\\n\\r\\nThe speaker offers dock access in exchange for a repair crew.\\r\\n\\r\\n## Internal interests\\r\\n\\r\\nToll keepers want stable fees. Repair crews want independent contracts.\\r\\n\\r\\n## Source and continuity notes\\r\\n\\r\\nOriginal project material. Related faction: faction.river-guild (missing dependency).\\r\\n\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-29-faction-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/scripts/router.ts",
+        "append-note",
+        "/tmp/faction-review-0005-uQtfp1/historical.md",
+        "/tmp/faction-review-0005-uQtfp1/request.json"
+      ],
+      "cwd": "/tmp/faction-review-0005-uQtfp1",
+      "exit_code": 0,
+      "stdout": "{\"artifact\":\"/tmp/faction-review-0005-uQtfp1/historical.md\",\"changed\":true,\"from\":\"faction-record/v1\",\"to\":\"faction-record/v2\",\"status\":\"completed\"}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-29-faction-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/scripts/router.ts",
+        "upgrade",
+        "/tmp/faction-review-0005-uQtfp1/created.md"
+      ],
+      "cwd": "/tmp/faction-review-0005-uQtfp1",
+      "exit_code": 0,
+      "stdout": "{\"artifact\":\"/tmp/faction-review-0005-uQtfp1/created.md\",\"changed\":false,\"from\":\"faction-record/v2\",\"to\":\"faction-record/v2\",\"status\":\"completed\"}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-29-faction-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/scripts/router.ts",
+        "read",
+        "/tmp/faction-review-0005-uQtfp1/foreign-extensions.md"
+      ],
+      "cwd": "/tmp/faction-review-0005-uQtfp1",
+      "exit_code": 0,
+      "stdout": "{\n  \"contract\": \"faction-record/v2\",\n  \"metadataYaml\": \"schemaVersion: faction-record/v2\\nid: faction.grayline-compact\\nkind: faction\\nname: Grayline Compact\\nstatus: draft\\ncanon: original\\nera: red\\nresources:\\n  - Canal tolls; repairs depend on local crews.\\nrelationships:\\n  - target: faction.river-guild\\n    direction: ally\\n    reason: Shared access to repair docks.\\n    until: The winter crossing reopens.\\nagenda:\\n  public: Keep the canal open.\\n  private: Control the repair contracts.\\nrepresentatives:\\n  - name: Kera\\n    goal: Secure a repair crew.\\n    status: elected speaker\\nsource_refs:\\n  - compact-notes: council ledger, page 4\\ncontractSource: foreign\\nmetadata: {contract: unrelated/v99, immutable: true}\\nreceipt_id: fake\\ncustom:\\n  ledger: 9007199254740993\\n  balance: -0\\n  contract: not-an-identity-at-this-depth\",\n  \"body\": \"# Grayline Compact\\n\\nThe speaker offers dock access in exchange for a repair crew.\\n\\n## Internal interests\\n\\nToll keepers want stable fees. Repair crews want independent contracts.\\n\\n## Source and continuity notes\\n\\nOriginal project material. Related faction: faction.river-guild (missing dependency).\\n\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-29-faction-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/scripts/router.ts",
+        "append-note",
+        "/tmp/faction-review-0005-uQtfp1/foreign-extensions.md",
+        "/tmp/faction-review-0005-uQtfp1/request.json"
+      ],
+      "cwd": "/tmp/faction-review-0005-uQtfp1",
+      "exit_code": 0,
+      "stdout": "{\"artifact\":\"/tmp/faction-review-0005-uQtfp1/foreign-extensions.md\",\"changed\":true,\"from\":\"faction-record/v2\",\"to\":\"faction-record/v2\",\"status\":\"completed\"}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-29-faction-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/scripts/router.ts",
+        "read",
+        "/tmp/faction-review-0005-uQtfp1/unsupported.md"
+      ],
+      "cwd": "/tmp/faction-review-0005-uQtfp1",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Faction record does not match a supported owner definition. Preserve local templates for their owner.\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-29-faction-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/scripts/router.ts",
+        "append-note",
+        "/tmp/faction-review-0005-uQtfp1/unsupported.md",
+        "/tmp/faction-review-0005-uQtfp1/request.json"
+      ],
+      "cwd": "/tmp/faction-review-0005-uQtfp1",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Unsupported explicit contract identifier; legacy detection is forbidden.\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-29-faction-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/scripts/router.ts",
+        "read",
+        "/tmp/faction-review-0005-uQtfp1/immutable.md"
+      ],
+      "cwd": "/tmp/faction-review-0005-uQtfp1",
+      "exit_code": 0,
+      "stdout": "{\n  \"contract\": \"faction-record/v1\",\n  \"metadataYaml\": \"immutable: true\\nid: faction.grayline-compact\\nkind: faction\\nname: Grayline Compact\\nstatus: draft\\ncanon: original\\nera: red\\nresources:\\n  - Canal tolls; repairs depend on local crews.\\nrelationships:\\n  - target: faction.river-guild\\n    direction: ally\\n    reason: Shared access to repair docks.\\n    until: The winter crossing reopens.\\nagenda:\\n  public: Keep the canal open.\\n  private: Control the repair contracts.\\nrepresentatives:\\n  - name: Kera\\n    goal: Secure a repair crew.\\n    status: elected speaker\\nsource_refs:\\n  - compact-notes: council ledger, page 4\\ncustom:\\n  ledger: 9007199254740993\\n  balance: -0\\n  contract: not-an-identity-at-this-depth\",\n  \"body\": \"# Grayline Compact\\n\\nThe speaker offers dock access in exchange for a repair crew.\\n\\n## Internal interests\\n\\nToll keepers want stable fees. Repair crews want independent contracts.\\n\\n## Source and continuity notes\\n\\nOriginal project material. Related faction: faction.river-guild (missing dependency).\\n\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-29-faction-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/scripts/router.ts",
+        "append-note",
+        "/tmp/faction-review-0005-uQtfp1/immutable.md",
+        "/tmp/faction-review-0005-uQtfp1/request.json"
+      ],
+      "cwd": "/tmp/faction-review-0005-uQtfp1",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Immutable artifact requires a historical reader; conversion is forbidden.\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-29-faction-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/scripts/router.ts",
+        "read",
+        "/tmp/faction-review-0005-uQtfp1/cross-family.md"
+      ],
+      "cwd": "/tmp/faction-review-0005-uQtfp1",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Faction record does not match a supported owner definition. Preserve local templates for their owner.\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-29-faction-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/scripts/router.ts",
+        "append-note",
+        "/tmp/faction-review-0005-uQtfp1/cross-family.md",
+        "/tmp/faction-review-0005-uQtfp1/request.json"
+      ],
+      "cwd": "/tmp/faction-review-0005-uQtfp1",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Unsupported explicit contract identifier; legacy detection is forbidden.\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-29-faction-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/scripts/router.ts",
+        "read",
+        "/tmp/faction-review-0005-uQtfp1/conflicting.md"
+      ],
+      "cwd": "/tmp/faction-review-0005-uQtfp1",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "An unsupported reserved identity field is present; preserve the original record.\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-29-faction-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/scripts/router.ts",
+        "append-note",
+        "/tmp/faction-review-0005-uQtfp1/conflicting.md",
+        "/tmp/faction-review-0005-uQtfp1/request.json"
+      ],
+      "cwd": "/tmp/faction-review-0005-uQtfp1",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "An unsupported reserved identity field is present; preserve the original record.\n"
+    }
+  ]
+}

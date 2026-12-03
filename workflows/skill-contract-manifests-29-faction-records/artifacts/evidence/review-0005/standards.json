@@ -1,0 +1,23 @@
+{
+  "axis": "Standards",
+  "commands": [
+    "git diff --stat fa63bcf04a2fb362220a73cee4e37e7de36550f1...aa1735fa895a3ea123ce3b40ea74fda999c7ca35",
+    "git diff fa63bcf04a2fb362220a73cee4e37e7de36550f1...aa1735fa895a3ea123ce3b40ea74fda999c7ca35 -- mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer mise/conf.d/devtools-agent/bundles/writing/.claude-plugin/plugin.json mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json",
+    "mise exec -- mq --allow-http-import --lockfile /tmp/standards-mq.lock -I raw -F raw 'import \"github.com/harehare/okf.mq\" | .' <canonical context, ADR index, ticket, initiative, owner and consumer Markdown paths>",
+    "git show fa63bcf04a2fb362220a73cee4e37e7de36550f1:mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/SKILL.md | mise exec -- mq --allow-http-import --lockfile /tmp/standards-mq.lock -I raw -F raw 'import \"github.com/harehare/okf.mq\" | .'",
+    "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/scripts/router.ts read mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/examples/historical.md",
+    "Bun.spawn actual router.ts create/read/upgrade/append-note commands with isolated /tmp/faction-standards-* fixtures; nine byte and exit-status checks passed; fixture directory removed",
+    "mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts validate --skill /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-29-faction-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer",
+    "mise exec -- bun test mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/scripts/records.test.ts",
+    "JSON.parse plugin.json and marketplace.json; both writing versions are 0.1.8"
+  ],
+  "findings": [],
+  "limits": [
+    "This is the Standards axis, not the separate Spec verdict.",
+    "No concurrency stress or filesystem race injection was performed."
+  ],
+  "report": "No actionable Standards findings. NO ADR: the canonical ADR index contains no applicable decision. Reviewed the complete product diff, fallback-format provenance, owner adapter, shared upgrade boundary, schemas, declarations, examples, guidance, and plugin metadata. The adapter reuses the shared manifest validator and upgrade writer. It separates accepted historical input from produced current output. It retains exact YAML rather than serializing decoded metadata. The documented prose and extension-metadata boundaries remain intact. No baseline smell warrants a finding.\n\nVerification: the actual executable entrypoint read historical input successfully. Nine independent command-level smoke checks passed: current creation and reading, inert historical reading, BOM/CRLF-preserving historical conversion, append preservation, unknown identity refusal, reserved identity refusal, immutable-content refusal, and canonical immutable-ancestor refusal. The public manifest validator resolved both definitions and the upgrade procedure. The existing focused suite passed: 4 tests, 84 assertions. Plugin and marketplace versions both equal 0.1.8. No builds, lint, formatters, repository edits, or workflow receipts were produced.",
+  "schemaVersion": "code-review-axis/v1",
+  "source_commit": "aa1735fa895a3ea123ce3b40ea74fda999c7ca35",
+  "source_tree": "b79b373bf77305a8b88b18e2ffbe101e39536b4a"
+}

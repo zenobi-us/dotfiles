@@ -1,0 +1,34 @@
+{
+  "axis": "Spec",
+  "commands": [
+    "git diff --stat fa63bcf04a2fb362220a73cee4e37e7de36550f1...aa1735fa895a3ea123ce3b40ea74fda999c7ca35",
+    "git diff fa63bcf04a2fb362220a73cee4e37e7de36550f1...aa1735fa895a3ea123ce3b40ea74fda999c7ca35",
+    "./mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts validate --skill /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-29-faction-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer",
+    "mise exec -- bun /tmp/spec-axis-faction-smoke.ts"
+  ],
+  "findings": [
+    {
+      "adr": "NO ADR",
+      "end_line": 30,
+      "evidence": "The actual executable router accepts the valid ASCII JSON request {\"note\":\"bad \\ud800 text\"}. append-note exits 0 and reports status completed, but the saved faction body contains U+FFFD instead of the requested unpaired surrogate. The smoke output records replacementPersisted: true. The owner checks only string type and nonblank content; the shared UTF-8 writer replaces the unrepresentable code unit after validation.",
+      "evidence_command": "mise exec -- bun /tmp/spec-axis-faction-smoke.ts",
+      "file": "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/scripts/owner.ts",
+      "id": "SPEC-001",
+      "line": 28,
+      "required_fix": "Reject ill-formed Unicode note strings before append-note can persist them. Add command-level current and historical cases that assert nonzero exit and unchanged source bytes. Do not normalize them silently.",
+      "severity": "P2",
+      "spec_quote": "Reject ambiguous, unsupported, or lossy changes without mutation.",
+      "spec_source": "tracker/tickets/skill-contract-manifests-29-faction-records.md, acceptance criterion 4",
+      "title": "Reject note strings that cannot be persisted losslessly as UTF-8"
+    }
+  ],
+  "limits": [
+    "Read-only review; no repository or workflow files were changed. Temporary fixtures and the smoke harness remain under /tmp.",
+    "No builds, lint, formatters, or unrelated narrative workflows were run. Linked-facet consumer guidance was inspected.",
+    "The only indexed ADR concerns Pi Ink cleanup and does not apply to faction record operations."
+  ],
+  "report": "Spec: FAIL — one P2 finding. SPEC-001 (NO ADR), faction-designer/scripts/owner.ts:28–30: The ticket requires: “Reject ambiguous, unsupported, or lossy changes without mutation.” append-note accepts {\"note\":\"bad \\ud800 text\"}, reports completed, and persists U+FFFD instead of the requested code unit. Evidence: mise exec -- bun /tmp/spec-axis-faction-smoke.ts; actual router exit 0 and replacementPersisted: true. Reject ill-formed Unicode before persistence and retain original bytes on rejection. Add current/historical command regressions. All six criteria and the full initiative were reviewed. The implementation otherwise identifies fallback boundaries and consumers, separates produced/accepted contracts, resolves public definitions, preserves historical bytes, and keeps repository templates and ordinary prose outside its contract. Public manifest validation passed. Actual commands from /tmp exercised create/read/append-note/upgrade, BOM/CRLF history, overwrite refusal, unknown/conflicting/duplicate metadata, incompatible local templates, immutable evidence through an ancestor alias, unsafe request keys, and partial bulk conversion. No further spec gap or scope creep was found. Owner-request-12 provenance, boundaries.json, operations.json, and the implementation snapshot were inspected; their claims were not used as the verdict.",
+  "schemaVersion": "code-review-axis/v1",
+  "source_commit": "aa1735fa895a3ea123ce3b40ea74fda999c7ca35",
+  "source_tree": "b79b373bf77305a8b88b18e2ffbe101e39536b4a"
+}

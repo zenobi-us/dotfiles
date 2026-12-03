@@ -1,0 +1,74 @@
+{
+  "launches": [
+    {
+      "axis": "Standards",
+      "run_id": "fb20e8e2-cbc4-4274-b077-6224b09757f1",
+      "pane": "t3nf",
+      "operation_id": "fb20e8e2-cbc4-4274-b077-6224b09757f1",
+      "depth": 2
+    },
+    {
+      "axis": "Spec",
+      "run_id": "903ecb8f-69a0-43b9-b08a-81eb15234d4f",
+      "pane": "t3ng",
+      "operation_id": "903ecb8f-69a0-43b9-b08a-81eb15234d4f",
+      "depth": 2
+    }
+  ],
+  "failed_pre_resource_attempts": [],
+  "spec_wait_timeout": "Native wait timed out after 180 seconds; hc read showed active final delivery. A subsequent wait confirmed completion.",
+  "observations": [
+    {
+      "axis": "standards",
+      "stage": "before-close",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/muxer-subagents/scripts/router.ts",
+        "resources",
+        "fb20e8e2-cbc4-4274-b077-6224b09757f1"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-29-faction-records",
+      "exit_code": 1,
+      "stdout": "{\"schemaVersion\":\"muxer-resource-report/v2\",\"manifest\":{\"schemaVersion\":\"muxer-run/v2\",\"runId\":\"fb20e8e2-cbc4-4274-b077-6224b09757f1\",\"muxer\":\"herdr-app\",\"agent\":\"omp\",\"target\":\"t3nf\",\"createdAt\":\"2026-12-03T04:44:39.335Z\",\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-29-faction-records\",\"operationId\":\"fb20e8e2-cbc4-4274-b077-6224b09757f1\",\"parentRunId\":\"506ebd1c-cc98-4dff-9cb8-9135305e0a62\"},\"resources\":{\"schemaVersion\":\"muxer-resources/v2\",\"runId\":\"fb20e8e2-cbc4-4274-b077-6224b09757f1\",\"observedAt\":\"2026-12-03T04:48:08.632Z\",\"processes\":[{\"pid\":3319089,\"bootId\":\"5991de78-8389-4819-a4c0-3afc5e717e55\",\"startTicks\":\"36215588\",\"command\":\"omp\",\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-29-faction-records\",\"state\":\"running\"},{\"pid\":3323598,\"bootId\":\"5991de78-8389-4819-a4c0-3afc5e717e55\",\"startTicks\":\"36223858\",\"command\":\"omp\",\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-29-faction-records\",\"state\":\"running\"}],\"shutdown\":\"pending\"}}\n",
+      "stderr": ""
+    },
+    {
+      "axis": "standards",
+      "stage": "after-close",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/muxer-subagents/scripts/router.ts",
+        "resources",
+        "fb20e8e2-cbc4-4274-b077-6224b09757f1"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-29-faction-records",
+      "exit_code": 0,
+      "stdout": "{\"schemaVersion\":\"muxer-resource-report/v2\",\"manifest\":{\"schemaVersion\":\"muxer-run/v2\",\"runId\":\"fb20e8e2-cbc4-4274-b077-6224b09757f1\",\"muxer\":\"herdr-app\",\"agent\":\"omp\",\"target\":\"t3nf\",\"createdAt\":\"2026-12-03T04:44:39.335Z\",\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-29-faction-records\",\"operationId\":\"fb20e8e2-cbc4-4274-b077-6224b09757f1\",\"parentRunId\":\"506ebd1c-cc98-4dff-9cb8-9135305e0a62\"},\"resources\":{\"schemaVersion\":\"muxer-resources/v2\",\"runId\":\"fb20e8e2-cbc4-4274-b077-6224b09757f1\",\"observedAt\":\"2026-12-03T04:48:09.345Z\",\"processes\":[{\"pid\":3319089,\"bootId\":\"5991de78-8389-4819-a4c0-3afc5e717e55\",\"startTicks\":\"36215588\",\"command\":\"omp\",\"parentPid\":3318543,\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-29-faction-records\",\"state\":\"stopped\"},{\"pid\":3323598,\"bootId\":\"5991de78-8389-4819-a4c0-3afc5e717e55\",\"startTicks\":\"36223858\",\"command\":\"omp\",\"parentPid\":3319089,\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-29-faction-records\",\"state\":\"stopped\"}],\"shutdown\":\"confirmed\"}}\n",
+      "stderr": ""
+    },
+    {
+      "axis": "spec",
+      "stage": "before-close",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/muxer-subagents/scripts/router.ts",
+        "resources",
+        "903ecb8f-69a0-43b9-b08a-81eb15234d4f"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-29-faction-records",
+      "exit_code": 1,
+      "stdout": "{\"schemaVersion\":\"muxer-resource-report/v2\",\"manifest\":{\"schemaVersion\":\"muxer-run/v2\",\"runId\":\"903ecb8f-69a0-43b9-b08a-81eb15234d4f\",\"muxer\":\"herdr-app\",\"agent\":\"omp\",\"target\":\"t3ng\",\"createdAt\":\"2026-12-03T04:44:39.334Z\",\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-29-faction-records\",\"operationId\":\"903ecb8f-69a0-43b9-b08a-81eb15234d4f\",\"parentRunId\":\"506ebd1c-cc98-4dff-9cb8-9135305e0a62\"},\"resources\":{\"schemaVersion\":\"muxer-resources/v2\",\"runId\":\"903ecb8f-69a0-43b9-b08a-81eb15234d4f\",\"observedAt\":\"2026-12-03T04:50:33.351Z\",\"processes\":[{\"pid\":3319169,\"bootId\":\"5991de78-8389-4819-a4c0-3afc5e717e55\",\"startTicks\":\"36215592\",\"command\":\"omp\",\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-29-faction-records\",\"state\":\"running\"}],\"shutdown\":\"pending\"}}\n",
+      "stderr": ""
+    },
+    {
+      "axis": "spec",
+      "stage": "after-close",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/muxer-subagents/scripts/router.ts",
+        "resources",
+        "903ecb8f-69a0-43b9-b08a-81eb15234d4f"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-29-faction-records",
+      "exit_code": 0,
+      "stdout": "{\"schemaVersion\":\"muxer-resource-report/v2\",\"manifest\":{\"schemaVersion\":\"muxer-run/v2\",\"runId\":\"903ecb8f-69a0-43b9-b08a-81eb15234d4f\",\"muxer\":\"herdr-app\",\"agent\":\"omp\",\"target\":\"t3ng\",\"createdAt\":\"2026-12-03T04:44:39.334Z\",\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-29-faction-records\",\"operationId\":\"903ecb8f-69a0-43b9-b08a-81eb15234d4f\",\"parentRunId\":\"506ebd1c-cc98-4dff-9cb8-9135305e0a62\"},\"resources\":{\"schemaVersion\":\"muxer-resources/v2\",\"runId\":\"903ecb8f-69a0-43b9-b08a-81eb15234d4f\",\"observedAt\":\"2026-12-03T04:50:34.211Z\",\"processes\":[{\"pid\":3319169,\"bootId\":\"5991de78-8389-4819-a4c0-3afc5e717e55\",\"startTicks\":\"36215592\",\"command\":\"omp\",\"parentPid\":3318560,\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-29-faction-records\",\"state\":\"stopped\"}],\"shutdown\":\"confirmed\"}}\n",
+      "stderr": ""
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "checks": [
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-29-faction-records/mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "bulk-upgrade",
+        "--skill",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-29-faction-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer",
+        "--owner",
+        "file:scripts/owner.ts",
+        "--artifacts",
+        "/tmp/faction-review-0005-bulk-uB7mbP/selected.json"
+      ],
+      "cwd": "/tmp/faction-review-0005-bulk-uB7mbP",
+      "exit_code": 1,
+      "stdout": "{\n  \"status\": \"partial\",\n  \"results\": [\n    {\n      \"artifact\": \"/tmp/faction-review-0005-bulk-uB7mbP/legacy.md\",\n      \"changed\": true,\n      \"from\": \"faction-record/v1\",\n      \"to\": \"faction-record/v2\",\n      \"status\": \"completed\"\n    },\n    {\n      \"artifact\": \"/tmp/faction-review-0005-bulk-uB7mbP/immutable.md\",\n      \"status\": \"failed\",\n      \"changed\": false,\n      \"error\": \"Immutable artifact requires a historical reader; conversion is forbidden.\"\n    }\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-29-faction-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/scripts/router.ts",
+        "append-note",
+        "/tmp/faction-review-0005-bulk-uB7mbP/alias/stored.md",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-29-faction-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/examples/append-note.json"
+      ],
+      "cwd": "/tmp/faction-review-0005-bulk-uB7mbP",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Immutable artifact requires a historical reader; conversion is forbidden.\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-29-faction-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/scripts/router.ts",
+        "append-note",
+        "/tmp/faction-review-0005-bulk-uB7mbP/unsafe.md",
+        "/tmp/faction-review-0005-bulk-uB7mbP/unsafe.json"
+      ],
+      "cwd": "/tmp/faction-review-0005-bulk-uB7mbP",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "append-note requires only a nonblank note string.\n"
+    }
+  ],
+  "assertions": [
+    {
+      "name": "bulk reports partial persistence",
+      "passed": true
+    },
+    {
+      "name": "canonical immutable ancestor refuses append intact",
+      "passed": true
+    },
+    {
+      "name": "unsupported request prevents historical conversion",
+      "passed": true
+    }
+  ]
+}

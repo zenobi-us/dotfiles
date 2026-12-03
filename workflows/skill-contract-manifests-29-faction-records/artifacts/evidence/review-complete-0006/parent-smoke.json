@@ -1,0 +1,62 @@
+{
+  "argv": [
+    "mise",
+    "exec",
+    "--",
+    "bun",
+    "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-29-faction-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/scripts/router.ts",
+    "read",
+    "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-29-faction-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/examples/current.md"
+  ],
+  "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-29-faction-records",
+  "exit_code": 0,
+  "stdout": "{\n  \"contract\": \"faction-record/v2\",\n  \"metadataYaml\": \"schemaVersion: faction-record/v2\\nid: faction.grayline-compact\\nkind: faction\\nname: Grayline Compact\\nstatus: draft\\ncanon: original\\nera: red\\nresources:\\n  - Canal tolls; repairs depend on local crews.\\nrelationships:\\n  - target: faction.river-guild\\n    direction: ally\\n    reason: Shared access to repair docks.\\n    until: The winter crossing reopens.\\nagenda:\\n  public: Keep the canal open.\\n  private: Control the repair contracts.\\nrepresentatives:\\n  - name: Kera\\n    goal: Secure a repair crew.\\n    status: elected speaker\\nsource_refs:\\n  - compact-notes: council ledger, page 4\\ncustom:\\n  ledger: 9007199254740993\\n  balance: -0\\n  contract: not-an-identity-at-this-depth\",\n  \"body\": \"# Grayline Compact\\n\\nThe speaker offers dock access in exchange for a repair crew.\\n\\n## Internal interests\\n\\nToll keepers want stable fees. Repair crews want independent contracts.\\n\\n## Source and continuity notes\\n\\nOriginal project material. Related faction: faction.river-guild (missing dependency).\\n\"\n}\n",
+  "stderr": "",
+  "source_commit": "aa1735fa895a3ea123ce3b40ea74fda999c7ca35",
+  "source_tree": "b79b373bf77305a8b88b18e2ffbe101e39536b4a",
+  "nested_shutdown": [
+    {
+      "schemaVersion": "muxer-resources/v2",
+      "runId": "903ecb8f-69a0-43b9-b08a-81eb15234d4f",
+      "observedAt": "2026-12-03T04:56:43.296Z",
+      "processes": [
+        {
+          "pid": 3319169,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "36215592",
+          "command": "omp",
+          "parentPid": 3318560,
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-29-faction-records",
+          "state": "stopped"
+        }
+      ],
+      "shutdown": "confirmed"
+    },
+    {
+      "schemaVersion": "muxer-resources/v2",
+      "runId": "fb20e8e2-cbc4-4274-b077-6224b09757f1",
+      "observedAt": "2026-12-03T04:56:43.843Z",
+      "processes": [
+        {
+          "pid": 3319089,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "36215588",
+          "command": "omp",
+          "parentPid": 3318543,
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-29-faction-records",
+          "state": "stopped"
+        },
+        {
+          "pid": 3323598,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "36223858",
+          "command": "omp",
+          "parentPid": 3319089,
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-29-faction-records",
+          "state": "stopped"
+        }
+      ],
+      "shutdown": "confirmed"
+    }
+  ]
+}

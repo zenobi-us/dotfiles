@@ -41,3 +41,12 @@ Keep Cyberpunk/Cyberwise requests retired. Do not recreate their deleted skills.
 
 ## Comments
 
+
+
+## Worktree review review-0005
+
+- Verdict: FAILURE
+- Reviewed commit: `aa1735fa895a3ea123ce3b40ea74fda999c7ca35`
+- Reviewed tree: `b79b373bf77305a8b88b18e2ffbe101e39536b4a`
+- Timestamp: 2026-12-03T04:51:58.150Z
+- Artifact: [Independent review](../../workflows/skill-contract-manifests-29-faction-records/artifacts/reviews/review-review-0005.md)
