@@ -1,0 +1,106 @@
+{
+  "update": {
+    "argv": [
+      "/home/zenobius/.omp/agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/records.ts",
+      "update",
+      "--repository",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "--ticket",
+      "skill-contract-manifests-30-narrative-workspace",
+      "--request",
+      "/tmp/manifest-goal-dwWMbC/complete-ticket.json",
+      "--format",
+      "json"
+    ],
+    "result": {
+      "backend": "local-markdown",
+      "changes": {
+        "dependency_edges_added": [],
+        "dependency_edges_removed": [],
+        "fields": {
+          "work_status": {
+            "after": "completed",
+            "before": "claimed"
+          }
+        }
+      },
+      "initiatives": [],
+      "ok": true,
+      "operation": "update",
+      "publication": {
+        "details": [
+          "Commit and publish the updated record if its store uses Git."
+        ],
+        "status": "required"
+      },
+      "rendered": null,
+      "schemaVersion": "tracker-result/v2",
+      "tickets": [
+        {
+          "blocked_by": [],
+          "id": "skill-contract-manifests-30-narrative-workspace",
+          "ref": "tracker/tickets/skill-contract-manifests-30-narrative-workspace.md",
+          "state": "completed",
+          "title": "Adopt contracts in narrative workspace metadata"
+        }
+      ],
+      "upgrade": {
+        "artifact": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/tracker/tickets/skill-contract-manifests-30-narrative-workspace.md",
+        "changed": true,
+        "from": "tracker-ticket/v2",
+        "status": "completed",
+        "to": "tracker-ticket/v2"
+      },
+      "validation": {
+        "details": [
+          "Validated source, lossless conversion and requested mutation before atomic persistence."
+        ],
+        "status": "passed"
+      }
+    },
+    "request": {
+      "fields": {
+        "work_status": "completed"
+      }
+    }
+  },
+  "tracker_commit": "d328e7be534995f3bba24653001b3609c33869e0",
+  "remote_observation": {
+    "argv": [
+      "git",
+      "ls-remote",
+      "origin",
+      "refs/heads/master"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "stdout": "d328e7be534995f3bba24653001b3609c33869e0\trefs/heads/master\n",
+    "stderr": "",
+    "exit_code": 0
+  },
+  "integration_ancestry": {
+    "argv": [
+      "git",
+      "merge-base",
+      "--is-ancestor",
+      "9bb81bcc0a36833e9b3c7aa07f037a37bc391899",
+      "d328e7be534995f3bba24653001b3609c33869e0"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "stdout": "",
+    "stderr": "",
+    "exit_code": 0
+  },
+  "tracker_ancestry": {
+    "argv": [
+      "git",
+      "merge-base",
+      "--is-ancestor",
+      "d328e7be534995f3bba24653001b3609c33869e0",
+      "d328e7be534995f3bba24653001b3609c33869e0"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "stdout": "",
+    "stderr": "",
+    "exit_code": 0
+  }
+}
