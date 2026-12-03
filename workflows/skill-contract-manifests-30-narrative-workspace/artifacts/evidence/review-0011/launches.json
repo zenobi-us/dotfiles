@@ -1,0 +1,46 @@
+[
+  {
+    "axis": "Standards",
+    "argv": [
+      "/home/zenobius/.omp/agent/bundles/agent-core/skills/muxer-subagents/scripts/router.ts",
+      "spawn",
+      "--muxer",
+      "herdr-app",
+      "--agent",
+      "omp",
+      "--cwd",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace",
+      "--result-schema",
+      "code-review-axis/v1",
+      "--prompt-file",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-30-narrative-workspace/artifacts/evidence/review-0011/standards-prompt.txt",
+      "--title",
+      "skill-contract-manifests-30-narrative-workspace \u00b7 Standards"
+    ],
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\nCould not spawn child agent: Child launch failed; retained run b1bdf3e8-e00d-4502-82c5-61fa2acfd698: herdr-app requires HC_TERMINAL_ID to locate the parent space.\n"
+  },
+  {
+    "axis": "Spec",
+    "argv": [
+      "/home/zenobius/.omp/agent/bundles/agent-core/skills/muxer-subagents/scripts/router.ts",
+      "spawn",
+      "--muxer",
+      "herdr-app",
+      "--agent",
+      "omp",
+      "--cwd",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace",
+      "--result-schema",
+      "code-review-axis/v1",
+      "--prompt-file",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-30-narrative-workspace/artifacts/evidence/review-0011/spec-prompt.txt",
+      "--title",
+      "skill-contract-manifests-30-narrative-workspace \u00b7 Spec"
+    ],
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\nCould not spawn child agent: Child launch failed; retained run b80e4eca-e642-47cd-935a-93d342b6ed40: herdr-app requires HC_TERMINAL_ID to locate the parent space.\n"
+  }
+]

@@ -1,0 +1,439 @@
+{
+  "fixture_removed": true,
+  "operations": [
+    {
+      "scenario": "directory-anchor",
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+        "setup",
+        "/tmp/review-0011-owner-e5onk5fd/directory-anchor",
+        "/tmp/review-0011-owner-e5onk5fd/directory-anchor",
+        "/tmp/review-0011-owner-e5onk5fd/directory-anchor.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\nWorkspace layout has conflicting file and directory roles.\n",
+      "before": {},
+      "after": {},
+      "expected_refusal": true
+    },
+    {
+      "scenario": "directory-anchor",
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+        "reopen",
+        "/tmp/review-0011-owner-e5onk5fd/directory-anchor",
+        "/tmp/review-0011-owner-e5onk5fd/directory-anchor",
+        "/tmp/review-0011-owner-e5onk5fd/directory-anchor.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\nWorkspace layout has conflicting file and directory roles.\n",
+      "before": {},
+      "after": {},
+      "expected_refusal": true
+    },
+    {
+      "scenario": "anchor-ancestor",
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+        "setup",
+        "/tmp/review-0011-owner-e5onk5fd/anchor-ancestor",
+        "/tmp/review-0011-owner-e5onk5fd/anchor-ancestor",
+        "/tmp/review-0011-owner-e5onk5fd/anchor-ancestor.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\nWorkspace layout has conflicting file and directory roles.\n",
+      "before": {},
+      "after": {},
+      "expected_refusal": true
+    },
+    {
+      "scenario": "anchor-ancestor",
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+        "reopen",
+        "/tmp/review-0011-owner-e5onk5fd/anchor-ancestor",
+        "/tmp/review-0011-owner-e5onk5fd/anchor-ancestor",
+        "/tmp/review-0011-owner-e5onk5fd/anchor-ancestor.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\nWorkspace layout has conflicting file and directory roles.\n",
+      "before": {},
+      "after": {},
+      "expected_refusal": true
+    },
+    {
+      "scenario": "pointer",
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+        "setup",
+        "/tmp/review-0011-owner-e5onk5fd/pointer",
+        "/tmp/review-0011-owner-e5onk5fd/pointer",
+        "/tmp/review-0011-owner-e5onk5fd/pointer.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\nWorkspace layout has conflicting file and directory roles.\n",
+      "before": {},
+      "after": {},
+      "expected_refusal": true
+    },
+    {
+      "scenario": "pointer",
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+        "reopen",
+        "/tmp/review-0011-owner-e5onk5fd/pointer",
+        "/tmp/review-0011-owner-e5onk5fd/pointer",
+        "/tmp/review-0011-owner-e5onk5fd/pointer.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\nWorkspace layout has conflicting file and directory roles.\n",
+      "before": {},
+      "after": {},
+      "expected_refusal": true
+    },
+    {
+      "scenario": "cross-root",
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+        "setup",
+        "/tmp/review-0011-owner-e5onk5fd/cross-root",
+        "/tmp/review-0011-owner-e5onk5fd/cross-root/alignment",
+        "/tmp/review-0011-owner-e5onk5fd/cross-root.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\nWorkspace layout has conflicting file and directory roles.\n",
+      "before": {
+        "alignment/": "directory"
+      },
+      "after": {
+        "alignment/": "directory"
+      },
+      "expected_refusal": true
+    },
+    {
+      "scenario": "cross-root",
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+        "reopen",
+        "/tmp/review-0011-owner-e5onk5fd/cross-root",
+        "/tmp/review-0011-owner-e5onk5fd/cross-root/alignment",
+        "/tmp/review-0011-owner-e5onk5fd/cross-root.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\nWorkspace layout has conflicting file and directory roles.\n",
+      "before": {
+        "alignment/": "directory"
+      },
+      "after": {
+        "alignment/": "directory"
+      },
+      "expected_refusal": true
+    },
+    {
+      "scenario": "alias",
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+        "setup",
+        "/tmp/review-0011-owner-e5onk5fd/alias",
+        "/tmp/review-0011-owner-e5onk5fd/alias",
+        "/tmp/review-0011-owner-e5onk5fd/alias.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\nWorkspace layout has conflicting file and directory roles.\n",
+      "before": {},
+      "after": {},
+      "expected_refusal": true
+    },
+    {
+      "scenario": "alias",
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+        "reopen",
+        "/tmp/review-0011-owner-e5onk5fd/alias",
+        "/tmp/review-0011-owner-e5onk5fd/alias",
+        "/tmp/review-0011-owner-e5onk5fd/alias.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\nWorkspace layout has conflicting file and directory roles.\n",
+      "before": {},
+      "after": {},
+      "expected_refusal": true
+    },
+    {
+      "scenario": "valid-sharing",
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+        "setup",
+        "/tmp/review-0011-owner-e5onk5fd/valid-sharing",
+        "/tmp/review-0011-owner-e5onk5fd/valid-sharing",
+        "/tmp/review-0011-owner-e5onk5fd/valid-sharing.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace",
+      "exit_code": 0,
+      "stdout": "{\n  \"operation\": \"setup\",\n  \"repository\": \"/tmp/review-0011-owner-e5onk5fd/valid-sharing\",\n  \"alignment\": \"/tmp/review-0011-owner-e5onk5fd/valid-sharing\",\n  \"facets\": [\n    {\n      \"path\": \"/tmp/review-0011-owner-e5onk5fd/valid-sharing/cast/places/quay.md\",\n      \"contract\": \"narrative-facet/v1\"\n    }\n  ],\n  \"created\": [\n    \"/tmp/review-0011-owner-e5onk5fd/valid-sharing/world/factions\",\n    \"/tmp/review-0011-owner-e5onk5fd/valid-sharing/world/technology\",\n    \"/tmp/review-0011-owner-e5onk5fd/valid-sharing/world/history\",\n    \"/tmp/review-0011-owner-e5onk5fd/valid-sharing/world/terms\",\n    \"/tmp/review-0011-owner-e5onk5fd/valid-sharing/docs/adr\",\n    \"/tmp/review-0011-owner-e5onk5fd/valid-sharing/CONTEXT.md\",\n    \"/tmp/review-0011-owner-e5onk5fd/valid-sharing/docs/agents/narrative-domain.md\",\n    \"/tmp/review-0011-owner-e5onk5fd/valid-sharing/docs/agents/narrative-workflow.md\",\n    \"/tmp/review-0011-owner-e5onk5fd/valid-sharing/AGENTS.md\"\n  ],\n  \"preserved\": [],\n  \"missing\": [\n    \"/tmp/review-0011-owner-e5onk5fd/valid-sharing/CONTEXT.md\",\n    \"/tmp/review-0011-owner-e5onk5fd/valid-sharing/docs/agents/narrative-domain.md\",\n    \"/tmp/review-0011-owner-e5onk5fd/valid-sharing/docs/agents/narrative-workflow.md\"\n  ],\n  \"review\": \"Review authored anchor content and existing instruction pointers manually. No records were converted.\"\n}\n",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n",
+      "before": {
+        "cast/": "directory",
+        "cast/places/": "directory",
+        "cast/places/quay.md": "LS0tCmlkOiBwbGFjZS5xdWF5CnR5cGU6IHBsYWNlCm5hbWU6IFF1YXkKc3RhdHVzOiBhY3RpdmUKY2Fub246IG9yaWdpbmFsCmVyYTogbGF0ZXIKLS0tCkF1dGhvcmVkIHRleHQNCg==",
+        "stories/": "directory",
+        "stories/empty.md": "LS0tCi0tLQpOb3Rlcwo=",
+        "stories/mapping.md": "LS0tCnRpdGxlOiBOb3RlcwotLS0KTm90ZXMK",
+        "stories/scalar.md": "LS0tCjQyCi0tLQpOb3Rlcwo=",
+        "stories/sequence.md": "LS0tCi0gbm90ZQotLS0KTm90ZXMK"
+      },
+      "after": {
+        "AGENTS.md": "IyMgRmljdGlvbmFsIHdyaXRpbmcKClJlYWQgL3RtcC9yZXZpZXctMDAxMS1vd25lci1lNW9uazVmZC92YWxpZC1zaGFyaW5nL2RvY3MvYWdlbnRzL25hcnJhdGl2ZS1kb21haW4ubWQgZm9yIGZhY2V0IG1ldGFkYXRhLiBSZWFkIC90bXAvcmV2aWV3LTAwMTEtb3duZXItZTVvbms1ZmQvdmFsaWQtc2hhcmluZy9kb2NzL2FnZW50cy9uYXJyYXRpdmUtd29ya2Zsb3cubWQgZm9yIHN0b3JhZ2UgYW5kIHVwZGF0ZSBydWxlcy4gUmVhZCAvdG1wL3Jldmlldy0wMDExLW93bmVyLWU1b25rNWZkL3ZhbGlkLXNoYXJpbmcvQ09OVEVYVC5tZCBiZWZvcmUgY2hhbmdpbmcgc2hhcmVkIGZhY3RzLgo=",
+        "CONTEXT.md": "IyBOYXJyYXRpdmUgQ29udGV4dAoKVGhpcyByZXBvc2l0b3J5IHN0b3JlcyBvcmlnaW5hbCBmaWN0aW9uYWwgd3JpdGluZyBhbmQgc2hhcmVkIHNldHRpbmcgZGF0YS4KCiMjIFByZW1pc2UKClJlY29yZCB0aGUgY2VudHJhbCBzaXR1YXRpb24uCgojIyBUb25lCgpSZWNvcmQgdGhlIGludGVuZGVkIHRvbmUuCgojIyBUaW1lIGFuZCBwbGFjZQoKUmVjb3JkIHRoZSBlcmEsIHByaW1hcnkgbG9jYXRpb24sIGFuZCBzY29wZS4KCiMjIENvcmUgdHJ1dGhzCgpSZWNvcmQgZmFjdHMgdGhhdCBldmVyeSBzdG9yeSBtdXN0IHJlc3BlY3QuCgojIyBDYW5vbiBib3VuZGFyeQoKUmVjb3JkIG9mZmljaWFsIHNvdXJjZXMsIG9yaWdpbmFsIGFkZGl0aW9ucywgYW5kIHRoZSBjb25mbGljdCBydWxlLgoKIyMgT3BlbiBxdWVzdGlvbnMKClJlY29yZCB1bnJlc29sdmVkIGNob2ljZXMuCgojIyBEb21haW4gdGVybXMKClJlY29yZCBhcHByb3ZlZCBwcm9qZWN0IHRlcm1zLgoK",
+        "cast/": "directory",
+        "cast/places/": "directory",
+        "cast/places/quay.md": "LS0tCmlkOiBwbGFjZS5xdWF5CnR5cGU6IHBsYWNlCm5hbWU6IFF1YXkKc3RhdHVzOiBhY3RpdmUKY2Fub246IG9yaWdpbmFsCmVyYTogbGF0ZXIKLS0tCkF1dGhvcmVkIHRleHQNCg==",
+        "docs/": "directory",
+        "docs/adr/": "directory",
+        "docs/agents/": "directory",
+        "docs/agents/narrative-domain.md": "IyBOYXJyYXRpdmUgRG9tYWluCgpNYXJrZG93biBmYWNldCBmaWxlcyBhcmUgdGhlIHNvdXJjZSBvZiB0cnV0aC4gQ09OVEVYVC5tZCBvd25zIHByb2plY3QgbGFuZ3VhZ2UgYW5kIGNhbm9uIGJvdW5kYXJpZXMuIGRvY3MvYWRyLyBvd25zIGhhcmQtdG8tcmV2ZXJzZSBkZWNpc2lvbnMuCgojIyBGYWNldCBtZXRhZGF0YQoKVXNlIG9uZSBNYXJrZG93biBmaWxlIHBlciByZXVzYWJsZSBmYWNldC4gQ29tbW9uIGZhY2V0cyByZXF1aXJlIGlkLCB0eXBlLCBuYW1lLCBzdGF0dXMsIGNhbm9uLCBhbmQgZXJhIGluIFlBTUwgZnJvbnRtYXR0ZXIuIFVzZSBJRHMgb2YgdGhlIGZvcm0gPHR5cGU+LjxzbHVnPi4gU2x1Z3MgdXNlIGxvd2VyY2FzZSBsZXR0ZXJzLCBkaWdpdHMsIGFuZCBoeXBoZW5zLgoKVmFsaWQgdHlwZXM6IHN0b3J5LCBjaGFyYWN0ZXIsIHBsYWNlLCBmYWN0aW9uLCB0ZWNobm9sb2d5LCBoaXN0b3J5LCB0ZXJtLCBldmVudC4gVmFsaWQgc3RhdHVzZXM6IGRyYWZ0LCBhY3RpdmUsIHJldGlyZWQsIGFyY2hpdmVkLiBMaW5rIHJlbGF0ZWQgZmFjZXRzIHdpdGggcmVsYXRpdmUgTWFya2Rvd24gbGlua3MuCgpDb21tb24gZXhwbGljaXQgaWRlbnRpdHkgaXMgc2NoZW1hVmVyc2lvbjogbmFycmF0aXZlLWZhY2V0L3YxLiBVbnZlcnNpb25lZCBjb21tb24gZmFjZXRzIHJlbWFpbiByZWFkYWJsZSB3aXRob3V0IGNvbnZlcnNpb24uIFNldHVwIGRvZXMgbm90IGNyZWF0ZSBmYWNldHMuCgpTcGVjaWFsaXN0IGNoYXJhY3Rlci1yZWNvcmQgYW5kIGZhY3Rpb24tcmVjb3JkIGNvbnRyYWN0cyBiZWxvbmcgdG8gY2hhcmFjdGVyLWRlc2lnbmVyIGFuZCBmYWN0aW9uLWRlc2lnbmVyLiBUaGVpciBraW5kLWJhc2VkIG1ldGFkYXRhIGRvZXMgbm90IHVzZSB0aGUgY29tbW9uIHR5cGUtYmFzZWQgY29udHJhY3QuIFVzZSB0aGUgc3BlY2lhbGlzdCBvd25lciBmb3IgY2hhbmdlcyBhbmQgY29udmVyc2lvbi4KCktlZXAgYXV0aG9yZWQgcHJvc2UgYW5kIG9wYXF1ZSBhc3NldHMgdW52ZXJzaW9uZWQuIFVua25vd24gbWV0YWRhdGEgcmVtYWlucyBhdXRob3JlZCBjb250ZW50LiBSZW9wZW4gdmFsaWRhdGVzIGtub3duIGZpZWxkcyB3aXRob3V0IHJld3JpdGluZyBZQU1MIG9yIE1hcmtkb3duLgoK",
+        "docs/agents/narrative-workflow.md": "IyBOYXJyYXRpdmUgV29ya2Zsb3cKCiMjIFNvdXJjZSBvZiB0cnV0aAoKQ09OVEVYVC5tZCBzdG9yZXMgcHJvamVjdCBzY29wZSwgY29yZSB0cnV0aHMsIGNhbm9uIGJvdW5kYXJpZXMsIGFuZCBkb21haW4gdGVybXMuIGRvY3MvYWRyLyBzdG9yZXMgaGFyZC10by1yZXZlcnNlIGRlY2lzaW9ucy4gRmFjZXQgZmlsZXMgc3RvcmUgcmV1c2FibGUgc2V0dGluZyBhbmQgc3RvcnkgZGF0YS4gVGltZWxpbmUgZmlsZXMgc3RvcmUgZGF0ZWQgZXZlbnRzIGFuZCBzb3VyY2VzLiBTdG9yeSBmaWxlcyBzdG9yZSBzdG9yeS1zcGVjaWZpYyBhcmMgYW5kIGNvbnRpbnVpdHkgbm90ZXMuCgojIyBTdG9yYWdlCgpTdG9yZSBjaGFyYWN0ZXJzIGluIGNoYXJhY3RlcnMvLCBzdG9yaWVzIGluIHN0b3JpZXMvLCBhbmQgZXZlbnRzIGluIHRpbWVsaW5lLy4gU3RvcmUgcGxhY2VzLCBmYWN0aW9ucywgdGVjaG5vbG9neSwgaGlzdG9yeSwgYW5kIHRlcm1zIGluIHRoZWlyIG1hdGNoaW5nIGRpcmVjdG9yaWVzIHVuZGVyIHdvcmxkLy4gRm9yIGV4aXN0aW5nIGVxdWl2YWxlbnQgcGF0aHMsIHN1cHBseSBhbiBleHBsaWNpdCBsYXlvdXQgdG8gc2V0dXAgYW5kIHJlb3Blbi4gUHJlc2VydmUgZXhpc3RpbmcgYXV0aG9yZWQgc3RvcmFnZSBydWxlcy4KCiMjIFVwZGF0ZSBydWxlCgpDcmVhdGUgb3IgdXBkYXRlIGEgZmFjZXQgd2hlbiBhIHN0b3J5IGludHJvZHVjZXMgYSByZXVzYWJsZSBmYWN0LiBMaW5rIGl0IHRvIHRoYXQgc3RvcnkuIFJlY29yZCBkYXRlZCBjb25zZXF1ZW5jZXMgaW4gdGltZWxpbmUvLiBSZWNvcmQgdW5yZXNvbHZlZCBxdWVzdGlvbnMgaW5zdGVhZCBvZiBpbnZlbnRpbmcgZmFjdHMuIFJ1biBjb250aW51aXR5IHJldmlldyBhZnRlciBjaGFuZ2VzIHRvIHNoYXJlZCBmYWN0cy4KClNldHVwIGNyZWF0ZXMgbWlzc2luZyBhbmNob3JzIG9ubHkuIFJlb3BlbiBpcyByZWFkLW9ubHkuIE5laXRoZXIgb3BlcmF0aW9uIGNvbnZlcnRzIGV4aXN0aW5nIHJlY29yZHMgb3IgY2hhbmdlcyBhdXRob3JlZCBkb21haW4vd29ya2Zsb3cgZG9jdW1lbnRzLiBVc2Ugc3BlY2lhbGlzdCBvd25lcnMgZm9yIHNwZWNpYWxpc3QgcmVjb3Jkcy4KCg==",
+        "stories/": "directory",
+        "stories/empty.md": "LS0tCi0tLQpOb3Rlcwo=",
+        "stories/mapping.md": "LS0tCnRpdGxlOiBOb3RlcwotLS0KTm90ZXMK",
+        "stories/scalar.md": "LS0tCjQyCi0tLQpOb3Rlcwo=",
+        "stories/sequence.md": "LS0tCi0gbm90ZQotLS0KTm90ZXMK",
+        "world/": "directory",
+        "world/factions/": "directory",
+        "world/history/": "directory",
+        "world/technology/": "directory",
+        "world/terms/": "directory"
+      },
+      "expected_refusal": false
+    },
+    {
+      "scenario": "valid-sharing",
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+        "reopen",
+        "/tmp/review-0011-owner-e5onk5fd/valid-sharing",
+        "/tmp/review-0011-owner-e5onk5fd/valid-sharing",
+        "/tmp/review-0011-owner-e5onk5fd/valid-sharing.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace",
+      "exit_code": 0,
+      "stdout": "{\n  \"operation\": \"reopen\",\n  \"repository\": \"/tmp/review-0011-owner-e5onk5fd/valid-sharing\",\n  \"alignment\": \"/tmp/review-0011-owner-e5onk5fd/valid-sharing\",\n  \"facets\": [\n    {\n      \"path\": \"/tmp/review-0011-owner-e5onk5fd/valid-sharing/cast/places/quay.md\",\n      \"contract\": \"narrative-facet/v1\"\n    }\n  ],\n  \"created\": [],\n  \"preserved\": [\n    \"/tmp/review-0011-owner-e5onk5fd/valid-sharing/CONTEXT.md\",\n    \"/tmp/review-0011-owner-e5onk5fd/valid-sharing/docs/agents/narrative-domain.md\",\n    \"/tmp/review-0011-owner-e5onk5fd/valid-sharing/docs/agents/narrative-workflow.md\"\n  ],\n  \"missing\": [],\n  \"review\": \"Review authored anchor content and existing instruction pointers manually. No records were converted.\"\n}\n",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n",
+      "before": {
+        "AGENTS.md": "IyMgRmljdGlvbmFsIHdyaXRpbmcKClJlYWQgL3RtcC9yZXZpZXctMDAxMS1vd25lci1lNW9uazVmZC92YWxpZC1zaGFyaW5nL2RvY3MvYWdlbnRzL25hcnJhdGl2ZS1kb21haW4ubWQgZm9yIGZhY2V0IG1ldGFkYXRhLiBSZWFkIC90bXAvcmV2aWV3LTAwMTEtb3duZXItZTVvbms1ZmQvdmFsaWQtc2hhcmluZy9kb2NzL2FnZW50cy9uYXJyYXRpdmUtd29ya2Zsb3cubWQgZm9yIHN0b3JhZ2UgYW5kIHVwZGF0ZSBydWxlcy4gUmVhZCAvdG1wL3Jldmlldy0wMDExLW93bmVyLWU1b25rNWZkL3ZhbGlkLXNoYXJpbmcvQ09OVEVYVC5tZCBiZWZvcmUgY2hhbmdpbmcgc2hhcmVkIGZhY3RzLgo=",
+        "CONTEXT.md": "IyBOYXJyYXRpdmUgQ29udGV4dAoKVGhpcyByZXBvc2l0b3J5IHN0b3JlcyBvcmlnaW5hbCBmaWN0aW9uYWwgd3JpdGluZyBhbmQgc2hhcmVkIHNldHRpbmcgZGF0YS4KCiMjIFByZW1pc2UKClJlY29yZCB0aGUgY2VudHJhbCBzaXR1YXRpb24uCgojIyBUb25lCgpSZWNvcmQgdGhlIGludGVuZGVkIHRvbmUuCgojIyBUaW1lIGFuZCBwbGFjZQoKUmVjb3JkIHRoZSBlcmEsIHByaW1hcnkgbG9jYXRpb24sIGFuZCBzY29wZS4KCiMjIENvcmUgdHJ1dGhzCgpSZWNvcmQgZmFjdHMgdGhhdCBldmVyeSBzdG9yeSBtdXN0IHJlc3BlY3QuCgojIyBDYW5vbiBib3VuZGFyeQoKUmVjb3JkIG9mZmljaWFsIHNvdXJjZXMsIG9yaWdpbmFsIGFkZGl0aW9ucywgYW5kIHRoZSBjb25mbGljdCBydWxlLgoKIyMgT3BlbiBxdWVzdGlvbnMKClJlY29yZCB1bnJlc29sdmVkIGNob2ljZXMuCgojIyBEb21haW4gdGVybXMKClJlY29yZCBhcHByb3ZlZCBwcm9qZWN0IHRlcm1zLgoK",
+        "cast/": "directory",
+        "cast/places/": "directory",
+        "cast/places/quay.md": "LS0tCmlkOiBwbGFjZS5xdWF5CnR5cGU6IHBsYWNlCm5hbWU6IFF1YXkKc3RhdHVzOiBhY3RpdmUKY2Fub246IG9yaWdpbmFsCmVyYTogbGF0ZXIKLS0tCkF1dGhvcmVkIHRleHQNCg==",
+        "docs/": "directory",
+        "docs/adr/": "directory",
+        "docs/agents/": "directory",
+        "docs/agents/narrative-domain.md": "IyBOYXJyYXRpdmUgRG9tYWluCgpNYXJrZG93biBmYWNldCBmaWxlcyBhcmUgdGhlIHNvdXJjZSBvZiB0cnV0aC4gQ09OVEVYVC5tZCBvd25zIHByb2plY3QgbGFuZ3VhZ2UgYW5kIGNhbm9uIGJvdW5kYXJpZXMuIGRvY3MvYWRyLyBvd25zIGhhcmQtdG8tcmV2ZXJzZSBkZWNpc2lvbnMuCgojIyBGYWNldCBtZXRhZGF0YQoKVXNlIG9uZSBNYXJrZG93biBmaWxlIHBlciByZXVzYWJsZSBmYWNldC4gQ29tbW9uIGZhY2V0cyByZXF1aXJlIGlkLCB0eXBlLCBuYW1lLCBzdGF0dXMsIGNhbm9uLCBhbmQgZXJhIGluIFlBTUwgZnJvbnRtYXR0ZXIuIFVzZSBJRHMgb2YgdGhlIGZvcm0gPHR5cGU+LjxzbHVnPi4gU2x1Z3MgdXNlIGxvd2VyY2FzZSBsZXR0ZXJzLCBkaWdpdHMsIGFuZCBoeXBoZW5zLgoKVmFsaWQgdHlwZXM6IHN0b3J5LCBjaGFyYWN0ZXIsIHBsYWNlLCBmYWN0aW9uLCB0ZWNobm9sb2d5LCBoaXN0b3J5LCB0ZXJtLCBldmVudC4gVmFsaWQgc3RhdHVzZXM6IGRyYWZ0LCBhY3RpdmUsIHJldGlyZWQsIGFyY2hpdmVkLiBMaW5rIHJlbGF0ZWQgZmFjZXRzIHdpdGggcmVsYXRpdmUgTWFya2Rvd24gbGlua3MuCgpDb21tb24gZXhwbGljaXQgaWRlbnRpdHkgaXMgc2NoZW1hVmVyc2lvbjogbmFycmF0aXZlLWZhY2V0L3YxLiBVbnZlcnNpb25lZCBjb21tb24gZmFjZXRzIHJlbWFpbiByZWFkYWJsZSB3aXRob3V0IGNvbnZlcnNpb24uIFNldHVwIGRvZXMgbm90IGNyZWF0ZSBmYWNldHMuCgpTcGVjaWFsaXN0IGNoYXJhY3Rlci1yZWNvcmQgYW5kIGZhY3Rpb24tcmVjb3JkIGNvbnRyYWN0cyBiZWxvbmcgdG8gY2hhcmFjdGVyLWRlc2lnbmVyIGFuZCBmYWN0aW9uLWRlc2lnbmVyLiBUaGVpciBraW5kLWJhc2VkIG1ldGFkYXRhIGRvZXMgbm90IHVzZSB0aGUgY29tbW9uIHR5cGUtYmFzZWQgY29udHJhY3QuIFVzZSB0aGUgc3BlY2lhbGlzdCBvd25lciBmb3IgY2hhbmdlcyBhbmQgY29udmVyc2lvbi4KCktlZXAgYXV0aG9yZWQgcHJvc2UgYW5kIG9wYXF1ZSBhc3NldHMgdW52ZXJzaW9uZWQuIFVua25vd24gbWV0YWRhdGEgcmVtYWlucyBhdXRob3JlZCBjb250ZW50LiBSZW9wZW4gdmFsaWRhdGVzIGtub3duIGZpZWxkcyB3aXRob3V0IHJld3JpdGluZyBZQU1MIG9yIE1hcmtkb3duLgoK",
+        "docs/agents/narrative-workflow.md": "IyBOYXJyYXRpdmUgV29ya2Zsb3cKCiMjIFNvdXJjZSBvZiB0cnV0aAoKQ09OVEVYVC5tZCBzdG9yZXMgcHJvamVjdCBzY29wZSwgY29yZSB0cnV0aHMsIGNhbm9uIGJvdW5kYXJpZXMsIGFuZCBkb21haW4gdGVybXMuIGRvY3MvYWRyLyBzdG9yZXMgaGFyZC10by1yZXZlcnNlIGRlY2lzaW9ucy4gRmFjZXQgZmlsZXMgc3RvcmUgcmV1c2FibGUgc2V0dGluZyBhbmQgc3RvcnkgZGF0YS4gVGltZWxpbmUgZmlsZXMgc3RvcmUgZGF0ZWQgZXZlbnRzIGFuZCBzb3VyY2VzLiBTdG9yeSBmaWxlcyBzdG9yZSBzdG9yeS1zcGVjaWZpYyBhcmMgYW5kIGNvbnRpbnVpdHkgbm90ZXMuCgojIyBTdG9yYWdlCgpTdG9yZSBjaGFyYWN0ZXJzIGluIGNoYXJhY3RlcnMvLCBzdG9yaWVzIGluIHN0b3JpZXMvLCBhbmQgZXZlbnRzIGluIHRpbWVsaW5lLy4gU3RvcmUgcGxhY2VzLCBmYWN0aW9ucywgdGVjaG5vbG9neSwgaGlzdG9yeSwgYW5kIHRlcm1zIGluIHRoZWlyIG1hdGNoaW5nIGRpcmVjdG9yaWVzIHVuZGVyIHdvcmxkLy4gRm9yIGV4aXN0aW5nIGVxdWl2YWxlbnQgcGF0aHMsIHN1cHBseSBhbiBleHBsaWNpdCBsYXlvdXQgdG8gc2V0dXAgYW5kIHJlb3Blbi4gUHJlc2VydmUgZXhpc3RpbmcgYXV0aG9yZWQgc3RvcmFnZSBydWxlcy4KCiMjIFVwZGF0ZSBydWxlCgpDcmVhdGUgb3IgdXBkYXRlIGEgZmFjZXQgd2hlbiBhIHN0b3J5IGludHJvZHVjZXMgYSByZXVzYWJsZSBmYWN0LiBMaW5rIGl0IHRvIHRoYXQgc3RvcnkuIFJlY29yZCBkYXRlZCBjb25zZXF1ZW5jZXMgaW4gdGltZWxpbmUvLiBSZWNvcmQgdW5yZXNvbHZlZCBxdWVzdGlvbnMgaW5zdGVhZCBvZiBpbnZlbnRpbmcgZmFjdHMuIFJ1biBjb250aW51aXR5IHJldmlldyBhZnRlciBjaGFuZ2VzIHRvIHNoYXJlZCBmYWN0cy4KClNldHVwIGNyZWF0ZXMgbWlzc2luZyBhbmNob3JzIG9ubHkuIFJlb3BlbiBpcyByZWFkLW9ubHkuIE5laXRoZXIgb3BlcmF0aW9uIGNvbnZlcnRzIGV4aXN0aW5nIHJlY29yZHMgb3IgY2hhbmdlcyBhdXRob3JlZCBkb21haW4vd29ya2Zsb3cgZG9jdW1lbnRzLiBVc2Ugc3BlY2lhbGlzdCBvd25lcnMgZm9yIHNwZWNpYWxpc3QgcmVjb3Jkcy4KCg==",
+        "stories/": "directory",
+        "stories/empty.md": "LS0tCi0tLQpOb3Rlcwo=",
+        "stories/mapping.md": "LS0tCnRpdGxlOiBOb3RlcwotLS0KTm90ZXMK",
+        "stories/scalar.md": "LS0tCjQyCi0tLQpOb3Rlcwo=",
+        "stories/sequence.md": "LS0tCi0gbm90ZQotLS0KTm90ZXMK",
+        "world/": "directory",
+        "world/factions/": "directory",
+        "world/history/": "directory",
+        "world/technology/": "directory",
+        "world/terms/": "directory"
+      },
+      "after": {
+        "AGENTS.md": "IyMgRmljdGlvbmFsIHdyaXRpbmcKClJlYWQgL3RtcC9yZXZpZXctMDAxMS1vd25lci1lNW9uazVmZC92YWxpZC1zaGFyaW5nL2RvY3MvYWdlbnRzL25hcnJhdGl2ZS1kb21haW4ubWQgZm9yIGZhY2V0IG1ldGFkYXRhLiBSZWFkIC90bXAvcmV2aWV3LTAwMTEtb3duZXItZTVvbms1ZmQvdmFsaWQtc2hhcmluZy9kb2NzL2FnZW50cy9uYXJyYXRpdmUtd29ya2Zsb3cubWQgZm9yIHN0b3JhZ2UgYW5kIHVwZGF0ZSBydWxlcy4gUmVhZCAvdG1wL3Jldmlldy0wMDExLW93bmVyLWU1b25rNWZkL3ZhbGlkLXNoYXJpbmcvQ09OVEVYVC5tZCBiZWZvcmUgY2hhbmdpbmcgc2hhcmVkIGZhY3RzLgo=",
+        "CONTEXT.md": "IyBOYXJyYXRpdmUgQ29udGV4dAoKVGhpcyByZXBvc2l0b3J5IHN0b3JlcyBvcmlnaW5hbCBmaWN0aW9uYWwgd3JpdGluZyBhbmQgc2hhcmVkIHNldHRpbmcgZGF0YS4KCiMjIFByZW1pc2UKClJlY29yZCB0aGUgY2VudHJhbCBzaXR1YXRpb24uCgojIyBUb25lCgpSZWNvcmQgdGhlIGludGVuZGVkIHRvbmUuCgojIyBUaW1lIGFuZCBwbGFjZQoKUmVjb3JkIHRoZSBlcmEsIHByaW1hcnkgbG9jYXRpb24sIGFuZCBzY29wZS4KCiMjIENvcmUgdHJ1dGhzCgpSZWNvcmQgZmFjdHMgdGhhdCBldmVyeSBzdG9yeSBtdXN0IHJlc3BlY3QuCgojIyBDYW5vbiBib3VuZGFyeQoKUmVjb3JkIG9mZmljaWFsIHNvdXJjZXMsIG9yaWdpbmFsIGFkZGl0aW9ucywgYW5kIHRoZSBjb25mbGljdCBydWxlLgoKIyMgT3BlbiBxdWVzdGlvbnMKClJlY29yZCB1bnJlc29sdmVkIGNob2ljZXMuCgojIyBEb21haW4gdGVybXMKClJlY29yZCBhcHByb3ZlZCBwcm9qZWN0IHRlcm1zLgoK",
+        "cast/": "directory",
+        "cast/places/": "directory",
+        "cast/places/quay.md": "LS0tCmlkOiBwbGFjZS5xdWF5CnR5cGU6IHBsYWNlCm5hbWU6IFF1YXkKc3RhdHVzOiBhY3RpdmUKY2Fub246IG9yaWdpbmFsCmVyYTogbGF0ZXIKLS0tCkF1dGhvcmVkIHRleHQNCg==",
+        "docs/": "directory",
+        "docs/adr/": "directory",
+        "docs/agents/": "directory",
+        "docs/agents/narrative-domain.md": "IyBOYXJyYXRpdmUgRG9tYWluCgpNYXJrZG93biBmYWNldCBmaWxlcyBhcmUgdGhlIHNvdXJjZSBvZiB0cnV0aC4gQ09OVEVYVC5tZCBvd25zIHByb2plY3QgbGFuZ3VhZ2UgYW5kIGNhbm9uIGJvdW5kYXJpZXMuIGRvY3MvYWRyLyBvd25zIGhhcmQtdG8tcmV2ZXJzZSBkZWNpc2lvbnMuCgojIyBGYWNldCBtZXRhZGF0YQoKVXNlIG9uZSBNYXJrZG93biBmaWxlIHBlciByZXVzYWJsZSBmYWNldC4gQ29tbW9uIGZhY2V0cyByZXF1aXJlIGlkLCB0eXBlLCBuYW1lLCBzdGF0dXMsIGNhbm9uLCBhbmQgZXJhIGluIFlBTUwgZnJvbnRtYXR0ZXIuIFVzZSBJRHMgb2YgdGhlIGZvcm0gPHR5cGU+LjxzbHVnPi4gU2x1Z3MgdXNlIGxvd2VyY2FzZSBsZXR0ZXJzLCBkaWdpdHMsIGFuZCBoeXBoZW5zLgoKVmFsaWQgdHlwZXM6IHN0b3J5LCBjaGFyYWN0ZXIsIHBsYWNlLCBmYWN0aW9uLCB0ZWNobm9sb2d5LCBoaXN0b3J5LCB0ZXJtLCBldmVudC4gVmFsaWQgc3RhdHVzZXM6IGRyYWZ0LCBhY3RpdmUsIHJldGlyZWQsIGFyY2hpdmVkLiBMaW5rIHJlbGF0ZWQgZmFjZXRzIHdpdGggcmVsYXRpdmUgTWFya2Rvd24gbGlua3MuCgpDb21tb24gZXhwbGljaXQgaWRlbnRpdHkgaXMgc2NoZW1hVmVyc2lvbjogbmFycmF0aXZlLWZhY2V0L3YxLiBVbnZlcnNpb25lZCBjb21tb24gZmFjZXRzIHJlbWFpbiByZWFkYWJsZSB3aXRob3V0IGNvbnZlcnNpb24uIFNldHVwIGRvZXMgbm90IGNyZWF0ZSBmYWNldHMuCgpTcGVjaWFsaXN0IGNoYXJhY3Rlci1yZWNvcmQgYW5kIGZhY3Rpb24tcmVjb3JkIGNvbnRyYWN0cyBiZWxvbmcgdG8gY2hhcmFjdGVyLWRlc2lnbmVyIGFuZCBmYWN0aW9uLWRlc2lnbmVyLiBUaGVpciBraW5kLWJhc2VkIG1ldGFkYXRhIGRvZXMgbm90IHVzZSB0aGUgY29tbW9uIHR5cGUtYmFzZWQgY29udHJhY3QuIFVzZSB0aGUgc3BlY2lhbGlzdCBvd25lciBmb3IgY2hhbmdlcyBhbmQgY29udmVyc2lvbi4KCktlZXAgYXV0aG9yZWQgcHJvc2UgYW5kIG9wYXF1ZSBhc3NldHMgdW52ZXJzaW9uZWQuIFVua25vd24gbWV0YWRhdGEgcmVtYWlucyBhdXRob3JlZCBjb250ZW50LiBSZW9wZW4gdmFsaWRhdGVzIGtub3duIGZpZWxkcyB3aXRob3V0IHJld3JpdGluZyBZQU1MIG9yIE1hcmtkb3duLgoK",
+        "docs/agents/narrative-workflow.md": "IyBOYXJyYXRpdmUgV29ya2Zsb3cKCiMjIFNvdXJjZSBvZiB0cnV0aAoKQ09OVEVYVC5tZCBzdG9yZXMgcHJvamVjdCBzY29wZSwgY29yZSB0cnV0aHMsIGNhbm9uIGJvdW5kYXJpZXMsIGFuZCBkb21haW4gdGVybXMuIGRvY3MvYWRyLyBzdG9yZXMgaGFyZC10by1yZXZlcnNlIGRlY2lzaW9ucy4gRmFjZXQgZmlsZXMgc3RvcmUgcmV1c2FibGUgc2V0dGluZyBhbmQgc3RvcnkgZGF0YS4gVGltZWxpbmUgZmlsZXMgc3RvcmUgZGF0ZWQgZXZlbnRzIGFuZCBzb3VyY2VzLiBTdG9yeSBmaWxlcyBzdG9yZSBzdG9yeS1zcGVjaWZpYyBhcmMgYW5kIGNvbnRpbnVpdHkgbm90ZXMuCgojIyBTdG9yYWdlCgpTdG9yZSBjaGFyYWN0ZXJzIGluIGNoYXJhY3RlcnMvLCBzdG9yaWVzIGluIHN0b3JpZXMvLCBhbmQgZXZlbnRzIGluIHRpbWVsaW5lLy4gU3RvcmUgcGxhY2VzLCBmYWN0aW9ucywgdGVjaG5vbG9neSwgaGlzdG9yeSwgYW5kIHRlcm1zIGluIHRoZWlyIG1hdGNoaW5nIGRpcmVjdG9yaWVzIHVuZGVyIHdvcmxkLy4gRm9yIGV4aXN0aW5nIGVxdWl2YWxlbnQgcGF0aHMsIHN1cHBseSBhbiBleHBsaWNpdCBsYXlvdXQgdG8gc2V0dXAgYW5kIHJlb3Blbi4gUHJlc2VydmUgZXhpc3RpbmcgYXV0aG9yZWQgc3RvcmFnZSBydWxlcy4KCiMjIFVwZGF0ZSBydWxlCgpDcmVhdGUgb3IgdXBkYXRlIGEgZmFjZXQgd2hlbiBhIHN0b3J5IGludHJvZHVjZXMgYSByZXVzYWJsZSBmYWN0LiBMaW5rIGl0IHRvIHRoYXQgc3RvcnkuIFJlY29yZCBkYXRlZCBjb25zZXF1ZW5jZXMgaW4gdGltZWxpbmUvLiBSZWNvcmQgdW5yZXNvbHZlZCBxdWVzdGlvbnMgaW5zdGVhZCBvZiBpbnZlbnRpbmcgZmFjdHMuIFJ1biBjb250aW51aXR5IHJldmlldyBhZnRlciBjaGFuZ2VzIHRvIHNoYXJlZCBmYWN0cy4KClNldHVwIGNyZWF0ZXMgbWlzc2luZyBhbmNob3JzIG9ubHkuIFJlb3BlbiBpcyByZWFkLW9ubHkuIE5laXRoZXIgb3BlcmF0aW9uIGNvbnZlcnRzIGV4aXN0aW5nIHJlY29yZHMgb3IgY2hhbmdlcyBhdXRob3JlZCBkb21haW4vd29ya2Zsb3cgZG9jdW1lbnRzLiBVc2Ugc3BlY2lhbGlzdCBvd25lcnMgZm9yIHNwZWNpYWxpc3QgcmVjb3Jkcy4KCg==",
+        "stories/": "directory",
+        "stories/empty.md": "LS0tCi0tLQpOb3Rlcwo=",
+        "stories/mapping.md": "LS0tCnRpdGxlOiBOb3RlcwotLS0KTm90ZXMK",
+        "stories/scalar.md": "LS0tCjQyCi0tLQpOb3Rlcwo=",
+        "stories/sequence.md": "LS0tCi0gbm90ZQotLS0KTm90ZXMK",
+        "world/": "directory",
+        "world/factions/": "directory",
+        "world/history/": "directory",
+        "world/technology/": "directory",
+        "world/terms/": "directory"
+      },
+      "expected_refusal": false
+    },
+    {
+      "scenario": "unknown",
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+        "setup",
+        "/tmp/review-0011-owner-e5onk5fd/unknown",
+        "/tmp/review-0011-owner-e5onk5fd/unknown"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\nUnknown explicit facet contract; preserve the workspace.\n",
+      "before": {
+        "characters/": "directory",
+        "characters/future.md": "LS0tCnNjaGVtYVZlcnNpb246IGNoYXJhY3Rlci1yZWNvcmQvdjk5OQotLS0KUHJlc2VydmUK"
+      },
+      "after": {
+        "characters/": "directory",
+        "characters/future.md": "LS0tCnNjaGVtYVZlcnNpb246IGNoYXJhY3Rlci1yZWNvcmQvdjk5OQotLS0KUHJlc2VydmUK"
+      },
+      "expected_refusal": true
+    },
+    {
+      "scenario": "unknown",
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+        "reopen",
+        "/tmp/review-0011-owner-e5onk5fd/unknown",
+        "/tmp/review-0011-owner-e5onk5fd/unknown"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\nUnknown explicit facet contract; preserve the workspace.\n",
+      "before": {
+        "characters/": "directory",
+        "characters/future.md": "LS0tCnNjaGVtYVZlcnNpb246IGNoYXJhY3Rlci1yZWNvcmQvdjk5OQotLS0KUHJlc2VydmUK"
+      },
+      "after": {
+        "characters/": "directory",
+        "characters/future.md": "LS0tCnNjaGVtYVZlcnNpb246IGNoYXJhY3Rlci1yZWNvcmQvdjk5OQotLS0KUHJlc2VydmUK"
+      },
+      "expected_refusal": true
+    },
+    {
+      "scenario": "existing-ancestor",
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+        "setup",
+        "/tmp/review-0011-owner-e5onk5fd/existing-ancestor",
+        "/tmp/review-0011-owner-e5onk5fd/existing-ancestor",
+        "/tmp/review-0011-owner-e5onk5fd/existing-ancestor.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\nENOTDIR: not a directory, lstat '/tmp/review-0011-owner-e5onk5fd/existing-ancestor/blocked/context.md'\n",
+      "before": {
+        "blocked": "QXV0aG9yZWQgcmVndWxhciBmaWxlCg=="
+      },
+      "after": {
+        "blocked": "QXV0aG9yZWQgcmVndWxhciBmaWxlCg=="
+      },
+      "expected_refusal": true
+    },
+    {
+      "scenario": "existing-ancestor",
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+        "reopen",
+        "/tmp/review-0011-owner-e5onk5fd/existing-ancestor",
+        "/tmp/review-0011-owner-e5onk5fd/existing-ancestor",
+        "/tmp/review-0011-owner-e5onk5fd/existing-ancestor.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\nENOTDIR: not a directory, lstat '/tmp/review-0011-owner-e5onk5fd/existing-ancestor/blocked/context.md'\n",
+      "before": {
+        "blocked": "QXV0aG9yZWQgcmVndWxhciBmaWxlCg=="
+      },
+      "after": {
+        "blocked": "QXV0aG9yZWQgcmVndWxhciBmaWxlCg=="
+      },
+      "expected_refusal": true
+    }
+  ]
+}
