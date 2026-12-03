@@ -1,0 +1,602 @@
+{
+  "source_commit": "30d4c1a1aa4832a49b2be63f644119235809ca56",
+  "source_tree": "fc88803047a909eb2da5b514d06461f89b4fd33d",
+  "checks": [
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/scripts/router.ts",
+        "read",
+        "review.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-28-continuity-records/artifacts/evidence/fix-0008/fixtures",
+      "exit_code": 0,
+      "stdout": "{\n  \"schemaVersion\": \"continuity-review/v1\",\n  \"boundary\": \"Ava death and later appearance, fixture only\",\n  \"sources\": [\n    {\n      \"path\": \"story.md\",\n      \"sha256\": \"445636268023d55ed5fd8341c3c8d954e0fb6c10b2b71f0e2ffdf84e351e305f\"\n    }\n  ],\n  \"chronology\": [\n    \"2040-01-01: Ava dies.\",\n    \"2040-01-02: Ava appears; no recording is stated.\"\n  ],\n  \"findings\": [\n    {\n      \"severity\": \"critical\",\n      \"conflict\": \"Ava acts after her dated death.\",\n      \"evidence\": [\n        \"story.md#death\",\n        \"story.md#return\"\n      ],\n      \"impact\": \"The appearance breaks chronology.\",\n      \"correction\": \"Identify the later appearance as a recording, if the story owner approves.\",\n      \"uncertainty\": \"No scene exception is stated.\",\n      \"decisionOwner\": \"Story owner\",\n      \"status\": \"open\"\n    }\n  ],\n  \"acceptedConflicts\": [],\n  \"openDecisions\": [\n    \"Story owner must approve scene type.\"\n  ],\n  \"followUp\": [\n    \"Review the recording explanation after approval.\"\n  ],\n  \"verdict\": \"FAIL\"\n}\n",
+      "stderr": "",
+      "source_commit": "30d4c1a1aa4832a49b2be63f644119235809ca56",
+      "source_tree": "fc88803047a909eb2da5b514d06461f89b4fd33d"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/scripts/router.ts",
+        "read",
+        "promise.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-28-continuity-records/artifacts/evidence/fix-0008/fixtures",
+      "exit_code": 0,
+      "stdout": "{\n  \"schemaVersion\": \"promise-reveal-record/v1\",\n  \"promise\": \"Why does Ava appear after death?\",\n  \"location\": \"story.md#return\",\n  \"whoKnows\": [\n    \"Archivist\"\n  ],\n  \"whoSuspects\": [],\n  \"wrongBelief\": [\n    \"Visitor thinks Ava survived.\"\n  ],\n  \"readerKnowledge\": \"The death is shown; the recording is not yet identified.\",\n  \"plannedReveal\": \"Identify the recording.\",\n  \"revealCondition\": \"The visitor inspects its timestamp.\",\n  \"changedPressure\": \"The visitor must act without Ava.\",\n  \"state\": \"unresolved\",\n  \"evidence\": [\n    {\n      \"path\": \"story.md\",\n      \"sha256\": \"445636268023d55ed5fd8341c3c8d954e0fb6c10b2b71f0e2ffdf84e351e305f\"\n    }\n  ]\n}\n",
+      "stderr": "",
+      "source_commit": "30d4c1a1aa4832a49b2be63f644119235809ca56",
+      "source_tree": "fc88803047a909eb2da5b514d06461f89b4fd33d"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/scripts/router.ts",
+        "read",
+        "approved-change.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-28-continuity-records/artifacts/evidence/fix-0008/fixtures",
+      "exit_code": 0,
+      "stdout": "{\n  \"schemaVersion\": \"continuity-approved-change/v1\",\n  \"review\": {\n    \"path\": \"review.json\",\n    \"sha256\": \"d12b2c97f014fc63ea9027975891440d0e4b26d2247b3456fb16fbee3af02c6f\"\n  },\n  \"finding\": 0,\n  \"authority\": \"Story owner\",\n  \"decision\": \"Fixture owner approves recording explanation\",\n  \"chronology\": \"Death and appearance dates remain unchanged.\",\n  \"correction\": \"Identify the appearance as a recording.\",\n  \"changes\": [\n    {\n      \"before\": {\n        \"path\": \"story.md\",\n        \"sha256\": \"445636268023d55ed5fd8341c3c8d954e0fb6c10b2b71f0e2ffdf84e351e305f\"\n      },\n      \"after\": {\n        \"path\": \"after.md\",\n        \"sha256\": \"42b10491592113fe522076640aa25fbf5bbf744ae33cd15d05a3697ad1b4f89b\"\n      }\n    }\n  ]\n}\n",
+      "stderr": "",
+      "source_commit": "30d4c1a1aa4832a49b2be63f644119235809ca56",
+      "source_tree": "fc88803047a909eb2da5b514d06461f89b4fd33d"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/scripts/router.ts",
+        "record",
+        "review.json",
+        "prior-review.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-28-continuity-records/artifacts/evidence/fix-0008/fixtures",
+      "exit_code": 0,
+      "stdout": "{\"created\":\"prior-review.json\",\"contract\":\"continuity-review/v1\"}\n",
+      "stderr": "",
+      "source_commit": "30d4c1a1aa4832a49b2be63f644119235809ca56",
+      "source_tree": "fc88803047a909eb2da5b514d06461f89b4fd33d"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/scripts/router.ts",
+        "record",
+        "promise-plain.json",
+        "recorded-promise-plain.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-28-continuity-records/artifacts/evidence/fix-0008/fixtures",
+      "exit_code": 0,
+      "stdout": "{\"created\":\"recorded-promise-plain.json\",\"contract\":\"promise-reveal-record/v1\"}\n",
+      "stderr": "",
+      "source_commit": "30d4c1a1aa4832a49b2be63f644119235809ca56",
+      "source_tree": "fc88803047a909eb2da5b514d06461f89b4fd33d"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/scripts/router.ts",
+        "read",
+        "recorded-promise-plain.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-28-continuity-records/artifacts/evidence/fix-0008/fixtures",
+      "exit_code": 0,
+      "stdout": "{\n  \"schemaVersion\": \"promise-reveal-record/v1\",\n  \"promise\": \"Why does Ava appear after death?\",\n  \"location\": \"story.md#return\",\n  \"whoKnows\": [\n    \"Archivist\"\n  ],\n  \"whoSuspects\": [],\n  \"wrongBelief\": [\n    \"Visitor thinks Ava survived.\"\n  ],\n  \"readerKnowledge\": \"The death is shown; the recording is not yet identified.\",\n  \"plannedReveal\": \"Identify the recording.\",\n  \"revealCondition\": \"The visitor inspects its timestamp.\",\n  \"changedPressure\": \"The visitor must act without Ava.\",\n  \"state\": \"unresolved\",\n  \"evidence\": [\n    {\n      \"path\": \"story.md\",\n      \"sha256\": \"445636268023d55ed5fd8341c3c8d954e0fb6c10b2b71f0e2ffdf84e351e305f\"\n    }\n  ]\n}\n",
+      "stderr": "",
+      "source_commit": "30d4c1a1aa4832a49b2be63f644119235809ca56",
+      "source_tree": "fc88803047a909eb2da5b514d06461f89b4fd33d"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/scripts/router.ts",
+        "record",
+        "stale-promise-plain.json",
+        "refused-promise-plain.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-28-continuity-records/artifacts/evidence/fix-0008/fixtures",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Evidence checksum mismatch: story.md\n",
+      "source_commit": "30d4c1a1aa4832a49b2be63f644119235809ca56",
+      "source_tree": "fc88803047a909eb2da5b514d06461f89b4fd33d"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/scripts/router.ts",
+        "record",
+        "promise-empty.json",
+        "recorded-promise-empty.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-28-continuity-records/artifacts/evidence/fix-0008/fixtures",
+      "exit_code": 0,
+      "stdout": "{\"created\":\"recorded-promise-empty.json\",\"contract\":\"promise-reveal-record/v1\"}\n",
+      "stderr": "",
+      "source_commit": "30d4c1a1aa4832a49b2be63f644119235809ca56",
+      "source_tree": "fc88803047a909eb2da5b514d06461f89b4fd33d"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/scripts/router.ts",
+        "read",
+        "recorded-promise-empty.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-28-continuity-records/artifacts/evidence/fix-0008/fixtures",
+      "exit_code": 0,
+      "stdout": "{\n  \"schemaVersion\": \"promise-reveal-record/v1\",\n  \"promise\": \"Why does Ava appear after death?\",\n  \"location\": \"story.md#return\",\n  \"whoKnows\": [\n    \"Archivist\"\n  ],\n  \"whoSuspects\": [],\n  \"wrongBelief\": [\n    \"Visitor thinks Ava survived.\"\n  ],\n  \"readerKnowledge\": \"The death is shown; the recording is not yet identified.\",\n  \"plannedReveal\": \"Identify the recording.\",\n  \"revealCondition\": \"The visitor inspects its timestamp.\",\n  \"changedPressure\": \"The visitor must act without Ava.\",\n  \"state\": \"unresolved\",\n  \"evidence\": [\n    {\n      \"path\": \"story.md\",\n      \"sha256\": \"445636268023d55ed5fd8341c3c8d954e0fb6c10b2b71f0e2ffdf84e351e305f\"\n    }\n  ],\n  \"sources\": []\n}\n",
+      "stderr": "",
+      "source_commit": "30d4c1a1aa4832a49b2be63f644119235809ca56",
+      "source_tree": "fc88803047a909eb2da5b514d06461f89b4fd33d"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/scripts/router.ts",
+        "record",
+        "stale-promise-empty.json",
+        "refused-promise-empty.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-28-continuity-records/artifacts/evidence/fix-0008/fixtures",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Evidence checksum mismatch: story.md\n",
+      "source_commit": "30d4c1a1aa4832a49b2be63f644119235809ca56",
+      "source_tree": "fc88803047a909eb2da5b514d06461f89b4fd33d"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/scripts/router.ts",
+        "record",
+        "promise-foreign.json",
+        "recorded-promise-foreign.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-28-continuity-records/artifacts/evidence/fix-0008/fixtures",
+      "exit_code": 0,
+      "stdout": "{\"created\":\"recorded-promise-foreign.json\",\"contract\":\"promise-reveal-record/v1\"}\n",
+      "stderr": "",
+      "source_commit": "30d4c1a1aa4832a49b2be63f644119235809ca56",
+      "source_tree": "fc88803047a909eb2da5b514d06461f89b4fd33d"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/scripts/router.ts",
+        "read",
+        "recorded-promise-foreign.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-28-continuity-records/artifacts/evidence/fix-0008/fixtures",
+      "exit_code": 0,
+      "stdout": "{\n  \"schemaVersion\": \"promise-reveal-record/v1\",\n  \"promise\": \"Why does Ava appear after death?\",\n  \"location\": \"story.md#return\",\n  \"whoKnows\": [\n    \"Archivist\"\n  ],\n  \"whoSuspects\": [],\n  \"wrongBelief\": [\n    \"Visitor thinks Ava survived.\"\n  ],\n  \"readerKnowledge\": \"The death is shown; the recording is not yet identified.\",\n  \"plannedReveal\": \"Identify the recording.\",\n  \"revealCondition\": \"The visitor inspects its timestamp.\",\n  \"changedPressure\": \"The visitor must act without Ava.\",\n  \"state\": \"unresolved\",\n  \"evidence\": [\n    {\n      \"path\": \"story.md\",\n      \"sha256\": \"445636268023d55ed5fd8341c3c8d954e0fb6c10b2b71f0e2ffdf84e351e305f\"\n    }\n  ],\n  \"sources\": [\n    {\n      \"path\": \"missing.md\",\n      \"sha256\": \"0000000000000000000000000000000000000000000000000000000000000000\"\n    }\n  ],\n  \"note\": \"Keep unknown metadata\"\n}\n",
+      "stderr": "",
+      "source_commit": "30d4c1a1aa4832a49b2be63f644119235809ca56",
+      "source_tree": "fc88803047a909eb2da5b514d06461f89b4fd33d"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/scripts/router.ts",
+        "record",
+        "stale-promise-foreign.json",
+        "refused-promise-foreign.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-28-continuity-records/artifacts/evidence/fix-0008/fixtures",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Evidence checksum mismatch: story.md\n",
+      "source_commit": "30d4c1a1aa4832a49b2be63f644119235809ca56",
+      "source_tree": "fc88803047a909eb2da5b514d06461f89b4fd33d"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/scripts/router.ts",
+        "record",
+        "review-plain.json",
+        "recorded-review-plain.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-28-continuity-records/artifacts/evidence/fix-0008/fixtures",
+      "exit_code": 0,
+      "stdout": "{\"created\":\"recorded-review-plain.json\",\"contract\":\"continuity-review/v1\"}\n",
+      "stderr": "",
+      "source_commit": "30d4c1a1aa4832a49b2be63f644119235809ca56",
+      "source_tree": "fc88803047a909eb2da5b514d06461f89b4fd33d"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/scripts/router.ts",
+        "read",
+        "recorded-review-plain.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-28-continuity-records/artifacts/evidence/fix-0008/fixtures",
+      "exit_code": 0,
+      "stdout": "{\n  \"schemaVersion\": \"continuity-review/v1\",\n  \"boundary\": \"Ava death and later appearance, fixture only\",\n  \"sources\": [\n    {\n      \"path\": \"story.md\",\n      \"sha256\": \"445636268023d55ed5fd8341c3c8d954e0fb6c10b2b71f0e2ffdf84e351e305f\"\n    }\n  ],\n  \"chronology\": [\n    \"2040-01-01: Ava dies.\",\n    \"2040-01-02: Ava appears; no recording is stated.\"\n  ],\n  \"findings\": [\n    {\n      \"severity\": \"critical\",\n      \"conflict\": \"Ava acts after her dated death.\",\n      \"evidence\": [\n        \"story.md#death\",\n        \"story.md#return\"\n      ],\n      \"impact\": \"The appearance breaks chronology.\",\n      \"correction\": \"Identify the later appearance as a recording, if the story owner approves.\",\n      \"uncertainty\": \"No scene exception is stated.\",\n      \"decisionOwner\": \"Story owner\",\n      \"status\": \"open\"\n    }\n  ],\n  \"acceptedConflicts\": [],\n  \"openDecisions\": [\n    \"Story owner must approve scene type.\"\n  ],\n  \"followUp\": [\n    \"Review the recording explanation after approval.\"\n  ],\n  \"verdict\": \"FAIL\"\n}\n",
+      "stderr": "",
+      "source_commit": "30d4c1a1aa4832a49b2be63f644119235809ca56",
+      "source_tree": "fc88803047a909eb2da5b514d06461f89b4fd33d"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/scripts/router.ts",
+        "record",
+        "stale-review-plain.json",
+        "refused-review-plain.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-28-continuity-records/artifacts/evidence/fix-0008/fixtures",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Evidence checksum mismatch: story.md\n",
+      "source_commit": "30d4c1a1aa4832a49b2be63f644119235809ca56",
+      "source_tree": "fc88803047a909eb2da5b514d06461f89b4fd33d"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/scripts/router.ts",
+        "record",
+        "review-empty.json",
+        "recorded-review-empty.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-28-continuity-records/artifacts/evidence/fix-0008/fixtures",
+      "exit_code": 0,
+      "stdout": "{\"created\":\"recorded-review-empty.json\",\"contract\":\"continuity-review/v1\"}\n",
+      "stderr": "",
+      "source_commit": "30d4c1a1aa4832a49b2be63f644119235809ca56",
+      "source_tree": "fc88803047a909eb2da5b514d06461f89b4fd33d"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/scripts/router.ts",
+        "read",
+        "recorded-review-empty.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-28-continuity-records/artifacts/evidence/fix-0008/fixtures",
+      "exit_code": 0,
+      "stdout": "{\n  \"schemaVersion\": \"continuity-review/v1\",\n  \"boundary\": \"Ava death and later appearance, fixture only\",\n  \"sources\": [\n    {\n      \"path\": \"story.md\",\n      \"sha256\": \"445636268023d55ed5fd8341c3c8d954e0fb6c10b2b71f0e2ffdf84e351e305f\"\n    }\n  ],\n  \"chronology\": [\n    \"2040-01-01: Ava dies.\",\n    \"2040-01-02: Ava appears; no recording is stated.\"\n  ],\n  \"findings\": [\n    {\n      \"severity\": \"critical\",\n      \"conflict\": \"Ava acts after her dated death.\",\n      \"evidence\": [\n        \"story.md#death\",\n        \"story.md#return\"\n      ],\n      \"impact\": \"The appearance breaks chronology.\",\n      \"correction\": \"Identify the later appearance as a recording, if the story owner approves.\",\n      \"uncertainty\": \"No scene exception is stated.\",\n      \"decisionOwner\": \"Story owner\",\n      \"status\": \"open\"\n    }\n  ],\n  \"acceptedConflicts\": [],\n  \"openDecisions\": [\n    \"Story owner must approve scene type.\"\n  ],\n  \"followUp\": [\n    \"Review the recording explanation after approval.\"\n  ],\n  \"verdict\": \"FAIL\",\n  \"evidence\": []\n}\n",
+      "stderr": "",
+      "source_commit": "30d4c1a1aa4832a49b2be63f644119235809ca56",
+      "source_tree": "fc88803047a909eb2da5b514d06461f89b4fd33d"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/scripts/router.ts",
+        "record",
+        "stale-review-empty.json",
+        "refused-review-empty.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-28-continuity-records/artifacts/evidence/fix-0008/fixtures",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Evidence checksum mismatch: story.md\n",
+      "source_commit": "30d4c1a1aa4832a49b2be63f644119235809ca56",
+      "source_tree": "fc88803047a909eb2da5b514d06461f89b4fd33d"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/scripts/router.ts",
+        "record",
+        "review-foreign.json",
+        "recorded-review-foreign.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-28-continuity-records/artifacts/evidence/fix-0008/fixtures",
+      "exit_code": 0,
+      "stdout": "{\"created\":\"recorded-review-foreign.json\",\"contract\":\"continuity-review/v1\"}\n",
+      "stderr": "",
+      "source_commit": "30d4c1a1aa4832a49b2be63f644119235809ca56",
+      "source_tree": "fc88803047a909eb2da5b514d06461f89b4fd33d"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/scripts/router.ts",
+        "read",
+        "recorded-review-foreign.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-28-continuity-records/artifacts/evidence/fix-0008/fixtures",
+      "exit_code": 0,
+      "stdout": "{\n  \"schemaVersion\": \"continuity-review/v1\",\n  \"boundary\": \"Ava death and later appearance, fixture only\",\n  \"sources\": [\n    {\n      \"path\": \"story.md\",\n      \"sha256\": \"445636268023d55ed5fd8341c3c8d954e0fb6c10b2b71f0e2ffdf84e351e305f\"\n    }\n  ],\n  \"chronology\": [\n    \"2040-01-01: Ava dies.\",\n    \"2040-01-02: Ava appears; no recording is stated.\"\n  ],\n  \"findings\": [\n    {\n      \"severity\": \"critical\",\n      \"conflict\": \"Ava acts after her dated death.\",\n      \"evidence\": [\n        \"story.md#death\",\n        \"story.md#return\"\n      ],\n      \"impact\": \"The appearance breaks chronology.\",\n      \"correction\": \"Identify the later appearance as a recording, if the story owner approves.\",\n      \"uncertainty\": \"No scene exception is stated.\",\n      \"decisionOwner\": \"Story owner\",\n      \"status\": \"open\"\n    }\n  ],\n  \"acceptedConflicts\": [],\n  \"openDecisions\": [\n    \"Story owner must approve scene type.\"\n  ],\n  \"followUp\": [\n    \"Review the recording explanation after approval.\"\n  ],\n  \"verdict\": \"FAIL\",\n  \"evidence\": [\n    {\n      \"path\": \"missing.md\",\n      \"sha256\": \"0000000000000000000000000000000000000000000000000000000000000000\"\n    }\n  ],\n  \"note\": \"Keep unknown metadata\"\n}\n",
+      "stderr": "",
+      "source_commit": "30d4c1a1aa4832a49b2be63f644119235809ca56",
+      "source_tree": "fc88803047a909eb2da5b514d06461f89b4fd33d"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/scripts/router.ts",
+        "record",
+        "stale-review-foreign.json",
+        "refused-review-foreign.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-28-continuity-records/artifacts/evidence/fix-0008/fixtures",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Evidence checksum mismatch: story.md\n",
+      "source_commit": "30d4c1a1aa4832a49b2be63f644119235809ca56",
+      "source_tree": "fc88803047a909eb2da5b514d06461f89b4fd33d"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/scripts/router.ts",
+        "record-change",
+        "change-foreign.json",
+        "refused-change.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-28-continuity-records/artifacts/evidence/fix-0008/fixtures",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Recording requires separate matching caller authority and decision.\n",
+      "source_commit": "30d4c1a1aa4832a49b2be63f644119235809ca56",
+      "source_tree": "fc88803047a909eb2da5b514d06461f89b4fd33d"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/scripts/router.ts",
+        "record-change",
+        "change-foreign.json",
+        "refused-change.json",
+        "--authority",
+        "Intruder",
+        "--decision",
+        "Fixture owner approves recording explanation"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-28-continuity-records/artifacts/evidence/fix-0008/fixtures",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Recording requires separate matching caller authority and decision.\n",
+      "source_commit": "30d4c1a1aa4832a49b2be63f644119235809ca56",
+      "source_tree": "fc88803047a909eb2da5b514d06461f89b4fd33d"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/scripts/router.ts",
+        "record-change",
+        "change-foreign.json",
+        "refused-change.json",
+        "--authority",
+        "Story owner",
+        "--decision",
+        "Unapproved"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-28-continuity-records/artifacts/evidence/fix-0008/fixtures",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Recording requires separate matching caller authority and decision.\n",
+      "source_commit": "30d4c1a1aa4832a49b2be63f644119235809ca56",
+      "source_tree": "fc88803047a909eb2da5b514d06461f89b4fd33d"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/scripts/router.ts",
+        "record-change",
+        "change-foreign.json",
+        "approved.json",
+        "--authority",
+        "Story owner",
+        "--decision",
+        "Fixture owner approves recording explanation"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-28-continuity-records/artifacts/evidence/fix-0008/fixtures",
+      "exit_code": 0,
+      "stdout": "{\"created\":\"approved.json\",\"contract\":\"continuity-approved-change/v1\"}\n",
+      "stderr": "",
+      "source_commit": "30d4c1a1aa4832a49b2be63f644119235809ca56",
+      "source_tree": "fc88803047a909eb2da5b514d06461f89b4fd33d"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/scripts/router.ts",
+        "record-change",
+        "bad-review.json",
+        "refused-review.json",
+        "--authority",
+        "Story owner",
+        "--decision",
+        "Fixture owner approves recording explanation"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-28-continuity-records/artifacts/evidence/fix-0008/fixtures",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Evidence checksum mismatch: review.json\n",
+      "source_commit": "30d4c1a1aa4832a49b2be63f644119235809ca56",
+      "source_tree": "fc88803047a909eb2da5b514d06461f89b4fd33d"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/scripts/router.ts",
+        "record-change",
+        "bad-after.json",
+        "refused-after.json",
+        "--authority",
+        "Story owner",
+        "--decision",
+        "Fixture owner approves recording explanation"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-28-continuity-records/artifacts/evidence/fix-0008/fixtures",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Evidence checksum mismatch: after.md\n",
+      "source_commit": "30d4c1a1aa4832a49b2be63f644119235809ca56",
+      "source_tree": "fc88803047a909eb2da5b514d06461f89b4fd33d"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/scripts/router.ts",
+        "upgrade",
+        "prior-review.json",
+        "refused-conversion.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-28-continuity-records/artifacts/evidence/fix-0008/fixtures",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Unsupported operation or contract. Immutable records have no conversion path.\n",
+      "source_commit": "30d4c1a1aa4832a49b2be63f644119235809ca56",
+      "source_tree": "fc88803047a909eb2da5b514d06461f89b4fd33d"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/scripts/router.ts",
+        "convert",
+        "prior-review.json",
+        "refused-conversion.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-28-continuity-records/artifacts/evidence/fix-0008/fixtures",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Unsupported operation or contract. Immutable records have no conversion path.\n",
+      "source_commit": "30d4c1a1aa4832a49b2be63f644119235809ca56",
+      "source_tree": "fc88803047a909eb2da5b514d06461f89b4fd33d"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "test",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/scripts/records.test.ts"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records",
+      "exit_code": 0,
+      "stdout": "bun test v1.4.4 (38afee6c8)\n",
+      "stderr": "\n 3 pass\n 0 fail\n 82 expect() calls\nRan 3 tests across 1 file. [4.18s]\n",
+      "source_commit": "30d4c1a1aa4832a49b2be63f644119235809ca56",
+      "source_tree": "fc88803047a909eb2da5b514d06461f89b4fd33d"
+    }
+  ],
+  "preserved": [
+    {
+      "name": "story.md",
+      "sha256": "445636268023d55ed5fd8341c3c8d954e0fb6c10b2b71f0e2ffdf84e351e305f",
+      "unchanged": true
+    },
+    {
+      "name": "review.json",
+      "sha256": "d12b2c97f014fc63ea9027975891440d0e4b26d2247b3456fb16fbee3af02c6f",
+      "unchanged": true
+    },
+    {
+      "name": "promise.json",
+      "sha256": "8f0f75d2be9feac697fd415e307decc6e431c7452da64cbc822c2b403f827308",
+      "unchanged": true
+    },
+    {
+      "name": "after.md",
+      "sha256": "42b10491592113fe522076640aa25fbf5bbf744ae33cd15d05a3697ad1b4f89b",
+      "unchanged": true
+    },
+    {
+      "name": "approved-change.json",
+      "sha256": "9083e8fbc9cb2216ee6febddad528be0c2d03583a9d7bbabb41fb2492cd20e5f",
+      "unchanged": true
+    }
+  ],
+  "prior_verdict": "FAIL",
+  "prior_review_unchanged": true
+}

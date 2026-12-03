@@ -1,0 +1,246 @@
+{
+  "text": "bun test v1.4.4 (38afee6c8)\nmise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/scripts/records.test.ts:\n76 |     expect(readFileSync(join(cwd, \"new.json\"), \"utf8\")).toBe(valid);\n77 |     rmSync(join(cwd, \"new.json\"));\n78 |     const stale = JSON.stringify({ ...current, ...metadata, [required]: [{ ...current[required][0], sha256: \"0\".repeat(64) }] });\n79 |     writeFileSync(join(cwd, \"draft.json\"), stale);\n80 |     const refused = run(\"record\", \"draft.json\", \"new.json\");\n81 |     expect(refused.exitCode).toBe(1);\n                                  ^\nerror: expect(received).toBe(expected)\nExpected: 1\nReceived: 0\n      at <anonymous> (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/scripts/records.test.ts:81:30…[+1]\n(fail) record family selects required evidence regardless of foreign metadata [539.29ms]\n 0 pass\n 2 filtered out\n 1 fail\n 11 expect() calls\nRan 1 test across 1 file. [586.00ms]\n[raw output: artifact://15]\n\n\nCommand exited with code 1",
+  "details": {
+    "wallTimeNoticeEmitted": false,
+    "timeoutSeconds": 300,
+    "wallTimeMs": 966.7101479999983,
+    "exitCode": 1,
+    "trace": {
+      "v": 1,
+      "seq": 10,
+      "status": 1,
+      "rootVpid": 1073741824,
+      "t_ns": 965124811,
+      "script": "mise exec -- bun test mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/scripts/records.test.ts --test-name-pattern \"record family\"",
+      "units": [
+        {
+          "at": 0,
+          "line": 1,
+          "bytes": 159,
+          "nodes": [
+            {
+              "k": "and_or",
+              "lo": 0,
+              "hi": 159,
+              "state": "fail"
+            },
+            {
+              "k": "pipeline",
+              "lo": 0,
+              "hi": 159,
+              "p": 0,
+              "state": "fail"
+            },
+            {
+              "k": "simple",
+              "lo": 0,
+              "hi": 159,
+              "p": 1,
+              "state": "fail",
+              "runs": 1,
+              "st": 1,
+              "fails": 1,
+              "ns": 965076260,
+              "at": 34594,
+              "argv": [
+                "mise",
+                "exec",
+                "--",
+                "bun",
+                "test",
+                "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/scripts/records.test.ts",
+                "--test-name-pattern",
+                "record family"
+              ],
+              "res": "external",
+              "pid": 3076855,
+              "end_ns": 965110854,
+              "end_seq": 9
+            },
+            {
+              "k": "word",
+              "lo": 0,
+              "hi": 4,
+              "p": 2,
+              "state": "skipped"
+            },
+            {
+              "k": "word",
+              "lo": 5,
+              "hi": 9,
+              "p": 2,
+              "state": "skipped"
+            },
+            {
+              "k": "word",
+              "lo": 10,
+              "hi": 12,
+              "p": 2,
+              "state": "skipped"
+            },
+            {
+              "k": "word",
+              "lo": 13,
+              "hi": 16,
+              "p": 2,
+              "state": "skipped"
+            },
+            {
+              "k": "word",
+              "lo": 17,
+              "hi": 21,
+              "p": 2,
+              "state": "skipped"
+            },
+            {
+              "k": "word",
+              "lo": 22,
+              "hi": 123,
+              "p": 2,
+              "state": "skipped"
+            },
+            {
+              "k": "word",
+              "lo": 124,
+              "hi": 143,
+              "p": 2,
+              "state": "skipped"
+            },
+            {
+              "k": "word",
+              "lo": 144,
+              "hi": 159,
+              "p": 2,
+              "state": "skipped"
+            }
+          ],
+          "syntax": "AQAAAAAAAAEAAJ8BAQCfAQAAAQIAnwEAAAgDAAQBAARtaXNlBAUJAQAEZXhlYwUKDAEAAi0tBg0QAQADYnVuBxEVAQAEdGVzdAgWewEAZW1pc2UvY29uZi5kL2RldnRvb2xzLWFnZW50L2J1bmRsZXMvd3JpdGluZy9za2lsbHMvZmljdGlvbmFsL2NvbnRpbnVpdHkta2VlcGVyL3NjcmlwdHMvcmVjb3Jkcy50ZXN0LnRzCXyPAQEAEy0tdGVzdC1uYW1lLXBhdHRlcm4KkAGfAQEDAQANcmVjb3JkIGZhbWlseQAAAAAC"
+        }
+      ],
+      "history": [
+        {
+          "seq": 1,
+          "t_ns": 0,
+          "event_seq": 40,
+          "vpid": 1073741824,
+          "kind": "RunStart"
+        },
+        {
+          "seq": 3,
+          "t_ns": 34594,
+          "event_seq": 42,
+          "u": 0,
+          "n": 2,
+          "command": {
+            "run": 7,
+            "vpid": 1073741824,
+            "seq": 8
+          },
+          "vpid": 1073741824,
+          "kind": "CmdStart"
+        },
+        {
+          "seq": 4,
+          "t_ns": 49983,
+          "event_seq": 43,
+          "u": 0,
+          "n": 2,
+          "command": {
+            "run": 7,
+            "vpid": 1073741824,
+            "seq": 8
+          },
+          "vpid": 1073741824,
+          "kind": "CmdExpanded",
+          "argv": [
+            "mise",
+            "exec",
+            "--",
+            "bun",
+            "test",
+            "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/scripts/records.test.ts",
+            "--test-name-pattern",
+            "record family"
+          ],
+          "assigns": [],
+          "resolved": "external",
+          "redirs": []
+        },
+        {
+          "seq": 5,
+          "t_ns": 508852,
+          "event_seq": 44,
+          "u": 0,
+          "n": 2,
+          "command": {
+            "run": 7,
+            "vpid": 1073741824,
+            "seq": 8
+          },
+          "vpid": 1073741824,
+          "kind": "Spawn",
+          "pid": 3076855,
+          "argv": [
+            "mise",
+            "exec",
+            "--",
+            "bun",
+            "test",
+            "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/scripts/records.test.ts",
+            "--test-name-pattern",
+            "record family"
+          ]
+        },
+        {
+          "seq": 8,
+          "t_ns": 377048806,
+          "u": 0,
+          "n": 2,
+          "command": {
+            "run": 7,
+            "vpid": 1073741824,
+            "seq": 8
+          },
+          "vpid": 1073741824,
+          "kind": "Output",
+          "text": "bun test v1.4.4 (38afee6c8)\n\nmise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/scripts/records.test.ts:\n76 |     expect(readFileSync(join(cwd, \"new.json\"), \"utf8\")).toBe(valid);\n77 |     rmSync(join(cwd, \"new.json\"));\n78 |     const stale = JSON.stringify({ ...current, ...metadata, [required]: [{ ...current[required][0], sha256: \"0\".repeat(64) }] });\n79 |     writeFileSync(join(cwd, \"draft.json\"), stale);\n80 |     const refused = run(\"record\", \"draft.json\", \"new.json\");\n81 |     expect(refused.exitCode).toBe(1);\n                                  ^\nerror: expect(received).toBe(expected)\n\nExpected: 1\nReceived: 0\n\n      at <anonymous> (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/scripts/records.test.ts:81:30)\n(fail) record family selects required evidence regardless of foreign metadata [539.29ms]\n\n 0 pass\n 2 filtered out\n 1 fail\n 11 expect() calls\nRan 1 test across 1 file. [586.00ms]\n",
+          "fd": 1
+        },
+        {
+          "seq": 9,
+          "t_ns": 965110854,
+          "event_seq": 45,
+          "u": 0,
+          "n": 2,
+          "command": {
+            "run": 7,
+            "vpid": 1073741824,
+            "seq": 8
+          },
+          "vpid": 1073741824,
+          "kind": "CmdEnd",
+          "status": 1,
+          "dur_ns": 965076260,
+          "pipestatus": []
+        },
+        {
+          "seq": 10,
+          "t_ns": 965124811,
+          "event_seq": 46,
+          "vpid": 1073741824,
+          "kind": "RunEnd",
+          "status": 1
+        }
+      ]
+    },
+    "meta": {
+      "minimized": {
+        "filter": "pipeline",
+        "inputBytes": 1077,
+        "outputBytes": 1079,
+        "artifactId": "15"
+      }
+    }
+  },
+  "hasError": true
+}

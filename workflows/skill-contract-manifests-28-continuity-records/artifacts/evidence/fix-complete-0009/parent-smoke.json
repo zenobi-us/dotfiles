@@ -1,0 +1,133 @@
+{
+  "source_commit": "30d4c1a1aa4832a49b2be63f644119235809ca56",
+  "source_tree": "fc88803047a909eb2da5b514d06461f89b4fd33d",
+  "commands": [
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/scripts/router.ts",
+        "record",
+        "/tmp/continuity-fixed-parent-Llr8I1/stale.json",
+        "/tmp/continuity-fixed-parent-Llr8I1/stale-out.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/examples",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Evidence checksum mismatch: story.md\n",
+      "expected_exit_code": 1,
+      "output_created": false
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/scripts/router.ts",
+        "record",
+        "/tmp/continuity-fixed-parent-Llr8I1/valid.json",
+        "/tmp/continuity-fixed-parent-Llr8I1/valid-out.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/examples",
+      "exit_code": 0,
+      "stdout": "{\"created\":\"/tmp/continuity-fixed-parent-Llr8I1/valid-out.json\",\"contract\":\"promise-reveal-record/v1\"}\n",
+      "stderr": "",
+      "expected_exit_code": 0,
+      "output_created": true
+    }
+  ],
+  "checks": [
+    "stale: authoritative promise evidence governs; sources=[] remains opaque; input bytes preserved",
+    "valid: authoritative promise evidence governs; sources=[] remains opaque; input bytes preserved"
+  ],
+  "resource_shutdown_before": {
+    "schemaVersion": "muxer-resources/v2",
+    "runId": "cd66cffd-8015-4bf1-87cd-22de051cacb6",
+    "observedAt": "2026-12-03T03:47:01.164Z",
+    "processes": [
+      {
+        "pid": 3075274,
+        "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+        "startTicks": "35811125",
+        "command": "omp",
+        "parentPid": 3074731,
+        "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records",
+        "state": "stopped"
+      },
+      {
+        "pid": 3075537,
+        "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+        "startTicks": "35811714",
+        "command": "omp",
+        "parentPid": 3075274,
+        "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records",
+        "state": "stopped"
+      },
+      {
+        "pid": 3076750,
+        "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+        "startTicks": "35818075",
+        "command": "omp daemon brok",
+        "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records",
+        "state": "running"
+      },
+      {
+        "pid": 3076777,
+        "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+        "startTicks": "35818080",
+        "command": "omp",
+        "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records",
+        "state": "running"
+      }
+    ],
+    "shutdown": "pending"
+  },
+  "resource_shutdown": {
+    "schemaVersion": "muxer-resources/v2",
+    "runId": "cd66cffd-8015-4bf1-87cd-22de051cacb6",
+    "observedAt": "2026-12-03T03:49:29.860Z",
+    "processes": [
+      {
+        "pid": 3075274,
+        "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+        "startTicks": "35811125",
+        "command": "omp",
+        "parentPid": 3074731,
+        "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records",
+        "state": "stopped"
+      },
+      {
+        "pid": 3075537,
+        "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+        "startTicks": "35811714",
+        "command": "omp",
+        "parentPid": 3075274,
+        "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records",
+        "state": "stopped"
+      },
+      {
+        "pid": 3076750,
+        "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+        "startTicks": "35818075",
+        "command": "omp daemon brok",
+        "parentPid": 3075274,
+        "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records",
+        "state": "stopped"
+      },
+      {
+        "pid": 3076777,
+        "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+        "startTicks": "35818080",
+        "command": "omp",
+        "parentPid": 3076750,
+        "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records",
+        "state": "stopped"
+      }
+    ],
+    "shutdown": "confirmed"
+  },
+  "normal_shutdown_only": true
+}

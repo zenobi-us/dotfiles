@@ -1,0 +1,215 @@
+{
+  "text": "bun test v1.4.4 (38afee6c8)\n\n 3 pass\n 0 fail\n 82 expect() calls\nRan 3 tests across 1 file. [4.22s]\n\n\nWall time: 4.60 seconds",
+  "details": {
+    "wallTimeNoticeEmitted": true,
+    "timeoutSeconds": 300,
+    "wallTimeMs": 4604.732533000002,
+    "trace": {
+      "v": 1,
+      "seq": 9,
+      "status": 0,
+      "rootVpid": 1073741824,
+      "t_ns": 4603362267,
+      "script": "mise exec -- bun test mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/scripts/records.test.ts",
+      "units": [
+        {
+          "at": 0,
+          "line": 1,
+          "bytes": 123,
+          "nodes": [
+            {
+              "k": "and_or",
+              "lo": 0,
+              "hi": 123,
+              "state": "ok"
+            },
+            {
+              "k": "pipeline",
+              "lo": 0,
+              "hi": 123,
+              "p": 0,
+              "state": "ok"
+            },
+            {
+              "k": "simple",
+              "lo": 0,
+              "hi": 123,
+              "p": 1,
+              "state": "ok",
+              "runs": 1,
+              "st": 0,
+              "ns": 4603312965,
+              "at": 35757,
+              "argv": [
+                "mise",
+                "exec",
+                "--",
+                "bun",
+                "test",
+                "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/scripts/records.test.ts"
+              ],
+              "res": "external",
+              "pid": 3077078,
+              "end_ns": 4603348722,
+              "end_seq": 8
+            },
+            {
+              "k": "word",
+              "lo": 0,
+              "hi": 4,
+              "p": 2,
+              "state": "skipped"
+            },
+            {
+              "k": "word",
+              "lo": 5,
+              "hi": 9,
+              "p": 2,
+              "state": "skipped"
+            },
+            {
+              "k": "word",
+              "lo": 10,
+              "hi": 12,
+              "p": 2,
+              "state": "skipped"
+            },
+            {
+              "k": "word",
+              "lo": 13,
+              "hi": 16,
+              "p": 2,
+              "state": "skipped"
+            },
+            {
+              "k": "word",
+              "lo": 17,
+              "hi": 21,
+              "p": 2,
+              "state": "skipped"
+            },
+            {
+              "k": "word",
+              "lo": 22,
+              "hi": 123,
+              "p": 2,
+              "state": "skipped"
+            }
+          ],
+          "syntax": "AQAAAAAAAAEAAHsBAHsAAAECAHsAAAYDAAQBAARtaXNlBAUJAQAEZXhlYwUKDAEAAi0tBg0QAQADYnVuBxEVAQAEdGVzdAgWewEAZW1pc2UvY29uZi5kL2RldnRvb2xzLWFnZW50L2J1bmRsZXMvd3JpdGluZy9za2lsbHMvZmljdGlvbmFsL2NvbnRpbnVpdHkta2VlcGVyL3NjcmlwdHMvcmVjb3Jkcy50ZXN0LnRzAAAAAAI="
+        }
+      ],
+      "history": [
+        {
+          "seq": 1,
+          "t_ns": 0,
+          "event_seq": 47,
+          "vpid": 1073741824,
+          "kind": "RunStart"
+        },
+        {
+          "seq": 3,
+          "t_ns": 35757,
+          "event_seq": 49,
+          "u": 0,
+          "n": 2,
+          "command": {
+            "run": 8,
+            "vpid": 1073741824,
+            "seq": 9
+          },
+          "vpid": 1073741824,
+          "kind": "CmdStart"
+        },
+        {
+          "seq": 4,
+          "t_ns": 52117,
+          "event_seq": 50,
+          "u": 0,
+          "n": 2,
+          "command": {
+            "run": 8,
+            "vpid": 1073741824,
+            "seq": 9
+          },
+          "vpid": 1073741824,
+          "kind": "CmdExpanded",
+          "argv": [
+            "mise",
+            "exec",
+            "--",
+            "bun",
+            "test",
+            "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/scripts/records.test.ts"
+          ],
+          "assigns": [],
+          "resolved": "external",
+          "redirs": []
+        },
+        {
+          "seq": 5,
+          "t_ns": 537296,
+          "event_seq": 51,
+          "u": 0,
+          "n": 2,
+          "command": {
+            "run": 8,
+            "vpid": 1073741824,
+            "seq": 9
+          },
+          "vpid": 1073741824,
+          "kind": "Spawn",
+          "pid": 3077078,
+          "argv": [
+            "mise",
+            "exec",
+            "--",
+            "bun",
+            "test",
+            "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/scripts/records.test.ts"
+          ]
+        },
+        {
+          "seq": 7,
+          "t_ns": 383710277,
+          "u": 0,
+          "n": 2,
+          "command": {
+            "run": 8,
+            "vpid": 1073741824,
+            "seq": 9
+          },
+          "vpid": 1073741824,
+          "kind": "Output",
+          "text": "bun test v1.4.4 (38afee6c8)\n\n 3 pass\n 0 fail\n 82 expect() calls\nRan 3 tests across 1 file. [4.22s]\n",
+          "fd": 1
+        },
+        {
+          "seq": 8,
+          "t_ns": 4603348722,
+          "event_seq": 52,
+          "u": 0,
+          "n": 2,
+          "command": {
+            "run": 8,
+            "vpid": 1073741824,
+            "seq": 9
+          },
+          "vpid": 1073741824,
+          "kind": "CmdEnd",
+          "status": 0,
+          "dur_ns": 4603312965,
+          "pipestatus": []
+        },
+        {
+          "seq": 9,
+          "t_ns": 4603362267,
+          "event_seq": 53,
+          "vpid": 1073741824,
+          "kind": "RunEnd",
+          "status": 0
+        }
+      ]
+    }
+  }
+}
