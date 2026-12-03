@@ -58,6 +58,8 @@ Native child session: `01a23e0a-1583-7622-9d9e-b738d7b3fa6a`; pane: `t3qc`; assi
 See [implementation report](../evidence/implementation-0002/implementation-report.json), [resource observation](../evidence/implementation-0002/resources-after-service-stop.json), and [start receipt](../../events/start-0001.yaml). The result receipt is `events/implementation-0002.yaml`.
 
 
-## Latest accepted source review
+## Latest finished state
 
-SUCCESS for `6d1519c35289c312850949327ee65a82e5c223dc` / tree `b413fadef316ef044b5695730e2acbdf8ae18ddf`. [Independent review](../artifacts/reviews/review-review-0005.md); [parent completion](../events/review-complete-0006.yaml). All six original criteria were independently assessed. Actual story/workspace commands passed; all allocated review processes stopped. Integration is not yet complete.
+FINISHED. Exact source `6d1519c35289c312850949327ee65a82e5c223dc` / tree `b413fadef316ef044b5695730e2acbdf8ae18ddf` passed [independent review](../artifacts/reviews/review-review-0005.md). Integration `a56faa20640b655002c8ab40a1eaa3c0bd372a25` and tracker completion are published on origin/master. All six criteria and five candidate-bound checks passed, including actual shared-workspace recognition of produced/revised stories.
+
+[Terminal completion](../events/finish-complete-0014.yaml). Named source/candidate branches and workspaces removed; all four allocated runs stopped. Unrelated user files preserved.

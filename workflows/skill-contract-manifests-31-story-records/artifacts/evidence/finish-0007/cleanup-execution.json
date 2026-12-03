@@ -1,0 +1,26 @@
+{
+  "preview": {
+    "argv": [
+      "/home/zenobius/.omp/agent/bundles/developer/skills/git/cleanup-merged/scripts/cleanup-merged.ts",
+      "list",
+      "--min-age=0s"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "stdout": "remove  feature/skill-contract-manifests-31-story-records  /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-31-story-records  (all changes in master)\nremove  integration/a13c8f08-9e87-43ef-9f7c-f7278f30c4ef  /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-a13c8f08-9e87-43ef-9f7c-f7278f30c4ef  (ancestor of master)\n",
+    "stderr": "",
+    "exit_code": 0
+  },
+  "execution": {
+    "argv": [
+      "/home/zenobius/.omp/agent/bundles/developer/skills/git/cleanup-merged/scripts/cleanup-merged.ts",
+      "remove",
+      "feature/skill-contract-manifests-31-story-records",
+      "integration/a13c8f08-9e87-43ef-9f7c-f7278f30c4ef",
+      "--min-age=0s"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "stdout": "{\n  \"removed\": [\n    \"feature/skill-contract-manifests-31-story-records\",\n    \"integration/a13c8f08-9e87-43ef-9f7c-f7278f30c4ef\"\n  ],\n  \"refused\": []\n}\n",
+    "stderr": "",
+    "exit_code": 0
+  }
+}
