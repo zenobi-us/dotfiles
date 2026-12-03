@@ -1,0 +1,19 @@
+{
+  "source_commit": "89a50ca2e49167a96b302497d1a52da03020a6f0",
+  "source_tree": "4a4ade7483496860ad51ca6314356ca1b5ba2ceb",
+  "resolved_findings": [
+    "STD-01",
+    "SPEC-1",
+    "SPEC-2"
+  ],
+  "unresolved_findings": [],
+  "baseline": "Consumed checksum-verified immutable review and actual failed command snapshots; did not rerun known reported failures.",
+  "checks": "7 owner tests; 107 assertions; public validator resolved all five accepted contracts; original separate-root integration passed; actual scenario path/hash snapshots retained.",
+  "limits": [
+    "No formatter, build, tsc or LSP diagnostics run.",
+    "No services started. Live own agent is handed to parent for normal closure; no shutdown claim.",
+    "One smoke harness attempt failed on Bun string stdin; corrected to Buffer before completing prose scenarios. Fixtures removed."
+  ],
+  "services_started": false,
+  "fixtures_removed": true
+}

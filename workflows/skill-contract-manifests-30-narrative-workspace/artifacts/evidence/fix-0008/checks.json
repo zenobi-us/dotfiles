@@ -1,0 +1,647 @@
+[
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "test",
+      "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.test.ts"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace",
+    "exit_code": 0,
+    "stdout": "bun test v1.4.4 (38afee6c8)\n",
+    "stderr": "\nmise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.test.ts:\n(pass) setup creates anchors; reopen and repeated setup preserve authored bytes [1626.07ms]\n(pass) current common and every accepted specialist historical/current reader preserve bytes [563.96ms]\n(pass) unknown identity, conflicting identity, malformed metadata and unsafe conversion refuse before setup writes [6893.00ms]\n(pass) explicit existing layout preserves authored anchors and avoids duplicate default locations [533.18ms]\n(pass) conflicting destination roles refuse setup and reopen without changing either root [13635.19ms]\n(pass) shared and nested facet directories read each record once [1049.90ms]\n(pass) ordinary prose with empty, scalar, sequence or unrelated metadata stays exempt [1620.55ms]\n\n 7 pass\n 0 fail\n 106 expect() calls\nRan 7 tests across 1 file. [25.96s]\n"
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+      "validate",
+      "--skill",
+      "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace",
+    "exit_code": 0,
+    "stdout": "{\n  \"manifest\": {\n    \"schemaVersion\": \"skill-contract-manifest/v1\",\n    \"produces\": [],\n    \"accepts\": [\n      \"narrative-facet/v1\",\n      \"character-record/v1\",\n      \"character-record/v2\",\n      \"faction-record/v1\",\n      \"faction-record/v2\"\n    ],\n    \"contracts\": {\n      \"narrative-facet/v1\": \"file:references/narrative-facet-v1.schema.json\",\n      \"character-record/v1\": \"file:../character-designer/references/character-record-v1.schema.json\",\n      \"character-record/v2\": \"file:../character-designer/references/character-record-v2.schema.json\",\n      \"faction-record/v1\": \"file:../faction-designer/references/faction-record-v1.schema.json\",\n      \"faction-record/v2\": \"file:../faction-designer/references/faction-record-v2.schema.json\"\n    },\n    \"upgrades\": []\n  },\n  \"definitions\": {\n    \"narrative-facet/v1\": {\n      \"reference\": \"file:references/narrative-facet-v1.schema.json\",\n      \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/references/narrative-facet-v1.schema.json\",\n      \"content\": \"{\\n  \\\"$schema\\\": \\\"http://json-schema.org/draft-07/schema#\\\",\\n  \\\"title\\\": \\\"Narrative facet v1\\\",\\n  \\\"description\\\": \\\"Common type-based facet frontmatter. Unversioned legacy facets use the same structural reader; setup never rewrites them. Specialist kind-based records retain their specialist owners.\\\",\\n  \\\"type\\\": \\\"object\\\",\\n  \\\"required\\\": [\\n    \\\"metadata\\\",\\n    \\\"body\\\"\\n  ],\\n  \\\"additionalProperties\\\": false,\\n  \\\"properties\\\": {\\n    \\\"metadata\\\": {\\n      \\\"type\\\": \\\"object\\\",\\n      \\\"required\\\": [\\n        \\\"id\\\",\\n        \\\"type\\\",\\n        \\\"name\\\",\\n        \\\"status\\\",\\n        \\\"canon\\\",\\n        \\\"era\\\"\\n      ],\\n      \\\"properties\\\": {\\n        \\\"schemaVersion\\\": {\\n          \\\"const\\\": \\\"narrative-facet/v1\\\"\\n        },\\n        \\\"schema\\\": false,\\n        \\\"schema_version\\\": false,\\n        \\\"contract\\\": false,\\n        \\\"contractVersion\\\": false,\\n        \\\"kind\\\": false,\\n        \\\"id\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"pattern\\\": \\\"^(story|character|place|faction|technology|history|term|event)\\\\\\\\.[a-z0-9]+(?:-[a-z0-9]+)*$\\\"\\n        },\\n        \\\"type\\\": {\\n          \\\"enum\\\": [\\n            \\\"story\\\",\\n            \\\"character\\\",\\n            \\\"place\\\",\\n            \\\"faction\\\",\\n            \\\"technology\\\",\\n            \\\"history\\\",\\n            \\\"term\\\",\\n            \\\"event\\\"\\n          ]\\n        },\\n        \\\"name\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n        },\\n        \\\"status\\\": {\\n          \\\"enum\\\": [\\n            \\\"draft\\\",\\n            \\\"active\\\",\\n            \\\"retired\\\",\\n            \\\"archived\\\"\\n          ]\\n        },\\n        \\\"canon\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n        },\\n        \\\"era\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n        }\\n      },\\n      \\\"additionalProperties\\\": true\\n    },\\n    \\\"body\\\": {\\n      \\\"type\\\": \\\"string\\\"\\n    }\\n  }\\n}\\n\"\n    },\n    \"character-record/v1\": {\n      \"reference\": \"file:../character-designer/references/character-record-v1.schema.json\",\n      \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/references/character-record-v1.schema.json\",\n      \"content\": \"{\\n  \\\"$schema\\\": \\\"http://json-schema.org/draft-07/schema#\\\",\\n  \\\"title\\\": \\\"Character record v1\\\",\\n  \\\"description\\\": \\\"Historical unversioned owner fallback facet metadata. Repository-specific templates are not inferred.\\\",\\n  \\\"type\\\": \\\"object\\\",\\n  \\\"required\\\": [\\n    \\\"metadata\\\",\\n    \\\"body\\\"\\n  ],\\n  \\\"additionalProperties\\\": false,\\n  \\\"properties\\\": {\\n    \\\"metadata\\\": {\\n      \\\"type\\\": \\\"object\\\",\\n      \\\"required\\\": [\\n        \\\"id\\\",\\n        \\\"kind\\\",\\n        \\\"name\\\",\\n        \\\"status\\\",\\n        \\\"canon\\\"\\n      ],\\n      \\\"properties\\\": {\\n        \\\"schema\\\": false,\\n        \\\"schema_version\\\": false,\\n        \\\"contract\\\": false,\\n        \\\"contractVersion\\\": false,\\n        \\\"immutable\\\": { \\\"type\\\": \\\"boolean\\\" },\\n        \\\"id\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"pattern\\\": \\\"^character\\\\\\\\.[a-z0-9]+(?:-[a-z0-9]+)*$\\\"\\n        },\\n        \\\"kind\\\": {\\n          \\\"const\\\": \\\"character\\\"\\n        },\\n        \\\"name\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n        },\\n        \\\"status\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n        },\\n        \\\"canon\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n        }\\n      },\\n      \\\"additionalProperties\\\": true,\\n      \\\"not\\\": {\\n        \\\"required\\\": [\\n          \\\"schemaVersion\\\"\\n        ]\\n      }\\n    },\\n    \\\"body\\\": {\\n      \\\"type\\\": \\\"string\\\"\\n    }\\n  }\\n}\\n\"\n    },\n    \"character-record/v2\": {\n      \"reference\": \"file:../character-designer/references/character-record-v2.schema.json\",\n      \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/references/character-record-v2.schema.json\",\n      \"content\": \"{\\n  \\\"$schema\\\": \\\"http://json-schema.org/draft-07/schema#\\\",\\n  \\\"title\\\": \\\"Character record v2\\\",\\n  \\\"description\\\": \\\"Owner fallback facet metadata. Body is opaque authored Markdown; backstory, dialogue, relationships and links retain their authored form.\\\",\\n  \\\"type\\\": \\\"object\\\",\\n  \\\"required\\\": [\\n    \\\"metadata\\\",\\n    \\\"body\\\"\\n  ],\\n  \\\"additionalProperties\\\": false,\\n  \\\"properties\\\": {\\n    \\\"metadata\\\": {\\n      \\\"type\\\": \\\"object\\\",\\n      \\\"required\\\": [\\n        \\\"id\\\",\\n        \\\"kind\\\",\\n        \\\"name\\\",\\n        \\\"status\\\",\\n        \\\"canon\\\",\\n        \\\"schemaVersion\\\"\\n      ],\\n      \\\"properties\\\": {\\n        \\\"schema\\\": false,\\n        \\\"schema_version\\\": false,\\n        \\\"contract\\\": false,\\n        \\\"contractVersion\\\": false,\\n        \\\"immutable\\\": { \\\"type\\\": \\\"boolean\\\" },\\n        \\\"id\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"pattern\\\": \\\"^character\\\\\\\\.[a-z0-9]+(?:-[a-z0-9]+)*$\\\"\\n        },\\n        \\\"kind\\\": {\\n          \\\"const\\\": \\\"character\\\"\\n        },\\n        \\\"name\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n        },\\n        \\\"status\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n        },\\n        \\\"canon\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n        },\\n        \\\"schemaVersion\\\": {\\n          \\\"const\\\": \\\"character-record/v2\\\"\\n        }\\n      },\\n      \\\"additionalProperties\\\": true\\n    },\\n    \\\"body\\\": {\\n      \\\"type\\\": \\\"string\\\"\\n    }\\n  }\\n}\\n\"\n    },\n    \"faction-record/v1\": {\n      \"reference\": \"file:../faction-designer/references/faction-record-v1.schema.json\",\n      \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/references/faction-record-v1.schema.json\",\n      \"content\": \"{\\n  \\\"$schema\\\": \\\"http://json-schema.org/draft-07/schema#\\\",\\n  \\\"title\\\": \\\"Faction record v1\\\",\\n  \\\"description\\\": \\\"Historical unversioned fallback YAML facet. No repository-specific formats are inferred.\\\",\\n  \\\"type\\\": \\\"object\\\",\\n  \\\"required\\\": [\\n    \\\"metadata\\\",\\n    \\\"body\\\"\\n  ],\\n  \\\"additionalProperties\\\": false,\\n  \\\"properties\\\": {\\n    \\\"metadata\\\": {\\n      \\\"type\\\": \\\"object\\\",\\n      \\\"required\\\": [\\n        \\\"id\\\",\\n        \\\"kind\\\",\\n        \\\"name\\\",\\n        \\\"status\\\",\\n        \\\"canon\\\",\\n        \\\"era\\\"\\n      ],\\n      \\\"properties\\\": {\\n        \\\"schema\\\": false,\\n        \\\"schema_version\\\": false,\\n        \\\"contract\\\": false,\\n        \\\"contractVersion\\\": false,\\n        \\\"immutable\\\": {\\n          \\\"type\\\": \\\"boolean\\\"\\n        },\\n        \\\"id\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"pattern\\\": \\\"^faction\\\\\\\\.[a-z0-9]+(?:-[a-z0-9]+)*$\\\"\\n        },\\n        \\\"kind\\\": {\\n          \\\"const\\\": \\\"faction\\\"\\n        },\\n        \\\"name\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n        },\\n        \\\"status\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n        },\\n        \\\"canon\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n        },\\n        \\\"era\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n        }\\n      },\\n      \\\"additionalProperties\\\": true,\\n      \\\"not\\\": {\\n        \\\"required\\\": [\\n          \\\"schemaVersion\\\"\\n        ]\\n      }\\n    },\\n    \\\"body\\\": {\\n      \\\"type\\\": \\\"string\\\"\\n    }\\n  }\\n}\\n\"\n    },\n    \"faction-record/v2\": {\n      \"reference\": \"file:../faction-designer/references/faction-record-v2.schema.json\",\n      \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/references/faction-record-v2.schema.json\",\n      \"content\": \"{\\n  \\\"$schema\\\": \\\"http://json-schema.org/draft-07/schema#\\\",\\n  \\\"title\\\": \\\"Faction record v2\\\",\\n  \\\"description\\\": \\\"Fallback faction YAML facet with explicit interpretation identity. Body structure remains authored prose.\\\",\\n  \\\"type\\\": \\\"object\\\",\\n  \\\"required\\\": [\\n    \\\"metadata\\\",\\n    \\\"body\\\"\\n  ],\\n  \\\"additionalProperties\\\": false,\\n  \\\"properties\\\": {\\n    \\\"metadata\\\": {\\n      \\\"type\\\": \\\"object\\\",\\n      \\\"required\\\": [\\n        \\\"id\\\",\\n        \\\"kind\\\",\\n        \\\"name\\\",\\n        \\\"status\\\",\\n        \\\"canon\\\",\\n        \\\"era\\\",\\n        \\\"schemaVersion\\\"\\n      ],\\n      \\\"properties\\\": {\\n        \\\"schema\\\": false,\\n        \\\"schema_version\\\": false,\\n        \\\"contract\\\": false,\\n        \\\"contractVersion\\\": false,\\n        \\\"immutable\\\": {\\n          \\\"type\\\": \\\"boolean\\\"\\n        },\\n        \\\"id\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"pattern\\\": \\\"^faction\\\\\\\\.[a-z0-9]+(?:-[a-z0-9]+)*$\\\"\\n        },\\n        \\\"kind\\\": {\\n          \\\"const\\\": \\\"faction\\\"\\n        },\\n        \\\"name\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n        },\\n        \\\"status\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n        },\\n        \\\"canon\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n        },\\n        \\\"era\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n        },\\n        \\\"schemaVersion\\\": {\\n          \\\"const\\\": \\\"faction-record/v2\\\"\\n        }\\n      },\\n      \\\"additionalProperties\\\": true\\n    },\\n    \\\"body\\\": {\\n      \\\"type\\\": \\\"string\\\"\\n    }\\n  }\\n}\\n\"\n    }\n  },\n  \"procedures\": []\n}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+      "setup",
+      "/tmp/narrative-fix-smoke-bD7Cj1/same/source",
+      "/tmp/narrative-fix-smoke-bD7Cj1/same/source",
+      "/tmp/narrative-fix-smoke-bD7Cj1/same/layout.json"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "Workspace layout has conflicting file and directory roles.\n"
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+      "reopen",
+      "/tmp/narrative-fix-smoke-bD7Cj1/same/source",
+      "/tmp/narrative-fix-smoke-bD7Cj1/same/source",
+      "/tmp/narrative-fix-smoke-bD7Cj1/same/layout.json"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "Workspace layout has conflicting file and directory roles.\n"
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+      "setup",
+      "/tmp/narrative-fix-smoke-bD7Cj1/same/source",
+      "/tmp/narrative-fix-smoke-bD7Cj1/same/source",
+      "/tmp/narrative-fix-smoke-bD7Cj1/same/layout.json"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "Workspace layout has conflicting file and directory roles.\n"
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+      "reopen",
+      "/tmp/narrative-fix-smoke-bD7Cj1/same/source",
+      "/tmp/narrative-fix-smoke-bD7Cj1/same/source",
+      "/tmp/narrative-fix-smoke-bD7Cj1/same/layout.json"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "Workspace layout has conflicting file and directory roles.\n"
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+      "setup",
+      "/tmp/narrative-fix-smoke-bD7Cj1/same/source",
+      "/tmp/narrative-fix-smoke-bD7Cj1/same/source",
+      "/tmp/narrative-fix-smoke-bD7Cj1/same/layout.json"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "Workspace layout has conflicting file and directory roles.\n"
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+      "reopen",
+      "/tmp/narrative-fix-smoke-bD7Cj1/same/source",
+      "/tmp/narrative-fix-smoke-bD7Cj1/same/source",
+      "/tmp/narrative-fix-smoke-bD7Cj1/same/layout.json"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "Workspace layout has conflicting file and directory roles.\n"
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+      "setup",
+      "/tmp/narrative-fix-smoke-bD7Cj1/same/source",
+      "/tmp/narrative-fix-smoke-bD7Cj1/same/source",
+      "/tmp/narrative-fix-smoke-bD7Cj1/same/layout.json"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "Workspace layout has conflicting file and directory roles.\n"
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+      "reopen",
+      "/tmp/narrative-fix-smoke-bD7Cj1/same/source",
+      "/tmp/narrative-fix-smoke-bD7Cj1/same/source",
+      "/tmp/narrative-fix-smoke-bD7Cj1/same/layout.json"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "Workspace layout has conflicting file and directory roles.\n"
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+      "setup",
+      "/tmp/narrative-fix-smoke-bD7Cj1/same/source",
+      "/tmp/narrative-fix-smoke-bD7Cj1/same/source",
+      "/tmp/narrative-fix-smoke-bD7Cj1/same/layout.json"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "Workspace layout has conflicting file and directory roles.\n"
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+      "reopen",
+      "/tmp/narrative-fix-smoke-bD7Cj1/same/source",
+      "/tmp/narrative-fix-smoke-bD7Cj1/same/source",
+      "/tmp/narrative-fix-smoke-bD7Cj1/same/layout.json"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "Workspace layout has conflicting file and directory roles.\n"
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+      "setup",
+      "/tmp/narrative-fix-smoke-bD7Cj1/same/source",
+      "/tmp/narrative-fix-smoke-bD7Cj1/same/source",
+      "/tmp/narrative-fix-smoke-bD7Cj1/same/layout.json"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "Workspace layout has conflicting file and directory roles.\n"
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+      "reopen",
+      "/tmp/narrative-fix-smoke-bD7Cj1/same/source",
+      "/tmp/narrative-fix-smoke-bD7Cj1/same/source",
+      "/tmp/narrative-fix-smoke-bD7Cj1/same/layout.json"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "Workspace layout has conflicting file and directory roles.\n"
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+      "reopen",
+      "/tmp/narrative-smoke-ywBCEr/same/source",
+      "/tmp/narrative-smoke-ywBCEr/same/source"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace",
+    "exit_code": 0,
+    "stdout": "{\n  \"operation\": \"reopen\",\n  \"repository\": \"/tmp/narrative-smoke-ywBCEr/same/source\",\n  \"alignment\": \"/tmp/narrative-smoke-ywBCEr/same/source\",\n  \"facets\": [],\n  \"created\": [],\n  \"preserved\": [],\n  \"missing\": [\n    \"/tmp/narrative-smoke-ywBCEr/same/source/CONTEXT.md\",\n    \"/tmp/narrative-smoke-ywBCEr/same/source/docs/agents/narrative-domain.md\",\n    \"/tmp/narrative-smoke-ywBCEr/same/source/docs/agents/narrative-workflow.md\"\n  ],\n  \"review\": \"Review authored anchor content and existing instruction pointers manually. No records were converted.\"\n}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+      "setup",
+      "/tmp/narrative-smoke-ywBCEr/same/source",
+      "/tmp/narrative-smoke-ywBCEr/same/source"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace",
+    "exit_code": 0,
+    "stdout": "{\n  \"operation\": \"setup\",\n  \"repository\": \"/tmp/narrative-smoke-ywBCEr/same/source\",\n  \"alignment\": \"/tmp/narrative-smoke-ywBCEr/same/source\",\n  \"facets\": [],\n  \"created\": [\n    \"/tmp/narrative-smoke-ywBCEr/same/source/characters\",\n    \"/tmp/narrative-smoke-ywBCEr/same/source/timeline\",\n    \"/tmp/narrative-smoke-ywBCEr/same/source/world/places\",\n    \"/tmp/narrative-smoke-ywBCEr/same/source/world/factions\",\n    \"/tmp/narrative-smoke-ywBCEr/same/source/world/technology\",\n    \"/tmp/narrative-smoke-ywBCEr/same/source/world/history\",\n    \"/tmp/narrative-smoke-ywBCEr/same/source/world/terms\",\n    \"/tmp/narrative-smoke-ywBCEr/same/source/docs/adr\",\n    \"/tmp/narrative-smoke-ywBCEr/same/source/CONTEXT.md\",\n    \"/tmp/narrative-smoke-ywBCEr/same/source/docs/agents/narrative-domain.md\",\n    \"/tmp/narrative-smoke-ywBCEr/same/source/docs/agents/narrative-workflow.md\",\n    \"/tmp/narrative-smoke-ywBCEr/same/source/AGENTS.md\"\n  ],\n  \"preserved\": [],\n  \"missing\": [\n    \"/tmp/narrative-smoke-ywBCEr/same/source/CONTEXT.md\",\n    \"/tmp/narrative-smoke-ywBCEr/same/source/docs/agents/narrative-domain.md\",\n    \"/tmp/narrative-smoke-ywBCEr/same/source/docs/agents/narrative-workflow.md\"\n  ],\n  \"review\": \"Review authored anchor content and existing instruction pointers manually. No records were converted.\"\n}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+      "reopen",
+      "/tmp/narrative-smoke-ywBCEr/same/source",
+      "/tmp/narrative-smoke-ywBCEr/same/source"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace",
+    "exit_code": 0,
+    "stdout": "{\n  \"operation\": \"reopen\",\n  \"repository\": \"/tmp/narrative-smoke-ywBCEr/same/source\",\n  \"alignment\": \"/tmp/narrative-smoke-ywBCEr/same/source\",\n  \"facets\": [],\n  \"created\": [],\n  \"preserved\": [\n    \"/tmp/narrative-smoke-ywBCEr/same/source/CONTEXT.md\",\n    \"/tmp/narrative-smoke-ywBCEr/same/source/docs/agents/narrative-domain.md\",\n    \"/tmp/narrative-smoke-ywBCEr/same/source/docs/agents/narrative-workflow.md\"\n  ],\n  \"missing\": [],\n  \"review\": \"Review authored anchor content and existing instruction pointers manually. No records were converted.\"\n}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+      "setup",
+      "/tmp/narrative-smoke-ywBCEr/same/source",
+      "/tmp/narrative-smoke-ywBCEr/same/source",
+      "/tmp/narrative-smoke-ywBCEr/same/layout.json"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace",
+    "exit_code": 0,
+    "stdout": "{\n  \"operation\": \"setup\",\n  \"repository\": \"/tmp/narrative-smoke-ywBCEr/same/source\",\n  \"alignment\": \"/tmp/narrative-smoke-ywBCEr/same/source\",\n  \"facets\": [\n    {\n      \"path\": \"/tmp/narrative-smoke-ywBCEr/same/source/cast/places/current.md\",\n      \"contract\": \"narrative-facet/v1\"\n    }\n  ],\n  \"created\": [],\n  \"preserved\": [\n    \"/tmp/narrative-smoke-ywBCEr/same/source/CONTEXT.md\",\n    \"/tmp/narrative-smoke-ywBCEr/same/source/docs/agents/narrative-domain.md\",\n    \"/tmp/narrative-smoke-ywBCEr/same/source/docs/agents/narrative-workflow.md\"\n  ],\n  \"missing\": [],\n  \"review\": \"Review authored anchor content and existing instruction pointers manually. No records were converted.\"\n}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+      "reopen",
+      "/tmp/narrative-smoke-ywBCEr/same/source",
+      "/tmp/narrative-smoke-ywBCEr/same/source",
+      "/tmp/narrative-smoke-ywBCEr/same/layout.json"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace",
+    "exit_code": 0,
+    "stdout": "{\n  \"operation\": \"reopen\",\n  \"repository\": \"/tmp/narrative-smoke-ywBCEr/same/source\",\n  \"alignment\": \"/tmp/narrative-smoke-ywBCEr/same/source\",\n  \"facets\": [\n    {\n      \"path\": \"/tmp/narrative-smoke-ywBCEr/same/source/cast/places/current.md\",\n      \"contract\": \"narrative-facet/v1\"\n    }\n  ],\n  \"created\": [],\n  \"preserved\": [\n    \"/tmp/narrative-smoke-ywBCEr/same/source/CONTEXT.md\",\n    \"/tmp/narrative-smoke-ywBCEr/same/source/docs/agents/narrative-domain.md\",\n    \"/tmp/narrative-smoke-ywBCEr/same/source/docs/agents/narrative-workflow.md\"\n  ],\n  \"missing\": [],\n  \"review\": \"Review authored anchor content and existing instruction pointers manually. No records were converted.\"\n}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+      "setup",
+      "/tmp/narrative-smoke-ywBCEr/same/source",
+      "/tmp/narrative-smoke-ywBCEr/same/source",
+      "/tmp/narrative-smoke-ywBCEr/same/layout.json"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "Unknown explicit facet contract; preserve the workspace.\n"
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+      "reopen",
+      "/tmp/narrative-smoke-ywBCEr/same/source",
+      "/tmp/narrative-smoke-ywBCEr/same/source",
+      "/tmp/narrative-smoke-ywBCEr/same/layout.json"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "Unknown explicit facet contract; preserve the workspace.\n"
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+      "setup",
+      "/tmp/narrative-smoke-ywBCEr/same/source",
+      "/tmp/narrative-smoke-ywBCEr/same/source",
+      "/tmp/narrative-smoke-ywBCEr/same/layout.json"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "Unsupported reserved identity field; preserve the workspace.\n"
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+      "reopen",
+      "/tmp/narrative-smoke-ywBCEr/same/source",
+      "/tmp/narrative-smoke-ywBCEr/same/source",
+      "/tmp/narrative-smoke-ywBCEr/same/layout.json"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "Unsupported reserved identity field; preserve the workspace.\n"
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+      "reopen",
+      "/tmp/narrative-smoke-ywBCEr/separate/source",
+      "/tmp/narrative-smoke-ywBCEr/separate/alignment"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace",
+    "exit_code": 0,
+    "stdout": "{\n  \"operation\": \"reopen\",\n  \"repository\": \"/tmp/narrative-smoke-ywBCEr/separate/source\",\n  \"alignment\": \"/tmp/narrative-smoke-ywBCEr/separate/alignment\",\n  \"facets\": [],\n  \"created\": [],\n  \"preserved\": [],\n  \"missing\": [\n    \"/tmp/narrative-smoke-ywBCEr/separate/alignment/CONTEXT.md\",\n    \"/tmp/narrative-smoke-ywBCEr/separate/alignment/docs/agents/narrative-domain.md\",\n    \"/tmp/narrative-smoke-ywBCEr/separate/alignment/docs/agents/narrative-workflow.md\"\n  ],\n  \"review\": \"Review authored anchor content and existing instruction pointers manually. No records were converted.\"\n}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+      "setup",
+      "/tmp/narrative-smoke-ywBCEr/separate/source",
+      "/tmp/narrative-smoke-ywBCEr/separate/alignment"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace",
+    "exit_code": 0,
+    "stdout": "{\n  \"operation\": \"setup\",\n  \"repository\": \"/tmp/narrative-smoke-ywBCEr/separate/source\",\n  \"alignment\": \"/tmp/narrative-smoke-ywBCEr/separate/alignment\",\n  \"facets\": [],\n  \"created\": [\n    \"/tmp/narrative-smoke-ywBCEr/separate/source/characters\",\n    \"/tmp/narrative-smoke-ywBCEr/separate/source/timeline\",\n    \"/tmp/narrative-smoke-ywBCEr/separate/source/world/places\",\n    \"/tmp/narrative-smoke-ywBCEr/separate/source/world/factions\",\n    \"/tmp/narrative-smoke-ywBCEr/separate/source/world/technology\",\n    \"/tmp/narrative-smoke-ywBCEr/separate/source/world/history\",\n    \"/tmp/narrative-smoke-ywBCEr/separate/source/world/terms\",\n    \"/tmp/narrative-smoke-ywBCEr/separate/alignment/docs/adr\",\n    \"/tmp/narrative-smoke-ywBCEr/separate/alignment/CONTEXT.md\",\n    \"/tmp/narrative-smoke-ywBCEr/separate/alignment/docs/agents/narrative-domain.md\",\n    \"/tmp/narrative-smoke-ywBCEr/separate/alignment/docs/agents/narrative-workflow.md\",\n    \"/tmp/narrative-smoke-ywBCEr/separate/source/AGENTS.md\"\n  ],\n  \"preserved\": [],\n  \"missing\": [\n    \"/tmp/narrative-smoke-ywBCEr/separate/alignment/CONTEXT.md\",\n    \"/tmp/narrative-smoke-ywBCEr/separate/alignment/docs/agents/narrative-domain.md\",\n    \"/tmp/narrative-smoke-ywBCEr/separate/alignment/docs/agents/narrative-workflow.md\"\n  ],\n  \"review\": \"Review authored anchor content and existing instruction pointers manually. No records were converted.\"\n}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+      "reopen",
+      "/tmp/narrative-smoke-ywBCEr/separate/source",
+      "/tmp/narrative-smoke-ywBCEr/separate/alignment"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace",
+    "exit_code": 0,
+    "stdout": "{\n  \"operation\": \"reopen\",\n  \"repository\": \"/tmp/narrative-smoke-ywBCEr/separate/source\",\n  \"alignment\": \"/tmp/narrative-smoke-ywBCEr/separate/alignment\",\n  \"facets\": [],\n  \"created\": [],\n  \"preserved\": [\n    \"/tmp/narrative-smoke-ywBCEr/separate/alignment/CONTEXT.md\",\n    \"/tmp/narrative-smoke-ywBCEr/separate/alignment/docs/agents/narrative-domain.md\",\n    \"/tmp/narrative-smoke-ywBCEr/separate/alignment/docs/agents/narrative-workflow.md\"\n  ],\n  \"missing\": [],\n  \"review\": \"Review authored anchor content and existing instruction pointers manually. No records were converted.\"\n}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+      "setup",
+      "/tmp/narrative-smoke-ywBCEr/separate/source",
+      "/tmp/narrative-smoke-ywBCEr/separate/alignment",
+      "/tmp/narrative-smoke-ywBCEr/separate/layout.json"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace",
+    "exit_code": 0,
+    "stdout": "{\n  \"operation\": \"setup\",\n  \"repository\": \"/tmp/narrative-smoke-ywBCEr/separate/source\",\n  \"alignment\": \"/tmp/narrative-smoke-ywBCEr/separate/alignment\",\n  \"facets\": [\n    {\n      \"path\": \"/tmp/narrative-smoke-ywBCEr/separate/source/cast/places/current.md\",\n      \"contract\": \"narrative-facet/v1\"\n    }\n  ],\n  \"created\": [],\n  \"preserved\": [\n    \"/tmp/narrative-smoke-ywBCEr/separate/alignment/CONTEXT.md\",\n    \"/tmp/narrative-smoke-ywBCEr/separate/alignment/docs/agents/narrative-domain.md\",\n    \"/tmp/narrative-smoke-ywBCEr/separate/alignment/docs/agents/narrative-workflow.md\"\n  ],\n  \"missing\": [],\n  \"review\": \"Review authored anchor content and existing instruction pointers manually. No records were converted.\"\n}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+      "reopen",
+      "/tmp/narrative-smoke-ywBCEr/separate/source",
+      "/tmp/narrative-smoke-ywBCEr/separate/alignment",
+      "/tmp/narrative-smoke-ywBCEr/separate/layout.json"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace",
+    "exit_code": 0,
+    "stdout": "{\n  \"operation\": \"reopen\",\n  \"repository\": \"/tmp/narrative-smoke-ywBCEr/separate/source\",\n  \"alignment\": \"/tmp/narrative-smoke-ywBCEr/separate/alignment\",\n  \"facets\": [\n    {\n      \"path\": \"/tmp/narrative-smoke-ywBCEr/separate/source/cast/places/current.md\",\n      \"contract\": \"narrative-facet/v1\"\n    }\n  ],\n  \"created\": [],\n  \"preserved\": [\n    \"/tmp/narrative-smoke-ywBCEr/separate/alignment/CONTEXT.md\",\n    \"/tmp/narrative-smoke-ywBCEr/separate/alignment/docs/agents/narrative-domain.md\",\n    \"/tmp/narrative-smoke-ywBCEr/separate/alignment/docs/agents/narrative-workflow.md\"\n  ],\n  \"missing\": [],\n  \"review\": \"Review authored anchor content and existing instruction pointers manually. No records were converted.\"\n}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+      "setup",
+      "/tmp/narrative-smoke-ywBCEr/separate/source",
+      "/tmp/narrative-smoke-ywBCEr/separate/alignment",
+      "/tmp/narrative-smoke-ywBCEr/separate/layout.json"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "Unknown explicit facet contract; preserve the workspace.\n"
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+      "reopen",
+      "/tmp/narrative-smoke-ywBCEr/separate/source",
+      "/tmp/narrative-smoke-ywBCEr/separate/alignment",
+      "/tmp/narrative-smoke-ywBCEr/separate/layout.json"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "Unknown explicit facet contract; preserve the workspace.\n"
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+      "setup",
+      "/tmp/narrative-smoke-ywBCEr/separate/source",
+      "/tmp/narrative-smoke-ywBCEr/separate/alignment",
+      "/tmp/narrative-smoke-ywBCEr/separate/layout.json"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "Unsupported reserved identity field; preserve the workspace.\n"
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+      "reopen",
+      "/tmp/narrative-smoke-ywBCEr/separate/source",
+      "/tmp/narrative-smoke-ywBCEr/separate/alignment",
+      "/tmp/narrative-smoke-ywBCEr/separate/layout.json"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "Unsupported reserved identity field; preserve the workspace.\n"
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "-e",
+      "import {parse} from 'yaml@2.8.1'; const r=parse(await Bun.file(\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-30-narrative-workspace/events/review-0005.yaml\").text());const x=Bun.spawnSync(r.integration_checks[1].argv,{stdout:'pipe',stderr:'pipe'});process.stdout.write(x.stdout);process.stderr.write(x.stderr);process.exitCode=x.exitCode;"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace",
+    "exit_code": 0,
+    "stdout": "Actual setup created the missing domain anchor; setup and reopen preserved authored context and domain bytes.\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "rev-parse",
+      "HEAD",
+      "HEAD^{tree}"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace",
+    "exit_code": 0,
+    "stdout": "d555cd3afd343a848c24b40f093e03ab26416bec\ncfb58b56ef6b5740185e4b9896d6dabc9c53ee38\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "test",
+      "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.test.ts"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace",
+    "exit_code": 0,
+    "stdout": "bun test v1.4.4 (38afee6c8)\n",
+    "stderr": "\nmise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.test.ts:\n(pass) setup creates anchors; reopen and repeated setup preserve authored bytes [1620.47ms]\n(pass) current common and every accepted specialist historical/current reader preserve bytes [520.74ms]\n(pass) unknown identity, conflicting identity, malformed metadata and unsafe conversion refuse before setup writes [6841.41ms]\n(pass) explicit existing layout preserves authored anchors and avoids duplicate default locations [518.35ms]\n(pass) conflicting destination roles refuse setup and reopen without changing either root [13663.87ms]\n(pass) shared and nested facet directories read each record once [1071.06ms]\n(pass) ordinary prose with empty, scalar, sequence or unrelated metadata stays exempt [1603.04ms]\n\n 7 pass\n 0 fail\n 107 expect() calls\nRan 7 tests across 1 file. [25.88s]\n"
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+      "reopen",
+      "/tmp/narrative-empty-oEfknB",
+      "/tmp/narrative-empty-oEfknB"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace",
+    "exit_code": 0,
+    "stdout": "{\n  \"operation\": \"reopen\",\n  \"repository\": \"/tmp/narrative-empty-oEfknB\",\n  \"alignment\": \"/tmp/narrative-empty-oEfknB\",\n  \"facets\": [],\n  \"created\": [],\n  \"preserved\": [],\n  \"missing\": [\n    \"/tmp/narrative-empty-oEfknB/CONTEXT.md\",\n    \"/tmp/narrative-empty-oEfknB/docs/agents/narrative-domain.md\",\n    \"/tmp/narrative-empty-oEfknB/docs/agents/narrative-workflow.md\"\n  ],\n  \"review\": \"Review authored anchor content and existing instruction pointers manually. No records were converted.\"\n}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+      "setup",
+      "/tmp/narrative-empty-oEfknB",
+      "/tmp/narrative-empty-oEfknB"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace",
+    "exit_code": 0,
+    "stdout": "{\n  \"operation\": \"setup\",\n  \"repository\": \"/tmp/narrative-empty-oEfknB\",\n  \"alignment\": \"/tmp/narrative-empty-oEfknB\",\n  \"facets\": [],\n  \"created\": [\n    \"/tmp/narrative-empty-oEfknB/characters\",\n    \"/tmp/narrative-empty-oEfknB/timeline\",\n    \"/tmp/narrative-empty-oEfknB/world/places\",\n    \"/tmp/narrative-empty-oEfknB/world/factions\",\n    \"/tmp/narrative-empty-oEfknB/world/technology\",\n    \"/tmp/narrative-empty-oEfknB/world/history\",\n    \"/tmp/narrative-empty-oEfknB/world/terms\",\n    \"/tmp/narrative-empty-oEfknB/docs/adr\",\n    \"/tmp/narrative-empty-oEfknB/CONTEXT.md\",\n    \"/tmp/narrative-empty-oEfknB/docs/agents/narrative-domain.md\",\n    \"/tmp/narrative-empty-oEfknB/docs/agents/narrative-workflow.md\",\n    \"/tmp/narrative-empty-oEfknB/AGENTS.md\"\n  ],\n  \"preserved\": [],\n  \"missing\": [\n    \"/tmp/narrative-empty-oEfknB/CONTEXT.md\",\n    \"/tmp/narrative-empty-oEfknB/docs/agents/narrative-domain.md\",\n    \"/tmp/narrative-empty-oEfknB/docs/agents/narrative-workflow.md\"\n  ],\n  \"review\": \"Review authored anchor content and existing instruction pointers manually. No records were converted.\"\n}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+      "reopen",
+      "/tmp/narrative-empty-oEfknB",
+      "/tmp/narrative-empty-oEfknB"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace",
+    "exit_code": 0,
+    "stdout": "{\n  \"operation\": \"reopen\",\n  \"repository\": \"/tmp/narrative-empty-oEfknB\",\n  \"alignment\": \"/tmp/narrative-empty-oEfknB\",\n  \"facets\": [],\n  \"created\": [],\n  \"preserved\": [\n    \"/tmp/narrative-empty-oEfknB/CONTEXT.md\",\n    \"/tmp/narrative-empty-oEfknB/docs/agents/narrative-domain.md\",\n    \"/tmp/narrative-empty-oEfknB/docs/agents/narrative-workflow.md\"\n  ],\n  \"missing\": [],\n  \"review\": \"Review authored anchor content and existing instruction pointers manually. No records were converted.\"\n}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "rev-parse",
+      "HEAD",
+      "HEAD^{tree}"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace",
+    "exit_code": 0,
+    "stdout": "89a50ca2e49167a96b302497d1a52da03020a6f0\n4a4ade7483496860ad51ca6314356ca1b5ba2ceb\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/home/zenobius/.omp/agent/bundles/agent-core/skills/muxer-subagents/scripts/router.ts",
+      "resources",
+      "ef3d3282-ac56-4ff0-9bd7-e2f9da534f4a"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace",
+    "exit_code": 1,
+    "stdout": "{\"schemaVersion\":\"muxer-resource-report/v2\",\"manifest\":{\"schemaVersion\":\"muxer-run/v2\",\"runId\":\"ef3d3282-ac56-4ff0-9bd7-e2f9da534f4a\",\"muxer\":\"herdr-app\",\"agent\":\"omp\",\"target\":\"t3pv\",\"createdAt\":\"2026-12-03T19:11:57.692Z\",\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace\",\"operationId\":\"ef3d3282-ac56-4ff0-9bd7-e2f9da534f4a\"},\"resources\":{\"schemaVersion\":\"muxer-resources/v2\",\"runId\":\"ef3d3282-ac56-4ff0-9bd7-e2f9da534f4a\",\"observedAt\":\"2026-12-03T19:20:58.866Z\",\"processes\":[{\"pid\":3972068,\"bootId\":\"5991de78-8389-4819-a4c0-3afc5e717e55\",\"startTicks\":\"41419410\",\"command\":\"omp\",\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace\",\"state\":\"running\"},{\"pid\":3972396,\"bootId\":\"5991de78-8389-4819-a4c0-3afc5e717e55\",\"startTicks\":\"41420187\",\"command\":\"omp\",\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace\",\"state\":\"running\"},{\"pid\":3974022,\"bootId\":\"5991de78-8389-4819-a4c0-3afc5e717e55\",\"startTicks\":\"41430254\",\"command\":\"omp daemon brok\",\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace\",\"state\":\"running\"},{\"pid\":3974049,\"bootId\":\"5991de78-8389-4819-a4c0-3afc5e717e55\",\"startTicks\":\"41430259\",\"command\":\"omp\",\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace\",\"state\":\"running\"},{\"pid\":3983092,\"bootId\":\"5991de78-8389-4819-a4c0-3afc5e717e55\",\"startTicks\":\"41456177\",\"command\":\"bun\",\"parentPid\":3972068,\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace\",\"state\":\"stopped\"},{\"pid\":3989389,\"bootId\":\"5991de78-8389-4819-a4c0-3afc5e717e55\",\"startTicks\":\"41473250\",\"command\":\"bun\",\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace\",\"state\":\"running\"}],\"shutdown\":\"pending\"}}\n",
+    "stderr": ""
+  }
+]

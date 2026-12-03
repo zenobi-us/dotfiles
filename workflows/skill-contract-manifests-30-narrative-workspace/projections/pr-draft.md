@@ -1,50 +1,42 @@
-# Narrative workspace implementation
+---
+schemaVersion: worktree-pr-draft/v1
+workflow_id: skill-contract-manifests-30-narrative-workspace
+receipt_id: fix-0008
+source_commit: 89a50ca2e49167a96b302497d1a52da03020a6f0
+source_tree: 4a4ade7483496860ad51ca6314356ca1b5ba2ceb
+---
 
-Ticket: skill-contract-manifests-30-narrative-workspace
+# Narrative workspace repair
 
-## Source
+## Scope
 
-Commit: 37f3d4cfa9967ac4dc144579e7a6379d59256abc
+Fix STD-01, SPEC-1 and SPEC-2. No findings remain unresolved in this fix. Fresh independent review remains required.
 
-Tree: 4844d77cd0b3c48ed91786e199b4520bcbd63495
+The owner validates normalized destination roles across repository and alignment roots before setup writes or reopen reads facets. Distinct anchors and instruction files cannot alias, contain another destination, or replace a directory. Shared and nested facet directories remain supported; each record is read once.
 
-## Delivered behaviour
-
-Setup validates all existing facet inputs before creating missing anchors. Reopen is read-only. Both operations preserve authored domain/workflow documents and existing facet bytes. Unknown identities, conflicting reserved fields, malformed metadata, and unsafe conversion requests fail without writes. Layout overrides preserve existing equivalent locations.
-
-The common narrative-facet/v1 definition covers type-based frontmatter. Character and faction inputs resolve to their specialist owners. Setup produces prose anchors, not versioned domain records; produces remains empty. No conversion is declared or performed.
-
-## Verification
-
-The committed owning commands passed 19 manual/public-contract scenarios and seven file/directory preservation comparisons. The committed regression file passed four tests and 37 assertions. Before commit, the full narrative suite passed 28 tests and 411 assertions. Checks include exact source-bound argv, cwd, exit codes, stdout, stderr, and before/after file hashes.
-
-Evidence: workflows/skill-contract-manifests-30-narrative-workspace/artifacts/evidence/implementation-0002/checks.json
+Ordinary prose with empty, scalar, sequence or unrelated YAML metadata stays exempt. Explicit identities and claimed facets retain strict owner validation. No records are converted. Authored anchors and opaque assets remain byte-preserved.
 
 ## Changed files
 
-- mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json
-- mise/conf.d/devtools-agent/bundles/writing/.claude-plugin/plugin.json
-- mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/SKILL.md
-- mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/contracts.json
-- mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/examples/layout.json
-- mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/references/narrative-facet-v1.schema.json
-- mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.test.ts
-- mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts
-- mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/templates/CONTEXT.md
-- mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/templates/narrative-domain.md
-- mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/templates/narrative-workflow.md
+- narrative-repo-setup/scripts/router.ts: preflight, shared-directory reads and prose classification.
+- narrative-repo-setup/scripts/router.test.ts: destination collisions, complete directory snapshots, sharing and YAML prose.
+- narrative-repo-setup/SKILL.md and examples/layout.json: repaired behavior and shared-directory example.
+- writing plugin and marketplace versions: maintained by the existing commit hook.
 
-The commit hook updated writing bundle versions from 0.1.9 to 0.1.10 in the two .claude-plugin files listed above. No tracker or runtime preferences changed.
+## Verification
 
-## Scope and limits
+Seven owner tests passed with 107 assertions. The public manifest validator resolved all five accepted contracts. Produces and upgrades remain empty. The original actual separate-root integration passed. Actual setup/reopen scenarios preserved complete path/hash snapshots on read-only and refused operations; supported same-root and separate-root workspaces, custom shared directories, unknown and reserved identities, empty/scalar/sequence prose and opaque bytes were exercised. Existing tests exercised common current/unversioned and all accepted specialist historical/current inputs. All temporary fixtures were removed.
 
-Existing instruction pointers and authored anchor prose require manual review. Setup preserves them rather than merging content. Custom layouts require review of newly generated prose. No historical workspace migration is supported. Ordinary prose and opaque assets remain exempt.
+## Evidence and references
 
-## Cleanup
+Consumed: workflows/skill-contract-manifests-30-narrative-workspace/events/review-0005.yaml and events/review-complete-0006.yaml. The full immutable review and failed-command artifacts were checksum-verified before edits.
 
-Removed the isolated manual fixture. Stopped phase-owned omp.lsp.mux through its scoped owner command. Did not signal the broker. Source is clean. No pending cleanup or unresolved questions.
+Produced: artifacts/evidence/fix-0008/checks.json, scenarios.json, summary.json and owned-resources-live.json. These retain full stdout/stderr and directory/file hash snapshots. The fix receipt binds their checksums.
 
+## Limits
 
-## Current review status
+No formatter, build, tsc or LSP check was run. No success is claimed for them. No service was started. The parent owns final agent closure. The unallocated shell and unrelated user files remain untouched. An initial smoke-harness stdin error was corrected; later actual scenarios passed. No tracker or mutable workflow projection was changed.
 
-FAILURE for `37f3d4cfa9967ac4dc144579e7a6379d59256abc`. Blocking finding IDs: STD-01, SPEC-1, SPEC-2. [Immutable independent review](../artifacts/reviews/review-review-0005.md); [completed parent handoff](../events/review-complete-0006.yaml). No integration is authorised until a fresh fix and independent review complete. Earlier implementation claims remain draft history.
+## Open questions
+
+None. Parent owns acknowledgement, phase completion and fresh review.
