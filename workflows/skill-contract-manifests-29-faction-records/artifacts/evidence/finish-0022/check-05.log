@@ -1,0 +1,42 @@
+{
+  "manifest": {
+    "schemaVersion": "skill-contract-manifest/v1",
+    "produces": [
+      "faction-record/v2"
+    ],
+    "accepts": [
+      "faction-record/v1",
+      "faction-record/v2"
+    ],
+    "contracts": {
+      "faction-record/v1": "file:references/faction-record-v1.schema.json",
+      "faction-record/v2": "file:references/faction-record-v2.schema.json"
+    },
+    "upgrades": [
+      {
+        "from": "faction-record/v1",
+        "to": "faction-record/v2",
+        "procedure": "file:references/upgrade-faction-v1-v2.txt"
+      }
+    ]
+  },
+  "definitions": {
+    "faction-record/v1": {
+      "reference": "file:references/faction-record-v1.schema.json",
+      "path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-49de6333-fe50-4a47-972a-e78ecc4ef05b/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/references/faction-record-v1.schema.json",
+      "content": "{\n  \"$schema\": \"http://json-schema.org/draft-07/schema#\",\n  \"title\": \"Faction record v1\",\n  \"description\": \"Historical unversioned fallback YAML facet. No repository-specific formats are inferred.\",\n  \"type\": \"object\",\n  \"required\": [\n    \"metadata\",\n    \"body\"\n  ],\n  \"additionalProperties\": false,\n  \"properties\": {\n    \"metadata\": {\n      \"type\": \"object\",\n      \"required\": [\n        \"id\",\n        \"kind\",\n        \"name\",\n        \"status\",\n        \"canon\",\n        \"era\"\n      ],\n      \"properties\": {\n        \"schema\": false,\n        \"schema_version\": false,\n        \"contract\": false,\n        \"contractVersion\": false,\n        \"immutable\": {\n          \"type\": \"boolean\"\n        },\n        \"id\": {\n          \"type\": \"string\",\n          \"pattern\": \"^faction\\\\.[a-z0-9]+(?:-[a-z0-9]+)*$\"\n        },\n        \"kind\": {\n          \"const\": \"faction\"\n        },\n        \"name\": {\n          \"type\": \"string\",\n          \"pattern\": \"\\\\S\"\n        },\n        \"status\": {\n          \"type\": \"string\",\n          \"pattern\": \"\\\\S\"\n        },\n        \"canon\": {\n          \"type\": \"string\",\n          \"pattern\": \"\\\\S\"\n        },\n        \"era\": {\n          \"type\": \"string\",\n          \"pattern\": \"\\\\S\"\n        }\n      },\n      \"additionalProperties\": true,\n      \"not\": {\n        \"required\": [\n          \"schemaVersion\"\n        ]\n      }\n    },\n    \"body\": {\n      \"type\": \"string\"\n    }\n  }\n}\n"
+    },
+    "faction-record/v2": {
+      "reference": "file:references/faction-record-v2.schema.json",
+      "path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-49de6333-fe50-4a47-972a-e78ecc4ef05b/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/references/faction-record-v2.schema.json",
+      "content": "{\n  \"$schema\": \"http://json-schema.org/draft-07/schema#\",\n  \"title\": \"Faction record v2\",\n  \"description\": \"Fallback faction YAML facet with explicit interpretation identity. Body structure remains authored prose.\",\n  \"type\": \"object\",\n  \"required\": [\n    \"metadata\",\n    \"body\"\n  ],\n  \"additionalProperties\": false,\n  \"properties\": {\n    \"metadata\": {\n      \"type\": \"object\",\n      \"required\": [\n        \"id\",\n        \"kind\",\n        \"name\",\n        \"status\",\n        \"canon\",\n        \"era\",\n        \"schemaVersion\"\n      ],\n      \"properties\": {\n        \"schema\": false,\n        \"schema_version\": false,\n        \"contract\": false,\n        \"contractVersion\": false,\n        \"immutable\": {\n          \"type\": \"boolean\"\n        },\n        \"id\": {\n          \"type\": \"string\",\n          \"pattern\": \"^faction\\\\.[a-z0-9]+(?:-[a-z0-9]+)*$\"\n        },\n        \"kind\": {\n          \"const\": \"faction\"\n        },\n        \"name\": {\n          \"type\": \"string\",\n          \"pattern\": \"\\\\S\"\n        },\n        \"status\": {\n          \"type\": \"string\",\n          \"pattern\": \"\\\\S\"\n        },\n        \"canon\": {\n          \"type\": \"string\",\n          \"pattern\": \"\\\\S\"\n        },\n        \"era\": {\n          \"type\": \"string\",\n          \"pattern\": \"\\\\S\"\n        },\n        \"schemaVersion\": {\n          \"const\": \"faction-record/v2\"\n        }\n      },\n      \"additionalProperties\": true\n    },\n    \"body\": {\n      \"type\": \"string\"\n    }\n  }\n}\n"
+    }
+  },
+  "procedures": [
+    {
+      "reference": "file:references/upgrade-faction-v1-v2.txt",
+      "path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-49de6333-fe50-4a47-972a-e78ecc4ef05b/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/references/upgrade-faction-v1-v2.txt",
+      "content": "Owner: faction-designer. Source: faction-record/v1, the historical unversioned fallback Markdown facet. Destination: faction-record/v2.\nValidate the source against the v1 schema and reject all reserved identity fields. Insert only schemaVersion: faction-record/v2 immediately after the opening YAML delimiter, using its newline style. Preserve every original byte, including BOM, YAML comments, unknown metadata, resources, relationships, agendas, source references and body. Validate the destination against v2. Compare the original bytes with the destination after removing exactly the inserted line.\nOnly otherwise authorised append-note or explicit upgrade operations may convert mutable records. Reject immutable history and repository-specific formats. Read-only access never converts.\n"
+    }
+  ]
+}

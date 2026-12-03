@@ -1,0 +1,5 @@
+{
+  "contract": "faction-record/v2",
+  "metadataYaml": "schemaVersion: faction-record/v2\nid: faction.grayline-compact\nkind: faction\nname: Grayline Compact\nstatus: draft\ncanon: original\nera: red\nresources:\n  - Canal tolls; repairs depend on local crews.\nrelationships:\n  - target: faction.river-guild\n    direction: ally\n    reason: Shared access to repair docks.\n    until: The winter crossing reopens.\nagenda:\n  public: Keep the canal open.\n  private: Control the repair contracts.\nrepresentatives:\n  - name: Kera\n    goal: Secure a repair crew.\n    status: elected speaker\nsource_refs:\n  - compact-notes: council ledger, page 4\ncustom:\n  ledger: 9007199254740993\n  balance: -0\n  contract: not-an-identity-at-this-depth",
+  "body": "# Grayline Compact\n\nThe speaker offers dock access in exchange for a repair crew.\n\n## Internal interests\n\nToll keepers want stable fees. Repair crews want independent contracts.\n\n## Source and continuity notes\n\nOriginal project material. Related faction: faction.river-guild (missing dependency).\n"
+}
