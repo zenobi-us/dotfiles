@@ -7,7 +7,7 @@ sequence: 29
 title: Adopt contracts in faction records
 triage: ready-for-agent
 type: enhancement
-work_status: unclaimed
+work_status: "claimed"
 ---
 
 ## What to build
