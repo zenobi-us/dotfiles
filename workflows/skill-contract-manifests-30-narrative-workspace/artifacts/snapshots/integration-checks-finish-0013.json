@@ -1,0 +1,34 @@
+[
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "test",
+      "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.test.ts"
+    ]
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "-e",
+      "import {mkdtemp,mkdir,rm} from \"node:fs/promises\"; import {tmpdir} from \"node:os\"; import {join} from \"node:path\"; import {strict as assert} from \"node:assert\"; const d=await mkdtemp(join(tmpdir(),\"narrative-integration-\")),r=join(d,\"source\"),a=join(d,\"alignment\"); const hash=async p=>new Bun.CryptoHasher(\"sha256\").update(await Bun.file(p).bytes()).digest(\"hex\"); try { await mkdir(r); await mkdir(a); const body=\"# Authored domain\\n\\nPreserve this exact text.\\n\"; const q=Bun.spawnSync([\"mq\",\"--allow-http-import\",\"-I\",\"json\",\"-F\",\"raw\",\"--atomic-output\",\"always\",\"-o\",join(a,\"CONTEXT.md\"),'import \"github.com/harehare/okf.mq\" | get(., \"body\")'],{stdin:Buffer.from(JSON.stringify({body})),stdout:\"pipe\",stderr:\"pipe\"}); assert.equal(q.exitCode,0,Buffer.from(q.stderr).toString()); const before=await hash(join(a,\"CONTEXT.md\")),router=join(process.cwd(),\"mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts\"); const run=op=>{const x=Bun.spawnSync([process.execPath,router,op,r,a],{stdout:\"pipe\",stderr:\"pipe\"}); assert.equal(x.exitCode,0,Buffer.from(x.stderr).toString()); return JSON.parse(Buffer.from(x.stdout).toString());}; run(\"setup\"); assert.equal(await hash(join(a,\"CONTEXT.md\")),before); const domain=join(a,\"docs/agents/narrative-domain.md\"),domainBefore=await hash(domain); run(\"reopen\"); assert.equal(await hash(join(a,\"CONTEXT.md\")),before); assert.equal(await hash(domain),domainBefore); console.log(\"Actual setup created the missing domain anchor; setup and reopen preserved authored context and domain bytes.\"); } finally {await rm(d,{recursive:true,force:true});}"
+    ]
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+      "validate",
+      "--skill",
+      "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup"
+    ]
+  }
+]
