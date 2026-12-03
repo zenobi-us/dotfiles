@@ -1,0 +1,37 @@
+{
+  "schemaVersion": "continuity-review/v1",
+  "boundary": "Ava death and later appearance, fixture only",
+  "sources": [
+    {
+      "path": "story.md",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    }
+  ],
+  "chronology": [
+    "2040-01-01: Ava dies.",
+    "2040-01-02: Ava appears; no recording is stated."
+  ],
+  "findings": [
+    {
+      "severity": "critical",
+      "conflict": "Ava acts after her dated death.",
+      "evidence": [
+        "story.md#death",
+        "story.md#return"
+      ],
+      "impact": "The appearance breaks chronology.",
+      "correction": "Identify the later appearance as a recording, if the story owner approves.",
+      "uncertainty": "No scene exception is stated.",
+      "decisionOwner": "Story owner",
+      "status": "open"
+    }
+  ],
+  "acceptedConflicts": [],
+  "openDecisions": [
+    "Story owner must approve scene type."
+  ],
+  "followUp": [
+    "Review the recording explanation after approval."
+  ],
+  "verdict": "FAIL"
+,"huge":9007199254740993,"negativeZero":-0,"opaque":{"schemaVersion":"external/v9","values":[null,true,1.2300]}}

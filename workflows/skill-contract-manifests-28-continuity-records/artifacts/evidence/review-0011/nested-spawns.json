@@ -1,0 +1,28 @@
+{
+  "failedPreResourceLaunches": [
+    {
+      "axis": "Standards",
+      "runId": "c9887b47-4360-4a59-906e-d2d4557a99dc",
+      "resources": "{\"schemaVersion\":\"muxer-resource-report/v2\",\"manifest\":{\"schemaVersion\":\"muxer-run/v2\",\"runId\":\"c9887b47-4360-4a59-906e-d2d4557a99dc\",\"muxer\":\"herdr-app\",\"agent\":\"omp\",\"target\":\"\",\"createdAt\":\"2026-12-03T03:54:14.212Z\",\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records\",\"operationId\":\"c9887b47-4360-4a59-906e-d2d4557a99dc\"},\"resources\":{\"schemaVersion\":\"muxer-resources/v2\",\"runId\":\"c9887b47-4360-4a59-906e-d2d4557a99dc\",\"observedAt\":\"2026-12-03T03:54:34.560Z\",\"processes\":[],\"shutdown\":\"unconfirmed\"}}\n"
+    },
+    {
+      "axis": "Spec",
+      "runId": "62fc362f-c2ba-43e8-9514-a48e639d9097",
+      "resources": "{\"schemaVersion\":\"muxer-resource-report/v2\",\"manifest\":{\"schemaVersion\":\"muxer-run/v2\",\"runId\":\"62fc362f-c2ba-43e8-9514-a48e639d9097\",\"muxer\":\"herdr-app\",\"agent\":\"omp\",\"target\":\"\",\"createdAt\":\"2026-12-03T03:54:14.215Z\",\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records\",\"operationId\":\"62fc362f-c2ba-43e8-9514-a48e639d9097\"},\"resources\":{\"schemaVersion\":\"muxer-resources/v2\",\"runId\":\"62fc362f-c2ba-43e8-9514-a48e639d9097\",\"observedAt\":\"2026-12-03T03:54:35.079Z\",\"processes\":[],\"shutdown\":\"unconfirmed\"}}\n"
+    }
+  ],
+  "launches": [
+    [
+      "Standards",
+      0,
+      "{\"schemaVersion\":\"muxer-spawn/v2\",\"runId\":\"f52ffaae-52d1-47da-af0b-e957fdbcbd8d\",\"target\":\"t3mt\",\"parentRunId\":\"809ffa1d-408e-46d8-ae03-94e7b0fab697\",\"operationId\":\"f52ffaae-52d1-47da-af0b-e957fdbcbd8d\",\"contextFile\":\"/var/home/zenobius/.local/state/result-delivery/runs/f52ffaae-52d1-47da-af0b-e957fdbcbd8d/context.json\",\"deliveryContext\":{\"schemaVersion\":\"result-delivery/v2\",\"kind\":\"context\",\"audience\":\"agent\",\"mode\":\"artifact-reference\",\"runId\":\"f52ffaae-52d1-47da-af0b-e957fdbcbd8d\",\"operationId\":\"f52ffaae-52d1-47da-af0b-e957fdbcbd8d\",\"target\":{\"path\":\"/var/home/zenobius/.local/state/result-delivery/runs/f52ffaae-52d1-47da-af0b-e957fdbcbd8d/result.json\",\"ref\":\"file:///var/home/zenobius/.local/state/result-delivery/runs/f52ffaae-52d1-47da-af0b-e957fdbcbd8d/result.json\",\"schema\":\"review-axis/v1\"}},\"resultTarget\":{\"path\":\"/var/home/zenobius/.local/state/result-delivery/runs/f52ffaae-52d1-47da-af0b-e957fdbcbd8d/result.json\",\"ref\":\"file:///var/home/zenobius/.local/state/result-delivery/runs/f52ffaae-52d1-47da-af0b-e957fdbcbd8d/result.json\",\"schema\":\"review-axis/v1\"},\"muxer\":\"herdr-app\",\"agent\":\"omp\",\"depth\":2}\n",
+      "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+    ],
+    [
+      "Spec",
+      0,
+      "{\"schemaVersion\":\"muxer-spawn/v2\",\"runId\":\"ab68c9ac-20df-41da-b53a-d130489a805d\",\"target\":\"t3mv\",\"parentRunId\":\"809ffa1d-408e-46d8-ae03-94e7b0fab697\",\"operationId\":\"ab68c9ac-20df-41da-b53a-d130489a805d\",\"contextFile\":\"/var/home/zenobius/.local/state/result-delivery/runs/ab68c9ac-20df-41da-b53a-d130489a805d/context.json\",\"deliveryContext\":{\"schemaVersion\":\"result-delivery/v2\",\"kind\":\"context\",\"audience\":\"agent\",\"mode\":\"artifact-reference\",\"runId\":\"ab68c9ac-20df-41da-b53a-d130489a805d\",\"operationId\":\"ab68c9ac-20df-41da-b53a-d130489a805d\",\"target\":{\"path\":\"/var/home/zenobius/.local/state/result-delivery/runs/ab68c9ac-20df-41da-b53a-d130489a805d/result.json\",\"ref\":\"file:///var/home/zenobius/.local/state/result-delivery/runs/ab68c9ac-20df-41da-b53a-d130489a805d/result.json\",\"schema\":\"review-axis/v1\"}},\"resultTarget\":{\"path\":\"/var/home/zenobius/.local/state/result-delivery/runs/ab68c9ac-20df-41da-b53a-d130489a805d/result.json\",\"ref\":\"file:///var/home/zenobius/.local/state/result-delivery/runs/ab68c9ac-20df-41da-b53a-d130489a805d/result.json\",\"schema\":\"review-axis/v1\"},\"muxer\":\"herdr-app\",\"agent\":\"omp\",\"depth\":2}\n",
+      "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+    ]
+  ]
+}

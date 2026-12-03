@@ -1,0 +1,110 @@
+{
+  "source_commit": "30d4c1a1aa4832a49b2be63f644119235809ca56",
+  "source_tree": "fc88803047a909eb2da5b514d06461f89b4fd33d",
+  "commands": [
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/scripts/router.ts",
+        "read",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/examples/promise.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/examples",
+      "exit_code": 0,
+      "stdout": "{\n  \"schemaVersion\": \"promise-reveal-record/v1\",\n  \"promise\": \"Why does Ava appear after death?\",\n  \"location\": \"story.md#return\",\n  \"whoKnows\": [\n    \"Archivist\"\n  ],\n  \"whoSuspects\": [],\n  \"wrongBelief\": [\n    \"Visitor thinks Ava survived.\"\n  ],\n  \"readerKnowledge\": \"The death is shown; the recording is not yet identified.\",\n  \"plannedReveal\": \"Identify the recording.\",\n  \"revealCondition\": \"The visitor inspects its timestamp.\",\n  \"changedPressure\": \"The visitor must act without Ava.\",\n  \"state\": \"unresolved\",\n  \"evidence\": [\n    {\n      \"path\": \"story.md\",\n      \"sha256\": \"445636268023d55ed5fd8341c3c8d954e0fb6c10b2b71f0e2ffdf84e351e305f\"\n    }\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/scripts/router.ts",
+        "record",
+        "/tmp/continuity-reviewed-parent-eUkQPZ/stale.json",
+        "/tmp/continuity-reviewed-parent-eUkQPZ/out.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/examples",
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout": "",
+      "stderr": "Evidence checksum mismatch: story.md\n",
+      "output_created": false,
+      "input_preserved": true
+    }
+  ],
+  "nested_shutdown": [
+    {
+      "axis": "Standards",
+      "run_id": "f52ffaae-52d1-47da-af0b-e957fdbcbd8d",
+      "shutdown": "confirmed"
+    },
+    {
+      "axis": "Spec",
+      "run_id": "ab68c9ac-20df-41da-b53a-d130489a805d",
+      "shutdown": "confirmed"
+    }
+  ],
+  "failed_pre_resource_attempts": [
+    {
+      "axis": "Standards",
+      "run_id": "c9887b47-4360-4a59-906e-d2d4557a99dc",
+      "observation": {
+        "schemaVersion": "muxer-resource-report/v2",
+        "manifest": {
+          "schemaVersion": "muxer-run/v2",
+          "runId": "c9887b47-4360-4a59-906e-d2d4557a99dc",
+          "muxer": "herdr-app",
+          "agent": "omp",
+          "target": "",
+          "createdAt": "2026-12-03T03:54:14.212Z",
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records",
+          "operationId": "c9887b47-4360-4a59-906e-d2d4557a99dc"
+        },
+        "resources": {
+          "schemaVersion": "muxer-resources/v2",
+          "runId": "c9887b47-4360-4a59-906e-d2d4557a99dc",
+          "observedAt": "2026-12-03T03:54:34.560Z",
+          "processes": [],
+          "shutdown": "unconfirmed"
+        }
+      }
+    },
+    {
+      "axis": "Spec",
+      "run_id": "62fc362f-c2ba-43e8-9514-a48e639d9097",
+      "observation": {
+        "schemaVersion": "muxer-resource-report/v2",
+        "manifest": {
+          "schemaVersion": "muxer-run/v2",
+          "runId": "62fc362f-c2ba-43e8-9514-a48e639d9097",
+          "muxer": "herdr-app",
+          "agent": "omp",
+          "target": "",
+          "createdAt": "2026-12-03T03:54:14.215Z",
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records",
+          "operationId": "62fc362f-c2ba-43e8-9514-a48e639d9097"
+        },
+        "resources": {
+          "schemaVersion": "muxer-resources/v2",
+          "runId": "62fc362f-c2ba-43e8-9514-a48e639d9097",
+          "observedAt": "2026-12-03T03:54:35.079Z",
+          "processes": [],
+          "shutdown": "unconfirmed"
+        }
+      }
+    }
+  ],
+  "failed_attempt_live_terminal_observation": {
+    "argv": [
+      "hc",
+      "ls",
+      "--json"
+    ],
+    "matching_live_terminals": []
+  }
+}

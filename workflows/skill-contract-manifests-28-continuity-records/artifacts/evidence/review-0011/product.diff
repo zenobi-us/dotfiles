@@ -1,0 +1,835 @@
+diff --git a/mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json b/mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json
+index 99108b89..a2a40410 100644
+--- a/mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json
++++ b/mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json
+@@ -44,7 +44,7 @@
+       "name": "writing",
+       "source": "./writing",
+       "description": "Business English writing styles and professional document writing skills",
+-      "version": "0.1.5"
++      "version": "0.1.7"
+     }
+   ]
+ }
+diff --git a/mise/conf.d/devtools-agent/bundles/writing/.claude-plugin/plugin.json b/mise/conf.d/devtools-agent/bundles/writing/.claude-plugin/plugin.json
+index 6a1b9b26..35306088 100644
+--- a/mise/conf.d/devtools-agent/bundles/writing/.claude-plugin/plugin.json
++++ b/mise/conf.d/devtools-agent/bundles/writing/.claude-plugin/plugin.json
+@@ -1,5 +1,5 @@
+ {
+   "name": "writing",
+   "description": "Business English writing styles and professional document writing skills",
+-  "version": "0.1.5"
++  "version": "0.1.7"
+ }
+diff --git a/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/SKILL.md b/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/SKILL.md
+index 8ff8d63a..814d5718 100644
+--- a/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/SKILL.md
++++ b/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/SKILL.md
+@@ -338,3 +338,8 @@ The continuity review is complete only when:
+ [Report PASS, PASS WITH OPEN QUESTIONS,
+  FAIL, or BLOCKED]
+ ```
++
++## Persistent continuity records
++
++Use `scripts/router.ts` after the review process when another consumer needs structured records. Read [record boundaries](references/records.md) before recording reviews, tracking promises, or recording approved changes. The command validates and stores your review; it does not perform semantic review or edit stories.
++
+diff --git a/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/contracts.json b/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/contracts.json
+new file mode 100644
+index 00000000..992c62d3
+--- /dev/null
++++ b/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/contracts.json
+@@ -0,0 +1,19 @@
++{
++  "schemaVersion": "skill-contract-manifest/v1",
++  "produces": [
++    "continuity-review/v1",
++    "promise-reveal-record/v1",
++    "continuity-approved-change/v1"
++  ],
++  "accepts": [
++    "continuity-review/v1",
++    "promise-reveal-record/v1",
++    "continuity-approved-change/v1"
++  ],
++  "contracts": {
++    "continuity-review/v1": "file:references/continuity-review-v1.schema.json",
++    "promise-reveal-record/v1": "file:references/promise-reveal-record-v1.schema.json",
++    "continuity-approved-change/v1": "file:references/continuity-approved-change-v1.schema.json"
++  },
++  "upgrades": []
++}
+diff --git a/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/examples/after.md b/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/examples/after.md
+new file mode 100644
+index 00000000..6279d834
+--- /dev/null
++++ b/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/examples/after.md
+@@ -0,0 +1,10 @@
++# Fixture story
++
++## Death
++
++2040-01-01: Ava dies.
++
++## Return
++
++2040-01-02: A recording of Ava speaks to the visitor.
++
+diff --git a/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/examples/approved-change.json b/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/examples/approved-change.json
+new file mode 100644
+index 00000000..04d26394
+--- /dev/null
++++ b/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/examples/approved-change.json
+@@ -0,0 +1,24 @@
++{
++  "schemaVersion": "continuity-approved-change/v1",
++  "review": {
++    "path": "review.json",
++    "sha256": "d12b2c97f014fc63ea9027975891440d0e4b26d2247b3456fb16fbee3af02c6f"
++  },
++  "finding": 0,
++  "authority": "Story owner",
++  "decision": "Fixture owner approves recording explanation",
++  "chronology": "Death and appearance dates remain unchanged.",
++  "correction": "Identify the appearance as a recording.",
++  "changes": [
++    {
++      "before": {
++        "path": "story.md",
++        "sha256": "445636268023d55ed5fd8341c3c8d954e0fb6c10b2b71f0e2ffdf84e351e305f"
++      },
++      "after": {
++        "path": "after.md",
++        "sha256": "42b10491592113fe522076640aa25fbf5bbf744ae33cd15d05a3697ad1b4f89b"
++      }
++    }
++  ]
++}
+diff --git a/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/examples/promise.json b/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/examples/promise.json
+new file mode 100644
+index 00000000..660c2b49
+--- /dev/null
++++ b/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/examples/promise.json
+@@ -0,0 +1,23 @@
++{
++  "schemaVersion": "promise-reveal-record/v1",
++  "promise": "Why does Ava appear after death?",
++  "location": "story.md#return",
++  "whoKnows": [
++    "Archivist"
++  ],
++  "whoSuspects": [],
++  "wrongBelief": [
++    "Visitor thinks Ava survived."
++  ],
++  "readerKnowledge": "The death is shown; the recording is not yet identified.",
++  "plannedReveal": "Identify the recording.",
++  "revealCondition": "The visitor inspects its timestamp.",
++  "changedPressure": "The visitor must act without Ava.",
++  "state": "unresolved",
++  "evidence": [
++    {
++      "path": "story.md",
++      "sha256": "445636268023d55ed5fd8341c3c8d954e0fb6c10b2b71f0e2ffdf84e351e305f"
++    }
++  ]
++}
+diff --git a/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/examples/review.json b/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/examples/review.json
+new file mode 100644
+index 00000000..cd99d8c4
+--- /dev/null
++++ b/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/examples/review.json
+@@ -0,0 +1,37 @@
++{
++  "schemaVersion": "continuity-review/v1",
++  "boundary": "Ava death and later appearance, fixture only",
++  "sources": [
++    {
++      "path": "story.md",
++      "sha256": "445636268023d55ed5fd8341c3c8d954e0fb6c10b2b71f0e2ffdf84e351e305f"
++    }
++  ],
++  "chronology": [
++    "2040-01-01: Ava dies.",
++    "2040-01-02: Ava appears; no recording is stated."
++  ],
++  "findings": [
++    {
++      "severity": "critical",
++      "conflict": "Ava acts after her dated death.",
++      "evidence": [
++        "story.md#death",
++        "story.md#return"
++      ],
++      "impact": "The appearance breaks chronology.",
++      "correction": "Identify the later appearance as a recording, if the story owner approves.",
++      "uncertainty": "No scene exception is stated.",
++      "decisionOwner": "Story owner",
++      "status": "open"
++    }
++  ],
++  "acceptedConflicts": [],
++  "openDecisions": [
++    "Story owner must approve scene type."
++  ],
++  "followUp": [
++    "Review the recording explanation after approval."
++  ],
++  "verdict": "FAIL"
++}
+diff --git a/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/examples/story.md b/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/examples/story.md
+new file mode 100644
+index 00000000..6d8e5e90
+--- /dev/null
++++ b/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/examples/story.md
+@@ -0,0 +1,10 @@
++# Fixture story
++
++## Death
++
++2040-01-01: Ava dies.
++
++## Return
++
++2040-01-02: Ava speaks to the visitor.
++
+diff --git a/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/references/continuity-approved-change-v1.schema.json b/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/references/continuity-approved-change-v1.schema.json
+new file mode 100644
+index 00000000..44fb54bc
+--- /dev/null
++++ b/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/references/continuity-approved-change-v1.schema.json
+@@ -0,0 +1,115 @@
++{
++  "$schema": "http://json-schema.org/draft-07/schema#",
++  "type": "object",
++  "required": [
++    "schemaVersion",
++    "review",
++    "finding",
++    "authority",
++    "decision",
++    "chronology",
++    "correction",
++    "changes"
++  ],
++  "properties": {
++    "schemaVersion": {
++      "const": "continuity-approved-change/v1"
++    },
++    "review": {
++      "type": "object",
++      "required": [
++        "path",
++        "sha256"
++      ],
++      "properties": {
++        "path": {
++          "type": "string",
++          "minLength": 1,
++          "pattern": "\\S"
++        },
++        "sha256": {
++          "type": "string",
++          "pattern": "^[a-f0-9]{64}$"
++        }
++      },
++      "additionalProperties": false
++    },
++    "finding": {
++      "type": "integer",
++      "minimum": 0
++    },
++    "authority": {
++      "type": "string",
++      "minLength": 1,
++      "pattern": "\\S"
++    },
++    "decision": {
++      "type": "string",
++      "minLength": 1,
++      "pattern": "\\S"
++    },
++    "chronology": {
++      "type": "string",
++      "minLength": 1,
++      "pattern": "\\S"
++    },
++    "correction": {
++      "type": "string",
++      "minLength": 1,
++      "pattern": "\\S"
++    },
++    "changes": {
++      "type": "array",
++      "items": {
++        "type": "object",
++        "required": [
++          "before",
++          "after"
++        ],
++        "properties": {
++          "before": {
++            "type": "object",
++            "required": [
++              "path",
++              "sha256"
++            ],
++            "properties": {
++              "path": {
++                "type": "string",
++                "minLength": 1,
++                "pattern": "\\S"
++              },
++              "sha256": {
++                "type": "string",
++                "pattern": "^[a-f0-9]{64}$"
++              }
++            },
++            "additionalProperties": false
++          },
++          "after": {
++            "type": "object",
++            "required": [
++              "path",
++              "sha256"
++            ],
++            "properties": {
++              "path": {
++                "type": "string",
++                "minLength": 1,
++                "pattern": "\\S"
++              },
++              "sha256": {
++                "type": "string",
++                "pattern": "^[a-f0-9]{64}$"
++              }
++            },
++            "additionalProperties": false
++          }
++        },
++        "additionalProperties": false
++      },
++      "minItems": 1
++    }
++  },
++  "additionalProperties": true
++}
+diff --git a/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/references/continuity-review-v1.schema.json b/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/references/continuity-review-v1.schema.json
+new file mode 100644
+index 00000000..b02755ac
+--- /dev/null
++++ b/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/references/continuity-review-v1.schema.json
+@@ -0,0 +1,158 @@
++{
++  "$schema": "http://json-schema.org/draft-07/schema#",
++  "type": "object",
++  "required": [
++    "schemaVersion",
++    "boundary",
++    "sources",
++    "chronology",
++    "findings",
++    "acceptedConflicts",
++    "openDecisions",
++    "followUp",
++    "verdict"
++  ],
++  "properties": {
++    "schemaVersion": {
++      "const": "continuity-review/v1"
++    },
++    "boundary": {
++      "type": "string",
++      "minLength": 1,
++      "pattern": "\\S"
++    },
++    "sources": {
++      "type": "array",
++      "items": {
++        "type": "object",
++        "required": [
++          "path",
++          "sha256"
++        ],
++        "properties": {
++          "path": {
++            "type": "string",
++            "minLength": 1,
++            "pattern": "\\S"
++          },
++          "sha256": {
++            "type": "string",
++            "pattern": "^[a-f0-9]{64}$"
++          }
++        },
++        "additionalProperties": false
++      },
++      "minItems": 1
++    },
++    "chronology": {
++      "type": "array",
++      "items": {
++        "type": "string",
++        "minLength": 1,
++        "pattern": "\\S"
++      }
++    },
++    "findings": {
++      "type": "array",
++      "items": {
++        "type": "object",
++        "required": [
++          "severity",
++          "conflict",
++          "evidence",
++          "impact",
++          "correction",
++          "uncertainty",
++          "decisionOwner",
++          "status"
++        ],
++        "properties": {
++          "conflict": {
++            "type": "string",
++            "minLength": 1,
++            "pattern": "\\S"
++          },
++          "impact": {
++            "type": "string",
++            "minLength": 1,
++            "pattern": "\\S"
++          },
++          "correction": {
++            "type": "string",
++            "minLength": 1,
++            "pattern": "\\S"
++          },
++          "uncertainty": {
++            "type": "string",
++            "minLength": 1,
++            "pattern": "\\S"
++          },
++          "decisionOwner": {
++            "type": "string",
++            "minLength": 1,
++            "pattern": "\\S"
++          },
++          "severity": {
++            "enum": [
++              "critical",
++              "high",
++              "medium",
++              "low"
++            ]
++          },
++          "status": {
++            "enum": [
++              "open",
++              "resolved",
++              "accepted-conflict",
++              "blocked"
++            ]
++          },
++          "evidence": {
++            "type": "array",
++            "items": {
++              "type": "string",
++              "minLength": 1,
++              "pattern": "\\S"
++            },
++            "minItems": 1
++          }
++        },
++        "additionalProperties": true
++      }
++    },
++    "acceptedConflicts": {
++      "type": "array",
++      "items": {
++        "type": "string",
++        "minLength": 1,
++        "pattern": "\\S"
++      }
++    },
++    "openDecisions": {
++      "type": "array",
++      "items": {
++        "type": "string",
++        "minLength": 1,
++        "pattern": "\\S"
++      }
++    },
++    "followUp": {
++      "type": "array",
++      "items": {
++        "type": "string",
++        "minLength": 1,
++        "pattern": "\\S"
++      }
++    },
++    "verdict": {
++      "enum": [
++        "PASS",
++        "PASS WITH OPEN QUESTIONS",
++        "FAIL",
++        "BLOCKED"
++      ]
++    }
++  },
++  "additionalProperties": true
++}
+diff --git a/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/references/promise-and-reveal-tracking.md b/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/references/promise-and-reveal-tracking.md
+index ae989451..48a76e00 100644
+--- a/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/references/promise-and-reveal-tracking.md
++++ b/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/references/promise-and-reveal-tracking.md
+@@ -29,3 +29,8 @@ A reveal can confirm, reverse, or complicate an expectation. It must not remove
+ ## Router trigger
+ 
+ Use this reference when a twist feels unearned, secrets are unclear, or tension collapses after a reveal.
++
++## Persistent tracking
++
++When a consumer needs structured tracking, use `promise-reveal-record/v1` and `scripts/router.ts record`. Read [record boundaries](records.md). Keep ordinary checklists as prose. Create a new record for each state change; retain previous evidence and reader knowledge.
++
+diff --git a/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/references/promise-reveal-record-v1.schema.json b/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/references/promise-reveal-record-v1.schema.json
+new file mode 100644
+index 00000000..b97021c2
+--- /dev/null
++++ b/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/references/promise-reveal-record-v1.schema.json
+@@ -0,0 +1,108 @@
++{
++  "$schema": "http://json-schema.org/draft-07/schema#",
++  "type": "object",
++  "required": [
++    "schemaVersion",
++    "promise",
++    "location",
++    "plannedReveal",
++    "revealCondition",
++    "changedPressure",
++    "readerKnowledge",
++    "whoKnows",
++    "whoSuspects",
++    "wrongBelief",
++    "state",
++    "evidence"
++  ],
++  "properties": {
++    "schemaVersion": {
++      "const": "promise-reveal-record/v1"
++    },
++    "promise": {
++      "type": "string",
++      "minLength": 1,
++      "pattern": "\\S"
++    },
++    "location": {
++      "type": "string",
++      "minLength": 1,
++      "pattern": "\\S"
++    },
++    "plannedReveal": {
++      "type": "string",
++      "minLength": 1,
++      "pattern": "\\S"
++    },
++    "revealCondition": {
++      "type": "string",
++      "minLength": 1,
++      "pattern": "\\S"
++    },
++    "changedPressure": {
++      "type": "string",
++      "minLength": 1,
++      "pattern": "\\S"
++    },
++    "readerKnowledge": {
++      "type": "string",
++      "minLength": 1,
++      "pattern": "\\S"
++    },
++    "whoKnows": {
++      "type": "array",
++      "items": {
++        "type": "string",
++        "minLength": 1,
++        "pattern": "\\S"
++      }
++    },
++    "whoSuspects": {
++      "type": "array",
++      "items": {
++        "type": "string",
++        "minLength": 1,
++        "pattern": "\\S"
++      }
++    },
++    "wrongBelief": {
++      "type": "array",
++      "items": {
++        "type": "string",
++        "minLength": 1,
++        "pattern": "\\S"
++      }
++    },
++    "state": {
++      "enum": [
++        "delivered",
++        "delayed",
++        "unresolved"
++      ]
++    },
++    "evidence": {
++      "type": "array",
++      "items": {
++        "type": "object",
++        "required": [
++          "path",
++          "sha256"
++        ],
++        "properties": {
++          "path": {
++            "type": "string",
++            "minLength": 1,
++            "pattern": "\\S"
++          },
++          "sha256": {
++            "type": "string",
++            "pattern": "^[a-f0-9]{64}$"
++          }
++        },
++        "additionalProperties": false
++      },
++      "minItems": 1
++    }
++  },
++  "additionalProperties": true
++}
+diff --git a/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/references/records.md b/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/references/records.md
+new file mode 100644
+index 00000000..13573523
+--- /dev/null
++++ b/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/references/records.md
+@@ -0,0 +1,45 @@
++# Record boundaries
++
++## Ownership
++
++`continuity-review/v1` records the completed review procedure and its evidence. `promise-reveal-record/v1` records the promise fields from `promise-and-reveal-tracking.md`. `continuity-approved-change/v1` records a separately authorised source update. These definitions belong to continuity-keeper. The manifest declares each accepted input and produced output independently.
++
++Story prose and local facet templates remain with `story-architect`, `character-designer`, and the repository workflow. Workspace metadata remains with `narrative-session-recorder`. This command does not interpret their formats, assign their identities, or change their content. No external contracts are claimed as accepted inputs.
++
++## Commands
++
++Invoke the installed `scripts/router.ts` with `mise exec -- bun`.
++
++```sh
++mise exec -- bun scripts/router.ts read review.json
++mise exec -- bun scripts/router.ts record draft-review.json new-review.json
++mise exec -- bun scripts/router.ts record promise-draft.json new-promise.json
++mise exec -- bun scripts/router.ts record-change change-draft.json new-change.json --authority 'Story owner' --decision 'fixture approval'
++```
++
++Run from the story workspace. Evidence paths resolve from the caller directory. Each evidence object has a `path` and the exact lowercase SHA-256 of that file. `record` verifies source bytes before exclusive creation. `read` validates the record without checking today's source against historical evidence. It returns the exact JSON bytes, including unknown authored metadata and unsafe numeric extensions.
++
++The validated `schemaVersion` selects required evidence: reviews verify `sources`; promise records verify `evidence`. Unknown metadata, including fields from another family, remains opaque and cannot replace required evidence or approval authority.
++
++## Review and promise fields
++
++Follow the semantic review process in `SKILL.md` first. Use `examples/review.json` for the output shape. Record chronology in supplied order, including dates or explicit uncertainty. Keep every claim locator in finding evidence. Each finding requires all eight review fields. A critical or high unresolved finding requires `FAIL` or `BLOCKED`. `PASS` cannot retain open findings or decisions.
++
++Use `examples/promise.json` for promise tracking. Keep reader knowledge separate from character knowledge. Preserve setup evidence and the choice or pressure changed by a reveal. Create a new record when the promise state changes. Retain the old record.
++
++## Approval and source updates
++
++A correction is a suggestion, not authority. Keep the original review and verdict unchanged. Ask the decision owner identified by the finding for approval. If approval changes plot, fate, or the ending, the user must provide it. Proposal metadata cannot provide this authority.
++
++After approval, retain a pre-change snapshot. Update the source through its owner first. Preserve unrelated narrative and metadata. Then propagate the authorised fact to dependent records under the repository workflow.
++
++Use `record-change` only when the caller has that authority. Pass `--authority` and `--decision` separately from the draft. The authority must match the unresolved finding's decision owner. This is a caller attestation, not authentication or an automatic grant of permission. The command checks the review checksum, finding, owner, and before/after evidence bytes. The snapshots must be distinct and different. Record the approval reference in `decision`, the chronology effect in `chronology`, and the actual correction in `correction`. Keep approval evidence under the repository's own workflow.
++
++The command creates only the immutable continuity record. It never edits a story or changes an old verdict. Create a new semantic review to establish the post-change verdict.
++
++## Compatibility and refusal
++
++Only the three explicit v1 identities are supported. No historical structured contract was found in the cited owner evidence. Existing Markdown reviews and promise checklists remain ordinary prose, not auto-detected legacy inputs. Read them with the skill procedure. Do not rewrite or stamp them.
++
++There is no declared conversion. Unknown or malformed identities, alternate reserved identity fields, duplicate JSON keys, missing evidence, incorrect checksums, missing approval attestation, and existing output paths stop before writing. Keep immutable records byte-identical. Use a separate new record instead of an upgrade. Ordinary prose and opaque assets are exempt.
++
+diff --git a/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/scripts/records.test.ts b/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/scripts/records.test.ts
+new file mode 100644
+index 00000000..b748b96d
+--- /dev/null
++++ b/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/scripts/records.test.ts
+@@ -0,0 +1,90 @@
++// Exercise persisted consumer-visible invariants through the installed owner command.
++import { test, expect } from "bun:test";
++import { mkdtempSync, readFileSync, writeFileSync, rmSync, copyFileSync, existsSync } from "node:fs";
++import { tmpdir } from "node:os";
++import { join } from "node:path";
++import { createHash } from "node:crypto";
++import { fileURLToPath } from "node:url";
++const cli = fileURLToPath(new URL("router.ts", import.meta.url));
++const examples = fileURLToPath(new URL("../examples/", import.meta.url));
++const sha = (path: string) => createHash("sha256").update(readFileSync(path)).digest("hex");
++test("suggestions preserve sources; approved change retains prior verdict and exact authored bytes", () => {
++ const cwd = mkdtempSync(join(tmpdir(), "continuity-"));
++ const run = (...args: string[]) => Bun.spawnSync([process.execPath, cli, ...args], { cwd });
++ const save = (name: string, value: unknown) => writeFileSync(join(cwd,name), JSON.stringify(value));
++ try {
++  for (const name of ["story.md", "review.json", "promise.json"]) copyFileSync(join(examples,name),join(cwd,name));
++  const original = readFileSync(join(cwd,"story.md"));
++  expect(run("record", "review.json", "review-record.json").exitCode).toBe(0);
++  expect(run("record", "promise.json", "promise-record.json").exitCode).toBe(0);
++  expect(readFileSync(join(cwd,"story.md"))).toEqual(original);
++  const reviewBytes = readFileSync(join(cwd,"review-record.json"));
++  copyFileSync(join(cwd,"story.md"),join(cwd,"before.md"));
++  // The fixture's story owner explicitly approves this exact manual prose correction.
++  writeFileSync(join(cwd,"story.md"),original.toString().replace("Ava speaks", "A recording of Ava speaks"));
++  const change = {schemaVersion:"continuity-approved-change/v1",review:{path:"review-record.json",sha256:sha(join(cwd,"review-record.json"))},finding:0,authority:"Story owner",decision:"Fixture owner approves recording explanation",chronology:"Death and appearance dates remain unchanged.",correction:"Identify the appearance as a recording.",changes:[{before:{path:"before.md",sha256:sha(join(cwd,"before.md"))},after:{path:"story.md",sha256:sha(join(cwd,"story.md"))}}]};
++  save("change.json",change);
++  expect(run("record", "change.json", "unauthorised.json").exitCode).toBe(1);
++  expect(run("record-change", "change.json", "unauthorised.json").exitCode).toBe(1);
++  expect(run("record-change", "change.json", "unauthorised.json", "--authority","Different owner","--decision",change.decision).exitCode).toBe(1);
++  save("stale.json", {...change, changes:[{...change.changes[0],after:{path:"story.md",sha256:"0".repeat(64)}}]});
++  expect(run("record-change", "stale.json", "stale-output.json", "--authority",change.authority,"--decision",change.decision).exitCode).toBe(1);
++  expect(run("record-change", "change.json", "approved.json", "--authority",change.authority,"--decision",change.decision).exitCode).toBe(0);
++  expect(JSON.parse(readFileSync(join(cwd,"approved.json"),"utf8")).changes).toEqual(change.changes);
++  expect(readFileSync(join(cwd,"review-record.json"))).toEqual(reviewBytes);
++  expect(JSON.parse(reviewBytes.toString()).verdict).toBe("FAIL");
++  const authored = readFileSync(join(cwd,"story.md"));
++  for (const command of ["upgrade","convert","record"]) expect(run(command,"review-record.json","review-record.json").exitCode).toBe(1);
++  expect(readFileSync(join(cwd,"review-record.json"))).toEqual(reviewBytes);
++  expect(readFileSync(join(cwd,"story.md"))).toEqual(authored);
++ } finally {rmSync(cwd,{recursive:true,force:true});}
++});
++test("unsupported identities, reserved aliases, invalid verdicts and duplicate keys refuse writes", () => {
++ const cwd = mkdtempSync(join(tmpdir(),"continuity-invalid-"));
++ const run = (...args: string[]) => Bun.spawnSync([process.execPath,cli,...args],{cwd});
++ try {
++  const current = JSON.parse(readFileSync(join(examples,"review.json"),"utf8"));
++  for (const bad of [{...current,schemaVersion:"continuity-review/v99"},{...current,contract:"continuity-review/v1"},{...current,schemaVersion:null},{...current,verdict:"PASS"},{...current,schemaVersion:undefined}]) {
++   const raw=JSON.stringify(bad);writeFileSync(join(cwd,"bad.json"),raw);
++   expect(run("read","bad.json").exitCode).toBe(1);
++   expect(run("record","bad.json","out.json").exitCode).toBe(1);
++   expect(readFileSync(join(cwd,"bad.json"),"utf8")).toBe(raw);
++  }
++  writeFileSync(join(cwd,"bad.json"),'{"schemaVersion":"continuity-review/v1","schemaVersion":"continuity-review/v99"}');
++  expect(run("read","bad.json").exitCode).toBe(1);
++  const raw=JSON.stringify(current).replace(/}$/,',"authoredNumber":9007199254740993,"negativeZero":-0}');
++  writeFileSync(join(cwd,"exact.json"),raw);
++  const read=run("read","exact.json");expect(read.exitCode).toBe(0);expect(read.stdout.toString()).toBe(raw);
++ } finally {rmSync(cwd,{recursive:true,force:true});}
++});
++test("record family selects required evidence regardless of foreign metadata", () => {
++ const cwd = mkdtempSync(join(tmpdir(), "continuity-evidence-"));
++ const run = (...args: string[]) => Bun.spawnSync([process.execPath, cli, ...args], { cwd });
++ try {
++  for (const name of ["story.md", "review.json"]) copyFileSync(join(examples, name), join(cwd, name));
++  const story = readFileSync(join(cwd, "story.md"));
++  const prior = readFileSync(join(cwd, "review.json"));
++  for (const [name, required, foreign] of [
++   ["promise.json", "evidence", "sources"],
++   ["review.json", "sources", "evidence"],
++  ] as const) {
++   const current = JSON.parse(readFileSync(join(examples, name), "utf8"));
++   for (const metadata of [{}, { [foreign]: [] }, { [foreign]: [{ path: "missing.md", sha256: "0".repeat(64) }], note: "Authored metadata" }]) {
++    const valid = JSON.stringify({ ...current, ...metadata }, null, 2) + "\n";
++    writeFileSync(join(cwd, "draft.json"), valid);
++    expect(run("record", "draft.json", "new.json").exitCode).toBe(0);
++    expect(readFileSync(join(cwd, "new.json"), "utf8")).toBe(valid);
++    rmSync(join(cwd, "new.json"));
++    const stale = JSON.stringify({ ...current, ...metadata, [required]: [{ ...current[required][0], sha256: "0".repeat(64) }] });
++    writeFileSync(join(cwd, "draft.json"), stale);
++    const refused = run("record", "draft.json", "new.json");
++    expect(refused.exitCode).toBe(1);
++    expect(refused.stderr.toString()).toContain("Evidence checksum mismatch: story.md");
++    expect(existsSync(join(cwd, "new.json"))).toBe(false);
++    expect(readFileSync(join(cwd, "draft.json"), "utf8")).toBe(stale);
++    expect(readFileSync(join(cwd, "story.md"))).toEqual(story);
++    expect(readFileSync(join(cwd, "review.json"))).toEqual(prior);
++   }
++  }
++ } finally { rmSync(cwd, { recursive: true, force: true }); }
++});
+diff --git a/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/scripts/router.ts b/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/scripts/router.ts
+new file mode 100644
+index 00000000..5c6b6b76
+--- /dev/null
++++ b/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/scripts/router.ts
+@@ -0,0 +1,74 @@
++#!/usr/bin/env -S mise x -- bun --install=fallback
++// Immutable continuity records retain verdicts and evidence; external owners retain story writes.
++import Ajv from "ajv@8.17.1";
++import { parseDocument } from "yaml@2.8.1";
++import { readFile, writeFile, realpath } from "node:fs/promises";
++import { createHash } from "node:crypto";
++import { resolve } from "node:path";
++import { fileURLToPath } from "node:url";
++import { loadContracts } from "../../../../../agent-core/skills/skill-contracts/scripts/contracts.ts";
++
++const skill = fileURLToPath(new URL("..", import.meta.url));
++const hash = (bytes: Buffer): string => createHash("sha256").update(bytes).digest("hex");
++async function record(path: string) {
++  const bytes = await readFile(path);
++  const raw = bytes.toString("utf8");
++  if (!Buffer.from(raw).equals(bytes)) throw new Error("Record must be lossless UTF-8.");
++  // YAML's JSON parser rejects duplicate keys. Keep raw bytes for unknown numeric metadata.
++  const doc = parseDocument(raw, { schema: "json", uniqueKeys: true });
++  if (doc.errors.length) throw new Error("Invalid JSON or duplicate keys.");
++  const value = JSON.parse(raw);
++  if (!value || typeof value !== "object" || Array.isArray(value)) throw new Error("Record must be an object.");
++  for (const key of ["schema", "schema_version", "contract", "contractVersion"]) {
++    if (Object.hasOwn(value, key)) throw new Error("Unsupported reserved identity field.");
++  }
++  const declarations = await loadContracts(skill);
++  if (!declarations.manifest.accepts.includes(value.schemaVersion)) throw new Error("Unsupported explicit identity; prose is not a legacy detector.");
++  const definition = declarations.definitions[value.schemaVersion];
++  const validate = new Ajv({ strict: false }).compile(JSON.parse(definition.content));
++  if (!validate(value)) throw new Error(JSON.stringify(validate.errors));
++  if (value.schemaVersion === "continuity-review/v1") {
++    const severe = value.findings.some((f: any) => ["critical", "high"].includes(f.severity) && ["open", "blocked"].includes(f.status));
++    if (severe && !["FAIL", "BLOCKED"].includes(value.verdict)) throw new Error("Open major conflicts cannot pass.");
++    if (value.verdict === "PASS" && (value.openDecisions.length || value.findings.some((f: any) => ["open", "blocked"].includes(f.status)))) throw new Error("PASS cannot retain open decisions or findings.");
++  }
++  return { raw, value, bytes };
++}
++async function evidence(ref: {path: string; sha256: string}): Promise<string> {
++  const path = await realpath(resolve(ref.path));
++  if (hash(await readFile(path)) !== ref.sha256) throw new Error("Evidence checksum mismatch: " + ref.path);
++  return path;
++}
++async function main(): Promise<void> {
++  const [command, input, output, ...flags] = process.argv.slice(2);
++  if (!input) throw new Error("Usage: router.ts read <record> | record <draft> <new-path> | record-change <draft> <new-path> --authority <owner> --decision <approval-ref>. Evidence paths resolve from cwd. Conversion is unsupported.");
++  const draft = await record(input);
++  if (command === "read" && !output && !flags.length) {
++    process.stdout.write(draft.raw);
++    return;
++  }
++  if (!output) throw new Error("A new output path is required.");
++  const value = draft.value;
++  if (command === "record" && !flags.length && value.schemaVersion !== "continuity-approved-change/v1") {
++    // Unknown metadata cannot choose the evidence required by the validated family.
++    const refs = value.schemaVersion === "continuity-review/v1" ? value.sources : value.evidence;
++    for (const ref of refs) await evidence(ref);
++  } else if (command === "record-change" && value.schemaVersion === "continuity-approved-change/v1") {
++    // Explicit caller authority is separate from untrusted proposal metadata. This records, never grants, permission.
++    if (flags.length !== 4 || flags[0] !== "--authority" || flags[1] !== value.authority || flags[2] !== "--decision" || flags[3] !== value.decision) throw new Error("Recording requires separate matching caller authority and decision.");
++    const reviewPath = await evidence(value.review);
++    const prior = (await record(reviewPath)).value;
++    if (prior.schemaVersion !== "continuity-review/v1") throw new Error("Change must reference a continuity review.");
++    const finding = prior.findings[value.finding];
++    if (!finding || finding.decisionOwner !== value.authority || !["open", "blocked"].includes(finding.status)) throw new Error("Approval must match the unresolved finding's decision owner.");
++    for (const change of value.changes) {
++      const before = await evidence(change.before);
++      const after = await evidence(change.after);
++      if (before === after || change.before.sha256 === change.after.sha256) throw new Error("Retain a distinct pre-change snapshot and changed source.");
++    }
++  } else throw new Error("Unsupported operation or contract. Immutable records have no conversion path.");
++  // Exclusive creation preserves old verdicts, unknown metadata and authored text byte for byte.
++  await writeFile(output, draft.bytes, { flag: "wx" });
++  console.log(JSON.stringify({ created: output, contract: value.schemaVersion }));
++}
++if (import.meta.main) main().catch(error => { console.error(error.message); process.exitCode = 1; });
