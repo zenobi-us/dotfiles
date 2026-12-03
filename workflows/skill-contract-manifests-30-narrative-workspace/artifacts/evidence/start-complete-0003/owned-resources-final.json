@@ -1,0 +1,78 @@
+{
+  "run_id": "9981495d-57f2-4f2e-91ca-b6af3189e3e2",
+  "exit_code": 0,
+  "stderr": "",
+  "schemaVersion": "muxer-resource-report/v2",
+  "manifest": {
+    "schemaVersion": "muxer-run/v2",
+    "runId": "9981495d-57f2-4f2e-91ca-b6af3189e3e2",
+    "muxer": "herdr-app",
+    "agent": "omp",
+    "target": "t3p9",
+    "createdAt": "2026-12-03T10:10:59.523Z",
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace",
+    "operationId": "9981495d-57f2-4f2e-91ca-b6af3189e3e2"
+  },
+  "resources": {
+    "schemaVersion": "muxer-resources/v2",
+    "runId": "9981495d-57f2-4f2e-91ca-b6af3189e3e2",
+    "observedAt": "2026-12-03T10:35:42.125Z",
+    "processes": [
+      {
+        "pid": 3680484,
+        "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+        "startTicks": "38173618",
+        "command": "omp",
+        "parentPid": 3679876,
+        "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace",
+        "state": "stopped"
+      },
+      {
+        "pid": 3683579,
+        "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+        "startTicks": "38183169",
+        "command": "omp",
+        "parentPid": 3680484,
+        "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace",
+        "state": "stopped"
+      },
+      {
+        "pid": 3685036,
+        "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+        "startTicks": "38184655",
+        "command": "omp",
+        "parentPid": 3680484,
+        "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace",
+        "state": "stopped"
+      },
+      {
+        "pid": 3694764,
+        "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+        "startTicks": "38190294",
+        "command": "omp daemon brok",
+        "parentPid": 3680484,
+        "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace",
+        "state": "stopped"
+      },
+      {
+        "pid": 3694807,
+        "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+        "startTicks": "38190299",
+        "command": "omp",
+        "parentPid": 3694764,
+        "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace",
+        "state": "stopped"
+      },
+      {
+        "pid": 3748287,
+        "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+        "startTicks": "38217028",
+        "command": "bun",
+        "parentPid": 3680484,
+        "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace",
+        "state": "stopped"
+      }
+    ],
+    "shutdown": "confirmed"
+  }
+}
