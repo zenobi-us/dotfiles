@@ -1,0 +1,69 @@
+{
+  "checked_at": "2026-12-03T10:17:42.056Z",
+  "checks": [
+    {
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-20-godot-session-decision.md",
+      "mode": "complete",
+      "parent_receipt": "workflows/skill-contract-manifests-20-godot-session-decision/events/finish-finished-0018.yaml",
+      "blockers": [],
+      "reason": "Verified finish history records integration, publication, and ticket completion."
+    },
+    {
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-26-canon-records.md",
+      "mode": "complete",
+      "parent_receipt": "workflows/skill-contract-manifests-26-canon-records/events/finish-complete-0020.yaml",
+      "blockers": [],
+      "reason": "Verified finish history records integration, publication, and ticket completion."
+    },
+    {
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-27-character-records.md",
+      "mode": "complete",
+      "parent_receipt": "workflows/skill-contract-manifests-27-character-records/events/finish-complete-0020.yaml",
+      "blockers": [],
+      "reason": "Verified finish history records integration, publication, and ticket completion."
+    },
+    {
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-28-continuity-records.md",
+      "mode": "complete",
+      "parent_receipt": "workflows/skill-contract-manifests-28-continuity-records/events/finish-complete-0020.yaml",
+      "blockers": [],
+      "reason": "Verified finish history records integration, publication, and ticket completion."
+    },
+    {
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-29-faction-records.md",
+      "mode": "complete",
+      "parent_receipt": "workflows/skill-contract-manifests-29-faction-records/events/finish-complete-0023.yaml",
+      "blockers": [
+        {
+          "code": "unusable_review_evidence",
+          "receiptRefs": [
+            "workflows/skill-contract-manifests-29-faction-records/events/review-cleanup-verified-0014.yaml"
+          ],
+          "evidence": {
+            "verdict": null,
+            "status": "started",
+            "artifacts": []
+          },
+          "missingEvidence": [
+            "Usable review verdict and readable artifact bound to the reviewed source commit."
+          ],
+          "requiredApproval": false,
+          "recoveryActions": []
+        }
+      ],
+      "reason": "Verified finish history records integration, publication, and ticket completion."
+    }
+  ],
+  "canon_26_checklist": {
+    "observed": "All six boxes remain unchecked despite verified completed source/review/finish.",
+    "required_action": "Reconcile presentation from review-0011 and finish-complete-0020 during final verification; no product change or repeat integration."
+  },
+  "ticket_29_retained_diagnostic": {
+    "code": "unusable_review_evidence",
+    "receipt": "workflows/skill-contract-manifests-29-faction-records/events/review-cleanup-verified-0014.yaml",
+    "canonical_decision": "complete",
+    "recovery_actions": [],
+    "reported_to_tool_qa": true,
+    "note": "Cleanup-only parent checkpoint has no review verdict; exact-source independent review-0011 and terminal finish-complete-0023 remain verified. Preserve immutable history."
+  }
+}

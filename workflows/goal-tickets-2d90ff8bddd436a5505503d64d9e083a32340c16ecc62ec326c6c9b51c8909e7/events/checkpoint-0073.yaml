@@ -1,0 +1,63 @@
+{
+  "schemaVersion": "worktree-goal/v2",
+  "run_id": "manifests-blockers-20261203-01a236ca",
+  "repository": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+  "workflow": {
+    "store": "repository",
+    "root": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7"
+  },
+  "initiative_ref": null,
+  "frozen_ticket_refs": [
+    "tracker/tickets/skill-contract-manifests-20-godot-session-decision.md",
+    "tracker/tickets/skill-contract-manifests-26-canon-records.md",
+    "tracker/tickets/skill-contract-manifests-27-character-records.md",
+    "tracker/tickets/skill-contract-manifests-28-continuity-records.md",
+    "tracker/tickets/skill-contract-manifests-29-faction-records.md",
+    "tracker/tickets/skill-contract-manifests-30-narrative-workspace.md",
+    "tracker/tickets/skill-contract-manifests-31-story-records.md",
+    "tracker/tickets/skill-contract-manifests-32-world-records.md",
+    "tracker/tickets/skill-contract-manifests-33-cleanup-records.md",
+    "tracker/tickets/skill-contract-manifests-34-pr-results.md",
+    "tracker/tickets/skill-contract-manifests-35-release-metadata.md",
+    "tracker/tickets/skill-contract-manifests-36-comfy-director.md",
+    "tracker/tickets/skill-contract-manifests-37-cloudflare-interchange.md",
+    "tracker/tickets/skill-contract-manifests-38-research-records.md"
+  ],
+  "coordinator": {
+    "session_id": "01a236ca-b378-7465-966c-27e5714167fc",
+    "muxer": "herdr-app",
+    "pane_id": "t369",
+    "agent": "omp"
+  },
+  "event_id": "checkpoint-0073",
+  "parent_event": "dispatch-observed-0072",
+  "kind": "checkpoint",
+  "created_at": "2026-12-03T10:17:42.058Z",
+  "status": "running",
+  "reason": "Five selected ticket terminal histories independently rechecked complete. Canon checklist presentation requires final reconciliation; retained cleanup-only checkpoint diagnostic reported without changing source or history. Ticket 30 implementation is active.",
+  "dispatches_consumed": 21,
+  "remaining_dispatches": 69,
+  "current_ticket_ref": "tracker/tickets/skill-contract-manifests-30-narrative-workspace.md",
+  "active_owned_runs": [
+    "9981495d-57f2-4f2e-91ca-b6af3189e3e2"
+  ],
+  "last_valid_receipts": [
+    "workflows/skill-contract-manifests-20-godot-session-decision/events/finish-finished-0018.yaml",
+    "workflows/skill-contract-manifests-26-canon-records/events/finish-complete-0020.yaml",
+    "workflows/skill-contract-manifests-27-character-records/events/finish-complete-0020.yaml",
+    "workflows/skill-contract-manifests-28-continuity-records/events/finish-complete-0020.yaml",
+    "workflows/skill-contract-manifests-29-faction-records/events/finish-complete-0023.yaml",
+    "workflows/skill-contract-manifests-30-narrative-workspace/events/start-0001.yaml"
+  ],
+  "outputs": [
+    {
+      "kind": "artifact",
+      "ref": "artifacts/evidence/completed-ticket-verification-0073.json",
+      "sha256": "7a36d454596796a520da73cbf9800328d7f84c180c994b9783d18e5b0f615c93",
+      "bytes": 3208,
+      "media_type": "application/json"
+    }
+  ],
+  "next_action": "Observe the current assigned implementation result; keep one-ticket phase concurrency. Final verification includes canon checklist reconciliation."
+}
