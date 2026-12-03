@@ -39,6 +39,12 @@ Read these files before you write:
 
 Use the active alignment root for `CONTEXT.md`, `docs/adr/`, and `docs/agents/` when the repository defines one. Keep faction facets in the repository's source tree, normally under `world/factions/`, not in the alignment root.
 
+## Record Operations
+
+Use the absolute installed `SKILL_ROOT/scripts/router.ts` for fallback faction records. Read [record boundaries](references/records.md) before creation, reading, or an authorised change. Use the repository owner instead when its template differs.
+
+The reader returns the validated source contract, exact `metadataYaml`, and Markdown body. Treat that source contract as authoritative. Extension metadata does not establish identity or source attribution.
+
 ## Faction Contract
 
 A usable faction answers these questions:
@@ -68,6 +74,7 @@ If the repository defines no faction metadata, use this minimum:
 
 ```yaml
 ---
+schemaVersion: faction-record/v2
 id: faction.grayline-compact
 kind: faction
 name: Grayline Compact

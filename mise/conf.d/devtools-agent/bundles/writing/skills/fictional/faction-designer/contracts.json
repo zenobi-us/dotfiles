@@ -1,0 +1,21 @@
+{
+  "schemaVersion": "skill-contract-manifest/v1",
+  "produces": [
+    "faction-record/v2"
+  ],
+  "accepts": [
+    "faction-record/v1",
+    "faction-record/v2"
+  ],
+  "contracts": {
+    "faction-record/v1": "file:references/faction-record-v1.schema.json",
+    "faction-record/v2": "file:references/faction-record-v2.schema.json"
+  },
+  "upgrades": [
+    {
+      "from": "faction-record/v1",
+      "to": "faction-record/v2",
+      "procedure": "file:references/upgrade-faction-v1-v2.txt"
+    }
+  ]
+}
