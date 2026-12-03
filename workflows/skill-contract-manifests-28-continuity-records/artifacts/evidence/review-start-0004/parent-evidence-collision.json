@@ -1,0 +1,64 @@
+{
+  "source_commit": "205345133135e22d99656306ef416e3e2a2aad94",
+  "source_tree": "b291e3dd10b062479ebabc9133097fd3cc86c391",
+  "input": {
+    "schemaVersion": "promise-reveal-record/v1",
+    "promise": "Why does Ava appear after death?",
+    "location": "story.md#return",
+    "whoKnows": [
+      "Archivist"
+    ],
+    "whoSuspects": [],
+    "wrongBelief": [
+      "Visitor thinks Ava survived."
+    ],
+    "readerKnowledge": "The death is shown; the recording is not yet identified.",
+    "plannedReveal": "Identify the recording.",
+    "revealCondition": "The visitor inspects its timestamp.",
+    "changedPressure": "The visitor must act without Ava.",
+    "state": "unresolved",
+    "evidence": [
+      {
+        "path": "story.md",
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+      }
+    ],
+    "sources": []
+  },
+  "control": {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/scripts/router.ts",
+      "record",
+      "/tmp/continuity-evidence-collision-SamvDE/control.json",
+      "/tmp/continuity-evidence-collision-SamvDE/control-out.json"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/examples",
+    "stdout": "",
+    "stderr": "Evidence checksum mismatch: story.md\n",
+    "exit_code": 1,
+    "output_created": false
+  },
+  "collision": {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/scripts/router.ts",
+      "record",
+      "/tmp/continuity-evidence-collision-SamvDE/collision.json",
+      "/tmp/continuity-evidence-collision-SamvDE/collision-out.json"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/examples",
+    "stdout": "{\"created\":\"/tmp/continuity-evidence-collision-SamvDE/collision-out.json\",\"contract\":\"promise-reveal-record/v1\"}\n",
+    "stderr": "",
+    "exit_code": 0,
+    "output_created": true
+  },
+  "reproduced": true,
+  "assessment": "A promise extension sources=[] selects the wrong family evidence field and bypasses its required stale evidence checks."
+}
