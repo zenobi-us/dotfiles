@@ -44,3 +44,7 @@ Existing instruction pointers and authored anchor prose require manual review. S
 
 Removed the isolated manual fixture. Stopped phase-owned omp.lsp.mux through its scoped owner command. Did not signal the broker. Source is clean. No pending cleanup or unresolved questions.
 
+
+## Current review status
+
+FAILURE for `37f3d4cfa9967ac4dc144579e7a6379d59256abc`. Blocking finding IDs: STD-01, SPEC-1, SPEC-2. [Immutable independent review](../artifacts/reviews/review-review-0005.md); [completed parent handoff](../events/review-complete-0006.yaml). No integration is authorised until a fresh fix and independent review complete. Earlier implementation claims remain draft history.

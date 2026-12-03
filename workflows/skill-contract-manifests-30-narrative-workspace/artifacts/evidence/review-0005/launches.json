@@ -1,0 +1,45 @@
+{
+  "successful": [
+    {
+      "axis": "Standards",
+      "run_id": "24358670-7e37-447f-a164-9509cee958c0",
+      "operation_id": "24358670-7e37-447f-a164-9509cee958c0",
+      "terminal": "t3ps",
+      "parent_run_id": "c2d1807f-e743-4372-ba42-26d9a948fe0f",
+      "result_context": "/var/home/zenobius/.local/state/result-delivery/runs/24358670-7e37-447f-a164-9509cee958c0/context.json",
+      "result_sha256": "0de33dd0e8c628ecb98255cecc58ccbdd8a6f43add4b2c4b8704048f24cee649",
+      "native_completion": "completed",
+      "acknowledged": true,
+      "shutdown": "confirmed",
+      "tab_removed": true
+    },
+    {
+      "axis": "Spec",
+      "run_id": "379c1efc-b26b-4fb6-914a-08a09235733f",
+      "operation_id": "379c1efc-b26b-4fb6-914a-08a09235733f",
+      "terminal": "t3pt",
+      "parent_run_id": "c2d1807f-e743-4372-ba42-26d9a948fe0f",
+      "result_context": "/var/home/zenobius/.local/state/result-delivery/runs/379c1efc-b26b-4fb6-914a-08a09235733f/context.json",
+      "result_sha256": "801c0cbae46a096e91515e9e0220eb430cec043afaa9e281882d095ceb4040a6",
+      "native_completion": "completed",
+      "acknowledged": true,
+      "shutdown": "confirmed",
+      "tab_removed": true
+    }
+  ],
+  "failed": [],
+  "lead": {
+    "session_id": "01a23b85-3344-72a6-ab00-b314f5616a9e",
+    "terminal": "t3pr",
+    "run_id": "c2d1807f-e743-4372-ba42-26d9a948fe0f"
+  },
+  "evidence_resolution": {
+    "schemaVersion": "shared-context-resolution/v1",
+    "kind": "evidence",
+    "store": "repository",
+    "root": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-30-narrative-workspace/artifacts/evidence/review-0005",
+    "ref": "workflows/skill-contract-manifests-30-narrative-workspace/artifacts/evidence/review-0005",
+    "publication": "repository"
+  }
+}

@@ -1,0 +1,50 @@
+[
+  {
+    "name": "Empty frontmatter ordinary prose reopen",
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+      "reopen",
+      "/tmp/narrative-prose-review-COvKCS",
+      "/tmp/narrative-prose-review-COvKCS"
+    ],
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "Facet frontmatter must be a mapping.\n",
+    "before": {
+      "stories/": "directory",
+      "stories/notes.md": "fd01f7d2975f71b13fe8c7f3aae6a511804315a313c594594045247c736cda4a"
+    },
+    "after": {
+      "stories/": "directory",
+      "stories/notes.md": "fd01f7d2975f71b13fe8c7f3aae6a511804315a313c594594045247c736cda4a"
+    }
+  },
+  {
+    "name": "Empty frontmatter ordinary prose setup",
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+      "setup",
+      "/tmp/narrative-prose-review-COvKCS",
+      "/tmp/narrative-prose-review-COvKCS"
+    ],
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "Facet frontmatter must be a mapping.\n",
+    "before": {
+      "stories/": "directory",
+      "stories/notes.md": "fd01f7d2975f71b13fe8c7f3aae6a511804315a313c594594045247c736cda4a"
+    },
+    "after": {
+      "stories/": "directory",
+      "stories/notes.md": "fd01f7d2975f71b13fe8c7f3aae6a511804315a313c594594045247c736cda4a"
+    }
+  }
+]

@@ -1,0 +1,56 @@
+{
+  "kind": "result",
+  "operationId": "379c1efc-b26b-4fb6-914a-08a09235733f",
+  "ref": "file:///var/home/zenobius/.local/state/result-delivery/runs/379c1efc-b26b-4fb6-914a-08a09235733f/result.json",
+  "result": {
+    "axis": "Spec",
+    "blocking_findings": [
+      {
+        "adr": "NO ADR",
+        "description": "[INFERENCE from control flow] Planned destinations are checked only against existing filesystem state, not against each other. A layout mapping CONTEXT.md to notes and docs/agents/narrative-domain.md to notes/domain.md passes preflight on an empty workspace. Setup creates directories and writes notes, then fails when notes must also be a directory. This violates the requested complete-workspace refusal before unsafe writes and leaves a refused setup partially applied.",
+        "file": "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+        "id": "SPEC-1",
+        "line": 35,
+        "required_change": "Validate planned file/directory equality and ancestor collisions, including pointer paths, before any mkdir or write. Reject conflicting layouts without changing either root.",
+        "severity": "high",
+        "validation": "Lead should run actual setup on isolated equal roots with layout {\"CONTEXT.md\":\"notes\",\"docs/agents/narrative-domain.md\":\"notes/domain.md\"}; require nonzero exit and identical recursive path/byte snapshots. Also exercise a file destination equal to a planned facet directory. Not executed by this axis."
+      },
+      {
+        "adr": "NO ADR",
+        "description": "Criterion 6 says: \"Keep ordinary prose and opaque assets exempt unless actual consumers rely on their structure.\" The reader rejects empty or non-mapping YAML before determining whether a document contains facet metadata. An ordinary story note containing an empty YAML header (---, blank line, ---, then prose) has no id/type/kind or contract identity, yet blocks setup and reopen.",
+        "file": "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+        "id": "SPEC-2",
+        "line": 56,
+        "required_change": "Classify non-facet prose before applying facet-only structural requirements. Preserve strict refusal for documents that claim facet metadata or explicit contract identities.",
+        "severity": "medium",
+        "validation": "Lead should create stories/notes.md with \"---\n\n---\n# Notes\n\", then run actual reopen and setup. Both should accept the non-facet note and preserve its exact bytes. Keep malformed claimed-facet refusal coverage. Not executed by this axis."
+      }
+    ],
+    "coverage": [
+      "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/SKILL.md",
+      "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/contracts.json",
+      "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/examples/layout.json",
+      "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/references/narrative-facet-v1.schema.json",
+      "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+      "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.test.ts",
+      "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/templates/CONTEXT.md",
+      "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/templates/narrative-domain.md",
+      "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/templates/narrative-workflow.md",
+      "mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json",
+      "mise/conf.d/devtools-agent/bundles/writing/.claude-plugin/plugin.json",
+      "Acceptance criteria 1–6; owner-request-13; original producer/consumer evidence at 32f03b1de98d9a5de018ab21106e22fbc6395c65; current domain context and ADR index"
+    ],
+    "limits": [
+      "Read-only static/semantic review of frozen target 37f3d4cfa9967ac4dc144579e7a6379d59256abc, tree 4844d77cd0b3c48ed91786e199b4520bcbd63495, base a32f2119f5c96abc8d73424fc9825aa8262e0b84.",
+      "Tests, builds, lint, formatters and runtime smokes were not run, per axis assignment. Lead must confirm the two supplied scenarios.",
+      "No source/tracker/projection writes, descendants, LSP services or owned long-lived services. User shell and unrelated configuration were untouched."
+    ],
+    "report": "Two blocking findings. SPEC-1: layout preflight does not compare planned destinations. A supported layout can make one missing anchor the parent of another. Setup then writes directories and the first anchor before failing. Criterion 3 requires setup without changing unrelated content; the review brief also requires complete-workspace refusal before unsafe writes. Reject these collisions before mutation. SPEC-2: the facet reader applies mapping validation before identifying a facet. Empty YAML frontmatter in ordinary story notes therefore blocks both operations. This contradicts criterion 6: \"Keep ordinary prose and opaque assets exempt unless actual consumers rely on their structure.\"\n\nAll six criteria were assessed. The owner-request-13 recovery group and its original owner evidence were read. Historical setup, character fallback metadata, current specialist definitions, and continuity/world-builder anchor consumers support the chosen ownership split. Common type-based metadata remains separate from specialist kind-based records. Produces and accepts are independently declared; specialist definitions reference their existing owners. No conversion path is invented. Templates preserve the prose boundary. Runtime resolution and actual owning-command proof remain with the lead, as assigned.",
+    "schemaVersion": "code-review-axis/v1",
+    "status": "completed"
+  },
+  "resultSchema": "code-review-axis/v1",
+  "runId": "379c1efc-b26b-4fb6-914a-08a09235733f",
+  "schemaVersion": "result-delivery/v2",
+  "sha256": "801c0cbae46a096e91515e9e0220eb430cec043afaa9e281882d095ceb4040a6"
+}

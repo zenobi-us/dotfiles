@@ -1,0 +1,49 @@
+{
+  "kind": "result",
+  "operationId": "24358670-7e37-447f-a164-9509cee958c0",
+  "ref": "file:///var/home/zenobius/.local/state/result-delivery/runs/24358670-7e37-447f-a164-9509cee958c0/result.json",
+  "result": {
+    "axis": "Standards",
+    "blocking_findings": [
+      {
+        "adr": "NO ADR",
+        "description": "Planned destinations are checked only against existing disk state, not against each other. With a shared repository/alignment root and layout {\"characters\":\"CONTEXT.md/nested\"}, actual setup exits 0 after creating CONTEXT.md as a directory. It skips the context template because info(file.path) now succeeds. The command writes an invalid workspace rather than refusing the conflicting plan before mutation. This breaches the owner guidance that setup validates before creating anchors and the documented CONTEXT.md file boundary.",
+        "file": "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+        "id": "STD-01",
+        "line": 32,
+        "required_change": "Validate the complete normalized destination plan before any writes. Reject file/directory conflicts, file ancestor conflicts, and incompatible anchor aliases. Keep supported directory sharing explicit rather than rejecting all overlaps.",
+        "severity": "P2",
+        "validation": "Actual isolated setup command reproduced exit 0 and contextIsDirectory:true. Add refused setup/reopen fixtures for conflicting planned destinations and compare complete workspace bytes before/after. Verify normal custom layouts still succeed."
+      }
+    ],
+    "coverage": [
+      "mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json",
+      "mise/conf.d/devtools-agent/bundles/writing/.claude-plugin/plugin.json",
+      "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/SKILL.md",
+      "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/contracts.json",
+      "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/examples/layout.json",
+      "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/references/narrative-facet-v1.schema.json",
+      "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.test.ts",
+      "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+      "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/templates/CONTEXT.md",
+      "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/templates/narrative-domain.md",
+      "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/templates/narrative-workflow.md",
+      "AGENTS.md; CONTEXT-MAP.md; CONTEXT.md; docs/agents/domain.md; docs/adr/index.md",
+      "writing-for-agents; code-comments; skill-contracts manifest specification; Fowler smell baseline",
+      "owner-request-13 provenance and original source 32f03b1de98d9a5de018ab21106e22fbc6395c65 owner guidance",
+      "Actual owner setup command with isolated conflicting layout; exit 0 and CONTEXT.md directory observed"
+    ],
+    "limits": [
+      "Tests, builds, lint, and formatters were not run, as instructed. The lead owns integration checks.",
+      "No LSP or type-checking claim. No services started; unrelated shell t3pg and user configuration were untouched.",
+      "This axis does not replace the independent Spec review."
+    ],
+    "report": "One blocking documented-behavior breach: STD-01 (P2), router.ts:32–44 and 86–90. The preflight validates existing destinations but does not validate conflicts among planned destinations. Actual setup with {\"characters\":\"CONTEXT.md/nested\"} exits 0 and creates CONTEXT.md as a directory. The context template is then silently skipped. Source rule: narrative-repo-setup/SKILL.md, Owning commands and Default workspace, requires validation before anchor creation and identifies CONTEXT.md as a document. Validate the complete destination plan before mutation. Reject conflicting file/directory destinations and incompatible anchor aliases. Keep supported directory overlap explicit. NO ADR applies.\n\nAll 11 changed product files were reviewed. The manifest uses the shared loader, declares inputs and outputs independently, and delegates specialist definitions. Guidance distinguishes structural metadata from authored prose. Both plugin versions agree. No additional hard standard breach or actionable baseline smell was found.\n\nReview target: 37f3d4cfa9967ac4dc144579e7a6379d59256abc, tree 4844d77cd0b3c48ed91786e199b4520bcbd63495; base a32f2119f5c96abc8d73424fc9825aa8262e0b84. The source remained read-only. The isolated runtime fixture was removed. No LSP service was started.",
+    "schemaVersion": "code-review-axis/v1",
+    "status": "completed"
+  },
+  "resultSchema": "code-review-axis/v1",
+  "runId": "24358670-7e37-447f-a164-9509cee958c0",
+  "schemaVersion": "result-delivery/v2",
+  "sha256": "0de33dd0e8c628ecb98255cecc58ccbdd8a6f43add4b2c4b8704048f24cee649"
+}
