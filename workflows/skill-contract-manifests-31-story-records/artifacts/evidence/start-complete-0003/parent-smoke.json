@@ -1,0 +1,196 @@
+{
+  "source_commit": "6d1519c35289c312850949327ee65a82e5c223dc",
+  "source_tree": "b413fadef316ef044b5695730e2acbdf8ae18ddf",
+  "commands": [
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-31-story-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+        "setup",
+        "/tmp/manifest-goal-dwWMbC/parent-smoke-31-i2dkPP/workspace",
+        "/tmp/manifest-goal-dwWMbC/parent-smoke-31-i2dkPP/workspace"
+      ],
+      "cwd": "/tmp/manifest-goal-dwWMbC/parent-smoke-31-i2dkPP",
+      "stdout": "{\n  \"operation\": \"setup\",\n  \"repository\": \"/tmp/manifest-goal-dwWMbC/parent-smoke-31-i2dkPP/workspace\",\n  \"alignment\": \"/tmp/manifest-goal-dwWMbC/parent-smoke-31-i2dkPP/workspace\",\n  \"facets\": [],\n  \"created\": [\n    \"/tmp/manifest-goal-dwWMbC/parent-smoke-31-i2dkPP/workspace/characters\",\n    \"/tmp/manifest-goal-dwWMbC/parent-smoke-31-i2dkPP/workspace/stories\",\n    \"/tmp/manifest-goal-dwWMbC/parent-smoke-31-i2dkPP/workspace/timeline\",\n    \"/tmp/manifest-goal-dwWMbC/parent-smoke-31-i2dkPP/workspace/world/places\",\n    \"/tmp/manifest-goal-dwWMbC/parent-smoke-31-i2dkPP/workspace/world/factions\",\n    \"/tmp/manifest-goal-dwWMbC/parent-smoke-31-i2dkPP/workspace/world/technology\",\n    \"/tmp/manifest-goal-dwWMbC/parent-smoke-31-i2dkPP/workspace/world/history\",\n    \"/tmp/manifest-goal-dwWMbC/parent-smoke-31-i2dkPP/workspace/world/terms\",\n    \"/tmp/manifest-goal-dwWMbC/parent-smoke-31-i2dkPP/workspace/docs/adr\",\n    \"/tmp/manifest-goal-dwWMbC/parent-smoke-31-i2dkPP/workspace/CONTEXT.md\",\n    \"/tmp/manifest-goal-dwWMbC/parent-smoke-31-i2dkPP/workspace/docs/agents/narrative-domain.md\",\n    \"/tmp/manifest-goal-dwWMbC/parent-smoke-31-i2dkPP/workspace/docs/agents/narrative-workflow.md\",\n    \"/tmp/manifest-goal-dwWMbC/parent-smoke-31-i2dkPP/workspace/AGENTS.md\"\n  ],\n  \"preserved\": [],\n  \"missing\": [\n    \"/tmp/manifest-goal-dwWMbC/parent-smoke-31-i2dkPP/workspace/CONTEXT.md\",\n    \"/tmp/manifest-goal-dwWMbC/parent-smoke-31-i2dkPP/workspace/docs/agents/narrative-domain.md\",\n    \"/tmp/manifest-goal-dwWMbC/parent-smoke-31-i2dkPP/workspace/docs/agents/narrative-workflow.md\"\n  ],\n  \"review\": \"Review authored anchor content and existing instruction pointers manually. No records were converted.\"\n}\n",
+      "stderr": "",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-31-story-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/story-architect/scripts/router.ts",
+        "create",
+        "/tmp/manifest-goal-dwWMbC/parent-smoke-31-i2dkPP/draft.md",
+        "/tmp/manifest-goal-dwWMbC/parent-smoke-31-i2dkPP/workspace/stories/parent-check.md"
+      ],
+      "cwd": "/tmp/manifest-goal-dwWMbC/parent-smoke-31-i2dkPP",
+      "stdout": "{\"created\":\"/tmp/manifest-goal-dwWMbC/parent-smoke-31-i2dkPP/workspace/stories/parent-check.md\",\"contract\":\"narrative-facet/v1\"}\n",
+      "stderr": "",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-31-story-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/story-architect/scripts/router.ts",
+        "read",
+        "/tmp/manifest-goal-dwWMbC/parent-smoke-31-i2dkPP/workspace/stories/parent-check.md"
+      ],
+      "cwd": "/tmp/manifest-goal-dwWMbC/parent-smoke-31-i2dkPP",
+      "stdout": "{\n  \"contract\": \"narrative-facet/v1\",\n  \"metadataYaml\": \"schemaVersion: narrative-facet/v1\\r\\nid: story.parent-check\\r\\ntype: story\\r\\nname: Parent check\\r\\nstatus: draft\\r\\ncanon: original\\r\\nera: red\\r\\ncustom:\\r\\n  ledger: 9007199254740993\\r\\n  balance: -0\\r\\n  contract: invented-extension\",\n  \"body\": \"# Parent story\\r\\n\\r\\nChoice A causes consequence B.\\r\\nChronology: first the choice, then the archive reveal.\\r\\nReference: [archive](../world/places/archive.md).\\r\\n\"\n}\n",
+      "stderr": "",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-31-story-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/story-architect/scripts/router.ts",
+        "append-note",
+        "/tmp/manifest-goal-dwWMbC/parent-smoke-31-i2dkPP/workspace/stories/parent-check.md",
+        "/tmp/manifest-goal-dwWMbC/parent-smoke-31-i2dkPP/note.json"
+      ],
+      "cwd": "/tmp/manifest-goal-dwWMbC/parent-smoke-31-i2dkPP",
+      "stdout": "{\"artifact\":\"/tmp/manifest-goal-dwWMbC/parent-smoke-31-i2dkPP/workspace/stories/parent-check.md\",\"changed\":true,\"from\":\"narrative-facet/v1\",\"to\":\"narrative-facet/v1\",\"status\":\"completed\"}\n",
+      "stderr": "",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-31-story-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/story-architect/scripts/router.ts",
+        "read",
+        "/tmp/manifest-goal-dwWMbC/parent-smoke-31-i2dkPP/workspace/stories/parent-check.md"
+      ],
+      "cwd": "/tmp/manifest-goal-dwWMbC/parent-smoke-31-i2dkPP",
+      "stdout": "{\n  \"contract\": \"narrative-facet/v1\",\n  \"metadataYaml\": \"schemaVersion: narrative-facet/v1\\r\\nid: story.parent-check\\r\\ntype: story\\r\\nname: Parent check\\r\\nstatus: draft\\r\\ncanon: original\\r\\nera: red\\r\\ncustom:\\r\\n  ledger: 9007199254740993\\r\\n  balance: -0\\r\\n  contract: invented-extension\",\n  \"body\": \"# Parent story\\r\\n\\r\\nChoice A causes consequence B.\\r\\nChronology: first the choice, then the archive reveal.\\r\\nReference: [archive](../world/places/archive.md).\\r\\n\\r\\nThe archive reveal follows the choice; retain chronology 𝄞.\\r\\n\"\n}\n",
+      "stderr": "",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-31-story-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+        "reopen",
+        "/tmp/manifest-goal-dwWMbC/parent-smoke-31-i2dkPP/workspace",
+        "/tmp/manifest-goal-dwWMbC/parent-smoke-31-i2dkPP/workspace"
+      ],
+      "cwd": "/tmp/manifest-goal-dwWMbC/parent-smoke-31-i2dkPP",
+      "stdout": "{\n  \"operation\": \"reopen\",\n  \"repository\": \"/tmp/manifest-goal-dwWMbC/parent-smoke-31-i2dkPP/workspace\",\n  \"alignment\": \"/tmp/manifest-goal-dwWMbC/parent-smoke-31-i2dkPP/workspace\",\n  \"facets\": [\n    {\n      \"path\": \"/tmp/manifest-goal-dwWMbC/parent-smoke-31-i2dkPP/workspace/stories/parent-check.md\",\n      \"contract\": \"narrative-facet/v1\"\n    }\n  ],\n  \"created\": [],\n  \"preserved\": [\n    \"/tmp/manifest-goal-dwWMbC/parent-smoke-31-i2dkPP/workspace/CONTEXT.md\",\n    \"/tmp/manifest-goal-dwWMbC/parent-smoke-31-i2dkPP/workspace/docs/agents/narrative-domain.md\",\n    \"/tmp/manifest-goal-dwWMbC/parent-smoke-31-i2dkPP/workspace/docs/agents/narrative-workflow.md\"\n  ],\n  \"missing\": [],\n  \"review\": \"Review authored anchor content and existing instruction pointers manually. No records were converted.\"\n}\n",
+      "stderr": "",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-31-story-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/story-architect/scripts/router.ts",
+        "read",
+        "/tmp/manifest-goal-dwWMbC/parent-smoke-31-i2dkPP/historical.md"
+      ],
+      "cwd": "/tmp/manifest-goal-dwWMbC/parent-smoke-31-i2dkPP",
+      "stdout": "{\n  \"contract\": \"story-record/v1\",\n  \"metadataYaml\": \"title: The Dry Run\\nstatus: idea\\npov: Mara Vale\\ntime: 2045\\nlocation: Arroyo\",\n  \"body\": \"\\n\"\n}\n",
+      "stderr": "",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-31-story-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/story-architect/scripts/router.ts",
+        "append-note",
+        "/tmp/manifest-goal-dwWMbC/parent-smoke-31-i2dkPP/historical.md",
+        "/tmp/manifest-goal-dwWMbC/parent-smoke-31-i2dkPP/note.json"
+      ],
+      "cwd": "/tmp/manifest-goal-dwWMbC/parent-smoke-31-i2dkPP",
+      "stdout": "",
+      "stderr": "No declared upgrade path for this operation.\n",
+      "exit_code": 1
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-31-story-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/story-architect/scripts/router.ts",
+        "read",
+        "/tmp/manifest-goal-dwWMbC/parent-smoke-31-i2dkPP/unknown.md"
+      ],
+      "cwd": "/tmp/manifest-goal-dwWMbC/parent-smoke-31-i2dkPP",
+      "stdout": "",
+      "stderr": "Story metadata does not match an accepted definition; preserve the local format for its owner.\n",
+      "exit_code": 1
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-31-story-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/story-architect/scripts/router.ts",
+        "append-note",
+        "/tmp/manifest-goal-dwWMbC/parent-smoke-31-i2dkPP/unknown.md",
+        "/tmp/manifest-goal-dwWMbC/parent-smoke-31-i2dkPP/note.json"
+      ],
+      "cwd": "/tmp/manifest-goal-dwWMbC/parent-smoke-31-i2dkPP",
+      "stdout": "",
+      "stderr": "Unsupported explicit contract identifier; legacy detection is forbidden.\n",
+      "exit_code": 1
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-31-story-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/story-architect/scripts/router.ts",
+        "append-note",
+        "/tmp/manifest-goal-dwWMbC/parent-smoke-31-i2dkPP/workspace/stories/parent-check.md",
+        "/tmp/manifest-goal-dwWMbC/parent-smoke-31-i2dkPP/note.json"
+      ],
+      "cwd": "/tmp/manifest-goal-dwWMbC/parent-smoke-31-i2dkPP",
+      "stdout": "",
+      "stderr": "note must be a nonblank, well-formed Unicode string; no other fields are accepted.\n",
+      "exit_code": 1
+    }
+  ],
+  "checks": [
+    {
+      "scenario": "Current create/revision/read preserves BOM/CRLF, exact causal chronology/reference/body prefix, unknown numeric lexemes and authoritative identity; valid supplementary Unicode note persists",
+      "passed": true
+    },
+    {
+      "scenario": "Actual workspace consumer recognises produced/revised story and preserves complete workspace tree",
+      "passed": true
+    },
+    {
+      "scenario": "Genuine five-field fallback read works and unsupported revision preserves all historical bytes",
+      "passed": true
+    },
+    {
+      "scenario": "Unknown contract and malformed new Unicode refuse without byte changes",
+      "passed": true
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "mise",
+    "exec",
+    "--",
+    "bun",
+    "test",
+    "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/story-architect/scripts/records.test.ts",
+    "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.test.ts"
+  ],
+  "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-31-story-records",
+  "exit_code": 0,
+  "source_commit": "6d1519c35289c312850949327ee65a82e5c223dc",
+  "source_tree": "b413fadef316ef044b5695730e2acbdf8ae18ddf",
+  "stdout": "bun test v1.4.4 (38afee6c8)\n",
+  "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-31-story-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n\nmise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.test.ts:\n(pass) setup creates anchors; reopen and repeated setup preserve authored bytes [1830.06ms]\n(pass) current common and every accepted specialist historical/current reader preserve bytes [588.72ms]\n(pass) unknown identity, conflicting identity, malformed metadata and unsafe conversion refuse before setup writes [7531.47ms]\n(pass) explicit existing layout preserves authored anchors and avoids duplicate default locations [587.40ms]\n(pass) conflicting destination roles refuse setup and reopen without changing either root [14144.37ms]\n(pass) shared and nested facet directories read each record once [1105.58ms]\n(pass) ordinary prose with empty, scalar, sequence or unrelated metadata stays exempt [1560.38ms]\n\nmise/conf.d/devtools-agent/bundles/writing/skills/fictional/story-architect/scripts/records.test.ts:\n(pass) reader preserves YAML lexemes and authoritative attribution [475.65ms]\n(pass) future, conflicting and malformed identities refuse reads and writes without fallback [3873.75ms]\n(pass) historical readers do not authorize undeclared identity conversion [1924.25ms]\n(pass) authorised additions preserve every existing narrative and metadata byte [981.09ms]\n(pass) malformed Unicode and extra revision fields refuse persistence [1484.22ms]\n\n 12 pass\n 0 fail\n 140 expect() calls\nRan 12 tests across 2 files. [36.13s]\n"
+}

@@ -1,0 +1,68 @@
+{
+  "source_commit": "6d1519c35289c312850949327ee65a82e5c223dc",
+  "source_tree": "b413fadef316ef044b5695730e2acbdf8ae18ddf",
+  "changed_files": [
+    "mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json",
+    "mise/conf.d/devtools-agent/bundles/writing/.claude-plugin/plugin.json",
+    "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/story-architect/SKILL.md",
+    "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/story-architect/contracts.json",
+    "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/story-architect/examples/current.md",
+    "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/story-architect/examples/historical.md",
+    "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/story-architect/references/story-record-v1.schema.json",
+    "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/story-architect/references/story-records.md",
+    "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/story-architect/scripts/owner.ts",
+    "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/story-architect/scripts/records.test.ts",
+    "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/story-architect/scripts/records.ts",
+    "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/story-architect/scripts/router.ts"
+  ],
+  "provenance": {
+    "request_group": "owner-request-14",
+    "assessment_source_commit": "32f03b1de98d9a5de018ab21106e22fbc6395c65",
+    "consumed_evidence": [
+      "story-architect/SKILL.md Story Storage and Story Contract at pinned assessment commit",
+      "narrative-repo-setup/scripts/router.ts validates type-based story metadata and reopen",
+      "narrative-repo-setup/references/narrative-facet-v1.schema.json owns common story fields",
+      "character-designer scripts demonstrate exact YAML and shared safe writer conventions"
+    ]
+  },
+  "criteria": {
+    "structure_and_readers": "Common type-based stories interoperate with actual workspace reopen; historical five-field fallback is read-only. Body causality and references remain authored Markdown.",
+    "contracts": "Produces explicit narrative-facet/v1; accepts narrative-facet/v1 and unversioned story-record/v1. Both public definitions resolved. No upgrade edge or competing common definition.",
+    "operations": "Actual CLI create copies complete current draft bytes, read preserves file bytes and returns authoritative attribution plus raw YAML/body, append-note preserves original content as exact prefix.",
+    "historical": "Original documented title/status/pov/time/location metadata is preserved. Common unversioned structural reader is supported. Historical appends and unsafe conversions refuse writes.",
+    "guidance": "Owning storage pointer, reference inventory, examples and command guidance updated. Ordinary prose, opaque assets, external formats and unrelated specialist records remain exempt."
+  },
+  "verification": {
+    "operations": "final-operations.json contains actual argv/cwd/exit codes, stdout/stderr and byte-preservation assertions; isolated fixtures removed in finally.",
+    "regressions": "12 tests across story and workspace suites, 140 assertions, exit 0.",
+    "initial_test_runner_issue": "Direct dependency imports in Bun tests could not resolve version-qualified Ajv. Tests now invoke the owning CLI, matching existing character/workspace patterns.",
+    "limits": [
+      "No independent agent-behaviour pressure session was launched; independent review belongs to parent.",
+      "Narrative causality, canon truth, dependency/link existence and duplicate story checks remain the story process and workspace consumer responsibilities, not a prose parser.",
+      "No lossy or decision-requiring migration and no bulk converter. Unversioned common records are read-only for append-note.",
+      "Scoped mise warning about DOTFILE_REPO_ROOT appears in captured subprocess environments; checks still exit zero."
+    ]
+  },
+  "services": {
+    "run_id": "26c72dfa-7218-46e4-8c60-7272e4ecfec0",
+    "native_session_id": "01a23e0a-1583-7622-9d9e-b738d7b3fa6a",
+    "pane_id": "t3qc",
+    "registered_live_lsp_pid": 43347,
+    "normal_shutdown_argv": [
+      "omp",
+      "ps",
+      "stop",
+      "omp.lsp.mux",
+      "--json"
+    ],
+    "normal_shutdown_state": "exited",
+    "exit_code": 143,
+    "raw_signals_sent": false,
+    "remaining": "Agent and daemon broker remain live until parent closes this tab. Eval worker shutdown requested after evidence preparation. Parent must observe natural closure; no claim of confirmed total shutdown."
+  },
+  "metadata_hooks": {
+    "mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json": "writing 0.1.14",
+    "mise/conf.d/devtools-agent/bundles/writing/.claude-plugin/plugin.json": "0.1.14"
+  },
+  "open_questions": []
+}
