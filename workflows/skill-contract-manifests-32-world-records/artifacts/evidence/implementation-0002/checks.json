@@ -1,0 +1,893 @@
+{
+  "source_commit": "49ac8283dcd273f2e52e2cb72b3f8cf7179840ee",
+  "source_tree": "f600be930e082f3e3c37f29794ab7585d4fe71cf",
+  "checks": [
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/router.ts",
+        "read",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/examples/current-place.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "exit": 0,
+      "stdout": "{\n  \"contract\": \"narrative-facet/v1\",\n  \"id\": \"place.grayline-district\",\n  \"type\": \"place\",\n  \"metadataYaml\": \"schemaVersion: narrative-facet/v1\\nid: place.grayline-district\\ntype: place\\nname: Grayline District\\nstatus: draft\\ncanon: original\\nera: red\\nsource: source.grayline-notes\",\n  \"body\": \"# Grayline District\\n\\nThe transit authority controls the bridge. Residents depend on water deliveries.\\nA blockade forces a choice between debt and a dangerous river crossing.\\n\\nSee [the water board](../factions/water-board.md). Source: source.grayline-notes, page 4.\\n\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+        "setup",
+        "/tmp/world-implementation-IZH9Ud/workspace",
+        "/tmp/world-implementation-IZH9Ud/workspace"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "exit": 0,
+      "stdout": "{\n  \"operation\": \"setup\",\n  \"repository\": \"/tmp/world-implementation-IZH9Ud/workspace\",\n  \"alignment\": \"/tmp/world-implementation-IZH9Ud/workspace\",\n  \"facets\": [],\n  \"created\": [\n    \"/tmp/world-implementation-IZH9Ud/workspace/characters\",\n    \"/tmp/world-implementation-IZH9Ud/workspace/stories\",\n    \"/tmp/world-implementation-IZH9Ud/workspace/timeline\",\n    \"/tmp/world-implementation-IZH9Ud/workspace/world/places\",\n    \"/tmp/world-implementation-IZH9Ud/workspace/world/factions\",\n    \"/tmp/world-implementation-IZH9Ud/workspace/world/technology\",\n    \"/tmp/world-implementation-IZH9Ud/workspace/world/history\",\n    \"/tmp/world-implementation-IZH9Ud/workspace/world/terms\",\n    \"/tmp/world-implementation-IZH9Ud/workspace/docs/adr\",\n    \"/tmp/world-implementation-IZH9Ud/workspace/CONTEXT.md\",\n    \"/tmp/world-implementation-IZH9Ud/workspace/docs/agents/narrative-domain.md\",\n    \"/tmp/world-implementation-IZH9Ud/workspace/docs/agents/narrative-workflow.md\",\n    \"/tmp/world-implementation-IZH9Ud/workspace/AGENTS.md\"\n  ],\n  \"preserved\": [],\n  \"missing\": [\n    \"/tmp/world-implementation-IZH9Ud/workspace/CONTEXT.md\",\n    \"/tmp/world-implementation-IZH9Ud/workspace/docs/agents/narrative-domain.md\",\n    \"/tmp/world-implementation-IZH9Ud/workspace/docs/agents/narrative-workflow.md\"\n  ],\n  \"review\": \"Review authored anchor content and existing instruction pointers manually. No records were converted.\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/router.ts",
+        "create",
+        "/tmp/world-implementation-IZH9Ud/place.md",
+        "/tmp/world-implementation-IZH9Ud/workspace/world/places/grayline-district.md",
+        "/tmp/world-implementation-IZH9Ud/faction.md",
+        "/tmp/world-implementation-IZH9Ud/workspace/world/factions/grayline-district.md",
+        "/tmp/world-implementation-IZH9Ud/technology.md",
+        "/tmp/world-implementation-IZH9Ud/workspace/world/technology/grayline-district.md",
+        "/tmp/world-implementation-IZH9Ud/history.md",
+        "/tmp/world-implementation-IZH9Ud/workspace/world/history/grayline-district.md",
+        "/tmp/world-implementation-IZH9Ud/term.md",
+        "/tmp/world-implementation-IZH9Ud/workspace/world/terms/grayline-district.md",
+        "/tmp/world-implementation-IZH9Ud/event.md",
+        "/tmp/world-implementation-IZH9Ud/workspace/timeline/grayline-district.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "exit": 0,
+      "stdout": "{\"created\":[{\"path\":\"/tmp/world-implementation-IZH9Ud/workspace/world/places/grayline-district.md\",\"id\":\"place.grayline-district\",\"contract\":\"narrative-facet/v1\"},{\"path\":\"/tmp/world-implementation-IZH9Ud/workspace/world/factions/grayline-district.md\",\"id\":\"faction.grayline-district\",\"contract\":\"narrative-facet/v1\"},{\"path\":\"/tmp/world-implementation-IZH9Ud/workspace/world/technology/grayline-district.md\",\"id\":\"technology.grayline-district\",\"contract\":\"narrative-facet/v1\"},{\"path\":\"/tmp/world-implementation-IZH9Ud/workspace/world/history/grayline-district.md\",\"id\":\"history.grayline-district\",\"contract\":\"narrative-facet/v1\"},{\"path\":\"/tmp/world-implementation-IZH9Ud/workspace/world/terms/grayline-district.md\",\"id\":\"term.grayline-district\",\"contract\":\"narrative-facet/v1\"},{\"path\":\"/tmp/world-implementation-IZH9Ud/workspace/timeline/grayline-district.md\",\"id\":\"event.grayline-district\",\"contract\":\"narrative-facet/v1\"}]}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/router.ts",
+        "read",
+        "/tmp/world-implementation-IZH9Ud/workspace/world/places/grayline-district.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "exit": 0,
+      "stdout": "{\n  \"contract\": \"narrative-facet/v1\",\n  \"id\": \"place.grayline-district\",\n  \"type\": \"place\",\n  \"metadataYaml\": \"schemaVersion: narrative-facet/v1\\nid: place.grayline-district\\ntype: place\\nname: Grayline District\\nstatus: draft\\ncanon: original\\nera: red\\nsource: source.grayline-notes\",\n  \"body\": \"# Grayline District\\n\\nThe transit authority controls the bridge. Residents depend on water deliveries.\\nA blockade forces a choice between debt and a dangerous river crossing.\\n\\nSee [the water board](../factions/water-board.md). Source: source.grayline-notes, page 4.\\n\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/router.ts",
+        "read",
+        "/tmp/world-implementation-IZH9Ud/workspace/world/factions/grayline-district.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "exit": 0,
+      "stdout": "{\n  \"contract\": \"narrative-facet/v1\",\n  \"id\": \"faction.grayline-district\",\n  \"type\": \"faction\",\n  \"metadataYaml\": \"schemaVersion: narrative-facet/v1\\nid: faction.grayline-district\\ntype: faction\\nname: Grayline District\\nstatus: draft\\ncanon: original\\nera: red\\nsource: source.grayline-notes\",\n  \"body\": \"# Grayline District\\n\\nThe transit authority controls the bridge. Residents depend on water deliveries.\\nA blockade forces a choice between debt and a dangerous river crossing.\\n\\nSee [the water board](../factions/water-board.md). Source: source.grayline-notes, page 4.\\n\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/router.ts",
+        "read",
+        "/tmp/world-implementation-IZH9Ud/workspace/world/technology/grayline-district.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "exit": 0,
+      "stdout": "{\n  \"contract\": \"narrative-facet/v1\",\n  \"id\": \"technology.grayline-district\",\n  \"type\": \"technology\",\n  \"metadataYaml\": \"schemaVersion: narrative-facet/v1\\nid: technology.grayline-district\\ntype: technology\\nname: Grayline District\\nstatus: draft\\ncanon: original\\nera: red\\nsource: source.grayline-notes\",\n  \"body\": \"# Grayline District\\n\\nThe transit authority controls the bridge. Residents depend on water deliveries.\\nA blockade forces a choice between debt and a dangerous river crossing.\\n\\nSee [the water board](../factions/water-board.md). Source: source.grayline-notes, page 4.\\n\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/router.ts",
+        "read",
+        "/tmp/world-implementation-IZH9Ud/workspace/world/history/grayline-district.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "exit": 0,
+      "stdout": "{\n  \"contract\": \"narrative-facet/v1\",\n  \"id\": \"history.grayline-district\",\n  \"type\": \"history\",\n  \"metadataYaml\": \"schemaVersion: narrative-facet/v1\\nid: history.grayline-district\\ntype: history\\nname: Grayline District\\nstatus: draft\\ncanon: original\\nera: red\\nsource: source.grayline-notes\",\n  \"body\": \"# Grayline District\\n\\nThe transit authority controls the bridge. Residents depend on water deliveries.\\nA blockade forces a choice between debt and a dangerous river crossing.\\n\\nSee [the water board](../factions/water-board.md). Source: source.grayline-notes, page 4.\\n\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/router.ts",
+        "read",
+        "/tmp/world-implementation-IZH9Ud/workspace/world/terms/grayline-district.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "exit": 0,
+      "stdout": "{\n  \"contract\": \"narrative-facet/v1\",\n  \"id\": \"term.grayline-district\",\n  \"type\": \"term\",\n  \"metadataYaml\": \"schemaVersion: narrative-facet/v1\\nid: term.grayline-district\\ntype: term\\nname: Grayline District\\nstatus: draft\\ncanon: original\\nera: red\\nsource: source.grayline-notes\",\n  \"body\": \"# Grayline District\\n\\nThe transit authority controls the bridge. Residents depend on water deliveries.\\nA blockade forces a choice between debt and a dangerous river crossing.\\n\\nSee [the water board](../factions/water-board.md). Source: source.grayline-notes, page 4.\\n\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/router.ts",
+        "read",
+        "/tmp/world-implementation-IZH9Ud/workspace/timeline/grayline-district.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "exit": 0,
+      "stdout": "{\n  \"contract\": \"narrative-facet/v1\",\n  \"id\": \"event.grayline-district\",\n  \"type\": \"event\",\n  \"metadataYaml\": \"schemaVersion: narrative-facet/v1\\nid: event.grayline-district\\ntype: event\\nname: Grayline District\\nstatus: draft\\ncanon: original\\nera: red\\nsource: source.grayline-notes\",\n  \"body\": \"# Grayline District\\n\\nThe transit authority controls the bridge. Residents depend on water deliveries.\\nA blockade forces a choice between debt and a dangerous river crossing.\\n\\nSee [the water board](../factions/water-board.md). Source: source.grayline-notes, page 4.\\n\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+        "reopen",
+        "/tmp/world-implementation-IZH9Ud/workspace",
+        "/tmp/world-implementation-IZH9Ud/workspace"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "exit": 0,
+      "stdout": "{\n  \"operation\": \"reopen\",\n  \"repository\": \"/tmp/world-implementation-IZH9Ud/workspace\",\n  \"alignment\": \"/tmp/world-implementation-IZH9Ud/workspace\",\n  \"facets\": [\n    {\n      \"path\": \"/tmp/world-implementation-IZH9Ud/workspace/timeline/grayline-district.md\",\n      \"contract\": \"narrative-facet/v1\"\n    },\n    {\n      \"path\": \"/tmp/world-implementation-IZH9Ud/workspace/world/places/grayline-district.md\",\n      \"contract\": \"narrative-facet/v1\"\n    },\n    {\n      \"path\": \"/tmp/world-implementation-IZH9Ud/workspace/world/factions/grayline-district.md\",\n      \"contract\": \"narrative-facet/v1\"\n    },\n    {\n      \"path\": \"/tmp/world-implementation-IZH9Ud/workspace/world/technology/grayline-district.md\",\n      \"contract\": \"narrative-facet/v1\"\n    },\n    {\n      \"path\": \"/tmp/world-implementation-IZH9Ud/workspace/world/history/grayline-district.md\",\n      \"contract\": \"narrative-facet/v1\"\n    },\n    {\n      \"path\": \"/tmp/world-implementation-IZH9Ud/workspace/world/terms/grayline-district.md\",\n      \"contract\": \"narrative-facet/v1\"\n    }\n  ],\n  \"created\": [],\n  \"preserved\": [\n    \"/tmp/world-implementation-IZH9Ud/workspace/CONTEXT.md\",\n    \"/tmp/world-implementation-IZH9Ud/workspace/docs/agents/narrative-domain.md\",\n    \"/tmp/world-implementation-IZH9Ud/workspace/docs/agents/narrative-workflow.md\"\n  ],\n  \"missing\": [],\n  \"review\": \"Review authored anchor content and existing instruction pointers manually. No records were converted.\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/router.ts",
+        "append-note",
+        "/tmp/world-implementation-IZH9Ud/workspace/world/places/grayline-district.md",
+        "/tmp/world-implementation-IZH9Ud/note.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "exit": 0,
+      "stdout": "{\"artifact\":\"/tmp/world-implementation-IZH9Ud/workspace/world/places/grayline-district.md\",\"changed\":true,\"from\":\"narrative-facet/v1\",\"to\":\"narrative-facet/v1\",\"status\":\"completed\"}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/router.ts",
+        "read",
+        "/tmp/world-implementation-IZH9Ud/workspace/world/places/historical.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "exit": 0,
+      "stdout": "{\n  \"contract\": \"narrative-facet/v1\",\n  \"id\": \"place.historical\",\n  \"type\": \"place\",\n  \"metadataYaml\": \"id: place.historical\\ntype: place\\nname: Grayline District\\nstatus: draft\\ncanon: original\\nera: red\",\n  \"body\": \"# Grayline District\\n\\nThe transit authority controls the bridge.\\n\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/router.ts",
+        "append-note",
+        "/tmp/world-implementation-IZH9Ud/workspace/world/places/historical.md",
+        "/tmp/world-implementation-IZH9Ud/note.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "exit": 1,
+      "stdout": "",
+      "stderr": "Unversioned world facets are read-only; no identity conversion is declared.\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+        "reopen",
+        "/tmp/world-implementation-IZH9Ud/workspace",
+        "/tmp/world-implementation-IZH9Ud/workspace"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "exit": 0,
+      "stdout": "{\n  \"operation\": \"reopen\",\n  \"repository\": \"/tmp/world-implementation-IZH9Ud/workspace\",\n  \"alignment\": \"/tmp/world-implementation-IZH9Ud/workspace\",\n  \"facets\": [\n    {\n      \"path\": \"/tmp/world-implementation-IZH9Ud/workspace/timeline/grayline-district.md\",\n      \"contract\": \"narrative-facet/v1\"\n    },\n    {\n      \"path\": \"/tmp/world-implementation-IZH9Ud/workspace/world/places/historical.md\",\n      \"contract\": \"narrative-facet/v1\"\n    },\n    {\n      \"path\": \"/tmp/world-implementation-IZH9Ud/workspace/world/places/grayline-district.md\",\n      \"contract\": \"narrative-facet/v1\"\n    },\n    {\n      \"path\": \"/tmp/world-implementation-IZH9Ud/workspace/world/factions/grayline-district.md\",\n      \"contract\": \"narrative-facet/v1\"\n    },\n    {\n      \"path\": \"/tmp/world-implementation-IZH9Ud/workspace/world/technology/grayline-district.md\",\n      \"contract\": \"narrative-facet/v1\"\n    },\n    {\n      \"path\": \"/tmp/world-implementation-IZH9Ud/workspace/world/history/grayline-district.md\",\n      \"contract\": \"narrative-facet/v1\"\n    },\n    {\n      \"path\": \"/tmp/world-implementation-IZH9Ud/workspace/world/terms/grayline-district.md\",\n      \"contract\": \"narrative-facet/v1\"\n    }\n  ],\n  \"created\": [],\n  \"preserved\": [\n    \"/tmp/world-implementation-IZH9Ud/workspace/CONTEXT.md\",\n    \"/tmp/world-implementation-IZH9Ud/workspace/docs/agents/narrative-domain.md\",\n    \"/tmp/world-implementation-IZH9Ud/workspace/docs/agents/narrative-workflow.md\"\n  ],\n  \"missing\": [],\n  \"review\": \"Review authored anchor content and existing instruction pointers manually. No records were converted.\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/router.ts",
+        "read",
+        "/tmp/world-implementation-IZH9Ud/unknown.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "exit": 1,
+      "stdout": "",
+      "stderr": "Unknown explicit world contract; legacy fallback is forbidden.\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/router.ts",
+        "append-note",
+        "/tmp/world-implementation-IZH9Ud/unknown.md",
+        "/tmp/world-implementation-IZH9Ud/note.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "exit": 1,
+      "stdout": "",
+      "stderr": "Unsupported explicit contract identifier; legacy detection is forbidden.\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/router.ts",
+        "read",
+        "/tmp/world-implementation-IZH9Ud/reserved.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "exit": 1,
+      "stdout": "",
+      "stderr": "Unsupported reserved identity field; preserve the source.\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/router.ts",
+        "append-note",
+        "/tmp/world-implementation-IZH9Ud/reserved.md",
+        "/tmp/world-implementation-IZH9Ud/note.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "exit": 1,
+      "stdout": "",
+      "stderr": "Unsupported reserved identity field; preserve the source.\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/router.ts",
+        "read",
+        "/tmp/world-implementation-IZH9Ud/dual.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "exit": 1,
+      "stdout": "",
+      "stderr": "Unsupported reserved identity field; preserve the source.\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/router.ts",
+        "append-note",
+        "/tmp/world-implementation-IZH9Ud/dual.md",
+        "/tmp/world-implementation-IZH9Ud/note.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "exit": 1,
+      "stdout": "",
+      "stderr": "Unsupported reserved identity field; preserve the source.\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/router.ts",
+        "read",
+        "/tmp/world-implementation-IZH9Ud/null.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "exit": 1,
+      "stdout": "",
+      "stderr": "schemaVersion must be a nonempty string.\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/router.ts",
+        "append-note",
+        "/tmp/world-implementation-IZH9Ud/null.md",
+        "/tmp/world-implementation-IZH9Ud/note.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "exit": 1,
+      "stdout": "",
+      "stderr": "schemaVersion must be a nonempty string.\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/router.ts",
+        "read",
+        "/tmp/world-implementation-IZH9Ud/duplicate.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "exit": 1,
+      "stdout": "",
+      "stderr": "World frontmatter is malformed or has duplicate keys.\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/router.ts",
+        "append-note",
+        "/tmp/world-implementation-IZH9Ud/duplicate.md",
+        "/tmp/world-implementation-IZH9Ud/note.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "exit": 1,
+      "stdout": "",
+      "stderr": "World frontmatter is malformed or has duplicate keys.\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/router.ts",
+        "read",
+        "/tmp/world-implementation-IZH9Ud/wrongType.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "exit": 1,
+      "stdout": "",
+      "stderr": "World facet does not match its authoritative shared definition or world type.\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/router.ts",
+        "append-note",
+        "/tmp/world-implementation-IZH9Ud/wrongType.md",
+        "/tmp/world-implementation-IZH9Ud/note.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "exit": 1,
+      "stdout": "",
+      "stderr": "Failed source content validation.\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/router.ts",
+        "read",
+        "/tmp/world-implementation-IZH9Ud/wrongPrefix.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "exit": 1,
+      "stdout": "",
+      "stderr": "World facet does not match its authoritative shared definition or world type.\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/router.ts",
+        "append-note",
+        "/tmp/world-implementation-IZH9Ud/wrongPrefix.md",
+        "/tmp/world-implementation-IZH9Ud/note.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "exit": 1,
+      "stdout": "",
+      "stderr": "Failed source content validation.\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/router.ts",
+        "read",
+        "/tmp/world-implementation-IZH9Ud/unclosed.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "exit": 1,
+      "stdout": "",
+      "stderr": "World facets require closed YAML frontmatter; ordinary lore prose is exempt.\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/router.ts",
+        "append-note",
+        "/tmp/world-implementation-IZH9Ud/unclosed.md",
+        "/tmp/world-implementation-IZH9Ud/note.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "exit": 1,
+      "stdout": "",
+      "stderr": "World facets require closed YAML frontmatter; ordinary lore prose is exempt.\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/router.ts",
+        "append-note",
+        "/tmp/world-implementation-IZH9Ud/immutable.md",
+        "/tmp/world-implementation-IZH9Ud/note.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "exit": 1,
+      "stdout": "",
+      "stderr": "Immutable artifact requires a historical reader; conversion is forbidden.\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/router.ts",
+        "create",
+        "/tmp/world-implementation-IZH9Ud/place.md",
+        "/tmp/world-implementation-IZH9Ud/workspace/world/places/not-created.md",
+        "/tmp/world-implementation-IZH9Ud/unknown.md",
+        "/tmp/world-implementation-IZH9Ud/workspace/world/places/unknown.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "exit": 1,
+      "stdout": "",
+      "stderr": "Unknown explicit world contract; legacy fallback is forbidden.\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/router.ts",
+        "create",
+        "/tmp/world-implementation-IZH9Ud/place.md",
+        "/tmp/world-implementation-IZH9Ud/workspace/world/places/not-created.md",
+        "/tmp/world-implementation-IZH9Ud/faction.md",
+        "/tmp/world-implementation-IZH9Ud/workspace/world/places/not-created.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "exit": 1,
+      "stdout": "",
+      "stderr": "Facet package destinations overlap.\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/router.ts",
+        "append-note",
+        "/tmp/world-implementation-IZH9Ud/workspace/world/places/grayline-district.md",
+        "/tmp/world-implementation-IZH9Ud/note.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "exit": 1,
+      "stdout": "",
+      "stderr": "note must be a nonblank, well-formed Unicode string; no other fields are accepted.\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/router.ts",
+        "upgrade",
+        "/tmp/world-implementation-IZH9Ud/workspace/world/places/grayline-district.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "exit": 0,
+      "stdout": "{\"artifact\":\"/tmp/world-implementation-IZH9Ud/workspace/world/places/grayline-district.md\",\"changed\":false,\"from\":\"narrative-facet/v1\",\"to\":\"narrative-facet/v1\",\"status\":\"completed\"}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "exit": 0,
+      "stdout": "{\n  \"manifest\": {\n    \"schemaVersion\": \"skill-contract-manifest/v1\",\n    \"produces\": [\n      \"narrative-facet/v1\"\n    ],\n    \"accepts\": [\n      \"narrative-facet/v1\"\n    ],\n    \"contracts\": {\n      \"narrative-facet/v1\": \"file:../narrative-repo-setup/references/narrative-facet-v1.schema.json\"\n    },\n    \"upgrades\": []\n  },\n  \"definitions\": {\n    \"narrative-facet/v1\": {\n      \"reference\": \"file:../narrative-repo-setup/references/narrative-facet-v1.schema.json\",\n      \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/references/narrative-facet-v1.schema.json\",\n      \"content\": \"{\\n  \\\"$schema\\\": \\\"http://json-schema.org/draft-07/schema#\\\",\\n  \\\"title\\\": \\\"Narrative facet v1\\\",\\n  \\\"description\\\": \\\"Common type-based facet frontmatter. Unversioned legacy facets use the same structural reader; setup never rewrites them. Specialist kind-based records retain their specialist owners.\\\",\\n  \\\"type\\\": \\\"object\\\",\\n  \\\"required\\\": [\\n    \\\"metadata\\\",\\n    \\\"body\\\"\\n  ],\\n  \\\"additionalProperties\\\": false,\\n  \\\"properties\\\": {\\n    \\\"metadata\\\": {\\n      \\\"type\\\": \\\"object\\\",\\n      \\\"required\\\": [\\n        \\\"id\\\",\\n        \\\"type\\\",\\n        \\\"name\\\",\\n        \\\"status\\\",\\n        \\\"canon\\\",\\n        \\\"era\\\"\\n      ],\\n      \\\"properties\\\": {\\n        \\\"schemaVersion\\\": {\\n          \\\"const\\\": \\\"narrative-facet/v1\\\"\\n        },\\n        \\\"schema\\\": false,\\n        \\\"schema_version\\\": false,\\n        \\\"contract\\\": false,\\n        \\\"contractVersion\\\": false,\\n        \\\"kind\\\": false,\\n        \\\"id\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"pattern\\\": \\\"^(story|character|place|faction|technology|history|term|event)\\\\\\\\.[a-z0-9]+(?:-[a-z0-9]+)*$\\\"\\n        },\\n        \\\"type\\\": {\\n          \\\"enum\\\": [\\n            \\\"story\\\",\\n            \\\"character\\\",\\n            \\\"place\\\",\\n            \\\"faction\\\",\\n            \\\"technology\\\",\\n            \\\"history\\\",\\n            \\\"term\\\",\\n            \\\"event\\\"\\n          ]\\n        },\\n        \\\"name\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n        },\\n        \\\"status\\\": {\\n          \\\"enum\\\": [\\n            \\\"draft\\\",\\n            \\\"active\\\",\\n            \\\"retired\\\",\\n            \\\"archived\\\"\\n          ]\\n        },\\n        \\\"canon\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n        },\\n        \\\"era\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n        }\\n      },\\n      \\\"additionalProperties\\\": true\\n    },\\n    \\\"body\\\": {\\n      \\\"type\\\": \\\"string\\\"\\n    }\\n  }\\n}\\n\"\n    }\n  },\n  \"procedures\": []\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "resolve",
+        "--skill",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder",
+        "--contract",
+        "narrative-facet/v1"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "exit": 0,
+      "stdout": "{\n  \"reference\": \"file:../narrative-repo-setup/references/narrative-facet-v1.schema.json\",\n  \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/references/narrative-facet-v1.schema.json\",\n  \"content\": \"{\\n  \\\"$schema\\\": \\\"http://json-schema.org/draft-07/schema#\\\",\\n  \\\"title\\\": \\\"Narrative facet v1\\\",\\n  \\\"description\\\": \\\"Common type-based facet frontmatter. Unversioned legacy facets use the same structural reader; setup never rewrites them. Specialist kind-based records retain their specialist owners.\\\",\\n  \\\"type\\\": \\\"object\\\",\\n  \\\"required\\\": [\\n    \\\"metadata\\\",\\n    \\\"body\\\"\\n  ],\\n  \\\"additionalProperties\\\": false,\\n  \\\"properties\\\": {\\n    \\\"metadata\\\": {\\n      \\\"type\\\": \\\"object\\\",\\n      \\\"required\\\": [\\n        \\\"id\\\",\\n        \\\"type\\\",\\n        \\\"name\\\",\\n        \\\"status\\\",\\n        \\\"canon\\\",\\n        \\\"era\\\"\\n      ],\\n      \\\"properties\\\": {\\n        \\\"schemaVersion\\\": {\\n          \\\"const\\\": \\\"narrative-facet/v1\\\"\\n        },\\n        \\\"schema\\\": false,\\n        \\\"schema_version\\\": false,\\n        \\\"contract\\\": false,\\n        \\\"contractVersion\\\": false,\\n        \\\"kind\\\": false,\\n        \\\"id\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"pattern\\\": \\\"^(story|character|place|faction|technology|history|term|event)\\\\\\\\.[a-z0-9]+(?:-[a-z0-9]+)*$\\\"\\n        },\\n        \\\"type\\\": {\\n          \\\"enum\\\": [\\n            \\\"story\\\",\\n            \\\"character\\\",\\n            \\\"place\\\",\\n            \\\"faction\\\",\\n            \\\"technology\\\",\\n            \\\"history\\\",\\n            \\\"term\\\",\\n            \\\"event\\\"\\n          ]\\n        },\\n        \\\"name\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n        },\\n        \\\"status\\\": {\\n          \\\"enum\\\": [\\n            \\\"draft\\\",\\n            \\\"active\\\",\\n            \\\"retired\\\",\\n            \\\"archived\\\"\\n          ]\\n        },\\n        \\\"canon\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n        },\\n        \\\"era\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n        }\\n      },\\n      \\\"additionalProperties\\\": true\\n    },\\n    \\\"body\\\": {\\n      \\\"type\\\": \\\"string\\\"\\n    }\\n  }\\n}\\n\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "test",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/records.test.ts",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.test.ts"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "exit": 1,
+      "stdout": "bun test v1.4.4 (38afee6c8)\n",
+      "stderr": "\nmise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/records.test.ts:\n\n# Unhandled error between tests\n-------------------------------\nerror: Cannot find package 'ajv@8.17.1' from '/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/records.ts'\n-------------------------------\n\n\nmise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.test.ts:\n(pass) setup creates anchors; reopen and repeated setup preserve authored bytes [1525.44ms]\n(pass) current common and every accepted specialist historical/current reader preserve bytes [516.17ms]\n(pass) unknown identity, conflicting identity, malformed metadata and unsafe conversion refuse before setup writes [6594.79ms]\n(pass) explicit existing layout preserves authored anchors and avoids duplicate default locations [500.50ms]\n(pass) conflicting destination roles refuse setup and reopen without changing either root [13050.52ms]\n(pass) shared and nested facet directories read each record once [1034.80ms]\n(pass) ordinary prose with empty, scalar, sequence or unrelated metadata stays exempt [1562.16ms]\n\n 7 pass\n 1 fail\n 1 error\n 107 expect() calls\nRan 8 tests across 2 files. [24.79s]\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "test",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/records.test.ts",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.test.ts"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "exit": 1,
+      "stdout": "bun test v1.4.4 (38afee6c8)\n",
+      "stderr": "\nmise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/records.test.ts:\n\n# Unhandled error between tests\n-------------------------------\nerror: Cannot find package 'ajv@8.17.1' from '/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/records.ts'\n-------------------------------\n\n\nmise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.test.ts:\n(pass) setup creates anchors; reopen and repeated setup preserve authored bytes [1562.64ms]\n(pass) current common and every accepted specialist historical/current reader preserve bytes [523.80ms]\n(pass) unknown identity, conflicting identity, malformed metadata and unsafe conversion refuse before setup writes [6595.24ms]\n(pass) explicit existing layout preserves authored anchors and avoids duplicate default locations [508.00ms]\n(pass) conflicting destination roles refuse setup and reopen without changing either root [13136.12ms]\n(pass) shared and nested facet directories read each record once [1056.46ms]\n(pass) ordinary prose with empty, scalar, sequence or unrelated metadata stays exempt [1545.51ms]\n\n 7 pass\n 1 fail\n 1 error\n 107 expect() calls\nRan 8 tests across 2 files. [24.93s]\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "test",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/records.test.ts",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.test.ts"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "exit": 0,
+      "stdout": "bun test v1.4.4 (38afee6c8)\n",
+      "stderr": "\nmise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/records.test.ts:\n(pass) identity refusal and historical read-only support preserve source bytes [3726.54ms]\n(pass) additive changes retain exact metadata and reject malformed new Unicode [1424.42ms]\n\nmise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.test.ts:\n(pass) setup creates anchors; reopen and repeated setup preserve authored bytes [1526.51ms]\n(pass) current common and every accepted specialist historical/current reader preserve bytes [516.15ms]\n(pass) unknown identity, conflicting identity, malformed metadata and unsafe conversion refuse before setup writes [6573.16ms]\n(pass) explicit existing layout preserves authored anchors and avoids duplicate default locations [513.18ms]\n(pass) conflicting destination roles refuse setup and reopen without changing either root [13112.99ms]\n(pass) shared and nested facet directories read each record once [1040.26ms]\n(pass) ordinary prose with empty, scalar, sequence or unrelated metadata stays exempt [1530.20ms]\n\n 9 pass\n 0 fail\n 126 expect() calls\nRan 9 tests across 2 files. [29.97s]\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/router.ts",
+        "read",
+        "/tmp/world-implementation-IZH9Ud/workspace/world/places/grayline-district.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "exit": 0,
+      "stdout": "{\n  \"contract\": \"narrative-facet/v1\",\n  \"id\": \"place.grayline-district\",\n  \"type\": \"place\",\n  \"metadataYaml\": \"schemaVersion: narrative-facet/v1\\r\\nid: place.grayline-district\\r\\ntype: place\\r\\nname: Grayline District\\r\\nstatus: draft\\r\\ncanon: original\\r\\nera: red\\r\\nextension: {large: 9007199254740993, zero: -0, contract: custom/v8}\\r\\n# comment\\r\\nsource: source.grayline-notes\",\n  \"body\": \"# Grayline District\\r\\n\\r\\nThe transit authority controls the bridge. Residents depend on water deliveries.\\r\\nA blockade forces a choice between debt and a dangerous river crossing.\\r\\n\\r\\nSee [the water board](../factions/water-board.md). Source: source.grayline-notes, page 4.\\r\\n\\r\\nThe water board closes the bridge. 😀 Source: source.bridge-log, page 4.\\r\\n\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/router.ts",
+        "read",
+        "/tmp/world-implementation-IZH9Ud/workspace/world/places/historical.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "exit": 0,
+      "stdout": "{\n  \"contract\": \"narrative-facet/v1\",\n  \"id\": \"place.historical\",\n  \"type\": \"place\",\n  \"metadataYaml\": \"id: place.historical\\ntype: place\\nname: Grayline District\\nstatus: draft\\ncanon: original\\nera: red\",\n  \"body\": \"# Grayline District\\n\\nThe transit authority controls the bridge.\\n\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/router.ts",
+        "append-note",
+        "/tmp/world-implementation-IZH9Ud/hardlink.md",
+        "/tmp/world-implementation-IZH9Ud/note.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "exit": 1,
+      "stdout": "",
+      "stderr": "Artifact must be a regular, non-symlink, singly linked file.\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/router.ts",
+        "append-note",
+        "/tmp/world-implementation-IZH9Ud/immutable.md",
+        "/tmp/world-implementation-IZH9Ud/note.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "exit": 1,
+      "stdout": "",
+      "stderr": "Immutable artifact requires a historical reader; conversion is forbidden.\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/router.ts",
+        "append-note",
+        "/tmp/world-implementation-IZH9Ud/alias.md",
+        "/tmp/world-implementation-IZH9Ud/note.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "exit": 1,
+      "stdout": "",
+      "stderr": "Artifact must be a regular, non-symlink, singly linked file.\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/router.ts",
+        "append-note",
+        "/tmp/world-implementation-IZH9Ud/evidence/facet.md",
+        "/tmp/world-implementation-IZH9Ud/note.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "exit": 1,
+      "stdout": "",
+      "stderr": "Immutable artifact requires a historical reader; conversion is forbidden.\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/router.ts",
+        "read",
+        "/tmp/world-implementation-IZH9Ud/invalid-utf8.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "exit": 1,
+      "stdout": "",
+      "stderr": "World text must decode as lossless UTF-8.\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/router.ts",
+        "create",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/examples/historical-place.md",
+        "/tmp/world-implementation-IZH9Ud/workspace/world/places/legacy-copy.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "exit": 1,
+      "stdout": "",
+      "stderr": "Create requires an explicit produced contract; historical records remain read-only.\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/router.ts",
+        "create",
+        "/tmp/world-implementation-IZH9Ud/place.md",
+        "/tmp/world-implementation-IZH9Ud/workspace/world/places/first.md",
+        "/tmp/world-implementation-IZH9Ud/faction.md",
+        "/tmp/world-implementation-IZH9Ud/workspace/world/places/grayline-district.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "exit": 1,
+      "stdout": "",
+      "stderr": "A destination or its contract lock already exists.\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/router.ts",
+        "read",
+        "/tmp/world-implementation-IZH9Ud/workspace/world/places/grayline-district.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "exit": 0,
+      "stdout": "{\n  \"contract\": \"narrative-facet/v1\",\n  \"id\": \"place.grayline-district\",\n  \"type\": \"place\",\n  \"metadataYaml\": \"schemaVersion: narrative-facet/v1\\r\\nid: place.grayline-district\\r\\ntype: place\\r\\nname: Grayline District\\r\\nstatus: draft\\r\\ncanon: original\\r\\nera: red\\r\\nextension: {large: 9007199254740993, zero: -0, contract: custom/v8}\\r\\n# comment\\r\\nsource: source.grayline-notes\",\n  \"body\": \"# Grayline District\\r\\n\\r\\nThe transit authority controls the bridge. Residents depend on water deliveries.\\r\\nA blockade forces a choice between debt and a dangerous river crossing.\\r\\n\\r\\nSee [the water board](../factions/water-board.md). Source: source.grayline-notes, page 4.\\r\\n\\r\\nThe water board closes the bridge. 😀 Source: source.bridge-log, page 4.\\r\\n\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/router.ts",
+        "read",
+        "/tmp/world-implementation-IZH9Ud/workspace/world/places/historical.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "exit": 0,
+      "stdout": "{\n  \"contract\": \"narrative-facet/v1\",\n  \"id\": \"place.historical\",\n  \"type\": \"place\",\n  \"metadataYaml\": \"id: place.historical\\ntype: place\\nname: Grayline District\\nstatus: draft\\ncanon: original\\nera: red\",\n  \"body\": \"# Grayline District\\n\\nThe transit authority controls the bridge.\\n\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+        "reopen",
+        "/tmp/world-implementation-IZH9Ud/workspace",
+        "/tmp/world-implementation-IZH9Ud/workspace"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "exit": 0,
+      "stdout": "{\n  \"operation\": \"reopen\",\n  \"repository\": \"/tmp/world-implementation-IZH9Ud/workspace\",\n  \"alignment\": \"/tmp/world-implementation-IZH9Ud/workspace\",\n  \"facets\": [\n    {\n      \"path\": \"/tmp/world-implementation-IZH9Ud/workspace/timeline/grayline-district.md\",\n      \"contract\": \"narrative-facet/v1\"\n    },\n    {\n      \"path\": \"/tmp/world-implementation-IZH9Ud/workspace/world/places/historical.md\",\n      \"contract\": \"narrative-facet/v1\"\n    },\n    {\n      \"path\": \"/tmp/world-implementation-IZH9Ud/workspace/world/places/grayline-district.md\",\n      \"contract\": \"narrative-facet/v1\"\n    },\n    {\n      \"path\": \"/tmp/world-implementation-IZH9Ud/workspace/world/factions/grayline-district.md\",\n      \"contract\": \"narrative-facet/v1\"\n    },\n    {\n      \"path\": \"/tmp/world-implementation-IZH9Ud/workspace/world/technology/grayline-district.md\",\n      \"contract\": \"narrative-facet/v1\"\n    },\n    {\n      \"path\": \"/tmp/world-implementation-IZH9Ud/workspace/world/history/grayline-district.md\",\n      \"contract\": \"narrative-facet/v1\"\n    },\n    {\n      \"path\": \"/tmp/world-implementation-IZH9Ud/workspace/world/terms/grayline-district.md\",\n      \"contract\": \"narrative-facet/v1\"\n    }\n  ],\n  \"created\": [],\n  \"preserved\": [\n    \"/tmp/world-implementation-IZH9Ud/workspace/CONTEXT.md\",\n    \"/tmp/world-implementation-IZH9Ud/workspace/docs/agents/narrative-domain.md\",\n    \"/tmp/world-implementation-IZH9Ud/workspace/docs/agents/narrative-workflow.md\"\n  ],\n  \"missing\": [],\n  \"review\": \"Review authored anchor content and existing instruction pointers manually. No records were converted.\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "exit": 0,
+      "stdout": "{\n  \"manifest\": {\n    \"schemaVersion\": \"skill-contract-manifest/v1\",\n    \"produces\": [\n      \"narrative-facet/v1\"\n    ],\n    \"accepts\": [\n      \"narrative-facet/v1\"\n    ],\n    \"contracts\": {\n      \"narrative-facet/v1\": \"file:../narrative-repo-setup/references/narrative-facet-v1.schema.json\"\n    },\n    \"upgrades\": []\n  },\n  \"definitions\": {\n    \"narrative-facet/v1\": {\n      \"reference\": \"file:../narrative-repo-setup/references/narrative-facet-v1.schema.json\",\n      \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/references/narrative-facet-v1.schema.json\",\n      \"content\": \"{\\n  \\\"$schema\\\": \\\"http://json-schema.org/draft-07/schema#\\\",\\n  \\\"title\\\": \\\"Narrative facet v1\\\",\\n  \\\"description\\\": \\\"Common type-based facet frontmatter. Unversioned legacy facets use the same structural reader; setup never rewrites them. Specialist kind-based records retain their specialist owners.\\\",\\n  \\\"type\\\": \\\"object\\\",\\n  \\\"required\\\": [\\n    \\\"metadata\\\",\\n    \\\"body\\\"\\n  ],\\n  \\\"additionalProperties\\\": false,\\n  \\\"properties\\\": {\\n    \\\"metadata\\\": {\\n      \\\"type\\\": \\\"object\\\",\\n      \\\"required\\\": [\\n        \\\"id\\\",\\n        \\\"type\\\",\\n        \\\"name\\\",\\n        \\\"status\\\",\\n        \\\"canon\\\",\\n        \\\"era\\\"\\n      ],\\n      \\\"properties\\\": {\\n        \\\"schemaVersion\\\": {\\n          \\\"const\\\": \\\"narrative-facet/v1\\\"\\n        },\\n        \\\"schema\\\": false,\\n        \\\"schema_version\\\": false,\\n        \\\"contract\\\": false,\\n        \\\"contractVersion\\\": false,\\n        \\\"kind\\\": false,\\n        \\\"id\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"pattern\\\": \\\"^(story|character|place|faction|technology|history|term|event)\\\\\\\\.[a-z0-9]+(?:-[a-z0-9]+)*$\\\"\\n        },\\n        \\\"type\\\": {\\n          \\\"enum\\\": [\\n            \\\"story\\\",\\n            \\\"character\\\",\\n            \\\"place\\\",\\n            \\\"faction\\\",\\n            \\\"technology\\\",\\n            \\\"history\\\",\\n            \\\"term\\\",\\n            \\\"event\\\"\\n          ]\\n        },\\n        \\\"name\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n        },\\n        \\\"status\\\": {\\n          \\\"enum\\\": [\\n            \\\"draft\\\",\\n            \\\"active\\\",\\n            \\\"retired\\\",\\n            \\\"archived\\\"\\n          ]\\n        },\\n        \\\"canon\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n        },\\n        \\\"era\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n        }\\n      },\\n      \\\"additionalProperties\\\": true\\n    },\\n    \\\"body\\\": {\\n      \\\"type\\\": \\\"string\\\"\\n    }\\n  }\\n}\\n\"\n    }\n  },\n  \"procedures\": []\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/router.ts",
+        "append-note",
+        "/tmp/world-implementation-IZH9Ud/workspace/world/places/grayline-district.md",
+        "/tmp/world-implementation-IZH9Ud/note.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "exit": 0,
+      "stdout": "{\"artifact\":\"/tmp/world-implementation-IZH9Ud/workspace/world/places/grayline-district.md\",\"changed\":true,\"from\":\"narrative-facet/v1\",\"to\":\"narrative-facet/v1\",\"status\":\"completed\"}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/router.ts",
+        "append-note",
+        "/tmp/world-implementation-IZH9Ud/workspace/world/places/historical.md",
+        "/tmp/world-implementation-IZH9Ud/note.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "exit": 1,
+      "stdout": "",
+      "stderr": "Unversioned world facets are read-only; no identity conversion is declared.\n"
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "--format=",
+        "--name-only",
+        "HEAD"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "exit": 0,
+      "stdout": "mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json\nmise/conf.d/devtools-agent/bundles/writing/.claude-plugin/plugin.json\nmise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/SKILL.md\nmise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/contracts.json\nmise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/examples/current-place.md\nmise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/examples/historical-place.md\nmise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/owner.ts\nmise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/records.test.ts\nmise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/records.ts\nmise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/router.ts\n",
+      "stderr": ""
+    }
+  ]
+}

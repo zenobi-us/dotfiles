@@ -1,0 +1,131 @@
+{
+  "source_commit": "49ac8283dcd273f2e52e2cb72b3f8cf7179840ee",
+  "source_tree": "f600be930e082f3e3c37f29794ab7585d4fe71cf",
+  "changed_files": [
+    "mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json",
+    "mise/conf.d/devtools-agent/bundles/writing/.claude-plugin/plugin.json",
+    "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/SKILL.md",
+    "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/contracts.json",
+    "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/examples/current-place.md",
+    "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/examples/historical-place.md",
+    "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/owner.ts",
+    "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/records.test.ts",
+    "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/records.ts",
+    "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/router.ts"
+  ],
+  "source_sha256": {
+    "mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json": "6bb736422b5217fa2344bd5fafaa60ace7f435f05e809e009f07bff4be333d43",
+    "mise/conf.d/devtools-agent/bundles/writing/.claude-plugin/plugin.json": "fb62872e9fcf8c3752bf82f3251688affea58c32462642b213570a5d192310d2",
+    "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/SKILL.md": "3b2c724db24394577b2e86f81548c901ccea5e9543e94be6dbe4f0cf21dd06e0",
+    "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/contracts.json": "29ba4192a8841d4ad48aec82ba29e162d3f81f74c115692a3495ad96fe9ced84",
+    "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/examples/current-place.md": "bacebe19c2db55737d545390a12a5cfd0d76a044130c8c46bd11dd4b3b26e2c1",
+    "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/examples/historical-place.md": "cb981a65290a3f0b6ec3dc8a470cf55674b1ef7e4d4b049451251dbb90a1d096",
+    "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/owner.ts": "7c2e23c1cabc61aa70c5560660eeeb8668e3dbe800788b3eab726f752a1b85c1",
+    "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/records.test.ts": "5f51f54866b5b6266973e3ebde83ff77ff0ca236cac054b8a8db317a964a3f47",
+    "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/records.ts": "c1b124d5ed9bdd683f83a45dd97a94f3a51ce9b4ea47f5af689e4f2e6aa45f03",
+    "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/router.ts": "48b7a3d5be75d048d6564b767c1ccf905c1cf739ce5b05c2c4537b06ca18a554"
+  },
+  "checks": 56,
+  "post_commit_checks": {
+    "start_index": 49,
+    "count": 6
+  },
+  "regression": {
+    "passed": 9,
+    "failed": 0,
+    "assertions": 126
+  },
+  "recognized_types": [
+    "place",
+    "faction",
+    "technology",
+    "history",
+    "term",
+    "event"
+  ],
+  "consumer": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+  "contracts": {
+    "produces": [
+      "narrative-facet/v1"
+    ],
+    "accepts": [
+      "narrative-facet/v1"
+    ],
+    "upgrades": [],
+    "owner": "narrative-repo-setup"
+  },
+  "historical": {
+    "format": "Unversioned type-based YAML frontmatter from world-builder/SKILL.md#facet-storage before adoption.",
+    "acceptance": "Read-only; no creation, mutation or relabeling.",
+    "fixture": "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/examples/historical-place.md"
+  },
+  "limitations": [
+    "Package creation validates the whole plan before writes; runtime I/O failure is not transactional.",
+    "Existing project IDs and semantic lore consistency require the documented author review.",
+    "Initial direct-import tests failed because Bun test did not auto-install versioned dependencies; subprocess CLI regression tests pass."
+  ],
+  "cleanup": {
+    "lsp_mux": "Stopped through proc://omp.lsp.mux/kill; owned PID 169054.",
+    "retained": "Current agent PID 167769 and broker PID 169027 remain for parent scoped child closure; no raw process signals sent.",
+    "status": "pending",
+    "resources": {
+      "schemaVersion": "muxer-resources/v2",
+      "runId": "429dd799-05c8-4741-9441-70d3c94a480f",
+      "observedAt": "2026-12-03T23:29:09.037Z",
+      "processes": [
+        {
+          "pid": 167769,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "42912477",
+          "command": "omp",
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+          "state": "running"
+        },
+        {
+          "pid": 169027,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "42922717",
+          "command": "omp daemon brok",
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+          "state": "running"
+        },
+        {
+          "pid": 169054,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "42922723",
+          "command": "omp",
+          "parentPid": 169027,
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+          "state": "stopped"
+        },
+        {
+          "pid": 169744,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "42930050",
+          "command": "omp",
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+          "state": "running"
+        },
+        {
+          "pid": 183506,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "42958846",
+          "command": "bun",
+          "parentPid": 167769,
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+          "state": "stopped"
+        },
+        {
+          "pid": 184661,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "42962269",
+          "command": "bun",
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+          "state": "running"
+        }
+      ],
+      "shutdown": "pending"
+    }
+  },
+  "unresolved_questions": []
+}

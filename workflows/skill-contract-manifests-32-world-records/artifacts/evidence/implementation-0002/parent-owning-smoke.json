@@ -1,0 +1,251 @@
+{
+  "source_commit": "49ac8283dcd273f2e52e2cb72b3f8cf7179840ee",
+  "source_tree": "f600be930e082f3e3c37f29794ab7585d4fe71cf",
+  "commands": [
+    {
+      "argv": [
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+        "setup",
+        "/tmp/world-parent-smoke-0Np0jx/workspace",
+        "/tmp/world-parent-smoke-0Np0jx/workspace"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "stdout": "{\n  \"operation\": \"setup\",\n  \"repository\": \"/tmp/world-parent-smoke-0Np0jx/workspace\",\n  \"alignment\": \"/tmp/world-parent-smoke-0Np0jx/workspace\",\n  \"facets\": [],\n  \"created\": [\n    \"/tmp/world-parent-smoke-0Np0jx/workspace/characters\",\n    \"/tmp/world-parent-smoke-0Np0jx/workspace/stories\",\n    \"/tmp/world-parent-smoke-0Np0jx/workspace/timeline\",\n    \"/tmp/world-parent-smoke-0Np0jx/workspace/world/places\",\n    \"/tmp/world-parent-smoke-0Np0jx/workspace/world/factions\",\n    \"/tmp/world-parent-smoke-0Np0jx/workspace/world/technology\",\n    \"/tmp/world-parent-smoke-0Np0jx/workspace/world/history\",\n    \"/tmp/world-parent-smoke-0Np0jx/workspace/world/terms\",\n    \"/tmp/world-parent-smoke-0Np0jx/workspace/docs/adr\",\n    \"/tmp/world-parent-smoke-0Np0jx/workspace/CONTEXT.md\",\n    \"/tmp/world-parent-smoke-0Np0jx/workspace/docs/agents/narrative-domain.md\",\n    \"/tmp/world-parent-smoke-0Np0jx/workspace/docs/agents/narrative-workflow.md\",\n    \"/tmp/world-parent-smoke-0Np0jx/workspace/AGENTS.md\"\n  ],\n  \"preserved\": [],\n  \"missing\": [\n    \"/tmp/world-parent-smoke-0Np0jx/workspace/CONTEXT.md\",\n    \"/tmp/world-parent-smoke-0Np0jx/workspace/docs/agents/narrative-domain.md\",\n    \"/tmp/world-parent-smoke-0Np0jx/workspace/docs/agents/narrative-workflow.md\"\n  ],\n  \"review\": \"Review authored anchor content and existing instruction pointers manually. No records were converted.\"\n}\n",
+      "stderr": "",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/router.ts",
+        "create",
+        "/tmp/world-parent-smoke-0Np0jx/drafts/place.md",
+        "/tmp/world-parent-smoke-0Np0jx/workspace/world/places/parent-waterworks.md",
+        "/tmp/world-parent-smoke-0Np0jx/drafts/technology.md",
+        "/tmp/world-parent-smoke-0Np0jx/workspace/world/technology/parent-pump.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "stdout": "{\"created\":[{\"path\":\"/tmp/world-parent-smoke-0Np0jx/workspace/world/places/parent-waterworks.md\",\"id\":\"place.parent-waterworks\",\"contract\":\"narrative-facet/v1\"},{\"path\":\"/tmp/world-parent-smoke-0Np0jx/workspace/world/technology/parent-pump.md\",\"id\":\"technology.parent-pump\",\"contract\":\"narrative-facet/v1\"}]}\n",
+      "stderr": "",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/router.ts",
+        "read",
+        "/tmp/world-parent-smoke-0Np0jx/workspace/world/places/parent-waterworks.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "stdout": "{\n  \"contract\": \"narrative-facet/v1\",\n  \"id\": \"place.parent-waterworks\",\n  \"type\": \"place\",\n  \"metadataYaml\": \"schemaVersion: narrative-facet/v1\\r\\nid: place.parent-waterworks\\r\\ntype: place\\r\\nname: Parent Waterworks\\r\\nstatus: draft\\r\\ncanon: original\\r\\nera: red\\r\\nsource: source.water-board\\r\\nunknownCount: 9007199254740993 # retain numeric lexeme\\r\\nnegativeZero: -0\",\n  \"body\": \"# Parent Waterworks\\r\\n\\r\\nThe water board controls the river. Debt threatens delivery.\\r\\nSee [the pump](../technology/parent-pump.md), source.water-board page 4.\\r\\n\"\n}\n",
+      "stderr": "",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+        "reopen",
+        "/tmp/world-parent-smoke-0Np0jx/workspace",
+        "/tmp/world-parent-smoke-0Np0jx/workspace"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "stdout": "{\n  \"operation\": \"reopen\",\n  \"repository\": \"/tmp/world-parent-smoke-0Np0jx/workspace\",\n  \"alignment\": \"/tmp/world-parent-smoke-0Np0jx/workspace\",\n  \"facets\": [\n    {\n      \"path\": \"/tmp/world-parent-smoke-0Np0jx/workspace/world/places/parent-waterworks.md\",\n      \"contract\": \"narrative-facet/v1\"\n    },\n    {\n      \"path\": \"/tmp/world-parent-smoke-0Np0jx/workspace/world/technology/parent-pump.md\",\n      \"contract\": \"narrative-facet/v1\"\n    }\n  ],\n  \"created\": [],\n  \"preserved\": [\n    \"/tmp/world-parent-smoke-0Np0jx/workspace/CONTEXT.md\",\n    \"/tmp/world-parent-smoke-0Np0jx/workspace/docs/agents/narrative-domain.md\",\n    \"/tmp/world-parent-smoke-0Np0jx/workspace/docs/agents/narrative-workflow.md\"\n  ],\n  \"missing\": [],\n  \"review\": \"Review authored anchor content and existing instruction pointers manually. No records were converted.\"\n}\n",
+      "stderr": "",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/router.ts",
+        "append-note",
+        "/tmp/world-parent-smoke-0Np0jx/workspace/world/places/parent-waterworks.md",
+        "/tmp/world-parent-smoke-0Np0jx/drafts/note.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "stdout": "{\"artifact\":\"/tmp/world-parent-smoke-0Np0jx/workspace/world/places/parent-waterworks.md\",\"changed\":true,\"from\":\"narrative-facet/v1\",\"to\":\"narrative-facet/v1\",\"status\":\"completed\"}\n",
+      "stderr": "",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/router.ts",
+        "read",
+        "/tmp/world-parent-smoke-0Np0jx/workspace/world/places/parent-waterworks.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "stdout": "{\n  \"contract\": \"narrative-facet/v1\",\n  \"id\": \"place.parent-waterworks\",\n  \"type\": \"place\",\n  \"metadataYaml\": \"schemaVersion: narrative-facet/v1\\r\\nid: place.parent-waterworks\\r\\ntype: place\\r\\nname: Parent Waterworks\\r\\nstatus: draft\\r\\ncanon: original\\r\\nera: red\\r\\nsource: source.water-board\\r\\nunknownCount: 9007199254740993 # retain numeric lexeme\\r\\nnegativeZero: -0\",\n  \"body\": \"# Parent Waterworks\\r\\n\\r\\nThe water board controls the river. Debt threatens delivery.\\r\\nSee [the pump](../technology/parent-pump.md), source.water-board page 4.\\r\\n\\r\\nThe water board closes the bridge. Source: source.water-board, page 5. 🜁\\r\\n\"\n}\n",
+      "stderr": "",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/router.ts",
+        "upgrade",
+        "/tmp/world-parent-smoke-0Np0jx/workspace/world/places/parent-waterworks.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "stdout": "{\"artifact\":\"/tmp/world-parent-smoke-0Np0jx/workspace/world/places/parent-waterworks.md\",\"changed\":false,\"from\":\"narrative-facet/v1\",\"to\":\"narrative-facet/v1\",\"status\":\"completed\"}\n",
+      "stderr": "",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/router.ts",
+        "read",
+        "/tmp/world-parent-smoke-0Np0jx/workspace/world/places/historical-place.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "stdout": "{\n  \"contract\": \"narrative-facet/v1\",\n  \"id\": \"place.grayline-district\",\n  \"type\": \"place\",\n  \"metadataYaml\": \"id: place.grayline-district\\ntype: place\\nname: Grayline District\\nstatus: draft\\ncanon: original\\nera: red\",\n  \"body\": \"# Grayline District\\n\\nThe transit authority controls the bridge.\\n\"\n}\n",
+      "stderr": "",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/router.ts",
+        "append-note",
+        "/tmp/world-parent-smoke-0Np0jx/workspace/world/places/historical-place.md",
+        "/tmp/world-parent-smoke-0Np0jx/drafts/note.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "stdout": "",
+      "stderr": "Unversioned world facets are read-only; no identity conversion is declared.\n",
+      "exit_code": 1
+    },
+    {
+      "argv": [
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/router.ts",
+        "upgrade",
+        "/tmp/world-parent-smoke-0Np0jx/workspace/world/places/historical-place.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "stdout": "{\"artifact\":\"/tmp/world-parent-smoke-0Np0jx/workspace/world/places/historical-place.md\",\"changed\":false,\"from\":\"narrative-facet/v1\",\"to\":\"narrative-facet/v1\",\"status\":\"completed\"}\n",
+      "stderr": "",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/router.ts",
+        "create",
+        "/tmp/world-parent-smoke-0Np0jx/drafts/first.md",
+        "/tmp/world-parent-smoke-0Np0jx/workspace/world/places/atomic-probe.md",
+        "/tmp/world-parent-smoke-0Np0jx/drafts/unknown.md",
+        "/tmp/world-parent-smoke-0Np0jx/workspace/world/technology/unknown.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "stdout": "",
+      "stderr": "Unknown explicit world contract; legacy fallback is forbidden.\n",
+      "exit_code": 1
+    },
+    {
+      "argv": [
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/router.ts",
+        "create",
+        "/tmp/world-parent-smoke-0Np0jx/drafts/first.md",
+        "/tmp/world-parent-smoke-0Np0jx/workspace/world/places/atomic-probe.md",
+        "/tmp/world-parent-smoke-0Np0jx/drafts/technology.md",
+        "/tmp/world-parent-smoke-0Np0jx/workspace/world/places/parent-waterworks.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "stdout": "",
+      "stderr": "A destination or its contract lock already exists.\n",
+      "exit_code": 1
+    },
+    {
+      "argv": [
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/router.ts",
+        "read",
+        "/tmp/world-parent-smoke-0Np0jx/drafts/dual.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "stdout": "",
+      "stderr": "Unsupported reserved identity field; preserve the source.\n",
+      "exit_code": 1
+    },
+    {
+      "argv": [
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/router.ts",
+        "append-note",
+        "/tmp/world-parent-smoke-0Np0jx/drafts/dual.md",
+        "/tmp/world-parent-smoke-0Np0jx/drafts/note.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "stdout": "",
+      "stderr": "Unsupported reserved identity field; preserve the source.\n",
+      "exit_code": 1
+    },
+    {
+      "argv": [
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/router.ts",
+        "append-note",
+        "/tmp/world-parent-smoke-0Np0jx/workspace/world/places/parent-waterworks.md",
+        "/tmp/world-parent-smoke-0Np0jx/drafts/malformed.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "stdout": "",
+      "stderr": "note must be a nonblank, well-formed Unicode string; no other fields are accepted.\n",
+      "exit_code": 1
+    },
+    {
+      "argv": [
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+        "reopen",
+        "/tmp/world-parent-smoke-0Np0jx/workspace",
+        "/tmp/world-parent-smoke-0Np0jx/workspace"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "stdout": "{\n  \"operation\": \"reopen\",\n  \"repository\": \"/tmp/world-parent-smoke-0Np0jx/workspace\",\n  \"alignment\": \"/tmp/world-parent-smoke-0Np0jx/workspace\",\n  \"facets\": [\n    {\n      \"path\": \"/tmp/world-parent-smoke-0Np0jx/workspace/world/places/historical-place.md\",\n      \"contract\": \"narrative-facet/v1\"\n    },\n    {\n      \"path\": \"/tmp/world-parent-smoke-0Np0jx/workspace/world/places/parent-waterworks.md\",\n      \"contract\": \"narrative-facet/v1\"\n    },\n    {\n      \"path\": \"/tmp/world-parent-smoke-0Np0jx/workspace/world/technology/parent-pump.md\",\n      \"contract\": \"narrative-facet/v1\"\n    }\n  ],\n  \"created\": [],\n  \"preserved\": [\n    \"/tmp/world-parent-smoke-0Np0jx/workspace/CONTEXT.md\",\n    \"/tmp/world-parent-smoke-0Np0jx/workspace/docs/agents/narrative-domain.md\",\n    \"/tmp/world-parent-smoke-0Np0jx/workspace/docs/agents/narrative-workflow.md\"\n  ],\n  \"missing\": [],\n  \"review\": \"Review authored anchor content and existing instruction pointers manually. No records were converted.\"\n}\n",
+      "stderr": "",
+      "exit_code": 0
+    }
+  ],
+  "assertions": [
+    "Current place creation preserves BOM, CRLF, metadata and lore bytes",
+    "Multi-facet package creation preserves technology and linked institution/conflict content",
+    "Public current read reports authoritative shared identity separately and preserves metadata lexemes",
+    "Unchanged owning workspace consumer explicitly recognises both linked produced facets",
+    "Authorised additive consequence retains every existing byte, source relationship and valid supplementary Unicode",
+    "Current upgrade preflight is an exact no-op",
+    "Genuinely documented unversioned historical facet remains publicly readable",
+    "Historical additive change refuses and accepted-family upgrade preflight preserves the original historical bytes",
+    "Unknown identity in later package input refuses before any destination changes",
+    "Existing later destination refuses before any earlier creation",
+    "Conflicting secondary schema identity refuses read and mutation without source changes",
+    "Malformed Unicode consequence refuses instead of silently losing input",
+    "Shared consumer explicitly recognises current updated and genuine historical world facets together",
+    "Final current/historical workspace reopen preserves every existing byte"
+  ],
+  "harness_adjustments": [
+    {
+      "failure": "Initial harness searched workspace output for IDs although the public consumer reports recognised paths and contract families.",
+      "observed_fields": [
+        "facets[].path",
+        "facets[].contract"
+      ],
+      "correction": "Assert exact recognised paths and narrative-facet/v1; retain the original command output."
+    },
+    {
+      "failure": "Harness expected a historical upgrade refusal although the accepted unversioned record already belongs to narrative-facet/v1.",
+      "observed": {
+        "artifact": "/tmp/world-parent-smoke-0Np0jx/workspace/world/places/historical-place.md",
+        "changed": false,
+        "from": "narrative-facet/v1",
+        "to": "narrative-facet/v1",
+        "status": "completed"
+      },
+      "correction": "Verify the documented accepted-family preflight is a no-op; do not invent a conversion or demand a new refusal."
+    }
+  ]
+}

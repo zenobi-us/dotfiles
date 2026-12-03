@@ -1,0 +1,34 @@
+{
+  "byteProof": [
+    {
+      "operation": "read",
+      "before": "c488b928c59ab046ea527788bbac708a2eaa9fa606324da3ec294546c708816f",
+      "after": "c488b928c59ab046ea527788bbac708a2eaa9fa606324da3ec294546c708816f",
+      "equal": true
+    },
+    {
+      "operation": "read",
+      "before": "56803fc4c2e4825c0f05a9c74f6c0f19a6662bab13e044843668d83338054096",
+      "after": "56803fc4c2e4825c0f05a9c74f6c0f19a6662bab13e044843668d83338054096",
+      "equal": true
+    },
+    {
+      "operation": "refused-write",
+      "path": "hardlink.md",
+      "before": "c488b928c59ab046ea527788bbac708a2eaa9fa606324da3ec294546c708816f",
+      "after": "c488b928c59ab046ea527788bbac708a2eaa9fa606324da3ec294546c708816f",
+      "equal": true
+    },
+    {
+      "operation": "refused-write",
+      "path": "immutable.md",
+      "before": "a707308b031ee4d5a5b010d3adb5956f03741e6ab98e2c75ecfcf2c5a800a913",
+      "after": "a707308b031ee4d5a5b010d3adb5956f03741e6ab98e2c75ecfcf2c5a800a913",
+      "equal": true
+    }
+  ],
+  "allExact": true,
+  "packagePreflight": "Invalid later source, duplicate destination and occupied later destination all leave every destination unchanged.",
+  "currentOutput": "c488b928c59ab046ea527788bbac708a2eaa9fa606324da3ec294546c708816f",
+  "historicalOutput": "56803fc4c2e4825c0f05a9c74f6c0f19a6662bab13e044843668d83338054096"
+}
