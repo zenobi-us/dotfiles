@@ -1,0 +1,168 @@
+{
+  "source_commit": "37f3d4cfa9967ac4dc144579e7a6379d59256abc",
+  "source_tree": "4844d77cd0b3c48ed91786e199b4520bcbd63495",
+  "commands": [
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+        "setup",
+        "/tmp/manifest-goal-dwWMbC/parent-smoke-30-aY2boE/source",
+        "/tmp/manifest-goal-dwWMbC/parent-smoke-30-aY2boE/alignment"
+      ],
+      "cwd": "/tmp/manifest-goal-dwWMbC/parent-smoke-30-aY2boE",
+      "stdout": "{\n  \"operation\": \"setup\",\n  \"repository\": \"/tmp/manifest-goal-dwWMbC/parent-smoke-30-aY2boE/source\",\n  \"alignment\": \"/tmp/manifest-goal-dwWMbC/parent-smoke-30-aY2boE/alignment\",\n  \"facets\": [],\n  \"created\": [\n    \"/tmp/manifest-goal-dwWMbC/parent-smoke-30-aY2boE/source/characters\",\n    \"/tmp/manifest-goal-dwWMbC/parent-smoke-30-aY2boE/source/stories\",\n    \"/tmp/manifest-goal-dwWMbC/parent-smoke-30-aY2boE/source/timeline\",\n    \"/tmp/manifest-goal-dwWMbC/parent-smoke-30-aY2boE/source/world/places\",\n    \"/tmp/manifest-goal-dwWMbC/parent-smoke-30-aY2boE/source/world/factions\",\n    \"/tmp/manifest-goal-dwWMbC/parent-smoke-30-aY2boE/source/world/technology\",\n    \"/tmp/manifest-goal-dwWMbC/parent-smoke-30-aY2boE/source/world/history\",\n    \"/tmp/manifest-goal-dwWMbC/parent-smoke-30-aY2boE/source/world/terms\",\n    \"/tmp/manifest-goal-dwWMbC/parent-smoke-30-aY2boE/alignment/docs/adr\",\n    \"/tmp/manifest-goal-dwWMbC/parent-smoke-30-aY2boE/alignment/docs/agents/narrative-domain.md\",\n    \"/tmp/manifest-goal-dwWMbC/parent-smoke-30-aY2boE/alignment/docs/agents/narrative-workflow.md\",\n    \"/tmp/manifest-goal-dwWMbC/parent-smoke-30-aY2boE/source/AGENTS.md\"\n  ],\n  \"preserved\": [\n    \"/tmp/manifest-goal-dwWMbC/parent-smoke-30-aY2boE/alignment/CONTEXT.md\"\n  ],\n  \"missing\": [\n    \"/tmp/manifest-goal-dwWMbC/parent-smoke-30-aY2boE/alignment/docs/agents/narrative-domain.md\",\n    \"/tmp/manifest-goal-dwWMbC/parent-smoke-30-aY2boE/alignment/docs/agents/narrative-workflow.md\"\n  ],\n  \"review\": \"Review authored anchor content and existing instruction pointers manually. No records were converted.\"\n}\n",
+      "stderr": "",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+        "reopen",
+        "/tmp/manifest-goal-dwWMbC/parent-smoke-30-aY2boE/source",
+        "/tmp/manifest-goal-dwWMbC/parent-smoke-30-aY2boE/alignment"
+      ],
+      "cwd": "/tmp/manifest-goal-dwWMbC/parent-smoke-30-aY2boE",
+      "stdout": "{\n  \"operation\": \"reopen\",\n  \"repository\": \"/tmp/manifest-goal-dwWMbC/parent-smoke-30-aY2boE/source\",\n  \"alignment\": \"/tmp/manifest-goal-dwWMbC/parent-smoke-30-aY2boE/alignment\",\n  \"facets\": [\n    {\n      \"path\": \"/tmp/manifest-goal-dwWMbC/parent-smoke-30-aY2boE/source/world/places/archive.md\",\n      \"contract\": \"narrative-facet/v1\"\n    }\n  ],\n  \"created\": [],\n  \"preserved\": [\n    \"/tmp/manifest-goal-dwWMbC/parent-smoke-30-aY2boE/alignment/CONTEXT.md\",\n    \"/tmp/manifest-goal-dwWMbC/parent-smoke-30-aY2boE/alignment/docs/agents/narrative-domain.md\",\n    \"/tmp/manifest-goal-dwWMbC/parent-smoke-30-aY2boE/alignment/docs/agents/narrative-workflow.md\"\n  ],\n  \"missing\": [],\n  \"review\": \"Review authored anchor content and existing instruction pointers manually. No records were converted.\"\n}\n",
+      "stderr": "",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+        "reopen",
+        "/tmp/manifest-goal-dwWMbC/parent-smoke-30-aY2boE/source",
+        "/tmp/manifest-goal-dwWMbC/parent-smoke-30-aY2boE/alignment"
+      ],
+      "cwd": "/tmp/manifest-goal-dwWMbC/parent-smoke-30-aY2boE",
+      "stdout": "{\n  \"operation\": \"reopen\",\n  \"repository\": \"/tmp/manifest-goal-dwWMbC/parent-smoke-30-aY2boE/source\",\n  \"alignment\": \"/tmp/manifest-goal-dwWMbC/parent-smoke-30-aY2boE/alignment\",\n  \"facets\": [\n    {\n      \"path\": \"/tmp/manifest-goal-dwWMbC/parent-smoke-30-aY2boE/source/world/places/archive.md\",\n      \"contract\": \"narrative-facet/v1\"\n    }\n  ],\n  \"created\": [],\n  \"preserved\": [\n    \"/tmp/manifest-goal-dwWMbC/parent-smoke-30-aY2boE/alignment/CONTEXT.md\",\n    \"/tmp/manifest-goal-dwWMbC/parent-smoke-30-aY2boE/alignment/docs/agents/narrative-domain.md\",\n    \"/tmp/manifest-goal-dwWMbC/parent-smoke-30-aY2boE/alignment/docs/agents/narrative-workflow.md\"\n  ],\n  \"missing\": [],\n  \"review\": \"Review authored anchor content and existing instruction pointers manually. No records were converted.\"\n}\n",
+      "stderr": "",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+        "setup",
+        "/tmp/manifest-goal-dwWMbC/parent-smoke-30-aY2boE/source",
+        "/tmp/manifest-goal-dwWMbC/parent-smoke-30-aY2boE/alignment"
+      ],
+      "cwd": "/tmp/manifest-goal-dwWMbC/parent-smoke-30-aY2boE",
+      "stdout": "",
+      "stderr": "Unknown explicit facet contract; preserve the workspace.\n",
+      "exit_code": 1
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+        "reopen",
+        "/tmp/manifest-goal-dwWMbC/parent-smoke-30-aY2boE/source",
+        "/tmp/manifest-goal-dwWMbC/parent-smoke-30-aY2boE/alignment"
+      ],
+      "cwd": "/tmp/manifest-goal-dwWMbC/parent-smoke-30-aY2boE",
+      "stdout": "",
+      "stderr": "Unknown explicit facet contract; preserve the workspace.\n",
+      "exit_code": 1
+    }
+  ],
+  "checks": [
+    {
+      "scenario": "new setup creates missing anchors and preserves exact handwritten context",
+      "passed": true
+    },
+    {
+      "scenario": "current facet reopen preserves complete source/alignment trees including unknown numeric metadata and prose",
+      "passed": true
+    },
+    {
+      "scenario": "genuine unversioned common facet is accepted without conversion or workspace mutation",
+      "passed": true
+    },
+    {
+      "scenario": "setup refuses unknown facet identity without recreating missing anchor or changing either workspace tree",
+      "passed": true
+    },
+    {
+      "scenario": "reopen refuses unknown facet identity without recreating missing anchor or changing either workspace tree",
+      "passed": true
+    }
+  ],
+  "final_preservation_snapshot": {
+    "source/": {
+      "kind": "directory"
+    },
+    "source/AGENTS.md": {
+      "kind": "file",
+      "sha256": "2af6dfafad184d3c2e50889bd1010f067f41348c520a99539115013b67c97c06"
+    },
+    "source/characters/": {
+      "kind": "directory"
+    },
+    "source/stories/": {
+      "kind": "directory"
+    },
+    "source/timeline/": {
+      "kind": "directory"
+    },
+    "source/world/": {
+      "kind": "directory"
+    },
+    "source/world/factions/": {
+      "kind": "directory"
+    },
+    "source/world/history/": {
+      "kind": "directory"
+    },
+    "source/world/places/": {
+      "kind": "directory"
+    },
+    "source/world/places/archive.md": {
+      "kind": "file",
+      "sha256": "7e093a74d20c5295317519b6134b2abad2eecd93615315ebd6349f70825b49c2"
+    },
+    "source/world/technology/": {
+      "kind": "directory"
+    },
+    "source/world/terms/": {
+      "kind": "directory"
+    },
+    "alignment/": {
+      "kind": "directory"
+    },
+    "alignment/CONTEXT.md": {
+      "kind": "file",
+      "sha256": "7b41bc5876c22ec6b42b9b2476033a3bfcbfcecbec86d4366df10a2d248e5021"
+    },
+    "alignment/docs/": {
+      "kind": "directory"
+    },
+    "alignment/docs/adr/": {
+      "kind": "directory"
+    },
+    "alignment/docs/agents/": {
+      "kind": "directory"
+    },
+    "alignment/docs/agents/narrative-domain.md": {
+      "kind": "file",
+      "sha256": "23dc35f7ec537717353403c2644d07c6d18f8d765c2b567f66e393baa2019358"
+    }
+  }
+}
