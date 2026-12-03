@@ -1,0 +1,106 @@
+{
+  "source_commit": "aa1735fa895a3ea123ce3b40ea74fda999c7ca35",
+  "source_tree": "b79b373bf77305a8b88b18e2ffbe101e39536b4a",
+  "commands": [
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-29-faction-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/scripts/router.ts",
+        "read",
+        "/tmp/faction-parent-smoke-KFahZS/historical.md"
+      ],
+      "cwd": "/tmp/faction-parent-smoke-KFahZS",
+      "stdout": "{\n  \"contract\": \"faction-record/v1\",\n  \"metadataYaml\": \"id: faction.grayline-compact\\nkind: faction\\nname: Grayline Compact\\nstatus: draft\\ncanon: original\\nera: red\\nresources:\\n  - Canal tolls; repairs depend on local crews.\\nrelationships:\\n  - target: faction.river-guild\\n    direction: ally\\n    reason: Shared access to repair docks.\\n    until: The winter crossing reopens.\\nagenda:\\n  public: Keep the canal open.\\n  private: Control the repair contracts.\\nrepresentatives:\\n  - name: Kera\\n    goal: Secure a repair crew.\\n    status: elected speaker\\nsource_refs:\\n  - compact-notes: council ledger, page 4\\ncustom:\\n  ledger: 9007199254740993\\n  balance: -0\\n  contract: not-an-identity-at-this-depth\",\n  \"body\": \"# Grayline Compact\\n\\nThe speaker offers dock access in exchange for a repair crew.\\n\\n## Internal interests\\n\\nToll keepers want stable fees. Repair crews want independent contracts.\\n\\n## Source and continuity notes\\n\\nOriginal project material. Related faction: faction.river-guild (missing dependency).\\n\"\n}\n",
+      "stderr": "",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-29-faction-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/scripts/router.ts",
+        "append-note",
+        "/tmp/faction-parent-smoke-KFahZS/historical.md",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-29-faction-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/examples/append-note.json"
+      ],
+      "cwd": "/tmp/faction-parent-smoke-KFahZS",
+      "stdout": "{\"artifact\":\"/tmp/faction-parent-smoke-KFahZS/historical.md\",\"changed\":true,\"from\":\"faction-record/v1\",\"to\":\"faction-record/v2\",\"status\":\"completed\"}\n",
+      "stderr": "",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-29-faction-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/scripts/router.ts",
+        "read",
+        "/tmp/faction-parent-smoke-KFahZS/historical.md"
+      ],
+      "cwd": "/tmp/faction-parent-smoke-KFahZS",
+      "stdout": "{\n  \"contract\": \"faction-record/v2\",\n  \"metadataYaml\": \"schemaVersion: faction-record/v2\\nid: faction.grayline-compact\\nkind: faction\\nname: Grayline Compact\\nstatus: draft\\ncanon: original\\nera: red\\nresources:\\n  - Canal tolls; repairs depend on local crews.\\nrelationships:\\n  - target: faction.river-guild\\n    direction: ally\\n    reason: Shared access to repair docks.\\n    until: The winter crossing reopens.\\nagenda:\\n  public: Keep the canal open.\\n  private: Control the repair contracts.\\nrepresentatives:\\n  - name: Kera\\n    goal: Secure a repair crew.\\n    status: elected speaker\\nsource_refs:\\n  - compact-notes: council ledger, page 4\\ncustom:\\n  ledger: 9007199254740993\\n  balance: -0\\n  contract: not-an-identity-at-this-depth\",\n  \"body\": \"# Grayline Compact\\n\\nThe speaker offers dock access in exchange for a repair crew.\\n\\n## Internal interests\\n\\nToll keepers want stable fees. Repair crews want independent contracts.\\n\\n## Source and continuity notes\\n\\nOriginal project material. Related faction: faction.river-guild (missing dependency).\\n\\n## Approved consequence\\n\\nThe river guild suspends dock access until the repair crew returns.\\n\"\n}\n",
+      "stderr": "",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-29-faction-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/scripts/router.ts",
+        "create",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-29-faction-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/examples/current.md",
+        "/tmp/faction-parent-smoke-KFahZS/current.md"
+      ],
+      "cwd": "/tmp/faction-parent-smoke-KFahZS",
+      "stdout": "{\"created\":\"/tmp/faction-parent-smoke-KFahZS/current.md\",\"contract\":\"faction-record/v2\"}\n",
+      "stderr": "",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-29-faction-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/scripts/router.ts",
+        "upgrade",
+        "/tmp/faction-parent-smoke-KFahZS/current.md"
+      ],
+      "cwd": "/tmp/faction-parent-smoke-KFahZS",
+      "stdout": "{\"artifact\":\"/tmp/faction-parent-smoke-KFahZS/current.md\",\"changed\":false,\"from\":\"faction-record/v2\",\"to\":\"faction-record/v2\",\"status\":\"completed\"}\n",
+      "stderr": "",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-29-faction-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/scripts/router.ts",
+        "append-note",
+        "/tmp/faction-parent-smoke-KFahZS/unsupported.md",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-29-faction-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/examples/append-note.json"
+      ],
+      "cwd": "/tmp/faction-parent-smoke-KFahZS",
+      "stdout": "",
+      "stderr": "Unsupported explicit contract identifier; legacy detection is forbidden.\n",
+      "exit_code": 1
+    }
+  ],
+  "checks": [
+    "Historical read preserved bytes",
+    "Authorised historical append inserted only identity and approved note; full YAML relationships/resources/agendas/extensions and authored body preserved",
+    "Current creation passed",
+    "Explicit current upgrade preserved bytes",
+    "Unsupported explicit version refused append and preserved bytes"
+  ]
+}

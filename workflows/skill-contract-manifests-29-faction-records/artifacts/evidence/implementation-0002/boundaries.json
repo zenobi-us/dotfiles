@@ -1,0 +1,52 @@
+{
+  "source_commit": "aa1735fa895a3ea123ce3b40ea74fda999c7ca35",
+  "source_tree": "b79b373bf77305a8b88b18e2ffbe101e39536b4a",
+  "owner_request": "owner-request-12",
+  "assessment": "workflows/skill-contract-manifests-18-manifest-coverage/artifacts/evidence/manifest-coverage-recovery-0006/owner-requests.json",
+  "assessment_source_commit": "32f03b1de98d9a5de018ab21106e22fbc6395c65",
+  "owner_evidence": [
+    "SKILL.md#facet-storage",
+    "SKILL.md#faction-design-model",
+    "references/social-status-and-agenda.md"
+  ],
+  "consumer_evidence": [
+    "world-builder/SKILL.md: Hand off faction depth",
+    "character-designer/SKILL.md: related facets and factions",
+    "continuity-keeper/SKILL.md: directed/time-bound faction relationships and public/private relationships",
+    "narrative-session-recorder/SKILL.md: linked faction consequences"
+  ],
+  "produces": [
+    "faction-record/v2"
+  ],
+  "accepts": [
+    "faction-record/v1",
+    "faction-record/v2"
+  ],
+  "historical_scope": "Only the pre-existing unversioned fallback YAML example. No invented structured agendas.",
+  "preservation": "Exact source YAML and body; conversion inserts one identity line; append-note appends only approved text.",
+  "changed_files": [
+    "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/SKILL.md",
+    "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/contracts.json",
+    "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/examples/append-note.json",
+    "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/examples/current.md",
+    "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/examples/historical.md",
+    "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/references/faction-record-v1.schema.json",
+    "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/references/faction-record-v2.schema.json",
+    "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/references/records.md",
+    "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/references/upgrade-faction-v1-v2.txt",
+    "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/scripts/owner.ts",
+    "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/scripts/records.test.ts",
+    "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/scripts/records.ts",
+    "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/scripts/router.ts",
+    "mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json",
+    "mise/conf.d/devtools-agent/bundles/writing/.claude-plugin/plugin.json"
+  ],
+  "unresolved_questions": [],
+  "hook_changes": {
+    "version": "0.1.8",
+    "paths": [
+      "mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json",
+      "mise/conf.d/devtools-agent/bundles/writing/.claude-plugin/plugin.json"
+    ]
+  }
+}
