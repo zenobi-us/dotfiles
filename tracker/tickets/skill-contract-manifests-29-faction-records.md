@@ -7,7 +7,7 @@ sequence: 29
 title: Adopt contracts in faction records
 triage: ready-for-agent
 type: enhancement
-work_status: "claimed"
+work_status: "completed"
 ---
 
 ## What to build
@@ -18,12 +18,12 @@ Implement this owner-specific slice under the existing initiative. Preserve its 
 
 ## Acceptance criteria
 
-- [ ] Identify consumed faction fields, status and agenda relationships, facet-storage conventions, and consumers. Exempt ordinary narrative prose.
-- [ ] Define applicable authoritative contracts, validators, compatibility rules, and separate produces and accepts declarations.
-- [ ] Update faction record creation, reading, and authorised changes together. Preserve relationships, resources, agendas, source references, and unrelated fields.
-- [ ] Exercise actual operations against current and supported historical fixtures. Reject ambiguous, unsupported, or lossy changes without mutation.
-- [ ] Declare actual produced and accepted contracts independently. Resolve every declaration through the public manifest validator. Do not invent a competing shared or external definition.
-- [ ] Update the owning guidance and examples with the delivered behaviour. Keep ordinary prose and opaque assets exempt unless actual consumers rely on their structure.
+- [x] Identify consumed faction fields, status and agenda relationships, facet-storage conventions, and consumers. Exempt ordinary narrative prose.
+- [x] Define applicable authoritative contracts, validators, compatibility rules, and separate produces and accepts declarations.
+- [x] Update faction record creation, reading, and authorised changes together. Preserve relationships, resources, agendas, source references, and unrelated fields.
+- [x] Exercise actual operations against current and supported historical fixtures. Reject ambiguous, unsupported, or lossy changes without mutation.
+- [x] Declare actual produced and accepted contracts independently. Resolve every declaration through the public manifest validator. Do not invent a competing shared or external definition.
+- [x] Update the owning guidance and examples with the delivered behaviour. Keep ordinary prose and opaque assets exempt unless actual consumers rely on their structure.
 
 ## Scope boundaries
 
