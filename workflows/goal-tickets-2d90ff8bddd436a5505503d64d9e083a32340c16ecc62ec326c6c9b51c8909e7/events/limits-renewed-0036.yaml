@@ -1,0 +1,79 @@
+{
+  "schemaVersion": "worktree-goal/v2",
+  "run_id": "manifests-blockers-20261203-01a236ca",
+  "repository": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+  "workflow": {
+    "store": "repository",
+    "root": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7"
+  },
+  "initiative_ref": null,
+  "frozen_ticket_refs": [
+    "tracker/tickets/skill-contract-manifests-20-godot-session-decision.md",
+    "tracker/tickets/skill-contract-manifests-26-canon-records.md",
+    "tracker/tickets/skill-contract-manifests-27-character-records.md",
+    "tracker/tickets/skill-contract-manifests-28-continuity-records.md",
+    "tracker/tickets/skill-contract-manifests-29-faction-records.md",
+    "tracker/tickets/skill-contract-manifests-30-narrative-workspace.md",
+    "tracker/tickets/skill-contract-manifests-31-story-records.md",
+    "tracker/tickets/skill-contract-manifests-32-world-records.md",
+    "tracker/tickets/skill-contract-manifests-33-cleanup-records.md",
+    "tracker/tickets/skill-contract-manifests-34-pr-results.md",
+    "tracker/tickets/skill-contract-manifests-35-release-metadata.md",
+    "tracker/tickets/skill-contract-manifests-36-comfy-director.md",
+    "tracker/tickets/skill-contract-manifests-37-cloudflare-interchange.md",
+    "tracker/tickets/skill-contract-manifests-38-research-records.md"
+  ],
+  "coordinator": {
+    "session_id": "01a236ca-b378-7465-966c-27e5714167fc",
+    "muxer": "herdr-app",
+    "pane_id": "t369",
+    "agent": "omp"
+  },
+  "event_id": "limits-renewed-0036",
+  "parent_event": "checkpoint-0035",
+  "kind": "limits_renewed",
+  "created_at": "2026-12-03T03:01:19.870Z",
+  "status": "running",
+  "approval": {
+    "authority": "User explicitly selected Remove token cap. Frozen scope, operations, one-ticket concurrency and remaining phase allowance are unchanged.",
+    "change": "Remove recorded token cap only."
+  },
+  "prior_limits": {
+    "phase_dispatches": 90,
+    "per_ticket_fix_limit": null,
+    "token_budget": 500000,
+    "concurrency": 1
+  },
+  "limits": {
+    "phase_dispatches": 90,
+    "per_ticket_fix_limit": null,
+    "token_budget": null,
+    "concurrency": 1
+  },
+  "dispatches_consumed": 10,
+  "remaining_dispatches": 80,
+  "outstanding_dispatches": [],
+  "accounting": {
+    "session_id": "01a236ca-b378-7465-966c-27e5714167fc",
+    "observed_tokens_used": 1638580,
+    "baseline_tokens_used": 137558,
+    "configured_runtime_budget": null,
+    "approved_token_budget": 500000,
+    "consumed_tokens": 1501022,
+    "remaining_tokens": null,
+    "source": "OMP goal get",
+    "token_limit_removed": true,
+    "baseline_preserved": true
+  },
+  "inputs": [
+    {
+      "kind": "goal_checkpoint",
+      "ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/checkpoint-0035.yaml"
+    }
+  ],
+  "next_action": {
+    "ticket_ref": "tracker/tickets/skill-contract-manifests-28-continuity-records.md",
+    "action": "inspect_before_start"
+  }
+}
