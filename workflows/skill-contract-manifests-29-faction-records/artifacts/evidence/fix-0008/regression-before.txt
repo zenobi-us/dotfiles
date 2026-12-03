@@ -1,0 +1,22 @@
+bun test v1.4.4 (38afee6c8)
+
+mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/scripts/records.test.ts:
+64 |     const path = join(directory, `${name}.md`);
+65 |     writeFileSync(path, content!);
+66 |     const original = readFileSync(path);
+67 |     for (const note of malformed) {
+68 |       writeFileSync(request, JSON.stringify({ note }));
+69 |       expect(run("append-note", path, request).exit).not.toBe(0);
+                                                              ^
+error: expect(received).not.toBe(expected)
+
+Expected: not 0
+
+      at <anonymous> (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-29-faction-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/scripts/records.test.ts:69:58)
+(fail) append-note rejects ill-formed Unicode atomically and preserves valid supplementary text [180.87ms]
+
+ 0 pass
+ 4 filtered out
+ 1 fail
+ 1 expect() calls
+Ran 1 test across 1 file. [229.00ms]

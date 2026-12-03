@@ -1,0 +1,89 @@
+{
+  "source_commit": "46adf7a1dee43f76282ba97003b2ca012a0555c1",
+  "source_tree": "3bac1d2094c51b63f7450424fc21078904c63be4",
+  "commands": [
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-29-faction-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/scripts/router.ts",
+        "append-note",
+        "/tmp/faction-unicode-parent-mziR0G/current-high.md",
+        "/tmp/faction-unicode-parent-mziR0G/current-high.json"
+      ],
+      "cwd": "/tmp/faction-unicode-parent-mziR0G",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "append-note requires well-formed Unicode without unpaired surrogates.\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-29-faction-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/scripts/router.ts",
+        "append-note",
+        "/tmp/faction-unicode-parent-mziR0G/historical-low.md",
+        "/tmp/faction-unicode-parent-mziR0G/historical-low.json"
+      ],
+      "cwd": "/tmp/faction-unicode-parent-mziR0G",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "append-note requires well-formed Unicode without unpaired surrogates.\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-29-faction-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/scripts/router.ts",
+        "read",
+        "/tmp/faction-unicode-parent-mziR0G/valid.md"
+      ],
+      "cwd": "/tmp/faction-unicode-parent-mziR0G",
+      "exit_code": 0,
+      "stdout": "{\n  \"contract\": \"faction-record/v1\",\n  \"metadataYaml\": \"id: faction.grayline-compact\\nkind: faction\\nname: Grayline Compact\\nstatus: draft\\ncanon: original\\nera: red\\nresources:\\n  - Canal tolls; repairs depend on local crews.\\nrelationships:\\n  - target: faction.river-guild\\n    direction: ally\\n    reason: Shared access to repair docks.\\n    until: The winter crossing reopens.\\nagenda:\\n  public: Keep the canal open.\\n  private: Control the repair contracts.\\nrepresentatives:\\n  - name: Kera\\n    goal: Secure a repair crew.\\n    status: elected speaker\\nsource_refs:\\n  - compact-notes: council ledger, page 4\\ncustom:\\n  ledger: 9007199254740993\\n  balance: -0\\n  contract: not-an-identity-at-this-depth\",\n  \"body\": \"# Grayline Compact\\n\\nThe speaker offers dock access in exchange for a repair crew.\\n\\n## Internal interests\\n\\nToll keepers want stable fees. Repair crews want independent contracts.\\n\\n## Source and continuity notes\\n\\nOriginal project material. Related faction: faction.river-guild (missing dependency).\\n\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-29-faction-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/scripts/router.ts",
+        "append-note",
+        "/tmp/faction-unicode-parent-mziR0G/valid.md",
+        "/tmp/faction-unicode-parent-mziR0G/valid.json"
+      ],
+      "cwd": "/tmp/faction-unicode-parent-mziR0G",
+      "exit_code": 0,
+      "stdout": "{\"artifact\":\"/tmp/faction-unicode-parent-mziR0G/valid.md\",\"changed\":true,\"from\":\"faction-record/v1\",\"to\":\"faction-record/v2\",\"status\":\"completed\"}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-29-faction-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/scripts/router.ts",
+        "read",
+        "/tmp/faction-unicode-parent-mziR0G/valid.md"
+      ],
+      "cwd": "/tmp/faction-unicode-parent-mziR0G",
+      "exit_code": 0,
+      "stdout": "{\n  \"contract\": \"faction-record/v2\",\n  \"metadataYaml\": \"schemaVersion: faction-record/v2\\nid: faction.grayline-compact\\nkind: faction\\nname: Grayline Compact\\nstatus: draft\\ncanon: original\\nera: red\\nresources:\\n  - Canal tolls; repairs depend on local crews.\\nrelationships:\\n  - target: faction.river-guild\\n    direction: ally\\n    reason: Shared access to repair docks.\\n    until: The winter crossing reopens.\\nagenda:\\n  public: Keep the canal open.\\n  private: Control the repair contracts.\\nrepresentatives:\\n  - name: Kera\\n    goal: Secure a repair crew.\\n    status: elected speaker\\nsource_refs:\\n  - compact-notes: council ledger, page 4\\ncustom:\\n  ledger: 9007199254740993\\n  balance: -0\\n  contract: not-an-identity-at-this-depth\",\n  \"body\": \"# Grayline Compact\\n\\nThe speaker offers dock access in exchange for a repair crew.\\n\\n## Internal interests\\n\\nToll keepers want stable fees. Repair crews want independent contracts.\\n\\n## Source and continuity notes\\n\\nOriginal project material. Related faction: faction.river-guild (missing dependency).\\n\\nApproved faction note: 𝄞\\n\"\n}\n",
+      "stderr": ""
+    }
+  ],
+  "checks": [
+    "current-high: rejected before persistent mutation; original bytes exact",
+    "historical-low: rejected before persistent mutation; original bytes exact",
+    "Valid supplementary pair survives historical upgrade and append exactly, with all original YAML/narrative preserved"
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "source_commit": "46adf7a1dee43f76282ba97003b2ca012a0555c1",
+  "source_tree": "3bac1d2094c51b63f7450424fc21078904c63be4",
+  "original": {
+    "bytes": 14,
+    "kind": "artifact",
+    "media_type": "text/markdown",
+    "ref": "workflows/skill-contract-manifests-29-faction-records/artifacts/snapshots/pr-draft-fix-0008.md",
+    "sha256": "76194bced9bf5bbb3dbd9633b3ffbd8b87c6eb9954587ec9873a0ae108420bbc"
+  },
+  "issue": "Original immutable draft is malformed fragment, not usable PR context.",
+  "replacement": {
+    "kind": "artifact",
+    "ref": "artifacts/snapshots/pr-draft-fix-0008-reconciled-0009.md",
+    "sha256": "025ebdd3d01fcee58971ef7b71ae71f677cf5f5888d06341e94e0fe8efda76e6",
+    "bytes": 3257,
+    "media_type": "text/markdown"
+  },
+  "basis": [
+    "fix-0008",
+    "artifacts/evidence/fix-0008/complete-checks.json",
+    "artifacts/evidence/fix-complete-0009/parent-smoke.json"
+  ],
+  "source_changed": false,
+  "original_preserved": true,
+  "parent_owned_metadata_reconciliation": true
+}
