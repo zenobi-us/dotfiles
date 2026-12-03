@@ -7,7 +7,7 @@ sequence: 31
 title: Adopt contracts in story records
 triage: ready-for-agent
 type: enhancement
-work_status: "claimed"
+work_status: "completed"
 ---
 
 ## What to build
@@ -18,12 +18,12 @@ Implement this owner-specific slice under the existing initiative. Preserve its 
 
 ## Acceptance criteria
 
-- [ ] Identify the consumed story structure, storage conventions, causal relationships, and readers. Keep ordinary scene prose exempt.
-- [ ] Define applicable authoritative owner contracts, validators, compatibility, and manifest declarations. Reuse shared narrative workspace definitions where proven.
-- [ ] Update real story creation, reading, and authorised revisions together while preserving causal decisions, chronology, references, and authored narrative.
-- [ ] Exercise actual story operations for current and supported historical fixtures. Unsupported or lossy conversions preserve the source.
-- [ ] Declare actual produced and accepted contracts independently. Resolve every declaration through the public manifest validator. Do not invent a competing shared or external definition.
-- [ ] Update the owning guidance and examples with the delivered behaviour. Keep ordinary prose and opaque assets exempt unless actual consumers rely on their structure.
+- [x] Identify the consumed story structure, storage conventions, causal relationships, and readers. Keep ordinary scene prose exempt.
+- [x] Define applicable authoritative owner contracts, validators, compatibility, and manifest declarations. Reuse shared narrative workspace definitions where proven.
+- [x] Update real story creation, reading, and authorised revisions together while preserving causal decisions, chronology, references, and authored narrative.
+- [x] Exercise actual story operations for current and supported historical fixtures. Unsupported or lossy conversions preserve the source.
+- [x] Declare actual produced and accepted contracts independently. Resolve every declaration through the public manifest validator. Do not invent a competing shared or external definition.
+- [x] Update the owning guidance and examples with the delivered behaviour. Keep ordinary prose and opaque assets exempt unless actual consumers rely on their structure.
 
 ## Scope boundaries
 
