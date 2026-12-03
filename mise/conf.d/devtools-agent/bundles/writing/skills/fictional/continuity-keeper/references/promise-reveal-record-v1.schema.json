@@ -1,0 +1,108 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "promise",
+    "location",
+    "plannedReveal",
+    "revealCondition",
+    "changedPressure",
+    "readerKnowledge",
+    "whoKnows",
+    "whoSuspects",
+    "wrongBelief",
+    "state",
+    "evidence"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "promise-reveal-record/v1"
+    },
+    "promise": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "location": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "plannedReveal": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "revealCondition": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "changedPressure": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "readerKnowledge": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "whoKnows": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "\\S"
+      }
+    },
+    "whoSuspects": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "\\S"
+      }
+    },
+    "wrongBelief": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "\\S"
+      }
+    },
+    "state": {
+      "enum": [
+        "delivered",
+        "delayed",
+        "unresolved"
+      ]
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "path",
+          "sha256"
+        ],
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        },
+        "additionalProperties": false
+      },
+      "minItems": 1
+    }
+  },
+  "additionalProperties": true
+}

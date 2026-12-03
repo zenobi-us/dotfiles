@@ -338,3 +338,8 @@ The continuity review is complete only when:
 [Report PASS, PASS WITH OPEN QUESTIONS,
  FAIL, or BLOCKED]
 ```
+
+## Persistent continuity records
+
+Use `scripts/router.ts` after the review process when another consumer needs structured records. Read [record boundaries](references/records.md) before recording reviews, tracking promises, or recording approved changes. The command validates and stores your review; it does not perform semantic review or edit stories.
+

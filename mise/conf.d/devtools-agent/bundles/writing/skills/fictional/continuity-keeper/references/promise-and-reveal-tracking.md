@@ -29,3 +29,8 @@ A reveal can confirm, reverse, or complicate an expectation. It must not remove 
 ## Router trigger
 
 Use this reference when a twist feels unearned, secrets are unclear, or tension collapses after a reveal.
+
+## Persistent tracking
+
+When a consumer needs structured tracking, use `promise-reveal-record/v1` and `scripts/router.ts record`. Read [record boundaries](records.md). Keep ordinary checklists as prose. Create a new record for each state change; retain previous evidence and reader knowledge.
+

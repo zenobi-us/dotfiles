@@ -1,0 +1,19 @@
+{
+  "schemaVersion": "skill-contract-manifest/v1",
+  "produces": [
+    "continuity-review/v1",
+    "promise-reveal-record/v1",
+    "continuity-approved-change/v1"
+  ],
+  "accepts": [
+    "continuity-review/v1",
+    "promise-reveal-record/v1",
+    "continuity-approved-change/v1"
+  ],
+  "contracts": {
+    "continuity-review/v1": "file:references/continuity-review-v1.schema.json",
+    "promise-reveal-record/v1": "file:references/promise-reveal-record-v1.schema.json",
+    "continuity-approved-change/v1": "file:references/continuity-approved-change-v1.schema.json"
+  },
+  "upgrades": []
+}
