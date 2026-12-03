@@ -1,0 +1,75 @@
+{
+  "source_cleanup_preview": {
+    "argv": [
+      "/home/zenobius/.omp/agent/bundles/developer/skills/git/cleanup-merged/scripts/cleanup-merged.ts",
+      "list",
+      "--min-age=0s"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "stdout": "remove  integration/93e02ace-8382-412d-b669-69796e80d136  /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-93e02ace-8382-412d-b669-69796e80d136  (ancestor of master)\nkeep    feature/skill-contract-manifests-30-narrative-workspace  (processes run in the worktree: PID 3714708 (zsh) start 38200741 boot 5991de78-8389-4819-a4c0-3afc5e717e55 cwd /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace)\n",
+    "stderr": "",
+    "exit_code": 0
+  },
+  "shell": {
+    "address": "t3pg",
+    "argv": [
+      "/usr/bin/zsh"
+    ],
+    "cols": 428,
+    "created_ms": 1796292933206,
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace",
+    "die_with_parent": false,
+    "exit_code": null,
+    "finished_ms": null,
+    "foreground": {
+      "argv": [
+        "/usr/bin/zsh"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace",
+      "name": "zsh",
+      "pid": 3714708
+    },
+    "identity": "ghostty 1.3.2-dev",
+    "keep": true,
+    "labels": {
+      "herdr.seen": "0",
+      "herdr.space": "sp55dcbc217136b01ecf69ef88955c6ccd",
+      "herdr.tab": "tb3fd256ec8599ee39af8d6f41a3604717",
+      "where": "feature-skill-contract-manifests-30-narrative-workspace / skill-contract-manifests-30-narrative-workspace"
+    },
+    "name": null,
+    "notify": true,
+    "parent": null,
+    "pid": 3714708,
+    "reason": null,
+    "reported": false,
+    "rm": false,
+    "rows": 83,
+    "screen": "exact",
+    "signal": null,
+    "state": "live",
+    "status": null,
+    "status_ms": null,
+    "template": null,
+    "title": "",
+    "turn": 0
+  },
+  "spaces": [
+    {
+      "id": "sp55dcbc217136b01ecf69ef88955c6ccd",
+      "name": "feature-skill-contract-manifests-30-narrative-workspace",
+      "folder": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace",
+      "tabs": [
+        {
+          "id": "tb3fd256ec8599ee39af8d6f41a3604717",
+          "name": "skill-contract-manifests-30-narrative-workspace"
+        }
+      ]
+    }
+  ],
+  "candidate_branch_absent": true,
+  "candidate_path_absent": true,
+  "candidate_live_space_absent": true,
+  "source_cleanup_authority_pending": true,
+  "signal_sent": false
+}

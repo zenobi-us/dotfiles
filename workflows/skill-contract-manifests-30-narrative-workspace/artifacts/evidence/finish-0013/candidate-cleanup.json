@@ -1,0 +1,25 @@
+{
+  "preview": {
+    "argv": [
+      "/home/zenobius/.omp/agent/bundles/developer/skills/git/cleanup-merged/scripts/cleanup-merged.ts",
+      "list",
+      "--min-age=0s"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "stdout": "remove  integration/93e02ace-8382-412d-b669-69796e80d136  /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-93e02ace-8382-412d-b669-69796e80d136  (ancestor of master)\nkeep    feature/skill-contract-manifests-30-narrative-workspace  (processes run in the worktree: PID 3714708 (zsh) start 38200741 boot 5991de78-8389-4819-a4c0-3afc5e717e55 cwd /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace)\n",
+    "stderr": "",
+    "exit_code": 0
+  },
+  "execution": {
+    "argv": [
+      "/home/zenobius/.omp/agent/bundles/developer/skills/git/cleanup-merged/scripts/cleanup-merged.ts",
+      "remove",
+      "integration/93e02ace-8382-412d-b669-69796e80d136",
+      "--min-age=0s"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "stdout": "{\n  \"removed\": [\n    \"integration/93e02ace-8382-412d-b669-69796e80d136\"\n  ],\n  \"refused\": []\n}\n",
+    "stderr": "",
+    "exit_code": 0
+  }
+}
