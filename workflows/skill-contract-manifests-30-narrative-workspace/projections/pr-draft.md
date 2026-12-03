@@ -41,8 +41,8 @@ No formatter, build, tsc or LSP check was run. No success is claimed for them. N
 
 None. Parent owns acknowledgement, phase completion and fresh review.
 
-## Published acceptance; cleanup pending
+## Latest finished state
 
-Exact source `89a50ca2e49167a96b302497d1a52da03020a6f0` passed [independent review](../artifacts/reviews/review-review-0011.md). Integration `9bb81bcc0a36833e9b3c7aa07f037a37bc391899` and tracker completion `d328e7be534995f3bba24653001b3609c33869e0` are published on origin/master. All six criteria and four candidate checks passed. The candidate branch/workspace is removed.
+FINISHED. Reviewed source `89a50ca2e49167a96b302497d1a52da03020a6f0` / tree `4a4ade7483496860ad51ca6314356ca1b5ba2ceb` passed [independent review](../artifacts/reviews/review-review-0011.md). Integration `9bb81bcc0a36833e9b3c7aa07f037a37bc391899` and tracker completion are published on origin/master. All six criteria and four candidate-bound checks passed.
 
-Source cleanup is blocked only by an unallocated interactive zsh in the source workspace. It remains preserved; no close or signal was attempted. [Operator decision and exact identity](../events/finish-cleanup-decision-required-0018.yaml). This workflow is not FINISHED until named safe cleanup is complete.
+[Terminal completion](../events/finish-complete-0022.yaml). Named source/candidate branches and workspaces are removed; all eight allocated runs stopped. The separately approved matching zsh was normally closed. No raw signals; user config and untracked status projection remain unchanged. Pre-resource launch failures remain immutable empty/unconfirmed signals, not claimed stopped resources.
