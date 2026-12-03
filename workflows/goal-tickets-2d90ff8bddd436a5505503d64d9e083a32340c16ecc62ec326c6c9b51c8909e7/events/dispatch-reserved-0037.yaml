@@ -1,0 +1,59 @@
+{
+  "schemaVersion": "worktree-goal/v2",
+  "run_id": "manifests-blockers-20261203-01a236ca",
+  "repository": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+  "workflow": {
+    "store": "repository",
+    "root": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7"
+  },
+  "initiative_ref": null,
+  "frozen_ticket_refs": [
+    "tracker/tickets/skill-contract-manifests-20-godot-session-decision.md",
+    "tracker/tickets/skill-contract-manifests-26-canon-records.md",
+    "tracker/tickets/skill-contract-manifests-27-character-records.md",
+    "tracker/tickets/skill-contract-manifests-28-continuity-records.md",
+    "tracker/tickets/skill-contract-manifests-29-faction-records.md",
+    "tracker/tickets/skill-contract-manifests-30-narrative-workspace.md",
+    "tracker/tickets/skill-contract-manifests-31-story-records.md",
+    "tracker/tickets/skill-contract-manifests-32-world-records.md",
+    "tracker/tickets/skill-contract-manifests-33-cleanup-records.md",
+    "tracker/tickets/skill-contract-manifests-34-pr-results.md",
+    "tracker/tickets/skill-contract-manifests-35-release-metadata.md",
+    "tracker/tickets/skill-contract-manifests-36-comfy-director.md",
+    "tracker/tickets/skill-contract-manifests-37-cloudflare-interchange.md",
+    "tracker/tickets/skill-contract-manifests-38-research-records.md"
+  ],
+  "coordinator": {
+    "session_id": "01a236ca-b378-7465-966c-27e5714167fc",
+    "muxer": "herdr-app",
+    "pane_id": "t369",
+    "agent": "omp"
+  },
+  "event_id": "dispatch-reserved-0037",
+  "parent_event": "limits-renewed-0036",
+  "kind": "dispatch_reserved",
+  "created_at": "2026-12-03T03:03:57.645Z",
+  "ticket_ref": "tracker/tickets/skill-contract-manifests-28-continuity-records.md",
+  "phase": "start",
+  "attempt": 1,
+  "scope_paths": [
+    "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper"
+  ],
+  "consumed_receipt_refs": [],
+  "remaining_allowances": {
+    "dispatches": 79,
+    "fixes": null,
+    "tokens": null
+  },
+  "coordination": {
+    "assessment": "Canonical continuity record is ready, unclaimed and executable, with no direct blockers. Inspector finds no implementation/source workspace. Proposed owners/reservations/hard blockers are empty. Restrict this start to continuity-keeper; no takeover. Unknown unrelated workflows remain unmodified. Source dependencies may reference integrated character/canon owners; do not copy competing definitions. Reassess unavoidable generated bundle metadata before review/integration.",
+    "inputs": [
+      "tracker/tickets/skill-contract-manifests-28-continuity-records.md",
+      "workflows/skill-contract-manifests-27-character-records/events/finish-complete-0020.yaml",
+      "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/limits-renewed-0036.yaml"
+    ],
+    "inventory_complete": false,
+    "hard_blockers": []
+  }
+}
