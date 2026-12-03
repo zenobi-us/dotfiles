@@ -40,6 +40,6 @@ Source committed clean on its feature branch. No source integration, source push
 
 ## Latest reviewed state
 
-Code acceptance: SUCCESS for `46adf7a1dee43f76282ba97003b2ca012a0555c1` / tree `3bac1d2094c51b63f7450424fc21078904c63be4`. This supersedes the earlier review-pending state. [Independent re-review](../artifacts/reviews/review-review-0011.md); [parent acceptance](../events/review-complete-0012.yaml). Earlier failed reviews remain historical evidence for their original source.
+Code acceptance: SUCCESS for `46adf7a1dee43f76282ba97003b2ca012a0555c1` / tree `3bac1d2094c51b63f7450424fc21078904c63be4`. This supersedes the earlier review-pending state. [Independent re-review](../artifacts/reviews/review-review-0011.md); [completed acceptance and cleanup](../events/review-complete-0015.yaml). Earlier failed reviews remain historical evidence for their original source.
 
-Integration is not complete. All review tabs and the primary session are closed. One tagged Spec broker, PID 3429131, remains; named shutdown approval and a fresh identity check are required before SIGTERM. No such signal has been authorised.
+Integration is not complete. All eight owned runs have confirmed shutdown. The explicitly approved broker was already exited at the pidfd check; no signal was sent. [Cleanup proof](../events/review-cleanup-verified-0014.yaml).
