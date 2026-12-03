@@ -1,0 +1,77 @@
+{
+  "checks": [
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/scripts/router.ts",
+        "record",
+        "review-collision.json",
+        "review-output.json"
+      ],
+      "cwd": "/tmp/continuity-collision-matrix-n9ekmrzp",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Evidence checksum mismatch: story.md\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/scripts/router.ts",
+        "record-change",
+        "approved-collision.json",
+        "no-authority.json"
+      ],
+      "cwd": "/tmp/continuity-collision-matrix-n9ekmrzp",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Recording requires separate matching caller authority and decision.\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/scripts/router.ts",
+        "record-change",
+        "approved-collision.json",
+        "wrong-authority.json",
+        "--authority",
+        "Intruder",
+        "--decision",
+        "Fixture owner approves recording explanation"
+      ],
+      "cwd": "/tmp/continuity-collision-matrix-n9ekmrzp",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Recording requires separate matching caller authority and decision.\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/scripts/router.ts",
+        "record-change",
+        "approved-stale.json",
+        "stale-approved.json",
+        "--authority",
+        "Story owner",
+        "--decision",
+        "Fixture owner approves recording explanation"
+      ],
+      "cwd": "/tmp/continuity-collision-matrix-n9ekmrzp",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Evidence checksum mismatch: review.json\n"
+    }
+  ],
+  "created_outputs": []
+}

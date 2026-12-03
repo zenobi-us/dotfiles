@@ -1,0 +1,300 @@
+{
+  "timestamp": "2026-12-03T03:27:31.403972+00:00",
+  "source_commit": "205345133135e22d99656306ef416e3e2a2aad94",
+  "source_tree": "b291e3dd10b062479ebabc9133097fd3cc86c391",
+  "checks": [
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "test",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/scripts/records.test.ts"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records",
+      "exit_code": 0,
+      "stdout": "bun test v1.4.4 (38afee6c8)\n",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n\nmise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/scripts/records.test.ts:\n(pass) suggestions preserve sources; approved change retains prior verdict and exact authored bytes [1373.01ms]\n(pass) unsupported identities, reserved aliases, invalid verdicts and duplicate keys refuse writes [1431.87ms]\n\n 2 pass\n 0 fail\n 34 expect() calls\nRan 2 tests across 1 file. [2.81s]\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/scripts/router.ts",
+        "read",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/examples/review.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records",
+      "exit_code": 0,
+      "stdout": "{\n  \"schemaVersion\": \"continuity-review/v1\",\n  \"boundary\": \"Ava death and later appearance, fixture only\",\n  \"sources\": [\n    {\n      \"path\": \"story.md\",\n      \"sha256\": \"445636268023d55ed5fd8341c3c8d954e0fb6c10b2b71f0e2ffdf84e351e305f\"\n    }\n  ],\n  \"chronology\": [\n    \"2040-01-01: Ava dies.\",\n    \"2040-01-02: Ava appears; no recording is stated.\"\n  ],\n  \"findings\": [\n    {\n      \"severity\": \"critical\",\n      \"conflict\": \"Ava acts after her dated death.\",\n      \"evidence\": [\n        \"story.md#death\",\n        \"story.md#return\"\n      ],\n      \"impact\": \"The appearance breaks chronology.\",\n      \"correction\": \"Identify the later appearance as a recording, if the story owner approves.\",\n      \"uncertainty\": \"No scene exception is stated.\",\n      \"decisionOwner\": \"Story owner\",\n      \"status\": \"open\"\n    }\n  ],\n  \"acceptedConflicts\": [],\n  \"openDecisions\": [\n    \"Story owner must approve scene type.\"\n  ],\n  \"followUp\": [\n    \"Review the recording explanation after approval.\"\n  ],\n  \"verdict\": \"FAIL\"\n}\n",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/scripts/router.ts",
+        "read",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/examples/promise.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records",
+      "exit_code": 0,
+      "stdout": "{\n  \"schemaVersion\": \"promise-reveal-record/v1\",\n  \"promise\": \"Why does Ava appear after death?\",\n  \"location\": \"story.md#return\",\n  \"whoKnows\": [\n    \"Archivist\"\n  ],\n  \"whoSuspects\": [],\n  \"wrongBelief\": [\n    \"Visitor thinks Ava survived.\"\n  ],\n  \"readerKnowledge\": \"The death is shown; the recording is not yet identified.\",\n  \"plannedReveal\": \"Identify the recording.\",\n  \"revealCondition\": \"The visitor inspects its timestamp.\",\n  \"changedPressure\": \"The visitor must act without Ava.\",\n  \"state\": \"unresolved\",\n  \"evidence\": [\n    {\n      \"path\": \"story.md\",\n      \"sha256\": \"445636268023d55ed5fd8341c3c8d954e0fb6c10b2b71f0e2ffdf84e351e305f\"\n    }\n  ]\n}\n",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/scripts/router.ts",
+        "read",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/examples/approved-change.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records",
+      "exit_code": 0,
+      "stdout": "{\n  \"schemaVersion\": \"continuity-approved-change/v1\",\n  \"review\": {\n    \"path\": \"review.json\",\n    \"sha256\": \"d12b2c97f014fc63ea9027975891440d0e4b26d2247b3456fb16fbee3af02c6f\"\n  },\n  \"finding\": 0,\n  \"authority\": \"Story owner\",\n  \"decision\": \"Fixture owner approves recording explanation\",\n  \"chronology\": \"Death and appearance dates remain unchanged.\",\n  \"correction\": \"Identify the appearance as a recording.\",\n  \"changes\": [\n    {\n      \"before\": {\n        \"path\": \"story.md\",\n        \"sha256\": \"445636268023d55ed5fd8341c3c8d954e0fb6c10b2b71f0e2ffdf84e351e305f\"\n      },\n      \"after\": {\n        \"path\": \"after.md\",\n        \"sha256\": \"42b10491592113fe522076640aa25fbf5bbf744ae33cd15d05a3697ad1b4f89b\"\n      }\n    }\n  ]\n}\n",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+    },
+    {
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records",
+      "exit_code": 0,
+      "stdout": "{\n  \"manifest\": {\n    \"schemaVersion\": \"skill-contract-manifest/v1\",\n    \"produces\": [\n      \"continuity-review/v1\",\n      \"promise-reveal-record/v1\",\n      \"continuity-approved-change/v1\"\n    ],\n    \"accepts\": [\n      \"continuity-review/v1\",\n      \"promise-reveal-record/v1\",\n      \"continuity-approved-change/v1\"\n    ],\n    \"contracts\": {\n      \"continuity-review/v1\": \"file:references/continuity-review-v1.schema.json\",\n      \"promise-reveal-record/v1\": \"file:references/promise-reveal-record-v1.schema.json\",\n      \"continuity-approved-change/v1\": \"file:references/continuity-approved-change-v1.schema.json\"\n    },\n    \"upgrades\": []\n  },\n  \"definitions\": {\n    \"continuity-review/v1\": {\n      \"reference\": \"file:references/continuity-review-v1.schema.json\",\n      \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/references/continuity-review-v1.schema.json\",\n      \"content\": \"{\\n  \\\"$schema\\\": \\\"http://json-schema.org/draft-07/schema#\\\",\\n  \\\"type\\\": \\\"object\\\",\\n  \\\"required\\\": [\\n    \\\"schemaVersion\\\",\\n    \\\"boundary\\\",\\n    \\\"sources\\\",\\n    \\\"chronology\\\",\\n    \\\"findings\\\",\\n    \\\"acceptedConflicts\\\",\\n    \\\"openDecisions\\\",\\n    \\\"followUp\\\",\\n    \\\"verdict\\\"\\n  ],\\n  \\\"properties\\\": {\\n    \\\"schemaVersion\\\": {\\n      \\\"const\\\": \\\"continuity-review/v1\\\"\\n    },\\n    \\\"boundary\\\": {\\n      \\\"type\\\": \\\"string\\\",\\n      \\\"minLength\\\": 1,\\n      \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n    },\\n    \\\"sources\\\": {\\n      \\\"type\\\": \\\"array\\\",\\n      \\\"items\\\": {\\n        \\\"type\\\": \\\"object\\\",\\n        \\\"required\\\": [\\n          \\\"path\\\",\\n          \\\"sha256\\\"\\n        ],\\n        \\\"properties\\\": {\\n          \\\"path\\\": {\\n            \\\"type\\\": \\\"string\\\",\\n            \\\"minLength\\\": 1,\\n            \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n          },\\n          \\\"sha256\\\": {\\n            \\\"type\\\": \\\"string\\\",\\n            \\\"pattern\\\": \\\"^[a-f0-9]{64}$\\\"\\n          }\\n        },\\n        \\\"additionalProperties\\\": false\\n      },\\n      \\\"minItems\\\": 1\\n    },\\n    \\\"chronology\\\": {\\n      \\\"type\\\": \\\"array\\\",\\n      \\\"items\\\": {\\n        \\\"type\\\": \\\"string\\\",\\n        \\\"minLength\\\": 1,\\n        \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n      }\\n    },\\n    \\\"findings\\\": {\\n      \\\"type\\\": \\\"array\\\",\\n      \\\"items\\\": {\\n        \\\"type\\\": \\\"object\\\",\\n        \\\"required\\\": [\\n          \\\"severity\\\",\\n          \\\"conflict\\\",\\n          \\\"evidence\\\",\\n          \\\"impact\\\",\\n          \\\"correction\\\",\\n          \\\"uncertainty\\\",\\n          \\\"decisionOwner\\\",\\n          \\\"status\\\"\\n        ],\\n        \\\"properties\\\": {\\n          \\\"conflict\\\": {\\n            \\\"type\\\": \\\"string\\\",\\n            \\\"minLength\\\": 1,\\n            \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n          },\\n          \\\"impact\\\": {\\n            \\\"type\\\": \\\"string\\\",\\n            \\\"minLength\\\": 1,\\n            \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n          },\\n          \\\"correction\\\": {\\n            \\\"type\\\": \\\"string\\\",\\n            \\\"minLength\\\": 1,\\n            \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n          },\\n          \\\"uncertainty\\\": {\\n            \\\"type\\\": \\\"string\\\",\\n            \\\"minLength\\\": 1,\\n            \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n          },\\n          \\\"decisionOwner\\\": {\\n            \\\"type\\\": \\\"string\\\",\\n            \\\"minLength\\\": 1,\\n            \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n          },\\n          \\\"severity\\\": {\\n            \\\"enum\\\": [\\n              \\\"critical\\\",\\n              \\\"high\\\",\\n              \\\"medium\\\",\\n              \\\"low\\\"\\n            ]\\n          },\\n          \\\"status\\\": {\\n            \\\"enum\\\": [\\n              \\\"open\\\",\\n              \\\"resolved\\\",\\n              \\\"accepted-conflict\\\",\\n              \\\"blocked\\\"\\n            ]\\n          },\\n          \\\"evidence\\\": {\\n            \\\"type\\\": \\\"array\\\",\\n            \\\"items\\\": {\\n              \\\"type\\\": \\\"string\\\",\\n              \\\"minLength\\\": 1,\\n              \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n            },\\n            \\\"minItems\\\": 1\\n          }\\n        },\\n        \\\"additionalProperties\\\": true\\n      }\\n    },\\n    \\\"acceptedConflicts\\\": {\\n      \\\"type\\\": \\\"array\\\",\\n      \\\"items\\\": {\\n        \\\"type\\\": \\\"string\\\",\\n        \\\"minLength\\\": 1,\\n        \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n      }\\n    },\\n    \\\"openDecisions\\\": {\\n      \\\"type\\\": \\\"array\\\",\\n      \\\"items\\\": {\\n        \\\"type\\\": \\\"string\\\",\\n        \\\"minLength\\\": 1,\\n        \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n      }\\n    },\\n    \\\"followUp\\\": {\\n      \\\"type\\\": \\\"array\\\",\\n      \\\"items\\\": {\\n        \\\"type\\\": \\\"string\\\",\\n        \\\"minLength\\\": 1,\\n        \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n      }\\n    },\\n    \\\"verdict\\\": {\\n      \\\"enum\\\": [\\n        \\\"PASS\\\",\\n        \\\"PASS WITH OPEN QUESTIONS\\\",\\n        \\\"FAIL\\\",\\n        \\\"BLOCKED\\\"\\n      ]\\n    }\\n  },\\n  \\\"additionalProperties\\\": true\\n}\\n\"\n    },\n    \"promise-reveal-record/v1\": {\n      \"reference\": \"file:references/promise-reveal-record-v1.schema.json\",\n      \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/references/promise-reveal-record-v1.schema.json\",\n      \"content\": \"{\\n  \\\"$schema\\\": \\\"http://json-schema.org/draft-07/schema#\\\",\\n  \\\"type\\\": \\\"object\\\",\\n  \\\"required\\\": [\\n    \\\"schemaVersion\\\",\\n    \\\"promise\\\",\\n    \\\"location\\\",\\n    \\\"plannedReveal\\\",\\n    \\\"revealCondition\\\",\\n    \\\"changedPressure\\\",\\n    \\\"readerKnowledge\\\",\\n    \\\"whoKnows\\\",\\n    \\\"whoSuspects\\\",\\n    \\\"wrongBelief\\\",\\n    \\\"state\\\",\\n    \\\"evidence\\\"\\n  ],\\n  \\\"properties\\\": {\\n    \\\"schemaVersion\\\": {\\n      \\\"const\\\": \\\"promise-reveal-record/v1\\\"\\n    },\\n    \\\"promise\\\": {\\n      \\\"type\\\": \\\"string\\\",\\n      \\\"minLength\\\": 1,\\n      \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n    },\\n    \\\"location\\\": {\\n      \\\"type\\\": \\\"string\\\",\\n      \\\"minLength\\\": 1,\\n      \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n    },\\n    \\\"plannedReveal\\\": {\\n      \\\"type\\\": \\\"string\\\",\\n      \\\"minLength\\\": 1,\\n      \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n    },\\n    \\\"revealCondition\\\": {\\n      \\\"type\\\": \\\"string\\\",\\n      \\\"minLength\\\": 1,\\n      \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n    },\\n    \\\"changedPressure\\\": {\\n      \\\"type\\\": \\\"string\\\",\\n      \\\"minLength\\\": 1,\\n      \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n    },\\n    \\\"readerKnowledge\\\": {\\n      \\\"type\\\": \\\"string\\\",\\n      \\\"minLength\\\": 1,\\n      \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n    },\\n    \\\"whoKnows\\\": {\\n      \\\"type\\\": \\\"array\\\",\\n      \\\"items\\\": {\\n        \\\"type\\\": \\\"string\\\",\\n        \\\"minLength\\\": 1,\\n        \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n      }\\n    },\\n    \\\"whoSuspects\\\": {\\n      \\\"type\\\": \\\"array\\\",\\n      \\\"items\\\": {\\n        \\\"type\\\": \\\"string\\\",\\n        \\\"minLength\\\": 1,\\n        \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n      }\\n    },\\n    \\\"wrongBelief\\\": {\\n      \\\"type\\\": \\\"array\\\",\\n      \\\"items\\\": {\\n        \\\"type\\\": \\\"string\\\",\\n        \\\"minLength\\\": 1,\\n        \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n      }\\n    },\\n    \\\"state\\\": {\\n      \\\"enum\\\": [\\n        \\\"delivered\\\",\\n        \\\"delayed\\\",\\n        \\\"unresolved\\\"\\n      ]\\n    },\\n    \\\"evidence\\\": {\\n      \\\"type\\\": \\\"array\\\",\\n      \\\"items\\\": {\\n        \\\"type\\\": \\\"object\\\",\\n        \\\"required\\\": [\\n          \\\"path\\\",\\n          \\\"sha256\\\"\\n        ],\\n        \\\"properties\\\": {\\n          \\\"path\\\": {\\n            \\\"type\\\": \\\"string\\\",\\n            \\\"minLength\\\": 1,\\n            \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n          },\\n          \\\"sha256\\\": {\\n            \\\"type\\\": \\\"string\\\",\\n            \\\"pattern\\\": \\\"^[a-f0-9]{64}$\\\"\\n          }\\n        },\\n        \\\"additionalProperties\\\": false\\n      },\\n      \\\"minItems\\\": 1\\n    }\\n  },\\n  \\\"additionalProperties\\\": true\\n}\\n\"\n    },\n    \"continuity-approved-change/v1\": {\n      \"reference\": \"file:references/continuity-approved-change-v1.schema.json\",\n      \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/references/continuity-approved-change-v1.schema.json\",\n      \"content\": \"{\\n  \\\"$schema\\\": \\\"http://json-schema.org/draft-07/schema#\\\",\\n  \\\"type\\\": \\\"object\\\",\\n  \\\"required\\\": [\\n    \\\"schemaVersion\\\",\\n    \\\"review\\\",\\n    \\\"finding\\\",\\n    \\\"authority\\\",\\n    \\\"decision\\\",\\n    \\\"chronology\\\",\\n    \\\"correction\\\",\\n    \\\"changes\\\"\\n  ],\\n  \\\"properties\\\": {\\n    \\\"schemaVersion\\\": {\\n      \\\"const\\\": \\\"continuity-approved-change/v1\\\"\\n    },\\n    \\\"review\\\": {\\n      \\\"type\\\": \\\"object\\\",\\n      \\\"required\\\": [\\n        \\\"path\\\",\\n        \\\"sha256\\\"\\n      ],\\n      \\\"properties\\\": {\\n        \\\"path\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"minLength\\\": 1,\\n          \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n        },\\n        \\\"sha256\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"pattern\\\": \\\"^[a-f0-9]{64}$\\\"\\n        }\\n      },\\n      \\\"additionalProperties\\\": false\\n    },\\n    \\\"finding\\\": {\\n      \\\"type\\\": \\\"integer\\\",\\n      \\\"minimum\\\": 0\\n    },\\n    \\\"authority\\\": {\\n      \\\"type\\\": \\\"string\\\",\\n      \\\"minLength\\\": 1,\\n      \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n    },\\n    \\\"decision\\\": {\\n      \\\"type\\\": \\\"string\\\",\\n      \\\"minLength\\\": 1,\\n      \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n    },\\n    \\\"chronology\\\": {\\n      \\\"type\\\": \\\"string\\\",\\n      \\\"minLength\\\": 1,\\n      \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n    },\\n    \\\"correction\\\": {\\n      \\\"type\\\": \\\"string\\\",\\n      \\\"minLength\\\": 1,\\n      \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n    },\\n    \\\"changes\\\": {\\n      \\\"type\\\": \\\"array\\\",\\n      \\\"items\\\": {\\n        \\\"type\\\": \\\"object\\\",\\n        \\\"required\\\": [\\n          \\\"before\\\",\\n          \\\"after\\\"\\n        ],\\n        \\\"properties\\\": {\\n          \\\"before\\\": {\\n            \\\"type\\\": \\\"object\\\",\\n            \\\"required\\\": [\\n              \\\"path\\\",\\n              \\\"sha256\\\"\\n            ],\\n            \\\"properties\\\": {\\n              \\\"path\\\": {\\n                \\\"type\\\": \\\"string\\\",\\n                \\\"minLength\\\": 1,\\n                \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n              },\\n              \\\"sha256\\\": {\\n                \\\"type\\\": \\\"string\\\",\\n                \\\"pattern\\\": \\\"^[a-f0-9]{64}$\\\"\\n              }\\n            },\\n            \\\"additionalProperties\\\": false\\n          },\\n          \\\"after\\\": {\\n            \\\"type\\\": \\\"object\\\",\\n            \\\"required\\\": [\\n              \\\"path\\\",\\n              \\\"sha256\\\"\\n            ],\\n            \\\"properties\\\": {\\n              \\\"path\\\": {\\n                \\\"type\\\": \\\"string\\\",\\n                \\\"minLength\\\": 1,\\n                \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n              },\\n              \\\"sha256\\\": {\\n                \\\"type\\\": \\\"string\\\",\\n                \\\"pattern\\\": \\\"^[a-f0-9]{64}$\\\"\\n              }\\n            },\\n            \\\"additionalProperties\\\": false\\n          }\\n        },\\n        \\\"additionalProperties\\\": false\\n      },\\n      \\\"minItems\\\": 1\\n    }\\n  },\\n  \\\"additionalProperties\\\": true\\n}\\n\"\n    }\n  },\n  \"procedures\": []\n}\n",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+    },
+    {
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "resolve",
+        "--skill",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper",
+        "--contract",
+        "continuity-review/v1"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records",
+      "exit_code": 0,
+      "stdout": "{\n  \"reference\": \"file:references/continuity-review-v1.schema.json\",\n  \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/references/continuity-review-v1.schema.json\",\n  \"content\": \"{\\n  \\\"$schema\\\": \\\"http://json-schema.org/draft-07/schema#\\\",\\n  \\\"type\\\": \\\"object\\\",\\n  \\\"required\\\": [\\n    \\\"schemaVersion\\\",\\n    \\\"boundary\\\",\\n    \\\"sources\\\",\\n    \\\"chronology\\\",\\n    \\\"findings\\\",\\n    \\\"acceptedConflicts\\\",\\n    \\\"openDecisions\\\",\\n    \\\"followUp\\\",\\n    \\\"verdict\\\"\\n  ],\\n  \\\"properties\\\": {\\n    \\\"schemaVersion\\\": {\\n      \\\"const\\\": \\\"continuity-review/v1\\\"\\n    },\\n    \\\"boundary\\\": {\\n      \\\"type\\\": \\\"string\\\",\\n      \\\"minLength\\\": 1,\\n      \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n    },\\n    \\\"sources\\\": {\\n      \\\"type\\\": \\\"array\\\",\\n      \\\"items\\\": {\\n        \\\"type\\\": \\\"object\\\",\\n        \\\"required\\\": [\\n          \\\"path\\\",\\n          \\\"sha256\\\"\\n        ],\\n        \\\"properties\\\": {\\n          \\\"path\\\": {\\n            \\\"type\\\": \\\"string\\\",\\n            \\\"minLength\\\": 1,\\n            \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n          },\\n          \\\"sha256\\\": {\\n            \\\"type\\\": \\\"string\\\",\\n            \\\"pattern\\\": \\\"^[a-f0-9]{64}$\\\"\\n          }\\n        },\\n        \\\"additionalProperties\\\": false\\n      },\\n      \\\"minItems\\\": 1\\n    },\\n    \\\"chronology\\\": {\\n      \\\"type\\\": \\\"array\\\",\\n      \\\"items\\\": {\\n        \\\"type\\\": \\\"string\\\",\\n        \\\"minLength\\\": 1,\\n        \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n      }\\n    },\\n    \\\"findings\\\": {\\n      \\\"type\\\": \\\"array\\\",\\n      \\\"items\\\": {\\n        \\\"type\\\": \\\"object\\\",\\n        \\\"required\\\": [\\n          \\\"severity\\\",\\n          \\\"conflict\\\",\\n          \\\"evidence\\\",\\n          \\\"impact\\\",\\n          \\\"correction\\\",\\n          \\\"uncertainty\\\",\\n          \\\"decisionOwner\\\",\\n          \\\"status\\\"\\n        ],\\n        \\\"properties\\\": {\\n          \\\"conflict\\\": {\\n            \\\"type\\\": \\\"string\\\",\\n            \\\"minLength\\\": 1,\\n            \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n          },\\n          \\\"impact\\\": {\\n            \\\"type\\\": \\\"string\\\",\\n            \\\"minLength\\\": 1,\\n            \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n          },\\n          \\\"correction\\\": {\\n            \\\"type\\\": \\\"string\\\",\\n            \\\"minLength\\\": 1,\\n            \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n          },\\n          \\\"uncertainty\\\": {\\n            \\\"type\\\": \\\"string\\\",\\n            \\\"minLength\\\": 1,\\n            \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n          },\\n          \\\"decisionOwner\\\": {\\n            \\\"type\\\": \\\"string\\\",\\n            \\\"minLength\\\": 1,\\n            \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n          },\\n          \\\"severity\\\": {\\n            \\\"enum\\\": [\\n              \\\"critical\\\",\\n              \\\"high\\\",\\n              \\\"medium\\\",\\n              \\\"low\\\"\\n            ]\\n          },\\n          \\\"status\\\": {\\n            \\\"enum\\\": [\\n              \\\"open\\\",\\n              \\\"resolved\\\",\\n              \\\"accepted-conflict\\\",\\n              \\\"blocked\\\"\\n            ]\\n          },\\n          \\\"evidence\\\": {\\n            \\\"type\\\": \\\"array\\\",\\n            \\\"items\\\": {\\n              \\\"type\\\": \\\"string\\\",\\n              \\\"minLength\\\": 1,\\n              \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n            },\\n            \\\"minItems\\\": 1\\n          }\\n        },\\n        \\\"additionalProperties\\\": true\\n      }\\n    },\\n    \\\"acceptedConflicts\\\": {\\n      \\\"type\\\": \\\"array\\\",\\n      \\\"items\\\": {\\n        \\\"type\\\": \\\"string\\\",\\n        \\\"minLength\\\": 1,\\n        \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n      }\\n    },\\n    \\\"openDecisions\\\": {\\n      \\\"type\\\": \\\"array\\\",\\n      \\\"items\\\": {\\n        \\\"type\\\": \\\"string\\\",\\n        \\\"minLength\\\": 1,\\n        \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n      }\\n    },\\n    \\\"followUp\\\": {\\n      \\\"type\\\": \\\"array\\\",\\n      \\\"items\\\": {\\n        \\\"type\\\": \\\"string\\\",\\n        \\\"minLength\\\": 1,\\n        \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n      }\\n    },\\n    \\\"verdict\\\": {\\n      \\\"enum\\\": [\\n        \\\"PASS\\\",\\n        \\\"PASS WITH OPEN QUESTIONS\\\",\\n        \\\"FAIL\\\",\\n        \\\"BLOCKED\\\"\\n      ]\\n    }\\n  },\\n  \\\"additionalProperties\\\": true\\n}\\n\"\n}\n",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+    },
+    {
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "resolve",
+        "--skill",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper",
+        "--contract",
+        "promise-reveal-record/v1"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records",
+      "exit_code": 0,
+      "stdout": "{\n  \"reference\": \"file:references/promise-reveal-record-v1.schema.json\",\n  \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/references/promise-reveal-record-v1.schema.json\",\n  \"content\": \"{\\n  \\\"$schema\\\": \\\"http://json-schema.org/draft-07/schema#\\\",\\n  \\\"type\\\": \\\"object\\\",\\n  \\\"required\\\": [\\n    \\\"schemaVersion\\\",\\n    \\\"promise\\\",\\n    \\\"location\\\",\\n    \\\"plannedReveal\\\",\\n    \\\"revealCondition\\\",\\n    \\\"changedPressure\\\",\\n    \\\"readerKnowledge\\\",\\n    \\\"whoKnows\\\",\\n    \\\"whoSuspects\\\",\\n    \\\"wrongBelief\\\",\\n    \\\"state\\\",\\n    \\\"evidence\\\"\\n  ],\\n  \\\"properties\\\": {\\n    \\\"schemaVersion\\\": {\\n      \\\"const\\\": \\\"promise-reveal-record/v1\\\"\\n    },\\n    \\\"promise\\\": {\\n      \\\"type\\\": \\\"string\\\",\\n      \\\"minLength\\\": 1,\\n      \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n    },\\n    \\\"location\\\": {\\n      \\\"type\\\": \\\"string\\\",\\n      \\\"minLength\\\": 1,\\n      \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n    },\\n    \\\"plannedReveal\\\": {\\n      \\\"type\\\": \\\"string\\\",\\n      \\\"minLength\\\": 1,\\n      \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n    },\\n    \\\"revealCondition\\\": {\\n      \\\"type\\\": \\\"string\\\",\\n      \\\"minLength\\\": 1,\\n      \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n    },\\n    \\\"changedPressure\\\": {\\n      \\\"type\\\": \\\"string\\\",\\n      \\\"minLength\\\": 1,\\n      \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n    },\\n    \\\"readerKnowledge\\\": {\\n      \\\"type\\\": \\\"string\\\",\\n      \\\"minLength\\\": 1,\\n      \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n    },\\n    \\\"whoKnows\\\": {\\n      \\\"type\\\": \\\"array\\\",\\n      \\\"items\\\": {\\n        \\\"type\\\": \\\"string\\\",\\n        \\\"minLength\\\": 1,\\n        \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n      }\\n    },\\n    \\\"whoSuspects\\\": {\\n      \\\"type\\\": \\\"array\\\",\\n      \\\"items\\\": {\\n        \\\"type\\\": \\\"string\\\",\\n        \\\"minLength\\\": 1,\\n        \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n      }\\n    },\\n    \\\"wrongBelief\\\": {\\n      \\\"type\\\": \\\"array\\\",\\n      \\\"items\\\": {\\n        \\\"type\\\": \\\"string\\\",\\n        \\\"minLength\\\": 1,\\n        \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n      }\\n    },\\n    \\\"state\\\": {\\n      \\\"enum\\\": [\\n        \\\"delivered\\\",\\n        \\\"delayed\\\",\\n        \\\"unresolved\\\"\\n      ]\\n    },\\n    \\\"evidence\\\": {\\n      \\\"type\\\": \\\"array\\\",\\n      \\\"items\\\": {\\n        \\\"type\\\": \\\"object\\\",\\n        \\\"required\\\": [\\n          \\\"path\\\",\\n          \\\"sha256\\\"\\n        ],\\n        \\\"properties\\\": {\\n          \\\"path\\\": {\\n            \\\"type\\\": \\\"string\\\",\\n            \\\"minLength\\\": 1,\\n            \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n          },\\n          \\\"sha256\\\": {\\n            \\\"type\\\": \\\"string\\\",\\n            \\\"pattern\\\": \\\"^[a-f0-9]{64}$\\\"\\n          }\\n        },\\n        \\\"additionalProperties\\\": false\\n      },\\n      \\\"minItems\\\": 1\\n    }\\n  },\\n  \\\"additionalProperties\\\": true\\n}\\n\"\n}\n",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+    },
+    {
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "resolve",
+        "--skill",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper",
+        "--contract",
+        "continuity-approved-change/v1"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records",
+      "exit_code": 0,
+      "stdout": "{\n  \"reference\": \"file:references/continuity-approved-change-v1.schema.json\",\n  \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/references/continuity-approved-change-v1.schema.json\",\n  \"content\": \"{\\n  \\\"$schema\\\": \\\"http://json-schema.org/draft-07/schema#\\\",\\n  \\\"type\\\": \\\"object\\\",\\n  \\\"required\\\": [\\n    \\\"schemaVersion\\\",\\n    \\\"review\\\",\\n    \\\"finding\\\",\\n    \\\"authority\\\",\\n    \\\"decision\\\",\\n    \\\"chronology\\\",\\n    \\\"correction\\\",\\n    \\\"changes\\\"\\n  ],\\n  \\\"properties\\\": {\\n    \\\"schemaVersion\\\": {\\n      \\\"const\\\": \\\"continuity-approved-change/v1\\\"\\n    },\\n    \\\"review\\\": {\\n      \\\"type\\\": \\\"object\\\",\\n      \\\"required\\\": [\\n        \\\"path\\\",\\n        \\\"sha256\\\"\\n      ],\\n      \\\"properties\\\": {\\n        \\\"path\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"minLength\\\": 1,\\n          \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n        },\\n        \\\"sha256\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"pattern\\\": \\\"^[a-f0-9]{64}$\\\"\\n        }\\n      },\\n      \\\"additionalProperties\\\": false\\n    },\\n    \\\"finding\\\": {\\n      \\\"type\\\": \\\"integer\\\",\\n      \\\"minimum\\\": 0\\n    },\\n    \\\"authority\\\": {\\n      \\\"type\\\": \\\"string\\\",\\n      \\\"minLength\\\": 1,\\n      \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n    },\\n    \\\"decision\\\": {\\n      \\\"type\\\": \\\"string\\\",\\n      \\\"minLength\\\": 1,\\n      \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n    },\\n    \\\"chronology\\\": {\\n      \\\"type\\\": \\\"string\\\",\\n      \\\"minLength\\\": 1,\\n      \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n    },\\n    \\\"correction\\\": {\\n      \\\"type\\\": \\\"string\\\",\\n      \\\"minLength\\\": 1,\\n      \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n    },\\n    \\\"changes\\\": {\\n      \\\"type\\\": \\\"array\\\",\\n      \\\"items\\\": {\\n        \\\"type\\\": \\\"object\\\",\\n        \\\"required\\\": [\\n          \\\"before\\\",\\n          \\\"after\\\"\\n        ],\\n        \\\"properties\\\": {\\n          \\\"before\\\": {\\n            \\\"type\\\": \\\"object\\\",\\n            \\\"required\\\": [\\n              \\\"path\\\",\\n              \\\"sha256\\\"\\n            ],\\n            \\\"properties\\\": {\\n              \\\"path\\\": {\\n                \\\"type\\\": \\\"string\\\",\\n                \\\"minLength\\\": 1,\\n                \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n              },\\n              \\\"sha256\\\": {\\n                \\\"type\\\": \\\"string\\\",\\n                \\\"pattern\\\": \\\"^[a-f0-9]{64}$\\\"\\n              }\\n            },\\n            \\\"additionalProperties\\\": false\\n          },\\n          \\\"after\\\": {\\n            \\\"type\\\": \\\"object\\\",\\n            \\\"required\\\": [\\n              \\\"path\\\",\\n              \\\"sha256\\\"\\n            ],\\n            \\\"properties\\\": {\\n              \\\"path\\\": {\\n                \\\"type\\\": \\\"string\\\",\\n                \\\"minLength\\\": 1,\\n                \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n              },\\n              \\\"sha256\\\": {\\n                \\\"type\\\": \\\"string\\\",\\n                \\\"pattern\\\": \\\"^[a-f0-9]{64}$\\\"\\n              }\\n            },\\n            \\\"additionalProperties\\\": false\\n          }\\n        },\\n        \\\"additionalProperties\\\": false\\n      },\\n      \\\"minItems\\\": 1\\n    }\\n  },\\n  \\\"additionalProperties\\\": true\\n}\\n\"\n}\n",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/scripts/router.ts",
+        "record",
+        "review.json",
+        "review-record.json"
+      ],
+      "cwd": "/tmp/continuity-review-0005-air4gpdv",
+      "exit_code": 0,
+      "stdout": "{\"created\":\"review-record.json\",\"contract\":\"continuity-review/v1\"}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/scripts/router.ts",
+        "record",
+        "promise.json",
+        "promise-record.json"
+      ],
+      "cwd": "/tmp/continuity-review-0005-air4gpdv",
+      "exit_code": 0,
+      "stdout": "{\"created\":\"promise-record.json\",\"contract\":\"promise-reveal-record/v1\"}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/scripts/router.ts",
+        "record",
+        "stale.json",
+        "refused.json"
+      ],
+      "cwd": "/tmp/continuity-review-0005-air4gpdv",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Evidence checksum mismatch: story.md\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/scripts/router.ts",
+        "record",
+        "collision.json",
+        "accepted.json"
+      ],
+      "cwd": "/tmp/continuity-review-0005-air4gpdv",
+      "exit_code": 0,
+      "stdout": "{\"created\":\"accepted.json\",\"contract\":\"promise-reveal-record/v1\"}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/scripts/router.ts",
+        "record-change",
+        "change.json",
+        "wrong.json",
+        "--authority",
+        "Wrong owner",
+        "--decision",
+        "Fixture owner approves recording explanation"
+      ],
+      "cwd": "/tmp/continuity-review-0005-air4gpdv",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Recording requires separate matching caller authority and decision.\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/scripts/router.ts",
+        "record-change",
+        "change.json",
+        "approved.json",
+        "--authority",
+        "Story owner",
+        "--decision",
+        "Fixture owner approves recording explanation"
+      ],
+      "cwd": "/tmp/continuity-review-0005-air4gpdv",
+      "exit_code": 0,
+      "stdout": "{\"created\":\"approved.json\",\"contract\":\"continuity-approved-change/v1\"}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/scripts/router.ts",
+        "convert",
+        "review-record.json",
+        "review-record.json"
+      ],
+      "cwd": "/tmp/continuity-review-0005-air4gpdv",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Unsupported operation or contract. Immutable records have no conversion path.\n"
+    }
+  ],
+  "evidence_collision": {
+    "control": {
+      "schemaVersion": "promise-reveal-record/v1",
+      "promise": "Why does Ava appear after death?",
+      "location": "story.md#return",
+      "whoKnows": [
+        "Archivist"
+      ],
+      "whoSuspects": [],
+      "wrongBelief": [
+        "Visitor thinks Ava survived."
+      ],
+      "readerKnowledge": "The death is shown; the recording is not yet identified.",
+      "plannedReveal": "Identify the recording.",
+      "revealCondition": "The visitor inspects its timestamp.",
+      "changedPressure": "The visitor must act without Ava.",
+      "state": "unresolved",
+      "evidence": [
+        {
+          "path": "story.md",
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+        }
+      ]
+    },
+    "collision": {
+      "schemaVersion": "promise-reveal-record/v1",
+      "promise": "Why does Ava appear after death?",
+      "location": "story.md#return",
+      "whoKnows": [
+        "Archivist"
+      ],
+      "whoSuspects": [],
+      "wrongBelief": [
+        "Visitor thinks Ava survived."
+      ],
+      "readerKnowledge": "The death is shown; the recording is not yet identified.",
+      "plannedReveal": "Identify the recording.",
+      "revealCondition": "The visitor inspects its timestamp.",
+      "changedPressure": "The visitor must act without Ava.",
+      "state": "unresolved",
+      "evidence": [
+        {
+          "path": "story.md",
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+        }
+      ],
+      "sources": []
+    },
+    "control_output_exists": false,
+    "collision_output_exists": true,
+    "collision_output_exact": true
+  },
+  "invariants": {
+    "old_review_exact": true,
+    "old_verdict": "FAIL",
+    "approved_created": true,
+    "wrong_authority_created": false,
+    "before_exact": true,
+    "after_exact": true
+  }
+}
