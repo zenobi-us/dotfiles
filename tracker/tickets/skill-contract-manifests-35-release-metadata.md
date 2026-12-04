@@ -7,7 +7,7 @@ sequence: 35
 title: Adopt contracts in release publish metadata
 triage: ready-for-agent
 type: enhancement
-work_status: "claimed"
+work_status: "completed"
 ---
 
 ## What to build
@@ -18,12 +18,12 @@ Implement this owner-specific slice under the existing initiative. Preserve its 
 
 ## Acceptance criteria
 
-- [ ] Reconcile proposed metadata shapes with the executable producer and its consumers. Record the authoritative delivered meaning rather than versioning an unimplemented proposal.
-- [ ] Define owned payload contracts, validators, compatibility, and manifest declarations. Retain native GitHub Actions, Release Please, and Moon formats.
-- [ ] Update the actual metadata producer and consumers together without changing release channel policy, deployment authority, or unrelated workflow behaviour.
-- [ ] Exercise metadata resolution and consumption with isolated current and supported historical fixtures. Refused interpretation or conversion preserves input and does not publish a release.
-- [ ] Declare actual produced and accepted contracts independently. Resolve every declaration through the public manifest validator. Do not invent a competing shared or external definition.
-- [ ] Update the owning guidance and examples with the delivered behaviour. Keep ordinary prose and opaque assets exempt unless actual consumers rely on their structure.
+- [x] Reconcile proposed metadata shapes with the executable producer and its consumers. Record the authoritative delivered meaning rather than versioning an unimplemented proposal.
+- [x] Define owned payload contracts, validators, compatibility, and manifest declarations. Retain native GitHub Actions, Release Please, and Moon formats.
+- [x] Update the actual metadata producer and consumers together without changing release channel policy, deployment authority, or unrelated workflow behaviour.
+- [x] Exercise metadata resolution and consumption with isolated current and supported historical fixtures. Refused interpretation or conversion preserves input and does not publish a release.
+- [x] Declare actual produced and accepted contracts independently. Resolve every declaration through the public manifest validator. Do not invent a competing shared or external definition.
+- [x] Update the owning guidance and examples with the delivered behaviour. Keep ordinary prose and opaque assets exempt unless actual consumers rely on their structure.
 
 ## Scope boundaries
 
