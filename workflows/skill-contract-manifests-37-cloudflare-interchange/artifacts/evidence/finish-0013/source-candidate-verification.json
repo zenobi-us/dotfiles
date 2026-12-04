@@ -1,0 +1,170 @@
+{
+  "source_candidate": {
+    "worktree": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-37-cloudflare-interchange-0013",
+    "branch": "resolution/skill-contract-manifests-37-cloudflare-interchange-0013",
+    "base_branch": "master",
+    "commit": "558a75ea5a5e2e84fe309a1df6644dfc03448b36",
+    "tree": "027d59d034f6597db00ff49d6e61abe5dbb8e38d"
+  },
+  "original_source": {
+    "worktree": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange",
+    "branch": "feature/skill-contract-manifests-37-cloudflare-interchange",
+    "commit": "deb780b74baa31fd511c713eda80c0caa18900cc",
+    "tree": "f4b545f6e2f4acd73af03fa97e9844befa6b0151"
+  },
+  "base_commit": "e42134097aecdd97d82932fb6406685675dcdf6d",
+  "creation": {
+    "action": "created",
+    "branch": "resolution/skill-contract-manifests-37-cloudflare-interchange-0013",
+    "path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-37-cloudflare-interchange-0013",
+    "created_branch": true,
+    "base_branch": "master"
+  },
+  "merge": {
+    "argv": [
+      "git",
+      "merge",
+      "--no-commit",
+      "--no-ff",
+      "deb780b74baa31fd511c713eda80c0caa18900cc"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-37-cloudflare-interchange-0013",
+    "stdout": "Auto-merging mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json\nCONFLICT (content): Merge conflict in mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json\nAuto-merging mise/conf.d/devtools-agent/bundles/platform/.claude-plugin/plugin.json\nCONFLICT (content): Merge conflict in mise/conf.d/devtools-agent/bundles/platform/.claude-plugin/plugin.json\nAutomatic merge failed; fix conflicts and then commit the result.\n",
+    "stderr": "Recorded preimage for 'mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json'\nRecorded preimage for 'mise/conf.d/devtools-agent/bundles/platform/.claude-plugin/plugin.json'\n",
+    "exit_code": 1
+  },
+  "commit": {
+    "argv": [
+      "git",
+      "commit",
+      "-m",
+      "chore(skill-contract-manifests-37-cloudflare-interchange): resolve reviewed platform metadata against accepted base"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-37-cloudflare-interchange-0013",
+    "stdout": "[resolution/skill-contract-manifests-37-cloudflare-interchange-0013 558a75ea] chore(skill-contract-manifests-37-cloudflare-interchange): resolve reviewed platform metadata against accepted base\n",
+    "stderr": "  files - Fetching git status\n  files - Fetching staged files\n  files - Fetching staged files (8 files)\n✔ files - Fetching staged files (8 files)\n❯ bundle-versions\n  bundle-versions – 8 files –  – mise run checks:agent-bundle-versions -- fix --staged\n  bundle-versions – [checks:agent-bundle-versions] $ /run/media/zenobius/Store/Projects/Mine/Github…\n✔ bundle-versions\nRecorded resolution for 'mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json'.\nRecorded resolution for 'mise/conf.d/devtools-agent/bundles/platform/.claude-plugin/plugin.json'.\n",
+    "exit_code": 0
+  },
+  "parents": {
+    "argv": [
+      "git",
+      "rev-list",
+      "--parents",
+      "-n",
+      "1",
+      "HEAD"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-37-cloudflare-interchange-0013",
+    "stdout": "558a75ea5a5e2e84fe309a1df6644dfc03448b36 e42134097aecdd97d82932fb6406685675dcdf6d deb780b74baa31fd511c713eda80c0caa18900cc\n",
+    "stderr": "",
+    "exit_code": 0
+  },
+  "ancestry": {
+    "argv": [
+      "git",
+      "merge-base",
+      "--is-ancestor",
+      "deb780b74baa31fd511c713eda80c0caa18900cc",
+      "558a75ea5a5e2e84fe309a1df6644dfc03448b36"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-37-cloudflare-interchange-0013",
+    "stdout": "",
+    "stderr": "",
+    "exit_code": 0
+  },
+  "owner_before": {
+    "argv": [
+      "git",
+      "rev-parse",
+      "deb780b74baa31fd511c713eda80c0caa18900cc:mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "stdout": "dee24616d81130780f5013954c16ba4cdd003115\n",
+    "stderr": "",
+    "exit_code": 0
+  },
+  "owner_after": {
+    "argv": [
+      "git",
+      "rev-parse",
+      "558a75ea5a5e2e84fe309a1df6644dfc03448b36:mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-37-cloudflare-interchange-0013",
+    "stdout": "dee24616d81130780f5013954c16ba4cdd003115\n",
+    "stderr": "",
+    "exit_code": 0
+  },
+  "owner_bytes_unchanged": true,
+  "non_version_metadata_preserved": true,
+  "unrelated_committed_files_preserved": true,
+  "platform_version": "0.1.4",
+  "scope": {
+    "argv": [
+      "git",
+      "diff",
+      "--name-only",
+      "e42134097aecdd97d82932fb6406685675dcdf6d",
+      "558a75ea5a5e2e84fe309a1df6644dfc03448b36"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-37-cloudflare-interchange-0013",
+    "stdout": "mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json\nmise/conf.d/devtools-agent/bundles/platform/.claude-plugin/plugin.json\nmise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/SKILL.md\nmise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/contracts.json\nmise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/contracts/dns-csv-v1.json\nmise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/contracts/redirect-csv-v1.json\nmise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/scripts/interchange.py\nmise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/scripts/test_interchange.py\n",
+    "stderr": "",
+    "exit_code": 0
+  },
+  "check_artifacts": [
+    {
+      "kind": "artifact",
+      "ref": "artifacts/evidence/finish-0013/resolution-check-1.json",
+      "sha256": "0ed7b598507a5f64a7e68f2bc789c8a4c77e01adb0a552cc7184e5920136a0c4",
+      "bytes": 2099,
+      "media_type": "application/json"
+    },
+    {
+      "kind": "artifact",
+      "ref": "artifacts/evidence/finish-0013/resolution-check-2.json",
+      "sha256": "2a1159fa28cc20324d108191b6a2f7b676529a6d553cc9a01d201a8393ea9d9a",
+      "bytes": 5559,
+      "media_type": "application/json"
+    },
+    {
+      "kind": "artifact",
+      "ref": "artifacts/evidence/finish-0013/resolution-check-3.json",
+      "sha256": "5ae231b063a3fdabf1e176238ff2107902a708720523f33338b05fa2f9031297",
+      "bytes": 8186,
+      "media_type": "application/json"
+    },
+    {
+      "kind": "artifact",
+      "ref": "artifacts/evidence/finish-0013/resolution-check-4.json",
+      "sha256": "780e5f01a8b5dda418e7254a9203b7035cb2eca629cb31f580a52b2a626581eb",
+      "bytes": 4769,
+      "media_type": "application/json"
+    },
+    {
+      "kind": "artifact",
+      "ref": "artifacts/evidence/finish-0013/resolution-check-5.json",
+      "sha256": "5c9af644abf2e420dd2c5325dbd714a184e4023d3f3787dd71266ad8ea1da3f9",
+      "bytes": 3541,
+      "media_type": "application/json"
+    },
+    {
+      "kind": "artifact",
+      "ref": "artifacts/evidence/finish-0013/resolution-check-6.json",
+      "sha256": "9735de8f48f5a5899dc1028eb335ef3a3dfcbdc626cc60caa8a86dcc9ad930d8",
+      "bytes": 8394,
+      "media_type": "application/json"
+    }
+  ],
+  "clean": {
+    "argv": [
+      "git",
+      "status",
+      "--porcelain=v1"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-37-cloudflare-interchange-0013",
+    "stdout": "",
+    "stderr": "",
+    "exit_code": 0
+  },
+  "original_staging_lease_replayed": false
+}
