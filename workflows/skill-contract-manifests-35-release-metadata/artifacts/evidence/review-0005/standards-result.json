@@ -1,0 +1,15 @@
+{
+  "axis": "Standards",
+  "findings": [],
+  "limits": [
+    "No tests, builds, formatters, or publication commands ran in this axis, as instructed. The parent owns integration and owning-command checks.",
+    "No source, configuration, test, tracker, projection, or receipt files were changed. Only this approved evidence result was created.",
+    "No services or background resources were started."
+  ],
+  "report": "No blocking documented-standard violation or material baseline code smell found. Reviewed all 13 changed files for ticket tracker/tickets/skill-contract-manifests-35-release-metadata.md. Compared executable producer and consumer changes against source commit 32f03b1de98d9a5de018ab21106e22fbc6395c65.\n\nThe manifest separates production from acceptance, uses owner-local definitions, and declares no upgrades. Contract identity uses schemaVersion; version retains its release meaning. Native Actions, Release Please, and Moon formats remain external. The guide distinguishes delivered source-path tags from the separate component-tag proposal.\n\nThe shell tools use strict mode, quoted values, script-relative sibling commands, and shared preflight before environment output, package mutation, or npm publication. The resolver retains original channel, branch, first-parent distance, source-path tag, and run-attempt computations. The npm wrapper retains the original publication command and limits version mutation to next. No extra general-purpose abstraction is needed.\n\nThe Moon test task stays in moon.yml and declares changed executable inputs. Bats fixtures isolate HOME and packages, replace npm with a network-free command, and inspect persisted values, byte preservation, rejected writes, and publication calls. Plugin and marketplace versions agree at 0.2.96.\n\nStandards sources: loaded repository instructions; CONTEXT-MAP.md and CONTEXT.md; docs/agents/domain.md; canonical initiative decisions; skill-contracts manifest rules; bats-testing; and adding-new-tasks. The ADR index lists only the unrelated Pi Ink cleanup decision. NO ADR applies.\n\nThis is a static Standards verdict. The parent owns runtime checks and the final combined review verdict.",
+  "review_base_commit": "700c6102073ed2aed3715f51ed2789a013da51de",
+  "schemaVersion": "code-review-axis/v1",
+  "source_commit": "b213c49773e23721b4971704939953243688b7c4",
+  "source_tree": "7420778732b66fa8a0efdaa58abc5432ba89a4ef",
+  "verdict": "SUCCESS"
+}

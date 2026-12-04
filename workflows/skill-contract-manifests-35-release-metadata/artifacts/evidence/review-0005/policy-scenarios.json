@@ -1,0 +1,225 @@
+{
+  "passed": true,
+  "realMoonProducer": true,
+  "checks": [
+    {
+      "argv": [
+        "git",
+        "init",
+        "-q",
+        "-b",
+        "main"
+      ],
+      "cwd": "/tmp/release-review-policy-RfGtaZ",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "config",
+        "user.name",
+        "Fixture"
+      ],
+      "cwd": "/tmp/release-review-policy-RfGtaZ",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "config",
+        "user.email",
+        "fixture@example.invalid"
+      ],
+      "cwd": "/tmp/release-review-policy-RfGtaZ",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "add",
+        "."
+      ],
+      "cwd": "/tmp/release-review-policy-RfGtaZ",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "commit",
+        "-qm",
+        "initial"
+      ],
+      "cwd": "/tmp/release-review-policy-RfGtaZ",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "tag",
+        "pkg-v1.2.3"
+      ],
+      "cwd": "/tmp/release-review-policy-RfGtaZ",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "switch",
+        "-qc",
+        "side"
+      ],
+      "cwd": "/tmp/release-review-policy-RfGtaZ",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "add",
+        "pkg/side"
+      ],
+      "cwd": "/tmp/release-review-policy-RfGtaZ",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "commit",
+        "-qm",
+        "side"
+      ],
+      "cwd": "/tmp/release-review-policy-RfGtaZ",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "switch",
+        "-q",
+        "main"
+      ],
+      "cwd": "/tmp/release-review-policy-RfGtaZ",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "add",
+        "pkg/main"
+      ],
+      "cwd": "/tmp/release-review-policy-RfGtaZ",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "commit",
+        "-qm",
+        "main"
+      ],
+      "cwd": "/tmp/release-review-policy-RfGtaZ",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "merge",
+        "-q",
+        "--no-ff",
+        "side",
+        "-m",
+        "merge"
+      ],
+      "cwd": "/tmp/release-review-policy-RfGtaZ",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "tag",
+        "pkg-v9.9.9-next.1.1"
+      ],
+      "cwd": "/tmp/release-review-policy-RfGtaZ",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-35-release-metadata/mise/conf.d/devtools-agent/bundles/developer/skills/devtools/publishing-with-release-please-and-moonrepo-on-github-actions/references/pkgs-tools-deployment/resolve-publish-metadata",
+        "demo",
+        "next",
+        "main",
+        "1"
+      ],
+      "cwd": "/tmp/release-review-policy-RfGtaZ",
+      "exit_code": 0,
+      "stdout": "{\n  \"schemaVersion\": \"publish-metadata/v1\",\n  \"target\": \"demo\",\n  \"source\": \"pkg\",\n  \"current_version\": \"1.2.3\",\n  \"stable_tag\": \"pkg-v1.2.3\",\n  \"commit_distance\": 2,\n  \"version\": \"1.3.0-next.2.1\",\n  \"release_tag\": \"pkg-v1.3.0-next.2.1\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-35-release-metadata/mise/conf.d/devtools-agent/bundles/developer/skills/devtools/publishing-with-release-please-and-moonrepo-on-github-actions/references/pkgs-tools-deployment/resolve-publish-metadata",
+        "demo",
+        "next",
+        "main",
+        "2"
+      ],
+      "cwd": "/tmp/release-review-policy-RfGtaZ",
+      "exit_code": 0,
+      "stdout": "{\n  \"schemaVersion\": \"publish-metadata/v1\",\n  \"target\": \"demo\",\n  \"source\": \"pkg\",\n  \"current_version\": \"1.2.3\",\n  \"stable_tag\": \"pkg-v1.2.3\",\n  \"commit_distance\": 2,\n  \"version\": \"1.3.0-next.2.2\",\n  \"release_tag\": \"pkg-v1.3.0-next.2.2\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-35-release-metadata/mise/conf.d/devtools-agent/bundles/developer/skills/devtools/publishing-with-release-please-and-moonrepo-on-github-actions/references/pkgs-tools-deployment/resolve-publish-metadata",
+        "demo",
+        "next",
+        "release/1.2",
+        "3"
+      ],
+      "cwd": "/tmp/release-review-policy-RfGtaZ",
+      "exit_code": 0,
+      "stdout": "{\n  \"schemaVersion\": \"publish-metadata/v1\",\n  \"target\": \"demo\",\n  \"source\": \"pkg\",\n  \"current_version\": \"1.2.3\",\n  \"stable_tag\": \"pkg-v1.2.3\",\n  \"commit_distance\": 2,\n  \"version\": \"1.2.4-next.2.3\",\n  \"release_tag\": \"pkg-v1.2.4-next.2.3\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-35-release-metadata/mise/conf.d/devtools-agent/bundles/developer/skills/devtools/publishing-with-release-please-and-moonrepo-on-github-actions/references/pkgs-tools-deployment/resolve-publish-metadata",
+        "demo",
+        "latest",
+        "main",
+        "1"
+      ],
+      "cwd": "/tmp/release-review-policy-RfGtaZ",
+      "exit_code": 0,
+      "stdout": "{\n  \"schemaVersion\": \"publish-metadata/v1\",\n  \"target\": \"demo\",\n  \"source\": \"pkg\",\n  \"current_version\": \"1.2.3\",\n  \"stable_tag\": \"pkg-v1.2.3\",\n  \"commit_distance\": 2,\n  \"version\": \"1.2.3\",\n  \"release_tag\": \"pkg-v1.2.3\"\n}\n",
+      "stderr": ""
+    }
+  ]
+}
