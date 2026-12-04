@@ -69,3 +69,7 @@ Verdict: SUCCESS. Reviewed commit: `558a75ea5a5e2e84fe309a1df6644dfc03448b36`. R
 ### Published integration
 
 The approved source `558a75ea5a5e2e84fe309a1df6644dfc03448b36` passed [independent review review-0019](../../workflows/skill-contract-manifests-37-cloudflare-interchange/artifacts/reviews/review-review-0019.md). Squash `57d5d9e348c3bb27f4e0ed5640175ddde51447ad` passed all seven candidate-bound validation rows and is published to origin/master. [Publication checkpoint](../../workflows/skill-contract-manifests-37-cloudflare-interchange/events/finish-pushed-0024.yaml) records the boundary. Named cleanup remains pending.
+
+### Finish verified
+
+[Finish complete](../../workflows/skill-contract-manifests-37-cloudflare-interchange/events/finish-complete-0028.yaml) records the verified terminal state. All three named source/candidate branches and workspaces are removed. All eleven owned runs stopped. Both installed-base CLI probes passed after cleanup. Publication and preservation evidence remain in the finish chain.

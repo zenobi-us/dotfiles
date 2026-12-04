@@ -33,3 +33,7 @@ Ten regression tests and five supplied checks passed. Parent 11 real offline com
 ## Metadata resolution candidate
 
 Native preparation failed before integration. [Finish-complete-0016](../events/finish-complete-0016.yaml) records that failure. [Source approval 0017](../events/source-candidate-approved-0017.yaml) records candidate `558a75ea5a5e2e84fe309a1df6644dfc03448b36`, tree `027d59d034f6597db00ff49d6e61abe5dbb8e38d`. The original source remains a parent. All owner bytes match the original source. Only platform version conflicts changed relative to the feature; all base user fields remain intact. Six actual checks passed. [Candidate verification](../artifacts/evidence/finish-0013/source-candidate-verification.json) binds the full logs. [Fresh review 0018](../events/review-start-0018.yaml) is running.
+
+## Verified integration and cleanup
+
+[Finish complete](../events/finish-complete-0028.yaml) records published squash `57d5d9e348c3bb27f4e0ed5640175ddde51447ad` from reviewed source `558a75ea5a5e2e84fe309a1df6644dfc03448b36`. Seven candidate-bound checks and both actual post-cleanup base probes passed. All three named source/candidate branches/workspaces and all eleven owned runs are closed. No unresolved findings or questions remain.

@@ -1,0 +1,40 @@
+{
+  "remote": {
+    "argv": [
+      "git",
+      "ls-remote",
+      "origin",
+      "refs/heads/master"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "stdout": "96ce9998dd7ac1df35f80510509b16b7b9b1b480\trefs/heads/master\n",
+    "stderr": "",
+    "exit_code": 0
+  },
+  "integration": {
+    "argv": [
+      "git",
+      "merge-base",
+      "--is-ancestor",
+      "57d5d9e348c3bb27f4e0ed5640175ddde51447ad",
+      "96ce9998dd7ac1df35f80510509b16b7b9b1b480"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "stdout": "",
+    "stderr": "",
+    "exit_code": 0
+  },
+  "tracker": {
+    "argv": [
+      "git",
+      "merge-base",
+      "--is-ancestor",
+      "e8df1023056f35c626b5adfe2f72df12ae56a393",
+      "96ce9998dd7ac1df35f80510509b16b7b9b1b480"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "stdout": "",
+    "stderr": "",
+    "exit_code": 0
+  }
+}
