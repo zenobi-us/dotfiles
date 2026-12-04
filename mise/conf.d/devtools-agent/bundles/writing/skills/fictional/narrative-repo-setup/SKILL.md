@@ -81,3 +81,5 @@ Report the resolved roots, validated facets and contracts, preserved anchors, cr
 
 Exercise setup and reopen on isolated fixtures. Compare complete file bytes before and after read-only and refused operations. Validate contracts.json with the public skill-contracts router. Use the owning commands, not helper tests alone.
 
+
+The regression suite launches the absolute executable router directly. Its shebang uses `bun --install=fallback`, as the documented owning commands do. Keep this runtime policy when running regressions with an empty `node_modules` directory.

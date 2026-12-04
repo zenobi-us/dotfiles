@@ -19,7 +19,7 @@ async function snapshot(root: string): Promise<Record<string, string>> {
   return result;
 }
 function run(command: string, root: string, extra: string[] = []) {
-  return Bun.spawnSync(["mise", "exec", "--", "bun", router, command, root, root, ...extra], { stdout: "pipe", stderr: "pipe" });
+  return Bun.spawnSync([router, command, root, root, ...extra], { stdout: "pipe", stderr: "pipe" });
 }
 const common = "id: place.harbor\ntype: place\nname: Harbor\nstatus: active\ncanon: original\nera: red\nextension: 999999999999999999999999999999\n";
 
@@ -115,7 +115,7 @@ test("conflicting destination roles refuse setup and reopen without changing eit
         await writeFile(layoutPath, JSON.stringify(layout));
         const before = await snapshot(root);
         for (const command of ["setup", "reopen"]) {
-          const result = Bun.spawnSync(["mise", "exec", "--", "bun", router, command, root, alignment, layoutPath], { stdout: "pipe", stderr: "pipe" });
+          const result = Bun.spawnSync([router, command, root, alignment, layoutPath], { stdout: "pipe", stderr: "pipe" });
           expect(result.exitCode).toBe(1);
           expect(await snapshot(root)).toEqual(before);
         }
