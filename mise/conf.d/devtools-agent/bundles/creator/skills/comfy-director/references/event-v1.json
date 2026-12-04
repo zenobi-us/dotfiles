@@ -1,0 +1,25 @@
+{
+  "id": "director-event/v1",
+  "owner": "comfy-director",
+  "encoding": "One JSON object embedded on its own line: <!-- director-record {JSON} --> in LOG.md. QC records also occur identically and in the same order in qc/QC_LOG.md.",
+  "required": {
+    "schemaVersion": "director-event/v1",
+    "kind": "submit | resubmit | failure | qc | invalidate | canonical",
+    "at": "UTC ISO timestamp YYYY-MM-DDTHH:mm:ss[.SSS]Z",
+    "jobName": "Nonempty whitespace-free mapping job_name",
+    "promptId": "Nonempty opaque mapping prompt_id",
+    "reason": "Nonempty authored explanation; reroll and invalidation reasoning belongs here"
+  },
+  "conditional": {
+    "resubmit": "previousPromptId must identify an earlier mapping line; the new prompt_id must be fresh",
+    "failure": "code is a nonempty string",
+    "qc": "verdict is pass or fail; findings is nonempty frame-by-frame findings text",
+    "invalidate": "affectedPromptIds is a nonempty array of distinct mapped prompt IDs",
+    "canonical": "reference is a nonempty canonical reference string; affectedPromptIds names the mapped identities made stale"
+  },
+  "semantics": "jobName and promptId must match an existing mapping. Each submit/resubmit identity has at most one structured submit event. Decisions mark affected IDs permanently stale; later QC pass never clears staleness. Order is append order, not timestamp order. QC_LOG contains only structured QC events, matching LOG exactly.",
+  "extensions": "Preserve unknown authored fields verbatim in stored JSON values and nested event views. They cannot override the derived source, mapping identity or stale/nativeStatus fields. schema, schema_version, contract and contractVersion are reserved conflicting identity fields and are rejected even when schemaVersion is current.",
+  "compatibility": "Only this explicit event identity is accepted. Missing/unknown/conflicting identities and malformed envelopes are rejected before any append. Ordinary historical prose in either log remains opaque, unchanged, and visible as review context. It is not converted into events or treated as proof of usability.",
+  "mutation": "record validates all files and proposed history before appending. QC appends the same entry to both logs. Cooperating commands lock the existing project directory with Linux flock. There are no upgrades and no rewrites. An I/O exception rolls back only newly appended tails; a process/system crash is not a multi-file transaction. Inconsistent QC tails cause refusal and need explicit human recovery.",
+  "validation": "scripts/records.ts validateEvent and validateHistory"
+}

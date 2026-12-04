@@ -1,0 +1,11 @@
+{
+  "schemaVersion": "skill-contract-manifest/v1",
+  "produces": ["director-job-map/v1", "director-event/v1", "director-view/v1"],
+  "accepts": ["director-job-map/v1", "director-event/v1"],
+  "contracts": {
+    "director-job-map/v1": "file:references/job-map-v1.json",
+    "director-event/v1": "file:references/event-v1.json",
+    "director-view/v1": "file:references/view-v1.json"
+  },
+  "upgrades": []
+}

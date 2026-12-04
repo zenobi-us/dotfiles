@@ -1,0 +1,11 @@
+{
+  "id": "director-view/v1",
+  "owner": "comfy-director",
+  "encoding": "JSON on stdout only; never a replacement persistent log",
+  "structure": "schemaVersion=director-view/v1; kind=record|resume|qc; source contains authoritative resolved project and owner-relative paths. record includes the committed event. resume and qc include jobs, events and notes.",
+  "jobs": "Mapping identities in physical line order, with line, stale, lastQC, events, nativeStatus=unobserved and requiresHistoricalReview. Job events include direct events and decisions affecting that ID. stale remains true after any recorded invalidation or canonical replacement. lastQC is the latest direct QC event or null.",
+  "notes": "Exact unstructured log text after removing recognized record envelopes, with authoritative relative file paths. Nonempty notes or a mapping without a structured submit require human historical review. No semantics are inferred from prose.",
+  "events": "resume returns all LOG events; qc returns QC_LOG events. jobs retain invalidation, failure, resubmit and canonical context in both views. Unknown event metadata stays nested inside events, never at authoritative view fields.",
+  "compatibility": "Output only; not accepted as input to record. Native job status is always unobserved; the view neither contacts Comfy nor authorizes submit, rerender, purchase or media use.",
+  "validation": "scripts/records.ts run; semantic source attribution is built by the owner, not copied from extension metadata."
+}

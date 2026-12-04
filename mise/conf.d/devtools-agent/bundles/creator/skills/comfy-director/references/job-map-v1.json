@@ -1,0 +1,9 @@
+{
+  "id": "director-job-map/v1",
+  "owner": "comfy-director",
+  "encoding": "UTF-8 headerless job_ids.txt; LF or CRLF; final newline optional",
+  "structure": "Each nonblank line has exactly two whitespace-separated nonempty tokens: job_name prompt_id. Blank lines are allowed. Prompt IDs are opaque tokens, not UUIDs. Each prompt_id occurs once. Repeated job names are allowed. Job names schemaVersion, schema, schema_version, contract and contractVersion (with or without a trailing colon) are reserved, so explicit identity headers cannot fall back to the headerless reader.",
+  "semantics": "Physical line order is submit/resubmit order. Preserve every historical byte and identity. A resubmit appends a fresh prompt_id; it never replaces its predecessor. New producers append job_name, one space, prompt_id, LF.",
+  "compatibility": "The existing headerless two-column format is accepted directly by the same reader. It has no in-band version field and is never rewritten or upgraded. Headers, JSON, extra columns and duplicate prompt IDs are rejected.",
+  "validation": "scripts/records.ts readState and validateHistory; no native Comfy response is interpreted."
+}

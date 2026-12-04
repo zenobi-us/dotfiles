@@ -128,3 +128,7 @@ need that shot — don't ship the break.
 | B-roll over a continuous VO | "Feels like a montage / audio doesn't match" |
 | Baked the voice into N shots before the user heard it | Re-render everything when they reject it |
 | Butt-joined talking-head clips | Voice drifts out of sync (avatar pads video past audio) |
+
+## Disk record operations
+
+Use the owner [record, resume, and QC procedure](references/records.md) for every mapped submit/resubmit, failure, QC verdict, invalidation, and canonical-reference decision. It preserves the two-column mapping and append-only log history. Historical prose remains review context. Read-only recovery does not infer native job status or authorize media generation.
