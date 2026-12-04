@@ -16,3 +16,16 @@ Changed files:
 - `mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/scripts/test_interchange.py`
 
 Validation: fifteen child offline checks and eight regression tests; public validate plus both resolve commands. Parent seven actual CLI commands and twelve semantic/preservation assertions: [evidence](../artifacts/evidence/start-complete-0003/offline-roundtrip-results.json). All owned resources stopped naturally. Independent review pending.
+
+## fix-0008
+
+Source `deb780b74baa31fd511c713eda80c0caa18900cc`, tree `f4b545f6e2f4acd73af03fa97e9844befa6b0151`. [Fix](../events/fix-0008.yaml), [parent completion](../events/fix-complete-0009.yaml), [immutable draft](../artifacts/snapshots/pr-draft-fix-0008.md). Resolved SPEC-01 and SPEC-02; none unresolved. Changed files:
+
+- `mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json`
+- `mise/conf.d/devtools-agent/bundles/platform/.claude-plugin/plugin.json`
+- `mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/SKILL.md`
+- `mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/contracts/dns-csv-v1.json`
+- `mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/scripts/interchange.py`
+- `mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/scripts/test_interchange.py`
+
+Ten regression tests and five supplied checks passed. Parent 11 real offline commands/17 assertions passed; [evidence](../artifacts/evidence/fix-complete-0009/native-dns-compatibility-results.json). Fresh independent review remains required.
