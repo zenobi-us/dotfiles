@@ -1,0 +1,43 @@
+[
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "-e",
+      "const p=Bun.spawnSync([process.execPath,\"test\",\"--install=fallback\",\"mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.test.ts\"],{cwd:process.cwd(),stdout:\"pipe\",stderr:\"pipe\"});const output=new TextDecoder().decode(p.stdout)+new TextDecoder().decode(p.stderr);process.stdout.write(output);if(p.exitCode!==0)process.exit(p.exitCode||1);if(!/\\b[1-9]\\d*\\s+pass\\b/.test(output))throw new Error(\"No passing tests were observed\");"
+    ]
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "node",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-36-comfy-director/artifacts/evidence/review-start-0004/integration-smoke.mjs"
+    ]
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "--install=fallback",
+      "mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+      "validate",
+      "--skill",
+      "mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director"
+    ]
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "node",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-36-comfy-director/artifacts/evidence/fix-complete-0015/producer-roundtrip-smoke.mjs"
+    ]
+  }
+]

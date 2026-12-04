@@ -1,0 +1,38 @@
+{
+  "manifest": {
+    "schemaVersion": "skill-contract-manifest/v1",
+    "produces": [
+      "director-job-map/v1",
+      "director-event/v1",
+      "director-view/v1"
+    ],
+    "accepts": [
+      "director-job-map/v1",
+      "director-event/v1"
+    ],
+    "contracts": {
+      "director-job-map/v1": "file:references/job-map-v1.json",
+      "director-event/v1": "file:references/event-v1.json",
+      "director-view/v1": "file:references/view-v1.json"
+    },
+    "upgrades": []
+  },
+  "definitions": {
+    "director-job-map/v1": {
+      "reference": "file:references/job-map-v1.json",
+      "path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-3b16d8a0-b596-4d64-a419-4334aaee49ab/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/references/job-map-v1.json",
+      "content": "{\n  \"id\": \"director-job-map/v1\",\n  \"owner\": \"comfy-director\",\n  \"encoding\": \"UTF-8 headerless job_ids.txt; LF or CRLF; final newline optional\",\n  \"structure\": \"Each nonblank line has exactly two whitespace-separated nonempty tokens: job_name prompt_id. Blank lines are allowed. Prompt IDs are opaque tokens, not UUIDs. Each prompt_id occurs once. Repeated job names are allowed. Job names schemaVersion, schema, schema_version, contract and contractVersion (with or without a trailing colon) are reserved, so explicit identity headers cannot fall back to the headerless reader.\",\n  \"semantics\": \"Physical line order is submit/resubmit order. Preserve every historical byte and identity. A resubmit appends a fresh prompt_id; it never replaces its predecessor. New producers append job_name, one space, prompt_id, LF.\",\n  \"compatibility\": \"The existing headerless two-column format is accepted directly by the same reader. It has no in-band version field and is never rewritten or upgraded. Headers, JSON, extra columns and duplicate prompt IDs are rejected.\",\n  \"validation\": \"scripts/records.ts readState and validateHistory; no native Comfy response is interpreted.\"\n}\n"
+    },
+    "director-event/v1": {
+      "reference": "file:references/event-v1.json",
+      "path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-3b16d8a0-b596-4d64-a419-4334aaee49ab/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/references/event-v1.json",
+      "content": "{\n  \"id\": \"director-event/v1\",\n  \"owner\": \"comfy-director\",\n  \"encoding\": \"One JSON object embedded on its own line: <!-- director-record {JSON} --> in LOG.md. QC records also occur identically and in the same order in qc/QC_LOG.md.\",\n  \"required\": {\n    \"schemaVersion\": \"director-event/v1\",\n    \"kind\": \"submit | resubmit | failure | qc | invalidate | canonical\",\n    \"at\": \"UTC ISO timestamp YYYY-MM-DDTHH:mm:ss[.SSS]Z\",\n    \"jobName\": \"Nonempty whitespace-free mapping job_name\",\n    \"promptId\": \"Nonempty opaque mapping prompt_id\",\n    \"reason\": \"Nonempty authored explanation; reroll and invalidation reasoning belongs here\"\n  },\n  \"conditional\": {\n    \"resubmit\": \"previousPromptId must identify an earlier mapping line; the new prompt_id must be fresh\",\n    \"failure\": \"code is a nonempty string\",\n    \"qc\": \"verdict is pass or fail; findings is nonempty frame-by-frame findings text\",\n    \"invalidate\": \"affectedPromptIds is a nonempty array of distinct mapped prompt IDs\",\n    \"canonical\": \"reference is a nonempty canonical reference string; affectedPromptIds names the mapped identities made stale\"\n  },\n  \"semantics\": \"jobName and promptId must match an existing mapping. Each submit/resubmit identity has at most one structured submit event. Decisions mark affected IDs permanently stale; later QC pass never clears staleness. Order is append order, not timestamp order. QC_LOG contains only structured QC events, matching LOG exactly.\",\n  \"extensions\": \"Preserve unknown authored fields verbatim in stored JSON values and nested event views. They cannot override the derived source, mapping identity or stale/nativeStatus fields. schema, schema_version, contract and contractVersion are reserved conflicting identity fields and are rejected even when schemaVersion is current.\",\n  \"compatibility\": \"Only this explicit event identity is accepted. Missing/unknown/conflicting identities and malformed envelopes are rejected before any append. Ordinary historical prose in either log remains opaque, unchanged, and visible as review context. It is not converted into events or treated as proof of usability.\",\n  \"mutation\": \"record validates all files and proposed history before appending. QC appends the same entry to both logs. Cooperating commands lock the existing project directory with Linux flock. There are no upgrades and no rewrites. An I/O exception rolls back only newly appended tails; a process/system crash is not a multi-file transaction. Inconsistent QC tails cause refusal and need explicit human recovery.\",\n  \"validation\": \"scripts/records.ts validateEvent and validateHistory\"\n}\n"
+    },
+    "director-view/v1": {
+      "reference": "file:references/view-v1.json",
+      "path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-3b16d8a0-b596-4d64-a419-4334aaee49ab/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/references/view-v1.json",
+      "content": "{\n  \"id\": \"director-view/v1\",\n  \"owner\": \"comfy-director\",\n  \"encoding\": \"JSON on stdout only; never a replacement persistent log\",\n  \"structure\": \"schemaVersion=director-view/v1; kind=record|resume|qc; source contains authoritative resolved project and owner-relative paths. record includes the committed event. resume and qc include jobs, events and notes.\",\n  \"jobs\": \"Mapping identities in physical line order, with line, stale, lastQC, events, nativeStatus=unobserved and requiresHistoricalReview. Job events include direct events and decisions affecting that ID. stale remains true after any recorded invalidation or canonical replacement. lastQC is the latest direct QC event or null.\",\n  \"notes\": \"Exact unstructured log text after removing recognized record envelopes, with authoritative relative file paths. Nonempty notes or a mapping without a structured submit require human historical review. No semantics are inferred from prose.\",\n  \"events\": \"resume returns all LOG events; qc returns QC_LOG events. jobs retain invalidation, failure, resubmit and canonical context in both views. Unknown event metadata stays nested inside events, never at authoritative view fields.\",\n  \"compatibility\": \"Output only; not accepted as input to record. Native job status is always unobserved; the view neither contacts Comfy nor authorizes submit, rerender, purchase or media use.\",\n  \"validation\": \"scripts/records.ts run; semantic source attribution is built by the owner, not copied from extension metadata.\"\n}\n"
+    }
+  },
+  "procedures": []
+}
