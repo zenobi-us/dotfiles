@@ -1,0 +1,108 @@
+[
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "-e",
+      "const p=Bun.spawnSync([process.execPath,\"test\",\"--install=fallback\",\"mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.test.ts\"],{cwd:process.cwd(),stdout:\"pipe\",stderr:\"pipe\"});const output=new TextDecoder().decode(p.stdout)+new TextDecoder().decode(p.stderr);process.stdout.write(output);if(p.exitCode!==0)process.exit(p.exitCode||1);if(!/\\b[1-9]\\d*\\s+pass\\b/.test(output))throw new Error(\"No passing tests were observed\");"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director",
+    "exit_code": 0,
+    "source_commit": "857f87eaec66246924577b7de6e2878bc9b1cf45",
+    "source_tree": "6d2edf062468b1d7915815a047f13546dde78130",
+    "ref": "artifacts/evidence/fix-0008/check-1.log"
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "node",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-36-comfy-director/artifacts/evidence/review-start-0004/integration-smoke.mjs"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director",
+    "exit_code": 0,
+    "source_commit": "857f87eaec66246924577b7de6e2878bc9b1cf45",
+    "source_tree": "6d2edf062468b1d7915815a047f13546dde78130",
+    "ref": "artifacts/evidence/fix-0008/check-2.log"
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "--install=fallback",
+      "mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+      "validate",
+      "--skill",
+      "mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director",
+    "exit_code": 0,
+    "source_commit": "857f87eaec66246924577b7de6e2878bc9b1cf45",
+    "source_tree": "6d2edf062468b1d7915815a047f13546dde78130",
+    "ref": "artifacts/evidence/fix-0008/check-3.log"
+  },
+  {
+    "argv": [
+      "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+      "resolve",
+      "--skill",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director",
+      "--contract",
+      "director-job-map/v1"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director",
+    "exit_code": 0,
+    "source_commit": "857f87eaec66246924577b7de6e2878bc9b1cf45",
+    "source_tree": "6d2edf062468b1d7915815a047f13546dde78130",
+    "ref": "artifacts/evidence/fix-0008/check-4.log"
+  },
+  {
+    "argv": [
+      "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+      "resolve",
+      "--skill",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director",
+      "--contract",
+      "director-event/v1"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director",
+    "exit_code": 0,
+    "source_commit": "857f87eaec66246924577b7de6e2878bc9b1cf45",
+    "source_tree": "6d2edf062468b1d7915815a047f13546dde78130",
+    "ref": "artifacts/evidence/fix-0008/check-5.log"
+  },
+  {
+    "argv": [
+      "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+      "resolve",
+      "--skill",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director",
+      "--contract",
+      "director-view/v1"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director",
+    "exit_code": 0,
+    "source_commit": "857f87eaec66246924577b7de6e2878bc9b1cf45",
+    "source_tree": "6d2edf062468b1d7915815a047f13546dde78130",
+    "ref": "artifacts/evidence/fix-0008/check-6.log"
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "node",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-36-comfy-director/artifacts/evidence/fix-0008/refusal-smoke.mjs"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director",
+    "exit_code": 0,
+    "source_commit": "857f87eaec66246924577b7de6e2878bc9b1cf45",
+    "source_tree": "6d2edf062468b1d7915815a047f13546dde78130",
+    "ref": "artifacts/evidence/fix-0008/refusal-smoke.log"
+  }
+]

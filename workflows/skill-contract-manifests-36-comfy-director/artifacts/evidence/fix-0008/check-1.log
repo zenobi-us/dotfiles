@@ -1,0 +1,15 @@
+bun test v1.4.4 (38afee6c8)
+
+mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.test.ts:
+(pass) resubmit retains identities; invalidation survives passing QC and forged source metadata [64.32ms]
+(pass) historical CRLF, short IDs and prose survive authorised appends byte-for-byte [19.32ms]
+(pass) unknown identities, mismatched QC and unsafe records refuse before append [116.43ms]
+(pass) symlink and hardlink destinations cannot redirect appends [15.60ms]
+(pass) JSON mapping representations refuse resume, qc and record without changing any fixture bytes [919.47ms]
+(pass) headerless repeated names and opaque IDs retain every identity and byte prefix [160.88ms]
+
+ 6 pass
+ 0 fail
+ 396 expect() calls
+Ran 6 tests across 1 file. [1352.00ms]
+mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.

@@ -1,64 +1,50 @@
 ---
-receipt_id: implementation-0002
 schemaVersion: worktree-pr-draft/v1
-source_commit: 6ccba64352ecf09615890becb2e67512eeca79c2
-source_tree: 4cc6a61cc6b16727ae143042d682064d9cfdcf7e
-title: Director recovery contract adoption
-type: Reference
 workflow_id: skill-contract-manifests-36-comfy-director
+receipt_id: fix-0008
+source_commit: 857f87eaec66246924577b7de6e2878bc9b1cf45
+source_tree: 6d2edf062468b1d7915815a047f13546dde78130
 ---
+# Fix STD-01: reject JSON mappings
 
-# Director recovery contract adoption
+## Change
 
-## Problem
+Reject complete JSON representations before headerless token parsing. Apply the same check to individual rows so mixed representations cannot enter historical mapping state. No JSON mapping format or conversion is introduced.
 
-The owner used a two-column job mapping and append-only prose logs. Recovery depended on retained job identity, authored decisions and frame findings. Native completed status could not establish whether work was stale.
-
-## Implementation
-
-Added the offline `record`, `resume` and `qc` operations. Submit and resubmit append mappings without replacing dead prompt IDs. Versioned event envelopes carry the fields that recovery and QC consume. QC records appear identically in both owner logs. Decisions retain canonical references and permanently mark affected prompt IDs stale.
-
-Historical LF/CRLF mappings and prose remain unchanged. Derived views include historical notes and a review flag. Unknown event metadata stays nested, below authoritative source attribution and computed state. All native statuses remain unobserved. No Comfy job, media or service was accessed.
-
-The manifest produces `director-job-map/v1`, `director-event/v1` and `director-view/v1`. It accepts only the first two. There are no upgrades. Native formats and ordinary prose remain exempt.
+Keep every existing consumer invariant: all job identities, stale precedence after passing QC, source attribution, native-unobserved status, and append-only byte prefixes. Headerless repeated names, opaque short IDs, LF, CRLF, and optional final newlines remain supported.
 
 ## Changed files
 
-Owner root: `mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director`.
-
-- **Guidance:** `SKILL.md` and `references/records.md`.
-- **Declarations:** `contracts.json`, `references/job-map-v1.json`, `references/event-v1.json`, and `references/view-v1.json`.
-- **Operations:** `scripts/records.ts` and `scripts/records.test.ts`.
-- **Required hook metadata:** `mise/conf.d/devtools-agent/bundles/creator/.claude-plugin/plugin.json` and `mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json`. Creator version is `0.1.14`.
+- mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json
+- mise/conf.d/devtools-agent/bundles/creator/.claude-plugin/plugin.json
+- mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/references/records.md
+- mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.test.ts
+- mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts
 
 ## Verification
 
-Source commit: `6ccba64352ecf09615890becb2e67512eeca79c2`.
-Source tree: `4cc6a61cc6b16727ae143042d682064d9cfdcf7e`.
+The final committed source passed six tests with 396 assertions. The regression matrix invokes resume, qc, and record for 34 JSON representations. Refusals preserve the complete fixture directory and event input bytes. Four headerless newline controls preserve every identity and original byte prefix.
 
-The isolated driver ran 58 checks: 53 actual owner command invocations, four public manifest operations, and one test command. All expected outcomes matched. There were 31 expected refusals. Read operations and refusals preserved original record bytes and event input bytes.
+The retained integration smoke passed. A separate actual-command smoke refused the original unsupported envelope for all three commands and preserved file bytes and missing directories. Public validate and all three definition resolutions passed.
 
-Current operations covered submit, failure, resubmit, failing/passing QC, canonical replacement, invalidation, resume and QC consumption. Historical LF and CRLF/no-final-newline fixtures retained original byte prefixes after authorised appends. Unsupported identities, conflicting reserved fields, malformed records, absent predecessor IDs, duplicate identities, inconsistent QC, and symlink/hardlink targets refused safely. Forged metadata could not replace source attribution, stale decisions or unobserved native status.
+No Comfy service, media generation, purchase, network request, rerender, or production mutation ran. Native status remains unobserved. No static typecheck was run.
 
-The public installed validator resolved every declaration from `/tmp`. Four permanent regression tests passed with 54 assertions. Full argv, cwd, exit status and source bindings are in `../evidence/implementation-0002/checks.json`. Persisted fixtures are in `../evidence/implementation-0002/fixture-records.tar.gz`.
+## Review history and remaining work
 
-## Review and limits
+Consumed review-0005 and review-complete-0006. Their FAILURE remains historical and is not superseded by this fixer. STD-01 is resolved in source; no selected finding remains unresolved. The parent must obtain a fresh full independent review before integration.
 
-No review has run. No findings are claimed resolved. No merge, push, ticket completion or projection update was performed; the parent owns these actions.
+Parent owns tracker, projections, workflow publication commits, completion, and integration. No projection was modified. Broker and worker processes remain available for identity-bound natural parent wait; no raw signal was sent. No LSP or service was started by this fix.
 
-Open questions: none. Multi-file appends are not a process-crash transaction. I/O exceptions roll back new tails; inconsistent QC history refuses interpretation. Directory flock coordinates owner commands, not unrelated editors. Historical prose requires human review before use.
+## References
 
-The owned `omp.lsp.mux` service was stopped. The remaining run-owned broker is recorded in `shutdown.json` for natural parent wait.
+- Canonical ticket: tracker/tickets/skill-contract-manifests-36-comfy-director.md
+- Consumed review: artifacts/reviews/review-review-0005.md
+- Before proof: artifacts/evidence/review-0005/mapping-envelope-defect.json
+- Validation: artifacts/evidence/fix-0008/validation.json
+- After proof: artifacts/evidence/fix-0008/refusal-smoke.log
+- Result: events/fix-0008.yaml
 
-## Canonical references
-
-- **Ticket:** `tracker/tickets/skill-contract-manifests-36-comfy-director.md`.
-- **Specification:** `tracker/initiatives/skill-contract-manifests/index.md`.
-- **Parent:** `workflows/skill-contract-manifests-36-comfy-director/events/start-0001.yaml`.
-- **Owner assessment:** `workflows/skill-contract-manifests-18-manifest-coverage/artifacts/evidence/manifest-coverage-recovery-0006/owner-requests.json`, request owner `comfy-director`.
-- **Produced evidence:** `workflows/skill-contract-manifests-36-comfy-director/artifacts/evidence/implementation-0002/`.
-- **Result:** `workflows/skill-contract-manifests-36-comfy-director/events/implementation-0002.yaml`.
+No open implementation question remains within the selected finding.
 
 
-
-Current review FAILURE: STD-01, unsupported structured mapping-envelope fallback. Source remains `6ccba64352ecf09615890becb2e67512eeca79c2`. Do not integrate; fresh fix and independent full re-review required.
+Parent validation FAILED at source `857f87eaec66246924577b7de6e2878bc9b1cf45`: accepted record writes a mapping that resume rejects. STD-01 cutover remains incomplete; `events/fix-complete-0009.yaml` and bound producer-roundtrip evidence govern. Receipt lifecycle completed under matching-child protocol; code acceptance rejected. No integration.

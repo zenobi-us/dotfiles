@@ -1,0 +1,53 @@
+{
+  "finding": "STD-01",
+  "classification": "producer-reader-cutover-incomplete",
+  "source_commit": "857f87eaec66246924577b7de6e2878bc9b1cf45",
+  "source_tree": "6d2edf062468b1d7915815a047f13546dde78130",
+  "initial_project_empty": true,
+  "event": {
+    "schemaVersion": "director-event/v1",
+    "kind": "submit",
+    "at": "2026-12-04T10:30:00Z",
+    "jobName": "{\"schemaVersion\":",
+    "promptId": "\"director-job-map/v999\"}",
+    "reason": "Round-trip representability boundary"
+  },
+  "record": {
+    "argv": [
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+      "record",
+      "/tmp/director-fixed-parent-SdBI5d/project",
+      "/tmp/director-fixed-parent-SdBI5d/event.json"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "stdout": "{\"schemaVersion\":\"director-view/v1\",\"kind\":\"record\",\"event\":{\"schemaVersion\":\"director-event/v1\",\"kind\":\"submit\",\"at\":\"2026-12-04T10:30:00Z\",\"jobName\":\"{\\\"schemaVersion\\\":\",\"promptId\":\"\\\"director-job-map/v999\\\"}\",\"reason\":\"Round-trip representability boundary\"},\"source\":{\"project\":\"/tmp/director-fixed-parent-SdBI5d/project\",\"log\":\"LOG.md\"}}\n",
+    "stderr": "",
+    "exit_code": 0
+  },
+  "resume": {
+    "argv": [
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+      "resume",
+      "/tmp/director-fixed-parent-SdBI5d/project"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "stdout": "",
+    "stderr": "JSON mapping representations are unsupported; job_ids.txt requires headerless job_name prompt_id rows\n",
+    "exit_code": 1
+  },
+  "produced_mapping": "{\"schemaVersion\": \"director-job-map/v999\"}\n",
+  "after": {
+    "./": {
+      "kind": "directory"
+    },
+    "./job_ids.txt": {
+      "kind": "file",
+      "sha256": "d20c2a72401ab5684f8bb1e50a2bb97f62581e9ab7ac10cf9ab22ecc60d4c3e4"
+    },
+    "./LOG.md": {
+      "kind": "file",
+      "sha256": "00157010083305c38633aa9fd372dc8a7eeac379a33238d2d75bd3d5d602e916"
+    }
+  },
+  "assessment": "record exits 0 and writes a complete JSON mapping that the new read guard rejects. Every successful producer operation must leave readable declared history. Reject an unrepresentable prospective mapping before appending; preserve opaque valid tokens and all existing histories. No real Comfy/native/media access occurred."
+}
