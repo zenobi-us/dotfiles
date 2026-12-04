@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "muxer-spawn/v2",
+  "runId": "7f57b517-0c91-4f2d-aecf-f8f29c28484d",
+  "target": "t3x9",
+  "parentRunId": "026511ac-70ca-44da-9088-22ec7d668ef2",
+  "operationId": "7f57b517-0c91-4f2d-aecf-f8f29c28484d",
+  "contextFile": "/var/home/zenobius/.local/state/result-delivery/runs/7f57b517-0c91-4f2d-aecf-f8f29c28484d/context.json",
+  "deliveryContext": {
+    "schemaVersion": "result-delivery/v2",
+    "kind": "context",
+    "audience": "agent",
+    "mode": "artifact-reference",
+    "runId": "7f57b517-0c91-4f2d-aecf-f8f29c28484d",
+    "operationId": "7f57b517-0c91-4f2d-aecf-f8f29c28484d",
+    "target": {
+      "path": "/var/home/zenobius/.local/state/result-delivery/runs/7f57b517-0c91-4f2d-aecf-f8f29c28484d/result.json",
+      "ref": "file:///var/home/zenobius/.local/state/result-delivery/runs/7f57b517-0c91-4f2d-aecf-f8f29c28484d/result.json",
+      "schema": "review-axis-result/v1"
+    }
+  },
+  "resultTarget": {
+    "path": "/var/home/zenobius/.local/state/result-delivery/runs/7f57b517-0c91-4f2d-aecf-f8f29c28484d/result.json",
+    "ref": "file:///var/home/zenobius/.local/state/result-delivery/runs/7f57b517-0c91-4f2d-aecf-f8f29c28484d/result.json",
+    "schema": "review-axis-result/v1"
+  },
+  "muxer": "herdr-app",
+  "agent": "omp",
+  "depth": 2
+}

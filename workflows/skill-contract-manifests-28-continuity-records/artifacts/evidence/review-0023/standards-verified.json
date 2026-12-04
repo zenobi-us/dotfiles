@@ -1,0 +1,34 @@
+{
+  "axis": "Standards",
+  "checks": [
+    "Reviewed the full original continuity-keeper owner: router.ts, records.test.ts, contracts.json, all three schemas, SKILL.md, both references and every example.",
+    "Read canonical ticket, initiative, CONTEXT-MAP.md, CONTEXT.md, domain guidance, ADR index and owner-request-11 provenance. The indexed Pi Ink ADR does not affect this owner.",
+    "Ran mise exec -- bun --install=fallback <absolute-owner-router> read <absolute-review-example> from /tmp: exit 0; returned the fixture FAIL review.",
+    "Ran the source public skill-contracts router validate --skill <absolute-owner> from /tmp: exit 0; resolved all three authoritative schema definitions and empty upgrade collection.",
+    "Inspected writing plugin and marketplace JSON: both retain version 0.1.15.",
+    "Made no source, configuration, test, tracker or dependency-directory changes."
+  ],
+  "findings": [
+    {
+      "adr": "No applicable ADR. Standards: writing-for-agents, Pruning (environment-derived documentation must not become a stale cache); initiative skill-contract-manifests, Authoring guidance and adoption and Testing Decisions (owning guidance and actual command integration).",
+      "description": "The documented bare-Bun commands bypass router.ts:1, which selects --install=fallback for the version-qualified imports at lines 3-4. The supplied existing-dependency-tree observation establishes that the documented read fails before validation. records.test.ts:13,44,62 likewise invoke process.execPath without the entrypoint's fallback flag. This is a guidance/executable consistency defect, not an enforced formatting issue.",
+      "file": "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/references/records.md",
+      "id": "Standards-1",
+      "line": 11,
+      "required_change": "Document the absolute installed executable with its shebang, or explicitly include --install=fallback in the supported Bun invocation. Preserve the same dependency-resolution policy in test subprocesses. Keep source dependency directories unchanged.",
+      "severity": "medium",
+      "validation": "From the existing checkout dependency state, run the corrected documented read and owning record commands. Run the owner regression tests with corrected child launches. Verify successful reads and exact preserved bytes without installing dependencies into the source tree. The lead owns these full acceptance scenarios."
+    }
+  ],
+  "limits": [
+    "The bare-Bun launch failure is the supplied user observation, not a repeated check.",
+    "The lead owns exact checks and authorised mutation scenarios; this axis ran only the independent reader and manifest validation smoke commands.",
+    "No historical structured identities or upgrades are declared. Ordinary prose and assets were not treated as legacy records."
+  ],
+  "report": "One documented-guidance violation remains. references/records.md tells consumers to bypass the installed executable's dependency policy with bare Bun. The router shebang explicitly selects --install=fallback, while its imports use version-qualified package names. Bun's default dependency resolution in the supplied existing dependency tree cannot resolve ajv@8.17.1. This failure is the supplied user observation; I did not rerun it. The documented route therefore contradicts the working installed entrypoint. I independently ran the fallback reader successfully from /tmp and resolved all three manifest definitions through the public validator. The subprocess launchers in records.test.ts also discard the entrypoint's fallback policy. Update the guidance and test child launches together. No additional actionable baseline smell found. Ownership, explicit identity rejection, evidence-family selection, exclusive creation, approval attestation, raw-byte preservation, examples, and all three schemas received source review. Both writing release metadata entries remain 0.1.15.",
+  "schemaVersion": "review-axis-result/v1",
+  "source_commit": "8d35c7bf11693d09f5063089bae01ac58a3b3cd6",
+  "source_tree": "6596bb06ae6fcf9ff8e6788768c49bed26214978",
+  "status": "completed",
+  "verdict": "FAILURE"
+}

@@ -1,0 +1,36 @@
+{
+  "axis": "Spec",
+  "checks": [
+    "Read the complete original ticket and initiative, owner-request-11 provenance, canonical context map/domain configuration, and ADR index; no listed ADR concerns this owner.",
+    "Inspected the full router, all three schemas, records.test.ts, contracts.json, SKILL.md, records guidance, promise guidance, and every example.",
+    "Checked criterion 1: review fields, promise fields and separate approved-change recording are present; source edits remain with story/workspace owners.",
+    "Checked criteria 2 and 5 statically: produces and accepts each list the three actual v1 families; all definitions are owner-local; upgrades is empty; no competing external definitions appear.",
+    "Checked criteria 3 and 4 statically: exclusive raw-byte creation, checksum evidence, unchanged prior reviews, matched unresolved finding owner and explicit approval flags are implemented. Existing tests exercise these boundaries.",
+    "Checked criterion 6: guidance exempts ordinary prose/assets and assigns story/workspace ownership; documented launch remains defective.",
+    "Executed a dependency-free Bun fixture check: all five review, promise and approved-change evidence references match the exact example SHA-256 values.",
+    "Read plugin and marketplace metadata: writing remains 0.1.15 in both."
+  ],
+  "findings": [
+    {
+      "adr": null,
+      "description": "The ticket requires: 'Update the owning guidance and examples with the delivered behaviour' and 'Use actual owning commands, not helper tests alone.' Guidance uses `mise exec -- bun scripts/router.ts`, which bypasses the `--install=fallback` shebang. The router imports `ajv@8.17.1` and `yaml@2.8.1`. The supplied user observation confirms the documented read cannot resolve Ajv with the existing dependency tree, while fallback succeeds. Thus the documented current-record workflow does not run in the stated environment.",
+      "file": "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/references/records.md",
+      "id": "SPEC-1",
+      "line": 11,
+      "required_change": "Document the executable entrypoint or include `--install=fallback` consistently in owner command examples. Preserve the existing dependency tree and writing release version 0.1.15.",
+      "severity": "high",
+      "validation": "From an unrelated fixture workspace with the existing dependency tree, execute each corrected documented command. Verify exact read bytes, evidence-checked record creation, approval refusal and successful approved-change recording. Do not remove node_modules to make the check pass."
+    }
+  ],
+  "limits": [
+    "The lead owns exact public manifest validation and owning-command runtime scenarios. This axis did not rerun the known bare-Bun failure or claim independent runtime success for those scenarios.",
+    "No explicitly supported historical structured identities exist; prose review remains procedural rather than a legacy conversion input.",
+    "No source, configuration, tests, tracker records or dependency directories were changed."
+  ],
+  "report": "The original acceptance remains incomplete because the documented owner commands bypass the dependency-resolution mode in the executable entrypoint. The supplied user observation establishes that the documented read fails with the existing dependency tree. Source inspection identifies the cause without repeating that failure. The other owner boundaries match the requested scope: separate produced and accepted declarations, owner-local schemas, immutable byte-preserving output, checksum evidence, explicit caller approval attestation, retained verdicts, and prose exemptions. No historical structured input or upgrade is declared. Independent inspection found no additional substantiated Spec defect.",
+  "schemaVersion": "review-axis-result/v1",
+  "source_commit": "8d35c7bf11693d09f5063089bae01ac58a3b3cd6",
+  "source_tree": "6596bb06ae6fcf9ff8e6788768c49bed26214978",
+  "status": "completed",
+  "verdict": "FAILURE"
+}

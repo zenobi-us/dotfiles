@@ -1,0 +1,308 @@
+{
+  "text": "{\"schemaVersion\":\"muxer-spawn/v2\",\"runId\":\"e26592fd-8e29-404c-9819-9148ae560886\",\"target\":\"t3xb\",\"parentRunId\":\"026511ac-70ca-44da-9088-22ec7d668ef2\",\"operationId\":\"e26592fd-8e29-404c-9819-9148ae560886\",\"contextFile\":\"/var/home/zenobius/.local/state/result-delivery/runs/e26592fd-8e29-404c-9819-9148ae560886/context.json\",\"deliveryContext\":{\"schemaVersion\":\"result-delivery/v2\",\"kind\":\"context\",\"audience\":\"agent\",\"mode\":\"artifact-reference\",\"runId\":\"e26592fd-8e29-404c-9819-9148ae560886\",\"operationId\":\"e26592fd-8e29-404c-9819-9148ae560886\",\"target\":{\"path\":\"/var/home/zenobius/.local/state/result-delivery/runs/e26592fd-8e29-404c-9819-9148ae560886/result.json\",\"ref\":\"file:///var/home/zenobius/.local/state/result-delivery/runs/e26592fd-8e29-404c-9819-9148ae56088…\n\n\n[Some lines truncated to 768 bytes. Use artifact://12:raw:1-1 to read line 1 whole]",
+  "details": {
+    "wallTimeNoticeEmitted": false,
+    "timeoutSeconds": 120,
+    "wallTimeMs": 723.5354510000034,
+    "trace": {
+      "v": 1,
+      "seq": 8,
+      "status": 0,
+      "rootVpid": 1073741824,
+      "t_ns": 722382893,
+      "script": "/home/zenobius/.omp/agent/bundles/agent-core/skills/muxer-subagents/scripts/router.ts spawn --muxer herdr-app --agent omp --cwd '/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-28-continuity-records-final-launch' --result-schema review-axis-result/v1 --title 'skill-contract-manifests-28-continuity-records · standards' --prompt-file '/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-28-continuity-records/artifacts/evidence/review-0023/standards-prompt.txt'",
+      "units": [
+        {
+          "at": 0,
+          "line": 1,
+          "bytes": 555,
+          "nodes": [
+            {
+              "k": "and_or",
+              "lo": 0,
+              "hi": 555,
+              "state": "ok"
+            },
+            {
+              "k": "pipeline",
+              "lo": 0,
+              "hi": 555,
+              "p": 0,
+              "state": "ok"
+            },
+            {
+              "k": "simple",
+              "lo": 0,
+              "hi": 555,
+              "p": 1,
+              "state": "ok",
+              "runs": 1,
+              "st": 0,
+              "ns": 722321838,
+              "at": 50214,
+              "argv": [
+                "/home/zenobius/.omp/agent/bundles/agent-core/skills/muxer-subagents/scripts/router.ts",
+                "spawn",
+                "--muxer",
+                "herdr-app",
+                "--agent",
+                "omp",
+                "--cwd",
+                "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-28-continuity-records-final-launch",
+                "--result-schema",
+                "review-axis-result/v1",
+                "--title",
+                "skill-contract-manifests-28-continuity-records · standards",
+                "--prompt-file",
+                "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-28-continuity-records/artifacts/evidence/review-0023/standards-prompt.txt"
+              ],
+              "res": "external",
+              "pid": 2712097,
+              "end_ns": 722372052,
+              "end_seq": 7
+            },
+            {
+              "k": "word",
+              "lo": 0,
+              "hi": 85,
+              "p": 2,
+              "state": "skipped"
+            },
+            {
+              "k": "word",
+              "lo": 86,
+              "hi": 91,
+              "p": 2,
+              "state": "skipped"
+            },
+            {
+              "k": "word",
+              "lo": 92,
+              "hi": 99,
+              "p": 2,
+              "state": "skipped"
+            },
+            {
+              "k": "word",
+              "lo": 100,
+              "hi": 109,
+              "p": 2,
+              "state": "skipped"
+            },
+            {
+              "k": "word",
+              "lo": 110,
+              "hi": 117,
+              "p": 2,
+              "state": "skipped"
+            },
+            {
+              "k": "word",
+              "lo": 118,
+              "hi": 121,
+              "p": 2,
+              "state": "skipped"
+            },
+            {
+              "k": "word",
+              "lo": 122,
+              "hi": 127,
+              "p": 2,
+              "state": "skipped"
+            },
+            {
+              "k": "word",
+              "lo": 128,
+              "hi": 266,
+              "p": 2,
+              "state": "skipped"
+            },
+            {
+              "k": "word",
+              "lo": 267,
+              "hi": 282,
+              "p": 2,
+              "state": "skipped"
+            },
+            {
+              "k": "word",
+              "lo": 283,
+              "hi": 304,
+              "p": 2,
+              "state": "skipped"
+            },
+            {
+              "k": "word",
+              "lo": 305,
+              "hi": 312,
+              "p": 2,
+              "state": "skipped"
+            },
+            {
+              "k": "word",
+              "lo": 313,
+              "hi": 374,
+              "p": 2,
+              "state": "skipped"
+            },
+            {
+              "k": "word",
+              "lo": 375,
+              "hi": 388,
+              "p": 2,
+              "state": "skipped"
+            },
+            {
+              "k": "word",
+              "lo": 389,
+              "hi": 555,
+              "p": 2,
+              "state": "skipped"
+            }
+          ],
+          "syntax": "AQAAAAAAAAEAAKsEAQCrBAAAAQIAqwQAAA4DAFUBAFUvaG9tZS96ZW5vYml1cy8ub21wL2FnZW50L2J1bmRsZXMvYWdlbnQtY29yZS9za2lsbHMvbXV4ZXItc3ViYWdlbnRzL3NjcmlwdHMvcm91dGVyLnRzBFZbAQAFc3Bhd24FXGMBAActLW11eGVyBmRtAQAJaGVyZHItYXBwB251AQAHLS1hZ2VudAh2eQEAA29tcAl6fwEABS0tY3dkCoABigIBAogBL3J1bi9tZWRpYS96ZW5vYml1cy9TdG9yZS9Qcm9qZWN0cy9NaW5lL0dpdGh1Yi9Eb3RmaWxlcy53b3JrdHJlZXMvcmVzb2x1dGlvbi1za2lsbC1jb250cmFjdC1tYW5pZmVzdHMtMjgtY29udGludWl0eS1yZWNvcmRzLWZpbmFsLWxhdW5jaAuLApoCAQAPLS1yZXN1bHQtc2NoZW1hDJsCsAIBABVyZXZpZXctYXhpcy1yZXN1bHQvdjENsQK4AgEABy0tdGl0bGUOuQL2AgECO3NraWxsLWNvbnRyYWN0LW1hbmlmZXN0cy0yOC1jb250aW51aXR5LXJlY29yZHMgwrcgc3RhbmRhcmRzD/cChAMBAA0tLXByb21wdC1maWxlEIUDqwQBAqQBL3J1bi9tZWRpYS96ZW5vYml1cy9TdG9yZS9Qcm9qZWN0cy9NaW5lL0dpdGh1Yi9Eb3RmaWxlcy93b3JrZmxvd3Mvc2tpbGwtY29udHJhY3QtbWFuaWZlc3RzLTI4LWNvbnRpbnVpdHktcmVjb3Jkcy9hcnRpZmFjdHMvZXZpZGVuY2UvcmV2aWV3LTAwMjMvc3RhbmRhcmRzLXByb21wdC50eHQAAAAAAg=="
+        }
+      ],
+      "history": [
+        {
+          "seq": 1,
+          "t_ns": 0,
+          "event_seq": 14,
+          "vpid": 1073741824,
+          "kind": "RunStart"
+        },
+        {
+          "seq": 3,
+          "t_ns": 50214,
+          "event_seq": 16,
+          "u": 0,
+          "n": 2,
+          "command": {
+            "run": 4,
+            "vpid": 1073741824,
+            "seq": 4
+          },
+          "vpid": 1073741824,
+          "kind": "CmdStart"
+        },
+        {
+          "seq": 4,
+          "t_ns": 50214,
+          "event_seq": 17,
+          "u": 0,
+          "n": 2,
+          "command": {
+            "run": 4,
+            "vpid": 1073741824,
+            "seq": 4
+          },
+          "vpid": 1073741824,
+          "kind": "CmdExpanded",
+          "argv": [
+            "/home/zenobius/.omp/agent/bundles/agent-core/skills/muxer-subagents/scripts/router.ts",
+            "spawn",
+            "--muxer",
+            "herdr-app",
+            "--agent",
+            "omp",
+            "--cwd",
+            "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-28-continuity-records-final-launch",
+            "--result-schema",
+            "review-axis-result/v1",
+            "--title",
+            "skill-contract-manifests-28-continuity-records · standards",
+            "--prompt-file",
+            "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-28-continuity-records/artifacts/evidence/review-0023/standards-prompt.txt"
+          ],
+          "assigns": [],
+          "resolved": "external",
+          "redirs": []
+        },
+        {
+          "seq": 5,
+          "t_ns": 493955,
+          "event_seq": 18,
+          "u": 0,
+          "n": 2,
+          "command": {
+            "run": 4,
+            "vpid": 1073741824,
+            "seq": 4
+          },
+          "vpid": 1073741824,
+          "kind": "Spawn",
+          "pid": 2712097,
+          "argv": [
+            "/home/zenobius/.omp/agent/bundles/agent-core/skills/muxer-subagents/scripts/router.ts",
+            "spawn",
+            "--muxer",
+            "herdr-app",
+            "--agent",
+            "omp",
+            "--cwd",
+            "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-28-continuity-records-final-launch",
+            "--result-schema",
+            "review-axis-result/v1",
+            "--title",
+            "skill-contract-manifests-28-continuity-records · standards",
+            "--prompt-file",
+            "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-28-continuity-records/artifacts/evidence/review-0023/standards-prompt.txt"
+          ]
+        },
+        {
+          "seq": 6,
+          "t_ns": 718174583,
+          "u": 0,
+          "n": 2,
+          "command": {
+            "run": 4,
+            "vpid": 1073741824,
+            "seq": 4
+          },
+          "vpid": 1073741824,
+          "kind": "Output",
+          "text": "{\"schemaVersion\":\"muxer-spawn/v2\",\"runId\":\"e26592fd-8e29-404c-9819-9148ae560886\",\"target\":\"t3xb\",\"parentRunId\":\"026511ac-70ca-44da-9088-22ec7d668ef2\",\"operationId\":\"e26592fd-8e29-404c-9819-9148ae560886\",\"contextFile\":\"/var/home/zenobius/.local/state/result-delivery/runs/e26592fd-8e29-404c-9819-9148ae560886/context.json\",\"deliveryContext\":{\"schemaVersion\":\"result-delivery/v2\",\"kind\":\"context\",\"audience\":\"agent\",\"mode\":\"artifact-reference\",\"runId\":\"e26592fd-8e29-404c-9819-9148ae560886\",\"operationId\":\"e26592fd-8e29-404c-9819-9148ae560886\",\"target\":{\"path\":\"/var/home/zenobius/.local/state/result-delivery/runs/e26592fd-8e29-404c-9819-9148ae560886/result.json\",\"ref\":\"file:///var/home/zenobius/.local/state/result-delivery/runs/e26592fd-8e29-404c-9819-9148ae560886/result.json\",\"schema\":\"review-axis-result/v1\"}},\"resultTarget\":{\"path\":\"/var/home/zenobius/.local/state/result-delivery/runs/e26592fd-8e29-404c-9819-9148ae560886/result.json\",\"ref\":\"file:///var/home/zenobius/.local/state/result-delivery/runs/e26592fd-8e29-404c-9819-9148ae560886/result.json\",\"schema\":\"review-axis-result/v1\"},\"muxer\":\"herdr-app\",\"agent\":\"omp\",\"depth\":2}\n",
+          "fd": 1
+        },
+        {
+          "seq": 7,
+          "t_ns": 722372052,
+          "event_seq": 19,
+          "u": 0,
+          "n": 2,
+          "command": {
+            "run": 4,
+            "vpid": 1073741824,
+            "seq": 4
+          },
+          "vpid": 1073741824,
+          "kind": "CmdEnd",
+          "status": 0,
+          "dur_ns": 722321838,
+          "pipestatus": []
+        },
+        {
+          "seq": 8,
+          "t_ns": 722382893,
+          "event_seq": 20,
+          "vpid": 1073741824,
+          "kind": "RunEnd",
+          "status": 0
+        }
+      ]
+    },
+    "meta": {
+      "limits": {
+        "columnTruncated": {
+          "maxColumn": 768,
+          "unit": "bytes",
+          "artifactId": "12",
+          "lines": {
+            "first": 1,
+            "last": 1
+          }
+        }
+      }
+    }
+  }
+}

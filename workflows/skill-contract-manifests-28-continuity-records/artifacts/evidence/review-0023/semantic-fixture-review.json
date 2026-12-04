@@ -1,0 +1,35 @@
+{
+  "boundary": "Isolated original and corrected Ava story fixtures only; original fictional material, no licensed canon claim.",
+  "sources": [
+    "story.md#death",
+    "story.md#return",
+    "after.md#return"
+  ],
+  "stateMap": {
+    "entity": "Ava",
+    "death": "2040-01-01",
+    "appearance": "2040-01-02",
+    "originalScene": "Ava speaks; no explicit exception",
+    "correctedScene": "A recording of Ava speaks"
+  },
+  "initialReview": {
+    "verdict": "FAIL",
+    "severity": "critical",
+    "conflict": "Ava acts after dated death without an explicit recording or flashback.",
+    "decisionOwner": "Story owner",
+    "correction": "Retain dates and identify later appearance as a recording."
+  },
+  "promise": {
+    "readerKnowledge": "Death shown; recording not identified.",
+    "characterKnowledge": "Archivist knows; visitor incorrectly believes Ava survived.",
+    "reveal": "Timestamp identifies recording; visitor must act without Ava."
+  },
+  "authorizedCorrection": "Fixture owner approves recording explanation; lead changes isolated source before recording approved change.",
+  "postChangeReview": {
+    "verdict": "PASS",
+    "resolved": "Corrected source explicitly identifies recording. No dead character acts later.",
+    "unchanged": "Death date, appearance date and unrelated prose retained."
+  },
+  "otherDimensions": "Only Ava identity, chronology, character state, recording capability and local causality are implicated. No faction, resource, licensed-canon or broader-scope claim exists in these fixtures.",
+  "historical": "No accepted historical structured version; ordinary Markdown remains prose, not an upgrade input."
+}
