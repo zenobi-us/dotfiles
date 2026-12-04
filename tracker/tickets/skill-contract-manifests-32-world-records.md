@@ -7,7 +7,7 @@ sequence: 32
 title: Adopt contracts in world records
 triage: ready-for-agent
 type: enhancement
-work_status: "claimed"
+work_status: "completed"
 ---
 
 ## What to build
@@ -18,12 +18,12 @@ Implement this owner-specific slice under the existing initiative. Preserve its 
 
 ## Acceptance criteria
 
-- [ ] Identify the consumed world and facet-package fields, storage conventions, and consumer expectations. Exempt ordinary lore prose.
-- [ ] Define applicable owner contracts, validators, compatibility, and separate production and acceptance declarations. Reference existing shared workspace owners.
-- [ ] Update real world/facet creation, reading, and authorised changes together. Preserve institutions, conflicts, relationships, source references, and authored lore.
-- [ ] Exercise actual operations with current and supported historical fixture records. Reject unsupported or lossy conversions without mutation.
-- [ ] Declare actual produced and accepted contracts independently. Resolve every declaration through the public manifest validator. Do not invent a competing shared or external definition.
-- [ ] Update the owning guidance and examples with the delivered behaviour. Keep ordinary prose and opaque assets exempt unless actual consumers rely on their structure.
+- [x] Identify the consumed world and facet-package fields, storage conventions, and consumer expectations. Exempt ordinary lore prose.
+- [x] Define applicable owner contracts, validators, compatibility, and separate production and acceptance declarations. Reference existing shared workspace owners.
+- [x] Update real world/facet creation, reading, and authorised changes together. Preserve institutions, conflicts, relationships, source references, and authored lore.
+- [x] Exercise actual operations with current and supported historical fixture records. Reject unsupported or lossy conversions without mutation.
+- [x] Declare actual produced and accepted contracts independently. Resolve every declaration through the public manifest validator. Do not invent a competing shared or external definition.
+- [x] Update the owning guidance and examples with the delivered behaviour. Keep ordinary prose and opaque assets exempt unless actual consumers rely on their structure.
 
 ## Scope boundaries
 
