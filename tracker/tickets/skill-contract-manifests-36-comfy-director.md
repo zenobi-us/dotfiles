@@ -7,7 +7,7 @@ sequence: 36
 title: Adopt contracts in director recovery records
 triage: ready-for-agent
 type: enhancement
-work_status: "claimed"
+work_status: "completed"
 ---
 
 ## What to build
@@ -18,12 +18,12 @@ Implement this owner-specific slice under the existing initiative. Preserve its 
 
 ## Acceptance criteria
 
-- [ ] Identify job-name/prompt-id mapping semantics and the recovery/QC log fields that actual resume and quality-control consumers require. Exempt ordinary production notes.
-- [ ] Define applicable authoritative contracts, validation, compatibility, and manifests. Preserve external Comfy job and prompt formats.
-- [ ] Update real mapping production, resume, and QC consumption together while preserving append-only log history and existing job identity.
-- [ ] Exercise resume and QC operations with isolated fixtures or safe read-only job evidence. Do not generate or purchase media merely to validate declarations; rejected inputs preserve original records.
-- [ ] Declare actual produced and accepted contracts independently. Resolve every declaration through the public manifest validator. Do not invent a competing shared or external definition.
-- [ ] Update the owning guidance and examples with the delivered behaviour. Keep ordinary prose and opaque assets exempt unless actual consumers rely on their structure.
+- [x] Identify job-name/prompt-id mapping semantics and the recovery/QC log fields that actual resume and quality-control consumers require. Exempt ordinary production notes.
+- [x] Define applicable authoritative contracts, validation, compatibility, and manifests. Preserve external Comfy job and prompt formats.
+- [x] Update real mapping production, resume, and QC consumption together while preserving append-only log history and existing job identity.
+- [x] Exercise resume and QC operations with isolated fixtures or safe read-only job evidence. Do not generate or purchase media merely to validate declarations; rejected inputs preserve original records.
+- [x] Declare actual produced and accepted contracts independently. Resolve every declaration through the public manifest validator. Do not invent a competing shared or external definition.
+- [x] Update the owning guidance and examples with the delivered behaviour. Keep ordinary prose and opaque assets exempt unless actual consumers rely on their structure.
 
 ## Scope boundaries
 
