@@ -1,0 +1,33 @@
+{
+  "roots": [
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "--git-common-dir"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records",
+      "exit_code": 0,
+      "stdout": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/.git\n",
+      "stderr": "",
+      "real_common": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/.git"
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "--git-common-dir"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "exit_code": 0,
+      "stdout": ".git\n",
+      "stderr": "",
+      "real_common": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/.git"
+    }
+  ],
+  "smoke_sha256": "93248ad862944a5d27ab4adbd2680aa2c4b581f76f9cf1a30f90ebb9ad9281ca",
+  "smoke_bytes": 5197,
+  "source_commit": "eb7c2d0964697251d59036b3be8af88f59a9f214",
+  "source_tree": "52cf6b099d5e8b3fc9cb9c9bcf94bdb9221cdb80",
+  "review_base_commit": "688004d2ec2eb43f687d3229093661e77b9ad72a"
+}

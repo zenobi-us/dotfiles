@@ -1,0 +1,671 @@
+{
+  "checks": [
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "run",
+        "--install=fallback",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records/mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/scripts/fixture.ts",
+        "/tmp/Spec-cleanup-jx_818fw"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records",
+      "exit_code": 0,
+      "stdout": "{\"repo\":\"/tmp/Spec-cleanup-jx_818fw/repo\",\"origin\":\"/tmp/Spec-cleanup-jx_818fw/origin.git\",\"worktrees\":\"/tmp/Spec-cleanup-jx_818fw/repo.worktrees\"}\n",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/tmp/Spec-cleanup-jx_818fw/repo",
+        "rev-parse",
+        "--path-format=absolute",
+        "--git-common-dir"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records",
+      "exit_code": 0,
+      "stdout": "/tmp/Spec-cleanup-jx_818fw/repo/.git\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records/mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/scripts/cleanup-merged.ts",
+        "list",
+        "--json"
+      ],
+      "cwd": "/tmp/Spec-cleanup-jx_818fw/repo",
+      "exit_code": 0,
+      "stdout": "{\n  \"schemaVersion\": \"cleanup-list-result/v1\",\n  \"repo\": \"/tmp/Spec-cleanup-jx_818fw/repo\",\n  \"target\": \"main\",\n  \"removable\": [\n    {\n      \"branch\": \"feat/branch-only\",\n      \"branch_deleted\": true,\n      \"kind\": \"branch_only\",\n      \"path\": null,\n      \"reason\": \"tree matches\",\n      \"target\": \"main\"\n    }\n  ],\n  \"kept\": []\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records/mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/scripts/cleanup-merged.ts",
+        "list",
+        "--json"
+      ],
+      "cwd": "/tmp/Spec-cleanup-jx_818fw/repo.worktrees/unmerged",
+      "exit_code": 0,
+      "stdout": "{\n  \"schemaVersion\": \"cleanup-list-result/v1\",\n  \"repo\": \"/tmp/Spec-cleanup-jx_818fw/repo.worktrees/unmerged\",\n  \"target\": \"main\",\n  \"removable\": [\n    {\n      \"branch\": \"feat/branch-only\",\n      \"branch_deleted\": true,\n      \"kind\": \"branch_only\",\n      \"path\": null,\n      \"reason\": \"tree matches\",\n      \"target\": \"main\"\n    }\n  ],\n  \"kept\": []\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "32f03b1de98d9a5de018ab21106e22fbc6395c65:mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/scripts/cleanup-merged.ts"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records",
+      "exit_code": 0,
+      "stdout": "#!/usr/bin/env -S mise exec -- bun run --install=fallback\n// Finds and removes branches and worktrees whose work is already in the default branch.\n// Worktrunk decides what is integrated (`wt step prune --dry-run`); this script only\n// keeps worktrees that a running process still uses, and asks once per 24 hours at session start.\n//\n// Usage:\n//   cleanup-merged.ts list [--json] [--min-age <age>]\n//   cleanup-merged.ts remove <branch>... [--min-age <age>]\n//   cleanup-merged.ts session-start          (hook: reads hook JSON on stdin)\nimport { createHash } from \"node:crypto\";\nimport { existsSync, readdirSync, readFileSync, readlinkSync } from \"node:fs\";\nimport { lstat, mkdir, readFile, writeFile } from \"node:fs/promises\";\nimport { homedir } from \"node:os\";\nimport { isAbsolute, join } from \"node:path\";\n\nconst THROTTLE_MS = 24 * 60 * 60 * 1000;\n// Set to true after the session-start hook is checked by hand in OMP. Until then, OMP agents get a reminder.\nconst OMP_VERIFIED = false;\n\nexport interface Candidate {\n  branch: string;\n  kind: \"worktree\" | \"branch_only\";\n  path: string | null;\n  reason: string;\n  target: string;\n}\n\nexport interface Kept {\n  branch: string;\n  path: string | null;\n  reason: string;\n  processes?: BusyProcess[];\n}\n\nexport interface Candidates {\n  repo: string;\n  target: string | null;\n  removable: Candidate[];\n  kept: Kept[];\n}\n\nexport interface BusyProcess {\n  pid: number;\n  command: string;\n  cwd: string;\n  bootId?: string;\n  startTicks?: string;\n}\n\nexport interface Options {\n  minAge?: string;\n}\n\nasync function run(command: string[], cwd?: string): Promise<{ stdout: string; stderr: string; code: number }> {\n  const child = Bun.spawn(command, { cwd, stdout: \"pipe\", stderr: \"pipe\", env: { ...process.env, GIT_OPTIONAL_LOCKS: \"0\" } });\n  const [stdout, stderr, code] = await Promise.all([new Response(child.stdout).text(), new Response(child.stderr).text(), child.exited]);\n  return { stdout, stderr, code };\n}\n\n// Keep identity evidence with a refusal. A cwd alone must never become authority\n// to signal a process; the caller still needs scoped approval and a fresh check.\nasync function worktreeProcesses(): Promise<BusyProcess[] | undefined> {\n  if (existsSync(\"/proc/self/cwd\")) {\n    const processes: BusyProcess[] = [];\n    const bootId = readFileSync(\"/proc/sys/kernel/random/boot_id\", \"utf8\").trim();\n    for (const entry of readdirSync(\"/proc\")) {\n      if (!/^\\d+$/.test(entry)) continue;\n      try {\n        const cwd = readlinkSync(`/proc/${entry}/cwd`);\n        const stat = readFileSync(`/proc/${entry}/stat`, \"utf8\");\n        const end = stat.lastIndexOf(\")\");\n        const fields = stat.slice(end + 2).trim().split(/\\s+/);\n        processes.push({\n          pid: Number(entry), command: stat.slice(stat.indexOf(\"(\") + 1, end), cwd,\n          bootId, startTicks: fields[19],\n        });\n      } catch { /* process exited or belongs to another user */ }\n    }\n    return processes;\n  }\n  const lsof = await run([\"lsof\", \"-a\", \"-d\", \"cwd\", \"-F\", \"pcn\"]).catch(() => undefined);\n  if (!lsof || lsof.code > 1) return undefined;\n  const processes: BusyProcess[] = [];\n  let pid: number | undefined;\n  let command = \"unknown\";\n  for (const line of lsof.stdout.split(\"\\n\")) {\n    if (line.startsWith(\"p\")) { pid = Number(line.slice(1)); command = \"unknown\"; }\n    else if (line.startsWith(\"c\")) command = line.slice(1);\n    else if (line.startsWith(\"n\") && pid !== undefined) processes.push({ pid, command, cwd: line.slice(1) });\n  }\n  return processes;\n}\n\nexport async function findCandidates(repo: string, options: Options = {}): Promise<Candidates> {\n  const args = [\"wt\", \"-C\", repo, \"step\", \"prune\", \"--dry-run\", \"--format=json\"];\n  if (options.minAge) args.push(`--min-age=${options.minAge}`);\n  const prune = await run(args);\n  if (prune.code) throw new Error(`wt step prune --dry-run failed: ${prune.stderr.trim() || prune.stdout.trim()}`);\n  const integrated = JSON.parse(prune.stdout || \"[]\") as Candidate[];\n\n  const processes = integrated.some(item => item.path) ? await worktreeProcesses() : [];\n  const removable: Candidate[] = [];\n  const kept: Kept[] = [];\n  for (const item of integrated) {\n    if (!item.path) { removable.push(item); continue; }\n    if (!processes) { kept.push({ branch: item.branch, path: item.path, reason: \"cannot check for a running process in the worktree\" }); continue; }\n    const busy = processes.filter(process => process.cwd === item.path || process.cwd.startsWith(`${item.path}/`));\n    if (busy.length) kept.push({\n      branch: item.branch, path: item.path, processes: busy,\n      reason: `processes run in the worktree: ${busy.map(process => `PID ${process.pid} (${process.command})${process.startTicks ? ` start ${process.startTicks} boot ${process.bootId}` : \"\"} cwd ${process.cwd}`).join(\"; \")}`,\n    });\n    else removable.push(item);\n  }\n  return { repo, target: integrated[0]?.target ?? null, removable, kept };\n}\n\nexport async function removeBranches(repo: string, branches: string[], options: Options = {}): Promise<{ removed: string[]; refused: Kept[] }> {\n  // Recheck each named branch immediately before removal, including after a\n  // previous branch's hooks have run.\n  const removed: string[] = [];\n  const refused: Kept[] = [];\n  for (const branch of branches) {\n    const current = await findCandidates(repo, options);\n    const item = current.removable.find(candidate => candidate.branch === branch);\n    if (!item) {\n      const kept = current.kept.find(candidate => candidate.branch === branch);\n      refused.push(kept ?? { branch, path: null, reason: \"not a Worktrunk prune candidate: unmerged, dirty, or younger than the age guard\" });\n      continue;\n    }\n    try {\n      const result = await run([\"wt\", \"-C\", repo, \"remove\", branch, \"--foreground\", \"--format=json\"]);\n      if (result.code) {\n        refused.push({ branch, path: item.path, reason: `wt remove failed: ${(result.stderr || result.stdout).trim()}` });\n        continue;\n      }\n      const outcomes: unknown = JSON.parse(result.stdout);\n      const matches = Array.isArray(outcomes) ? outcomes.filter((row: unknown): row is { branch: string; branch_outcome?: unknown } =>\n        row !== null && typeof row === \"object\" && !Array.isArray(row) && \"branch\" in row && row.branch === branch) : [];\n      const outcome = matches[0];\n      if (matches.length !== 1 || !outcome || typeof outcome.branch_outcome !== \"string\") {\n        refused.push({ branch, path: item.path, reason: \"cleanup pending: wt remove returned an incomplete removal observation (missing or ambiguous branch match)\" });\n        continue;\n      }\n      if (outcome.branch_outcome !== \"deleted\") {\n        refused.push({ branch, path: item.path, reason: `cleanup pending: wt branch_outcome=${outcome.branch_outcome}` });\n        continue;\n      }\n      const remaining = await remainingRemovalState(repo, branch, item.path);\n      if (remaining) refused.push({ branch, path: item.path, reason: `cleanup pending: ${remaining}` });\n      else removed.push(branch);\n    } catch (error) {\n      refused.push({ branch, path: item.path, reason: `cleanup pending: removal observation failed: ${error instanceof Error ? error.message : String(error)}` });\n    }\n  }\n  return { removed, refused };\n}\n\n// A successful removal command can still retain the branch. Confirm both the\n// exact ref and its workspace instead of treating exit zero as deletion proof.\nasync function remainingRemovalState(repo: string, branch: string, path: string | null): Promise<string | undefined> {\n  const [worktrees, directory] = await Promise.all([\n    run([\"wt\", \"-C\", repo, \"--config-set\", \"list.full=false\", \"--config-set\", \"list.summary=false\", \"list\", \"--format=json\", \"--branches\"]),\n    path ? lstat(path).then(() => \"present\", error =>\n      error instanceof Error && \"code\" in error && error.code === \"ENOENT\" ? \"absent\" : \"unconfirmed\") : Promise.resolve(\"absent\"),\n  ]);\n  if (worktrees.code !== 0) return \"registered branches and workspaces could not be checked\";\n  const inventory: unknown = JSON.parse(worktrees.stdout);\n  const schema2 = inventory !== null && typeof inventory === \"object\" && !Array.isArray(inventory) &&\n    \"schema\" in inventory && inventory.schema === 2;\n  const rows: unknown = Array.isArray(inventory) ? inventory : schema2 && \"items\" in inventory ? inventory.items : undefined;\n  if (!Array.isArray(rows) || rows.length === 0) return \"the workspace listing was incomplete or unsupported\";\n  const entries: Array<{ branch: string | null; path: string | null }> = [];\n  for (const row of rows) {\n    if (!row || typeof row !== \"object\" || Array.isArray(row) ||\n        !(typeof row.branch === \"string\" || row.branch === null)) return \"the workspace listing was incomplete or unsupported\";\n    let workspacePath: unknown;\n    if (schema2) {\n      if (row.worktree === undefined && typeof row.branch === \"string\") workspacePath = null;\n      else if (row.worktree && typeof row.worktree === \"object\" && !Array.isArray(row.worktree)) workspacePath = row.worktree.path;\n      else return \"the workspace listing was incomplete or unsupported\";\n    } else if (row.kind === \"worktree\") workspacePath = row.path;\n    else if (row.kind === \"branch\" && typeof row.branch === \"string\" && row.path == null) workspacePath = null;\n    else return \"the workspace listing was incomplete or unsupported\";\n    if (!(workspacePath === null || (typeof workspacePath === \"string\" && isAbsolute(workspacePath)))) {\n      return \"the workspace listing was incomplete or unsupported\";\n    }\n    entries.push({ branch: row.branch, path: workspacePath });\n  }\n  if (!entries.some(entry => entry.path !== null)) return \"the workspace listing was incomplete\";\n  if (entries.some(entry => entry.branch === branch)) return \"the exact branch remains in Worktrunk inventory\";\n  if (path !== null && entries.some(entry => entry.path === path)) return \"the exact path remains registered as a workspace\";\n  if (directory === \"present\") return \"the workspace path still exists\";\n  if (directory !== \"absent\") return \"the workspace path could not be checked\";\n  return undefined;\n}\n\nexport interface HookOutput {\n  continue: true;\n  systemMessage: string;\n  hookSpecificOutput: { hookEventName: \"SessionStart\"; additionalContext: string };\n}\n\nexport interface SessionStartInput {\n  cwd: string;\n  stateDir?: string;\n  env?: Record<string, string | undefined>;\n  // The muxer-subagents router. mise links it onto PATH as `muxer-subagents`.\n  agentCommand?: string;\n}\n\n// Asks the muxer-subagents router which agent runs this hook, so the detection order lives in one place.\n// A missing or failing router gives \"unknown-agent\", which turns off agent-specific text.\nasync function detectAgent(command: string, env: Record<string, string | undefined>): Promise<string> {\n  try {\n    const child = Bun.spawn([command, \"detect-agent\"], { stdout: \"pipe\", stderr: \"pipe\", env: { ...process.env, ...env } });\n    const [stdout, code] = await Promise.all([new Response(child.stdout).text(), child.exited]);\n    return code ? \"unknown-agent\" : stdout.trim();\n  } catch {\n    return \"unknown-agent\";\n  }\n}\n\nfunction defaultStateDir(env: Record<string, string | undefined>): string {\n  return join(env.XDG_STATE_HOME || join(homedir(), \".local\", \"state\"), \"cleanup-merged\");\n}\n\n// Returns undefined when the session should not ask: child agent, not a repository, throttled, or nothing to remove.\nexport async function sessionStart(input: SessionStartInput): Promise<HookOutput | undefined> {\n  const env = input.env ?? process.env;\n  if (Number(env.MUXER_SUBAGENT_DEPTH ?? 0) > 0) return undefined;\n\n  const common = await run([\"git\", \"-C\", input.cwd, \"rev-parse\", \"--path-format=absolute\", \"--git-common-dir\"]);\n  if (common.code) return undefined;\n  const stateDir = input.stateDir ?? defaultStateDir(env);\n  const stateFile = join(stateDir, `${createHash(\"sha256\").update(common.stdout.trim()).digest(\"hex\").slice(0, 16)}.json`);\n  const last = await readFile(stateFile, \"utf8\").then(text => Number(JSON.parse(text).checkedAt), () => 0);\n  if (Date.now() - last < THROTTLE_MS) return undefined;\n\n  const found = await findCandidates(input.cwd);\n  await mkdir(stateDir, { recursive: true });\n  await writeFile(stateFile, JSON.stringify({ checkedAt: Date.now(), repo: common.stdout.trim() }));\n  if (!found.removable.length) return undefined;\n\n  const count = found.removable.length;\n  const list = found.removable.map(item => `- ${item.branch}${item.path ? ` (worktree ${item.path})` : \"\"}: ${item.reason} ${item.target}`).join(\"\\n\");\n  const agent = await detectAgent(input.agentCommand ?? \"muxer-subagents\", env);\n  const ompReminder = !OMP_VERIFIED && agent === \"omp\"\n    ? [\"UNVERIFIED IN OMP: this hook has only been tested in Claude Code. Tell the user whether this <cleanup-merged> block arrived and whether your question tool showed the prompt, so they can mark the OMP hook as verified.\"]\n    : [];\n  return {\n    continue: true,\n    systemMessage: `cleanup-merged: ${count} branch${count === 1 ? \"\" : \"es\"} or worktree${count === 1 ? \"\" : \"s\"} already merged into ${found.target}.`,\n    hookSpecificOutput: {\n      hookEventName: \"SessionStart\",\n      additionalContext: [\n        \"<cleanup-merged>\",\n        `The work on these branches is already in ${found.target}:`,\n        list,\n        \"In your first reply, before other work, ask the user one question with your question tool (AskUserQuestion in Claude Code): remove them now, or skip?\",\n        \"If the user accepts, load the cleanup-merged skill and follow it. The acceptance approves these branches, so do not ask again for the same list. If the user skips, do not ask again in this session.\",\n        ...ompReminder,\n        \"</cleanup-merged>\",\n      ].join(\"\\n\"),\n    },\n  };\n}\n\nfunction option(args: string[], name: string): string | undefined {\n  const inline = args.find(arg => arg.startsWith(`${name}=`));\n  if (inline !== undefined) return inline.slice(name.length + 1);\n  const index = args.indexOf(name);\n  return index >= 0 ? args[index + 1] : undefined;\n}\n\nif (import.meta.main) {\n  const [command, ...args] = process.argv.slice(2);\n  const minAge = option(args, \"--min-age\");\n  const positional = args.filter((arg, index) => !arg.startsWith(\"--\") && args[index - 1] !== \"--min-age\");\n\n  if (command === \"list\") {\n    const found = await findCandidates(process.cwd(), { minAge });\n    if (args.includes(\"--json\")) console.log(JSON.stringify(found, null, 2));\n    else {\n      for (const item of found.removable) console.log(`remove  ${item.branch}${item.path ? `  ${item.path}` : \"\"}  (${item.reason} ${item.target})`);\n      for (const item of found.kept) console.log(`keep    ${item.branch}  (${item.reason})`);\n      if (!found.removable.length && !found.kept.length) console.log(\"Nothing to clean up.\");\n    }\n  } else if (command === \"remove\") {\n    if (!positional.length) throw new Error(\"Give at least one branch name to remove.\");\n    const outcome = await removeBranches(process.cwd(), positional, { minAge });\n    console.log(JSON.stringify(outcome, null, 2));\n    if (outcome.refused.length) process.exitCode = 1;\n  } else if (command === \"session-start\") {\n    // A hook must never block or break session start, so every failure ends silently with exit 0.\n    try {\n      const stdin = await Bun.stdin.text();\n      const cwd = (stdin.trim() ? JSON.parse(stdin).cwd : undefined) ?? process.cwd();\n      const output = await sessionStart({ cwd });\n      if (output) console.log(JSON.stringify(output));\n    } catch (error) {\n      console.error(`cleanup-merged: ${error instanceof Error ? error.message : String(error)}`);\n    }\n  } else {\n    console.error(\"Usage: cleanup-merged.ts list [--json] [--min-age <age>] | remove <branch>... [--min-age <age>] | session-start\");\n    process.exitCode = 2;\n  }\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/tmp/Spec-cleanup-jx_818fw/historical.ts",
+        "session-start"
+      ],
+      "cwd": "/tmp/Spec-cleanup-jx_818fw/repo",
+      "exit_code": 0,
+      "stdout": "{\"continue\":true,\"systemMessage\":\"cleanup-merged: 1 branch or worktree already merged into main.\",\"hookSpecificOutput\":{\"hookEventName\":\"SessionStart\",\"additionalContext\":\"<cleanup-merged>\\nThe work on these branches is already in main:\\n- feat/branch-only: tree matches main\\nIn your first reply, before other work, ask the user one question with your question tool (AskUserQuestion in Claude Code): remove them now, or skip?\\nIf the user accepts, load the cleanup-merged skill and follow it. The acceptance approves these branches, so do not ask again for the same list. If the user skips, do not ask again in this session.\\n</cleanup-merged>\"}}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records/mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/scripts/cleanup-merged.ts",
+        "session-start"
+      ],
+      "cwd": "/tmp/Spec-cleanup-jx_818fw/repo.worktrees/unmerged",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records/mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/scripts/cleanup-merged.ts",
+        "session-start"
+      ],
+      "cwd": "/tmp/Spec-cleanup-jx_818fw/repo",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records/mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/scripts/cleanup-merged.ts",
+        "session-start"
+      ],
+      "cwd": "/tmp/Spec-cleanup-jx_818fw/repo",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records/mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/scripts/cleanup-merged.ts",
+        "session-start"
+      ],
+      "cwd": "/tmp/Spec-cleanup-jx_818fw/repo.worktrees/unmerged",
+      "exit_code": 0,
+      "stdout": "{\"continue\":true,\"systemMessage\":\"cleanup-merged: 1 branch or worktree already merged into main.\",\"hookSpecificOutput\":{\"hookEventName\":\"SessionStart\",\"additionalContext\":\"<cleanup-merged>\\nThe work on these branches is already in main:\\n- feat/branch-only: tree matches main\\nIn your first reply, before other work, ask the user one question with your question tool (AskUserQuestion in Claude Code): remove them now, or skip?\\nIf the user accepts, load the cleanup-merged skill and follow it. The acceptance approves these branches, so do not ask again for the same list. If the user skips, do not ask again in this session.\\n</cleanup-merged>\"}}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records/mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/scripts/cleanup-merged.ts",
+        "session-start"
+      ],
+      "cwd": "/tmp/Spec-cleanup-jx_818fw/repo.worktrees/unmerged",
+      "exit_code": 0,
+      "stdout": "{\"continue\":true,\"systemMessage\":\"cleanup-merged: 1 branch or worktree already merged into main.\",\"hookSpecificOutput\":{\"hookEventName\":\"SessionStart\",\"additionalContext\":\"<cleanup-merged>\\nThe work on these branches is already in main:\\n- feat/branch-only: tree matches main\\nIn your first reply, before other work, ask the user one question with your question tool (AskUserQuestion in Claude Code): remove them now, or skip?\\nIf the user accepts, load the cleanup-merged skill and follow it. The acceptance approves these branches, so do not ask again for the same list. If the user skips, do not ask again in this session.\\n</cleanup-merged>\"}}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records/mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/scripts/cleanup-merged.ts",
+        "session-start"
+      ],
+      "cwd": "/tmp/Spec-cleanup-jx_818fw/repo",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "cleanup-merged: Unsupported explicit state identity.\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records/mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/scripts/cleanup-merged.ts",
+        "session-start"
+      ],
+      "cwd": "/tmp/Spec-cleanup-jx_818fw/repo",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "cleanup-merged: Unsupported explicit state identity.\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records/mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/scripts/cleanup-merged.ts",
+        "session-start"
+      ],
+      "cwd": "/tmp/Spec-cleanup-jx_818fw/repo",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "cleanup-merged: Unsupported explicit state identity.\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records/mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/scripts/cleanup-merged.ts",
+        "session-start"
+      ],
+      "cwd": "/tmp/Spec-cleanup-jx_818fw/repo",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "cleanup-merged: Unsupported reserved state identity.\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records/mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/scripts/cleanup-merged.ts",
+        "session-start"
+      ],
+      "cwd": "/tmp/Spec-cleanup-jx_818fw/repo",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "cleanup-merged: Inspection state belongs to another common Git directory.\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records/mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/scripts/cleanup-merged.ts",
+        "session-start"
+      ],
+      "cwd": "/tmp/Spec-cleanup-jx_818fw/repo",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "cleanup-merged: Invalid inspection state.\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records/mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/scripts/cleanup-merged.ts",
+        "session-start"
+      ],
+      "cwd": "/tmp/Spec-cleanup-jx_818fw/repo",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "cleanup-merged: State contains a lossy numeric value.\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records/mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/scripts/cleanup-merged.ts",
+        "session-start"
+      ],
+      "cwd": "/tmp/Spec-cleanup-jx_818fw/repo",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "cleanup-merged: State contains a lossy numeric value.\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records/mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/scripts/cleanup-merged.ts",
+        "session-start"
+      ],
+      "cwd": "/tmp/Spec-cleanup-jx_818fw/repo",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "cleanup-merged: Duplicate state property.\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records/mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/scripts/cleanup-merged.ts",
+        "session-start"
+      ],
+      "cwd": "/tmp/Spec-cleanup-jx_818fw/repo",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "cleanup-merged: JSON Parse error: Expected '}'\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records/mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/scripts/cleanup-merged.ts",
+        "session-start"
+      ],
+      "cwd": "/tmp/Spec-cleanup-jx_818fw/repo",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "cleanup-merged: State must contain lossless UTF-8.\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records/mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records/mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged"
+      ],
+      "cwd": "/tmp/Spec-cleanup-jx_818fw/repo",
+      "exit_code": 0,
+      "stdout": "{\n  \"manifest\": {\n    \"schemaVersion\": \"skill-contract-manifest/v1\",\n    \"produces\": [\n      \"cleanup-inspection-state/v2\",\n      \"cleanup-list-result/v1\",\n      \"cleanup-remove-result/v1\"\n    ],\n    \"accepts\": [\n      \"cleanup-inspection-state/v1\",\n      \"cleanup-inspection-state/v2\",\n      \"cleanup-list-result/v1\"\n    ],\n    \"contracts\": {\n      \"cleanup-inspection-state/v1\": \"file:references/contracts/state-v1.txt\",\n      \"cleanup-inspection-state/v2\": \"file:references/contracts/state-v2.txt\",\n      \"cleanup-list-result/v1\": \"file:references/contracts/list-v1.txt\",\n      \"cleanup-remove-result/v1\": \"file:references/contracts/remove-v1.txt\"\n    },\n    \"upgrades\": [\n      {\n        \"from\": \"cleanup-inspection-state/v1\",\n        \"to\": \"cleanup-inspection-state/v2\",\n        \"procedure\": \"file:references/contracts/state-upgrade.txt\"\n      }\n    ]\n  },\n  \"definitions\": {\n    \"cleanup-inspection-state/v1\": {\n      \"reference\": \"file:references/contracts/state-v1.txt\",\n      \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records/mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/references/contracts/state-v1.txt\",\n      \"content\": \"cleanup-inspection-state/v1 is the existing unversioned JSON object, not an invented historical explicit identity. It requires checkedAt, a nonnegative safe integer epoch millisecond timestamp, and repo, an absolute common Git directory. Only absence of every reserved identity field selects this historical reader. checkedAt is the time of completed inspection, even when no candidate exists. It grants no removal permission. The filename is the first 16 hexadecimal SHA256 characters of the exact absolute git-common-dir string plus .json. The reader requires repo to equal that exact common directory. Unknown properties are authored metadata. Numeric values must round-trip without meaning loss; duplicate keys and malformed UTF-8 are unsupported. Read-only interpretation preserves original bytes. No coercion of string/null checkedAt is supported.\\n\"\n    },\n    \"cleanup-inspection-state/v2\": {\n      \"reference\": \"file:references/contracts/state-v2.txt\",\n      \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records/mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/references/contracts/state-v2.txt\",\n      \"content\": \"cleanup-inspection-state/v2 requires schemaVersion exactly cleanup-inspection-state/v2. All state-v1 field meanings and validation rules remain unchanged. Other reserved top-level identity fields (schema, version, schema_version, contract, contractVersion, $schema) are forbidden, including null values. Unknown metadata is retained during otherwise authorised updates. The hook reads this state before inspection; malformed, unsupported or mismatched repository state refuses inspection and persistence. A valid recent observation throttles inspection for 24 hours. A stale observation permits inspection, not removal. Only a completed read-only Worktrunk inspection authorises updating checkedAt. Existing files use the shared safe-upgrade writer; initial state creation is exclusive and honours its lock. Symlinks, hardlinks and immutable records cannot be updated.\\n\"\n    },\n    \"cleanup-list-result/v1\": {\n      \"reference\": \"file:references/contracts/list-v1.txt\",\n      \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records/mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/references/contracts/list-v1.txt\",\n      \"content\": \"cleanup-list-result/v1 is the JSON object produced by list --json and findCandidates. schemaVersion is cleanup-list-result/v1. repo is the inspected working directory, NOT the common Git directory in inspection state. target is a string or null. removable is an array of native Worktrunk prune candidate rows (branch, kind worktree or branch_only, absolute path or null, reason, target); keep their native fields and integration reasons. kept is an array of {branch, path, reason, processes?}. processes contains {pid, command, cwd, bootId?, startTicks?}; these identify a busy refusal, not permission to signal. removable is an observation, never removal approval. removeBranches and sessionStart consume this current result internally. There is no persisted list reader or historical conversion. Human list lines are prose, not a separate structured contract. Worktrunk owns native prune/removal/inventory formats: https://worktrunk.dev/ and the worktrunk skill. Native host SessionStart input/output is owned by the host hook API, https://code.claude.com/docs/en/hooks ; developer/hooks/hooks.json configures it. Neither external boundary receives internal identity fields.\\n\"\n    },\n    \"cleanup-remove-result/v1\": {\n      \"reference\": \"file:references/contracts/remove-v1.txt\",\n      \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records/mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/references/contracts/remove-v1.txt\",\n      \"content\": \"cleanup-remove-result/v1 is the JSON object printed by remove and returned by removeBranches. schemaVersion is cleanup-remove-result/v1. removed is an array of requested branch names with exactly one Worktrunk deleted outcome, absent exact branch and workspace in native Worktrunk inventory, and absent workspace directory. refused is an array of {branch, path, reason, processes?} with the same refusal/process semantics as cleanup-list-result/v1. Any refusal sets CLI exit status 1. No refusal sets exit status 0. A thrown inspection error is nonzero and does not produce this result. This result observes an already authorised named operation; it never authorises another operation. There is no persisted result reader, accepted historical result, or upgrade. Native Worktrunk owns its own removal and schema-1/schema-2 inventory shapes; refer to https://worktrunk.dev/ and the worktrunk skill.\\n\"\n    }\n  },\n  \"procedures\": [\n    {\n      \"reference\": \"file:references/contracts/state-upgrade.txt\",\n      \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records/mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/references/contracts/state-upgrade.txt\",\n      \"content\": \"For an otherwise authorised completed-inspection update only, convert cleanup-inspection-state/v1 to cleanup-inspection-state/v2 by adding schemaVersion. Validate both source and destination. Retain repo, checkedAt and all unknown authored metadata. Reject duplicate keys, reserved identities, lossy numbers, malformed UTF-8 and immutable artifacts before writing. The shared safe-upgrade operation compares all authored content and commits atomically. The subsequent record-inspection mutation replaces only checkedAt after verifying exact repo identity. Read-only and throttled inspection do not upgrade or reformat records. Historical acceptance alone grants no conversion permission.\\n\"\n    }\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records/mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "resolve",
+        "--skill",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records/mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged",
+        "--contract",
+        "cleanup-inspection-state/v1"
+      ],
+      "cwd": "/tmp/Spec-cleanup-jx_818fw/repo",
+      "exit_code": 0,
+      "stdout": "{\n  \"reference\": \"file:references/contracts/state-v1.txt\",\n  \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records/mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/references/contracts/state-v1.txt\",\n  \"content\": \"cleanup-inspection-state/v1 is the existing unversioned JSON object, not an invented historical explicit identity. It requires checkedAt, a nonnegative safe integer epoch millisecond timestamp, and repo, an absolute common Git directory. Only absence of every reserved identity field selects this historical reader. checkedAt is the time of completed inspection, even when no candidate exists. It grants no removal permission. The filename is the first 16 hexadecimal SHA256 characters of the exact absolute git-common-dir string plus .json. The reader requires repo to equal that exact common directory. Unknown properties are authored metadata. Numeric values must round-trip without meaning loss; duplicate keys and malformed UTF-8 are unsupported. Read-only interpretation preserves original bytes. No coercion of string/null checkedAt is supported.\\n\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records/mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "resolve",
+        "--skill",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records/mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged",
+        "--contract",
+        "cleanup-inspection-state/v2"
+      ],
+      "cwd": "/tmp/Spec-cleanup-jx_818fw/repo",
+      "exit_code": 0,
+      "stdout": "{\n  \"reference\": \"file:references/contracts/state-v2.txt\",\n  \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records/mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/references/contracts/state-v2.txt\",\n  \"content\": \"cleanup-inspection-state/v2 requires schemaVersion exactly cleanup-inspection-state/v2. All state-v1 field meanings and validation rules remain unchanged. Other reserved top-level identity fields (schema, version, schema_version, contract, contractVersion, $schema) are forbidden, including null values. Unknown metadata is retained during otherwise authorised updates. The hook reads this state before inspection; malformed, unsupported or mismatched repository state refuses inspection and persistence. A valid recent observation throttles inspection for 24 hours. A stale observation permits inspection, not removal. Only a completed read-only Worktrunk inspection authorises updating checkedAt. Existing files use the shared safe-upgrade writer; initial state creation is exclusive and honours its lock. Symlinks, hardlinks and immutable records cannot be updated.\\n\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records/mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "resolve",
+        "--skill",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records/mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged",
+        "--contract",
+        "cleanup-list-result/v1"
+      ],
+      "cwd": "/tmp/Spec-cleanup-jx_818fw/repo",
+      "exit_code": 0,
+      "stdout": "{\n  \"reference\": \"file:references/contracts/list-v1.txt\",\n  \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records/mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/references/contracts/list-v1.txt\",\n  \"content\": \"cleanup-list-result/v1 is the JSON object produced by list --json and findCandidates. schemaVersion is cleanup-list-result/v1. repo is the inspected working directory, NOT the common Git directory in inspection state. target is a string or null. removable is an array of native Worktrunk prune candidate rows (branch, kind worktree or branch_only, absolute path or null, reason, target); keep their native fields and integration reasons. kept is an array of {branch, path, reason, processes?}. processes contains {pid, command, cwd, bootId?, startTicks?}; these identify a busy refusal, not permission to signal. removable is an observation, never removal approval. removeBranches and sessionStart consume this current result internally. There is no persisted list reader or historical conversion. Human list lines are prose, not a separate structured contract. Worktrunk owns native prune/removal/inventory formats: https://worktrunk.dev/ and the worktrunk skill. Native host SessionStart input/output is owned by the host hook API, https://code.claude.com/docs/en/hooks ; developer/hooks/hooks.json configures it. Neither external boundary receives internal identity fields.\\n\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records/mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "resolve",
+        "--skill",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records/mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged",
+        "--contract",
+        "cleanup-remove-result/v1"
+      ],
+      "cwd": "/tmp/Spec-cleanup-jx_818fw/repo",
+      "exit_code": 0,
+      "stdout": "{\n  \"reference\": \"file:references/contracts/remove-v1.txt\",\n  \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records/mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/references/contracts/remove-v1.txt\",\n  \"content\": \"cleanup-remove-result/v1 is the JSON object printed by remove and returned by removeBranches. schemaVersion is cleanup-remove-result/v1. removed is an array of requested branch names with exactly one Worktrunk deleted outcome, absent exact branch and workspace in native Worktrunk inventory, and absent workspace directory. refused is an array of {branch, path, reason, processes?} with the same refusal/process semantics as cleanup-list-result/v1. Any refusal sets CLI exit status 1. No refusal sets exit status 0. A thrown inspection error is nonzero and does not produce this result. This result observes an already authorised named operation; it never authorises another operation. There is no persisted result reader, accepted historical result, or upgrade. Native Worktrunk owns its own removal and schema-1/schema-2 inventory shapes; refer to https://worktrunk.dev/ and the worktrunk skill.\\n\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/tmp/Spec-cleanup-jx_818fw/repo",
+        "branch",
+        "--format=%(refname:short)"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records",
+      "exit_code": 0,
+      "stdout": "feat/branch-only\nfeat/fresh\nfeat/merged-dirty\nfeat/squash-done\nfeat/unmerged\nmain\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "run",
+        "--install=fallback",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records/mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/scripts/fixture.ts",
+        "/tmp/Spec-boundary-dlphwsiu"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records",
+      "exit_code": 0,
+      "stdout": "{\"repo\":\"/tmp/Spec-boundary-dlphwsiu/repo\",\"origin\":\"/tmp/Spec-boundary-dlphwsiu/origin.git\",\"worktrees\":\"/tmp/Spec-boundary-dlphwsiu/repo.worktrees\"}\n",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records/mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/scripts/cleanup-merged.ts",
+        "session-start"
+      ],
+      "cwd": "/tmp/Spec-boundary-dlphwsiu/repo",
+      "exit_code": 0,
+      "stdout": "{\"continue\":true,\"systemMessage\":\"cleanup-merged: 1 branch or worktree already merged into main.\",\"hookSpecificOutput\":{\"hookEventName\":\"SessionStart\",\"additionalContext\":\"<cleanup-merged>\\nThe work on these branches is already in main:\\n- feat/branch-only: tree matches main\\nIn your first reply, before other work, ask the user one question with your question tool (AskUserQuestion in Claude Code): remove them now, or skip?\\nIf the user accepts, load the cleanup-merged skill and follow it. The acceptance approves these branches, so do not ask again for the same list. If the user skips, do not ask again in this session.\\n</cleanup-merged>\"}}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records/mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/scripts/cleanup-merged.ts",
+        "session-start"
+      ],
+      "cwd": "/tmp/Spec-boundary-dlphwsiu/repo",
+      "exit_code": 0,
+      "stdout": "{\"continue\":true,\"systemMessage\":\"cleanup-merged: 1 branch or worktree already merged into main.\",\"hookSpecificOutput\":{\"hookEventName\":\"SessionStart\",\"additionalContext\":\"<cleanup-merged>\\nThe work on these branches is already in main:\\n- feat/branch-only: tree matches main\\nIn your first reply, before other work, ask the user one question with your question tool (AskUserQuestion in Claude Code): remove them now, or skip?\\nIf the user accepts, load the cleanup-merged skill and follow it. The acceptance approves these branches, so do not ask again for the same list. If the user skips, do not ask again in this session.\\n</cleanup-merged>\"}}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mise",
+        "which",
+        "wt"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "mise ERROR error parsing config file: /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records/mise.linux.toml\nmise ERROR Config files in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records/mise.linux.toml are not trusted.\nTrust them with `mise trust`. See https://mise.jdx.dev/cli/trust.html for more information.\nmise ERROR Version: 2026.10.5 linux-x64 (2026-10-08)\nmise ERROR Run with --verbose or MISE_VERBOSE=1 for more information\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "which",
+        "wt"
+      ],
+      "cwd": "/tmp/Spec-boundary-dlphwsiu/repo",
+      "exit_code": 0,
+      "stdout": "/home/zenobius/.local/share/mise/installs/worktrunk/0.80.0/.mise-bins/wt\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records/mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/scripts/cleanup-merged.ts",
+        "session-start"
+      ],
+      "cwd": "/tmp/Spec-boundary-dlphwsiu/repo",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "cleanup-merged: Inspection state belongs to another common Git directory.\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records/mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/scripts/cleanup-merged.ts",
+        "session-start"
+      ],
+      "cwd": "/tmp/Spec-boundary-dlphwsiu/repo",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "cleanup-merged: wt step prune --dry-run failed: fixture-inspection-failure\n"
+    }
+  ],
+  "assertions": [
+    {
+      "label": "actual isolated Git fixture builds",
+      "passed": true
+    },
+    {
+      "label": "configured list succeeds",
+      "passed": true
+    },
+    {
+      "label": "current list identity checkout and native branch observation",
+      "passed": true
+    },
+    {
+      "label": "list leaves hook evidence absent",
+      "passed": true
+    },
+    {
+      "label": "linked checkout list uses checkout not common identity",
+      "passed": true
+    },
+    {
+      "label": "pinned historical configured producer succeeds",
+      "passed": true
+    },
+    {
+      "label": "historical producer writes genuine unversioned state",
+      "passed": true
+    },
+    {
+      "label": "genuine recent historical evidence stays byte-identical across linked checkout",
+      "passed": true
+    },
+    {
+      "label": "historical recent state retains exact bytes",
+      "passed": true
+    },
+    {
+      "label": "current recent state retains exact bytes",
+      "passed": true
+    },
+    {
+      "label": "historical stale update preserves repository and unknown metadata",
+      "passed": true
+    },
+    {
+      "label": "native host output retains external identity and asks permission",
+      "passed": true
+    },
+    {
+      "label": "current stale update preserves repository and unknown metadata",
+      "passed": true
+    },
+    {
+      "label": "native host output retains external identity and asks permission",
+      "passed": true
+    },
+    {
+      "label": "invalid recent state 0 refuses before throttle and retains bytes",
+      "passed": true
+    },
+    {
+      "label": "invalid recent state 1 refuses before throttle and retains bytes",
+      "passed": true
+    },
+    {
+      "label": "invalid recent state 2 refuses before throttle and retains bytes",
+      "passed": true
+    },
+    {
+      "label": "invalid recent state 3 refuses before throttle and retains bytes",
+      "passed": true
+    },
+    {
+      "label": "invalid recent state 4 refuses before throttle and retains bytes",
+      "passed": true
+    },
+    {
+      "label": "invalid recent state 5 refuses before throttle and retains bytes",
+      "passed": true
+    },
+    {
+      "label": "invalid recent state 6 refuses before throttle and retains bytes",
+      "passed": true
+    },
+    {
+      "label": "invalid recent state 7 refuses before throttle and retains bytes",
+      "passed": true
+    },
+    {
+      "label": "invalid recent state 8 refuses before throttle and retains bytes",
+      "passed": true
+    },
+    {
+      "label": "invalid recent state 9 refuses before throttle and retains bytes",
+      "passed": true
+    },
+    {
+      "label": "invalid recent state 10 refuses before throttle and retains bytes",
+      "passed": true
+    },
+    {
+      "label": "public validator resolves every owner declaration from foreign cwd",
+      "passed": true
+    },
+    {
+      "label": "public resolver accepts cleanup-inspection-state/v1",
+      "passed": true
+    },
+    {
+      "label": "public resolver accepts cleanup-inspection-state/v2",
+      "passed": true
+    },
+    {
+      "label": "public resolver accepts cleanup-list-result/v1",
+      "passed": true
+    },
+    {
+      "label": "public resolver accepts cleanup-remove-result/v1",
+      "passed": true
+    },
+    {
+      "label": "all fixture branches remain untouched",
+      "passed": true
+    },
+    {
+      "label": "second isolated fixture builds",
+      "passed": true
+    },
+    {
+      "label": "absent state creates current exact-common-dir observation",
+      "passed": true
+    },
+    {
+      "label": "actual configured Worktrunk executable resolves from fixture cwd",
+      "passed": true
+    },
+    {
+      "label": "invalid recent common-directory identity prevents any Worktrunk invocation",
+      "passed": true
+    },
+    {
+      "label": "failed inspection refuses persistence and preserves stale evidence",
+      "passed": true
+    }
+  ],
+  "snapshots": [
+    {
+      "case": "stale-historical",
+      "state": {
+        "checkedAt": 1796348222777,
+        "repo": "/tmp/Spec-cleanup-jx_818fw/repo/.git",
+        "metadata": {
+          "count": 1000,
+          "nested": [
+            "keep",
+            null,
+            true
+          ]
+        },
+        "__proto__": {
+          "note": "own data"
+        },
+        "schemaVersion": "cleanup-inspection-state/v2"
+      },
+      "host": {
+        "continue": true,
+        "systemMessage": "cleanup-merged: 1 branch or worktree already merged into main.",
+        "hookSpecificOutput": {
+          "hookEventName": "SessionStart",
+          "additionalContext": "<cleanup-merged>\nThe work on these branches is already in main:\n- feat/branch-only: tree matches main\nIn your first reply, before other work, ask the user one question with your question tool (AskUserQuestion in Claude Code): remove them now, or skip?\nIf the user accepts, load the cleanup-merged skill and follow it. The acceptance approves these branches, so do not ask again for the same list. If the user skips, do not ask again in this session.\n</cleanup-merged>"
+        }
+      }
+    },
+    {
+      "case": "stale-current",
+      "state": {
+        "checkedAt": 1796348223059,
+        "repo": "/tmp/Spec-cleanup-jx_818fw/repo/.git",
+        "metadata": {
+          "count": 1000,
+          "nested": [
+            "keep",
+            null,
+            true
+          ]
+        },
+        "__proto__": {
+          "note": "own data"
+        },
+        "schemaVersion": "cleanup-inspection-state/v2"
+      },
+      "host": {
+        "continue": true,
+        "systemMessage": "cleanup-merged: 1 branch or worktree already merged into main.",
+        "hookSpecificOutput": {
+          "hookEventName": "SessionStart",
+          "additionalContext": "<cleanup-merged>\nThe work on these branches is already in main:\n- feat/branch-only: tree matches main\nIn your first reply, before other work, ask the user one question with your question tool (AskUserQuestion in Claude Code): remove them now, or skip?\nIf the user accepts, load the cleanup-merged skill and follow it. The acceptance approves these branches, so do not ask again for the same list. If the user skips, do not ask again in this session.\n</cleanup-merged>"
+        }
+      }
+    },
+    {
+      "case": "refused-0",
+      "before_sha256": "ccdfa3db9d3df58e5739c65bc1a41bc5f0b4f984e6505e5d46dff9756e4996b6",
+      "after_sha256": "ccdfa3db9d3df58e5739c65bc1a41bc5f0b4f984e6505e5d46dff9756e4996b6",
+      "stderr": "cleanup-merged: Unsupported explicit state identity.\n"
+    },
+    {
+      "case": "refused-1",
+      "before_sha256": "bfc3cd553c6d4c042b0f5aec883a7d048bda8c06065f9e34572fd37bef5e32e1",
+      "after_sha256": "bfc3cd553c6d4c042b0f5aec883a7d048bda8c06065f9e34572fd37bef5e32e1",
+      "stderr": "cleanup-merged: Unsupported explicit state identity.\n"
+    },
+    {
+      "case": "refused-2",
+      "before_sha256": "819914d1d73bd8f6c3658e9b672da428ae12a90efae2cb7ed8f4d46dc3b87298",
+      "after_sha256": "819914d1d73bd8f6c3658e9b672da428ae12a90efae2cb7ed8f4d46dc3b87298",
+      "stderr": "cleanup-merged: Unsupported explicit state identity.\n"
+    },
+    {
+      "case": "refused-3",
+      "before_sha256": "76c25fe1d7be70b1640cec6851d44750311ceaf25cdb10d67c56e5dadfe8f88d",
+      "after_sha256": "76c25fe1d7be70b1640cec6851d44750311ceaf25cdb10d67c56e5dadfe8f88d",
+      "stderr": "cleanup-merged: Unsupported reserved state identity.\n"
+    },
+    {
+      "case": "refused-4",
+      "before_sha256": "59d6290206e35921c17b3bc7573230d8111bc3fede7a922d8efb9ff6db10c658",
+      "after_sha256": "59d6290206e35921c17b3bc7573230d8111bc3fede7a922d8efb9ff6db10c658",
+      "stderr": "cleanup-merged: Inspection state belongs to another common Git directory.\n"
+    },
+    {
+      "case": "refused-5",
+      "before_sha256": "27650aa1a94bc111ba9608f13d7bc24779ab00ed2b80d5d9a0685949a2805f45",
+      "after_sha256": "27650aa1a94bc111ba9608f13d7bc24779ab00ed2b80d5d9a0685949a2805f45",
+      "stderr": "cleanup-merged: Invalid inspection state.\n"
+    },
+    {
+      "case": "refused-6",
+      "before_sha256": "c7128736f2563b0d8f92895bc245b321bd118a4278f4ef809cf03a75f208e004",
+      "after_sha256": "c7128736f2563b0d8f92895bc245b321bd118a4278f4ef809cf03a75f208e004",
+      "stderr": "cleanup-merged: State contains a lossy numeric value.\n"
+    },
+    {
+      "case": "refused-7",
+      "before_sha256": "a82b3a2d0e1464ee923ce73f7ce3885ae11f6f5b6a01b1e8d3662786b83eb0ca",
+      "after_sha256": "a82b3a2d0e1464ee923ce73f7ce3885ae11f6f5b6a01b1e8d3662786b83eb0ca",
+      "stderr": "cleanup-merged: State contains a lossy numeric value.\n"
+    },
+    {
+      "case": "refused-8",
+      "before_sha256": "d4819e6759fc47369de3afda592e61afb7155e2346e92eb7ac399a530fbc4ec7",
+      "after_sha256": "d4819e6759fc47369de3afda592e61afb7155e2346e92eb7ac399a530fbc4ec7",
+      "stderr": "cleanup-merged: Duplicate state property.\n"
+    },
+    {
+      "case": "refused-9",
+      "before_sha256": "40b5cafe045b9c9e31a1c3fdcfbc89f934906ff06a6276b55c2a0e517be21655",
+      "after_sha256": "40b5cafe045b9c9e31a1c3fdcfbc89f934906ff06a6276b55c2a0e517be21655",
+      "stderr": "cleanup-merged: JSON Parse error: Expected '}'\n"
+    },
+    {
+      "case": "refused-10",
+      "before_sha256": "807ef83263d8eada53d6f1f8b250fb5f80408e84ec28f44042a379bd2940b3be",
+      "after_sha256": "807ef83263d8eada53d6f1f8b250fb5f80408e84ec28f44042a379bd2940b3be",
+      "stderr": "cleanup-merged: State must contain lossless UTF-8.\n"
+    }
+  ],
+  "historical_producer_commit": "32f03b1de98d9a5de018ab21106e22fbc6395c65",
+  "historical_script_sha256": "931e322268d78f86879c86f96eef8a12eb995e125160dc88fe3aa159190f5de2",
+  "fixtures_removed": true,
+  "harness_notes": [
+    "Second fixture first hook used the first isolated XDG root because Python captured the default environment; retried with explicit fixture environment. No personal state was used.",
+    "A mise which wt lookup from source cwd failed because isolated XDG had no source trust. Lookup from the disposable fixture cwd succeeded. No trust settings changed."
+  ]
+}

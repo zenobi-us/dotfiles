@@ -1,0 +1,95 @@
+{
+  "timestamp": "2026-12-04T01:37:29.879713+00:00",
+  "checks": [
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD",
+        "HEAD^{tree}"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records",
+      "exit_code": 0,
+      "stdout": "eb7c2d0964697251d59036b3be8af88f59a9f214\n52cf6b099d5e8b3fc9cb9c9bcf94bdb9221cdb80\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "status",
+        "--porcelain=v1"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "files": [
+    {
+      "path": "mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json",
+      "sha256": "b028d50f247a178cd70b73d24ba1e973e5ac066437c3f3b028aca1e449c72ab9",
+      "bytes": 1391
+    },
+    {
+      "path": "mise/conf.d/devtools-agent/bundles/developer/.claude-plugin/plugin.json",
+      "sha256": "7716649fc1b70d6e9166980ca676e6458de92ad75dd9a7c4f80a24e9f1ea1d57",
+      "bytes": 386
+    },
+    {
+      "path": "mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/SKILL.md",
+      "sha256": "a725879fdcba03327a49e25ec1de810ba8814892f8c0837c511fdd77766bd9ba",
+      "bytes": 8367
+    },
+    {
+      "path": "mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/contracts.json",
+      "sha256": "81c4f0301368687825ae73d0918ae3cfe351a2aed491b4d6d863d04c90dcbd19",
+      "bytes": 726
+    },
+    {
+      "path": "mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/references/contracts/list-v1.txt",
+      "sha256": "8ca57456565c7a063f12193b5bbae977c50697c7e89aceed4bcc49aca5358b21",
+      "bytes": 1177
+    },
+    {
+      "path": "mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/references/contracts/remove-v1.txt",
+      "sha256": "bad076dba3b8012f0e10067efbaeef61f37bf1b7300e7e3b79c3c84feebcda12",
+      "bytes": 898
+    },
+    {
+      "path": "mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/references/contracts/state-upgrade.txt",
+      "sha256": "9b58aa771a9f4584527c8654a7d1ee8e84aa036feb86a337d3c853b60b9318a7",
+      "bytes": 688
+    },
+    {
+      "path": "mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/references/contracts/state-v1.txt",
+      "sha256": "4ec3d72863f436dbc71874d90be37589a5c184676e76015c60805194e75cba7b",
+      "bytes": 854
+    },
+    {
+      "path": "mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/references/contracts/state-v2.txt",
+      "sha256": "f6f282e14fcbf71c30c8ec61a3a28ce6569ea91ec714ca683f708e0bc7d6da0c",
+      "bytes": 869
+    },
+    {
+      "path": "mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/scripts/cleanup-merged.test.ts",
+      "sha256": "abed76c4230a39aa1bb4a46450bf034c71195f7668ceffdf710467d8f525a0d5",
+      "bytes": 13608
+    },
+    {
+      "path": "mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/scripts/cleanup-merged.ts",
+      "sha256": "1cef34f89b34c4e0c142d8f6b722acdc4b5e583809300c08762c292c0992528a",
+      "bytes": 17505
+    },
+    {
+      "path": "mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/scripts/state.test.ts",
+      "sha256": "dbfe0b75ad49ca331294e621c655edc6e3fdbca53119753c4723aea2e3a51d15",
+      "bytes": 3968
+    },
+    {
+      "path": "mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/scripts/state.ts",
+      "sha256": "b2580998e77aac34ea388bb4b30003837103ae6ce22ae015255a83148cb41f56",
+      "bytes": 4667
+    }
+  ]
+}

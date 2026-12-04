@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "worktree-phase-context/v2",
+  "receipt_schema": "worktree-receipt/v4",
+  "receipt_id": "review-0005",
+  "workflow_id": "skill-contract-manifests-33-cleanup-records",
+  "event": "phase-result",
+  "phase": "review",
+  "attempt": 1,
+  "parent_receipt": "review-start-0004",
+  "ticket": {
+    "backend": "local-markdown",
+    "id": "skill-contract-manifests-33-cleanup-records",
+    "ref": "tracker/tickets/skill-contract-manifests-33-cleanup-records.md"
+  },
+  "source": {
+    "worktree": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records",
+    "branch": "feature/skill-contract-manifests-33-cleanup-records",
+    "base_branch": "master",
+    "commit": "eb7c2d0964697251d59036b3be8af88f59a9f214",
+    "tree": "52cf6b099d5e8b3fc9cb9c9bcf94bdb9221cdb80"
+  },
+  "session": {
+    "session_id": "01a23eae-4eb8-77ec-bbd7-66776b1b90fe",
+    "muxer": "herdr-app",
+    "pane_id": "t3rd",
+    "agent": "omp",
+    "run_id": "bd7de35c-cbae-419a-8a61-e6ae3e102003",
+    "operation_id": "bd7de35c-cbae-419a-8a61-e6ae3e102003"
+  },
+  "goal_run_id": "manifests-blockers-20261203-01a236ca",
+  "goal_dispatch_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0111.yaml"
+}

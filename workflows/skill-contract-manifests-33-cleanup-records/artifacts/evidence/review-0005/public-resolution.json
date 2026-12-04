@@ -1,0 +1,64 @@
+[
+  {
+    "argv": [
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records/mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+      "resolve",
+      "--skill",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records/mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged",
+      "--contract",
+      "cleanup-inspection-state/v1"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records",
+    "exit_code": 0,
+    "stdout": "{\n  \"reference\": \"file:references/contracts/state-v1.txt\",\n  \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records/mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/references/contracts/state-v1.txt\",\n  \"content\": \"cleanup-inspection-state/v1 is the existing unversioned JSON object, not an invented historical explicit identity. It requires checkedAt, a nonnegative safe integer epoch millisecond timestamp, and repo, an absolute common Git directory. Only absence of every reserved identity field selects this historical reader. checkedAt is the time of completed inspection, even when no candidate exists. It grants no removal permission. The filename is the first 16 hexadecimal SHA256 characters of the exact absolute git-common-dir string plus .json. The reader requires repo to equal that exact common directory. Unknown properties are authored metadata. Numeric values must round-trip without meaning loss; duplicate keys and malformed UTF-8 are unsupported. Read-only interpretation preserves original bytes. No coercion of string/null checkedAt is supported.\\n\"\n}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records/mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+      "resolve",
+      "--skill",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records/mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged",
+      "--contract",
+      "cleanup-inspection-state/v2"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records",
+    "exit_code": 0,
+    "stdout": "{\n  \"reference\": \"file:references/contracts/state-v2.txt\",\n  \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records/mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/references/contracts/state-v2.txt\",\n  \"content\": \"cleanup-inspection-state/v2 requires schemaVersion exactly cleanup-inspection-state/v2. All state-v1 field meanings and validation rules remain unchanged. Other reserved top-level identity fields (schema, version, schema_version, contract, contractVersion, $schema) are forbidden, including null values. Unknown metadata is retained during otherwise authorised updates. The hook reads this state before inspection; malformed, unsupported or mismatched repository state refuses inspection and persistence. A valid recent observation throttles inspection for 24 hours. A stale observation permits inspection, not removal. Only a completed read-only Worktrunk inspection authorises updating checkedAt. Existing files use the shared safe-upgrade writer; initial state creation is exclusive and honours its lock. Symlinks, hardlinks and immutable records cannot be updated.\\n\"\n}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records/mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+      "resolve",
+      "--skill",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records/mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged",
+      "--contract",
+      "cleanup-list-result/v1"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records",
+    "exit_code": 0,
+    "stdout": "{\n  \"reference\": \"file:references/contracts/list-v1.txt\",\n  \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records/mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/references/contracts/list-v1.txt\",\n  \"content\": \"cleanup-list-result/v1 is the JSON object produced by list --json and findCandidates. schemaVersion is cleanup-list-result/v1. repo is the inspected working directory, NOT the common Git directory in inspection state. target is a string or null. removable is an array of native Worktrunk prune candidate rows (branch, kind worktree or branch_only, absolute path or null, reason, target); keep their native fields and integration reasons. kept is an array of {branch, path, reason, processes?}. processes contains {pid, command, cwd, bootId?, startTicks?}; these identify a busy refusal, not permission to signal. removable is an observation, never removal approval. removeBranches and sessionStart consume this current result internally. There is no persisted list reader or historical conversion. Human list lines are prose, not a separate structured contract. Worktrunk owns native prune/removal/inventory formats: https://worktrunk.dev/ and the worktrunk skill. Native host SessionStart input/output is owned by the host hook API, https://code.claude.com/docs/en/hooks ; developer/hooks/hooks.json configures it. Neither external boundary receives internal identity fields.\\n\"\n}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records/mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+      "resolve",
+      "--skill",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records/mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged",
+      "--contract",
+      "cleanup-remove-result/v1"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records",
+    "exit_code": 0,
+    "stdout": "{\n  \"reference\": \"file:references/contracts/remove-v1.txt\",\n  \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records/mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/references/contracts/remove-v1.txt\",\n  \"content\": \"cleanup-remove-result/v1 is the JSON object printed by remove and returned by removeBranches. schemaVersion is cleanup-remove-result/v1. removed is an array of requested branch names with exactly one Worktrunk deleted outcome, absent exact branch and workspace in native Worktrunk inventory, and absent workspace directory. refused is an array of {branch, path, reason, processes?} with the same refusal/process semantics as cleanup-list-result/v1. Any refusal sets CLI exit status 1. No refusal sets exit status 0. A thrown inspection error is nonzero and does not produce this result. This result observes an already authorised named operation; it never authorises another operation. There is no persisted result reader, accepted historical result, or upgrade. Native Worktrunk owns its own removal and schema-1/schema-2 inventory shapes; refer to https://worktrunk.dev/ and the worktrunk skill.\\n\"\n}\n",
+    "stderr": ""
+  },
+  {
+    "kind": "provenance-sha256",
+    "path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-18-manifest-coverage/artifacts/evidence/manifest-coverage/owner-requests.json",
+    "sha256": "0e884e1462725776b786c6e486de0bc0d949bab2e49e3e3618ca7be5a57869ae",
+    "bytes": 30252
+  }
+]

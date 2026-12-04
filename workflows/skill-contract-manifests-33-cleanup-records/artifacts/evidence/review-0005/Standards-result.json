@@ -1,0 +1,239 @@
+{
+  "schemaVersion": "code-review-axis/v1",
+  "axis": "Standards",
+  "source_commit": "eb7c2d0964697251d59036b3be8af88f59a9f214",
+  "source_tree": "52cf6b099d5e8b3fc9cb9c9bcf94bdb9221cdb80",
+  "review_base_commit": "688004d2ec2eb43f687d3229093661e77b9ad72a",
+  "verdict": "SUCCESS",
+  "report": "SUCCESS. No documented Standards violation or actionable baseline smell found. Reviewed all 13 changed files and the complete cleanup implementation at eb7c2d0964697251d59036b3be8af88f59a9f214, tree 52cf6b099d5e8b3fc9cb9c9bcf94bdb9221cdb80, against 688004d2ec2eb43f687d3229093661e77b9ad72a. Sources included AGENTS.md, canonical domain documents, the initiative, ticket, owner-request-16 and its pinned historical implementation, owning guidance, manifest specification and shared upgrade rules. ADR 0001 concerns Pi Ink and does not govern this owner.\n\nThe change keeps manifest validation shared and state validation owner-specific. Produced and accepted contracts are separate. Native Worktrunk rows and host-hook output keep their external formats. The historical reader does not invent an explicit v1 identity. State identity and repository checks precede throttling. Existing-file mutation uses the shared declared lossless upgrade, while observations remain separate from removal approval. Guidance and release metadata agree with the implementation.\n\nIndependent smoke ran 15 real commands with isolated XDG and Git configuration. Actual configured list and session-start entrypoints passed. Current and genuine historical recent state retained exact bytes. Stale historical state retained metadata and repository identity after upgrade. Recent unsupported identities, wrong repository, lossy numbers and duplicate keys produced diagnostics without changing evidence. Public manifest validation resolved all declarations. No branch was removed. Fixtures were removed. Source remained clean at the frozen commit and tree.\n\nNo build, lint, formatter or test suite was rerun, as instructed. Resource shutdown remains pending for this active review session; the parent owns final pane closure.",
+  "findings": [],
+  "checks": [
+    {
+      "argv": [
+        "/var/home/zenobius/.local/share/mise/installs/bun/1.4.4/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records/mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/scripts/fixture.ts",
+        "/tmp/standards-cleanup-B1qPyt"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records",
+      "exit_code": 0,
+      "summary": "Passed; complete stdout and snapshots in Standards-smoke.json."
+    },
+    {
+      "argv": [
+        "git",
+        "branch",
+        "--format=%(refname)"
+      ],
+      "cwd": "/tmp/standards-cleanup-B1qPyt/repo",
+      "exit_code": 0,
+      "summary": "Passed; complete stdout and snapshots in Standards-smoke.json."
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records/mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/scripts/cleanup-merged.ts",
+        "list",
+        "--json"
+      ],
+      "cwd": "/tmp/standards-cleanup-B1qPyt/repo",
+      "exit_code": 0,
+      "summary": "Passed; complete stdout and snapshots in Standards-smoke.json."
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records/mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/scripts/cleanup-merged.ts",
+        "session-start"
+      ],
+      "cwd": "/tmp/standards-cleanup-B1qPyt/repo",
+      "exit_code": 0,
+      "summary": "Passed; complete stdout and snapshots in Standards-smoke.json."
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records/mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/scripts/cleanup-merged.ts",
+        "session-start"
+      ],
+      "cwd": "/tmp/standards-cleanup-B1qPyt/repo",
+      "exit_code": 0,
+      "summary": "Passed; complete stdout and snapshots in Standards-smoke.json."
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records/mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/scripts/cleanup-merged.ts",
+        "session-start"
+      ],
+      "cwd": "/tmp/standards-cleanup-B1qPyt/repo",
+      "exit_code": 0,
+      "summary": "Passed; complete stdout and snapshots in Standards-smoke.json."
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records/mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/scripts/cleanup-merged.ts",
+        "session-start"
+      ],
+      "cwd": "/tmp/standards-cleanup-B1qPyt/repo",
+      "exit_code": 0,
+      "summary": "Passed; complete stdout and snapshots in Standards-smoke.json."
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records/mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/scripts/cleanup-merged.ts",
+        "session-start"
+      ],
+      "cwd": "/tmp/standards-cleanup-B1qPyt/repo",
+      "exit_code": 0,
+      "summary": "Expected fail-open diagnostic; evidence bytes preserved."
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records/mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/scripts/cleanup-merged.ts",
+        "session-start"
+      ],
+      "cwd": "/tmp/standards-cleanup-B1qPyt/repo",
+      "exit_code": 0,
+      "summary": "Expected fail-open diagnostic; evidence bytes preserved."
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records/mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/scripts/cleanup-merged.ts",
+        "session-start"
+      ],
+      "cwd": "/tmp/standards-cleanup-B1qPyt/repo",
+      "exit_code": 0,
+      "summary": "Expected fail-open diagnostic; evidence bytes preserved."
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records/mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/scripts/cleanup-merged.ts",
+        "session-start"
+      ],
+      "cwd": "/tmp/standards-cleanup-B1qPyt/repo",
+      "exit_code": 0,
+      "summary": "Expected fail-open diagnostic; evidence bytes preserved."
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records/mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/scripts/cleanup-merged.ts",
+        "session-start"
+      ],
+      "cwd": "/tmp/standards-cleanup-B1qPyt/repo",
+      "exit_code": 0,
+      "summary": "Expected fail-open diagnostic; evidence bytes preserved."
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records/mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/scripts/cleanup-merged.ts",
+        "session-start"
+      ],
+      "cwd": "/tmp/standards-cleanup-B1qPyt/repo",
+      "exit_code": 0,
+      "summary": "Expected fail-open diagnostic; evidence bytes preserved."
+    },
+    {
+      "argv": [
+        "git",
+        "branch",
+        "--format=%(refname)"
+      ],
+      "cwd": "/tmp/standards-cleanup-B1qPyt/repo",
+      "exit_code": 0,
+      "summary": "Passed; complete stdout and snapshots in Standards-smoke.json."
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records/mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records/mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records",
+      "exit_code": 0,
+      "summary": "Passed; complete stdout and snapshots in Standards-smoke.json."
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-33-cleanup-records/artifacts/evidence/review-0005/Standards-smoke.mjs",
+      "sha256": "40d638d4907019c99b623c3c5ea168cdf530f6309ca68c2654945c37d65172bc",
+      "bytes": 6073,
+      "media_type": "application/javascript"
+    },
+    {
+      "path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-33-cleanup-records/artifacts/evidence/review-0005/Standards-smoke.json",
+      "sha256": "da59c46a547c3a611df4c3a95663e2b893ccc79cd45bcfff0daed242b2f72c66",
+      "bytes": 22912,
+      "media_type": "application/json"
+    },
+    {
+      "path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-33-cleanup-records/artifacts/evidence/review-0005/Standards-source.json",
+      "sha256": "49e6f60aacc7aa0ec57c7115086e5d0a281fb5f521a3ffa7a451c7ee8b3252d0",
+      "bytes": 3724,
+      "media_type": "application/json"
+    },
+    {
+      "path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-33-cleanup-records/artifacts/evidence/review-0005/Standards-resources.json",
+      "sha256": "5c18171a88916fce6b2e01ef50bc48ee1a42966a047c1e5263c8c337a0615855",
+      "bytes": 2528,
+      "media_type": "application/json"
+    }
+  ],
+  "limits": [
+    "No build, lint, formatter or test-suite execution; parent owns supplied integration suites.",
+    "No real branch removal or signals exercised.",
+    "Resource shutdown is pending for the active child session; parent alone closes its pane."
+  ],
+  "resources": {
+    "schemaVersion": "muxer-resource-report/v2",
+    "manifest": {
+      "schemaVersion": "muxer-run/v2",
+      "runId": "74a5fda5-d536-4a3a-a3ca-cf821730a4b0",
+      "muxer": "herdr-app",
+      "agent": "omp",
+      "target": "t3rh",
+      "createdAt": "2026-12-04T01:33:47.074Z",
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records",
+      "operationId": "74a5fda5-d536-4a3a-a3ca-cf821730a4b0",
+      "parentRunId": "bd7de35c-cbae-419a-8a61-e6ae3e102003"
+    },
+    "resources": {
+      "schemaVersion": "muxer-resources/v2",
+      "runId": "74a5fda5-d536-4a3a-a3ca-cf821730a4b0",
+      "observedAt": "2026-12-04T01:37:30.456Z",
+      "processes": [
+        {
+          "pid": 605367,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "43710352",
+          "command": "omp",
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records",
+          "state": "running"
+        },
+        {
+          "pid": 608845,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "43715572",
+          "command": "python",
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records",
+          "state": "running"
+        },
+        {
+          "pid": 614002,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "43729641",
+          "command": "bun",
+          "parentPid": 605367,
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records",
+          "state": "stopped"
+        },
+        {
+          "pid": 615710,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "43732408",
+          "command": "bun",
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records",
+          "state": "running"
+        }
+      ],
+      "shutdown": "pending"
+    }
+  }
+}
