@@ -1,0 +1,17 @@
+{
+  "classification": "parent-harness-error",
+  "reason": "The refusal command correctly exited 1 with empty stdout. The parent harness wrongly JSON-decoded that empty refusal; no source defect or source change.",
+  "observation": {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-34-pr-results/artifacts/evidence/review-start-0004/integration-smoke.mjs"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-34-pr-results",
+    "stdout": "",
+    "stderr": "1 | import assert from 'node:assert/strict'; import { rm } from 'node:fs/promises'; const owner = process.cwd() + '/' + \"mise/conf.d/devtools-agent/bundles/developer/skills/git/pr\"; const f = await (await import(owner + '/scripts/fixture.ts')).makeFixture(); const runs = []; try { const run = (args, expected = 0) => { const p = Bun.spawnSync([owner + '/scripts/pr.ts', ...args], { cwd: f.repo, env: { ...process.env, ...f.env }, stdout: 'pipe', stderr: 'pipe' }); const r = { args, exit: p.exitCode, stdout: new TextDecoder().decode(p.stdout), stderr: new TextDecoder().decode(p.stderr) }; runs.push(r); assert.equal(p.exitCode, expected, JSON.stringify(r)); return JSON.parse(r.stdout); }; const m = run(['meta', '--json']); assert.equal(m.schemaVersion, 'pr-metadata/v1'); assert.deepEqual(m.changedFiles, ['b.ts']); assert.equal(m.prNumber, 7); const t = run(['threads', 'list', '7', '--json', '--ignore-author', 'custom']); assert.equal(t.schemaVersion, 'pr-review-state/v1'); assert.equal(t.total, 2); assert.equal(t.unre\n\nSyntaxError: JSON Parse error: Unexpected EOF\n      at /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-34-pr-results/artifacts/evidence/review-start-0004/integration-smoke.mjs:1:1439\n\nBun v1.4.4 (Linux x64)\n",
+    "exit_code": 1
+  }
+}
