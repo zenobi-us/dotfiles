@@ -1,0 +1,19 @@
+  files - Fetching git status
+  files - Fetching staged files
+  files - Fetching staged files (8 files)
+✔ files - Fetching staged files (8 files)
+❯ bundle-versions
+  bundle-versions – 8 files –  – mise run checks:agent-bundle-versions -- fix --staged
+  bundle-versions – [checks:agent-bundle-versions] $ /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/tasks/checks/agent-bundle-versions.ts fix --staged
+  bundle-versions – bundle-versions: set creator to 0.1.14
+❯ bundle-versions – 2 files modified – mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json, mise/conf.d/devtools-agent/bundles/creator/.claude-plugin/plugin.json
+✔ bundle-versions – 2 files modified – mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json, mise/conf.d/devtools-agent/bundles/creator/.claude-plugin/plugin.json
+[feature/skill-contract-manifests-36-comfy-director 6ccba643] feat: adopt skill-contract-manifests-36-comfy-director
+ 10 files changed, 397 insertions(+), 2 deletions(-)
+ create mode 100644 mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/contracts.json
+ create mode 100644 mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/references/event-v1.json
+ create mode 100644 mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/references/job-map-v1.json
+ create mode 100644 mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/references/records.md
+ create mode 100644 mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/references/view-v1.json
+ create mode 100644 mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.test.ts
+ create mode 100755 mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts

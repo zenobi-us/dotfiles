@@ -1,0 +1,24 @@
+{
+  "ticket": "skill-contract-manifests-36-comfy-director",
+  "assessment": "workflows/skill-contract-manifests-18-manifest-coverage/artifacts/evidence/manifest-coverage-recovery-0006/owner-requests.json",
+  "request_owner": "comfy-director",
+  "original_source_commit": "32f03b1de98d9a5de018ab21106e22fbc6395c65",
+  "original_source_path": "mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/SKILL.md",
+  "verified_command": {
+    "argv": [
+      "git",
+      "show",
+      "32f03b1de98d9a5de018ab21106e22fbc6395c65:mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/SKILL.md"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director",
+    "exit_code": 0,
+    "inspection": "Piped through mise exec mq with okf.mq, selecting job_ids.txt, LOG.md and Recovery contract nodes"
+  },
+  "observed_boundaries": {
+    "mapping": "Append every submit/resubmit as job_name prompt_id, retaining dead prompt IDs and shot identity. Original example 27dd45b4 is not a UUID.",
+    "log": "Append event-time submit/resubmit, failure code, QC verdict/reroll reason, invalidation and canonical-reference reasoning.",
+    "qc": "Frame findings in qc/QC_LOG.md; indexed from LOG.md.",
+    "recovery": "LOG.md -> job_ids.txt -> external comfy jobs status. Completed work can be stale."
+  },
+  "decision": "Only mapping and actual structured events/views get owner contracts. Historical prose remains exact review context. No native format definition, media operation, log rewrite or upgrade path."
+}

@@ -1,0 +1,18 @@
+{
+  "run_id": "7b8ea43a-ae32-44d9-8da8-3626911c8ad6",
+  "owned_service": {
+    "name": "omp.lsp.mux",
+    "pid": 1955525,
+    "operation": "write proc://omp.lsp.mux/kill",
+    "result": "Stopped; exited"
+  },
+  "remaining_broker": {
+    "pid": 1955499,
+    "boot_id": "5991de78-8389-4819-a4c0-3afc5e717e55",
+    "start_ticks": "46689129",
+    "run_id": "7b8ea43a-ae32-44d9-8da8-3626911c8ad6",
+    "command": "/var/home/zenobius/.local/share/mise/installs/github-can1357-oh-my-pi/18.17.0/omp __omp_worker_daemon_broker",
+    "observation": "ps confirms broker; /proc/1955499/stat confirms incarnation. Retained for natural parent process wait; no raw signal issued."
+  },
+  "scaffolds": "Acceptance driver retained as smoke-driver.ts; temporary fixture tree archived in fixture-records.tar.gz and removed. No source scaffolds or owned live media services."
+}

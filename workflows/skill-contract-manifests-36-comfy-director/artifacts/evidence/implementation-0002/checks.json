@@ -1,0 +1,2569 @@
+{
+  "source_commit": "6ccba64352ecf09615890becb2e67512eeca79c2",
+  "source_tree": "4cc6a61cc6b16727ae143042d682064d9cfdcf7e",
+  "no_native_service_access": true,
+  "checks": [
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "resume",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-36-comfy-director/artifacts/evidence/implementation-0002/fixtures/current"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director",
+      "exit_code": 0,
+      "source_commit": "6ccba64352ecf09615890becb2e67512eeca79c2",
+      "source_tree": "4cc6a61cc6b16727ae143042d682064d9cfdcf7e",
+      "stdout": "{\"schemaVersion\":\"director-view/v1\",\"kind\":\"resume\",\"jobs\":[],\"events\":[],\"notes\":[{\"path\":\"LOG.md\",\"text\":\"\"},{\"path\":\"qc/QC_LOG.md\",\"text\":\"\"}],\"source\":{\"project\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-36-comfy-director/artifacts/evidence/implementation-0002/fixtures/current\",\"mapping\":\"job_ids.txt\",\"log\":\"LOG.md\",\"qc\":\"qc/QC_LOG.md\"}}\n",
+      "stderr": "",
+      "before": {
+        "job_ids.txt": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "LOG.md": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "qc/QC_LOG.md": null,
+        "event.json": null
+      },
+      "after": {
+        "job_ids.txt": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "LOG.md": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "qc/QC_LOG.md": null,
+        "event.json": null
+      }
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "record",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-36-comfy-director/artifacts/evidence/implementation-0002/fixtures/current",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-36-comfy-director/artifacts/evidence/implementation-0002/fixtures/current/event.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director",
+      "exit_code": 0,
+      "source_commit": "6ccba64352ecf09615890becb2e67512eeca79c2",
+      "source_tree": "4cc6a61cc6b16727ae143042d682064d9cfdcf7e",
+      "stdout": "{\"schemaVersion\":\"director-view/v1\",\"kind\":\"record\",\"event\":{\"schemaVersion\":\"director-event/v1\",\"kind\":\"submit\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot_s3\",\"promptId\":\"27dd45b4\",\"reason\":\"Authored reason — retain this text\",\"source\":{\"project\":\"forged\"},\"nativeStatus\":\"completed\",\"stale\":false,\"authored\":{\"keep\":[\"one\",\"two\"]}},\"source\":{\"project\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-36-comfy-director/artifacts/evidence/implementation-0002/fixtures/current\",\"log\":\"LOG.md\"}}\n",
+      "stderr": "",
+      "before": {
+        "job_ids.txt": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "LOG.md": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "qc/QC_LOG.md": null,
+        "event.json": {
+          "bytes": 276,
+          "sha256": "1f7549d7ca08d6468075d7c17939d34a0f2b12afd7cb81839e56a4a743f394dd"
+        }
+      },
+      "after": {
+        "job_ids.txt": {
+          "bytes": 17,
+          "sha256": "d596277db375ed507a63b12d446813c268fac24069b29fe6f81c95fef1b30c35"
+        },
+        "LOG.md": {
+          "bytes": 302,
+          "sha256": "47c69994395fa2d91cecff7034ded95dd01d1da60200760cb63f9fe30e2ef1ce"
+        },
+        "qc/QC_LOG.md": null,
+        "event.json": {
+          "bytes": 276,
+          "sha256": "1f7549d7ca08d6468075d7c17939d34a0f2b12afd7cb81839e56a4a743f394dd"
+        }
+      }
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "record",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-36-comfy-director/artifacts/evidence/implementation-0002/fixtures/current",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-36-comfy-director/artifacts/evidence/implementation-0002/fixtures/current/event.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director",
+      "exit_code": 0,
+      "source_commit": "6ccba64352ecf09615890becb2e67512eeca79c2",
+      "source_tree": "4cc6a61cc6b16727ae143042d682064d9cfdcf7e",
+      "stdout": "{\"schemaVersion\":\"director-view/v1\",\"kind\":\"record\",\"event\":{\"schemaVersion\":\"director-event/v1\",\"kind\":\"failure\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot_s3\",\"promptId\":\"27dd45b4\",\"reason\":\"Authored reason — retain this text\",\"code\":\"transient_auth\"},\"source\":{\"project\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-36-comfy-director/artifacts/evidence/implementation-0002/fixtures/current\",\"log\":\"LOG.md\"}}\n",
+      "stderr": "",
+      "before": {
+        "job_ids.txt": {
+          "bytes": 17,
+          "sha256": "d596277db375ed507a63b12d446813c268fac24069b29fe6f81c95fef1b30c35"
+        },
+        "LOG.md": {
+          "bytes": 302,
+          "sha256": "47c69994395fa2d91cecff7034ded95dd01d1da60200760cb63f9fe30e2ef1ce"
+        },
+        "qc/QC_LOG.md": null,
+        "event.json": {
+          "bytes": 196,
+          "sha256": "027d622e7ce9d5d826167e2240cb40871e4295b88c5582d9b6f9cb385875e19e"
+        }
+      },
+      "after": {
+        "job_ids.txt": {
+          "bytes": 17,
+          "sha256": "d596277db375ed507a63b12d446813c268fac24069b29fe6f81c95fef1b30c35"
+        },
+        "LOG.md": {
+          "bytes": 524,
+          "sha256": "6bb685debfa73a6cf96901b2f8e68a9729ebafd83a4c00e6929d19d005ed712b"
+        },
+        "qc/QC_LOG.md": null,
+        "event.json": {
+          "bytes": 196,
+          "sha256": "027d622e7ce9d5d826167e2240cb40871e4295b88c5582d9b6f9cb385875e19e"
+        }
+      }
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "record",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-36-comfy-director/artifacts/evidence/implementation-0002/fixtures/current",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-36-comfy-director/artifacts/evidence/implementation-0002/fixtures/current/event.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director",
+      "exit_code": 0,
+      "source_commit": "6ccba64352ecf09615890becb2e67512eeca79c2",
+      "source_tree": "4cc6a61cc6b16727ae143042d682064d9cfdcf7e",
+      "stdout": "{\"schemaVersion\":\"director-view/v1\",\"kind\":\"record\",\"event\":{\"schemaVersion\":\"director-event/v1\",\"kind\":\"resubmit\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot_s3_resubmit\",\"promptId\":\"next-short\",\"reason\":\"Authored reason — retain this text\",\"previousPromptId\":\"27dd45b4\"},\"source\":{\"project\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-36-comfy-director/artifacts/evidence/implementation-0002/fixtures/current\",\"log\":\"LOG.md\"}}\n",
+      "stderr": "",
+      "before": {
+        "job_ids.txt": {
+          "bytes": 17,
+          "sha256": "d596277db375ed507a63b12d446813c268fac24069b29fe6f81c95fef1b30c35"
+        },
+        "LOG.md": {
+          "bytes": 524,
+          "sha256": "6bb685debfa73a6cf96901b2f8e68a9729ebafd83a4c00e6929d19d005ed712b"
+        },
+        "qc/QC_LOG.md": null,
+        "event.json": {
+          "bytes": 214,
+          "sha256": "fe502285b960679aae657dbf6b73522c9d6c7c6f9385950e94501b6449ef65cb"
+        }
+      },
+      "after": {
+        "job_ids.txt": {
+          "bytes": 45,
+          "sha256": "51c52e4d69e878b7fe05e9cca3f8dcaf144122c0c8c585594a2fc0427b1ad5d6"
+        },
+        "LOG.md": {
+          "bytes": 764,
+          "sha256": "f153b70bdadb554028ff547222acf5b06eb0060b5d59d3f77dac06cdce3c19c4"
+        },
+        "qc/QC_LOG.md": null,
+        "event.json": {
+          "bytes": 214,
+          "sha256": "fe502285b960679aae657dbf6b73522c9d6c7c6f9385950e94501b6449ef65cb"
+        }
+      }
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "record",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-36-comfy-director/artifacts/evidence/implementation-0002/fixtures/current",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-36-comfy-director/artifacts/evidence/implementation-0002/fixtures/current/event.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director",
+      "exit_code": 0,
+      "source_commit": "6ccba64352ecf09615890becb2e67512eeca79c2",
+      "source_tree": "4cc6a61cc6b16727ae143042d682064d9cfdcf7e",
+      "stdout": "{\"schemaVersion\":\"director-view/v1\",\"kind\":\"record\",\"event\":{\"schemaVersion\":\"director-event/v1\",\"kind\":\"qc\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot_s3\",\"promptId\":\"27dd45b4\",\"reason\":\"Same keyframe, new seed; recut if second take fails\",\"verdict\":\"fail\",\"findings\":\"Frame 12: background crawl.\"},\"source\":{\"project\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-36-comfy-director/artifacts/evidence/implementation-0002/fixtures/current\",\"log\":\"LOG.md\"}}\n",
+      "stderr": "",
+      "before": {
+        "job_ids.txt": {
+          "bytes": 45,
+          "sha256": "51c52e4d69e878b7fe05e9cca3f8dcaf144122c0c8c585594a2fc0427b1ad5d6"
+        },
+        "LOG.md": {
+          "bytes": 764,
+          "sha256": "f153b70bdadb554028ff547222acf5b06eb0060b5d59d3f77dac06cdce3c19c4"
+        },
+        "qc/QC_LOG.md": null,
+        "event.json": {
+          "bytes": 240,
+          "sha256": "fa373aeb9324480941916f4e3a772e3dd1b978b9a2a797df2cd5c3fec1390293"
+        }
+      },
+      "after": {
+        "job_ids.txt": {
+          "bytes": 45,
+          "sha256": "51c52e4d69e878b7fe05e9cca3f8dcaf144122c0c8c585594a2fc0427b1ad5d6"
+        },
+        "LOG.md": {
+          "bytes": 1030,
+          "sha256": "83c09387fb8f833003360ae9a509bfce5f28a359eaa3008c5b78ec8574311541"
+        },
+        "qc/QC_LOG.md": {
+          "bytes": 266,
+          "sha256": "d8dc48304483dc498fa6d726d5517e09f932a0e2f968aaf7b0bb21f279ab3d4a"
+        },
+        "event.json": {
+          "bytes": 240,
+          "sha256": "fa373aeb9324480941916f4e3a772e3dd1b978b9a2a797df2cd5c3fec1390293"
+        }
+      }
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "record",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-36-comfy-director/artifacts/evidence/implementation-0002/fixtures/current",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-36-comfy-director/artifacts/evidence/implementation-0002/fixtures/current/event.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director",
+      "exit_code": 0,
+      "source_commit": "6ccba64352ecf09615890becb2e67512eeca79c2",
+      "source_tree": "4cc6a61cc6b16727ae143042d682064d9cfdcf7e",
+      "stdout": "{\"schemaVersion\":\"director-view/v1\",\"kind\":\"record\",\"event\":{\"schemaVersion\":\"director-event/v1\",\"kind\":\"canonical\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot_s3\",\"promptId\":\"27dd45b4\",\"reason\":\"Recast; original shot stale\",\"reference\":\"ref_ray.png\",\"affectedPromptIds\":[\"27dd45b4\"]},\"source\":{\"project\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-36-comfy-director/artifacts/evidence/implementation-0002/fixtures/current\",\"log\":\"LOG.md\"}}\n",
+      "stderr": "",
+      "before": {
+        "job_ids.txt": {
+          "bytes": 45,
+          "sha256": "51c52e4d69e878b7fe05e9cca3f8dcaf144122c0c8c585594a2fc0427b1ad5d6"
+        },
+        "LOG.md": {
+          "bytes": 1030,
+          "sha256": "83c09387fb8f833003360ae9a509bfce5f28a359eaa3008c5b78ec8574311541"
+        },
+        "qc/QC_LOG.md": {
+          "bytes": 266,
+          "sha256": "d8dc48304483dc498fa6d726d5517e09f932a0e2f968aaf7b0bb21f279ab3d4a"
+        },
+        "event.json": {
+          "bytes": 224,
+          "sha256": "6f3c45e8744d9f234bf1e6e019bfbbfc8d482ec449189f3412453819e5d0199a"
+        }
+      },
+      "after": {
+        "job_ids.txt": {
+          "bytes": 45,
+          "sha256": "51c52e4d69e878b7fe05e9cca3f8dcaf144122c0c8c585594a2fc0427b1ad5d6"
+        },
+        "LOG.md": {
+          "bytes": 1280,
+          "sha256": "d1be9c4b653e0af5bf731a963b0ac4990e04dcec9885fc6e725a19f13ade080d"
+        },
+        "qc/QC_LOG.md": {
+          "bytes": 266,
+          "sha256": "d8dc48304483dc498fa6d726d5517e09f932a0e2f968aaf7b0bb21f279ab3d4a"
+        },
+        "event.json": {
+          "bytes": 224,
+          "sha256": "6f3c45e8744d9f234bf1e6e019bfbbfc8d482ec449189f3412453819e5d0199a"
+        }
+      }
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "record",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-36-comfy-director/artifacts/evidence/implementation-0002/fixtures/current",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-36-comfy-director/artifacts/evidence/implementation-0002/fixtures/current/event.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director",
+      "exit_code": 0,
+      "source_commit": "6ccba64352ecf09615890becb2e67512eeca79c2",
+      "source_tree": "4cc6a61cc6b16727ae143042d682064d9cfdcf7e",
+      "stdout": "{\"schemaVersion\":\"director-view/v1\",\"kind\":\"record\",\"event\":{\"schemaVersion\":\"director-event/v1\",\"kind\":\"qc\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot_s3\",\"promptId\":\"27dd45b4\",\"reason\":\"Authored reason — retain this text\",\"verdict\":\"pass\",\"findings\":\"Frame 12: face matches.\"},\"source\":{\"project\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-36-comfy-director/artifacts/evidence/implementation-0002/fixtures/current\",\"log\":\"LOG.md\"}}\n",
+      "stderr": "",
+      "before": {
+        "job_ids.txt": {
+          "bytes": 45,
+          "sha256": "51c52e4d69e878b7fe05e9cca3f8dcaf144122c0c8c585594a2fc0427b1ad5d6"
+        },
+        "LOG.md": {
+          "bytes": 1280,
+          "sha256": "d1be9c4b653e0af5bf731a963b0ac4990e04dcec9885fc6e725a19f13ade080d"
+        },
+        "qc/QC_LOG.md": {
+          "bytes": 266,
+          "sha256": "d8dc48304483dc498fa6d726d5517e09f932a0e2f968aaf7b0bb21f279ab3d4a"
+        },
+        "event.json": {
+          "bytes": 221,
+          "sha256": "77dffc10392de38930eb42a0747b237bc19b7b9972638345406df3b7e8fcd26c"
+        }
+      },
+      "after": {
+        "job_ids.txt": {
+          "bytes": 45,
+          "sha256": "51c52e4d69e878b7fe05e9cca3f8dcaf144122c0c8c585594a2fc0427b1ad5d6"
+        },
+        "LOG.md": {
+          "bytes": 1527,
+          "sha256": "91b1f2838a0a49f90a66a9f3873a0c974cc6069abab01c6e21ea628750b45da9"
+        },
+        "qc/QC_LOG.md": {
+          "bytes": 513,
+          "sha256": "58bcfd286503812af4e69c360b6adb83dd3b61207586ba569c74091216860271"
+        },
+        "event.json": {
+          "bytes": 221,
+          "sha256": "77dffc10392de38930eb42a0747b237bc19b7b9972638345406df3b7e8fcd26c"
+        }
+      }
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "record",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-36-comfy-director/artifacts/evidence/implementation-0002/fixtures/current",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-36-comfy-director/artifacts/evidence/implementation-0002/fixtures/current/event.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director",
+      "exit_code": 0,
+      "source_commit": "6ccba64352ecf09615890becb2e67512eeca79c2",
+      "source_tree": "4cc6a61cc6b16727ae143042d682064d9cfdcf7e",
+      "stdout": "{\"schemaVersion\":\"director-view/v1\",\"kind\":\"record\",\"event\":{\"schemaVersion\":\"director-event/v1\",\"kind\":\"invalidate\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot_s3_resubmit\",\"promptId\":\"next-short\",\"reason\":\"Prompt changed; reroll required\",\"affectedPromptIds\":[\"next-short\"]},\"source\":{\"project\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-36-comfy-director/artifacts/evidence/implementation-0002/fixtures/current\",\"log\":\"LOG.md\"}}\n",
+      "stderr": "",
+      "before": {
+        "job_ids.txt": {
+          "bytes": 45,
+          "sha256": "51c52e4d69e878b7fe05e9cca3f8dcaf144122c0c8c585594a2fc0427b1ad5d6"
+        },
+        "LOG.md": {
+          "bytes": 1527,
+          "sha256": "91b1f2838a0a49f90a66a9f3873a0c974cc6069abab01c6e21ea628750b45da9"
+        },
+        "qc/QC_LOG.md": {
+          "bytes": 513,
+          "sha256": "58bcfd286503812af4e69c360b6adb83dd3b61207586ba569c74091216860271"
+        },
+        "event.json": {
+          "bytes": 216,
+          "sha256": "47ce3a2372746e1956cedf7e9242687024f54bd8438da08028169155a76e76e4"
+        }
+      },
+      "after": {
+        "job_ids.txt": {
+          "bytes": 45,
+          "sha256": "51c52e4d69e878b7fe05e9cca3f8dcaf144122c0c8c585594a2fc0427b1ad5d6"
+        },
+        "LOG.md": {
+          "bytes": 1769,
+          "sha256": "5c5164e364ca88858c78b8176f66739a1af27b91ad77d639cd3e39dc158266e4"
+        },
+        "qc/QC_LOG.md": {
+          "bytes": 513,
+          "sha256": "58bcfd286503812af4e69c360b6adb83dd3b61207586ba569c74091216860271"
+        },
+        "event.json": {
+          "bytes": 216,
+          "sha256": "47ce3a2372746e1956cedf7e9242687024f54bd8438da08028169155a76e76e4"
+        }
+      }
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "resume",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-36-comfy-director/artifacts/evidence/implementation-0002/fixtures/current"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director",
+      "exit_code": 0,
+      "source_commit": "6ccba64352ecf09615890becb2e67512eeca79c2",
+      "source_tree": "4cc6a61cc6b16727ae143042d682064d9cfdcf7e",
+      "stdout": "{\"schemaVersion\":\"director-view/v1\",\"kind\":\"resume\",\"jobs\":[{\"jobName\":\"shot_s3\",\"promptId\":\"27dd45b4\",\"line\":1,\"stale\":true,\"lastQC\":{\"schemaVersion\":\"director-event/v1\",\"kind\":\"qc\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot_s3\",\"promptId\":\"27dd45b4\",\"reason\":\"Authored reason — retain this text\",\"verdict\":\"pass\",\"findings\":\"Frame 12: face matches.\"},\"events\":[{\"schemaVersion\":\"director-event/v1\",\"kind\":\"submit\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot_s3\",\"promptId\":\"27dd45b4\",\"reason\":\"Authored reason — retain this text\",\"source\":{\"project\":\"forged\"},\"nativeStatus\":\"completed\",\"stale\":false,\"authored\":{\"keep\":[\"one\",\"two\"]}},{\"schemaVersion\":\"director-event/v1\",\"kind\":\"failure\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot_s3\",\"promptId\":\"27dd45b4\",\"reason\":\"Authored reason — retain this text\",\"code\":\"transient_auth\"},{\"schemaVersion\":\"director-event/v1\",\"kind\":\"qc\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot_s3\",\"promptId\":\"27dd45b4\",\"reason\":\"Same keyframe, new seed; recut if second take fails\",\"verdict\":\"fail\",\"findings\":\"Frame 12: background crawl.\"},{\"schemaVersion\":\"director-event/v1\",\"kind\":\"canonical\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot_s3\",\"promptId\":\"27dd45b4\",\"reason\":\"Recast; original shot stale\",\"reference\":\"ref_ray.png\",\"affectedPromptIds\":[\"27dd45b4\"]},{\"schemaVersion\":\"director-event/v1\",\"kind\":\"qc\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot_s3\",\"promptId\":\"27dd45b4\",\"reason\":\"Authored reason — retain this text\",\"verdict\":\"pass\",\"findings\":\"Frame 12: face matches.\"}],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":false},{\"jobName\":\"shot_s3_resubmit\",\"promptId\":\"next-short\",\"line\":2,\"stale\":true,\"lastQC\":null,\"events\":[{\"schemaVersion\":\"director-event/v1\",\"kind\":\"resubmit\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot_s3_resubmit\",\"promptId\":\"next-short\",\"reason\":\"Authored reason — retain this text\",\"previousPromptId\":\"27dd45b4\"},{\"schemaVersion\":\"director-event/v1\",\"kind\":\"invalidate\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot_s3_resubmit\",\"promptId\":\"next-short\",\"reason\":\"Prompt changed; reroll required\",\"affectedPromptIds\":[\"next-short\"]}],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":false}],\"events\":[{\"schemaVersion\":\"director-event/v1\",\"kind\":\"submit\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot_s3\",\"promptId\":\"27dd45b4\",\"reason\":\"Authored reason — retain this text\",\"source\":{\"project\":\"forged\"},\"nativeStatus\":\"completed\",\"stale\":false,\"authored\":{\"keep\":[\"one\",\"two\"]}},{\"schemaVersion\":\"director-event/v1\",\"kind\":\"failure\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot_s3\",\"promptId\":\"27dd45b4\",\"reason\":\"Authored reason — retain this text\",\"code\":\"transient_auth\"},{\"schemaVersion\":\"director-event/v1\",\"kind\":\"resubmit\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot_s3_resubmit\",\"promptId\":\"next-short\",\"reason\":\"Authored reason — retain this text\",\"previousPromptId\":\"27dd45b4\"},{\"schemaVersion\":\"director-event/v1\",\"kind\":\"qc\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot_s3\",\"promptId\":\"27dd45b4\",\"reason\":\"Same keyframe, new seed; recut if second take fails\",\"verdict\":\"fail\",\"findings\":\"Frame 12: background crawl.\"},{\"schemaVersion\":\"director-event/v1\",\"kind\":\"canonical\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot_s3\",\"promptId\":\"27dd45b4\",\"reason\":\"Recast; original shot stale\",\"reference\":\"ref_ray.png\",\"affectedPromptIds\":[\"27dd45b4\"]},{\"schemaVersion\":\"director-event/v1\",\"kind\":\"qc\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot_s3\",\"promptId\":\"27dd45b4\",\"reason\":\"Authored reason — retain this text\",\"verdict\":\"pass\",\"findings\":\"Frame 12: face matches.\"},{\"schemaVersion\":\"director-event/v1\",\"kind\":\"invalidate\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot_s3_resubmit\",\"promptId\":\"next-short\",\"reason\":\"Prompt changed; reroll required\",\"affectedPromptIds\":[\"next-short\"]}],\"notes\":[{\"path\":\"LOG.md\",\"text\":\"\"},{\"path\":\"qc/QC_LOG.md\",\"text\":\"\"}],\"source\":{\"project\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-36-comfy-director/artifacts/evidence/implementation-0002/fixtures/current\",\"mapping\":\"job_ids.txt\",\"log\":\"LOG.md\",\"qc\":\"qc/QC_LOG.md\"}}\n",
+      "stderr": "",
+      "before": {
+        "job_ids.txt": {
+          "bytes": 45,
+          "sha256": "51c52e4d69e878b7fe05e9cca3f8dcaf144122c0c8c585594a2fc0427b1ad5d6"
+        },
+        "LOG.md": {
+          "bytes": 1769,
+          "sha256": "5c5164e364ca88858c78b8176f66739a1af27b91ad77d639cd3e39dc158266e4"
+        },
+        "qc/QC_LOG.md": {
+          "bytes": 513,
+          "sha256": "58bcfd286503812af4e69c360b6adb83dd3b61207586ba569c74091216860271"
+        },
+        "event.json": {
+          "bytes": 216,
+          "sha256": "47ce3a2372746e1956cedf7e9242687024f54bd8438da08028169155a76e76e4"
+        }
+      },
+      "after": {
+        "job_ids.txt": {
+          "bytes": 45,
+          "sha256": "51c52e4d69e878b7fe05e9cca3f8dcaf144122c0c8c585594a2fc0427b1ad5d6"
+        },
+        "LOG.md": {
+          "bytes": 1769,
+          "sha256": "5c5164e364ca88858c78b8176f66739a1af27b91ad77d639cd3e39dc158266e4"
+        },
+        "qc/QC_LOG.md": {
+          "bytes": 513,
+          "sha256": "58bcfd286503812af4e69c360b6adb83dd3b61207586ba569c74091216860271"
+        },
+        "event.json": {
+          "bytes": 216,
+          "sha256": "47ce3a2372746e1956cedf7e9242687024f54bd8438da08028169155a76e76e4"
+        }
+      }
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "qc",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-36-comfy-director/artifacts/evidence/implementation-0002/fixtures/current"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director",
+      "exit_code": 0,
+      "source_commit": "6ccba64352ecf09615890becb2e67512eeca79c2",
+      "source_tree": "4cc6a61cc6b16727ae143042d682064d9cfdcf7e",
+      "stdout": "{\"schemaVersion\":\"director-view/v1\",\"kind\":\"qc\",\"jobs\":[{\"jobName\":\"shot_s3\",\"promptId\":\"27dd45b4\",\"line\":1,\"stale\":true,\"lastQC\":{\"schemaVersion\":\"director-event/v1\",\"kind\":\"qc\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot_s3\",\"promptId\":\"27dd45b4\",\"reason\":\"Authored reason — retain this text\",\"verdict\":\"pass\",\"findings\":\"Frame 12: face matches.\"},\"events\":[{\"schemaVersion\":\"director-event/v1\",\"kind\":\"submit\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot_s3\",\"promptId\":\"27dd45b4\",\"reason\":\"Authored reason — retain this text\",\"source\":{\"project\":\"forged\"},\"nativeStatus\":\"completed\",\"stale\":false,\"authored\":{\"keep\":[\"one\",\"two\"]}},{\"schemaVersion\":\"director-event/v1\",\"kind\":\"failure\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot_s3\",\"promptId\":\"27dd45b4\",\"reason\":\"Authored reason — retain this text\",\"code\":\"transient_auth\"},{\"schemaVersion\":\"director-event/v1\",\"kind\":\"qc\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot_s3\",\"promptId\":\"27dd45b4\",\"reason\":\"Same keyframe, new seed; recut if second take fails\",\"verdict\":\"fail\",\"findings\":\"Frame 12: background crawl.\"},{\"schemaVersion\":\"director-event/v1\",\"kind\":\"canonical\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot_s3\",\"promptId\":\"27dd45b4\",\"reason\":\"Recast; original shot stale\",\"reference\":\"ref_ray.png\",\"affectedPromptIds\":[\"27dd45b4\"]},{\"schemaVersion\":\"director-event/v1\",\"kind\":\"qc\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot_s3\",\"promptId\":\"27dd45b4\",\"reason\":\"Authored reason — retain this text\",\"verdict\":\"pass\",\"findings\":\"Frame 12: face matches.\"}],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":false},{\"jobName\":\"shot_s3_resubmit\",\"promptId\":\"next-short\",\"line\":2,\"stale\":true,\"lastQC\":null,\"events\":[{\"schemaVersion\":\"director-event/v1\",\"kind\":\"resubmit\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot_s3_resubmit\",\"promptId\":\"next-short\",\"reason\":\"Authored reason — retain this text\",\"previousPromptId\":\"27dd45b4\"},{\"schemaVersion\":\"director-event/v1\",\"kind\":\"invalidate\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot_s3_resubmit\",\"promptId\":\"next-short\",\"reason\":\"Prompt changed; reroll required\",\"affectedPromptIds\":[\"next-short\"]}],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":false}],\"events\":[{\"schemaVersion\":\"director-event/v1\",\"kind\":\"qc\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot_s3\",\"promptId\":\"27dd45b4\",\"reason\":\"Same keyframe, new seed; recut if second take fails\",\"verdict\":\"fail\",\"findings\":\"Frame 12: background crawl.\"},{\"schemaVersion\":\"director-event/v1\",\"kind\":\"qc\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot_s3\",\"promptId\":\"27dd45b4\",\"reason\":\"Authored reason — retain this text\",\"verdict\":\"pass\",\"findings\":\"Frame 12: face matches.\"}],\"notes\":[{\"path\":\"LOG.md\",\"text\":\"\"},{\"path\":\"qc/QC_LOG.md\",\"text\":\"\"}],\"source\":{\"project\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-36-comfy-director/artifacts/evidence/implementation-0002/fixtures/current\",\"mapping\":\"job_ids.txt\",\"log\":\"LOG.md\",\"qc\":\"qc/QC_LOG.md\"}}\n",
+      "stderr": "",
+      "before": {
+        "job_ids.txt": {
+          "bytes": 45,
+          "sha256": "51c52e4d69e878b7fe05e9cca3f8dcaf144122c0c8c585594a2fc0427b1ad5d6"
+        },
+        "LOG.md": {
+          "bytes": 1769,
+          "sha256": "5c5164e364ca88858c78b8176f66739a1af27b91ad77d639cd3e39dc158266e4"
+        },
+        "qc/QC_LOG.md": {
+          "bytes": 513,
+          "sha256": "58bcfd286503812af4e69c360b6adb83dd3b61207586ba569c74091216860271"
+        },
+        "event.json": {
+          "bytes": 216,
+          "sha256": "47ce3a2372746e1956cedf7e9242687024f54bd8438da08028169155a76e76e4"
+        }
+      },
+      "after": {
+        "job_ids.txt": {
+          "bytes": 45,
+          "sha256": "51c52e4d69e878b7fe05e9cca3f8dcaf144122c0c8c585594a2fc0427b1ad5d6"
+        },
+        "LOG.md": {
+          "bytes": 1769,
+          "sha256": "5c5164e364ca88858c78b8176f66739a1af27b91ad77d639cd3e39dc158266e4"
+        },
+        "qc/QC_LOG.md": {
+          "bytes": 513,
+          "sha256": "58bcfd286503812af4e69c360b6adb83dd3b61207586ba569c74091216860271"
+        },
+        "event.json": {
+          "bytes": 216,
+          "sha256": "47ce3a2372746e1956cedf7e9242687024f54bd8438da08028169155a76e76e4"
+        }
+      }
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "resume",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-36-comfy-director/artifacts/evidence/implementation-0002/fixtures/historical-lf"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director",
+      "exit_code": 0,
+      "source_commit": "6ccba64352ecf09615890becb2e67512eeca79c2",
+      "source_tree": "4cc6a61cc6b16727ae143042d682064d9cfdcf7e",
+      "stdout": "{\"schemaVersion\":\"director-view/v1\",\"kind\":\"resume\",\"jobs\":[{\"jobName\":\"shot_s3\",\"promptId\":\"27dd45b4\",\"line\":1,\"stale\":false,\"lastQC\":null,\"events\":[],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true},{\"jobName\":\"shot_s3\",\"promptId\":\"old-other\",\"line\":2,\"stale\":false,\"lastQC\":null,\"events\":[],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true}],\"events\":[],\"notes\":[{\"path\":\"LOG.md\",\"text\":\"17:50 DECISION recast protagonist -> ref_ray.png canonical; vo2 stale\\n\"},{\"path\":\"qc/QC_LOG.md\",\"text\":\"Frame 12: background crawl.\\n\"}],\"source\":{\"project\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-36-comfy-director/artifacts/evidence/implementation-0002/fixtures/historical-lf\",\"mapping\":\"job_ids.txt\",\"log\":\"LOG.md\",\"qc\":\"qc/QC_LOG.md\"}}\n",
+      "stderr": "",
+      "before": {
+        "job_ids.txt": {
+          "bytes": 35,
+          "sha256": "0a902f7ab8ec4283d98352a03e5ef9dc5fd10127453897ec2701c4fc5df60007"
+        },
+        "LOG.md": {
+          "bytes": 70,
+          "sha256": "4e8480d4bbe1d6401e9bb03ee4dede8a85885c6db447eddfe0930dd577d59e69"
+        },
+        "qc/QC_LOG.md": {
+          "bytes": 28,
+          "sha256": "d7b44b4803010ba7e8538a7b64a01de8de50f94e9fdbca98f2098bd3455f78c4"
+        },
+        "event.json": null
+      },
+      "after": {
+        "job_ids.txt": {
+          "bytes": 35,
+          "sha256": "0a902f7ab8ec4283d98352a03e5ef9dc5fd10127453897ec2701c4fc5df60007"
+        },
+        "LOG.md": {
+          "bytes": 70,
+          "sha256": "4e8480d4bbe1d6401e9bb03ee4dede8a85885c6db447eddfe0930dd577d59e69"
+        },
+        "qc/QC_LOG.md": {
+          "bytes": 28,
+          "sha256": "d7b44b4803010ba7e8538a7b64a01de8de50f94e9fdbca98f2098bd3455f78c4"
+        },
+        "event.json": null
+      }
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "qc",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-36-comfy-director/artifacts/evidence/implementation-0002/fixtures/historical-lf"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director",
+      "exit_code": 0,
+      "source_commit": "6ccba64352ecf09615890becb2e67512eeca79c2",
+      "source_tree": "4cc6a61cc6b16727ae143042d682064d9cfdcf7e",
+      "stdout": "{\"schemaVersion\":\"director-view/v1\",\"kind\":\"qc\",\"jobs\":[{\"jobName\":\"shot_s3\",\"promptId\":\"27dd45b4\",\"line\":1,\"stale\":false,\"lastQC\":null,\"events\":[],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true},{\"jobName\":\"shot_s3\",\"promptId\":\"old-other\",\"line\":2,\"stale\":false,\"lastQC\":null,\"events\":[],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true}],\"events\":[],\"notes\":[{\"path\":\"LOG.md\",\"text\":\"17:50 DECISION recast protagonist -> ref_ray.png canonical; vo2 stale\\n\"},{\"path\":\"qc/QC_LOG.md\",\"text\":\"Frame 12: background crawl.\\n\"}],\"source\":{\"project\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-36-comfy-director/artifacts/evidence/implementation-0002/fixtures/historical-lf\",\"mapping\":\"job_ids.txt\",\"log\":\"LOG.md\",\"qc\":\"qc/QC_LOG.md\"}}\n",
+      "stderr": "",
+      "before": {
+        "job_ids.txt": {
+          "bytes": 35,
+          "sha256": "0a902f7ab8ec4283d98352a03e5ef9dc5fd10127453897ec2701c4fc5df60007"
+        },
+        "LOG.md": {
+          "bytes": 70,
+          "sha256": "4e8480d4bbe1d6401e9bb03ee4dede8a85885c6db447eddfe0930dd577d59e69"
+        },
+        "qc/QC_LOG.md": {
+          "bytes": 28,
+          "sha256": "d7b44b4803010ba7e8538a7b64a01de8de50f94e9fdbca98f2098bd3455f78c4"
+        },
+        "event.json": null
+      },
+      "after": {
+        "job_ids.txt": {
+          "bytes": 35,
+          "sha256": "0a902f7ab8ec4283d98352a03e5ef9dc5fd10127453897ec2701c4fc5df60007"
+        },
+        "LOG.md": {
+          "bytes": 70,
+          "sha256": "4e8480d4bbe1d6401e9bb03ee4dede8a85885c6db447eddfe0930dd577d59e69"
+        },
+        "qc/QC_LOG.md": {
+          "bytes": 28,
+          "sha256": "d7b44b4803010ba7e8538a7b64a01de8de50f94e9fdbca98f2098bd3455f78c4"
+        },
+        "event.json": null
+      }
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "record",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-36-comfy-director/artifacts/evidence/implementation-0002/fixtures/historical-lf",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-36-comfy-director/artifacts/evidence/implementation-0002/fixtures/historical-lf/event.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director",
+      "exit_code": 0,
+      "source_commit": "6ccba64352ecf09615890becb2e67512eeca79c2",
+      "source_tree": "4cc6a61cc6b16727ae143042d682064d9cfdcf7e",
+      "stdout": "{\"schemaVersion\":\"director-view/v1\",\"kind\":\"record\",\"event\":{\"schemaVersion\":\"director-event/v1\",\"kind\":\"resubmit\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot_s3_resubmit\",\"promptId\":\"new-short\",\"reason\":\"Authored reason — retain this text\",\"previousPromptId\":\"27dd45b4\"},\"source\":{\"project\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-36-comfy-director/artifacts/evidence/implementation-0002/fixtures/historical-lf\",\"log\":\"LOG.md\"}}\n",
+      "stderr": "",
+      "before": {
+        "job_ids.txt": {
+          "bytes": 35,
+          "sha256": "0a902f7ab8ec4283d98352a03e5ef9dc5fd10127453897ec2701c4fc5df60007"
+        },
+        "LOG.md": {
+          "bytes": 70,
+          "sha256": "4e8480d4bbe1d6401e9bb03ee4dede8a85885c6db447eddfe0930dd577d59e69"
+        },
+        "qc/QC_LOG.md": {
+          "bytes": 28,
+          "sha256": "d7b44b4803010ba7e8538a7b64a01de8de50f94e9fdbca98f2098bd3455f78c4"
+        },
+        "event.json": {
+          "bytes": 213,
+          "sha256": "13901e48f1edd368dd092ad23fd5e56c4daaef43b8c72afee7ff09f43822fd90"
+        }
+      },
+      "after": {
+        "job_ids.txt": {
+          "bytes": 62,
+          "sha256": "835cf100ed63c2b453ab155bd33d2024d17c3a92b21b9835bec88e7fb55e5eb0"
+        },
+        "LOG.md": {
+          "bytes": 309,
+          "sha256": "60a1ec2e0e0ab25f88a10035c321381964233d7cd9d94e2383bda1b0a2bd098c"
+        },
+        "qc/QC_LOG.md": {
+          "bytes": 28,
+          "sha256": "d7b44b4803010ba7e8538a7b64a01de8de50f94e9fdbca98f2098bd3455f78c4"
+        },
+        "event.json": {
+          "bytes": 213,
+          "sha256": "13901e48f1edd368dd092ad23fd5e56c4daaef43b8c72afee7ff09f43822fd90"
+        }
+      }
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "record",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-36-comfy-director/artifacts/evidence/implementation-0002/fixtures/historical-lf",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-36-comfy-director/artifacts/evidence/implementation-0002/fixtures/historical-lf/event.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director",
+      "exit_code": 0,
+      "source_commit": "6ccba64352ecf09615890becb2e67512eeca79c2",
+      "source_tree": "4cc6a61cc6b16727ae143042d682064d9cfdcf7e",
+      "stdout": "{\"schemaVersion\":\"director-view/v1\",\"kind\":\"record\",\"event\":{\"schemaVersion\":\"director-event/v1\",\"kind\":\"qc\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot_s3\",\"promptId\":\"27dd45b4\",\"reason\":\"Stale context needs human review\",\"verdict\":\"fail\",\"findings\":\"Frame 12: old casting\"},\"source\":{\"project\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-36-comfy-director/artifacts/evidence/implementation-0002/fixtures/historical-lf\",\"log\":\"LOG.md\"}}\n",
+      "stderr": "",
+      "before": {
+        "job_ids.txt": {
+          "bytes": 62,
+          "sha256": "835cf100ed63c2b453ab155bd33d2024d17c3a92b21b9835bec88e7fb55e5eb0"
+        },
+        "LOG.md": {
+          "bytes": 309,
+          "sha256": "60a1ec2e0e0ab25f88a10035c321381964233d7cd9d94e2383bda1b0a2bd098c"
+        },
+        "qc/QC_LOG.md": {
+          "bytes": 28,
+          "sha256": "d7b44b4803010ba7e8538a7b64a01de8de50f94e9fdbca98f2098bd3455f78c4"
+        },
+        "event.json": {
+          "bytes": 215,
+          "sha256": "a1f5c8b5d6fbee2c85f7c750a30d7f0a14745c5edf05f95a7444c4ca23f7c9ab"
+        }
+      },
+      "after": {
+        "job_ids.txt": {
+          "bytes": 62,
+          "sha256": "835cf100ed63c2b453ab155bd33d2024d17c3a92b21b9835bec88e7fb55e5eb0"
+        },
+        "LOG.md": {
+          "bytes": 550,
+          "sha256": "c68f028e3ac8b5f94f386307a0052e8162cadc1976a04ad0b3df9f95f5f6202f"
+        },
+        "qc/QC_LOG.md": {
+          "bytes": 269,
+          "sha256": "5f7ec723f82240ab5b2c7981e66506886c2fb14d168fc0f7750b1f77feaa9934"
+        },
+        "event.json": {
+          "bytes": 215,
+          "sha256": "a1f5c8b5d6fbee2c85f7c750a30d7f0a14745c5edf05f95a7444c4ca23f7c9ab"
+        }
+      }
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "resume",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-36-comfy-director/artifacts/evidence/implementation-0002/fixtures/historical-lf"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director",
+      "exit_code": 0,
+      "source_commit": "6ccba64352ecf09615890becb2e67512eeca79c2",
+      "source_tree": "4cc6a61cc6b16727ae143042d682064d9cfdcf7e",
+      "stdout": "{\"schemaVersion\":\"director-view/v1\",\"kind\":\"resume\",\"jobs\":[{\"jobName\":\"shot_s3\",\"promptId\":\"27dd45b4\",\"line\":1,\"stale\":false,\"lastQC\":{\"schemaVersion\":\"director-event/v1\",\"kind\":\"qc\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot_s3\",\"promptId\":\"27dd45b4\",\"reason\":\"Stale context needs human review\",\"verdict\":\"fail\",\"findings\":\"Frame 12: old casting\"},\"events\":[{\"schemaVersion\":\"director-event/v1\",\"kind\":\"qc\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot_s3\",\"promptId\":\"27dd45b4\",\"reason\":\"Stale context needs human review\",\"verdict\":\"fail\",\"findings\":\"Frame 12: old casting\"}],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true},{\"jobName\":\"shot_s3\",\"promptId\":\"old-other\",\"line\":2,\"stale\":false,\"lastQC\":null,\"events\":[],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true},{\"jobName\":\"shot_s3_resubmit\",\"promptId\":\"new-short\",\"line\":3,\"stale\":false,\"lastQC\":null,\"events\":[{\"schemaVersion\":\"director-event/v1\",\"kind\":\"resubmit\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot_s3_resubmit\",\"promptId\":\"new-short\",\"reason\":\"Authored reason — retain this text\",\"previousPromptId\":\"27dd45b4\"}],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true}],\"events\":[{\"schemaVersion\":\"director-event/v1\",\"kind\":\"resubmit\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot_s3_resubmit\",\"promptId\":\"new-short\",\"reason\":\"Authored reason — retain this text\",\"previousPromptId\":\"27dd45b4\"},{\"schemaVersion\":\"director-event/v1\",\"kind\":\"qc\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot_s3\",\"promptId\":\"27dd45b4\",\"reason\":\"Stale context needs human review\",\"verdict\":\"fail\",\"findings\":\"Frame 12: old casting\"}],\"notes\":[{\"path\":\"LOG.md\",\"text\":\"17:50 DECISION recast protagonist -> ref_ray.png canonical; vo2 stale\\n\"},{\"path\":\"qc/QC_LOG.md\",\"text\":\"Frame 12: background crawl.\\n\"}],\"source\":{\"project\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-36-comfy-director/artifacts/evidence/implementation-0002/fixtures/historical-lf\",\"mapping\":\"job_ids.txt\",\"log\":\"LOG.md\",\"qc\":\"qc/QC_LOG.md\"}}\n",
+      "stderr": "",
+      "before": {
+        "job_ids.txt": {
+          "bytes": 62,
+          "sha256": "835cf100ed63c2b453ab155bd33d2024d17c3a92b21b9835bec88e7fb55e5eb0"
+        },
+        "LOG.md": {
+          "bytes": 550,
+          "sha256": "c68f028e3ac8b5f94f386307a0052e8162cadc1976a04ad0b3df9f95f5f6202f"
+        },
+        "qc/QC_LOG.md": {
+          "bytes": 269,
+          "sha256": "5f7ec723f82240ab5b2c7981e66506886c2fb14d168fc0f7750b1f77feaa9934"
+        },
+        "event.json": {
+          "bytes": 215,
+          "sha256": "a1f5c8b5d6fbee2c85f7c750a30d7f0a14745c5edf05f95a7444c4ca23f7c9ab"
+        }
+      },
+      "after": {
+        "job_ids.txt": {
+          "bytes": 62,
+          "sha256": "835cf100ed63c2b453ab155bd33d2024d17c3a92b21b9835bec88e7fb55e5eb0"
+        },
+        "LOG.md": {
+          "bytes": 550,
+          "sha256": "c68f028e3ac8b5f94f386307a0052e8162cadc1976a04ad0b3df9f95f5f6202f"
+        },
+        "qc/QC_LOG.md": {
+          "bytes": 269,
+          "sha256": "5f7ec723f82240ab5b2c7981e66506886c2fb14d168fc0f7750b1f77feaa9934"
+        },
+        "event.json": {
+          "bytes": 215,
+          "sha256": "a1f5c8b5d6fbee2c85f7c750a30d7f0a14745c5edf05f95a7444c4ca23f7c9ab"
+        }
+      }
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "qc",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-36-comfy-director/artifacts/evidence/implementation-0002/fixtures/historical-lf"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director",
+      "exit_code": 0,
+      "source_commit": "6ccba64352ecf09615890becb2e67512eeca79c2",
+      "source_tree": "4cc6a61cc6b16727ae143042d682064d9cfdcf7e",
+      "stdout": "{\"schemaVersion\":\"director-view/v1\",\"kind\":\"qc\",\"jobs\":[{\"jobName\":\"shot_s3\",\"promptId\":\"27dd45b4\",\"line\":1,\"stale\":false,\"lastQC\":{\"schemaVersion\":\"director-event/v1\",\"kind\":\"qc\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot_s3\",\"promptId\":\"27dd45b4\",\"reason\":\"Stale context needs human review\",\"verdict\":\"fail\",\"findings\":\"Frame 12: old casting\"},\"events\":[{\"schemaVersion\":\"director-event/v1\",\"kind\":\"qc\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot_s3\",\"promptId\":\"27dd45b4\",\"reason\":\"Stale context needs human review\",\"verdict\":\"fail\",\"findings\":\"Frame 12: old casting\"}],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true},{\"jobName\":\"shot_s3\",\"promptId\":\"old-other\",\"line\":2,\"stale\":false,\"lastQC\":null,\"events\":[],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true},{\"jobName\":\"shot_s3_resubmit\",\"promptId\":\"new-short\",\"line\":3,\"stale\":false,\"lastQC\":null,\"events\":[{\"schemaVersion\":\"director-event/v1\",\"kind\":\"resubmit\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot_s3_resubmit\",\"promptId\":\"new-short\",\"reason\":\"Authored reason — retain this text\",\"previousPromptId\":\"27dd45b4\"}],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true}],\"events\":[{\"schemaVersion\":\"director-event/v1\",\"kind\":\"qc\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot_s3\",\"promptId\":\"27dd45b4\",\"reason\":\"Stale context needs human review\",\"verdict\":\"fail\",\"findings\":\"Frame 12: old casting\"}],\"notes\":[{\"path\":\"LOG.md\",\"text\":\"17:50 DECISION recast protagonist -> ref_ray.png canonical; vo2 stale\\n\"},{\"path\":\"qc/QC_LOG.md\",\"text\":\"Frame 12: background crawl.\\n\"}],\"source\":{\"project\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-36-comfy-director/artifacts/evidence/implementation-0002/fixtures/historical-lf\",\"mapping\":\"job_ids.txt\",\"log\":\"LOG.md\",\"qc\":\"qc/QC_LOG.md\"}}\n",
+      "stderr": "",
+      "before": {
+        "job_ids.txt": {
+          "bytes": 62,
+          "sha256": "835cf100ed63c2b453ab155bd33d2024d17c3a92b21b9835bec88e7fb55e5eb0"
+        },
+        "LOG.md": {
+          "bytes": 550,
+          "sha256": "c68f028e3ac8b5f94f386307a0052e8162cadc1976a04ad0b3df9f95f5f6202f"
+        },
+        "qc/QC_LOG.md": {
+          "bytes": 269,
+          "sha256": "5f7ec723f82240ab5b2c7981e66506886c2fb14d168fc0f7750b1f77feaa9934"
+        },
+        "event.json": {
+          "bytes": 215,
+          "sha256": "a1f5c8b5d6fbee2c85f7c750a30d7f0a14745c5edf05f95a7444c4ca23f7c9ab"
+        }
+      },
+      "after": {
+        "job_ids.txt": {
+          "bytes": 62,
+          "sha256": "835cf100ed63c2b453ab155bd33d2024d17c3a92b21b9835bec88e7fb55e5eb0"
+        },
+        "LOG.md": {
+          "bytes": 550,
+          "sha256": "c68f028e3ac8b5f94f386307a0052e8162cadc1976a04ad0b3df9f95f5f6202f"
+        },
+        "qc/QC_LOG.md": {
+          "bytes": 269,
+          "sha256": "5f7ec723f82240ab5b2c7981e66506886c2fb14d168fc0f7750b1f77feaa9934"
+        },
+        "event.json": {
+          "bytes": 215,
+          "sha256": "a1f5c8b5d6fbee2c85f7c750a30d7f0a14745c5edf05f95a7444c4ca23f7c9ab"
+        }
+      }
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "resume",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-36-comfy-director/artifacts/evidence/implementation-0002/fixtures/historical-crlf-no-final-newline"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director",
+      "exit_code": 0,
+      "source_commit": "6ccba64352ecf09615890becb2e67512eeca79c2",
+      "source_tree": "4cc6a61cc6b16727ae143042d682064d9cfdcf7e",
+      "stdout": "{\"schemaVersion\":\"director-view/v1\",\"kind\":\"resume\",\"jobs\":[{\"jobName\":\"shot_s3\",\"promptId\":\"27dd45b4\",\"line\":1,\"stale\":false,\"lastQC\":null,\"events\":[],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true},{\"jobName\":\"shot_s3\",\"promptId\":\"old-other\",\"line\":3,\"stale\":false,\"lastQC\":null,\"events\":[],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true}],\"events\":[],\"notes\":[{\"path\":\"LOG.md\",\"text\":\"17:36 ERROR shot_s3 transient_auth -> RESUBMIT 27dd45b4\"},{\"path\":\"qc/QC_LOG.md\",\"text\":\"Frame 12: background crawl.\\r\\n\"}],\"source\":{\"project\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-36-comfy-director/artifacts/evidence/implementation-0002/fixtures/historical-crlf-no-final-newline\",\"mapping\":\"job_ids.txt\",\"log\":\"LOG.md\",\"qc\":\"qc/QC_LOG.md\"}}\n",
+      "stderr": "",
+      "before": {
+        "job_ids.txt": {
+          "bytes": 37,
+          "sha256": "df80f293d17486332e93c41b274c5da38ecf409c7d0d5cfd9c4aa6e200ba0afc"
+        },
+        "LOG.md": {
+          "bytes": 55,
+          "sha256": "9d8ab8bec7c68e604b6f4041e6429a7c2cc8b1d31d9b39b9809fad30a21a968f"
+        },
+        "qc/QC_LOG.md": {
+          "bytes": 29,
+          "sha256": "03838ee5a70d56bd1454dec89d282c38447ef01398b1489e66e91debba443bf4"
+        },
+        "event.json": null
+      },
+      "after": {
+        "job_ids.txt": {
+          "bytes": 37,
+          "sha256": "df80f293d17486332e93c41b274c5da38ecf409c7d0d5cfd9c4aa6e200ba0afc"
+        },
+        "LOG.md": {
+          "bytes": 55,
+          "sha256": "9d8ab8bec7c68e604b6f4041e6429a7c2cc8b1d31d9b39b9809fad30a21a968f"
+        },
+        "qc/QC_LOG.md": {
+          "bytes": 29,
+          "sha256": "03838ee5a70d56bd1454dec89d282c38447ef01398b1489e66e91debba443bf4"
+        },
+        "event.json": null
+      }
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "qc",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-36-comfy-director/artifacts/evidence/implementation-0002/fixtures/historical-crlf-no-final-newline"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director",
+      "exit_code": 0,
+      "source_commit": "6ccba64352ecf09615890becb2e67512eeca79c2",
+      "source_tree": "4cc6a61cc6b16727ae143042d682064d9cfdcf7e",
+      "stdout": "{\"schemaVersion\":\"director-view/v1\",\"kind\":\"qc\",\"jobs\":[{\"jobName\":\"shot_s3\",\"promptId\":\"27dd45b4\",\"line\":1,\"stale\":false,\"lastQC\":null,\"events\":[],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true},{\"jobName\":\"shot_s3\",\"promptId\":\"old-other\",\"line\":3,\"stale\":false,\"lastQC\":null,\"events\":[],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true}],\"events\":[],\"notes\":[{\"path\":\"LOG.md\",\"text\":\"17:36 ERROR shot_s3 transient_auth -> RESUBMIT 27dd45b4\"},{\"path\":\"qc/QC_LOG.md\",\"text\":\"Frame 12: background crawl.\\r\\n\"}],\"source\":{\"project\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-36-comfy-director/artifacts/evidence/implementation-0002/fixtures/historical-crlf-no-final-newline\",\"mapping\":\"job_ids.txt\",\"log\":\"LOG.md\",\"qc\":\"qc/QC_LOG.md\"}}\n",
+      "stderr": "",
+      "before": {
+        "job_ids.txt": {
+          "bytes": 37,
+          "sha256": "df80f293d17486332e93c41b274c5da38ecf409c7d0d5cfd9c4aa6e200ba0afc"
+        },
+        "LOG.md": {
+          "bytes": 55,
+          "sha256": "9d8ab8bec7c68e604b6f4041e6429a7c2cc8b1d31d9b39b9809fad30a21a968f"
+        },
+        "qc/QC_LOG.md": {
+          "bytes": 29,
+          "sha256": "03838ee5a70d56bd1454dec89d282c38447ef01398b1489e66e91debba443bf4"
+        },
+        "event.json": null
+      },
+      "after": {
+        "job_ids.txt": {
+          "bytes": 37,
+          "sha256": "df80f293d17486332e93c41b274c5da38ecf409c7d0d5cfd9c4aa6e200ba0afc"
+        },
+        "LOG.md": {
+          "bytes": 55,
+          "sha256": "9d8ab8bec7c68e604b6f4041e6429a7c2cc8b1d31d9b39b9809fad30a21a968f"
+        },
+        "qc/QC_LOG.md": {
+          "bytes": 29,
+          "sha256": "03838ee5a70d56bd1454dec89d282c38447ef01398b1489e66e91debba443bf4"
+        },
+        "event.json": null
+      }
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "record",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-36-comfy-director/artifacts/evidence/implementation-0002/fixtures/historical-crlf-no-final-newline",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-36-comfy-director/artifacts/evidence/implementation-0002/fixtures/historical-crlf-no-final-newline/event.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director",
+      "exit_code": 0,
+      "source_commit": "6ccba64352ecf09615890becb2e67512eeca79c2",
+      "source_tree": "4cc6a61cc6b16727ae143042d682064d9cfdcf7e",
+      "stdout": "{\"schemaVersion\":\"director-view/v1\",\"kind\":\"record\",\"event\":{\"schemaVersion\":\"director-event/v1\",\"kind\":\"resubmit\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot_s3_resubmit\",\"promptId\":\"new-short\",\"reason\":\"Authored reason — retain this text\",\"previousPromptId\":\"27dd45b4\"},\"source\":{\"project\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-36-comfy-director/artifacts/evidence/implementation-0002/fixtures/historical-crlf-no-final-newline\",\"log\":\"LOG.md\"}}\n",
+      "stderr": "",
+      "before": {
+        "job_ids.txt": {
+          "bytes": 37,
+          "sha256": "df80f293d17486332e93c41b274c5da38ecf409c7d0d5cfd9c4aa6e200ba0afc"
+        },
+        "LOG.md": {
+          "bytes": 55,
+          "sha256": "9d8ab8bec7c68e604b6f4041e6429a7c2cc8b1d31d9b39b9809fad30a21a968f"
+        },
+        "qc/QC_LOG.md": {
+          "bytes": 29,
+          "sha256": "03838ee5a70d56bd1454dec89d282c38447ef01398b1489e66e91debba443bf4"
+        },
+        "event.json": {
+          "bytes": 213,
+          "sha256": "13901e48f1edd368dd092ad23fd5e56c4daaef43b8c72afee7ff09f43822fd90"
+        }
+      },
+      "after": {
+        "job_ids.txt": {
+          "bytes": 65,
+          "sha256": "de3a38e1b0b8c8d7a116df8f2314f4b111f4c558a8648f9a2bef4e18fa67ae4f"
+        },
+        "LOG.md": {
+          "bytes": 295,
+          "sha256": "e856afa51703a0803b4d77c823b397a5e7b34e82bad3100585bdd7e604265a15"
+        },
+        "qc/QC_LOG.md": {
+          "bytes": 29,
+          "sha256": "03838ee5a70d56bd1454dec89d282c38447ef01398b1489e66e91debba443bf4"
+        },
+        "event.json": {
+          "bytes": 213,
+          "sha256": "13901e48f1edd368dd092ad23fd5e56c4daaef43b8c72afee7ff09f43822fd90"
+        }
+      }
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "record",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-36-comfy-director/artifacts/evidence/implementation-0002/fixtures/historical-crlf-no-final-newline",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-36-comfy-director/artifacts/evidence/implementation-0002/fixtures/historical-crlf-no-final-newline/event.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director",
+      "exit_code": 0,
+      "source_commit": "6ccba64352ecf09615890becb2e67512eeca79c2",
+      "source_tree": "4cc6a61cc6b16727ae143042d682064d9cfdcf7e",
+      "stdout": "{\"schemaVersion\":\"director-view/v1\",\"kind\":\"record\",\"event\":{\"schemaVersion\":\"director-event/v1\",\"kind\":\"qc\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot_s3\",\"promptId\":\"27dd45b4\",\"reason\":\"Stale context needs human review\",\"verdict\":\"fail\",\"findings\":\"Frame 12: old casting\"},\"source\":{\"project\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-36-comfy-director/artifacts/evidence/implementation-0002/fixtures/historical-crlf-no-final-newline\",\"log\":\"LOG.md\"}}\n",
+      "stderr": "",
+      "before": {
+        "job_ids.txt": {
+          "bytes": 65,
+          "sha256": "de3a38e1b0b8c8d7a116df8f2314f4b111f4c558a8648f9a2bef4e18fa67ae4f"
+        },
+        "LOG.md": {
+          "bytes": 295,
+          "sha256": "e856afa51703a0803b4d77c823b397a5e7b34e82bad3100585bdd7e604265a15"
+        },
+        "qc/QC_LOG.md": {
+          "bytes": 29,
+          "sha256": "03838ee5a70d56bd1454dec89d282c38447ef01398b1489e66e91debba443bf4"
+        },
+        "event.json": {
+          "bytes": 215,
+          "sha256": "a1f5c8b5d6fbee2c85f7c750a30d7f0a14745c5edf05f95a7444c4ca23f7c9ab"
+        }
+      },
+      "after": {
+        "job_ids.txt": {
+          "bytes": 65,
+          "sha256": "de3a38e1b0b8c8d7a116df8f2314f4b111f4c558a8648f9a2bef4e18fa67ae4f"
+        },
+        "LOG.md": {
+          "bytes": 536,
+          "sha256": "da815ec3bb9419b99e20b788cfd5b8ec79854bf09eff6cb1c46409f73f2dd8ea"
+        },
+        "qc/QC_LOG.md": {
+          "bytes": 270,
+          "sha256": "ffed4a9f22bf2f844fa7b75c2d602c6d0fa5ac08497eb5f6ba0a34fced471f62"
+        },
+        "event.json": {
+          "bytes": 215,
+          "sha256": "a1f5c8b5d6fbee2c85f7c750a30d7f0a14745c5edf05f95a7444c4ca23f7c9ab"
+        }
+      }
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "resume",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-36-comfy-director/artifacts/evidence/implementation-0002/fixtures/historical-crlf-no-final-newline"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director",
+      "exit_code": 0,
+      "source_commit": "6ccba64352ecf09615890becb2e67512eeca79c2",
+      "source_tree": "4cc6a61cc6b16727ae143042d682064d9cfdcf7e",
+      "stdout": "{\"schemaVersion\":\"director-view/v1\",\"kind\":\"resume\",\"jobs\":[{\"jobName\":\"shot_s3\",\"promptId\":\"27dd45b4\",\"line\":1,\"stale\":false,\"lastQC\":{\"schemaVersion\":\"director-event/v1\",\"kind\":\"qc\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot_s3\",\"promptId\":\"27dd45b4\",\"reason\":\"Stale context needs human review\",\"verdict\":\"fail\",\"findings\":\"Frame 12: old casting\"},\"events\":[{\"schemaVersion\":\"director-event/v1\",\"kind\":\"qc\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot_s3\",\"promptId\":\"27dd45b4\",\"reason\":\"Stale context needs human review\",\"verdict\":\"fail\",\"findings\":\"Frame 12: old casting\"}],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true},{\"jobName\":\"shot_s3\",\"promptId\":\"old-other\",\"line\":3,\"stale\":false,\"lastQC\":null,\"events\":[],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true},{\"jobName\":\"shot_s3_resubmit\",\"promptId\":\"new-short\",\"line\":4,\"stale\":false,\"lastQC\":null,\"events\":[{\"schemaVersion\":\"director-event/v1\",\"kind\":\"resubmit\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot_s3_resubmit\",\"promptId\":\"new-short\",\"reason\":\"Authored reason — retain this text\",\"previousPromptId\":\"27dd45b4\"}],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true}],\"events\":[{\"schemaVersion\":\"director-event/v1\",\"kind\":\"resubmit\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot_s3_resubmit\",\"promptId\":\"new-short\",\"reason\":\"Authored reason — retain this text\",\"previousPromptId\":\"27dd45b4\"},{\"schemaVersion\":\"director-event/v1\",\"kind\":\"qc\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot_s3\",\"promptId\":\"27dd45b4\",\"reason\":\"Stale context needs human review\",\"verdict\":\"fail\",\"findings\":\"Frame 12: old casting\"}],\"notes\":[{\"path\":\"LOG.md\",\"text\":\"17:36 ERROR shot_s3 transient_auth -> RESUBMIT 27dd45b4\\n\"},{\"path\":\"qc/QC_LOG.md\",\"text\":\"Frame 12: background crawl.\\r\\n\"}],\"source\":{\"project\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-36-comfy-director/artifacts/evidence/implementation-0002/fixtures/historical-crlf-no-final-newline\",\"mapping\":\"job_ids.txt\",\"log\":\"LOG.md\",\"qc\":\"qc/QC_LOG.md\"}}\n",
+      "stderr": "",
+      "before": {
+        "job_ids.txt": {
+          "bytes": 65,
+          "sha256": "de3a38e1b0b8c8d7a116df8f2314f4b111f4c558a8648f9a2bef4e18fa67ae4f"
+        },
+        "LOG.md": {
+          "bytes": 536,
+          "sha256": "da815ec3bb9419b99e20b788cfd5b8ec79854bf09eff6cb1c46409f73f2dd8ea"
+        },
+        "qc/QC_LOG.md": {
+          "bytes": 270,
+          "sha256": "ffed4a9f22bf2f844fa7b75c2d602c6d0fa5ac08497eb5f6ba0a34fced471f62"
+        },
+        "event.json": {
+          "bytes": 215,
+          "sha256": "a1f5c8b5d6fbee2c85f7c750a30d7f0a14745c5edf05f95a7444c4ca23f7c9ab"
+        }
+      },
+      "after": {
+        "job_ids.txt": {
+          "bytes": 65,
+          "sha256": "de3a38e1b0b8c8d7a116df8f2314f4b111f4c558a8648f9a2bef4e18fa67ae4f"
+        },
+        "LOG.md": {
+          "bytes": 536,
+          "sha256": "da815ec3bb9419b99e20b788cfd5b8ec79854bf09eff6cb1c46409f73f2dd8ea"
+        },
+        "qc/QC_LOG.md": {
+          "bytes": 270,
+          "sha256": "ffed4a9f22bf2f844fa7b75c2d602c6d0fa5ac08497eb5f6ba0a34fced471f62"
+        },
+        "event.json": {
+          "bytes": 215,
+          "sha256": "a1f5c8b5d6fbee2c85f7c750a30d7f0a14745c5edf05f95a7444c4ca23f7c9ab"
+        }
+      }
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "qc",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-36-comfy-director/artifacts/evidence/implementation-0002/fixtures/historical-crlf-no-final-newline"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director",
+      "exit_code": 0,
+      "source_commit": "6ccba64352ecf09615890becb2e67512eeca79c2",
+      "source_tree": "4cc6a61cc6b16727ae143042d682064d9cfdcf7e",
+      "stdout": "{\"schemaVersion\":\"director-view/v1\",\"kind\":\"qc\",\"jobs\":[{\"jobName\":\"shot_s3\",\"promptId\":\"27dd45b4\",\"line\":1,\"stale\":false,\"lastQC\":{\"schemaVersion\":\"director-event/v1\",\"kind\":\"qc\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot_s3\",\"promptId\":\"27dd45b4\",\"reason\":\"Stale context needs human review\",\"verdict\":\"fail\",\"findings\":\"Frame 12: old casting\"},\"events\":[{\"schemaVersion\":\"director-event/v1\",\"kind\":\"qc\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot_s3\",\"promptId\":\"27dd45b4\",\"reason\":\"Stale context needs human review\",\"verdict\":\"fail\",\"findings\":\"Frame 12: old casting\"}],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true},{\"jobName\":\"shot_s3\",\"promptId\":\"old-other\",\"line\":3,\"stale\":false,\"lastQC\":null,\"events\":[],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true},{\"jobName\":\"shot_s3_resubmit\",\"promptId\":\"new-short\",\"line\":4,\"stale\":false,\"lastQC\":null,\"events\":[{\"schemaVersion\":\"director-event/v1\",\"kind\":\"resubmit\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot_s3_resubmit\",\"promptId\":\"new-short\",\"reason\":\"Authored reason — retain this text\",\"previousPromptId\":\"27dd45b4\"}],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true}],\"events\":[{\"schemaVersion\":\"director-event/v1\",\"kind\":\"qc\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot_s3\",\"promptId\":\"27dd45b4\",\"reason\":\"Stale context needs human review\",\"verdict\":\"fail\",\"findings\":\"Frame 12: old casting\"}],\"notes\":[{\"path\":\"LOG.md\",\"text\":\"17:36 ERROR shot_s3 transient_auth -> RESUBMIT 27dd45b4\\n\"},{\"path\":\"qc/QC_LOG.md\",\"text\":\"Frame 12: background crawl.\\r\\n\"}],\"source\":{\"project\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-36-comfy-director/artifacts/evidence/implementation-0002/fixtures/historical-crlf-no-final-newline\",\"mapping\":\"job_ids.txt\",\"log\":\"LOG.md\",\"qc\":\"qc/QC_LOG.md\"}}\n",
+      "stderr": "",
+      "before": {
+        "job_ids.txt": {
+          "bytes": 65,
+          "sha256": "de3a38e1b0b8c8d7a116df8f2314f4b111f4c558a8648f9a2bef4e18fa67ae4f"
+        },
+        "LOG.md": {
+          "bytes": 536,
+          "sha256": "da815ec3bb9419b99e20b788cfd5b8ec79854bf09eff6cb1c46409f73f2dd8ea"
+        },
+        "qc/QC_LOG.md": {
+          "bytes": 270,
+          "sha256": "ffed4a9f22bf2f844fa7b75c2d602c6d0fa5ac08497eb5f6ba0a34fced471f62"
+        },
+        "event.json": {
+          "bytes": 215,
+          "sha256": "a1f5c8b5d6fbee2c85f7c750a30d7f0a14745c5edf05f95a7444c4ca23f7c9ab"
+        }
+      },
+      "after": {
+        "job_ids.txt": {
+          "bytes": 65,
+          "sha256": "de3a38e1b0b8c8d7a116df8f2314f4b111f4c558a8648f9a2bef4e18fa67ae4f"
+        },
+        "LOG.md": {
+          "bytes": 536,
+          "sha256": "da815ec3bb9419b99e20b788cfd5b8ec79854bf09eff6cb1c46409f73f2dd8ea"
+        },
+        "qc/QC_LOG.md": {
+          "bytes": 270,
+          "sha256": "ffed4a9f22bf2f844fa7b75c2d602c6d0fa5ac08497eb5f6ba0a34fced471f62"
+        },
+        "event.json": {
+          "bytes": 215,
+          "sha256": "a1f5c8b5d6fbee2c85f7c750a30d7f0a14745c5edf05f95a7444c4ca23f7c9ab"
+        }
+      }
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "record",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-36-comfy-director/artifacts/evidence/implementation-0002/fixtures/current",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-36-comfy-director/artifacts/evidence/implementation-0002/fixtures/current/event.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director",
+      "exit_code": 1,
+      "source_commit": "6ccba64352ecf09615890becb2e67512eeca79c2",
+      "source_tree": "4cc6a61cc6b16727ae143042d682064d9cfdcf7e",
+      "stdout": "",
+      "stderr": "Unsupported event schemaVersion\n",
+      "before": {
+        "job_ids.txt": {
+          "bytes": 45,
+          "sha256": "51c52e4d69e878b7fe05e9cca3f8dcaf144122c0c8c585594a2fc0427b1ad5d6"
+        },
+        "LOG.md": {
+          "bytes": 1769,
+          "sha256": "5c5164e364ca88858c78b8176f66739a1af27b91ad77d639cd3e39dc158266e4"
+        },
+        "qc/QC_LOG.md": {
+          "bytes": 513,
+          "sha256": "58bcfd286503812af4e69c360b6adb83dd3b61207586ba569c74091216860271"
+        },
+        "event.json": {
+          "bytes": 187,
+          "sha256": "37dc30cc2b74f56acffda42a57ad58c8deb64edfd91feb7b02cb14b1607fad81"
+        }
+      },
+      "after": {
+        "job_ids.txt": {
+          "bytes": 45,
+          "sha256": "51c52e4d69e878b7fe05e9cca3f8dcaf144122c0c8c585594a2fc0427b1ad5d6"
+        },
+        "LOG.md": {
+          "bytes": 1769,
+          "sha256": "5c5164e364ca88858c78b8176f66739a1af27b91ad77d639cd3e39dc158266e4"
+        },
+        "qc/QC_LOG.md": {
+          "bytes": 513,
+          "sha256": "58bcfd286503812af4e69c360b6adb83dd3b61207586ba569c74091216860271"
+        },
+        "event.json": {
+          "bytes": 187,
+          "sha256": "37dc30cc2b74f56acffda42a57ad58c8deb64edfd91feb7b02cb14b1607fad81"
+        }
+      }
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "record",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-36-comfy-director/artifacts/evidence/implementation-0002/fixtures/current",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-36-comfy-director/artifacts/evidence/implementation-0002/fixtures/current/event.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director",
+      "exit_code": 1,
+      "source_commit": "6ccba64352ecf09615890becb2e67512eeca79c2",
+      "source_tree": "4cc6a61cc6b16727ae143042d682064d9cfdcf7e",
+      "stdout": "",
+      "stderr": "Conflicting reserved event identity field\n",
+      "before": {
+        "job_ids.txt": {
+          "bytes": 45,
+          "sha256": "51c52e4d69e878b7fe05e9cca3f8dcaf144122c0c8c585594a2fc0427b1ad5d6"
+        },
+        "LOG.md": {
+          "bytes": 1769,
+          "sha256": "5c5164e364ca88858c78b8176f66739a1af27b91ad77d639cd3e39dc158266e4"
+        },
+        "qc/QC_LOG.md": {
+          "bytes": 513,
+          "sha256": "58bcfd286503812af4e69c360b6adb83dd3b61207586ba569c74091216860271"
+        },
+        "event.json": {
+          "bytes": 214,
+          "sha256": "7d3ed5bfa68c7628781745cbaa0fd833bf144dab9c5d38283a911a9bb3958b76"
+        }
+      },
+      "after": {
+        "job_ids.txt": {
+          "bytes": 45,
+          "sha256": "51c52e4d69e878b7fe05e9cca3f8dcaf144122c0c8c585594a2fc0427b1ad5d6"
+        },
+        "LOG.md": {
+          "bytes": 1769,
+          "sha256": "5c5164e364ca88858c78b8176f66739a1af27b91ad77d639cd3e39dc158266e4"
+        },
+        "qc/QC_LOG.md": {
+          "bytes": 513,
+          "sha256": "58bcfd286503812af4e69c360b6adb83dd3b61207586ba569c74091216860271"
+        },
+        "event.json": {
+          "bytes": 214,
+          "sha256": "7d3ed5bfa68c7628781745cbaa0fd833bf144dab9c5d38283a911a9bb3958b76"
+        }
+      }
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "record",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-36-comfy-director/artifacts/evidence/implementation-0002/fixtures/current",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-36-comfy-director/artifacts/evidence/implementation-0002/fixtures/current/event.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director",
+      "exit_code": 1,
+      "source_commit": "6ccba64352ecf09615890becb2e67512eeca79c2",
+      "source_tree": "4cc6a61cc6b16727ae143042d682064d9cfdcf7e",
+      "stdout": "",
+      "stderr": "Unsupported event schemaVersion\n",
+      "before": {
+        "job_ids.txt": {
+          "bytes": 45,
+          "sha256": "51c52e4d69e878b7fe05e9cca3f8dcaf144122c0c8c585594a2fc0427b1ad5d6"
+        },
+        "LOG.md": {
+          "bytes": 1769,
+          "sha256": "5c5164e364ca88858c78b8176f66739a1af27b91ad77d639cd3e39dc158266e4"
+        },
+        "qc/QC_LOG.md": {
+          "bytes": 513,
+          "sha256": "58bcfd286503812af4e69c360b6adb83dd3b61207586ba569c74091216860271"
+        },
+        "event.json": {
+          "bytes": 149,
+          "sha256": "87487c8b417f2b236f922ffd35c453663ca8b76d6363412df5ac421833730510"
+        }
+      },
+      "after": {
+        "job_ids.txt": {
+          "bytes": 45,
+          "sha256": "51c52e4d69e878b7fe05e9cca3f8dcaf144122c0c8c585594a2fc0427b1ad5d6"
+        },
+        "LOG.md": {
+          "bytes": 1769,
+          "sha256": "5c5164e364ca88858c78b8176f66739a1af27b91ad77d639cd3e39dc158266e4"
+        },
+        "qc/QC_LOG.md": {
+          "bytes": 513,
+          "sha256": "58bcfd286503812af4e69c360b6adb83dd3b61207586ba569c74091216860271"
+        },
+        "event.json": {
+          "bytes": 149,
+          "sha256": "87487c8b417f2b236f922ffd35c453663ca8b76d6363412df5ac421833730510"
+        }
+      }
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "record",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-36-comfy-director/artifacts/evidence/implementation-0002/fixtures/current",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-36-comfy-director/artifacts/evidence/implementation-0002/fixtures/current/event.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director",
+      "exit_code": 1,
+      "source_commit": "6ccba64352ecf09615890becb2e67512eeca79c2",
+      "source_tree": "4cc6a61cc6b16727ae143042d682064d9cfdcf7e",
+      "stdout": "",
+      "stderr": "QC requires pass/fail verdict and frame findings\n",
+      "before": {
+        "job_ids.txt": {
+          "bytes": 45,
+          "sha256": "51c52e4d69e878b7fe05e9cca3f8dcaf144122c0c8c585594a2fc0427b1ad5d6"
+        },
+        "LOG.md": {
+          "bytes": 1769,
+          "sha256": "5c5164e364ca88858c78b8176f66739a1af27b91ad77d639cd3e39dc158266e4"
+        },
+        "qc/QC_LOG.md": {
+          "bytes": 513,
+          "sha256": "58bcfd286503812af4e69c360b6adb83dd3b61207586ba569c74091216860271"
+        },
+        "event.json": {
+          "bytes": 184,
+          "sha256": "9ca7c8a13973510416d9555788ade5aac778fb92bf4df9d0ce8a44685cfa14ce"
+        }
+      },
+      "after": {
+        "job_ids.txt": {
+          "bytes": 45,
+          "sha256": "51c52e4d69e878b7fe05e9cca3f8dcaf144122c0c8c585594a2fc0427b1ad5d6"
+        },
+        "LOG.md": {
+          "bytes": 1769,
+          "sha256": "5c5164e364ca88858c78b8176f66739a1af27b91ad77d639cd3e39dc158266e4"
+        },
+        "qc/QC_LOG.md": {
+          "bytes": 513,
+          "sha256": "58bcfd286503812af4e69c360b6adb83dd3b61207586ba569c74091216860271"
+        },
+        "event.json": {
+          "bytes": 184,
+          "sha256": "9ca7c8a13973510416d9555788ade5aac778fb92bf4df9d0ce8a44685cfa14ce"
+        }
+      }
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "record",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-36-comfy-director/artifacts/evidence/implementation-0002/fixtures/current",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-36-comfy-director/artifacts/evidence/implementation-0002/fixtures/current/event.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director",
+      "exit_code": 1,
+      "source_commit": "6ccba64352ecf09615890becb2e67512eeca79c2",
+      "source_tree": "4cc6a61cc6b16727ae143042d682064d9cfdcf7e",
+      "stdout": "",
+      "stderr": "Event at must be a valid calendar timestamp\n",
+      "before": {
+        "job_ids.txt": {
+          "bytes": 45,
+          "sha256": "51c52e4d69e878b7fe05e9cca3f8dcaf144122c0c8c585594a2fc0427b1ad5d6"
+        },
+        "LOG.md": {
+          "bytes": 1769,
+          "sha256": "5c5164e364ca88858c78b8176f66739a1af27b91ad77d639cd3e39dc158266e4"
+        },
+        "qc/QC_LOG.md": {
+          "bytes": 513,
+          "sha256": "58bcfd286503812af4e69c360b6adb83dd3b61207586ba569c74091216860271"
+        },
+        "event.json": {
+          "bytes": 185,
+          "sha256": "41f3c34a545462578bf6c0cd3821a5bcdc690270669967f50f0240cd4ec830f4"
+        }
+      },
+      "after": {
+        "job_ids.txt": {
+          "bytes": 45,
+          "sha256": "51c52e4d69e878b7fe05e9cca3f8dcaf144122c0c8c585594a2fc0427b1ad5d6"
+        },
+        "LOG.md": {
+          "bytes": 1769,
+          "sha256": "5c5164e364ca88858c78b8176f66739a1af27b91ad77d639cd3e39dc158266e4"
+        },
+        "qc/QC_LOG.md": {
+          "bytes": 513,
+          "sha256": "58bcfd286503812af4e69c360b6adb83dd3b61207586ba569c74091216860271"
+        },
+        "event.json": {
+          "bytes": 185,
+          "sha256": "41f3c34a545462578bf6c0cd3821a5bcdc690270669967f50f0240cd4ec830f4"
+        }
+      }
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "record",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-36-comfy-director/artifacts/evidence/implementation-0002/fixtures/current",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-36-comfy-director/artifacts/evidence/implementation-0002/fixtures/current/event.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director",
+      "exit_code": 1,
+      "source_commit": "6ccba64352ecf09615890becb2e67512eeca79c2",
+      "source_tree": "4cc6a61cc6b16727ae143042d682064d9cfdcf7e",
+      "stdout": "",
+      "stderr": "Resubmit must retain an earlier mapped prompt identity\n",
+      "before": {
+        "job_ids.txt": {
+          "bytes": 45,
+          "sha256": "51c52e4d69e878b7fe05e9cca3f8dcaf144122c0c8c585594a2fc0427b1ad5d6"
+        },
+        "LOG.md": {
+          "bytes": 1769,
+          "sha256": "5c5164e364ca88858c78b8176f66739a1af27b91ad77d639cd3e39dc158266e4"
+        },
+        "qc/QC_LOG.md": {
+          "bytes": 513,
+          "sha256": "58bcfd286503812af4e69c360b6adb83dd3b61207586ba569c74091216860271"
+        },
+        "event.json": {
+          "bytes": 199,
+          "sha256": "03897b0ea63970da8546a2e57de69a20f0e5e594194c9f53818217e176f1027e"
+        }
+      },
+      "after": {
+        "job_ids.txt": {
+          "bytes": 45,
+          "sha256": "51c52e4d69e878b7fe05e9cca3f8dcaf144122c0c8c585594a2fc0427b1ad5d6"
+        },
+        "LOG.md": {
+          "bytes": 1769,
+          "sha256": "5c5164e364ca88858c78b8176f66739a1af27b91ad77d639cd3e39dc158266e4"
+        },
+        "qc/QC_LOG.md": {
+          "bytes": 513,
+          "sha256": "58bcfd286503812af4e69c360b6adb83dd3b61207586ba569c74091216860271"
+        },
+        "event.json": {
+          "bytes": 199,
+          "sha256": "03897b0ea63970da8546a2e57de69a20f0e5e594194c9f53818217e176f1027e"
+        }
+      }
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "record",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-36-comfy-director/artifacts/evidence/implementation-0002/fixtures/current",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-36-comfy-director/artifacts/evidence/implementation-0002/fixtures/current/event.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director",
+      "exit_code": 1,
+      "source_commit": "6ccba64352ecf09615890becb2e67512eeca79c2",
+      "source_tree": "4cc6a61cc6b16727ae143042d682064d9cfdcf7e",
+      "stdout": "",
+      "stderr": "Duplicate prompt_id mapping\n",
+      "before": {
+        "job_ids.txt": {
+          "bytes": 45,
+          "sha256": "51c52e4d69e878b7fe05e9cca3f8dcaf144122c0c8c585594a2fc0427b1ad5d6"
+        },
+        "LOG.md": {
+          "bytes": 1769,
+          "sha256": "5c5164e364ca88858c78b8176f66739a1af27b91ad77d639cd3e39dc158266e4"
+        },
+        "qc/QC_LOG.md": {
+          "bytes": 513,
+          "sha256": "58bcfd286503812af4e69c360b6adb83dd3b61207586ba569c74091216860271"
+        },
+        "event.json": {
+          "bytes": 171,
+          "sha256": "a60faafb48d7f3b1184d398a6cc9f3a4ef7e97d5663c0986892b346200a723b4"
+        }
+      },
+      "after": {
+        "job_ids.txt": {
+          "bytes": 45,
+          "sha256": "51c52e4d69e878b7fe05e9cca3f8dcaf144122c0c8c585594a2fc0427b1ad5d6"
+        },
+        "LOG.md": {
+          "bytes": 1769,
+          "sha256": "5c5164e364ca88858c78b8176f66739a1af27b91ad77d639cd3e39dc158266e4"
+        },
+        "qc/QC_LOG.md": {
+          "bytes": 513,
+          "sha256": "58bcfd286503812af4e69c360b6adb83dd3b61207586ba569c74091216860271"
+        },
+        "event.json": {
+          "bytes": 171,
+          "sha256": "a60faafb48d7f3b1184d398a6cc9f3a4ef7e97d5663c0986892b346200a723b4"
+        }
+      }
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "record",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-36-comfy-director/artifacts/evidence/implementation-0002/fixtures/current",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-36-comfy-director/artifacts/evidence/implementation-0002/fixtures/current/event.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director",
+      "exit_code": 1,
+      "source_commit": "6ccba64352ecf09615890becb2e67512eeca79c2",
+      "source_tree": "4cc6a61cc6b16727ae143042d682064d9cfdcf7e",
+      "stdout": "",
+      "stderr": "Decision names an unmapped prompt identity\n",
+      "before": {
+        "job_ids.txt": {
+          "bytes": 45,
+          "sha256": "51c52e4d69e878b7fe05e9cca3f8dcaf144122c0c8c585594a2fc0427b1ad5d6"
+        },
+        "LOG.md": {
+          "bytes": 1769,
+          "sha256": "5c5164e364ca88858c78b8176f66739a1af27b91ad77d639cd3e39dc158266e4"
+        },
+        "qc/QC_LOG.md": {
+          "bytes": 513,
+          "sha256": "58bcfd286503812af4e69c360b6adb83dd3b61207586ba569c74091216860271"
+        },
+        "event.json": {
+          "bytes": 207,
+          "sha256": "96e63d0620ef1b0f3c187087e43f73acb1745ea8bfa4d55170dcb6cc7c1fdb17"
+        }
+      },
+      "after": {
+        "job_ids.txt": {
+          "bytes": 45,
+          "sha256": "51c52e4d69e878b7fe05e9cca3f8dcaf144122c0c8c585594a2fc0427b1ad5d6"
+        },
+        "LOG.md": {
+          "bytes": 1769,
+          "sha256": "5c5164e364ca88858c78b8176f66739a1af27b91ad77d639cd3e39dc158266e4"
+        },
+        "qc/QC_LOG.md": {
+          "bytes": 513,
+          "sha256": "58bcfd286503812af4e69c360b6adb83dd3b61207586ba569c74091216860271"
+        },
+        "event.json": {
+          "bytes": 207,
+          "sha256": "96e63d0620ef1b0f3c187087e43f73acb1745ea8bfa4d55170dcb6cc7c1fdb17"
+        }
+      }
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "resume",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-36-comfy-director/artifacts/evidence/implementation-0002/fixtures/unknown-map-identity"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director",
+      "exit_code": 1,
+      "source_commit": "6ccba64352ecf09615890becb2e67512eeca79c2",
+      "source_tree": "4cc6a61cc6b16727ae143042d682064d9cfdcf7e",
+      "stdout": "",
+      "stderr": "Explicit mapping identity headers are unsupported; do not treat them as job names\n",
+      "before": {
+        "job_ids.txt": {
+          "bytes": 37,
+          "sha256": "7d0d1995b62e639120dc54652e6eea743e193a86d2d20a87a611027825e96c6a"
+        },
+        "LOG.md": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "qc/QC_LOG.md": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "event.json": null
+      },
+      "after": {
+        "job_ids.txt": {
+          "bytes": 37,
+          "sha256": "7d0d1995b62e639120dc54652e6eea743e193a86d2d20a87a611027825e96c6a"
+        },
+        "LOG.md": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "qc/QC_LOG.md": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "event.json": null
+      }
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "qc",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-36-comfy-director/artifacts/evidence/implementation-0002/fixtures/unknown-map-identity"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director",
+      "exit_code": 1,
+      "source_commit": "6ccba64352ecf09615890becb2e67512eeca79c2",
+      "source_tree": "4cc6a61cc6b16727ae143042d682064d9cfdcf7e",
+      "stdout": "",
+      "stderr": "Explicit mapping identity headers are unsupported; do not treat them as job names\n",
+      "before": {
+        "job_ids.txt": {
+          "bytes": 37,
+          "sha256": "7d0d1995b62e639120dc54652e6eea743e193a86d2d20a87a611027825e96c6a"
+        },
+        "LOG.md": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "qc/QC_LOG.md": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "event.json": null
+      },
+      "after": {
+        "job_ids.txt": {
+          "bytes": 37,
+          "sha256": "7d0d1995b62e639120dc54652e6eea743e193a86d2d20a87a611027825e96c6a"
+        },
+        "LOG.md": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "qc/QC_LOG.md": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "event.json": null
+      }
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "record",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-36-comfy-director/artifacts/evidence/implementation-0002/fixtures/unknown-map-identity",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-36-comfy-director/artifacts/evidence/implementation-0002/fixtures/unknown-map-identity/event.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director",
+      "exit_code": 1,
+      "source_commit": "6ccba64352ecf09615890becb2e67512eeca79c2",
+      "source_tree": "4cc6a61cc6b16727ae143042d682064d9cfdcf7e",
+      "stdout": "",
+      "stderr": "Explicit mapping identity headers are unsupported; do not treat them as job names\n",
+      "before": {
+        "job_ids.txt": {
+          "bytes": 37,
+          "sha256": "7d0d1995b62e639120dc54652e6eea743e193a86d2d20a87a611027825e96c6a"
+        },
+        "LOG.md": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "qc/QC_LOG.md": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "event.json": {
+          "bytes": 187,
+          "sha256": "b94142d0940e5a26898f3de75d1d187beb8b3ca1f7799133c76ce4d5c1df5909"
+        }
+      },
+      "after": {
+        "job_ids.txt": {
+          "bytes": 37,
+          "sha256": "7d0d1995b62e639120dc54652e6eea743e193a86d2d20a87a611027825e96c6a"
+        },
+        "LOG.md": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "qc/QC_LOG.md": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "event.json": {
+          "bytes": 187,
+          "sha256": "b94142d0940e5a26898f3de75d1d187beb8b3ca1f7799133c76ce4d5c1df5909"
+        }
+      }
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "resume",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-36-comfy-director/artifacts/evidence/implementation-0002/fixtures/malformed-map"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director",
+      "exit_code": 1,
+      "source_commit": "6ccba64352ecf09615890becb2e67512eeca79c2",
+      "source_tree": "4cc6a61cc6b16727ae143042d682064d9cfdcf7e",
+      "stdout": "",
+      "stderr": "job_ids.txt requires exactly job_name and prompt_id per nonblank line\n",
+      "before": {
+        "job_ids.txt": {
+          "bytes": 17,
+          "sha256": "a7a3497bdb408fbcd541239173ad878581ec73920a2cef1366429290723501d7"
+        },
+        "LOG.md": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "qc/QC_LOG.md": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "event.json": null
+      },
+      "after": {
+        "job_ids.txt": {
+          "bytes": 17,
+          "sha256": "a7a3497bdb408fbcd541239173ad878581ec73920a2cef1366429290723501d7"
+        },
+        "LOG.md": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "qc/QC_LOG.md": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "event.json": null
+      }
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "qc",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-36-comfy-director/artifacts/evidence/implementation-0002/fixtures/malformed-map"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director",
+      "exit_code": 1,
+      "source_commit": "6ccba64352ecf09615890becb2e67512eeca79c2",
+      "source_tree": "4cc6a61cc6b16727ae143042d682064d9cfdcf7e",
+      "stdout": "",
+      "stderr": "job_ids.txt requires exactly job_name and prompt_id per nonblank line\n",
+      "before": {
+        "job_ids.txt": {
+          "bytes": 17,
+          "sha256": "a7a3497bdb408fbcd541239173ad878581ec73920a2cef1366429290723501d7"
+        },
+        "LOG.md": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "qc/QC_LOG.md": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "event.json": null
+      },
+      "after": {
+        "job_ids.txt": {
+          "bytes": 17,
+          "sha256": "a7a3497bdb408fbcd541239173ad878581ec73920a2cef1366429290723501d7"
+        },
+        "LOG.md": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "qc/QC_LOG.md": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "event.json": null
+      }
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "record",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-36-comfy-director/artifacts/evidence/implementation-0002/fixtures/malformed-map",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-36-comfy-director/artifacts/evidence/implementation-0002/fixtures/malformed-map/event.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director",
+      "exit_code": 1,
+      "source_commit": "6ccba64352ecf09615890becb2e67512eeca79c2",
+      "source_tree": "4cc6a61cc6b16727ae143042d682064d9cfdcf7e",
+      "stdout": "",
+      "stderr": "job_ids.txt requires exactly job_name and prompt_id per nonblank line\n",
+      "before": {
+        "job_ids.txt": {
+          "bytes": 17,
+          "sha256": "a7a3497bdb408fbcd541239173ad878581ec73920a2cef1366429290723501d7"
+        },
+        "LOG.md": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "qc/QC_LOG.md": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "event.json": {
+          "bytes": 187,
+          "sha256": "b94142d0940e5a26898f3de75d1d187beb8b3ca1f7799133c76ce4d5c1df5909"
+        }
+      },
+      "after": {
+        "job_ids.txt": {
+          "bytes": 17,
+          "sha256": "a7a3497bdb408fbcd541239173ad878581ec73920a2cef1366429290723501d7"
+        },
+        "LOG.md": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "qc/QC_LOG.md": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "event.json": {
+          "bytes": 187,
+          "sha256": "b94142d0940e5a26898f3de75d1d187beb8b3ca1f7799133c76ce4d5c1df5909"
+        }
+      }
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "resume",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-36-comfy-director/artifacts/evidence/implementation-0002/fixtures/duplicate-map"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director",
+      "exit_code": 1,
+      "source_commit": "6ccba64352ecf09615890becb2e67512eeca79c2",
+      "source_tree": "4cc6a61cc6b16727ae143042d682064d9cfdcf7e",
+      "stdout": "",
+      "stderr": "Duplicate prompt_id mapping\n",
+      "before": {
+        "job_ids.txt": {
+          "bytes": 20,
+          "sha256": "4f9930ace39a2376e23d65e1d8d6ef3bf929c584d8f4600317ce43ea659ba688"
+        },
+        "LOG.md": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "qc/QC_LOG.md": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "event.json": null
+      },
+      "after": {
+        "job_ids.txt": {
+          "bytes": 20,
+          "sha256": "4f9930ace39a2376e23d65e1d8d6ef3bf929c584d8f4600317ce43ea659ba688"
+        },
+        "LOG.md": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "qc/QC_LOG.md": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "event.json": null
+      }
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "qc",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-36-comfy-director/artifacts/evidence/implementation-0002/fixtures/duplicate-map"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director",
+      "exit_code": 1,
+      "source_commit": "6ccba64352ecf09615890becb2e67512eeca79c2",
+      "source_tree": "4cc6a61cc6b16727ae143042d682064d9cfdcf7e",
+      "stdout": "",
+      "stderr": "Duplicate prompt_id mapping\n",
+      "before": {
+        "job_ids.txt": {
+          "bytes": 20,
+          "sha256": "4f9930ace39a2376e23d65e1d8d6ef3bf929c584d8f4600317ce43ea659ba688"
+        },
+        "LOG.md": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "qc/QC_LOG.md": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "event.json": null
+      },
+      "after": {
+        "job_ids.txt": {
+          "bytes": 20,
+          "sha256": "4f9930ace39a2376e23d65e1d8d6ef3bf929c584d8f4600317ce43ea659ba688"
+        },
+        "LOG.md": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "qc/QC_LOG.md": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "event.json": null
+      }
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "record",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-36-comfy-director/artifacts/evidence/implementation-0002/fixtures/duplicate-map",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-36-comfy-director/artifacts/evidence/implementation-0002/fixtures/duplicate-map/event.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director",
+      "exit_code": 1,
+      "source_commit": "6ccba64352ecf09615890becb2e67512eeca79c2",
+      "source_tree": "4cc6a61cc6b16727ae143042d682064d9cfdcf7e",
+      "stdout": "",
+      "stderr": "Duplicate prompt_id mapping\n",
+      "before": {
+        "job_ids.txt": {
+          "bytes": 20,
+          "sha256": "4f9930ace39a2376e23d65e1d8d6ef3bf929c584d8f4600317ce43ea659ba688"
+        },
+        "LOG.md": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "qc/QC_LOG.md": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "event.json": {
+          "bytes": 187,
+          "sha256": "b94142d0940e5a26898f3de75d1d187beb8b3ca1f7799133c76ce4d5c1df5909"
+        }
+      },
+      "after": {
+        "job_ids.txt": {
+          "bytes": 20,
+          "sha256": "4f9930ace39a2376e23d65e1d8d6ef3bf929c584d8f4600317ce43ea659ba688"
+        },
+        "LOG.md": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "qc/QC_LOG.md": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "event.json": {
+          "bytes": 187,
+          "sha256": "b94142d0940e5a26898f3de75d1d187beb8b3ca1f7799133c76ce4d5c1df5909"
+        }
+      }
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "resume",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-36-comfy-director/artifacts/evidence/implementation-0002/fixtures/unknown-event-identity"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director",
+      "exit_code": 1,
+      "source_commit": "6ccba64352ecf09615890becb2e67512eeca79c2",
+      "source_tree": "4cc6a61cc6b16727ae143042d682064d9cfdcf7e",
+      "stdout": "",
+      "stderr": "Unsupported event schemaVersion\n",
+      "before": {
+        "job_ids.txt": {
+          "bytes": 17,
+          "sha256": "d596277db375ed507a63b12d446813c268fac24069b29fe6f81c95fef1b30c35"
+        },
+        "LOG.md": {
+          "bytes": 199,
+          "sha256": "3e5276f17dfa8e72136dc081dd31f8d7e25ef79ce9d456e6399cd69d4653a150"
+        },
+        "qc/QC_LOG.md": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "event.json": null
+      },
+      "after": {
+        "job_ids.txt": {
+          "bytes": 17,
+          "sha256": "d596277db375ed507a63b12d446813c268fac24069b29fe6f81c95fef1b30c35"
+        },
+        "LOG.md": {
+          "bytes": 199,
+          "sha256": "3e5276f17dfa8e72136dc081dd31f8d7e25ef79ce9d456e6399cd69d4653a150"
+        },
+        "qc/QC_LOG.md": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "event.json": null
+      }
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "qc",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-36-comfy-director/artifacts/evidence/implementation-0002/fixtures/unknown-event-identity"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director",
+      "exit_code": 1,
+      "source_commit": "6ccba64352ecf09615890becb2e67512eeca79c2",
+      "source_tree": "4cc6a61cc6b16727ae143042d682064d9cfdcf7e",
+      "stdout": "",
+      "stderr": "Unsupported event schemaVersion\n",
+      "before": {
+        "job_ids.txt": {
+          "bytes": 17,
+          "sha256": "d596277db375ed507a63b12d446813c268fac24069b29fe6f81c95fef1b30c35"
+        },
+        "LOG.md": {
+          "bytes": 199,
+          "sha256": "3e5276f17dfa8e72136dc081dd31f8d7e25ef79ce9d456e6399cd69d4653a150"
+        },
+        "qc/QC_LOG.md": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "event.json": null
+      },
+      "after": {
+        "job_ids.txt": {
+          "bytes": 17,
+          "sha256": "d596277db375ed507a63b12d446813c268fac24069b29fe6f81c95fef1b30c35"
+        },
+        "LOG.md": {
+          "bytes": 199,
+          "sha256": "3e5276f17dfa8e72136dc081dd31f8d7e25ef79ce9d456e6399cd69d4653a150"
+        },
+        "qc/QC_LOG.md": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "event.json": null
+      }
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "record",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-36-comfy-director/artifacts/evidence/implementation-0002/fixtures/unknown-event-identity",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-36-comfy-director/artifacts/evidence/implementation-0002/fixtures/unknown-event-identity/event.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director",
+      "exit_code": 1,
+      "source_commit": "6ccba64352ecf09615890becb2e67512eeca79c2",
+      "source_tree": "4cc6a61cc6b16727ae143042d682064d9cfdcf7e",
+      "stdout": "",
+      "stderr": "Unsupported event schemaVersion\n",
+      "before": {
+        "job_ids.txt": {
+          "bytes": 17,
+          "sha256": "d596277db375ed507a63b12d446813c268fac24069b29fe6f81c95fef1b30c35"
+        },
+        "LOG.md": {
+          "bytes": 199,
+          "sha256": "3e5276f17dfa8e72136dc081dd31f8d7e25ef79ce9d456e6399cd69d4653a150"
+        },
+        "qc/QC_LOG.md": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "event.json": {
+          "bytes": 187,
+          "sha256": "b94142d0940e5a26898f3de75d1d187beb8b3ca1f7799133c76ce4d5c1df5909"
+        }
+      },
+      "after": {
+        "job_ids.txt": {
+          "bytes": 17,
+          "sha256": "d596277db375ed507a63b12d446813c268fac24069b29fe6f81c95fef1b30c35"
+        },
+        "LOG.md": {
+          "bytes": 199,
+          "sha256": "3e5276f17dfa8e72136dc081dd31f8d7e25ef79ce9d456e6399cd69d4653a150"
+        },
+        "qc/QC_LOG.md": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "event.json": {
+          "bytes": 187,
+          "sha256": "b94142d0940e5a26898f3de75d1d187beb8b3ca1f7799133c76ce4d5c1df5909"
+        }
+      }
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "resume",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-36-comfy-director/artifacts/evidence/implementation-0002/fixtures/conflicting-event-identity"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director",
+      "exit_code": 1,
+      "source_commit": "6ccba64352ecf09615890becb2e67512eeca79c2",
+      "source_tree": "4cc6a61cc6b16727ae143042d682064d9cfdcf7e",
+      "stdout": "",
+      "stderr": "Conflicting reserved event identity field\n",
+      "before": {
+        "job_ids.txt": {
+          "bytes": 17,
+          "sha256": "d596277db375ed507a63b12d446813c268fac24069b29fe6f81c95fef1b30c35"
+        },
+        "LOG.md": {
+          "bytes": 226,
+          "sha256": "5b5b1b5238766c7118e3c88a999cb84528b592fd342030a48f750ca910a762d4"
+        },
+        "qc/QC_LOG.md": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "event.json": null
+      },
+      "after": {
+        "job_ids.txt": {
+          "bytes": 17,
+          "sha256": "d596277db375ed507a63b12d446813c268fac24069b29fe6f81c95fef1b30c35"
+        },
+        "LOG.md": {
+          "bytes": 226,
+          "sha256": "5b5b1b5238766c7118e3c88a999cb84528b592fd342030a48f750ca910a762d4"
+        },
+        "qc/QC_LOG.md": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "event.json": null
+      }
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "qc",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-36-comfy-director/artifacts/evidence/implementation-0002/fixtures/conflicting-event-identity"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director",
+      "exit_code": 1,
+      "source_commit": "6ccba64352ecf09615890becb2e67512eeca79c2",
+      "source_tree": "4cc6a61cc6b16727ae143042d682064d9cfdcf7e",
+      "stdout": "",
+      "stderr": "Conflicting reserved event identity field\n",
+      "before": {
+        "job_ids.txt": {
+          "bytes": 17,
+          "sha256": "d596277db375ed507a63b12d446813c268fac24069b29fe6f81c95fef1b30c35"
+        },
+        "LOG.md": {
+          "bytes": 226,
+          "sha256": "5b5b1b5238766c7118e3c88a999cb84528b592fd342030a48f750ca910a762d4"
+        },
+        "qc/QC_LOG.md": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "event.json": null
+      },
+      "after": {
+        "job_ids.txt": {
+          "bytes": 17,
+          "sha256": "d596277db375ed507a63b12d446813c268fac24069b29fe6f81c95fef1b30c35"
+        },
+        "LOG.md": {
+          "bytes": 226,
+          "sha256": "5b5b1b5238766c7118e3c88a999cb84528b592fd342030a48f750ca910a762d4"
+        },
+        "qc/QC_LOG.md": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "event.json": null
+      }
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "record",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-36-comfy-director/artifacts/evidence/implementation-0002/fixtures/conflicting-event-identity",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-36-comfy-director/artifacts/evidence/implementation-0002/fixtures/conflicting-event-identity/event.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director",
+      "exit_code": 1,
+      "source_commit": "6ccba64352ecf09615890becb2e67512eeca79c2",
+      "source_tree": "4cc6a61cc6b16727ae143042d682064d9cfdcf7e",
+      "stdout": "",
+      "stderr": "Conflicting reserved event identity field\n",
+      "before": {
+        "job_ids.txt": {
+          "bytes": 17,
+          "sha256": "d596277db375ed507a63b12d446813c268fac24069b29fe6f81c95fef1b30c35"
+        },
+        "LOG.md": {
+          "bytes": 226,
+          "sha256": "5b5b1b5238766c7118e3c88a999cb84528b592fd342030a48f750ca910a762d4"
+        },
+        "qc/QC_LOG.md": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "event.json": {
+          "bytes": 187,
+          "sha256": "b94142d0940e5a26898f3de75d1d187beb8b3ca1f7799133c76ce4d5c1df5909"
+        }
+      },
+      "after": {
+        "job_ids.txt": {
+          "bytes": 17,
+          "sha256": "d596277db375ed507a63b12d446813c268fac24069b29fe6f81c95fef1b30c35"
+        },
+        "LOG.md": {
+          "bytes": 226,
+          "sha256": "5b5b1b5238766c7118e3c88a999cb84528b592fd342030a48f750ca910a762d4"
+        },
+        "qc/QC_LOG.md": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "event.json": {
+          "bytes": 187,
+          "sha256": "b94142d0940e5a26898f3de75d1d187beb8b3ca1f7799133c76ce4d5c1df5909"
+        }
+      }
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "resume",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-36-comfy-director/artifacts/evidence/implementation-0002/fixtures/malformed-envelope"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director",
+      "exit_code": 1,
+      "source_commit": "6ccba64352ecf09615890becb2e67512eeca79c2",
+      "source_tree": "4cc6a61cc6b16727ae143042d682064d9cfdcf7e",
+      "stdout": "",
+      "stderr": "JSON Parse error: Expected '}'\n",
+      "before": {
+        "job_ids.txt": {
+          "bytes": 17,
+          "sha256": "d596277db375ed507a63b12d446813c268fac24069b29fe6f81c95fef1b30c35"
+        },
+        "LOG.md": {
+          "bytes": 34,
+          "sha256": "fb6bc5a43fdab5647ded666a1ead5b549f2c341bb07c7a130accf0e70edc1a41"
+        },
+        "qc/QC_LOG.md": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "event.json": null
+      },
+      "after": {
+        "job_ids.txt": {
+          "bytes": 17,
+          "sha256": "d596277db375ed507a63b12d446813c268fac24069b29fe6f81c95fef1b30c35"
+        },
+        "LOG.md": {
+          "bytes": 34,
+          "sha256": "fb6bc5a43fdab5647ded666a1ead5b549f2c341bb07c7a130accf0e70edc1a41"
+        },
+        "qc/QC_LOG.md": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "event.json": null
+      }
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "qc",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-36-comfy-director/artifacts/evidence/implementation-0002/fixtures/malformed-envelope"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director",
+      "exit_code": 1,
+      "source_commit": "6ccba64352ecf09615890becb2e67512eeca79c2",
+      "source_tree": "4cc6a61cc6b16727ae143042d682064d9cfdcf7e",
+      "stdout": "",
+      "stderr": "JSON Parse error: Expected '}'\n",
+      "before": {
+        "job_ids.txt": {
+          "bytes": 17,
+          "sha256": "d596277db375ed507a63b12d446813c268fac24069b29fe6f81c95fef1b30c35"
+        },
+        "LOG.md": {
+          "bytes": 34,
+          "sha256": "fb6bc5a43fdab5647ded666a1ead5b549f2c341bb07c7a130accf0e70edc1a41"
+        },
+        "qc/QC_LOG.md": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "event.json": null
+      },
+      "after": {
+        "job_ids.txt": {
+          "bytes": 17,
+          "sha256": "d596277db375ed507a63b12d446813c268fac24069b29fe6f81c95fef1b30c35"
+        },
+        "LOG.md": {
+          "bytes": 34,
+          "sha256": "fb6bc5a43fdab5647ded666a1ead5b549f2c341bb07c7a130accf0e70edc1a41"
+        },
+        "qc/QC_LOG.md": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "event.json": null
+      }
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "record",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-36-comfy-director/artifacts/evidence/implementation-0002/fixtures/malformed-envelope",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-36-comfy-director/artifacts/evidence/implementation-0002/fixtures/malformed-envelope/event.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director",
+      "exit_code": 1,
+      "source_commit": "6ccba64352ecf09615890becb2e67512eeca79c2",
+      "source_tree": "4cc6a61cc6b16727ae143042d682064d9cfdcf7e",
+      "stdout": "",
+      "stderr": "JSON Parse error: Expected '}'\n",
+      "before": {
+        "job_ids.txt": {
+          "bytes": 17,
+          "sha256": "d596277db375ed507a63b12d446813c268fac24069b29fe6f81c95fef1b30c35"
+        },
+        "LOG.md": {
+          "bytes": 34,
+          "sha256": "fb6bc5a43fdab5647ded666a1ead5b549f2c341bb07c7a130accf0e70edc1a41"
+        },
+        "qc/QC_LOG.md": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "event.json": {
+          "bytes": 187,
+          "sha256": "b94142d0940e5a26898f3de75d1d187beb8b3ca1f7799133c76ce4d5c1df5909"
+        }
+      },
+      "after": {
+        "job_ids.txt": {
+          "bytes": 17,
+          "sha256": "d596277db375ed507a63b12d446813c268fac24069b29fe6f81c95fef1b30c35"
+        },
+        "LOG.md": {
+          "bytes": 34,
+          "sha256": "fb6bc5a43fdab5647ded666a1ead5b549f2c341bb07c7a130accf0e70edc1a41"
+        },
+        "qc/QC_LOG.md": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "event.json": {
+          "bytes": 187,
+          "sha256": "b94142d0940e5a26898f3de75d1d187beb8b3ca1f7799133c76ce4d5c1df5909"
+        }
+      }
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "resume",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-36-comfy-director/artifacts/evidence/implementation-0002/fixtures/mismatched-qc"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director",
+      "exit_code": 1,
+      "source_commit": "6ccba64352ecf09615890becb2e67512eeca79c2",
+      "source_tree": "4cc6a61cc6b16727ae143042d682064d9cfdcf7e",
+      "stdout": "",
+      "stderr": "LOG.md QC entries must match qc/QC_LOG.md in order\n",
+      "before": {
+        "job_ids.txt": {
+          "bytes": 17,
+          "sha256": "d596277db375ed507a63b12d446813c268fac24069b29fe6f81c95fef1b30c35"
+        },
+        "LOG.md": {
+          "bytes": 237,
+          "sha256": "961781ead6a73d779523c95398d68471457eee4e7ffdd210738aa7782084d52d"
+        },
+        "qc/QC_LOG.md": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "event.json": null
+      },
+      "after": {
+        "job_ids.txt": {
+          "bytes": 17,
+          "sha256": "d596277db375ed507a63b12d446813c268fac24069b29fe6f81c95fef1b30c35"
+        },
+        "LOG.md": {
+          "bytes": 237,
+          "sha256": "961781ead6a73d779523c95398d68471457eee4e7ffdd210738aa7782084d52d"
+        },
+        "qc/QC_LOG.md": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "event.json": null
+      }
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "qc",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-36-comfy-director/artifacts/evidence/implementation-0002/fixtures/mismatched-qc"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director",
+      "exit_code": 1,
+      "source_commit": "6ccba64352ecf09615890becb2e67512eeca79c2",
+      "source_tree": "4cc6a61cc6b16727ae143042d682064d9cfdcf7e",
+      "stdout": "",
+      "stderr": "LOG.md QC entries must match qc/QC_LOG.md in order\n",
+      "before": {
+        "job_ids.txt": {
+          "bytes": 17,
+          "sha256": "d596277db375ed507a63b12d446813c268fac24069b29fe6f81c95fef1b30c35"
+        },
+        "LOG.md": {
+          "bytes": 237,
+          "sha256": "961781ead6a73d779523c95398d68471457eee4e7ffdd210738aa7782084d52d"
+        },
+        "qc/QC_LOG.md": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "event.json": null
+      },
+      "after": {
+        "job_ids.txt": {
+          "bytes": 17,
+          "sha256": "d596277db375ed507a63b12d446813c268fac24069b29fe6f81c95fef1b30c35"
+        },
+        "LOG.md": {
+          "bytes": 237,
+          "sha256": "961781ead6a73d779523c95398d68471457eee4e7ffdd210738aa7782084d52d"
+        },
+        "qc/QC_LOG.md": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "event.json": null
+      }
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "record",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-36-comfy-director/artifacts/evidence/implementation-0002/fixtures/mismatched-qc",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-36-comfy-director/artifacts/evidence/implementation-0002/fixtures/mismatched-qc/event.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director",
+      "exit_code": 1,
+      "source_commit": "6ccba64352ecf09615890becb2e67512eeca79c2",
+      "source_tree": "4cc6a61cc6b16727ae143042d682064d9cfdcf7e",
+      "stdout": "",
+      "stderr": "LOG.md QC entries must match qc/QC_LOG.md in order\n",
+      "before": {
+        "job_ids.txt": {
+          "bytes": 17,
+          "sha256": "d596277db375ed507a63b12d446813c268fac24069b29fe6f81c95fef1b30c35"
+        },
+        "LOG.md": {
+          "bytes": 237,
+          "sha256": "961781ead6a73d779523c95398d68471457eee4e7ffdd210738aa7782084d52d"
+        },
+        "qc/QC_LOG.md": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "event.json": {
+          "bytes": 187,
+          "sha256": "b94142d0940e5a26898f3de75d1d187beb8b3ca1f7799133c76ce4d5c1df5909"
+        }
+      },
+      "after": {
+        "job_ids.txt": {
+          "bytes": 17,
+          "sha256": "d596277db375ed507a63b12d446813c268fac24069b29fe6f81c95fef1b30c35"
+        },
+        "LOG.md": {
+          "bytes": 237,
+          "sha256": "961781ead6a73d779523c95398d68471457eee4e7ffdd210738aa7782084d52d"
+        },
+        "qc/QC_LOG.md": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "event.json": {
+          "bytes": 187,
+          "sha256": "b94142d0940e5a26898f3de75d1d187beb8b3ca1f7799133c76ce4d5c1df5909"
+        }
+      }
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "record",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-36-comfy-director/artifacts/evidence/implementation-0002/fixtures/symlink",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-36-comfy-director/artifacts/evidence/implementation-0002/fixtures/symlink/event.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director",
+      "exit_code": 1,
+      "source_commit": "6ccba64352ecf09615890becb2e67512eeca79c2",
+      "source_tree": "4cc6a61cc6b16727ae143042d682064d9cfdcf7e",
+      "stdout": "",
+      "stderr": "Record paths must be direct directories and single-link regular files\n",
+      "before": {
+        "job_ids.txt": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "LOG.md": {
+          "bytes": 37,
+          "sha256": "d60d8d6fd9a702945ac6438dd7da49ab45b996dbe531683967ed7294368c1f9f"
+        },
+        "qc/QC_LOG.md": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "event.json": {
+          "bytes": 171,
+          "sha256": "a60faafb48d7f3b1184d398a6cc9f3a4ef7e97d5663c0986892b346200a723b4"
+        }
+      },
+      "after": {
+        "job_ids.txt": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "LOG.md": {
+          "bytes": 37,
+          "sha256": "d60d8d6fd9a702945ac6438dd7da49ab45b996dbe531683967ed7294368c1f9f"
+        },
+        "qc/QC_LOG.md": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "event.json": {
+          "bytes": 171,
+          "sha256": "a60faafb48d7f3b1184d398a6cc9f3a4ef7e97d5663c0986892b346200a723b4"
+        }
+      }
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "record",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-36-comfy-director/artifacts/evidence/implementation-0002/fixtures/hardlink",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-36-comfy-director/artifacts/evidence/implementation-0002/fixtures/hardlink/event.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director",
+      "exit_code": 1,
+      "source_commit": "6ccba64352ecf09615890becb2e67512eeca79c2",
+      "source_tree": "4cc6a61cc6b16727ae143042d682064d9cfdcf7e",
+      "stdout": "",
+      "stderr": "Record paths must be direct directories and single-link regular files\n",
+      "before": {
+        "job_ids.txt": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "LOG.md": {
+          "bytes": 37,
+          "sha256": "d60d8d6fd9a702945ac6438dd7da49ab45b996dbe531683967ed7294368c1f9f"
+        },
+        "qc/QC_LOG.md": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "event.json": {
+          "bytes": 171,
+          "sha256": "a60faafb48d7f3b1184d398a6cc9f3a4ef7e97d5663c0986892b346200a723b4"
+        }
+      },
+      "after": {
+        "job_ids.txt": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "LOG.md": {
+          "bytes": 37,
+          "sha256": "d60d8d6fd9a702945ac6438dd7da49ab45b996dbe531683967ed7294368c1f9f"
+        },
+        "qc/QC_LOG.md": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "event.json": {
+          "bytes": 171,
+          "sha256": "a60faafb48d7f3b1184d398a6cc9f3a4ef7e97d5663c0986892b346200a723b4"
+        }
+      }
+    },
+    {
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director"
+      ],
+      "cwd": "/tmp",
+      "exit_code": 0,
+      "source_commit": "6ccba64352ecf09615890becb2e67512eeca79c2",
+      "source_tree": "4cc6a61cc6b16727ae143042d682064d9cfdcf7e",
+      "stdout": "{\n  \"manifest\": {\n    \"schemaVersion\": \"skill-contract-manifest/v1\",\n    \"produces\": [\n      \"director-job-map/v1\",\n      \"director-event/v1\",\n      \"director-view/v1\"\n    ],\n    \"accepts\": [\n      \"director-job-map/v1\",\n      \"director-event/v1\"\n    ],\n    \"contracts\": {\n      \"director-job-map/v1\": \"file:references/job-map-v1.json\",\n      \"director-event/v1\": \"file:references/event-v1.json\",\n      \"director-view/v1\": \"file:references/view-v1.json\"\n    },\n    \"upgrades\": []\n  },\n  \"definitions\": {\n    \"director-job-map/v1\": {\n      \"reference\": \"file:references/job-map-v1.json\",\n      \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/references/job-map-v1.json\",\n      \"content\": \"{\\n  \\\"id\\\": \\\"director-job-map/v1\\\",\\n  \\\"owner\\\": \\\"comfy-director\\\",\\n  \\\"encoding\\\": \\\"UTF-8 headerless job_ids.txt; LF or CRLF; final newline optional\\\",\\n  \\\"structure\\\": \\\"Each nonblank line has exactly two whitespace-separated nonempty tokens: job_name prompt_id. Blank lines are allowed. Prompt IDs are opaque tokens, not UUIDs. Each prompt_id occurs once. Repeated job names are allowed. Job names schemaVersion, schema, schema_version, contract and contractVersion (with or without a trailing colon) are reserved, so explicit identity headers cannot fall back to the headerless reader.\\\",\\n  \\\"semantics\\\": \\\"Physical line order is submit/resubmit order. Preserve every historical byte and identity. A resubmit appends a fresh prompt_id; it never replaces its predecessor. New producers append job_name, one space, prompt_id, LF.\\\",\\n  \\\"compatibility\\\": \\\"The existing headerless two-column format is accepted directly by the same reader. It has no in-band version field and is never rewritten or upgraded. Headers, JSON, extra columns and duplicate prompt IDs are rejected.\\\",\\n  \\\"validation\\\": \\\"scripts/records.ts readState and validateHistory; no native Comfy response is interpreted.\\\"\\n}\\n\"\n    },\n    \"director-event/v1\": {\n      \"reference\": \"file:references/event-v1.json\",\n      \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/references/event-v1.json\",\n      \"content\": \"{\\n  \\\"id\\\": \\\"director-event/v1\\\",\\n  \\\"owner\\\": \\\"comfy-director\\\",\\n  \\\"encoding\\\": \\\"One JSON object embedded on its own line: <!-- director-record {JSON} --> in LOG.md. QC records also occur identically and in the same order in qc/QC_LOG.md.\\\",\\n  \\\"required\\\": {\\n    \\\"schemaVersion\\\": \\\"director-event/v1\\\",\\n    \\\"kind\\\": \\\"submit | resubmit | failure | qc | invalidate | canonical\\\",\\n    \\\"at\\\": \\\"UTC ISO timestamp YYYY-MM-DDTHH:mm:ss[.SSS]Z\\\",\\n    \\\"jobName\\\": \\\"Nonempty whitespace-free mapping job_name\\\",\\n    \\\"promptId\\\": \\\"Nonempty opaque mapping prompt_id\\\",\\n    \\\"reason\\\": \\\"Nonempty authored explanation; reroll and invalidation reasoning belongs here\\\"\\n  },\\n  \\\"conditional\\\": {\\n    \\\"resubmit\\\": \\\"previousPromptId must identify an earlier mapping line; the new prompt_id must be fresh\\\",\\n    \\\"failure\\\": \\\"code is a nonempty string\\\",\\n    \\\"qc\\\": \\\"verdict is pass or fail; findings is nonempty frame-by-frame findings text\\\",\\n    \\\"invalidate\\\": \\\"affectedPromptIds is a nonempty array of distinct mapped prompt IDs\\\",\\n    \\\"canonical\\\": \\\"reference is a nonempty canonical reference string; affectedPromptIds names the mapped identities made stale\\\"\\n  },\\n  \\\"semantics\\\": \\\"jobName and promptId must match an existing mapping. Each submit/resubmit identity has at most one structured submit event. Decisions mark affected IDs permanently stale; later QC pass never clears staleness. Order is append order, not timestamp order. QC_LOG contains only structured QC events, matching LOG exactly.\\\",\\n  \\\"extensions\\\": \\\"Preserve unknown authored fields verbatim in stored JSON values and nested event views. They cannot override the derived source, mapping identity or stale/nativeStatus fields. schema, schema_version, contract and contractVersion are reserved conflicting identity fields and are rejected even when schemaVersion is current.\\\",\\n  \\\"compatibility\\\": \\\"Only this explicit event identity is accepted. Missing/unknown/conflicting identities and malformed envelopes are rejected before any append. Ordinary historical prose in either log remains opaque, unchanged, and visible as review context. It is not converted into events or treated as proof of usability.\\\",\\n  \\\"mutation\\\": \\\"record validates all files and proposed history before appending. QC appends the same entry to both logs. Cooperating commands lock the existing project directory with Linux flock. There are no upgrades and no rewrites. An I/O exception rolls back only newly appended tails; a process/system crash is not a multi-file transaction. Inconsistent QC tails cause refusal and need explicit human recovery.\\\",\\n  \\\"validation\\\": \\\"scripts/records.ts validateEvent and validateHistory\\\"\\n}\\n\"\n    },\n    \"director-view/v1\": {\n      \"reference\": \"file:references/view-v1.json\",\n      \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/references/view-v1.json\",\n      \"content\": \"{\\n  \\\"id\\\": \\\"director-view/v1\\\",\\n  \\\"owner\\\": \\\"comfy-director\\\",\\n  \\\"encoding\\\": \\\"JSON on stdout only; never a replacement persistent log\\\",\\n  \\\"structure\\\": \\\"schemaVersion=director-view/v1; kind=record|resume|qc; source contains authoritative resolved project and owner-relative paths. record includes the committed event. resume and qc include jobs, events and notes.\\\",\\n  \\\"jobs\\\": \\\"Mapping identities in physical line order, with line, stale, lastQC, events, nativeStatus=unobserved and requiresHistoricalReview. Job events include direct events and decisions affecting that ID. stale remains true after any recorded invalidation or canonical replacement. lastQC is the latest direct QC event or null.\\\",\\n  \\\"notes\\\": \\\"Exact unstructured log text after removing recognized record envelopes, with authoritative relative file paths. Nonempty notes or a mapping without a structured submit require human historical review. No semantics are inferred from prose.\\\",\\n  \\\"events\\\": \\\"resume returns all LOG events; qc returns QC_LOG events. jobs retain invalidation, failure, resubmit and canonical context in both views. Unknown event metadata stays nested inside events, never at authoritative view fields.\\\",\\n  \\\"compatibility\\\": \\\"Output only; not accepted as input to record. Native job status is always unobserved; the view neither contacts Comfy nor authorizes submit, rerender, purchase or media use.\\\",\\n  \\\"validation\\\": \\\"scripts/records.ts run; semantic source attribution is built by the owner, not copied from extension metadata.\\\"\\n}\\n\"\n    }\n  },\n  \"procedures\": []\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "resolve",
+        "--skill",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director",
+        "--contract",
+        "director-job-map/v1"
+      ],
+      "cwd": "/tmp",
+      "exit_code": 0,
+      "source_commit": "6ccba64352ecf09615890becb2e67512eeca79c2",
+      "source_tree": "4cc6a61cc6b16727ae143042d682064d9cfdcf7e",
+      "stdout": "{\n  \"reference\": \"file:references/job-map-v1.json\",\n  \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/references/job-map-v1.json\",\n  \"content\": \"{\\n  \\\"id\\\": \\\"director-job-map/v1\\\",\\n  \\\"owner\\\": \\\"comfy-director\\\",\\n  \\\"encoding\\\": \\\"UTF-8 headerless job_ids.txt; LF or CRLF; final newline optional\\\",\\n  \\\"structure\\\": \\\"Each nonblank line has exactly two whitespace-separated nonempty tokens: job_name prompt_id. Blank lines are allowed. Prompt IDs are opaque tokens, not UUIDs. Each prompt_id occurs once. Repeated job names are allowed. Job names schemaVersion, schema, schema_version, contract and contractVersion (with or without a trailing colon) are reserved, so explicit identity headers cannot fall back to the headerless reader.\\\",\\n  \\\"semantics\\\": \\\"Physical line order is submit/resubmit order. Preserve every historical byte and identity. A resubmit appends a fresh prompt_id; it never replaces its predecessor. New producers append job_name, one space, prompt_id, LF.\\\",\\n  \\\"compatibility\\\": \\\"The existing headerless two-column format is accepted directly by the same reader. It has no in-band version field and is never rewritten or upgraded. Headers, JSON, extra columns and duplicate prompt IDs are rejected.\\\",\\n  \\\"validation\\\": \\\"scripts/records.ts readState and validateHistory; no native Comfy response is interpreted.\\\"\\n}\\n\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "resolve",
+        "--skill",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director",
+        "--contract",
+        "director-event/v1"
+      ],
+      "cwd": "/tmp",
+      "exit_code": 0,
+      "source_commit": "6ccba64352ecf09615890becb2e67512eeca79c2",
+      "source_tree": "4cc6a61cc6b16727ae143042d682064d9cfdcf7e",
+      "stdout": "{\n  \"reference\": \"file:references/event-v1.json\",\n  \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/references/event-v1.json\",\n  \"content\": \"{\\n  \\\"id\\\": \\\"director-event/v1\\\",\\n  \\\"owner\\\": \\\"comfy-director\\\",\\n  \\\"encoding\\\": \\\"One JSON object embedded on its own line: <!-- director-record {JSON} --> in LOG.md. QC records also occur identically and in the same order in qc/QC_LOG.md.\\\",\\n  \\\"required\\\": {\\n    \\\"schemaVersion\\\": \\\"director-event/v1\\\",\\n    \\\"kind\\\": \\\"submit | resubmit | failure | qc | invalidate | canonical\\\",\\n    \\\"at\\\": \\\"UTC ISO timestamp YYYY-MM-DDTHH:mm:ss[.SSS]Z\\\",\\n    \\\"jobName\\\": \\\"Nonempty whitespace-free mapping job_name\\\",\\n    \\\"promptId\\\": \\\"Nonempty opaque mapping prompt_id\\\",\\n    \\\"reason\\\": \\\"Nonempty authored explanation; reroll and invalidation reasoning belongs here\\\"\\n  },\\n  \\\"conditional\\\": {\\n    \\\"resubmit\\\": \\\"previousPromptId must identify an earlier mapping line; the new prompt_id must be fresh\\\",\\n    \\\"failure\\\": \\\"code is a nonempty string\\\",\\n    \\\"qc\\\": \\\"verdict is pass or fail; findings is nonempty frame-by-frame findings text\\\",\\n    \\\"invalidate\\\": \\\"affectedPromptIds is a nonempty array of distinct mapped prompt IDs\\\",\\n    \\\"canonical\\\": \\\"reference is a nonempty canonical reference string; affectedPromptIds names the mapped identities made stale\\\"\\n  },\\n  \\\"semantics\\\": \\\"jobName and promptId must match an existing mapping. Each submit/resubmit identity has at most one structured submit event. Decisions mark affected IDs permanently stale; later QC pass never clears staleness. Order is append order, not timestamp order. QC_LOG contains only structured QC events, matching LOG exactly.\\\",\\n  \\\"extensions\\\": \\\"Preserve unknown authored fields verbatim in stored JSON values and nested event views. They cannot override the derived source, mapping identity or stale/nativeStatus fields. schema, schema_version, contract and contractVersion are reserved conflicting identity fields and are rejected even when schemaVersion is current.\\\",\\n  \\\"compatibility\\\": \\\"Only this explicit event identity is accepted. Missing/unknown/conflicting identities and malformed envelopes are rejected before any append. Ordinary historical prose in either log remains opaque, unchanged, and visible as review context. It is not converted into events or treated as proof of usability.\\\",\\n  \\\"mutation\\\": \\\"record validates all files and proposed history before appending. QC appends the same entry to both logs. Cooperating commands lock the existing project directory with Linux flock. There are no upgrades and no rewrites. An I/O exception rolls back only newly appended tails; a process/system crash is not a multi-file transaction. Inconsistent QC tails cause refusal and need explicit human recovery.\\\",\\n  \\\"validation\\\": \\\"scripts/records.ts validateEvent and validateHistory\\\"\\n}\\n\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "resolve",
+        "--skill",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director",
+        "--contract",
+        "director-view/v1"
+      ],
+      "cwd": "/tmp",
+      "exit_code": 0,
+      "source_commit": "6ccba64352ecf09615890becb2e67512eeca79c2",
+      "source_tree": "4cc6a61cc6b16727ae143042d682064d9cfdcf7e",
+      "stdout": "{\n  \"reference\": \"file:references/view-v1.json\",\n  \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/references/view-v1.json\",\n  \"content\": \"{\\n  \\\"id\\\": \\\"director-view/v1\\\",\\n  \\\"owner\\\": \\\"comfy-director\\\",\\n  \\\"encoding\\\": \\\"JSON on stdout only; never a replacement persistent log\\\",\\n  \\\"structure\\\": \\\"schemaVersion=director-view/v1; kind=record|resume|qc; source contains authoritative resolved project and owner-relative paths. record includes the committed event. resume and qc include jobs, events and notes.\\\",\\n  \\\"jobs\\\": \\\"Mapping identities in physical line order, with line, stale, lastQC, events, nativeStatus=unobserved and requiresHistoricalReview. Job events include direct events and decisions affecting that ID. stale remains true after any recorded invalidation or canonical replacement. lastQC is the latest direct QC event or null.\\\",\\n  \\\"notes\\\": \\\"Exact unstructured log text after removing recognized record envelopes, with authoritative relative file paths. Nonempty notes or a mapping without a structured submit require human historical review. No semantics are inferred from prose.\\\",\\n  \\\"events\\\": \\\"resume returns all LOG events; qc returns QC_LOG events. jobs retain invalidation, failure, resubmit and canonical context in both views. Unknown event metadata stays nested inside events, never at authoritative view fields.\\\",\\n  \\\"compatibility\\\": \\\"Output only; not accepted as input to record. Native job status is always unobserved; the view neither contacts Comfy nor authorizes submit, rerender, purchase or media use.\\\",\\n  \\\"validation\\\": \\\"scripts/records.ts run; semantic source attribution is built by the owner, not copied from extension metadata.\\\"\\n}\\n\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "test",
+        "mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.test.ts"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director",
+      "exit_code": 0,
+      "source_commit": "6ccba64352ecf09615890becb2e67512eeca79c2",
+      "source_tree": "4cc6a61cc6b16727ae143042d682064d9cfdcf7e",
+      "stdout": "bun test v1.4.4 (38afee6c8)\n",
+      "stderr": "\n 4 pass\n 0 fail\n 54 expect() calls\nRan 4 tests across 1 file. [571.00ms]\n"
+    }
+  ]
+}

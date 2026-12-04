@@ -1,0 +1,638 @@
+{
+  "source_commit": "6ccba64352ecf09615890becb2e67512eeca79c2",
+  "source_tree": "4cc6a61cc6b16727ae143042d682064d9cfdcf7e",
+  "commands": [
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "resume",
+        "/tmp/director-parent-XCJuM2"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "stdout": "{\"schemaVersion\":\"director-view/v1\",\"kind\":\"resume\",\"jobs\":[{\"jobName\":\"shot-old\",\"promptId\":\"p-old\",\"line\":1,\"stale\":false,\"lastQC\":null,\"events\":[],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true},{\"jobName\":\"shot-old\",\"promptId\":\"p-old-2\",\"line\":2,\"stale\":false,\"lastQC\":null,\"events\":[],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true}],\"events\":[],\"notes\":[{\"path\":\"LOG.md\",\"text\":\"20:10 DECISION Recast; old shots require review.  \\r\\n\"},{\"path\":\"qc/QC_LOG.md\",\"text\":\"Legacy frame 5: keep exact spaces  \\r\\n\"}],\"source\":{\"project\":\"/tmp/director-parent-XCJuM2\",\"mapping\":\"job_ids.txt\",\"log\":\"LOG.md\",\"qc\":\"qc/QC_LOG.md\"}}\n",
+      "stderr": "",
+      "exit_code": 0,
+      "expected_exit_code": 0
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "record",
+        "/tmp/director-parent-XCJuM2",
+        "/tmp/director-parent-XCJuM2/event-1.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "stdout": "{\"schemaVersion\":\"director-view/v1\",\"kind\":\"record\",\"event\":{\"schemaVersion\":\"director-event/v1\",\"at\":\"2026-12-04T10:00:00Z\",\"jobName\":\"shot-a\",\"promptId\":\"p-a\",\"reason\":\"Approved first take\",\"kind\":\"submit\",\"source\":{\"project\":\"forged\"},\"nativeStatus\":\"completed\",\"stale\":false},\"source\":{\"project\":\"/tmp/director-parent-XCJuM2\",\"log\":\"LOG.md\"}}\n",
+      "stderr": "",
+      "exit_code": 0,
+      "expected_exit_code": 0
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "record",
+        "/tmp/director-parent-XCJuM2",
+        "/tmp/director-parent-XCJuM2/event-2.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "stdout": "{\"schemaVersion\":\"director-view/v1\",\"kind\":\"record\",\"event\":{\"schemaVersion\":\"director-event/v1\",\"at\":\"2026-12-04T10:00:00Z\",\"jobName\":\"shot-a\",\"promptId\":\"p-a\",\"reason\":\"Retry same workflow without relogin\",\"kind\":\"failure\",\"code\":\"transient_auth\"},\"source\":{\"project\":\"/tmp/director-parent-XCJuM2\",\"log\":\"LOG.md\"}}\n",
+      "stderr": "",
+      "exit_code": 0,
+      "expected_exit_code": 0
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "record",
+        "/tmp/director-parent-XCJuM2",
+        "/tmp/director-parent-XCJuM2/event-3.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "stdout": "{\"schemaVersion\":\"director-view/v1\",\"kind\":\"record\",\"event\":{\"schemaVersion\":\"director-event/v1\",\"at\":\"2026-12-04T10:00:00Z\",\"jobName\":\"shot-a-resubmit\",\"promptId\":\"p-b\",\"reason\":\"Keep old prompt identity\",\"kind\":\"resubmit\",\"previousPromptId\":\"p-a\"},\"source\":{\"project\":\"/tmp/director-parent-XCJuM2\",\"log\":\"LOG.md\"}}\n",
+      "stderr": "",
+      "exit_code": 0,
+      "expected_exit_code": 0
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "resume",
+        "/tmp/director-parent-XCJuM2"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "stdout": "{\"schemaVersion\":\"director-view/v1\",\"kind\":\"resume\",\"jobs\":[{\"jobName\":\"shot-old\",\"promptId\":\"p-old\",\"line\":1,\"stale\":false,\"lastQC\":null,\"events\":[],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true},{\"jobName\":\"shot-old\",\"promptId\":\"p-old-2\",\"line\":2,\"stale\":false,\"lastQC\":null,\"events\":[],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true},{\"jobName\":\"shot-a\",\"promptId\":\"p-a\",\"line\":3,\"stale\":false,\"lastQC\":null,\"events\":[{\"schemaVersion\":\"director-event/v1\",\"at\":\"2026-12-04T10:00:00Z\",\"jobName\":\"shot-a\",\"promptId\":\"p-a\",\"reason\":\"Approved first take\",\"kind\":\"submit\",\"source\":{\"project\":\"forged\"},\"nativeStatus\":\"completed\",\"stale\":false},{\"schemaVersion\":\"director-event/v1\",\"at\":\"2026-12-04T10:00:00Z\",\"jobName\":\"shot-a\",\"promptId\":\"p-a\",\"reason\":\"Retry same workflow without relogin\",\"kind\":\"failure\",\"code\":\"transient_auth\"}],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true},{\"jobName\":\"shot-a-resubmit\",\"promptId\":\"p-b\",\"line\":4,\"stale\":false,\"lastQC\":null,\"events\":[{\"schemaVersion\":\"director-event/v1\",\"at\":\"2026-12-04T10:00:00Z\",\"jobName\":\"shot-a-resubmit\",\"promptId\":\"p-b\",\"reason\":\"Keep old prompt identity\",\"kind\":\"resubmit\",\"previousPromptId\":\"p-a\"}],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true}],\"events\":[{\"schemaVersion\":\"director-event/v1\",\"at\":\"2026-12-04T10:00:00Z\",\"jobName\":\"shot-a\",\"promptId\":\"p-a\",\"reason\":\"Approved first take\",\"kind\":\"submit\",\"source\":{\"project\":\"forged\"},\"nativeStatus\":\"completed\",\"stale\":false},{\"schemaVersion\":\"director-event/v1\",\"at\":\"2026-12-04T10:00:00Z\",\"jobName\":\"shot-a\",\"promptId\":\"p-a\",\"reason\":\"Retry same workflow without relogin\",\"kind\":\"failure\",\"code\":\"transient_auth\"},{\"schemaVersion\":\"director-event/v1\",\"at\":\"2026-12-04T10:00:00Z\",\"jobName\":\"shot-a-resubmit\",\"promptId\":\"p-b\",\"reason\":\"Keep old prompt identity\",\"kind\":\"resubmit\",\"previousPromptId\":\"p-a\"}],\"notes\":[{\"path\":\"LOG.md\",\"text\":\"20:10 DECISION Recast; old shots require review.  \\r\\n\"},{\"path\":\"qc/QC_LOG.md\",\"text\":\"Legacy frame 5: keep exact spaces  \\r\\n\"}],\"source\":{\"project\":\"/tmp/director-parent-XCJuM2\",\"mapping\":\"job_ids.txt\",\"log\":\"LOG.md\",\"qc\":\"qc/QC_LOG.md\"}}\n",
+      "stderr": "",
+      "exit_code": 0,
+      "expected_exit_code": 0
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "record",
+        "/tmp/director-parent-XCJuM2",
+        "/tmp/director-parent-XCJuM2/event-4.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "stdout": "{\"schemaVersion\":\"director-view/v1\",\"kind\":\"record\",\"event\":{\"schemaVersion\":\"director-event/v1\",\"jobName\":\"shot-a\",\"promptId\":\"p-a\",\"reason\":\"Recast old take\",\"kind\":\"canonical\",\"at\":\"2026-12-04T10:03:00Z\",\"affectedPromptIds\":[\"p-a\"],\"reference\":\"ref-v2.png\"},\"source\":{\"project\":\"/tmp/director-parent-XCJuM2\",\"log\":\"LOG.md\"}}\n",
+      "stderr": "",
+      "exit_code": 0,
+      "expected_exit_code": 0
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "record",
+        "/tmp/director-parent-XCJuM2",
+        "/tmp/director-parent-XCJuM2/event-5.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "stdout": "{\"schemaVersion\":\"director-view/v1\",\"kind\":\"record\",\"event\":{\"schemaVersion\":\"director-event/v1\",\"jobName\":\"shot-a\",\"promptId\":\"p-a\",\"reason\":\"Reroll same keyframe\",\"kind\":\"qc\",\"at\":\"2026-12-04T10:04:00Z\",\"verdict\":\"fail\",\"findings\":\"Frame 12: background crawl\"},\"source\":{\"project\":\"/tmp/director-parent-XCJuM2\",\"log\":\"LOG.md\"}}\n",
+      "stderr": "",
+      "exit_code": 0,
+      "expected_exit_code": 0
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "record",
+        "/tmp/director-parent-XCJuM2",
+        "/tmp/director-parent-XCJuM2/event-6.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "stdout": "{\"schemaVersion\":\"director-view/v1\",\"kind\":\"record\",\"event\":{\"schemaVersion\":\"director-event/v1\",\"jobName\":\"shot-a\",\"promptId\":\"p-a\",\"reason\":\"QC improved, recast still invalidates\",\"kind\":\"qc\",\"at\":\"2026-12-04T10:05:00Z\",\"verdict\":\"pass\",\"findings\":\"Frame 12 clean\"},\"source\":{\"project\":\"/tmp/director-parent-XCJuM2\",\"log\":\"LOG.md\"}}\n",
+      "stderr": "",
+      "exit_code": 0,
+      "expected_exit_code": 0
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "resume",
+        "/tmp/director-parent-XCJuM2"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "stdout": "{\"schemaVersion\":\"director-view/v1\",\"kind\":\"resume\",\"jobs\":[{\"jobName\":\"shot-old\",\"promptId\":\"p-old\",\"line\":1,\"stale\":false,\"lastQC\":null,\"events\":[],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true},{\"jobName\":\"shot-old\",\"promptId\":\"p-old-2\",\"line\":2,\"stale\":false,\"lastQC\":null,\"events\":[],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true},{\"jobName\":\"shot-a\",\"promptId\":\"p-a\",\"line\":3,\"stale\":true,\"lastQC\":{\"schemaVersion\":\"director-event/v1\",\"jobName\":\"shot-a\",\"promptId\":\"p-a\",\"reason\":\"QC improved, recast still invalidates\",\"kind\":\"qc\",\"at\":\"2026-12-04T10:05:00Z\",\"verdict\":\"pass\",\"findings\":\"Frame 12 clean\"},\"events\":[{\"schemaVersion\":\"director-event/v1\",\"at\":\"2026-12-04T10:00:00Z\",\"jobName\":\"shot-a\",\"promptId\":\"p-a\",\"reason\":\"Approved first take\",\"kind\":\"submit\",\"source\":{\"project\":\"forged\"},\"nativeStatus\":\"completed\",\"stale\":false},{\"schemaVersion\":\"director-event/v1\",\"at\":\"2026-12-04T10:00:00Z\",\"jobName\":\"shot-a\",\"promptId\":\"p-a\",\"reason\":\"Retry same workflow without relogin\",\"kind\":\"failure\",\"code\":\"transient_auth\"},{\"schemaVersion\":\"director-event/v1\",\"jobName\":\"shot-a\",\"promptId\":\"p-a\",\"reason\":\"Recast old take\",\"kind\":\"canonical\",\"at\":\"2026-12-04T10:03:00Z\",\"affectedPromptIds\":[\"p-a\"],\"reference\":\"ref-v2.png\"},{\"schemaVersion\":\"director-event/v1\",\"jobName\":\"shot-a\",\"promptId\":\"p-a\",\"reason\":\"Reroll same keyframe\",\"kind\":\"qc\",\"at\":\"2026-12-04T10:04:00Z\",\"verdict\":\"fail\",\"findings\":\"Frame 12: background crawl\"},{\"schemaVersion\":\"director-event/v1\",\"jobName\":\"shot-a\",\"promptId\":\"p-a\",\"reason\":\"QC improved, recast still invalidates\",\"kind\":\"qc\",\"at\":\"2026-12-04T10:05:00Z\",\"verdict\":\"pass\",\"findings\":\"Frame 12 clean\"}],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true},{\"jobName\":\"shot-a-resubmit\",\"promptId\":\"p-b\",\"line\":4,\"stale\":false,\"lastQC\":null,\"events\":[{\"schemaVersion\":\"director-event/v1\",\"at\":\"2026-12-04T10:00:00Z\",\"jobName\":\"shot-a-resubmit\",\"promptId\":\"p-b\",\"reason\":\"Keep old prompt identity\",\"kind\":\"resubmit\",\"previousPromptId\":\"p-a\"}],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true}],\"events\":[{\"schemaVersion\":\"director-event/v1\",\"at\":\"2026-12-04T10:00:00Z\",\"jobName\":\"shot-a\",\"promptId\":\"p-a\",\"reason\":\"Approved first take\",\"kind\":\"submit\",\"source\":{\"project\":\"forged\"},\"nativeStatus\":\"completed\",\"stale\":false},{\"schemaVersion\":\"director-event/v1\",\"at\":\"2026-12-04T10:00:00Z\",\"jobName\":\"shot-a\",\"promptId\":\"p-a\",\"reason\":\"Retry same workflow without relogin\",\"kind\":\"failure\",\"code\":\"transient_auth\"},{\"schemaVersion\":\"director-event/v1\",\"at\":\"2026-12-04T10:00:00Z\",\"jobName\":\"shot-a-resubmit\",\"promptId\":\"p-b\",\"reason\":\"Keep old prompt identity\",\"kind\":\"resubmit\",\"previousPromptId\":\"p-a\"},{\"schemaVersion\":\"director-event/v1\",\"jobName\":\"shot-a\",\"promptId\":\"p-a\",\"reason\":\"Recast old take\",\"kind\":\"canonical\",\"at\":\"2026-12-04T10:03:00Z\",\"affectedPromptIds\":[\"p-a\"],\"reference\":\"ref-v2.png\"},{\"schemaVersion\":\"director-event/v1\",\"jobName\":\"shot-a\",\"promptId\":\"p-a\",\"reason\":\"Reroll same keyframe\",\"kind\":\"qc\",\"at\":\"2026-12-04T10:04:00Z\",\"verdict\":\"fail\",\"findings\":\"Frame 12: background crawl\"},{\"schemaVersion\":\"director-event/v1\",\"jobName\":\"shot-a\",\"promptId\":\"p-a\",\"reason\":\"QC improved, recast still invalidates\",\"kind\":\"qc\",\"at\":\"2026-12-04T10:05:00Z\",\"verdict\":\"pass\",\"findings\":\"Frame 12 clean\"}],\"notes\":[{\"path\":\"LOG.md\",\"text\":\"20:10 DECISION Recast; old shots require review.  \\r\\n\"},{\"path\":\"qc/QC_LOG.md\",\"text\":\"Legacy frame 5: keep exact spaces  \\r\\n\"}],\"source\":{\"project\":\"/tmp/director-parent-XCJuM2\",\"mapping\":\"job_ids.txt\",\"log\":\"LOG.md\",\"qc\":\"qc/QC_LOG.md\"}}\n",
+      "stderr": "",
+      "exit_code": 0,
+      "expected_exit_code": 0
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "qc",
+        "/tmp/director-parent-XCJuM2"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "stdout": "{\"schemaVersion\":\"director-view/v1\",\"kind\":\"qc\",\"jobs\":[{\"jobName\":\"shot-old\",\"promptId\":\"p-old\",\"line\":1,\"stale\":false,\"lastQC\":null,\"events\":[],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true},{\"jobName\":\"shot-old\",\"promptId\":\"p-old-2\",\"line\":2,\"stale\":false,\"lastQC\":null,\"events\":[],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true},{\"jobName\":\"shot-a\",\"promptId\":\"p-a\",\"line\":3,\"stale\":true,\"lastQC\":{\"schemaVersion\":\"director-event/v1\",\"jobName\":\"shot-a\",\"promptId\":\"p-a\",\"reason\":\"QC improved, recast still invalidates\",\"kind\":\"qc\",\"at\":\"2026-12-04T10:05:00Z\",\"verdict\":\"pass\",\"findings\":\"Frame 12 clean\"},\"events\":[{\"schemaVersion\":\"director-event/v1\",\"at\":\"2026-12-04T10:00:00Z\",\"jobName\":\"shot-a\",\"promptId\":\"p-a\",\"reason\":\"Approved first take\",\"kind\":\"submit\",\"source\":{\"project\":\"forged\"},\"nativeStatus\":\"completed\",\"stale\":false},{\"schemaVersion\":\"director-event/v1\",\"at\":\"2026-12-04T10:00:00Z\",\"jobName\":\"shot-a\",\"promptId\":\"p-a\",\"reason\":\"Retry same workflow without relogin\",\"kind\":\"failure\",\"code\":\"transient_auth\"},{\"schemaVersion\":\"director-event/v1\",\"jobName\":\"shot-a\",\"promptId\":\"p-a\",\"reason\":\"Recast old take\",\"kind\":\"canonical\",\"at\":\"2026-12-04T10:03:00Z\",\"affectedPromptIds\":[\"p-a\"],\"reference\":\"ref-v2.png\"},{\"schemaVersion\":\"director-event/v1\",\"jobName\":\"shot-a\",\"promptId\":\"p-a\",\"reason\":\"Reroll same keyframe\",\"kind\":\"qc\",\"at\":\"2026-12-04T10:04:00Z\",\"verdict\":\"fail\",\"findings\":\"Frame 12: background crawl\"},{\"schemaVersion\":\"director-event/v1\",\"jobName\":\"shot-a\",\"promptId\":\"p-a\",\"reason\":\"QC improved, recast still invalidates\",\"kind\":\"qc\",\"at\":\"2026-12-04T10:05:00Z\",\"verdict\":\"pass\",\"findings\":\"Frame 12 clean\"}],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true},{\"jobName\":\"shot-a-resubmit\",\"promptId\":\"p-b\",\"line\":4,\"stale\":false,\"lastQC\":null,\"events\":[{\"schemaVersion\":\"director-event/v1\",\"at\":\"2026-12-04T10:00:00Z\",\"jobName\":\"shot-a-resubmit\",\"promptId\":\"p-b\",\"reason\":\"Keep old prompt identity\",\"kind\":\"resubmit\",\"previousPromptId\":\"p-a\"}],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true}],\"events\":[{\"schemaVersion\":\"director-event/v1\",\"jobName\":\"shot-a\",\"promptId\":\"p-a\",\"reason\":\"Reroll same keyframe\",\"kind\":\"qc\",\"at\":\"2026-12-04T10:04:00Z\",\"verdict\":\"fail\",\"findings\":\"Frame 12: background crawl\"},{\"schemaVersion\":\"director-event/v1\",\"jobName\":\"shot-a\",\"promptId\":\"p-a\",\"reason\":\"QC improved, recast still invalidates\",\"kind\":\"qc\",\"at\":\"2026-12-04T10:05:00Z\",\"verdict\":\"pass\",\"findings\":\"Frame 12 clean\"}],\"notes\":[{\"path\":\"LOG.md\",\"text\":\"20:10 DECISION Recast; old shots require review.  \\r\\n\"},{\"path\":\"qc/QC_LOG.md\",\"text\":\"Legacy frame 5: keep exact spaces  \\r\\n\"}],\"source\":{\"project\":\"/tmp/director-parent-XCJuM2\",\"mapping\":\"job_ids.txt\",\"log\":\"LOG.md\",\"qc\":\"qc/QC_LOG.md\"}}\n",
+      "stderr": "",
+      "exit_code": 0,
+      "expected_exit_code": 0
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "record",
+        "/tmp/director-parent-XCJuM2",
+        "/tmp/director-parent-XCJuM2/event-7.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "stdout": "",
+      "stderr": "Unsupported event schemaVersion\n",
+      "exit_code": 1,
+      "expected_exit_code": 1
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "record",
+        "/tmp/director-parent-XCJuM2",
+        "/tmp/director-parent-XCJuM2/event-8.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "stdout": "",
+      "stderr": "Conflicting reserved event identity field\n",
+      "exit_code": 1,
+      "expected_exit_code": 1
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "record",
+        "/tmp/director-parent-XCJuM2",
+        "/tmp/director-parent-XCJuM2/event-9.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "stdout": "",
+      "stderr": "Event job identity does not match job_ids.txt\n",
+      "exit_code": 1,
+      "expected_exit_code": 1
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "resume",
+        "/tmp/director-parent-XCJuM2"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "stdout": "",
+      "stderr": "Unsupported event schemaVersion\n",
+      "exit_code": 1,
+      "expected_exit_code": 1
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "qc",
+        "/tmp/director-parent-XCJuM2"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "stdout": "",
+      "stderr": "Unsupported event schemaVersion\n",
+      "exit_code": 1,
+      "expected_exit_code": 1
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "record",
+        "/tmp/director-parent-XCJuM2",
+        "/tmp/director-parent-XCJuM2/event-10.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "stdout": "",
+      "stderr": "Unsupported event schemaVersion\n",
+      "exit_code": 1,
+      "expected_exit_code": 1
+    }
+  ],
+  "legacy_view": {
+    "schemaVersion": "director-view/v1",
+    "kind": "resume",
+    "jobs": [
+      {
+        "jobName": "shot-old",
+        "promptId": "p-old",
+        "line": 1,
+        "stale": false,
+        "lastQC": null,
+        "events": [],
+        "nativeStatus": "unobserved",
+        "requiresHistoricalReview": true
+      },
+      {
+        "jobName": "shot-old",
+        "promptId": "p-old-2",
+        "line": 2,
+        "stale": false,
+        "lastQC": null,
+        "events": [],
+        "nativeStatus": "unobserved",
+        "requiresHistoricalReview": true
+      }
+    ],
+    "events": [],
+    "notes": [
+      {
+        "path": "LOG.md",
+        "text": "20:10 DECISION Recast; old shots require review.  \r\n"
+      },
+      {
+        "path": "qc/QC_LOG.md",
+        "text": "Legacy frame 5: keep exact spaces  \r\n"
+      }
+    ],
+    "source": {
+      "project": "/tmp/director-parent-XCJuM2",
+      "mapping": "job_ids.txt",
+      "log": "LOG.md",
+      "qc": "qc/QC_LOG.md"
+    }
+  },
+  "resume": {
+    "schemaVersion": "director-view/v1",
+    "kind": "resume",
+    "jobs": [
+      {
+        "jobName": "shot-old",
+        "promptId": "p-old",
+        "line": 1,
+        "stale": false,
+        "lastQC": null,
+        "events": [],
+        "nativeStatus": "unobserved",
+        "requiresHistoricalReview": true
+      },
+      {
+        "jobName": "shot-old",
+        "promptId": "p-old-2",
+        "line": 2,
+        "stale": false,
+        "lastQC": null,
+        "events": [],
+        "nativeStatus": "unobserved",
+        "requiresHistoricalReview": true
+      },
+      {
+        "jobName": "shot-a",
+        "promptId": "p-a",
+        "line": 3,
+        "stale": true,
+        "lastQC": {
+          "schemaVersion": "director-event/v1",
+          "jobName": "shot-a",
+          "promptId": "p-a",
+          "reason": "QC improved, recast still invalidates",
+          "kind": "qc",
+          "at": "2026-12-04T10:05:00Z",
+          "verdict": "pass",
+          "findings": "Frame 12 clean"
+        },
+        "events": [
+          {
+            "schemaVersion": "director-event/v1",
+            "at": "2026-12-04T10:00:00Z",
+            "jobName": "shot-a",
+            "promptId": "p-a",
+            "reason": "Approved first take",
+            "kind": "submit",
+            "source": {
+              "project": "forged"
+            },
+            "nativeStatus": "completed",
+            "stale": false
+          },
+          {
+            "schemaVersion": "director-event/v1",
+            "at": "2026-12-04T10:00:00Z",
+            "jobName": "shot-a",
+            "promptId": "p-a",
+            "reason": "Retry same workflow without relogin",
+            "kind": "failure",
+            "code": "transient_auth"
+          },
+          {
+            "schemaVersion": "director-event/v1",
+            "jobName": "shot-a",
+            "promptId": "p-a",
+            "reason": "Recast old take",
+            "kind": "canonical",
+            "at": "2026-12-04T10:03:00Z",
+            "affectedPromptIds": [
+              "p-a"
+            ],
+            "reference": "ref-v2.png"
+          },
+          {
+            "schemaVersion": "director-event/v1",
+            "jobName": "shot-a",
+            "promptId": "p-a",
+            "reason": "Reroll same keyframe",
+            "kind": "qc",
+            "at": "2026-12-04T10:04:00Z",
+            "verdict": "fail",
+            "findings": "Frame 12: background crawl"
+          },
+          {
+            "schemaVersion": "director-event/v1",
+            "jobName": "shot-a",
+            "promptId": "p-a",
+            "reason": "QC improved, recast still invalidates",
+            "kind": "qc",
+            "at": "2026-12-04T10:05:00Z",
+            "verdict": "pass",
+            "findings": "Frame 12 clean"
+          }
+        ],
+        "nativeStatus": "unobserved",
+        "requiresHistoricalReview": true
+      },
+      {
+        "jobName": "shot-a-resubmit",
+        "promptId": "p-b",
+        "line": 4,
+        "stale": false,
+        "lastQC": null,
+        "events": [
+          {
+            "schemaVersion": "director-event/v1",
+            "at": "2026-12-04T10:00:00Z",
+            "jobName": "shot-a-resubmit",
+            "promptId": "p-b",
+            "reason": "Keep old prompt identity",
+            "kind": "resubmit",
+            "previousPromptId": "p-a"
+          }
+        ],
+        "nativeStatus": "unobserved",
+        "requiresHistoricalReview": true
+      }
+    ],
+    "events": [
+      {
+        "schemaVersion": "director-event/v1",
+        "at": "2026-12-04T10:00:00Z",
+        "jobName": "shot-a",
+        "promptId": "p-a",
+        "reason": "Approved first take",
+        "kind": "submit",
+        "source": {
+          "project": "forged"
+        },
+        "nativeStatus": "completed",
+        "stale": false
+      },
+      {
+        "schemaVersion": "director-event/v1",
+        "at": "2026-12-04T10:00:00Z",
+        "jobName": "shot-a",
+        "promptId": "p-a",
+        "reason": "Retry same workflow without relogin",
+        "kind": "failure",
+        "code": "transient_auth"
+      },
+      {
+        "schemaVersion": "director-event/v1",
+        "at": "2026-12-04T10:00:00Z",
+        "jobName": "shot-a-resubmit",
+        "promptId": "p-b",
+        "reason": "Keep old prompt identity",
+        "kind": "resubmit",
+        "previousPromptId": "p-a"
+      },
+      {
+        "schemaVersion": "director-event/v1",
+        "jobName": "shot-a",
+        "promptId": "p-a",
+        "reason": "Recast old take",
+        "kind": "canonical",
+        "at": "2026-12-04T10:03:00Z",
+        "affectedPromptIds": [
+          "p-a"
+        ],
+        "reference": "ref-v2.png"
+      },
+      {
+        "schemaVersion": "director-event/v1",
+        "jobName": "shot-a",
+        "promptId": "p-a",
+        "reason": "Reroll same keyframe",
+        "kind": "qc",
+        "at": "2026-12-04T10:04:00Z",
+        "verdict": "fail",
+        "findings": "Frame 12: background crawl"
+      },
+      {
+        "schemaVersion": "director-event/v1",
+        "jobName": "shot-a",
+        "promptId": "p-a",
+        "reason": "QC improved, recast still invalidates",
+        "kind": "qc",
+        "at": "2026-12-04T10:05:00Z",
+        "verdict": "pass",
+        "findings": "Frame 12 clean"
+      }
+    ],
+    "notes": [
+      {
+        "path": "LOG.md",
+        "text": "20:10 DECISION Recast; old shots require review.  \r\n"
+      },
+      {
+        "path": "qc/QC_LOG.md",
+        "text": "Legacy frame 5: keep exact spaces  \r\n"
+      }
+    ],
+    "source": {
+      "project": "/tmp/director-parent-XCJuM2",
+      "mapping": "job_ids.txt",
+      "log": "LOG.md",
+      "qc": "qc/QC_LOG.md"
+    }
+  },
+  "qc": {
+    "schemaVersion": "director-view/v1",
+    "kind": "qc",
+    "jobs": [
+      {
+        "jobName": "shot-old",
+        "promptId": "p-old",
+        "line": 1,
+        "stale": false,
+        "lastQC": null,
+        "events": [],
+        "nativeStatus": "unobserved",
+        "requiresHistoricalReview": true
+      },
+      {
+        "jobName": "shot-old",
+        "promptId": "p-old-2",
+        "line": 2,
+        "stale": false,
+        "lastQC": null,
+        "events": [],
+        "nativeStatus": "unobserved",
+        "requiresHistoricalReview": true
+      },
+      {
+        "jobName": "shot-a",
+        "promptId": "p-a",
+        "line": 3,
+        "stale": true,
+        "lastQC": {
+          "schemaVersion": "director-event/v1",
+          "jobName": "shot-a",
+          "promptId": "p-a",
+          "reason": "QC improved, recast still invalidates",
+          "kind": "qc",
+          "at": "2026-12-04T10:05:00Z",
+          "verdict": "pass",
+          "findings": "Frame 12 clean"
+        },
+        "events": [
+          {
+            "schemaVersion": "director-event/v1",
+            "at": "2026-12-04T10:00:00Z",
+            "jobName": "shot-a",
+            "promptId": "p-a",
+            "reason": "Approved first take",
+            "kind": "submit",
+            "source": {
+              "project": "forged"
+            },
+            "nativeStatus": "completed",
+            "stale": false
+          },
+          {
+            "schemaVersion": "director-event/v1",
+            "at": "2026-12-04T10:00:00Z",
+            "jobName": "shot-a",
+            "promptId": "p-a",
+            "reason": "Retry same workflow without relogin",
+            "kind": "failure",
+            "code": "transient_auth"
+          },
+          {
+            "schemaVersion": "director-event/v1",
+            "jobName": "shot-a",
+            "promptId": "p-a",
+            "reason": "Recast old take",
+            "kind": "canonical",
+            "at": "2026-12-04T10:03:00Z",
+            "affectedPromptIds": [
+              "p-a"
+            ],
+            "reference": "ref-v2.png"
+          },
+          {
+            "schemaVersion": "director-event/v1",
+            "jobName": "shot-a",
+            "promptId": "p-a",
+            "reason": "Reroll same keyframe",
+            "kind": "qc",
+            "at": "2026-12-04T10:04:00Z",
+            "verdict": "fail",
+            "findings": "Frame 12: background crawl"
+          },
+          {
+            "schemaVersion": "director-event/v1",
+            "jobName": "shot-a",
+            "promptId": "p-a",
+            "reason": "QC improved, recast still invalidates",
+            "kind": "qc",
+            "at": "2026-12-04T10:05:00Z",
+            "verdict": "pass",
+            "findings": "Frame 12 clean"
+          }
+        ],
+        "nativeStatus": "unobserved",
+        "requiresHistoricalReview": true
+      },
+      {
+        "jobName": "shot-a-resubmit",
+        "promptId": "p-b",
+        "line": 4,
+        "stale": false,
+        "lastQC": null,
+        "events": [
+          {
+            "schemaVersion": "director-event/v1",
+            "at": "2026-12-04T10:00:00Z",
+            "jobName": "shot-a-resubmit",
+            "promptId": "p-b",
+            "reason": "Keep old prompt identity",
+            "kind": "resubmit",
+            "previousPromptId": "p-a"
+          }
+        ],
+        "nativeStatus": "unobserved",
+        "requiresHistoricalReview": true
+      }
+    ],
+    "events": [
+      {
+        "schemaVersion": "director-event/v1",
+        "jobName": "shot-a",
+        "promptId": "p-a",
+        "reason": "Reroll same keyframe",
+        "kind": "qc",
+        "at": "2026-12-04T10:04:00Z",
+        "verdict": "fail",
+        "findings": "Frame 12: background crawl"
+      },
+      {
+        "schemaVersion": "director-event/v1",
+        "jobName": "shot-a",
+        "promptId": "p-a",
+        "reason": "QC improved, recast still invalidates",
+        "kind": "qc",
+        "at": "2026-12-04T10:05:00Z",
+        "verdict": "pass",
+        "findings": "Frame 12 clean"
+      }
+    ],
+    "notes": [
+      {
+        "path": "LOG.md",
+        "text": "20:10 DECISION Recast; old shots require review.  \r\n"
+      },
+      {
+        "path": "qc/QC_LOG.md",
+        "text": "Legacy frame 5: keep exact spaces  \r\n"
+      }
+    ],
+    "source": {
+      "project": "/tmp/director-parent-XCJuM2",
+      "mapping": "job_ids.txt",
+      "log": "LOG.md",
+      "qc": "qc/QC_LOG.md"
+    }
+  },
+  "snapshots": {
+    "original": {
+      "job_ids.txt": "c2hvdC1vbGQgcC1vbGQNCnNob3Qtb2xkIHAtb2xkLTI=",
+      "LOG.md": "MjA6MTAgREVDSVNJT04gUmVjYXN0OyBvbGQgc2hvdHMgcmVxdWlyZSByZXZpZXcuICANCg==",
+      "qc/QC_LOG.md": "TGVnYWN5IGZyYW1lIDU6IGtlZXAgZXhhY3Qgc3BhY2VzICANCg=="
+    },
+    "valid": {
+      "job_ids.txt": "c2hvdC1vbGQgcC1vbGQNCnNob3Qtb2xkIHAtb2xkLTIKc2hvdC1hIHAtYQpzaG90LWEtcmVzdWJtaXQgcC1iCg==",
+      "LOG.md": "MjA6MTAgREVDSVNJT04gUmVjYXN0OyBvbGQgc2hvdHMgcmVxdWlyZSByZXZpZXcuICANCjwhLS0gZGlyZWN0b3ItcmVjb3JkIHsic2NoZW1hVmVyc2lvbiI6ImRpcmVjdG9yLWV2ZW50L3YxIiwiYXQiOiIyMDI2LTEyLTA0VDEwOjAwOjAwWiIsImpvYk5hbWUiOiJzaG90LWEiLCJwcm9tcHRJZCI6InAtYSIsInJlYXNvbiI6IkFwcHJvdmVkIGZpcnN0IHRha2UiLCJraW5kIjoic3VibWl0Iiwic291cmNlIjp7InByb2plY3QiOiJmb3JnZWQifSwibmF0aXZlU3RhdHVzIjoiY29tcGxldGVkIiwic3RhbGUiOmZhbHNlfSAtLT4KPCEtLSBkaXJlY3Rvci1yZWNvcmQgeyJzY2hlbWFWZXJzaW9uIjoiZGlyZWN0b3ItZXZlbnQvdjEiLCJhdCI6IjIwMjYtMTItMDRUMTA6MDA6MDBaIiwiam9iTmFtZSI6InNob3QtYSIsInByb21wdElkIjoicC1hIiwicmVhc29uIjoiUmV0cnkgc2FtZSB3b3JrZmxvdyB3aXRob3V0IHJlbG9naW4iLCJraW5kIjoiZmFpbHVyZSIsImNvZGUiOiJ0cmFuc2llbnRfYXV0aCJ9IC0tPgo8IS0tIGRpcmVjdG9yLXJlY29yZCB7InNjaGVtYVZlcnNpb24iOiJkaXJlY3Rvci1ldmVudC92MSIsImF0IjoiMjAyNi0xMi0wNFQxMDowMDowMFoiLCJqb2JOYW1lIjoic2hvdC1hLXJlc3VibWl0IiwicHJvbXB0SWQiOiJwLWIiLCJyZWFzb24iOiJLZWVwIG9sZCBwcm9tcHQgaWRlbnRpdHkiLCJraW5kIjoicmVzdWJtaXQiLCJwcmV2aW91c1Byb21wdElkIjoicC1hIn0gLS0+CjwhLS0gZGlyZWN0b3ItcmVjb3JkIHsic2NoZW1hVmVyc2lvbiI6ImRpcmVjdG9yLWV2ZW50L3YxIiwiam9iTmFtZSI6InNob3QtYSIsInByb21wdElkIjoicC1hIiwicmVhc29uIjoiUmVjYXN0IG9sZCB0YWtlIiwia2luZCI6ImNhbm9uaWNhbCIsImF0IjoiMjAyNi0xMi0wNFQxMDowMzowMFoiLCJhZmZlY3RlZFByb21wdElkcyI6WyJwLWEiXSwicmVmZXJlbmNlIjoicmVmLXYyLnBuZyJ9IC0tPgo8IS0tIGRpcmVjdG9yLXJlY29yZCB7InNjaGVtYVZlcnNpb24iOiJkaXJlY3Rvci1ldmVudC92MSIsImpvYk5hbWUiOiJzaG90LWEiLCJwcm9tcHRJZCI6InAtYSIsInJlYXNvbiI6IlJlcm9sbCBzYW1lIGtleWZyYW1lIiwia2luZCI6InFjIiwiYXQiOiIyMDI2LTEyLTA0VDEwOjA0OjAwWiIsInZlcmRpY3QiOiJmYWlsIiwiZmluZGluZ3MiOiJGcmFtZSAxMjogYmFja2dyb3VuZCBjcmF3bCJ9IC0tPgo8IS0tIGRpcmVjdG9yLXJlY29yZCB7InNjaGVtYVZlcnNpb24iOiJkaXJlY3Rvci1ldmVudC92MSIsImpvYk5hbWUiOiJzaG90LWEiLCJwcm9tcHRJZCI6InAtYSIsInJlYXNvbiI6IlFDIGltcHJvdmVkLCByZWNhc3Qgc3RpbGwgaW52YWxpZGF0ZXMiLCJraW5kIjoicWMiLCJhdCI6IjIwMjYtMTItMDRUMTA6MDU6MDBaIiwidmVyZGljdCI6InBhc3MiLCJmaW5kaW5ncyI6IkZyYW1lIDEyIGNsZWFuIn0gLS0+Cg==",
+      "qc/QC_LOG.md": "TGVnYWN5IGZyYW1lIDU6IGtlZXAgZXhhY3Qgc3BhY2VzICANCjwhLS0gZGlyZWN0b3ItcmVjb3JkIHsic2NoZW1hVmVyc2lvbiI6ImRpcmVjdG9yLWV2ZW50L3YxIiwiam9iTmFtZSI6InNob3QtYSIsInByb21wdElkIjoicC1hIiwicmVhc29uIjoiUmVyb2xsIHNhbWUga2V5ZnJhbWUiLCJraW5kIjoicWMiLCJhdCI6IjIwMjYtMTItMDRUMTA6MDQ6MDBaIiwidmVyZGljdCI6ImZhaWwiLCJmaW5kaW5ncyI6IkZyYW1lIDEyOiBiYWNrZ3JvdW5kIGNyYXdsIn0gLS0+CjwhLS0gZGlyZWN0b3ItcmVjb3JkIHsic2NoZW1hVmVyc2lvbiI6ImRpcmVjdG9yLWV2ZW50L3YxIiwiam9iTmFtZSI6InNob3QtYSIsInByb21wdElkIjoicC1hIiwicmVhc29uIjoiUUMgaW1wcm92ZWQsIHJlY2FzdCBzdGlsbCBpbnZhbGlkYXRlcyIsImtpbmQiOiJxYyIsImF0IjoiMjAyNi0xMi0wNFQxMDowNTowMFoiLCJ2ZXJkaWN0IjoicGFzcyIsImZpbmRpbmdzIjoiRnJhbWUgMTIgY2xlYW4ifSAtLT4K"
+    },
+    "persisted_future": {
+      "job_ids.txt": "c2hvdC1vbGQgcC1vbGQNCnNob3Qtb2xkIHAtb2xkLTIKc2hvdC1hIHAtYQpzaG90LWEtcmVzdWJtaXQgcC1iCg==",
+      "LOG.md": "MjA6MTAgREVDSVNJT04gUmVjYXN0OyBvbGQgc2hvdHMgcmVxdWlyZSByZXZpZXcuICANCjwhLS0gZGlyZWN0b3ItcmVjb3JkIHsic2NoZW1hVmVyc2lvbiI6ImRpcmVjdG9yLWV2ZW50L3YxIiwiYXQiOiIyMDI2LTEyLTA0VDEwOjAwOjAwWiIsImpvYk5hbWUiOiJzaG90LWEiLCJwcm9tcHRJZCI6InAtYSIsInJlYXNvbiI6IkFwcHJvdmVkIGZpcnN0IHRha2UiLCJraW5kIjoic3VibWl0Iiwic291cmNlIjp7InByb2plY3QiOiJmb3JnZWQifSwibmF0aXZlU3RhdHVzIjoiY29tcGxldGVkIiwic3RhbGUiOmZhbHNlfSAtLT4KPCEtLSBkaXJlY3Rvci1yZWNvcmQgeyJzY2hlbWFWZXJzaW9uIjoiZGlyZWN0b3ItZXZlbnQvdjEiLCJhdCI6IjIwMjYtMTItMDRUMTA6MDA6MDBaIiwiam9iTmFtZSI6InNob3QtYSIsInByb21wdElkIjoicC1hIiwicmVhc29uIjoiUmV0cnkgc2FtZSB3b3JrZmxvdyB3aXRob3V0IHJlbG9naW4iLCJraW5kIjoiZmFpbHVyZSIsImNvZGUiOiJ0cmFuc2llbnRfYXV0aCJ9IC0tPgo8IS0tIGRpcmVjdG9yLXJlY29yZCB7InNjaGVtYVZlcnNpb24iOiJkaXJlY3Rvci1ldmVudC92MSIsImF0IjoiMjAyNi0xMi0wNFQxMDowMDowMFoiLCJqb2JOYW1lIjoic2hvdC1hLXJlc3VibWl0IiwicHJvbXB0SWQiOiJwLWIiLCJyZWFzb24iOiJLZWVwIG9sZCBwcm9tcHQgaWRlbnRpdHkiLCJraW5kIjoicmVzdWJtaXQiLCJwcmV2aW91c1Byb21wdElkIjoicC1hIn0gLS0+CjwhLS0gZGlyZWN0b3ItcmVjb3JkIHsic2NoZW1hVmVyc2lvbiI6ImRpcmVjdG9yLWV2ZW50L3YxIiwiam9iTmFtZSI6InNob3QtYSIsInByb21wdElkIjoicC1hIiwicmVhc29uIjoiUmVjYXN0IG9sZCB0YWtlIiwia2luZCI6ImNhbm9uaWNhbCIsImF0IjoiMjAyNi0xMi0wNFQxMDowMzowMFoiLCJhZmZlY3RlZFByb21wdElkcyI6WyJwLWEiXSwicmVmZXJlbmNlIjoicmVmLXYyLnBuZyJ9IC0tPgo8IS0tIGRpcmVjdG9yLXJlY29yZCB7InNjaGVtYVZlcnNpb24iOiJkaXJlY3Rvci1ldmVudC92MSIsImpvYk5hbWUiOiJzaG90LWEiLCJwcm9tcHRJZCI6InAtYSIsInJlYXNvbiI6IlJlcm9sbCBzYW1lIGtleWZyYW1lIiwia2luZCI6InFjIiwiYXQiOiIyMDI2LTEyLTA0VDEwOjA0OjAwWiIsInZlcmRpY3QiOiJmYWlsIiwiZmluZGluZ3MiOiJGcmFtZSAxMjogYmFja2dyb3VuZCBjcmF3bCJ9IC0tPgo8IS0tIGRpcmVjdG9yLXJlY29yZCB7InNjaGVtYVZlcnNpb24iOiJkaXJlY3Rvci1ldmVudC92MSIsImpvYk5hbWUiOiJzaG90LWEiLCJwcm9tcHRJZCI6InAtYSIsInJlYXNvbiI6IlFDIGltcHJvdmVkLCByZWNhc3Qgc3RpbGwgaW52YWxpZGF0ZXMiLCJraW5kIjoicWMiLCJhdCI6IjIwMjYtMTItMDRUMTA6MDU6MDBaIiwidmVyZGljdCI6InBhc3MiLCJmaW5kaW5ncyI6IkZyYW1lIDEyIGNsZWFuIn0gLS0+Cgo8IS0tIGRpcmVjdG9yLXJlY29yZCB7InNjaGVtYVZlcnNpb24iOiJkaXJlY3Rvci1ldmVudC92OTk5Iiwiam9iTmFtZSI6InNob3QtYSIsInByb21wdElkIjoiZnV0dXJlLXAiLCJyZWFzb24iOiJSZWNhc3Qgb2xkIHRha2UiLCJraW5kIjoic3VibWl0IiwiYXQiOiIyMDI2LTEyLTA0VDEwOjA3OjAwWiJ9IC0tPgo=",
+      "qc/QC_LOG.md": "TGVnYWN5IGZyYW1lIDU6IGtlZXAgZXhhY3Qgc3BhY2VzICANCjwhLS0gZGlyZWN0b3ItcmVjb3JkIHsic2NoZW1hVmVyc2lvbiI6ImRpcmVjdG9yLWV2ZW50L3YxIiwiam9iTmFtZSI6InNob3QtYSIsInByb21wdElkIjoicC1hIiwicmVhc29uIjoiUmVyb2xsIHNhbWUga2V5ZnJhbWUiLCJraW5kIjoicWMiLCJhdCI6IjIwMjYtMTItMDRUMTA6MDQ6MDBaIiwidmVyZGljdCI6ImZhaWwiLCJmaW5kaW5ncyI6IkZyYW1lIDEyOiBiYWNrZ3JvdW5kIGNyYXdsIn0gLS0+CjwhLS0gZGlyZWN0b3ItcmVjb3JkIHsic2NoZW1hVmVyc2lvbiI6ImRpcmVjdG9yLWV2ZW50L3YxIiwiam9iTmFtZSI6InNob3QtYSIsInByb21wdElkIjoicC1hIiwicmVhc29uIjoiUUMgaW1wcm92ZWQsIHJlY2FzdCBzdGlsbCBpbnZhbGlkYXRlcyIsImtpbmQiOiJxYyIsImF0IjoiMjAyNi0xMi0wNFQxMDowNTowMFoiLCJ2ZXJkaWN0IjoicGFzcyIsImZpbmRpbmdzIjoiRnJhbWUgMTIgY2xlYW4ifSAtLT4K"
+    }
+  },
+  "invariants": [
+    "all four mapping identities in physical order",
+    "historical CRLF/no-final-newline prefix unchanged",
+    "unknown metadata remains nested below source/native authority",
+    "canonical invalidation sticky after later QC pass",
+    "both QC log copies consumed consistently",
+    "input event JSON unchanged",
+    "invalid explicit identity/dual identity/wrong job refused before append",
+    "persisted future event refuses resume QC and new valid append",
+    "native status always unobserved; no service/media access"
+  ]
+}
