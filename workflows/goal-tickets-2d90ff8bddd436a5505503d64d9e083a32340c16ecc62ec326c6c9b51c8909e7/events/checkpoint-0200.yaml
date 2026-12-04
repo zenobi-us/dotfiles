@@ -1,0 +1,69 @@
+{
+  "schemaVersion": "worktree-goal/v2",
+  "run_id": "manifests-blockers-20261203-01a236ca",
+  "repository": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+  "workflow": {
+    "store": "repository",
+    "root": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7"
+  },
+  "initiative_ref": null,
+  "frozen_ticket_refs": [
+    "tracker/tickets/skill-contract-manifests-20-godot-session-decision.md",
+    "tracker/tickets/skill-contract-manifests-26-canon-records.md",
+    "tracker/tickets/skill-contract-manifests-27-character-records.md",
+    "tracker/tickets/skill-contract-manifests-28-continuity-records.md",
+    "tracker/tickets/skill-contract-manifests-29-faction-records.md",
+    "tracker/tickets/skill-contract-manifests-30-narrative-workspace.md",
+    "tracker/tickets/skill-contract-manifests-31-story-records.md",
+    "tracker/tickets/skill-contract-manifests-32-world-records.md",
+    "tracker/tickets/skill-contract-manifests-33-cleanup-records.md",
+    "tracker/tickets/skill-contract-manifests-34-pr-results.md",
+    "tracker/tickets/skill-contract-manifests-35-release-metadata.md",
+    "tracker/tickets/skill-contract-manifests-36-comfy-director.md",
+    "tracker/tickets/skill-contract-manifests-37-cloudflare-interchange.md",
+    "tracker/tickets/skill-contract-manifests-38-research-records.md"
+  ],
+  "coordinator": {
+    "session_id": "01a236ca-b378-7465-966c-27e5714167fc",
+    "muxer": "herdr-app",
+    "pane_id": "t369",
+    "agent": "omp"
+  },
+  "event_id": "checkpoint-0200",
+  "parent_event": "dispatch-reconciled-0199",
+  "kind": "checkpoint",
+  "created_at": "2026-12-04T15:47:51.396Z",
+  "status": "verified",
+  "summary": "Launch-corrected portable probes passed real setup/reopen, story creation/additive revision/reopen, and world creation/additive revision/reopen. These preserve all old scenarios and use documented executable routers. No source change or acceptance renewal is needed for 29,31,32. Ticket 30 still needs its permanent regression helper corrected after continuity finishes.",
+  "outputs": [
+    {
+      "kind": "artifact",
+      "ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/artifacts/evidence/final-verification/public-cli-30.mjs",
+      "sha256": "920c0c540e199e830828428d49355139d85bb8786a729999f4d50137ee7fa1e3",
+      "bytes": 1709,
+      "media_type": "text/javascript"
+    },
+    {
+      "kind": "artifact",
+      "ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/artifacts/evidence/final-verification/public-cli-31.mjs",
+      "sha256": "216e304fbb225b291400d624732916583bce5abe7b52eae6610877e2341365c9",
+      "bytes": 1866,
+      "media_type": "text/javascript"
+    },
+    {
+      "kind": "artifact",
+      "ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/artifacts/evidence/final-verification/public-cli-32.mjs",
+      "sha256": "0af7cc36f36b2898f9ab64bf6e34e8e1975698a5ec09469e86e322f70b595841",
+      "bytes": 2313,
+      "media_type": "text/javascript"
+    },
+    {
+      "kind": "artifact",
+      "ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/artifacts/evidence/final-verification/public-launch-corrections.json",
+      "sha256": "ae33bd5e6093cbe8226798fdb2855b488b96378568a2bc3f5ece6aa5eed8b0f9",
+      "bytes": 2684,
+      "media_type": "application/json"
+    }
+  ]
+}

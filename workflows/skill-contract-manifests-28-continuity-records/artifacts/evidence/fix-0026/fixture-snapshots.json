@@ -1,0 +1,161 @@
+{
+  "semanticReview": {
+    "boundary": "Ava death and later appearance, fixture only",
+    "chronology": [
+      "2040-01-01: Ava dies.",
+      "2040-01-02: Ava appears; no recording is stated."
+    ],
+    "conflict": {
+      "severity": "critical",
+      "conflict": "Ava acts after her dated death.",
+      "evidence": [
+        "story.md#death",
+        "story.md#return"
+      ],
+      "impact": "The appearance breaks chronology.",
+      "correction": "Identify the later appearance as a recording, if the story owner approves.",
+      "uncertainty": "No scene exception is stated.",
+      "decisionOwner": "Story owner",
+      "status": "open"
+    },
+    "verdict": "FAIL",
+    "approvedChange": {
+      "schemaVersion": "continuity-approved-change/v1",
+      "review": {
+        "path": "prior-review.json",
+        "sha256": "d12b2c97f014fc63ea9027975891440d0e4b26d2247b3456fb16fbee3af02c6f"
+      },
+      "finding": 0,
+      "authority": "Story owner",
+      "decision": "fixture approval",
+      "chronology": "Death 2040-01-01 and appearance 2040-01-02 remain unchanged.",
+      "correction": "Identify the later appearance as a recording.",
+      "changes": [
+        {
+          "before": {
+            "path": "before.md",
+            "sha256": "445636268023d55ed5fd8341c3c8d954e0fb6c10b2b71f0e2ffdf84e351e305f"
+          },
+          "after": {
+            "path": "story.md",
+            "sha256": "42b10491592113fe522076640aa25fbf5bbf744ae33cd15d05a3697ad1b4f89b"
+          }
+        }
+      ]
+    },
+    "ownerAuthority": "Fixture-only Story owner approval requested by handoff; not authority over real narrative."
+  },
+  "snapshots": [
+    {
+      "path": "precise-record.json",
+      "bytes": 1064,
+      "sha256": "9f6d74c012bfc82c16fd7882c47c867e7ece362ae01fff77e722b102b84d6675",
+      "raw": "{\n  \"schemaVersion\": \"continuity-review/v1\",\n  \"boundary\": \"Ava death and later appearance, fixture only\",\n  \"sources\": [\n    {\n      \"path\": \"story.md\",\n      \"sha256\": \"445636268023d55ed5fd8341c3c8d954e0fb6c10b2b71f0e2ffdf84e351e305f\"\n    }\n  ],\n  \"chronology\": [\n    \"2040-01-01: Ava dies.\",\n    \"2040-01-02: Ava appears; no recording is stated.\"\n  ],\n  \"findings\": [\n    {\n      \"severity\": \"critical\",\n      \"conflict\": \"Ava acts after her dated death.\",\n      \"evidence\": [\n        \"story.md#death\",\n        \"story.md#return\"\n      ],\n      \"impact\": \"The appearance breaks chronology.\",\n      \"correction\": \"Identify the later appearance as a recording, if the story owner approves.\",\n      \"uncertainty\": \"No scene exception is stated.\",\n      \"decisionOwner\": \"Story owner\",\n      \"status\": \"open\"\n    }\n  ],\n  \"acceptedConflicts\": [],\n  \"openDecisions\": [\n    \"Story owner must approve scene type.\"\n  ],\n  \"followUp\": [\n    \"Review the recording explanation after approval.\"\n  ],\n  \"verdict\": \"FAIL\"\n,\"authoredNumber\":9007199254740993,\"negativeZero\":-0}\n"
+    },
+    {
+      "path": "precise.json",
+      "bytes": 1064,
+      "sha256": "9f6d74c012bfc82c16fd7882c47c867e7ece362ae01fff77e722b102b84d6675",
+      "raw": "{\n  \"schemaVersion\": \"continuity-review/v1\",\n  \"boundary\": \"Ava death and later appearance, fixture only\",\n  \"sources\": [\n    {\n      \"path\": \"story.md\",\n      \"sha256\": \"445636268023d55ed5fd8341c3c8d954e0fb6c10b2b71f0e2ffdf84e351e305f\"\n    }\n  ],\n  \"chronology\": [\n    \"2040-01-01: Ava dies.\",\n    \"2040-01-02: Ava appears; no recording is stated.\"\n  ],\n  \"findings\": [\n    {\n      \"severity\": \"critical\",\n      \"conflict\": \"Ava acts after her dated death.\",\n      \"evidence\": [\n        \"story.md#death\",\n        \"story.md#return\"\n      ],\n      \"impact\": \"The appearance breaks chronology.\",\n      \"correction\": \"Identify the later appearance as a recording, if the story owner approves.\",\n      \"uncertainty\": \"No scene exception is stated.\",\n      \"decisionOwner\": \"Story owner\",\n      \"status\": \"open\"\n    }\n  ],\n  \"acceptedConflicts\": [],\n  \"openDecisions\": [\n    \"Story owner must approve scene type.\"\n  ],\n  \"followUp\": [\n    \"Review the recording explanation after approval.\"\n  ],\n  \"verdict\": \"FAIL\"\n,\"authoredNumber\":9007199254740993,\"negativeZero\":-0}\n"
+    },
+    {
+      "path": "unsafe-6.json",
+      "bytes": 828,
+      "sha256": "c9bf00b915dd0212b5c7e4b7db2d6712c9a2a241c3bb51c9e9052cee4c8e6132",
+      "raw": "{\"schemaVersion\":\"continuity-review/v1\",\"boundary\":\"Ava death and later appearance, fixture only\",\"sources\":[{\"path\":\"story.md\",\"sha256\":\"0000000000000000000000000000000000000000000000000000000000000000\"}],\"chronology\":[\"2040-01-01: Ava dies.\",\"2040-01-02: Ava appears; no recording is stated.\"],\"findings\":[{\"severity\":\"critical\",\"conflict\":\"Ava acts after her dated death.\",\"evidence\":[\"story.md#death\",\"story.md#return\"],\"impact\":\"The appearance breaks chronology.\",\"correction\":\"Identify the later appearance as a recording, if the story owner approves.\",\"uncertainty\":\"No scene exception is stated.\",\"decisionOwner\":\"Story owner\",\"status\":\"open\"}],\"acceptedConflicts\":[],\"openDecisions\":[\"Story owner must approve scene type.\"],\"followUp\":[\"Review the recording explanation after approval.\"],\"verdict\":\"FAIL\",\"evidence\":[]}"
+    },
+    {
+      "path": "unsafe-5.json",
+      "bytes": 579,
+      "sha256": "758da43cb5028a778364574c0dab565a719e9290cdf2c5237ef7f89e63f6a383",
+      "raw": "{\"schemaVersion\":\"promise-reveal-record/v1\",\"promise\":\"Why does Ava appear after death?\",\"location\":\"story.md#return\",\"whoKnows\":[\"Archivist\"],\"whoSuspects\":[],\"wrongBelief\":[\"Visitor thinks Ava survived.\"],\"readerKnowledge\":\"The death is shown; the recording is not yet identified.\",\"plannedReveal\":\"Identify the recording.\",\"revealCondition\":\"The visitor inspects its timestamp.\",\"changedPressure\":\"The visitor must act without Ava.\",\"state\":\"unresolved\",\"evidence\":[{\"path\":\"story.md\",\"sha256\":\"0000000000000000000000000000000000000000000000000000000000000000\"}],\"sources\":[]}"
+    },
+    {
+      "path": "unsafe-4.json",
+      "bytes": 814,
+      "sha256": "9323836f129d230f78898003062d0a750bafb7f5dd29c4d432e01d47f7f111da",
+      "raw": "{\"schemaVersion\":\"continuity-review/v1\",\"boundary\":\"Ava death and later appearance, fixture only\",\"sources\":[{\"path\":\"story.md\",\"sha256\":\"0000000000000000000000000000000000000000000000000000000000000000\"}],\"chronology\":[\"2040-01-01: Ava dies.\",\"2040-01-02: Ava appears; no recording is stated.\"],\"findings\":[{\"severity\":\"critical\",\"conflict\":\"Ava acts after her dated death.\",\"evidence\":[\"story.md#death\",\"story.md#return\"],\"impact\":\"The appearance breaks chronology.\",\"correction\":\"Identify the later appearance as a recording, if the story owner approves.\",\"uncertainty\":\"No scene exception is stated.\",\"decisionOwner\":\"Story owner\",\"status\":\"open\"}],\"acceptedConflicts\":[],\"openDecisions\":[\"Story owner must approve scene type.\"],\"followUp\":[\"Review the recording explanation after approval.\"],\"verdict\":\"FAIL\"}"
+    },
+    {
+      "path": "unsafe-3.json",
+      "bytes": 814,
+      "sha256": "09fc08ebb93770a422b265664f1d504285b7b9eefe45511c13253f6dd9c71dac",
+      "raw": "{\"schemaVersion\":\"continuity-review/v1\",\"boundary\":\"Ava death and later appearance, fixture only\",\"sources\":[{\"path\":\"story.md\",\"sha256\":\"445636268023d55ed5fd8341c3c8d954e0fb6c10b2b71f0e2ffdf84e351e305f\"}],\"chronology\":[\"2040-01-01: Ava dies.\",\"2040-01-02: Ava appears; no recording is stated.\"],\"findings\":[{\"severity\":\"critical\",\"conflict\":\"Ava acts after her dated death.\",\"evidence\":[\"story.md#death\",\"story.md#return\"],\"impact\":\"The appearance breaks chronology.\",\"correction\":\"Identify the later appearance as a recording, if the story owner approves.\",\"uncertainty\":\"No scene exception is stated.\",\"decisionOwner\":\"Story owner\",\"status\":\"open\"}],\"acceptedConflicts\":[],\"openDecisions\":[\"Story owner must approve scene type.\"],\"followUp\":[\"Review the recording explanation after approval.\"],\"verdict\":\"PASS\"}"
+    },
+    {
+      "path": "unsafe-2.json",
+      "bytes": 848,
+      "sha256": "e4b4e6b4365d22ea7745b20c9a7c5b8e9c7d34f44709b24e1ab5314b48ebfad0",
+      "raw": "{\"schemaVersion\":\"continuity-review/v1\",\"boundary\":\"Ava death and later appearance, fixture only\",\"sources\":[{\"path\":\"story.md\",\"sha256\":\"445636268023d55ed5fd8341c3c8d954e0fb6c10b2b71f0e2ffdf84e351e305f\"}],\"chronology\":[\"2040-01-01: Ava dies.\",\"2040-01-02: Ava appears; no recording is stated.\"],\"findings\":[{\"severity\":\"critical\",\"conflict\":\"Ava acts after her dated death.\",\"evidence\":[\"story.md#death\",\"story.md#return\"],\"impact\":\"The appearance breaks chronology.\",\"correction\":\"Identify the later appearance as a recording, if the story owner approves.\",\"uncertainty\":\"No scene exception is stated.\",\"decisionOwner\":\"Story owner\",\"status\":\"open\"}],\"acceptedConflicts\":[],\"openDecisions\":[\"Story owner must approve scene type.\"],\"followUp\":[\"Review the recording explanation after approval.\"],\"verdict\":\"FAIL\",\"contract\":\"continuity-review/v1\"}"
+    },
+    {
+      "path": "unsafe-1.json",
+      "bytes": 815,
+      "sha256": "09ba275f5b532a9e7ff0ce911c97405f4aaf1d19fa4c8e96e15e5a329381d6a3",
+      "raw": "{\"schemaVersion\":\"continuity-review/v99\",\"boundary\":\"Ava death and later appearance, fixture only\",\"sources\":[{\"path\":\"story.md\",\"sha256\":\"445636268023d55ed5fd8341c3c8d954e0fb6c10b2b71f0e2ffdf84e351e305f\"}],\"chronology\":[\"2040-01-01: Ava dies.\",\"2040-01-02: Ava appears; no recording is stated.\"],\"findings\":[{\"severity\":\"critical\",\"conflict\":\"Ava acts after her dated death.\",\"evidence\":[\"story.md#death\",\"story.md#return\"],\"impact\":\"The appearance breaks chronology.\",\"correction\":\"Identify the later appearance as a recording, if the story owner approves.\",\"uncertainty\":\"No scene exception is stated.\",\"decisionOwner\":\"Story owner\",\"status\":\"open\"}],\"acceptedConflicts\":[],\"openDecisions\":[\"Story owner must approve scene type.\"],\"followUp\":[\"Review the recording explanation after approval.\"],\"verdict\":\"FAIL\"}"
+    },
+    {
+      "path": "unsafe-0.json",
+      "bytes": 775,
+      "sha256": "49896b0ee7a164db991243f875a8336d2a4a87f8d418eb80eddd60f16308a657",
+      "raw": "{\"boundary\":\"Ava death and later appearance, fixture only\",\"sources\":[{\"path\":\"story.md\",\"sha256\":\"445636268023d55ed5fd8341c3c8d954e0fb6c10b2b71f0e2ffdf84e351e305f\"}],\"chronology\":[\"2040-01-01: Ava dies.\",\"2040-01-02: Ava appears; no recording is stated.\"],\"findings\":[{\"severity\":\"critical\",\"conflict\":\"Ava acts after her dated death.\",\"evidence\":[\"story.md#death\",\"story.md#return\"],\"impact\":\"The appearance breaks chronology.\",\"correction\":\"Identify the later appearance as a recording, if the story owner approves.\",\"uncertainty\":\"No scene exception is stated.\",\"decisionOwner\":\"Story owner\",\"status\":\"open\"}],\"acceptedConflicts\":[],\"openDecisions\":[\"Story owner must approve scene type.\"],\"followUp\":[\"Review the recording explanation after approval.\"],\"verdict\":\"FAIL\"}"
+    },
+    {
+      "path": "approved.json",
+      "bytes": 724,
+      "sha256": "4ccd570616bc7eae0eab5cd4b218dd7c6ecf3d948e7e345942caa34e6829a9a3",
+      "raw": "{\n  \"schemaVersion\": \"continuity-approved-change/v1\",\n  \"review\": {\n    \"path\": \"prior-review.json\",\n    \"sha256\": \"d12b2c97f014fc63ea9027975891440d0e4b26d2247b3456fb16fbee3af02c6f\"\n  },\n  \"finding\": 0,\n  \"authority\": \"Story owner\",\n  \"decision\": \"fixture approval\",\n  \"chronology\": \"Death 2040-01-01 and appearance 2040-01-02 remain unchanged.\",\n  \"correction\": \"Identify the later appearance as a recording.\",\n  \"changes\": [\n    {\n      \"before\": {\n        \"path\": \"before.md\",\n        \"sha256\": \"445636268023d55ed5fd8341c3c8d954e0fb6c10b2b71f0e2ffdf84e351e305f\"\n      },\n      \"after\": {\n        \"path\": \"story.md\",\n        \"sha256\": \"42b10491592113fe522076640aa25fbf5bbf744ae33cd15d05a3697ad1b4f89b\"\n      }\n    }\n  ]\n}\n"
+    },
+    {
+      "path": "change-draft.json",
+      "bytes": 724,
+      "sha256": "4ccd570616bc7eae0eab5cd4b218dd7c6ecf3d948e7e345942caa34e6829a9a3",
+      "raw": "{\n  \"schemaVersion\": \"continuity-approved-change/v1\",\n  \"review\": {\n    \"path\": \"prior-review.json\",\n    \"sha256\": \"d12b2c97f014fc63ea9027975891440d0e4b26d2247b3456fb16fbee3af02c6f\"\n  },\n  \"finding\": 0,\n  \"authority\": \"Story owner\",\n  \"decision\": \"fixture approval\",\n  \"chronology\": \"Death 2040-01-01 and appearance 2040-01-02 remain unchanged.\",\n  \"correction\": \"Identify the later appearance as a recording.\",\n  \"changes\": [\n    {\n      \"before\": {\n        \"path\": \"before.md\",\n        \"sha256\": \"445636268023d55ed5fd8341c3c8d954e0fb6c10b2b71f0e2ffdf84e351e305f\"\n      },\n      \"after\": {\n        \"path\": \"story.md\",\n        \"sha256\": \"42b10491592113fe522076640aa25fbf5bbf744ae33cd15d05a3697ad1b4f89b\"\n      }\n    }\n  ]\n}\n"
+    },
+    {
+      "path": "story.md",
+      "bytes": 116,
+      "sha256": "42b10491592113fe522076640aa25fbf5bbf744ae33cd15d05a3697ad1b4f89b"
+    },
+    {
+      "path": "mq.lock",
+      "bytes": 176,
+      "sha256": "a0de6afaf61d4f712b150f825ca45fa57da033242e39933324b8a382e45ddc6b"
+    },
+    {
+      "path": "before.md",
+      "bytes": 101,
+      "sha256": "445636268023d55ed5fd8341c3c8d954e0fb6c10b2b71f0e2ffdf84e351e305f"
+    },
+    {
+      "path": "recorded-promise.json",
+      "bytes": 661,
+      "sha256": "8f0f75d2be9feac697fd415e307decc6e431c7452da64cbc822c2b403f827308",
+      "raw": "{\n  \"schemaVersion\": \"promise-reveal-record/v1\",\n  \"promise\": \"Why does Ava appear after death?\",\n  \"location\": \"story.md#return\",\n  \"whoKnows\": [\n    \"Archivist\"\n  ],\n  \"whoSuspects\": [],\n  \"wrongBelief\": [\n    \"Visitor thinks Ava survived.\"\n  ],\n  \"readerKnowledge\": \"The death is shown; the recording is not yet identified.\",\n  \"plannedReveal\": \"Identify the recording.\",\n  \"revealCondition\": \"The visitor inspects its timestamp.\",\n  \"changedPressure\": \"The visitor must act without Ava.\",\n  \"state\": \"unresolved\",\n  \"evidence\": [\n    {\n      \"path\": \"story.md\",\n      \"sha256\": \"445636268023d55ed5fd8341c3c8d954e0fb6c10b2b71f0e2ffdf84e351e305f\"\n    }\n  ]\n}\n"
+    },
+    {
+      "path": "prior-review.json",
+      "bytes": 1012,
+      "sha256": "d12b2c97f014fc63ea9027975891440d0e4b26d2247b3456fb16fbee3af02c6f",
+      "raw": "{\n  \"schemaVersion\": \"continuity-review/v1\",\n  \"boundary\": \"Ava death and later appearance, fixture only\",\n  \"sources\": [\n    {\n      \"path\": \"story.md\",\n      \"sha256\": \"445636268023d55ed5fd8341c3c8d954e0fb6c10b2b71f0e2ffdf84e351e305f\"\n    }\n  ],\n  \"chronology\": [\n    \"2040-01-01: Ava dies.\",\n    \"2040-01-02: Ava appears; no recording is stated.\"\n  ],\n  \"findings\": [\n    {\n      \"severity\": \"critical\",\n      \"conflict\": \"Ava acts after her dated death.\",\n      \"evidence\": [\n        \"story.md#death\",\n        \"story.md#return\"\n      ],\n      \"impact\": \"The appearance breaks chronology.\",\n      \"correction\": \"Identify the later appearance as a recording, if the story owner approves.\",\n      \"uncertainty\": \"No scene exception is stated.\",\n      \"decisionOwner\": \"Story owner\",\n      \"status\": \"open\"\n    }\n  ],\n  \"acceptedConflicts\": [],\n  \"openDecisions\": [\n    \"Story owner must approve scene type.\"\n  ],\n  \"followUp\": [\n    \"Review the recording explanation after approval.\"\n  ],\n  \"verdict\": \"FAIL\"\n}\n"
+    },
+    {
+      "path": "approved-change.json",
+      "bytes": 723,
+      "sha256": "9083e8fbc9cb2216ee6febddad528be0c2d03583a9d7bbabb41fb2492cd20e5f",
+      "raw": "{\n  \"schemaVersion\": \"continuity-approved-change/v1\",\n  \"review\": {\n    \"path\": \"review.json\",\n    \"sha256\": \"d12b2c97f014fc63ea9027975891440d0e4b26d2247b3456fb16fbee3af02c6f\"\n  },\n  \"finding\": 0,\n  \"authority\": \"Story owner\",\n  \"decision\": \"Fixture owner approves recording explanation\",\n  \"chronology\": \"Death and appearance dates remain unchanged.\",\n  \"correction\": \"Identify the appearance as a recording.\",\n  \"changes\": [\n    {\n      \"before\": {\n        \"path\": \"story.md\",\n        \"sha256\": \"445636268023d55ed5fd8341c3c8d954e0fb6c10b2b71f0e2ffdf84e351e305f\"\n      },\n      \"after\": {\n        \"path\": \"after.md\",\n        \"sha256\": \"42b10491592113fe522076640aa25fbf5bbf744ae33cd15d05a3697ad1b4f89b\"\n      }\n    }\n  ]\n}\n"
+    },
+    {
+      "path": "promise.json",
+      "bytes": 661,
+      "sha256": "8f0f75d2be9feac697fd415e307decc6e431c7452da64cbc822c2b403f827308",
+      "raw": "{\n  \"schemaVersion\": \"promise-reveal-record/v1\",\n  \"promise\": \"Why does Ava appear after death?\",\n  \"location\": \"story.md#return\",\n  \"whoKnows\": [\n    \"Archivist\"\n  ],\n  \"whoSuspects\": [],\n  \"wrongBelief\": [\n    \"Visitor thinks Ava survived.\"\n  ],\n  \"readerKnowledge\": \"The death is shown; the recording is not yet identified.\",\n  \"plannedReveal\": \"Identify the recording.\",\n  \"revealCondition\": \"The visitor inspects its timestamp.\",\n  \"changedPressure\": \"The visitor must act without Ava.\",\n  \"state\": \"unresolved\",\n  \"evidence\": [\n    {\n      \"path\": \"story.md\",\n      \"sha256\": \"445636268023d55ed5fd8341c3c8d954e0fb6c10b2b71f0e2ffdf84e351e305f\"\n    }\n  ]\n}\n"
+    },
+    {
+      "path": "review.json",
+      "bytes": 1012,
+      "sha256": "d12b2c97f014fc63ea9027975891440d0e4b26d2247b3456fb16fbee3af02c6f",
+      "raw": "{\n  \"schemaVersion\": \"continuity-review/v1\",\n  \"boundary\": \"Ava death and later appearance, fixture only\",\n  \"sources\": [\n    {\n      \"path\": \"story.md\",\n      \"sha256\": \"445636268023d55ed5fd8341c3c8d954e0fb6c10b2b71f0e2ffdf84e351e305f\"\n    }\n  ],\n  \"chronology\": [\n    \"2040-01-01: Ava dies.\",\n    \"2040-01-02: Ava appears; no recording is stated.\"\n  ],\n  \"findings\": [\n    {\n      \"severity\": \"critical\",\n      \"conflict\": \"Ava acts after her dated death.\",\n      \"evidence\": [\n        \"story.md#death\",\n        \"story.md#return\"\n      ],\n      \"impact\": \"The appearance breaks chronology.\",\n      \"correction\": \"Identify the later appearance as a recording, if the story owner approves.\",\n      \"uncertainty\": \"No scene exception is stated.\",\n      \"decisionOwner\": \"Story owner\",\n      \"status\": \"open\"\n    }\n  ],\n  \"acceptedConflicts\": [],\n  \"openDecisions\": [\n    \"Story owner must approve scene type.\"\n  ],\n  \"followUp\": [\n    \"Review the recording explanation after approval.\"\n  ],\n  \"verdict\": \"FAIL\"\n}\n"
+    }
+  ]
+}

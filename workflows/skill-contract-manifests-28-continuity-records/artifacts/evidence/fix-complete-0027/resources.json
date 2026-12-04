@@ -1,0 +1,69 @@
+{
+  "run_id": "5c49981f-ae64-41d2-9bf2-4c44a4733da7",
+  "exit_code": 0,
+  "stderr": "",
+  "schemaVersion": "muxer-resource-report/v2",
+  "manifest": {
+    "schemaVersion": "muxer-run/v2",
+    "runId": "5c49981f-ae64-41d2-9bf2-4c44a4733da7",
+    "muxer": "herdr-app",
+    "agent": "omp",
+    "target": "t3xc",
+    "createdAt": "2026-12-04T15:39:02.077Z",
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-28-continuity-records-final-launch",
+    "operationId": "5c49981f-ae64-41d2-9bf2-4c44a4733da7"
+  },
+  "resources": {
+    "schemaVersion": "muxer-resources/v2",
+    "runId": "5c49981f-ae64-41d2-9bf2-4c44a4733da7",
+    "observedAt": "2026-12-04T15:47:48.594Z",
+    "processes": [
+      {
+        "pid": 2756059,
+        "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+        "startTicks": "48781848",
+        "command": "omp",
+        "parentPid": 2755412,
+        "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-28-continuity-records-final-launch",
+        "state": "stopped"
+      },
+      {
+        "pid": 2757617,
+        "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+        "startTicks": "48790421",
+        "command": "omp daemon brok",
+        "parentPid": 2756059,
+        "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-28-continuity-records-final-launch",
+        "state": "stopped"
+      },
+      {
+        "pid": 2757643,
+        "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+        "startTicks": "48790426",
+        "command": "omp",
+        "parentPid": 2757617,
+        "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-28-continuity-records-final-launch",
+        "state": "stopped"
+      },
+      {
+        "pid": 2758521,
+        "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+        "startTicks": "48793252",
+        "command": "omp",
+        "parentPid": 2756059,
+        "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-28-continuity-records-final-launch",
+        "state": "stopped"
+      },
+      {
+        "pid": 2762565,
+        "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+        "startTicks": "48806509",
+        "command": "bun",
+        "parentPid": 2756059,
+        "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-28-continuity-records-final-launch",
+        "state": "stopped"
+      }
+    ],
+    "shutdown": "confirmed"
+  }
+}

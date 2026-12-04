@@ -1,0 +1,19 @@
+{
+  "argv": [
+    "mise",
+    "exec",
+    "--",
+    "mq",
+    "--allow-http-import",
+    "-I",
+    "raw",
+    "-F",
+    "json",
+    "import \"github.com/harehare/okf.mq\" | okf::okf_validate(okf::okf_parse(.))",
+    "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-28-continuity-records/artifacts/snapshots/pr-draft-fix-0026.md"
+  ],
+  "exit_code": 0,
+  "stdout": "[]\n",
+  "stderr": "",
+  "scope": "Single immutable report, not an OKF bundle; bundle check is not applicable."
+}

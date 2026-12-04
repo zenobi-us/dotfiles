@@ -18,3 +18,7 @@ CK-001 resolved: schemaVersion selects required evidence; foreign metadata canno
 [Regression before](../artifacts/evidence/fix-0008/regression-before.json) failed on unexpected creation. [Regression after](../artifacts/evidence/fix-0008/regression-after.json) passed. [Source-bound CLI validation](../artifacts/evidence/fix-0008/cli-checks.json): 31 expected command outcomes, 3 tests and 82 assertions. Raw drafts, story, prior FAIL review and unknown metadata remain intact. TypeScript language server failed; no typecheck claim.
 
 [Consumed FAILURE review](../artifacts/reviews/review-review-0005.md), [review receipt](../events/review-0005.yaml) and [parent completion](../events/review-complete-0006.yaml) remain immutable. No unresolved consumed finding or implementation question. Fresh exact-source review is required; acceptance and integration remain pending.
+
+## Final integrated launch recovery
+
+The independent review review-0023 reported FAILURE for the documented and regression launch policy. Fix fix-0026 produced a066cfaf0f4fcca630fc390b16382de1fa22c205; tree eddc58537bbf2ef5d5bf08d72d8b206d86dc7421. The parent passed 15 actual CLI operations and confirmed fixer shutdown. No new verdict is implied. Retain previous finish history and require a fresh review.

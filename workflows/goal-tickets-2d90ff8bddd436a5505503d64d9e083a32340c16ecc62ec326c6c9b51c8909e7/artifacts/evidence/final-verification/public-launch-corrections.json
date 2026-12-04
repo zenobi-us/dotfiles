@@ -1,0 +1,67 @@
+{
+  "checks": [
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/artifacts/evidence/final-verification/public-cli-30.mjs"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "stdout": "Actual setup created the missing domain anchor; setup and reopen preserved authored context and domain bytes.\n",
+      "stderr": "",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/artifacts/evidence/final-verification/public-cli-31.mjs"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "stdout": "Actual story create/revision preserves authored prefix and metadata; actual workspace recognises the produced story.\n",
+      "stderr": "",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/artifacts/evidence/final-verification/public-cli-32.mjs"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "stdout": "{\"status\":\"passed\",\"explicit_workspace_recognition\":true,\"exact_creation\":true,\"prefix_and_metadata_preserved\":true,\"unicode_and_source_preserved\":true,\"current_preflight_noop\":true}\n",
+      "stderr": "",
+      "exit_code": 0
+    }
+  ],
+  "scope": "Only verification launches changed for 29,31,32. Permanent workspace regression repair remains scoped to ticket 30.",
+  "probes": [
+    {
+      "kind": "artifact",
+      "ref": "artifacts/evidence/final-verification/public-cli-30.mjs",
+      "sha256": "920c0c540e199e830828428d49355139d85bb8786a729999f4d50137ee7fa1e3",
+      "bytes": 1709,
+      "media_type": "text/javascript"
+    },
+    {
+      "kind": "artifact",
+      "ref": "artifacts/evidence/final-verification/public-cli-31.mjs",
+      "sha256": "216e304fbb225b291400d624732916583bce5abe7b52eae6610877e2341365c9",
+      "bytes": 1866,
+      "media_type": "text/javascript"
+    },
+    {
+      "kind": "artifact",
+      "ref": "artifacts/evidence/final-verification/public-cli-32.mjs",
+      "sha256": "0af7cc36f36b2898f9ab64bf6e34e8e1975698a5ec09469e86e322f70b595841",
+      "bytes": 2313,
+      "media_type": "text/javascript"
+    }
+  ]
+}

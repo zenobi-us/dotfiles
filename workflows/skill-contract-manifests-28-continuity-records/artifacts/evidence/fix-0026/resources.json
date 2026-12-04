@@ -1,0 +1,65 @@
+{
+  "observation": {
+    "schemaVersion": "muxer-resources/v2",
+    "runId": "5c49981f-ae64-41d2-9bf2-4c44a4733da7",
+    "observedAt": "2026-12-04T15:43:11.441Z",
+    "processes": [
+      {
+        "pid": 2756059,
+        "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+        "startTicks": "48781848",
+        "command": "omp",
+        "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-28-continuity-records-final-launch",
+        "state": "running"
+      },
+      {
+        "pid": 2757617,
+        "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+        "startTicks": "48790421",
+        "command": "omp daemon brok",
+        "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-28-continuity-records-final-launch",
+        "state": "running"
+      },
+      {
+        "pid": 2757643,
+        "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+        "startTicks": "48790426",
+        "command": "omp",
+        "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-28-continuity-records-final-launch",
+        "state": "running"
+      },
+      {
+        "pid": 2758521,
+        "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+        "startTicks": "48793252",
+        "command": "omp",
+        "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-28-continuity-records-final-launch",
+        "state": "running"
+      },
+      {
+        "pid": 2762565,
+        "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+        "startTicks": "48806509",
+        "command": "bun",
+        "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-28-continuity-records-final-launch",
+        "state": "running"
+      }
+    ],
+    "shutdown": "pending"
+  },
+  "note": "Shutdown remains pending while the current child and its tool runtime are live. No raw signals or broad shutdown were issued. omp daemon --help returned launch help, not a scoped broker stop interface. Parent owns normal child pane closure and fresh shutdown observation.",
+  "pendingBroker": {
+    "pid": 2757617,
+    "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+    "startTicks": "48790421",
+    "command": "omp daemon brok",
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-28-continuity-records-final-launch",
+    "state": "running"
+  },
+  "runId": "5c49981f-ae64-41d2-9bf2-4c44a4733da7",
+  "operationId": "5c49981f-ae64-41d2-9bf2-4c44a4733da7",
+  "nativeSessionId": "01a241b5-839d-7529-a7c0-6ced82812fa2",
+  "pane": "t3xc",
+  "startedServices": [],
+  "rawSignalsSent": false
+}

@@ -1,0 +1,520 @@
+{
+  "assertions": [
+    "exact read bytes: review.json",
+    "exact read bytes: promise.json",
+    "exact read bytes: approved-change.json",
+    "review and promise creation verify evidence; suggestions preserve story bytes",
+    "separate missing/mismatched approval refused; matching approved record created",
+    "previous FAIL review and authored source remain byte-identical after recording",
+    "missing/future identity, reserved alias, false PASS, stale and foreign-family evidence refuse without changing bytes",
+    "conversion, upgrade and overwrite refuse without changing prior FAIL review or story",
+    "raw large-number and negative-zero tokens preserved on read and creation",
+    "public manifest validation and all three family resolutions pass"
+  ],
+  "checks": [
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-28-continuity-records-final-launch/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/scripts/router.ts",
+        "read",
+        "review.json"
+      ],
+      "cwd": "/tmp/continuity-fix-0026-6ZKS4O",
+      "exit_code": 0,
+      "stdout": "{\n  \"schemaVersion\": \"continuity-review/v1\",\n  \"boundary\": \"Ava death and later appearance, fixture only\",\n  \"sources\": [\n    {\n      \"path\": \"story.md\",\n      \"sha256\": \"445636268023d55ed5fd8341c3c8d954e0fb6c10b2b71f0e2ffdf84e351e305f\"\n    }\n  ],\n  \"chronology\": [\n    \"2040-01-01: Ava dies.\",\n    \"2040-01-02: Ava appears; no recording is stated.\"\n  ],\n  \"findings\": [\n    {\n      \"severity\": \"critical\",\n      \"conflict\": \"Ava acts after her dated death.\",\n      \"evidence\": [\n        \"story.md#death\",\n        \"story.md#return\"\n      ],\n      \"impact\": \"The appearance breaks chronology.\",\n      \"correction\": \"Identify the later appearance as a recording, if the story owner approves.\",\n      \"uncertainty\": \"No scene exception is stated.\",\n      \"decisionOwner\": \"Story owner\",\n      \"status\": \"open\"\n    }\n  ],\n  \"acceptedConflicts\": [],\n  \"openDecisions\": [\n    \"Story owner must approve scene type.\"\n  ],\n  \"followUp\": [\n    \"Review the recording explanation after approval.\"\n  ],\n  \"verdict\": \"FAIL\"\n}\n",
+      "stderr": "",
+      "expected_exit": 0
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-28-continuity-records-final-launch/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/scripts/router.ts",
+        "read",
+        "promise.json"
+      ],
+      "cwd": "/tmp/continuity-fix-0026-6ZKS4O",
+      "exit_code": 0,
+      "stdout": "{\n  \"schemaVersion\": \"promise-reveal-record/v1\",\n  \"promise\": \"Why does Ava appear after death?\",\n  \"location\": \"story.md#return\",\n  \"whoKnows\": [\n    \"Archivist\"\n  ],\n  \"whoSuspects\": [],\n  \"wrongBelief\": [\n    \"Visitor thinks Ava survived.\"\n  ],\n  \"readerKnowledge\": \"The death is shown; the recording is not yet identified.\",\n  \"plannedReveal\": \"Identify the recording.\",\n  \"revealCondition\": \"The visitor inspects its timestamp.\",\n  \"changedPressure\": \"The visitor must act without Ava.\",\n  \"state\": \"unresolved\",\n  \"evidence\": [\n    {\n      \"path\": \"story.md\",\n      \"sha256\": \"445636268023d55ed5fd8341c3c8d954e0fb6c10b2b71f0e2ffdf84e351e305f\"\n    }\n  ]\n}\n",
+      "stderr": "",
+      "expected_exit": 0
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-28-continuity-records-final-launch/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/scripts/router.ts",
+        "read",
+        "approved-change.json"
+      ],
+      "cwd": "/tmp/continuity-fix-0026-6ZKS4O",
+      "exit_code": 0,
+      "stdout": "{\n  \"schemaVersion\": \"continuity-approved-change/v1\",\n  \"review\": {\n    \"path\": \"review.json\",\n    \"sha256\": \"d12b2c97f014fc63ea9027975891440d0e4b26d2247b3456fb16fbee3af02c6f\"\n  },\n  \"finding\": 0,\n  \"authority\": \"Story owner\",\n  \"decision\": \"Fixture owner approves recording explanation\",\n  \"chronology\": \"Death and appearance dates remain unchanged.\",\n  \"correction\": \"Identify the appearance as a recording.\",\n  \"changes\": [\n    {\n      \"before\": {\n        \"path\": \"story.md\",\n        \"sha256\": \"445636268023d55ed5fd8341c3c8d954e0fb6c10b2b71f0e2ffdf84e351e305f\"\n      },\n      \"after\": {\n        \"path\": \"after.md\",\n        \"sha256\": \"42b10491592113fe522076640aa25fbf5bbf744ae33cd15d05a3697ad1b4f89b\"\n      }\n    }\n  ]\n}\n",
+      "stderr": "",
+      "expected_exit": 0
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-28-continuity-records-final-launch/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/scripts/router.ts",
+        "record",
+        "review.json",
+        "prior-review.json"
+      ],
+      "cwd": "/tmp/continuity-fix-0026-6ZKS4O",
+      "exit_code": 0,
+      "stdout": "{\"created\":\"prior-review.json\",\"contract\":\"continuity-review/v1\"}\n",
+      "stderr": "",
+      "expected_exit": 0
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-28-continuity-records-final-launch/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/scripts/router.ts",
+        "record",
+        "promise.json",
+        "recorded-promise.json"
+      ],
+      "cwd": "/tmp/continuity-fix-0026-6ZKS4O",
+      "exit_code": 0,
+      "stdout": "{\"created\":\"recorded-promise.json\",\"contract\":\"promise-reveal-record/v1\"}\n",
+      "stderr": "",
+      "expected_exit": 0
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "mq",
+        "--allow-http-import",
+        "-I",
+        "raw",
+        "-F",
+        "raw",
+        "import \"github.com/harehare/okf.mq\" | gsub(\"Ava speaks\", \"A recording of Ava speaks\")",
+        "story.md",
+        "-o",
+        "story.md"
+      ],
+      "cwd": "/tmp/continuity-fix-0026-6ZKS4O",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "expected_exit": 0
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-28-continuity-records-final-launch/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/scripts/router.ts",
+        "record",
+        "change-draft.json",
+        "refused.json"
+      ],
+      "cwd": "/tmp/continuity-fix-0026-6ZKS4O",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Unsupported operation or contract. Immutable records have no conversion path.\n",
+      "expected_exit": 1
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-28-continuity-records-final-launch/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/scripts/router.ts",
+        "record-change",
+        "change-draft.json",
+        "refused.json"
+      ],
+      "cwd": "/tmp/continuity-fix-0026-6ZKS4O",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Recording requires separate matching caller authority and decision.\n",
+      "expected_exit": 1
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-28-continuity-records-final-launch/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/scripts/router.ts",
+        "record-change",
+        "change-draft.json",
+        "refused.json",
+        "--authority",
+        "Other owner",
+        "--decision",
+        "fixture approval"
+      ],
+      "cwd": "/tmp/continuity-fix-0026-6ZKS4O",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Recording requires separate matching caller authority and decision.\n",
+      "expected_exit": 1
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-28-continuity-records-final-launch/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/scripts/router.ts",
+        "record-change",
+        "change-draft.json",
+        "refused.json",
+        "--authority",
+        "Story owner",
+        "--decision",
+        "other approval"
+      ],
+      "cwd": "/tmp/continuity-fix-0026-6ZKS4O",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Recording requires separate matching caller authority and decision.\n",
+      "expected_exit": 1
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-28-continuity-records-final-launch/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/scripts/router.ts",
+        "record-change",
+        "change-draft.json",
+        "approved.json",
+        "--authority",
+        "Story owner",
+        "--decision",
+        "fixture approval"
+      ],
+      "cwd": "/tmp/continuity-fix-0026-6ZKS4O",
+      "exit_code": 0,
+      "stdout": "{\"created\":\"approved.json\",\"contract\":\"continuity-approved-change/v1\"}\n",
+      "stderr": "",
+      "expected_exit": 0
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-28-continuity-records-final-launch/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/scripts/router.ts",
+        "record",
+        "unsafe-0.json",
+        "refused.json"
+      ],
+      "cwd": "/tmp/continuity-fix-0026-6ZKS4O",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Unsupported explicit identity; prose is not a legacy detector.\n",
+      "expected_exit": 1
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-28-continuity-records-final-launch/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/scripts/router.ts",
+        "record",
+        "unsafe-1.json",
+        "refused.json"
+      ],
+      "cwd": "/tmp/continuity-fix-0026-6ZKS4O",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Unsupported explicit identity; prose is not a legacy detector.\n",
+      "expected_exit": 1
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-28-continuity-records-final-launch/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/scripts/router.ts",
+        "record",
+        "unsafe-2.json",
+        "refused.json"
+      ],
+      "cwd": "/tmp/continuity-fix-0026-6ZKS4O",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Unsupported reserved identity field.\n",
+      "expected_exit": 1
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-28-continuity-records-final-launch/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/scripts/router.ts",
+        "record",
+        "unsafe-3.json",
+        "refused.json"
+      ],
+      "cwd": "/tmp/continuity-fix-0026-6ZKS4O",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Open major conflicts cannot pass.\n",
+      "expected_exit": 1
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-28-continuity-records-final-launch/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/scripts/router.ts",
+        "record",
+        "unsafe-4.json",
+        "refused.json"
+      ],
+      "cwd": "/tmp/continuity-fix-0026-6ZKS4O",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Evidence checksum mismatch: story.md\n",
+      "expected_exit": 1
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-28-continuity-records-final-launch/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/scripts/router.ts",
+        "record",
+        "unsafe-5.json",
+        "refused.json"
+      ],
+      "cwd": "/tmp/continuity-fix-0026-6ZKS4O",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Evidence checksum mismatch: story.md\n",
+      "expected_exit": 1
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-28-continuity-records-final-launch/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/scripts/router.ts",
+        "record",
+        "unsafe-6.json",
+        "refused.json"
+      ],
+      "cwd": "/tmp/continuity-fix-0026-6ZKS4O",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Evidence checksum mismatch: story.md\n",
+      "expected_exit": 1
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-28-continuity-records-final-launch/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/scripts/router.ts",
+        "convert",
+        "prior-review.json",
+        "prior-review.json"
+      ],
+      "cwd": "/tmp/continuity-fix-0026-6ZKS4O",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Unsupported operation or contract. Immutable records have no conversion path.\n",
+      "expected_exit": 1
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-28-continuity-records-final-launch/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/scripts/router.ts",
+        "upgrade",
+        "prior-review.json",
+        "prior-review.json"
+      ],
+      "cwd": "/tmp/continuity-fix-0026-6ZKS4O",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Unsupported operation or contract. Immutable records have no conversion path.\n",
+      "expected_exit": 1
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-28-continuity-records-final-launch/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/scripts/router.ts",
+        "record",
+        "prior-review.json",
+        "prior-review.json"
+      ],
+      "cwd": "/tmp/continuity-fix-0026-6ZKS4O",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Evidence checksum mismatch: story.md\n",
+      "expected_exit": 1
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-28-continuity-records-final-launch/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/scripts/router.ts",
+        "read",
+        "precise.json"
+      ],
+      "cwd": "/tmp/continuity-fix-0026-6ZKS4O",
+      "exit_code": 0,
+      "stdout": "{\n  \"schemaVersion\": \"continuity-review/v1\",\n  \"boundary\": \"Ava death and later appearance, fixture only\",\n  \"sources\": [\n    {\n      \"path\": \"story.md\",\n      \"sha256\": \"445636268023d55ed5fd8341c3c8d954e0fb6c10b2b71f0e2ffdf84e351e305f\"\n    }\n  ],\n  \"chronology\": [\n    \"2040-01-01: Ava dies.\",\n    \"2040-01-02: Ava appears; no recording is stated.\"\n  ],\n  \"findings\": [\n    {\n      \"severity\": \"critical\",\n      \"conflict\": \"Ava acts after her dated death.\",\n      \"evidence\": [\n        \"story.md#death\",\n        \"story.md#return\"\n      ],\n      \"impact\": \"The appearance breaks chronology.\",\n      \"correction\": \"Identify the later appearance as a recording, if the story owner approves.\",\n      \"uncertainty\": \"No scene exception is stated.\",\n      \"decisionOwner\": \"Story owner\",\n      \"status\": \"open\"\n    }\n  ],\n  \"acceptedConflicts\": [],\n  \"openDecisions\": [\n    \"Story owner must approve scene type.\"\n  ],\n  \"followUp\": [\n    \"Review the recording explanation after approval.\"\n  ],\n  \"verdict\": \"FAIL\"\n,\"authoredNumber\":9007199254740993,\"negativeZero\":-0}\n",
+      "stderr": "",
+      "expected_exit": 0
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-28-continuity-records-final-launch/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/scripts/router.ts",
+        "record",
+        "precise.json",
+        "precise-record.json"
+      ],
+      "cwd": "/tmp/continuity-fix-0026-6ZKS4O",
+      "exit_code": 0,
+      "stdout": "{\"created\":\"precise-record.json\",\"contract\":\"continuity-review/v1\"}\n",
+      "stderr": "",
+      "expected_exit": 0
+    },
+    {
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-28-continuity-records-final-launch/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-28-continuity-records-final-launch",
+      "exit_code": 0,
+      "stdout": "{\n  \"manifest\": {\n    \"schemaVersion\": \"skill-contract-manifest/v1\",\n    \"produces\": [\n      \"continuity-review/v1\",\n      \"promise-reveal-record/v1\",\n      \"continuity-approved-change/v1\"\n    ],\n    \"accepts\": [\n      \"continuity-review/v1\",\n      \"promise-reveal-record/v1\",\n      \"continuity-approved-change/v1\"\n    ],\n    \"contracts\": {\n      \"continuity-review/v1\": \"file:references/continuity-review-v1.schema.json\",\n      \"promise-reveal-record/v1\": \"file:references/promise-reveal-record-v1.schema.json\",\n      \"continuity-approved-change/v1\": \"file:references/continuity-approved-change-v1.schema.json\"\n    },\n    \"upgrades\": []\n  },\n  \"definitions\": {\n    \"continuity-review/v1\": {\n      \"reference\": \"file:references/continuity-review-v1.schema.json\",\n      \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-28-continuity-records-final-launch/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/references/continuity-review-v1.schema.json\",\n      \"content\": \"{\\n  \\\"$schema\\\": \\\"http://json-schema.org/draft-07/schema#\\\",\\n  \\\"type\\\": \\\"object\\\",\\n  \\\"required\\\": [\\n    \\\"schemaVersion\\\",\\n    \\\"boundary\\\",\\n    \\\"sources\\\",\\n    \\\"chronology\\\",\\n    \\\"findings\\\",\\n    \\\"acceptedConflicts\\\",\\n    \\\"openDecisions\\\",\\n    \\\"followUp\\\",\\n    \\\"verdict\\\"\\n  ],\\n  \\\"properties\\\": {\\n    \\\"schemaVersion\\\": {\\n      \\\"const\\\": \\\"continuity-review/v1\\\"\\n    },\\n    \\\"boundary\\\": {\\n      \\\"type\\\": \\\"string\\\",\\n      \\\"minLength\\\": 1,\\n      \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n    },\\n    \\\"sources\\\": {\\n      \\\"type\\\": \\\"array\\\",\\n      \\\"items\\\": {\\n        \\\"type\\\": \\\"object\\\",\\n        \\\"required\\\": [\\n          \\\"path\\\",\\n          \\\"sha256\\\"\\n        ],\\n        \\\"properties\\\": {\\n          \\\"path\\\": {\\n            \\\"type\\\": \\\"string\\\",\\n            \\\"minLength\\\": 1,\\n            \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n          },\\n          \\\"sha256\\\": {\\n            \\\"type\\\": \\\"string\\\",\\n            \\\"pattern\\\": \\\"^[a-f0-9]{64}$\\\"\\n          }\\n        },\\n        \\\"additionalProperties\\\": false\\n      },\\n      \\\"minItems\\\": 1\\n    },\\n    \\\"chronology\\\": {\\n      \\\"type\\\": \\\"array\\\",\\n      \\\"items\\\": {\\n        \\\"type\\\": \\\"string\\\",\\n        \\\"minLength\\\": 1,\\n        \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n      }\\n    },\\n    \\\"findings\\\": {\\n      \\\"type\\\": \\\"array\\\",\\n      \\\"items\\\": {\\n        \\\"type\\\": \\\"object\\\",\\n        \\\"required\\\": [\\n          \\\"severity\\\",\\n          \\\"conflict\\\",\\n          \\\"evidence\\\",\\n          \\\"impact\\\",\\n          \\\"correction\\\",\\n          \\\"uncertainty\\\",\\n          \\\"decisionOwner\\\",\\n          \\\"status\\\"\\n        ],\\n        \\\"properties\\\": {\\n          \\\"conflict\\\": {\\n            \\\"type\\\": \\\"string\\\",\\n            \\\"minLength\\\": 1,\\n            \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n          },\\n          \\\"impact\\\": {\\n            \\\"type\\\": \\\"string\\\",\\n            \\\"minLength\\\": 1,\\n            \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n          },\\n          \\\"correction\\\": {\\n            \\\"type\\\": \\\"string\\\",\\n            \\\"minLength\\\": 1,\\n            \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n          },\\n          \\\"uncertainty\\\": {\\n            \\\"type\\\": \\\"string\\\",\\n            \\\"minLength\\\": 1,\\n            \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n          },\\n          \\\"decisionOwner\\\": {\\n            \\\"type\\\": \\\"string\\\",\\n            \\\"minLength\\\": 1,\\n            \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n          },\\n          \\\"severity\\\": {\\n            \\\"enum\\\": [\\n              \\\"critical\\\",\\n              \\\"high\\\",\\n              \\\"medium\\\",\\n              \\\"low\\\"\\n            ]\\n          },\\n          \\\"status\\\": {\\n            \\\"enum\\\": [\\n              \\\"open\\\",\\n              \\\"resolved\\\",\\n              \\\"accepted-conflict\\\",\\n              \\\"blocked\\\"\\n            ]\\n          },\\n          \\\"evidence\\\": {\\n            \\\"type\\\": \\\"array\\\",\\n            \\\"items\\\": {\\n              \\\"type\\\": \\\"string\\\",\\n              \\\"minLength\\\": 1,\\n              \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n            },\\n            \\\"minItems\\\": 1\\n          }\\n        },\\n        \\\"additionalProperties\\\": true\\n      }\\n    },\\n    \\\"acceptedConflicts\\\": {\\n      \\\"type\\\": \\\"array\\\",\\n      \\\"items\\\": {\\n        \\\"type\\\": \\\"string\\\",\\n        \\\"minLength\\\": 1,\\n        \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n      }\\n    },\\n    \\\"openDecisions\\\": {\\n      \\\"type\\\": \\\"array\\\",\\n      \\\"items\\\": {\\n        \\\"type\\\": \\\"string\\\",\\n        \\\"minLength\\\": 1,\\n        \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n      }\\n    },\\n    \\\"followUp\\\": {\\n      \\\"type\\\": \\\"array\\\",\\n      \\\"items\\\": {\\n        \\\"type\\\": \\\"string\\\",\\n        \\\"minLength\\\": 1,\\n        \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n      }\\n    },\\n    \\\"verdict\\\": {\\n      \\\"enum\\\": [\\n        \\\"PASS\\\",\\n        \\\"PASS WITH OPEN QUESTIONS\\\",\\n        \\\"FAIL\\\",\\n        \\\"BLOCKED\\\"\\n      ]\\n    }\\n  },\\n  \\\"additionalProperties\\\": true\\n}\\n\"\n    },\n    \"promise-reveal-record/v1\": {\n      \"reference\": \"file:references/promise-reveal-record-v1.schema.json\",\n      \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-28-continuity-records-final-launch/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/references/promise-reveal-record-v1.schema.json\",\n      \"content\": \"{\\n  \\\"$schema\\\": \\\"http://json-schema.org/draft-07/schema#\\\",\\n  \\\"type\\\": \\\"object\\\",\\n  \\\"required\\\": [\\n    \\\"schemaVersion\\\",\\n    \\\"promise\\\",\\n    \\\"location\\\",\\n    \\\"plannedReveal\\\",\\n    \\\"revealCondition\\\",\\n    \\\"changedPressure\\\",\\n    \\\"readerKnowledge\\\",\\n    \\\"whoKnows\\\",\\n    \\\"whoSuspects\\\",\\n    \\\"wrongBelief\\\",\\n    \\\"state\\\",\\n    \\\"evidence\\\"\\n  ],\\n  \\\"properties\\\": {\\n    \\\"schemaVersion\\\": {\\n      \\\"const\\\": \\\"promise-reveal-record/v1\\\"\\n    },\\n    \\\"promise\\\": {\\n      \\\"type\\\": \\\"string\\\",\\n      \\\"minLength\\\": 1,\\n      \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n    },\\n    \\\"location\\\": {\\n      \\\"type\\\": \\\"string\\\",\\n      \\\"minLength\\\": 1,\\n      \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n    },\\n    \\\"plannedReveal\\\": {\\n      \\\"type\\\": \\\"string\\\",\\n      \\\"minLength\\\": 1,\\n      \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n    },\\n    \\\"revealCondition\\\": {\\n      \\\"type\\\": \\\"string\\\",\\n      \\\"minLength\\\": 1,\\n      \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n    },\\n    \\\"changedPressure\\\": {\\n      \\\"type\\\": \\\"string\\\",\\n      \\\"minLength\\\": 1,\\n      \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n    },\\n    \\\"readerKnowledge\\\": {\\n      \\\"type\\\": \\\"string\\\",\\n      \\\"minLength\\\": 1,\\n      \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n    },\\n    \\\"whoKnows\\\": {\\n      \\\"type\\\": \\\"array\\\",\\n      \\\"items\\\": {\\n        \\\"type\\\": \\\"string\\\",\\n        \\\"minLength\\\": 1,\\n        \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n      }\\n    },\\n    \\\"whoSuspects\\\": {\\n      \\\"type\\\": \\\"array\\\",\\n      \\\"items\\\": {\\n        \\\"type\\\": \\\"string\\\",\\n        \\\"minLength\\\": 1,\\n        \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n      }\\n    },\\n    \\\"wrongBelief\\\": {\\n      \\\"type\\\": \\\"array\\\",\\n      \\\"items\\\": {\\n        \\\"type\\\": \\\"string\\\",\\n        \\\"minLength\\\": 1,\\n        \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n      }\\n    },\\n    \\\"state\\\": {\\n      \\\"enum\\\": [\\n        \\\"delivered\\\",\\n        \\\"delayed\\\",\\n        \\\"unresolved\\\"\\n      ]\\n    },\\n    \\\"evidence\\\": {\\n      \\\"type\\\": \\\"array\\\",\\n      \\\"items\\\": {\\n        \\\"type\\\": \\\"object\\\",\\n        \\\"required\\\": [\\n          \\\"path\\\",\\n          \\\"sha256\\\"\\n        ],\\n        \\\"properties\\\": {\\n          \\\"path\\\": {\\n            \\\"type\\\": \\\"string\\\",\\n            \\\"minLength\\\": 1,\\n            \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n          },\\n          \\\"sha256\\\": {\\n            \\\"type\\\": \\\"string\\\",\\n            \\\"pattern\\\": \\\"^[a-f0-9]{64}$\\\"\\n          }\\n        },\\n        \\\"additionalProperties\\\": false\\n      },\\n      \\\"minItems\\\": 1\\n    }\\n  },\\n  \\\"additionalProperties\\\": true\\n}\\n\"\n    },\n    \"continuity-approved-change/v1\": {\n      \"reference\": \"file:references/continuity-approved-change-v1.schema.json\",\n      \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-28-continuity-records-final-launch/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/references/continuity-approved-change-v1.schema.json\",\n      \"content\": \"{\\n  \\\"$schema\\\": \\\"http://json-schema.org/draft-07/schema#\\\",\\n  \\\"type\\\": \\\"object\\\",\\n  \\\"required\\\": [\\n    \\\"schemaVersion\\\",\\n    \\\"review\\\",\\n    \\\"finding\\\",\\n    \\\"authority\\\",\\n    \\\"decision\\\",\\n    \\\"chronology\\\",\\n    \\\"correction\\\",\\n    \\\"changes\\\"\\n  ],\\n  \\\"properties\\\": {\\n    \\\"schemaVersion\\\": {\\n      \\\"const\\\": \\\"continuity-approved-change/v1\\\"\\n    },\\n    \\\"review\\\": {\\n      \\\"type\\\": \\\"object\\\",\\n      \\\"required\\\": [\\n        \\\"path\\\",\\n        \\\"sha256\\\"\\n      ],\\n      \\\"properties\\\": {\\n        \\\"path\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"minLength\\\": 1,\\n          \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n        },\\n        \\\"sha256\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"pattern\\\": \\\"^[a-f0-9]{64}$\\\"\\n        }\\n      },\\n      \\\"additionalProperties\\\": false\\n    },\\n    \\\"finding\\\": {\\n      \\\"type\\\": \\\"integer\\\",\\n      \\\"minimum\\\": 0\\n    },\\n    \\\"authority\\\": {\\n      \\\"type\\\": \\\"string\\\",\\n      \\\"minLength\\\": 1,\\n      \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n    },\\n    \\\"decision\\\": {\\n      \\\"type\\\": \\\"string\\\",\\n      \\\"minLength\\\": 1,\\n      \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n    },\\n    \\\"chronology\\\": {\\n      \\\"type\\\": \\\"string\\\",\\n      \\\"minLength\\\": 1,\\n      \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n    },\\n    \\\"correction\\\": {\\n      \\\"type\\\": \\\"string\\\",\\n      \\\"minLength\\\": 1,\\n      \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n    },\\n    \\\"changes\\\": {\\n      \\\"type\\\": \\\"array\\\",\\n      \\\"items\\\": {\\n        \\\"type\\\": \\\"object\\\",\\n        \\\"required\\\": [\\n          \\\"before\\\",\\n          \\\"after\\\"\\n        ],\\n        \\\"properties\\\": {\\n          \\\"before\\\": {\\n            \\\"type\\\": \\\"object\\\",\\n            \\\"required\\\": [\\n              \\\"path\\\",\\n              \\\"sha256\\\"\\n            ],\\n            \\\"properties\\\": {\\n              \\\"path\\\": {\\n                \\\"type\\\": \\\"string\\\",\\n                \\\"minLength\\\": 1,\\n                \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n              },\\n              \\\"sha256\\\": {\\n                \\\"type\\\": \\\"string\\\",\\n                \\\"pattern\\\": \\\"^[a-f0-9]{64}$\\\"\\n              }\\n            },\\n            \\\"additionalProperties\\\": false\\n          },\\n          \\\"after\\\": {\\n            \\\"type\\\": \\\"object\\\",\\n            \\\"required\\\": [\\n              \\\"path\\\",\\n              \\\"sha256\\\"\\n            ],\\n            \\\"properties\\\": {\\n              \\\"path\\\": {\\n                \\\"type\\\": \\\"string\\\",\\n                \\\"minLength\\\": 1,\\n                \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n              },\\n              \\\"sha256\\\": {\\n                \\\"type\\\": \\\"string\\\",\\n                \\\"pattern\\\": \\\"^[a-f0-9]{64}$\\\"\\n              }\\n            },\\n            \\\"additionalProperties\\\": false\\n          }\\n        },\\n        \\\"additionalProperties\\\": false\\n      },\\n      \\\"minItems\\\": 1\\n    }\\n  },\\n  \\\"additionalProperties\\\": true\\n}\\n\"\n    }\n  },\n  \"procedures\": []\n}\n",
+      "stderr": "",
+      "expected_exit": 0
+    },
+    {
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "resolve",
+        "--skill",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-28-continuity-records-final-launch/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper",
+        "--contract",
+        "continuity-review/v1"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-28-continuity-records-final-launch",
+      "exit_code": 0,
+      "stdout": "{\n  \"reference\": \"file:references/continuity-review-v1.schema.json\",\n  \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-28-continuity-records-final-launch/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/references/continuity-review-v1.schema.json\",\n  \"content\": \"{\\n  \\\"$schema\\\": \\\"http://json-schema.org/draft-07/schema#\\\",\\n  \\\"type\\\": \\\"object\\\",\\n  \\\"required\\\": [\\n    \\\"schemaVersion\\\",\\n    \\\"boundary\\\",\\n    \\\"sources\\\",\\n    \\\"chronology\\\",\\n    \\\"findings\\\",\\n    \\\"acceptedConflicts\\\",\\n    \\\"openDecisions\\\",\\n    \\\"followUp\\\",\\n    \\\"verdict\\\"\\n  ],\\n  \\\"properties\\\": {\\n    \\\"schemaVersion\\\": {\\n      \\\"const\\\": \\\"continuity-review/v1\\\"\\n    },\\n    \\\"boundary\\\": {\\n      \\\"type\\\": \\\"string\\\",\\n      \\\"minLength\\\": 1,\\n      \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n    },\\n    \\\"sources\\\": {\\n      \\\"type\\\": \\\"array\\\",\\n      \\\"items\\\": {\\n        \\\"type\\\": \\\"object\\\",\\n        \\\"required\\\": [\\n          \\\"path\\\",\\n          \\\"sha256\\\"\\n        ],\\n        \\\"properties\\\": {\\n          \\\"path\\\": {\\n            \\\"type\\\": \\\"string\\\",\\n            \\\"minLength\\\": 1,\\n            \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n          },\\n          \\\"sha256\\\": {\\n            \\\"type\\\": \\\"string\\\",\\n            \\\"pattern\\\": \\\"^[a-f0-9]{64}$\\\"\\n          }\\n        },\\n        \\\"additionalProperties\\\": false\\n      },\\n      \\\"minItems\\\": 1\\n    },\\n    \\\"chronology\\\": {\\n      \\\"type\\\": \\\"array\\\",\\n      \\\"items\\\": {\\n        \\\"type\\\": \\\"string\\\",\\n        \\\"minLength\\\": 1,\\n        \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n      }\\n    },\\n    \\\"findings\\\": {\\n      \\\"type\\\": \\\"array\\\",\\n      \\\"items\\\": {\\n        \\\"type\\\": \\\"object\\\",\\n        \\\"required\\\": [\\n          \\\"severity\\\",\\n          \\\"conflict\\\",\\n          \\\"evidence\\\",\\n          \\\"impact\\\",\\n          \\\"correction\\\",\\n          \\\"uncertainty\\\",\\n          \\\"decisionOwner\\\",\\n          \\\"status\\\"\\n        ],\\n        \\\"properties\\\": {\\n          \\\"conflict\\\": {\\n            \\\"type\\\": \\\"string\\\",\\n            \\\"minLength\\\": 1,\\n            \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n          },\\n          \\\"impact\\\": {\\n            \\\"type\\\": \\\"string\\\",\\n            \\\"minLength\\\": 1,\\n            \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n          },\\n          \\\"correction\\\": {\\n            \\\"type\\\": \\\"string\\\",\\n            \\\"minLength\\\": 1,\\n            \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n          },\\n          \\\"uncertainty\\\": {\\n            \\\"type\\\": \\\"string\\\",\\n            \\\"minLength\\\": 1,\\n            \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n          },\\n          \\\"decisionOwner\\\": {\\n            \\\"type\\\": \\\"string\\\",\\n            \\\"minLength\\\": 1,\\n            \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n          },\\n          \\\"severity\\\": {\\n            \\\"enum\\\": [\\n              \\\"critical\\\",\\n              \\\"high\\\",\\n              \\\"medium\\\",\\n              \\\"low\\\"\\n            ]\\n          },\\n          \\\"status\\\": {\\n            \\\"enum\\\": [\\n              \\\"open\\\",\\n              \\\"resolved\\\",\\n              \\\"accepted-conflict\\\",\\n              \\\"blocked\\\"\\n            ]\\n          },\\n          \\\"evidence\\\": {\\n            \\\"type\\\": \\\"array\\\",\\n            \\\"items\\\": {\\n              \\\"type\\\": \\\"string\\\",\\n              \\\"minLength\\\": 1,\\n              \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n            },\\n            \\\"minItems\\\": 1\\n          }\\n        },\\n        \\\"additionalProperties\\\": true\\n      }\\n    },\\n    \\\"acceptedConflicts\\\": {\\n      \\\"type\\\": \\\"array\\\",\\n      \\\"items\\\": {\\n        \\\"type\\\": \\\"string\\\",\\n        \\\"minLength\\\": 1,\\n        \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n      }\\n    },\\n    \\\"openDecisions\\\": {\\n      \\\"type\\\": \\\"array\\\",\\n      \\\"items\\\": {\\n        \\\"type\\\": \\\"string\\\",\\n        \\\"minLength\\\": 1,\\n        \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n      }\\n    },\\n    \\\"followUp\\\": {\\n      \\\"type\\\": \\\"array\\\",\\n      \\\"items\\\": {\\n        \\\"type\\\": \\\"string\\\",\\n        \\\"minLength\\\": 1,\\n        \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n      }\\n    },\\n    \\\"verdict\\\": {\\n      \\\"enum\\\": [\\n        \\\"PASS\\\",\\n        \\\"PASS WITH OPEN QUESTIONS\\\",\\n        \\\"FAIL\\\",\\n        \\\"BLOCKED\\\"\\n      ]\\n    }\\n  },\\n  \\\"additionalProperties\\\": true\\n}\\n\"\n}\n",
+      "stderr": "",
+      "expected_exit": 0
+    },
+    {
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "resolve",
+        "--skill",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-28-continuity-records-final-launch/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper",
+        "--contract",
+        "promise-reveal-record/v1"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-28-continuity-records-final-launch",
+      "exit_code": 0,
+      "stdout": "{\n  \"reference\": \"file:references/promise-reveal-record-v1.schema.json\",\n  \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-28-continuity-records-final-launch/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/references/promise-reveal-record-v1.schema.json\",\n  \"content\": \"{\\n  \\\"$schema\\\": \\\"http://json-schema.org/draft-07/schema#\\\",\\n  \\\"type\\\": \\\"object\\\",\\n  \\\"required\\\": [\\n    \\\"schemaVersion\\\",\\n    \\\"promise\\\",\\n    \\\"location\\\",\\n    \\\"plannedReveal\\\",\\n    \\\"revealCondition\\\",\\n    \\\"changedPressure\\\",\\n    \\\"readerKnowledge\\\",\\n    \\\"whoKnows\\\",\\n    \\\"whoSuspects\\\",\\n    \\\"wrongBelief\\\",\\n    \\\"state\\\",\\n    \\\"evidence\\\"\\n  ],\\n  \\\"properties\\\": {\\n    \\\"schemaVersion\\\": {\\n      \\\"const\\\": \\\"promise-reveal-record/v1\\\"\\n    },\\n    \\\"promise\\\": {\\n      \\\"type\\\": \\\"string\\\",\\n      \\\"minLength\\\": 1,\\n      \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n    },\\n    \\\"location\\\": {\\n      \\\"type\\\": \\\"string\\\",\\n      \\\"minLength\\\": 1,\\n      \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n    },\\n    \\\"plannedReveal\\\": {\\n      \\\"type\\\": \\\"string\\\",\\n      \\\"minLength\\\": 1,\\n      \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n    },\\n    \\\"revealCondition\\\": {\\n      \\\"type\\\": \\\"string\\\",\\n      \\\"minLength\\\": 1,\\n      \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n    },\\n    \\\"changedPressure\\\": {\\n      \\\"type\\\": \\\"string\\\",\\n      \\\"minLength\\\": 1,\\n      \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n    },\\n    \\\"readerKnowledge\\\": {\\n      \\\"type\\\": \\\"string\\\",\\n      \\\"minLength\\\": 1,\\n      \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n    },\\n    \\\"whoKnows\\\": {\\n      \\\"type\\\": \\\"array\\\",\\n      \\\"items\\\": {\\n        \\\"type\\\": \\\"string\\\",\\n        \\\"minLength\\\": 1,\\n        \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n      }\\n    },\\n    \\\"whoSuspects\\\": {\\n      \\\"type\\\": \\\"array\\\",\\n      \\\"items\\\": {\\n        \\\"type\\\": \\\"string\\\",\\n        \\\"minLength\\\": 1,\\n        \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n      }\\n    },\\n    \\\"wrongBelief\\\": {\\n      \\\"type\\\": \\\"array\\\",\\n      \\\"items\\\": {\\n        \\\"type\\\": \\\"string\\\",\\n        \\\"minLength\\\": 1,\\n        \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n      }\\n    },\\n    \\\"state\\\": {\\n      \\\"enum\\\": [\\n        \\\"delivered\\\",\\n        \\\"delayed\\\",\\n        \\\"unresolved\\\"\\n      ]\\n    },\\n    \\\"evidence\\\": {\\n      \\\"type\\\": \\\"array\\\",\\n      \\\"items\\\": {\\n        \\\"type\\\": \\\"object\\\",\\n        \\\"required\\\": [\\n          \\\"path\\\",\\n          \\\"sha256\\\"\\n        ],\\n        \\\"properties\\\": {\\n          \\\"path\\\": {\\n            \\\"type\\\": \\\"string\\\",\\n            \\\"minLength\\\": 1,\\n            \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n          },\\n          \\\"sha256\\\": {\\n            \\\"type\\\": \\\"string\\\",\\n            \\\"pattern\\\": \\\"^[a-f0-9]{64}$\\\"\\n          }\\n        },\\n        \\\"additionalProperties\\\": false\\n      },\\n      \\\"minItems\\\": 1\\n    }\\n  },\\n  \\\"additionalProperties\\\": true\\n}\\n\"\n}\n",
+      "stderr": "",
+      "expected_exit": 0
+    },
+    {
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "resolve",
+        "--skill",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-28-continuity-records-final-launch/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper",
+        "--contract",
+        "continuity-approved-change/v1"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-28-continuity-records-final-launch",
+      "exit_code": 0,
+      "stdout": "{\n  \"reference\": \"file:references/continuity-approved-change-v1.schema.json\",\n  \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-28-continuity-records-final-launch/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/references/continuity-approved-change-v1.schema.json\",\n  \"content\": \"{\\n  \\\"$schema\\\": \\\"http://json-schema.org/draft-07/schema#\\\",\\n  \\\"type\\\": \\\"object\\\",\\n  \\\"required\\\": [\\n    \\\"schemaVersion\\\",\\n    \\\"review\\\",\\n    \\\"finding\\\",\\n    \\\"authority\\\",\\n    \\\"decision\\\",\\n    \\\"chronology\\\",\\n    \\\"correction\\\",\\n    \\\"changes\\\"\\n  ],\\n  \\\"properties\\\": {\\n    \\\"schemaVersion\\\": {\\n      \\\"const\\\": \\\"continuity-approved-change/v1\\\"\\n    },\\n    \\\"review\\\": {\\n      \\\"type\\\": \\\"object\\\",\\n      \\\"required\\\": [\\n        \\\"path\\\",\\n        \\\"sha256\\\"\\n      ],\\n      \\\"properties\\\": {\\n        \\\"path\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"minLength\\\": 1,\\n          \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n        },\\n        \\\"sha256\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"pattern\\\": \\\"^[a-f0-9]{64}$\\\"\\n        }\\n      },\\n      \\\"additionalProperties\\\": false\\n    },\\n    \\\"finding\\\": {\\n      \\\"type\\\": \\\"integer\\\",\\n      \\\"minimum\\\": 0\\n    },\\n    \\\"authority\\\": {\\n      \\\"type\\\": \\\"string\\\",\\n      \\\"minLength\\\": 1,\\n      \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n    },\\n    \\\"decision\\\": {\\n      \\\"type\\\": \\\"string\\\",\\n      \\\"minLength\\\": 1,\\n      \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n    },\\n    \\\"chronology\\\": {\\n      \\\"type\\\": \\\"string\\\",\\n      \\\"minLength\\\": 1,\\n      \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n    },\\n    \\\"correction\\\": {\\n      \\\"type\\\": \\\"string\\\",\\n      \\\"minLength\\\": 1,\\n      \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n    },\\n    \\\"changes\\\": {\\n      \\\"type\\\": \\\"array\\\",\\n      \\\"items\\\": {\\n        \\\"type\\\": \\\"object\\\",\\n        \\\"required\\\": [\\n          \\\"before\\\",\\n          \\\"after\\\"\\n        ],\\n        \\\"properties\\\": {\\n          \\\"before\\\": {\\n            \\\"type\\\": \\\"object\\\",\\n            \\\"required\\\": [\\n              \\\"path\\\",\\n              \\\"sha256\\\"\\n            ],\\n            \\\"properties\\\": {\\n              \\\"path\\\": {\\n                \\\"type\\\": \\\"string\\\",\\n                \\\"minLength\\\": 1,\\n                \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n              },\\n              \\\"sha256\\\": {\\n                \\\"type\\\": \\\"string\\\",\\n                \\\"pattern\\\": \\\"^[a-f0-9]{64}$\\\"\\n              }\\n            },\\n            \\\"additionalProperties\\\": false\\n          },\\n          \\\"after\\\": {\\n            \\\"type\\\": \\\"object\\\",\\n            \\\"required\\\": [\\n              \\\"path\\\",\\n              \\\"sha256\\\"\\n            ],\\n            \\\"properties\\\": {\\n              \\\"path\\\": {\\n                \\\"type\\\": \\\"string\\\",\\n                \\\"minLength\\\": 1,\\n                \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n              },\\n              \\\"sha256\\\": {\\n                \\\"type\\\": \\\"string\\\",\\n                \\\"pattern\\\": \\\"^[a-f0-9]{64}$\\\"\\n              }\\n            },\\n            \\\"additionalProperties\\\": false\\n          }\\n        },\\n        \\\"additionalProperties\\\": false\\n      },\\n      \\\"minItems\\\": 1\\n    }\\n  },\\n  \\\"additionalProperties\\\": true\\n}\\n\"\n}\n",
+      "stderr": "",
+      "expected_exit": 0
+    }
+  ],
+  "dependencyState": {
+    "before": {
+      "path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-28-continuity-records-final-launch/node_modules",
+      "stat": {
+        "inode": 27712542,
+        "mode": 16877
+      },
+      "entries": [],
+      "routerMode": 420
+    },
+    "after": {
+      "path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-28-continuity-records-final-launch/node_modules",
+      "stat": {
+        "inode": 27712542,
+        "mode": 16877
+      },
+      "entries": [],
+      "routerMode": 420
+    }
+  }
+}
