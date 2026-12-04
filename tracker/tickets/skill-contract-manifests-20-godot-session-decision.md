@@ -70,3 +70,8 @@ Ticket status remains `claimed`; this comment does not complete, merge, or publi
 ## Answer
 
 See the [approved documentation-only decision and acceptance checks](../../workflows/skill-contract-manifests-20-godot-session-decision/artifacts/evidence/implementation-0002/operator-decision-documentation-only-0002.md).
+
+## Worktree terminal finish
+
+- Integration: `84fdc56f3f8723a040ac8a47447fee4c3410cbb4` (squash; origin/master).
+- Terminal record: [Verified finish](../../workflows/skill-contract-manifests-20-godot-session-decision/events/finish-finished-0018.yaml).
