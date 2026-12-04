@@ -7,7 +7,7 @@ sequence: 34
 title: Adopt contracts in derived PR results
 triage: ready-for-agent
 type: enhancement
-work_status: "claimed"
+work_status: "completed"
 ---
 
 ## What to build
@@ -18,12 +18,12 @@ Implement this owner-specific slice under the existing initiative. Preserve its 
 
 ## Acceptance criteria
 
-- [ ] Inventory actual metadata, thread, and other script-derived result families, their consumers, validators, and authoritative owners.
-- [ ] Distinguish native GitHub responses from owned derived records. Preserve external response structure and reference its authority.
-- [ ] Update actual result producers and readers together, declare production and acceptance independently, and retain explicit historical readers where supported.
-- [ ] Exercise real metadata/thread operations using an isolated fixture or safe read-only repository. Reject unsupported owned inputs without mutating PR or review state.
-- [ ] Declare actual produced and accepted contracts independently. Resolve every declaration through the public manifest validator. Do not invent a competing shared or external definition.
-- [ ] Update the owning guidance and examples with the delivered behaviour. Keep ordinary prose and opaque assets exempt unless actual consumers rely on their structure.
+- [x] Inventory actual metadata, thread, and other script-derived result families, their consumers, validators, and authoritative owners.
+- [x] Distinguish native GitHub responses from owned derived records. Preserve external response structure and reference its authority.
+- [x] Update actual result producers and readers together, declare production and acceptance independently, and retain explicit historical readers where supported.
+- [x] Exercise real metadata/thread operations using an isolated fixture or safe read-only repository. Reject unsupported owned inputs without mutating PR or review state.
+- [x] Declare actual produced and accepted contracts independently. Resolve every declaration through the public manifest validator. Do not invent a competing shared or external definition.
+- [x] Update the owning guidance and examples with the delivered behaviour. Keep ordinary prose and opaque assets exempt unless actual consumers rely on their structure.
 
 ## Scope boundaries
 
