@@ -1,0 +1,57 @@
+{
+  "axis": "Spec",
+  "runId": "03c1aad4-5f6d-4fa6-beaa-6efd74cb8345",
+  "ack": {
+    "argv": [
+      "/home/zenobius/.omp/agent/bundles/agent-core/skills/result-delivery/scripts/router.ts",
+      "ack",
+      "--context",
+      "/var/home/zenobius/.local/state/result-delivery/runs/03c1aad4-5f6d-4fa6-beaa-6efd74cb8345/context.json",
+      "--sha256",
+      "294fe3aad1a033c2680bfebe95d7527c574b7c88e256eda4fff445c47625351c"
+    ],
+    "exit_code": 0,
+    "stdout": "{\"schemaVersion\":\"result-delivery/v2\",\"kind\":\"acknowledgement\",\"runId\":\"03c1aad4-5f6d-4fa6-beaa-6efd74cb8345\",\"operationId\":\"03c1aad4-5f6d-4fa6-beaa-6efd74cb8345\",\"sha256\":\"294fe3aad1a033c2680bfebe95d7527c574b7c88e256eda4fff445c47625351c\",\"ref\":\"file:///var/home/zenobius/.local/state/result-delivery/runs/03c1aad4-5f6d-4fa6-beaa-6efd74cb8345/result.json\",\"resultSchema\":\"worktree-review-axis/v1\"}\n",
+    "stderr": ""
+  },
+  "before": {
+    "argv": [
+      "/home/zenobius/.omp/agent/bundles/agent-core/skills/muxer-subagents/scripts/router.ts",
+      "resources",
+      "03c1aad4-5f6d-4fa6-beaa-6efd74cb8345"
+    ],
+    "exit_code": 1,
+    "stdout": "{\"schemaVersion\":\"muxer-resource-report/v2\",\"manifest\":{\"schemaVersion\":\"muxer-run/v2\",\"runId\":\"03c1aad4-5f6d-4fa6-beaa-6efd74cb8345\",\"muxer\":\"herdr-app\",\"agent\":\"omp\",\"target\":\"t3xq\",\"createdAt\":\"2026-12-04T16:43:38.594Z\",\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch\",\"operationId\":\"03c1aad4-5f6d-4fa6-beaa-6efd74cb8345\",\"parentRunId\":\"d9f2997d-6bde-48b2-87c9-feba3fe38ba8\"},\"resources\":{\"schemaVersion\":\"muxer-resources/v2\",\"runId\":\"03c1aad4-5f6d-4fa6-beaa-6efd74cb8345\",\"observedAt\":\"2026-12-04T16:47:37.247Z\",\"processes\":[{\"pid\":2890407,\"bootId\":\"5991de78-8389-4819-a4c0-3afc5e717e55\",\"startTicks\":\"49169504\",\"command\":\"omp\",\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch\",\"state\":\"running\"},{\"pid\":2896164,\"bootId\":\"5991de78-8389-4819-a4c0-3afc5e717e55\",\"startTicks\":\"49178952\",\"command\":\"omp\",\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch\",\"state\":\"running\"}],\"shutdown\":\"pending\"}}\n",
+    "stderr": ""
+  },
+  "close": {
+    "argv": [
+      "hc",
+      "kill",
+      "t3xq"
+    ],
+    "exit_code": 0,
+    "stdout": "{\"address\":\"t3xq\",\"argv\":[\"/usr/bin/zsh\",\"-ic\",\"\\\"$@\\\"; exec \\\"$0\\\" -i\",\"/usr/bin/zsh\",\"env\",\"MUXER_SUBAGENT_DEPTH=2\",\"XDG_STATE_HOME=/home/zenobius/.local/state\",\"RESULT_DELIVERY_CONTEXT=/var/home/zenobius/.local/state/result-delivery/runs/03c1aad4-5f6d-4fa6-beaa-6efd74cb8345/context.json\",\"MUXER_SUBAGENT_RUN_ID=03c1aad4-5f6d-4fa6-beaa-6efd74cb8345\",\"MUXER_SUBAGENT_ROLE=child\",\"MUXER_SUBAGENT_PARENT_RUN_ID=d9f2997d-6bde-48b2-87c9-feba3fe38ba8\",\"omp\",\"--\",\"@/home/zenobius/.local/state/muxer-subagents/runs/03c1aad4-5f6d-4fa6-beaa-6efd74cb8345/prompt.md\"],\"cols\":120,\"created_ms\":1796402618640,\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch\",\"die_with_parent\":false,\"exit_code\":1,\"finished_ms\":1796402857308,\"identity\":\"ghostty 1.3.2-dev\",\"keep\":true,\"labels\":{\"herdr.seen\":\"0\",\"herdr.space\":\"sp8cd61bc5e2fc04532495f741ab1266ef\",\"herdr.tab\":\"tbac4f5c01a40026d0ad1c330e9b82313a\",\"where\":\"resolution-skill-contract-manifests-30-narrative-workspace-final-launch / skill-contract-manifests-30-narrative-workspace · Spec\"},\"name\":null,\"notify\":true,\"parent\":null,\"pid\":2889802,\"reason\":\"killed\",\"reported\":true,\"rm\":false,\"rows\":40,\"screen\":\"exact\",\"signal\":null,\"state\":\"finished\",\"status\":null,\"status_ms\":1796402857308,\"template\":null,\"title\":\"π > 📜 SPEC: Review narrative workspace spec\",\"turn\":1}\n",
+    "stderr": ""
+  },
+  "remove": {
+    "argv": [
+      "hc",
+      "rm",
+      "t3xq"
+    ],
+    "exit_code": 0,
+    "stdout": "{\"removed\":\"t3xq\"}\n",
+    "stderr": ""
+  },
+  "after": {
+    "argv": [
+      "/home/zenobius/.omp/agent/bundles/agent-core/skills/muxer-subagents/scripts/router.ts",
+      "resources",
+      "03c1aad4-5f6d-4fa6-beaa-6efd74cb8345"
+    ],
+    "exit_code": 0,
+    "stdout": "{\"schemaVersion\":\"muxer-resource-report/v2\",\"manifest\":{\"schemaVersion\":\"muxer-run/v2\",\"runId\":\"03c1aad4-5f6d-4fa6-beaa-6efd74cb8345\",\"muxer\":\"herdr-app\",\"agent\":\"omp\",\"target\":\"t3xq\",\"createdAt\":\"2026-12-04T16:43:38.594Z\",\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch\",\"operationId\":\"03c1aad4-5f6d-4fa6-beaa-6efd74cb8345\",\"parentRunId\":\"d9f2997d-6bde-48b2-87c9-feba3fe38ba8\"},\"resources\":{\"schemaVersion\":\"muxer-resources/v2\",\"runId\":\"03c1aad4-5f6d-4fa6-beaa-6efd74cb8345\",\"observedAt\":\"2026-12-04T16:47:37.878Z\",\"processes\":[{\"pid\":2890407,\"bootId\":\"5991de78-8389-4819-a4c0-3afc5e717e55\",\"startTicks\":\"49169504\",\"command\":\"omp\",\"parentPid\":2889802,\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch\",\"state\":\"stopped\"},{\"pid\":2896164,\"bootId\":\"5991de78-8389-4819-a4c0-3afc5e717e55\",\"startTicks\":\"49178952\",\"command\":\"omp\",\"parentPid\":2890407,\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch\",\"state\":\"stopped\"}],\"shutdown\":\"confirmed\"}}\n",
+    "stderr": ""
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "source": {
+    "argv": [
+      "git",
+      "status",
+      "--porcelain=v1"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "identity": {
+    "argv": [
+      "git",
+      "rev-parse",
+      "HEAD",
+      "HEAD^{tree}",
+      "--abbrev-ref",
+      "HEAD"
+    ],
+    "exit_code": 0,
+    "stdout": "a58cd2513380d38b261f3503adbfb927d215cbac\nc7bf0db8c9f3250dcd09dc575ca6ac563b209526\nresolution/skill-contract-manifests-30-narrative-workspace-final-launch\n",
+    "stderr": ""
+  },
+  "node_modules": {
+    "present": true,
+    "entries": []
+  },
+  "fixture_removed": true
+}

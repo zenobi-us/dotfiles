@@ -1,0 +1,368 @@
+{
+  "source_commit": "a58cd2513380d38b261f3503adbfb927d215cbac",
+  "source_tree": "c7bf0db8c9f3250dcd09dc575ca6ac563b209526",
+  "historical_source": "32f03b1de98d9a5de018ab21106e22fbc6395c65",
+  "historical_inputs": "Exact documented frontmatter examples from source-bound narrative-repo-setup, character-designer and faction-designer SKILL.md; bodies are isolated authored fixtures.",
+  "commands": [
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+        "setup",
+        "/tmp/narrative-spec-6xVBnI",
+        "/tmp/narrative-spec-6xVBnI"
+      ],
+      "exit": 0,
+      "stdout": "{\n  \"operation\": \"setup\",\n  \"repository\": \"/tmp/narrative-spec-6xVBnI\",\n  \"alignment\": \"/tmp/narrative-spec-6xVBnI\",\n  \"facets\": [],\n  \"created\": [\n    \"/tmp/narrative-spec-6xVBnI/characters\",\n    \"/tmp/narrative-spec-6xVBnI/stories\",\n    \"/tmp/narrative-spec-6xVBnI/timeline\",\n    \"/tmp/narrative-spec-6xVBnI/world/places\",\n    \"/tmp/narrative-spec-6xVBnI/world/factions\",\n    \"/tmp/narrative-spec-6xVBnI/world/technology\",\n    \"/tmp/narrative-spec-6xVBnI/world/history\",\n    \"/tmp/narrative-spec-6xVBnI/world/terms\",\n    \"/tmp/narrative-spec-6xVBnI/docs/adr\",\n    \"/tmp/narrative-spec-6xVBnI/CONTEXT.md\",\n    \"/tmp/narrative-spec-6xVBnI/docs/agents/narrative-domain.md\",\n    \"/tmp/narrative-spec-6xVBnI/docs/agents/narrative-workflow.md\",\n    \"/tmp/narrative-spec-6xVBnI/AGENTS.md\"\n  ],\n  \"preserved\": [],\n  \"missing\": [\n    \"/tmp/narrative-spec-6xVBnI/CONTEXT.md\",\n    \"/tmp/narrative-spec-6xVBnI/docs/agents/narrative-domain.md\",\n    \"/tmp/narrative-spec-6xVBnI/docs/agents/narrative-workflow.md\"\n  ],\n  \"review\": \"Review authored anchor content and existing instruction pointers manually. No records were converted.\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+        "reopen",
+        "/tmp/narrative-spec-6xVBnI",
+        "/tmp/narrative-spec-6xVBnI"
+      ],
+      "exit": 0,
+      "stdout": "{\n  \"operation\": \"reopen\",\n  \"repository\": \"/tmp/narrative-spec-6xVBnI\",\n  \"alignment\": \"/tmp/narrative-spec-6xVBnI\",\n  \"facets\": [\n    {\n      \"path\": \"/tmp/narrative-spec-6xVBnI/characters/legacy.md\",\n      \"contract\": \"character-record/v1\"\n    },\n    {\n      \"path\": \"/tmp/narrative-spec-6xVBnI/world/places/legacy.md\",\n      \"contract\": \"narrative-facet/v1\"\n    },\n    {\n      \"path\": \"/tmp/narrative-spec-6xVBnI/world/factions/legacy.md\",\n      \"contract\": \"faction-record/v1\"\n    }\n  ],\n  \"created\": [],\n  \"preserved\": [\n    \"/tmp/narrative-spec-6xVBnI/CONTEXT.md\",\n    \"/tmp/narrative-spec-6xVBnI/docs/agents/narrative-domain.md\",\n    \"/tmp/narrative-spec-6xVBnI/docs/agents/narrative-workflow.md\"\n  ],\n  \"missing\": [],\n  \"review\": \"Review authored anchor content and existing instruction pointers manually. No records were converted.\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+        "setup",
+        "/tmp/narrative-spec-6xVBnI",
+        "/tmp/narrative-spec-6xVBnI"
+      ],
+      "exit": 0,
+      "stdout": "{\n  \"operation\": \"setup\",\n  \"repository\": \"/tmp/narrative-spec-6xVBnI\",\n  \"alignment\": \"/tmp/narrative-spec-6xVBnI\",\n  \"facets\": [\n    {\n      \"path\": \"/tmp/narrative-spec-6xVBnI/characters/legacy.md\",\n      \"contract\": \"character-record/v1\"\n    },\n    {\n      \"path\": \"/tmp/narrative-spec-6xVBnI/world/places/legacy.md\",\n      \"contract\": \"narrative-facet/v1\"\n    },\n    {\n      \"path\": \"/tmp/narrative-spec-6xVBnI/world/factions/legacy.md\",\n      \"contract\": \"faction-record/v1\"\n    }\n  ],\n  \"created\": [],\n  \"preserved\": [\n    \"/tmp/narrative-spec-6xVBnI/CONTEXT.md\",\n    \"/tmp/narrative-spec-6xVBnI/docs/agents/narrative-domain.md\",\n    \"/tmp/narrative-spec-6xVBnI/docs/agents/narrative-workflow.md\"\n  ],\n  \"missing\": [],\n  \"review\": \"Review authored anchor content and existing instruction pointers manually. No records were converted.\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+        "reopen",
+        "/tmp/narrative-spec-6xVBnI",
+        "/tmp/narrative-spec-6xVBnI"
+      ],
+      "exit": 0,
+      "stdout": "{\n  \"operation\": \"reopen\",\n  \"repository\": \"/tmp/narrative-spec-6xVBnI\",\n  \"alignment\": \"/tmp/narrative-spec-6xVBnI\",\n  \"facets\": [\n    {\n      \"path\": \"/tmp/narrative-spec-6xVBnI/characters/current.md\",\n      \"contract\": \"character-record/v2\"\n    },\n    {\n      \"path\": \"/tmp/narrative-spec-6xVBnI/characters/legacy.md\",\n      \"contract\": \"character-record/v1\"\n    },\n    {\n      \"path\": \"/tmp/narrative-spec-6xVBnI/world/places/current.md\",\n      \"contract\": \"narrative-facet/v1\"\n    },\n    {\n      \"path\": \"/tmp/narrative-spec-6xVBnI/world/places/legacy.md\",\n      \"contract\": \"narrative-facet/v1\"\n    },\n    {\n      \"path\": \"/tmp/narrative-spec-6xVBnI/world/factions/current.md\",\n      \"contract\": \"faction-record/v2\"\n    },\n    {\n      \"path\": \"/tmp/narrative-spec-6xVBnI/world/factions/legacy.md\",\n      \"contract\": \"faction-record/v1\"\n    }\n  ],\n  \"created\": [],\n  \"preserved\": [\n    \"/tmp/narrative-spec-6xVBnI/CONTEXT.md\",\n    \"/tmp/narrative-spec-6xVBnI/docs/agents/narrative-domain.md\",\n    \"/tmp/narrative-spec-6xVBnI/docs/agents/narrative-workflow.md\"\n  ],\n  \"missing\": [],\n  \"review\": \"Review authored anchor content and existing instruction pointers manually. No records were converted.\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+        "setup",
+        "/tmp/narrative-spec-6xVBnI",
+        "/tmp/narrative-spec-6xVBnI"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "Unknown explicit facet contract; preserve the workspace.\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+        "reopen",
+        "/tmp/narrative-spec-6xVBnI",
+        "/tmp/narrative-spec-6xVBnI"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "Unknown explicit facet contract; preserve the workspace.\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+        "setup",
+        "/tmp/narrative-spec-6xVBnI",
+        "/tmp/narrative-spec-6xVBnI"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "Facet ID must use its type as the prefix.\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+        "reopen",
+        "/tmp/narrative-spec-6xVBnI",
+        "/tmp/narrative-spec-6xVBnI"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "Facet ID must use its type as the prefix.\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+        "upgrade",
+        "/tmp/narrative-spec-6xVBnI",
+        "/tmp/narrative-spec-6xVBnI"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "Usage: router.ts setup|reopen <repository-root> <resolved-alignment-root> [layout.json]\n"
+    }
+  ],
+  "snapshots": [
+    {
+      "scenario": "genuine historical common/character/faction; authored anchors; prose; opaque asset",
+      "before": {
+        "AGENTS.md": "IyMgRmljdGlvbmFsIHdyaXRpbmcKClJlYWQgL3RtcC9uYXJyYXRpdmUtc3BlYy02eFZCbkkvZG9jcy9hZ2VudHMvbmFycmF0aXZlLWRvbWFpbi5tZCBmb3IgZmFjZXQgbWV0YWRhdGEuIFJlYWQgL3RtcC9uYXJyYXRpdmUtc3BlYy02eFZCbkkvZG9jcy9hZ2VudHMvbmFycmF0aXZlLXdvcmtmbG93Lm1kIGZvciBzdG9yYWdlIGFuZCB1cGRhdGUgcnVsZXMuIFJlYWQgL3RtcC9uYXJyYXRpdmUtc3BlYy02eFZCbkkvQ09OVEVYVC5tZCBiZWZvcmUgY2hhbmdpbmcgc2hhcmVkIGZhY3RzLgo=",
+        "CONTEXT.md": "IyBOYXJyYXRpdmUgQ29udGV4dAoKVGhpcyByZXBvc2l0b3J5IHN0b3JlcyBvcmlnaW5hbCBmaWN0aW9uYWwgd3JpdGluZyBhbmQgc2hhcmVkIHNldHRpbmcgZGF0YS4KCiMjIFByZW1pc2UKClJlY29yZCB0aGUgY2VudHJhbCBzaXR1YXRpb24uCgojIyBUb25lCgpSZWNvcmQgdGhlIGludGVuZGVkIHRvbmUuCgojIyBUaW1lIGFuZCBwbGFjZQoKUmVjb3JkIHRoZSBlcmEsIHByaW1hcnkgbG9jYXRpb24sIGFuZCBzY29wZS4KCiMjIENvcmUgdHJ1dGhzCgpSZWNvcmQgZmFjdHMgdGhhdCBldmVyeSBzdG9yeSBtdXN0IHJlc3BlY3QuCgojIyBDYW5vbiBib3VuZGFyeQoKUmVjb3JkIG9mZmljaWFsIHNvdXJjZXMsIG9yaWdpbmFsIGFkZGl0aW9ucywgYW5kIHRoZSBjb25mbGljdCBydWxlLgoKIyMgT3BlbiBxdWVzdGlvbnMKClJlY29yZCB1bnJlc29sdmVkIGNob2ljZXMuCgojIyBEb21haW4gdGVybXMKClJlY29yZCBhcHByb3ZlZCBwcm9qZWN0IHRlcm1zLgoK",
+        "docs/": "directory",
+        "docs/agents/": "directory",
+        "docs/agents/narrative-workflow.md": "IyBBdXRob3JlZCB3b3JrZmxvdwpDdXN0b20gbG9jYXRpb24gZ3VpZGFuY2UuCg==",
+        "docs/agents/narrative-domain.md": "IyBBdXRob3JlZCBkb21haW4NCk5vIGVudmVsb3BlIGhlcmUuDQo=",
+        "docs/adr/": "directory",
+        "world/": "directory",
+        "world/terms/": "directory",
+        "world/history/": "directory",
+        "world/technology/": "directory",
+        "world/factions/": "directory",
+        "world/factions/legacy.md": "LS0tCmlkOiBmYWN0aW9uLmdyYXlsaW5lLWNvbXBhY3QKa2luZDogZmFjdGlvbgpuYW1lOiBHcmF5bGluZSBDb21wYWN0CnN0YXR1czogZHJhZnQKY2Fub246IG9yaWdpbmFsCmVyYTogcmVkCi0tLQpIaXN0b3JpY2FsIGZhY3Rpb24gYm9keS4K",
+        "world/places/": "directory",
+        "world/places/legacy.md": "LS0tCmlkOiBmYWN0aW9uLmV4YW1wbGUKdHlwZTogZmFjdGlvbgpuYW1lOiBFeGFtcGxlIEZhY3Rpb24Kc3RhdHVzOiBhY3RpdmUKY2Fub246IG9yaWdpbmFsCmVyYTogcmVkCi0tLQpIaXN0b3JpY2FsIGNvbW1vbiBmYWNldCBib2R5Lgo=",
+        "timeline/": "directory",
+        "stories/": "directory",
+        "stories/opaque.bin": "AP+AEw==",
+        "stories/prose.md": "LS0tCnRpdGxlOiBOb3Rlcwp0YWdzOiBbZHJhZnRdCi0tLQpPcmRpbmFyeSBwcm9zZS4K",
+        "characters/": "directory",
+        "characters/legacy.md": "LS0tCmlkOiBjaGFyYWN0ZXIubWFyYS12YWxlCmtpbmQ6IGNoYXJhY3RlcgpuYW1lOiBNYXJhIFZhbGUKc3RhdHVzOiBkcmFmdApjYW5vbjogb3JpZ2luYWwKLS0tCkhpc3RvcmljYWwgY2hhcmFjdGVyIGJvZHkuCg=="
+      },
+      "after": {
+        "AGENTS.md": "IyMgRmljdGlvbmFsIHdyaXRpbmcKClJlYWQgL3RtcC9uYXJyYXRpdmUtc3BlYy02eFZCbkkvZG9jcy9hZ2VudHMvbmFycmF0aXZlLWRvbWFpbi5tZCBmb3IgZmFjZXQgbWV0YWRhdGEuIFJlYWQgL3RtcC9uYXJyYXRpdmUtc3BlYy02eFZCbkkvZG9jcy9hZ2VudHMvbmFycmF0aXZlLXdvcmtmbG93Lm1kIGZvciBzdG9yYWdlIGFuZCB1cGRhdGUgcnVsZXMuIFJlYWQgL3RtcC9uYXJyYXRpdmUtc3BlYy02eFZCbkkvQ09OVEVYVC5tZCBiZWZvcmUgY2hhbmdpbmcgc2hhcmVkIGZhY3RzLgo=",
+        "CONTEXT.md": "IyBOYXJyYXRpdmUgQ29udGV4dAoKVGhpcyByZXBvc2l0b3J5IHN0b3JlcyBvcmlnaW5hbCBmaWN0aW9uYWwgd3JpdGluZyBhbmQgc2hhcmVkIHNldHRpbmcgZGF0YS4KCiMjIFByZW1pc2UKClJlY29yZCB0aGUgY2VudHJhbCBzaXR1YXRpb24uCgojIyBUb25lCgpSZWNvcmQgdGhlIGludGVuZGVkIHRvbmUuCgojIyBUaW1lIGFuZCBwbGFjZQoKUmVjb3JkIHRoZSBlcmEsIHByaW1hcnkgbG9jYXRpb24sIGFuZCBzY29wZS4KCiMjIENvcmUgdHJ1dGhzCgpSZWNvcmQgZmFjdHMgdGhhdCBldmVyeSBzdG9yeSBtdXN0IHJlc3BlY3QuCgojIyBDYW5vbiBib3VuZGFyeQoKUmVjb3JkIG9mZmljaWFsIHNvdXJjZXMsIG9yaWdpbmFsIGFkZGl0aW9ucywgYW5kIHRoZSBjb25mbGljdCBydWxlLgoKIyMgT3BlbiBxdWVzdGlvbnMKClJlY29yZCB1bnJlc29sdmVkIGNob2ljZXMuCgojIyBEb21haW4gdGVybXMKClJlY29yZCBhcHByb3ZlZCBwcm9qZWN0IHRlcm1zLgoK",
+        "docs/": "directory",
+        "docs/agents/": "directory",
+        "docs/agents/narrative-workflow.md": "IyBBdXRob3JlZCB3b3JrZmxvdwpDdXN0b20gbG9jYXRpb24gZ3VpZGFuY2UuCg==",
+        "docs/agents/narrative-domain.md": "IyBBdXRob3JlZCBkb21haW4NCk5vIGVudmVsb3BlIGhlcmUuDQo=",
+        "docs/adr/": "directory",
+        "world/": "directory",
+        "world/terms/": "directory",
+        "world/history/": "directory",
+        "world/technology/": "directory",
+        "world/factions/": "directory",
+        "world/factions/legacy.md": "LS0tCmlkOiBmYWN0aW9uLmdyYXlsaW5lLWNvbXBhY3QKa2luZDogZmFjdGlvbgpuYW1lOiBHcmF5bGluZSBDb21wYWN0CnN0YXR1czogZHJhZnQKY2Fub246IG9yaWdpbmFsCmVyYTogcmVkCi0tLQpIaXN0b3JpY2FsIGZhY3Rpb24gYm9keS4K",
+        "world/places/": "directory",
+        "world/places/legacy.md": "LS0tCmlkOiBmYWN0aW9uLmV4YW1wbGUKdHlwZTogZmFjdGlvbgpuYW1lOiBFeGFtcGxlIEZhY3Rpb24Kc3RhdHVzOiBhY3RpdmUKY2Fub246IG9yaWdpbmFsCmVyYTogcmVkCi0tLQpIaXN0b3JpY2FsIGNvbW1vbiBmYWNldCBib2R5Lgo=",
+        "timeline/": "directory",
+        "stories/": "directory",
+        "stories/opaque.bin": "AP+AEw==",
+        "stories/prose.md": "LS0tCnRpdGxlOiBOb3Rlcwp0YWdzOiBbZHJhZnRdCi0tLQpPcmRpbmFyeSBwcm9zZS4K",
+        "characters/": "directory",
+        "characters/legacy.md": "LS0tCmlkOiBjaGFyYWN0ZXIubWFyYS12YWxlCmtpbmQ6IGNoYXJhY3RlcgpuYW1lOiBNYXJhIFZhbGUKc3RhdHVzOiBkcmFmdApjYW5vbjogb3JpZ2luYWwKLS0tCkhpc3RvcmljYWwgY2hhcmFjdGVyIGJvZHkuCg=="
+      },
+      "facets": [
+        {
+          "path": "/tmp/narrative-spec-6xVBnI/characters/legacy.md",
+          "contract": "character-record/v1"
+        },
+        {
+          "path": "/tmp/narrative-spec-6xVBnI/world/places/legacy.md",
+          "contract": "narrative-facet/v1"
+        },
+        {
+          "path": "/tmp/narrative-spec-6xVBnI/world/factions/legacy.md",
+          "contract": "faction-record/v1"
+        }
+      ]
+    },
+    {
+      "scenario": "all current accepted families",
+      "before": {
+        "AGENTS.md": "IyMgRmljdGlvbmFsIHdyaXRpbmcKClJlYWQgL3RtcC9uYXJyYXRpdmUtc3BlYy02eFZCbkkvZG9jcy9hZ2VudHMvbmFycmF0aXZlLWRvbWFpbi5tZCBmb3IgZmFjZXQgbWV0YWRhdGEuIFJlYWQgL3RtcC9uYXJyYXRpdmUtc3BlYy02eFZCbkkvZG9jcy9hZ2VudHMvbmFycmF0aXZlLXdvcmtmbG93Lm1kIGZvciBzdG9yYWdlIGFuZCB1cGRhdGUgcnVsZXMuIFJlYWQgL3RtcC9uYXJyYXRpdmUtc3BlYy02eFZCbkkvQ09OVEVYVC5tZCBiZWZvcmUgY2hhbmdpbmcgc2hhcmVkIGZhY3RzLgo=",
+        "CONTEXT.md": "IyBOYXJyYXRpdmUgQ29udGV4dAoKVGhpcyByZXBvc2l0b3J5IHN0b3JlcyBvcmlnaW5hbCBmaWN0aW9uYWwgd3JpdGluZyBhbmQgc2hhcmVkIHNldHRpbmcgZGF0YS4KCiMjIFByZW1pc2UKClJlY29yZCB0aGUgY2VudHJhbCBzaXR1YXRpb24uCgojIyBUb25lCgpSZWNvcmQgdGhlIGludGVuZGVkIHRvbmUuCgojIyBUaW1lIGFuZCBwbGFjZQoKUmVjb3JkIHRoZSBlcmEsIHByaW1hcnkgbG9jYXRpb24sIGFuZCBzY29wZS4KCiMjIENvcmUgdHJ1dGhzCgpSZWNvcmQgZmFjdHMgdGhhdCBldmVyeSBzdG9yeSBtdXN0IHJlc3BlY3QuCgojIyBDYW5vbiBib3VuZGFyeQoKUmVjb3JkIG9mZmljaWFsIHNvdXJjZXMsIG9yaWdpbmFsIGFkZGl0aW9ucywgYW5kIHRoZSBjb25mbGljdCBydWxlLgoKIyMgT3BlbiBxdWVzdGlvbnMKClJlY29yZCB1bnJlc29sdmVkIGNob2ljZXMuCgojIyBEb21haW4gdGVybXMKClJlY29yZCBhcHByb3ZlZCBwcm9qZWN0IHRlcm1zLgoK",
+        "docs/": "directory",
+        "docs/agents/": "directory",
+        "docs/agents/narrative-workflow.md": "IyBBdXRob3JlZCB3b3JrZmxvdwpDdXN0b20gbG9jYXRpb24gZ3VpZGFuY2UuCg==",
+        "docs/agents/narrative-domain.md": "IyBBdXRob3JlZCBkb21haW4NCk5vIGVudmVsb3BlIGhlcmUuDQo=",
+        "docs/adr/": "directory",
+        "world/": "directory",
+        "world/terms/": "directory",
+        "world/history/": "directory",
+        "world/technology/": "directory",
+        "world/factions/": "directory",
+        "world/factions/current.md": "LS0tCnNjaGVtYVZlcnNpb246IGZhY3Rpb24tcmVjb3JkL3YyCmlkOiBmYWN0aW9uLmN1cnJlbnQKa2luZDogZmFjdGlvbgpuYW1lOiBDdXJyZW50CnN0YXR1czogYWN0aXZlCmNhbm9uOiBvcmlnaW5hbAplcmE6IHJlZAotLS0KQXV0aG9yZWQgY3VycmVudCBib2R5Lgo=",
+        "world/factions/legacy.md": "LS0tCmlkOiBmYWN0aW9uLmdyYXlsaW5lLWNvbXBhY3QKa2luZDogZmFjdGlvbgpuYW1lOiBHcmF5bGluZSBDb21wYWN0CnN0YXR1czogZHJhZnQKY2Fub246IG9yaWdpbmFsCmVyYTogcmVkCi0tLQpIaXN0b3JpY2FsIGZhY3Rpb24gYm9keS4K",
+        "world/places/": "directory",
+        "world/places/current.md": "LS0tCnNjaGVtYVZlcnNpb246IG5hcnJhdGl2ZS1mYWNldC92MQppZDogcGxhY2UuY3VycmVudAp0eXBlOiBwbGFjZQpuYW1lOiBDdXJyZW50CnN0YXR1czogYWN0aXZlCmNhbm9uOiBvcmlnaW5hbAplcmE6IHJlZAotLS0KQXV0aG9yZWQgY3VycmVudCBib2R5Lgo=",
+        "world/places/legacy.md": "LS0tCmlkOiBmYWN0aW9uLmV4YW1wbGUKdHlwZTogZmFjdGlvbgpuYW1lOiBFeGFtcGxlIEZhY3Rpb24Kc3RhdHVzOiBhY3RpdmUKY2Fub246IG9yaWdpbmFsCmVyYTogcmVkCi0tLQpIaXN0b3JpY2FsIGNvbW1vbiBmYWNldCBib2R5Lgo=",
+        "timeline/": "directory",
+        "stories/": "directory",
+        "stories/opaque.bin": "AP+AEw==",
+        "stories/prose.md": "LS0tCnRpdGxlOiBOb3Rlcwp0YWdzOiBbZHJhZnRdCi0tLQpPcmRpbmFyeSBwcm9zZS4K",
+        "characters/": "directory",
+        "characters/current.md": "LS0tCnNjaGVtYVZlcnNpb246IGNoYXJhY3Rlci1yZWNvcmQvdjIKaWQ6IGNoYXJhY3Rlci5jdXJyZW50CmtpbmQ6IGNoYXJhY3RlcgpuYW1lOiBDdXJyZW50CnN0YXR1czogYWN0aXZlCmNhbm9uOiBvcmlnaW5hbAplcmE6IHJlZAotLS0KQXV0aG9yZWQgY3VycmVudCBib2R5Lgo=",
+        "characters/legacy.md": "LS0tCmlkOiBjaGFyYWN0ZXIubWFyYS12YWxlCmtpbmQ6IGNoYXJhY3RlcgpuYW1lOiBNYXJhIFZhbGUKc3RhdHVzOiBkcmFmdApjYW5vbjogb3JpZ2luYWwKLS0tCkhpc3RvcmljYWwgY2hhcmFjdGVyIGJvZHkuCg=="
+      },
+      "after": {
+        "AGENTS.md": "IyMgRmljdGlvbmFsIHdyaXRpbmcKClJlYWQgL3RtcC9uYXJyYXRpdmUtc3BlYy02eFZCbkkvZG9jcy9hZ2VudHMvbmFycmF0aXZlLWRvbWFpbi5tZCBmb3IgZmFjZXQgbWV0YWRhdGEuIFJlYWQgL3RtcC9uYXJyYXRpdmUtc3BlYy02eFZCbkkvZG9jcy9hZ2VudHMvbmFycmF0aXZlLXdvcmtmbG93Lm1kIGZvciBzdG9yYWdlIGFuZCB1cGRhdGUgcnVsZXMuIFJlYWQgL3RtcC9uYXJyYXRpdmUtc3BlYy02eFZCbkkvQ09OVEVYVC5tZCBiZWZvcmUgY2hhbmdpbmcgc2hhcmVkIGZhY3RzLgo=",
+        "CONTEXT.md": "IyBOYXJyYXRpdmUgQ29udGV4dAoKVGhpcyByZXBvc2l0b3J5IHN0b3JlcyBvcmlnaW5hbCBmaWN0aW9uYWwgd3JpdGluZyBhbmQgc2hhcmVkIHNldHRpbmcgZGF0YS4KCiMjIFByZW1pc2UKClJlY29yZCB0aGUgY2VudHJhbCBzaXR1YXRpb24uCgojIyBUb25lCgpSZWNvcmQgdGhlIGludGVuZGVkIHRvbmUuCgojIyBUaW1lIGFuZCBwbGFjZQoKUmVjb3JkIHRoZSBlcmEsIHByaW1hcnkgbG9jYXRpb24sIGFuZCBzY29wZS4KCiMjIENvcmUgdHJ1dGhzCgpSZWNvcmQgZmFjdHMgdGhhdCBldmVyeSBzdG9yeSBtdXN0IHJlc3BlY3QuCgojIyBDYW5vbiBib3VuZGFyeQoKUmVjb3JkIG9mZmljaWFsIHNvdXJjZXMsIG9yaWdpbmFsIGFkZGl0aW9ucywgYW5kIHRoZSBjb25mbGljdCBydWxlLgoKIyMgT3BlbiBxdWVzdGlvbnMKClJlY29yZCB1bnJlc29sdmVkIGNob2ljZXMuCgojIyBEb21haW4gdGVybXMKClJlY29yZCBhcHByb3ZlZCBwcm9qZWN0IHRlcm1zLgoK",
+        "docs/": "directory",
+        "docs/agents/": "directory",
+        "docs/agents/narrative-workflow.md": "IyBBdXRob3JlZCB3b3JrZmxvdwpDdXN0b20gbG9jYXRpb24gZ3VpZGFuY2UuCg==",
+        "docs/agents/narrative-domain.md": "IyBBdXRob3JlZCBkb21haW4NCk5vIGVudmVsb3BlIGhlcmUuDQo=",
+        "docs/adr/": "directory",
+        "world/": "directory",
+        "world/terms/": "directory",
+        "world/history/": "directory",
+        "world/technology/": "directory",
+        "world/factions/": "directory",
+        "world/factions/current.md": "LS0tCnNjaGVtYVZlcnNpb246IGZhY3Rpb24tcmVjb3JkL3YyCmlkOiBmYWN0aW9uLmN1cnJlbnQKa2luZDogZmFjdGlvbgpuYW1lOiBDdXJyZW50CnN0YXR1czogYWN0aXZlCmNhbm9uOiBvcmlnaW5hbAplcmE6IHJlZAotLS0KQXV0aG9yZWQgY3VycmVudCBib2R5Lgo=",
+        "world/factions/legacy.md": "LS0tCmlkOiBmYWN0aW9uLmdyYXlsaW5lLWNvbXBhY3QKa2luZDogZmFjdGlvbgpuYW1lOiBHcmF5bGluZSBDb21wYWN0CnN0YXR1czogZHJhZnQKY2Fub246IG9yaWdpbmFsCmVyYTogcmVkCi0tLQpIaXN0b3JpY2FsIGZhY3Rpb24gYm9keS4K",
+        "world/places/": "directory",
+        "world/places/current.md": "LS0tCnNjaGVtYVZlcnNpb246IG5hcnJhdGl2ZS1mYWNldC92MQppZDogcGxhY2UuY3VycmVudAp0eXBlOiBwbGFjZQpuYW1lOiBDdXJyZW50CnN0YXR1czogYWN0aXZlCmNhbm9uOiBvcmlnaW5hbAplcmE6IHJlZAotLS0KQXV0aG9yZWQgY3VycmVudCBib2R5Lgo=",
+        "world/places/legacy.md": "LS0tCmlkOiBmYWN0aW9uLmV4YW1wbGUKdHlwZTogZmFjdGlvbgpuYW1lOiBFeGFtcGxlIEZhY3Rpb24Kc3RhdHVzOiBhY3RpdmUKY2Fub246IG9yaWdpbmFsCmVyYTogcmVkCi0tLQpIaXN0b3JpY2FsIGNvbW1vbiBmYWNldCBib2R5Lgo=",
+        "timeline/": "directory",
+        "stories/": "directory",
+        "stories/opaque.bin": "AP+AEw==",
+        "stories/prose.md": "LS0tCnRpdGxlOiBOb3Rlcwp0YWdzOiBbZHJhZnRdCi0tLQpPcmRpbmFyeSBwcm9zZS4K",
+        "characters/": "directory",
+        "characters/current.md": "LS0tCnNjaGVtYVZlcnNpb246IGNoYXJhY3Rlci1yZWNvcmQvdjIKaWQ6IGNoYXJhY3Rlci5jdXJyZW50CmtpbmQ6IGNoYXJhY3RlcgpuYW1lOiBDdXJyZW50CnN0YXR1czogYWN0aXZlCmNhbm9uOiBvcmlnaW5hbAplcmE6IHJlZAotLS0KQXV0aG9yZWQgY3VycmVudCBib2R5Lgo=",
+        "characters/legacy.md": "LS0tCmlkOiBjaGFyYWN0ZXIubWFyYS12YWxlCmtpbmQ6IGNoYXJhY3RlcgpuYW1lOiBNYXJhIFZhbGUKc3RhdHVzOiBkcmFmdApjYW5vbjogb3JpZ2luYWwKLS0tCkhpc3RvcmljYWwgY2hhcmFjdGVyIGJvZHkuCg=="
+      },
+      "facets": [
+        {
+          "path": "/tmp/narrative-spec-6xVBnI/characters/current.md",
+          "contract": "character-record/v2"
+        },
+        {
+          "path": "/tmp/narrative-spec-6xVBnI/characters/legacy.md",
+          "contract": "character-record/v1"
+        },
+        {
+          "path": "/tmp/narrative-spec-6xVBnI/world/places/current.md",
+          "contract": "narrative-facet/v1"
+        },
+        {
+          "path": "/tmp/narrative-spec-6xVBnI/world/places/legacy.md",
+          "contract": "narrative-facet/v1"
+        },
+        {
+          "path": "/tmp/narrative-spec-6xVBnI/world/factions/current.md",
+          "contract": "faction-record/v2"
+        },
+        {
+          "path": "/tmp/narrative-spec-6xVBnI/world/factions/legacy.md",
+          "contract": "faction-record/v1"
+        }
+      ]
+    },
+    {
+      "scenario": "schemaVersion: narrative-facet/v99",
+      "before": {
+        "AGENTS.md": "IyMgRmljdGlvbmFsIHdyaXRpbmcKClJlYWQgL3RtcC9uYXJyYXRpdmUtc3BlYy02eFZCbkkvZG9jcy9hZ2VudHMvbmFycmF0aXZlLWRvbWFpbi5tZCBmb3IgZmFjZXQgbWV0YWRhdGEuIFJlYWQgL3RtcC9uYXJyYXRpdmUtc3BlYy02eFZCbkkvZG9jcy9hZ2VudHMvbmFycmF0aXZlLXdvcmtmbG93Lm1kIGZvciBzdG9yYWdlIGFuZCB1cGRhdGUgcnVsZXMuIFJlYWQgL3RtcC9uYXJyYXRpdmUtc3BlYy02eFZCbkkvQ09OVEVYVC5tZCBiZWZvcmUgY2hhbmdpbmcgc2hhcmVkIGZhY3RzLgo=",
+        "CONTEXT.md": "IyBOYXJyYXRpdmUgQ29udGV4dAoKVGhpcyByZXBvc2l0b3J5IHN0b3JlcyBvcmlnaW5hbCBmaWN0aW9uYWwgd3JpdGluZyBhbmQgc2hhcmVkIHNldHRpbmcgZGF0YS4KCiMjIFByZW1pc2UKClJlY29yZCB0aGUgY2VudHJhbCBzaXR1YXRpb24uCgojIyBUb25lCgpSZWNvcmQgdGhlIGludGVuZGVkIHRvbmUuCgojIyBUaW1lIGFuZCBwbGFjZQoKUmVjb3JkIHRoZSBlcmEsIHByaW1hcnkgbG9jYXRpb24sIGFuZCBzY29wZS4KCiMjIENvcmUgdHJ1dGhzCgpSZWNvcmQgZmFjdHMgdGhhdCBldmVyeSBzdG9yeSBtdXN0IHJlc3BlY3QuCgojIyBDYW5vbiBib3VuZGFyeQoKUmVjb3JkIG9mZmljaWFsIHNvdXJjZXMsIG9yaWdpbmFsIGFkZGl0aW9ucywgYW5kIHRoZSBjb25mbGljdCBydWxlLgoKIyMgT3BlbiBxdWVzdGlvbnMKClJlY29yZCB1bnJlc29sdmVkIGNob2ljZXMuCgojIyBEb21haW4gdGVybXMKClJlY29yZCBhcHByb3ZlZCBwcm9qZWN0IHRlcm1zLgoK",
+        "docs/": "directory",
+        "docs/agents/": "directory",
+        "docs/agents/narrative-workflow.md": "IyBBdXRob3JlZCB3b3JrZmxvdwpDdXN0b20gbG9jYXRpb24gZ3VpZGFuY2UuCg==",
+        "docs/agents/narrative-domain.md": "IyBBdXRob3JlZCBkb21haW4NCk5vIGVudmVsb3BlIGhlcmUuDQo=",
+        "docs/adr/": "directory",
+        "world/": "directory",
+        "world/terms/": "directory",
+        "world/history/": "directory",
+        "world/technology/": "directory",
+        "world/factions/": "directory",
+        "world/factions/current.md": "LS0tCnNjaGVtYVZlcnNpb246IGZhY3Rpb24tcmVjb3JkL3YyCmlkOiBmYWN0aW9uLmN1cnJlbnQKa2luZDogZmFjdGlvbgpuYW1lOiBDdXJyZW50CnN0YXR1czogYWN0aXZlCmNhbm9uOiBvcmlnaW5hbAplcmE6IHJlZAotLS0KQXV0aG9yZWQgY3VycmVudCBib2R5Lgo=",
+        "world/factions/legacy.md": "LS0tCmlkOiBmYWN0aW9uLmdyYXlsaW5lLWNvbXBhY3QKa2luZDogZmFjdGlvbgpuYW1lOiBHcmF5bGluZSBDb21wYWN0CnN0YXR1czogZHJhZnQKY2Fub246IG9yaWdpbmFsCmVyYTogcmVkCi0tLQpIaXN0b3JpY2FsIGZhY3Rpb24gYm9keS4K",
+        "world/places/": "directory",
+        "world/places/refuse.md": "LS0tCnNjaGVtYVZlcnNpb246IG5hcnJhdGl2ZS1mYWNldC92OTkKaWQ6IHBsYWNlLmJhZAp0eXBlOiBwbGFjZQpuYW1lOiBCYWQKc3RhdHVzOiBhY3RpdmUKY2Fub246IG9yaWdpbmFsCmVyYTogcmVkCi0tLQpVbnNhZmUgcmVjb3JkIGJvZHkuCg==",
+        "world/places/current.md": "LS0tCnNjaGVtYVZlcnNpb246IG5hcnJhdGl2ZS1mYWNldC92MQppZDogcGxhY2UuY3VycmVudAp0eXBlOiBwbGFjZQpuYW1lOiBDdXJyZW50CnN0YXR1czogYWN0aXZlCmNhbm9uOiBvcmlnaW5hbAplcmE6IHJlZAotLS0KQXV0aG9yZWQgY3VycmVudCBib2R5Lgo=",
+        "world/places/legacy.md": "LS0tCmlkOiBmYWN0aW9uLmV4YW1wbGUKdHlwZTogZmFjdGlvbgpuYW1lOiBFeGFtcGxlIEZhY3Rpb24Kc3RhdHVzOiBhY3RpdmUKY2Fub246IG9yaWdpbmFsCmVyYTogcmVkCi0tLQpIaXN0b3JpY2FsIGNvbW1vbiBmYWNldCBib2R5Lgo=",
+        "timeline/": "directory",
+        "stories/": "directory",
+        "stories/opaque.bin": "AP+AEw==",
+        "stories/prose.md": "LS0tCnRpdGxlOiBOb3Rlcwp0YWdzOiBbZHJhZnRdCi0tLQpPcmRpbmFyeSBwcm9zZS4K",
+        "characters/": "directory",
+        "characters/current.md": "LS0tCnNjaGVtYVZlcnNpb246IGNoYXJhY3Rlci1yZWNvcmQvdjIKaWQ6IGNoYXJhY3Rlci5jdXJyZW50CmtpbmQ6IGNoYXJhY3RlcgpuYW1lOiBDdXJyZW50CnN0YXR1czogYWN0aXZlCmNhbm9uOiBvcmlnaW5hbAplcmE6IHJlZAotLS0KQXV0aG9yZWQgY3VycmVudCBib2R5Lgo=",
+        "characters/legacy.md": "LS0tCmlkOiBjaGFyYWN0ZXIubWFyYS12YWxlCmtpbmQ6IGNoYXJhY3RlcgpuYW1lOiBNYXJhIFZhbGUKc3RhdHVzOiBkcmFmdApjYW5vbjogb3JpZ2luYWwKLS0tCkhpc3RvcmljYWwgY2hhcmFjdGVyIGJvZHkuCg=="
+      },
+      "after": {
+        "AGENTS.md": "IyMgRmljdGlvbmFsIHdyaXRpbmcKClJlYWQgL3RtcC9uYXJyYXRpdmUtc3BlYy02eFZCbkkvZG9jcy9hZ2VudHMvbmFycmF0aXZlLWRvbWFpbi5tZCBmb3IgZmFjZXQgbWV0YWRhdGEuIFJlYWQgL3RtcC9uYXJyYXRpdmUtc3BlYy02eFZCbkkvZG9jcy9hZ2VudHMvbmFycmF0aXZlLXdvcmtmbG93Lm1kIGZvciBzdG9yYWdlIGFuZCB1cGRhdGUgcnVsZXMuIFJlYWQgL3RtcC9uYXJyYXRpdmUtc3BlYy02eFZCbkkvQ09OVEVYVC5tZCBiZWZvcmUgY2hhbmdpbmcgc2hhcmVkIGZhY3RzLgo=",
+        "CONTEXT.md": "IyBOYXJyYXRpdmUgQ29udGV4dAoKVGhpcyByZXBvc2l0b3J5IHN0b3JlcyBvcmlnaW5hbCBmaWN0aW9uYWwgd3JpdGluZyBhbmQgc2hhcmVkIHNldHRpbmcgZGF0YS4KCiMjIFByZW1pc2UKClJlY29yZCB0aGUgY2VudHJhbCBzaXR1YXRpb24uCgojIyBUb25lCgpSZWNvcmQgdGhlIGludGVuZGVkIHRvbmUuCgojIyBUaW1lIGFuZCBwbGFjZQoKUmVjb3JkIHRoZSBlcmEsIHByaW1hcnkgbG9jYXRpb24sIGFuZCBzY29wZS4KCiMjIENvcmUgdHJ1dGhzCgpSZWNvcmQgZmFjdHMgdGhhdCBldmVyeSBzdG9yeSBtdXN0IHJlc3BlY3QuCgojIyBDYW5vbiBib3VuZGFyeQoKUmVjb3JkIG9mZmljaWFsIHNvdXJjZXMsIG9yaWdpbmFsIGFkZGl0aW9ucywgYW5kIHRoZSBjb25mbGljdCBydWxlLgoKIyMgT3BlbiBxdWVzdGlvbnMKClJlY29yZCB1bnJlc29sdmVkIGNob2ljZXMuCgojIyBEb21haW4gdGVybXMKClJlY29yZCBhcHByb3ZlZCBwcm9qZWN0IHRlcm1zLgoK",
+        "docs/": "directory",
+        "docs/agents/": "directory",
+        "docs/agents/narrative-workflow.md": "IyBBdXRob3JlZCB3b3JrZmxvdwpDdXN0b20gbG9jYXRpb24gZ3VpZGFuY2UuCg==",
+        "docs/agents/narrative-domain.md": "IyBBdXRob3JlZCBkb21haW4NCk5vIGVudmVsb3BlIGhlcmUuDQo=",
+        "docs/adr/": "directory",
+        "world/": "directory",
+        "world/terms/": "directory",
+        "world/history/": "directory",
+        "world/technology/": "directory",
+        "world/factions/": "directory",
+        "world/factions/current.md": "LS0tCnNjaGVtYVZlcnNpb246IGZhY3Rpb24tcmVjb3JkL3YyCmlkOiBmYWN0aW9uLmN1cnJlbnQKa2luZDogZmFjdGlvbgpuYW1lOiBDdXJyZW50CnN0YXR1czogYWN0aXZlCmNhbm9uOiBvcmlnaW5hbAplcmE6IHJlZAotLS0KQXV0aG9yZWQgY3VycmVudCBib2R5Lgo=",
+        "world/factions/legacy.md": "LS0tCmlkOiBmYWN0aW9uLmdyYXlsaW5lLWNvbXBhY3QKa2luZDogZmFjdGlvbgpuYW1lOiBHcmF5bGluZSBDb21wYWN0CnN0YXR1czogZHJhZnQKY2Fub246IG9yaWdpbmFsCmVyYTogcmVkCi0tLQpIaXN0b3JpY2FsIGZhY3Rpb24gYm9keS4K",
+        "world/places/": "directory",
+        "world/places/refuse.md": "LS0tCnNjaGVtYVZlcnNpb246IG5hcnJhdGl2ZS1mYWNldC92OTkKaWQ6IHBsYWNlLmJhZAp0eXBlOiBwbGFjZQpuYW1lOiBCYWQKc3RhdHVzOiBhY3RpdmUKY2Fub246IG9yaWdpbmFsCmVyYTogcmVkCi0tLQpVbnNhZmUgcmVjb3JkIGJvZHkuCg==",
+        "world/places/current.md": "LS0tCnNjaGVtYVZlcnNpb246IG5hcnJhdGl2ZS1mYWNldC92MQppZDogcGxhY2UuY3VycmVudAp0eXBlOiBwbGFjZQpuYW1lOiBDdXJyZW50CnN0YXR1czogYWN0aXZlCmNhbm9uOiBvcmlnaW5hbAplcmE6IHJlZAotLS0KQXV0aG9yZWQgY3VycmVudCBib2R5Lgo=",
+        "world/places/legacy.md": "LS0tCmlkOiBmYWN0aW9uLmV4YW1wbGUKdHlwZTogZmFjdGlvbgpuYW1lOiBFeGFtcGxlIEZhY3Rpb24Kc3RhdHVzOiBhY3RpdmUKY2Fub246IG9yaWdpbmFsCmVyYTogcmVkCi0tLQpIaXN0b3JpY2FsIGNvbW1vbiBmYWNldCBib2R5Lgo=",
+        "timeline/": "directory",
+        "stories/": "directory",
+        "stories/opaque.bin": "AP+AEw==",
+        "stories/prose.md": "LS0tCnRpdGxlOiBOb3Rlcwp0YWdzOiBbZHJhZnRdCi0tLQpPcmRpbmFyeSBwcm9zZS4K",
+        "characters/": "directory",
+        "characters/current.md": "LS0tCnNjaGVtYVZlcnNpb246IGNoYXJhY3Rlci1yZWNvcmQvdjIKaWQ6IGNoYXJhY3Rlci5jdXJyZW50CmtpbmQ6IGNoYXJhY3RlcgpuYW1lOiBDdXJyZW50CnN0YXR1czogYWN0aXZlCmNhbm9uOiBvcmlnaW5hbAplcmE6IHJlZAotLS0KQXV0aG9yZWQgY3VycmVudCBib2R5Lgo=",
+        "characters/legacy.md": "LS0tCmlkOiBjaGFyYWN0ZXIubWFyYS12YWxlCmtpbmQ6IGNoYXJhY3RlcgpuYW1lOiBNYXJhIFZhbGUKc3RhdHVzOiBkcmFmdApjYW5vbjogb3JpZ2luYWwKLS0tCkhpc3RvcmljYWwgY2hhcmFjdGVyIGJvZHkuCg=="
+      }
+    },
+    {
+      "scenario": "id: place.bad",
+      "before": {
+        "AGENTS.md": "IyMgRmljdGlvbmFsIHdyaXRpbmcKClJlYWQgL3RtcC9uYXJyYXRpdmUtc3BlYy02eFZCbkkvZG9jcy9hZ2VudHMvbmFycmF0aXZlLWRvbWFpbi5tZCBmb3IgZmFjZXQgbWV0YWRhdGEuIFJlYWQgL3RtcC9uYXJyYXRpdmUtc3BlYy02eFZCbkkvZG9jcy9hZ2VudHMvbmFycmF0aXZlLXdvcmtmbG93Lm1kIGZvciBzdG9yYWdlIGFuZCB1cGRhdGUgcnVsZXMuIFJlYWQgL3RtcC9uYXJyYXRpdmUtc3BlYy02eFZCbkkvQ09OVEVYVC5tZCBiZWZvcmUgY2hhbmdpbmcgc2hhcmVkIGZhY3RzLgo=",
+        "CONTEXT.md": "IyBOYXJyYXRpdmUgQ29udGV4dAoKVGhpcyByZXBvc2l0b3J5IHN0b3JlcyBvcmlnaW5hbCBmaWN0aW9uYWwgd3JpdGluZyBhbmQgc2hhcmVkIHNldHRpbmcgZGF0YS4KCiMjIFByZW1pc2UKClJlY29yZCB0aGUgY2VudHJhbCBzaXR1YXRpb24uCgojIyBUb25lCgpSZWNvcmQgdGhlIGludGVuZGVkIHRvbmUuCgojIyBUaW1lIGFuZCBwbGFjZQoKUmVjb3JkIHRoZSBlcmEsIHByaW1hcnkgbG9jYXRpb24sIGFuZCBzY29wZS4KCiMjIENvcmUgdHJ1dGhzCgpSZWNvcmQgZmFjdHMgdGhhdCBldmVyeSBzdG9yeSBtdXN0IHJlc3BlY3QuCgojIyBDYW5vbiBib3VuZGFyeQoKUmVjb3JkIG9mZmljaWFsIHNvdXJjZXMsIG9yaWdpbmFsIGFkZGl0aW9ucywgYW5kIHRoZSBjb25mbGljdCBydWxlLgoKIyMgT3BlbiBxdWVzdGlvbnMKClJlY29yZCB1bnJlc29sdmVkIGNob2ljZXMuCgojIyBEb21haW4gdGVybXMKClJlY29yZCBhcHByb3ZlZCBwcm9qZWN0IHRlcm1zLgoK",
+        "docs/": "directory",
+        "docs/agents/": "directory",
+        "docs/agents/narrative-workflow.md": "IyBBdXRob3JlZCB3b3JrZmxvdwpDdXN0b20gbG9jYXRpb24gZ3VpZGFuY2UuCg==",
+        "docs/agents/narrative-domain.md": "IyBBdXRob3JlZCBkb21haW4NCk5vIGVudmVsb3BlIGhlcmUuDQo=",
+        "docs/adr/": "directory",
+        "world/": "directory",
+        "world/terms/": "directory",
+        "world/history/": "directory",
+        "world/technology/": "directory",
+        "world/factions/": "directory",
+        "world/factions/current.md": "LS0tCnNjaGVtYVZlcnNpb246IGZhY3Rpb24tcmVjb3JkL3YyCmlkOiBmYWN0aW9uLmN1cnJlbnQKa2luZDogZmFjdGlvbgpuYW1lOiBDdXJyZW50CnN0YXR1czogYWN0aXZlCmNhbm9uOiBvcmlnaW5hbAplcmE6IHJlZAotLS0KQXV0aG9yZWQgY3VycmVudCBib2R5Lgo=",
+        "world/factions/legacy.md": "LS0tCmlkOiBmYWN0aW9uLmdyYXlsaW5lLWNvbXBhY3QKa2luZDogZmFjdGlvbgpuYW1lOiBHcmF5bGluZSBDb21wYWN0CnN0YXR1czogZHJhZnQKY2Fub246IG9yaWdpbmFsCmVyYTogcmVkCi0tLQpIaXN0b3JpY2FsIGZhY3Rpb24gYm9keS4K",
+        "world/places/": "directory",
+        "world/places/refuse.md": "LS0tCmlkOiBwbGFjZS5iYWQKdHlwZTogZXZlbnQKbmFtZTogQmFkCnN0YXR1czogYWN0aXZlCmNhbm9uOiBvcmlnaW5hbAplcmE6IHJlZAotLS0KVW5zYWZlIHJlY29yZCBib2R5Lgo=",
+        "world/places/current.md": "LS0tCnNjaGVtYVZlcnNpb246IG5hcnJhdGl2ZS1mYWNldC92MQppZDogcGxhY2UuY3VycmVudAp0eXBlOiBwbGFjZQpuYW1lOiBDdXJyZW50CnN0YXR1czogYWN0aXZlCmNhbm9uOiBvcmlnaW5hbAplcmE6IHJlZAotLS0KQXV0aG9yZWQgY3VycmVudCBib2R5Lgo=",
+        "world/places/legacy.md": "LS0tCmlkOiBmYWN0aW9uLmV4YW1wbGUKdHlwZTogZmFjdGlvbgpuYW1lOiBFeGFtcGxlIEZhY3Rpb24Kc3RhdHVzOiBhY3RpdmUKY2Fub246IG9yaWdpbmFsCmVyYTogcmVkCi0tLQpIaXN0b3JpY2FsIGNvbW1vbiBmYWNldCBib2R5Lgo=",
+        "timeline/": "directory",
+        "stories/": "directory",
+        "stories/opaque.bin": "AP+AEw==",
+        "stories/prose.md": "LS0tCnRpdGxlOiBOb3Rlcwp0YWdzOiBbZHJhZnRdCi0tLQpPcmRpbmFyeSBwcm9zZS4K",
+        "characters/": "directory",
+        "characters/current.md": "LS0tCnNjaGVtYVZlcnNpb246IGNoYXJhY3Rlci1yZWNvcmQvdjIKaWQ6IGNoYXJhY3Rlci5jdXJyZW50CmtpbmQ6IGNoYXJhY3RlcgpuYW1lOiBDdXJyZW50CnN0YXR1czogYWN0aXZlCmNhbm9uOiBvcmlnaW5hbAplcmE6IHJlZAotLS0KQXV0aG9yZWQgY3VycmVudCBib2R5Lgo=",
+        "characters/legacy.md": "LS0tCmlkOiBjaGFyYWN0ZXIubWFyYS12YWxlCmtpbmQ6IGNoYXJhY3RlcgpuYW1lOiBNYXJhIFZhbGUKc3RhdHVzOiBkcmFmdApjYW5vbjogb3JpZ2luYWwKLS0tCkhpc3RvcmljYWwgY2hhcmFjdGVyIGJvZHkuCg=="
+      },
+      "after": {
+        "AGENTS.md": "IyMgRmljdGlvbmFsIHdyaXRpbmcKClJlYWQgL3RtcC9uYXJyYXRpdmUtc3BlYy02eFZCbkkvZG9jcy9hZ2VudHMvbmFycmF0aXZlLWRvbWFpbi5tZCBmb3IgZmFjZXQgbWV0YWRhdGEuIFJlYWQgL3RtcC9uYXJyYXRpdmUtc3BlYy02eFZCbkkvZG9jcy9hZ2VudHMvbmFycmF0aXZlLXdvcmtmbG93Lm1kIGZvciBzdG9yYWdlIGFuZCB1cGRhdGUgcnVsZXMuIFJlYWQgL3RtcC9uYXJyYXRpdmUtc3BlYy02eFZCbkkvQ09OVEVYVC5tZCBiZWZvcmUgY2hhbmdpbmcgc2hhcmVkIGZhY3RzLgo=",
+        "CONTEXT.md": "IyBOYXJyYXRpdmUgQ29udGV4dAoKVGhpcyByZXBvc2l0b3J5IHN0b3JlcyBvcmlnaW5hbCBmaWN0aW9uYWwgd3JpdGluZyBhbmQgc2hhcmVkIHNldHRpbmcgZGF0YS4KCiMjIFByZW1pc2UKClJlY29yZCB0aGUgY2VudHJhbCBzaXR1YXRpb24uCgojIyBUb25lCgpSZWNvcmQgdGhlIGludGVuZGVkIHRvbmUuCgojIyBUaW1lIGFuZCBwbGFjZQoKUmVjb3JkIHRoZSBlcmEsIHByaW1hcnkgbG9jYXRpb24sIGFuZCBzY29wZS4KCiMjIENvcmUgdHJ1dGhzCgpSZWNvcmQgZmFjdHMgdGhhdCBldmVyeSBzdG9yeSBtdXN0IHJlc3BlY3QuCgojIyBDYW5vbiBib3VuZGFyeQoKUmVjb3JkIG9mZmljaWFsIHNvdXJjZXMsIG9yaWdpbmFsIGFkZGl0aW9ucywgYW5kIHRoZSBjb25mbGljdCBydWxlLgoKIyMgT3BlbiBxdWVzdGlvbnMKClJlY29yZCB1bnJlc29sdmVkIGNob2ljZXMuCgojIyBEb21haW4gdGVybXMKClJlY29yZCBhcHByb3ZlZCBwcm9qZWN0IHRlcm1zLgoK",
+        "docs/": "directory",
+        "docs/agents/": "directory",
+        "docs/agents/narrative-workflow.md": "IyBBdXRob3JlZCB3b3JrZmxvdwpDdXN0b20gbG9jYXRpb24gZ3VpZGFuY2UuCg==",
+        "docs/agents/narrative-domain.md": "IyBBdXRob3JlZCBkb21haW4NCk5vIGVudmVsb3BlIGhlcmUuDQo=",
+        "docs/adr/": "directory",
+        "world/": "directory",
+        "world/terms/": "directory",
+        "world/history/": "directory",
+        "world/technology/": "directory",
+        "world/factions/": "directory",
+        "world/factions/current.md": "LS0tCnNjaGVtYVZlcnNpb246IGZhY3Rpb24tcmVjb3JkL3YyCmlkOiBmYWN0aW9uLmN1cnJlbnQKa2luZDogZmFjdGlvbgpuYW1lOiBDdXJyZW50CnN0YXR1czogYWN0aXZlCmNhbm9uOiBvcmlnaW5hbAplcmE6IHJlZAotLS0KQXV0aG9yZWQgY3VycmVudCBib2R5Lgo=",
+        "world/factions/legacy.md": "LS0tCmlkOiBmYWN0aW9uLmdyYXlsaW5lLWNvbXBhY3QKa2luZDogZmFjdGlvbgpuYW1lOiBHcmF5bGluZSBDb21wYWN0CnN0YXR1czogZHJhZnQKY2Fub246IG9yaWdpbmFsCmVyYTogcmVkCi0tLQpIaXN0b3JpY2FsIGZhY3Rpb24gYm9keS4K",
+        "world/places/": "directory",
+        "world/places/refuse.md": "LS0tCmlkOiBwbGFjZS5iYWQKdHlwZTogZXZlbnQKbmFtZTogQmFkCnN0YXR1czogYWN0aXZlCmNhbm9uOiBvcmlnaW5hbAplcmE6IHJlZAotLS0KVW5zYWZlIHJlY29yZCBib2R5Lgo=",
+        "world/places/current.md": "LS0tCnNjaGVtYVZlcnNpb246IG5hcnJhdGl2ZS1mYWNldC92MQppZDogcGxhY2UuY3VycmVudAp0eXBlOiBwbGFjZQpuYW1lOiBDdXJyZW50CnN0YXR1czogYWN0aXZlCmNhbm9uOiBvcmlnaW5hbAplcmE6IHJlZAotLS0KQXV0aG9yZWQgY3VycmVudCBib2R5Lgo=",
+        "world/places/legacy.md": "LS0tCmlkOiBmYWN0aW9uLmV4YW1wbGUKdHlwZTogZmFjdGlvbgpuYW1lOiBFeGFtcGxlIEZhY3Rpb24Kc3RhdHVzOiBhY3RpdmUKY2Fub246IG9yaWdpbmFsCmVyYTogcmVkCi0tLQpIaXN0b3JpY2FsIGNvbW1vbiBmYWNldCBib2R5Lgo=",
+        "timeline/": "directory",
+        "stories/": "directory",
+        "stories/opaque.bin": "AP+AEw==",
+        "stories/prose.md": "LS0tCnRpdGxlOiBOb3Rlcwp0YWdzOiBbZHJhZnRdCi0tLQpPcmRpbmFyeSBwcm9zZS4K",
+        "characters/": "directory",
+        "characters/current.md": "LS0tCnNjaGVtYVZlcnNpb246IGNoYXJhY3Rlci1yZWNvcmQvdjIKaWQ6IGNoYXJhY3Rlci5jdXJyZW50CmtpbmQ6IGNoYXJhY3RlcgpuYW1lOiBDdXJyZW50CnN0YXR1czogYWN0aXZlCmNhbm9uOiBvcmlnaW5hbAplcmE6IHJlZAotLS0KQXV0aG9yZWQgY3VycmVudCBib2R5Lgo=",
+        "characters/legacy.md": "LS0tCmlkOiBjaGFyYWN0ZXIubWFyYS12YWxlCmtpbmQ6IGNoYXJhY3RlcgpuYW1lOiBNYXJhIFZhbGUKc3RhdHVzOiBkcmFmdApjYW5vbjogb3JpZ2luYWwKLS0tCkhpc3RvcmljYWwgY2hhcmFjdGVyIGJvZHkuCg=="
+      }
+    }
+  ],
+  "fixtures_removed": true
+}

@@ -1,0 +1,24 @@
+{
+  "argv": [
+    "ps",
+    "-p",
+    "2887713,2889156",
+    "-o",
+    "pid,ppid,args"
+  ],
+  "exit_code": 0,
+  "stdout": "    PID    PPID COMMAND\n2887713 2887008 omp -- @/home/zenobius/.local/state/muxer-subagents/runs/d9f2997d-6bde-48b2-87c9-feba3fe38ba8/prompt.md\n2889156 2887713 /var/home/zenobius/.local/share/mise/installs/github-can1357-oh-my-pi/18.17.0/omp __omp_worker_js_eval_process\n",
+  "stderr": "",
+  "daemons": {
+    "argv": [
+      "omp",
+      "ps",
+      "--json"
+    ],
+    "exit_code": 0,
+    "stdout": "[\n  {\n    \"kind\": \"project\",\n    \"projectDir\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch\",\n    \"runtimeDir\": \"/home/zenobius/.omp/run/daemons/d65cefb23c4b498f\",\n    \"daemons\": [\n      {\n        \"name\": \"omp.lsp.mux\",\n        \"id\": \"61d39000-5bed-487f-a95d-c0dda6c9887c\",\n        \"state\": \"exited\",\n        \"createdAt\": 1796401952500,\n        \"startedAt\": 1796401952500,\n        \"readyAt\": 1796401952520,\n        \"exitedAt\": 1796402127658,\n        \"exitCode\": 143,\n        \"restartCount\": 0,\n        \"outputBytes\": 87,\n        \"readyMatch\": \"omp lsp mux listening on /home/zenobius/.omp/run/daemons/d65cefb23c4b498f/lsp-mux.sock\",\n        \"persist\": false,\n        \"detached\": false,\n        \"command\": \"/var/home/zenobius/.local/share/mise/installs/github-can1357-oh-my-pi/18.17.0/omp __omp_worker_lsp_mux\",\n        \"cwd\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch\",\n        \"supervised\": false\n      }\n    ]\n  },\n  {\n    \"kind\": \"global\",\n    \"projectDir\": \"/var/home/zenobius/.omp/run/daemons/global/browser-relay\",\n    \"service\": \"browser-relay\",\n    \"runtimeDir\": \"/var/home/zenobius/.omp/run/daemons/global/browser-relay\",\n    \"brokerPid\": 1132856,\n    \"daemons\": [\n      {\n        \"name\": \"omp.browser.relay\",\n        \"id\": \"0e122516-276d-49dd-9386-d63fc102043e\",\n        \"state\": \"ready\",\n        \"pid\": 1132883,\n        \"createdAt\": 1796364154914,\n        \"startedAt\": 1796364154915,\n        \"readyAt\": 1796364154969,\n        \"restartCount\": 0,\n        \"outputBytes\": 241,\n        \"readyMatch\": \"browser relay listening on http://127.0.0.1:9224\",\n        \"persist\": false,\n        \"detached\": false,\n        \"command\": \"/var/home/zenobius/.local/share/mise/installs/github-can1357-oh-my-pi/18.17.0/omp browser-relay --port 9224\",\n        \"cwd\": \"/var/home/zenobius/.omp/run/daemons/global/browser-relay\",\n        \"supervised\": true\n      }\n    ]\n  }\n]\n",
+    "stderr": ""
+  },
+  "run_id": "d9f2997d-6bde-48b2-87c9-feba3fe38ba8",
+  "note": "PID 2889156 is the lead JS eval worker, not a retained service broker. Parent closes lead tab after validating delivery. No new LSP or browser service was started. Existing foreign global relay untouched."
+}
