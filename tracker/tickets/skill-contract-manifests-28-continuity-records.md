@@ -65,3 +65,25 @@ Keep Cyberpunk/Cyberwise requests retired. Do not recreate their deleted skills.
 
 - Integration: `c20972a421f7d37ee2b3c9f4d58fd4b20afeabb9` (squash; origin/master)
 - Terminal completion: [finish-complete-0020](../../workflows/skill-contract-manifests-28-continuity-records/events/finish-complete-0020.yaml)
+
+## Worktree review review-0023
+
+- Verdict: FAILURE
+- Reviewed commit: `8d35c7bf11693d09f5063089bae01ac58a3b3cd6`
+- Reviewed tree: `6596bb06ae6fcf9ff8e6788768c49bed26214978`
+- Timestamp: 2026-12-04T15:27:16.625Z
+- Artifact: [Independent final-launch review](../../workflows/skill-contract-manifests-28-continuity-records/artifacts/reviews/review-review-0023.md)
+
+## Worktree review review-0029
+
+- Verdict: SUCCESS
+- Reviewed commit: `a066cfaf0f4fcca630fc390b16382de1fa22c205`
+- Reviewed tree: `eddc58537bbf2ef5d5bf08d72d8b206d86dc7421`
+- Timestamp: 2026-12-04T15:58:06.875Z
+- Artifact: [Independent renewed acceptance](../../workflows/skill-contract-manifests-28-continuity-records/artifacts/reviews/review-review-0029.md)
+
+## Worktree finish finish-complete-0038
+
+- Repair integration: `1432709bf6c6de92926eaa4de5a41b1d4fc6a3cc` (squash; origin/master).
+- Terminal completion: [finish-complete-0038](../../workflows/skill-contract-manifests-28-continuity-records/events/finish-complete-0038.yaml).
+- Previous integration and finish remain retained as history.

@@ -26,3 +26,7 @@ The independent review review-0023 reported FAILURE for the documented and regre
 ## Renewed independent acceptance
 
 Review review-0029 is SUCCESS for a066cfaf0f4fcca630fc390b16382de1fa22c205; tree eddc58537bbf2ef5d5bf08d72d8b206d86dc7421. Both fresh axes passed the full original task, all nine required checks, the 15-operation portable CLI proof and 12 further evidence-family operations. All seven recovery runs are stopped. See ../artifacts/reviews/review-review-0029.md.
+
+## Repair integration finished
+
+Repair 1432709bf6c6de92926eaa4de5a41b1d4fc6a3cc and renewed tracker bedb7bdb0dcb9cd47da473ddd1198fb197c4eaa4 are published. Fifteen historical/recovery runs are stopped. All recorded workspace paths are absent. Installed CLI proof passed after cleanup. See ../events/finish-complete-0038.yaml.

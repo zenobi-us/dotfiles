@@ -1,0 +1,172 @@
+{
+  "integration_ancestry": {
+    "argv": [
+      "git",
+      "merge-base",
+      "--is-ancestor",
+      "1432709bf6c6de92926eaa4de5a41b1d4fc6a3cc",
+      "origin/master"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "stdout": "",
+    "stderr": "",
+    "exit_code": 0
+  },
+  "tracker_ancestry": {
+    "argv": [
+      "git",
+      "merge-base",
+      "--is-ancestor",
+      "bedb7bdb0dcb9cd47da473ddd1198fb197c4eaa4",
+      "origin/master"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "stdout": "",
+    "stderr": "",
+    "exit_code": 0
+  },
+  "retained_source": {
+    "argv": [
+      "git",
+      "rev-parse",
+      "refs/worktree-reviews/a066cfaf0f4fcca630fc390b16382de1fa22c205"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "stdout": "a066cfaf0f4fcca630fc390b16382de1fa22c205\n",
+    "stderr": "",
+    "exit_code": 0
+  },
+  "retained_tree": {
+    "argv": [
+      "git",
+      "rev-parse",
+      "a066cfaf0f4fcca630fc390b16382de1fa22c205^{tree}"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "stdout": "eddc58537bbf2ef5d5bf08d72d8b206d86dc7421\n",
+    "stderr": "",
+    "exit_code": 0
+  },
+  "protected_files": [
+    {
+      "path": "mise/conf.d/devtools-herdrapp/app/mods/shared-context-tabs/README.md",
+      "sha256": "598e305eca03b4424082d291f2dcde9e21fd042da0a1e87682195ce24aac0913",
+      "bytes": 1498
+    },
+    {
+      "path": "mise/conf.d/devtools-herdrapp/app/mods/shared-context-tabs/main.js",
+      "sha256": "31f0731f4d84f57843d1d29f7a10e8ec7f70f3fa0f17664cc2dae5d9b1205558",
+      "bytes": 6960
+    },
+    {
+      "path": "mise/conf.d/devtools-herdrapp/app/preferences/settings.json",
+      "sha256": "9759bba5941cc347a1d2ba87d07f974a40377dadb5bb1527833e87cc9cedb207",
+      "bytes": 357
+    },
+    {
+      "path": "mise/conf.d/devtools-omp/config.yml",
+      "sha256": "9932e3c6478f74524006bf23d18072479ff9f8a04869a4eae2d1528e453cfa13",
+      "bytes": 2164
+    },
+    {
+      "path": "mise/conf.d/devtools-agent/bundles/platform/skills/devtools/yubikey-bazzite/SKILL.md",
+      "sha256": "3392d0793a12239ac0a473aec473cc031917ba53b41ba1d9bccc6b242bcf0f6e",
+      "bytes": 5627
+    },
+    {
+      "path": "mise/conf.d/devtools-agent/bundles/platform/skills/devtools/yubikey-bazzite/contracts.json",
+      "sha256": "c6078336ba66a2a566254857dcce71f009125fb4db29d618dd594526217b54f9",
+      "bytes": 124
+    },
+    {
+      "path": "mise/conf.d/devtools-agent/bundles/platform/skills/devtools/yubikey-bazzite/how-to-diagnose-yubikey.md",
+      "sha256": "c35fc286ec0cb4c91b23f58777df4d02d8a5c85e7e6a512ee2b4e3587033837a",
+      "bytes": 521
+    },
+    {
+      "path": "workflows/skill-contract-manifests-30-narrative-workspace/artifacts/evidence/fix-0008/outcome.json",
+      "sha256": "01023104c40a50c61ab5870e8e930cc79e482f11bc2d681f0a56ef2f4b2c1ca8",
+      "bytes": 4228
+    },
+    {
+      "path": "workflows/skill-contract-manifests-30-narrative-workspace/artifacts/evidence/fix-0008/phase-context.json",
+      "sha256": "a441d1a688368b966e5b0bf12951b6fb1bb75f39665ed74a2e35e8a3138c7d21",
+      "bytes": 1208
+    },
+    {
+      "path": "workflows/skill-contract-manifests-30-narrative-workspace/artifacts/evidence/review-0005/outcome.json",
+      "sha256": "0a635a6d35f9c24b3d15c20b1536ef5d24b67d6fc981899e65684d20c2a8d902",
+      "bytes": 11330
+    },
+    {
+      "path": "workflows/skill-contract-manifests-30-narrative-workspace/artifacts/evidence/review-0005/phase-context.json",
+      "sha256": "af07e5efad0d5fea71766974bbd013ac7fe8a2190931f77fe3c9bf2268cc7e88",
+      "bytes": 1331
+    },
+    {
+      "path": "workflows/skill-contract-manifests-30-narrative-workspace/artifacts/evidence/review-0005/spec-prompt.txt",
+      "sha256": "75ec355604747e074220bd5e4922f157a582de54ef585687c05b27b5a5cf6ee2",
+      "bytes": 17154
+    },
+    {
+      "path": "workflows/skill-contract-manifests-30-narrative-workspace/artifacts/evidence/review-0005/standards-prompt.txt",
+      "sha256": "82e1904f9bc493ae155fdb8b1e69fd786457d7cacd4602528f3d61466fa4ca2a",
+      "bytes": 17654
+    },
+    {
+      "path": "workflows/skill-contract-manifests-30-narrative-workspace/projections/latest-status.md",
+      "sha256": "d73a444e163bb902328ea5ca17f5f983a80b98fbea88f6076d140dbe9353fd29",
+      "bytes": 323
+    },
+    {
+      "path": "workflows/skill-contract-manifests-31-story-records/artifacts/evidence/review-0005/owner-request-provenance.json",
+      "sha256": "46aacd5c41af8aab46edf59d6b6dcbbcdebb123f262c1b77690c5a41cc4034a4",
+      "bytes": 63156
+    },
+    {
+      "path": "workflows/skill-contract-manifests-35-release-metadata/artifacts/evidence/review-0005/outcome.json",
+      "sha256": "afc87951956ebb9ec97be2eb021b0996c0b2d79a3170842bba4cbbd52d82a1db",
+      "bytes": 12017
+    },
+    {
+      "path": "workflows/skill-contract-manifests-35-release-metadata/artifacts/evidence/review-0005/phase-context.json",
+      "sha256": "7ddd67f4c48c3fa1d0defce0fc6e51e8d38674e795488afaf8ee0a01b7b95cdc",
+      "bytes": 1316
+    },
+    {
+      "path": "workflows/skill-contract-manifests-36-comfy-director/artifacts/evidence/fix-0008/outcome.json",
+      "sha256": "a3717c0fe1110d85afbdce3dc712e65dccd7517282b944893a0fd258325b5440",
+      "bytes": 11921
+    },
+    {
+      "path": "workflows/skill-contract-manifests-36-comfy-director/artifacts/evidence/fix-0014/outcome.json",
+      "sha256": "42dc51cc53f7da3aa3530fa54a7cb1a2f86d4e5b01f423f930893cb0688d8ce2",
+      "bytes": 7481
+    },
+    {
+      "path": "workflows/skill-contract-manifests-36-comfy-director/artifacts/evidence/review-0005/outcome.json",
+      "sha256": "4828056665b1e14c47e267cc1487acd6dd779f761ab70cf6098cb324a484eb45",
+      "bytes": 14503
+    },
+    {
+      "path": "workflows/skill-contract-manifests-36-comfy-director/artifacts/evidence/review-0011/outcome.json",
+      "sha256": "c87f650379064ec8aca79a82a3fa69e3696156fdd7b21053fe1d639b07800bb4",
+      "bytes": 13738
+    },
+    {
+      "path": "workflows/skill-contract-manifests-36-comfy-director/artifacts/evidence/review-0017/outcome.json",
+      "sha256": "b683e5a41cfc735f5b773cc059a8cd8a08a75a1ef3acbd033c75b81025233393",
+      "bytes": 12177
+    },
+    {
+      "path": "mise/conf.d/devtools-agent/bundles/platform/.claude-plugin/plugin.json",
+      "sha256": "eb531a00bfbb7093004f7b965c02dd0a328ece8ba2ef84484575508ffd6c78dd",
+      "bytes": 426
+    },
+    {
+      "path": "mise/conf.d/devtools-agent/bundles/agent-core/.claude-plugin/plugin.json",
+      "sha256": "ac7eb079d3e55a4b1f33588531aa8a49528553952e5e9a1e147ed6d0573321cb",
+      "bytes": 404
+    }
+  ]
+}

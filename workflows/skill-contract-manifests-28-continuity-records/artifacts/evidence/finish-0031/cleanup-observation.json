@@ -1,0 +1,1866 @@
+{
+  "historical_reconstitution_cleanup": {
+    "targets": [
+      {
+        "branch": "feature/skill-contract-manifests-28-continuity-records",
+        "path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records"
+      }
+    ],
+    "execution": [
+      {
+        "target": {
+          "branch": "feature/skill-contract-manifests-28-continuity-records",
+          "path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records"
+        },
+        "eligibility": {
+          "argv": [
+            "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/scripts/cleanup-merged.ts",
+            "list",
+            "--json",
+            "--min-age=0s"
+          ],
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+          "stdout": "{\n  \"schemaVersion\": \"cleanup-list-result/v1\",\n  \"repo\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles\",\n  \"target\": \"master\",\n  \"removable\": [\n    {\n      \"branch\": \"feature/skill-contract-manifests-28-continuity-records\",\n      \"branch_deleted\": true,\n      \"kind\": \"worktree\",\n      \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records\",\n      \"reason\": \"all changes in\",\n      \"target\": \"master\"\n    }\n  ],\n  \"kept\": []\n}\n",
+          "stderr": "",
+          "exit_code": 0
+        },
+        "removal": {
+          "argv": [
+            "wt",
+            "-C",
+            "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+            "remove",
+            "feature/skill-contract-manifests-28-continuity-records",
+            "--foreground",
+            "--format=json",
+            "--no-hooks"
+          ],
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+          "stdout": "[\n  {\n    \"branch\": \"feature/skill-contract-manifests-28-continuity-records\",\n    \"branch_checked_out_at\": null,\n    \"branch_outcome\": \"deleted\",\n    \"kind\": \"worktree\",\n    \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records\"\n  }\n]\n",
+          "stderr": "◎ Removing feature/skill-contract-manifests-28-continuity-records worktree...\n✓ Removed feature/skill-contract-manifests-28-continuity-records worktree & branch (all changes in master, ⊂) (19,613 files · 438.0 MiB)\n",
+          "exit_code": 0
+        }
+      }
+    ],
+    "worktrunk": {
+      "argv": [
+        "wt",
+        "--config-set",
+        "list.full=false",
+        "--config-set",
+        "list.summary=false",
+        "list",
+        "--format=json",
+        "--branches"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "stdout": "{\n  \"schema\": 2,\n  \"repo\": {\n    \"default_branch\": \"master\",\n    \"forge\": {\n      \"url\": \"https://github.com/zenobi-us/dotfiles\",\n      \"provider\": \"github\",\n      \"host\": \"github.com\",\n      \"owner\": \"zenobi-us\",\n      \"name\": \"dotfiles\",\n      \"remote\": \"origin\"\n    }\n  },\n  \"collected\": {\n    \"ci\": false,\n    \"summary\": false\n  },\n  \"items\": [\n    {\n      \"branch\": \"master\",\n      \"head\": {\n        \"sha\": \"f0e7a96139bafa5cadf560392f3e5bfc89ff4cd2\",\n        \"short_sha\": \"f0e7a961\",\n        \"subject\": \"chore(skill-contract-manifests-28-continuity-records): reserve reviewed launch-repair integration\",\n        \"committed_at\": \"2026-12-04T16:02:48Z\"\n      },\n      \"worktree\": {\n        \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles\",\n        \"main\": true,\n        \"current\": true,\n        \"previous\": true,\n        \"detached\": false,\n        \"branch_mismatch\": false,\n        \"duplicate_branch\": false,\n        \"changes\": {\n          \"staged\": false,\n          \"modified\": false,\n          \"untracked\": false,\n          \"renamed\": false,\n          \"deleted\": false,\n          \"conflicted\": false,\n          \"diff\": {\n            \"added\": 0,\n            \"deleted\": 0\n          }\n        }\n      },\n      \"upstream\": {\n        \"remote\": \"origin\",\n        \"branch\": \"master\",\n        \"ahead\": 0,\n        \"behind\": 0\n      },\n      \"display\": {\n        \"state\": \"is_main\",\n        \"symbols\": \"^|\",\n        \"statusline\": \"master  \\u001b[2m^\\u001b[22m\\u001b[2m|\\u001b[22m\"\n      }\n    },\n    {\n      \"branch\": \"resolution/skill-contract-manifests-28-continuity-records-final-launch\",\n      \"head\": {\n        \"sha\": \"a066cfaf0f4fcca630fc390b16382de1fa22c205\",\n        \"short_sha\": \"a066cfaf\",\n        \"subject\": \"fix: skill-contract-manifests-28-continuity-records bun fallback\",\n        \"committed_at\": \"2026-12-04T15:42:44Z\"\n      },\n      \"worktree\": {\n        \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-28-continuity-records-final-launch\",\n        \"main\": false,\n        \"current\": false,\n        \"previous\": false,\n        \"detached\": false,\n        \"branch_mismatch\": false,\n        \"duplicate_branch\": false,\n        \"changes\": {\n          \"staged\": false,\n          \"modified\": false,\n          \"untracked\": false,\n          \"renamed\": false,\n          \"deleted\": false,\n          \"conflicted\": false,\n          \"diff\": {\n            \"added\": 0,\n            \"deleted\": 0\n          }\n        }\n      },\n      \"default_branch\": {\n        \"ahead\": 4,\n        \"behind\": 10,\n        \"diff\": {\n          \"added\": 10,\n          \"deleted\": 10\n        },\n        \"orphan\": false,\n        \"merge_conflicts\": false\n      },\n      \"display\": {\n        \"state\": \"diverged\",\n        \"symbols\": \"↕\",\n        \"statusline\": \"resolution/skill-contract-manifests-28-continuity-records-final-launch  \\u001b[2m↕\\u001b[22m  \\u001b[32m↑4\\u001b[0m \\u001b[2m\\u001b[31m↓10\\u001b[0m  ^\\u001b[32m+10\\u001b[0m \\u001b[31m-10\\u001b[0m\"\n      }\n    }\n  ]\n}\n",
+      "stderr": "",
+      "exit_code": 0
+    },
+    "app": {
+      "argv": [
+        "herdr-app",
+        "ls"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "stdout": "{\n  \"spaces\": [\n    {\n      \"id\": \"spe45e3a290a7169a83b0357ebf63b9682\",\n      \"name\": \"Dotfiles\",\n      \"folder\": \"/run/media/zenobius/Store/Projects/Mine/Github/finance\",\n      \"machine\": null,\n      \"active\": false,\n      \"tabs\": [\n        {\n          \"id\": \"tb51b9bb574321e14d9c48c1dabd5ac9ea\",\n          \"name\": \"OMP\",\n          \"active\": true,\n          \"settled\": false,\n          \"terminals\": [\n            {\n              \"terminal\": \"t369\",\n              \"pane\": \"p508f72a9dcad8f691684e3e3741bddaf\",\n              \"status\": \"working\",\n              \"app\": \"omp\",\n              \"name\": null,\n              \"sub_agents\": []\n            },\n            {\n              \"terminal\": \"t3v0\",\n              \"pane\": \"p717804dfa33f5356643d6698661d3117\",\n              \"status\": \"idle\",\n              \"app\": \"omp\",\n              \"name\": null,\n              \"sub_agents\": []\n            },\n            {\n              \"terminal\": \"t3r8\",\n              \"pane\": \"pabb94ece09635ce4b6b9fae7d8cedd85\",\n              \"status\": \"done\",\n              \"app\": \"omp\",\n              \"name\": null,\n              \"sub_agents\": []\n            }\n          ]\n        }\n      ]\n    },\n    {\n      \"id\": \"sp5cd257c7f3bf8c3904f3459a82d93fe8\",\n      \"name\": \"serverfiles\",\n      \"folder\": \"/run/media/zenobius/Store/Projects/Mine/Github/serverfiles\",\n      \"machine\": null,\n      \"active\": true,\n      \"tabs\": [\n        {\n          \"id\": \"tbab423dbb48f61742eb7516eea74f4413\",\n          \"name\": \"1\",\n          \"active\": true,\n          \"settled\": false,\n          \"terminals\": [\n            {\n              \"terminal\": \"t3pj\",\n              \"pane\": \"p800ce26a3c1ba1418a08cb8b1987df9a\",\n              \"status\": \"idle\",\n              \"app\": \"omp\",\n              \"name\": null,\n              \"sub_agents\": []\n            },\n            {\n              \"terminal\": \"t3ss\",\n              \"pane\": \"p890c94e4548b02b5ab5e7eb01dea77af\",\n              \"status\": null,\n              \"app\": null,\n              \"name\": null,\n              \"sub_agents\": []\n            },\n            {\n              \"terminal\": \"t3wh\",\n              \"pane\": \"p1a46d3c7477b598b94571ffaa5aa3caf\",\n              \"status\": \"done\",\n              \"app\": \"omp\",\n              \"name\": null,\n              \"sub_agents\": []\n            }\n          ]\n        }\n      ]\n    },\n    {\n      \"id\": \"sp43044f234a5b6b762586cc0961ec9e95\",\n      \"name\": \"flux-production-architecture-08-offsite-backup\",\n      \"folder\": \"/run/media/zenobius/Store/Projects/Mine/Github/serverfiles.worktrees/flux-production-architecture-08-offsite-backup\",\n      \"machine\": null,\n      \"active\": false,\n      \"tabs\": [\n        {\n          \"id\": \"tbddc54b8cb2cdd77142cc5a70e786f4a2\",\n          \"name\": \"flux-production-architecture-08-offsite-backup\",\n          \"active\": true,\n          \"settled\": false,\n          \"terminals\": [\n            {\n              \"terminal\": \"t3qb\",\n              \"pane\": \"p88139babe0bf10e817f7b7423b471558\",\n              \"status\": \"done\",\n              \"app\": \"omp\",\n              \"name\": null,\n              \"sub_agents\": []\n            }\n          ]\n        }\n      ]\n    },\n    {\n      \"id\": \"sp44236affe4ae7db8ca31f922a54a574b\",\n      \"name\": \"Notes\",\n      \"folder\": \"/run/media/zenobius/Store/Projects/Mine/Github/serverfiles.worktrees/flux-production-architecture-08-offsite-backup\",\n      \"machine\": null,\n      \"active\": false,\n      \"tabs\": [\n        {\n          \"id\": \"tb9b7808fc0261a18ed42cd9f9e303aaa7\",\n          \"name\": \"1\",\n          \"active\": true,\n          \"settled\": false,\n          \"terminals\": [\n            {\n              \"terminal\": \"t3rp\",\n              \"pane\": \"p74023aca23a2d15811ce562ea8f68d24\",\n              \"status\": \"idle\",\n              \"app\": \"omp\",\n              \"name\": null,\n              \"sub_agents\": []\n            }\n          ]\n        }\n      ]\n    },\n    {\n      \"id\": \"sp25ba0caa9bfe0479a416cbff5e482f59\",\n      \"name\": \"Syncthing-Zenobius\",\n      \"folder\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles\",\n      \"machine\": null,\n      \"active\": false,\n      \"tabs\": [\n        {\n          \"id\": \"tb441e06f4db35d84374bd3f888dbcba4f\",\n          \"name\": \"1\",\n          \"active\": true,\n          \"settled\": false,\n          \"terminals\": [\n            {\n              \"terminal\": \"t3t3\",\n              \"pane\": \"pd35bf313c07f7a364fb1544fa178353a\",\n              \"status\": \"idle\",\n              \"app\": \"omp\",\n              \"name\": null,\n              \"sub_agents\": []\n            },\n            {\n              \"terminal\": \"t3tb\",\n              \"pane\": \"pf5a281a8efc396743b062e7a90852389\",\n              \"status\": null,\n              \"app\": null,\n              \"name\": null,\n              \"sub_agents\": []\n            }\n          ]\n        }\n      ]\n    },\n    {\n      \"id\": \"spa97cd89b033c57d8faa8d496494c1373\",\n      \"name\": \"Backup\",\n      \"folder\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles\",\n      \"machine\": null,\n      \"active\": false,\n      \"tabs\": [\n        {\n          \"id\": \"tbd5073915979904c0666aa61b7fa6ae02\",\n          \"name\": \"1\",\n          \"active\": true,\n          \"settled\": false,\n          \"terminals\": [\n            {\n              \"terminal\": \"t3tx\",\n              \"pane\": \"p21563f230a7f46ab0a3ea812572594ac\",\n              \"status\": null,\n              \"app\": null,\n              \"name\": null,\n              \"sub_agents\": []\n            }\n          ]\n        }\n      ]\n    }\n  ],\n  \"recent\": [\n    {\n      \"name\": \"resolution-skill-contract-manifests-28-continuity-records-final-launch\",\n      \"folder\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-28-continuity-records-final-launch\"\n    },\n    {\n      \"name\": \"feature-skill-contract-manifests-38-research-records\",\n      \"folder\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-38-research-records\"\n    },\n    {\n      \"name\": \"resolution-skill-contract-manifests-37-cloudflare-interchange-0013\",\n      \"folder\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-37-cloudflare-interchange-0013\"\n    },\n    {\n      \"name\": \"feature-skill-contract-manifests-37-cloudflare-interchange\",\n      \"folder\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange\"\n    },\n    {\n      \"name\": \"feature-skill-contract-manifests-36-comfy-director\",\n      \"folder\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director\"\n    },\n    {\n      \"name\": \"feature-skill-contract-manifests-35-release-metadata\",\n      \"folder\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-35-release-metadata\"\n    },\n    {\n      \"name\": \"feature-skill-contract-manifests-34-pr-results\",\n      \"folder\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-34-pr-results\"\n    },\n    {\n      \"name\": \"feature-skill-contract-manifests-33-cleanup-records\",\n      \"folder\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records\"\n    },\n    {\n      \"name\": \"feature-skill-contract-manifests-32-world-records\",\n      \"folder\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records\"\n    },\n    {\n      \"name\": \"feature-skill-contract-manifests-31-story-records\",\n      \"folder\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-31-story-records\"\n    },\n    {\n      \"name\": \"feature-skill-contract-manifests-30-narrative-workspace\",\n      \"folder\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace\"\n    },\n    {\n      \"name\": \"serverfiles\",\n      \"folder\": \"/run/media/zenobius/Store/Projects/Mine/Github/serverfiles.worktrees/flux-production-architecture-07-tailscale-access\"\n    },\n    {\n      \"name\": \"feature-skill-contract-manifests-29-faction-records\",\n      \"folder\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-29-faction-records\"\n    },\n    {\n      \"name\": \"feature-skill-contract-manifests-28-continuity-records\",\n      \"folder\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records\"\n    },\n    {\n      \"name\": \"flux-production-architecture-06-lan-authentication\",\n      \"folder\": \"/run/media/zenobius/Store/Projects/Mine/Github/serverfiles.worktrees/flux-production-architecture-06-lan-authentication\"\n    },\n    {\n      \"name\": \"feature-skill-contract-manifests-27-character-records\",\n      \"folder\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records\"\n    },\n    {\n      \"name\": \"feature-skill-contract-manifests-26-canon-records\",\n      \"folder\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records\"\n    },\n    {\n      \"name\": \"feature-skill-contract-manifests-20-godot-session-decision\",\n      \"folder\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-20-godot-session-decision\"\n    },\n    {\n      \"name\": \"feature-skill-contract-manifests-25-triage-records\",\n      \"folder\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-25-triage-records\"\n    },\n    {\n      \"name\": \"feature-skill-contract-manifests-24-learning-records\",\n      \"folder\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-24-learning-records\"\n    }\n  ]\n}\n",
+      "stderr": "",
+      "exit_code": 0
+    },
+    "core": {
+      "argv": [
+        "hc",
+        "ls",
+        "--json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "stdout": "{\"hidden_finished\":39,\"terminals\":[{\"address\":\"t369\",\"agent\":\"omp\",\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles\",\"state\":\"live\",\"status\":\"working\",\"turn\":10,\"where\":\"Dotfiles / OMP\"},{\"address\":\"t3pj\",\"agent\":\"omp\",\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/serverfiles\",\"state\":\"live\",\"status\":\"done\",\"turn\":21,\"where\":\"serverfiles / 1\"},{\"address\":\"t3qb\",\"agent\":\"omp\",\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/serverfiles.worktrees/flux-production-architecture-08-offsite-backup\",\"state\":\"live\",\"status\":\"done\",\"turn\":9,\"where\":\"flux-production-architecture-08-offsite-backup / flux-production-architecture-08-offsite-backup\"},{\"address\":\"t3r8\",\"agent\":\"omp\",\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles\",\"state\":\"live\",\"status\":\"done\",\"turn\":8,\"where\":\"Dotfiles / OMP\"},{\"address\":\"t3rp\",\"agent\":\"omp\",\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/serverfiles.worktrees/flux-production-architecture-08-offsite-backup\",\"state\":\"live\",\"status\":\"done\",\"turn\":2,\"where\":\"Notes / 1\"},{\"address\":\"t3ss\",\"agent\":\"zsh\",\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/serverfiles\",\"state\":\"live\",\"turn\":0,\"where\":\"serverfiles / 1\"},{\"address\":\"t3t3\",\"agent\":\"omp\",\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles\",\"state\":\"live\",\"status\":\"done\",\"turn\":4,\"where\":\"Syncthing-Zenobius / 1\"},{\"address\":\"t3tb\",\"agent\":\"zsh\",\"cwd\":\"/run/media/zenobius/Store/Cloud/Syncthing-Zenobius\",\"state\":\"live\",\"turn\":0,\"where\":\"Syncthing-Zenobius / 1\"},{\"address\":\"t3tx\",\"agent\":\"zsh\",\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles\",\"state\":\"live\",\"turn\":0,\"where\":\"Backup / 1\"},{\"address\":\"t3v0\",\"agent\":\"omp\",\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles\",\"state\":\"live\",\"status\":\"done\",\"turn\":1,\"where\":\"Dotfiles / OMP\"},{\"address\":\"t3wh\",\"agent\":\"omp\",\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/serverfiles\",\"state\":\"live\",\"status\":\"done\",\"turn\":8,\"where\":\"serverfiles / 1\"}]}\n",
+      "stderr": "",
+      "exit_code": 0
+    },
+    "live_owned_spaces": [],
+    "live_owned_terminals": [],
+    "filesystem": [
+      {
+        "path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records",
+        "exists": false,
+        "observation": "ENOENT"
+      }
+    ],
+    "allocated_runs": [
+      {
+        "run_id": "026511ac-70ca-44da-9088-22ec7d668ef2",
+        "exit_code": 0,
+        "stderr": "",
+        "schemaVersion": "muxer-resource-report/v2",
+        "manifest": {
+          "schemaVersion": "muxer-run/v2",
+          "runId": "026511ac-70ca-44da-9088-22ec7d668ef2",
+          "muxer": "herdr-app",
+          "agent": "omp",
+          "target": "t3x8",
+          "createdAt": "2026-12-04T15:21:07.066Z",
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-28-continuity-records-final-launch",
+          "operationId": "026511ac-70ca-44da-9088-22ec7d668ef2"
+        },
+        "resources": {
+          "schemaVersion": "muxer-resources/v2",
+          "runId": "026511ac-70ca-44da-9088-22ec7d668ef2",
+          "observedAt": "2026-12-04T16:02:56.380Z",
+          "processes": [
+            {
+              "pid": 2709579,
+              "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+              "startTicks": "48674355",
+              "command": "omp",
+              "parentPid": 2708893,
+              "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-28-continuity-records-final-launch",
+              "state": "stopped"
+            },
+            {
+              "pid": 2710008,
+              "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+              "startTicks": "48675493",
+              "command": "omp",
+              "parentPid": 2709579,
+              "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-28-continuity-records-final-launch",
+              "state": "stopped"
+            }
+          ],
+          "shutdown": "confirmed"
+        }
+      },
+      {
+        "run_id": "e26592fd-8e29-404c-9819-9148ae560886",
+        "exit_code": 0,
+        "stderr": "",
+        "schemaVersion": "muxer-resource-report/v2",
+        "manifest": {
+          "schemaVersion": "muxer-run/v2",
+          "runId": "e26592fd-8e29-404c-9819-9148ae560886",
+          "muxer": "herdr-app",
+          "agent": "omp",
+          "target": "t3xb",
+          "createdAt": "2026-12-04T15:22:37.251Z",
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-28-continuity-records-final-launch",
+          "operationId": "e26592fd-8e29-404c-9819-9148ae560886",
+          "parentRunId": "026511ac-70ca-44da-9088-22ec7d668ef2"
+        },
+        "resources": {
+          "schemaVersion": "muxer-resources/v2",
+          "runId": "e26592fd-8e29-404c-9819-9148ae560886",
+          "observedAt": "2026-12-04T16:02:56.489Z",
+          "processes": [
+            {
+              "pid": 2713152,
+              "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+              "startTicks": "48683384",
+              "command": "omp",
+              "parentPid": 2712321,
+              "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-28-continuity-records-final-launch",
+              "state": "stopped"
+            }
+          ],
+          "shutdown": "confirmed"
+        }
+      },
+      {
+        "run_id": "7f57b517-0c91-4f2d-aecf-f8f29c28484d",
+        "exit_code": 0,
+        "stderr": "",
+        "schemaVersion": "muxer-resource-report/v2",
+        "manifest": {
+          "schemaVersion": "muxer-run/v2",
+          "runId": "7f57b517-0c91-4f2d-aecf-f8f29c28484d",
+          "muxer": "herdr-app",
+          "agent": "omp",
+          "target": "t3x9",
+          "createdAt": "2026-12-04T15:22:37.249Z",
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-28-continuity-records-final-launch",
+          "operationId": "7f57b517-0c91-4f2d-aecf-f8f29c28484d",
+          "parentRunId": "026511ac-70ca-44da-9088-22ec7d668ef2"
+        },
+        "resources": {
+          "schemaVersion": "muxer-resources/v2",
+          "runId": "7f57b517-0c91-4f2d-aecf-f8f29c28484d",
+          "observedAt": "2026-12-04T16:02:56.400Z",
+          "processes": [
+            {
+              "pid": 2713153,
+              "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+              "startTicks": "48683384",
+              "command": "omp",
+              "parentPid": 2712304,
+              "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-28-continuity-records-final-launch",
+              "state": "stopped"
+            }
+          ],
+          "shutdown": "confirmed"
+        }
+      },
+      {
+        "run_id": "5c49981f-ae64-41d2-9bf2-4c44a4733da7",
+        "exit_code": 0,
+        "stderr": "",
+        "schemaVersion": "muxer-resource-report/v2",
+        "manifest": {
+          "schemaVersion": "muxer-run/v2",
+          "runId": "5c49981f-ae64-41d2-9bf2-4c44a4733da7",
+          "muxer": "herdr-app",
+          "agent": "omp",
+          "target": "t3xc",
+          "createdAt": "2026-12-04T15:39:02.077Z",
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-28-continuity-records-final-launch",
+          "operationId": "5c49981f-ae64-41d2-9bf2-4c44a4733da7"
+        },
+        "resources": {
+          "schemaVersion": "muxer-resources/v2",
+          "runId": "5c49981f-ae64-41d2-9bf2-4c44a4733da7",
+          "observedAt": "2026-12-04T16:02:56.322Z",
+          "processes": [
+            {
+              "pid": 2756059,
+              "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+              "startTicks": "48781848",
+              "command": "omp",
+              "parentPid": 2755412,
+              "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-28-continuity-records-final-launch",
+              "state": "stopped"
+            },
+            {
+              "pid": 2757617,
+              "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+              "startTicks": "48790421",
+              "command": "omp daemon brok",
+              "parentPid": 2756059,
+              "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-28-continuity-records-final-launch",
+              "state": "stopped"
+            },
+            {
+              "pid": 2757643,
+              "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+              "startTicks": "48790426",
+              "command": "omp",
+              "parentPid": 2757617,
+              "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-28-continuity-records-final-launch",
+              "state": "stopped"
+            },
+            {
+              "pid": 2758521,
+              "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+              "startTicks": "48793252",
+              "command": "omp",
+              "parentPid": 2756059,
+              "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-28-continuity-records-final-launch",
+              "state": "stopped"
+            },
+            {
+              "pid": 2762565,
+              "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+              "startTicks": "48806509",
+              "command": "bun",
+              "parentPid": 2756059,
+              "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-28-continuity-records-final-launch",
+              "state": "stopped"
+            }
+          ],
+          "shutdown": "confirmed"
+        }
+      },
+      {
+        "run_id": "43b51931-69dc-409e-910c-3dea36060d7e",
+        "exit_code": 0,
+        "stderr": "",
+        "schemaVersion": "muxer-resource-report/v2",
+        "manifest": {
+          "schemaVersion": "muxer-run/v2",
+          "runId": "43b51931-69dc-409e-910c-3dea36060d7e",
+          "muxer": "herdr-app",
+          "agent": "omp",
+          "target": "t3xd",
+          "createdAt": "2026-12-04T15:50:15.614Z",
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-28-continuity-records-final-launch",
+          "operationId": "43b51931-69dc-409e-910c-3dea36060d7e"
+        },
+        "resources": {
+          "schemaVersion": "muxer-resources/v2",
+          "runId": "43b51931-69dc-409e-910c-3dea36060d7e",
+          "observedAt": "2026-12-04T16:02:56.510Z",
+          "processes": [
+            {
+              "pid": 2776709,
+              "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+              "startTicks": "48849208",
+              "command": "omp",
+              "parentPid": 2776027,
+              "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-28-continuity-records-final-launch",
+              "state": "stopped"
+            },
+            {
+              "pid": 2778297,
+              "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+              "startTicks": "48856584",
+              "command": "omp",
+              "parentPid": 2776709,
+              "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-28-continuity-records-final-launch",
+              "state": "stopped"
+            },
+            {
+              "pid": 2788608,
+              "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+              "startTicks": "48882424",
+              "command": "bun",
+              "parentPid": 2778297,
+              "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-28-continuity-records-final-launch",
+              "state": "stopped"
+            }
+          ],
+          "shutdown": "confirmed"
+        }
+      },
+      {
+        "run_id": "fcbdedcc-ee50-48c0-bb1d-ee48a092a115",
+        "exit_code": 0,
+        "stderr": "",
+        "schemaVersion": "muxer-resource-report/v2",
+        "manifest": {
+          "schemaVersion": "muxer-run/v2",
+          "runId": "fcbdedcc-ee50-48c0-bb1d-ee48a092a115",
+          "muxer": "herdr-app",
+          "agent": "omp",
+          "target": "t3xf",
+          "createdAt": "2026-12-04T15:51:39.057Z",
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-28-continuity-records-final-launch",
+          "operationId": "fcbdedcc-ee50-48c0-bb1d-ee48a092a115",
+          "parentRunId": "43b51931-69dc-409e-910c-3dea36060d7e"
+        },
+        "resources": {
+          "schemaVersion": "muxer-resources/v2",
+          "runId": "fcbdedcc-ee50-48c0-bb1d-ee48a092a115",
+          "observedAt": "2026-12-04T16:02:56.482Z",
+          "processes": [
+            {
+              "pid": 2779147,
+              "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+              "startTicks": "48857547",
+              "command": "omp",
+              "parentPid": 2778531,
+              "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-28-continuity-records-final-launch",
+              "state": "stopped"
+            },
+            {
+              "pid": 2786093,
+              "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+              "startTicks": "48871788",
+              "command": "python",
+              "parentPid": 2779147,
+              "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-28-continuity-records-final-launch",
+              "state": "stopped"
+            }
+          ],
+          "shutdown": "confirmed"
+        }
+      },
+      {
+        "run_id": "80060df3-c0b9-44a1-82d5-410ac77f81a0",
+        "exit_code": 0,
+        "stderr": "",
+        "schemaVersion": "muxer-resource-report/v2",
+        "manifest": {
+          "schemaVersion": "muxer-run/v2",
+          "runId": "80060df3-c0b9-44a1-82d5-410ac77f81a0",
+          "muxer": "herdr-app",
+          "agent": "omp",
+          "target": "t3xg",
+          "createdAt": "2026-12-04T15:51:39.057Z",
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-28-continuity-records-final-launch",
+          "operationId": "80060df3-c0b9-44a1-82d5-410ac77f81a0",
+          "parentRunId": "43b51931-69dc-409e-910c-3dea36060d7e"
+        },
+        "resources": {
+          "schemaVersion": "muxer-resources/v2",
+          "runId": "80060df3-c0b9-44a1-82d5-410ac77f81a0",
+          "observedAt": "2026-12-04T16:02:56.348Z",
+          "processes": [
+            {
+              "pid": 2779146,
+              "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+              "startTicks": "48857547",
+              "command": "omp",
+              "parentPid": 2778541,
+              "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-28-continuity-records-final-launch",
+              "state": "stopped"
+            },
+            {
+              "pid": 2782110,
+              "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+              "startTicks": "48863853",
+              "command": "omp",
+              "parentPid": 2779146,
+              "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-28-continuity-records-final-launch",
+              "state": "stopped"
+            },
+            {
+              "pid": 2784278,
+              "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+              "startTicks": "48867886",
+              "command": "bun",
+              "parentPid": 2782110,
+              "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-28-continuity-records/artifacts/evidence/review-0029/spec-fixtures-bvh2aG",
+              "state": "stopped"
+            }
+          ],
+          "shutdown": "confirmed"
+        }
+      },
+      {
+        "run_id": "5f4aa947-bd08-4620-9384-11dd16043d4c",
+        "exit_code": 0,
+        "stderr": "",
+        "schemaVersion": "muxer-resource-report/v2",
+        "manifest": {
+          "schemaVersion": "muxer-run/v2",
+          "runId": "5f4aa947-bd08-4620-9384-11dd16043d4c",
+          "muxer": "herdr-app",
+          "agent": "omp",
+          "target": "t3mm",
+          "createdAt": "2026-12-03T03:04:55.124Z",
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records",
+          "operationId": "5f4aa947-bd08-4620-9384-11dd16043d4c"
+        },
+        "resources": {
+          "schemaVersion": "muxer-resources/v2",
+          "runId": "5f4aa947-bd08-4620-9384-11dd16043d4c",
+          "observedAt": "2026-12-04T16:02:56.502Z",
+          "processes": [
+            {
+              "pid": 3036557,
+              "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+              "startTicks": "35617165",
+              "command": "omp",
+              "parentPid": 3036007,
+              "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records",
+              "state": "stopped"
+            },
+            {
+              "pid": 3040151,
+              "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+              "startTicks": "35644934",
+              "command": "omp daemon brok",
+              "parentPid": 3036557,
+              "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records",
+              "state": "stopped"
+            },
+            {
+              "pid": 3040178,
+              "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+              "startTicks": "35644940",
+              "command": "omp",
+              "parentPid": 3040151,
+              "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records",
+              "state": "stopped"
+            },
+            {
+              "pid": 3037998,
+              "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+              "startTicks": "35628096",
+              "command": "python",
+              "parentPid": 3036557,
+              "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records",
+              "state": "stopped"
+            }
+          ],
+          "shutdown": "confirmed"
+        }
+      },
+      {
+        "run_id": "ce24455e-fc56-429e-8d93-1541803646e0",
+        "exit_code": 0,
+        "stderr": "",
+        "schemaVersion": "muxer-resource-report/v2",
+        "manifest": {
+          "schemaVersion": "muxer-run/v2",
+          "runId": "ce24455e-fc56-429e-8d93-1541803646e0",
+          "muxer": "herdr-app",
+          "agent": "omp",
+          "target": "t3mn",
+          "createdAt": "2026-12-03T03:25:27.970Z",
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records",
+          "operationId": "ce24455e-fc56-429e-8d93-1541803646e0"
+        },
+        "resources": {
+          "schemaVersion": "muxer-resources/v2",
+          "runId": "ce24455e-fc56-429e-8d93-1541803646e0",
+          "observedAt": "2026-12-04T16:02:56.563Z",
+          "processes": [
+            {
+              "pid": 3057383,
+              "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+              "startTicks": "35740442",
+              "command": "omp",
+              "parentPid": 3056813,
+              "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records",
+              "state": "stopped"
+            },
+            {
+              "pid": 3058846,
+              "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+              "startTicks": "35747056",
+              "command": "python",
+              "parentPid": 3057383,
+              "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records",
+              "state": "stopped"
+            }
+          ],
+          "shutdown": "confirmed"
+        }
+      },
+      {
+        "run_id": "f1d95e6f-26a1-42ca-974d-0dff4d1e01d2",
+        "exit_code": 0,
+        "stderr": "",
+        "schemaVersion": "muxer-resource-report/v2",
+        "manifest": {
+          "schemaVersion": "muxer-run/v2",
+          "runId": "f1d95e6f-26a1-42ca-974d-0dff4d1e01d2",
+          "muxer": "herdr-app",
+          "agent": "omp",
+          "target": "t3mp",
+          "createdAt": "2026-12-03T03:26:49.372Z",
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records",
+          "operationId": "f1d95e6f-26a1-42ca-974d-0dff4d1e01d2",
+          "parentRunId": "ce24455e-fc56-429e-8d93-1541803646e0"
+        },
+        "resources": {
+          "schemaVersion": "muxer-resources/v2",
+          "runId": "f1d95e6f-26a1-42ca-974d-0dff4d1e01d2",
+          "observedAt": "2026-12-04T16:02:56.441Z",
+          "processes": [
+            {
+              "pid": 3059659,
+              "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+              "startTicks": "35748583",
+              "command": "omp",
+              "parentPid": 3059122,
+              "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records",
+              "state": "stopped"
+            }
+          ],
+          "shutdown": "confirmed"
+        }
+      },
+      {
+        "run_id": "111cbaaa-4a8b-4294-8de9-2be6fd9e2a14",
+        "exit_code": 0,
+        "stderr": "",
+        "schemaVersion": "muxer-resource-report/v2",
+        "manifest": {
+          "schemaVersion": "muxer-run/v2",
+          "runId": "111cbaaa-4a8b-4294-8de9-2be6fd9e2a14",
+          "muxer": "herdr-app",
+          "agent": "omp",
+          "target": "t3mq",
+          "createdAt": "2026-12-03T03:26:49.373Z",
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records",
+          "operationId": "111cbaaa-4a8b-4294-8de9-2be6fd9e2a14",
+          "parentRunId": "ce24455e-fc56-429e-8d93-1541803646e0"
+        },
+        "resources": {
+          "schemaVersion": "muxer-resources/v2",
+          "runId": "111cbaaa-4a8b-4294-8de9-2be6fd9e2a14",
+          "observedAt": "2026-12-04T16:02:56.413Z",
+          "processes": [
+            {
+              "pid": 3059738,
+              "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+              "startTicks": "35748585",
+              "command": "omp",
+              "parentPid": 3059132,
+              "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records",
+              "state": "stopped"
+            },
+            {
+              "pid": 3064199,
+              "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+              "startTicks": "35761200",
+              "command": "python",
+              "parentPid": 3059738,
+              "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records",
+              "state": "stopped"
+            }
+          ],
+          "shutdown": "confirmed"
+        }
+      },
+      {
+        "run_id": "cd66cffd-8015-4bf1-87cd-22de051cacb6",
+        "exit_code": 0,
+        "stderr": "",
+        "schemaVersion": "muxer-resource-report/v2",
+        "manifest": {
+          "schemaVersion": "muxer-run/v2",
+          "runId": "cd66cffd-8015-4bf1-87cd-22de051cacb6",
+          "muxer": "herdr-app",
+          "agent": "omp",
+          "target": "t3mr",
+          "createdAt": "2026-12-03T03:37:14.975Z",
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records",
+          "operationId": "cd66cffd-8015-4bf1-87cd-22de051cacb6"
+        },
+        "resources": {
+          "schemaVersion": "muxer-resources/v2",
+          "runId": "cd66cffd-8015-4bf1-87cd-22de051cacb6",
+          "observedAt": "2026-12-04T16:02:56.505Z",
+          "processes": [
+            {
+              "pid": 3075274,
+              "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+              "startTicks": "35811125",
+              "command": "omp",
+              "parentPid": 3074731,
+              "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records",
+              "state": "stopped"
+            },
+            {
+              "pid": 3075537,
+              "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+              "startTicks": "35811714",
+              "command": "omp",
+              "parentPid": 3075274,
+              "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records",
+              "state": "stopped"
+            },
+            {
+              "pid": 3076750,
+              "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+              "startTicks": "35818075",
+              "command": "omp daemon brok",
+              "parentPid": 3075274,
+              "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records",
+              "state": "stopped"
+            },
+            {
+              "pid": 3076777,
+              "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+              "startTicks": "35818080",
+              "command": "omp",
+              "parentPid": 3076750,
+              "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records",
+              "state": "stopped"
+            }
+          ],
+          "shutdown": "confirmed"
+        }
+      },
+      {
+        "run_id": "809ffa1d-408e-46d8-ae03-94e7b0fab697",
+        "exit_code": 0,
+        "stderr": "",
+        "schemaVersion": "muxer-resource-report/v2",
+        "manifest": {
+          "schemaVersion": "muxer-run/v2",
+          "runId": "809ffa1d-408e-46d8-ae03-94e7b0fab697",
+          "muxer": "herdr-app",
+          "agent": "omp",
+          "target": "t3ms",
+          "createdAt": "2026-12-03T03:51:58.301Z",
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records",
+          "operationId": "809ffa1d-408e-46d8-ae03-94e7b0fab697"
+        },
+        "resources": {
+          "schemaVersion": "muxer-resources/v2",
+          "runId": "809ffa1d-408e-46d8-ae03-94e7b0fab697",
+          "observedAt": "2026-12-04T16:02:56.243Z",
+          "processes": [
+            {
+              "pid": 3093394,
+              "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+              "startTicks": "35899464",
+              "command": "omp",
+              "parentPid": 3092850,
+              "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records",
+              "state": "stopped"
+            },
+            {
+              "pid": 3095118,
+              "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+              "startTicks": "35912121",
+              "command": "python",
+              "parentPid": 3093394,
+              "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records",
+              "state": "stopped"
+            }
+          ],
+          "shutdown": "confirmed"
+        }
+      },
+      {
+        "run_id": "f52ffaae-52d1-47da-af0b-e957fdbcbd8d",
+        "exit_code": 0,
+        "stderr": "",
+        "schemaVersion": "muxer-resource-report/v2",
+        "manifest": {
+          "schemaVersion": "muxer-run/v2",
+          "runId": "f52ffaae-52d1-47da-af0b-e957fdbcbd8d",
+          "muxer": "herdr-app",
+          "agent": "omp",
+          "target": "t3mt",
+          "createdAt": "2026-12-03T03:54:35.593Z",
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records",
+          "operationId": "f52ffaae-52d1-47da-af0b-e957fdbcbd8d",
+          "parentRunId": "809ffa1d-408e-46d8-ae03-94e7b0fab697"
+        },
+        "resources": {
+          "schemaVersion": "muxer-resources/v2",
+          "runId": "f52ffaae-52d1-47da-af0b-e957fdbcbd8d",
+          "observedAt": "2026-12-04T16:02:56.290Z",
+          "processes": [
+            {
+              "pid": 3096343,
+              "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+              "startTicks": "35915195",
+              "command": "omp",
+              "parentPid": 3095734,
+              "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records",
+              "state": "stopped"
+            }
+          ],
+          "shutdown": "confirmed"
+        }
+      },
+      {
+        "run_id": "ab68c9ac-20df-41da-b53a-d130489a805d",
+        "exit_code": 0,
+        "stderr": "",
+        "schemaVersion": "muxer-resource-report/v2",
+        "manifest": {
+          "schemaVersion": "muxer-run/v2",
+          "runId": "ab68c9ac-20df-41da-b53a-d130489a805d",
+          "muxer": "herdr-app",
+          "agent": "omp",
+          "target": "t3mv",
+          "createdAt": "2026-12-03T03:54:35.593Z",
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records",
+          "operationId": "ab68c9ac-20df-41da-b53a-d130489a805d",
+          "parentRunId": "809ffa1d-408e-46d8-ae03-94e7b0fab697"
+        },
+        "resources": {
+          "schemaVersion": "muxer-resources/v2",
+          "runId": "ab68c9ac-20df-41da-b53a-d130489a805d",
+          "observedAt": "2026-12-04T16:02:56.259Z",
+          "processes": [
+            {
+              "pid": 3096344,
+              "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+              "startTicks": "35915196",
+              "command": "omp",
+              "parentPid": 3095744,
+              "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records",
+              "state": "stopped"
+            }
+          ],
+          "shutdown": "confirmed"
+        }
+      }
+    ],
+    "protected_files": [
+      {
+        "path": "mise/conf.d/devtools-herdrapp/app/mods/shared-context-tabs/README.md",
+        "sha256": "598e305eca03b4424082d291f2dcde9e21fd042da0a1e87682195ce24aac0913",
+        "bytes": 1498
+      },
+      {
+        "path": "mise/conf.d/devtools-herdrapp/app/mods/shared-context-tabs/main.js",
+        "sha256": "31f0731f4d84f57843d1d29f7a10e8ec7f70f3fa0f17664cc2dae5d9b1205558",
+        "bytes": 6960
+      },
+      {
+        "path": "mise/conf.d/devtools-herdrapp/app/preferences/settings.json",
+        "sha256": "9759bba5941cc347a1d2ba87d07f974a40377dadb5bb1527833e87cc9cedb207",
+        "bytes": 357
+      },
+      {
+        "path": "mise/conf.d/devtools-omp/config.yml",
+        "sha256": "9932e3c6478f74524006bf23d18072479ff9f8a04869a4eae2d1528e453cfa13",
+        "bytes": 2164
+      },
+      {
+        "path": "mise/conf.d/devtools-agent/bundles/platform/skills/devtools/yubikey-bazzite/SKILL.md",
+        "sha256": "3392d0793a12239ac0a473aec473cc031917ba53b41ba1d9bccc6b242bcf0f6e",
+        "bytes": 5627
+      },
+      {
+        "path": "mise/conf.d/devtools-agent/bundles/platform/skills/devtools/yubikey-bazzite/contracts.json",
+        "sha256": "c6078336ba66a2a566254857dcce71f009125fb4db29d618dd594526217b54f9",
+        "bytes": 124
+      },
+      {
+        "path": "mise/conf.d/devtools-agent/bundles/platform/skills/devtools/yubikey-bazzite/how-to-diagnose-yubikey.md",
+        "sha256": "c35fc286ec0cb4c91b23f58777df4d02d8a5c85e7e6a512ee2b4e3587033837a",
+        "bytes": 521
+      },
+      {
+        "path": "workflows/skill-contract-manifests-30-narrative-workspace/artifacts/evidence/fix-0008/outcome.json",
+        "sha256": "01023104c40a50c61ab5870e8e930cc79e482f11bc2d681f0a56ef2f4b2c1ca8",
+        "bytes": 4228
+      },
+      {
+        "path": "workflows/skill-contract-manifests-30-narrative-workspace/artifacts/evidence/fix-0008/phase-context.json",
+        "sha256": "a441d1a688368b966e5b0bf12951b6fb1bb75f39665ed74a2e35e8a3138c7d21",
+        "bytes": 1208
+      },
+      {
+        "path": "workflows/skill-contract-manifests-30-narrative-workspace/artifacts/evidence/review-0005/outcome.json",
+        "sha256": "0a635a6d35f9c24b3d15c20b1536ef5d24b67d6fc981899e65684d20c2a8d902",
+        "bytes": 11330
+      },
+      {
+        "path": "workflows/skill-contract-manifests-30-narrative-workspace/artifacts/evidence/review-0005/phase-context.json",
+        "sha256": "af07e5efad0d5fea71766974bbd013ac7fe8a2190931f77fe3c9bf2268cc7e88",
+        "bytes": 1331
+      },
+      {
+        "path": "workflows/skill-contract-manifests-30-narrative-workspace/artifacts/evidence/review-0005/spec-prompt.txt",
+        "sha256": "75ec355604747e074220bd5e4922f157a582de54ef585687c05b27b5a5cf6ee2",
+        "bytes": 17154
+      },
+      {
+        "path": "workflows/skill-contract-manifests-30-narrative-workspace/artifacts/evidence/review-0005/standards-prompt.txt",
+        "sha256": "82e1904f9bc493ae155fdb8b1e69fd786457d7cacd4602528f3d61466fa4ca2a",
+        "bytes": 17654
+      },
+      {
+        "path": "workflows/skill-contract-manifests-30-narrative-workspace/projections/latest-status.md",
+        "sha256": "d73a444e163bb902328ea5ca17f5f983a80b98fbea88f6076d140dbe9353fd29",
+        "bytes": 323
+      },
+      {
+        "path": "workflows/skill-contract-manifests-31-story-records/artifacts/evidence/review-0005/owner-request-provenance.json",
+        "sha256": "46aacd5c41af8aab46edf59d6b6dcbbcdebb123f262c1b77690c5a41cc4034a4",
+        "bytes": 63156
+      },
+      {
+        "path": "workflows/skill-contract-manifests-35-release-metadata/artifacts/evidence/review-0005/outcome.json",
+        "sha256": "afc87951956ebb9ec97be2eb021b0996c0b2d79a3170842bba4cbbd52d82a1db",
+        "bytes": 12017
+      },
+      {
+        "path": "workflows/skill-contract-manifests-35-release-metadata/artifacts/evidence/review-0005/phase-context.json",
+        "sha256": "7ddd67f4c48c3fa1d0defce0fc6e51e8d38674e795488afaf8ee0a01b7b95cdc",
+        "bytes": 1316
+      },
+      {
+        "path": "workflows/skill-contract-manifests-36-comfy-director/artifacts/evidence/fix-0008/outcome.json",
+        "sha256": "a3717c0fe1110d85afbdce3dc712e65dccd7517282b944893a0fd258325b5440",
+        "bytes": 11921
+      },
+      {
+        "path": "workflows/skill-contract-manifests-36-comfy-director/artifacts/evidence/fix-0014/outcome.json",
+        "sha256": "42dc51cc53f7da3aa3530fa54a7cb1a2f86d4e5b01f423f930893cb0688d8ce2",
+        "bytes": 7481
+      },
+      {
+        "path": "workflows/skill-contract-manifests-36-comfy-director/artifacts/evidence/review-0005/outcome.json",
+        "sha256": "4828056665b1e14c47e267cc1487acd6dd779f761ab70cf6098cb324a484eb45",
+        "bytes": 14503
+      },
+      {
+        "path": "workflows/skill-contract-manifests-36-comfy-director/artifacts/evidence/review-0011/outcome.json",
+        "sha256": "c87f650379064ec8aca79a82a3fa69e3696156fdd7b21053fe1d639b07800bb4",
+        "bytes": 13738
+      },
+      {
+        "path": "workflows/skill-contract-manifests-36-comfy-director/artifacts/evidence/review-0017/outcome.json",
+        "sha256": "b683e5a41cfc735f5b773cc059a8cd8a08a75a1ef3acbd033c75b81025233393",
+        "bytes": 12177
+      },
+      {
+        "path": "mise/conf.d/devtools-agent/bundles/platform/.claude-plugin/plugin.json",
+        "sha256": "eb531a00bfbb7093004f7b965c02dd0a328ece8ba2ef84484575508ffd6c78dd",
+        "bytes": 426
+      },
+      {
+        "path": "mise/conf.d/devtools-agent/bundles/agent-core/.claude-plugin/plugin.json",
+        "sha256": "ac7eb079d3e55a4b1f33588531aa8a49528553952e5e9a1e147ed6d0573321cb",
+        "bytes": 404
+      }
+    ],
+    "all_protected_files_byte_identical": true,
+    "no_force_no_hooks_no_raw_signals": true
+  },
+  "current_cleanup": {
+    "targets": [
+      {
+        "branch": "resolution/skill-contract-manifests-28-continuity-records-final-launch",
+        "path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-28-continuity-records-final-launch"
+      },
+      {
+        "branch": "integration/90bfb896-23cb-4839-a477-cf55266d2e8d",
+        "path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-90bfb896-23cb-4839-a477-cf55266d2e8d"
+      }
+    ],
+    "execution": [
+      {
+        "target": {
+          "branch": "resolution/skill-contract-manifests-28-continuity-records-final-launch",
+          "path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-28-continuity-records-final-launch"
+        },
+        "eligibility": {
+          "argv": [
+            "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/scripts/cleanup-merged.ts",
+            "list",
+            "--json",
+            "--min-age=0s"
+          ],
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+          "stdout": "{\n  \"schemaVersion\": \"cleanup-list-result/v1\",\n  \"repo\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles\",\n  \"target\": \"master\",\n  \"removable\": [\n    {\n      \"branch\": \"integration/90bfb896-23cb-4839-a477-cf55266d2e8d\",\n      \"branch_deleted\": true,\n      \"kind\": \"worktree\",\n      \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-90bfb896-23cb-4839-a477-cf55266d2e8d\",\n      \"reason\": \"ancestor of\",\n      \"target\": \"master\"\n    },\n    {\n      \"branch\": \"resolution/skill-contract-manifests-28-continuity-records-final-launch\",\n      \"branch_deleted\": true,\n      \"kind\": \"worktree\",\n      \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-28-continuity-records-final-launch\",\n      \"reason\": \"all changes in\",\n      \"target\": \"master\"\n    }\n  ],\n  \"kept\": []\n}\n",
+          "stderr": "",
+          "exit_code": 0
+        },
+        "removal": {
+          "argv": [
+            "wt",
+            "-C",
+            "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+            "remove",
+            "resolution/skill-contract-manifests-28-continuity-records-final-launch",
+            "--foreground",
+            "--format=json",
+            "--no-hooks"
+          ],
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+          "stdout": "[\n  {\n    \"branch\": \"resolution/skill-contract-manifests-28-continuity-records-final-launch\",\n    \"branch_checked_out_at\": null,\n    \"branch_outcome\": \"deleted\",\n    \"kind\": \"worktree\",\n    \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-28-continuity-records-final-launch\"\n  }\n]\n",
+          "stderr": "◎ Removing resolution/skill-contract-manifests-28-continuity-records-final-launch worktree...\n✓ Removed resolution/skill-contract-manifests-28-continuity-records-final-launch worktree & branch (all changes in master, ⊂) (21,102 files · 474.2 MiB)\n",
+          "exit_code": 0
+        }
+      },
+      {
+        "target": {
+          "branch": "integration/90bfb896-23cb-4839-a477-cf55266d2e8d",
+          "path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-90bfb896-23cb-4839-a477-cf55266d2e8d"
+        },
+        "eligibility": {
+          "argv": [
+            "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/scripts/cleanup-merged.ts",
+            "list",
+            "--json",
+            "--min-age=0s"
+          ],
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+          "stdout": "{\n  \"schemaVersion\": \"cleanup-list-result/v1\",\n  \"repo\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles\",\n  \"target\": \"master\",\n  \"removable\": [\n    {\n      \"branch\": \"integration/90bfb896-23cb-4839-a477-cf55266d2e8d\",\n      \"branch_deleted\": true,\n      \"kind\": \"worktree\",\n      \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-90bfb896-23cb-4839-a477-cf55266d2e8d\",\n      \"reason\": \"ancestor of\",\n      \"target\": \"master\"\n    }\n  ],\n  \"kept\": []\n}\n",
+          "stderr": "",
+          "exit_code": 0
+        },
+        "removal": {
+          "argv": [
+            "wt",
+            "-C",
+            "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+            "remove",
+            "integration/90bfb896-23cb-4839-a477-cf55266d2e8d",
+            "--foreground",
+            "--format=json",
+            "--no-hooks"
+          ],
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+          "stdout": "[\n  {\n    \"branch\": \"integration/90bfb896-23cb-4839-a477-cf55266d2e8d\",\n    \"branch_checked_out_at\": null,\n    \"branch_outcome\": \"deleted\",\n    \"kind\": \"worktree\",\n    \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-90bfb896-23cb-4839-a477-cf55266d2e8d\"\n  }\n]\n",
+          "stderr": "◎ Removing integration/90bfb896-23cb-4839-a477-cf55266d2e8d worktree...\n✓ Removed integration/90bfb896-23cb-4839-a477-cf55266d2e8d worktree & branch (ancestor of master, ⊂) (21,201 files · 477.9 MiB)\n",
+          "exit_code": 0
+        }
+      }
+    ],
+    "worktrunk": {
+      "argv": [
+        "wt",
+        "--config-set",
+        "list.full=false",
+        "--config-set",
+        "list.summary=false",
+        "list",
+        "--format=json",
+        "--branches"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "stdout": "{\n  \"schema\": 2,\n  \"repo\": {\n    \"default_branch\": \"master\",\n    \"forge\": {\n      \"url\": \"https://github.com/zenobi-us/dotfiles\",\n      \"provider\": \"github\",\n      \"host\": \"github.com\",\n      \"owner\": \"zenobi-us\",\n      \"name\": \"dotfiles\",\n      \"remote\": \"origin\"\n    }\n  },\n  \"collected\": {\n    \"ci\": false,\n    \"summary\": false\n  },\n  \"items\": [\n    {\n      \"branch\": \"master\",\n      \"head\": {\n        \"sha\": \"bedb7bdb0dcb9cd47da473ddd1198fb197c4eaa4\",\n        \"short_sha\": \"bedb7bdb\",\n        \"subject\": \"chore(tracker): complete skill-contract-manifests-28-continuity-records\",\n        \"committed_at\": \"2026-12-04T16:04:35Z\"\n      },\n      \"worktree\": {\n        \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles\",\n        \"main\": true,\n        \"current\": true,\n        \"previous\": true,\n        \"detached\": false,\n        \"branch_mismatch\": false,\n        \"duplicate_branch\": false,\n        \"changes\": {\n          \"staged\": false,\n          \"modified\": false,\n          \"untracked\": true,\n          \"renamed\": false,\n          \"deleted\": false,\n          \"conflicted\": false,\n          \"diff\": {\n            \"added\": 50,\n            \"deleted\": 0\n          }\n        }\n      },\n      \"upstream\": {\n        \"remote\": \"origin\",\n        \"branch\": \"master\",\n        \"ahead\": 0,\n        \"behind\": 0\n      },\n      \"display\": {\n        \"state\": \"is_main\",\n        \"symbols\": \"?^|\",\n        \"statusline\": \"master  \\u001b[36m?\\u001b[39m\\u001b[2m^\\u001b[22m\\u001b[2m|\\u001b[22m  @\\u001b[32m+50\\u001b[0m\"\n      }\n    }\n  ]\n}\n",
+      "stderr": "",
+      "exit_code": 0
+    },
+    "app": {
+      "argv": [
+        "herdr-app",
+        "ls"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "stdout": "{\n  \"spaces\": [\n    {\n      \"id\": \"spe45e3a290a7169a83b0357ebf63b9682\",\n      \"name\": \"Dotfiles\",\n      \"folder\": \"/run/media/zenobius/Store/Projects/Mine/Github/finance\",\n      \"machine\": null,\n      \"active\": false,\n      \"tabs\": [\n        {\n          \"id\": \"tb51b9bb574321e14d9c48c1dabd5ac9ea\",\n          \"name\": \"OMP\",\n          \"active\": true,\n          \"settled\": false,\n          \"terminals\": [\n            {\n              \"terminal\": \"t369\",\n              \"pane\": \"p508f72a9dcad8f691684e3e3741bddaf\",\n              \"status\": \"working\",\n              \"app\": \"omp\",\n              \"name\": null,\n              \"sub_agents\": []\n            },\n            {\n              \"terminal\": \"t3v0\",\n              \"pane\": \"p717804dfa33f5356643d6698661d3117\",\n              \"status\": \"idle\",\n              \"app\": \"omp\",\n              \"name\": null,\n              \"sub_agents\": []\n            },\n            {\n              \"terminal\": \"t3r8\",\n              \"pane\": \"pabb94ece09635ce4b6b9fae7d8cedd85\",\n              \"status\": \"done\",\n              \"app\": \"omp\",\n              \"name\": null,\n              \"sub_agents\": []\n            }\n          ]\n        }\n      ]\n    },\n    {\n      \"id\": \"sp5cd257c7f3bf8c3904f3459a82d93fe8\",\n      \"name\": \"serverfiles\",\n      \"folder\": \"/run/media/zenobius/Store/Projects/Mine/Github/serverfiles\",\n      \"machine\": null,\n      \"active\": true,\n      \"tabs\": [\n        {\n          \"id\": \"tbab423dbb48f61742eb7516eea74f4413\",\n          \"name\": \"1\",\n          \"active\": true,\n          \"settled\": false,\n          \"terminals\": [\n            {\n              \"terminal\": \"t3pj\",\n              \"pane\": \"p800ce26a3c1ba1418a08cb8b1987df9a\",\n              \"status\": \"idle\",\n              \"app\": \"omp\",\n              \"name\": null,\n              \"sub_agents\": []\n            },\n            {\n              \"terminal\": \"t3ss\",\n              \"pane\": \"p890c94e4548b02b5ab5e7eb01dea77af\",\n              \"status\": null,\n              \"app\": null,\n              \"name\": null,\n              \"sub_agents\": []\n            },\n            {\n              \"terminal\": \"t3wh\",\n              \"pane\": \"p1a46d3c7477b598b94571ffaa5aa3caf\",\n              \"status\": \"done\",\n              \"app\": \"omp\",\n              \"name\": null,\n              \"sub_agents\": []\n            }\n          ]\n        }\n      ]\n    },\n    {\n      \"id\": \"sp43044f234a5b6b762586cc0961ec9e95\",\n      \"name\": \"flux-production-architecture-08-offsite-backup\",\n      \"folder\": \"/run/media/zenobius/Store/Projects/Mine/Github/serverfiles.worktrees/flux-production-architecture-08-offsite-backup\",\n      \"machine\": null,\n      \"active\": false,\n      \"tabs\": [\n        {\n          \"id\": \"tbddc54b8cb2cdd77142cc5a70e786f4a2\",\n          \"name\": \"flux-production-architecture-08-offsite-backup\",\n          \"active\": true,\n          \"settled\": false,\n          \"terminals\": [\n            {\n              \"terminal\": \"t3qb\",\n              \"pane\": \"p88139babe0bf10e817f7b7423b471558\",\n              \"status\": \"done\",\n              \"app\": \"omp\",\n              \"name\": null,\n              \"sub_agents\": []\n            }\n          ]\n        }\n      ]\n    },\n    {\n      \"id\": \"sp44236affe4ae7db8ca31f922a54a574b\",\n      \"name\": \"Notes\",\n      \"folder\": \"/run/media/zenobius/Store/Projects/Mine/Github/serverfiles.worktrees/flux-production-architecture-08-offsite-backup\",\n      \"machine\": null,\n      \"active\": false,\n      \"tabs\": [\n        {\n          \"id\": \"tb9b7808fc0261a18ed42cd9f9e303aaa7\",\n          \"name\": \"1\",\n          \"active\": true,\n          \"settled\": false,\n          \"terminals\": [\n            {\n              \"terminal\": \"t3rp\",\n              \"pane\": \"p74023aca23a2d15811ce562ea8f68d24\",\n              \"status\": \"idle\",\n              \"app\": \"omp\",\n              \"name\": null,\n              \"sub_agents\": []\n            }\n          ]\n        }\n      ]\n    },\n    {\n      \"id\": \"sp25ba0caa9bfe0479a416cbff5e482f59\",\n      \"name\": \"Syncthing-Zenobius\",\n      \"folder\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles\",\n      \"machine\": null,\n      \"active\": false,\n      \"tabs\": [\n        {\n          \"id\": \"tb441e06f4db35d84374bd3f888dbcba4f\",\n          \"name\": \"1\",\n          \"active\": true,\n          \"settled\": false,\n          \"terminals\": [\n            {\n              \"terminal\": \"t3t3\",\n              \"pane\": \"pd35bf313c07f7a364fb1544fa178353a\",\n              \"status\": \"idle\",\n              \"app\": \"omp\",\n              \"name\": null,\n              \"sub_agents\": []\n            },\n            {\n              \"terminal\": \"t3tb\",\n              \"pane\": \"pf5a281a8efc396743b062e7a90852389\",\n              \"status\": null,\n              \"app\": null,\n              \"name\": null,\n              \"sub_agents\": []\n            }\n          ]\n        }\n      ]\n    },\n    {\n      \"id\": \"spa97cd89b033c57d8faa8d496494c1373\",\n      \"name\": \"Backup\",\n      \"folder\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles\",\n      \"machine\": null,\n      \"active\": false,\n      \"tabs\": [\n        {\n          \"id\": \"tbd5073915979904c0666aa61b7fa6ae02\",\n          \"name\": \"1\",\n          \"active\": true,\n          \"settled\": false,\n          \"terminals\": [\n            {\n              \"terminal\": \"t3tx\",\n              \"pane\": \"p21563f230a7f46ab0a3ea812572594ac\",\n              \"status\": null,\n              \"app\": null,\n              \"name\": null,\n              \"sub_agents\": []\n            }\n          ]\n        }\n      ]\n    }\n  ],\n  \"recent\": [\n    {\n      \"name\": \"resolution-skill-contract-manifests-28-continuity-records-final-launch\",\n      \"folder\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-28-continuity-records-final-launch\"\n    },\n    {\n      \"name\": \"feature-skill-contract-manifests-38-research-records\",\n      \"folder\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-38-research-records\"\n    },\n    {\n      \"name\": \"resolution-skill-contract-manifests-37-cloudflare-interchange-0013\",\n      \"folder\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-37-cloudflare-interchange-0013\"\n    },\n    {\n      \"name\": \"feature-skill-contract-manifests-37-cloudflare-interchange\",\n      \"folder\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange\"\n    },\n    {\n      \"name\": \"feature-skill-contract-manifests-36-comfy-director\",\n      \"folder\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director\"\n    },\n    {\n      \"name\": \"feature-skill-contract-manifests-35-release-metadata\",\n      \"folder\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-35-release-metadata\"\n    },\n    {\n      \"name\": \"feature-skill-contract-manifests-34-pr-results\",\n      \"folder\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-34-pr-results\"\n    },\n    {\n      \"name\": \"feature-skill-contract-manifests-33-cleanup-records\",\n      \"folder\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records\"\n    },\n    {\n      \"name\": \"feature-skill-contract-manifests-32-world-records\",\n      \"folder\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records\"\n    },\n    {\n      \"name\": \"feature-skill-contract-manifests-31-story-records\",\n      \"folder\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-31-story-records\"\n    },\n    {\n      \"name\": \"feature-skill-contract-manifests-30-narrative-workspace\",\n      \"folder\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace\"\n    },\n    {\n      \"name\": \"serverfiles\",\n      \"folder\": \"/run/media/zenobius/Store/Projects/Mine/Github/serverfiles.worktrees/flux-production-architecture-07-tailscale-access\"\n    },\n    {\n      \"name\": \"feature-skill-contract-manifests-29-faction-records\",\n      \"folder\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-29-faction-records\"\n    },\n    {\n      \"name\": \"feature-skill-contract-manifests-28-continuity-records\",\n      \"folder\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records\"\n    },\n    {\n      \"name\": \"flux-production-architecture-06-lan-authentication\",\n      \"folder\": \"/run/media/zenobius/Store/Projects/Mine/Github/serverfiles.worktrees/flux-production-architecture-06-lan-authentication\"\n    },\n    {\n      \"name\": \"feature-skill-contract-manifests-27-character-records\",\n      \"folder\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-27-character-records\"\n    },\n    {\n      \"name\": \"feature-skill-contract-manifests-26-canon-records\",\n      \"folder\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-26-canon-records\"\n    },\n    {\n      \"name\": \"feature-skill-contract-manifests-20-godot-session-decision\",\n      \"folder\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-20-godot-session-decision\"\n    },\n    {\n      \"name\": \"feature-skill-contract-manifests-25-triage-records\",\n      \"folder\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-25-triage-records\"\n    },\n    {\n      \"name\": \"feature-skill-contract-manifests-24-learning-records\",\n      \"folder\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-24-learning-records\"\n    }\n  ]\n}\n",
+      "stderr": "",
+      "exit_code": 0
+    },
+    "core": {
+      "argv": [
+        "hc",
+        "ls",
+        "--json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "stdout": "{\"hidden_finished\":39,\"terminals\":[{\"address\":\"t369\",\"agent\":\"omp\",\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles\",\"state\":\"live\",\"status\":\"working\",\"turn\":10,\"where\":\"Dotfiles / OMP\"},{\"address\":\"t3pj\",\"agent\":\"omp\",\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/serverfiles\",\"state\":\"live\",\"status\":\"done\",\"turn\":21,\"where\":\"serverfiles / 1\"},{\"address\":\"t3qb\",\"agent\":\"omp\",\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/serverfiles.worktrees/flux-production-architecture-08-offsite-backup\",\"state\":\"live\",\"status\":\"done\",\"turn\":9,\"where\":\"flux-production-architecture-08-offsite-backup / flux-production-architecture-08-offsite-backup\"},{\"address\":\"t3r8\",\"agent\":\"omp\",\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles\",\"state\":\"live\",\"status\":\"done\",\"turn\":8,\"where\":\"Dotfiles / OMP\"},{\"address\":\"t3rp\",\"agent\":\"omp\",\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/serverfiles.worktrees/flux-production-architecture-08-offsite-backup\",\"state\":\"live\",\"status\":\"done\",\"turn\":2,\"where\":\"Notes / 1\"},{\"address\":\"t3ss\",\"agent\":\"zsh\",\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/serverfiles\",\"state\":\"live\",\"turn\":0,\"where\":\"serverfiles / 1\"},{\"address\":\"t3t3\",\"agent\":\"omp\",\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles\",\"state\":\"live\",\"status\":\"done\",\"turn\":4,\"where\":\"Syncthing-Zenobius / 1\"},{\"address\":\"t3tb\",\"agent\":\"zsh\",\"cwd\":\"/run/media/zenobius/Store/Cloud/Syncthing-Zenobius\",\"state\":\"live\",\"turn\":0,\"where\":\"Syncthing-Zenobius / 1\"},{\"address\":\"t3tx\",\"agent\":\"zsh\",\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles\",\"state\":\"live\",\"turn\":0,\"where\":\"Backup / 1\"},{\"address\":\"t3v0\",\"agent\":\"omp\",\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles\",\"state\":\"live\",\"status\":\"done\",\"turn\":1,\"where\":\"Dotfiles / OMP\"},{\"address\":\"t3wh\",\"agent\":\"omp\",\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/serverfiles\",\"state\":\"live\",\"status\":\"done\",\"turn\":8,\"where\":\"serverfiles / 1\"}]}\n",
+      "stderr": "",
+      "exit_code": 0
+    },
+    "live_owned_spaces": [],
+    "live_owned_terminals": [],
+    "filesystem": [
+      {
+        "path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-28-continuity-records-final-launch",
+        "exists": false,
+        "observation": "ENOENT"
+      },
+      {
+        "path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-90bfb896-23cb-4839-a477-cf55266d2e8d",
+        "exists": false,
+        "observation": "ENOENT"
+      }
+    ],
+    "allocated_runs": [
+      {
+        "run_id": "026511ac-70ca-44da-9088-22ec7d668ef2",
+        "exit_code": 0,
+        "stderr": "",
+        "schemaVersion": "muxer-resource-report/v2",
+        "manifest": {
+          "schemaVersion": "muxer-run/v2",
+          "runId": "026511ac-70ca-44da-9088-22ec7d668ef2",
+          "muxer": "herdr-app",
+          "agent": "omp",
+          "target": "t3x8",
+          "createdAt": "2026-12-04T15:21:07.066Z",
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-28-continuity-records-final-launch",
+          "operationId": "026511ac-70ca-44da-9088-22ec7d668ef2"
+        },
+        "resources": {
+          "schemaVersion": "muxer-resources/v2",
+          "runId": "026511ac-70ca-44da-9088-22ec7d668ef2",
+          "observedAt": "2026-12-04T16:05:06.836Z",
+          "processes": [
+            {
+              "pid": 2709579,
+              "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+              "startTicks": "48674355",
+              "command": "omp",
+              "parentPid": 2708893,
+              "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-28-continuity-records-final-launch",
+              "state": "stopped"
+            },
+            {
+              "pid": 2710008,
+              "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+              "startTicks": "48675493",
+              "command": "omp",
+              "parentPid": 2709579,
+              "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-28-continuity-records-final-launch",
+              "state": "stopped"
+            }
+          ],
+          "shutdown": "confirmed"
+        }
+      },
+      {
+        "run_id": "e26592fd-8e29-404c-9819-9148ae560886",
+        "exit_code": 0,
+        "stderr": "",
+        "schemaVersion": "muxer-resource-report/v2",
+        "manifest": {
+          "schemaVersion": "muxer-run/v2",
+          "runId": "e26592fd-8e29-404c-9819-9148ae560886",
+          "muxer": "herdr-app",
+          "agent": "omp",
+          "target": "t3xb",
+          "createdAt": "2026-12-04T15:22:37.251Z",
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-28-continuity-records-final-launch",
+          "operationId": "e26592fd-8e29-404c-9819-9148ae560886",
+          "parentRunId": "026511ac-70ca-44da-9088-22ec7d668ef2"
+        },
+        "resources": {
+          "schemaVersion": "muxer-resources/v2",
+          "runId": "e26592fd-8e29-404c-9819-9148ae560886",
+          "observedAt": "2026-12-04T16:05:06.792Z",
+          "processes": [
+            {
+              "pid": 2713152,
+              "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+              "startTicks": "48683384",
+              "command": "omp",
+              "parentPid": 2712321,
+              "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-28-continuity-records-final-launch",
+              "state": "stopped"
+            }
+          ],
+          "shutdown": "confirmed"
+        }
+      },
+      {
+        "run_id": "7f57b517-0c91-4f2d-aecf-f8f29c28484d",
+        "exit_code": 0,
+        "stderr": "",
+        "schemaVersion": "muxer-resource-report/v2",
+        "manifest": {
+          "schemaVersion": "muxer-run/v2",
+          "runId": "7f57b517-0c91-4f2d-aecf-f8f29c28484d",
+          "muxer": "herdr-app",
+          "agent": "omp",
+          "target": "t3x9",
+          "createdAt": "2026-12-04T15:22:37.249Z",
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-28-continuity-records-final-launch",
+          "operationId": "7f57b517-0c91-4f2d-aecf-f8f29c28484d",
+          "parentRunId": "026511ac-70ca-44da-9088-22ec7d668ef2"
+        },
+        "resources": {
+          "schemaVersion": "muxer-resources/v2",
+          "runId": "7f57b517-0c91-4f2d-aecf-f8f29c28484d",
+          "observedAt": "2026-12-04T16:05:06.453Z",
+          "processes": [
+            {
+              "pid": 2713153,
+              "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+              "startTicks": "48683384",
+              "command": "omp",
+              "parentPid": 2712304,
+              "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-28-continuity-records-final-launch",
+              "state": "stopped"
+            }
+          ],
+          "shutdown": "confirmed"
+        }
+      },
+      {
+        "run_id": "5c49981f-ae64-41d2-9bf2-4c44a4733da7",
+        "exit_code": 0,
+        "stderr": "",
+        "schemaVersion": "muxer-resource-report/v2",
+        "manifest": {
+          "schemaVersion": "muxer-run/v2",
+          "runId": "5c49981f-ae64-41d2-9bf2-4c44a4733da7",
+          "muxer": "herdr-app",
+          "agent": "omp",
+          "target": "t3xc",
+          "createdAt": "2026-12-04T15:39:02.077Z",
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-28-continuity-records-final-launch",
+          "operationId": "5c49981f-ae64-41d2-9bf2-4c44a4733da7"
+        },
+        "resources": {
+          "schemaVersion": "muxer-resources/v2",
+          "runId": "5c49981f-ae64-41d2-9bf2-4c44a4733da7",
+          "observedAt": "2026-12-04T16:05:06.457Z",
+          "processes": [
+            {
+              "pid": 2756059,
+              "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+              "startTicks": "48781848",
+              "command": "omp",
+              "parentPid": 2755412,
+              "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-28-continuity-records-final-launch",
+              "state": "stopped"
+            },
+            {
+              "pid": 2757617,
+              "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+              "startTicks": "48790421",
+              "command": "omp daemon brok",
+              "parentPid": 2756059,
+              "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-28-continuity-records-final-launch",
+              "state": "stopped"
+            },
+            {
+              "pid": 2757643,
+              "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+              "startTicks": "48790426",
+              "command": "omp",
+              "parentPid": 2757617,
+              "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-28-continuity-records-final-launch",
+              "state": "stopped"
+            },
+            {
+              "pid": 2758521,
+              "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+              "startTicks": "48793252",
+              "command": "omp",
+              "parentPid": 2756059,
+              "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-28-continuity-records-final-launch",
+              "state": "stopped"
+            },
+            {
+              "pid": 2762565,
+              "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+              "startTicks": "48806509",
+              "command": "bun",
+              "parentPid": 2756059,
+              "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-28-continuity-records-final-launch",
+              "state": "stopped"
+            }
+          ],
+          "shutdown": "confirmed"
+        }
+      },
+      {
+        "run_id": "43b51931-69dc-409e-910c-3dea36060d7e",
+        "exit_code": 0,
+        "stderr": "",
+        "schemaVersion": "muxer-resource-report/v2",
+        "manifest": {
+          "schemaVersion": "muxer-run/v2",
+          "runId": "43b51931-69dc-409e-910c-3dea36060d7e",
+          "muxer": "herdr-app",
+          "agent": "omp",
+          "target": "t3xd",
+          "createdAt": "2026-12-04T15:50:15.614Z",
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-28-continuity-records-final-launch",
+          "operationId": "43b51931-69dc-409e-910c-3dea36060d7e"
+        },
+        "resources": {
+          "schemaVersion": "muxer-resources/v2",
+          "runId": "43b51931-69dc-409e-910c-3dea36060d7e",
+          "observedAt": "2026-12-04T16:05:06.810Z",
+          "processes": [
+            {
+              "pid": 2776709,
+              "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+              "startTicks": "48849208",
+              "command": "omp",
+              "parentPid": 2776027,
+              "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-28-continuity-records-final-launch",
+              "state": "stopped"
+            },
+            {
+              "pid": 2778297,
+              "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+              "startTicks": "48856584",
+              "command": "omp",
+              "parentPid": 2776709,
+              "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-28-continuity-records-final-launch",
+              "state": "stopped"
+            },
+            {
+              "pid": 2788608,
+              "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+              "startTicks": "48882424",
+              "command": "bun",
+              "parentPid": 2778297,
+              "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-28-continuity-records-final-launch",
+              "state": "stopped"
+            }
+          ],
+          "shutdown": "confirmed"
+        }
+      },
+      {
+        "run_id": "fcbdedcc-ee50-48c0-bb1d-ee48a092a115",
+        "exit_code": 0,
+        "stderr": "",
+        "schemaVersion": "muxer-resource-report/v2",
+        "manifest": {
+          "schemaVersion": "muxer-run/v2",
+          "runId": "fcbdedcc-ee50-48c0-bb1d-ee48a092a115",
+          "muxer": "herdr-app",
+          "agent": "omp",
+          "target": "t3xf",
+          "createdAt": "2026-12-04T15:51:39.057Z",
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-28-continuity-records-final-launch",
+          "operationId": "fcbdedcc-ee50-48c0-bb1d-ee48a092a115",
+          "parentRunId": "43b51931-69dc-409e-910c-3dea36060d7e"
+        },
+        "resources": {
+          "schemaVersion": "muxer-resources/v2",
+          "runId": "fcbdedcc-ee50-48c0-bb1d-ee48a092a115",
+          "observedAt": "2026-12-04T16:05:06.787Z",
+          "processes": [
+            {
+              "pid": 2779147,
+              "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+              "startTicks": "48857547",
+              "command": "omp",
+              "parentPid": 2778531,
+              "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-28-continuity-records-final-launch",
+              "state": "stopped"
+            },
+            {
+              "pid": 2786093,
+              "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+              "startTicks": "48871788",
+              "command": "python",
+              "parentPid": 2779147,
+              "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-28-continuity-records-final-launch",
+              "state": "stopped"
+            }
+          ],
+          "shutdown": "confirmed"
+        }
+      },
+      {
+        "run_id": "80060df3-c0b9-44a1-82d5-410ac77f81a0",
+        "exit_code": 0,
+        "stderr": "",
+        "schemaVersion": "muxer-resource-report/v2",
+        "manifest": {
+          "schemaVersion": "muxer-run/v2",
+          "runId": "80060df3-c0b9-44a1-82d5-410ac77f81a0",
+          "muxer": "herdr-app",
+          "agent": "omp",
+          "target": "t3xg",
+          "createdAt": "2026-12-04T15:51:39.057Z",
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-28-continuity-records-final-launch",
+          "operationId": "80060df3-c0b9-44a1-82d5-410ac77f81a0",
+          "parentRunId": "43b51931-69dc-409e-910c-3dea36060d7e"
+        },
+        "resources": {
+          "schemaVersion": "muxer-resources/v2",
+          "runId": "80060df3-c0b9-44a1-82d5-410ac77f81a0",
+          "observedAt": "2026-12-04T16:05:06.525Z",
+          "processes": [
+            {
+              "pid": 2779146,
+              "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+              "startTicks": "48857547",
+              "command": "omp",
+              "parentPid": 2778541,
+              "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-28-continuity-records-final-launch",
+              "state": "stopped"
+            },
+            {
+              "pid": 2782110,
+              "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+              "startTicks": "48863853",
+              "command": "omp",
+              "parentPid": 2779146,
+              "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-28-continuity-records-final-launch",
+              "state": "stopped"
+            },
+            {
+              "pid": 2784278,
+              "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+              "startTicks": "48867886",
+              "command": "bun",
+              "parentPid": 2782110,
+              "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-28-continuity-records/artifacts/evidence/review-0029/spec-fixtures-bvh2aG",
+              "state": "stopped"
+            }
+          ],
+          "shutdown": "confirmed"
+        }
+      },
+      {
+        "run_id": "5f4aa947-bd08-4620-9384-11dd16043d4c",
+        "exit_code": 0,
+        "stderr": "",
+        "schemaVersion": "muxer-resource-report/v2",
+        "manifest": {
+          "schemaVersion": "muxer-run/v2",
+          "runId": "5f4aa947-bd08-4620-9384-11dd16043d4c",
+          "muxer": "herdr-app",
+          "agent": "omp",
+          "target": "t3mm",
+          "createdAt": "2026-12-03T03:04:55.124Z",
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records",
+          "operationId": "5f4aa947-bd08-4620-9384-11dd16043d4c"
+        },
+        "resources": {
+          "schemaVersion": "muxer-resources/v2",
+          "runId": "5f4aa947-bd08-4620-9384-11dd16043d4c",
+          "observedAt": "2026-12-04T16:05:06.794Z",
+          "processes": [
+            {
+              "pid": 3036557,
+              "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+              "startTicks": "35617165",
+              "command": "omp",
+              "parentPid": 3036007,
+              "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records",
+              "state": "stopped"
+            },
+            {
+              "pid": 3040151,
+              "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+              "startTicks": "35644934",
+              "command": "omp daemon brok",
+              "parentPid": 3036557,
+              "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records",
+              "state": "stopped"
+            },
+            {
+              "pid": 3040178,
+              "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+              "startTicks": "35644940",
+              "command": "omp",
+              "parentPid": 3040151,
+              "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records",
+              "state": "stopped"
+            },
+            {
+              "pid": 3037998,
+              "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+              "startTicks": "35628096",
+              "command": "python",
+              "parentPid": 3036557,
+              "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records",
+              "state": "stopped"
+            }
+          ],
+          "shutdown": "confirmed"
+        }
+      },
+      {
+        "run_id": "ce24455e-fc56-429e-8d93-1541803646e0",
+        "exit_code": 0,
+        "stderr": "",
+        "schemaVersion": "muxer-resource-report/v2",
+        "manifest": {
+          "schemaVersion": "muxer-run/v2",
+          "runId": "ce24455e-fc56-429e-8d93-1541803646e0",
+          "muxer": "herdr-app",
+          "agent": "omp",
+          "target": "t3mn",
+          "createdAt": "2026-12-03T03:25:27.970Z",
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records",
+          "operationId": "ce24455e-fc56-429e-8d93-1541803646e0"
+        },
+        "resources": {
+          "schemaVersion": "muxer-resources/v2",
+          "runId": "ce24455e-fc56-429e-8d93-1541803646e0",
+          "observedAt": "2026-12-04T16:05:06.787Z",
+          "processes": [
+            {
+              "pid": 3057383,
+              "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+              "startTicks": "35740442",
+              "command": "omp",
+              "parentPid": 3056813,
+              "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records",
+              "state": "stopped"
+            },
+            {
+              "pid": 3058846,
+              "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+              "startTicks": "35747056",
+              "command": "python",
+              "parentPid": 3057383,
+              "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records",
+              "state": "stopped"
+            }
+          ],
+          "shutdown": "confirmed"
+        }
+      },
+      {
+        "run_id": "f1d95e6f-26a1-42ca-974d-0dff4d1e01d2",
+        "exit_code": 0,
+        "stderr": "",
+        "schemaVersion": "muxer-resource-report/v2",
+        "manifest": {
+          "schemaVersion": "muxer-run/v2",
+          "runId": "f1d95e6f-26a1-42ca-974d-0dff4d1e01d2",
+          "muxer": "herdr-app",
+          "agent": "omp",
+          "target": "t3mp",
+          "createdAt": "2026-12-03T03:26:49.372Z",
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records",
+          "operationId": "f1d95e6f-26a1-42ca-974d-0dff4d1e01d2",
+          "parentRunId": "ce24455e-fc56-429e-8d93-1541803646e0"
+        },
+        "resources": {
+          "schemaVersion": "muxer-resources/v2",
+          "runId": "f1d95e6f-26a1-42ca-974d-0dff4d1e01d2",
+          "observedAt": "2026-12-04T16:05:06.488Z",
+          "processes": [
+            {
+              "pid": 3059659,
+              "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+              "startTicks": "35748583",
+              "command": "omp",
+              "parentPid": 3059122,
+              "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records",
+              "state": "stopped"
+            }
+          ],
+          "shutdown": "confirmed"
+        }
+      },
+      {
+        "run_id": "111cbaaa-4a8b-4294-8de9-2be6fd9e2a14",
+        "exit_code": 0,
+        "stderr": "",
+        "schemaVersion": "muxer-resource-report/v2",
+        "manifest": {
+          "schemaVersion": "muxer-run/v2",
+          "runId": "111cbaaa-4a8b-4294-8de9-2be6fd9e2a14",
+          "muxer": "herdr-app",
+          "agent": "omp",
+          "target": "t3mq",
+          "createdAt": "2026-12-03T03:26:49.373Z",
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records",
+          "operationId": "111cbaaa-4a8b-4294-8de9-2be6fd9e2a14",
+          "parentRunId": "ce24455e-fc56-429e-8d93-1541803646e0"
+        },
+        "resources": {
+          "schemaVersion": "muxer-resources/v2",
+          "runId": "111cbaaa-4a8b-4294-8de9-2be6fd9e2a14",
+          "observedAt": "2026-12-04T16:05:06.483Z",
+          "processes": [
+            {
+              "pid": 3059738,
+              "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+              "startTicks": "35748585",
+              "command": "omp",
+              "parentPid": 3059132,
+              "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records",
+              "state": "stopped"
+            },
+            {
+              "pid": 3064199,
+              "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+              "startTicks": "35761200",
+              "command": "python",
+              "parentPid": 3059738,
+              "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records",
+              "state": "stopped"
+            }
+          ],
+          "shutdown": "confirmed"
+        }
+      },
+      {
+        "run_id": "cd66cffd-8015-4bf1-87cd-22de051cacb6",
+        "exit_code": 0,
+        "stderr": "",
+        "schemaVersion": "muxer-resource-report/v2",
+        "manifest": {
+          "schemaVersion": "muxer-run/v2",
+          "runId": "cd66cffd-8015-4bf1-87cd-22de051cacb6",
+          "muxer": "herdr-app",
+          "agent": "omp",
+          "target": "t3mr",
+          "createdAt": "2026-12-03T03:37:14.975Z",
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records",
+          "operationId": "cd66cffd-8015-4bf1-87cd-22de051cacb6"
+        },
+        "resources": {
+          "schemaVersion": "muxer-resources/v2",
+          "runId": "cd66cffd-8015-4bf1-87cd-22de051cacb6",
+          "observedAt": "2026-12-04T16:05:06.719Z",
+          "processes": [
+            {
+              "pid": 3075274,
+              "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+              "startTicks": "35811125",
+              "command": "omp",
+              "parentPid": 3074731,
+              "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records",
+              "state": "stopped"
+            },
+            {
+              "pid": 3075537,
+              "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+              "startTicks": "35811714",
+              "command": "omp",
+              "parentPid": 3075274,
+              "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records",
+              "state": "stopped"
+            },
+            {
+              "pid": 3076750,
+              "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+              "startTicks": "35818075",
+              "command": "omp daemon brok",
+              "parentPid": 3075274,
+              "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records",
+              "state": "stopped"
+            },
+            {
+              "pid": 3076777,
+              "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+              "startTicks": "35818080",
+              "command": "omp",
+              "parentPid": 3076750,
+              "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records",
+              "state": "stopped"
+            }
+          ],
+          "shutdown": "confirmed"
+        }
+      },
+      {
+        "run_id": "809ffa1d-408e-46d8-ae03-94e7b0fab697",
+        "exit_code": 0,
+        "stderr": "",
+        "schemaVersion": "muxer-resource-report/v2",
+        "manifest": {
+          "schemaVersion": "muxer-run/v2",
+          "runId": "809ffa1d-408e-46d8-ae03-94e7b0fab697",
+          "muxer": "herdr-app",
+          "agent": "omp",
+          "target": "t3ms",
+          "createdAt": "2026-12-03T03:51:58.301Z",
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records",
+          "operationId": "809ffa1d-408e-46d8-ae03-94e7b0fab697"
+        },
+        "resources": {
+          "schemaVersion": "muxer-resources/v2",
+          "runId": "809ffa1d-408e-46d8-ae03-94e7b0fab697",
+          "observedAt": "2026-12-04T16:05:06.837Z",
+          "processes": [
+            {
+              "pid": 3093394,
+              "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+              "startTicks": "35899464",
+              "command": "omp",
+              "parentPid": 3092850,
+              "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records",
+              "state": "stopped"
+            },
+            {
+              "pid": 3095118,
+              "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+              "startTicks": "35912121",
+              "command": "python",
+              "parentPid": 3093394,
+              "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records",
+              "state": "stopped"
+            }
+          ],
+          "shutdown": "confirmed"
+        }
+      },
+      {
+        "run_id": "f52ffaae-52d1-47da-af0b-e957fdbcbd8d",
+        "exit_code": 0,
+        "stderr": "",
+        "schemaVersion": "muxer-resource-report/v2",
+        "manifest": {
+          "schemaVersion": "muxer-run/v2",
+          "runId": "f52ffaae-52d1-47da-af0b-e957fdbcbd8d",
+          "muxer": "herdr-app",
+          "agent": "omp",
+          "target": "t3mt",
+          "createdAt": "2026-12-03T03:54:35.593Z",
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records",
+          "operationId": "f52ffaae-52d1-47da-af0b-e957fdbcbd8d",
+          "parentRunId": "809ffa1d-408e-46d8-ae03-94e7b0fab697"
+        },
+        "resources": {
+          "schemaVersion": "muxer-resources/v2",
+          "runId": "f52ffaae-52d1-47da-af0b-e957fdbcbd8d",
+          "observedAt": "2026-12-04T16:05:06.810Z",
+          "processes": [
+            {
+              "pid": 3096343,
+              "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+              "startTicks": "35915195",
+              "command": "omp",
+              "parentPid": 3095734,
+              "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records",
+              "state": "stopped"
+            }
+          ],
+          "shutdown": "confirmed"
+        }
+      },
+      {
+        "run_id": "ab68c9ac-20df-41da-b53a-d130489a805d",
+        "exit_code": 0,
+        "stderr": "",
+        "schemaVersion": "muxer-resource-report/v2",
+        "manifest": {
+          "schemaVersion": "muxer-run/v2",
+          "runId": "ab68c9ac-20df-41da-b53a-d130489a805d",
+          "muxer": "herdr-app",
+          "agent": "omp",
+          "target": "t3mv",
+          "createdAt": "2026-12-03T03:54:35.593Z",
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records",
+          "operationId": "ab68c9ac-20df-41da-b53a-d130489a805d",
+          "parentRunId": "809ffa1d-408e-46d8-ae03-94e7b0fab697"
+        },
+        "resources": {
+          "schemaVersion": "muxer-resources/v2",
+          "runId": "ab68c9ac-20df-41da-b53a-d130489a805d",
+          "observedAt": "2026-12-04T16:05:06.752Z",
+          "processes": [
+            {
+              "pid": 3096344,
+              "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+              "startTicks": "35915196",
+              "command": "omp",
+              "parentPid": 3095744,
+              "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records",
+              "state": "stopped"
+            }
+          ],
+          "shutdown": "confirmed"
+        }
+      }
+    ],
+    "protected_files": [
+      {
+        "path": "mise/conf.d/devtools-herdrapp/app/mods/shared-context-tabs/README.md",
+        "sha256": "598e305eca03b4424082d291f2dcde9e21fd042da0a1e87682195ce24aac0913",
+        "bytes": 1498
+      },
+      {
+        "path": "mise/conf.d/devtools-herdrapp/app/mods/shared-context-tabs/main.js",
+        "sha256": "31f0731f4d84f57843d1d29f7a10e8ec7f70f3fa0f17664cc2dae5d9b1205558",
+        "bytes": 6960
+      },
+      {
+        "path": "mise/conf.d/devtools-herdrapp/app/preferences/settings.json",
+        "sha256": "9759bba5941cc347a1d2ba87d07f974a40377dadb5bb1527833e87cc9cedb207",
+        "bytes": 357
+      },
+      {
+        "path": "mise/conf.d/devtools-omp/config.yml",
+        "sha256": "9932e3c6478f74524006bf23d18072479ff9f8a04869a4eae2d1528e453cfa13",
+        "bytes": 2164
+      },
+      {
+        "path": "mise/conf.d/devtools-agent/bundles/platform/skills/devtools/yubikey-bazzite/SKILL.md",
+        "sha256": "3392d0793a12239ac0a473aec473cc031917ba53b41ba1d9bccc6b242bcf0f6e",
+        "bytes": 5627
+      },
+      {
+        "path": "mise/conf.d/devtools-agent/bundles/platform/skills/devtools/yubikey-bazzite/contracts.json",
+        "sha256": "c6078336ba66a2a566254857dcce71f009125fb4db29d618dd594526217b54f9",
+        "bytes": 124
+      },
+      {
+        "path": "mise/conf.d/devtools-agent/bundles/platform/skills/devtools/yubikey-bazzite/how-to-diagnose-yubikey.md",
+        "sha256": "c35fc286ec0cb4c91b23f58777df4d02d8a5c85e7e6a512ee2b4e3587033837a",
+        "bytes": 521
+      },
+      {
+        "path": "workflows/skill-contract-manifests-30-narrative-workspace/artifacts/evidence/fix-0008/outcome.json",
+        "sha256": "01023104c40a50c61ab5870e8e930cc79e482f11bc2d681f0a56ef2f4b2c1ca8",
+        "bytes": 4228
+      },
+      {
+        "path": "workflows/skill-contract-manifests-30-narrative-workspace/artifacts/evidence/fix-0008/phase-context.json",
+        "sha256": "a441d1a688368b966e5b0bf12951b6fb1bb75f39665ed74a2e35e8a3138c7d21",
+        "bytes": 1208
+      },
+      {
+        "path": "workflows/skill-contract-manifests-30-narrative-workspace/artifacts/evidence/review-0005/outcome.json",
+        "sha256": "0a635a6d35f9c24b3d15c20b1536ef5d24b67d6fc981899e65684d20c2a8d902",
+        "bytes": 11330
+      },
+      {
+        "path": "workflows/skill-contract-manifests-30-narrative-workspace/artifacts/evidence/review-0005/phase-context.json",
+        "sha256": "af07e5efad0d5fea71766974bbd013ac7fe8a2190931f77fe3c9bf2268cc7e88",
+        "bytes": 1331
+      },
+      {
+        "path": "workflows/skill-contract-manifests-30-narrative-workspace/artifacts/evidence/review-0005/spec-prompt.txt",
+        "sha256": "75ec355604747e074220bd5e4922f157a582de54ef585687c05b27b5a5cf6ee2",
+        "bytes": 17154
+      },
+      {
+        "path": "workflows/skill-contract-manifests-30-narrative-workspace/artifacts/evidence/review-0005/standards-prompt.txt",
+        "sha256": "82e1904f9bc493ae155fdb8b1e69fd786457d7cacd4602528f3d61466fa4ca2a",
+        "bytes": 17654
+      },
+      {
+        "path": "workflows/skill-contract-manifests-30-narrative-workspace/projections/latest-status.md",
+        "sha256": "d73a444e163bb902328ea5ca17f5f983a80b98fbea88f6076d140dbe9353fd29",
+        "bytes": 323
+      },
+      {
+        "path": "workflows/skill-contract-manifests-31-story-records/artifacts/evidence/review-0005/owner-request-provenance.json",
+        "sha256": "46aacd5c41af8aab46edf59d6b6dcbbcdebb123f262c1b77690c5a41cc4034a4",
+        "bytes": 63156
+      },
+      {
+        "path": "workflows/skill-contract-manifests-35-release-metadata/artifacts/evidence/review-0005/outcome.json",
+        "sha256": "afc87951956ebb9ec97be2eb021b0996c0b2d79a3170842bba4cbbd52d82a1db",
+        "bytes": 12017
+      },
+      {
+        "path": "workflows/skill-contract-manifests-35-release-metadata/artifacts/evidence/review-0005/phase-context.json",
+        "sha256": "7ddd67f4c48c3fa1d0defce0fc6e51e8d38674e795488afaf8ee0a01b7b95cdc",
+        "bytes": 1316
+      },
+      {
+        "path": "workflows/skill-contract-manifests-36-comfy-director/artifacts/evidence/fix-0008/outcome.json",
+        "sha256": "a3717c0fe1110d85afbdce3dc712e65dccd7517282b944893a0fd258325b5440",
+        "bytes": 11921
+      },
+      {
+        "path": "workflows/skill-contract-manifests-36-comfy-director/artifacts/evidence/fix-0014/outcome.json",
+        "sha256": "42dc51cc53f7da3aa3530fa54a7cb1a2f86d4e5b01f423f930893cb0688d8ce2",
+        "bytes": 7481
+      },
+      {
+        "path": "workflows/skill-contract-manifests-36-comfy-director/artifacts/evidence/review-0005/outcome.json",
+        "sha256": "4828056665b1e14c47e267cc1487acd6dd779f761ab70cf6098cb324a484eb45",
+        "bytes": 14503
+      },
+      {
+        "path": "workflows/skill-contract-manifests-36-comfy-director/artifacts/evidence/review-0011/outcome.json",
+        "sha256": "c87f650379064ec8aca79a82a3fa69e3696156fdd7b21053fe1d639b07800bb4",
+        "bytes": 13738
+      },
+      {
+        "path": "workflows/skill-contract-manifests-36-comfy-director/artifacts/evidence/review-0017/outcome.json",
+        "sha256": "b683e5a41cfc735f5b773cc059a8cd8a08a75a1ef3acbd033c75b81025233393",
+        "bytes": 12177
+      },
+      {
+        "path": "mise/conf.d/devtools-agent/bundles/platform/.claude-plugin/plugin.json",
+        "sha256": "eb531a00bfbb7093004f7b965c02dd0a328ece8ba2ef84484575508ffd6c78dd",
+        "bytes": 426
+      },
+      {
+        "path": "mise/conf.d/devtools-agent/bundles/agent-core/.claude-plugin/plugin.json",
+        "sha256": "ac7eb079d3e55a4b1f33588531aa8a49528553952e5e9a1e147ed6d0573321cb",
+        "bytes": 404
+      }
+    ],
+    "all_protected_files_byte_identical": true,
+    "no_force_no_hooks_no_raw_signals": true
+  },
+  "all_recorded_paths": [
+    {
+      "path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records",
+      "state": "absent",
+      "code": "ENOENT"
+    },
+    {
+      "path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-fc83f20e-bcaa-43e5-bbec-434d1af06017",
+      "state": "absent",
+      "code": "ENOENT"
+    },
+    {
+      "path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-28-continuity-records-final-launch",
+      "state": "absent",
+      "code": "ENOENT"
+    },
+    {
+      "path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-90bfb896-23cb-4839-a477-cf55266d2e8d",
+      "state": "absent",
+      "code": "ENOENT"
+    }
+  ],
+  "all_allocated_run_ids": [
+    "026511ac-70ca-44da-9088-22ec7d668ef2",
+    "e26592fd-8e29-404c-9819-9148ae560886",
+    "7f57b517-0c91-4f2d-aecf-f8f29c28484d",
+    "5c49981f-ae64-41d2-9bf2-4c44a4733da7",
+    "43b51931-69dc-409e-910c-3dea36060d7e",
+    "fcbdedcc-ee50-48c0-bb1d-ee48a092a115",
+    "80060df3-c0b9-44a1-82d5-410ac77f81a0",
+    "5f4aa947-bd08-4620-9384-11dd16043d4c",
+    "ce24455e-fc56-429e-8d93-1541803646e0",
+    "f1d95e6f-26a1-42ca-974d-0dff4d1e01d2",
+    "111cbaaa-4a8b-4294-8de9-2be6fd9e2a14",
+    "cd66cffd-8015-4bf1-87cd-22de051cacb6",
+    "809ffa1d-408e-46d8-ae03-94e7b0fab697",
+    "f52ffaae-52d1-47da-af0b-e957fdbcbd8d",
+    "ab68c9ac-20df-41da-b53a-d130489a805d"
+  ],
+  "all_protected_files_byte_identical": true,
+  "no_force_no_hooks_no_raw_signals": true
+}
