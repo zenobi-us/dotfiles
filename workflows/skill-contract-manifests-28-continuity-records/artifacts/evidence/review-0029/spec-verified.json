@@ -1,0 +1,31 @@
+{
+  "axis": "Spec",
+  "checks": [
+    {
+      "bytes": 8410,
+      "path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-28-continuity-records/artifacts/evidence/review-0029/spec-cli-checks.json",
+      "sha256": "1965f131b809c90bb32e2824a422c624763aad641dd16bdc34f90a724a73c801"
+    },
+    {
+      "bytes": 36651,
+      "path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-28-continuity-records/artifacts/evidence/review-0029/spec-public-and-refusal-checks.json",
+      "sha256": "5da4c4a3f657b33b77f828e55ce25130f90fd3ad1ca1aa770ef3c00889ea9641"
+    },
+    {
+      "bytes": 718,
+      "path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-28-continuity-records/artifacts/evidence/review-0029/spec-final-source-checks.json",
+      "sha256": "dc185624d3c8ee33decb3546b3df936cb329d1fb91929b79daba480c6e17d0aa"
+    }
+  ],
+  "findings": [],
+  "limits": [
+    "No supported historical structured input exists; no historical conversion is claimed.",
+    "Parent owns exact integrated test and smoke commands; this axis ran isolated real CLI scenarios, not builds, formatters or test suites.",
+    "Approval is explicit caller attestation, not identity authentication, as documented."
+  ],
+  "report": "No blocking specification defects found. Reviewed the complete continuity owner, original 20534513 implementation, 30d4c1a1 corrections, and final source changes against all six ticket criteria and source-bound owner-request-11 evidence. Review, promise and approved-change boundaries follow the existing semantic guidance and external story/workspace ownership. Separate caller authority remains required for approved-change recording; the command neither grants permission nor edits stories. Isolated real commands preserved raw JSON extensions, chronology, prior FAIL bytes and unrelated story bytes. Suggestions did not mutate story records. Missing or wrong approval, unknown identities, absent identities, reserved aliases, invalid PASS verdicts, stale required evidence and unsupported conversions refused writes. Foreign-family metadata could not bypass evidence selection. All three current records read successfully. Public manifest validation and resolution succeeded for all three independently declared produced/accepted families. Guidance and examples explain immutable history, no historical structured acceptance, no conversion paths, and ordinary prose/opaque exemptions. Source commit/tree stayed exact; worktree stayed clean; ignored node_modules stayed empty.",
+  "schemaVersion": "review-axis-result/v1",
+  "source_commit": "a066cfaf0f4fcca630fc390b16382de1fa22c205",
+  "source_tree": "eddc58537bbf2ef5d5bf08d72d8b206d86dc7421",
+  "verdict": "SUCCESS"
+}

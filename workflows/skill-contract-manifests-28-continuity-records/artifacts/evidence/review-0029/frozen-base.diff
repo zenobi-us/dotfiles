@@ -1,0 +1,78 @@
+diff --git a/mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json b/mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json
+index 5eadfdc7..8b72154e 100644
+--- a/mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json
++++ b/mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json
+@@ -44,7 +44,7 @@
+       "name": "writing",
+       "source": "./writing",
+       "description": "Business English writing styles and professional document writing skills",
+-      "version": "0.1.15"
++      "version": "0.1.16"
+     }
+   ]
+ }
+diff --git a/mise/conf.d/devtools-agent/bundles/writing/.claude-plugin/plugin.json b/mise/conf.d/devtools-agent/bundles/writing/.claude-plugin/plugin.json
+index 9ec0f829..4d846a0e 100644
+--- a/mise/conf.d/devtools-agent/bundles/writing/.claude-plugin/plugin.json
++++ b/mise/conf.d/devtools-agent/bundles/writing/.claude-plugin/plugin.json
+@@ -1,5 +1,5 @@
+ {
+   "name": "writing",
+   "description": "Business English writing styles and professional document writing skills",
+-  "version": "0.1.15"
++  "version": "0.1.16"
+ }
+diff --git a/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/references/records.md b/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/references/records.md
+index 13573523..1d0b103a 100644
+--- a/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/references/records.md
++++ b/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/references/records.md
+@@ -8,13 +8,13 @@ Story prose and local facet templates remain with `story-architect`, `character-
+ 
+ ## Commands
+ 
+-Invoke the installed `scripts/router.ts` with `mise exec -- bun`.
++Invoke the installed `scripts/router.ts` with `mise exec -- bun --install=fallback`.
+ 
+ ```sh
+-mise exec -- bun scripts/router.ts read review.json
+-mise exec -- bun scripts/router.ts record draft-review.json new-review.json
+-mise exec -- bun scripts/router.ts record promise-draft.json new-promise.json
+-mise exec -- bun scripts/router.ts record-change change-draft.json new-change.json --authority 'Story owner' --decision 'fixture approval'
++mise exec -- bun --install=fallback scripts/router.ts read review.json
++mise exec -- bun --install=fallback scripts/router.ts record draft-review.json new-review.json
++mise exec -- bun --install=fallback scripts/router.ts record promise-draft.json new-promise.json
++mise exec -- bun --install=fallback scripts/router.ts record-change change-draft.json new-change.json --authority 'Story owner' --decision 'fixture approval'
+ ```
+ 
+ Run from the story workspace. Evidence paths resolve from the caller directory. Each evidence object has a `path` and the exact lowercase SHA-256 of that file. `record` verifies source bytes before exclusive creation. `read` validates the record without checking today's source against historical evidence. It returns the exact JSON bytes, including unknown authored metadata and unsafe numeric extensions.
+diff --git a/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/scripts/records.test.ts b/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/scripts/records.test.ts
+index b748b96d..c2af6222 100644
+--- a/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/scripts/records.test.ts
++++ b/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/scripts/records.test.ts
+@@ -10,7 +10,7 @@ const examples = fileURLToPath(new URL("../examples/", import.meta.url));
+ const sha = (path: string) => createHash("sha256").update(readFileSync(path)).digest("hex");
+ test("suggestions preserve sources; approved change retains prior verdict and exact authored bytes", () => {
+  const cwd = mkdtempSync(join(tmpdir(), "continuity-"));
+- const run = (...args: string[]) => Bun.spawnSync([process.execPath, cli, ...args], { cwd });
++ const run = (...args: string[]) => Bun.spawnSync([process.execPath, "--install=fallback", cli, ...args], { cwd });
+  const save = (name: string, value: unknown) => writeFileSync(join(cwd,name), JSON.stringify(value));
+  try {
+   for (const name of ["story.md", "review.json", "promise.json"]) copyFileSync(join(examples,name),join(cwd,name));
+@@ -41,7 +41,7 @@ test("suggestions preserve sources; approved change retains prior verdict and ex
+ });
+ test("unsupported identities, reserved aliases, invalid verdicts and duplicate keys refuse writes", () => {
+  const cwd = mkdtempSync(join(tmpdir(),"continuity-invalid-"));
+- const run = (...args: string[]) => Bun.spawnSync([process.execPath,cli,...args],{cwd});
++ const run = (...args: string[]) => Bun.spawnSync([process.execPath,"--install=fallback",cli,...args],{cwd});
+  try {
+   const current = JSON.parse(readFileSync(join(examples,"review.json"),"utf8"));
+   for (const bad of [{...current,schemaVersion:"continuity-review/v99"},{...current,contract:"continuity-review/v1"},{...current,schemaVersion:null},{...current,verdict:"PASS"},{...current,schemaVersion:undefined}]) {
+@@ -59,7 +59,7 @@ test("unsupported identities, reserved aliases, invalid verdicts and duplicate k
+ });
+ test("record family selects required evidence regardless of foreign metadata", () => {
+  const cwd = mkdtempSync(join(tmpdir(), "continuity-evidence-"));
+- const run = (...args: string[]) => Bun.spawnSync([process.execPath, cli, ...args], { cwd });
++ const run = (...args: string[]) => Bun.spawnSync([process.execPath, "--install=fallback", cli, ...args], { cwd });
+  try {
+   for (const name of ["story.md", "review.json"]) copyFileSync(join(examples, name), join(cwd, name));
+   const story = readFileSync(join(cwd, "story.md"));

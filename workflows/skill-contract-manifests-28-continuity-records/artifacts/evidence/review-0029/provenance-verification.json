@@ -1,0 +1,25 @@
+{
+  "ref": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-18-manifest-coverage/artifacts/evidence/manifest-coverage/owner-requests.json",
+  "sha256": "0e884e1462725776b786c6e486de0bc0d949bab2e49e3e3618ca7be5a57869ae",
+  "request": {
+    "artifacts": [
+      "continuity findings and retained continuity records",
+      "promise/reveal tracking",
+      "connected narrative facet inputs"
+    ],
+    "definition_refs": [
+      "SKILL.md#review-contract",
+      "SKILL.md#review-output",
+      "SKILL.md#record-approved-changes",
+      "references/promise-and-reveal-tracking.md"
+    ],
+    "kind": "new-persistent-owner",
+    "owner": "continuity-keeper",
+    "reason": "Defines severity/status findings with explicit decision owner and preserved historical claims; consumes unresolved narrative record contracts. Separate owner ticket must decide persistence and versioned finding/tracking boundaries.",
+    "required_action": "Create a separately scoped owner ticket for identity, authoritative definition, content validation, compatibility and migration decisions before declaring support.",
+    "source_relative_skill_directory": "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper",
+    "source_directory": "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper"
+  },
+  "source_commit": "32f03b1de98d9a5de018ab21106e22fbc6395c65",
+  "promise_reference": "# Promise and Reveal Tracking\n\nTrack information that creates reader or character expectations.\n\n## Track each promise or reveal\n\n- Promise or question:\n- File and location:\n- Who knows:\n- Who suspects:\n- Who believes the wrong version:\n- Planned reveal:\n- Reveal condition:\n- Choice or pressure changed by the reveal:\n- Delivered, delayed, or unresolved:\n\n## Review rules\n\n- Make sure that important reveals have evidence or setup.\n- Make sure that secrets affect behavior before disclosure.\n- Make sure that a reveal changes a goal, relationship, available option, or cost.\n- Distinguish a missing fact from a contradiction.\n- Record flashbacks, recordings, lies, and unreliable accounts explicitly.\n- Keep reader knowledge separate from character knowledge.\n- Do not resolve a promise only with explanation. Show its consequence.\n\nA reveal can confirm, reverse, or complicate an expectation. It must not remove tension without creating new pressure.\n\n## Router trigger\n\nUse this reference when a twist feels unearned, secrets are unclear, or tension collapses after a reveal.\n"
+}

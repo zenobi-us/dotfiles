@@ -22,3 +22,7 @@ CK-001 resolved: schemaVersion selects required evidence; foreign metadata canno
 ## Final integrated launch recovery
 
 The independent review review-0023 reported FAILURE for the documented and regression launch policy. Fix fix-0026 produced a066cfaf0f4fcca630fc390b16382de1fa22c205; tree eddc58537bbf2ef5d5bf08d72d8b206d86dc7421. The parent passed 15 actual CLI operations and confirmed fixer shutdown. No new verdict is implied. Retain previous finish history and require a fresh review.
+
+## Renewed independent acceptance
+
+Review review-0029 is SUCCESS for a066cfaf0f4fcca630fc390b16382de1fa22c205; tree eddc58537bbf2ef5d5bf08d72d8b206d86dc7421. Both fresh axes passed the full original task, all nine required checks, the 15-operation portable CLI proof and 12 further evidence-family operations. All seven recovery runs are stopped. See ../artifacts/reviews/review-review-0029.md.

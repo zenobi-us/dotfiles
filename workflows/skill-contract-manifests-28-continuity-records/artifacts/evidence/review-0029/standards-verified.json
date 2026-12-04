@@ -1,0 +1,27 @@
+{
+  "axis": "Standards",
+  "checks": [
+    {
+      "bytes": 22713,
+      "commands": 10,
+      "evidence": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-28-continuity-records/artifacts/evidence/review-0029/standards-axis-checks.json",
+      "result": "All expected success and refusal outcomes observed; byte invariants passed.",
+      "sha256": "f7c33cedd9dbd7f03e0f2933fd942d3f044a47971a6877388ebb9b9dea41b3a8"
+    },
+    {
+      "command": "git status --porcelain; git rev-parse HEAD HEAD^{tree}; stat router.ts",
+      "result": "Clean at assigned commit/tree; router mode 0644."
+    }
+  ],
+  "findings": [],
+  "limits": [
+    "No build, formatter, test suite, or LSP run in this axis; parent owns exact integration checks.",
+    "No historical structured input is declared; no historical conversion was assumed.",
+    "The focused approval scenario records the supplied before/after fixture pair; it does not claim that the router edits story sources."
+  ],
+  "report": "No blocking documented-standard violations or actionable smell judgements found. Reviewed the complete continuity-keeper owner, original commit 20534513, fix 30d4c1a1, and subsequent source changes, not only the final four-file diff. Standards sources included loaded AGENTS.md, canonical CONTEXT-MAP.md, CONTEXT.md, docs/agents/domain.md, ADR index, the indexed trust-boundary ADR, initiative, ticket, owner-request-11 provenance, and owning contract and continuity guidance. The indexed ADR concerns Pi Ink and imposes no continuity-specific requirement. The command uses the shared manifest validator and separate produced/accepted declarations. Immutable output preserves authored bytes and prior FAIL verdicts. Required evidence follows the validated family, not foreign metadata. Approval remains a separate caller attestation, as documented; source writes remain with narrative owners. Current reads, record creation, approved-change recording, refusal, and public manifest validation passed isolated CLI scenarios. Writing version 0.1.16 is permitted; agent-core 0.1.49 and platform 0.1.4 remain unchanged. Source entry and exit were clean at the exact assigned commit/tree. Router mode remains 0644; explicit Bun fallback works with the ignored empty node_modules directory retained.",
+  "schemaVersion": "review-axis-result/v1",
+  "source_commit": "a066cfaf0f4fcca630fc390b16382de1fa22c205",
+  "source_tree": "eddc58537bbf2ef5d5bf08d72d8b206d86dc7421",
+  "verdict": "SUCCESS"
+}
