@@ -78,27 +78,22 @@ Store IDs in environment or a config file — don't hardcode them in scripts.
 
 ### Bulk DNS Operations
 
-**Add/update many records at once** (e.g. migrating a domain, setting up a new client):
+**Preflight DNS CSV offline.** Resolve `CLOUDFLARE_API_ROOT` to this installed skill directory. Use Python 3 and the standard library:
 
 ```bash
-# Pattern: read records from a file, create in batch
-while IFS=',' read -r type name content proxied; do
-  curl -s -X POST "https://api.cloudflare.com/client/v4/zones/$ZONE_ID/dns_records" \
-    -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
-    -H "Content-Type: application/json" \
-    -d "{\"type\":\"$type\",\"name\":\"$name\",\"content\":\"$content\",\"proxied\":$proxied,\"ttl\":1}" \
-    | jq '{name: .result.name, id: .result.id, success: .success}'
-  sleep 0.25  # Rate limit: 1200 req/5min
-done < dns-records.csv
+python3 "$CLOUDFLARE_API_ROOT/scripts/interchange.py" dns-preflight dns-records.csv \
+  --contract cloudflare-dns-csv/v1 --output dns-batch.json
+python3 "$CLOUDFLARE_API_ROOT/scripts/interchange.py" dns-export captured-dns-response.json \
+  --output dns-export.csv
 ```
 
-**Export all records from a zone** (backup or migration):
+The four headerless columns are `type,name,content,proxied`. The preflight emits a native DNS batch `posts` body with `ttl=1`. It does not update, dispatch, read credentials, or contact Cloudflare. Validate the complete input before any separately authorised mutation. Never dispatch rows while parsing.
 
-```bash
-curl -s "https://api.cloudflare.com/client/v4/zones/$ZONE_ID/dns_records?per_page=100" \
-  -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
-  | jq -r '.result[] | [.type, .name, .content, .proxied] | @csv' > dns-export.csv
-```
+The exporter produces `cloudflare-dns-csv/v1`. It requires a complete, single-page captured native response. It refuses unsupported fields or settings rather than losing authored data. It omits server record IDs, timestamps and known provider metadata. Empty settings, null or empty comments, and empty tags are neutral. Meaningful options and unknown metadata still fail. This CSV is not a backup. Keep the complete native response for recovery.
+
+A, AAAA, CNAME, NS, PTR and TXT records fit this interchange. Only A, AAAA and CNAME permit proxying. NS and PTR preserve exact target names, like CNAME. MX needs priority; the other structured record types need fields outside these columns. Export refuses TTL values other than 1, authored comments or tags, nonempty settings, priority, data and unknown extensions. See [the authoritative DNS definition](contracts/dns-csv-v1.json).
+
+For historical headerless CSV, select `--legacy` instead of `--contract`. The same strict grammar and supported semantics apply. No historical rewrite or upgrade is declared. Unknown explicit identities fail; filenames never select a version. Use `--output`, not shell redirection to an existing retained file. Failed preflight preserves input and output bytes.
 
 **Find and replace across records** (e.g. IP migration):
 
@@ -237,28 +232,18 @@ curl -s -X POST "https://api.cloudflare.com/client/v4/zones/$ZONE_ID/rulesets/ph
   }'
 ```
 
-**For bulk redirects** (301s from a CSV), generate the rules array programmatically:
+**Preflight bulk redirects offline.** The two headerless columns are `old_path,new_url`:
 
-```python
-import json, csv
-
-rules = []
-with open('redirects.csv') as f:
-    for row in csv.reader(f):
-        old_path, new_url = row
-        rules.append({
-            "expression": f'(http.request.uri.path eq "{old_path}")',
-            "description": f"Redirect {old_path}",
-            "action": "redirect",
-            "action_parameters": {
-                "from_value": {
-                    "target_url": {"value": new_url},
-                    "status_code": 301
-                }
-            }
-        })
-print(json.dumps({"rules": rules}, indent=2))
+```bash
+python3 "$CLOUDFLARE_API_ROOT/scripts/interchange.py" redirect-preflight redirects.csv \
+  --contract cloudflare-redirect-csv/v1 --output redirect-rules.json
 ```
+
+The command validates every row before it emits the native rules body. It preserves row order and duplicates. It escapes source paths as expression string data and produces 301 redirects. It refuses control characters, path queries/fragments and unsafe target URLs. Select `--legacy` explicitly for historical two-column input. See [the authoritative redirect definition](contracts/redirect-csv-v1.json).
+
+`contracts.json` declares DNS CSV production separately from DNS and redirect CSV acceptance. This skill does not produce redirect CSV. CSV grammar and Cloudflare-native JSON remain external formats; no identity fields enter them. Ordinary prose and opaque assets remain exempt.
+
+These commands have no dispatch option. A valid contract or native request body grants no production mutation permission. Obtain separate authorisation before any API write, and use only the fully preflighted body.
 
 ### Zone Settings (Fleet-Wide)
 
@@ -396,3 +381,5 @@ Every response has `{ success: bool, errors: [], messages: [], result: {} }`.
 | When | Read |
 |------|------|
 | D1, R2, KV, Workers, Vectorize, Queues API patterns | [references/developer-platform-api.md](references/developer-platform-api.md) |
+
+

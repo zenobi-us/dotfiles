@@ -1,0 +1,10 @@
+{
+  "schemaVersion": "skill-contract-manifest/v1",
+  "produces": ["cloudflare-dns-csv/v1"],
+  "accepts": ["cloudflare-dns-csv/v1", "cloudflare-redirect-csv/v1"],
+  "contracts": {
+    "cloudflare-dns-csv/v1": "file:contracts/dns-csv-v1.json",
+    "cloudflare-redirect-csv/v1": "file:contracts/redirect-csv-v1.json"
+  },
+  "upgrades": []
+}
