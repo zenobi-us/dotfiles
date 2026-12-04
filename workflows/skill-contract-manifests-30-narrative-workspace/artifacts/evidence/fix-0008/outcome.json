@@ -1,0 +1,117 @@
+{
+  "status": "completed",
+  "summary": "Resolved complete destination-plan collisions and ordinary YAML prose refusal. All source changes committed; executable setup/reopen preservation scenarios and public manifest validation passed. Parent owns fresh review and final agent closure.",
+  "resolved_findings": [
+    "STD-01",
+    "SPEC-1",
+    "SPEC-2"
+  ],
+  "unresolved_findings": [],
+  "consumed_review_receipts": [
+    "review-0005",
+    "review-complete-0006"
+  ],
+  "inputs": [
+    {
+      "kind": "receipt",
+      "ref": "workflows/skill-contract-manifests-30-narrative-workspace/events/review-0005.yaml"
+    },
+    {
+      "kind": "receipt",
+      "ref": "workflows/skill-contract-manifests-30-narrative-workspace/events/review-complete-0006.yaml"
+    }
+  ],
+  "outputs": [
+    {
+      "kind": "artifact",
+      "ref": "artifacts/snapshots/pr-draft-fix-0008.md",
+      "sha256": "fee6b36fc363aefae80e3bb5d1feb0149b897a2e5ab78db697f4dc24fa5471f0",
+      "bytes": 2945,
+      "media_type": "text/markdown"
+    },
+    {
+      "kind": "artifact",
+      "ref": "artifacts/evidence/fix-0008/checks.json",
+      "sha256": "b42a91b56a9bcdb83cfad69ab8cefadae50670dc0fcda7b844567c8619ccb280",
+      "bytes": 53884,
+      "media_type": "application/json"
+    },
+    {
+      "kind": "artifact",
+      "ref": "artifacts/evidence/fix-0008/scenarios.json",
+      "sha256": "02f08c7042c70edfdec80ce603b326c182beb5621b68c83046cfefbd4f60a509",
+      "bytes": 117076,
+      "media_type": "application/json"
+    },
+    {
+      "kind": "artifact",
+      "ref": "artifacts/evidence/fix-0008/summary.json",
+      "sha256": "af2c0acbc5696b76002ce7d1842e2474e5e2b3996bc9fe4cb239b9344affbc2d",
+      "bytes": 920,
+      "media_type": "application/json"
+    },
+    {
+      "kind": "artifact",
+      "ref": "artifacts/evidence/fix-0008/owned-resources-live.json",
+      "sha256": "0a2f9d4cd6fc8855abac4ea923527b881872189d23d80eea874d3acfd919b2f3",
+      "bytes": 2125,
+      "media_type": "application/json"
+    }
+  ],
+  "evidence": {
+    "store": "repository",
+    "ref": "workflows/skill-contract-manifests-30-narrative-workspace/artifacts/evidence/fix-0008"
+  },
+  "changed_files": [
+    "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+    "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.test.ts",
+    "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/SKILL.md",
+    "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/examples/layout.json",
+    "mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json",
+    "mise/conf.d/devtools-agent/bundles/writing/.claude-plugin/plugin.json"
+  ],
+  "checks_summary": "7 tests, 107 assertions passed. Actual same/separate-root setup/reopen and complete path/hash snapshots passed. Original separate-root command and public manifest validation passed.",
+  "validation_results": [
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "test",
+        "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.test.ts"
+      ],
+      "exit_code": 0,
+      "summary": "7 tests, 107 assertions",
+      "ref": "artifacts/evidence/fix-0008/checks.json"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup"
+      ],
+      "exit_code": 0,
+      "summary": "Every declaration resolves",
+      "ref": "artifacts/evidence/fix-0008/checks.json"
+    }
+  ],
+  "resource_shutdown": {
+    "status": "pending",
+    "services_started": false,
+    "lead": "Live own agent; parent owns normal closure",
+    "ref": "artifacts/evidence/fix-0008/owned-resources-live.json",
+    "unallocated_shell_preserved": true,
+    "signal_sent": false
+  },
+  "limits": [
+    "No formatter, build, tsc or LSP checks run.",
+    "No tracker or mutable projections changed; parent owns these."
+  ],
+  "unresolved_questions": []
+}
