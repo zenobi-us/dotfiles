@@ -1,0 +1,67 @@
+{
+  "kind": "result",
+  "operationId": "1f269638-c17c-49a1-af0f-a213a4d5c473",
+  "ref": "file:///var/home/zenobius/.local/state/result-delivery/runs/1f269638-c17c-49a1-af0f-a213a4d5c473/result.json",
+  "result": {
+    "axis": "Spec",
+    "checks": [
+      {
+        "name": "offline-owning-scenarios",
+        "result": "Observed minimal DNS export success, historical jq A import success, ordered duplicate/Unicode redirect success, malformed later-row refusal and unchanged input/output on refusal."
+      },
+      {
+        "name": "native-metadata-export",
+        "result": "Observed rejection of otherwise representable native A data with routine provider metadata; reduced fixture succeeds."
+      },
+      {
+        "name": "historical-ns",
+        "result": "Observed pinned jq producer output rejected by current --legacy preflight."
+      },
+      {
+        "name": "metadata-diff",
+        "result": "Observed only platform version changes in both metadata files; no skill entry changed."
+      }
+    ],
+    "findings": [
+      {
+        "ADR": "NO ADR",
+        "description": "Spec: \u2018Exercise actual export/import preflight\u2019. The export whitelist rejects ordinary provider fields such as proxiable and meta, even when metadata and settings are empty. An otherwise representable native A response is refused. The passing export fixture removes these native fields, so it does not establish that captured provider responses can use the delivered export workflow.",
+        "file": "mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/scripts/interchange.py",
+        "id": "SPEC-01",
+        "line": 139,
+        "required_change": "Support known provider-generated metadata and demonstrably neutral optional values without dropping authored settings. Keep refusal for meaningful or unknown data. Update the definition and exercise a realistic complete native response.",
+        "severity": "P2",
+        "validation": "Offline owning command: reduced single-page A response succeeds; adding proxiable=true, meta={}, settings={}, comment=null and tags=[] fails with exit 1. Input and retained output stay unchanged. Add a realistic native fixture that exports and round-trips; retain meaningful/unknown-field refusal cases."
+      },
+      {
+        "ADR": "NO ADR",
+        "description": "Spec: \u2018Identify actual DNS/redirect CSV columns, interpretation, export semantics, and consuming operations\u2019 and \u2018Preserve DNS values\u2019. The new four-type whitelist removes representable historical NS records. At the pinned owner source, both the jq exporter and generic create consumer handle NS through the same four columns. NS does not inherently need an extra field, contrary to the rejection message and definition.",
+        "file": "mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/scripts/interchange.py",
+        "id": "SPEC-02",
+        "line": 99,
+        "required_change": "Retain historically supported DNS types whose complete create semantics fit these columns, including NS. Reject types only when required values cannot be represented. Correct the contract and guidance, or obtain explicit approval for narrowing historical support.",
+        "severity": "P2",
+        "validation": "Executed the pinned jq projection on NS/sub.example.com/ns1.example.net/false. The generated headerless CSV is rejected by dns-preflight --legacy with exit 1. Restore successful equivalent NS native-body generation without changing its values; continue rejecting records requiring extra fields."
+      }
+    ],
+    "limits": [
+      "No network, production mutation, credentials, test suite, build, formatter, lint or public-validator execution. Parent owns required integration checks.",
+      "Native-response scenario uses an offline realistic fixture, not a live captured Cloudflare response."
+    ],
+    "report": "All six original criteria were reviewed against the canonical ticket, initiative, pinned owner and provenance. Criterion 1 identifies columns and consumers but incorrectly narrows DNS semantics. Criterion 2 separates local identities from native formats and supplies definitions. Criterion 3 preserves tested DNS values, redirect order, duplicates and credential boundaries, but the two findings block complete DNS behavior. Criterion 4 includes owning-command coverage, yet its export success fixture omits routine native fields. Criterion 5 separates production and acceptance correctly; public resolution checks remain with the parent. Criterion 6 updates guidance, but it repeats the narrowed DNS/export behavior. No unrelated implementation scope was found. Plugin and marketplace diffs change only versions; the Yubikey entry is unchanged. No relevant ADR changes these requirements.",
+    "review_base_commit": "bf959eee405abcd2e533a3bdedbae0c2b164852f",
+    "schemaVersion": "review-axis/v1",
+    "shutdown": {
+      "services_started": [],
+      "services_stopped": [],
+      "temporary_scenarios": "TemporaryDirectory scenarios removed their fixtures automatically."
+    },
+    "source_commit": "2711e5c74f6bfe33e40b9f389a848cdaeed856e9",
+    "source_tree": "fd69a08be513fdfeaf886c960fb64f0394173ae1",
+    "verdict": "FAILURE"
+  },
+  "resultSchema": "review-axis/v1",
+  "runId": "1f269638-c17c-49a1-af0f-a213a4d5c473",
+  "schemaVersion": "result-delivery/v2",
+  "sha256": "39573b4e2a76718566251cb2ccefa3bc38b0d03cecbd78fef48da5bc495a975b"
+}

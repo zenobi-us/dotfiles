@@ -1,0 +1,174 @@
+{
+  "status": "passed",
+  "network_calls": 0,
+  "production_mutations": 0,
+  "commands": [
+    {
+      "argv": [
+        "jq",
+        "-r",
+        ".result[] | [.type, .name, .content, .proxied] | @csv",
+        "/tmp/cloudflare-review-ofi47j1q/native.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange",
+      "exit_code": 0,
+      "stdout": "\"TXT\",\"txt.example.invalid\",\" \"\"\u96ea,quoted\"\"\r\nline\nlast \",false\n\"A\",\"a.example.invalid\",\"192.0.2.55\",true\n",
+      "stderr": "",
+      "source_pin": "32f03b1de98d9a5de018ab21106e22fbc6395c65"
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange/mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/scripts/interchange.py",
+        "dns-preflight",
+        "/tmp/cloudflare-review-ofi47j1q/historical.csv",
+        "--legacy",
+        "--output",
+        "/tmp/cloudflare-review-ofi47j1q/posts.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange/mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/scripts/interchange.py",
+        "dns-export",
+        "/tmp/cloudflare-review-ofi47j1q/native.json",
+        "--output",
+        "/tmp/cloudflare-review-ofi47j1q/current.csv"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange/mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/scripts/interchange.py",
+        "dns-preflight",
+        "/tmp/cloudflare-review-ofi47j1q/current.csv",
+        "--contract",
+        "cloudflare-dns-csv/v1",
+        "--output",
+        "/tmp/cloudflare-review-ofi47j1q/posts.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange/mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/scripts/interchange.py",
+        "dns-preflight",
+        "/tmp/cloudflare-review-ofi47j1q/historical.csv",
+        "--legacy",
+        "--contract",
+        "cloudflare-dns-csv/v999",
+        "--output",
+        "/tmp/cloudflare-review-ofi47j1q/posts.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange",
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "usage: interchange.py [-h] [--output OUTPUT] [--contract CONTRACT | --legacy]\n                      {dns-export,dns-preflight,redirect-preflight} input\ninterchange.py: error: argument --contract: not allowed with argument --legacy\n"
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange/mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/scripts/interchange.py",
+        "dns-preflight",
+        "/tmp/cloudflare-review-ofi47j1q/bad.csv",
+        "--legacy",
+        "--output",
+        "/tmp/cloudflare-review-ofi47j1q/posts.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Interchange rejected: Expected a supported DNS proxied boolean\n"
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange/mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/scripts/interchange.py",
+        "dns-preflight",
+        "/tmp/cloudflare-review-ofi47j1q/bad.csv",
+        "--legacy",
+        "--output",
+        "/tmp/cloudflare-review-ofi47j1q/posts.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Interchange rejected: Unexpected character after closing CSV quote\n"
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange/mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/scripts/interchange.py",
+        "dns-preflight",
+        "/tmp/cloudflare-review-ofi47j1q/bad.csv",
+        "--legacy",
+        "--output",
+        "/tmp/cloudflare-review-ofi47j1q/posts.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Interchange rejected: Quote inside unquoted CSV field\n"
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange/mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/scripts/interchange.py",
+        "dns-export",
+        "/tmp/cloudflare-review-ofi47j1q/native.json",
+        "--output",
+        "/tmp/cloudflare-review-ofi47j1q/current.csv"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Interchange rejected: DNS fields cannot be preserved in CSV; retain the native response\n"
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange/mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/scripts/interchange.py",
+        "redirect-preflight",
+        "/tmp/cloudflare-review-ofi47j1q/redirects.csv",
+        "--legacy",
+        "--output",
+        "/tmp/cloudflare-review-ofi47j1q/rules.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "assertions": [
+    "Exact historical jq producer accepted with original DNS values including TXT whitespace, CRLF, quotes and Unicode",
+    "Current exporter and historical/current preflight produce equal posts",
+    "Unknown explicit plus legacy selection refused without replacement",
+    "Late malformed DNS rows refuse all output and preserve source bytes",
+    "Realistic unsupported native metadata refused without any field loss or output replacement",
+    "Historical redirects preserve duplicate order and target values",
+    "All throwaway fixture directories removed"
+  ]
+}

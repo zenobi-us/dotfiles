@@ -1,0 +1,38 @@
+{
+  "finding": "SPEC-02",
+  "commands": [
+    {
+      "argv": [
+        "jq",
+        "-r",
+        ".result[] | [.type, .name, .content, .proxied] | @csv",
+        "/tmp/cloudflare-review-ns-7kkb_e1w/native.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange",
+      "exit_code": 0,
+      "stdout": "\"NS\",\"sub.example.invalid\",\"ns1.example.invalid\",false\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange/mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/scripts/interchange.py",
+        "dns-preflight",
+        "/tmp/cloudflare-review-ns-7kkb_e1w/historical.csv",
+        "--legacy",
+        "--output",
+        "/tmp/cloudflare-review-ns-7kkb_e1w/posts.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Interchange rejected: DNS type needs fields outside this four-column interchange\n"
+    }
+  ],
+  "assertions": [
+    "Pinned jq producer creates the historical four-column NS input",
+    "Current preflight rejects representable NS without changing input or retained output"
+  ],
+  "fixtures_removed": true
+}

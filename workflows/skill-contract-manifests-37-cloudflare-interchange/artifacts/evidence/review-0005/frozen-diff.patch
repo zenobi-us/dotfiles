@@ -1,0 +1,474 @@
+diff --git a/mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json b/mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json
+index e0093710..e139aae5 100644
+--- a/mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json
++++ b/mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json
+@@ -32,7 +32,7 @@
+       "name": "platform",
+       "source": "./platform",
+       "description": "Cloudflare, home automation, infra ops, and specialized deployment experts",
+-      "version": "0.1.1"
++      "version": "0.1.2"
+     },
+     {
+       "name": "researcher",
+diff --git a/mise/conf.d/devtools-agent/bundles/platform/.claude-plugin/plugin.json b/mise/conf.d/devtools-agent/bundles/platform/.claude-plugin/plugin.json
+index 130196a0..86675ceb 100644
+--- a/mise/conf.d/devtools-agent/bundles/platform/.claude-plugin/plugin.json
++++ b/mise/conf.d/devtools-agent/bundles/platform/.claude-plugin/plugin.json
+@@ -1,7 +1,7 @@
+ {
+   "name": "platform",
+   "description": "Cloudflare, home automation, infra ops, and specialized deployment experts",
+-  "version": "0.1.1",
++  "version": "0.1.2",
+   "skills": [
+     "./skills/files/devtools/",
+     "./skills/files/devtools/cloudflare/",
+diff --git a/mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/SKILL.md b/mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/SKILL.md
+index 9840f6b5..61e27efa 100644
+--- a/mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/SKILL.md
++++ b/mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/SKILL.md
+@@ -78,27 +78,22 @@ Store IDs in environment or a config file — don't hardcode them in scripts.
+ 
+ ### Bulk DNS Operations
+ 
+-**Add/update many records at once** (e.g. migrating a domain, setting up a new client):
++**Preflight DNS CSV offline.** Resolve `CLOUDFLARE_API_ROOT` to this installed skill directory. Use Python 3 and the standard library:
+ 
+ ```bash
+-# Pattern: read records from a file, create in batch
+-while IFS=',' read -r type name content proxied; do
+-  curl -s -X POST "https://api.cloudflare.com/client/v4/zones/$ZONE_ID/dns_records" \
+-    -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+-    -H "Content-Type: application/json" \
+-    -d "{\"type\":\"$type\",\"name\":\"$name\",\"content\":\"$content\",\"proxied\":$proxied,\"ttl\":1}" \
+-    | jq '{name: .result.name, id: .result.id, success: .success}'
+-  sleep 0.25  # Rate limit: 1200 req/5min
+-done < dns-records.csv
++python3 "$CLOUDFLARE_API_ROOT/scripts/interchange.py" dns-preflight dns-records.csv \
++  --contract cloudflare-dns-csv/v1 --output dns-batch.json
++python3 "$CLOUDFLARE_API_ROOT/scripts/interchange.py" dns-export captured-dns-response.json \
++  --output dns-export.csv
+ ```
+ 
+-**Export all records from a zone** (backup or migration):
++The four headerless columns are `type,name,content,proxied`. The preflight emits a native DNS batch `posts` body with `ttl=1`. It does not update, dispatch, read credentials, or contact Cloudflare. Validate the complete input before any separately authorised mutation. Never dispatch rows while parsing.
+ 
+-```bash
+-curl -s "https://api.cloudflare.com/client/v4/zones/$ZONE_ID/dns_records?per_page=100" \
+-  -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+-  | jq -r '.result[] | [.type, .name, .content, .proxied] | @csv' > dns-export.csv
+-```
++The exporter produces `cloudflare-dns-csv/v1`. It requires a complete, single-page captured native response. It refuses unsupported fields or settings rather than losing authored data. It omits only server record IDs and creation/modification timestamps. This CSV is not a backup. Keep the complete native response for recovery.
++
++Only A, AAAA, CNAME and TXT records fit this interchange. Export refuses TTL values other than 1 and extra record fields, including comments, tags, priority, settings and unknown extensions. See [the authoritative DNS definition](contracts/dns-csv-v1.json).
++
++For historical headerless CSV, select `--legacy` instead of `--contract`. The same strict grammar and supported semantics apply. No historical rewrite or upgrade is declared. Unknown explicit identities fail; filenames never select a version. Use `--output`, not shell redirection to an existing retained file. Failed preflight preserves input and output bytes.
+ 
+ **Find and replace across records** (e.g. IP migration):
+ 
+@@ -237,29 +232,19 @@ curl -s -X POST "https://api.cloudflare.com/client/v4/zones/$ZONE_ID/rulesets/ph
+   }'
+ ```
+ 
+-**For bulk redirects** (301s from a CSV), generate the rules array programmatically:
+-
+-```python
+-import json, csv
+-
+-rules = []
+-with open('redirects.csv') as f:
+-    for row in csv.reader(f):
+-        old_path, new_url = row
+-        rules.append({
+-            "expression": f'(http.request.uri.path eq "{old_path}")',
+-            "description": f"Redirect {old_path}",
+-            "action": "redirect",
+-            "action_parameters": {
+-                "from_value": {
+-                    "target_url": {"value": new_url},
+-                    "status_code": 301
+-                }
+-            }
+-        })
+-print(json.dumps({"rules": rules}, indent=2))
++**Preflight bulk redirects offline.** The two headerless columns are `old_path,new_url`:
++
++```bash
++python3 "$CLOUDFLARE_API_ROOT/scripts/interchange.py" redirect-preflight redirects.csv \
++  --contract cloudflare-redirect-csv/v1 --output redirect-rules.json
+ ```
+ 
++The command validates every row before it emits the native rules body. It preserves row order and duplicates. It escapes source paths as expression string data and produces 301 redirects. It refuses control characters, path queries/fragments and unsafe target URLs. Select `--legacy` explicitly for historical two-column input. See [the authoritative redirect definition](contracts/redirect-csv-v1.json).
++
++`contracts.json` declares DNS CSV production separately from DNS and redirect CSV acceptance. This skill does not produce redirect CSV. CSV grammar and Cloudflare-native JSON remain external formats; no identity fields enter them. Ordinary prose and opaque assets remain exempt.
++
++These commands have no dispatch option. A valid contract or native request body grants no production mutation permission. Obtain separate authorisation before any API write, and use only the fully preflighted body.
++
+ ### Zone Settings (Fleet-Wide)
+ 
+ Apply the same settings across multiple zones:
+@@ -396,3 +381,5 @@ Every response has `{ success: bool, errors: [], messages: [], result: {} }`.
+ | When | Read |
+ |------|------|
+ | D1, R2, KV, Workers, Vectorize, Queues API patterns | [references/developer-platform-api.md](references/developer-platform-api.md) |
++
++
+diff --git a/mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/contracts.json b/mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/contracts.json
+new file mode 100644
+index 00000000..94121240
+--- /dev/null
++++ b/mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/contracts.json
+@@ -0,0 +1,10 @@
++{
++  "schemaVersion": "skill-contract-manifest/v1",
++  "produces": ["cloudflare-dns-csv/v1"],
++  "accepts": ["cloudflare-dns-csv/v1", "cloudflare-redirect-csv/v1"],
++  "contracts": {
++    "cloudflare-dns-csv/v1": "file:contracts/dns-csv-v1.json",
++    "cloudflare-redirect-csv/v1": "file:contracts/redirect-csv-v1.json"
++  },
++  "upgrades": []
++}
+diff --git a/mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/contracts/dns-csv-v1.json b/mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/contracts/dns-csv-v1.json
+new file mode 100644
+index 00000000..11f1d809
+--- /dev/null
++++ b/mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/contracts/dns-csv-v1.json
+@@ -0,0 +1,17 @@
++{
++  "contract": "cloudflare-dns-csv/v1",
++  "owner": "cloudflare-api",
++  "syntax": "Nonempty headerless UTF-8 comma-separated rows. No BOM, NUL, blank rows or extra columns. RFC-style double quoting with doubled quotes; embedded comma, CR, LF and Unicode are preserved. CRLF and LF record separators and a missing final separator are accepted. No trimming or type inference.",
++  "identity": "External command context: dns-preflight --contract cloudflare-dns-csv/v1. Never add identity columns or infer identity from a filename. Unknown explicit --contract values fail before parsing. Native JSON reserved identity fields are not legacy CSV.",
++  "columns": [
++    {"position": 1, "name": "type", "meaning": "Uppercase A, AAAA, CNAME or TXT. Other types need fields this interchange cannot represent and are refused."},
++    {"position": 2, "name": "name", "meaning": "Nonempty DNS record name without whitespace, comma or control characters. Passed unchanged; provider remains responsible for zone validity."},
++    {"position": 3, "name": "content", "meaning": "Nonempty exact content. TXT retains quotes, commas, CR/LF and Unicode. A/AAAA must match their address family. CNAME cannot contain whitespace, comma or controls."},
++    {"position": 4, "name": "proxied", "meaning": "Exactly true or false. TXT requires false."}
++  ],
++  "consumer": "scripts/interchange.py dns-preflight validates all rows, then emits the native DNS batch body with posts in source order and ttl=1. This is create-only data, not an update, restoration or dispatch operation. No credential access or network activity.",
++  "producer": "scripts/interchange.py dns-export consumes a captured successful native DNS list response. result_info must prove a complete single page (page=1,total_pages=1,count=total_count=result length). Only type,name,content,proxied,ttl,id,created_on,modified_on record fields are supported. ttl must be integer 1. Server record identity/timestamps are intentionally omitted; every other field is refused, including comments,tags,settings,priority,data and unknown extensions. The native response remains unchanged. Output uses CRLF and standard CSV quoting.",
++  "compatibility": "--legacy explicitly accepts historical headerless rows with the same grammar and representable semantics (including jq @csv boolean tokens). This does not accept arbitrary formerly lossy projections, unsupported DNS types or infer a version. There is no conversion or declared upgrade path.",
++  "failure": "Complete validation precedes all output. --output replaces only a separate local output after success. Failed operations leave existing input/output bytes unchanged. Do not use shell redirection to a retained output. Retain native responses for backups and for records this limited interchange cannot preserve.",
++  "exemptions": "Cloudflare-native JSON bodies, response envelopes, CSV grammar, credentials, ordinary guidance and opaque assets retain external ownership. This definition owns only the local column interpretation. Successful preflight grants no mutation permission."
++}
+diff --git a/mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/contracts/redirect-csv-v1.json b/mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/contracts/redirect-csv-v1.json
+new file mode 100644
+index 00000000..afea882f
+--- /dev/null
++++ b/mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/contracts/redirect-csv-v1.json
+@@ -0,0 +1,15 @@
++{
++  "contract": "cloudflare-redirect-csv/v1",
++  "owner": "cloudflare-api",
++  "syntax": "Nonempty headerless UTF-8 comma-separated rows with exactly two columns. No BOM, NUL or blank rows. RFC-style double quoting with doubled quotes. CRLF and LF record separators and a missing final separator are accepted. No trimming, sorting or deduplication.",
++  "identity": "External command context: redirect-preflight --contract cloudflare-redirect-csv/v1. Unknown explicit values fail before parsing; identity is never inferred from filenames or inserted as CSV columns.",
++  "columns": [
++    {"position": 1, "name": "old_path", "meaning": "Path starting with /, without control characters, query or fragment. Quotes, backslashes, commas and Unicode are escaped as expression string data, never interpolated as operators."},
++    {"position": 2, "name": "new_url", "meaning": "Absolute HTTP(S) URL with hostname, without credentials, whitespace or control characters. Value is passed unchanged."}
++  ],
++  "consumer": "scripts/interchange.py redirect-preflight validates the entire input, then emits a native rules body. Each row becomes one redirect rule in original order, including duplicate paths. Expression matches http.request.uri.path exactly; target_url.value is unchanged and status_code is 301. Rules contain no internal identity fields. No dispatch, credential access or network activity.",
++  "production": "This skill does not produce redirect CSV. Its output is Cloudflare-native rules JSON, not a new local result contract.",
++  "compatibility": "--legacy explicitly accepts historical two-column CSV with the same representable semantics. Control-containing or ambiguous path/URL inputs are refused, not silently normalised. Acceptance grants no upgrade path or mutation authority. No upgrades are declared.",
++  "failure": "Complete validation precedes output, including malformed later rows. --output atomically publishes to a separate local file after success. Rejected input leaves existing input and output bytes unchanged. Extra columns and embedded identifiers are rejected. Use --output instead of redirection to retained output files.",
++  "exemptions": "CSV grammar and native Cloudflare JSON remain externally owned. Ordinary prose, opaque assets and credentials require no local contract."
++}
+diff --git a/mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/scripts/interchange.py b/mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/scripts/interchange.py
+new file mode 100755
+index 00000000..5dbb0d33
+--- /dev/null
++++ b/mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/scripts/interchange.py
+@@ -0,0 +1,175 @@
++#!/usr/bin/env python3
++"""Offline CSV preflight. Outputs are CSV or native provider request bodies, never authority."""
++
++import argparse
++import csv
++import io
++import ipaddress
++import json
++import os
++from pathlib import Path
++import re
++import sys
++import tempfile
++from urllib.parse import urlsplit
++
++DNS = "cloudflare-dns-csv/v1"
++REDIRECT = "cloudflare-redirect-csv/v1"
++
++
++def main():
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("operation", choices=["dns-export", "dns-preflight", "redirect-preflight"])
++    parser.add_argument("input", type=Path)
++    parser.add_argument("--output", type=Path, help="Atomic local output; default stdout")
++    identity = parser.add_mutually_exclusive_group()
++    identity.add_argument("--contract")
++    identity.add_argument("--legacy", action="store_true", help="Explicitly select historical headerless CSV")
++    args = parser.parse_args()
++    expected = REDIRECT if args.operation == "redirect-preflight" else DNS
++    try:
++        if args.contract is not None and args.contract != expected:
++            raise ValueError("Unsupported contract for this operation")
++        if args.operation == "dns-export":
++            if args.legacy:
++                raise ValueError("Export produces the current contract, not legacy output")
++        elif args.contract is None and not args.legacy:
++            raise ValueError("Select --contract or --legacy explicitly")
++        with args.input.open(encoding="utf-8", newline="") as source:
++            text = source.read()
++        if args.operation == "dns-export":
++            output = export_dns(json.loads(text, object_pairs_hook=unique_object))
++        else:
++            rows = read_csv(text, 2 if expected == REDIRECT else 4)
++            body = {"posts": [dns_record(row) for row in rows]} if expected == DNS else {"rules": [redirect_rule(row) for row in rows]}
++            output = json.dumps(body, ensure_ascii=False, indent=2) + "\n"
++        publish(output, args.output, args.input)
++    except (ValueError, OSError, csv.Error) as error:
++        # Do not echo source content, credentials, or native payloads in errors.
++        print("Interchange rejected: " + (str(error) if isinstance(error, ValueError) and not isinstance(error, (json.JSONDecodeError, UnicodeError)) else "invalid or unreadable input/output"), file=sys.stderr)
++        return 1
++    return 0
++
++
++def unique_object(pairs):
++    result = {}
++    for key, value in pairs:
++        if key in result:
++            raise ValueError("Duplicate native JSON field")
++        result[key] = value
++    return result
++
++
++def read_csv(text, width):
++    if not text or "\x00" in text or text.startswith("\ufeff"):
++        raise ValueError("Expected nonempty UTF-8 CSV without BOM or NUL")
++    # Python's strict reader still permits quotes inside unquoted fields.
++    state = "start"
++    for position, character in enumerate(text):
++        if state != "quoted" and character == "\r" and text[position:position + 2] != "\r\n":
++            raise ValueError("CSV record separators must be LF or CRLF")
++        if state == "quoted":
++            if character == '"':
++                state = "closed"
++        elif state == "closed":
++            if character == '"':
++                state = "quoted"
++            elif character in ",\r\n":
++                state = "start"
++            else:
++                raise ValueError("Unexpected character after closing CSV quote")
++        elif character == '"':
++            if state != "start":
++                raise ValueError("Quote inside unquoted CSV field")
++            state = "quoted"
++        elif character in ",\r\n":
++            state = "start"
++        else:
++            state = "plain"
++    if state == "quoted":
++        raise ValueError("Unclosed CSV quote")
++    rows = list(csv.reader(io.StringIO(text, newline=""), strict=True))
++    if not rows or any(len(row) != width for row in rows):
++        raise ValueError("Unexpected CSV column count or blank row")
++    return rows
++
++
++def dns_record(row):
++    record_type, name, content, proxied = row
++    if record_type not in {"A", "AAAA", "CNAME", "TXT"}:
++        raise ValueError("DNS type needs fields outside this four-column interchange")
++    if not re.fullmatch(r"[^\s,\x00-\x1f\x7f]+", name) or not content or "\x00" in content:
++        raise ValueError("DNS name or content is empty or unsafe")
++    if proxied not in {"true", "false"} or (proxied == "true" and record_type == "TXT"):
++        raise ValueError("Expected a supported DNS proxied boolean")
++    if record_type in {"A", "AAAA"}:
++        try:
++            address = ipaddress.ip_address(content)
++        except ValueError:
++            raise ValueError("Invalid DNS address") from None
++        if address.version != (4 if record_type == "A" else 6):
++            raise ValueError("DNS address family does not match type")
++    if record_type == "CNAME" and not re.fullmatch(r"[^\s,\x00-\x1f\x7f]+", content):
++        raise ValueError("Unsafe CNAME target")
++    return {"type": record_type, "name": name, "content": content, "proxied": proxied == "true", "ttl": 1}
++
++
++def redirect_rule(row):
++    old_path, new_url = row
++    if not old_path.startswith("/") or any(ord(c) < 32 or ord(c) == 127 for c in old_path) or "?" in old_path or "#" in old_path:
++        raise ValueError("Redirect source must be a path without controls, query, or fragment")
++    target = urlsplit(new_url)
++    if target.scheme not in {"http", "https"} or not target.hostname or target.username is not None or target.password is not None or any(c.isspace() or ord(c) < 32 or ord(c) == 127 for c in new_url):
++        raise ValueError("Redirect target must be an absolute HTTP(S) URL without credentials or whitespace")
++    return {"expression": "(http.request.uri.path eq " + json.dumps(old_path, ensure_ascii=False) + ")", "description": "Redirect " + old_path, "action": "redirect", "action_parameters": {"from_value": {"target_url": {"value": new_url}, "status_code": 301}}}
++
++
++def export_dns(response):
++    if not isinstance(response, dict) or set(response) - {"success", "errors", "messages", "result", "result_info"}:
++        raise ValueError("Unsupported native response fields or explicit identity")
++    if response.get("success") is not True or response.get("errors") != [] or not isinstance(response.get("result"), list):
++        raise ValueError("Expected a successful native DNS list response")
++    records = response["result"]
++    info = response.get("result_info")
++    if not isinstance(info, dict) or any(type(info.get(key)) is not int for key in ("page", "total_pages", "count", "total_count")) or info.get("page") != 1 or info.get("total_pages") != 1 or info.get("count") != len(records) or info.get("total_count") != len(records):
++        raise ValueError("Export requires proof of one complete page; retain the native response otherwise")
++    rows = []
++    for record in records:
++        # Refuse projection if CSV cannot preserve authored metadata or DNS settings.
++        if not isinstance(record, dict) or set(record) - {"type", "name", "content", "proxied", "ttl", "id", "created_on", "modified_on"}:
++            raise ValueError("DNS fields cannot be preserved in CSV; retain the native response")
++        if type(record.get("ttl")) is not int or record["ttl"] != 1 or type(record.get("proxied")) is not bool:
++            raise ValueError("DNS TTL/proxied cannot be represented safely")
++        if any(not isinstance(record.get(key), str) for key in ("type", "name", "content")):
++            raise ValueError("DNS text fields must be strings")
++        row = [record["type"], record["name"], record["content"], str(record["proxied"]).lower()]
++        dns_record(row)
++        rows.append(row)
++    if not rows:
++        raise ValueError("Empty DNS export is not an importable interchange")
++    output = io.StringIO(newline="")
++    csv.writer(output, lineterminator="\r\n").writerows(rows)
++    return output.getvalue()
++
++
++def publish(text, destination, source):
++    if destination is None:
++        sys.stdout.write(text)
++        return
++    if destination.resolve() == source.resolve() or destination.is_symlink():
++        raise ValueError("Output must not replace the input or a symlink")
++    temporary = None
++    try:
++        with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", newline="", dir=destination.parent, delete=False) as stream:
++            temporary = stream.name
++            stream.write(text)
++            stream.flush()
++            os.fsync(stream.fileno())
++        os.replace(temporary, destination)
++    finally:
++        if temporary is not None and os.path.exists(temporary):
++            os.unlink(temporary)
++
++
++if __name__ == "__main__":
++    sys.exit(main())
+diff --git a/mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/scripts/test_interchange.py b/mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/scripts/test_interchange.py
+new file mode 100644
+index 00000000..c3302dad
+--- /dev/null
++++ b/mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/scripts/test_interchange.py
+@@ -0,0 +1,111 @@
++"""Exercise the offline owning commands with isolated native and CSV fixtures."""
++
++import csv
++import io
++import json
++from pathlib import Path
++import subprocess
++import sys
++import tempfile
++import unittest
++
++SCRIPT = Path(__file__).with_name("interchange.py")
++
++
++class InterchangeTests(unittest.TestCase):
++    def setUp(self):
++        self.directory = tempfile.TemporaryDirectory()
++        self.addCleanup(self.directory.cleanup)
++        self.root = Path(self.directory.name)
++        self.source = self.root / "input"
++        self.output = self.root / "output"
++
++    def run_command(self, operation, identity=(), success=True):
++        before = self.source.read_bytes()
++        self.output.write_bytes(b"retained output\n")
++        result = subprocess.run([sys.executable, str(SCRIPT), operation, str(self.source), "--output", str(self.output), *identity], capture_output=True)
++        self.assertEqual(result.returncode, 0 if success else 1, result.stderr.decode())
++        self.assertEqual(self.source.read_bytes(), before)
++        self.assertEqual(result.stdout, b"")
++        if not success:
++            self.assertEqual(self.output.read_bytes(), b"retained output\n")
++        return self.output.read_bytes()
++
++    def write_rows(self, rows):
++        stream = io.StringIO(newline="")
++        csv.writer(stream).writerows(rows)
++        self.source.write_bytes(stream.getvalue().encode())
++
++    def test_txt_roundtrip_preserves_exact_values(self):
++        content = '"v=spf1 include:例.example, ~all"\r\nline "two"\nlast'
++        response = {"success": True, "errors": [], "messages": [], "result": [{"id": "fixture", "created_on": "fixture", "modified_on": "fixture", "type": "TXT", "name": "example.com", "content": content, "proxied": False, "ttl": 1}], "result_info": {"page": 1, "total_pages": 1, "count": 1, "total_count": 1}}
++        self.source.write_text(json.dumps(response), encoding="utf-8")
++        exported = self.run_command("dns-export")
++        self.source.write_bytes(exported)
++        for identity in [("--contract", "cloudflare-dns-csv/v1"), ("--legacy",)]:
++            output = json.loads(self.run_command("dns-preflight", identity))
++            self.assertEqual(output, {"posts": [{"type": "TXT", "name": "example.com", "content": content, "proxied": False, "ttl": 1}]})
++
++    def test_redirect_order_duplicates_and_expression_escaping(self):
++        paths = ['/a,"\\or true', '/first', '/first', '/例']
++        rows = [[path, "https://example.com/new,a?x=1&y=2"] for path in paths]
++        self.write_rows(rows)
++        for identity in [("--contract", "cloudflare-redirect-csv/v1"), ("--legacy",)]:
++            rules = json.loads(self.run_command("redirect-preflight", identity))["rules"]
++            self.assertEqual([json.loads(rule["expression"][len("(http.request.uri.path eq "):-1]) for rule in rules], paths)
++            self.assertEqual([rule["action_parameters"]["from_value"] for rule in rules], [{"target_url": {"value": row[1]}, "status_code": 301} for row in rows])
++
++    def test_bad_later_row_never_publishes_partial_body(self):
++        for text in ['A,example.com,192.0.2.1,false\nTXT,example.com,ok,maybe\n', 'A,example.com,192.0.2.1,false\nTXT,example.com,"unclosed,false', 'A,example.com,192.0.2.1,false\nTXT,example.com,a"b,false\n', 'A,example.com,192.0.2.1,false\nTXT,example.com,"a"tail,false\n', 'A,example.com,192.0.2.1,false\n\n', 'A,example.com,192.0.2.1,false,extension\n']:
++            with self.subTest(text=text):
++                self.source.write_text(text)
++                self.run_command("dns-preflight", ("--legacy",), success=False)
++
++    def test_unknown_identity_never_falls_back_to_legacy(self):
++        self.write_rows([["A", "example.com", "192.0.2.1", "false"]])
++        for identity in [(), ("--contract", "cloudflare-dns-csv/v2"), ("--contract", "cloudflare-redirect-csv/v1"), ("--contract", "")]:
++            self.run_command("dns-preflight", identity, success=False)
++
++    def test_unsafe_dns_values_are_refused(self):
++        for row in [["MX", "example.com", "mail.example.com", "false"], ["TXT", "example.com", "txt", "true"], ["A", "example.com", "::1", "false"], ["CNAME", "example.com", "bad\ntarget", "false"]]:
++            self.write_rows([row])
++            self.run_command("dns-preflight", ("--legacy",), success=False)
++
++    def test_unsafe_redirect_later_rows_are_refused(self):
++        for row in [["/bad\npath", "https://example.com"], ["/ok", "https://user:secret@example.com"], ["/ok", "javascript:alert(1)"], ["/query?x", "https://example.com"], ["/ok", "https://example.com/a\r\nb"]]:
++            self.write_rows([["/good", "https://example.com"], row])
++            self.run_command("redirect-preflight", ("--legacy",), success=False)
++
++    def test_export_refuses_lossy_unknown_or_incomplete_native_inputs(self):
++        base = {"success": True, "errors": [], "result": [{"type": "A", "name": "example.com", "content": "192.0.2.1", "proxied": False, "ttl": 1}], "result_info": {"page": 1, "total_pages": 1, "count": 1, "total_count": 1}}
++        cases = []
++        for field, value in [("comment", "authored"), ("unknown", {"keep": True}), ("ttl", 300), ("schemaVersion", "future/v9")]:
++            case = json.loads(json.dumps(base))
++            case["result"][0][field] = value
++            cases.append(case)
++        for field, value in [("total_pages", 2), ("total_count", 2)]:
++            case = json.loads(json.dumps(base))
++            case["result_info"][field] = value
++            cases.append(case)
++        case = json.loads(json.dumps(base))
++        case["schemaVersion"] = "future/v9"
++        cases.append(case)
++        for case in cases:
++            self.source.write_text(json.dumps(case))
++            self.run_command("dns-export", success=False)
++        self.source.write_text('{"success":true,"success":false}')
++        self.run_command("dns-export", success=False)
++
++    def test_output_cannot_overwrite_source_or_follow_symlink(self):
++        self.write_rows([["A", "example.com", "192.0.2.1", "false"]])
++        before = self.source.read_bytes()
++        for destination in [self.source, self.output]:
++            if destination == self.output:
++                self.output.symlink_to(self.source)
++            result = subprocess.run([sys.executable, str(SCRIPT), "dns-preflight", str(self.source), "--legacy", "--output", str(destination)], capture_output=True)
++            self.assertEqual(result.returncode, 1)
++            self.assertEqual(self.source.read_bytes(), before)
++
++
++if __name__ == "__main__":
++    unittest.main()

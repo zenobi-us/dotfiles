@@ -1,0 +1,43 @@
+{
+  "rules": [
+    {
+      "expression": "(http.request.uri.path eq \"/a,雪\")",
+      "description": "Redirect /a,雪",
+      "action": "redirect",
+      "action_parameters": {
+        "from_value": {
+          "target_url": {
+            "value": "https://example.invalid/雪?a,b"
+          },
+          "status_code": 301
+        }
+      }
+    },
+    {
+      "expression": "(http.request.uri.path eq \"/same\")",
+      "description": "Redirect /same",
+      "action": "redirect",
+      "action_parameters": {
+        "from_value": {
+          "target_url": {
+            "value": "https://example.invalid/first"
+          },
+          "status_code": 301
+        }
+      }
+    },
+    {
+      "expression": "(http.request.uri.path eq \"/same\")",
+      "description": "Redirect /same",
+      "action": "redirect",
+      "action_parameters": {
+        "from_value": {
+          "target_url": {
+            "value": "https://example.invalid/second"
+          },
+          "status_code": 301
+        }
+      }
+    }
+  ]
+}

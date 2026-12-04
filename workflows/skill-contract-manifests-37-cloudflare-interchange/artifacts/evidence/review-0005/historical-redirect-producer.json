@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "import json, csv\nrules = []\nwith open('redirects.csv') as f:\n    for row in csv.reader(f):\n        old_path, new_url = row\n        rules.append({\n            \"expression\": f'(http.request.uri.path eq \"{old_path}\")',\n            \"description\": f\"Redirect {old_path}\",\n            \"action\": \"redirect\",\n            \"action_parameters\": {\n                \"from_value\": {\n                    \"target_url\": {\"value\": new_url},\n                    \"status_code\": 301\n                }\n            }\n        })\nprint(json.dumps({\"rules\": rules}, indent=2))\n"
+  ],
+  "cwd": "/tmp/cloudflare-review-old-z3lb8us2",
+  "exit_code": 0,
+  "stdout": "{\n  \"rules\": [\n    {\n      \"expression\": \"(http.request.uri.path eq \\\"/a,\\u96ea\\\")\",\n      \"description\": \"Redirect /a,\\u96ea\",\n      \"action\": \"redirect\",\n      \"action_parameters\": {\n        \"from_value\": {\n          \"target_url\": {\n            \"value\": \"https://example.invalid/\\u96ea?a,b\"\n          },\n          \"status_code\": 301\n        }\n      }\n    },\n    {\n      \"expression\": \"(http.request.uri.path eq \\\"/same\\\")\",\n      \"description\": \"Redirect /same\",\n      \"action\": \"redirect\",\n      \"action_parameters\": {\n        \"from_value\": {\n          \"target_url\": {\n            \"value\": \"https://example.invalid/first\"\n          },\n          \"status_code\": 301\n        }\n      }\n    },\n    {\n      \"expression\": \"(http.request.uri.path eq \\\"/same\\\")\",\n      \"description\": \"Redirect /same\",\n      \"action\": \"redirect\",\n      \"action_parameters\": {\n        \"from_value\": {\n          \"target_url\": {\n            \"value\": \"https://example.invalid/second\"\n          },\n          \"status_code\": 301\n        }\n      }\n    }\n  ]\n}\n",
+  "stderr": "",
+  "source_pin": "32f03b1de98d9a5de018ab21106e22fbc6395c65",
+  "assertion": "Exact historical Python csv.reader producer native rules equal current historical preflight; duplicate path order, Unicode and quoted comma values preserved",
+  "fixtures_removed": true
+}

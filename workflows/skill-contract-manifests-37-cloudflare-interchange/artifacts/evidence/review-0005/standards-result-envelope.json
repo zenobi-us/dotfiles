@@ -1,0 +1,51 @@
+{
+  "kind": "result",
+  "operationId": "9ee65ffc-4953-4a10-91a5-41c25720b15c",
+  "ref": "file:///var/home/zenobius/.local/state/result-delivery/runs/9ee65ffc-4953-4a10-91a5-41c25720b15c/result.json",
+  "result": {
+    "axis": "Standards",
+    "checks": [
+      {
+        "command": "git diff bf959eee405abcd2e533a3bdedbae0c2b164852f...2711e5c74f6bfe33e40b9f389a848cdaeed856e9",
+        "name": "Pinned complete diff review",
+        "result": "Reviewed all eight changed files; platform and marketplace metadata changes contain only version increments."
+      },
+      {
+        "command": "jq -r '.result[] | [.type, .name, .content, .proxied] | @csv' native.json; python3 -B interchange.py dns-preflight legacy.csv --legacy --output batch.json",
+        "name": "Historical jq producer and owning DNS preflight",
+        "result": "Exit 0. Exact TXT quotes, comma, Unicode and boolean preserved; source bytes unchanged. Isolated temporary directory removed."
+      },
+      {
+        "command": "python3 -B interchange.py dns-preflight legacy.csv --legacy --output batch.json",
+        "name": "Rejected malformed later DNS row",
+        "result": "Exit 1 for unsupported boolean in later row. Existing batch and input bytes unchanged."
+      },
+      {
+        "command": "python3 -B interchange.py redirect-preflight redirect.csv --contract cloudflare-redirect-csv/v1",
+        "name": "Current redirect preflight",
+        "result": "Exit 0. Duplicate-path rules retain input order and exact target values."
+      }
+    ],
+    "findings": [],
+    "limits": [
+      "Did not run build, lint, formatter, or test suites, as assigned. Parent owns required integration checks and public manifest validation.",
+      "No production API calls or credential access. Offline checks exercise local owning commands only."
+    ],
+    "report": "No actionable Standards findings. Reviewed all eight changed files against AGENTS.md, CONTEXT-MAP.md, CONTEXT.md, the canonical ticket and initiative, the shared manifest specification, and the original owner-request-21 provenance. The only indexed ADR concerns Pi Ink device cleanup and does not apply. Read the original Cloudflare owning guidance at 32f03b1de98d9a5de018ab21106e22fbc6395c65, including the Bash DNS consumer, jq CSV producer, and Python redirect consumer.\n\nThe change keeps contract ownership within cloudflare-api. It declares DNS CSV production separately from DNS and redirect CSV acceptance. It keeps CSV columns and native JSON free of internal identity fields. It declares no unsupported upgrade path. Definitions and guidance state refusal and preservation boundaries. Both metadata changes affect only version values; the Yubikey skill entry remains present and unchanged.\n\nAssessed the complete smell baseline: names, duplication, feature envy, data clumps, primitive obsession, repeated switches, shotgun surgery, divergent change, speculative generality, message chains, middle men, and refused bequest. No heuristic warrants a change. The small module separates parsing, domain validation, export, and atomic publication without unnecessary abstractions.\n\nOffline owning-command checks confirmed historical jq CSV acceptance with exact quoted TXT, Unicode, comma, and boolean values; malformed-later-row refusal with retained input/output bytes; and current redirect rule order with duplicate paths. No source, tests, configuration, tracker records, or projections were changed.",
+    "review_base_commit": "bf959eee405abcd2e533a3bdedbae0c2b164852f",
+    "schemaVersion": "review-axis/v1",
+    "shutdown": {
+      "lsp_started": false,
+      "owned_resources_remaining": [],
+      "services_started": [],
+      "temporary_scenario_directories": "Removed by TemporaryDirectory cleanup"
+    },
+    "source_commit": "2711e5c74f6bfe33e40b9f389a848cdaeed856e9",
+    "source_tree": "fd69a08be513fdfeaf886c960fb64f0394173ae1",
+    "verdict": "SUCCESS"
+  },
+  "resultSchema": "review-axis/v1",
+  "runId": "9ee65ffc-4953-4a10-91a5-41c25720b15c",
+  "schemaVersion": "result-delivery/v2",
+  "sha256": "38676daa97f16ab6befb9c13371efabc2ff07799f182df89ea0e0eacff7958f8"
+}
