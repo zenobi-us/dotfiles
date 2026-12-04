@@ -1,0 +1,361 @@
+{
+  "status": "completed",
+  "verdict": "FAILURE",
+  "summary": "Fresh full independent Standards and Spec review: STD-01 remains blocking. Accepted producer serialization can persist mapping rejected by resume and QC. Supplied exact-source failure retained, not rerun. General integration and offline owning scenarios pass. Frozen source remains clean and exact.",
+  "review_base_commit": "a111e38b94f56b9abf533473736815a403b06fe5",
+  "changed_scope": [
+    "mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director",
+    "mise/conf.d/devtools-agent/bundles/creator/.claude-plugin/plugin.json",
+    "mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json"
+  ],
+  "affected_contracts": [
+    "director-job-map/v1",
+    "director-event/v1",
+    "director-view/v1",
+    "skill-contract-manifest/v1"
+  ],
+  "integration_checks": [
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "-e",
+        "const p=Bun.spawnSync([process.execPath,\"test\",\"--install=fallback\",\"mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.test.ts\"],{cwd:process.cwd(),stdout:\"pipe\",stderr:\"pipe\"});const output=new TextDecoder().decode(p.stdout)+new TextDecoder().decode(p.stderr);process.stdout.write(output);if(p.exitCode!==0)process.exit(p.exitCode||1);if(!/\\b[1-9]\\d*\\s+pass\\b/.test(output))throw new Error(\"No passing tests were observed\");"
+      ]
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "node",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-36-comfy-director/artifacts/evidence/review-start-0004/integration-smoke.mjs"
+      ]
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director"
+      ]
+    }
+  ],
+  "evidence": {
+    "store": "repository",
+    "ref": "workflows/skill-contract-manifests-36-comfy-director/artifacts/evidence/review-0011"
+  },
+  "findings": [
+    {
+      "id": "STD-01",
+      "severity": "high",
+      "file": "mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+      "line": 48,
+      "ref": "artifacts/reviews/review-review-0011.md"
+    }
+  ],
+  "inputs": [
+    {
+      "kind": "ticket",
+      "ref": "tracker/tickets/skill-contract-manifests-36-comfy-director.md"
+    },
+    {
+      "kind": "dispatch",
+      "ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0146.yaml"
+    },
+    {
+      "kind": "receipt",
+      "ref": "workflows/skill-contract-manifests-36-comfy-director/events/implementation-0002.yaml"
+    },
+    {
+      "kind": "receipt",
+      "ref": "workflows/skill-contract-manifests-36-comfy-director/events/review-0005.yaml"
+    },
+    {
+      "kind": "receipt",
+      "ref": "workflows/skill-contract-manifests-36-comfy-director/events/review-complete-0006.yaml"
+    },
+    {
+      "kind": "receipt",
+      "ref": "workflows/skill-contract-manifests-36-comfy-director/events/fix-0008.yaml"
+    },
+    {
+      "kind": "receipt",
+      "ref": "workflows/skill-contract-manifests-36-comfy-director/events/fix-complete-0009.yaml"
+    },
+    {
+      "kind": "receipt",
+      "ref": "workflows/skill-contract-manifests-36-comfy-director/events/review-start-0010.yaml"
+    },
+    {
+      "kind": "artifact",
+      "ref": "artifacts/evidence/fix-complete-0009/producer-roundtrip-failure.json",
+      "sha256": "2b604b2ba7b8054976e2d88fc79b89ceebf79adf0e27d1e216488eab1c8a853e",
+      "bytes": 2671,
+      "media_type": "application/json"
+    },
+    {
+      "kind": "artifact",
+      "ref": "artifacts/snapshots/pr-draft-fix-0008.md",
+      "sha256": "31f04d4521df497d6d2981e4df10a52f0cebb2dab72d8da26c52268e43bd24e4",
+      "bytes": 2965,
+      "media_type": "text/markdown"
+    },
+    {
+      "kind": "artifact",
+      "ref": "artifacts/evidence/review-start-0010/coordination.json",
+      "sha256": "b9625484141a580825659ee33a79e98de8afe3421c9f25d84af383e697295acd",
+      "bytes": 540826,
+      "media_type": "application/json"
+    }
+  ],
+  "outputs": [
+    {
+      "kind": "artifact",
+      "ref": "artifacts/reviews/review-review-0011.md",
+      "sha256": "c8e93e44ad1904d55063367137070ec30f587d6c7ffd4ce348254b559215418e",
+      "bytes": 11545,
+      "media_type": "text/markdown"
+    },
+    {
+      "kind": "artifact",
+      "ref": "artifacts/evidence/review-0011/integration-checks.json",
+      "sha256": "739056ced0d213862a65d92fb19bbb11251da86abdbc0c55c7967ca3b1cc1758",
+      "bytes": 22947,
+      "media_type": "application/json"
+    },
+    {
+      "kind": "artifact",
+      "ref": "artifacts/evidence/review-0011/spec-launch.json",
+      "sha256": "5da9afd09cca432e2674b496a591cb69c4b5ff5346824d6ef5916cb6ed91ea79",
+      "bytes": 2284,
+      "media_type": "application/json"
+    },
+    {
+      "kind": "artifact",
+      "ref": "artifacts/evidence/review-0011/standards-launch.json",
+      "sha256": "f63a9cbe698c54b0bb8e8e538ea8e09d8f28e8eb2a7bd2bd02fc7bd6269bf36e",
+      "bytes": 2294,
+      "media_type": "application/json"
+    },
+    {
+      "kind": "artifact",
+      "ref": "artifacts/evidence/review-0011/provenance.json",
+      "sha256": "916da794570b3a8940ba8063eb960650d9612f100d7175a808e79f72ab3d5394",
+      "bytes": 534,
+      "media_type": "application/json"
+    },
+    {
+      "kind": "artifact",
+      "ref": "artifacts/evidence/review-0011/failed-launches.json",
+      "sha256": "a3407588c073aa9761a27b20b598f44611103a59115be3ee54d9716efd1bb2a8",
+      "bytes": 2571,
+      "media_type": "application/json"
+    },
+    {
+      "kind": "artifact",
+      "ref": "artifacts/evidence/review-0011/owning-scenarios.json",
+      "sha256": "09d3709dd35a95248044f6878c48a81e3d7e84398026f9dcaa29e353c2d8d7c4",
+      "bytes": 31966,
+      "media_type": "application/json"
+    },
+    {
+      "kind": "artifact",
+      "ref": "artifacts/evidence/review-0011/source-exit.json",
+      "sha256": "95ea702716cf926cfd49b6d6e0073b4d33a7b1dbebc112388197b068c5fb08bd",
+      "bytes": 1059,
+      "media_type": "application/json"
+    },
+    {
+      "kind": "artifact",
+      "ref": "artifacts/evidence/review-0011/standards-result.json",
+      "sha256": "ae71669d054a8ad89c1fe3b8793971ee11e44423ca7828345d78ce3f0635a176",
+      "bytes": 3693,
+      "media_type": "application/json"
+    },
+    {
+      "kind": "artifact",
+      "ref": "artifacts/evidence/review-0011/axis-lifecycle.json",
+      "sha256": "2cb87c262d96d11188597471bcb8ccdfe02c79ccd0c3720a4607e2d8a2cd675c",
+      "bytes": 10073,
+      "media_type": "application/json"
+    },
+    {
+      "kind": "artifact",
+      "ref": "artifacts/evidence/review-0011/spec-result.json",
+      "sha256": "f317e588814a218570d0ba9a90d8af94fcf7e1d24f408120bc39156d535f464a",
+      "bytes": 4715,
+      "media_type": "application/json"
+    },
+    {
+      "kind": "artifact",
+      "ref": "artifacts/evidence/review-0011/review-live-resources.json",
+      "sha256": "00300c878ee743b9abca4ae249a02a013024982849919e06e31ab7cd80fa821b",
+      "bytes": 3396,
+      "media_type": "application/json"
+    },
+    {
+      "kind": "artifact",
+      "ref": "artifacts/evidence/review-0011/failed-launch-observations.json",
+      "sha256": "d9eba2ab17a37b9fc7355817a464765461c561c3557c2b6395e369f1f28e472e",
+      "bytes": 3850,
+      "media_type": "application/json"
+    },
+    {
+      "kind": "artifact",
+      "ref": "artifacts/evidence/review-0011/spec-prompt.txt",
+      "sha256": "fb548a762f8716ea19f98e74fa8bacf874a3966e557660fa7e99dc19bdc860e7",
+      "bytes": 3510,
+      "media_type": "text/plain"
+    },
+    {
+      "kind": "artifact",
+      "ref": "artifacts/evidence/review-0011/contract-resolution.json",
+      "sha256": "26dbf8ca6b059976d7cd242dae792ca48d0c450efebae38d0df8f04b15484983",
+      "bytes": 9524,
+      "media_type": "application/json"
+    },
+    {
+      "kind": "artifact",
+      "ref": "artifacts/evidence/review-0011/phase-context.json",
+      "sha256": "2c4144d423aeadc5f4e513a166d12bffcade6b2bbbccc2468325a22aa03e6796",
+      "bytes": 1306,
+      "media_type": "application/json"
+    },
+    {
+      "kind": "artifact",
+      "ref": "artifacts/evidence/review-0011/standards-prompt.txt",
+      "sha256": "b1bcd51c34456419353d09184fc1cebae2660b1edfd0498809beb1ef0593db38",
+      "bytes": 4068,
+      "media_type": "text/plain"
+    }
+  ],
+  "validation_results": [
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "-e",
+        "const p=Bun.spawnSync([process.execPath,\"test\",\"--install=fallback\",\"mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.test.ts\"],{cwd:process.cwd(),stdout:\"pipe\",stderr:\"pipe\"});const output=new TextDecoder().decode(p.stdout)+new TextDecoder().decode(p.stderr);process.stdout.write(output);if(p.exitCode!==0)process.exit(p.exitCode||1);if(!/\\b[1-9]\\d*\\s+pass\\b/.test(output))throw new Error(\"No passing tests were observed\");"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director",
+      "exit_code": 0,
+      "source_commit": "857f87eaec66246924577b7de6e2878bc9b1cf45",
+      "source_tree": "6d2edf062468b1d7915815a047f13546dde78130",
+      "ref": "artifacts/evidence/review-0011/integration-checks.json"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "node",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-36-comfy-director/artifacts/evidence/review-start-0004/integration-smoke.mjs"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director",
+      "exit_code": 0,
+      "source_commit": "857f87eaec66246924577b7de6e2878bc9b1cf45",
+      "source_tree": "6d2edf062468b1d7915815a047f13546dde78130",
+      "ref": "artifacts/evidence/review-0011/integration-checks.json"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director",
+      "exit_code": 0,
+      "source_commit": "857f87eaec66246924577b7de6e2878bc9b1cf45",
+      "source_tree": "6d2edf062468b1d7915815a047f13546dde78130",
+      "ref": "artifacts/evidence/review-0011/integration-checks.json"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "resolve",
+        "--skill",
+        "mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director",
+        "--contract",
+        "director-job-map/v1"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director",
+      "exit_code": 0,
+      "source_commit": "857f87eaec66246924577b7de6e2878bc9b1cf45",
+      "source_tree": "6d2edf062468b1d7915815a047f13546dde78130",
+      "ref": "artifacts/evidence/review-0011/contract-resolution.json"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "resolve",
+        "--skill",
+        "mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director",
+        "--contract",
+        "director-event/v1"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director",
+      "exit_code": 0,
+      "source_commit": "857f87eaec66246924577b7de6e2878bc9b1cf45",
+      "source_tree": "6d2edf062468b1d7915815a047f13546dde78130",
+      "ref": "artifacts/evidence/review-0011/contract-resolution.json"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "resolve",
+        "--skill",
+        "mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director",
+        "--contract",
+        "director-view/v1"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director",
+      "exit_code": 0,
+      "source_commit": "857f87eaec66246924577b7de6e2878bc9b1cf45",
+      "source_tree": "6d2edf062468b1d7915815a047f13546dde78130",
+      "ref": "artifacts/evidence/review-0011/contract-resolution.json"
+    }
+  ],
+  "resource_shutdown": {
+    "status": "pending",
+    "axis_resources": "confirmed",
+    "run_id": "bc20492f-b20d-4e73-950f-26f180407908",
+    "ref": "artifacts/evidence/review-0011/review-live-resources.json",
+    "raw_signals_sent": false
+  },
+  "limitations": [
+    "No static typecheck, build, formatter, crash or I/O fault injection.",
+    "No network/native Comfy/media/production operations.",
+    "Reviewer process and persistent tool broker remain owned by this live session for parent closure or natural exit; both axis resource shutdowns are confirmed."
+  ]
+}

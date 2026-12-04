@@ -1,0 +1,208 @@
+{
+  "status": "completed",
+  "summary": "Resolved STD-01 by validating exact prospective serialized mapping and both log bytes through readState before any destination opens. Final eight tests and both offline owning smokes pass. Clean committed source requires fresh independent review; no acceptance or integration claimed.",
+  "consumed_review_receipts": [
+    "review-0011",
+    "review-complete-0012"
+  ],
+  "resolved_findings": [
+    "STD-01"
+  ],
+  "unresolved_findings": [],
+  "changed_files": [
+    "mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+    "mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.test.ts",
+    "mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/references/records.md",
+    "mise/conf.d/devtools-agent/bundles/creator/.claude-plugin/plugin.json",
+    "mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json"
+  ],
+  "evidence": {
+    "store": "repository",
+    "ref": "workflows/skill-contract-manifests-36-comfy-director/artifacts/evidence/fix-0014"
+  },
+  "draft_snapshot": "artifacts/snapshots/pr-draft-fix-0014.md",
+  "projection_paths": [
+    "projections/latest-status.yaml",
+    "projections/pr-draft.md"
+  ],
+  "projection_ownership": "Parent owns regeneration; this child did not edit projections or tracker.",
+  "validation_results": [
+    {
+      "status": "passed",
+      "exit_code": 0,
+      "ref": "artifacts/evidence/fix-0014/final-check-1.log",
+      "source_commit": "27fbdcdad2d101404a369e7e1f2534c2e3016297",
+      "source_tree": "62088fe37a31de9b212d07c43aee5a4585a22415"
+    },
+    {
+      "status": "passed",
+      "exit_code": 0,
+      "ref": "artifacts/evidence/fix-0014/final-check-2.log",
+      "source_commit": "27fbdcdad2d101404a369e7e1f2534c2e3016297",
+      "source_tree": "62088fe37a31de9b212d07c43aee5a4585a22415"
+    },
+    {
+      "status": "passed",
+      "exit_code": 0,
+      "ref": "artifacts/evidence/fix-0014/final-check-3.log",
+      "source_commit": "27fbdcdad2d101404a369e7e1f2534c2e3016297",
+      "source_tree": "62088fe37a31de9b212d07c43aee5a4585a22415"
+    },
+    {
+      "status": "passed",
+      "exit_code": 0,
+      "ref": "artifacts/evidence/fix-0014/final-check-4.log",
+      "source_commit": "27fbdcdad2d101404a369e7e1f2534c2e3016297",
+      "source_tree": "62088fe37a31de9b212d07c43aee5a4585a22415"
+    }
+  ],
+  "resource_shutdown": {
+    "status": "pending",
+    "run_ids": [
+      "6fe0f02d-f676-4867-b48d-90d55e22873f"
+    ],
+    "raw_signals_sent": false,
+    "services_started": [],
+    "lsp_started": false,
+    "observation_ref": "artifacts/evidence/fix-0014/owned-resources.json",
+    "next_step": "Parent observes natural exit of agent, eval processes and recorded broker, then closes pane through muxer owner."
+  },
+  "inputs": [
+    {
+      "kind": "receipt",
+      "ref": "workflows/skill-contract-manifests-36-comfy-director/events/review-0011.yaml"
+    },
+    {
+      "kind": "receipt",
+      "ref": "workflows/skill-contract-manifests-36-comfy-director/events/review-complete-0012.yaml"
+    },
+    {
+      "kind": "artifact",
+      "ref": "artifacts/evidence/fix-complete-0009/producer-roundtrip-failure.json",
+      "sha256": "2b604b2ba7b8054976e2d88fc79b89ceebf79adf0e27d1e216488eab1c8a853e",
+      "bytes": 2671,
+      "media_type": "application/json"
+    }
+  ],
+  "outputs": [
+    {
+      "kind": "artifact",
+      "ref": "artifacts/evidence/fix-0014/final-check-4.log",
+      "sha256": "0a66a1fa553dbb26397dcb91f1d1e1f6d37f1bdb3c9b7705559ec8ff88a9ff9f",
+      "bytes": 43006,
+      "media_type": "text/plain"
+    },
+    {
+      "kind": "artifact",
+      "ref": "artifacts/evidence/fix-0014/check-2.log",
+      "sha256": "bcce17eb9e9dd430ca01278a72b9b6803acd9ad6857beae2c959d094d9ae6098",
+      "bytes": 1005,
+      "media_type": "text/plain"
+    },
+    {
+      "kind": "artifact",
+      "ref": "artifacts/evidence/fix-0014/final-check-1.log",
+      "sha256": "0107c7ab4d91c8002ee18ab89e69cebbcdecbf26729b98839d810d1264c92843",
+      "bytes": 980,
+      "media_type": "text/plain"
+    },
+    {
+      "kind": "artifact",
+      "ref": "artifacts/evidence/fix-0014/resolve-director-job-map.log",
+      "sha256": "999498017ef99d1da29fe304faf653af6066cae4130ea180416a929129c52d2a",
+      "bytes": 1500,
+      "media_type": "text/plain"
+    },
+    {
+      "kind": "artifact",
+      "ref": "artifacts/evidence/fix-0014/prospective-smoke.mjs",
+      "sha256": "c543fe0065ce81e083a3d3e5c174affa6bbcac12faa1a2a803ee9a730f3ea0a6",
+      "bytes": 2283,
+      "media_type": "text/plain"
+    },
+    {
+      "kind": "artifact",
+      "ref": "artifacts/evidence/fix-0014/check-1.log",
+      "sha256": "db29cfdeeec3d02d58d1611a732f77f2c211e41dbf42df64a99d596242823dc7",
+      "bytes": 6621,
+      "media_type": "text/plain"
+    },
+    {
+      "kind": "artifact",
+      "ref": "artifacts/evidence/fix-0014/resolve-director-view.log",
+      "sha256": "7aa002eb224243dc48806b58884e924466a4f2d72694bcc32c4b6e9a3f502f4c",
+      "bytes": 1847,
+      "media_type": "text/plain"
+    },
+    {
+      "kind": "artifact",
+      "ref": "artifacts/evidence/fix-0014/final-check-3.log",
+      "sha256": "012b69756d53ea058baceb698f09b5833a5604c2edabb8db5a89d91030b332ba",
+      "bytes": 7009,
+      "media_type": "text/plain"
+    },
+    {
+      "kind": "artifact",
+      "ref": "artifacts/evidence/fix-0014/final-check-2.log",
+      "sha256": "282066126a397d4246be47443fbcb84fe68ffc47811816effaf6b68671d0ed13",
+      "bytes": 7215,
+      "media_type": "text/plain"
+    },
+    {
+      "kind": "artifact",
+      "ref": "artifacts/evidence/fix-0014/check-4.log",
+      "sha256": "b865fc5f4e935e1d9ffd668c434af5142bed534854f359df69686d4b69343ce3",
+      "bytes": 1243,
+      "media_type": "text/plain"
+    },
+    {
+      "kind": "artifact",
+      "ref": "artifacts/evidence/fix-0014/resolve-director-event.log",
+      "sha256": "87f24996d7fdf6478232a2788768721f36ebfd07ab805337696feb505903cd67",
+      "bytes": 3006,
+      "media_type": "text/plain"
+    },
+    {
+      "kind": "artifact",
+      "ref": "artifacts/evidence/fix-0014/check-3.log",
+      "sha256": "012b69756d53ea058baceb698f09b5833a5604c2edabb8db5a89d91030b332ba",
+      "bytes": 7009,
+      "media_type": "text/plain"
+    },
+    {
+      "kind": "artifact",
+      "ref": "artifacts/evidence/fix-0014/validation.json",
+      "sha256": "98a1e81039bd60b406153fceb1dae3f63fc325c68e29e5ab5c18c40e85541344",
+      "bytes": 2220,
+      "media_type": "application/json"
+    },
+    {
+      "kind": "artifact",
+      "ref": "artifacts/evidence/fix-0014/final-validation.json",
+      "sha256": "f8b88c90254290018586ca1798a456019ed7df51ce7e240613a84cc0e3ea50c9",
+      "bytes": 2244,
+      "media_type": "application/json"
+    },
+    {
+      "kind": "artifact",
+      "ref": "artifacts/evidence/fix-0014/owned-resources.json",
+      "sha256": "0d65f664f6d143808471b77c714fb93b63c6d1c2ab05f056222b58cbc53f3160",
+      "bytes": 2090,
+      "media_type": "application/json"
+    },
+    {
+      "kind": "artifact",
+      "ref": "artifacts/evidence/fix-0014/phase-context.json",
+      "sha256": "d1cf0cec67337e3ccde0b86cd98f3bbcc8c80d428d2fe18c9818a41173d59f67",
+      "bytes": 1297,
+      "media_type": "application/json"
+    },
+    {
+      "kind": "artifact",
+      "ref": "artifacts/snapshots/pr-draft-fix-0014.md",
+      "sha256": "0c959e5fedbb953a39e446e992af05af8eadcb00d0bee8768425763dd6db8487",
+      "bytes": 2066,
+      "media_type": "text/markdown"
+    }
+  ]
+}
