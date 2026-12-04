@@ -1,107 +1,124 @@
 # Adopt contracts in derived PR results
 
-Implementation draft for parent review. This phase did not open, publish, reply to, resolve or merge a PR.
+## Ticket summary
 
-## Source
+[tracker/tickets/skill-contract-manifests-34-pr-results.md](../../../tracker/tickets/skill-contract-manifests-34-pr-results.md) — canonical state: completed; workflow: FINISHED.
 
-- **Ticket:** `skill-contract-manifests-34-pr-results`.
-- **Commit:** `3c4b08d0423bd6683a25e48a299b792e55faec72`.
-- **Tree:** `a6b3992cade085ff9a2e5b803fbec9b94031c5d7`.
-- **Branch:** `feature/skill-contract-manifests-34-pr-results`.
-- **Base:** `master`.
-- **Assessment:** `owner-request-17`, pinned to `32f03b1de98d9a5de018ab21106e22fbc6395c65`.
+## Problem
 
-## Delivered behavior
+Connect the named owner’s actual producers and consumers to authoritative manifest contracts while preserving supported records and rejecting unsafe operations. The canonical ticket remains the source of acceptance criteria.
 
-The PR skill now identifies and validates its derived JSON results. Native GitHub formats remain unchanged.
-The [owner guidance](../../../../mise/conf.d/devtools-agent/bundles/developer/skills/git/pr/references/contracts.md) records every producer, reader, authority and exclusion.
+## Implementation
 
-| Contract | Production | Executable acceptance |
-| --- | --- | --- |
-| pr-metadata/v1 | meta | Metadata formatter |
-| branch-verdict/v1 | branch validate/build | Router validity selection |
-| pr-review-state/v1 | threads list | Thread formatter and watch assessment |
-| pr-watch-event/v1 | watch | Router exit selection |
-| pr-thread-reply/v1 | threads reply | None; output only |
-| pr-thread-resolution/v1 | threads resolve | None; output only |
-| pr-line-comment/v1 | threads comment | None; output only |
-
-Owned readers require the exact current identity. They reject missing, null, unknown and conflicting identities before interpretation.
-They preserve unknown extension metadata. Source author, body and location fields remain authoritative.
-There was no saved-result import operation. This change adds no historical import, legacy detector, conversion or mutation authority.
-Existing unversioned stdout can remain stored unchanged, but current owned readers do not interpret it.
-
-The [thread producer](../../../../mise/conf.d/devtools-agent/bundles/developer/skills/git/pr/scripts/commands/threads.ts#L310-L334) now reads nested comment pages as well as thread pages.
-Its source-bound baseline omitted the last comment in a 101-comment fixture. The current configured command returned all comments with exact bodies and source authors.
-The [watch reader](../../../../mise/conf.d/devtools-agent/bundles/developer/skills/git/pr/scripts/commands/watch.ts#L106-L115) rejects review state for another PR.
-The [owner validator](../../../../mise/conf.d/devtools-agent/bundles/developer/skills/git/pr/scripts/results.ts#L18-L55) checks identity, structure and meaningful count invariants without rewriting input.
-
-## Verification
-
-All checks ran against the committed source above. Exact argv, cwd, expected exit and actual exit are in the checksum-bound [evidence index](../evidence/implementation-0002/index.json).
-The [summary](../evidence/implementation-0002/summary.json) lists all 26 recorded command observations.
-
-| Check | Observed result |
-| --- | --- |
-| Configured metadata entrypoint | Correct branch, changed file, PR number and title from isolated native inputs |
-| Configured thread entrypoint | Two threads; one unresolved; 101 exact nested bodies; reviewer filtering and pagination |
-| Configured watch entrypoint | Typed closed event; expected exit 12 |
-| Configured branch build/validate | Correct constructed name; typed invalid verdict for reserved base branch |
-| Cross-repository PR input | Refused after repository lookup; no review request followed |
-| Owned metadata/review readers | Current records accepted; unknown, conflicting and malformed identities refused; eight saved files byte-identical |
-| Authored fixture files | Exact bytes unchanged after operations |
-| Source-bound baseline operation | Nested comment truncation reproduced at the assessment commit |
-| Checkout with existing node_modules | Configured executable remained runnable with dependency flags |
-| Permanent regression suite | Two tests passed; no failures |
-| Public manifest validator | All declarations validated; all seven contracts resolved independently from /tmp |
-
-The fixture isolated GH configuration and used invalid fixture-only credentials. It rejected every unknown command and every mutation request.
-The preserved request log contains no mutation query, POST, PATCH or DELETE request.
-These observations prove fixture behavior, not live GitHub behavior.
-
-## Scope and limits
-
-- **Mutation checks:** No reply, resolve, comment, publication or other PR/review write command ran. Those commands were outside verification authority.
-- **Historical inputs:** No historical result reader existed. No legacy import or conversion was invented.
-- **TypeScript:** LSP initialization failed because a valid TypeScript installation was unavailable. No typecheck is claimed.
-- **Services:** The owned LSP mux service stopped through its scoped service command. Parent owns child pane closure and broker natural exit.
-- **Publication:** This phase committed source only. Parent owns workflow metadata publication and every later phase.
-- **Questions:** No unresolved implementation question remains.
+- [implementation-0002](../events/implementation-0002.yaml): Committed PR-owned result contracts and coordinated producers/readers. Seven outputs and four executable inputs resolve through the public validator. Real configured fixture operations prove metadata, complete thread pagination, watch and branch decisions, safe refusal, and byte preservation. No PR/review write command ran.
 
 ## Changed files
 
-- **Source path:** `mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json`.
-- **Source path:** `mise/conf.d/devtools-agent/bundles/developer/.claude-plugin/plugin.json`.
-- **Source path:** `mise/conf.d/devtools-agent/bundles/developer/skills/git/pr/SKILL.md`.
-- **Source path:** `mise/conf.d/devtools-agent/bundles/developer/skills/git/pr/contracts.json`.
-- **Source path:** `mise/conf.d/devtools-agent/bundles/developer/skills/git/pr/references/contracts.md`.
-- **Source path:** `mise/conf.d/devtools-agent/bundles/developer/skills/git/pr/references/contracts/results.schema.json`.
-- **Source path:** `mise/conf.d/devtools-agent/bundles/developer/skills/git/pr/references/github-api.md`.
-- **Source path:** `mise/conf.d/devtools-agent/bundles/developer/skills/git/pr/references/playbooks/branch.md`.
-- **Source path:** `mise/conf.d/devtools-agent/bundles/developer/skills/git/pr/references/playbooks/create.md`.
-- **Source path:** `mise/conf.d/devtools-agent/bundles/developer/skills/git/pr/references/playbooks/resolve.md`.
-- **Source path:** `mise/conf.d/devtools-agent/bundles/developer/skills/git/pr/references/playbooks/watch.md`.
-- **Source path:** `mise/conf.d/devtools-agent/bundles/developer/skills/git/pr/scripts/commands/branch.ts`.
-- **Source path:** `mise/conf.d/devtools-agent/bundles/developer/skills/git/pr/scripts/commands/meta.ts`.
-- **Source path:** `mise/conf.d/devtools-agent/bundles/developer/skills/git/pr/scripts/commands/threads.ts`.
-- **Source path:** `mise/conf.d/devtools-agent/bundles/developer/skills/git/pr/scripts/commands/watch.ts`.
-- **Source path:** `mise/conf.d/devtools-agent/bundles/developer/skills/git/pr/scripts/fixture.ts`.
-- **Source path:** `mise/conf.d/devtools-agent/bundles/developer/skills/git/pr/scripts/pr.ts`.
-- **Source path:** `mise/conf.d/devtools-agent/bundles/developer/skills/git/pr/scripts/reader-scenarios.ts`.
-- **Source path:** `mise/conf.d/devtools-agent/bundles/developer/skills/git/pr/scripts/results.test.ts`.
-- **Source path:** `mise/conf.d/devtools-agent/bundles/developer/skills/git/pr/scripts/results.ts`.
+- `mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json`
+- `mise/conf.d/devtools-agent/bundles/developer/.claude-plugin/plugin.json`
+- `mise/conf.d/devtools-agent/bundles/developer/skills/git/pr/SKILL.md`
+- `mise/conf.d/devtools-agent/bundles/developer/skills/git/pr/contracts.json`
+- `mise/conf.d/devtools-agent/bundles/developer/skills/git/pr/references/contracts.md`
+- `mise/conf.d/devtools-agent/bundles/developer/skills/git/pr/references/contracts/results.schema.json`
+- `mise/conf.d/devtools-agent/bundles/developer/skills/git/pr/references/github-api.md`
+- `mise/conf.d/devtools-agent/bundles/developer/skills/git/pr/references/playbooks/branch.md`
+- `mise/conf.d/devtools-agent/bundles/developer/skills/git/pr/references/playbooks/create.md`
+- `mise/conf.d/devtools-agent/bundles/developer/skills/git/pr/references/playbooks/resolve.md`
+- `mise/conf.d/devtools-agent/bundles/developer/skills/git/pr/references/playbooks/watch.md`
+- `mise/conf.d/devtools-agent/bundles/developer/skills/git/pr/scripts/commands/branch.ts`
+- `mise/conf.d/devtools-agent/bundles/developer/skills/git/pr/scripts/commands/meta.ts`
+- `mise/conf.d/devtools-agent/bundles/developer/skills/git/pr/scripts/commands/threads.ts`
+- `mise/conf.d/devtools-agent/bundles/developer/skills/git/pr/scripts/commands/watch.ts`
+- `mise/conf.d/devtools-agent/bundles/developer/skills/git/pr/scripts/fixture.ts`
+- `mise/conf.d/devtools-agent/bundles/developer/skills/git/pr/scripts/pr.ts`
+- `mise/conf.d/devtools-agent/bundles/developer/skills/git/pr/scripts/reader-scenarios.ts`
+- `mise/conf.d/devtools-agent/bundles/developer/skills/git/pr/scripts/results.test.ts`
+- `mise/conf.d/devtools-agent/bundles/developer/skills/git/pr/scripts/results.ts`
 
-The commit hook changed the developer plugin and global marketplace metadata at the first two paths above.
-No preferences, mods, tracker state, workflow projections, retired skills or unrelated artifacts changed in source.
+## Validation
 
-## Evidence
+Final integrated verification on `fb45a31c687eff732d863a5c4d2e4d9c9682cfc2`: 3 actual command results for this ticket; 6 checked criteria. Complete commands and output: [combined command evidence](../../../workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/artifacts/evidence/final-verification/commands.json). Phase-specific checks are retained in the implementation log and immutable receipts.
 
-The [complete evidence index](../evidence/implementation-0002/index.json) binds every artifact by SHA-256 and byte count.
-It includes raw command observations, fixture request logs, preserved records, the source-bound smoke operation and the resource observation.
-No full logs are embedded in the phase receipt. Parent review remains required.
+## Review history
 
+Recorded verdicts below are historical observations. Only the exact-source current review supplies acceptance.
 
-Parent accepted exact-source review SUCCESS; receipt `review-complete-0006`. Source unchanged; finish remains required.
+- [review-0005](../events/review-0005.yaml): recorded **SUCCESS**, source `3c4b08d0423bd6683a25e48a299b792e55faec72` / tree `a6b3992cade085ff9a2e5b803fbec9b94031c5d7`; current accepted review.
+- [workflows/skill-contract-manifests-34-pr-results/artifacts/evidence/review-0005/standards-prompt.txt](../artifacts/evidence/review-0005/standards-prompt.txt)
+- [workflows/skill-contract-manifests-34-pr-results/artifacts/evidence/review-0005/spec-prompt.txt](../artifacts/evidence/review-0005/spec-prompt.txt)
+- [workflows/skill-contract-manifests-34-pr-results/artifacts/evidence/review-0005/axis-launches.json](../artifacts/evidence/review-0005/axis-launches.json)
+- [workflows/skill-contract-manifests-34-pr-results/artifacts/evidence/review-0005/integration-1.json](../artifacts/evidence/review-0005/integration-1.json)
+- [workflows/skill-contract-manifests-34-pr-results/artifacts/evidence/review-0005/integration-2.json](../artifacts/evidence/review-0005/integration-2.json)
+- [workflows/skill-contract-manifests-34-pr-results/artifacts/evidence/review-0005/integration-3.json](../artifacts/evidence/review-0005/integration-3.json)
+- [workflows/skill-contract-manifests-34-pr-results/artifacts/evidence/review-0005/owning-smoke.mjs](../artifacts/evidence/review-0005/owning-smoke.mjs)
+- [workflows/skill-contract-manifests-34-pr-results/artifacts/evidence/review-0005/owning-smoke.json](../artifacts/evidence/review-0005/owning-smoke.json)
+- [workflows/skill-contract-manifests-34-pr-results/artifacts/evidence/review-0005/reader-scenarios.json](../artifacts/evidence/review-0005/reader-scenarios.json)
+- [workflows/skill-contract-manifests-34-pr-results/artifacts/evidence/review-0005/resolve-pr-metadata-v1.json](../artifacts/evidence/review-0005/resolve-pr-metadata-v1.json)
+- [workflows/skill-contract-manifests-34-pr-results/artifacts/evidence/review-0005/resolve-branch-verdict-v1.json](../artifacts/evidence/review-0005/resolve-branch-verdict-v1.json)
+- [workflows/skill-contract-manifests-34-pr-results/artifacts/evidence/review-0005/resolve-pr-review-state-v1.json](../artifacts/evidence/review-0005/resolve-pr-review-state-v1.json)
+- [workflows/skill-contract-manifests-34-pr-results/artifacts/evidence/review-0005/resolve-pr-watch-event-v1.json](../artifacts/evidence/review-0005/resolve-pr-watch-event-v1.json)
+- [workflows/skill-contract-manifests-34-pr-results/artifacts/evidence/review-0005/resolve-pr-thread-reply-v1.json](../artifacts/evidence/review-0005/resolve-pr-thread-reply-v1.json)
+- [workflows/skill-contract-manifests-34-pr-results/artifacts/evidence/review-0005/resolve-pr-thread-resolution-v1.json](../artifacts/evidence/review-0005/resolve-pr-thread-resolution-v1.json)
+- [workflows/skill-contract-manifests-34-pr-results/artifacts/evidence/review-0005/resolve-pr-line-comment-v1.json](../artifacts/evidence/review-0005/resolve-pr-line-comment-v1.json)
+- [workflows/skill-contract-manifests-34-pr-results/artifacts/evidence/review-0005/original-owner-producers.json](../artifacts/evidence/review-0005/original-owner-producers.json)
+- [workflows/skill-contract-manifests-34-pr-results/artifacts/evidence/review-0005/original-metadata-producer.json](../artifacts/evidence/review-0005/original-metadata-producer.json)
+- [workflows/skill-contract-manifests-34-pr-results/artifacts/evidence/review-0005/original-watch-producer.json](../artifacts/evidence/review-0005/original-watch-producer.json)
+- [workflows/skill-contract-manifests-34-pr-results/artifacts/evidence/review-0005/original-branch-producer.json](../artifacts/evidence/review-0005/original-branch-producer.json)
+- [workflows/skill-contract-manifests-34-pr-results/artifacts/evidence/review-0005/original-cli-readers.json](../artifacts/evidence/review-0005/original-cli-readers.json)
+- [workflows/skill-contract-manifests-34-pr-results/artifacts/evidence/review-0005/spec-delivery-read.json](../artifacts/evidence/review-0005/spec-delivery-read.json)
+- [workflows/skill-contract-manifests-34-pr-results/artifacts/evidence/review-0005/spec-ack.json](../artifacts/evidence/review-0005/spec-ack.json)
+- [workflows/skill-contract-manifests-34-pr-results/artifacts/evidence/review-0005/spec-resources-before-close.json](../artifacts/evidence/review-0005/spec-resources-before-close.json)
+- [workflows/skill-contract-manifests-34-pr-results/artifacts/evidence/review-0005/spec-close.json](../artifacts/evidence/review-0005/spec-close.json)
+- [workflows/skill-contract-manifests-34-pr-results/artifacts/evidence/review-0005/spec-remove.json](../artifacts/evidence/review-0005/spec-remove.json)
+- [workflows/skill-contract-manifests-34-pr-results/artifacts/evidence/review-0005/spec-resources-after-close.json](../artifacts/evidence/review-0005/spec-resources-after-close.json)
+- [workflows/skill-contract-manifests-34-pr-results/artifacts/evidence/review-0005/standards-delivery-read.json](../artifacts/evidence/review-0005/standards-delivery-read.json)
+- [workflows/skill-contract-manifests-34-pr-results/artifacts/evidence/review-0005/standards-ack.json](../artifacts/evidence/review-0005/standards-ack.json)
+- [workflows/skill-contract-manifests-34-pr-results/artifacts/evidence/review-0005/standards-resources-before-close.json](../artifacts/evidence/review-0005/standards-resources-before-close.json)
+- [workflows/skill-contract-manifests-34-pr-results/artifacts/evidence/review-0005/standards-close.json](../artifacts/evidence/review-0005/standards-close.json)
+- [workflows/skill-contract-manifests-34-pr-results/artifacts/evidence/review-0005/standards-remove.json](../artifacts/evidence/review-0005/standards-remove.json)
+- [workflows/skill-contract-manifests-34-pr-results/artifacts/evidence/review-0005/standards-resources-after-close.json](../artifacts/evidence/review-0005/standards-resources-after-close.json)
+- [workflows/skill-contract-manifests-34-pr-results/artifacts/evidence/review-0005/app-after-axis-close.json](../artifacts/evidence/review-0005/app-after-axis-close.json)
+- [workflows/skill-contract-manifests-34-pr-results/artifacts/evidence/review-0005/lead-live-resources.json](../artifacts/evidence/review-0005/lead-live-resources.json)
+- [workflows/skill-contract-manifests-34-pr-results/artifacts/evidence/review-0005/source-exit-status.json](../artifacts/evidence/review-0005/source-exit-status.json)
+- [workflows/skill-contract-manifests-34-pr-results/artifacts/evidence/review-0005/source-exit-identity.json](../artifacts/evidence/review-0005/source-exit-identity.json)
+- [workflows/skill-contract-manifests-34-pr-results/artifacts/evidence/review-0005/source-common-directory.json](../artifacts/evidence/review-0005/source-common-directory.json)
+- [workflows/skill-contract-manifests-34-pr-results/artifacts/evidence/review-0005/context-common-directory.json](../artifacts/evidence/review-0005/context-common-directory.json)
+- [workflows/skill-contract-manifests-34-pr-results/artifacts/evidence/review-0005/scoped-frozen-diff.json](../artifacts/evidence/review-0005/scoped-frozen-diff.json)
+- [workflows/skill-contract-manifests-34-pr-results/artifacts/evidence/review-0005/owned-service-inventory.json](../artifacts/evidence/review-0005/owned-service-inventory.json)
+- [workflows/skill-contract-manifests-34-pr-results/artifacts/evidence/review-0005/owned-lsp-stop.json](../artifacts/evidence/review-0005/owned-lsp-stop.json)
+- [workflows/skill-contract-manifests-34-pr-results/artifacts/evidence/review-0005/owned-service-after-stop.json](../artifacts/evidence/review-0005/owned-service-after-stop.json)
+- [workflows/skill-contract-manifests-34-pr-results/artifacts/evidence/review-0005/lead-resources-after-service-stop.json](../artifacts/evidence/review-0005/lead-resources-after-service-stop.json)
+- [workflows/skill-contract-manifests-34-pr-results/artifacts/evidence/review-0005/standards-run-record.json](../artifacts/evidence/review-0005/standards-run-record.json)
+- [workflows/skill-contract-manifests-34-pr-results/artifacts/evidence/review-0005/spec-run-record.json](../artifacts/evidence/review-0005/spec-run-record.json)
+- [workflows/skill-contract-manifests-34-pr-results/artifacts/evidence/review-0005/index.json](../artifacts/evidence/review-0005/index.json)
+- [workflows/skill-contract-manifests-34-pr-results/artifacts/reviews/review-review-0005.md](../artifacts/reviews/review-review-0005.md)
 
+## Resolved and remaining findings
 
-FINISHED. Published integration `43538e0099b57949c3f4f1ab78af9a6b9013751e`; canonical ticket completed. Terminal proof: `events/finish-complete-0014.yaml`. Named owned cleanup and installed-base safe CLI smoke passed.
+The latest valid review records SUCCESS and no open findings for the exact source below. Earlier failed or cleanup-only attempts remain retained, not erased or promoted to acceptance. No unresolved in-scope acceptance finding remains.
+
+## Latest verdict
+
+**SUCCESS** — [workflows/skill-contract-manifests-34-pr-results/events/review-0005.yaml](../events/review-0005.yaml); commit `3c4b08d0423bd6683a25e48a299b792e55faec72`; tree `a6b3992cade085ff9a2e5b803fbec9b94031c5d7`.
+
+## Merge and publication status
+
+FINISHED via published squash `43538e0099b57949c3f4f1ab78af9a6b9013751e` into `origin/master`. Tracker completion commit: `6e2e4b57815d3ed039f4e87a05244a8ed098d155`. Owned source/candidate workspaces and branches are absent. Process cleanup distinctions and historical startup diagnostics are retained in the final resource audit.
+
+## Scope limits
+
+Only the named owner and its consumed record boundaries are included. Ordinary prose and opaque assets remain exempt. Historical acceptance does not imply an authorised upgrade. No live provider, Cloudflare, npm publication, personal data or media/hardware claim is made by this final verification.
+
+## Supporting receipts and artifacts
+
+- [Terminal finish receipt](../events/finish-complete-0014.yaml)
+- [Final goal verification](../../../workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/artifacts/evidence/final-verification/verification.json)
+- [Owned-resource audit](../../../workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/artifacts/evidence/final-verification/resource-audit.json)
+
+- [artifacts/evidence/finish-0007/cleanup-observation.json](../artifacts/evidence/finish-0007/cleanup-observation.json)
+- [artifacts/evidence/finish-0007/terminal-publication.json](../artifacts/evidence/finish-0007/terminal-publication.json)
+- [artifacts/evidence/finish-0007/terminal-base-smoke.json](../artifacts/evidence/finish-0007/terminal-base-smoke.json)
+- [artifacts/evidence/finish-0007/integration-check-01.txt](../artifacts/evidence/finish-0007/integration-check-01.txt)
+- [artifacts/evidence/finish-0007/integration-check-02.txt](../artifacts/evidence/finish-0007/integration-check-02.txt)
+- [artifacts/evidence/finish-0007/integration-check-03.txt](../artifacts/evidence/finish-0007/integration-check-03.txt)
+- [artifacts/evidence/finish-0007/integration-check-04.txt](../artifacts/evidence/finish-0007/integration-check-04.txt)

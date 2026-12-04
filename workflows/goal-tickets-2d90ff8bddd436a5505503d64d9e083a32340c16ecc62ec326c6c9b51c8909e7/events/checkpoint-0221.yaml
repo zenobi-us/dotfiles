@@ -1,0 +1,239 @@
+{
+  "schemaVersion": "worktree-goal/v2",
+  "run_id": "manifests-blockers-20261203-01a236ca",
+  "repository": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+  "workflow": {
+    "store": "repository",
+    "root": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7"
+  },
+  "initiative_ref": null,
+  "frozen_ticket_refs": [
+    "tracker/tickets/skill-contract-manifests-20-godot-session-decision.md",
+    "tracker/tickets/skill-contract-manifests-26-canon-records.md",
+    "tracker/tickets/skill-contract-manifests-27-character-records.md",
+    "tracker/tickets/skill-contract-manifests-28-continuity-records.md",
+    "tracker/tickets/skill-contract-manifests-29-faction-records.md",
+    "tracker/tickets/skill-contract-manifests-30-narrative-workspace.md",
+    "tracker/tickets/skill-contract-manifests-31-story-records.md",
+    "tracker/tickets/skill-contract-manifests-32-world-records.md",
+    "tracker/tickets/skill-contract-manifests-33-cleanup-records.md",
+    "tracker/tickets/skill-contract-manifests-34-pr-results.md",
+    "tracker/tickets/skill-contract-manifests-35-release-metadata.md",
+    "tracker/tickets/skill-contract-manifests-36-comfy-director.md",
+    "tracker/tickets/skill-contract-manifests-37-cloudflare-interchange.md",
+    "tracker/tickets/skill-contract-manifests-38-research-records.md"
+  ],
+  "coordinator": {
+    "session_id": "01a236ca-b378-7465-966c-27e5714167fc",
+    "muxer": "herdr-app",
+    "pane_id": "t369",
+    "agent": "omp"
+  },
+  "event_id": "checkpoint-0221",
+  "parent_event": "dispatch-reconciled-0220",
+  "kind": "checkpoint",
+  "created_at": "2026-12-04T17:40:28.614Z",
+  "status": "completed",
+  "summary": "All 14 frozen tickets are independently accepted, canonically completed, integrated and published. Combined final verification passed 108 commands and checked 82 criteria. Current views were reconciled from immutable history. Ticket 39 and foreign history repairs remain outside scope.",
+  "limits": {
+    "phase_dispatches": 90,
+    "per_ticket_fix_limit": null,
+    "token_budget": null,
+    "concurrency": 1
+  },
+  "dispatches_consumed": 65,
+  "remaining_dispatches": 25,
+  "outstanding_dispatches": [],
+  "active_owned_agents": [],
+  "latest_valid_ticket_receipts": [
+    {
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-20-godot-session-decision.md",
+      "receipt_ref": "workflows/skill-contract-manifests-20-godot-session-decision/events/finish-finished-0018.yaml"
+    },
+    {
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-26-canon-records.md",
+      "receipt_ref": "workflows/skill-contract-manifests-26-canon-records/events/finish-complete-0020.yaml"
+    },
+    {
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-27-character-records.md",
+      "receipt_ref": "workflows/skill-contract-manifests-27-character-records/events/finish-complete-0020.yaml"
+    },
+    {
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-28-continuity-records.md",
+      "receipt_ref": "workflows/skill-contract-manifests-28-continuity-records/events/finish-complete-0038.yaml"
+    },
+    {
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-29-faction-records.md",
+      "receipt_ref": "workflows/skill-contract-manifests-29-faction-records/events/finish-complete-0023.yaml"
+    },
+    {
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-30-narrative-workspace.md",
+      "receipt_ref": "workflows/skill-contract-manifests-30-narrative-workspace/events/finish-complete-0040.yaml"
+    },
+    {
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-31-story-records.md",
+      "receipt_ref": "workflows/skill-contract-manifests-31-story-records/events/finish-complete-0014.yaml"
+    },
+    {
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-32-world-records.md",
+      "receipt_ref": "workflows/skill-contract-manifests-32-world-records/events/finish-complete-0014.yaml"
+    },
+    {
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-33-cleanup-records.md",
+      "receipt_ref": "workflows/skill-contract-manifests-33-cleanup-records/events/finish-complete-0014.yaml"
+    },
+    {
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-34-pr-results.md",
+      "receipt_ref": "workflows/skill-contract-manifests-34-pr-results/events/finish-complete-0014.yaml"
+    },
+    {
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-35-release-metadata.md",
+      "receipt_ref": "workflows/skill-contract-manifests-35-release-metadata/events/finish-complete-0014.yaml"
+    },
+    {
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-36-comfy-director.md",
+      "receipt_ref": "workflows/skill-contract-manifests-36-comfy-director/events/finish-complete-0026.yaml"
+    },
+    {
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-37-cloudflare-interchange.md",
+      "receipt_ref": "workflows/skill-contract-manifests-37-cloudflare-interchange/events/finish-complete-0028.yaml"
+    },
+    {
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-38-research-records.md",
+      "receipt_ref": "workflows/skill-contract-manifests-38-research-records/events/finish-complete-0014.yaml"
+    }
+  ],
+  "recovery_actions": [],
+  "accounting": {
+    "session_id": "01a236ca-b378-7465-966c-27e5714167fc",
+    "observed_at": "2026-12-04T17:37:40.305Z",
+    "observed_tokens_used": 5047364,
+    "baseline_tokens_used": 137558,
+    "consumed_tokens": 4909806,
+    "approved_token_budget": null,
+    "remaining_tokens": null,
+    "token_limit_removed": true,
+    "baseline_preserved": true,
+    "source": "OMP goal get; observed snapshot, not a claimed final total"
+  },
+  "source_publication": {
+    "remote": "origin",
+    "base_branch": "master",
+    "commit": "fb45a31c687eff732d863a5c4d2e4d9c9682cfc2",
+    "tree": "66b3c4ca13b3a7c714573407a350d32ec0ba3a4d",
+    "observed_remote_commit": "fb45a31c687eff732d863a5c4d2e4d9c9682cfc2"
+  },
+  "publication": "Completion checkpoint, reconciled views and checksum-bound final evidence are committed and pushed together. Human delivery identifies the resulting metadata commit.",
+  "identifier_clarification_ref": "artifacts/evidence/final-verification/coordinator-audit.json",
+  "retained_diagnostics": "Foreign goal inventory remains incomplete; no new dispatch or merge is authorised here. Two empty startup records remain failed/unconfirmed, and one historical PID reuse is proved without signalling the foreign process. See bound resource/coordinator evidence.",
+  "inputs": [
+    {
+      "kind": "artifact",
+      "ref": "artifacts/evidence/final-verification/commands.json",
+      "sha256": "b4b0eef5db7284577b90ea25a6fb71399ecec8b4e301362d0020676c39696014",
+      "bytes": 1064826,
+      "media_type": "application/json"
+    },
+    {
+      "kind": "artifact",
+      "ref": "artifacts/evidence/final-verification/review-and-terminal-bindings.json",
+      "sha256": "8c25c07e6c2626598a936744644b324ada95b12f0e60bac872f3979b6da7eb77",
+      "bytes": 207867,
+      "media_type": "application/json"
+    },
+    {
+      "kind": "artifact",
+      "ref": "artifacts/evidence/final-verification/resource-audit.json",
+      "sha256": "0729fdd25f6bc82d5cda4c60231fc42d052ca5755d2d56103e458a679174e699",
+      "bytes": 267097,
+      "media_type": "application/json"
+    },
+    {
+      "kind": "artifact",
+      "ref": "artifacts/evidence/final-verification/projection-audit.json",
+      "sha256": "c47a319a40fdfe59a459c92e6d1cb9d7e66284fb4268609621cfdb29c15329b6",
+      "bytes": 41135,
+      "media_type": "application/json"
+    },
+    {
+      "kind": "artifact",
+      "ref": "artifacts/evidence/final-verification/coordinator-audit.json",
+      "sha256": "9fd7b7ba70ff9b9f0d4d71c73c46b357eae42c69565db587f5c47dce8b14d935",
+      "bytes": 115342,
+      "media_type": "application/json"
+    },
+    {
+      "kind": "artifact",
+      "ref": "artifacts/evidence/final-verification/canonical-inspections.json",
+      "sha256": "a84df3d118fe978e79f40c06c945bf3d5663335d6ee57159415ad8310ccd7230",
+      "bytes": 585176,
+      "media_type": "application/json"
+    },
+    {
+      "kind": "artifact",
+      "ref": "artifacts/evidence/final-verification/verification.json",
+      "sha256": "893c595c61f8e6b9dd7ba3d1c124ee45f9016811085cf8be3dd0e8bad9a6d423",
+      "bytes": 74593,
+      "media_type": "application/json"
+    }
+  ],
+  "outputs": [
+    {
+      "kind": "receipt",
+      "ref": "workflows/skill-contract-manifests-20-godot-session-decision/events/finish-finished-0018.yaml"
+    },
+    {
+      "kind": "receipt",
+      "ref": "workflows/skill-contract-manifests-26-canon-records/events/finish-complete-0020.yaml"
+    },
+    {
+      "kind": "receipt",
+      "ref": "workflows/skill-contract-manifests-27-character-records/events/finish-complete-0020.yaml"
+    },
+    {
+      "kind": "receipt",
+      "ref": "workflows/skill-contract-manifests-28-continuity-records/events/finish-complete-0038.yaml"
+    },
+    {
+      "kind": "receipt",
+      "ref": "workflows/skill-contract-manifests-29-faction-records/events/finish-complete-0023.yaml"
+    },
+    {
+      "kind": "receipt",
+      "ref": "workflows/skill-contract-manifests-30-narrative-workspace/events/finish-complete-0040.yaml"
+    },
+    {
+      "kind": "receipt",
+      "ref": "workflows/skill-contract-manifests-31-story-records/events/finish-complete-0014.yaml"
+    },
+    {
+      "kind": "receipt",
+      "ref": "workflows/skill-contract-manifests-32-world-records/events/finish-complete-0014.yaml"
+    },
+    {
+      "kind": "receipt",
+      "ref": "workflows/skill-contract-manifests-33-cleanup-records/events/finish-complete-0014.yaml"
+    },
+    {
+      "kind": "receipt",
+      "ref": "workflows/skill-contract-manifests-34-pr-results/events/finish-complete-0014.yaml"
+    },
+    {
+      "kind": "receipt",
+      "ref": "workflows/skill-contract-manifests-35-release-metadata/events/finish-complete-0014.yaml"
+    },
+    {
+      "kind": "receipt",
+      "ref": "workflows/skill-contract-manifests-36-comfy-director/events/finish-complete-0026.yaml"
+    },
+    {
+      "kind": "receipt",
+      "ref": "workflows/skill-contract-manifests-37-cloudflare-interchange/events/finish-complete-0028.yaml"
+    },
+    {
+      "kind": "receipt",
+      "ref": "workflows/skill-contract-manifests-38-research-records/events/finish-complete-0014.yaml"
+    }
+  ]
+}

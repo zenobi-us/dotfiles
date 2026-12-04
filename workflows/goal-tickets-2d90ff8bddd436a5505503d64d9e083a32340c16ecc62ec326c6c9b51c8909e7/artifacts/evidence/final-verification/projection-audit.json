@@ -1,0 +1,603 @@
+{
+  "updated_at": "2026-12-04T17:39:21.008Z",
+  "updates": [
+    {
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-20-godot-session-decision.md",
+      "workflow_ref": "workflows/skill-contract-manifests-20-godot-session-decision",
+      "views": [
+        "manifest.yaml",
+        "projections/latest-status.yaml",
+        "projections/pr-draft.md",
+        "projections/implementation-log.md"
+      ],
+      "changed_files": [],
+      "source_phases": [
+        "workflows/skill-contract-manifests-20-godot-session-decision/events/implementation-0002.yaml",
+        "workflows/skill-contract-manifests-20-godot-session-decision/events/implementation-0007.yaml"
+      ],
+      "terminal_ref": "workflows/skill-contract-manifests-20-godot-session-decision/events/finish-finished-0018.yaml",
+      "review_ref": "workflows/skill-contract-manifests-20-godot-session-decision/events/review-0010.yaml"
+    },
+    {
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-26-canon-records.md",
+      "workflow_ref": "workflows/skill-contract-manifests-26-canon-records",
+      "views": [
+        "manifest.yaml",
+        "projections/latest-status.yaml",
+        "projections/pr-draft.md",
+        "projections/implementation-log.md"
+      ],
+      "changed_files": [
+        "mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json",
+        "mise/conf.d/devtools-agent/bundles/writing/.claude-plugin/plugin.json",
+        "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward/SKILL.md",
+        "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward/contracts.json",
+        "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward/examples/current-conflict.md",
+        "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward/examples/current-source.md",
+        "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward/examples/historical-conflict.md",
+        "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward/examples/historical-source.md",
+        "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward/examples/other-source.md",
+        "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward/references/canon-reconciliation-v1.schema.json",
+        "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward/references/canon-reconciliation-v2.schema.json",
+        "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward/references/canon-source-record-v1.schema.json",
+        "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward/references/canon-source-record-v2.schema.json",
+        "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward/references/contracts.md",
+        "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward/scripts/owner.ts",
+        "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward/scripts/records.test.ts",
+        "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward/scripts/records.ts",
+        "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward/scripts/router.ts"
+      ],
+      "source_phases": [
+        "workflows/skill-contract-manifests-26-canon-records/events/implementation-0002.yaml",
+        "workflows/skill-contract-manifests-26-canon-records/events/fix-0008.yaml"
+      ],
+      "terminal_ref": "workflows/skill-contract-manifests-26-canon-records/events/finish-complete-0020.yaml",
+      "review_ref": "workflows/skill-contract-manifests-26-canon-records/events/review-0011.yaml"
+    },
+    {
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-27-character-records.md",
+      "workflow_ref": "workflows/skill-contract-manifests-27-character-records",
+      "views": [
+        "manifest.yaml",
+        "projections/latest-status.yaml",
+        "projections/pr-draft.md",
+        "projections/implementation-log.md"
+      ],
+      "changed_files": [
+        "mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json",
+        "mise/conf.d/devtools-agent/bundles/writing/.claude-plugin/plugin.json",
+        "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/SKILL.md",
+        "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/contracts.json",
+        "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/examples/current.md",
+        "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/examples/historical.md",
+        "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/references/character-record-v1.schema.json",
+        "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/references/character-record-v2.schema.json",
+        "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/references/upgrade-character-v1-v2.txt",
+        "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/scripts/owner.ts",
+        "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/scripts/records.test.ts",
+        "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/scripts/records.ts",
+        "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/scripts/router.ts"
+      ],
+      "source_phases": [
+        "workflows/skill-contract-manifests-27-character-records/events/implementation-0002.yaml",
+        "workflows/skill-contract-manifests-27-character-records/events/fix-0008.yaml"
+      ],
+      "terminal_ref": "workflows/skill-contract-manifests-27-character-records/events/finish-complete-0020.yaml",
+      "review_ref": "workflows/skill-contract-manifests-27-character-records/events/review-0011.yaml"
+    },
+    {
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-28-continuity-records.md",
+      "workflow_ref": "workflows/skill-contract-manifests-28-continuity-records",
+      "views": [
+        "manifest.yaml",
+        "projections/latest-status.yaml",
+        "projections/pr-draft.md",
+        "projections/implementation-log.md"
+      ],
+      "changed_files": [
+        "mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json",
+        "mise/conf.d/devtools-agent/bundles/writing/.claude-plugin/plugin.json",
+        "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/SKILL.md",
+        "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/contracts.json",
+        "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/examples/after.md",
+        "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/examples/approved-change.json",
+        "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/examples/promise.json",
+        "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/examples/review.json",
+        "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/examples/story.md",
+        "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/references/continuity-approved-change-v1.schema.json",
+        "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/references/continuity-review-v1.schema.json",
+        "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/references/promise-and-reveal-tracking.md",
+        "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/references/promise-reveal-record-v1.schema.json",
+        "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/references/records.md",
+        "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/scripts/records.test.ts",
+        "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/scripts/router.ts"
+      ],
+      "source_phases": [
+        "workflows/skill-contract-manifests-28-continuity-records/events/implementation-0002.yaml",
+        "workflows/skill-contract-manifests-28-continuity-records/events/fix-0008.yaml",
+        "workflows/skill-contract-manifests-28-continuity-records/events/fix-0026.yaml"
+      ],
+      "terminal_ref": "workflows/skill-contract-manifests-28-continuity-records/events/finish-complete-0038.yaml",
+      "review_ref": "workflows/skill-contract-manifests-28-continuity-records/events/review-0029.yaml"
+    },
+    {
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-29-faction-records.md",
+      "workflow_ref": "workflows/skill-contract-manifests-29-faction-records",
+      "views": [
+        "manifest.yaml",
+        "projections/latest-status.yaml",
+        "projections/pr-draft.md",
+        "projections/implementation-log.md"
+      ],
+      "changed_files": [
+        "mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json",
+        "mise/conf.d/devtools-agent/bundles/writing/.claude-plugin/plugin.json",
+        "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/SKILL.md",
+        "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/contracts.json",
+        "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/examples/append-note.json",
+        "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/examples/current.md",
+        "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/examples/historical.md",
+        "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/references/faction-record-v1.schema.json",
+        "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/references/faction-record-v2.schema.json",
+        "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/references/records.md",
+        "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/references/upgrade-faction-v1-v2.txt",
+        "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/scripts/owner.ts",
+        "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/scripts/records.test.ts",
+        "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/scripts/records.ts",
+        "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/scripts/router.ts"
+      ],
+      "source_phases": [
+        "workflows/skill-contract-manifests-29-faction-records/events/implementation-0002.yaml",
+        "workflows/skill-contract-manifests-29-faction-records/events/fix-0008.yaml"
+      ],
+      "terminal_ref": "workflows/skill-contract-manifests-29-faction-records/events/finish-complete-0023.yaml",
+      "review_ref": "workflows/skill-contract-manifests-29-faction-records/events/review-0011.yaml"
+    },
+    {
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-30-narrative-workspace.md",
+      "workflow_ref": "workflows/skill-contract-manifests-30-narrative-workspace",
+      "views": [
+        "manifest.yaml",
+        "projections/latest-status.yaml",
+        "projections/pr-draft.md",
+        "projections/implementation-log.md"
+      ],
+      "changed_files": [
+        "mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json",
+        "mise/conf.d/devtools-agent/bundles/writing/.claude-plugin/plugin.json",
+        "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/SKILL.md",
+        "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/contracts.json",
+        "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/examples/layout.json",
+        "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/references/narrative-facet-v1.schema.json",
+        "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.test.ts",
+        "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+        "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/templates/CONTEXT.md",
+        "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/templates/narrative-domain.md",
+        "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/templates/narrative-workflow.md"
+      ],
+      "source_phases": [
+        "workflows/skill-contract-manifests-30-narrative-workspace/events/implementation-0002.yaml",
+        "workflows/skill-contract-manifests-30-narrative-workspace/events/fix-0008.yaml",
+        "workflows/skill-contract-manifests-30-narrative-workspace/events/fix-0028.yaml"
+      ],
+      "terminal_ref": "workflows/skill-contract-manifests-30-narrative-workspace/events/finish-complete-0040.yaml",
+      "review_ref": "workflows/skill-contract-manifests-30-narrative-workspace/events/review-0031.yaml"
+    },
+    {
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-31-story-records.md",
+      "workflow_ref": "workflows/skill-contract-manifests-31-story-records",
+      "views": [
+        "manifest.yaml",
+        "projections/latest-status.yaml",
+        "projections/pr-draft.md",
+        "projections/implementation-log.md"
+      ],
+      "changed_files": [
+        "mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json",
+        "mise/conf.d/devtools-agent/bundles/writing/.claude-plugin/plugin.json",
+        "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/story-architect/SKILL.md",
+        "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/story-architect/contracts.json",
+        "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/story-architect/examples/current.md",
+        "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/story-architect/examples/historical.md",
+        "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/story-architect/references/story-record-v1.schema.json",
+        "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/story-architect/references/story-records.md",
+        "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/story-architect/scripts/owner.ts",
+        "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/story-architect/scripts/records.test.ts",
+        "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/story-architect/scripts/records.ts",
+        "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/story-architect/scripts/router.ts"
+      ],
+      "source_phases": [
+        "workflows/skill-contract-manifests-31-story-records/events/implementation-0002.yaml"
+      ],
+      "terminal_ref": "workflows/skill-contract-manifests-31-story-records/events/finish-complete-0014.yaml",
+      "review_ref": "workflows/skill-contract-manifests-31-story-records/events/review-0005.yaml"
+    },
+    {
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-32-world-records.md",
+      "workflow_ref": "workflows/skill-contract-manifests-32-world-records",
+      "views": [
+        "manifest.yaml",
+        "projections/latest-status.yaml",
+        "projections/pr-draft.md",
+        "projections/implementation-log.md"
+      ],
+      "changed_files": [
+        "mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json",
+        "mise/conf.d/devtools-agent/bundles/writing/.claude-plugin/plugin.json",
+        "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/SKILL.md",
+        "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/contracts.json",
+        "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/examples/current-place.md",
+        "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/examples/historical-place.md",
+        "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/owner.ts",
+        "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/records.test.ts",
+        "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/records.ts",
+        "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/router.ts"
+      ],
+      "source_phases": [
+        "workflows/skill-contract-manifests-32-world-records/events/implementation-0002.yaml"
+      ],
+      "terminal_ref": "workflows/skill-contract-manifests-32-world-records/events/finish-complete-0014.yaml",
+      "review_ref": "workflows/skill-contract-manifests-32-world-records/events/review-0005.yaml"
+    },
+    {
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-33-cleanup-records.md",
+      "workflow_ref": "workflows/skill-contract-manifests-33-cleanup-records",
+      "views": [
+        "manifest.yaml",
+        "projections/latest-status.yaml",
+        "projections/pr-draft.md",
+        "projections/implementation-log.md"
+      ],
+      "changed_files": [
+        "mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json",
+        "mise/conf.d/devtools-agent/bundles/developer/.claude-plugin/plugin.json",
+        "mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/SKILL.md",
+        "mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/contracts.json",
+        "mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/references/contracts/list-v1.txt",
+        "mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/references/contracts/remove-v1.txt",
+        "mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/references/contracts/state-upgrade.txt",
+        "mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/references/contracts/state-v1.txt",
+        "mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/references/contracts/state-v2.txt",
+        "mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/scripts/cleanup-merged.test.ts",
+        "mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/scripts/cleanup-merged.ts",
+        "mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/scripts/state.test.ts",
+        "mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/scripts/state.ts"
+      ],
+      "source_phases": [
+        "workflows/skill-contract-manifests-33-cleanup-records/events/implementation-0002.yaml"
+      ],
+      "terminal_ref": "workflows/skill-contract-manifests-33-cleanup-records/events/finish-complete-0014.yaml",
+      "review_ref": "workflows/skill-contract-manifests-33-cleanup-records/events/review-0005.yaml"
+    },
+    {
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-34-pr-results.md",
+      "workflow_ref": "workflows/skill-contract-manifests-34-pr-results",
+      "views": [
+        "manifest.yaml",
+        "projections/latest-status.yaml",
+        "projections/pr-draft.md",
+        "projections/implementation-log.md"
+      ],
+      "changed_files": [
+        "mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json",
+        "mise/conf.d/devtools-agent/bundles/developer/.claude-plugin/plugin.json",
+        "mise/conf.d/devtools-agent/bundles/developer/skills/git/pr/SKILL.md",
+        "mise/conf.d/devtools-agent/bundles/developer/skills/git/pr/contracts.json",
+        "mise/conf.d/devtools-agent/bundles/developer/skills/git/pr/references/contracts.md",
+        "mise/conf.d/devtools-agent/bundles/developer/skills/git/pr/references/contracts/results.schema.json",
+        "mise/conf.d/devtools-agent/bundles/developer/skills/git/pr/references/github-api.md",
+        "mise/conf.d/devtools-agent/bundles/developer/skills/git/pr/references/playbooks/branch.md",
+        "mise/conf.d/devtools-agent/bundles/developer/skills/git/pr/references/playbooks/create.md",
+        "mise/conf.d/devtools-agent/bundles/developer/skills/git/pr/references/playbooks/resolve.md",
+        "mise/conf.d/devtools-agent/bundles/developer/skills/git/pr/references/playbooks/watch.md",
+        "mise/conf.d/devtools-agent/bundles/developer/skills/git/pr/scripts/commands/branch.ts",
+        "mise/conf.d/devtools-agent/bundles/developer/skills/git/pr/scripts/commands/meta.ts",
+        "mise/conf.d/devtools-agent/bundles/developer/skills/git/pr/scripts/commands/threads.ts",
+        "mise/conf.d/devtools-agent/bundles/developer/skills/git/pr/scripts/commands/watch.ts",
+        "mise/conf.d/devtools-agent/bundles/developer/skills/git/pr/scripts/fixture.ts",
+        "mise/conf.d/devtools-agent/bundles/developer/skills/git/pr/scripts/pr.ts",
+        "mise/conf.d/devtools-agent/bundles/developer/skills/git/pr/scripts/reader-scenarios.ts",
+        "mise/conf.d/devtools-agent/bundles/developer/skills/git/pr/scripts/results.test.ts",
+        "mise/conf.d/devtools-agent/bundles/developer/skills/git/pr/scripts/results.ts"
+      ],
+      "source_phases": [
+        "workflows/skill-contract-manifests-34-pr-results/events/implementation-0002.yaml"
+      ],
+      "terminal_ref": "workflows/skill-contract-manifests-34-pr-results/events/finish-complete-0014.yaml",
+      "review_ref": "workflows/skill-contract-manifests-34-pr-results/events/review-0005.yaml"
+    },
+    {
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-35-release-metadata.md",
+      "workflow_ref": "workflows/skill-contract-manifests-35-release-metadata",
+      "views": [
+        "manifest.yaml",
+        "projections/latest-status.yaml",
+        "projections/pr-draft.md",
+        "projections/implementation-log.md"
+      ],
+      "changed_files": [
+        "mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json",
+        "mise/conf.d/devtools-agent/bundles/developer/.claude-plugin/plugin.json",
+        "mise/conf.d/devtools-agent/bundles/developer/skills/devtools/publishing-with-release-please-and-moonrepo-on-github-actions/SKILL.md",
+        "mise/conf.d/devtools-agent/bundles/developer/skills/devtools/publishing-with-release-please-and-moonrepo-on-github-actions/contracts.json",
+        "mise/conf.d/devtools-agent/bundles/developer/skills/devtools/publishing-with-release-please-and-moonrepo-on-github-actions/references/pkgs-tools-deployment/export-publish-metadata",
+        "mise/conf.d/devtools-agent/bundles/developer/skills/devtools/publishing-with-release-please-and-moonrepo-on-github-actions/references/pkgs-tools-deployment/moon.yml",
+        "mise/conf.d/devtools-agent/bundles/developer/skills/devtools/publishing-with-release-please-and-moonrepo-on-github-actions/references/pkgs-tools-deployment/npm-publish",
+        "mise/conf.d/devtools-agent/bundles/developer/skills/devtools/publishing-with-release-please-and-moonrepo-on-github-actions/references/pkgs-tools-deployment/publish-metadata.bats",
+        "mise/conf.d/devtools-agent/bundles/developer/skills/devtools/publishing-with-release-please-and-moonrepo-on-github-actions/references/pkgs-tools-deployment/resolve-publish-metadata",
+        "mise/conf.d/devtools-agent/bundles/developer/skills/devtools/publishing-with-release-please-and-moonrepo-on-github-actions/references/pkgs-tools-deployment/validate-publish-metadata",
+        "mise/conf.d/devtools-agent/bundles/developer/skills/devtools/publishing-with-release-please-and-moonrepo-on-github-actions/references/publish-metadata-legacy-v1.json",
+        "mise/conf.d/devtools-agent/bundles/developer/skills/devtools/publishing-with-release-please-and-moonrepo-on-github-actions/references/publish-metadata-v1.json",
+        "mise/conf.d/devtools-agent/bundles/developer/skills/devtools/publishing-with-release-please-and-moonrepo-on-github-actions/references/release-publish-channel-and-metadata-plan.md"
+      ],
+      "source_phases": [
+        "workflows/skill-contract-manifests-35-release-metadata/events/implementation-0002.yaml"
+      ],
+      "terminal_ref": "workflows/skill-contract-manifests-35-release-metadata/events/finish-complete-0014.yaml",
+      "review_ref": "workflows/skill-contract-manifests-35-release-metadata/events/review-0005.yaml"
+    },
+    {
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-36-comfy-director.md",
+      "workflow_ref": "workflows/skill-contract-manifests-36-comfy-director",
+      "views": [
+        "manifest.yaml",
+        "projections/latest-status.yaml",
+        "projections/pr-draft.md",
+        "projections/implementation-log.md"
+      ],
+      "changed_files": [
+        "mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json",
+        "mise/conf.d/devtools-agent/bundles/creator/.claude-plugin/plugin.json",
+        "mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/SKILL.md",
+        "mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/contracts.json",
+        "mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/references/event-v1.json",
+        "mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/references/job-map-v1.json",
+        "mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/references/records.md",
+        "mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/references/view-v1.json",
+        "mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.test.ts",
+        "mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts"
+      ],
+      "source_phases": [
+        "workflows/skill-contract-manifests-36-comfy-director/events/implementation-0002.yaml",
+        "workflows/skill-contract-manifests-36-comfy-director/events/fix-0008.yaml",
+        "workflows/skill-contract-manifests-36-comfy-director/events/fix-0014.yaml"
+      ],
+      "terminal_ref": "workflows/skill-contract-manifests-36-comfy-director/events/finish-complete-0026.yaml",
+      "review_ref": "workflows/skill-contract-manifests-36-comfy-director/events/review-0017.yaml"
+    },
+    {
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-37-cloudflare-interchange.md",
+      "workflow_ref": "workflows/skill-contract-manifests-37-cloudflare-interchange",
+      "views": [
+        "manifest.yaml",
+        "projections/latest-status.yaml",
+        "projections/pr-draft.md",
+        "projections/implementation-log.md"
+      ],
+      "changed_files": [
+        "mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json",
+        "mise/conf.d/devtools-agent/bundles/platform/.claude-plugin/plugin.json",
+        "mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/SKILL.md",
+        "mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/contracts.json",
+        "mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/contracts/dns-csv-v1.json",
+        "mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/contracts/redirect-csv-v1.json",
+        "mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/scripts/interchange.py",
+        "mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/scripts/test_interchange.py"
+      ],
+      "source_phases": [
+        "workflows/skill-contract-manifests-37-cloudflare-interchange/events/implementation-0002.yaml",
+        "workflows/skill-contract-manifests-37-cloudflare-interchange/events/fix-0008.yaml"
+      ],
+      "terminal_ref": "workflows/skill-contract-manifests-37-cloudflare-interchange/events/finish-complete-0028.yaml",
+      "review_ref": "workflows/skill-contract-manifests-37-cloudflare-interchange/events/review-0019.yaml"
+    },
+    {
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-38-research-records.md",
+      "workflow_ref": "workflows/skill-contract-manifests-38-research-records",
+      "views": [
+        "manifest.yaml",
+        "projections/latest-status.yaml",
+        "projections/pr-draft.md",
+        "projections/implementation-log.md"
+      ],
+      "changed_files": [
+        "mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json",
+        "mise/conf.d/devtools-agent/bundles/agent-core/.claude-plugin/plugin.json",
+        "mise/conf.d/devtools-agent/bundles/agent-core/skills/research/SKILL.md",
+        "mise/conf.d/devtools-agent/bundles/agent-core/skills/research/contracts.json",
+        "mise/conf.d/devtools-agent/bundles/agent-core/skills/research/examples/research-demo-parent-child.md",
+        "mise/conf.d/devtools-agent/bundles/agent-core/skills/research/examples/research-legacy-parent-child.md",
+        "mise/conf.d/devtools-agent/bundles/agent-core/skills/research/references/record-v1.md",
+        "mise/conf.d/devtools-agent/bundles/agent-core/skills/research/references/record-v2.md",
+        "mise/conf.d/devtools-agent/bundles/agent-core/skills/research/references/synthesis-request-v1.md",
+        "mise/conf.d/devtools-agent/bundles/agent-core/skills/research/scripts/owner.test.ts",
+        "mise/conf.d/devtools-agent/bundles/agent-core/skills/research/scripts/owner.ts",
+        "mise/conf.d/devtools-agent/bundles/agent-core/skills/research/scripts/records.ts"
+      ],
+      "source_phases": [
+        "workflows/skill-contract-manifests-38-research-records/events/implementation-0002.yaml"
+      ],
+      "terminal_ref": "workflows/skill-contract-manifests-38-research-records/events/finish-complete-0014.yaml",
+      "review_ref": "workflows/skill-contract-manifests-38-research-records/events/review-0005.yaml"
+    }
+  ],
+  "prior_views_preserved_byte_identically": [
+    {
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-20-godot-session-decision.md",
+      "source": "workflows/skill-contract-manifests-20-godot-session-decision/projections/pr-draft.md",
+      "ref": "workflows/skill-contract-manifests-20-godot-session-decision/artifacts/snapshots/pr-draft-before-goal-final-manifests-blockers-20261203-01a236ca.md",
+      "sha256": "ac01ad855a59b74252a0e6c7116923dbeb0b3b93220635c031274bdecfd13531",
+      "bytes": 2844,
+      "media_type": "text/markdown"
+    },
+    {
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-20-godot-session-decision.md",
+      "source": "workflows/skill-contract-manifests-20-godot-session-decision/projections/implementation-log.md",
+      "ref": "workflows/skill-contract-manifests-20-godot-session-decision/artifacts/snapshots/implementation-log-before-goal-final-manifests-blockers-20261203-01a236ca.md",
+      "sha256": "09674bc2fad08ae7e4dc38b8a96a19a6a2ce2843d7ad38c9dac7aa02415ffc05",
+      "bytes": 2317,
+      "media_type": "text/markdown"
+    },
+    {
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-26-canon-records.md",
+      "source": "workflows/skill-contract-manifests-26-canon-records/projections/pr-draft.md",
+      "ref": "workflows/skill-contract-manifests-26-canon-records/artifacts/snapshots/pr-draft-before-goal-final-manifests-blockers-20261203-01a236ca.md",
+      "sha256": "1a50409b31cc7c74711f6e573e5efbbabc99c1dfca46f6f4b97071233b94605f",
+      "bytes": 4536,
+      "media_type": "text/markdown"
+    },
+    {
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-26-canon-records.md",
+      "source": "workflows/skill-contract-manifests-26-canon-records/projections/implementation-log.md",
+      "ref": "workflows/skill-contract-manifests-26-canon-records/artifacts/snapshots/implementation-log-before-goal-final-manifests-blockers-20261203-01a236ca.md",
+      "sha256": "7509b30474333eabd015c520d9d32788149b20f9b144b9e578de681d52835e6c",
+      "bytes": 4858,
+      "media_type": "text/markdown"
+    },
+    {
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-27-character-records.md",
+      "source": "workflows/skill-contract-manifests-27-character-records/projections/pr-draft.md",
+      "ref": "workflows/skill-contract-manifests-27-character-records/artifacts/snapshots/pr-draft-before-goal-final-manifests-blockers-20261203-01a236ca.md",
+      "sha256": "135858256d7d56b50927b2b5b38629f23d83e6fd7fc4f0013e195d41f560db2f",
+      "bytes": 2041,
+      "media_type": "text/markdown"
+    },
+    {
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-27-character-records.md",
+      "source": "workflows/skill-contract-manifests-27-character-records/projections/implementation-log.md",
+      "ref": "workflows/skill-contract-manifests-27-character-records/artifacts/snapshots/implementation-log-before-goal-final-manifests-blockers-20261203-01a236ca.md",
+      "sha256": "3eacbb712bc1cfb176cd0cd99709e87034495fe68b4fd1a432d24c41e107b114",
+      "bytes": 819,
+      "media_type": "text/markdown"
+    },
+    {
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-28-continuity-records.md",
+      "source": "workflows/skill-contract-manifests-28-continuity-records/projections/pr-draft.md",
+      "ref": "workflows/skill-contract-manifests-28-continuity-records/artifacts/snapshots/pr-draft-before-goal-final-manifests-blockers-20261203-01a236ca.md",
+      "sha256": "4028e17bd838bd2f6238cfcd54456c4aa68d0a04ab4084182b3701ea592ada0a",
+      "bytes": 1652,
+      "media_type": "text/markdown"
+    },
+    {
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-28-continuity-records.md",
+      "source": "workflows/skill-contract-manifests-28-continuity-records/projections/implementation-log.md",
+      "ref": "workflows/skill-contract-manifests-28-continuity-records/artifacts/snapshots/implementation-log-before-goal-final-manifests-blockers-20261203-01a236ca.md",
+      "sha256": "0cd646f45b8c9db57fb19d05daaa986991c935d0f6cdb554628a640036491c38",
+      "bytes": 2739,
+      "media_type": "text/markdown"
+    },
+    {
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-29-faction-records.md",
+      "source": "workflows/skill-contract-manifests-29-faction-records/projections/pr-draft.md",
+      "ref": "workflows/skill-contract-manifests-29-faction-records/artifacts/snapshots/pr-draft-before-goal-final-manifests-blockers-20261203-01a236ca.md",
+      "sha256": "d97efd279f3c579d218a8cd5a16fa60454018485d5deb7c9412c1d2e43594875",
+      "bytes": 4043,
+      "media_type": "text/markdown"
+    },
+    {
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-29-faction-records.md",
+      "source": "workflows/skill-contract-manifests-29-faction-records/projections/implementation-log.md",
+      "ref": "workflows/skill-contract-manifests-29-faction-records/artifacts/snapshots/implementation-log-before-goal-final-manifests-blockers-20261203-01a236ca.md",
+      "sha256": "6a15ea786a51502e175739950132d9439822399ba03212cfef5127fcce6ce9d1",
+      "bytes": 2136,
+      "media_type": "text/markdown"
+    },
+    {
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-30-narrative-workspace.md",
+      "source": "workflows/skill-contract-manifests-30-narrative-workspace/projections/pr-draft.md",
+      "ref": "workflows/skill-contract-manifests-30-narrative-workspace/artifacts/snapshots/pr-draft-before-goal-final-manifests-blockers-20261203-01a236ca.md",
+      "sha256": "6eaa75ec654597d11090c860c8998012935c9cacdb47b2863a846701564eb573",
+      "bytes": 1737,
+      "media_type": "text/markdown"
+    },
+    {
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-30-narrative-workspace.md",
+      "source": "workflows/skill-contract-manifests-30-narrative-workspace/projections/implementation-log.md",
+      "ref": "workflows/skill-contract-manifests-30-narrative-workspace/artifacts/snapshots/implementation-log-before-goal-final-manifests-blockers-20261203-01a236ca.md",
+      "sha256": "f254abbc69cef4e92a306d5f1aae8acfd659c54a64637175c7546b5c2834b870",
+      "bytes": 1304,
+      "media_type": "text/markdown"
+    },
+    {
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-31-story-records.md",
+      "source": "workflows/skill-contract-manifests-31-story-records/projections/pr-draft.md",
+      "ref": "workflows/skill-contract-manifests-31-story-records/artifacts/snapshots/pr-draft-before-goal-final-manifests-blockers-20261203-01a236ca.md",
+      "sha256": "9cd865c4b513a16c6c694a1cd15a415e08647dd6f7383b9688e209578e43c495",
+      "bytes": 5996,
+      "media_type": "text/markdown"
+    },
+    {
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-32-world-records.md",
+      "source": "workflows/skill-contract-manifests-32-world-records/projections/pr-draft.md",
+      "ref": "workflows/skill-contract-manifests-32-world-records/artifacts/snapshots/pr-draft-before-goal-final-manifests-blockers-20261203-01a236ca.md",
+      "sha256": "d78ec1cd2829b45ece2737627a179b695ba03d28bda8c351bce8bf42f8d707fe",
+      "bytes": 5409,
+      "media_type": "text/markdown"
+    },
+    {
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-33-cleanup-records.md",
+      "source": "workflows/skill-contract-manifests-33-cleanup-records/projections/pr-draft.md",
+      "ref": "workflows/skill-contract-manifests-33-cleanup-records/artifacts/snapshots/pr-draft-before-goal-final-manifests-blockers-20261203-01a236ca.md",
+      "sha256": "785d4720547b5dec39926b8cc9cc1bb97bd209dd99873079139fe2bc453fc1aa",
+      "bytes": 6042,
+      "media_type": "text/markdown"
+    },
+    {
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-34-pr-results.md",
+      "source": "workflows/skill-contract-manifests-34-pr-results/projections/pr-draft.md",
+      "ref": "workflows/skill-contract-manifests-34-pr-results/artifacts/snapshots/pr-draft-before-goal-final-manifests-blockers-20261203-01a236ca.md",
+      "sha256": "525010f02312b78132d151f61b15a0a0396b9644d0e40f4d57cdd47848affa25",
+      "bytes": 8052,
+      "media_type": "text/markdown"
+    },
+    {
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-35-release-metadata.md",
+      "source": "workflows/skill-contract-manifests-35-release-metadata/projections/pr-draft.md",
+      "ref": "workflows/skill-contract-manifests-35-release-metadata/artifacts/snapshots/pr-draft-before-goal-final-manifests-blockers-20261203-01a236ca.md",
+      "sha256": "5682de5d1c9a0806f5f0b4412f696e6ae23b643d0a49ff70d08de2655d4d043e",
+      "bytes": 2777,
+      "media_type": "text/markdown"
+    },
+    {
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-36-comfy-director.md",
+      "source": "workflows/skill-contract-manifests-36-comfy-director/projections/pr-draft.md",
+      "ref": "workflows/skill-contract-manifests-36-comfy-director/artifacts/snapshots/pr-draft-before-goal-final-manifests-blockers-20261203-01a236ca.md",
+      "sha256": "c84d4af9a699947ed08ac93d32e096c15fd13d5d51652ed95fd81bd4da519bf7",
+      "bytes": 2854,
+      "media_type": "text/markdown"
+    },
+    {
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-37-cloudflare-interchange.md",
+      "source": "workflows/skill-contract-manifests-37-cloudflare-interchange/projections/pr-draft.md",
+      "ref": "workflows/skill-contract-manifests-37-cloudflare-interchange/artifacts/snapshots/pr-draft-before-goal-final-manifests-blockers-20261203-01a236ca.md",
+      "sha256": "b7f902942baafa3ddf4b2afd7517eabb6760034e5c8a6eb45161b9e7532f2b56",
+      "bytes": 6986,
+      "media_type": "text/markdown"
+    },
+    {
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-37-cloudflare-interchange.md",
+      "source": "workflows/skill-contract-manifests-37-cloudflare-interchange/projections/implementation-log.md",
+      "ref": "workflows/skill-contract-manifests-37-cloudflare-interchange/artifacts/snapshots/implementation-log-before-goal-final-manifests-blockers-20261203-01a236ca.md",
+      "sha256": "ea9123d7b68d0c90a32ca2c57170f49b25ea9313687dd3783f6e476c6cb23a87",
+      "bytes": 3829,
+      "media_type": "text/markdown"
+    },
+    {
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-38-research-records.md",
+      "source": "workflows/skill-contract-manifests-38-research-records/projections/pr-draft.md",
+      "ref": "workflows/skill-contract-manifests-38-research-records/artifacts/snapshots/pr-draft-before-goal-final-manifests-blockers-20261203-01a236ca.md",
+      "sha256": "63577cc1de0ec7bb64f4e38f078b8faee200602944c6d5db6581599752dbd1c9",
+      "bytes": 3532,
+      "media_type": "text/markdown"
+    },
+    {
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-38-research-records.md",
+      "source": "workflows/skill-contract-manifests-38-research-records/projections/implementation-log.md",
+      "ref": "workflows/skill-contract-manifests-38-research-records/artifacts/snapshots/implementation-log-before-goal-final-manifests-blockers-20261203-01a236ca.md",
+      "sha256": "9e766c743697989ddc90f579112aaae7670f78f7200ef754892014c2f6a5f530",
+      "bytes": 791,
+      "media_type": "text/markdown"
+    }
+  ],
+  "authority": "Current views are derived from canonical finished receipts, exact phase Git deltas and independent review history. Prior snapshots, reviews and events are unchanged."
+}

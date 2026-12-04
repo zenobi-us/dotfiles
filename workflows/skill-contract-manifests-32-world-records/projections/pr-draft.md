@@ -1,18 +1,16 @@
----
-schemaVersion: worktree-pr-draft/v1
-workflow_id: skill-contract-manifests-32-world-records
-receipt_id: implementation-0002
-source_commit: 49ac8283dcd273f2e52e2cb72b3f8cf7179840ee
-source_tree: f600be930e082f3e3c37f29794ab7585d4fe71cf
----
-
 # Adopt contracts in world records
 
-## Summary
+## Ticket summary
 
-World-builder independently produces and accepts the existing `narrative-facet/v1` contract. It references the authoritative narrative-repo-setup definition. A package is a linked set of facet files, not a new wire format. Ordinary lore prose and opaque assets remain exempt.
+[tracker/tickets/skill-contract-manifests-32-world-records.md](../../../tracker/tickets/skill-contract-manifests-32-world-records.md) — canonical state: completed; workflow: FINISHED.
 
-Real commands create current world facets, read current and documented historical facets, and append authorised consequences without replacing existing lore. Creation validates all package inputs and destinations before writing. Historical records remain read-only; no conversion is declared.
+## Problem
+
+Connect the named owner’s actual producers and consumers to authoritative manifest contracts while preserving supported records and rejecting unsafe operations. The canonical ticket remains the source of acceptance criteria.
+
+## Implementation
+
+- [implementation-0002](../events/implementation-0002.yaml): Adopt the shared narrative-facet/v1 for world-builder creation, reading and authorised additive changes. Keep documented historical facets read-only and ordinary lore exempt.
 
 ## Changed files
 
@@ -27,38 +25,53 @@ Real commands create current world facets, read current and documented historica
 - `mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/records.ts`
 - `mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/router.ts`
 
-The two `.claude-plugin` paths changed through the required bundle metadata commit hook. No tracker, runtime preferences, or out-of-scope narrative owner changed.
+## Validation
 
-## Verification
+Final integrated verification on `fb45a31c687eff732d863a5c4d2e4d9c9682cfc2`: 4 actual command results for this ticket; 6 checked criteria. Complete commands and output: [combined command evidence](../../../workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/artifacts/evidence/final-verification/commands.json). Phase-specific checks are retained in the implementation log and immutable receipts.
 
-The unchanged workspace setup/reopen consumer recognised all six created types: place, faction placeholder, technology, history, term, and event. A documented historical facet also reopened without conversion. Nine CLI and workspace regression tests passed with 126 assertions.
+## Review history
 
-Actual commands exercised current reads, multi-facet creation, additive changes, manifest validation and resolution, and no-change upgrade preflight. Rejected cases include unknown/null/duplicate/reserved identities, type/ID mismatch, malformed frontmatter and UTF-8, immutable records, symlinks, hard links, historical writes, malformed new Unicode, and invalid later package inputs or destinations. Persisted bytes preserve BOM, CRLF, comments, unsafe integer and signed-zero lexemes, unknown metadata, relationships, source references, institutions, conflicts, and authored lore. Valid supplementary Unicode survives.
+Recorded verdicts below are historical observations. Only the exact-source current review supplies acceptance.
 
-Full argv, cwd, exit status, stdout, stderr, byte comparisons, persisted snapshots, source hashes, and post-commit smoke checks are in `../evidence/implementation-0002/`. Two initial test commands failed dependency resolution; the final CLI-based tests pass.
+- [review-0005](../events/review-0005.yaml): recorded **SUCCESS**, source `49ac8283dcd273f2e52e2cb72b3f8cf7179840ee` / tree `f600be930e082f3e3c37f29794ab7585d4fe71cf`; current accepted review.
+- [artifacts/evidence/review-0005/Spec-result.json](../artifacts/evidence/review-0005/Spec-result.json)
+- [artifacts/evidence/review-0005/integration-checks.json](../artifacts/evidence/review-0005/integration-checks.json)
+- [artifacts/evidence/review-0005/Standards-result.json](../artifacts/evidence/review-0005/Standards-result.json)
+- [artifacts/evidence/review-0005/lead-owning-scenarios-corrected.json](../artifacts/evidence/review-0005/lead-owning-scenarios-corrected.json)
+- [artifacts/evidence/review-0005/lead-owning-scenarios.json](../artifacts/evidence/review-0005/lead-owning-scenarios.json)
+- [artifacts/evidence/review-0005/live-resources.json](../artifacts/evidence/review-0005/live-resources.json)
+- [artifacts/evidence/review-0005/Spec-checks.json](../artifacts/evidence/review-0005/Spec-checks.json)
+- [artifacts/evidence/review-0005/lead-smoke-program.mjs](../artifacts/evidence/review-0005/lead-smoke-program.mjs)
+- [artifacts/evidence/review-0005/Standards-checks.json](../artifacts/evidence/review-0005/Standards-checks.json)
+- [artifacts/evidence/review-0005/final-observations.json](../artifacts/evidence/review-0005/final-observations.json)
+- [artifacts/reviews/review-review-0005.md](../artifacts/reviews/review-review-0005.md)
 
-## Compatibility and storage
+## Resolved and remaining findings
 
-Use project narrative-domain paths. Default storage is `world/places`, `world/factions`, `world/technology`, `world/history`, `world/terms`, and `timeline`. Source attribution and identity remain separate from extension metadata. No shared definition is copied. No new external format or identity is invented.
+The latest valid review records SUCCESS and no open findings for the exact source below. Earlier failed or cleanup-only attempts remain retained, not erased or promoted to acceptance. No unresolved in-scope acceptance finding remains.
 
-Package preflight is not rollback infrastructure. A runtime I/O failure can leave earlier creations persisted. Search existing workspace IDs and review story meaning before creation.
+## Latest verdict
 
-## Canonical references
+**SUCCESS** — [workflows/skill-contract-manifests-32-world-records/events/review-0005.yaml](../events/review-0005.yaml); commit `49ac8283dcd273f2e52e2cb72b3f8cf7179840ee`; tree `f600be930e082f3e3c37f29794ab7585d4fe71cf`.
 
-- Ticket: `tracker/tickets/skill-contract-manifests-32-world-records.md`.
-- Specification: `tracker/initiatives/skill-contract-manifests/index.md`.
-- Consumed owner evidence: owner-request-15 in `workflows/skill-contract-manifests-18-manifest-coverage/artifacts/evidence/manifest-coverage-recovery-0006/owner-requests.json`, originating request 28.
-- Shared contract: `mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/references/narrative-facet-v1.schema.json`.
-- Produced evidence: `workflows/skill-contract-manifests-32-world-records/artifacts/evidence/implementation-0002/summary.json`.
+## Merge and publication status
 
-## Open questions and handoff
+FINISHED via published squash `7d74e5d563613099a0ac0cb7dc7c1e4548500db8` into `origin/master`. Tracker completion commit: `3f726700630e3916429811ebee147a0d7a10f567`. Owned source/candidate workspaces and branches are absent. Process cleanup distinctions and historical startup diagnostics are retained in the final resource audit.
 
-No domain questions remain. Parent owns independent review, mutable workflow views, tracker, merge, push, and finish. The LSP mux service is stopped. The child agent and registered broker remain pending normal parent closure. No raw process signal was sent.
+## Scope limits
 
-## Latest accepted source review
+Only the named owner and its consumed record boundaries are included. Ordinary prose and opaque assets remain exempt. Historical acceptance does not imply an authorised upgrade. No live provider, Cloudflare, npm publication, personal data or media/hardware claim is made by this final verification.
 
-SUCCESS. [Independent review](../artifacts/reviews/review-review-0005.md); [parent completion](../events/review-complete-0006.yaml). Both fresh axes assessed all six original criteria.
+## Supporting receipts and artifacts
 
-## Latest finished state
+- [Terminal finish receipt](../events/finish-complete-0014.yaml)
+- [Final goal verification](../../../workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/artifacts/evidence/final-verification/verification.json)
+- [Owned-resource audit](../../../workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/artifacts/evidence/final-verification/resource-audit.json)
 
-FINISHED. Integration `7d74e5d563613099a0ac0cb7dc7c1e4548500db8` and tracker completion `3f726700630e3916429811ebee147a0d7a10f567` are published on origin/master. Five candidate-bound checks passed. [Terminal completion](../events/finish-complete-0014.yaml). Named source/candidate branches and workspaces removed; all four allocated runs stopped. Worktrunk hooks were skipped to avoid a global port-kill hook; no force or raw signal. All ten unrelated user files preserved. The documented configured executable passed in the integrated base checkout.
+- [artifacts/evidence/finish-0007/cleanup-observation.json](../artifacts/evidence/finish-0007/cleanup-observation.json)
+- [artifacts/evidence/finish-0007/terminal-publication.json](../artifacts/evidence/finish-0007/terminal-publication.json)
+- [artifacts/evidence/finish-0007/integration-check-01.txt](../artifacts/evidence/finish-0007/integration-check-01.txt)
+- [artifacts/evidence/finish-0007/integration-check-02.txt](../artifacts/evidence/finish-0007/integration-check-02.txt)
+- [artifacts/evidence/finish-0007/integration-check-03.txt](../artifacts/evidence/finish-0007/integration-check-03.txt)
+- [artifacts/evidence/finish-0007/integration-check-04.txt](../artifacts/evidence/finish-0007/integration-check-04.txt)
+- [artifacts/evidence/finish-0007/integration-check-05.txt](../artifacts/evidence/finish-0007/integration-check-05.txt)

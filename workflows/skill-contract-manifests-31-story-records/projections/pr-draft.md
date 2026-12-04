@@ -1,22 +1,16 @@
-# Story record implementation
+# Adopt contracts in story records
 
-## Source and ticket
+## Ticket summary
 
-Ticket: tracker/tickets/skill-contract-manifests-31-story-records.md.
-Source commit: `6d1519c35289c312850949327ee65a82e5c223dc`. Source tree: `b413fadef316ef044b5695730e2acbdf8ae18ddf`.
-Branch: `feature/skill-contract-manifests-31-story-records`; base: `master`.
+[tracker/tickets/skill-contract-manifests-31-story-records.md](../../../tracker/tickets/skill-contract-manifests-31-story-records.md) — canonical state: completed; workflow: FINISHED.
 
-## Problem and implementation
+## Problem
 
-Story storage guidance defined persistent metadata but had no owner manifest or executable reader. The existing narrative workspace consumer now owns type-based story metadata. This implementation reuses `narrative-facet/v1` instead of defining a competing common story format.
+Connect the named owner’s actual producers and consumers to authoritative manifest contracts while preserving supported records and rejecting unsafe operations. The canonical ticket remains the source of acceptance criteria.
 
-The owning CLI creates current stories from complete authorised drafts, reads current and supported historical metadata, and appends authorised development notes through the shared safe writer. Creation preserves exact draft bytes. Additive revisions preserve existing YAML, choices, chronology, links, and authored narrative as an exact byte prefix. Reader output uses authoritative contract attribution outside raw metadataYaml.
+## Implementation
 
-## Compatibility and limits
-
-Produces: explicit `narrative-facet/v1`. Accepts: explicit and unversioned common facets, plus the original unversioned five-field fallback as `story-record/v1`. The fallback is evidenced by Story Storage at `32f03b1de98d9a5de018ab21106e22fbc6395c65`. No upgrade edges exist. Missing identity/canon/era decisions prevent automatic fallback conversion. Unversioned common append requests also refuse undeclared identity conversion.
-
-Ordinary scene prose, causal arc prose, and opaque assets remain unversioned. Narrative quality, canon truth, link existence and duplicate identity require the existing story process and workspace consumer. Commands do not claim cross-file facet/timeline transactions.
+- [implementation-0002](../events/implementation-0002.yaml): Current creation requires explicit narrative-facet/v1 story metadata. Supported unversioned common and five-field historical stories remain readable without rewriting. Additive authorised notes use shared safe persistence; unsupported identities, decisions, unsafe text and immutable records refuse writes. No competing common definition or inferred conversion.
 
 ## Changed files
 
@@ -33,33 +27,72 @@ Ordinary scene prose, causal arc prose, and opaque assets remain unversioned. Na
 - `mise/conf.d/devtools-agent/bundles/writing/skills/fictional/story-architect/scripts/records.ts`
 - `mise/conf.d/devtools-agent/bundles/writing/skills/fictional/story-architect/scripts/router.ts`
 
-The commit hook changed writing bundle and marketplace metadata to `0.1.14`; both exact paths are listed above. No unrelated runtime preferences, tracker records, or workflow state changed in source.
+## Validation
 
-## Exercised verification
+Final integrated verification on `fb45a31c687eff732d863a5c4d2e4d9c9682cfc2`: 4 actual command results for this ticket; 6 checked criteria. Complete commands and output: [combined command evidence](../../../workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/artifacts/evidence/final-verification/commands.json). Phase-specific checks are retained in the implementation log and immutable receipts.
 
-- Public manifest validate and both contract resolutions passed.
-- Actual owner create, read, no-op current upgrade, and append-note passed.
-- Actual narrative workspace setup/reopen accepted produced stories and supported unversioned common records.
-- Both historical readers preserved bytes; historical mutation and unsupported conversion refused writes.
-- Unknown/dual/null identities, malformed or duplicate YAML, wrong type/prefix, immutable/evidence paths, invalid UTF-8/Unicode, symlinks, hard links and ordinary prose refused writes.
-- Existing BOM/CRLF, comments, unsafe integer and signed-zero lexemes, narrative decisions, chronology and references survived persistence.
-- Story/workspace suites: 12 tests, 140 assertions, exit 0.
+## Review history
 
-Actual source-bound commands, stdout/stderr and checksums are in [operation evidence](../evidence/implementation-0002/final-operations.json) and [regression evidence](../evidence/implementation-0002/regressions.json). The reproducible smoke runner is [operations.ts](../evidence/implementation-0002/operations.ts). Earlier direct-import test runs failed to resolve version-qualified Ajv; permanent tests now use the existing CLI subprocess convention.
+Recorded verdicts below are historical observations. Only the exact-source current review supplies acceptance.
 
-## Review and publication
+- [review-0005](../events/review-0005.yaml): recorded **SUCCESS**, source `6d1519c35289c312850949327ee65a82e5c223dc` / tree `b413fadef316ef044b5695730e2acbdf8ae18ddf`; current accepted review.
+- [artifacts/snapshots/pr-draft-implementation-0002.md](../artifacts/snapshots/pr-draft-implementation-0002.md)
+- [artifacts/evidence/review-start-0004/coordination.json](../artifacts/evidence/review-start-0004/coordination.json)
+- [artifacts/evidence/review-start-0004/integration-smoke-preflight.json](../artifacts/evidence/review-start-0004/integration-smoke-preflight.json)
+- [artifacts/evidence/start-complete-0003/parent-smoke.json](../artifacts/evidence/start-complete-0003/parent-smoke.json)
+- [artifacts/evidence/review-0005/owner-request-provenance.json](../artifacts/evidence/review-0005/owner-request-provenance.json)
+- [artifacts/reviews/review-review-0005.md](../artifacts/reviews/review-review-0005.md)
+- [artifacts/evidence/review-0005/integration-checks.json](../artifacts/evidence/review-0005/integration-checks.json)
+- [artifacts/evidence/review-0005/source-exit-status.json](../artifacts/evidence/review-0005/source-exit-status.json)
+- [artifacts/evidence/review-0005/spec-resources-after-close.json](../artifacts/evidence/review-0005/spec-resources-after-close.json)
+- [artifacts/evidence/review-0005/lead-resources-live.json](../artifacts/evidence/review-0005/lead-resources-live.json)
+- [artifacts/evidence/review-0005/standards-resources-before-close.json](../artifacts/evidence/review-0005/standards-resources-before-close.json)
+- [artifacts/evidence/review-0005/full-diff.json](../artifacts/evidence/review-0005/full-diff.json)
+- [artifacts/evidence/review-0005/source-common-directory.json](../artifacts/evidence/review-0005/source-common-directory.json)
+- [artifacts/evidence/review-0005/owning-scenarios.json](../artifacts/evidence/review-0005/owning-scenarios.json)
+- [artifacts/evidence/review-0005/standards-resources-after-close.json](../artifacts/evidence/review-0005/standards-resources-after-close.json)
+- [artifacts/evidence/review-0005/publication-common-directory.json](../artifacts/evidence/review-0005/publication-common-directory.json)
+- [artifacts/evidence/review-0005/standards-result.json](../artifacts/evidence/review-0005/standards-result.json)
+- [artifacts/evidence/review-0005/source-exit-identity.json](../artifacts/evidence/review-0005/source-exit-identity.json)
+- [artifacts/evidence/review-0005/spec-command-evidence.json](../artifacts/evidence/review-0005/spec-command-evidence.json)
+- [artifacts/evidence/review-0005/spec-result.json](../artifacts/evidence/review-0005/spec-result.json)
+- [artifacts/evidence/review-0005/spec-resources-before-close.json](../artifacts/evidence/review-0005/spec-resources-before-close.json)
+- [artifacts/evidence/review-0005/standards-command-evidence.json](../artifacts/evidence/review-0005/standards-command-evidence.json)
+- [artifacts/evidence/review-0005/boundary-scenarios.json](../artifacts/evidence/review-0005/boundary-scenarios.json)
+- [artifacts/evidence/review-0005/dddbf08b-3f0b-42c8-8ef5-689159b0f149-run.json](../artifacts/evidence/review-0005/dddbf08b-3f0b-42c8-8ef5-689159b0f149-run.json)
+- [artifacts/evidence/review-0005/58f04685-bcab-422f-b5fe-4a16d802ce8d-run.json](../artifacts/evidence/review-0005/58f04685-bcab-422f-b5fe-4a16d802ce8d-run.json)
+- [artifacts/evidence/review-0005/lead-native-session.json](../artifacts/evidence/review-0005/lead-native-session.json)
+- [artifacts/evidence/review-0005/spec-delivery-verified.json](../artifacts/evidence/review-0005/spec-delivery-verified.json)
 
-Implementation only. No independent review or verdict exists. No merge, push, tracker completion, or mutable projection update was performed. The parent owns these steps and workflow metadata commits. No unresolved implementation questions remain.
+## Resolved and remaining findings
 
-## Services and handoff
+The latest valid review records SUCCESS and no open findings for the exact source below. Earlier failed or cleanup-only attempts remain retained, not erased or promoted to acceptance. No unresolved in-scope acceptance finding remains.
 
-Native child session: `01a23e0a-1583-7622-9d9e-b738d7b3fa6a`; pane: `t3qc`; assigned run/operation: `26c72dfa-7218-46e4-8c60-7272e4ecfec0`. Live resource observation registered LSP PID 43347. Normal `omp ps stop omp.lsp.mux --json` returned exited (143). No raw signal was sent. Agent/broker closure remains pending for the parent; do not infer total shutdown from delivery.
+## Latest verdict
 
-See [implementation report](../evidence/implementation-0002/implementation-report.json), [resource observation](../evidence/implementation-0002/resources-after-service-stop.json), and [start receipt](../../events/start-0001.yaml). The result receipt is `events/implementation-0002.yaml`.
+**SUCCESS** — [workflows/skill-contract-manifests-31-story-records/events/review-0005.yaml](../events/review-0005.yaml); commit `6d1519c35289c312850949327ee65a82e5c223dc`; tree `b413fadef316ef044b5695730e2acbdf8ae18ddf`.
 
+## Merge and publication status
 
-## Latest finished state
+FINISHED via published squash `a56faa20640b655002c8ab40a1eaa3c0bd372a25` into `origin/master`. Tracker completion commit: `6247a5119bcabc310f07c2e0ae69332cd2f5f901`. Owned source/candidate workspaces and branches are absent. Process cleanup distinctions and historical startup diagnostics are retained in the final resource audit.
 
-FINISHED. Exact source `6d1519c35289c312850949327ee65a82e5c223dc` / tree `b413fadef316ef044b5695730e2acbdf8ae18ddf` passed [independent review](../artifacts/reviews/review-review-0005.md). Integration `a56faa20640b655002c8ab40a1eaa3c0bd372a25` and tracker completion are published on origin/master. All six criteria and five candidate-bound checks passed, including actual shared-workspace recognition of produced/revised stories.
+## Scope limits
 
-[Terminal completion](../events/finish-complete-0014.yaml). Named source/candidate branches and workspaces removed; all four allocated runs stopped. Unrelated user files preserved.
+Only the named owner and its consumed record boundaries are included. Ordinary prose and opaque assets remain exempt. Historical acceptance does not imply an authorised upgrade. No live provider, Cloudflare, npm publication, personal data or media/hardware claim is made by this final verification.
+
+## Supporting receipts and artifacts
+
+- [Terminal finish receipt](../events/finish-complete-0014.yaml)
+- [Final goal verification](../../../workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/artifacts/evidence/final-verification/verification.json)
+- [Owned-resource audit](../../../workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/artifacts/evidence/final-verification/resource-audit.json)
+
+- [artifacts/evidence/finish-0007/cleanup-execution.json](../artifacts/evidence/finish-0007/cleanup-execution.json)
+- [artifacts/evidence/finish-0007/cleanup-observation.json](../artifacts/evidence/finish-0007/cleanup-observation.json)
+- [artifacts/evidence/finish-0007/tracker-publication.json](../artifacts/evidence/finish-0007/tracker-publication.json)
+- [artifacts/evidence/finish-0007/integration-apply.json](../artifacts/evidence/finish-0007/integration-apply.json)
+- [artifacts/evidence/finish-0007/preserved-user-files.json](../artifacts/evidence/finish-0007/preserved-user-files.json)
+- [artifacts/evidence/finish-0007/check-01.log](../artifacts/evidence/finish-0007/check-01.log)
+- [artifacts/evidence/finish-0007/check-02.log](../artifacts/evidence/finish-0007/check-02.log)
+- [artifacts/evidence/finish-0007/check-03.log](../artifacts/evidence/finish-0007/check-03.log)
+- [artifacts/evidence/finish-0007/check-04.log](../artifacts/evidence/finish-0007/check-04.log)
+- [artifacts/evidence/finish-0007/check-05.log](../artifacts/evidence/finish-0007/check-05.log)

@@ -1,0 +1,1831 @@
+{
+  "outcome": "completed",
+  "run_id": "manifests-blockers-20261203-01a236ca",
+  "frozen_ticket_refs": [
+    "tracker/tickets/skill-contract-manifests-20-godot-session-decision.md",
+    "tracker/tickets/skill-contract-manifests-26-canon-records.md",
+    "tracker/tickets/skill-contract-manifests-27-character-records.md",
+    "tracker/tickets/skill-contract-manifests-28-continuity-records.md",
+    "tracker/tickets/skill-contract-manifests-29-faction-records.md",
+    "tracker/tickets/skill-contract-manifests-30-narrative-workspace.md",
+    "tracker/tickets/skill-contract-manifests-31-story-records.md",
+    "tracker/tickets/skill-contract-manifests-32-world-records.md",
+    "tracker/tickets/skill-contract-manifests-33-cleanup-records.md",
+    "tracker/tickets/skill-contract-manifests-34-pr-results.md",
+    "tracker/tickets/skill-contract-manifests-35-release-metadata.md",
+    "tracker/tickets/skill-contract-manifests-36-comfy-director.md",
+    "tracker/tickets/skill-contract-manifests-37-cloudflare-interchange.md",
+    "tracker/tickets/skill-contract-manifests-38-research-records.md"
+  ],
+  "verified_base": {
+    "commit": "fb45a31c687eff732d863a5c4d2e4d9c9682cfc2",
+    "tree": "66b3c4ca13b3a7c714573407a350d32ec0ba3a4d",
+    "remote": "origin",
+    "ref": "refs/heads/master",
+    "remote_observed_commit": "fb45a31c687eff732d863a5c4d2e4d9c9682cfc2"
+  },
+  "tickets": [
+    {
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-20-godot-session-decision.md",
+      "id": "skill-contract-manifests-20-godot-session-decision",
+      "terminal_ref": "workflows/skill-contract-manifests-20-godot-session-decision/events/finish-finished-0018.yaml",
+      "review_ref": "workflows/skill-contract-manifests-20-godot-session-decision/events/review-0010.yaml",
+      "source_commit": "64b00cbd2b05f5a2971ad04c3e50cbbd8dfaf825",
+      "source_tree": "ccaf77fcb9e29a9a780efdc4bad9da837975a0db",
+      "merged_commit": "84fdc56f3f8723a040ac8a47447fee4c3410cbb4",
+      "merged_tree": "6e8cd66d8bd447ba2847632033e3f81a4f6671cb",
+      "owner_scopes": [],
+      "checks": [
+        {
+          "argv": [
+            "/home/zenobius/.omp/agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/records.ts",
+            "check",
+            "--repository",
+            "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+            "--ticket",
+            "skill-contract-manifests-20-godot-session-decision"
+          ]
+        },
+        {
+          "argv": [
+            "/home/zenobius/.omp/agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/records.ts",
+            "check",
+            "--repository",
+            "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+            "--ticket",
+            "skill-contract-manifests-39-godot-session-docs"
+          ]
+        }
+      ],
+      "diagnostics": [],
+      "verification_kind": "decision-only",
+      "canonical_state": "completed",
+      "checked_criteria": 4,
+      "decision": "complete",
+      "non_actionable_warnings": [],
+      "owner_pairs": [],
+      "effective_checks": [
+        {
+          "argv": [
+            "/home/zenobius/.omp/agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/records.ts",
+            "check",
+            "--repository",
+            "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+            "--ticket",
+            "skill-contract-manifests-20-godot-session-decision"
+          ]
+        },
+        {
+          "argv": [
+            "/home/zenobius/.omp/agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/records.ts",
+            "check",
+            "--repository",
+            "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+            "--ticket",
+            "skill-contract-manifests-39-godot-session-docs"
+          ]
+        }
+      ],
+      "reviewed_source_ref": "refs/worktree-reviews/64b00cbd2b05f5a2971ad04c3e50cbbd8dfaf825",
+      "tracker_publication_commit": "d7262ef9498419e46217b3cc9aa084f1b620fa4d",
+      "cleanup_observation_ref": null
+    },
+    {
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-26-canon-records.md",
+      "id": "skill-contract-manifests-26-canon-records",
+      "terminal_ref": "workflows/skill-contract-manifests-26-canon-records/events/finish-complete-0020.yaml",
+      "review_ref": "workflows/skill-contract-manifests-26-canon-records/events/review-0011.yaml",
+      "source_commit": "394a4d98d2a170db1c884c145d4d8bd8d5362b64",
+      "source_tree": "58f29cf94623c4c3902f570a388a2c62f06fceb1",
+      "merged_commit": "8339c81c3aa15d77279cc1c5dc83fd7d6f45a77d",
+      "merged_tree": "ce9b39073885f149ed04b071a772db3a911407ea",
+      "owner_scopes": [
+        "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward"
+      ],
+      "checks": [
+        {
+          "argv": [
+            "mise",
+            "exec",
+            "--",
+            "bun",
+            "--install=fallback",
+            "test",
+            "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward/scripts/records.test.ts"
+          ]
+        },
+        {
+          "argv": [
+            "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward/scripts/router.ts",
+            "check-conflict",
+            "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward/examples/current-conflict.md",
+            "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward/examples/current-source.md",
+            "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward/examples/other-source.md"
+          ]
+        }
+      ],
+      "diagnostics": [],
+      "canonical_state": "completed",
+      "checked_criteria": 6,
+      "decision": "complete",
+      "non_actionable_warnings": [],
+      "owner_pairs": [
+        {
+          "owner": "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward",
+          "reviewed_tree": "e948a174b65f5b71b0e1d9a5b00b44db44a04b0c",
+          "integrated_tree": "e948a174b65f5b71b0e1d9a5b00b44db44a04b0c"
+        }
+      ],
+      "effective_checks": [
+        {
+          "argv": [
+            "mise",
+            "exec",
+            "--",
+            "bun",
+            "--install=fallback",
+            "test",
+            "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward/scripts/records.test.ts"
+          ]
+        },
+        {
+          "argv": [
+            "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward/scripts/router.ts",
+            "check-conflict",
+            "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward/examples/current-conflict.md",
+            "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward/examples/current-source.md",
+            "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward/examples/other-source.md"
+          ]
+        }
+      ],
+      "reviewed_source_ref": "refs/worktree-reviews/394a4d98d2a170db1c884c145d4d8bd8d5362b64",
+      "tracker_publication_commit": "69dcd1c2871b6694b6d669d0b58317e9d9a92693",
+      "cleanup_observation_ref": "artifacts/evidence/cleanup-observation-finish-0013.json"
+    },
+    {
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-27-character-records.md",
+      "id": "skill-contract-manifests-27-character-records",
+      "terminal_ref": "workflows/skill-contract-manifests-27-character-records/events/finish-complete-0020.yaml",
+      "review_ref": "workflows/skill-contract-manifests-27-character-records/events/review-0011.yaml",
+      "source_commit": "40153d4683f0b5d0987afe93578a43d7d3bab63f",
+      "source_tree": "ebc4da229fa8a837eb1c0f68bb4dfc3cb9e6e1e7",
+      "merged_commit": "e1f6ab608d6a30964e4a87337442d8ad0d17c9af",
+      "merged_tree": "2b54714eb372ab1e4a3e8ab0db914b0fb0e45f84",
+      "owner_scopes": [
+        "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer"
+      ],
+      "checks": [
+        {
+          "argv": [
+            "mise",
+            "exec",
+            "--",
+            "bun",
+            "--install=fallback",
+            "test",
+            "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/scripts/records.test.ts"
+          ]
+        },
+        {
+          "argv": [
+            "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/scripts/router.ts",
+            "read",
+            "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/examples/historical.md"
+          ]
+        },
+        {
+          "argv": [
+            "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/scripts/router.ts",
+            "read",
+            "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/examples/current.md"
+          ]
+        }
+      ],
+      "diagnostics": [],
+      "canonical_state": "completed",
+      "checked_criteria": 6,
+      "decision": "complete",
+      "non_actionable_warnings": [],
+      "owner_pairs": [
+        {
+          "owner": "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer",
+          "reviewed_tree": "6d1efbc9c1ba41c34412ef653e77cbce5f6228a1",
+          "integrated_tree": "6d1efbc9c1ba41c34412ef653e77cbce5f6228a1"
+        }
+      ],
+      "effective_checks": [
+        {
+          "argv": [
+            "mise",
+            "exec",
+            "--",
+            "bun",
+            "--install=fallback",
+            "test",
+            "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/scripts/records.test.ts"
+          ]
+        },
+        {
+          "argv": [
+            "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/scripts/router.ts",
+            "read",
+            "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/examples/historical.md"
+          ]
+        },
+        {
+          "argv": [
+            "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/scripts/router.ts",
+            "read",
+            "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/character-designer/examples/current.md"
+          ]
+        }
+      ],
+      "reviewed_source_ref": "refs/worktree-reviews/40153d4683f0b5d0987afe93578a43d7d3bab63f",
+      "tracker_publication_commit": "ddbea27da61a01296d31cfd65a54e41a0c5cff45",
+      "cleanup_observation_ref": "artifacts/evidence/finish-0013/cleanup-observation.json"
+    },
+    {
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-28-continuity-records.md",
+      "id": "skill-contract-manifests-28-continuity-records",
+      "terminal_ref": "workflows/skill-contract-manifests-28-continuity-records/events/finish-complete-0038.yaml",
+      "review_ref": "workflows/skill-contract-manifests-28-continuity-records/events/review-0029.yaml",
+      "source_commit": "a066cfaf0f4fcca630fc390b16382de1fa22c205",
+      "source_tree": "eddc58537bbf2ef5d5bf08d72d8b206d86dc7421",
+      "merged_commit": "1432709bf6c6de92926eaa4de5a41b1d4fc6a3cc",
+      "merged_tree": "2220037813baa703e46af2fc713a5c10d6f2bc3b",
+      "owner_scopes": [
+        "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper"
+      ],
+      "checks": [
+        {
+          "argv": [
+            "mise",
+            "exec",
+            "--",
+            "bun",
+            "test",
+            "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/scripts/records.test.ts"
+          ]
+        },
+        {
+          "argv": [
+            "mise",
+            "exec",
+            "--",
+            "bun",
+            "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-28-continuity-records/artifacts/evidence/fix-complete-0027/integration-smoke.mjs"
+          ]
+        },
+        {
+          "argv": [
+            "mise",
+            "exec",
+            "--",
+            "bun",
+            "--install=fallback",
+            "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/scripts/router.ts",
+            "read",
+            "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/examples/review.json"
+          ]
+        },
+        {
+          "argv": [
+            "mise",
+            "exec",
+            "--",
+            "bun",
+            "--install=fallback",
+            "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/scripts/router.ts",
+            "read",
+            "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/examples/promise.json"
+          ]
+        },
+        {
+          "argv": [
+            "mise",
+            "exec",
+            "--",
+            "bun",
+            "--install=fallback",
+            "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/scripts/router.ts",
+            "read",
+            "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/examples/approved-change.json"
+          ]
+        },
+        {
+          "argv": [
+            "mise",
+            "exec",
+            "--",
+            "bun",
+            "--install=fallback",
+            "mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+            "validate",
+            "--skill",
+            "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper"
+          ]
+        },
+        {
+          "argv": [
+            "mise",
+            "exec",
+            "--",
+            "bun",
+            "--install=fallback",
+            "mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+            "resolve",
+            "--skill",
+            "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper",
+            "--contract",
+            "continuity-review/v1"
+          ]
+        },
+        {
+          "argv": [
+            "mise",
+            "exec",
+            "--",
+            "bun",
+            "--install=fallback",
+            "mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+            "resolve",
+            "--skill",
+            "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper",
+            "--contract",
+            "promise-reveal-record/v1"
+          ]
+        },
+        {
+          "argv": [
+            "mise",
+            "exec",
+            "--",
+            "bun",
+            "--install=fallback",
+            "mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+            "resolve",
+            "--skill",
+            "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper",
+            "--contract",
+            "continuity-approved-change/v1"
+          ]
+        }
+      ],
+      "diagnostics": [],
+      "canonical_state": "completed",
+      "checked_criteria": 6,
+      "decision": "complete",
+      "non_actionable_warnings": [],
+      "owner_pairs": [
+        {
+          "owner": "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper",
+          "reviewed_tree": "9d5a9417d5372252e6dbfd0216a81f6cd71aa095",
+          "integrated_tree": "9d5a9417d5372252e6dbfd0216a81f6cd71aa095"
+        }
+      ],
+      "effective_checks": [
+        {
+          "argv": [
+            "mise",
+            "exec",
+            "--",
+            "bun",
+            "test",
+            "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/scripts/records.test.ts"
+          ]
+        },
+        {
+          "argv": [
+            "mise",
+            "exec",
+            "--",
+            "bun",
+            "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-28-continuity-records/artifacts/evidence/fix-complete-0027/integration-smoke.mjs"
+          ]
+        },
+        {
+          "argv": [
+            "mise",
+            "exec",
+            "--",
+            "bun",
+            "--install=fallback",
+            "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/scripts/router.ts",
+            "read",
+            "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/examples/review.json"
+          ]
+        },
+        {
+          "argv": [
+            "mise",
+            "exec",
+            "--",
+            "bun",
+            "--install=fallback",
+            "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/scripts/router.ts",
+            "read",
+            "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/examples/promise.json"
+          ]
+        },
+        {
+          "argv": [
+            "mise",
+            "exec",
+            "--",
+            "bun",
+            "--install=fallback",
+            "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/scripts/router.ts",
+            "read",
+            "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/examples/approved-change.json"
+          ]
+        },
+        {
+          "argv": [
+            "mise",
+            "exec",
+            "--",
+            "bun",
+            "--install=fallback",
+            "mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+            "validate",
+            "--skill",
+            "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper"
+          ]
+        },
+        {
+          "argv": [
+            "mise",
+            "exec",
+            "--",
+            "bun",
+            "--install=fallback",
+            "mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+            "resolve",
+            "--skill",
+            "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper",
+            "--contract",
+            "continuity-review/v1"
+          ]
+        },
+        {
+          "argv": [
+            "mise",
+            "exec",
+            "--",
+            "bun",
+            "--install=fallback",
+            "mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+            "resolve",
+            "--skill",
+            "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper",
+            "--contract",
+            "promise-reveal-record/v1"
+          ]
+        },
+        {
+          "argv": [
+            "mise",
+            "exec",
+            "--",
+            "bun",
+            "--install=fallback",
+            "mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+            "resolve",
+            "--skill",
+            "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper",
+            "--contract",
+            "continuity-approved-change/v1"
+          ]
+        }
+      ],
+      "reviewed_source_ref": "refs/worktree-reviews/a066cfaf0f4fcca630fc390b16382de1fa22c205",
+      "tracker_publication_commit": "bedb7bdb0dcb9cd47da473ddd1198fb197c4eaa4",
+      "cleanup_observation_ref": "artifacts/evidence/finish-0031/cleanup-observation.json"
+    },
+    {
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-29-faction-records.md",
+      "id": "skill-contract-manifests-29-faction-records",
+      "terminal_ref": "workflows/skill-contract-manifests-29-faction-records/events/finish-complete-0023.yaml",
+      "review_ref": "workflows/skill-contract-manifests-29-faction-records/events/review-0011.yaml",
+      "source_commit": "46adf7a1dee43f76282ba97003b2ca012a0555c1",
+      "source_tree": "3bac1d2094c51b63f7450424fc21078904c63be4",
+      "merged_commit": "ffb1ead756759f4db7af74b7add7b32380e1b50c",
+      "merged_tree": "1480c3bd2c8a7f856cf206f713894064365d88f4",
+      "owner_scopes": [
+        "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer"
+      ],
+      "checks": [
+        {
+          "argv": [
+            "mise",
+            "exec",
+            "--",
+            "bun",
+            "test",
+            "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/scripts/records.test.ts"
+          ]
+        },
+        {
+          "argv": [
+            "mise",
+            "exec",
+            "--",
+            "bun",
+            "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/scripts/router.ts",
+            "read",
+            "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/examples/current.md"
+          ]
+        },
+        {
+          "argv": [
+            "mise",
+            "exec",
+            "--",
+            "bun",
+            "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/scripts/router.ts",
+            "read",
+            "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/examples/historical.md"
+          ]
+        }
+      ],
+      "non_actionable_warnings": [
+        {
+          "code": "unusable_review_evidence",
+          "receiptRefs": [
+            "workflows/skill-contract-manifests-29-faction-records/events/review-cleanup-verified-0014.yaml"
+          ],
+          "evidence": {
+            "verdict": null,
+            "status": "started",
+            "artifacts": []
+          },
+          "missingEvidence": [
+            "Usable review verdict and readable artifact bound to the reviewed source commit."
+          ],
+          "requiredApproval": false,
+          "recoveryActions": []
+        }
+      ],
+      "diagnostics": [],
+      "canonical_state": "completed",
+      "checked_criteria": 6,
+      "decision": "complete",
+      "owner_pairs": [
+        {
+          "owner": "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer",
+          "reviewed_tree": "9a34282cd89d23257ffeee5b4ee0155c1d502b86",
+          "integrated_tree": "9a34282cd89d23257ffeee5b4ee0155c1d502b86"
+        }
+      ],
+      "effective_checks": [
+        {
+          "argv": [
+            "mise",
+            "exec",
+            "--",
+            "bun",
+            "test",
+            "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/scripts/records.test.ts"
+          ]
+        },
+        {
+          "argv": [
+            "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/scripts/router.ts",
+            "read",
+            "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/examples/current.md"
+          ]
+        },
+        {
+          "argv": [
+            "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/scripts/router.ts",
+            "read",
+            "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/examples/historical.md"
+          ]
+        }
+      ],
+      "reviewed_source_ref": "refs/worktree-reviews/46adf7a1dee43f76282ba97003b2ca012a0555c1",
+      "tracker_publication_commit": "19a93c30af7abc14ffe844a618fc985c517808c5",
+      "cleanup_observation_ref": "artifacts/evidence/finish-0022/cleanup-observation.json"
+    },
+    {
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-30-narrative-workspace.md",
+      "id": "skill-contract-manifests-30-narrative-workspace",
+      "terminal_ref": "workflows/skill-contract-manifests-30-narrative-workspace/events/finish-complete-0040.yaml",
+      "review_ref": "workflows/skill-contract-manifests-30-narrative-workspace/events/review-0031.yaml",
+      "source_commit": "a58cd2513380d38b261f3503adbfb927d215cbac",
+      "source_tree": "c7bf0db8c9f3250dcd09dc575ca6ac563b209526",
+      "merged_commit": "0c89f58b57e5b42220d68f9e6493f8dae957bb0a",
+      "merged_tree": "3ba31728533e3ae99a85c2a34e76c36ff1fd5f5b",
+      "owner_scopes": [
+        "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup"
+      ],
+      "checks": [
+        {
+          "argv": [
+            "mise",
+            "exec",
+            "--",
+            "bun",
+            "test",
+            "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.test.ts"
+          ]
+        },
+        {
+          "argv": [
+            "mise",
+            "exec",
+            "--",
+            "bun",
+            "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-30-narrative-workspace/artifacts/evidence/review-start-0024/integration-smoke.mjs"
+          ]
+        },
+        {
+          "argv": [
+            "mise",
+            "exec",
+            "--",
+            "bun",
+            "--install=fallback",
+            "mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+            "validate",
+            "--skill",
+            "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup"
+          ]
+        },
+        {
+          "argv": [
+            "mise",
+            "exec",
+            "--",
+            "bun",
+            "--install=fallback",
+            "mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+            "resolve",
+            "--skill",
+            "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup",
+            "--contract",
+            "narrative-facet/v1"
+          ]
+        },
+        {
+          "argv": [
+            "mise",
+            "exec",
+            "--",
+            "bun",
+            "--install=fallback",
+            "mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+            "resolve",
+            "--skill",
+            "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup",
+            "--contract",
+            "character-record/v1"
+          ]
+        },
+        {
+          "argv": [
+            "mise",
+            "exec",
+            "--",
+            "bun",
+            "--install=fallback",
+            "mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+            "resolve",
+            "--skill",
+            "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup",
+            "--contract",
+            "character-record/v2"
+          ]
+        },
+        {
+          "argv": [
+            "mise",
+            "exec",
+            "--",
+            "bun",
+            "--install=fallback",
+            "mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+            "resolve",
+            "--skill",
+            "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup",
+            "--contract",
+            "faction-record/v1"
+          ]
+        },
+        {
+          "argv": [
+            "mise",
+            "exec",
+            "--",
+            "bun",
+            "--install=fallback",
+            "mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+            "resolve",
+            "--skill",
+            "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup",
+            "--contract",
+            "faction-record/v2"
+          ]
+        }
+      ],
+      "non_actionable_warnings": [],
+      "diagnostics": [],
+      "canonical_state": "completed",
+      "checked_criteria": 6,
+      "decision": "complete",
+      "owner_pairs": [
+        {
+          "owner": "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup",
+          "reviewed_tree": "362d5eab112ed33fcb34954ad4a60c85ff6c3f73",
+          "integrated_tree": "362d5eab112ed33fcb34954ad4a60c85ff6c3f73"
+        }
+      ],
+      "effective_checks": [
+        {
+          "argv": [
+            "mise",
+            "exec",
+            "--",
+            "bun",
+            "test",
+            "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.test.ts"
+          ]
+        },
+        {
+          "argv": [
+            "mise",
+            "exec",
+            "--",
+            "bun",
+            "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-30-narrative-workspace/artifacts/evidence/review-start-0024/integration-smoke.mjs"
+          ]
+        },
+        {
+          "argv": [
+            "mise",
+            "exec",
+            "--",
+            "bun",
+            "--install=fallback",
+            "mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+            "validate",
+            "--skill",
+            "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup"
+          ]
+        },
+        {
+          "argv": [
+            "mise",
+            "exec",
+            "--",
+            "bun",
+            "--install=fallback",
+            "mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+            "resolve",
+            "--skill",
+            "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup",
+            "--contract",
+            "narrative-facet/v1"
+          ]
+        },
+        {
+          "argv": [
+            "mise",
+            "exec",
+            "--",
+            "bun",
+            "--install=fallback",
+            "mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+            "resolve",
+            "--skill",
+            "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup",
+            "--contract",
+            "character-record/v1"
+          ]
+        },
+        {
+          "argv": [
+            "mise",
+            "exec",
+            "--",
+            "bun",
+            "--install=fallback",
+            "mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+            "resolve",
+            "--skill",
+            "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup",
+            "--contract",
+            "character-record/v2"
+          ]
+        },
+        {
+          "argv": [
+            "mise",
+            "exec",
+            "--",
+            "bun",
+            "--install=fallback",
+            "mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+            "resolve",
+            "--skill",
+            "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup",
+            "--contract",
+            "faction-record/v1"
+          ]
+        },
+        {
+          "argv": [
+            "mise",
+            "exec",
+            "--",
+            "bun",
+            "--install=fallback",
+            "mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+            "resolve",
+            "--skill",
+            "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup",
+            "--contract",
+            "faction-record/v2"
+          ]
+        }
+      ],
+      "reviewed_source_ref": "refs/worktree-reviews/a58cd2513380d38b261f3503adbfb927d215cbac",
+      "tracker_publication_commit": "721f8d10b582f42157cdf9d8565d9a8189a678a1",
+      "cleanup_observation_ref": "artifacts/evidence/finish-0033/cleanup-observation.json"
+    },
+    {
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-31-story-records.md",
+      "id": "skill-contract-manifests-31-story-records",
+      "terminal_ref": "workflows/skill-contract-manifests-31-story-records/events/finish-complete-0014.yaml",
+      "review_ref": "workflows/skill-contract-manifests-31-story-records/events/review-0005.yaml",
+      "source_commit": "6d1519c35289c312850949327ee65a82e5c223dc",
+      "source_tree": "b413fadef316ef044b5695730e2acbdf8ae18ddf",
+      "merged_commit": "a56faa20640b655002c8ab40a1eaa3c0bd372a25",
+      "merged_tree": "0149e5e6687615f0b61234d24e6ce2e5f0aa9b55",
+      "owner_scopes": [
+        "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/story-architect"
+      ],
+      "checks": [
+        {
+          "argv": [
+            "mise",
+            "exec",
+            "--",
+            "bun",
+            "test",
+            "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/story-architect/scripts/records.test.ts",
+            "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.test.ts"
+          ]
+        },
+        {
+          "argv": [
+            "mise",
+            "exec",
+            "--",
+            "bun",
+            "-e",
+            "import {mkdtemp,mkdir,rm} from \"node:fs/promises\"; import {tmpdir} from \"node:os\"; import {join} from \"node:path\"; import {strict as assert} from \"node:assert\"; const root=await mkdtemp(join(tmpdir(),\"story-integration-\")),cwd=process.cwd(),owner=join(cwd,\"mise/conf.d/devtools-agent/bundles/writing/skills/fictional/story-architect\"),workspace=join(cwd,\"mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts\"); const run=(script,args)=>{const r=Bun.spawnSync([process.execPath,script,...args],{stdout:\"pipe\",stderr:\"pipe\"}); assert.equal(r.exitCode,0,Buffer.from(r.stderr).toString()); return JSON.parse(Buffer.from(r.stdout).toString());}; try {run(workspace,[\"setup\",root,root]); const target=join(root,\"stories\",\"checked.md\"),router=join(owner,\"scripts/router.ts\"),draft=join(owner,\"examples/current.md\"); run(router,[\"create\",draft,target]); const before=await Bun.file(target).bytes(); assert.deepEqual(before,await Bun.file(draft).bytes()); const metadata=run(router,[\"read\",target]).metadataYaml; const request=join(root,\"note.json\"),note=\"The archive reveal follows the choice.\"; await Bun.write(request,JSON.stringify({note})); run(router,[\"append-note\",target,request]); const after=await Bun.file(target).bytes(); assert.deepEqual(after.subarray(0,before.length),before); assert.ok(Buffer.from(after).toString().includes(note)); assert.equal(run(router,[\"read\",target]).metadataYaml,metadata); const result=run(workspace,[\"reopen\",root,root]); assert.ok(result.facets.some(x=>x.path===target&&x.contract===\"narrative-facet/v1\")); console.log(\"Actual story create/revision preserves authored prefix and metadata; actual workspace recognises the produced story.\");} finally {await rm(root,{recursive:true,force:true});}"
+          ]
+        },
+        {
+          "argv": [
+            "mise",
+            "exec",
+            "--",
+            "bun",
+            "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/story-architect/scripts/router.ts",
+            "read",
+            "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/story-architect/examples/historical.md"
+          ]
+        },
+        {
+          "argv": [
+            "mise",
+            "exec",
+            "--",
+            "bun",
+            "mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+            "validate",
+            "--skill",
+            "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/story-architect"
+          ]
+        }
+      ],
+      "non_actionable_warnings": [],
+      "diagnostics": [],
+      "canonical_state": "completed",
+      "checked_criteria": 6,
+      "decision": "complete",
+      "owner_pairs": [
+        {
+          "owner": "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/story-architect",
+          "reviewed_tree": "5eb29faa69e936943dc10492cc0e969a520ed4e4",
+          "integrated_tree": "5eb29faa69e936943dc10492cc0e969a520ed4e4"
+        }
+      ],
+      "effective_checks": [
+        {
+          "argv": [
+            "mise",
+            "exec",
+            "--",
+            "bun",
+            "test",
+            "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/story-architect/scripts/records.test.ts",
+            "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.test.ts"
+          ]
+        },
+        {
+          "argv": [
+            "mise",
+            "exec",
+            "--",
+            "bun",
+            "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/artifacts/evidence/final-verification/public-cli-31.mjs"
+          ]
+        },
+        {
+          "argv": [
+            "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/story-architect/scripts/router.ts",
+            "read",
+            "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/story-architect/examples/historical.md"
+          ]
+        },
+        {
+          "argv": [
+            "mise",
+            "exec",
+            "--",
+            "bun",
+            "--install=fallback",
+            "mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+            "validate",
+            "--skill",
+            "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/story-architect"
+          ]
+        }
+      ],
+      "reviewed_source_ref": "refs/worktree-reviews/6d1519c35289c312850949327ee65a82e5c223dc",
+      "tracker_publication_commit": "6247a5119bcabc310f07c2e0ae69332cd2f5f901",
+      "cleanup_observation_ref": "artifacts/evidence/finish-0007/cleanup-observation.json"
+    },
+    {
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-32-world-records.md",
+      "id": "skill-contract-manifests-32-world-records",
+      "terminal_ref": "workflows/skill-contract-manifests-32-world-records/events/finish-complete-0014.yaml",
+      "review_ref": "workflows/skill-contract-manifests-32-world-records/events/review-0005.yaml",
+      "source_commit": "49ac8283dcd273f2e52e2cb72b3f8cf7179840ee",
+      "source_tree": "f600be930e082f3e3c37f29794ab7585d4fe71cf",
+      "merged_commit": "7d74e5d563613099a0ac0cb7dc7c1e4548500db8",
+      "merged_tree": "e57b43ab83ed5c1659885bb5cd195497e5a801d0",
+      "owner_scopes": [
+        "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder"
+      ],
+      "checks": [
+        {
+          "argv": [
+            "mise",
+            "exec",
+            "--",
+            "bun",
+            "test",
+            "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/records.test.ts",
+            "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.test.ts"
+          ]
+        },
+        {
+          "argv": [
+            "mise",
+            "exec",
+            "--",
+            "bun",
+            "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-32-world-records/artifacts/evidence/review-start-0004/integration-smoke.mjs"
+          ]
+        },
+        {
+          "argv": [
+            "mise",
+            "exec",
+            "--",
+            "bun",
+            "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/router.ts",
+            "read",
+            "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/examples/historical-place.md"
+          ]
+        },
+        {
+          "argv": [
+            "mise",
+            "exec",
+            "--",
+            "bun",
+            "mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+            "validate",
+            "--skill",
+            "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder"
+          ]
+        }
+      ],
+      "non_actionable_warnings": [],
+      "diagnostics": [],
+      "canonical_state": "completed",
+      "checked_criteria": 6,
+      "decision": "complete",
+      "owner_pairs": [
+        {
+          "owner": "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder",
+          "reviewed_tree": "fdd7d279d7524e9fc61d1866a3c47e3dc64a58c9",
+          "integrated_tree": "fdd7d279d7524e9fc61d1866a3c47e3dc64a58c9"
+        }
+      ],
+      "effective_checks": [
+        {
+          "argv": [
+            "mise",
+            "exec",
+            "--",
+            "bun",
+            "test",
+            "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/records.test.ts",
+            "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.test.ts"
+          ]
+        },
+        {
+          "argv": [
+            "mise",
+            "exec",
+            "--",
+            "bun",
+            "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/artifacts/evidence/final-verification/public-cli-32.mjs"
+          ]
+        },
+        {
+          "argv": [
+            "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/router.ts",
+            "read",
+            "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/examples/historical-place.md"
+          ]
+        },
+        {
+          "argv": [
+            "mise",
+            "exec",
+            "--",
+            "bun",
+            "--install=fallback",
+            "mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+            "validate",
+            "--skill",
+            "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder"
+          ]
+        }
+      ],
+      "reviewed_source_ref": "refs/worktree-reviews/49ac8283dcd273f2e52e2cb72b3f8cf7179840ee",
+      "tracker_publication_commit": "3f726700630e3916429811ebee147a0d7a10f567",
+      "cleanup_observation_ref": "artifacts/evidence/finish-0007/cleanup-observation.json"
+    },
+    {
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-33-cleanup-records.md",
+      "id": "skill-contract-manifests-33-cleanup-records",
+      "terminal_ref": "workflows/skill-contract-manifests-33-cleanup-records/events/finish-complete-0014.yaml",
+      "review_ref": "workflows/skill-contract-manifests-33-cleanup-records/events/review-0005.yaml",
+      "source_commit": "eb7c2d0964697251d59036b3be8af88f59a9f214",
+      "source_tree": "52cf6b099d5e8b3fc9cb9c9bcf94bdb9221cdb80",
+      "merged_commit": "5e03c1fdea10713d15694dffc63996eb7bcda34a",
+      "merged_tree": "b30d30221b88aa0aedaefc9e24377b307e92ebf0",
+      "owner_scopes": [
+        "mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged"
+      ],
+      "checks": [
+        {
+          "argv": [
+            "mise",
+            "exec",
+            "--",
+            "bun",
+            "-e",
+            "import {mkdtemp,rm} from \"node:fs/promises\"; const root=await mkdtemp(\"/tmp/cleanup-scoped-tests-\"); try {const env={...process.env,XDG_CONFIG_HOME:root,XDG_STATE_HOME:root+\"/state\",GIT_CONFIG_GLOBAL:\"/dev/null\",GIT_CONFIG_NOSYSTEM:\"1\",GIT_CONFIG_COUNT:\"1\",GIT_CONFIG_KEY_0:\"core.hooksPath\",GIT_CONFIG_VALUE_0:\"/dev/null\",MISE_BUN_VERSION:\"1.4.4\",MISE_WORKTRUNK_VERSION:\"0.80.0\",MUXER_SUBAGENT_DEPTH:\"0\"}; const p=Bun.spawnSync([process.execPath,\"test\",\"--install=fallback\",...[\"mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/scripts/state.test.ts\"]],{cwd:process.cwd(),env,stdout:\"pipe\",stderr:\"pipe\"}); process.stdout.write(p.stdout); process.stderr.write(p.stderr); if(p.exitCode!==0)process.exitCode=p.exitCode||1; else if(!/\\b[1-9]\\d* pass\\b/.test(Buffer.from(p.stdout).toString()+Buffer.from(p.stderr).toString()))throw Error(\"Bun executed no matching tests\");} finally {await rm(root,{recursive:true,force:true});}"
+          ]
+        },
+        {
+          "argv": [
+            "mise",
+            "exec",
+            "--",
+            "bun",
+            "-e",
+            "import {mkdtemp,rm} from \"node:fs/promises\"; const root=await mkdtemp(\"/tmp/cleanup-scoped-tests-\"); try {const env={...process.env,XDG_CONFIG_HOME:root,XDG_STATE_HOME:root+\"/state\",GIT_CONFIG_GLOBAL:\"/dev/null\",GIT_CONFIG_NOSYSTEM:\"1\",GIT_CONFIG_COUNT:\"1\",GIT_CONFIG_KEY_0:\"core.hooksPath\",GIT_CONFIG_VALUE_0:\"/dev/null\",MISE_BUN_VERSION:\"1.4.4\",MISE_WORKTRUNK_VERSION:\"0.80.0\",MUXER_SUBAGENT_DEPTH:\"0\"}; const p=Bun.spawnSync([process.execPath,\"test\",\"--install=fallback\",...[\"mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/scripts/cleanup-merged.test.ts\",\"--test-name-pattern\",\"lists only|session start asks|session start stays|dirty worktrees|exit zero|deleted outcome|array removal|removal matches\"]],{cwd:process.cwd(),env,stdout:\"pipe\",stderr:\"pipe\"}); process.stdout.write(p.stdout); process.stderr.write(p.stderr); if(p.exitCode!==0)process.exitCode=p.exitCode||1; else if(!/\\b[1-9]\\d* pass\\b/.test(Buffer.from(p.stdout).toString()+Buffer.from(p.stderr).toString()))throw Error(\"Bun executed no matching tests\");} finally {await rm(root,{recursive:true,force:true});}"
+          ]
+        },
+        {
+          "argv": [
+            "mise",
+            "exec",
+            "--",
+            "bun",
+            "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-33-cleanup-records/artifacts/evidence/review-start-0004/integration-smoke.mjs"
+          ]
+        },
+        {
+          "argv": [
+            "mise",
+            "exec",
+            "--",
+            "bun",
+            "--install=fallback",
+            "mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+            "validate",
+            "--skill",
+            "mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged"
+          ]
+        }
+      ],
+      "non_actionable_warnings": [],
+      "diagnostics": [],
+      "canonical_state": "completed",
+      "checked_criteria": 6,
+      "decision": "complete",
+      "owner_pairs": [
+        {
+          "owner": "mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged",
+          "reviewed_tree": "8b953c562fb9170b9240092a9b1ba03d6bd1cdb0",
+          "integrated_tree": "8b953c562fb9170b9240092a9b1ba03d6bd1cdb0"
+        }
+      ],
+      "effective_checks": [
+        {
+          "argv": [
+            "mise",
+            "exec",
+            "--",
+            "bun",
+            "-e",
+            "import {mkdtemp,rm} from \"node:fs/promises\"; const root=await mkdtemp(\"/tmp/cleanup-scoped-tests-\"); try {const env={...process.env,XDG_CONFIG_HOME:root,XDG_STATE_HOME:root+\"/state\",GIT_CONFIG_GLOBAL:\"/dev/null\",GIT_CONFIG_NOSYSTEM:\"1\",GIT_CONFIG_COUNT:\"1\",GIT_CONFIG_KEY_0:\"core.hooksPath\",GIT_CONFIG_VALUE_0:\"/dev/null\",MISE_BUN_VERSION:\"1.4.4\",MISE_WORKTRUNK_VERSION:\"0.80.0\",MUXER_SUBAGENT_DEPTH:\"0\"}; const p=Bun.spawnSync([process.execPath,\"test\",\"--install=fallback\",...[\"mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/scripts/state.test.ts\"]],{cwd:process.cwd(),env,stdout:\"pipe\",stderr:\"pipe\"}); process.stdout.write(p.stdout); process.stderr.write(p.stderr); if(p.exitCode!==0)process.exitCode=p.exitCode||1; else if(!/\\b[1-9]\\d* pass\\b/.test(Buffer.from(p.stdout).toString()+Buffer.from(p.stderr).toString()))throw Error(\"Bun executed no matching tests\");} finally {await rm(root,{recursive:true,force:true});}"
+          ]
+        },
+        {
+          "argv": [
+            "mise",
+            "exec",
+            "--",
+            "bun",
+            "-e",
+            "import {mkdtemp,rm} from \"node:fs/promises\"; const root=await mkdtemp(\"/tmp/cleanup-scoped-tests-\"); try {const env={...process.env,XDG_CONFIG_HOME:root,XDG_STATE_HOME:root+\"/state\",GIT_CONFIG_GLOBAL:\"/dev/null\",GIT_CONFIG_NOSYSTEM:\"1\",GIT_CONFIG_COUNT:\"1\",GIT_CONFIG_KEY_0:\"core.hooksPath\",GIT_CONFIG_VALUE_0:\"/dev/null\",MISE_BUN_VERSION:\"1.4.4\",MISE_WORKTRUNK_VERSION:\"0.80.0\",MUXER_SUBAGENT_DEPTH:\"0\"}; const p=Bun.spawnSync([process.execPath,\"test\",\"--install=fallback\",...[\"mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/scripts/cleanup-merged.test.ts\",\"--test-name-pattern\",\"lists only|session start asks|session start stays|dirty worktrees|exit zero|deleted outcome|array removal|removal matches\"]],{cwd:process.cwd(),env,stdout:\"pipe\",stderr:\"pipe\"}); process.stdout.write(p.stdout); process.stderr.write(p.stderr); if(p.exitCode!==0)process.exitCode=p.exitCode||1; else if(!/\\b[1-9]\\d* pass\\b/.test(Buffer.from(p.stdout).toString()+Buffer.from(p.stderr).toString()))throw Error(\"Bun executed no matching tests\");} finally {await rm(root,{recursive:true,force:true});}"
+          ]
+        },
+        {
+          "argv": [
+            "mise",
+            "exec",
+            "--",
+            "bun",
+            "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-33-cleanup-records/artifacts/evidence/review-start-0004/integration-smoke.mjs"
+          ]
+        },
+        {
+          "argv": [
+            "mise",
+            "exec",
+            "--",
+            "bun",
+            "--install=fallback",
+            "mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+            "validate",
+            "--skill",
+            "mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged"
+          ]
+        }
+      ],
+      "reviewed_source_ref": "refs/worktree-reviews/eb7c2d0964697251d59036b3be8af88f59a9f214",
+      "tracker_publication_commit": "f86a18fb09d8f66b0c6a8866ef0a06a030b01154",
+      "cleanup_observation_ref": "artifacts/evidence/finish-0007/cleanup-observation.json"
+    },
+    {
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-34-pr-results.md",
+      "id": "skill-contract-manifests-34-pr-results",
+      "terminal_ref": "workflows/skill-contract-manifests-34-pr-results/events/finish-complete-0014.yaml",
+      "review_ref": "workflows/skill-contract-manifests-34-pr-results/events/review-0005.yaml",
+      "source_commit": "3c4b08d0423bd6683a25e48a299b792e55faec72",
+      "source_tree": "a6b3992cade085ff9a2e5b803fbec9b94031c5d7",
+      "merged_commit": "43538e0099b57949c3f4f1ab78af9a6b9013751e",
+      "merged_tree": "14616873d6249bacfb6104073ad97b0233fd6594",
+      "owner_scopes": [
+        "mise/conf.d/devtools-agent/bundles/developer/skills/git/pr"
+      ],
+      "checks": [
+        {
+          "argv": [
+            "mise",
+            "exec",
+            "--",
+            "bun",
+            "test",
+            "--install=fallback",
+            "mise/conf.d/devtools-agent/bundles/developer/skills/git/pr/scripts/results.test.ts"
+          ]
+        },
+        {
+          "argv": [
+            "mise",
+            "exec",
+            "--",
+            "bun",
+            "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-34-pr-results/artifacts/evidence/review-start-0004/integration-smoke-accepted.mjs"
+          ]
+        },
+        {
+          "argv": [
+            "mise",
+            "exec",
+            "--",
+            "bun",
+            "--install=fallback",
+            "mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+            "validate",
+            "--skill",
+            "mise/conf.d/devtools-agent/bundles/developer/skills/git/pr"
+          ]
+        }
+      ],
+      "non_actionable_warnings": [],
+      "diagnostics": [],
+      "canonical_state": "completed",
+      "checked_criteria": 6,
+      "decision": "complete",
+      "owner_pairs": [
+        {
+          "owner": "mise/conf.d/devtools-agent/bundles/developer/skills/git/pr",
+          "reviewed_tree": "f52c82fb127d4a1e729708d03cd3921c5ee91565",
+          "integrated_tree": "f52c82fb127d4a1e729708d03cd3921c5ee91565"
+        }
+      ],
+      "effective_checks": [
+        {
+          "argv": [
+            "mise",
+            "exec",
+            "--",
+            "bun",
+            "test",
+            "--install=fallback",
+            "mise/conf.d/devtools-agent/bundles/developer/skills/git/pr/scripts/results.test.ts"
+          ]
+        },
+        {
+          "argv": [
+            "mise",
+            "exec",
+            "--",
+            "bun",
+            "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-34-pr-results/artifacts/evidence/review-start-0004/integration-smoke-accepted.mjs"
+          ]
+        },
+        {
+          "argv": [
+            "mise",
+            "exec",
+            "--",
+            "bun",
+            "--install=fallback",
+            "mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+            "validate",
+            "--skill",
+            "mise/conf.d/devtools-agent/bundles/developer/skills/git/pr"
+          ]
+        }
+      ],
+      "reviewed_source_ref": "refs/worktree-reviews/3c4b08d0423bd6683a25e48a299b792e55faec72",
+      "tracker_publication_commit": "6e2e4b57815d3ed039f4e87a05244a8ed098d155",
+      "cleanup_observation_ref": "artifacts/evidence/finish-0007/cleanup-observation.json"
+    },
+    {
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-35-release-metadata.md",
+      "id": "skill-contract-manifests-35-release-metadata",
+      "terminal_ref": "workflows/skill-contract-manifests-35-release-metadata/events/finish-complete-0014.yaml",
+      "review_ref": "workflows/skill-contract-manifests-35-release-metadata/events/review-0005.yaml",
+      "source_commit": "b213c49773e23721b4971704939953243688b7c4",
+      "source_tree": "7420778732b66fa8a0efdaa58abc5432ba89a4ef",
+      "merged_commit": "369f57d32a2ffa108b1fe694a0f8a9f38ee0aa70",
+      "merged_tree": "ce67625e965ed6cb46c86cc7f49d8787dc5e7768",
+      "owner_scopes": [
+        "mise/conf.d/devtools-agent/bundles/developer/skills/devtools/publishing-with-release-please-and-moonrepo-on-github-actions"
+      ],
+      "checks": [
+        {
+          "argv": [
+            "mise",
+            "exec",
+            "--",
+            "node",
+            "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-35-release-metadata/artifacts/evidence/review-start-0004/integration-smoke.mjs"
+          ]
+        },
+        {
+          "argv": [
+            "mise",
+            "exec",
+            "--",
+            "bun",
+            "--install=fallback",
+            "mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+            "validate",
+            "--skill",
+            "mise/conf.d/devtools-agent/bundles/developer/skills/devtools/publishing-with-release-please-and-moonrepo-on-github-actions"
+          ]
+        }
+      ],
+      "non_actionable_warnings": [],
+      "diagnostics": [],
+      "canonical_state": "completed",
+      "checked_criteria": 6,
+      "decision": "complete",
+      "owner_pairs": [
+        {
+          "owner": "mise/conf.d/devtools-agent/bundles/developer/skills/devtools/publishing-with-release-please-and-moonrepo-on-github-actions",
+          "reviewed_tree": "a4db8a732a8811ec9395357e6a37a0e0b99e4d93",
+          "integrated_tree": "a4db8a732a8811ec9395357e6a37a0e0b99e4d93"
+        }
+      ],
+      "effective_checks": [
+        {
+          "argv": [
+            "mise",
+            "exec",
+            "--",
+            "node",
+            "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-35-release-metadata/artifacts/evidence/review-start-0004/integration-smoke.mjs"
+          ]
+        },
+        {
+          "argv": [
+            "mise",
+            "exec",
+            "--",
+            "bun",
+            "--install=fallback",
+            "mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+            "validate",
+            "--skill",
+            "mise/conf.d/devtools-agent/bundles/developer/skills/devtools/publishing-with-release-please-and-moonrepo-on-github-actions"
+          ]
+        }
+      ],
+      "reviewed_source_ref": "refs/worktree-reviews/b213c49773e23721b4971704939953243688b7c4",
+      "tracker_publication_commit": "6c5b228b47e124c2713835913fefe70cb03e5714",
+      "cleanup_observation_ref": "artifacts/evidence/finish-0007/cleanup-observation.json"
+    },
+    {
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-36-comfy-director.md",
+      "id": "skill-contract-manifests-36-comfy-director",
+      "terminal_ref": "workflows/skill-contract-manifests-36-comfy-director/events/finish-complete-0026.yaml",
+      "review_ref": "workflows/skill-contract-manifests-36-comfy-director/events/review-0017.yaml",
+      "source_commit": "27fbdcdad2d101404a369e7e1f2534c2e3016297",
+      "source_tree": "62088fe37a31de9b212d07c43aee5a4585a22415",
+      "merged_commit": "ee913dbd34eb13366dc194cd5c4b75d540838f1e",
+      "merged_tree": "f7b2d5933aa88955f109af1b78f2d7b445e163ba",
+      "owner_scopes": [
+        "mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director"
+      ],
+      "checks": [
+        {
+          "argv": [
+            "mise",
+            "exec",
+            "--",
+            "bun",
+            "-e",
+            "const p=Bun.spawnSync([process.execPath,\"test\",\"--install=fallback\",\"mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.test.ts\"],{cwd:process.cwd(),stdout:\"pipe\",stderr:\"pipe\"});const output=new TextDecoder().decode(p.stdout)+new TextDecoder().decode(p.stderr);process.stdout.write(output);if(p.exitCode!==0)process.exit(p.exitCode||1);if(!/\\b[1-9]\\d*\\s+pass\\b/.test(output))throw new Error(\"No passing tests were observed\");"
+          ]
+        },
+        {
+          "argv": [
+            "mise",
+            "exec",
+            "--",
+            "node",
+            "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-36-comfy-director/artifacts/evidence/review-start-0004/integration-smoke.mjs"
+          ]
+        },
+        {
+          "argv": [
+            "mise",
+            "exec",
+            "--",
+            "bun",
+            "--install=fallback",
+            "mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+            "validate",
+            "--skill",
+            "mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director"
+          ]
+        },
+        {
+          "argv": [
+            "mise",
+            "exec",
+            "--",
+            "node",
+            "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-36-comfy-director/artifacts/evidence/fix-complete-0015/producer-roundtrip-smoke.mjs"
+          ]
+        }
+      ],
+      "non_actionable_warnings": [],
+      "diagnostics": [],
+      "canonical_state": "completed",
+      "checked_criteria": 6,
+      "decision": "complete",
+      "owner_pairs": [
+        {
+          "owner": "mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director",
+          "reviewed_tree": "455f84a265d157dfc28fe2f698a7f369ce942032",
+          "integrated_tree": "455f84a265d157dfc28fe2f698a7f369ce942032"
+        }
+      ],
+      "effective_checks": [
+        {
+          "argv": [
+            "mise",
+            "exec",
+            "--",
+            "bun",
+            "-e",
+            "const p=Bun.spawnSync([process.execPath,\"test\",\"--install=fallback\",\"mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.test.ts\"],{cwd:process.cwd(),stdout:\"pipe\",stderr:\"pipe\"});const output=new TextDecoder().decode(p.stdout)+new TextDecoder().decode(p.stderr);process.stdout.write(output);if(p.exitCode!==0)process.exit(p.exitCode||1);if(!/\\b[1-9]\\d*\\s+pass\\b/.test(output))throw new Error(\"No passing tests were observed\");"
+          ]
+        },
+        {
+          "argv": [
+            "mise",
+            "exec",
+            "--",
+            "node",
+            "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-36-comfy-director/artifacts/evidence/review-start-0004/integration-smoke.mjs"
+          ]
+        },
+        {
+          "argv": [
+            "mise",
+            "exec",
+            "--",
+            "bun",
+            "--install=fallback",
+            "mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+            "validate",
+            "--skill",
+            "mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director"
+          ]
+        },
+        {
+          "argv": [
+            "mise",
+            "exec",
+            "--",
+            "node",
+            "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-36-comfy-director/artifacts/evidence/fix-complete-0015/producer-roundtrip-smoke.mjs"
+          ]
+        }
+      ],
+      "reviewed_source_ref": "refs/worktree-reviews/27fbdcdad2d101404a369e7e1f2534c2e3016297",
+      "tracker_publication_commit": "7dfb337c051745babd931d133ece9fb7d8b37cc1",
+      "cleanup_observation_ref": "artifacts/evidence/finish-0019/cleanup-observation.json"
+    },
+    {
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-37-cloudflare-interchange.md",
+      "id": "skill-contract-manifests-37-cloudflare-interchange",
+      "terminal_ref": "workflows/skill-contract-manifests-37-cloudflare-interchange/events/finish-complete-0028.yaml",
+      "review_ref": "workflows/skill-contract-manifests-37-cloudflare-interchange/events/review-0019.yaml",
+      "source_commit": "558a75ea5a5e2e84fe309a1df6644dfc03448b36",
+      "source_tree": "027d59d034f6597db00ff49d6e61abe5dbb8e38d",
+      "merged_commit": "57d5d9e348c3bb27f4e0ed5640175ddde51447ad",
+      "merged_tree": "c5efc464e8bfb13c96bf14e312501fd46e5ee423",
+      "owner_scopes": [
+        "mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api"
+      ],
+      "checks": [
+        {
+          "argv": [
+            "python3",
+            "-B",
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            "mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/scripts",
+            "-p",
+            "test_interchange.py",
+            "-v"
+          ]
+        },
+        {
+          "argv": [
+            "mise",
+            "exec",
+            "--",
+            "bun",
+            "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-37-cloudflare-interchange/artifacts/evidence/start-complete-0003/offline-roundtrip-smoke.mjs",
+            "."
+          ]
+        },
+        {
+          "argv": [
+            "mise",
+            "exec",
+            "--",
+            "bun",
+            "--install=fallback",
+            "mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+            "validate",
+            "--skill",
+            "mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api"
+          ]
+        },
+        {
+          "argv": [
+            "mise",
+            "exec",
+            "--",
+            "bun",
+            "--install=fallback",
+            "mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+            "resolve",
+            "--skill",
+            "mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api",
+            "--contract",
+            "cloudflare-dns-csv/v1"
+          ]
+        },
+        {
+          "argv": [
+            "mise",
+            "exec",
+            "--",
+            "bun",
+            "--install=fallback",
+            "mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+            "resolve",
+            "--skill",
+            "mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api",
+            "--contract",
+            "cloudflare-redirect-csv/v1"
+          ]
+        },
+        {
+          "argv": [
+            "mise",
+            "exec",
+            "--",
+            "bun",
+            "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-37-cloudflare-interchange/artifacts/evidence/fix-complete-0009/native-dns-compatibility-smoke.mjs",
+            "."
+          ]
+        }
+      ],
+      "non_actionable_warnings": [],
+      "diagnostics": [],
+      "canonical_state": "completed",
+      "checked_criteria": 6,
+      "decision": "complete",
+      "owner_pairs": [
+        {
+          "owner": "mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api",
+          "reviewed_tree": "dee24616d81130780f5013954c16ba4cdd003115",
+          "integrated_tree": "dee24616d81130780f5013954c16ba4cdd003115"
+        }
+      ],
+      "effective_checks": [
+        {
+          "argv": [
+            "python3",
+            "-B",
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            "mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/scripts",
+            "-p",
+            "test_interchange.py",
+            "-v"
+          ]
+        },
+        {
+          "argv": [
+            "mise",
+            "exec",
+            "--",
+            "bun",
+            "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-37-cloudflare-interchange/artifacts/evidence/start-complete-0003/offline-roundtrip-smoke.mjs",
+            "."
+          ]
+        },
+        {
+          "argv": [
+            "mise",
+            "exec",
+            "--",
+            "bun",
+            "--install=fallback",
+            "mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+            "validate",
+            "--skill",
+            "mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api"
+          ]
+        },
+        {
+          "argv": [
+            "mise",
+            "exec",
+            "--",
+            "bun",
+            "--install=fallback",
+            "mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+            "resolve",
+            "--skill",
+            "mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api",
+            "--contract",
+            "cloudflare-dns-csv/v1"
+          ]
+        },
+        {
+          "argv": [
+            "mise",
+            "exec",
+            "--",
+            "bun",
+            "--install=fallback",
+            "mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+            "resolve",
+            "--skill",
+            "mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api",
+            "--contract",
+            "cloudflare-redirect-csv/v1"
+          ]
+        },
+        {
+          "argv": [
+            "mise",
+            "exec",
+            "--",
+            "bun",
+            "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-37-cloudflare-interchange/artifacts/evidence/fix-complete-0009/native-dns-compatibility-smoke.mjs",
+            "."
+          ]
+        }
+      ],
+      "reviewed_source_ref": "refs/worktree-reviews/558a75ea5a5e2e84fe309a1df6644dfc03448b36",
+      "tracker_publication_commit": "e8df1023056f35c626b5adfe2f72df12ae56a393",
+      "cleanup_observation_ref": "artifacts/evidence/finish-0021/cleanup-observation.json"
+    },
+    {
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-38-research-records.md",
+      "id": "skill-contract-manifests-38-research-records",
+      "terminal_ref": "workflows/skill-contract-manifests-38-research-records/events/finish-complete-0014.yaml",
+      "review_ref": "workflows/skill-contract-manifests-38-research-records/events/review-0005.yaml",
+      "source_commit": "0421504c90ef61102fe5b4b1fc32238802b9d714",
+      "source_tree": "2a8af3f5bd870a2910c750dd801b067647fc35d0",
+      "merged_commit": "dfb4dc2141b193b59ef646ad6ff89f00e1531d3d",
+      "merged_tree": "075cb3a1ee37704529d60a591e3cd0ebdbf390c1",
+      "owner_scopes": [
+        "mise/conf.d/devtools-agent/bundles/agent-core/skills/research"
+      ],
+      "checks": [
+        {
+          "argv": [
+            "mise",
+            "exec",
+            "--",
+            "bun",
+            "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-38-research-records/artifacts/evidence/start-complete-0003/integration-smoke.mjs"
+          ]
+        }
+      ],
+      "non_actionable_warnings": [],
+      "diagnostics": [],
+      "canonical_state": "completed",
+      "checked_criteria": 6,
+      "decision": "complete",
+      "owner_pairs": [
+        {
+          "owner": "mise/conf.d/devtools-agent/bundles/agent-core/skills/research",
+          "reviewed_tree": "539e482450cbfa0be9f7bd728e847d40e0c286f1",
+          "integrated_tree": "539e482450cbfa0be9f7bd728e847d40e0c286f1"
+        }
+      ],
+      "effective_checks": [
+        {
+          "argv": [
+            "mise",
+            "exec",
+            "--",
+            "bun",
+            "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-38-research-records/artifacts/evidence/start-complete-0003/integration-smoke.mjs"
+          ]
+        }
+      ],
+      "reviewed_source_ref": "refs/worktree-reviews/0421504c90ef61102fe5b4b1fc32238802b9d714",
+      "tracker_publication_commit": "01e25aa1de05788586f2c8153bc7cf352d285dd9",
+      "cleanup_observation_ref": "artifacts/evidence/finish-0007/cleanup-observation.json"
+    }
+  ],
+  "counts": {
+    "finished_tickets": 14,
+    "checked_acceptance_criteria": 82,
+    "scoped_test_and_real_cli_commands": 55,
+    "public_manifests_validated": 13,
+    "public_declarations_resolved": 40,
+    "total_passing_commands": 108,
+    "current_review_and_terminal_artifact_bindings_verified": 476,
+    "reconciled_reserved_phases": 65,
+    "remaining_authorised_phases": 25
+  },
+  "scope_limits": {
+    "ticket20": "Decision-only completion; ticket39 is not implemented.",
+    "runtime": "No live provider, Cloudflare, npm publication, topic research, hardware or personal-data mutation.",
+    "cleanup": "Approved filtered suites only. No unsafe hook, broad removal or raw signal."
+  },
+  "cleanup": {
+    "registered_run_records": 108,
+    "normal_run_records": 106,
+    "native_shutdown_confirmed": 105,
+    "pid_reuse_resolved": 1,
+    "empty_pre_resource_failures": 2,
+    "empty_failure_native_signal": "failed",
+    "empty_failure_native_shutdown": "unconfirmed",
+    "empty_failure_live_process_matches": 0,
+    "original_live_processes": 0,
+    "signals_sent": []
+  },
+  "owned_workspaces_absent": 33,
+  "owned_branches_absent": 33,
+  "owned_live_spaces_or_terminals": 0,
+  "outstanding_dispatches": [],
+  "active_owned_agents": [],
+  "recovery_actions": [],
+  "warnings": [
+    "Ticket 20 is decision-only. Ticket 39 remains outside this goal; no claim that parent ticket 18 is fully unblocked.",
+    "One non-actionable cleanup-only historical review diagnostic on ticket 29 is retained; only its exact-source accepted review authorises completion.",
+    "Seven historical child-observation run identity fields are explicitly clarified in coordinator-audit.json without changing original wire records.",
+    "Unrelated goal journal diagnostics leave global coordination inventory incomplete. This completion does not authorise a new phase, integration, foreign takeover or history repair.",
+    "Two failed empty pre-resource launch records remain failed/unconfirmed. One old PID was reused by a foreign process and was not signalled."
+  ],
+  "accounting": {
+    "session_id": "01a236ca-b378-7465-966c-27e5714167fc",
+    "observed_at": "2026-12-04T17:37:40.305Z",
+    "observed_tokens_used": 5047364,
+    "baseline_tokens_used": 137558,
+    "consumed_tokens": 4909806,
+    "approved_token_budget": null,
+    "remaining_tokens": null,
+    "token_limit_removed": true,
+    "baseline_preserved": true,
+    "source": "OMP goal get; observed snapshot, not a claimed final total"
+  },
+  "evidence": [
+    {
+      "kind": "artifact",
+      "ref": "artifacts/evidence/final-verification/commands.json",
+      "sha256": "b4b0eef5db7284577b90ea25a6fb71399ecec8b4e301362d0020676c39696014",
+      "bytes": 1064826,
+      "media_type": "application/json"
+    },
+    {
+      "kind": "artifact",
+      "ref": "artifacts/evidence/final-verification/review-and-terminal-bindings.json",
+      "sha256": "8c25c07e6c2626598a936744644b324ada95b12f0e60bac872f3979b6da7eb77",
+      "bytes": 207867,
+      "media_type": "application/json"
+    },
+    {
+      "kind": "artifact",
+      "ref": "artifacts/evidence/final-verification/resource-audit.json",
+      "sha256": "0729fdd25f6bc82d5cda4c60231fc42d052ca5755d2d56103e458a679174e699",
+      "bytes": 267097,
+      "media_type": "application/json"
+    },
+    {
+      "kind": "artifact",
+      "ref": "artifacts/evidence/final-verification/projection-audit.json",
+      "sha256": "c47a319a40fdfe59a459c92e6d1cb9d7e66284fb4268609621cfdb29c15329b6",
+      "bytes": 41135,
+      "media_type": "application/json"
+    },
+    {
+      "kind": "artifact",
+      "ref": "artifacts/evidence/final-verification/coordinator-audit.json",
+      "sha256": "9fd7b7ba70ff9b9f0d4d71c73c46b357eae42c69565db587f5c47dce8b14d935",
+      "bytes": 115342,
+      "media_type": "application/json"
+    },
+    {
+      "kind": "artifact",
+      "ref": "artifacts/evidence/final-verification/canonical-inspections.json",
+      "sha256": "a84df3d118fe978e79f40c06c945bf3d5663335d6ee57159415ad8310ccd7230",
+      "bytes": 585176,
+      "media_type": "application/json"
+    }
+  ],
+  "publication": {
+    "source_remote": "origin",
+    "source_branch": "master",
+    "source_observed_commit": "fb45a31c687eff732d863a5c4d2e4d9c9682cfc2",
+    "final_metadata": "This verification, reconciled current views and coordinator completion checkpoint are published together. The human delivery names the resulting metadata commit; no self-referential hash is fabricated."
+  }
+}

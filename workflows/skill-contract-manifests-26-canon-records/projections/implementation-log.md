@@ -1,71 +1,126 @@
-# Implementation log
+# Adopt contracts in canon source records — implementation log
 
-## implementation-0002
-Source commit: ea1bf1cb80b20d16ddaa1cb9b59798aefac1983b. Source tree: 04b4ea27a22a022e6e2bfa2dd9790fa4cbc7e9e3.
+Current state: FINISHED. This projection summarises immutable receipts; phase lifecycle completion is not independent acceptance.
 
-[Implementation receipt](../events/implementation-0002.yaml) follows [start-0001](../events/start-0001.yaml).
+## Implementation and fix history
 
-Delivered owner contracts, validators, historical readers, exclusive creation, conflict checking and safe commentary append. The existing commit hook also updated writing bundle metadata.
+### implementation-0002
 
-### Changed files
-- mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json
-- mise/conf.d/devtools-agent/bundles/writing/.claude-plugin/plugin.json
-- mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward/SKILL.md
-- mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward/contracts.json
-- mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward/examples/current-conflict.md
-- mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward/examples/current-source.md
-- mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward/examples/historical-conflict.md
-- mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward/examples/historical-source.md
-- mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward/examples/other-source.md
-- mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward/references/canon-reconciliation-v1.schema.json
-- mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward/references/canon-reconciliation-v2.schema.json
-- mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward/references/canon-source-record-v1.schema.json
-- mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward/references/canon-source-record-v2.schema.json
-- mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward/references/contracts.md
-- mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward/scripts/owner.ts
-- mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward/scripts/records.test.ts
-- mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward/scripts/records.ts
-- mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward/scripts/router.ts
+- Result: [workflows/skill-contract-manifests-26-canon-records/events/implementation-0002.yaml](../events/implementation-0002.yaml)
+- Parent: [workflows/skill-contract-manifests-26-canon-records/events/start-0001.yaml](../events/start-0001.yaml)
+- Recorded lifecycle status: `completed`
+- Source: `ea1bf1cb80b20d16ddaa1cb9b59798aefac1983b`; tree: `04b4ea27a22a022e6e2bfa2dd9790fa4cbc7e9e3`
 
-### Validation
-All 25 CLI operations met their expected outcomes. Eight behavioral tests passed with 46 assertions. Source was clean.
+Added owner source-record and reconciliation contracts, current content validators, read-only historical readers, exclusive creation, citation-resolving conflict checks and shared-safe append-only commentary. Updated examples and guidance. No historical conversion is declared.
 
-- [Command and source identities](../artifacts/evidence/implementation-0002/validation.json)
-- [Full CLI transcript](../artifacts/evidence/implementation-0002/cli-transcript.json)
-- [Full test log](../artifacts/evidence/implementation-0002/tests.log)
-- [Draft snapshot](../artifacts/snapshots/pr-draft-implementation-0002.md)
+#### Changed files
 
-### Unresolved questions
-None. Parent review and integration are pending. No review or fix has run.
+- `mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json`
+- `mise/conf.d/devtools-agent/bundles/writing/.claude-plugin/plugin.json`
+- `mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward/SKILL.md`
+- `mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward/contracts.json`
+- `mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward/examples/current-conflict.md`
+- `mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward/examples/current-source.md`
+- `mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward/examples/historical-conflict.md`
+- `mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward/examples/historical-source.md`
+- `mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward/examples/other-source.md`
+- `mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward/references/canon-reconciliation-v1.schema.json`
+- `mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward/references/canon-reconciliation-v2.schema.json`
+- `mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward/references/canon-source-record-v1.schema.json`
+- `mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward/references/canon-source-record-v2.schema.json`
+- `mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward/references/contracts.md`
+- `mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward/scripts/owner.ts`
+- `mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward/scripts/records.test.ts`
+- `mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward/scripts/records.ts`
+- `mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward/scripts/router.ts`
 
-## Independent review review-0005
+#### Validation
 
-[Immutable review](../artifacts/reviews/review-review-0005.md): FAILURE for the implementation source; S1, SPEC-1 and SPEC-2.
+Recorded validation rows: 3. Exit observations (not reclassified as acceptance):
 
-## Fix fix-0008
+| Recorded exit and expectation | Rows |
+|---|---:|
+| observed 0, expected not declared | 3 |
 
-Source commit: 394a4d98d2a170db1c884c145d4d8bd8d5362b64. Source tree: 58f29cf94623c4c3902f570a388a2c62f06fceb1.
+- [artifacts/evidence/implementation-0002/smoke.log](../artifacts/evidence/implementation-0002/smoke.log)
+- [artifacts/evidence/implementation-0002/tests.log](../artifacts/evidence/implementation-0002/tests.log)
+- [artifacts/evidence/implementation-0002/clean.log](../artifacts/evidence/implementation-0002/clean.log)
 
-Resolved S1 and SPEC-1 by projecting declared claim fields. Resolved SPEC-2 by rejecting the obsolete schema field in the parser used by readers, detection and the shared owner adapter. Stored extensions and authored text remain unchanged.
+- [artifacts/evidence/implementation-0002/approved-owner-requests.json](../artifacts/evidence/implementation-0002/approved-owner-requests.json)
+- [artifacts/evidence/implementation-0002/smoke.ts](../artifacts/evidence/implementation-0002/smoke.ts)
+- [artifacts/evidence/implementation-0002/cli-transcript.json](../artifacts/evidence/implementation-0002/cli-transcript.json)
+- [artifacts/evidence/implementation-0002/smoke.log](../artifacts/evidence/implementation-0002/smoke.log)
+- [artifacts/evidence/implementation-0002/tests.log](../artifacts/evidence/implementation-0002/tests.log)
+- [artifacts/evidence/implementation-0002/clean.log](../artifacts/evidence/implementation-0002/clean.log)
+- [artifacts/evidence/implementation-0002/validation.json](../artifacts/evidence/implementation-0002/validation.json)
+- [artifacts/evidence/implementation-0002/consumer-boundaries.json](../artifacts/evidence/implementation-0002/consumer-boundaries.json)
+- [artifacts/evidence/implementation-0002/changed-files.json](../artifacts/evidence/implementation-0002/changed-files.json)
+- [artifacts/evidence/implementation-0002/hook-metadata.json](../artifacts/evidence/implementation-0002/hook-metadata.json)
+- [artifacts/evidence/implementation-0002/session-identity.json](../artifacts/evidence/implementation-0002/session-identity.json)
+- [artifacts/snapshots/pr-draft-implementation-0002.md](../artifacts/snapshots/pr-draft-implementation-0002.md)
 
-### Changed files
-- mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json
-- mise/conf.d/devtools-agent/bundles/writing/.claude-plugin/plugin.json
-- mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward/references/contracts.md
-- mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward/scripts/records.test.ts
-- mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward/scripts/records.ts
+#### Questions recorded at this phase
 
-### Validation
-Both new regressions failed before the fix. The committed source passes 10 tests with 107 assertions. Thirty source-bound commands exercise current creation, authorised commentary, conflict attribution, historical readers, mixed and malformed identities, the direct shared upgrade adapter and all public contract declarations. Refused mutations preserve bytes. Isolated fixtures were removed.
+None recorded.
 
-- [Validation metadata](../artifacts/evidence/fix-0008/validation.json)
-- [Full commands and logs](../artifacts/evidence/fix-0008/commands.json)
-- [Failing-before regression log](../artifacts/evidence/fix-0008/red.log)
-- [Byte checks](../artifacts/evidence/fix-0008/byte-checks.json)
-- [Hook metadata](../artifacts/evidence/fix-0008/hook-metadata.log)
-- [Consumed review](../events/review-0005.yaml)
-- [Fix authorization](../events/fix-start-0007.yaml)
-- [Fix result](../events/fix-0008.yaml)
+### fix-0008
 
-### Open questions
-None. Fresh independent review is required. No merge, push or tracker completion was performed.
+- Result: [workflows/skill-contract-manifests-26-canon-records/events/fix-0008.yaml](../events/fix-0008.yaml)
+- Parent: [workflows/skill-contract-manifests-26-canon-records/events/fix-start-0007.yaml](../events/fix-start-0007.yaml)
+- Recorded lifecycle status: `completed`
+- Source: `394a4d98d2a170db1c884c145d4d8bd8d5362b64`; tree: `58f29cf94623c4c3902f570a388a2c62f06fceb1`
+
+Project only declared claim fields into conflict reports; preserve resolved citation and source attribution. Reject obsolete schema identity in the common parser before reader, legacy detection and shared mutation interpretation. Keep stored extensions and authored bytes intact.
+
+#### Changed files
+
+- `mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json`
+- `mise/conf.d/devtools-agent/bundles/writing/.claude-plugin/plugin.json`
+- `mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward/references/contracts.md`
+- `mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward/scripts/records.test.ts`
+- `mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward/scripts/records.ts`
+
+#### Validation
+
+Recorded validation rows: 12. Exit observations (not reclassified as acceptance):
+
+| Recorded exit and expectation | Rows |
+|---|---:|
+| observed 0, expected not declared | 12 |
+
+- [artifacts/evidence/fix-0008/commands.json](../artifacts/evidence/fix-0008/commands.json)
+
+- [artifacts/reviews/review-review-0005.md](../artifacts/reviews/review-review-0005.md)
+- [artifacts/evidence/fix-0008/byte-checks.json](../artifacts/evidence/fix-0008/byte-checks.json)
+- [artifacts/evidence/fix-0008/changed-files.json](../artifacts/evidence/fix-0008/changed-files.json)
+- [artifacts/evidence/fix-0008/commands-precommit.json](../artifacts/evidence/fix-0008/commands-precommit.json)
+- [artifacts/evidence/fix-0008/commands.json](../artifacts/evidence/fix-0008/commands.json)
+- [artifacts/evidence/fix-0008/green.log](../artifacts/evidence/fix-0008/green.log)
+- [artifacts/evidence/fix-0008/hook-metadata.log](../artifacts/evidence/fix-0008/hook-metadata.log)
+- [artifacts/evidence/fix-0008/red.log](../artifacts/evidence/fix-0008/red.log)
+- [artifacts/evidence/fix-0008/smoke-attempt-1.json](../artifacts/evidence/fix-0008/smoke-attempt-1.json)
+- [artifacts/evidence/fix-0008/validation.json](../artifacts/evidence/fix-0008/validation.json)
+- [artifacts/snapshots/pr-draft-fix-0008.md](../artifacts/snapshots/pr-draft-fix-0008.md)
+
+#### Questions recorded at this phase
+
+None recorded.
+
+## Independent review history
+
+- [review-0005](../events/review-0005.yaml): recorded **FAILURE**, source `ea1bf1cb80b20d16ddaa1cb9b59798aefac1983b` / tree `04b4ea27a22a022e6e2bfa2dd9790fa4cbc7e9e3`; historical result, not current acceptance.
+- [artifacts/reviews/review-review-0005.md](../artifacts/reviews/review-review-0005.md)
+- [artifacts/evidence/review-0005/commands.json](../artifacts/evidence/review-0005/commands.json)
+
+- [review-0011](../events/review-0011.yaml): recorded **SUCCESS**, source `394a4d98d2a170db1c884c145d4d8bd8d5362b64` / tree `58f29cf94623c4c3902f570a388a2c62f06fceb1`; current accepted review.
+- [artifacts/reviews/review-review-0011.md](../artifacts/reviews/review-review-0011.md)
+- [artifacts/evidence/review-0011/commands.json](../artifacts/evidence/review-0011/commands.json)
+- [artifacts/evidence/review-0011/shutdown.json](../artifacts/evidence/review-0011/shutdown.json)
+
+## Current acceptance and publication
+
+[workflows/skill-contract-manifests-26-canon-records/events/review-0011.yaml](../events/review-0011.yaml) records SUCCESS for `394a4d98d2a170db1c884c145d4d8bd8d5362b64` / `58f29cf94623c4c3902f570a388a2c62f06fceb1`. [workflows/skill-contract-manifests-26-canon-records/events/finish-complete-0020.yaml](../events/finish-complete-0020.yaml) records terminal FINISHED. Final combined command evidence: [workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/artifacts/evidence/final-verification/commands.json](../../../workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/artifacts/evidence/final-verification/commands.json).
+
+## Unresolved questions
+
+None within the approved ticket. Only the named owner and its consumed record boundaries are included. Ordinary prose and opaque assets remain exempt. Historical acceptance does not imply an authorised upgrade. Earlier phase questions and failed acceptance attempts above remain historical.

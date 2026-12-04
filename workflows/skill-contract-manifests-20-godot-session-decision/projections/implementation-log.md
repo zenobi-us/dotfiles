@@ -1,33 +1,107 @@
-# Godot decision implementation log
+# Resolve the Godot mentor restoration mismatch — implementation log
 
-## Phase history
+Current state: FINISHED. This projection summarises immutable receipts; phase lifecycle completion is not independent acceptance.
 
-[start-0001](../events/start-0001.yaml) authorized this research phase.
-[implementation-0002](../events/implementation-0002.yaml) records a blocked result.
-The source commit remains `64b00cbd2b05f5a2971ad04c3e50cbbd8dfaf825` and the source tree remains `ccaf77fcb9e29a9a780efdc4bad9da837975a0db`.
-No source file changed. The phase produced only workflow artifacts and generated views.
+## Implementation and fix history
 
-## Validation
+### implementation-0002
 
-The [full probe evidence](../artifacts/evidence/implementation-0002/hook-probe.json) contains exact commands, outputs, and file-preservation checks.
-The [runtime fallback evidence](../artifacts/evidence/implementation-0002/hook-probe-no-bun-version.json) records the unavailable Bun-version effect.
-Both runs passed their fixture-preservation assertions. Neither run proves native host context consumption.
+- Result: [workflows/skill-contract-manifests-20-godot-session-decision/events/implementation-0002.yaml](../events/implementation-0002.yaml)
+- Parent: [workflows/skill-contract-manifests-20-godot-session-decision/events/start-0001.yaml](../events/start-0001.yaml)
+- Recorded lifecycle status: `blocked`
+- Source: `64b00cbd2b05f5a2971ad04c3e50cbbd8dfaf825`; tree: `ccaf77fcb9e29a9a780efdc4bad9da837975a0db`
 
-## Unresolved question
+Research and executable evidence complete. Registered TypeScript restoration promise is false: direct execution lacks permission; Bun invocation silently exits because the card root is wrong, and code has no mentor reader. Shell restores its mentor card with Bun configured. Policy remains unapproved. No source or personal preference changed.
 
-Which policy do you approve: A, add read-only TypeScript mentor restoration in a separate scoped ticket; or B, correct documentation only?
+#### Changed files
 
-The [research report](../artifacts/evidence/implementation-0002/research-report.md) contains the alternatives and proposed acceptance checks.
-No operator approval was inferred. No follow-up ticket or restoration implementation was produced.
+No source-phase Git delta. Decision/publication artifacts remain separate from a product-code change.
 
+#### Validation
 
-## Resolved decision: implementation-0007
+Recorded validation rows: 1. Exit observations (not reclassified as acceptance):
 
-[Approval 0004](../events/operator-approval-0004.yaml) records the operator answer: **Correct documentation only**.
-[Approval 0005](../events/operator-approval-0005.yaml) authorized fresh-session finalization under [start-0006](../events/start-0006.yaml).
-The earlier unresolved question above is retained phase history, not the current decision state.
-The [documentation follow-up](../../../tracker/tickets/skill-contract-manifests-39-godot-session-docs.md) owns source edits; this decision phase changes no source or preferences.
-All four decision acceptance boxes are checked. Ticket status remains claimed.
-[Verification](../artifacts/evidence/implementation-0007/finalization-verification.md) confirms nine original artifact checksums, the decision checksum, clean original source and two successful ticket schema checks.
-[Snapshot](../artifacts/snapshots/pr-draft-implementation-0007.md) records the completed decision deliverable. Original blocked result and research evidence remain unchanged.
+| Recorded exit and expectation | Rows |
+|---|---:|
+| observed 0, expected not declared | 1 |
 
+- [artifacts/evidence/implementation-0002/hook-probe.json](../artifacts/evidence/implementation-0002/hook-probe.json)
+
+- [artifacts/evidence/implementation-0002/hook-probe-no-bun-version.json](../artifacts/evidence/implementation-0002/hook-probe-no-bun-version.json)
+- [artifacts/evidence/implementation-0002/hook-probe-no-bun-version.py](../artifacts/evidence/implementation-0002/hook-probe-no-bun-version.py)
+- [artifacts/evidence/implementation-0002/hook-probe.json](../artifacts/evidence/implementation-0002/hook-probe.json)
+- [artifacts/evidence/implementation-0002/hook-probe.py](../artifacts/evidence/implementation-0002/hook-probe.py)
+- [artifacts/evidence/implementation-0002/research-report.md](../artifacts/evidence/implementation-0002/research-report.md)
+- [artifacts/evidence/implementation-0002/resources.json](../artifacts/evidence/implementation-0002/resources.json)
+- [artifacts/evidence/implementation-0002/run-command.json](../artifacts/evidence/implementation-0002/run-command.json)
+- [artifacts/evidence/implementation-0002/source-inventory.json](../artifacts/evidence/implementation-0002/source-inventory.json)
+- [artifacts/snapshots/pr-draft-implementation-0002.md](../artifacts/snapshots/pr-draft-implementation-0002.md)
+
+#### Questions recorded at this phase
+
+- Which policy do you approve: A, add read-only TypeScript mentor restoration in a separate scoped ticket; or B, correct documentation only?
+
+### implementation-0007
+
+- Result: [workflows/skill-contract-manifests-20-godot-session-decision/events/implementation-0007.yaml](../events/implementation-0007.yaml)
+- Parent: [workflows/skill-contract-manifests-20-godot-session-decision/events/start-0006.yaml](../events/start-0006.yaml)
+- Recorded lifecycle status: `completed`
+- Source: `64b00cbd2b05f5a2971ad04c3e50cbbd8dfaf825`; tree: `ccaf77fcb9e29a9a780efdc4bad9da837975a0db`
+
+Resolved decision only: operator approved documentation correction; follow-up 39 owns source documentation work. Verified retained evidence, exact answer, four checked acceptance boxes, follow-up schema/membership and original clean source. No hooks, preferences, permissions, shell behavior or source changed.
+
+#### Changed files
+
+No source-phase Git delta. Decision/publication artifacts remain separate from a product-code change.
+
+#### Validation
+
+Recorded validation rows: 1. Exit observations (not reclassified as acceptance):
+
+| Recorded exit and expectation | Rows |
+|---|---:|
+| observed 0, expected not declared | 1 |
+
+- [artifacts/evidence/implementation-0002/hook-probe.json](../artifacts/evidence/implementation-0002/hook-probe.json)
+
+- [artifacts/evidence/implementation-0002/operator-decision-documentation-only-0002.md](../artifacts/evidence/implementation-0002/operator-decision-documentation-only-0002.md)
+- [artifacts/evidence/implementation-0002/hook-probe-no-bun-version.json](../artifacts/evidence/implementation-0002/hook-probe-no-bun-version.json)
+- [artifacts/evidence/implementation-0002/hook-probe-no-bun-version.py](../artifacts/evidence/implementation-0002/hook-probe-no-bun-version.py)
+- [artifacts/evidence/implementation-0002/hook-probe.json](../artifacts/evidence/implementation-0002/hook-probe.json)
+- [artifacts/evidence/implementation-0002/hook-probe.py](../artifacts/evidence/implementation-0002/hook-probe.py)
+- [artifacts/evidence/implementation-0002/research-report.md](../artifacts/evidence/implementation-0002/research-report.md)
+- [artifacts/evidence/implementation-0002/resources.json](../artifacts/evidence/implementation-0002/resources.json)
+- [artifacts/evidence/implementation-0002/run-command.json](../artifacts/evidence/implementation-0002/run-command.json)
+- [artifacts/evidence/implementation-0002/source-inventory.json](../artifacts/evidence/implementation-0002/source-inventory.json)
+- [artifacts/snapshots/pr-draft-implementation-0002.md](../artifacts/snapshots/pr-draft-implementation-0002.md)
+- [artifacts/snapshots/pr-draft-implementation-0007.md](../artifacts/snapshots/pr-draft-implementation-0007.md)
+- [artifacts/evidence/implementation-0007/finalization-verification.md](../artifacts/evidence/implementation-0007/finalization-verification.md)
+
+#### Questions recorded at this phase
+
+None recorded.
+
+## Independent review history
+
+- [review-0010](../events/review-0010.yaml): recorded **SUCCESS**, source `64b00cbd2b05f5a2971ad04c3e50cbbd8dfaf825` / tree `ccaf77fcb9e29a9a780efdc4bad9da837975a0db`; current accepted review.
+- [artifacts/evidence/implementation-0002/operator-decision-documentation-only-0002.md](../artifacts/evidence/implementation-0002/operator-decision-documentation-only-0002.md)
+- [artifacts/evidence/implementation-0002/hook-probe-no-bun-version.json](../artifacts/evidence/implementation-0002/hook-probe-no-bun-version.json)
+- [artifacts/evidence/implementation-0002/hook-probe-no-bun-version.py](../artifacts/evidence/implementation-0002/hook-probe-no-bun-version.py)
+- [artifacts/evidence/implementation-0002/hook-probe.json](../artifacts/evidence/implementation-0002/hook-probe.json)
+- [artifacts/evidence/implementation-0002/hook-probe.py](../artifacts/evidence/implementation-0002/hook-probe.py)
+- [artifacts/evidence/implementation-0002/research-report.md](../artifacts/evidence/implementation-0002/research-report.md)
+- [artifacts/evidence/implementation-0002/resources.json](../artifacts/evidence/implementation-0002/resources.json)
+- [artifacts/evidence/implementation-0002/run-command.json](../artifacts/evidence/implementation-0002/run-command.json)
+- [artifacts/evidence/implementation-0002/source-inventory.json](../artifacts/evidence/implementation-0002/source-inventory.json)
+- [artifacts/snapshots/pr-draft-implementation-0002.md](../artifacts/snapshots/pr-draft-implementation-0002.md)
+- [artifacts/snapshots/pr-draft-implementation-0007.md](../artifacts/snapshots/pr-draft-implementation-0007.md)
+- [artifacts/evidence/implementation-0007/finalization-verification.md](../artifacts/evidence/implementation-0007/finalization-verification.md)
+- [artifacts/reviews/review-review-0010.md](../artifacts/reviews/review-review-0010.md)
+
+## Current acceptance and publication
+
+[workflows/skill-contract-manifests-20-godot-session-decision/events/review-0010.yaml](../events/review-0010.yaml) records SUCCESS for `64b00cbd2b05f5a2971ad04c3e50cbbd8dfaf825` / `ccaf77fcb9e29a9a780efdc4bad9da837975a0db`. [workflows/skill-contract-manifests-20-godot-session-decision/events/finish-finished-0018.yaml](../events/finish-finished-0018.yaml) records terminal FINISHED. Final combined command evidence: [workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/artifacts/evidence/final-verification/commands.json](../../../workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/artifacts/evidence/final-verification/commands.json).
+
+## Unresolved questions
+
+None within the approved ticket. Decision-only: the approved documentation-only follow-up is ticket 39. No mentor restoration or hook change was implemented. Ticket 39 remains separate and unexecuted. Earlier phase questions and failed acceptance attempts above remain historical.

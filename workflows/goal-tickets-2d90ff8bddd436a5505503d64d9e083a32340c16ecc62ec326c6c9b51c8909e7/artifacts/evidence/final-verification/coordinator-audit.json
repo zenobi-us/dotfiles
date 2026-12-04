@@ -1,0 +1,1799 @@
+{
+  "run_id": "manifests-blockers-20261203-01a236ca",
+  "frozen_ticket_refs": [
+    "tracker/tickets/skill-contract-manifests-20-godot-session-decision.md",
+    "tracker/tickets/skill-contract-manifests-26-canon-records.md",
+    "tracker/tickets/skill-contract-manifests-27-character-records.md",
+    "tracker/tickets/skill-contract-manifests-28-continuity-records.md",
+    "tracker/tickets/skill-contract-manifests-29-faction-records.md",
+    "tracker/tickets/skill-contract-manifests-30-narrative-workspace.md",
+    "tracker/tickets/skill-contract-manifests-31-story-records.md",
+    "tracker/tickets/skill-contract-manifests-32-world-records.md",
+    "tracker/tickets/skill-contract-manifests-33-cleanup-records.md",
+    "tracker/tickets/skill-contract-manifests-34-pr-results.md",
+    "tracker/tickets/skill-contract-manifests-35-release-metadata.md",
+    "tracker/tickets/skill-contract-manifests-36-comfy-director.md",
+    "tracker/tickets/skill-contract-manifests-37-cloudflare-interchange.md",
+    "tracker/tickets/skill-contract-manifests-38-research-records.md"
+  ],
+  "event_count_before_completion": 220,
+  "event_ids_unique": true,
+  "parent_chain_issues": [],
+  "dispatches_consumed": 65,
+  "remaining_dispatches": 25,
+  "phase_dispatch_limit": 90,
+  "per_ticket_fix_limit": null,
+  "token_budget": null,
+  "concurrency": 1,
+  "limits_renewal_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/limits-renewed-0036.yaml",
+  "reservations": [
+    {
+      "reservation_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0002.yaml",
+      "phase": "start",
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-26-canon-records.md",
+      "reconciliation_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reconciled-0006.yaml",
+      "complete_receipt_ref": "workflows/skill-contract-manifests-26-canon-records/events/start-complete-0003.yaml",
+      "status": "completed"
+    },
+    {
+      "reservation_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0007.yaml",
+      "phase": "review",
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-26-canon-records.md",
+      "reconciliation_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reconciled-0009.yaml",
+      "complete_receipt_ref": "workflows/skill-contract-manifests-26-canon-records/events/review-complete-0006.yaml",
+      "status": "completed"
+    },
+    {
+      "reservation_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0010.yaml",
+      "phase": "fix",
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-26-canon-records.md",
+      "reconciliation_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reconciled-0012.yaml",
+      "complete_receipt_ref": "workflows/skill-contract-manifests-26-canon-records/events/fix-complete-0009.yaml",
+      "status": "completed"
+    },
+    {
+      "reservation_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0013.yaml",
+      "phase": "review",
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-26-canon-records.md",
+      "reconciliation_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reconciled-0015.yaml",
+      "complete_receipt_ref": "workflows/skill-contract-manifests-26-canon-records/events/review-complete-0012.yaml",
+      "status": "completed"
+    },
+    {
+      "reservation_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0017.yaml",
+      "phase": "finish",
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-26-canon-records.md",
+      "reconciliation_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reconciled-0019.yaml",
+      "complete_receipt_ref": "workflows/skill-contract-manifests-26-canon-records/events/finish-complete-0020.yaml",
+      "status": "FINISHED"
+    },
+    {
+      "reservation_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0020.yaml",
+      "phase": "start",
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-27-character-records.md",
+      "reconciliation_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reconciled-0022.yaml",
+      "complete_receipt_ref": "workflows/skill-contract-manifests-27-character-records/events/start-complete-0003.yaml",
+      "status": "completed"
+    },
+    {
+      "reservation_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0023.yaml",
+      "phase": "review",
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-27-character-records.md",
+      "reconciliation_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reconciled-0025.yaml",
+      "complete_receipt_ref": "workflows/skill-contract-manifests-27-character-records/events/review-complete-0006.yaml",
+      "status": "completed"
+    },
+    {
+      "reservation_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0026.yaml",
+      "phase": "fix",
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-27-character-records.md",
+      "reconciliation_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reconciled-0028.yaml",
+      "complete_receipt_ref": "workflows/skill-contract-manifests-27-character-records/events/fix-complete-0009.yaml",
+      "status": "completed"
+    },
+    {
+      "reservation_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0029.yaml",
+      "phase": "review",
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-27-character-records.md",
+      "reconciliation_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reconciled-0031.yaml",
+      "complete_receipt_ref": "workflows/skill-contract-manifests-27-character-records/events/review-complete-0012.yaml",
+      "status": "completed"
+    },
+    {
+      "reservation_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0032.yaml",
+      "phase": "finish",
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-27-character-records.md",
+      "reconciliation_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reconciled-0034.yaml",
+      "complete_receipt_ref": "workflows/skill-contract-manifests-27-character-records/events/finish-complete-0020.yaml",
+      "status": "FINISHED"
+    },
+    {
+      "reservation_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0037.yaml",
+      "phase": "start",
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-28-continuity-records.md",
+      "reconciliation_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reconciled-0039.yaml",
+      "complete_receipt_ref": "workflows/skill-contract-manifests-28-continuity-records/events/start-complete-0003.yaml",
+      "status": "completed"
+    },
+    {
+      "reservation_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0040.yaml",
+      "phase": "review",
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-28-continuity-records.md",
+      "reconciliation_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reconciled-0042.yaml",
+      "complete_receipt_ref": "workflows/skill-contract-manifests-28-continuity-records/events/review-complete-0006.yaml",
+      "status": "completed"
+    },
+    {
+      "reservation_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0043.yaml",
+      "phase": "fix",
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-28-continuity-records.md",
+      "reconciliation_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reconciled-0045.yaml",
+      "complete_receipt_ref": "workflows/skill-contract-manifests-28-continuity-records/events/fix-complete-0009.yaml",
+      "status": "completed"
+    },
+    {
+      "reservation_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0046.yaml",
+      "phase": "review",
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-28-continuity-records.md",
+      "reconciliation_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reconciled-0048.yaml",
+      "complete_receipt_ref": "workflows/skill-contract-manifests-28-continuity-records/events/review-complete-0012.yaml",
+      "status": "completed"
+    },
+    {
+      "reservation_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0049.yaml",
+      "phase": "finish",
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-28-continuity-records.md",
+      "reconciliation_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reconciled-0051.yaml",
+      "complete_receipt_ref": "workflows/skill-contract-manifests-28-continuity-records/events/finish-complete-0020.yaml",
+      "status": "FINISHED"
+    },
+    {
+      "reservation_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0052.yaml",
+      "phase": "start",
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-29-faction-records.md",
+      "reconciliation_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reconciled-0054.yaml",
+      "complete_receipt_ref": "workflows/skill-contract-manifests-29-faction-records/events/start-complete-0003.yaml",
+      "status": "completed"
+    },
+    {
+      "reservation_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0055.yaml",
+      "phase": "review",
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-29-faction-records.md",
+      "reconciliation_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reconciled-0057.yaml",
+      "complete_receipt_ref": "workflows/skill-contract-manifests-29-faction-records/events/review-complete-0006.yaml",
+      "status": "completed"
+    },
+    {
+      "reservation_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0058.yaml",
+      "phase": "fix",
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-29-faction-records.md",
+      "reconciliation_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reconciled-0060.yaml",
+      "complete_receipt_ref": "workflows/skill-contract-manifests-29-faction-records/events/fix-complete-0009.yaml",
+      "status": "completed"
+    },
+    {
+      "reservation_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0061.yaml",
+      "phase": "review",
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-29-faction-records.md",
+      "reconciliation_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reconciled-0064.yaml",
+      "complete_receipt_ref": "workflows/skill-contract-manifests-29-faction-records/events/review-complete-0012.yaml",
+      "status": "completed"
+    },
+    {
+      "reservation_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0068.yaml",
+      "phase": "finish",
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-29-faction-records.md",
+      "reconciliation_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reconciled-0070.yaml",
+      "complete_receipt_ref": "workflows/skill-contract-manifests-29-faction-records/events/finish-complete-0023.yaml",
+      "status": "FINISHED"
+    },
+    {
+      "reservation_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0071.yaml",
+      "phase": "start",
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-30-narrative-workspace.md",
+      "reconciliation_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reconciled-0075.yaml",
+      "complete_receipt_ref": "workflows/skill-contract-manifests-30-narrative-workspace/events/start-complete-0003.yaml",
+      "status": "completed"
+    },
+    {
+      "reservation_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0076.yaml",
+      "phase": "review",
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-30-narrative-workspace.md",
+      "reconciliation_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reconciled-0078.yaml",
+      "complete_receipt_ref": "workflows/skill-contract-manifests-30-narrative-workspace/events/review-complete-0006.yaml",
+      "status": "completed"
+    },
+    {
+      "reservation_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0079.yaml",
+      "phase": "fix",
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-30-narrative-workspace.md",
+      "reconciliation_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reconciled-0081.yaml",
+      "complete_receipt_ref": "workflows/skill-contract-manifests-30-narrative-workspace/events/fix-complete-0009.yaml",
+      "status": "completed"
+    },
+    {
+      "reservation_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0082.yaml",
+      "phase": "review",
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-30-narrative-workspace.md",
+      "reconciliation_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reconciled-0084.yaml",
+      "complete_receipt_ref": "workflows/skill-contract-manifests-30-narrative-workspace/events/review-complete-0012.yaml",
+      "status": "completed"
+    },
+    {
+      "reservation_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0085.yaml",
+      "phase": "finish",
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-30-narrative-workspace.md",
+      "reconciliation_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reconciled-0089.yaml",
+      "complete_receipt_ref": "workflows/skill-contract-manifests-30-narrative-workspace/events/finish-complete-0022.yaml",
+      "status": "FINISHED"
+    },
+    {
+      "reservation_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0090.yaml",
+      "phase": "start",
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-31-story-records.md",
+      "reconciliation_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reconciled-0092.yaml",
+      "complete_receipt_ref": "workflows/skill-contract-manifests-31-story-records/events/start-complete-0003.yaml",
+      "status": "completed"
+    },
+    {
+      "reservation_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0093.yaml",
+      "phase": "review",
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-31-story-records.md",
+      "reconciliation_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reconciled-0095.yaml",
+      "complete_receipt_ref": "workflows/skill-contract-manifests-31-story-records/events/review-complete-0006.yaml",
+      "status": "completed"
+    },
+    {
+      "reservation_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0096.yaml",
+      "phase": "finish",
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-31-story-records.md",
+      "reconciliation_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reconciled-0098.yaml",
+      "complete_receipt_ref": "workflows/skill-contract-manifests-31-story-records/events/finish-complete-0014.yaml",
+      "status": "FINISHED"
+    },
+    {
+      "reservation_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0099.yaml",
+      "phase": "start",
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-32-world-records.md",
+      "reconciliation_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reconciled-0101.yaml",
+      "complete_receipt_ref": "workflows/skill-contract-manifests-32-world-records/events/start-complete-0003.yaml",
+      "status": "completed"
+    },
+    {
+      "reservation_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0102.yaml",
+      "phase": "review",
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-32-world-records.md",
+      "reconciliation_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reconciled-0104.yaml",
+      "complete_receipt_ref": "workflows/skill-contract-manifests-32-world-records/events/review-complete-0006.yaml",
+      "status": "completed"
+    },
+    {
+      "reservation_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0105.yaml",
+      "phase": "finish",
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-32-world-records.md",
+      "reconciliation_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reconciled-0107.yaml",
+      "complete_receipt_ref": "workflows/skill-contract-manifests-32-world-records/events/finish-complete-0014.yaml",
+      "status": "FINISHED"
+    },
+    {
+      "reservation_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0108.yaml",
+      "phase": "start",
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-33-cleanup-records.md",
+      "reconciliation_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reconciled-0110.yaml",
+      "complete_receipt_ref": "workflows/skill-contract-manifests-33-cleanup-records/events/start-complete-0003.yaml",
+      "status": "completed"
+    },
+    {
+      "reservation_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0111.yaml",
+      "phase": "review",
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-33-cleanup-records.md",
+      "reconciliation_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reconciled-0113.yaml",
+      "complete_receipt_ref": "workflows/skill-contract-manifests-33-cleanup-records/events/review-complete-0006.yaml",
+      "status": "completed"
+    },
+    {
+      "reservation_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0114.yaml",
+      "phase": "finish",
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-33-cleanup-records.md",
+      "reconciliation_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reconciled-0116.yaml",
+      "complete_receipt_ref": "workflows/skill-contract-manifests-33-cleanup-records/events/finish-complete-0014.yaml",
+      "status": "FINISHED"
+    },
+    {
+      "reservation_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0117.yaml",
+      "phase": "start",
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-34-pr-results.md",
+      "reconciliation_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reconciled-0119.yaml",
+      "complete_receipt_ref": "workflows/skill-contract-manifests-34-pr-results/events/start-complete-0003.yaml",
+      "status": "completed"
+    },
+    {
+      "reservation_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0121.yaml",
+      "phase": "review",
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-34-pr-results.md",
+      "reconciliation_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reconciled-0123.yaml",
+      "complete_receipt_ref": "workflows/skill-contract-manifests-34-pr-results/events/review-complete-0006.yaml",
+      "status": "completed"
+    },
+    {
+      "reservation_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0124.yaml",
+      "phase": "finish",
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-34-pr-results.md",
+      "reconciliation_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reconciled-0127.yaml",
+      "complete_receipt_ref": "workflows/skill-contract-manifests-34-pr-results/events/finish-complete-0014.yaml",
+      "status": "FINISHED"
+    },
+    {
+      "reservation_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0128.yaml",
+      "phase": "start",
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-35-release-metadata.md",
+      "reconciliation_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reconciled-0130.yaml",
+      "complete_receipt_ref": "workflows/skill-contract-manifests-35-release-metadata/events/start-complete-0003.yaml",
+      "status": "completed"
+    },
+    {
+      "reservation_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0131.yaml",
+      "phase": "review",
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-35-release-metadata.md",
+      "reconciliation_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reconciled-0133.yaml",
+      "complete_receipt_ref": "workflows/skill-contract-manifests-35-release-metadata/events/review-complete-0006.yaml",
+      "status": "completed"
+    },
+    {
+      "reservation_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0134.yaml",
+      "phase": "finish",
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-35-release-metadata.md",
+      "reconciliation_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reconciled-0136.yaml",
+      "complete_receipt_ref": "workflows/skill-contract-manifests-35-release-metadata/events/finish-complete-0014.yaml",
+      "status": "FINISHED"
+    },
+    {
+      "reservation_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0137.yaml",
+      "phase": "start",
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-36-comfy-director.md",
+      "reconciliation_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reconciled-0139.yaml",
+      "complete_receipt_ref": "workflows/skill-contract-manifests-36-comfy-director/events/start-complete-0003.yaml",
+      "status": "completed"
+    },
+    {
+      "reservation_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0140.yaml",
+      "phase": "review",
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-36-comfy-director.md",
+      "reconciliation_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reconciled-0142.yaml",
+      "complete_receipt_ref": "workflows/skill-contract-manifests-36-comfy-director/events/review-complete-0006.yaml",
+      "status": "completed"
+    },
+    {
+      "reservation_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0143.yaml",
+      "phase": "fix",
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-36-comfy-director.md",
+      "reconciliation_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reconciled-0145.yaml",
+      "complete_receipt_ref": "workflows/skill-contract-manifests-36-comfy-director/events/fix-complete-0009.yaml",
+      "status": "completed"
+    },
+    {
+      "reservation_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0146.yaml",
+      "phase": "review",
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-36-comfy-director.md",
+      "reconciliation_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reconciled-0148.yaml",
+      "complete_receipt_ref": "workflows/skill-contract-manifests-36-comfy-director/events/review-complete-0012.yaml",
+      "status": "completed"
+    },
+    {
+      "reservation_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0149.yaml",
+      "phase": "fix",
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-36-comfy-director.md",
+      "reconciliation_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reconciled-0151.yaml",
+      "complete_receipt_ref": "workflows/skill-contract-manifests-36-comfy-director/events/fix-complete-0015.yaml",
+      "status": "completed"
+    },
+    {
+      "reservation_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0152.yaml",
+      "phase": "review",
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-36-comfy-director.md",
+      "reconciliation_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reconciled-0154.yaml",
+      "complete_receipt_ref": "workflows/skill-contract-manifests-36-comfy-director/events/review-complete-0018.yaml",
+      "status": "completed"
+    },
+    {
+      "reservation_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0155.yaml",
+      "phase": "finish",
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-36-comfy-director.md",
+      "reconciliation_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reconciled-0157.yaml",
+      "complete_receipt_ref": "workflows/skill-contract-manifests-36-comfy-director/events/finish-complete-0026.yaml",
+      "status": "FINISHED"
+    },
+    {
+      "reservation_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0158.yaml",
+      "phase": "start",
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-37-cloudflare-interchange.md",
+      "reconciliation_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reconciled-0160.yaml",
+      "complete_receipt_ref": "workflows/skill-contract-manifests-37-cloudflare-interchange/events/start-complete-0003.yaml",
+      "status": "completed"
+    },
+    {
+      "reservation_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0161.yaml",
+      "phase": "review",
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-37-cloudflare-interchange.md",
+      "reconciliation_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reconciled-0166.yaml",
+      "complete_receipt_ref": "workflows/skill-contract-manifests-37-cloudflare-interchange/events/review-complete-0006.yaml",
+      "status": "completed"
+    },
+    {
+      "reservation_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0167.yaml",
+      "phase": "fix",
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-37-cloudflare-interchange.md",
+      "reconciliation_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reconciled-0169.yaml",
+      "complete_receipt_ref": "workflows/skill-contract-manifests-37-cloudflare-interchange/events/fix-complete-0009.yaml",
+      "status": "completed"
+    },
+    {
+      "reservation_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0170.yaml",
+      "phase": "review",
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-37-cloudflare-interchange.md",
+      "reconciliation_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reconciled-0172.yaml",
+      "complete_receipt_ref": "workflows/skill-contract-manifests-37-cloudflare-interchange/events/review-complete-0012.yaml",
+      "status": "completed"
+    },
+    {
+      "reservation_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0173.yaml",
+      "phase": "finish",
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-37-cloudflare-interchange.md",
+      "reconciliation_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reconciled-0175.yaml",
+      "complete_receipt_ref": "workflows/skill-contract-manifests-37-cloudflare-interchange/events/finish-complete-0016.yaml",
+      "status": "FINISH_FAILED"
+    },
+    {
+      "reservation_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0176.yaml",
+      "phase": "review",
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-37-cloudflare-interchange.md",
+      "reconciliation_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reconciled-0178.yaml",
+      "complete_receipt_ref": "workflows/skill-contract-manifests-37-cloudflare-interchange/events/review-complete-0020.yaml",
+      "status": "completed"
+    },
+    {
+      "reservation_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0179.yaml",
+      "phase": "finish",
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-37-cloudflare-interchange.md",
+      "reconciliation_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reconciled-0181.yaml",
+      "complete_receipt_ref": "workflows/skill-contract-manifests-37-cloudflare-interchange/events/finish-complete-0028.yaml",
+      "status": "FINISHED"
+    },
+    {
+      "reservation_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0182.yaml",
+      "phase": "start",
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-38-research-records.md",
+      "reconciliation_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reconciled-0184.yaml",
+      "complete_receipt_ref": "workflows/skill-contract-manifests-38-research-records/events/start-complete-0003.yaml",
+      "status": "completed"
+    },
+    {
+      "reservation_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0185.yaml",
+      "phase": "review",
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-38-research-records.md",
+      "reconciliation_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reconciled-0187.yaml",
+      "complete_receipt_ref": "workflows/skill-contract-manifests-38-research-records/events/review-complete-0006.yaml",
+      "status": "completed"
+    },
+    {
+      "reservation_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0188.yaml",
+      "phase": "finish",
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-38-research-records.md",
+      "reconciliation_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reconciled-0190.yaml",
+      "complete_receipt_ref": "workflows/skill-contract-manifests-38-research-records/events/finish-complete-0014.yaml",
+      "status": "FINISHED"
+    },
+    {
+      "reservation_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0192.yaml",
+      "phase": "review",
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-28-continuity-records.md",
+      "reconciliation_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reconciled-0196.yaml",
+      "complete_receipt_ref": "workflows/skill-contract-manifests-28-continuity-records/events/review-complete-0024.yaml",
+      "status": "completed"
+    },
+    {
+      "reservation_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0197.yaml",
+      "phase": "fix",
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-28-continuity-records.md",
+      "reconciliation_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reconciled-0199.yaml",
+      "complete_receipt_ref": "workflows/skill-contract-manifests-28-continuity-records/events/fix-complete-0027.yaml",
+      "status": "completed"
+    },
+    {
+      "reservation_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0201.yaml",
+      "phase": "review",
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-28-continuity-records.md",
+      "reconciliation_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reconciled-0203.yaml",
+      "complete_receipt_ref": "workflows/skill-contract-manifests-28-continuity-records/events/review-complete-0030.yaml",
+      "status": "completed"
+    },
+    {
+      "reservation_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0204.yaml",
+      "phase": "finish",
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-28-continuity-records.md",
+      "reconciliation_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reconciled-0206.yaml",
+      "complete_receipt_ref": "workflows/skill-contract-manifests-28-continuity-records/events/finish-complete-0038.yaml",
+      "status": "FINISHED"
+    },
+    {
+      "reservation_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0208.yaml",
+      "phase": "review",
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-30-narrative-workspace.md",
+      "reconciliation_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reconciled-0211.yaml",
+      "complete_receipt_ref": "workflows/skill-contract-manifests-30-narrative-workspace/events/review-complete-0026.yaml",
+      "status": "completed"
+    },
+    {
+      "reservation_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0212.yaml",
+      "phase": "fix",
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-30-narrative-workspace.md",
+      "reconciliation_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reconciled-0214.yaml",
+      "complete_receipt_ref": "workflows/skill-contract-manifests-30-narrative-workspace/events/fix-complete-0029.yaml",
+      "status": "completed"
+    },
+    {
+      "reservation_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0215.yaml",
+      "phase": "review",
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-30-narrative-workspace.md",
+      "reconciliation_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reconciled-0217.yaml",
+      "complete_receipt_ref": "workflows/skill-contract-manifests-30-narrative-workspace/events/review-complete-0032.yaml",
+      "status": "completed"
+    },
+    {
+      "reservation_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0218.yaml",
+      "phase": "finish",
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-30-narrative-workspace.md",
+      "reconciliation_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reconciled-0220.yaml",
+      "complete_receipt_ref": "workflows/skill-contract-manifests-30-narrative-workspace/events/finish-complete-0040.yaml",
+      "status": "FINISHED"
+    }
+  ],
+  "observation_identifier_clarifications": [
+    {
+      "event_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-observed-0186.yaml",
+      "sha256": "aaabfb8530585f285925b8d0f642b827b9274b481795248bb2fc36820c3c3308",
+      "recorded_run_id": "433c2310-7013-49b7-8af0-f354f92cad7f",
+      "meaning": "assigned child delivery run identity",
+      "canonical_goal_run_id": "manifests-blockers-20261203-01a236ca",
+      "goal_binding": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0185.yaml",
+      "phase_start_ref": "workflows/skill-contract-manifests-38-research-records/events/review-start-0004.yaml",
+      "source": "Unchanged goal reservation and phase goal_run_id plus assigned delivery context. Original event bytes remain untouched."
+    },
+    {
+      "event_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-observed-0193.yaml",
+      "sha256": "849d90f39ec50267db4a3595f4d41beed3e9f85fd4601c48ce35a811e9c59838",
+      "recorded_run_id": "026511ac-70ca-44da-9088-22ec7d668ef2",
+      "meaning": "assigned child delivery run identity",
+      "canonical_goal_run_id": "manifests-blockers-20261203-01a236ca",
+      "goal_binding": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0192.yaml",
+      "phase_start_ref": "workflows/skill-contract-manifests-28-continuity-records/events/review-start-0022.yaml",
+      "source": "Unchanged goal reservation and phase goal_run_id plus assigned delivery context. Original event bytes remain untouched."
+    },
+    {
+      "event_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-observed-0198.yaml",
+      "sha256": "29f67fa21bbeda9254100dc7a90978c894f2e5d68e8c51643f4ab21d3d7522f5",
+      "recorded_run_id": "5c49981f-ae64-41d2-9bf2-4c44a4733da7",
+      "meaning": "assigned child delivery run identity",
+      "canonical_goal_run_id": "manifests-blockers-20261203-01a236ca",
+      "goal_binding": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0197.yaml",
+      "phase_start_ref": "workflows/skill-contract-manifests-28-continuity-records/events/fix-start-0025.yaml",
+      "source": "Unchanged goal reservation and phase goal_run_id plus assigned delivery context. Original event bytes remain untouched."
+    },
+    {
+      "event_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-observed-0202.yaml",
+      "sha256": "28a1ea03d5d6a026a15a65f942b2c553ab97d426ccf658599dc6dac85f6c7e8b",
+      "recorded_run_id": "43b51931-69dc-409e-910c-3dea36060d7e",
+      "meaning": "assigned child delivery run identity",
+      "canonical_goal_run_id": "manifests-blockers-20261203-01a236ca",
+      "goal_binding": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0201.yaml",
+      "phase_start_ref": "workflows/skill-contract-manifests-28-continuity-records/events/review-start-0028.yaml",
+      "source": "Unchanged goal reservation and phase goal_run_id plus assigned delivery context. Original event bytes remain untouched."
+    },
+    {
+      "event_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-observed-0209.yaml",
+      "sha256": "cf3e2a288f15671b92115933139b981845d8ce33b0eaf4ef31d199ed6cbeedf4",
+      "recorded_run_id": "95c2862c-368f-41c4-b76d-60e59293c9e2",
+      "meaning": "assigned child delivery run identity",
+      "canonical_goal_run_id": "manifests-blockers-20261203-01a236ca",
+      "goal_binding": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0208.yaml",
+      "phase_start_ref": "workflows/skill-contract-manifests-30-narrative-workspace/events/review-start-0024.yaml",
+      "source": "Unchanged goal reservation and phase goal_run_id plus assigned delivery context. Original event bytes remain untouched."
+    },
+    {
+      "event_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-observed-0213.yaml",
+      "sha256": "d4a61ffc8db4a46ceca6da40560900fb9c2a3dc750c6ceb6144f8ddc705bc119",
+      "recorded_run_id": "b1b1922a-e6e4-45ce-8829-6c28ac9b3d5e",
+      "meaning": "assigned child delivery run identity",
+      "canonical_goal_run_id": "manifests-blockers-20261203-01a236ca",
+      "goal_binding": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0212.yaml",
+      "phase_start_ref": "workflows/skill-contract-manifests-30-narrative-workspace/events/fix-start-0027.yaml",
+      "source": "Unchanged goal reservation and phase goal_run_id plus assigned delivery context. Original event bytes remain untouched."
+    },
+    {
+      "event_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-observed-0216.yaml",
+      "sha256": "cdcba17281480a1141cb9a3718e3ba8c2d1c5cdd76a15679689089c3c61c6d9b",
+      "recorded_run_id": "d9f2997d-6bde-48b2-87c9-feba3fe38ba8",
+      "meaning": "assigned child delivery run identity",
+      "canonical_goal_run_id": "manifests-blockers-20261203-01a236ca",
+      "goal_binding": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0215.yaml",
+      "phase_start_ref": "workflows/skill-contract-manifests-30-narrative-workspace/events/review-start-0030.yaml",
+      "source": "Unchanged goal reservation and phase goal_run_id plus assigned delivery context. Original event bytes remain untouched."
+    }
+  ],
+  "clarification": "Seven dispatch_observed records put the assigned child delivery run identity in run_id. The unchanged canonical reservations and phase goal_run_id bind those observations to this coordinator goal. Preserve all original event bytes and wire values. New coordinator records use the goal run identity; child delivery identities remain separate. No dispatch, scope, limit, parent chain or completion is re-counted.",
+  "duplicate_reconciliation_note": "Reservation 0002 has two retained reconciliations; the later 0006 supplies its canonical parent-completion ref. It consumes one reservation, not two.",
+  "native_coordination": {
+    "schemaVersion": "worktree-coordination/v2",
+    "repository": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "inventoryComplete": false,
+    "assessmentRequired": true,
+    "ambiguities": [],
+    "hardBlockers": [],
+    "errors": [
+      "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-observed-0112.yaml: [noncanonical_goal_event_kind] Goal event kinds must use lowercase underscore-separated names; preserve this event and append an authorized reconciliation.",
+      "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-reconciled-0113.yaml: [noncanonical_goal_event_kind] Goal event kinds must use lowercase underscore-separated names; preserve this event and append an authorized reconciliation.",
+      "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-reconciled-0122.yaml: [noncanonical_goal_event_kind] Goal event kinds must use lowercase underscore-separated names; preserve this event and append an authorized reconciliation.",
+      "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-reconciled-0123.yaml: [noncanonical_goal_event_kind] Goal event kinds must use lowercase underscore-separated names; preserve this event and append an authorized reconciliation.",
+      "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-reconciled-0124.yaml: [noncanonical_goal_event_kind] Goal event kinds must use lowercase underscore-separated names; preserve this event and append an authorized reconciliation.",
+      "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-reconciled-0130.yaml: [noncanonical_goal_event_kind] Goal event kinds must use lowercase underscore-separated names; preserve this event and append an authorized reconciliation.",
+      "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-reconciled-0136.yaml: [noncanonical_goal_event_kind] Goal event kinds must use lowercase underscore-separated names; preserve this event and append an authorized reconciliation.",
+      "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-reconciled-0146.yaml: [noncanonical_goal_event_kind] Goal event kinds must use lowercase underscore-separated names; preserve this event and append an authorized reconciliation.",
+      "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-reconciled-0147.yaml: [noncanonical_goal_event_kind] Goal event kinds must use lowercase underscore-separated names; preserve this event and append an authorized reconciliation.",
+      "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-reconciled-0148.yaml: [noncanonical_goal_event_kind] Goal event kinds must use lowercase underscore-separated names; preserve this event and append an authorized reconciliation.",
+      "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-reconciled-0159.yaml: [noncanonical_goal_event_kind] Goal event kinds must use lowercase underscore-separated names; preserve this event and append an authorized reconciliation.",
+      "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-reconciled-0160.yaml: [noncanonical_goal_event_kind] Goal event kinds must use lowercase underscore-separated names; preserve this event and append an authorized reconciliation.",
+      "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-reconciled-0162.yaml: [noncanonical_goal_event_kind] Goal event kinds must use lowercase underscore-separated names; preserve this event and append an authorized reconciliation.",
+      "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-reconciled-0170.yaml: [noncanonical_goal_event_kind] Goal event kinds must use lowercase underscore-separated names; preserve this event and append an authorized reconciliation.",
+      "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-reconciled-0171.yaml: [noncanonical_goal_event_kind] Goal event kinds must use lowercase underscore-separated names; preserve this event and append an authorized reconciliation.",
+      "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-reconciled-0178.yaml: [noncanonical_goal_event_kind] Goal event kinds must use lowercase underscore-separated names; preserve this event and append an authorized reconciliation.",
+      "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-reconciled-0179.yaml: [noncanonical_goal_event_kind] Goal event kinds must use lowercase underscore-separated names; preserve this event and append an authorized reconciliation.",
+      "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-reconciled-0186.yaml: [noncanonical_goal_event_kind] Goal event kinds must use lowercase underscore-separated names; preserve this event and append an authorized reconciliation.",
+      "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-started-0111.yaml: [noncanonical_goal_event_kind] Goal event kinds must use lowercase underscore-separated names; preserve this event and append an authorized reconciliation.",
+      "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-started-0119.yaml: [noncanonical_goal_event_kind] Goal event kinds must use lowercase underscore-separated names; preserve this event and append an authorized reconciliation.",
+      "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-started-0120.yaml: [noncanonical_goal_event_kind] Goal event kinds must use lowercase underscore-separated names; preserve this event and append an authorized reconciliation.",
+      "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-started-0121.yaml: [noncanonical_goal_event_kind] Goal event kinds must use lowercase underscore-separated names; preserve this event and append an authorized reconciliation.",
+      "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-started-0129.yaml: [noncanonical_goal_event_kind] Goal event kinds must use lowercase underscore-separated names; preserve this event and append an authorized reconciliation.",
+      "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-started-0135.yaml: [noncanonical_goal_event_kind] Goal event kinds must use lowercase underscore-separated names; preserve this event and append an authorized reconciliation.",
+      "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-started-0142.yaml: [noncanonical_goal_event_kind] Goal event kinds must use lowercase underscore-separated names; preserve this event and append an authorized reconciliation.",
+      "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-started-0143.yaml: [noncanonical_goal_event_kind] Goal event kinds must use lowercase underscore-separated names; preserve this event and append an authorized reconciliation.",
+      "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-started-0144.yaml: [noncanonical_goal_event_kind] Goal event kinds must use lowercase underscore-separated names; preserve this event and append an authorized reconciliation.",
+      "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-started-0156.yaml: [noncanonical_goal_event_kind] Goal event kinds must use lowercase underscore-separated names; preserve this event and append an authorized reconciliation.",
+      "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-started-0157.yaml: [noncanonical_goal_event_kind] Goal event kinds must use lowercase underscore-separated names; preserve this event and append an authorized reconciliation.",
+      "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-started-0158.yaml: [noncanonical_goal_event_kind] Goal event kinds must use lowercase underscore-separated names; preserve this event and append an authorized reconciliation.",
+      "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-started-0168.yaml: [noncanonical_goal_event_kind] Goal event kinds must use lowercase underscore-separated names; preserve this event and append an authorized reconciliation.",
+      "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-started-0169.yaml: [noncanonical_goal_event_kind] Goal event kinds must use lowercase underscore-separated names; preserve this event and append an authorized reconciliation.",
+      "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-started-0176.yaml: [noncanonical_goal_event_kind] Goal event kinds must use lowercase underscore-separated names; preserve this event and append an authorized reconciliation.",
+      "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-started-0177.yaml: [noncanonical_goal_event_kind] Goal event kinds must use lowercase underscore-separated names; preserve this event and append an authorized reconciliation.",
+      "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-started-0185.yaml: [noncanonical_goal_event_kind] Goal event kinds must use lowercase underscore-separated names; preserve this event and append an authorized reconciliation.",
+      "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-started-0193.yaml: [noncanonical_goal_event_kind] Goal event kinds must use lowercase underscore-separated names; preserve this event and append an authorized reconciliation.",
+      "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-started-0196.yaml: [noncanonical_goal_event_kind] Goal event kinds must use lowercase underscore-separated names; preserve this event and append an authorized reconciliation.",
+      "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-started-0199.yaml: [noncanonical_goal_event_kind] Goal event kinds must use lowercase underscore-separated names; preserve this event and append an authorized reconciliation.",
+      "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-started-0202.yaml: [noncanonical_goal_event_kind] Goal event kinds must use lowercase underscore-separated names; preserve this event and append an authorized reconciliation.",
+      "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-started-0205.yaml: [noncanonical_goal_event_kind] Goal event kinds must use lowercase underscore-separated names; preserve this event and append an authorized reconciliation.",
+      "workflows/goal-pi-shared-context-tui-ux-spec/events/dispatch-started-0208.yaml: [noncanonical_goal_event_kind] Goal event kinds must use lowercase underscore-separated names; preserve this event and append an authorized reconciliation.",
+      "workflows/goal-pi-shared-context-tui-ux-spec/events/limits-renewed-0150.yaml: [noncanonical_goal_event_kind] Goal event kinds must use lowercase underscore-separated names; preserve this event and append an authorized reconciliation.",
+      "workflows/goal-pi-shared-context-tui-ux-spec/events/limits-renewed-0164.yaml: [noncanonical_goal_event_kind] Goal event kinds must use lowercase underscore-separated names; preserve this event and append an authorized reconciliation.",
+      "workflows/goal-pi-shared-context-tui-ux-spec/events/limits-renewed-0181.yaml: [noncanonical_goal_event_kind] Goal event kinds must use lowercase underscore-separated names; preserve this event and append an authorized reconciliation."
+    ],
+    "own_reservations": [
+      {
+        "ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0002.yaml",
+        "runId": "manifests-blockers-20261203-01a236ca",
+        "ticketRef": "tracker/tickets/skill-contract-manifests-26-canon-records.md",
+        "phase": "start",
+        "coordinator": {
+          "session_id": "01a236ca-b378-7465-966c-27e5714167fc",
+          "muxer": "herdr-app",
+          "pane_id": "t369",
+          "agent": "omp"
+        },
+        "reconciledReceipt": "workflows/skill-contract-manifests-26-canon-records/events/start-complete-0003.yaml",
+        "locations": [
+          "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0002.yaml"
+        ],
+        "ambiguous": false
+      },
+      {
+        "ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0007.yaml",
+        "runId": "manifests-blockers-20261203-01a236ca",
+        "ticketRef": "tracker/tickets/skill-contract-manifests-26-canon-records.md",
+        "phase": "review",
+        "coordinator": {
+          "session_id": "01a236ca-b378-7465-966c-27e5714167fc",
+          "muxer": "herdr-app",
+          "pane_id": "t369",
+          "agent": "omp"
+        },
+        "reconciledReceipt": "workflows/skill-contract-manifests-26-canon-records/events/review-complete-0006.yaml",
+        "locations": [
+          "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0007.yaml"
+        ],
+        "ambiguous": false
+      },
+      {
+        "ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0010.yaml",
+        "runId": "manifests-blockers-20261203-01a236ca",
+        "ticketRef": "tracker/tickets/skill-contract-manifests-26-canon-records.md",
+        "phase": "fix",
+        "coordinator": {
+          "session_id": "01a236ca-b378-7465-966c-27e5714167fc",
+          "muxer": "herdr-app",
+          "pane_id": "t369",
+          "agent": "omp"
+        },
+        "reconciledReceipt": "workflows/skill-contract-manifests-26-canon-records/events/fix-complete-0009.yaml",
+        "locations": [
+          "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0010.yaml"
+        ],
+        "ambiguous": false
+      },
+      {
+        "ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0013.yaml",
+        "runId": "manifests-blockers-20261203-01a236ca",
+        "ticketRef": "tracker/tickets/skill-contract-manifests-26-canon-records.md",
+        "phase": "review",
+        "coordinator": {
+          "session_id": "01a236ca-b378-7465-966c-27e5714167fc",
+          "muxer": "herdr-app",
+          "pane_id": "t369",
+          "agent": "omp"
+        },
+        "reconciledReceipt": "workflows/skill-contract-manifests-26-canon-records/events/review-complete-0012.yaml",
+        "locations": [
+          "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0013.yaml"
+        ],
+        "ambiguous": false
+      },
+      {
+        "ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0017.yaml",
+        "runId": "manifests-blockers-20261203-01a236ca",
+        "ticketRef": "tracker/tickets/skill-contract-manifests-26-canon-records.md",
+        "phase": "finish",
+        "coordinator": {
+          "session_id": "01a236ca-b378-7465-966c-27e5714167fc",
+          "muxer": "herdr-app",
+          "pane_id": "t369",
+          "agent": "omp"
+        },
+        "reconciledReceipt": "workflows/skill-contract-manifests-26-canon-records/events/finish-complete-0020.yaml",
+        "locations": [
+          "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0017.yaml"
+        ],
+        "ambiguous": false
+      },
+      {
+        "ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0020.yaml",
+        "runId": "manifests-blockers-20261203-01a236ca",
+        "ticketRef": "tracker/tickets/skill-contract-manifests-27-character-records.md",
+        "phase": "start",
+        "coordinator": {
+          "session_id": "01a236ca-b378-7465-966c-27e5714167fc",
+          "muxer": "herdr-app",
+          "pane_id": "t369",
+          "agent": "omp"
+        },
+        "reconciledReceipt": "workflows/skill-contract-manifests-27-character-records/events/start-complete-0003.yaml",
+        "locations": [
+          "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0020.yaml"
+        ],
+        "ambiguous": false
+      },
+      {
+        "ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0023.yaml",
+        "runId": "manifests-blockers-20261203-01a236ca",
+        "ticketRef": "tracker/tickets/skill-contract-manifests-27-character-records.md",
+        "phase": "review",
+        "coordinator": {
+          "session_id": "01a236ca-b378-7465-966c-27e5714167fc",
+          "muxer": "herdr-app",
+          "pane_id": "t369",
+          "agent": "omp"
+        },
+        "reconciledReceipt": "workflows/skill-contract-manifests-27-character-records/events/review-complete-0006.yaml",
+        "locations": [
+          "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0023.yaml"
+        ],
+        "ambiguous": false
+      },
+      {
+        "ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0026.yaml",
+        "runId": "manifests-blockers-20261203-01a236ca",
+        "ticketRef": "tracker/tickets/skill-contract-manifests-27-character-records.md",
+        "phase": "fix",
+        "coordinator": {
+          "session_id": "01a236ca-b378-7465-966c-27e5714167fc",
+          "muxer": "herdr-app",
+          "pane_id": "t369",
+          "agent": "omp"
+        },
+        "reconciledReceipt": "workflows/skill-contract-manifests-27-character-records/events/fix-complete-0009.yaml",
+        "locations": [
+          "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0026.yaml"
+        ],
+        "ambiguous": false
+      },
+      {
+        "ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0029.yaml",
+        "runId": "manifests-blockers-20261203-01a236ca",
+        "ticketRef": "tracker/tickets/skill-contract-manifests-27-character-records.md",
+        "phase": "review",
+        "coordinator": {
+          "session_id": "01a236ca-b378-7465-966c-27e5714167fc",
+          "muxer": "herdr-app",
+          "pane_id": "t369",
+          "agent": "omp"
+        },
+        "reconciledReceipt": "workflows/skill-contract-manifests-27-character-records/events/review-complete-0012.yaml",
+        "locations": [
+          "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0029.yaml"
+        ],
+        "ambiguous": false
+      },
+      {
+        "ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0032.yaml",
+        "runId": "manifests-blockers-20261203-01a236ca",
+        "ticketRef": "tracker/tickets/skill-contract-manifests-27-character-records.md",
+        "phase": "finish",
+        "coordinator": {
+          "session_id": "01a236ca-b378-7465-966c-27e5714167fc",
+          "muxer": "herdr-app",
+          "pane_id": "t369",
+          "agent": "omp"
+        },
+        "reconciledReceipt": "workflows/skill-contract-manifests-27-character-records/events/finish-complete-0020.yaml",
+        "locations": [
+          "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0032.yaml"
+        ],
+        "ambiguous": false
+      },
+      {
+        "ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0037.yaml",
+        "runId": "manifests-blockers-20261203-01a236ca",
+        "ticketRef": "tracker/tickets/skill-contract-manifests-28-continuity-records.md",
+        "phase": "start",
+        "coordinator": {
+          "session_id": "01a236ca-b378-7465-966c-27e5714167fc",
+          "muxer": "herdr-app",
+          "pane_id": "t369",
+          "agent": "omp"
+        },
+        "reconciledReceipt": "workflows/skill-contract-manifests-28-continuity-records/events/start-complete-0003.yaml",
+        "locations": [
+          "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0037.yaml"
+        ],
+        "ambiguous": false
+      },
+      {
+        "ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0040.yaml",
+        "runId": "manifests-blockers-20261203-01a236ca",
+        "ticketRef": "tracker/tickets/skill-contract-manifests-28-continuity-records.md",
+        "phase": "review",
+        "coordinator": {
+          "session_id": "01a236ca-b378-7465-966c-27e5714167fc",
+          "muxer": "herdr-app",
+          "pane_id": "t369",
+          "agent": "omp"
+        },
+        "reconciledReceipt": "workflows/skill-contract-manifests-28-continuity-records/events/review-complete-0006.yaml",
+        "locations": [
+          "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0040.yaml"
+        ],
+        "ambiguous": false
+      },
+      {
+        "ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0043.yaml",
+        "runId": "manifests-blockers-20261203-01a236ca",
+        "ticketRef": "tracker/tickets/skill-contract-manifests-28-continuity-records.md",
+        "phase": "fix",
+        "coordinator": {
+          "session_id": "01a236ca-b378-7465-966c-27e5714167fc",
+          "muxer": "herdr-app",
+          "pane_id": "t369",
+          "agent": "omp"
+        },
+        "reconciledReceipt": "workflows/skill-contract-manifests-28-continuity-records/events/fix-complete-0009.yaml",
+        "locations": [
+          "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0043.yaml"
+        ],
+        "ambiguous": false
+      },
+      {
+        "ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0046.yaml",
+        "runId": "manifests-blockers-20261203-01a236ca",
+        "ticketRef": "tracker/tickets/skill-contract-manifests-28-continuity-records.md",
+        "phase": "review",
+        "coordinator": {
+          "session_id": "01a236ca-b378-7465-966c-27e5714167fc",
+          "muxer": "herdr-app",
+          "pane_id": "t369",
+          "agent": "omp"
+        },
+        "reconciledReceipt": "workflows/skill-contract-manifests-28-continuity-records/events/review-complete-0012.yaml",
+        "locations": [
+          "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0046.yaml"
+        ],
+        "ambiguous": false
+      },
+      {
+        "ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0049.yaml",
+        "runId": "manifests-blockers-20261203-01a236ca",
+        "ticketRef": "tracker/tickets/skill-contract-manifests-28-continuity-records.md",
+        "phase": "finish",
+        "coordinator": {
+          "session_id": "01a236ca-b378-7465-966c-27e5714167fc",
+          "muxer": "herdr-app",
+          "pane_id": "t369",
+          "agent": "omp"
+        },
+        "reconciledReceipt": "workflows/skill-contract-manifests-28-continuity-records/events/finish-complete-0020.yaml",
+        "locations": [
+          "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0049.yaml"
+        ],
+        "ambiguous": false
+      },
+      {
+        "ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0052.yaml",
+        "runId": "manifests-blockers-20261203-01a236ca",
+        "ticketRef": "tracker/tickets/skill-contract-manifests-29-faction-records.md",
+        "phase": "start",
+        "coordinator": {
+          "session_id": "01a236ca-b378-7465-966c-27e5714167fc",
+          "muxer": "herdr-app",
+          "pane_id": "t369",
+          "agent": "omp"
+        },
+        "reconciledReceipt": "workflows/skill-contract-manifests-29-faction-records/events/start-complete-0003.yaml",
+        "locations": [
+          "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0052.yaml"
+        ],
+        "ambiguous": false
+      },
+      {
+        "ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0055.yaml",
+        "runId": "manifests-blockers-20261203-01a236ca",
+        "ticketRef": "tracker/tickets/skill-contract-manifests-29-faction-records.md",
+        "phase": "review",
+        "coordinator": {
+          "session_id": "01a236ca-b378-7465-966c-27e5714167fc",
+          "muxer": "herdr-app",
+          "pane_id": "t369",
+          "agent": "omp"
+        },
+        "reconciledReceipt": "workflows/skill-contract-manifests-29-faction-records/events/review-complete-0006.yaml",
+        "locations": [
+          "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0055.yaml"
+        ],
+        "ambiguous": false
+      },
+      {
+        "ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0058.yaml",
+        "runId": "manifests-blockers-20261203-01a236ca",
+        "ticketRef": "tracker/tickets/skill-contract-manifests-29-faction-records.md",
+        "phase": "fix",
+        "coordinator": {
+          "session_id": "01a236ca-b378-7465-966c-27e5714167fc",
+          "muxer": "herdr-app",
+          "pane_id": "t369",
+          "agent": "omp"
+        },
+        "reconciledReceipt": "workflows/skill-contract-manifests-29-faction-records/events/fix-complete-0009.yaml",
+        "locations": [
+          "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0058.yaml"
+        ],
+        "ambiguous": false
+      },
+      {
+        "ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0061.yaml",
+        "runId": "manifests-blockers-20261203-01a236ca",
+        "ticketRef": "tracker/tickets/skill-contract-manifests-29-faction-records.md",
+        "phase": "review",
+        "coordinator": {
+          "session_id": "01a236ca-b378-7465-966c-27e5714167fc",
+          "muxer": "herdr-app",
+          "pane_id": "t369",
+          "agent": "omp"
+        },
+        "reconciledReceipt": "workflows/skill-contract-manifests-29-faction-records/events/review-complete-0012.yaml",
+        "locations": [
+          "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0061.yaml"
+        ],
+        "ambiguous": false
+      },
+      {
+        "ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0068.yaml",
+        "runId": "manifests-blockers-20261203-01a236ca",
+        "ticketRef": "tracker/tickets/skill-contract-manifests-29-faction-records.md",
+        "phase": "finish",
+        "coordinator": {
+          "session_id": "01a236ca-b378-7465-966c-27e5714167fc",
+          "muxer": "herdr-app",
+          "pane_id": "t369",
+          "agent": "omp"
+        },
+        "reconciledReceipt": "workflows/skill-contract-manifests-29-faction-records/events/finish-complete-0023.yaml",
+        "locations": [
+          "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0068.yaml"
+        ],
+        "ambiguous": false
+      },
+      {
+        "ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0071.yaml",
+        "runId": "manifests-blockers-20261203-01a236ca",
+        "ticketRef": "tracker/tickets/skill-contract-manifests-30-narrative-workspace.md",
+        "phase": "start",
+        "coordinator": {
+          "session_id": "01a236ca-b378-7465-966c-27e5714167fc",
+          "muxer": "herdr-app",
+          "pane_id": "t369",
+          "agent": "omp"
+        },
+        "reconciledReceipt": "workflows/skill-contract-manifests-30-narrative-workspace/events/start-complete-0003.yaml",
+        "locations": [
+          "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0071.yaml"
+        ],
+        "ambiguous": false
+      },
+      {
+        "ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0076.yaml",
+        "runId": "manifests-blockers-20261203-01a236ca",
+        "ticketRef": "tracker/tickets/skill-contract-manifests-30-narrative-workspace.md",
+        "phase": "review",
+        "coordinator": {
+          "session_id": "01a236ca-b378-7465-966c-27e5714167fc",
+          "muxer": "herdr-app",
+          "pane_id": "t369",
+          "agent": "omp"
+        },
+        "reconciledReceipt": "workflows/skill-contract-manifests-30-narrative-workspace/events/review-complete-0006.yaml",
+        "locations": [
+          "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0076.yaml"
+        ],
+        "ambiguous": false
+      },
+      {
+        "ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0079.yaml",
+        "runId": "manifests-blockers-20261203-01a236ca",
+        "ticketRef": "tracker/tickets/skill-contract-manifests-30-narrative-workspace.md",
+        "phase": "fix",
+        "coordinator": {
+          "session_id": "01a236ca-b378-7465-966c-27e5714167fc",
+          "muxer": "herdr-app",
+          "pane_id": "t369",
+          "agent": "omp"
+        },
+        "reconciledReceipt": "workflows/skill-contract-manifests-30-narrative-workspace/events/fix-complete-0009.yaml",
+        "locations": [
+          "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0079.yaml"
+        ],
+        "ambiguous": false
+      },
+      {
+        "ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0082.yaml",
+        "runId": "manifests-blockers-20261203-01a236ca",
+        "ticketRef": "tracker/tickets/skill-contract-manifests-30-narrative-workspace.md",
+        "phase": "review",
+        "coordinator": {
+          "session_id": "01a236ca-b378-7465-966c-27e5714167fc",
+          "muxer": "herdr-app",
+          "pane_id": "t369",
+          "agent": "omp"
+        },
+        "reconciledReceipt": "workflows/skill-contract-manifests-30-narrative-workspace/events/review-complete-0012.yaml",
+        "locations": [
+          "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0082.yaml"
+        ],
+        "ambiguous": false
+      },
+      {
+        "ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0085.yaml",
+        "runId": "manifests-blockers-20261203-01a236ca",
+        "ticketRef": "tracker/tickets/skill-contract-manifests-30-narrative-workspace.md",
+        "phase": "finish",
+        "coordinator": {
+          "session_id": "01a236ca-b378-7465-966c-27e5714167fc",
+          "muxer": "herdr-app",
+          "pane_id": "t369",
+          "agent": "omp"
+        },
+        "reconciledReceipt": "workflows/skill-contract-manifests-30-narrative-workspace/events/finish-complete-0022.yaml",
+        "locations": [
+          "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0085.yaml"
+        ],
+        "ambiguous": false
+      },
+      {
+        "ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0090.yaml",
+        "runId": "manifests-blockers-20261203-01a236ca",
+        "ticketRef": "tracker/tickets/skill-contract-manifests-31-story-records.md",
+        "phase": "start",
+        "coordinator": {
+          "session_id": "01a236ca-b378-7465-966c-27e5714167fc",
+          "muxer": "herdr-app",
+          "pane_id": "t369",
+          "agent": "omp"
+        },
+        "reconciledReceipt": "workflows/skill-contract-manifests-31-story-records/events/start-complete-0003.yaml",
+        "locations": [
+          "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0090.yaml"
+        ],
+        "ambiguous": false
+      },
+      {
+        "ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0093.yaml",
+        "runId": "manifests-blockers-20261203-01a236ca",
+        "ticketRef": "tracker/tickets/skill-contract-manifests-31-story-records.md",
+        "phase": "review",
+        "coordinator": {
+          "session_id": "01a236ca-b378-7465-966c-27e5714167fc",
+          "muxer": "herdr-app",
+          "pane_id": "t369",
+          "agent": "omp"
+        },
+        "reconciledReceipt": "workflows/skill-contract-manifests-31-story-records/events/review-complete-0006.yaml",
+        "locations": [
+          "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0093.yaml"
+        ],
+        "ambiguous": false
+      },
+      {
+        "ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0096.yaml",
+        "runId": "manifests-blockers-20261203-01a236ca",
+        "ticketRef": "tracker/tickets/skill-contract-manifests-31-story-records.md",
+        "phase": "finish",
+        "coordinator": {
+          "session_id": "01a236ca-b378-7465-966c-27e5714167fc",
+          "muxer": "herdr-app",
+          "pane_id": "t369",
+          "agent": "omp"
+        },
+        "reconciledReceipt": "workflows/skill-contract-manifests-31-story-records/events/finish-complete-0014.yaml",
+        "locations": [
+          "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0096.yaml"
+        ],
+        "ambiguous": false
+      },
+      {
+        "ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0099.yaml",
+        "runId": "manifests-blockers-20261203-01a236ca",
+        "ticketRef": "tracker/tickets/skill-contract-manifests-32-world-records.md",
+        "phase": "start",
+        "coordinator": {
+          "session_id": "01a236ca-b378-7465-966c-27e5714167fc",
+          "muxer": "herdr-app",
+          "pane_id": "t369",
+          "agent": "omp"
+        },
+        "reconciledReceipt": "workflows/skill-contract-manifests-32-world-records/events/start-complete-0003.yaml",
+        "locations": [
+          "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0099.yaml"
+        ],
+        "ambiguous": false
+      },
+      {
+        "ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0102.yaml",
+        "runId": "manifests-blockers-20261203-01a236ca",
+        "ticketRef": "tracker/tickets/skill-contract-manifests-32-world-records.md",
+        "phase": "review",
+        "coordinator": {
+          "session_id": "01a236ca-b378-7465-966c-27e5714167fc",
+          "muxer": "herdr-app",
+          "pane_id": "t369",
+          "agent": "omp"
+        },
+        "reconciledReceipt": "workflows/skill-contract-manifests-32-world-records/events/review-complete-0006.yaml",
+        "locations": [
+          "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0102.yaml"
+        ],
+        "ambiguous": false
+      },
+      {
+        "ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0105.yaml",
+        "runId": "manifests-blockers-20261203-01a236ca",
+        "ticketRef": "tracker/tickets/skill-contract-manifests-32-world-records.md",
+        "phase": "finish",
+        "coordinator": {
+          "session_id": "01a236ca-b378-7465-966c-27e5714167fc",
+          "muxer": "herdr-app",
+          "pane_id": "t369",
+          "agent": "omp"
+        },
+        "reconciledReceipt": "workflows/skill-contract-manifests-32-world-records/events/finish-complete-0014.yaml",
+        "locations": [
+          "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0105.yaml"
+        ],
+        "ambiguous": false
+      },
+      {
+        "ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0108.yaml",
+        "runId": "manifests-blockers-20261203-01a236ca",
+        "ticketRef": "tracker/tickets/skill-contract-manifests-33-cleanup-records.md",
+        "phase": "start",
+        "coordinator": {
+          "session_id": "01a236ca-b378-7465-966c-27e5714167fc",
+          "muxer": "herdr-app",
+          "pane_id": "t369",
+          "agent": "omp"
+        },
+        "reconciledReceipt": "workflows/skill-contract-manifests-33-cleanup-records/events/start-complete-0003.yaml",
+        "locations": [
+          "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0108.yaml"
+        ],
+        "ambiguous": false
+      },
+      {
+        "ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0111.yaml",
+        "runId": "manifests-blockers-20261203-01a236ca",
+        "ticketRef": "tracker/tickets/skill-contract-manifests-33-cleanup-records.md",
+        "phase": "review",
+        "coordinator": {
+          "session_id": "01a236ca-b378-7465-966c-27e5714167fc",
+          "muxer": "herdr-app",
+          "pane_id": "t369",
+          "agent": "omp"
+        },
+        "reconciledReceipt": "workflows/skill-contract-manifests-33-cleanup-records/events/review-complete-0006.yaml",
+        "locations": [
+          "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0111.yaml"
+        ],
+        "ambiguous": false
+      },
+      {
+        "ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0114.yaml",
+        "runId": "manifests-blockers-20261203-01a236ca",
+        "ticketRef": "tracker/tickets/skill-contract-manifests-33-cleanup-records.md",
+        "phase": "finish",
+        "coordinator": {
+          "session_id": "01a236ca-b378-7465-966c-27e5714167fc",
+          "muxer": "herdr-app",
+          "pane_id": "t369",
+          "agent": "omp"
+        },
+        "reconciledReceipt": "workflows/skill-contract-manifests-33-cleanup-records/events/finish-complete-0014.yaml",
+        "locations": [
+          "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0114.yaml"
+        ],
+        "ambiguous": false
+      },
+      {
+        "ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0117.yaml",
+        "runId": "manifests-blockers-20261203-01a236ca",
+        "ticketRef": "tracker/tickets/skill-contract-manifests-34-pr-results.md",
+        "phase": "start",
+        "coordinator": {
+          "session_id": "01a236ca-b378-7465-966c-27e5714167fc",
+          "muxer": "herdr-app",
+          "pane_id": "t369",
+          "agent": "omp"
+        },
+        "reconciledReceipt": "workflows/skill-contract-manifests-34-pr-results/events/start-complete-0003.yaml",
+        "locations": [
+          "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0117.yaml"
+        ],
+        "ambiguous": false
+      },
+      {
+        "ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0121.yaml",
+        "runId": "manifests-blockers-20261203-01a236ca",
+        "ticketRef": "tracker/tickets/skill-contract-manifests-34-pr-results.md",
+        "phase": "review",
+        "coordinator": {
+          "session_id": "01a236ca-b378-7465-966c-27e5714167fc",
+          "muxer": "herdr-app",
+          "pane_id": "t369",
+          "agent": "omp"
+        },
+        "reconciledReceipt": "workflows/skill-contract-manifests-34-pr-results/events/review-complete-0006.yaml",
+        "locations": [
+          "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0121.yaml"
+        ],
+        "ambiguous": false
+      },
+      {
+        "ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0124.yaml",
+        "runId": "manifests-blockers-20261203-01a236ca",
+        "ticketRef": "tracker/tickets/skill-contract-manifests-34-pr-results.md",
+        "phase": "finish",
+        "coordinator": {
+          "session_id": "01a236ca-b378-7465-966c-27e5714167fc",
+          "muxer": "herdr-app",
+          "pane_id": "t369",
+          "agent": "omp"
+        },
+        "reconciledReceipt": "workflows/skill-contract-manifests-34-pr-results/events/finish-complete-0014.yaml",
+        "locations": [
+          "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0124.yaml"
+        ],
+        "ambiguous": false
+      },
+      {
+        "ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0128.yaml",
+        "runId": "manifests-blockers-20261203-01a236ca",
+        "ticketRef": "tracker/tickets/skill-contract-manifests-35-release-metadata.md",
+        "phase": "start",
+        "coordinator": {
+          "session_id": "01a236ca-b378-7465-966c-27e5714167fc",
+          "muxer": "herdr-app",
+          "pane_id": "t369",
+          "agent": "omp"
+        },
+        "reconciledReceipt": "workflows/skill-contract-manifests-35-release-metadata/events/start-complete-0003.yaml",
+        "locations": [
+          "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0128.yaml"
+        ],
+        "ambiguous": false
+      },
+      {
+        "ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0131.yaml",
+        "runId": "manifests-blockers-20261203-01a236ca",
+        "ticketRef": "tracker/tickets/skill-contract-manifests-35-release-metadata.md",
+        "phase": "review",
+        "coordinator": {
+          "session_id": "01a236ca-b378-7465-966c-27e5714167fc",
+          "muxer": "herdr-app",
+          "pane_id": "t369",
+          "agent": "omp"
+        },
+        "reconciledReceipt": "workflows/skill-contract-manifests-35-release-metadata/events/review-complete-0006.yaml",
+        "locations": [
+          "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0131.yaml"
+        ],
+        "ambiguous": false
+      },
+      {
+        "ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0134.yaml",
+        "runId": "manifests-blockers-20261203-01a236ca",
+        "ticketRef": "tracker/tickets/skill-contract-manifests-35-release-metadata.md",
+        "phase": "finish",
+        "coordinator": {
+          "session_id": "01a236ca-b378-7465-966c-27e5714167fc",
+          "muxer": "herdr-app",
+          "pane_id": "t369",
+          "agent": "omp"
+        },
+        "reconciledReceipt": "workflows/skill-contract-manifests-35-release-metadata/events/finish-complete-0014.yaml",
+        "locations": [
+          "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0134.yaml"
+        ],
+        "ambiguous": false
+      },
+      {
+        "ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0137.yaml",
+        "runId": "manifests-blockers-20261203-01a236ca",
+        "ticketRef": "tracker/tickets/skill-contract-manifests-36-comfy-director.md",
+        "phase": "start",
+        "coordinator": {
+          "session_id": "01a236ca-b378-7465-966c-27e5714167fc",
+          "muxer": "herdr-app",
+          "pane_id": "t369",
+          "agent": "omp"
+        },
+        "reconciledReceipt": "workflows/skill-contract-manifests-36-comfy-director/events/start-complete-0003.yaml",
+        "locations": [
+          "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0137.yaml"
+        ],
+        "ambiguous": false
+      },
+      {
+        "ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0140.yaml",
+        "runId": "manifests-blockers-20261203-01a236ca",
+        "ticketRef": "tracker/tickets/skill-contract-manifests-36-comfy-director.md",
+        "phase": "review",
+        "coordinator": {
+          "session_id": "01a236ca-b378-7465-966c-27e5714167fc",
+          "muxer": "herdr-app",
+          "pane_id": "t369",
+          "agent": "omp"
+        },
+        "reconciledReceipt": "workflows/skill-contract-manifests-36-comfy-director/events/review-complete-0006.yaml",
+        "locations": [
+          "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0140.yaml"
+        ],
+        "ambiguous": false
+      },
+      {
+        "ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0143.yaml",
+        "runId": "manifests-blockers-20261203-01a236ca",
+        "ticketRef": "tracker/tickets/skill-contract-manifests-36-comfy-director.md",
+        "phase": "fix",
+        "coordinator": {
+          "session_id": "01a236ca-b378-7465-966c-27e5714167fc",
+          "muxer": "herdr-app",
+          "pane_id": "t369",
+          "agent": "omp"
+        },
+        "reconciledReceipt": "workflows/skill-contract-manifests-36-comfy-director/events/fix-complete-0009.yaml",
+        "locations": [
+          "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0143.yaml"
+        ],
+        "ambiguous": false
+      },
+      {
+        "ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0146.yaml",
+        "runId": "manifests-blockers-20261203-01a236ca",
+        "ticketRef": "tracker/tickets/skill-contract-manifests-36-comfy-director.md",
+        "phase": "review",
+        "coordinator": {
+          "session_id": "01a236ca-b378-7465-966c-27e5714167fc",
+          "muxer": "herdr-app",
+          "pane_id": "t369",
+          "agent": "omp"
+        },
+        "reconciledReceipt": "workflows/skill-contract-manifests-36-comfy-director/events/review-complete-0012.yaml",
+        "locations": [
+          "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0146.yaml"
+        ],
+        "ambiguous": false
+      },
+      {
+        "ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0149.yaml",
+        "runId": "manifests-blockers-20261203-01a236ca",
+        "ticketRef": "tracker/tickets/skill-contract-manifests-36-comfy-director.md",
+        "phase": "fix",
+        "coordinator": {
+          "session_id": "01a236ca-b378-7465-966c-27e5714167fc",
+          "muxer": "herdr-app",
+          "pane_id": "t369",
+          "agent": "omp"
+        },
+        "reconciledReceipt": "workflows/skill-contract-manifests-36-comfy-director/events/fix-complete-0015.yaml",
+        "locations": [
+          "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0149.yaml"
+        ],
+        "ambiguous": false
+      },
+      {
+        "ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0152.yaml",
+        "runId": "manifests-blockers-20261203-01a236ca",
+        "ticketRef": "tracker/tickets/skill-contract-manifests-36-comfy-director.md",
+        "phase": "review",
+        "coordinator": {
+          "session_id": "01a236ca-b378-7465-966c-27e5714167fc",
+          "muxer": "herdr-app",
+          "pane_id": "t369",
+          "agent": "omp"
+        },
+        "reconciledReceipt": "workflows/skill-contract-manifests-36-comfy-director/events/review-complete-0018.yaml",
+        "locations": [
+          "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0152.yaml"
+        ],
+        "ambiguous": false
+      },
+      {
+        "ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0155.yaml",
+        "runId": "manifests-blockers-20261203-01a236ca",
+        "ticketRef": "tracker/tickets/skill-contract-manifests-36-comfy-director.md",
+        "phase": "finish",
+        "coordinator": {
+          "session_id": "01a236ca-b378-7465-966c-27e5714167fc",
+          "muxer": "herdr-app",
+          "pane_id": "t369",
+          "agent": "omp"
+        },
+        "reconciledReceipt": "workflows/skill-contract-manifests-36-comfy-director/events/finish-complete-0026.yaml",
+        "locations": [
+          "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0155.yaml"
+        ],
+        "ambiguous": false
+      },
+      {
+        "ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0158.yaml",
+        "runId": "manifests-blockers-20261203-01a236ca",
+        "ticketRef": "tracker/tickets/skill-contract-manifests-37-cloudflare-interchange.md",
+        "phase": "start",
+        "coordinator": {
+          "session_id": "01a236ca-b378-7465-966c-27e5714167fc",
+          "muxer": "herdr-app",
+          "pane_id": "t369",
+          "agent": "omp"
+        },
+        "reconciledReceipt": "workflows/skill-contract-manifests-37-cloudflare-interchange/events/start-complete-0003.yaml",
+        "locations": [
+          "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0158.yaml"
+        ],
+        "ambiguous": false
+      },
+      {
+        "ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0161.yaml",
+        "runId": "manifests-blockers-20261203-01a236ca",
+        "ticketRef": "tracker/tickets/skill-contract-manifests-37-cloudflare-interchange.md",
+        "phase": "review",
+        "coordinator": {
+          "session_id": "01a236ca-b378-7465-966c-27e5714167fc",
+          "muxer": "herdr-app",
+          "pane_id": "t369",
+          "agent": "omp"
+        },
+        "reconciledReceipt": "workflows/skill-contract-manifests-37-cloudflare-interchange/events/review-complete-0006.yaml",
+        "locations": [
+          "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0161.yaml"
+        ],
+        "ambiguous": false
+      },
+      {
+        "ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0167.yaml",
+        "runId": "manifests-blockers-20261203-01a236ca",
+        "ticketRef": "tracker/tickets/skill-contract-manifests-37-cloudflare-interchange.md",
+        "phase": "fix",
+        "coordinator": {
+          "session_id": "01a236ca-b378-7465-966c-27e5714167fc",
+          "muxer": "herdr-app",
+          "pane_id": "t369",
+          "agent": "omp"
+        },
+        "reconciledReceipt": "workflows/skill-contract-manifests-37-cloudflare-interchange/events/fix-complete-0009.yaml",
+        "locations": [
+          "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0167.yaml"
+        ],
+        "ambiguous": false
+      },
+      {
+        "ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0170.yaml",
+        "runId": "manifests-blockers-20261203-01a236ca",
+        "ticketRef": "tracker/tickets/skill-contract-manifests-37-cloudflare-interchange.md",
+        "phase": "review",
+        "coordinator": {
+          "session_id": "01a236ca-b378-7465-966c-27e5714167fc",
+          "muxer": "herdr-app",
+          "pane_id": "t369",
+          "agent": "omp"
+        },
+        "reconciledReceipt": "workflows/skill-contract-manifests-37-cloudflare-interchange/events/review-complete-0012.yaml",
+        "locations": [
+          "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0170.yaml"
+        ],
+        "ambiguous": false
+      },
+      {
+        "ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0173.yaml",
+        "runId": "manifests-blockers-20261203-01a236ca",
+        "ticketRef": "tracker/tickets/skill-contract-manifests-37-cloudflare-interchange.md",
+        "phase": "finish",
+        "coordinator": {
+          "session_id": "01a236ca-b378-7465-966c-27e5714167fc",
+          "muxer": "herdr-app",
+          "pane_id": "t369",
+          "agent": "omp"
+        },
+        "reconciledReceipt": "workflows/skill-contract-manifests-37-cloudflare-interchange/events/finish-complete-0016.yaml",
+        "locations": [
+          "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0173.yaml"
+        ],
+        "ambiguous": false
+      },
+      {
+        "ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0176.yaml",
+        "runId": "manifests-blockers-20261203-01a236ca",
+        "ticketRef": "tracker/tickets/skill-contract-manifests-37-cloudflare-interchange.md",
+        "phase": "review",
+        "coordinator": {
+          "session_id": "01a236ca-b378-7465-966c-27e5714167fc",
+          "muxer": "herdr-app",
+          "pane_id": "t369",
+          "agent": "omp"
+        },
+        "reconciledReceipt": "workflows/skill-contract-manifests-37-cloudflare-interchange/events/review-complete-0020.yaml",
+        "locations": [
+          "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0176.yaml"
+        ],
+        "ambiguous": false
+      },
+      {
+        "ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0179.yaml",
+        "runId": "manifests-blockers-20261203-01a236ca",
+        "ticketRef": "tracker/tickets/skill-contract-manifests-37-cloudflare-interchange.md",
+        "phase": "finish",
+        "coordinator": {
+          "session_id": "01a236ca-b378-7465-966c-27e5714167fc",
+          "muxer": "herdr-app",
+          "pane_id": "t369",
+          "agent": "omp"
+        },
+        "reconciledReceipt": "workflows/skill-contract-manifests-37-cloudflare-interchange/events/finish-complete-0028.yaml",
+        "locations": [
+          "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0179.yaml"
+        ],
+        "ambiguous": false
+      },
+      {
+        "ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0182.yaml",
+        "runId": "manifests-blockers-20261203-01a236ca",
+        "ticketRef": "tracker/tickets/skill-contract-manifests-38-research-records.md",
+        "phase": "start",
+        "coordinator": {
+          "session_id": "01a236ca-b378-7465-966c-27e5714167fc",
+          "muxer": "herdr-app",
+          "pane_id": "t369",
+          "agent": "omp"
+        },
+        "reconciledReceipt": "workflows/skill-contract-manifests-38-research-records/events/start-complete-0003.yaml",
+        "locations": [
+          "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0182.yaml"
+        ],
+        "ambiguous": false
+      },
+      {
+        "ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0185.yaml",
+        "runId": "manifests-blockers-20261203-01a236ca",
+        "ticketRef": "tracker/tickets/skill-contract-manifests-38-research-records.md",
+        "phase": "review",
+        "coordinator": {
+          "session_id": "01a236ca-b378-7465-966c-27e5714167fc",
+          "muxer": "herdr-app",
+          "pane_id": "t369",
+          "agent": "omp"
+        },
+        "reconciledReceipt": "workflows/skill-contract-manifests-38-research-records/events/review-complete-0006.yaml",
+        "locations": [
+          "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0185.yaml"
+        ],
+        "ambiguous": false
+      },
+      {
+        "ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0188.yaml",
+        "runId": "manifests-blockers-20261203-01a236ca",
+        "ticketRef": "tracker/tickets/skill-contract-manifests-38-research-records.md",
+        "phase": "finish",
+        "coordinator": {
+          "session_id": "01a236ca-b378-7465-966c-27e5714167fc",
+          "muxer": "herdr-app",
+          "pane_id": "t369",
+          "agent": "omp"
+        },
+        "reconciledReceipt": "workflows/skill-contract-manifests-38-research-records/events/finish-complete-0014.yaml",
+        "locations": [
+          "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0188.yaml"
+        ],
+        "ambiguous": false
+      },
+      {
+        "ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0192.yaml",
+        "runId": "manifests-blockers-20261203-01a236ca",
+        "ticketRef": "tracker/tickets/skill-contract-manifests-28-continuity-records.md",
+        "phase": "review",
+        "coordinator": {
+          "session_id": "01a236ca-b378-7465-966c-27e5714167fc",
+          "muxer": "herdr-app",
+          "pane_id": "t369",
+          "agent": "omp"
+        },
+        "reconciledReceipt": "workflows/skill-contract-manifests-28-continuity-records/events/review-complete-0024.yaml",
+        "locations": [
+          "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0192.yaml"
+        ],
+        "ambiguous": false
+      },
+      {
+        "ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0197.yaml",
+        "runId": "manifests-blockers-20261203-01a236ca",
+        "ticketRef": "tracker/tickets/skill-contract-manifests-28-continuity-records.md",
+        "phase": "fix",
+        "coordinator": {
+          "session_id": "01a236ca-b378-7465-966c-27e5714167fc",
+          "muxer": "herdr-app",
+          "pane_id": "t369",
+          "agent": "omp"
+        },
+        "reconciledReceipt": "workflows/skill-contract-manifests-28-continuity-records/events/fix-complete-0027.yaml",
+        "locations": [
+          "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0197.yaml"
+        ],
+        "ambiguous": false
+      },
+      {
+        "ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0201.yaml",
+        "runId": "manifests-blockers-20261203-01a236ca",
+        "ticketRef": "tracker/tickets/skill-contract-manifests-28-continuity-records.md",
+        "phase": "review",
+        "coordinator": {
+          "session_id": "01a236ca-b378-7465-966c-27e5714167fc",
+          "muxer": "herdr-app",
+          "pane_id": "t369",
+          "agent": "omp"
+        },
+        "reconciledReceipt": "workflows/skill-contract-manifests-28-continuity-records/events/review-complete-0030.yaml",
+        "locations": [
+          "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0201.yaml"
+        ],
+        "ambiguous": false
+      },
+      {
+        "ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0204.yaml",
+        "runId": "manifests-blockers-20261203-01a236ca",
+        "ticketRef": "tracker/tickets/skill-contract-manifests-28-continuity-records.md",
+        "phase": "finish",
+        "coordinator": {
+          "session_id": "01a236ca-b378-7465-966c-27e5714167fc",
+          "muxer": "herdr-app",
+          "pane_id": "t369",
+          "agent": "omp"
+        },
+        "reconciledReceipt": "workflows/skill-contract-manifests-28-continuity-records/events/finish-complete-0038.yaml",
+        "locations": [
+          "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0204.yaml"
+        ],
+        "ambiguous": false
+      },
+      {
+        "ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0208.yaml",
+        "runId": "manifests-blockers-20261203-01a236ca",
+        "ticketRef": "tracker/tickets/skill-contract-manifests-30-narrative-workspace.md",
+        "phase": "review",
+        "coordinator": {
+          "session_id": "01a236ca-b378-7465-966c-27e5714167fc",
+          "muxer": "herdr-app",
+          "pane_id": "t369",
+          "agent": "omp"
+        },
+        "reconciledReceipt": "workflows/skill-contract-manifests-30-narrative-workspace/events/review-complete-0026.yaml",
+        "locations": [
+          "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0208.yaml"
+        ],
+        "ambiguous": false
+      },
+      {
+        "ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0212.yaml",
+        "runId": "manifests-blockers-20261203-01a236ca",
+        "ticketRef": "tracker/tickets/skill-contract-manifests-30-narrative-workspace.md",
+        "phase": "fix",
+        "coordinator": {
+          "session_id": "01a236ca-b378-7465-966c-27e5714167fc",
+          "muxer": "herdr-app",
+          "pane_id": "t369",
+          "agent": "omp"
+        },
+        "reconciledReceipt": "workflows/skill-contract-manifests-30-narrative-workspace/events/fix-complete-0029.yaml",
+        "locations": [
+          "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0212.yaml"
+        ],
+        "ambiguous": false
+      },
+      {
+        "ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0215.yaml",
+        "runId": "manifests-blockers-20261203-01a236ca",
+        "ticketRef": "tracker/tickets/skill-contract-manifests-30-narrative-workspace.md",
+        "phase": "review",
+        "coordinator": {
+          "session_id": "01a236ca-b378-7465-966c-27e5714167fc",
+          "muxer": "herdr-app",
+          "pane_id": "t369",
+          "agent": "omp"
+        },
+        "reconciledReceipt": "workflows/skill-contract-manifests-30-narrative-workspace/events/review-complete-0032.yaml",
+        "locations": [
+          "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0215.yaml"
+        ],
+        "ambiguous": false
+      },
+      {
+        "ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0218.yaml",
+        "runId": "manifests-blockers-20261203-01a236ca",
+        "ticketRef": "tracker/tickets/skill-contract-manifests-30-narrative-workspace.md",
+        "phase": "finish",
+        "coordinator": {
+          "session_id": "01a236ca-b378-7465-966c-27e5714167fc",
+          "muxer": "herdr-app",
+          "pane_id": "t369",
+          "agent": "omp"
+        },
+        "reconciledReceipt": "workflows/skill-contract-manifests-30-narrative-workspace/events/finish-complete-0040.yaml",
+        "locations": [
+          "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0218.yaml"
+        ],
+        "ambiguous": false
+      }
+    ]
+  },
+  "foreign_inventory_limit": "Native cross-initiative inventory remains incomplete because of 44 noncanonical-kind diagnostics in the unrelated pi-shared-context-tui-ux-spec goal. No foreign history was repaired. All 65 own reservations independently bind to valid canonical parent completions; no further phase or integration is being dispatched.",
+  "accounting": {
+    "session_id": "01a236ca-b378-7465-966c-27e5714167fc",
+    "observed_at": "2026-12-04T17:37:40.305Z",
+    "observed_tokens_used": 5047364,
+    "baseline_tokens_used": 137558,
+    "consumed_tokens": 4909806,
+    "approved_token_budget": null,
+    "remaining_tokens": null,
+    "token_limit_removed": true,
+    "baseline_preserved": true,
+    "source": "OMP goal get; observed snapshot, not a claimed final total"
+  }
+}

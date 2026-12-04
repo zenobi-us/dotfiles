@@ -1,20 +1,16 @@
----
-receipt_id: implementation-0002
-schemaVersion: worktree-pr-draft/v1
-source_commit: eb7c2d0964697251d59036b3be8af88f59a9f214
-source_tree: 52cf6b099d5e8b3fc9cb9c9bcf94bdb9221cdb80
-title: Adopt cleanup state and result contracts
-type: Concept
-workflow_id: skill-contract-manifests-33-cleanup-records
----
+# Adopt contracts in cleanup state and results
 
-# Adopt cleanup state and result contracts
+## Ticket summary
 
-## Summary
+[tracker/tickets/skill-contract-manifests-33-cleanup-records.md](../../../tracker/tickets/skill-contract-manifests-33-cleanup-records.md) — canonical state: completed; workflow: FINISHED.
 
-The hook validates repository-bound inspection evidence before it uses the throttle. Current state uses cleanup-inspection-state/v2. The historical reader accepts the actual unversioned checkedAt/repo object. An authorised completed inspection uses the declared lossless shared upgrade before updating stale state. Unknown authored metadata remains intact.
+## Problem
 
-List and removal results use separate identities. The inspected checkout in list.repo remains distinct from the common Git directory in state.repo. Native hook and Worktrunk payloads remain unchanged. Observation does not grant removal permission.
+Connect the named owner’s actual producers and consumers to authoritative manifest contracts while preserving supported records and rejecting unsafe operations. The canonical ticket remains the source of acceptance criteria.
+
+## Implementation
+
+- [implementation-0002](../events/implementation-0002.yaml): Adopt cleanup observation-state and independent list/removal result contracts. Validate repository identity before throttle; use declared lossless historical upgrade on authorised inspection updates. Native external formats and cleanup guards remain unchanged.
 
 ## Changed files
 
@@ -32,44 +28,72 @@ List and removal results use separate identities. The inspected checkout in list
 - `mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/scripts/state.test.ts`
 - `mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/scripts/state.ts`
 
-The required commit hook changed developer bundle metadata from 0.2.92 to 0.2.93.
+## Validation
 
-## Verification
+Final integrated verification on `fb45a31c687eff732d863a5c4d2e4d9c9682cfc2`: 4 actual command results for this ticket; 6 checked criteria. Complete commands and output: [combined command evidence](../../../workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/artifacts/evidence/final-verification/commands.json). Phase-specific checks are retained in the implementation log and immutable receipts.
 
-Actual list, native session-start, current and historical state updates, throttle byte preservation, metadata preservation, malformed and unsafe state refusals, and named unmerged removal refusal passed in disposable repositories. The public validator resolved all four declarations. The configured entrypoint passed from a copied installation with an existing node_modules directory.
+## Review history
 
-State regressions: 3 passed. Scoped existing regressions: 25 passed, 3 filtered out. The omitted tests use eligible removal or raw process signals. No eligible branch removal, foreign listener shutdown or personal-state mutation ran. Full source-bound argv, cwd, exit values and prior environment probes are in the checks artifact.
+Recorded verdicts below are historical observations. Only the exact-source current review supplies acceptance.
 
-The first combined smoke reached its final old direct-import test invocation and failed on version-qualified Ajv resolution. Tests now exercise the configured owning CLI with bun run --install=fallback. Subsequent state and existing regression runs passed. A bun run test probe that executed no Bun tests is excluded from verification.
+- [review-0005](../events/review-0005.yaml): recorded **SUCCESS**, source `eb7c2d0964697251d59036b3be8af88f59a9f214` / tree `52cf6b099d5e8b3fc9cb9c9bcf94bdb9221cdb80`; current accepted review.
+- [artifacts/evidence/review-start-0004/coordination.json](../artifacts/evidence/review-start-0004/coordination.json)
+- [artifacts/evidence/review-start-0004/integration-smoke.mjs](../artifacts/evidence/review-start-0004/integration-smoke.mjs)
+- [artifacts/evidence/review-0005/integration-checks.json](../artifacts/evidence/review-0005/integration-checks.json)
+- [artifacts/evidence/review-0005/Standards-result.json](../artifacts/evidence/review-0005/Standards-result.json)
+- [artifacts/evidence/review-0005/Spec-owning-smoke.json](../artifacts/evidence/review-0005/Spec-owning-smoke.json)
+- [artifacts/evidence/review-0005/lead-smoke.mjs](../artifacts/evidence/review-0005/lead-smoke.mjs)
+- [artifacts/evidence/review-0005/Standards-smoke.mjs](../artifacts/evidence/review-0005/Standards-smoke.mjs)
+- [artifacts/evidence/review-0005/lead-resources-after-service-stop.json](../artifacts/evidence/review-0005/lead-resources-after-service-stop.json)
+- [artifacts/evidence/review-0005/Spec-result-input.json](../artifacts/evidence/review-0005/Spec-result-input.json)
+- [artifacts/evidence/review-0005/source-exit.json](../artifacts/evidence/review-0005/source-exit.json)
+- [artifacts/evidence/review-0005/entry-identities.json](../artifacts/evidence/review-0005/entry-identities.json)
+- [artifacts/evidence/review-0005/Standards-source.json](../artifacts/evidence/review-0005/Standards-source.json)
+- [artifacts/evidence/review-0005/Standards-resources-after-close.json](../artifacts/evidence/review-0005/Standards-resources-after-close.json)
+- [artifacts/evidence/review-0005/public-resolution.json](../artifacts/evidence/review-0005/public-resolution.json)
+- [artifacts/evidence/review-0005/Standards-smoke.json](../artifacts/evidence/review-0005/Standards-smoke.json)
+- [artifacts/evidence/review-0005/Spec-prompt.txt](../artifacts/evidence/review-0005/Spec-prompt.txt)
+- [artifacts/evidence/review-0005/Spec-source-identity.json](../artifacts/evidence/review-0005/Spec-source-identity.json)
+- [artifacts/evidence/review-0005/Standards-resources.json](../artifacts/evidence/review-0005/Standards-resources.json)
+- [artifacts/evidence/review-0005/Standards-verified-result.json](../artifacts/evidence/review-0005/Standards-verified-result.json)
+- [artifacts/evidence/review-0005/lsp-normal-shutdown.json](../artifacts/evidence/review-0005/lsp-normal-shutdown.json)
+- [artifacts/evidence/review-0005/source-freeze.json](../artifacts/evidence/review-0005/source-freeze.json)
+- [artifacts/evidence/review-0005/Spec-resources.json](../artifacts/evidence/review-0005/Spec-resources.json)
+- [artifacts/evidence/review-0005/phase-context.json](../artifacts/evidence/review-0005/phase-context.json)
+- [artifacts/evidence/review-0005/lead-smoke.json](../artifacts/evidence/review-0005/lead-smoke.json)
+- [artifacts/evidence/review-0005/Spec-resources-after-close.json](../artifacts/evidence/review-0005/Spec-resources-after-close.json)
+- [artifacts/evidence/review-0005/lead-resources.json](../artifacts/evidence/review-0005/lead-resources.json)
+- [artifacts/evidence/review-0005/axis-launches.json](../artifacts/evidence/review-0005/axis-launches.json)
+- [artifacts/evidence/review-0005/Spec-verified-result.json](../artifacts/evidence/review-0005/Spec-verified-result.json)
+- [artifacts/evidence/review-0005/Standards-prompt.txt](../artifacts/evidence/review-0005/Standards-prompt.txt)
+- [artifacts/reviews/review-review-0005.md](../artifacts/reviews/review-review-0005.md)
 
-## Resources
+## Resolved and remaining findings
 
-The attempted TypeScript LSP could not find a workspace TypeScript installation. No static-analysis success is claimed. The named omp.lsp.mux service stopped through the service owner. Its PID 487797 is observed stopped. Broker PID 487752 and JavaScript Eval worker PID 499612 remain owned by this live child session for natural exit. Parent must observe shutdown after normal pane closure. No raw signals ran.
+The latest valid review records SUCCESS and no open findings for the exact source below. Earlier failed or cleanup-only attempts remain retained, not erased or promoted to acceptance. No unresolved in-scope acceptance finding remains.
 
-## Open questions
+## Latest verdict
 
-None for implementation. Cleanup confirmation remains pending until this child exits.
+**SUCCESS** — [workflows/skill-contract-manifests-33-cleanup-records/events/review-0005.yaml](../events/review-0005.yaml); commit `eb7c2d0964697251d59036b3be8af88f59a9f214`; tree `52cf6b099d5e8b3fc9cb9c9bcf94bdb9221cdb80`.
 
-## Canonical references
+## Merge and publication status
 
-- Ticket: tracker/tickets/skill-contract-manifests-33-cleanup-records.md
-- Initiative: tracker/initiatives/skill-contract-manifests/index.md
-- Parent: workflows/skill-contract-manifests-33-cleanup-records/events/start-0001.yaml
-- Evidence: workflows/skill-contract-manifests-33-cleanup-records/artifacts/evidence/implementation-0002
-- Source commit: eb7c2d0964697251d59036b3be8af88f59a9f214
-- Source tree: 52cf6b099d5e8b3fc9cb9c9bcf94bdb9221cdb80
+FINISHED via published squash `5e03c1fdea10713d15694dffc63996eb7bcda34a` into `origin/master`. Tracker completion commit: `f86a18fb09d8f66b0c6a8866ef0a06a030b01154`. Owned source/candidate workspaces and branches are absent. Process cleanup distinctions and historical startup diagnostics are retained in the final resource audit.
 
-No tracker, mutable workflow projection, merge, push or later phase changed. Source status is clean.
+## Scope limits
 
+Only the named owner and its consumed record boundaries are included. Ordinary prose and opaque assets remain exempt. Historical acceptance does not imply an authorised upgrade. No live provider, Cloudflare, npm publication, personal data or media/hardware claim is made by this final verification.
 
-## Latest parent handoff
+## Supporting receipts and artifacts
 
-Implementation delivery validated. Parent actual read-only inspection and isolated state-update checks passed, including rejection before throttle. [Parent completion](../events/start-complete-0003.yaml). All implementation processes stopped through normal closure; fresh independent review remains required. No integration or ticket completion is claimed.
+- [Terminal finish receipt](../events/finish-complete-0014.yaml)
+- [Final goal verification](../../../workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/artifacts/evidence/final-verification/verification.json)
+- [Owned-resource audit](../../../workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/artifacts/evidence/final-verification/resource-audit.json)
 
-## Latest accepted source review
-
-SUCCESS for `eb7c2d0964697251d59036b3be8af88f59a9f214` / tree `52cf6b099d5e8b3fc9cb9c9bcf94bdb9221cdb80`. [Independent review](../artifacts/reviews/review-review-0005.md); [parent completion](../events/review-complete-0006.yaml). Both fresh axes assessed every original criterion. All four checks and safe suites passed; three removal/signal tests remain explicitly excluded. All allocated review resources stopped. Integration is not yet complete.
-
-## Latest finished state
-
-FINISHED. Integration `5e03c1fdea10713d15694dffc63996eb7bcda34a` and tracker completion `f86a18fb09d8f66b0c6a8866ef0a06a030b01154` are published on origin/master. All six criteria and five candidate-bound checks passed. Safe suites: 28 tests, 119 assertions; three removal/signal cases excluded. [Terminal completion](../events/finish-complete-0014.yaml). Named source/candidate branches and workspaces removed; all four allocated runs stopped. Native port-kill hook skipped, no force or raw signals. All twelve unrelated user files preserved. The configured cleanup entrypoint passed in the installed base after source removal.
+- [artifacts/evidence/finish-0007/cleanup-observation.json](../artifacts/evidence/finish-0007/cleanup-observation.json)
+- [artifacts/evidence/finish-0007/terminal-publication.json](../artifacts/evidence/finish-0007/terminal-publication.json)
+- [artifacts/evidence/finish-0007/integration-check-01.txt](../artifacts/evidence/finish-0007/integration-check-01.txt)
+- [artifacts/evidence/finish-0007/integration-check-02.txt](../artifacts/evidence/finish-0007/integration-check-02.txt)
+- [artifacts/evidence/finish-0007/integration-check-03.txt](../artifacts/evidence/finish-0007/integration-check-03.txt)
+- [artifacts/evidence/finish-0007/integration-check-04.txt](../artifacts/evidence/finish-0007/integration-check-04.txt)
+- [artifacts/evidence/finish-0007/integration-check-05.txt](../artifacts/evidence/finish-0007/integration-check-05.txt)
