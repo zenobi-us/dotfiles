@@ -1,0 +1,12 @@
+{
+  "schemaVersion": "skill-contract-manifest/v1",
+  "produces": ["cleanup-inspection-state/v2", "cleanup-list-result/v1", "cleanup-remove-result/v1"],
+  "accepts": ["cleanup-inspection-state/v1", "cleanup-inspection-state/v2", "cleanup-list-result/v1"],
+  "contracts": {
+    "cleanup-inspection-state/v1": "file:references/contracts/state-v1.txt",
+    "cleanup-inspection-state/v2": "file:references/contracts/state-v2.txt",
+    "cleanup-list-result/v1": "file:references/contracts/list-v1.txt",
+    "cleanup-remove-result/v1": "file:references/contracts/remove-v1.txt"
+  },
+  "upgrades": [{"from":"cleanup-inspection-state/v1","to":"cleanup-inspection-state/v2","procedure":"file:references/contracts/state-upgrade.txt"}]
+}

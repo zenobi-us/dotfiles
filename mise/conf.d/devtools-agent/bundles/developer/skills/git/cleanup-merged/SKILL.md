@@ -73,3 +73,19 @@ Worktrunk remains the integration authority. Preserve its reason values, includi
 The script requests `wt remove --foreground --format=json`. The removal response is an array. The script requires exactly one outcome for the named branch with `branch_outcome` set to `deleted`. It then checks the exact branch and workspace against `wt --config-set list.full=false --config-set list.summary=false list --format=json --branches`, and checks that the workspace path is absent. Supported inventory formats are the schema-1 array and schema-2 envelope. Unknown schemas, incomplete rows, and missing or ambiguous removal matches keep cleanup pending. Retained outcomes, `not_attempted`, `deferred`, malformed output, or incomplete observations remain refused with cleanup pending. Exit zero alone does not prove removal.
 
 Report cleanup pending separately from published acceptance. A failed cleanup does not revoke published acceptance. Keep the exact refusal and owned-resource observations for recovery; do not claim that the branch or worktree was removed.
+
+## State and result contracts
+
+Read `contracts.json` for independent produced and accepted contracts. The public skill-contracts validator resolves each definition. Definitions and the lossless state upgrade procedure are in `references/contracts/`.
+
+The hook writes `cleanup-inspection-state/v2`. It accepts current state and the existing unversioned `{checkedAt, repo}` state through the historical v1 reader. `checkedAt` is a nonnegative safe integer in epoch milliseconds. `repo` is the exact absolute common Git directory, not the checkout path. Observation does not grant removal permission.
+
+Recent historical state stays byte-identical. After a completed inspection, the hook uses the shared safe-upgrade operation to add identity and update stale state. It retains unknown authored metadata. Unsupported identities, conflicting identity fields, duplicate keys, lossy numbers, malformed state and mismatched repositories refuse before inspection or persistence. Symlinks, hardlinks and immutable records cannot be updated. Hook errors remain fail-open for session startup and appear on stderr.
+
+`list --json` emits `cleanup-list-result/v1`; its `repo` remains the inspected checkout. `remove` emits `cleanup-remove-result/v1`. Both are observations, not authorisation. No historical result import or conversion exists. Native host-hook payloads and native Worktrunk inventory stay under their external owners without added identity fields.
+
+```sh
+"$CLEANUP_MERGED_SKILL_ROOT/scripts/cleanup-merged.ts" list --json
+```
+
+This command reads repository state without changing hook evidence or removing resources. Only `session-start` updates inspection state.

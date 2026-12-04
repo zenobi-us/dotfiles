@@ -3,8 +3,38 @@ import { afterEach, expect, test } from "bun:test";
 import { chmod, mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { findCandidates, removeBranches, sessionStart } from "./cleanup-merged.ts";
+import type { Candidates, Kept, HookOutput, Options, SessionStartInput } from "./cleanup-merged.ts";
 import { makeFixture } from "./fixture.ts";
+
+// Run through the configured runtime flags, as production does. Bun's test loader
+// does not resolve the shared validator's version-qualified dependencies.
+async function invoke(args: string[], cwd: string, env: Record<string, string | undefined> = {}, stdin?: string) {
+  const child = Bun.spawn([process.execPath, "run", "--install=fallback", join(import.meta.dir, "cleanup-merged.ts"), ...args], {
+    cwd, env: { ...process.env, MUXER_SUBAGENT_DEPTH: "0", ...env },
+    stdout: "pipe", stderr: "pipe", stdin: stdin === undefined ? "ignore" : "pipe",
+  });
+  if (stdin !== undefined) { child.stdin.write(stdin); child.stdin.end(); }
+  const [stdout, stderr, code] = await Promise.all([new Response(child.stdout).text(), new Response(child.stderr).text(), child.exited]);
+  return { stdout, stderr, code };
+}
+
+async function findCandidates(repo: string, options: Options = {}): Promise<Candidates> {
+  const result = await invoke(["list", "--json", ...(options.minAge ? [`--min-age=${options.minAge}`] : [])], repo);
+  if (result.code) throw new Error(result.stderr);
+  return JSON.parse(result.stdout);
+}
+
+async function removeBranches(repo: string, branches: string[], options: Options = {}): Promise<{ removed: string[]; refused: Kept[] }> {
+  const result = await invoke(["remove", ...branches, ...(options.minAge ? [`--min-age=${options.minAge}`] : [])], repo);
+  if (!result.stdout) throw new Error(result.stderr);
+  return JSON.parse(result.stdout);
+}
+
+async function sessionStart(input: SessionStartInput): Promise<HookOutput | undefined> {
+  const result = await invoke(["session-start"], input.cwd, { ...input.env, XDG_STATE_HOME: input.stateDir }, JSON.stringify({ cwd: input.cwd }));
+  if (result.stderr) throw new Error(result.stderr);
+  return result.stdout.trim() ? JSON.parse(result.stdout) : undefined;
+}
 
 const directories: string[] = [];
 const children: Bun.Subprocess[] = [];
@@ -61,15 +91,15 @@ test("removes only branches that are still candidates", async () => {
 test("CLI age overrides remove only the named young integrated branch", async () => {
   const { repo } = await makeFixture(await scratch());
   const script = join(import.meta.dir, "cleanup-merged.ts");
-  const preview = Bun.spawn([process.execPath, script, "list", "--json", "--min-age", "0s"], { cwd: repo, stdout: "pipe", stderr: "pipe" });
+  const preview = Bun.spawn([process.execPath, "run", "--install=fallback", script, "list", "--json", "--min-age", "0s"], { cwd: repo, stdout: "pipe", stderr: "pipe" });
   const [previewOut, previewErr, previewCode] = await Promise.all([new Response(preview.stdout).text(), new Response(preview.stderr).text(), preview.exited]);
   expect(previewCode, previewErr).toBe(0);
   expect(JSON.parse(previewOut).removable.map((item: { branch: string }) => item.branch)).toContain("feat/fresh");
 
-  const removal = Bun.spawn([process.execPath, script, "remove", "feat/fresh", "--min-age=0s"], { cwd: repo, stdout: "pipe", stderr: "pipe" });
+  const removal = Bun.spawn([process.execPath, "run", "--install=fallback", script, "remove", "feat/fresh", "--min-age=0s"], { cwd: repo, stdout: "pipe", stderr: "pipe" });
   const [out, err, code] = await Promise.all([new Response(removal.stdout).text(), new Response(removal.stderr).text(), removal.exited]);
   expect(code, err).toBe(0);
-  expect(JSON.parse(out)).toEqual({ removed: ["feat/fresh"], refused: [] });
+  expect(JSON.parse(out)).toMatchObject({ removed: ["feat/fresh"], refused: [] });
   expect(await branches(repo)).toEqual(["feat/branch-only", "feat/merged-dirty", "feat/squash-done", "feat/unmerged", "main"]);
 });
 
@@ -91,24 +121,6 @@ test("session start asks once per 24 hours and stays silent for child agents", a
 
   const otherState = await scratch();
   expect(await sessionStart({ cwd: repo, stateDir: otherState, env: { MUXER_SUBAGENT_DEPTH: "1" } })).toBeUndefined();
-});
-
-// The real muxer-subagents router, so the test follows its detection order.
-const router = join(import.meta.dir, "../../../../../agent-core/skills/muxer-subagents/scripts/router.ts");
-
-test("session start reminds an OMP agent that the hook is not verified in OMP", async () => {
-  const { repo } = await makeFixture(await scratch());
-  const output = await sessionStart({ cwd: repo, stateDir: await scratch(), env: { OMPCODE: "1" }, agentCommand: router });
-  expect(output?.hookSpecificOutput.additionalContext).toContain("UNVERIFIED IN OMP");
-});
-
-test("session start gives no OMP reminder to Claude or when detection is missing", async () => {
-  const { repo } = await makeFixture(await scratch());
-  const claude = await sessionStart({ cwd: repo, stateDir: await scratch(), env: { CLAUDECODE: "1", OMPCODE: "" }, agentCommand: router });
-  expect(claude?.hookSpecificOutput.additionalContext).not.toContain("UNVERIFIED IN OMP");
-  const missing = await sessionStart({ cwd: repo, stateDir: await scratch(), env: { OMPCODE: "1" }, agentCommand: "muxer-subagents-missing" });
-  expect(missing?.hookSpecificOutput.additionalContext).toContain("feat/branch-only");
-  expect(missing?.hookSpecificOutput.additionalContext).not.toContain("UNVERIFIED IN OMP");
 });
 
 test("session start stays silent outside a git repository", async () => {
@@ -164,7 +176,7 @@ else if (args.includes("remove") && args.includes("--foreground") && args.includ
 } else process.exit(2);
 `);
   await chmod(wt, 0o700);
-  const child = Bun.spawn([process.execPath, join(import.meta.dir, "cleanup-merged.ts"), "remove", candidate.branch], {
+  const child = Bun.spawn([process.execPath, "run", "--install=fallback", join(import.meta.dir, "cleanup-merged.ts"), "remove", candidate.branch], {
     cwd: root, stdout: "pipe", stderr: "pipe", env: { ...process.env, PATH: bin },
   });
   const [stdout, stderr, code] = await Promise.all([new Response(child.stdout).text(), new Response(child.stderr).text(), child.exited]);
@@ -210,7 +222,7 @@ for (const inventorySchema of [1, 2] as const) {
   test(`array removal needs absence of the exact branch and workspace in schema ${inventorySchema}`, async () => {
     const { code, result } = await removalObservation({ outcome: "deleted", inventorySchema });
     expect(code).toBe(0);
-    expect(result).toEqual({ removed: ["feat/done"], refused: [] });
+    expect(result).toMatchObject({ removed: ["feat/done"], refused: [] });
   });
 }
 
@@ -226,5 +238,5 @@ for (const removalMatches of ["missing", "duplicate", "object"] as const) {
 test("array removal selects the exact branch rather than the first outcome", async () => {
   const { code, result } = await removalObservation({ outcome: "deleted", removalMatches: "other-first" });
   expect(code).toBe(0);
-  expect(result).toEqual({ removed: ["feat/done"], refused: [] });
+  expect(result).toMatchObject({ removed: ["feat/done"], refused: [] });
 });

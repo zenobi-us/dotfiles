@@ -9,9 +9,12 @@
 //   cleanup-merged.ts session-start          (hook: reads hook JSON on stdin)
 import { createHash } from "node:crypto";
 import { existsSync, readdirSync, readFileSync, readlinkSync } from "node:fs";
-import { lstat, mkdir, readFile, writeFile } from "node:fs/promises";
+import { lstat, mkdir, open, readFile, unlink } from "node:fs/promises";
 import { homedir } from "node:os";
 import { isAbsolute, join } from "node:path";
+import { loadContracts } from "../../../../../agent-core/skills/skill-contracts/scripts/contracts.ts";
+import { safeUpgrade } from "../../../../../agent-core/skills/skill-contracts/scripts/upgrades.ts";
+import { readState, STATE, type InspectionState } from "./state.ts";
 
 const THROTTLE_MS = 24 * 60 * 60 * 1000;
 // Set to true after the session-start hook is checked by hand in OMP. Until then, OMP agents get a reminder.
@@ -33,6 +36,7 @@ export interface Kept {
 }
 
 export interface Candidates {
+  schemaVersion: "cleanup-list-result/v1";
   repo: string;
   target: string | null;
   removable: Candidate[];
@@ -111,10 +115,10 @@ export async function findCandidates(repo: string, options: Options = {}): Promi
     });
     else removable.push(item);
   }
-  return { repo, target: integrated[0]?.target ?? null, removable, kept };
+  return { schemaVersion: "cleanup-list-result/v1", repo, target: integrated[0]?.target ?? null, removable, kept };
 }
 
-export async function removeBranches(repo: string, branches: string[], options: Options = {}): Promise<{ removed: string[]; refused: Kept[] }> {
+export async function removeBranches(repo: string, branches: string[], options: Options = {}): Promise<{ schemaVersion: "cleanup-remove-result/v1"; removed: string[]; refused: Kept[] }> {
   // Recheck each named branch immediately before removal, including after a
   // previous branch's hooks have run.
   const removed: string[] = [];
@@ -152,7 +156,7 @@ export async function removeBranches(repo: string, branches: string[], options: 
       refused.push({ branch, path: item.path, reason: `cleanup pending: removal observation failed: ${error instanceof Error ? error.message : String(error)}` });
     }
   }
-  return { removed, refused };
+  return { schemaVersion: "cleanup-remove-result/v1", removed, refused };
 }
 
 // A successful removal command can still retain the branch. Confirm both the
@@ -233,12 +237,37 @@ export async function sessionStart(input: SessionStartInput): Promise<HookOutput
   if (common.code) return undefined;
   const stateDir = input.stateDir ?? defaultStateDir(env);
   const stateFile = join(stateDir, `${createHash("sha256").update(common.stdout.trim()).digest("hex").slice(0, 16)}.json`);
-  const last = await readFile(stateFile, "utf8").then(text => Number(JSON.parse(text).checkedAt), () => 0);
-  if (Date.now() - last < THROTTLE_MS) return undefined;
+  await loadContracts(join(import.meta.dir, ".."));
+  let previous: InspectionState | undefined;
+  try {
+    const stat = await lstat(stateFile);
+    if (!stat.isFile() || stat.nlink !== 1) throw new Error("State must be a regular, singly linked file.");
+    const bytes = await readFile(stateFile);
+    const text = bytes.toString("utf8");
+    if (!Buffer.from(text).equals(bytes)) throw new Error("State must contain lossless UTF-8.");
+    previous = readState(text, common.stdout.trim());
+  } catch (error) {
+    if (!(error instanceof Error && "code" in error && error.code === "ENOENT")) throw error;
+  }
+  if (previous && Date.now() - previous.checkedAt < THROTTLE_MS) return undefined;
 
   const found = await findCandidates(input.cwd);
-  await mkdir(stateDir, { recursive: true });
-  await writeFile(stateFile, JSON.stringify({ checkedAt: Date.now(), repo: common.stdout.trim() }));
+  const request = { checkedAt: Date.now(), repo: common.stdout.trim() };
+  if (previous) {
+    const result = await safeUpgrade({
+      skill: join(import.meta.dir, ".."), owner: "file:scripts/state.ts",
+      artifact: stateFile, operation: "record-inspection", request,
+    });
+    if (result.status !== "completed") throw new Error(`State persistence cleanup failed: ${result.cleanup_errors?.join("; ")}`);
+  } else {
+    await mkdir(stateDir, { recursive: true });
+    const lock = await open(`${stateFile}.contract-upgrade.lock`, "wx", 0o600);
+    try {
+      const file = await open(stateFile, "wx", 0o600);
+      try { await file.writeFile(JSON.stringify({ schemaVersion: STATE, ...request })); await file.sync(); }
+      finally { await file.close(); }
+    } finally { await lock.close(); await unlink(`${stateFile}.contract-upgrade.lock`); }
+  }
   if (!found.removable.length) return undefined;
 
   const count = found.removable.length;
