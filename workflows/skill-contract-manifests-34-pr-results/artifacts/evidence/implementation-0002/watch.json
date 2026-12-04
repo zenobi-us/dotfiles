@@ -1,0 +1,14 @@
+{
+  "id": "watch",
+  "argv": [
+    "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-34-pr-results/mise/conf.d/devtools-agent/bundles/developer/skills/git/pr/scripts/pr.ts",
+    "watch",
+    "7"
+  ],
+  "cwd": "/tmp/pr-results-4Xeedl/repo",
+  "expected": 12,
+  "exitCode": 12,
+  "startedAt": "2026-12-04T02:29:27.225Z",
+  "stdout": "{\"schemaVersion\":\"pr-watch-event/v1\",\"event\":\"closed\",\"prNumber\":7,\"url\":\"https://github.com/fixture/repo/pull/7\",\"state\":\"CLOSED\",\"baseRefName\":\"main\",\"headRefOid\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"localHeadMatches\":false,\"checks\":{\"total\":1,\"passed\":1,\"pending\":[],\"failed\":[]},\"copilot\":{\"expected\":true,\"reviewed\":false,\"waitedOut\":true},\"threads\":{\"unresolved\":1,\"items\":[{\"id\":\"T1\",\"path\":\"a.ts\",\"line\":3,\"isOutdated\":false,\"author\":\"reviewer\"}]},\"comments\":{\"since\":\"2026-11-30T00:00:00Z\",\"latestAt\":\"2026-12-02T00:00:00Z\",\"items\":[{\"id\":\"C2\",\"kind\":\"comment\",\"state\":null,\"author\":\"reviewer\",\"url\":\"https://github.com/fixture/repo/pull/7#C2\",\"createdAt\":\"2026-12-01T00:00:00Z\"},{\"id\":\"ignored\",\"kind\":\"comment\",\"state\":null,\"author\":\"CUSTOM\",\"url\":\"https://github.com/fixture/repo/pull/7#ignored\",\"createdAt\":\"2026-12-01T00:00:00Z\"},{\"id\":\"R1\",\"kind\":\"review\",\"state\":\"CHANGES_REQUESTED\",\"author\":\"reviewer\",\"url\":\"https://github.com/fixture/repo/pull/7#R1\",\"createdAt\":\"2026-12-02T00:00:00Z\"}]}}\n",
+  "stderr": ""
+}

@@ -1,0 +1,16 @@
+{
+  "id": "existing-node-modules",
+  "argv": [
+    "/tmp/pr-results-4Xeedl/integrated-skill/scripts/pr.ts",
+    "branch",
+    "validate",
+    "feature/fixture",
+    "--json"
+  ],
+  "cwd": "/tmp/pr-results-4Xeedl/repo",
+  "expected": 0,
+  "exitCode": 0,
+  "startedAt": "2026-12-04T02:29:29.909Z",
+  "stdout": "{\"schemaVersion\":\"branch-verdict/v1\",\"branch\":\"feature/fixture\",\"type\":\"feature\",\"ticket\":null,\"slug\":\"fixture\",\"valid\":true,\"errors\":[]}\n",
+  "stderr": ""
+}

@@ -1,0 +1,223 @@
+{
+  "acknowledgement": {
+    "schemaVersion": "result-delivery/v2",
+    "kind": "acknowledgement",
+    "runId": "6849a73d-e47a-4c8c-9739-9fbbe5095d88",
+    "operationId": "6849a73d-e47a-4c8c-9739-9fbbe5095d88",
+    "sha256": "3e53caa5bd1aa6e284e29277239ea1fd3c236a968b000e8d6c3c61155ed97e52",
+    "ref": "file:///var/home/zenobius/.local/state/result-delivery/runs/6849a73d-e47a-4c8c-9739-9fbbe5095d88/result.json",
+    "resultSchema": "worktree-receipt/v4"
+  },
+  "before": {
+    "run_id": "6849a73d-e47a-4c8c-9739-9fbbe5095d88",
+    "exit_code": 1,
+    "stderr": "",
+    "schemaVersion": "muxer-resource-report/v2",
+    "manifest": {
+      "schemaVersion": "muxer-run/v2",
+      "runId": "6849a73d-e47a-4c8c-9739-9fbbe5095d88",
+      "muxer": "herdr-app",
+      "agent": "omp",
+      "target": "t3rm",
+      "createdAt": "2026-12-04T02:10:31.178Z",
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-34-pr-results",
+      "operationId": "6849a73d-e47a-4c8c-9739-9fbbe5095d88"
+    },
+    "resources": {
+      "schemaVersion": "muxer-resources/v2",
+      "runId": "6849a73d-e47a-4c8c-9739-9fbbe5095d88",
+      "observedAt": "2026-12-04T02:38:30.672Z",
+      "processes": [
+        {
+          "pid": 654279,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "43930778",
+          "command": "omp",
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-34-pr-results",
+          "state": "running"
+        },
+        {
+          "pid": 655284,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "43940668",
+          "command": "omp daemon brok",
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-34-pr-results",
+          "state": "running"
+        },
+        {
+          "pid": 655310,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "43940673",
+          "command": "omp",
+          "parentPid": 655284,
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-34-pr-results",
+          "state": "stopped"
+        },
+        {
+          "pid": 656347,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "43949960",
+          "command": "omp",
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-34-pr-results",
+          "state": "running"
+        },
+        {
+          "pid": 660703,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "43993928",
+          "command": "bun",
+          "parentPid": 654279,
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-34-pr-results",
+          "state": "stopped"
+        },
+        {
+          "pid": 714217,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "44051347",
+          "command": "omp",
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-34-pr-results",
+          "state": "running"
+        },
+        {
+          "pid": 714269,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "44051360",
+          "command": "bun",
+          "parentPid": 656347,
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-34-pr-results",
+          "state": "stopped"
+        }
+      ],
+      "shutdown": "pending"
+    }
+  },
+  "service_stop": {
+    "argv": [
+      "omp",
+      "ps",
+      "stop",
+      "omp.lsp.mux",
+      "--dir",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-34-pr-results",
+      "--json"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "stdout": "{\n  \"name\": \"omp.lsp.mux\",\n  \"id\": \"e42d8538-0a11-4865-b807-3b959c8ce0f6\",\n  \"state\": \"exited\",\n  \"createdAt\": 1796351439266,\n  \"startedAt\": 1796351439267,\n  \"readyAt\": 1796351439292,\n  \"exitedAt\": 1796351962196,\n  \"exitCode\": 143,\n  \"restartCount\": 0,\n  \"outputBytes\": 87,\n  \"readyMatch\": \"omp lsp mux listening on /home/zenobius/.omp/run/daemons/5a5ece3b4f7b6191/lsp-mux.sock\",\n  \"persist\": false,\n  \"detached\": false\n}\n",
+    "stderr": "",
+    "exit_code": 0
+  },
+  "close": {
+    "argv": [
+      "hc",
+      "kill",
+      "t3rm"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "stdout": "{\"address\":\"t3rm\",\"argv\":[\"/usr/bin/zsh\",\"-ic\",\"\\\"$@\\\"; exec \\\"$0\\\" -i\",\"/usr/bin/zsh\",\"env\",\"MUXER_SUBAGENT_DEPTH=1\",\"XDG_STATE_HOME=/home/zenobius/.local/state\",\"RESULT_DELIVERY_CONTEXT=/var/home/zenobius/.local/state/result-delivery/runs/6849a73d-e47a-4c8c-9739-9fbbe5095d88/context.json\",\"MUXER_SUBAGENT_RUN_ID=6849a73d-e47a-4c8c-9739-9fbbe5095d88\",\"MUXER_SUBAGENT_ROLE=child\",\"omp\",\"--\",\"@/home/zenobius/.local/state/muxer-subagents/runs/6849a73d-e47a-4c8c-9739-9fbbe5095d88/prompt.md\"],\"cols\":450,\"created_ms\":1796350231203,\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-34-pr-results\",\"die_with_parent\":false,\"exit_code\":1,\"finished_ms\":1796351962281,\"identity\":\"ghostty 1.3.2-dev\",\"keep\":true,\"labels\":{\"herdr.seen\":\"1\",\"herdr.space\":\"spe66cf8c6f5c9ad8eca5604ad4b4b9ac6\",\"herdr.tab\":\"tbb30846a2e95f53d2d689fd06d7d3d491\",\"where\":\"feature-skill-contract-manifests-34-pr-results / skill-contract-manifests-34-pr-results\"},\"name\":null,\"notify\":true,\"parent\":null,\"pid\":653576,\"reason\":\"killed\",\"reported\":true,\"rm\":false,\"rows\":82,\"screen\":\"exact\",\"signal\":null,\"state\":\"finished\",\"status\":null,\"status_ms\":1796351962281,\"template\":null,\"title\":\"π > 📋 PR: Adopt PR result contracts\",\"turn\":1}\n",
+    "stderr": "",
+    "exit_code": 0
+  },
+  "remove": {
+    "argv": [
+      "hc",
+      "rm",
+      "t3rm"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "stdout": "{\"removed\":\"t3rm\"}\n",
+    "stderr": "",
+    "exit_code": 0
+  },
+  "broker": {
+    "pid": 655284,
+    "result": "already_not_live",
+    "signals_sent": []
+  },
+  "after": {
+    "run_id": "6849a73d-e47a-4c8c-9739-9fbbe5095d88",
+    "exit_code": 0,
+    "stderr": "",
+    "schemaVersion": "muxer-resource-report/v2",
+    "manifest": {
+      "schemaVersion": "muxer-run/v2",
+      "runId": "6849a73d-e47a-4c8c-9739-9fbbe5095d88",
+      "muxer": "herdr-app",
+      "agent": "omp",
+      "target": "t3rm",
+      "createdAt": "2026-12-04T02:10:31.178Z",
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-34-pr-results",
+      "operationId": "6849a73d-e47a-4c8c-9739-9fbbe5095d88"
+    },
+    "resources": {
+      "schemaVersion": "muxer-resources/v2",
+      "runId": "6849a73d-e47a-4c8c-9739-9fbbe5095d88",
+      "observedAt": "2026-12-04T02:39:52.710Z",
+      "processes": [
+        {
+          "pid": 654279,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "43930778",
+          "command": "omp",
+          "parentPid": 653576,
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-34-pr-results",
+          "state": "stopped"
+        },
+        {
+          "pid": 655284,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "43940668",
+          "command": "omp daemon brok",
+          "parentPid": 654279,
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-34-pr-results",
+          "state": "stopped"
+        },
+        {
+          "pid": 655310,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "43940673",
+          "command": "omp",
+          "parentPid": 655284,
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-34-pr-results",
+          "state": "stopped"
+        },
+        {
+          "pid": 656347,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "43949960",
+          "command": "omp",
+          "parentPid": 654279,
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-34-pr-results",
+          "state": "stopped"
+        },
+        {
+          "pid": 660703,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "43993928",
+          "command": "bun",
+          "parentPid": 654279,
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-34-pr-results",
+          "state": "stopped"
+        },
+        {
+          "pid": 714217,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "44051347",
+          "command": "omp",
+          "parentPid": 655284,
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-34-pr-results",
+          "state": "stopped"
+        },
+        {
+          "pid": 714269,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "44051360",
+          "command": "bun",
+          "parentPid": 656347,
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-34-pr-results",
+          "state": "stopped"
+        }
+      ],
+      "shutdown": "confirmed"
+    }
+  }
+}

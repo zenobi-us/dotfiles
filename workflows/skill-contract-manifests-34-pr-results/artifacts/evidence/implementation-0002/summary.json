@@ -1,0 +1,460 @@
+{
+  "sourceCommit": "3c4b08d0423bd6683a25e48a299b792e55faec72",
+  "sourceTree": "a6b3992cade085ff9a2e5b803fbec9b94031c5d7",
+  "changedFiles": [
+    "mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json",
+    "mise/conf.d/devtools-agent/bundles/developer/.claude-plugin/plugin.json",
+    "mise/conf.d/devtools-agent/bundles/developer/skills/git/pr/SKILL.md",
+    "mise/conf.d/devtools-agent/bundles/developer/skills/git/pr/contracts.json",
+    "mise/conf.d/devtools-agent/bundles/developer/skills/git/pr/references/contracts.md",
+    "mise/conf.d/devtools-agent/bundles/developer/skills/git/pr/references/contracts/results.schema.json",
+    "mise/conf.d/devtools-agent/bundles/developer/skills/git/pr/references/github-api.md",
+    "mise/conf.d/devtools-agent/bundles/developer/skills/git/pr/references/playbooks/branch.md",
+    "mise/conf.d/devtools-agent/bundles/developer/skills/git/pr/references/playbooks/create.md",
+    "mise/conf.d/devtools-agent/bundles/developer/skills/git/pr/references/playbooks/resolve.md",
+    "mise/conf.d/devtools-agent/bundles/developer/skills/git/pr/references/playbooks/watch.md",
+    "mise/conf.d/devtools-agent/bundles/developer/skills/git/pr/scripts/commands/branch.ts",
+    "mise/conf.d/devtools-agent/bundles/developer/skills/git/pr/scripts/commands/meta.ts",
+    "mise/conf.d/devtools-agent/bundles/developer/skills/git/pr/scripts/commands/threads.ts",
+    "mise/conf.d/devtools-agent/bundles/developer/skills/git/pr/scripts/commands/watch.ts",
+    "mise/conf.d/devtools-agent/bundles/developer/skills/git/pr/scripts/fixture.ts",
+    "mise/conf.d/devtools-agent/bundles/developer/skills/git/pr/scripts/pr.ts",
+    "mise/conf.d/devtools-agent/bundles/developer/skills/git/pr/scripts/reader-scenarios.ts",
+    "mise/conf.d/devtools-agent/bundles/developer/skills/git/pr/scripts/results.test.ts",
+    "mise/conf.d/devtools-agent/bundles/developer/skills/git/pr/scripts/results.ts"
+  ],
+  "checks": [
+    {
+      "id": "source-identity",
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD",
+        "HEAD^{tree}"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-34-pr-results",
+      "expected": 0,
+      "exitCode": 0,
+      "startedAt": "2026-12-04T02:29:26.547Z",
+      "ref": "source-identity.json"
+    },
+    {
+      "id": "changed-files",
+      "argv": [
+        "git",
+        "show",
+        "--format=",
+        "--name-only",
+        "HEAD"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-34-pr-results",
+      "expected": 0,
+      "exitCode": 0,
+      "startedAt": "2026-12-04T02:29:26.562Z",
+      "ref": "changed-files.json"
+    },
+    {
+      "id": "source-clean",
+      "argv": [
+        "git",
+        "status",
+        "--porcelain"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-34-pr-results",
+      "expected": 0,
+      "exitCode": 0,
+      "startedAt": "2026-12-04T02:29:26.568Z",
+      "ref": "source-clean.json"
+    },
+    {
+      "id": "metadata",
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-34-pr-results/mise/conf.d/devtools-agent/bundles/developer/skills/git/pr/scripts/pr.ts",
+        "meta",
+        "--json"
+      ],
+      "cwd": "/tmp/pr-results-4Xeedl/repo",
+      "expected": 0,
+      "exitCode": 0,
+      "startedAt": "2026-12-04T02:29:26.656Z",
+      "ref": "metadata.json"
+    },
+    {
+      "id": "threads",
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-34-pr-results/mise/conf.d/devtools-agent/bundles/developer/skills/git/pr/scripts/pr.ts",
+        "threads",
+        "list",
+        "7",
+        "--json",
+        "--ignore-author",
+        "custom"
+      ],
+      "cwd": "/tmp/pr-results-4Xeedl/repo",
+      "expected": 0,
+      "exitCode": 0,
+      "startedAt": "2026-12-04T02:29:26.942Z",
+      "ref": "threads.json"
+    },
+    {
+      "id": "watch",
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-34-pr-results/mise/conf.d/devtools-agent/bundles/developer/skills/git/pr/scripts/pr.ts",
+        "watch",
+        "7"
+      ],
+      "cwd": "/tmp/pr-results-4Xeedl/repo",
+      "expected": 12,
+      "exitCode": 12,
+      "startedAt": "2026-12-04T02:29:27.225Z",
+      "ref": "watch.json"
+    },
+    {
+      "id": "branch-build",
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-34-pr-results/mise/conf.d/devtools-agent/bundles/developer/skills/git/pr/scripts/pr.ts",
+        "branch",
+        "build",
+        "fix",
+        "retained body",
+        "--ticket",
+        "ABC-7",
+        "--json"
+      ],
+      "cwd": "/tmp/pr-results-4Xeedl/repo",
+      "expected": 0,
+      "exitCode": 0,
+      "startedAt": "2026-12-04T02:29:27.527Z",
+      "ref": "branch-build.json"
+    },
+    {
+      "id": "branch-invalid",
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-34-pr-results/mise/conf.d/devtools-agent/bundles/developer/skills/git/pr/scripts/pr.ts",
+        "branch",
+        "validate",
+        "main",
+        "--json"
+      ],
+      "cwd": "/tmp/pr-results-4Xeedl/repo",
+      "expected": 1,
+      "exitCode": 1,
+      "startedAt": "2026-12-04T02:29:27.771Z",
+      "ref": "branch-invalid.json"
+    },
+    {
+      "id": "unsafe-repository",
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-34-pr-results/mise/conf.d/devtools-agent/bundles/developer/skills/git/pr/scripts/pr.ts",
+        "threads",
+        "list",
+        "https://github.com/another/repo/pull/7",
+        "--json"
+      ],
+      "cwd": "/tmp/pr-results-4Xeedl/repo",
+      "expected": 1,
+      "exitCode": 1,
+      "startedAt": "2026-12-04T02:29:27.999Z",
+      "ref": "unsafe-repository.json"
+    },
+    {
+      "id": "baseline-scripts-pr.ts",
+      "argv": [
+        "git",
+        "show",
+        "32f03b1de98d9a5de018ab21106e22fbc6395c65:mise/conf.d/devtools-agent/bundles/developer/skills/git/pr/scripts/pr.ts"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-34-pr-results",
+      "expected": 0,
+      "exitCode": 0,
+      "startedAt": "2026-12-04T02:29:28.231Z",
+      "ref": "baseline-scripts-pr.ts.json"
+    },
+    {
+      "id": "baseline-scripts-core.ts",
+      "argv": [
+        "git",
+        "show",
+        "32f03b1de98d9a5de018ab21106e22fbc6395c65:mise/conf.d/devtools-agent/bundles/developer/skills/git/pr/scripts/core.ts"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-34-pr-results",
+      "expected": 0,
+      "exitCode": 0,
+      "startedAt": "2026-12-04T02:29:28.244Z",
+      "ref": "baseline-scripts-core.ts.json"
+    },
+    {
+      "id": "baseline-scripts-commands-meta.ts",
+      "argv": [
+        "git",
+        "show",
+        "32f03b1de98d9a5de018ab21106e22fbc6395c65:mise/conf.d/devtools-agent/bundles/developer/skills/git/pr/scripts/commands/meta.ts"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-34-pr-results",
+      "expected": 0,
+      "exitCode": 0,
+      "startedAt": "2026-12-04T02:29:28.247Z",
+      "ref": "baseline-scripts-commands-meta.ts.json"
+    },
+    {
+      "id": "baseline-scripts-commands-threads.ts",
+      "argv": [
+        "git",
+        "show",
+        "32f03b1de98d9a5de018ab21106e22fbc6395c65:mise/conf.d/devtools-agent/bundles/developer/skills/git/pr/scripts/commands/threads.ts"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-34-pr-results",
+      "expected": 0,
+      "exitCode": 0,
+      "startedAt": "2026-12-04T02:29:28.250Z",
+      "ref": "baseline-scripts-commands-threads.ts.json"
+    },
+    {
+      "id": "baseline-scripts-commands-branch.ts",
+      "argv": [
+        "git",
+        "show",
+        "32f03b1de98d9a5de018ab21106e22fbc6395c65:mise/conf.d/devtools-agent/bundles/developer/skills/git/pr/scripts/commands/branch.ts"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-34-pr-results",
+      "expected": 0,
+      "exitCode": 0,
+      "startedAt": "2026-12-04T02:29:28.253Z",
+      "ref": "baseline-scripts-commands-branch.ts.json"
+    },
+    {
+      "id": "baseline-scripts-commands-watch.ts",
+      "argv": [
+        "git",
+        "show",
+        "32f03b1de98d9a5de018ab21106e22fbc6395c65:mise/conf.d/devtools-agent/bundles/developer/skills/git/pr/scripts/commands/watch.ts"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-34-pr-results",
+      "expected": 0,
+      "exitCode": 0,
+      "startedAt": "2026-12-04T02:29:28.256Z",
+      "ref": "baseline-scripts-commands-watch.ts.json"
+    },
+    {
+      "id": "baseline-thread-operation",
+      "argv": [
+        "/tmp/pr-results-4Xeedl/baseline/scripts/pr.ts",
+        "threads",
+        "list",
+        "7",
+        "--json",
+        "--ignore-author",
+        "custom"
+      ],
+      "cwd": "/tmp/pr-results-4Xeedl/repo",
+      "expected": 0,
+      "exitCode": 0,
+      "startedAt": "2026-12-04T02:29:28.259Z",
+      "ref": "baseline-thread-operation.json"
+    },
+    {
+      "id": "existing-node-modules",
+      "argv": [
+        "/tmp/pr-results-4Xeedl/integrated-skill/scripts/pr.ts",
+        "branch",
+        "validate",
+        "feature/fixture",
+        "--json"
+      ],
+      "cwd": "/tmp/pr-results-4Xeedl/repo",
+      "expected": 0,
+      "exitCode": 0,
+      "startedAt": "2026-12-04T02:29:29.909Z",
+      "ref": "existing-node-modules.json"
+    },
+    {
+      "id": "regressions",
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "test",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-34-pr-results/mise/conf.d/devtools-agent/bundles/developer/skills/git/pr/scripts/results.test.ts"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-34-pr-results",
+      "expected": 0,
+      "exitCode": 0,
+      "startedAt": "2026-12-04T02:29:30.119Z",
+      "ref": "regressions.json"
+    },
+    {
+      "id": "manifest-validate",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-34-pr-results/mise/conf.d/devtools-agent/bundles/developer/skills/git/pr"
+      ],
+      "cwd": "/tmp",
+      "expected": 0,
+      "exitCode": 0,
+      "startedAt": "2026-12-04T02:29:31.334Z",
+      "ref": "manifest-validate.json"
+    },
+    {
+      "id": "resolve-pr-metadata-v1",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "resolve",
+        "--skill",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-34-pr-results/mise/conf.d/devtools-agent/bundles/developer/skills/git/pr",
+        "--contract",
+        "pr-metadata/v1"
+      ],
+      "cwd": "/tmp",
+      "expected": 0,
+      "exitCode": 0,
+      "startedAt": "2026-12-04T02:29:31.587Z",
+      "ref": "resolve-pr-metadata-v1.json"
+    },
+    {
+      "id": "resolve-branch-verdict-v1",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "resolve",
+        "--skill",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-34-pr-results/mise/conf.d/devtools-agent/bundles/developer/skills/git/pr",
+        "--contract",
+        "branch-verdict/v1"
+      ],
+      "cwd": "/tmp",
+      "expected": 0,
+      "exitCode": 0,
+      "startedAt": "2026-12-04T02:29:31.772Z",
+      "ref": "resolve-branch-verdict-v1.json"
+    },
+    {
+      "id": "resolve-pr-review-state-v1",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "resolve",
+        "--skill",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-34-pr-results/mise/conf.d/devtools-agent/bundles/developer/skills/git/pr",
+        "--contract",
+        "pr-review-state/v1"
+      ],
+      "cwd": "/tmp",
+      "expected": 0,
+      "exitCode": 0,
+      "startedAt": "2026-12-04T02:29:31.957Z",
+      "ref": "resolve-pr-review-state-v1.json"
+    },
+    {
+      "id": "resolve-pr-thread-reply-v1",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "resolve",
+        "--skill",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-34-pr-results/mise/conf.d/devtools-agent/bundles/developer/skills/git/pr",
+        "--contract",
+        "pr-thread-reply/v1"
+      ],
+      "cwd": "/tmp",
+      "expected": 0,
+      "exitCode": 0,
+      "startedAt": "2026-12-04T02:29:32.141Z",
+      "ref": "resolve-pr-thread-reply-v1.json"
+    },
+    {
+      "id": "resolve-pr-thread-resolution-v1",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "resolve",
+        "--skill",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-34-pr-results/mise/conf.d/devtools-agent/bundles/developer/skills/git/pr",
+        "--contract",
+        "pr-thread-resolution/v1"
+      ],
+      "cwd": "/tmp",
+      "expected": 0,
+      "exitCode": 0,
+      "startedAt": "2026-12-04T02:29:32.324Z",
+      "ref": "resolve-pr-thread-resolution-v1.json"
+    },
+    {
+      "id": "resolve-pr-line-comment-v1",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "resolve",
+        "--skill",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-34-pr-results/mise/conf.d/devtools-agent/bundles/developer/skills/git/pr",
+        "--contract",
+        "pr-line-comment/v1"
+      ],
+      "cwd": "/tmp",
+      "expected": 0,
+      "exitCode": 0,
+      "startedAt": "2026-12-04T02:29:32.511Z",
+      "ref": "resolve-pr-line-comment-v1.json"
+    },
+    {
+      "id": "resolve-pr-watch-event-v1",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "resolve",
+        "--skill",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-34-pr-results/mise/conf.d/devtools-agent/bundles/developer/skills/git/pr",
+        "--contract",
+        "pr-watch-event/v1"
+      ],
+      "cwd": "/tmp",
+      "expected": 0,
+      "exitCode": 0,
+      "startedAt": "2026-12-04T02:29:32.696Z",
+      "ref": "resolve-pr-watch-event-v1.json"
+    }
+  ],
+  "fixtureOnly": true,
+  "networkWrites": 0,
+  "historicalReaders": [],
+  "historicalExplanation": "No saved result import existed. Current internal readers require explicit current identities; no legacy import or conversion was invented.",
+  "baselineNestedComments": 100,
+  "currentNestedComments": 101,
+  "authoredFilesUnchanged": true,
+  "preservedRecords": 8,
+  "ownedServices": "LSP initialization unavailable: TypeScript installation missing; mux service registered separately.",
+  "artifacts": [
+    "source-identity.json",
+    "changed-files.json",
+    "source-clean.json",
+    "metadata.json",
+    "threads.json",
+    "watch.json",
+    "branch-build.json",
+    "branch-invalid.json",
+    "unsafe-repository.json",
+    "metadata-current.json",
+    "metadata-unknown.json",
+    "metadata-conflicting.json",
+    "metadata-malformed.json",
+    "review-current.json",
+    "review-unknown.json",
+    "review-conflicting.json",
+    "review-malformed.json",
+    "baseline-scripts-pr.ts.json",
+    "baseline-scripts-core.ts.json",
+    "baseline-scripts-commands-meta.ts.json",
+    "baseline-scripts-commands-threads.ts.json",
+    "baseline-scripts-commands-branch.ts.json",
+    "baseline-scripts-commands-watch.ts.json",
+    "baseline-thread-operation.json",
+    "existing-node-modules.json",
+    "regressions.json",
+    "manifest-validate.json",
+    "resolve-pr-metadata-v1.json",
+    "resolve-branch-verdict-v1.json",
+    "resolve-pr-review-state-v1.json",
+    "resolve-pr-thread-reply-v1.json",
+    "resolve-pr-thread-resolution-v1.json",
+    "resolve-pr-line-comment-v1.json",
+    "resolve-pr-watch-event-v1.json",
+    "github-fixture-requests.jsonl",
+    "preservation.json"
+  ]
+}

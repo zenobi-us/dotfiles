@@ -1,0 +1,34 @@
+{
+  "classification": "parent-harness-runtime-error",
+  "commands": [
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-34-pr-results/mise/conf.d/devtools-agent/bundles/developer/skills/git/pr/scripts/pr.ts",
+        "meta",
+        "--json"
+      ],
+      "cwd": "/tmp/pr-results-uOJrUA/repo",
+      "stdout": "{\"schemaVersion\":\"pr-metadata/v1\",\"currentBranch\":\"feature/fixture\",\"defaultBranch\":\"(unknown)\",\"targetBranch\":\"(unknown)\",\"workingTreeShort\":\"\",\"upstreamRef\":\"NO_UPSTREAM\",\"fetchOk\":false,\"branchOk\":true,\"upstreamOk\":false,\"changedFilesCount\":0,\"changedFiles\":[],\"shortstat\":\"\",\"commitsOneline\":[],\"hasExistingPr\":false,\"prNumber\":null,\"prTitle\":null,\"prUrl\":null,\"remoteHeadSha\":null,\"remoteOnlyCommits\":[]}\n",
+      "stderr": "Warning: unable to determine the default branch with gh; falling back to git remote metadata.\n",
+      "exit_code": 0,
+      "expected_exit_code": 0
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-34-pr-results/mise/conf.d/devtools-agent/bundles/developer/skills/git/pr/scripts/pr.ts",
+        "threads",
+        "list",
+        "7",
+        "--json",
+        "--ignore-author",
+        "custom"
+      ],
+      "cwd": "/tmp/pr-results-uOJrUA/repo",
+      "stdout": "",
+      "stderr": "Error: gh repo failed (exit 2): Error: unknown flag: --json\nRun `omp --help` for available flags.\n",
+      "exit_code": 1,
+      "expected_exit_code": 0
+    }
+  ],
+  "reason": "Calling the test fixture helper inside the embedded OMP Eval runtime made process.execPath point to omp, so the generated fixture gh executed the agent CLI. Run that helper in the declared external Bun runtime. No GitHub request or source change occurred."
+}

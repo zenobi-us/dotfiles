@@ -1,0 +1,90 @@
+{
+  "argv": [
+    "/home/zenobius/.omp/agent/bundles/agent-core/skills/muxer-subagents/scripts/router.ts",
+    "resources",
+    "6849a73d-e47a-4c8c-9739-9fbbe5095d88"
+  ],
+  "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-34-pr-results",
+  "exitCode": 1,
+  "stderr": "",
+  "observation": {
+    "schemaVersion": "muxer-resource-report/v2",
+    "manifest": {
+      "schemaVersion": "muxer-run/v2",
+      "runId": "6849a73d-e47a-4c8c-9739-9fbbe5095d88",
+      "muxer": "herdr-app",
+      "agent": "omp",
+      "target": "t3rm",
+      "createdAt": "2026-12-04T02:10:31.178Z",
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-34-pr-results",
+      "operationId": "6849a73d-e47a-4c8c-9739-9fbbe5095d88"
+    },
+    "resources": {
+      "schemaVersion": "muxer-resources/v2",
+      "runId": "6849a73d-e47a-4c8c-9739-9fbbe5095d88",
+      "observedAt": "2026-12-04T02:30:40.000Z",
+      "processes": [
+        {
+          "pid": 654279,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "43930778",
+          "command": "omp",
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-34-pr-results",
+          "state": "running"
+        },
+        {
+          "pid": 655284,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "43940668",
+          "command": "omp daemon brok",
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-34-pr-results",
+          "state": "running"
+        },
+        {
+          "pid": 655310,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "43940673",
+          "command": "omp",
+          "parentPid": 655284,
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-34-pr-results",
+          "state": "stopped"
+        },
+        {
+          "pid": 656347,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "43949960",
+          "command": "omp",
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-34-pr-results",
+          "state": "running"
+        },
+        {
+          "pid": 660703,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "43993928",
+          "command": "bun",
+          "parentPid": 654279,
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-34-pr-results",
+          "state": "stopped"
+        },
+        {
+          "pid": 714217,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "44051347",
+          "command": "omp",
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-34-pr-results",
+          "state": "running"
+        },
+        {
+          "pid": 714269,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "44051360",
+          "command": "bun",
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-34-pr-results",
+          "state": "running"
+        }
+      ],
+      "shutdown": "pending"
+    }
+  },
+  "normalStop": "proc://omp.lsp.mux/kill stopped the owned LSP mux service. Parent owns pane closure and broker natural exit."
+}

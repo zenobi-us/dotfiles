@@ -1,0 +1,16 @@
+{
+  "id": "branch-invalid",
+  "argv": [
+    "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-34-pr-results/mise/conf.d/devtools-agent/bundles/developer/skills/git/pr/scripts/pr.ts",
+    "branch",
+    "validate",
+    "main",
+    "--json"
+  ],
+  "cwd": "/tmp/pr-results-4Xeedl/repo",
+  "expected": 1,
+  "exitCode": 1,
+  "startedAt": "2026-12-04T02:29:27.771Z",
+  "stdout": "{\"schemaVersion\":\"branch-verdict/v1\",\"branch\":\"main\",\"type\":null,\"ticket\":null,\"slug\":null,\"valid\":false,\"errors\":[\"main is a base branch, not a working branch\",\"the name needs a <type>/ prefix, one of: feat, feature, fix, hotfix, chore, docs, refactor, perf, test, ci, build, style\",\"the name needs a short description after the type\"]}\n",
+  "stderr": ""
+}

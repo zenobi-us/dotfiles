@@ -1,0 +1,16 @@
+{
+  "id": "unsafe-repository",
+  "argv": [
+    "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-34-pr-results/mise/conf.d/devtools-agent/bundles/developer/skills/git/pr/scripts/pr.ts",
+    "threads",
+    "list",
+    "https://github.com/another/repo/pull/7",
+    "--json"
+  ],
+  "cwd": "/tmp/pr-results-4Xeedl/repo",
+  "expected": 1,
+  "exitCode": 1,
+  "startedAt": "2026-12-04T02:29:27.999Z",
+  "stdout": "",
+  "stderr": "Error: the PR is in another/repo, this checkout is fixture/repo; run it from that repository.\n"
+}

@@ -1,0 +1,16 @@
+{
+  "id": "changed-files",
+  "argv": [
+    "git",
+    "show",
+    "--format=",
+    "--name-only",
+    "HEAD"
+  ],
+  "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-34-pr-results",
+  "expected": 0,
+  "exitCode": 0,
+  "startedAt": "2026-12-04T02:29:26.562Z",
+  "stdout": "mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json\nmise/conf.d/devtools-agent/bundles/developer/.claude-plugin/plugin.json\nmise/conf.d/devtools-agent/bundles/developer/skills/git/pr/SKILL.md\nmise/conf.d/devtools-agent/bundles/developer/skills/git/pr/contracts.json\nmise/conf.d/devtools-agent/bundles/developer/skills/git/pr/references/contracts.md\nmise/conf.d/devtools-agent/bundles/developer/skills/git/pr/references/contracts/results.schema.json\nmise/conf.d/devtools-agent/bundles/developer/skills/git/pr/references/github-api.md\nmise/conf.d/devtools-agent/bundles/developer/skills/git/pr/references/playbooks/branch.md\nmise/conf.d/devtools-agent/bundles/developer/skills/git/pr/references/playbooks/create.md\nmise/conf.d/devtools-agent/bundles/developer/skills/git/pr/references/playbooks/resolve.md\nmise/conf.d/devtools-agent/bundles/developer/skills/git/pr/references/playbooks/watch.md\nmise/conf.d/devtools-agent/bundles/developer/skills/git/pr/scripts/commands/branch.ts\nmise/conf.d/devtools-agent/bundles/developer/skills/git/pr/scripts/commands/meta.ts\nmise/conf.d/devtools-agent/bundles/developer/skills/git/pr/scripts/commands/threads.ts\nmise/conf.d/devtools-agent/bundles/developer/skills/git/pr/scripts/commands/watch.ts\nmise/conf.d/devtools-agent/bundles/developer/skills/git/pr/scripts/fixture.ts\nmise/conf.d/devtools-agent/bundles/developer/skills/git/pr/scripts/pr.ts\nmise/conf.d/devtools-agent/bundles/developer/skills/git/pr/scripts/reader-scenarios.ts\nmise/conf.d/devtools-agent/bundles/developer/skills/git/pr/scripts/results.test.ts\nmise/conf.d/devtools-agent/bundles/developer/skills/git/pr/scripts/results.ts\n",
+  "stderr": ""
+}
