@@ -1,0 +1,48 @@
+{
+  "represented_posts": [
+    {
+      "type": "A",
+      "name": "a.example.invalid",
+      "content": "192.0.2.1",
+      "proxied": true,
+      "ttl": 1
+    },
+    {
+      "type": "AAAA",
+      "name": "v6.example.invalid",
+      "content": "2001:db8::1",
+      "proxied": false,
+      "ttl": 1
+    },
+    {
+      "type": "CNAME",
+      "name": "alias.example.invalid",
+      "content": "Target.example.invalid.",
+      "proxied": false,
+      "ttl": 1
+    },
+    {
+      "type": "NS",
+      "name": "sub.example.invalid",
+      "content": "Ns1.example.net.",
+      "proxied": false,
+      "ttl": 1
+    },
+    {
+      "type": "PTR",
+      "name": "1.2.0.192.in-addr.arpa",
+      "content": "Host.example.invalid.",
+      "proxied": false,
+      "ttl": 1
+    },
+    {
+      "type": "TXT",
+      "name": "txt.example.invalid",
+      "content": " \"quoted, TXT\"\r\n雪\nlast ",
+      "proxied": false,
+      "ttl": 1
+    }
+  ],
+  "persisted_csv": "A,a.example.invalid,192.0.2.1,true\r\nAAAA,v6.example.invalid,2001:db8::1,false\r\nCNAME,alias.example.invalid,Target.example.invalid.,false\r\nNS,sub.example.invalid,Ns1.example.net.,false\r\nPTR,1.2.0.192.in-addr.arpa,Host.example.invalid.,false\r\nTXT,txt.example.invalid,\" \"\"quoted, TXT\"\"\r\n雪\nlast \",false\r\n",
+  "historical_jq_csv": "\"A\",\"a.example.invalid\",\"192.0.2.1\",true\n\"AAAA\",\"v6.example.invalid\",\"2001:db8::1\",false\n\"CNAME\",\"alias.example.invalid\",\"Target.example.invalid.\",false\n\"NS\",\"sub.example.invalid\",\"Ns1.example.net.\",false\n\"PTR\",\"1.2.0.192.in-addr.arpa\",\"Host.example.invalid.\",false\n\"TXT\",\"txt.example.invalid\",\" \"\"quoted, TXT\"\"\r\n雪\nlast \",false\n"
+}

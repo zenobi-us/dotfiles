@@ -1,0 +1,203 @@
+{
+  "status": "passed",
+  "network_calls": 0,
+  "production_mutations": 0,
+  "fixtures_removed": true,
+  "assertions": [
+    "Realistic native export -> persisted CSV -> ['--contract', 'cloudflare-dns-csv/v1'] preserves all six native create types and exact values",
+    "Realistic native export -> persisted CSV -> ['--legacy'] preserves all six native create types and exact values",
+    "Native response and persisted CSV bytes unchanged by roundtrip",
+    "Exact pinned jq producer -> legacy preflight retains NS, PTR, A, AAAA, CNAME and quoted TXT in order",
+    "Pinned historical CSV bytes unchanged",
+    "Refused comment without changing input or retained output bytes",
+    "Refused tags without changing input or retained output bytes",
+    "Refused settings without changing input or retained output bytes",
+    "Refused meta without changing input or retained output bytes",
+    "Refused unknown without changing input or retained output bytes",
+    "Refused priority without changing input or retained output bytes",
+    "Refused data without changing input or retained output bytes"
+  ],
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange/mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/scripts/interchange.py",
+        "dns-export",
+        "/tmp/cloudflare-fix-0008-r5jf9vzv/native.json",
+        "--output",
+        "/tmp/cloudflare-fix-0008-r5jf9vzv/dns.csv"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange/mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/scripts/interchange.py",
+        "dns-preflight",
+        "/tmp/cloudflare-fix-0008-r5jf9vzv/dns.csv",
+        "--contract",
+        "cloudflare-dns-csv/v1",
+        "--output",
+        "/tmp/cloudflare-fix-0008-r5jf9vzv/posts.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange/mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/scripts/interchange.py",
+        "dns-preflight",
+        "/tmp/cloudflare-fix-0008-r5jf9vzv/dns.csv",
+        "--legacy",
+        "--output",
+        "/tmp/cloudflare-fix-0008-r5jf9vzv/posts.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "jq",
+        "-r",
+        ".result[] | [.type, .name, .content, .proxied] | @csv",
+        "/tmp/cloudflare-fix-0008-r5jf9vzv/native.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange",
+      "exit_code": 0,
+      "stdout": "\"A\",\"a.example.invalid\",\"192.0.2.1\",true\n\"AAAA\",\"v6.example.invalid\",\"2001:db8::1\",false\n\"CNAME\",\"alias.example.invalid\",\"Target.example.invalid.\",false\n\"NS\",\"sub.example.invalid\",\"Ns1.example.net.\",false\n\"PTR\",\"1.2.0.192.in-addr.arpa\",\"Host.example.invalid.\",false\n\"TXT\",\"txt.example.invalid\",\" \"\"quoted, TXT\"\"\r\n雪\nlast \",false\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange/mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/scripts/interchange.py",
+        "dns-preflight",
+        "/tmp/cloudflare-fix-0008-r5jf9vzv/historical.csv",
+        "--legacy",
+        "--output",
+        "/tmp/cloudflare-fix-0008-r5jf9vzv/posts.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange/mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/scripts/interchange.py",
+        "dns-export",
+        "/tmp/cloudflare-fix-0008-r5jf9vzv/native.json",
+        "--output",
+        "/tmp/cloudflare-fix-0008-r5jf9vzv/dns.csv"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Interchange rejected: Authored DNS options cannot be preserved in CSV; retain the native response\n"
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange/mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/scripts/interchange.py",
+        "dns-export",
+        "/tmp/cloudflare-fix-0008-r5jf9vzv/native.json",
+        "--output",
+        "/tmp/cloudflare-fix-0008-r5jf9vzv/dns.csv"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Interchange rejected: Authored DNS options cannot be preserved in CSV; retain the native response\n"
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange/mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/scripts/interchange.py",
+        "dns-export",
+        "/tmp/cloudflare-fix-0008-r5jf9vzv/native.json",
+        "--output",
+        "/tmp/cloudflare-fix-0008-r5jf9vzv/dns.csv"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Interchange rejected: Authored DNS options cannot be preserved in CSV; retain the native response\n"
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange/mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/scripts/interchange.py",
+        "dns-export",
+        "/tmp/cloudflare-fix-0008-r5jf9vzv/native.json",
+        "--output",
+        "/tmp/cloudflare-fix-0008-r5jf9vzv/dns.csv"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Interchange rejected: Unknown DNS metadata; retain the native response\n"
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange/mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/scripts/interchange.py",
+        "dns-export",
+        "/tmp/cloudflare-fix-0008-r5jf9vzv/native.json",
+        "--output",
+        "/tmp/cloudflare-fix-0008-r5jf9vzv/dns.csv"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Interchange rejected: DNS fields cannot be preserved in CSV; retain the native response\n"
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange/mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/scripts/interchange.py",
+        "dns-export",
+        "/tmp/cloudflare-fix-0008-r5jf9vzv/native.json",
+        "--output",
+        "/tmp/cloudflare-fix-0008-r5jf9vzv/dns.csv"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Interchange rejected: DNS fields cannot be preserved in CSV; retain the native response\n"
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange/mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/scripts/interchange.py",
+        "dns-export",
+        "/tmp/cloudflare-fix-0008-r5jf9vzv/native.json",
+        "--output",
+        "/tmp/cloudflare-fix-0008-r5jf9vzv/dns.csv"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Interchange rejected: DNS fields cannot be preserved in CSV; retain the native response\n"
+    }
+  ]
+}

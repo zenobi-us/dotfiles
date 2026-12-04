@@ -1,0 +1,18 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/scripts",
+    "-p",
+    "test_interchange.py",
+    "-v"
+  ],
+  "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange",
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": "test_bad_later_row_never_publishes_partial_body (test_interchange.InterchangeTests.test_bad_later_row_never_publishes_partial_body) ... ok\ntest_content_only_dns_types_preserve_current_and_historical_values (test_interchange.InterchangeTests.test_content_only_dns_types_preserve_current_and_historical_values) ... ok\ntest_export_refuses_lossy_unknown_or_incomplete_native_inputs (test_interchange.InterchangeTests.test_export_refuses_lossy_unknown_or_incomplete_native_inputs) ... ok\ntest_native_provider_metadata_roundtrip (test_interchange.InterchangeTests.test_native_provider_metadata_roundtrip) ... ok\ntest_output_cannot_overwrite_source_or_follow_symlink (test_interchange.InterchangeTests.test_output_cannot_overwrite_source_or_follow_symlink) ... ok\ntest_redirect_order_duplicates_and_expression_escaping (test_interchange.InterchangeTests.test_redirect_order_duplicates_and_expression_escaping) ... ok\ntest_txt_roundtrip_preserves_exact_values (test_interchange.InterchangeTests.test_txt_roundtrip_preserves_exact_values) ... ok\ntest_unknown_identity_never_falls_back_to_legacy (test_interchange.InterchangeTests.test_unknown_identity_never_falls_back_to_legacy) ... ok\ntest_unsafe_dns_values_are_refused (test_interchange.InterchangeTests.test_unsafe_dns_values_are_refused) ... ok\ntest_unsafe_redirect_later_rows_are_refused (test_interchange.InterchangeTests.test_unsafe_redirect_later_rows_are_refused) ... ok\n\n----------------------------------------------------------------------\nRan 10 tests in 2.868s\n\nOK\n"
+}
