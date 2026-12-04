@@ -1,0 +1,356 @@
+{
+  "strategy": "Current typed cleanup-list-result/v1 read-only eligibility; native named Worktrunk --no-hooks to avoid the global port-kill hook.",
+  "source": {
+    "branch": "feature/skill-contract-manifests-33-cleanup-records",
+    "path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records",
+    "registered": false
+  },
+  "candidates": [
+    {
+      "branch": "integration/c5073e56-685b-48dd-8785-7028a5bd22a7",
+      "path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-c5073e56-685b-48dd-8785-7028a5bd22a7",
+      "registered": false
+    }
+  ],
+  "native_inventory": {
+    "argv": [
+      "wt",
+      "-C",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "--config-set",
+      "list.full=false",
+      "--config-set",
+      "list.summary=false",
+      "list",
+      "--format=json",
+      "--branches"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "stdout": "{\n  \"schema\": 2,\n  \"repo\": {\n    \"default_branch\": \"master\",\n    \"forge\": {\n      \"url\": \"https://github.com/zenobi-us/dotfiles\",\n      \"provider\": \"github\",\n      \"host\": \"github.com\",\n      \"owner\": \"zenobi-us\",\n      \"name\": \"dotfiles\",\n      \"remote\": \"origin\"\n    }\n  },\n  \"collected\": {\n    \"ci\": false,\n    \"summary\": false\n  },\n  \"items\": [\n    {\n      \"branch\": \"master\",\n      \"head\": {\n        \"sha\": \"7f7295cb43bda2958231e138087e66e14c9a30ca\",\n        \"short_sha\": \"7f7295cb\",\n        \"subject\": \"docs(skill-contract-manifests-33-cleanup-records): verify tracker publication boundary\",\n        \"committed_at\": \"2026-12-04T01:59:24Z\"\n      },\n      \"worktree\": {\n        \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles\",\n        \"main\": true,\n        \"current\": true,\n        \"previous\": true,\n        \"detached\": false,\n        \"branch_mismatch\": false,\n        \"duplicate_branch\": false,\n        \"changes\": {\n          \"staged\": false,\n          \"modified\": true,\n          \"untracked\": true,\n          \"renamed\": false,\n          \"deleted\": false,\n          \"conflicted\": false,\n          \"diff\": {\n            \"added\": 1818,\n            \"deleted\": 6\n          }\n        }\n      },\n      \"upstream\": {\n        \"remote\": \"origin\",\n        \"branch\": \"master\",\n        \"ahead\": 0,\n        \"behind\": 0\n      },\n      \"display\": {\n        \"state\": \"is_main\",\n        \"symbols\": \"!?^|\",\n        \"statusline\": \"master  \\u001b[36m!\\u001b[39m\\u001b[36m?\\u001b[39m\\u001b[2m^\\u001b[22m\\u001b[2m|\\u001b[22m  @\\u001b[32m+1818\\u001b[0m \\u001b[31m-6\\u001b[0m\"\n      }\n    }\n  ]\n}\n",
+    "stderr": "",
+    "exit_code": 0
+  },
+  "filesystem": [
+    {
+      "path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records",
+      "observation": "ENOENT"
+    },
+    {
+      "path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-c5073e56-685b-48dd-8785-7028a5bd22a7",
+      "observation": "ENOENT"
+    }
+  ],
+  "live_source_spaces": [],
+  "live_source_terminals": [],
+  "allocated_resources": [
+    {
+      "run_id": "7ebc7abb-983b-4ecf-a17a-24372c280e9d",
+      "exit_code": 0,
+      "stderr": "",
+      "schemaVersion": "muxer-resource-report/v2",
+      "manifest": {
+        "schemaVersion": "muxer-run/v2",
+        "runId": "7ebc7abb-983b-4ecf-a17a-24372c280e9d",
+        "muxer": "herdr-app",
+        "agent": "omp",
+        "target": "t3r0",
+        "createdAt": "2026-12-04T00:45:12.762Z",
+        "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records",
+        "operationId": "7ebc7abb-983b-4ecf-a17a-24372c280e9d"
+      },
+      "resources": {
+        "schemaVersion": "muxer-resources/v2",
+        "runId": "7ebc7abb-983b-4ecf-a17a-24372c280e9d",
+        "observedAt": "2026-12-04T02:00:43.677Z",
+        "processes": [
+          {
+            "pid": 479051,
+            "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+            "startTicks": "43418928",
+            "command": "omp",
+            "parentPid": 478084,
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records",
+            "state": "stopped"
+          },
+          {
+            "pid": 487752,
+            "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+            "startTicks": "43423722",
+            "command": "omp daemon brok",
+            "parentPid": 479051,
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records",
+            "state": "stopped"
+          },
+          {
+            "pid": 487797,
+            "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+            "startTicks": "43423727",
+            "command": "omp",
+            "parentPid": 487752,
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records",
+            "state": "stopped"
+          },
+          {
+            "pid": 499612,
+            "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+            "startTicks": "43430448",
+            "command": "omp",
+            "parentPid": 479051,
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records",
+            "state": "stopped"
+          },
+          {
+            "pid": 548503,
+            "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+            "startTicks": "43491851",
+            "command": "bun",
+            "parentPid": 479051,
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records",
+            "state": "stopped"
+          },
+          {
+            "pid": 548988,
+            "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+            "startTicks": "43496313",
+            "command": "bun",
+            "parentPid": 499612,
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records",
+            "state": "stopped"
+          }
+        ],
+        "shutdown": "confirmed"
+      }
+    },
+    {
+      "run_id": "bd7de35c-cbae-419a-8a61-e6ae3e102003",
+      "exit_code": 0,
+      "stderr": "",
+      "schemaVersion": "muxer-resource-report/v2",
+      "manifest": {
+        "schemaVersion": "muxer-run/v2",
+        "runId": "bd7de35c-cbae-419a-8a61-e6ae3e102003",
+        "muxer": "herdr-app",
+        "agent": "omp",
+        "target": "t3rd",
+        "createdAt": "2026-12-04T01:32:18.229Z",
+        "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records",
+        "operationId": "bd7de35c-cbae-419a-8a61-e6ae3e102003"
+      },
+      "resources": {
+        "schemaVersion": "muxer-resources/v2",
+        "runId": "bd7de35c-cbae-419a-8a61-e6ae3e102003",
+        "observedAt": "2026-12-04T02:00:44.202Z",
+        "processes": [
+          {
+            "pid": 602586,
+            "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+            "startTicks": "43701449",
+            "command": "omp",
+            "parentPid": 602033,
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records",
+            "state": "stopped"
+          },
+          {
+            "pid": 604510,
+            "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+            "startTicks": "43708630",
+            "command": "omp",
+            "parentPid": 602586,
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records",
+            "state": "stopped"
+          },
+          {
+            "pid": 609549,
+            "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+            "startTicks": "43719775",
+            "command": "omp daemon brok",
+            "parentPid": 602586,
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records",
+            "state": "stopped"
+          },
+          {
+            "pid": 609575,
+            "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+            "startTicks": "43719780",
+            "command": "omp",
+            "parentPid": 609549,
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records",
+            "state": "stopped"
+          },
+          {
+            "pid": 610860,
+            "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+            "startTicks": "43722118",
+            "command": "bun",
+            "parentPid": 602586,
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records",
+            "state": "stopped"
+          },
+          {
+            "pid": 610861,
+            "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+            "startTicks": "43722118",
+            "command": "bun",
+            "parentPid": 602586,
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records",
+            "state": "stopped"
+          },
+          {
+            "pid": 610864,
+            "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+            "startTicks": "43722119",
+            "command": "bun",
+            "parentPid": 602586,
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records",
+            "state": "stopped"
+          },
+          {
+            "pid": 618998,
+            "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+            "startTicks": "43751630",
+            "command": "bun",
+            "parentPid": 604510,
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records",
+            "state": "stopped"
+          },
+          {
+            "pid": 619555,
+            "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+            "startTicks": "43756962",
+            "command": "bun",
+            "parentPid": 604510,
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records",
+            "state": "stopped"
+          }
+        ],
+        "shutdown": "confirmed"
+      }
+    },
+    {
+      "run_id": "74a5fda5-d536-4a3a-a3ca-cf821730a4b0",
+      "exit_code": 0,
+      "stderr": "",
+      "schemaVersion": "muxer-resource-report/v2",
+      "manifest": {
+        "schemaVersion": "muxer-run/v2",
+        "runId": "74a5fda5-d536-4a3a-a3ca-cf821730a4b0",
+        "muxer": "herdr-app",
+        "agent": "omp",
+        "target": "t3rh",
+        "createdAt": "2026-12-04T01:33:47.074Z",
+        "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records",
+        "operationId": "74a5fda5-d536-4a3a-a3ca-cf821730a4b0",
+        "parentRunId": "bd7de35c-cbae-419a-8a61-e6ae3e102003"
+      },
+      "resources": {
+        "schemaVersion": "muxer-resources/v2",
+        "runId": "74a5fda5-d536-4a3a-a3ca-cf821730a4b0",
+        "observedAt": "2026-12-04T02:00:44.724Z",
+        "processes": [
+          {
+            "pid": 605367,
+            "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+            "startTicks": "43710352",
+            "command": "omp",
+            "parentPid": 604783,
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records",
+            "state": "stopped"
+          },
+          {
+            "pid": 608845,
+            "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+            "startTicks": "43715572",
+            "command": "python",
+            "parentPid": 605367,
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records",
+            "state": "stopped"
+          },
+          {
+            "pid": 614002,
+            "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+            "startTicks": "43729641",
+            "command": "bun",
+            "parentPid": 605367,
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records",
+            "state": "stopped"
+          },
+          {
+            "pid": 615710,
+            "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+            "startTicks": "43732408",
+            "command": "bun",
+            "parentPid": 608845,
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records",
+            "state": "stopped"
+          }
+        ],
+        "shutdown": "confirmed"
+      }
+    },
+    {
+      "run_id": "f554b6d0-0722-46ed-a721-519e4a07108b",
+      "exit_code": 0,
+      "stderr": "",
+      "schemaVersion": "muxer-resource-report/v2",
+      "manifest": {
+        "schemaVersion": "muxer-run/v2",
+        "runId": "f554b6d0-0722-46ed-a721-519e4a07108b",
+        "muxer": "herdr-app",
+        "agent": "omp",
+        "target": "t3rg",
+        "createdAt": "2026-12-04T01:33:47.070Z",
+        "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records",
+        "operationId": "f554b6d0-0722-46ed-a721-519e4a07108b",
+        "parentRunId": "bd7de35c-cbae-419a-8a61-e6ae3e102003"
+      },
+      "resources": {
+        "schemaVersion": "muxer-resources/v2",
+        "runId": "f554b6d0-0722-46ed-a721-519e4a07108b",
+        "observedAt": "2026-12-04T02:00:45.237Z",
+        "processes": [
+          {
+            "pid": 605363,
+            "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+            "startTicks": "43710352",
+            "command": "omp",
+            "parentPid": 604773,
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records",
+            "state": "stopped"
+          },
+          {
+            "pid": 615169,
+            "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+            "startTicks": "43731424",
+            "command": "bun",
+            "parentPid": 605363,
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records",
+            "state": "stopped"
+          },
+          {
+            "pid": 613532,
+            "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+            "startTicks": "43729530",
+            "command": "python",
+            "parentPid": 605363,
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records",
+            "state": "stopped"
+          },
+          {
+            "pid": 617965,
+            "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+            "startTicks": "43744721",
+            "command": "bun",
+            "parentPid": 613532,
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records",
+            "state": "stopped"
+          }
+        ],
+        "shutdown": "confirmed"
+      }
+    }
+  ],
+  "all_named_branches_and_workspaces_absent": true,
+  "all_allocated_processes_stopped": true,
+  "raw_signals_sent": false,
+  "global_port_kill_hook_executed": false
+}

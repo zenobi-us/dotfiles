@@ -69,3 +69,7 @@ Implementation delivery validated. Parent actual read-only inspection and isolat
 ## Latest accepted source review
 
 SUCCESS for `eb7c2d0964697251d59036b3be8af88f59a9f214` / tree `52cf6b099d5e8b3fc9cb9c9bcf94bdb9221cdb80`. [Independent review](../artifacts/reviews/review-review-0005.md); [parent completion](../events/review-complete-0006.yaml). Both fresh axes assessed every original criterion. All four checks and safe suites passed; three removal/signal tests remain explicitly excluded. All allocated review resources stopped. Integration is not yet complete.
+
+## Latest finished state
+
+FINISHED. Integration `5e03c1fdea10713d15694dffc63996eb7bcda34a` and tracker completion `f86a18fb09d8f66b0c6a8866ef0a06a030b01154` are published on origin/master. All six criteria and five candidate-bound checks passed. Safe suites: 28 tests, 119 assertions; three removal/signal cases excluded. [Terminal completion](../events/finish-complete-0014.yaml). Named source/candidate branches and workspaces removed; all four allocated runs stopped. Native port-kill hook skipped, no force or raw signals. All twelve unrelated user files preserved. The configured cleanup entrypoint passed in the installed base after source removal.

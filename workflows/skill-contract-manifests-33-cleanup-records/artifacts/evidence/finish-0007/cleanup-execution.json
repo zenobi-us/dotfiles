@@ -1,0 +1,74 @@
+{
+  "strategy": "Current typed cleanup-list-result/v1 read-only eligibility; native named Worktrunk --no-hooks to avoid the global port-kill hook.",
+  "commands": [
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/scripts/cleanup-merged.ts",
+        "list",
+        "--json",
+        "--min-age=0s"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "stdout": "{\n  \"schemaVersion\": \"cleanup-list-result/v1\",\n  \"repo\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles\",\n  \"target\": \"master\",\n  \"removable\": [\n    {\n      \"branch\": \"feature/skill-contract-manifests-33-cleanup-records\",\n      \"branch_deleted\": true,\n      \"kind\": \"worktree\",\n      \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records\",\n      \"reason\": \"all changes in\",\n      \"target\": \"master\"\n    },\n    {\n      \"branch\": \"integration/c5073e56-685b-48dd-8785-7028a5bd22a7\",\n      \"branch_deleted\": true,\n      \"kind\": \"worktree\",\n      \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-c5073e56-685b-48dd-8785-7028a5bd22a7\",\n      \"reason\": \"ancestor of\",\n      \"target\": \"master\"\n    }\n  ],\n  \"kept\": []\n}\n",
+      "stderr": "",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "wt",
+        "-C",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+        "remove",
+        "feature/skill-contract-manifests-33-cleanup-records",
+        "--foreground",
+        "--format=json",
+        "--no-hooks"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "stdout": "[\n  {\n    \"branch\": \"feature/skill-contract-manifests-33-cleanup-records\",\n    \"branch_checked_out_at\": null,\n    \"branch_outcome\": \"deleted\",\n    \"kind\": \"worktree\",\n    \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records\"\n  }\n]\n",
+      "stderr": "◎ Removing feature/skill-contract-manifests-33-cleanup-records worktree...\n✓ Removed feature/skill-contract-manifests-33-cleanup-records worktree & branch (all changes in master, ⊂) (20,191 files · 453.0 MiB)\n",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/scripts/cleanup-merged.ts",
+        "list",
+        "--json",
+        "--min-age=0s"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "stdout": "{\n  \"schemaVersion\": \"cleanup-list-result/v1\",\n  \"repo\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles\",\n  \"target\": \"master\",\n  \"removable\": [\n    {\n      \"branch\": \"integration/c5073e56-685b-48dd-8785-7028a5bd22a7\",\n      \"branch_deleted\": true,\n      \"kind\": \"worktree\",\n      \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-c5073e56-685b-48dd-8785-7028a5bd22a7\",\n      \"reason\": \"ancestor of\",\n      \"target\": \"master\"\n    }\n  ],\n  \"kept\": []\n}\n",
+      "stderr": "",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "wt",
+        "-C",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+        "remove",
+        "integration/c5073e56-685b-48dd-8785-7028a5bd22a7",
+        "--foreground",
+        "--format=json",
+        "--no-hooks"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "stdout": "[\n  {\n    \"branch\": \"integration/c5073e56-685b-48dd-8785-7028a5bd22a7\",\n    \"branch_checked_out_at\": null,\n    \"branch_outcome\": \"deleted\",\n    \"kind\": \"worktree\",\n    \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-c5073e56-685b-48dd-8785-7028a5bd22a7\"\n  }\n]\n",
+      "stderr": "◎ Removing integration/c5073e56-685b-48dd-8785-7028a5bd22a7 worktree...\n✓ Removed integration/c5073e56-685b-48dd-8785-7028a5bd22a7 worktree & branch (ancestor of master, ⊂) (20,254 files · 454.5 MiB)\n",
+      "exit_code": 0
+    }
+  ],
+  "removed": [
+    {
+      "branch": "feature/skill-contract-manifests-33-cleanup-records",
+      "path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records",
+      "branch_outcome": "deleted"
+    },
+    {
+      "branch": "integration/c5073e56-685b-48dd-8785-7028a5bd22a7",
+      "path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-c5073e56-685b-48dd-8785-7028a5bd22a7",
+      "branch_outcome": "deleted"
+    }
+  ],
+  "refused": []
+}
