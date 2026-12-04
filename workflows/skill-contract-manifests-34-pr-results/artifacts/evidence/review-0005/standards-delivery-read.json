@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "/home/zenobius/.omp/agent/bundles/agent-core/skills/result-delivery/scripts/router.ts",
+    "read",
+    "--context",
+    "/var/home/zenobius/.local/state/result-delivery/runs/f1f12f43-4290-4a50-bafd-4ceaae58bef5/context.json"
+  ],
+  "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-34-pr-results",
+  "exit_code": 0,
+  "stdout": "{\n  \"axis\": \"Standards\",\n  \"findings\": [],\n  \"limits\": [\n    \"Static Standards review only, as assigned. No tests, builds, formatters, owning runtime scenarios or PR mutations were run; the lead owns integration verification.\",\n    \"No LSP was started because TypeScript availability had already been ruled out.\",\n    \"The source-bound owner-request artifact is not present in commit 32f03b1de98d9a5de018ab21106e22fbc6395c65. Read its canonical retained owner-request-17 record and inspected source evidence instead.\"\n  ],\n  \"report\": \"No documented-standard breach or actionable baseline smell found. Reviewed the complete frozen diff against 1eb8c210c8e5d5c9afdcb2988188afd58ea6ed88, original producer shapes from the frozen parent, and source-bound branch evidence. Standards sources: AGENTS.md; CONTEXT-MAP.md; CONTEXT.md; docs/agents/domain.md; the initiative's Implementation Decisions and Testing Decisions; pr/SKILL.md; references/rules/portable-commands.md; references/rules/fixed-decisions.md; references/contracts.md; and skill-contracts ownership rules. NO ADR applies: the ADR index contains only the Pi Ink cleanup trust boundary. Seven derived result families retain existing ownership. Production and acceptance remain separate; native GitHub responses remain external. Identity and semantic validation are centralized in results.ts. Existing command modules retain their responsibilities and Crust wiring remains in pr.ts. Explicit source-field selection avoids extension metadata overriding authored fields. Tests cover consumer-visible pagination, preservation, unsafe interpretation and watch transitions. Assessed all twelve baseline heuristics as judgment calls, not hard rules. The small outer-connection and nested-comment loops have different GraphQL access paths; another abstraction is not warranted. Final source status was clean and HEAD/tree matched the assigned freeze.\",\n  \"schemaVersion\": \"code-review-axis/v1\",\n  \"source_commit\": \"3c4b08d0423bd6683a25e48a299b792e55faec72\",\n  \"source_tree\": \"a6b3992cade085ff9a2e5b803fbec9b94031c5d7\",\n  \"verdict\": \"SUCCESS\"\n}\n",
+  "stderr": ""
+}

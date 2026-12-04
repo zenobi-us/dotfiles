@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "mise",
+    "exec",
+    "--",
+    "bun",
+    "test",
+    "--install=fallback",
+    "mise/conf.d/devtools-agent/bundles/developer/skills/git/pr/scripts/results.test.ts"
+  ],
+  "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-34-pr-results",
+  "exit_code": 0,
+  "stdout": "bun test v1.4.4 (38afee6c8)\n",
+  "stderr": "\nmise/conf.d/devtools-agent/bundles/developer/skills/git/pr/scripts/results.test.ts:\n(pass) thread CLI reads every connection and nested comment page, preserving author and body [290.46ms]\n(pass) owned readers reject unsafe inputs and preserve watch decisions [451.43ms]\n\n 2 pass\n 0 fail\n 9 expect() calls\nRan 2 tests across 1 file. [791.00ms]\n"
+}
