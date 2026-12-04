@@ -1,0 +1,213 @@
+[
+  {
+    "argv": [
+      "git",
+      "init",
+      "-q",
+      "-b",
+      "main"
+    ],
+    "cwd": "/tmp/release-owner-smoke-643Dxz",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "config",
+      "user.name",
+      "Fixture"
+    ],
+    "cwd": "/tmp/release-owner-smoke-643Dxz",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "config",
+      "user.email",
+      "fixture@example.invalid"
+    ],
+    "cwd": "/tmp/release-owner-smoke-643Dxz",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "add",
+      "."
+    ],
+    "cwd": "/tmp/release-owner-smoke-643Dxz",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "commit",
+      "-qm",
+      "fixture"
+    ],
+    "cwd": "/tmp/release-owner-smoke-643Dxz",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "moon",
+      "query",
+      "tasks"
+    ],
+    "cwd": "/tmp/release-owner-smoke-643Dxz",
+    "exit_code": 0,
+    "stdout": "{\n  \"tasks\": {\n    \"deployment\": {\n      \"test\": {\n        \"command\": \"set\",\n        \"id\": \"test\",\n        \"inputs\": [\n          {\n            \"file\": \"deploy-github-pages\"\n          },\n          {\n            \"file\": \"resolve-publish-metadata\"\n          },\n          {\n            \"file\": \"resolve-publish-metadata.test\"\n          },\n          {\n            \"file\": \"npm-publish\"\n          },\n          {\n            \"file\": \"validate-publish-metadata\"\n          },\n          {\n            \"file\": \"export-publish-metadata\"\n          },\n          {\n            \"file\": \"publish-metadata.bats\"\n          },\n          {\n            \"glob\": \"/.moon/*.{yml,yaml,jsonc,json,pkl,hcl,toml}\",\n            \"cache\": true\n          }\n        ],\n        \"inputFiles\": {\n          \"deployment/export-publish-metadata\": {},\n          \"deployment/validate-publish-metadata\": {},\n          \"deployment/deploy-github-pages\": {},\n          \"deployment/resolve-publish-metadata.test\": {},\n          \"deployment/publish-metadata.bats\": {},\n          \"deployment/npm-publish\": {},\n          \"deployment/resolve-publish-metadata\": {}\n        },\n        \"inputGlobs\": {\n          \".moon/*.{yml,yaml,jsonc,json,pkl,hcl,toml}\": {\n            \"cache\": true\n          }\n        },\n        \"options\": {\n          \"allowFailure\": false,\n          \"cache\": true,\n          \"envOverride\": false,\n          \"expectFailure\": false,\n          \"inferInputs\": false,\n          \"internal\": false,\n          \"interactive\": false,\n          \"mergeArgs\": \"append\",\n          \"mergeChecks\": \"append\",\n          \"mergeDeps\": \"append\",\n          \"mergeEnv\": \"append\",\n          \"mergeInputs\": \"append\",\n          \"mergeOutputs\": \"append\",\n          \"mergeTags\": \"append\",\n          \"mergeToolchains\": \"append\",\n          \"persistent\": false,\n          \"priority\": \"normal\",\n          \"retryCount\": 0,\n          \"runDepsInParallel\": true,\n          \"runInCI\": true,\n          \"runInSyncPhase\": false,\n          \"runFromWorkspaceRoot\": false,\n          \"shell\": true,\n          \"unixShell\": \"bash\",\n          \"windowsShell\": \"powershell\"\n        },\n        \"script\": \"set -euo pipefail\\nbash resolve-publish-metadata.test\\nbats publish-metadata.bats\\n\",\n        \"state\": {\n          \"expanded\": true\n        },\n        \"target\": \"deployment:test\",\n        \"toolchains\": [\n          \"system\"\n        ],\n        \"type\": \"test\"\n      }\n    }\n  },\n  \"options\": {\n    \"affected\": null,\n    \"query\": null,\n    \"id\": null,\n    \"command\": null,\n    \"project\": null,\n    \"script\": null,\n    \"tags\": null,\n    \"toolchain\": null,\n    \"type\": null\n  }\n}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "moon",
+      "run",
+      "deployment:test"
+    ],
+    "cwd": "/tmp/release-owner-smoke-643Dxz",
+    "exit_code": 0,
+    "stdout": "▮▮▮▮ deployment:test (7777b0be)\nresolve-publish-metadata self-check passed\n1..7\nok 1 current metadata publishes source-derived next version and preserves authored fields\nok 2 historical metadata is consumed without rewriting saved bytes\nok 3 latest consumption leaves authored package bytes unchanged\nok 4 unknown and conflicting explicit identities never fall back to legacy\nok 5 unsafe output text emits no native environment lines and cannot publish\nok 6 malformed records and unsupported interpretations refuse before package writes\nok 7 unsupported channel and missing metadata do not publish\n▮▮▮▮ deployment:test (1s 90ms, 7777b0be)\n\nTasks: 1 completed\n Time: 1s 108ms\n\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/tmp/release-owner-smoke-643Dxz/deployment/resolve-publish-metadata",
+      "demo",
+      "next",
+      "main",
+      "2"
+    ],
+    "cwd": "/tmp/release-owner-smoke-643Dxz",
+    "exit_code": 0,
+    "stdout": "{\n  \"schemaVersion\": \"publish-metadata/v1\",\n  \"target\": \"demo\",\n  \"source\": \"pkg\",\n  \"current_version\": \"1.2.3\",\n  \"stable_tag\": \"\",\n  \"commit_distance\": 1,\n  \"version\": \"1.3.0-next.1.2\",\n  \"release_tag\": \"pkg-v1.3.0-next.1.2\"\n}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/tmp/release-owner-smoke-643Dxz/deployment/export-publish-metadata",
+      "/tmp/release-owner-smoke-643Dxz/metadata.json",
+      "demo",
+      "next"
+    ],
+    "cwd": "/tmp/release-owner-smoke-643Dxz",
+    "exit_code": 0,
+    "stdout": "PUBLISH_TARGET=demo\nPUBLISH_CHANNEL=next\nPUBLISH_VERSION=1.3.0-next.1.2\nPUBLISH_RELEASE_TAG=pkg-v1.3.0-next.1.2\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/tmp/release-owner-smoke-643Dxz/deployment/npm-publish"
+    ],
+    "cwd": "/tmp/release-owner-smoke-643Dxz/pkg",
+    "exit_code": 0,
+    "stdout": "> npm publish --access public --tag next\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "show",
+      "32f03b1de98d9a5de018ab21106e22fbc6395c65:mise/conf.d/devtools-agent/bundles/developer/skills/devtools/publishing-with-release-please-and-moonrepo-on-github-actions/references/pkgs-tools-deployment/resolve-publish-metadata"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-35-release-metadata",
+    "exit_code": 0,
+    "stdout": "#!/usr/bin/env bash\nset -euo pipefail\n\ntarget=\"${1:-}\"\nchannel=\"${2:-}\"\nsource_branch=\"${3:-}\"\nrun_attempt=\"${4:-}\"\n\nfail() {\n  echo \"ERROR: $*\" >&2\n  exit 1\n}\n\n[[ -n \"${target}\" ]] || fail \"usage: $0 <target> <latest|next> <source-branch> <run-attempt>\"\n[[ \"${channel}\" == \"latest\" || \"${channel}\" == \"next\" ]] || fail \"unsupported channel '${channel}'\"\n[[ \"${source_branch}\" == \"main\" || \"${source_branch}\" == release/* ]] || fail \"unsupported source branch '${source_branch}'\"\n[[ \"${run_attempt}\" =~ ^[1-9][0-9]*$ ]] || fail \"run-attempt must be a positive integer\"\n\nprojects_json=\"$(moon query projects)\"\nproject_json=\"$(jq -ce --arg target \"${target}\" '\n  [.projects[] | select(.id == $target)]\n  | if length == 1 then .[0] else empty end\n' <<<\"${projects_json}\")\" || fail \"unknown Moon target '${target}'\"\n\njq -e '(.tasks // {}) | has(\"publish\")' >/dev/null <<<\"${project_json}\" \\\n  || fail \"Moon target '${target}' has no publish task\"\n\nsource=\"$(jq -r '.source // empty' <<<\"${project_json}\")\"\n[[ -n \"${source}\" ]] || source=\".\"\nsource=\"${source%/}\"\n[[ -d \"${source}\" ]] || fail \"Moon source does not exist: ${source}\"\n\nif [[ -f \"${source}/package.json\" ]]; then\n  current_version=\"$(jq -er '.version | strings | select(length > 0)' \"${source}/package.json\")\" \\\n    || fail \"package version missing in ${source}/package.json\"\nelif [[ -f \"${source}/Cargo.toml\" ]]; then\n  manifest_path=\"$(cd \"${source}\" && pwd -P)/Cargo.toml\"\n  current_version=\"$(cargo metadata --no-deps --format-version 1 --manifest-path \"${manifest_path}\" \\\n    | jq -er --arg manifest \"${manifest_path}\" '.packages[] | select(.manifest_path == $manifest) | .version')\" \\\n    || fail \"package version missing in ${source}/Cargo.toml\"\nelse\n  fail \"unsupported version source for Moon target '${target}'\"\nfi\n\nsemver='^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)([-+][0-9A-Za-z.-]+)?$'\n[[ \"${current_version}\" =~ ${semver} ]] || fail \"malformed semantic version '${current_version}'\"\nmajor=\"${BASH_REMATCH[1]}\"\nminor=\"${BASH_REMATCH[2]}\"\npatch=\"${BASH_REMATCH[3]}\"\n\nif [[ \"${source}\" == \".\" ]]; then\n  tag_prefix=\"v\"\nelse\n  tag_prefix=\"${source#./}-v\"\nfi\n\nstable_tag=\"\"\nwhile IFS= read -r candidate; do\n  candidate_version=\"${candidate#\"${tag_prefix}\"}\"\n  if [[ \"${candidate_version}\" =~ ^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$ ]]; then\n    stable_tag=\"${candidate}\"\n    break\n  fi\ndone < <(git tag --merged HEAD --list \"${tag_prefix}*\" --sort=-v:refname)\n\nif [[ -n \"${stable_tag}\" ]]; then\n  commit_distance=\"$(git rev-list --first-parent --count \"${stable_tag}..HEAD\")\"\nelse\n  commit_distance=\"$(git rev-list --first-parent --count HEAD)\"\nfi\n\nversion=\"${current_version}\"\nif [[ \"${channel}\" == \"next\" ]]; then\n  if [[ \"${source_branch}\" == \"main\" ]]; then\n    base_version=\"${major}.$((minor + 1)).0\"\n  else\n    base_version=\"${major}.${minor}.$((patch + 1))\"\n  fi\n  version=\"${base_version}-next.${commit_distance}.${run_attempt}\"\nfi\n\nrelease_tag=\"${tag_prefix}${version}\"\n\njq -n \\\n  --arg target \"${target}\" \\\n  --arg source \"${source}\" \\\n  --arg current_version \"${current_version}\" \\\n  --arg stable_tag \"${stable_tag}\" \\\n  --argjson commit_distance \"${commit_distance}\" \\\n  --arg version \"${version}\" \\\n  --arg release_tag \"${release_tag}\" \\\n  '{\n    target: $target,\n    source: $source,\n    current_version: $current_version,\n    stable_tag: $stable_tag,\n    commit_distance: $commit_distance,\n    version: $version,\n    release_tag: $release_tag\n  }'\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/tmp/release-owner-smoke-643Dxz/historical-resolver",
+      "demo",
+      "next",
+      "main",
+      "2"
+    ],
+    "cwd": "/tmp/release-owner-smoke-643Dxz",
+    "exit_code": 0,
+    "stdout": "{\n  \"target\": \"demo\",\n  \"source\": \"pkg\",\n  \"current_version\": \"1.2.3\",\n  \"stable_tag\": \"\",\n  \"commit_distance\": 1,\n  \"version\": \"1.3.0-next.1.2\",\n  \"release_tag\": \"pkg-v1.3.0-next.1.2\"\n}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/tmp/release-owner-smoke-643Dxz/deployment/npm-publish"
+    ],
+    "cwd": "/tmp/release-owner-smoke-643Dxz/pkg",
+    "exit_code": 0,
+    "stdout": "> npm publish --access public --tag next\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/tmp/release-owner-smoke-643Dxz/deployment/npm-publish"
+    ],
+    "cwd": "/tmp/release-owner-smoke-643Dxz/pkg",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "ERROR: unsupported or malformed publish metadata\n"
+  },
+  {
+    "argv": [
+      "/tmp/release-owner-smoke-643Dxz/deployment/npm-publish"
+    ],
+    "cwd": "/tmp/release-owner-smoke-643Dxz/pkg",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "ERROR: unsupported or malformed publish metadata\n"
+  },
+  {
+    "argv": [
+      "/tmp/release-owner-smoke-643Dxz/deployment/npm-publish"
+    ],
+    "cwd": "/tmp/release-owner-smoke-643Dxz/pkg",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "ERROR: unsupported or malformed publish metadata\n"
+  },
+  {
+    "argv": [
+      "/tmp/release-owner-smoke-643Dxz/deployment/npm-publish"
+    ],
+    "cwd": "/tmp/release-owner-smoke-643Dxz/pkg",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "ERROR: unsupported or malformed publish metadata\n"
+  },
+  {
+    "argv": [
+      "/tmp/release-owner-smoke-643Dxz/deployment/resolve-publish-metadata",
+      "demo",
+      "next",
+      "feature/unsafe",
+      "1"
+    ],
+    "cwd": "/tmp/release-owner-smoke-643Dxz",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "ERROR: unsupported source branch 'feature/unsafe'\n"
+  },
+  {
+    "argv": [
+      "/tmp/release-owner-smoke-643Dxz/deployment/resolve-publish-metadata",
+      "missing",
+      "latest",
+      "main",
+      "1"
+    ],
+    "cwd": "/tmp/release-owner-smoke-643Dxz",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "ERROR: unknown Moon target 'missing'\n"
+  }
+]

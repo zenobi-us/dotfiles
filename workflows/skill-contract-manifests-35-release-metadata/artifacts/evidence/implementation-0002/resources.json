@@ -1,0 +1,80 @@
+{
+  "schemaVersion": "muxer-resource-report/v2",
+  "manifest": {
+    "schemaVersion": "muxer-run/v2",
+    "runId": "1584d4de-acf2-41b0-b2f1-8f0644678b89",
+    "muxer": "herdr-app",
+    "agent": "omp",
+    "target": "t3td",
+    "createdAt": "2026-12-04T09:06:33.612Z",
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-35-release-metadata",
+    "operationId": "1584d4de-acf2-41b0-b2f1-8f0644678b89"
+  },
+  "resources": {
+    "schemaVersion": "muxer-resources/v2",
+    "runId": "1584d4de-acf2-41b0-b2f1-8f0644678b89",
+    "observedAt": "2026-12-04T09:21:35.162Z",
+    "processes": [
+      {
+        "pid": 1632790,
+        "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+        "startTicks": "46427016",
+        "command": "omp",
+        "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-35-release-metadata",
+        "state": "running"
+      },
+      {
+        "pid": 1670748,
+        "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+        "startTicks": "46452197",
+        "command": "omp",
+        "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-35-release-metadata",
+        "state": "running"
+      },
+      {
+        "pid": 1688540,
+        "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+        "startTicks": "46479629",
+        "command": "omp daemon brok",
+        "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-35-release-metadata",
+        "state": "running"
+      },
+      {
+        "pid": 1688566,
+        "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+        "startTicks": "46479635",
+        "command": "omp",
+        "parentPid": 1688540,
+        "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-35-release-metadata",
+        "state": "stopped"
+      },
+      {
+        "pid": 1701731,
+        "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+        "startTicks": "46486224",
+        "command": "bun",
+        "parentPid": 1632790,
+        "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-35-release-metadata",
+        "state": "stopped"
+      },
+      {
+        "pid": 1735674,
+        "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+        "startTicks": "46504904",
+        "command": "bun",
+        "parentPid": 1670748,
+        "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-35-release-metadata",
+        "state": "stopped"
+      },
+      {
+        "pid": 1754307,
+        "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+        "startTicks": "46516880",
+        "command": "bun",
+        "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-35-release-metadata",
+        "state": "running"
+      }
+    ],
+    "shutdown": "pending"
+  }
+}

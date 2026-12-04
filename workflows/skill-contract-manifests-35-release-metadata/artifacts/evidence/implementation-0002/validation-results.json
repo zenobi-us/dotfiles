@@ -1,0 +1,75 @@
+[
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "node",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-35-release-metadata/artifacts/evidence/implementation-0002/smoke.mjs",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-35-release-metadata/mise/conf.d/devtools-agent/bundles/developer/skills/devtools/publishing-with-release-please-and-moonrepo-on-github-actions/references/pkgs-tools-deployment",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-35-release-metadata/artifacts/evidence/implementation-0002",
+      "mise/conf.d/devtools-agent/bundles/developer/skills/devtools/publishing-with-release-please-and-moonrepo-on-github-actions/references/pkgs-tools-deployment",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-35-release-metadata"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-35-release-metadata",
+    "exit_code": 0,
+    "source_commit": "b213c49773e23721b4971704939953243688b7c4",
+    "source_tree": "7420778732b66fa8a0efdaa58abc5432ba89a4ef",
+    "ref": "workflows/skill-contract-manifests-35-release-metadata/artifacts/evidence/implementation-0002/owning-smoke.json"
+  },
+  {
+    "argv": [
+      "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+      "validate",
+      "--skill",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-35-release-metadata/mise/conf.d/devtools-agent/bundles/developer/skills/devtools/publishing-with-release-please-and-moonrepo-on-github-actions"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-35-release-metadata",
+    "exit_code": 0,
+    "source_commit": "b213c49773e23721b4971704939953243688b7c4",
+    "source_tree": "7420778732b66fa8a0efdaa58abc5432ba89a4ef",
+    "ref": "workflows/skill-contract-manifests-35-release-metadata/artifacts/evidence/implementation-0002/manifest-validate.json"
+  },
+  {
+    "argv": [
+      "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+      "resolve",
+      "--skill",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-35-release-metadata/mise/conf.d/devtools-agent/bundles/developer/skills/devtools/publishing-with-release-please-and-moonrepo-on-github-actions",
+      "--contract",
+      "publish-metadata/v1"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-35-release-metadata",
+    "exit_code": 0,
+    "source_commit": "b213c49773e23721b4971704939953243688b7c4",
+    "source_tree": "7420778732b66fa8a0efdaa58abc5432ba89a4ef",
+    "ref": "workflows/skill-contract-manifests-35-release-metadata/artifacts/evidence/implementation-0002/resolve-current.json"
+  },
+  {
+    "argv": [
+      "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+      "resolve",
+      "--skill",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-35-release-metadata/mise/conf.d/devtools-agent/bundles/developer/skills/devtools/publishing-with-release-please-and-moonrepo-on-github-actions",
+      "--contract",
+      "publish-metadata-legacy/v1"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-35-release-metadata",
+    "exit_code": 0,
+    "source_commit": "b213c49773e23721b4971704939953243688b7c4",
+    "source_tree": "7420778732b66fa8a0efdaa58abc5432ba89a4ef",
+    "ref": "workflows/skill-contract-manifests-35-release-metadata/artifacts/evidence/implementation-0002/resolve-legacy.json"
+  },
+  {
+    "argv": [
+      "git",
+      "status",
+      "--porcelain"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-35-release-metadata",
+    "exit_code": 0,
+    "source_commit": "b213c49773e23721b4971704939953243688b7c4",
+    "source_tree": "7420778732b66fa8a0efdaa58abc5432ba89a4ef",
+    "ref": "workflows/skill-contract-manifests-35-release-metadata/artifacts/evidence/implementation-0002/source-clean.json"
+  }
+]
