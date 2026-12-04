@@ -1,0 +1,60 @@
+{
+  "source": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records",
+  "checks": [
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "run",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records/mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/scripts/fixture.ts",
+        "/tmp/cleanup-smoke-yedjsN/fixture"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records",
+      "exit": 0,
+      "stdout": "{\"repo\":\"/tmp/cleanup-smoke-yedjsN/fixture/repo\",\"origin\":\"/tmp/cleanup-smoke-yedjsN/fixture/origin.git\",\"worktrees\":\"/tmp/cleanup-smoke-yedjsN/fixture/repo.worktrees\"}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/tmp/cleanup-smoke-yedjsN/fixture/repo",
+        "rev-parse",
+        "--path-format=absolute",
+        "--git-common-dir"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records",
+      "exit": 0,
+      "stdout": "/tmp/cleanup-smoke-yedjsN/fixture/repo/.git\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/tmp/cleanup-smoke-yedjsN/fixture/repo",
+        "branch",
+        "--format=%(refname:short)"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records",
+      "exit": 0,
+      "stdout": "feat/branch-only\nfeat/fresh\nfeat/merged-dirty\nfeat/squash-done\nfeat/unmerged\nmain\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records/mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/scripts/cleanup-merged.ts",
+        "list",
+        "--json",
+        "--min-age=0s"
+      ],
+      "cwd": "/tmp/cleanup-smoke-yedjsN/fixture/repo",
+      "exit": 1,
+      "stdout": "",
+      "stderr": "mise ERROR No version is set for shim: bun\nSet a global default version with one of the following:\nmise use -g bun@1.3.5\nmise use -g bun@1.3.14\nmise use -g bun@1.4.2\nmise use -g bun@1.4.3\nmise use -g bun@1.4.4\nmise ERROR Version: 2026.10.5 linux-x64 (2026-10-08)\nmise ERROR Run with --verbose or MISE_VERBOSE=1 for more information\n"
+    }
+  ],
+  "failure": "Error: Unexpected exit 1: mise ERROR No version is set for shim: bun\nSet a global default version with one of the following:\nmise use -g bun@1.3.5\nmise use -g bun@1.3.14\nmise use -g bun@1.4.2\nmise use -g bun@1.4.3\nmise use -g bun@1.4.4\nmise ERROR Version: 2026.10.5 linux-x64 (2026-10-08)\nmise ERROR Run with --verbose or MISE_VERBOSE=1 for more information\n"
+}

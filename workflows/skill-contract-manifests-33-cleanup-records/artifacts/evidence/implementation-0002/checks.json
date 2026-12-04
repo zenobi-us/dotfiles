@@ -1,0 +1,1888 @@
+{
+  "source_commit": "eb7c2d0964697251d59036b3be8af88f59a9f214",
+  "source_tree": "52cf6b099d5e8b3fc9cb9c9bcf94bdb9221cdb80",
+  "source_worktree": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records",
+  "checks": {
+    "source": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records",
+    "checks": [
+      {
+        "argv": [
+          "mise",
+          "exec",
+          "--",
+          "bun",
+          "run",
+          "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records/mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/scripts/fixture.ts",
+          "/tmp/cleanup-smoke-ViV6SA/fixture"
+        ],
+        "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records",
+        "exit": 0,
+        "stdout": "{\"repo\":\"/tmp/cleanup-smoke-ViV6SA/fixture/repo\",\"origin\":\"/tmp/cleanup-smoke-ViV6SA/fixture/origin.git\",\"worktrees\":\"/tmp/cleanup-smoke-ViV6SA/fixture/repo.worktrees\"}\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "git",
+          "-C",
+          "/tmp/cleanup-smoke-ViV6SA/fixture/repo",
+          "rev-parse",
+          "--path-format=absolute",
+          "--git-common-dir"
+        ],
+        "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records",
+        "exit": 0,
+        "stdout": "/tmp/cleanup-smoke-ViV6SA/fixture/repo/.git\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "git",
+          "-C",
+          "/tmp/cleanup-smoke-ViV6SA/fixture/repo",
+          "branch",
+          "--format=%(refname:short)"
+        ],
+        "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records",
+        "exit": 0,
+        "stdout": "feat/branch-only\nfeat/fresh\nfeat/merged-dirty\nfeat/squash-done\nfeat/unmerged\nmain\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records/mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/scripts/cleanup-merged.ts",
+          "list",
+          "--json",
+          "--min-age=0s"
+        ],
+        "cwd": "/tmp/cleanup-smoke-ViV6SA/fixture/repo",
+        "exit": 0,
+        "stdout": "{\n  \"schemaVersion\": \"cleanup-list-result/v1\",\n  \"repo\": \"/tmp/cleanup-smoke-ViV6SA/fixture/repo\",\n  \"target\": \"main\",\n  \"removable\": [\n    {\n      \"branch\": \"feat/fresh\",\n      \"branch_deleted\": true,\n      \"kind\": \"worktree\",\n      \"path\": \"/tmp/cleanup-smoke-ViV6SA/fixture/repo.worktrees/fresh\",\n      \"reason\": \"same commit as\",\n      \"target\": \"main\"\n    },\n    {\n      \"branch\": \"feat/squash-done\",\n      \"branch_deleted\": true,\n      \"kind\": \"worktree\",\n      \"path\": \"/tmp/cleanup-smoke-ViV6SA/fixture/repo.worktrees/squash-done\",\n      \"reason\": \"all changes in\",\n      \"target\": \"main\"\n    },\n    {\n      \"branch\": \"feat/branch-only\",\n      \"branch_deleted\": true,\n      \"kind\": \"branch_only\",\n      \"path\": null,\n      \"reason\": \"tree matches\",\n      \"target\": \"main\"\n    }\n  ],\n  \"kept\": []\n}\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records/mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/scripts/cleanup-merged.ts",
+          "session-start"
+        ],
+        "cwd": "/tmp/cleanup-smoke-ViV6SA/fixture/repo",
+        "exit": 0,
+        "stdout": "{\"continue\":true,\"systemMessage\":\"cleanup-merged: 1 branch or worktree already merged into main.\",\"hookSpecificOutput\":{\"hookEventName\":\"SessionStart\",\"additionalContext\":\"<cleanup-merged>\\nThe work on these branches is already in main:\\n- feat/branch-only: tree matches main\\nIn your first reply, before other work, ask the user one question with your question tool (AskUserQuestion in Claude Code): remove them now, or skip?\\nIf the user accepts, load the cleanup-merged skill and follow it. The acceptance approves these branches, so do not ask again for the same list. If the user skips, do not ask again in this session.\\nUNVERIFIED IN OMP: this hook has only been tested in Claude Code. Tell the user whether this <cleanup-merged> block arrived and whether your question tool showed the prompt, so they can mark the OMP hook as verified.\\n</cleanup-merged>\"}}\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records/mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/scripts/cleanup-merged.ts",
+          "session-start"
+        ],
+        "cwd": "/tmp/cleanup-smoke-ViV6SA/fixture/repo",
+        "exit": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records/mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/scripts/cleanup-merged.ts",
+          "list",
+          "--json",
+          "--min-age",
+          "0s"
+        ],
+        "cwd": "/tmp/cleanup-smoke-ViV6SA/fixture/repo",
+        "exit": 0,
+        "stdout": "{\n  \"schemaVersion\": \"cleanup-list-result/v1\",\n  \"repo\": \"/tmp/cleanup-smoke-ViV6SA/fixture/repo\",\n  \"target\": \"main\",\n  \"removable\": [\n    {\n      \"branch\": \"feat/fresh\",\n      \"branch_deleted\": true,\n      \"kind\": \"worktree\",\n      \"path\": \"/tmp/cleanup-smoke-ViV6SA/fixture/repo.worktrees/fresh\",\n      \"reason\": \"same commit as\",\n      \"target\": \"main\"\n    },\n    {\n      \"branch\": \"feat/squash-done\",\n      \"branch_deleted\": true,\n      \"kind\": \"worktree\",\n      \"path\": \"/tmp/cleanup-smoke-ViV6SA/fixture/repo.worktrees/squash-done\",\n      \"reason\": \"all changes in\",\n      \"target\": \"main\"\n    },\n    {\n      \"branch\": \"feat/branch-only\",\n      \"branch_deleted\": true,\n      \"kind\": \"branch_only\",\n      \"path\": null,\n      \"reason\": \"tree matches\",\n      \"target\": \"main\"\n    }\n  ],\n  \"kept\": []\n}\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records/mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/scripts/cleanup-merged.ts",
+          "session-start"
+        ],
+        "cwd": "/tmp/cleanup-smoke-ViV6SA/fixture/repo",
+        "exit": 0,
+        "stdout": "{\"continue\":true,\"systemMessage\":\"cleanup-merged: 1 branch or worktree already merged into main.\",\"hookSpecificOutput\":{\"hookEventName\":\"SessionStart\",\"additionalContext\":\"<cleanup-merged>\\nThe work on these branches is already in main:\\n- feat/branch-only: tree matches main\\nIn your first reply, before other work, ask the user one question with your question tool (AskUserQuestion in Claude Code): remove them now, or skip?\\nIf the user accepts, load the cleanup-merged skill and follow it. The acceptance approves these branches, so do not ask again for the same list. If the user skips, do not ask again in this session.\\nUNVERIFIED IN OMP: this hook has only been tested in Claude Code. Tell the user whether this <cleanup-merged> block arrived and whether your question tool showed the prompt, so they can mark the OMP hook as verified.\\n</cleanup-merged>\"}}\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records/mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/scripts/cleanup-merged.ts",
+          "session-start"
+        ],
+        "cwd": "/tmp/cleanup-smoke-ViV6SA/fixture/repo",
+        "exit": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records/mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/scripts/cleanup-merged.ts",
+          "list",
+          "--json",
+          "--min-age",
+          "0s"
+        ],
+        "cwd": "/tmp/cleanup-smoke-ViV6SA/fixture/repo",
+        "exit": 0,
+        "stdout": "{\n  \"schemaVersion\": \"cleanup-list-result/v1\",\n  \"repo\": \"/tmp/cleanup-smoke-ViV6SA/fixture/repo\",\n  \"target\": \"main\",\n  \"removable\": [\n    {\n      \"branch\": \"feat/fresh\",\n      \"branch_deleted\": true,\n      \"kind\": \"worktree\",\n      \"path\": \"/tmp/cleanup-smoke-ViV6SA/fixture/repo.worktrees/fresh\",\n      \"reason\": \"same commit as\",\n      \"target\": \"main\"\n    },\n    {\n      \"branch\": \"feat/squash-done\",\n      \"branch_deleted\": true,\n      \"kind\": \"worktree\",\n      \"path\": \"/tmp/cleanup-smoke-ViV6SA/fixture/repo.worktrees/squash-done\",\n      \"reason\": \"all changes in\",\n      \"target\": \"main\"\n    },\n    {\n      \"branch\": \"feat/branch-only\",\n      \"branch_deleted\": true,\n      \"kind\": \"branch_only\",\n      \"path\": null,\n      \"reason\": \"tree matches\",\n      \"target\": \"main\"\n    }\n  ],\n  \"kept\": []\n}\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records/mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/scripts/cleanup-merged.ts",
+          "session-start"
+        ],
+        "cwd": "/tmp/cleanup-smoke-ViV6SA/fixture/repo",
+        "exit": 0,
+        "stdout": "{\"continue\":true,\"systemMessage\":\"cleanup-merged: 1 branch or worktree already merged into main.\",\"hookSpecificOutput\":{\"hookEventName\":\"SessionStart\",\"additionalContext\":\"<cleanup-merged>\\nThe work on these branches is already in main:\\n- feat/branch-only: tree matches main\\nIn your first reply, before other work, ask the user one question with your question tool (AskUserQuestion in Claude Code): remove them now, or skip?\\nIf the user accepts, load the cleanup-merged skill and follow it. The acceptance approves these branches, so do not ask again for the same list. If the user skips, do not ask again in this session.\\nUNVERIFIED IN OMP: this hook has only been tested in Claude Code. Tell the user whether this <cleanup-merged> block arrived and whether your question tool showed the prompt, so they can mark the OMP hook as verified.\\n</cleanup-merged>\"}}\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records/mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/scripts/cleanup-merged.ts",
+          "session-start"
+        ],
+        "cwd": "/tmp/cleanup-smoke-ViV6SA/fixture/repo",
+        "exit": 0,
+        "stdout": "",
+        "stderr": "cleanup-merged: Unsupported explicit state identity.\n"
+      },
+      {
+        "argv": [
+          "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records/mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/scripts/cleanup-merged.ts",
+          "session-start"
+        ],
+        "cwd": "/tmp/cleanup-smoke-ViV6SA/fixture/repo",
+        "exit": 0,
+        "stdout": "",
+        "stderr": "cleanup-merged: Unsupported explicit state identity.\n"
+      },
+      {
+        "argv": [
+          "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records/mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/scripts/cleanup-merged.ts",
+          "session-start"
+        ],
+        "cwd": "/tmp/cleanup-smoke-ViV6SA/fixture/repo",
+        "exit": 0,
+        "stdout": "",
+        "stderr": "cleanup-merged: Unsupported explicit state identity.\n"
+      },
+      {
+        "argv": [
+          "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records/mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/scripts/cleanup-merged.ts",
+          "session-start"
+        ],
+        "cwd": "/tmp/cleanup-smoke-ViV6SA/fixture/repo",
+        "exit": 0,
+        "stdout": "",
+        "stderr": "cleanup-merged: Unsupported reserved state identity.\n"
+      },
+      {
+        "argv": [
+          "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records/mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/scripts/cleanup-merged.ts",
+          "session-start"
+        ],
+        "cwd": "/tmp/cleanup-smoke-ViV6SA/fixture/repo",
+        "exit": 0,
+        "stdout": "",
+        "stderr": "cleanup-merged: Unsupported reserved state identity.\n"
+      },
+      {
+        "argv": [
+          "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records/mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/scripts/cleanup-merged.ts",
+          "session-start"
+        ],
+        "cwd": "/tmp/cleanup-smoke-ViV6SA/fixture/repo",
+        "exit": 0,
+        "stdout": "",
+        "stderr": "cleanup-merged: Invalid inspection state.\n"
+      },
+      {
+        "argv": [
+          "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records/mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/scripts/cleanup-merged.ts",
+          "session-start"
+        ],
+        "cwd": "/tmp/cleanup-smoke-ViV6SA/fixture/repo",
+        "exit": 0,
+        "stdout": "",
+        "stderr": "cleanup-merged: Invalid inspection state.\n"
+      },
+      {
+        "argv": [
+          "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records/mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/scripts/cleanup-merged.ts",
+          "session-start"
+        ],
+        "cwd": "/tmp/cleanup-smoke-ViV6SA/fixture/repo",
+        "exit": 0,
+        "stdout": "",
+        "stderr": "cleanup-merged: Invalid inspection state.\n"
+      },
+      {
+        "argv": [
+          "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records/mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/scripts/cleanup-merged.ts",
+          "session-start"
+        ],
+        "cwd": "/tmp/cleanup-smoke-ViV6SA/fixture/repo",
+        "exit": 0,
+        "stdout": "",
+        "stderr": "cleanup-merged: Inspection state belongs to another common Git directory.\n"
+      },
+      {
+        "argv": [
+          "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records/mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/scripts/cleanup-merged.ts",
+          "session-start"
+        ],
+        "cwd": "/tmp/cleanup-smoke-ViV6SA/fixture/repo",
+        "exit": 0,
+        "stdout": "",
+        "stderr": "cleanup-merged: Immutable artifact requires a historical reader; conversion is forbidden.\n"
+      },
+      {
+        "argv": [
+          "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records/mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/scripts/cleanup-merged.ts",
+          "session-start"
+        ],
+        "cwd": "/tmp/cleanup-smoke-ViV6SA/fixture/repo",
+        "exit": 0,
+        "stdout": "",
+        "stderr": "cleanup-merged: State contains a lossy numeric value.\n"
+      },
+      {
+        "argv": [
+          "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records/mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/scripts/cleanup-merged.ts",
+          "session-start"
+        ],
+        "cwd": "/tmp/cleanup-smoke-ViV6SA/fixture/repo",
+        "exit": 0,
+        "stdout": "",
+        "stderr": "cleanup-merged: State contains a lossy numeric value.\n"
+      },
+      {
+        "argv": [
+          "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records/mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/scripts/cleanup-merged.ts",
+          "session-start"
+        ],
+        "cwd": "/tmp/cleanup-smoke-ViV6SA/fixture/repo",
+        "exit": 0,
+        "stdout": "",
+        "stderr": "cleanup-merged: Duplicate state property.\n"
+      },
+      {
+        "argv": [
+          "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records/mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/scripts/cleanup-merged.ts",
+          "session-start"
+        ],
+        "cwd": "/tmp/cleanup-smoke-ViV6SA/fixture/repo",
+        "exit": 0,
+        "stdout": "",
+        "stderr": "cleanup-merged: JSON Parse error: Expected '}'\n"
+      },
+      {
+        "argv": [
+          "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records/mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/scripts/cleanup-merged.ts",
+          "session-start"
+        ],
+        "cwd": "/tmp/cleanup-smoke-ViV6SA/fixture/repo",
+        "exit": 0,
+        "stdout": "",
+        "stderr": "cleanup-merged: State must contain lossless UTF-8.\n"
+      },
+      {
+        "argv": [
+          "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records/mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/scripts/cleanup-merged.ts",
+          "session-start"
+        ],
+        "cwd": "/tmp/cleanup-smoke-ViV6SA/fixture/repo",
+        "exit": 0,
+        "stdout": "",
+        "stderr": "cleanup-merged: State must be a regular, singly linked file.\n"
+      },
+      {
+        "argv": [
+          "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records/mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/scripts/cleanup-merged.ts",
+          "session-start"
+        ],
+        "cwd": "/tmp/cleanup-smoke-ViV6SA/fixture/repo",
+        "exit": 0,
+        "stdout": "",
+        "stderr": "cleanup-merged: State must be a regular, singly linked file.\n"
+      },
+      {
+        "argv": [
+          "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records/mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/scripts/cleanup-merged.ts",
+          "remove",
+          "feat/unmerged",
+          "--min-age=0s"
+        ],
+        "cwd": "/tmp/cleanup-smoke-ViV6SA/fixture/repo",
+        "exit": 1,
+        "stdout": "{\n  \"schemaVersion\": \"cleanup-remove-result/v1\",\n  \"removed\": [],\n  \"refused\": [\n    {\n      \"branch\": \"feat/unmerged\",\n      \"path\": null,\n      \"reason\": \"not a Worktrunk prune candidate: unmerged, dirty, or younger than the age guard\"\n    }\n  ]\n}\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "git",
+          "-C",
+          "/tmp/cleanup-smoke-ViV6SA/fixture/repo",
+          "branch",
+          "--format=%(refname:short)"
+        ],
+        "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records",
+        "exit": 0,
+        "stdout": "feat/branch-only\nfeat/fresh\nfeat/merged-dirty\nfeat/squash-done\nfeat/unmerged\nmain\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records/mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+          "validate",
+          "--skill",
+          "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records/mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged"
+        ],
+        "cwd": "/tmp/cleanup-smoke-ViV6SA/fixture/repo",
+        "exit": 0,
+        "stdout": "{\n  \"manifest\": {\n    \"schemaVersion\": \"skill-contract-manifest/v1\",\n    \"produces\": [\n      \"cleanup-inspection-state/v2\",\n      \"cleanup-list-result/v1\",\n      \"cleanup-remove-result/v1\"\n    ],\n    \"accepts\": [\n      \"cleanup-inspection-state/v1\",\n      \"cleanup-inspection-state/v2\",\n      \"cleanup-list-result/v1\"\n    ],\n    \"contracts\": {\n      \"cleanup-inspection-state/v1\": \"file:references/contracts/state-v1.txt\",\n      \"cleanup-inspection-state/v2\": \"file:references/contracts/state-v2.txt\",\n      \"cleanup-list-result/v1\": \"file:references/contracts/list-v1.txt\",\n      \"cleanup-remove-result/v1\": \"file:references/contracts/remove-v1.txt\"\n    },\n    \"upgrades\": [\n      {\n        \"from\": \"cleanup-inspection-state/v1\",\n        \"to\": \"cleanup-inspection-state/v2\",\n        \"procedure\": \"file:references/contracts/state-upgrade.txt\"\n      }\n    ]\n  },\n  \"definitions\": {\n    \"cleanup-inspection-state/v1\": {\n      \"reference\": \"file:references/contracts/state-v1.txt\",\n      \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records/mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/references/contracts/state-v1.txt\",\n      \"content\": \"cleanup-inspection-state/v1 is the existing unversioned JSON object, not an invented historical explicit identity. It requires checkedAt, a nonnegative safe integer epoch millisecond timestamp, and repo, an absolute common Git directory. Only absence of every reserved identity field selects this historical reader. checkedAt is the time of completed inspection, even when no candidate exists. It grants no removal permission. The filename is the first 16 hexadecimal SHA256 characters of the exact absolute git-common-dir string plus .json. The reader requires repo to equal that exact common directory. Unknown properties are authored metadata. Numeric values must round-trip without meaning loss; duplicate keys and malformed UTF-8 are unsupported. Read-only interpretation preserves original bytes. No coercion of string/null checkedAt is supported.\\n\"\n    },\n    \"cleanup-inspection-state/v2\": {\n      \"reference\": \"file:references/contracts/state-v2.txt\",\n      \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records/mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/references/contracts/state-v2.txt\",\n      \"content\": \"cleanup-inspection-state/v2 requires schemaVersion exactly cleanup-inspection-state/v2. All state-v1 field meanings and validation rules remain unchanged. Other reserved top-level identity fields (schema, version, schema_version, contract, contractVersion, $schema) are forbidden, including null values. Unknown metadata is retained during otherwise authorised updates. The hook reads this state before inspection; malformed, unsupported or mismatched repository state refuses inspection and persistence. A valid recent observation throttles inspection for 24 hours. A stale observation permits inspection, not removal. Only a completed read-only Worktrunk inspection authorises updating checkedAt. Existing files use the shared safe-upgrade writer; initial state creation is exclusive and honours its lock. Symlinks, hardlinks and immutable records cannot be updated.\\n\"\n    },\n    \"cleanup-list-result/v1\": {\n      \"reference\": \"file:references/contracts/list-v1.txt\",\n      \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records/mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/references/contracts/list-v1.txt\",\n      \"content\": \"cleanup-list-result/v1 is the JSON object produced by list --json and findCandidates. schemaVersion is cleanup-list-result/v1. repo is the inspected working directory, NOT the common Git directory in inspection state. target is a string or null. removable is an array of native Worktrunk prune candidate rows (branch, kind worktree or branch_only, absolute path or null, reason, target); keep their native fields and integration reasons. kept is an array of {branch, path, reason, processes?}. processes contains {pid, command, cwd, bootId?, startTicks?}; these identify a busy refusal, not permission to signal. removable is an observation, never removal approval. removeBranches and sessionStart consume this current result internally. There is no persisted list reader or historical conversion. Human list lines are prose, not a separate structured contract. Worktrunk owns native prune/removal/inventory formats: https://worktrunk.dev/ and the worktrunk skill. Native host SessionStart input/output is owned by the host hook API, https://code.claude.com/docs/en/hooks ; developer/hooks/hooks.json configures it. Neither external boundary receives internal identity fields.\\n\"\n    },\n    \"cleanup-remove-result/v1\": {\n      \"reference\": \"file:references/contracts/remove-v1.txt\",\n      \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records/mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/references/contracts/remove-v1.txt\",\n      \"content\": \"cleanup-remove-result/v1 is the JSON object printed by remove and returned by removeBranches. schemaVersion is cleanup-remove-result/v1. removed is an array of requested branch names with exactly one Worktrunk deleted outcome, absent exact branch and workspace in native Worktrunk inventory, and absent workspace directory. refused is an array of {branch, path, reason, processes?} with the same refusal/process semantics as cleanup-list-result/v1. Any refusal sets CLI exit status 1. No refusal sets exit status 0. A thrown inspection error is nonzero and does not produce this result. This result observes an already authorised named operation; it never authorises another operation. There is no persisted result reader, accepted historical result, or upgrade. Native Worktrunk owns its own removal and schema-1/schema-2 inventory shapes; refer to https://worktrunk.dev/ and the worktrunk skill.\\n\"\n    }\n  },\n  \"procedures\": [\n    {\n      \"reference\": \"file:references/contracts/state-upgrade.txt\",\n      \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records/mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/references/contracts/state-upgrade.txt\",\n      \"content\": \"For an otherwise authorised completed-inspection update only, convert cleanup-inspection-state/v1 to cleanup-inspection-state/v2 by adding schemaVersion. Validate both source and destination. Retain repo, checkedAt and all unknown authored metadata. Reject duplicate keys, reserved identities, lossy numbers, malformed UTF-8 and immutable artifacts before writing. The shared safe-upgrade operation compares all authored content and commits atomically. The subsequent record-inspection mutation replaces only checkedAt after verifying exact repo identity. Read-only and throttled inspection do not upgrade or reformat records. Historical acceptance alone grants no conversion permission.\\n\"\n    }\n  ]\n}\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records/mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+          "resolve",
+          "--skill",
+          "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records/mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged",
+          "--contract",
+          "cleanup-inspection-state/v1"
+        ],
+        "cwd": "/tmp/cleanup-smoke-ViV6SA/fixture/repo",
+        "exit": 0,
+        "stdout": "{\n  \"reference\": \"file:references/contracts/state-v1.txt\",\n  \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records/mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/references/contracts/state-v1.txt\",\n  \"content\": \"cleanup-inspection-state/v1 is the existing unversioned JSON object, not an invented historical explicit identity. It requires checkedAt, a nonnegative safe integer epoch millisecond timestamp, and repo, an absolute common Git directory. Only absence of every reserved identity field selects this historical reader. checkedAt is the time of completed inspection, even when no candidate exists. It grants no removal permission. The filename is the first 16 hexadecimal SHA256 characters of the exact absolute git-common-dir string plus .json. The reader requires repo to equal that exact common directory. Unknown properties are authored metadata. Numeric values must round-trip without meaning loss; duplicate keys and malformed UTF-8 are unsupported. Read-only interpretation preserves original bytes. No coercion of string/null checkedAt is supported.\\n\"\n}\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records/mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+          "resolve",
+          "--skill",
+          "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records/mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged",
+          "--contract",
+          "cleanup-inspection-state/v2"
+        ],
+        "cwd": "/tmp/cleanup-smoke-ViV6SA/fixture/repo",
+        "exit": 0,
+        "stdout": "{\n  \"reference\": \"file:references/contracts/state-v2.txt\",\n  \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records/mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/references/contracts/state-v2.txt\",\n  \"content\": \"cleanup-inspection-state/v2 requires schemaVersion exactly cleanup-inspection-state/v2. All state-v1 field meanings and validation rules remain unchanged. Other reserved top-level identity fields (schema, version, schema_version, contract, contractVersion, $schema) are forbidden, including null values. Unknown metadata is retained during otherwise authorised updates. The hook reads this state before inspection; malformed, unsupported or mismatched repository state refuses inspection and persistence. A valid recent observation throttles inspection for 24 hours. A stale observation permits inspection, not removal. Only a completed read-only Worktrunk inspection authorises updating checkedAt. Existing files use the shared safe-upgrade writer; initial state creation is exclusive and honours its lock. Symlinks, hardlinks and immutable records cannot be updated.\\n\"\n}\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records/mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+          "resolve",
+          "--skill",
+          "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records/mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged",
+          "--contract",
+          "cleanup-list-result/v1"
+        ],
+        "cwd": "/tmp/cleanup-smoke-ViV6SA/fixture/repo",
+        "exit": 0,
+        "stdout": "{\n  \"reference\": \"file:references/contracts/list-v1.txt\",\n  \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records/mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/references/contracts/list-v1.txt\",\n  \"content\": \"cleanup-list-result/v1 is the JSON object produced by list --json and findCandidates. schemaVersion is cleanup-list-result/v1. repo is the inspected working directory, NOT the common Git directory in inspection state. target is a string or null. removable is an array of native Worktrunk prune candidate rows (branch, kind worktree or branch_only, absolute path or null, reason, target); keep their native fields and integration reasons. kept is an array of {branch, path, reason, processes?}. processes contains {pid, command, cwd, bootId?, startTicks?}; these identify a busy refusal, not permission to signal. removable is an observation, never removal approval. removeBranches and sessionStart consume this current result internally. There is no persisted list reader or historical conversion. Human list lines are prose, not a separate structured contract. Worktrunk owns native prune/removal/inventory formats: https://worktrunk.dev/ and the worktrunk skill. Native host SessionStart input/output is owned by the host hook API, https://code.claude.com/docs/en/hooks ; developer/hooks/hooks.json configures it. Neither external boundary receives internal identity fields.\\n\"\n}\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records/mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+          "resolve",
+          "--skill",
+          "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records/mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged",
+          "--contract",
+          "cleanup-remove-result/v1"
+        ],
+        "cwd": "/tmp/cleanup-smoke-ViV6SA/fixture/repo",
+        "exit": 0,
+        "stdout": "{\n  \"reference\": \"file:references/contracts/remove-v1.txt\",\n  \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records/mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/references/contracts/remove-v1.txt\",\n  \"content\": \"cleanup-remove-result/v1 is the JSON object printed by remove and returned by removeBranches. schemaVersion is cleanup-remove-result/v1. removed is an array of requested branch names with exactly one Worktrunk deleted outcome, absent exact branch and workspace in native Worktrunk inventory, and absent workspace directory. refused is an array of {branch, path, reason, processes?} with the same refusal/process semantics as cleanup-list-result/v1. Any refusal sets CLI exit status 1. No refusal sets exit status 0. A thrown inspection error is nonzero and does not produce this result. This result observes an already authorised named operation; it never authorises another operation. There is no persisted result reader, accepted historical result, or upgrade. Native Worktrunk owns its own removal and schema-1/schema-2 inventory shapes; refer to https://worktrunk.dev/ and the worktrunk skill.\\n\"\n}\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "mise",
+          "exec",
+          "--",
+          "bun",
+          "test",
+          "--install=fallback",
+          "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records/mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/scripts/state.test.ts"
+        ],
+        "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records",
+        "exit": 1,
+        "stdout": "bun test v1.4.4 (38afee6c8)\n",
+        "stderr": "\nmise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/scripts/state.test.ts:\n\n# Unhandled error between tests\n-------------------------------\nerror: Cannot find package 'ajv@^8.17.1' from '/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records/mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/contracts.ts'\n-------------------------------\n\n\n 0 pass\n 1 fail\n 1 error\nRan 1 test across 1 file. [20.00ms]\n"
+      }
+    ],
+    "failure": "Error: Unexpected exit 1: \nmise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/scripts/state.test.ts:\n\n# Unhandled error between tests\n-------------------------------\nerror: Cannot find package 'ajv@^8.17.1' from '/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records/mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/contracts.ts'\n-------------------------------\n\n\n 0 pass\n 1 fail\n 1 error\nRan 1 test across 1 file. [20.00ms]\n"
+  },
+  "installed_node_modules": {
+    "source": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records",
+    "log": [
+      {
+        "argv": [
+          "mise",
+          "exec",
+          "--",
+          "bun",
+          "run",
+          "/tmp/cleanup-installed-RXpt8P/bundles/developer/skills/git/cleanup-merged/scripts/fixture.ts",
+          "/tmp/cleanup-installed-RXpt8P/fixture"
+        ],
+        "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records",
+        "exit": 0,
+        "stdout": "{\"repo\":\"/tmp/cleanup-installed-RXpt8P/fixture/repo\",\"origin\":\"/tmp/cleanup-installed-RXpt8P/fixture/origin.git\",\"worktrees\":\"/tmp/cleanup-installed-RXpt8P/fixture/repo.worktrees\"}\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "/tmp/cleanup-installed-RXpt8P/bundles/developer/skills/git/cleanup-merged/scripts/cleanup-merged.ts",
+          "list",
+          "--json",
+          "--min-age=0s"
+        ],
+        "cwd": "/tmp/cleanup-installed-RXpt8P/fixture/repo",
+        "exit": 0,
+        "stdout": "{\n  \"schemaVersion\": \"cleanup-list-result/v1\",\n  \"repo\": \"/tmp/cleanup-installed-RXpt8P/fixture/repo\",\n  \"target\": \"main\",\n  \"removable\": [\n    {\n      \"branch\": \"feat/fresh\",\n      \"branch_deleted\": true,\n      \"kind\": \"worktree\",\n      \"path\": \"/tmp/cleanup-installed-RXpt8P/fixture/repo.worktrees/fresh\",\n      \"reason\": \"same commit as\",\n      \"target\": \"main\"\n    },\n    {\n      \"branch\": \"feat/squash-done\",\n      \"branch_deleted\": true,\n      \"kind\": \"worktree\",\n      \"path\": \"/tmp/cleanup-installed-RXpt8P/fixture/repo.worktrees/squash-done\",\n      \"reason\": \"all changes in\",\n      \"target\": \"main\"\n    },\n    {\n      \"branch\": \"feat/branch-only\",\n      \"branch_deleted\": true,\n      \"kind\": \"branch_only\",\n      \"path\": null,\n      \"reason\": \"tree matches\",\n      \"target\": \"main\"\n    }\n  ],\n  \"kept\": []\n}\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "/tmp/cleanup-installed-RXpt8P/bundles/developer/skills/git/cleanup-merged/scripts/cleanup-merged.ts",
+          "session-start"
+        ],
+        "cwd": "/tmp/cleanup-installed-RXpt8P/fixture/repo",
+        "exit": 0,
+        "stdout": "{\"continue\":true,\"systemMessage\":\"cleanup-merged: 1 branch or worktree already merged into main.\",\"hookSpecificOutput\":{\"hookEventName\":\"SessionStart\",\"additionalContext\":\"<cleanup-merged>\\nThe work on these branches is already in main:\\n- feat/branch-only: tree matches main\\nIn your first reply, before other work, ask the user one question with your question tool (AskUserQuestion in Claude Code): remove them now, or skip?\\nIf the user accepts, load the cleanup-merged skill and follow it. The acceptance approves these branches, so do not ask again for the same list. If the user skips, do not ask again in this session.\\nUNVERIFIED IN OMP: this hook has only been tested in Claude Code. Tell the user whether this <cleanup-merged> block arrived and whether your question tool showed the prompt, so they can mark the OMP hook as verified.\\n</cleanup-merged>\"}}\n",
+        "stderr": ""
+      }
+    ],
+    "failure": null
+  },
+  "state_regression": {
+    "argv": [
+      "env",
+      "GIT_CONFIG_GLOBAL=/dev/null",
+      "GIT_CONFIG_NOSYSTEM=1",
+      "GIT_CONFIG_COUNT=1",
+      "GIT_CONFIG_KEY_0=core.hooksPath",
+      "GIT_CONFIG_VALUE_0=/dev/null",
+      "MISE_BUN_VERSION=1.4.4",
+      "MISE_WORKTRUNK_VERSION=0.80.0",
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "test",
+      "mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/scripts/state.test.ts"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records",
+    "exit": 0,
+    "observed": "3 pass; 0 fail; 28 expect() calls"
+  },
+  "existing_regressions": {
+    "command": "env XDG_CONFIG_HOME=/tmp/cleanup-config-LrP3Ru GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1 GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=core.hooksPath GIT_CONFIG_VALUE_0=/dev/null MISE_BUN_VERSION=1.4.4 MISE_WORKTRUNK_VERSION=0.80.0 mise exec -- bun test mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/scripts/cleanup-merged.test.ts --test-name-pattern 'lists only|session start asks|session start stays|dirty worktrees|exit zero|deleted outcome|array removal|removal matches'",
+    "result": {
+      "text": "bun test v1.4.4 (38afee6c8)\n\n 25 pass\n 3 filtered out\n 0 fail\n 91 expect() calls\nRan 25 tests across 1 file. [3.38s]\n\n\nWall time: 3.74 seconds",
+      "details": {
+        "wallTimeNoticeEmitted": true,
+        "timeoutSeconds": 300,
+        "wallTimeMs": 3736.6267050000606,
+        "trace": {
+          "v": 1,
+          "seq": 49,
+          "status": 0,
+          "rootVpid": 1073741824,
+          "t_ns": 3735303177,
+          "script": "env XDG_CONFIG_HOME=/tmp/cleanup-config-LrP3Ru GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1 GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=core.hooksPath GIT_CONFIG_VALUE_0=/dev/null MISE_BUN_VERSION=1.4.4 MISE_WORKTRUNK_VERSION=0.80.0 mise exec -- bun test mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/scripts/cleanup-merged.test.ts --test-name-pattern 'lists only|session start asks|session start stays|dirty worktrees|exit zero|deleted outcome|array removal|removal matches'",
+          "units": [
+            {
+              "at": 0,
+              "line": 1,
+              "bytes": 497,
+              "nodes": [
+                {
+                  "k": "and_or",
+                  "lo": 0,
+                  "hi": 497,
+                  "state": "ok"
+                },
+                {
+                  "k": "pipeline",
+                  "lo": 0,
+                  "hi": 497,
+                  "p": 0,
+                  "state": "ok"
+                },
+                {
+                  "k": "simple",
+                  "lo": 0,
+                  "hi": 497,
+                  "p": 1,
+                  "state": "ok",
+                  "runs": 1,
+                  "st": 0,
+                  "ns": 3735228917,
+                  "at": 64341,
+                  "argv": [
+                    "env",
+                    "XDG_CONFIG_HOME=/tmp/cleanup-config-LrP3Ru",
+                    "GIT_CONFIG_GLOBAL=/dev/null",
+                    "GIT_CONFIG_NOSYSTEM=1",
+                    "GIT_CONFIG_COUNT=1",
+                    "GIT_CONFIG_KEY_0=core.hooksPath",
+                    "GIT_CONFIG_VALUE_0=/dev/null",
+                    "MISE_BUN_VERSION=1.4.4",
+                    "MISE_WORKTRUNK_VERSION=0.80.0",
+                    "mise",
+                    "exec",
+                    "--",
+                    "bun",
+                    "test",
+                    "mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/scripts/cleanup-merged.test.ts",
+                    "--test-name-pattern",
+                    "lists only|session start asks|session start stays|dirty worktrees|exit zero|deleted outcome|array removal|removal matches"
+                  ],
+                  "res": "tool",
+                  "end_ns": 3735293258,
+                  "end_seq": 48
+                },
+                {
+                  "k": "word",
+                  "lo": 0,
+                  "hi": 3,
+                  "p": 2,
+                  "state": "skipped"
+                },
+                {
+                  "k": "word",
+                  "lo": 4,
+                  "hi": 46,
+                  "p": 2,
+                  "state": "skipped"
+                },
+                {
+                  "k": "word",
+                  "lo": 47,
+                  "hi": 74,
+                  "p": 2,
+                  "state": "skipped"
+                },
+                {
+                  "k": "word",
+                  "lo": 75,
+                  "hi": 96,
+                  "p": 2,
+                  "state": "skipped"
+                },
+                {
+                  "k": "word",
+                  "lo": 97,
+                  "hi": 115,
+                  "p": 2,
+                  "state": "skipped"
+                },
+                {
+                  "k": "word",
+                  "lo": 116,
+                  "hi": 147,
+                  "p": 2,
+                  "state": "skipped"
+                },
+                {
+                  "k": "word",
+                  "lo": 148,
+                  "hi": 176,
+                  "p": 2,
+                  "state": "skipped"
+                },
+                {
+                  "k": "word",
+                  "lo": 177,
+                  "hi": 199,
+                  "p": 2,
+                  "state": "skipped"
+                },
+                {
+                  "k": "word",
+                  "lo": 200,
+                  "hi": 229,
+                  "p": 2,
+                  "state": "skipped"
+                },
+                {
+                  "k": "word",
+                  "lo": 230,
+                  "hi": 234,
+                  "p": 2,
+                  "state": "skipped"
+                },
+                {
+                  "k": "word",
+                  "lo": 235,
+                  "hi": 239,
+                  "p": 2,
+                  "state": "skipped"
+                },
+                {
+                  "k": "word",
+                  "lo": 240,
+                  "hi": 242,
+                  "p": 2,
+                  "state": "skipped"
+                },
+                {
+                  "k": "word",
+                  "lo": 243,
+                  "hi": 246,
+                  "p": 2,
+                  "state": "skipped"
+                },
+                {
+                  "k": "word",
+                  "lo": 247,
+                  "hi": 251,
+                  "p": 2,
+                  "state": "skipped"
+                },
+                {
+                  "k": "word",
+                  "lo": 252,
+                  "hi": 353,
+                  "p": 2,
+                  "state": "skipped"
+                },
+                {
+                  "k": "word",
+                  "lo": 354,
+                  "hi": 373,
+                  "p": 2,
+                  "state": "skipped"
+                },
+                {
+                  "k": "word",
+                  "lo": 374,
+                  "hi": 497,
+                  "p": 2,
+                  "state": "skipped"
+                }
+              ],
+              "syntax": "AQAAAAAAAAEAAPEDAQDxAwAAAQIA8QMAABEDAAMBAANlbnYEBC4BACpYREdfQ09ORklHX0hPTUU9L3RtcC9jbGVhbnVwLWNvbmZpZy1MclAzUnUFL0oBABtHSVRfQ09ORklHX0dMT0JBTD0vZGV2L251bGwGS2ABABVHSVRfQ09ORklHX05PU1lTVEVNPTEHYXMBABJHSVRfQ09ORklHX0NPVU5UPTEIdJMBAQAfR0lUX0NPTkZJR19LRVlfMD1jb3JlLmhvb2tzUGF0aAmUAbABAQAcR0lUX0NPTkZJR19WQUxVRV8wPS9kZXYvbnVsbAqxAccBAQAWTUlTRV9CVU5fVkVSU0lPTj0xLjQuNAvIAeUBAQAdTUlTRV9XT1JLVFJVTktfVkVSU0lPTj0wLjgwLjAM5gHqAQEABG1pc2UN6wHvAQEABGV4ZWMO8AHyAQEAAi0tD/MB9gEBAANidW4Q9wH7AQEABHRlc3QR/AHhAgEAZW1pc2UvY29uZi5kL2RldnRvb2xzLWFnZW50L2J1bmRsZXMvZGV2ZWxvcGVyL3NraWxscy9naXQvY2xlYW51cC1tZXJnZWQvc2NyaXB0cy9jbGVhbnVwLW1lcmdlZC50ZXN0LnRzEuIC9QIBABMtLXRlc3QtbmFtZS1wYXR0ZXJuE/YC8QMBAnlsaXN0cyBvbmx5fHNlc3Npb24gc3RhcnQgYXNrc3xzZXNzaW9uIHN0YXJ0IHN0YXlzfGRpcnR5IHdvcmt0cmVlc3xleGl0IHplcm98ZGVsZXRlZCBvdXRjb21lfGFycmF5IHJlbW92YWx8cmVtb3ZhbCBtYXRjaGVzAAAAAAI="
+            },
+            {
+              "line": 1,
+              "bytes": 328,
+              "source": "export XDG_CONFIG_HOME='/tmp/cleanup-config-LrP3Ru'; export GIT_CONFIG_GLOBAL='/dev/null'; export GIT_CONFIG_NOSYSTEM='1'; export GIT_CONFIG_COUNT='1'; export GIT_CONFIG_KEY_0='core.hooksPath'; export GIT_CONFIG_VALUE_0='/dev/null'; export MISE_BUN_VERSION='1.4.4'; export MISE_WORKTRUNK_VERSION='0.80.0'; exec -a 'mise' -- \"$@\"",
+              "nodes": [
+                {
+                  "k": "and_or",
+                  "lo": 0,
+                  "hi": 51,
+                  "state": "ok"
+                },
+                {
+                  "k": "pipeline",
+                  "lo": 0,
+                  "hi": 51,
+                  "p": 0,
+                  "state": "ok"
+                },
+                {
+                  "k": "simple",
+                  "lo": 0,
+                  "hi": 51,
+                  "p": 1,
+                  "state": "ok",
+                  "runs": 1,
+                  "st": 0,
+                  "ns": 18194,
+                  "at": 1450516,
+                  "argv": [
+                    "export",
+                    "XDG_CONFIG_HOME=/tmp/cleanup-config-LrP3Ru"
+                  ],
+                  "res": "intrinsic",
+                  "end_ns": 1468710,
+                  "end_seq": 11
+                },
+                {
+                  "k": "word",
+                  "lo": 0,
+                  "hi": 6,
+                  "p": 2,
+                  "state": "skipped"
+                },
+                {
+                  "k": "word",
+                  "lo": 7,
+                  "hi": 51,
+                  "p": 2,
+                  "state": "skipped"
+                },
+                {
+                  "k": "and_or",
+                  "lo": 53,
+                  "hi": 89,
+                  "state": "ok"
+                },
+                {
+                  "k": "pipeline",
+                  "lo": 53,
+                  "hi": 89,
+                  "p": 5,
+                  "state": "ok"
+                },
+                {
+                  "k": "simple",
+                  "lo": 53,
+                  "hi": 89,
+                  "p": 6,
+                  "state": "ok",
+                  "runs": 1,
+                  "st": 0,
+                  "ns": 6522,
+                  "at": 1468710,
+                  "argv": [
+                    "export",
+                    "GIT_CONFIG_GLOBAL=/dev/null"
+                  ],
+                  "res": "intrinsic",
+                  "end_ns": 1475232,
+                  "end_seq": 15
+                },
+                {
+                  "k": "word",
+                  "lo": 53,
+                  "hi": 59,
+                  "p": 7,
+                  "state": "skipped"
+                },
+                {
+                  "k": "word",
+                  "lo": 60,
+                  "hi": 89,
+                  "p": 7,
+                  "state": "skipped"
+                },
+                {
+                  "k": "and_or",
+                  "lo": 91,
+                  "hi": 121,
+                  "state": "ok"
+                },
+                {
+                  "k": "pipeline",
+                  "lo": 91,
+                  "hi": 121,
+                  "p": 10,
+                  "state": "ok"
+                },
+                {
+                  "k": "simple",
+                  "lo": 91,
+                  "hi": 121,
+                  "p": 11,
+                  "state": "ok",
+                  "runs": 1,
+                  "st": 0,
+                  "ns": 3156,
+                  "at": 1475232,
+                  "argv": [
+                    "export",
+                    "GIT_CONFIG_NOSYSTEM=1"
+                  ],
+                  "res": "intrinsic",
+                  "end_ns": 1478388,
+                  "end_seq": 19
+                },
+                {
+                  "k": "word",
+                  "lo": 91,
+                  "hi": 97,
+                  "p": 12,
+                  "state": "skipped"
+                },
+                {
+                  "k": "word",
+                  "lo": 98,
+                  "hi": 121,
+                  "p": 12,
+                  "state": "skipped"
+                },
+                {
+                  "k": "and_or",
+                  "lo": 123,
+                  "hi": 150,
+                  "state": "ok"
+                },
+                {
+                  "k": "pipeline",
+                  "lo": 123,
+                  "hi": 150,
+                  "p": 15,
+                  "state": "ok"
+                },
+                {
+                  "k": "simple",
+                  "lo": 123,
+                  "hi": 150,
+                  "p": 16,
+                  "state": "ok",
+                  "runs": 1,
+                  "st": 0,
+                  "ns": 3126,
+                  "at": 1478388,
+                  "argv": [
+                    "export",
+                    "GIT_CONFIG_COUNT=1"
+                  ],
+                  "res": "intrinsic",
+                  "end_ns": 1481514,
+                  "end_seq": 23
+                },
+                {
+                  "k": "word",
+                  "lo": 123,
+                  "hi": 129,
+                  "p": 17,
+                  "state": "skipped"
+                },
+                {
+                  "k": "word",
+                  "lo": 130,
+                  "hi": 150,
+                  "p": 17,
+                  "state": "skipped"
+                },
+                {
+                  "k": "and_or",
+                  "lo": 152,
+                  "hi": 192,
+                  "state": "ok"
+                },
+                {
+                  "k": "pipeline",
+                  "lo": 152,
+                  "hi": 192,
+                  "p": 20,
+                  "state": "ok"
+                },
+                {
+                  "k": "simple",
+                  "lo": 152,
+                  "hi": 192,
+                  "p": 21,
+                  "state": "ok",
+                  "runs": 1,
+                  "st": 0,
+                  "ns": 2274,
+                  "at": 1481514,
+                  "argv": [
+                    "export",
+                    "GIT_CONFIG_KEY_0=core.hooksPath"
+                  ],
+                  "res": "intrinsic",
+                  "end_ns": 1483788,
+                  "end_seq": 27
+                },
+                {
+                  "k": "word",
+                  "lo": 152,
+                  "hi": 158,
+                  "p": 22,
+                  "state": "skipped"
+                },
+                {
+                  "k": "word",
+                  "lo": 159,
+                  "hi": 192,
+                  "p": 22,
+                  "state": "skipped"
+                },
+                {
+                  "k": "and_or",
+                  "lo": 194,
+                  "hi": 231,
+                  "state": "ok"
+                },
+                {
+                  "k": "pipeline",
+                  "lo": 194,
+                  "hi": 231,
+                  "p": 25,
+                  "state": "ok"
+                },
+                {
+                  "k": "simple",
+                  "lo": 194,
+                  "hi": 231,
+                  "p": 26,
+                  "state": "ok",
+                  "runs": 1,
+                  "st": 0,
+                  "ns": 2495,
+                  "at": 1483788,
+                  "argv": [
+                    "export",
+                    "GIT_CONFIG_VALUE_0=/dev/null"
+                  ],
+                  "res": "intrinsic",
+                  "end_ns": 1486283,
+                  "end_seq": 31
+                },
+                {
+                  "k": "word",
+                  "lo": 194,
+                  "hi": 200,
+                  "p": 27,
+                  "state": "skipped"
+                },
+                {
+                  "k": "word",
+                  "lo": 201,
+                  "hi": 231,
+                  "p": 27,
+                  "state": "skipped"
+                },
+                {
+                  "k": "and_or",
+                  "lo": 233,
+                  "hi": 264,
+                  "state": "ok"
+                },
+                {
+                  "k": "pipeline",
+                  "lo": 233,
+                  "hi": 264,
+                  "p": 30,
+                  "state": "ok"
+                },
+                {
+                  "k": "simple",
+                  "lo": 233,
+                  "hi": 264,
+                  "p": 31,
+                  "state": "ok",
+                  "runs": 1,
+                  "st": 0,
+                  "ns": 2264,
+                  "at": 1486283,
+                  "argv": [
+                    "export",
+                    "MISE_BUN_VERSION=1.4.4"
+                  ],
+                  "res": "intrinsic",
+                  "end_ns": 1488547,
+                  "end_seq": 35
+                },
+                {
+                  "k": "word",
+                  "lo": 233,
+                  "hi": 239,
+                  "p": 32,
+                  "state": "skipped"
+                },
+                {
+                  "k": "word",
+                  "lo": 240,
+                  "hi": 264,
+                  "p": 32,
+                  "state": "skipped"
+                },
+                {
+                  "k": "and_or",
+                  "lo": 266,
+                  "hi": 304,
+                  "state": "ok"
+                },
+                {
+                  "k": "pipeline",
+                  "lo": 266,
+                  "hi": 304,
+                  "p": 35,
+                  "state": "ok"
+                },
+                {
+                  "k": "simple",
+                  "lo": 266,
+                  "hi": 304,
+                  "p": 36,
+                  "state": "ok",
+                  "runs": 1,
+                  "st": 0,
+                  "ns": 8967,
+                  "at": 1488547,
+                  "argv": [
+                    "export",
+                    "MISE_WORKTRUNK_VERSION=0.80.0"
+                  ],
+                  "res": "intrinsic",
+                  "end_ns": 1497514,
+                  "end_seq": 39
+                },
+                {
+                  "k": "word",
+                  "lo": 266,
+                  "hi": 272,
+                  "p": 37,
+                  "state": "skipped"
+                },
+                {
+                  "k": "word",
+                  "lo": 273,
+                  "hi": 304,
+                  "p": 37,
+                  "state": "skipped"
+                },
+                {
+                  "k": "and_or",
+                  "lo": 306,
+                  "hi": 328,
+                  "state": "ok"
+                },
+                {
+                  "k": "pipeline",
+                  "lo": 306,
+                  "hi": 328,
+                  "p": 40,
+                  "state": "ok"
+                },
+                {
+                  "k": "simple",
+                  "lo": 306,
+                  "hi": 328,
+                  "p": 41,
+                  "state": "ok",
+                  "runs": 1,
+                  "st": 0,
+                  "ns": 3733649200,
+                  "at": 1497514,
+                  "argv": [
+                    "/home/zenobius/.local/bin/mise",
+                    "exec",
+                    "--",
+                    "bun",
+                    "test",
+                    "mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/scripts/cleanup-merged.test.ts",
+                    "--test-name-pattern",
+                    "lists only|session start asks|session start stays|dirty worktrees|exit zero|deleted outcome|array removal|removal matches"
+                  ],
+                  "res": "external",
+                  "pid": 545222,
+                  "end_ns": 3735146714,
+                  "end_seq": 46
+                },
+                {
+                  "k": "word",
+                  "lo": 306,
+                  "hi": 310,
+                  "p": 42,
+                  "state": "skipped"
+                },
+                {
+                  "k": "word",
+                  "lo": 311,
+                  "hi": 313,
+                  "p": 42,
+                  "state": "skipped"
+                },
+                {
+                  "k": "word",
+                  "lo": 314,
+                  "hi": 320,
+                  "p": 42,
+                  "state": "skipped"
+                },
+                {
+                  "k": "word",
+                  "lo": 321,
+                  "hi": 323,
+                  "p": 42,
+                  "state": "skipped"
+                },
+                {
+                  "k": "word",
+                  "lo": 324,
+                  "hi": 328,
+                  "p": 42,
+                  "state": "skipped"
+                }
+              ],
+              "syntax": "AQAAAAAAAAkAADMBADMAAAECADMAAAIDAAYBAAZleHBvcnQEBzMCABBYREdfQ09ORklHX0hPTUU9AhovdG1wL2NsZWFudXAtY29uZmlnLUxyUDNSdQAAAAAABTVZBjVZAAABBzVZAAACCDU7AQAGZXhwb3J0CTxZAgASR0lUX0NPTkZJR19HTE9CQUw9AgkvZGV2L251bGwAAAAAAApbeQtbeQAAAQxbeQAAAg1bYQEABmV4cG9ydA5ieQIAFEdJVF9DT05GSUdfTk9TWVNURU09AgExAAAAAAAPe5YBEHuWAQAAARF7lgEAAAISe4EBAQAGZXhwb3J0E4IBlgECABFHSVRfQ09ORklHX0NPVU5UPQIBMQAAAAAAFJgBwAEVmAHAAQAAARaYAcABAAACF5gBngEBAAZleHBvcnQYnwHAAQIAEUdJVF9DT05GSUdfS0VZXzA9Ag5jb3JlLmhvb2tzUGF0aAAAAAAAGcIB5wEawgHnAQAAARvCAecBAAACHMIByAEBAAZleHBvcnQdyQHnAQIAE0dJVF9DT05GSUdfVkFMVUVfMD0CCS9kZXYvbnVsbAAAAAAAHukBiAIf6QGIAgAAASDpAYgCAAACIekB7wEBAAZleHBvcnQi8AGIAgIAEU1JU0VfQlVOX1ZFUlNJT049AgUxLjQuNAAAAAAAI4oCsAIkigKwAgAAASWKArACAAACJooCkAIBAAZleHBvcnQnkQKwAgIAF01JU0VfV09SS1RSVU5LX1ZFUlNJT049AgYwLjgwLjAAAAAAACiyAsgCKbICyAIAAAEqsgLIAgAABSuyArYCAQAEZXhlYyy3ArkCAQACLWEtugLAAgECBG1pc2UuwQLDAgEAAi0tL8QCyAIBAwEGAgAAAAAAAAAAAAI=",
+              "callout": true
+            }
+          ],
+          "history": [
+            {
+              "seq": 1,
+              "t_ns": 0,
+              "event_seq": 246,
+              "vpid": 1073741824,
+              "kind": "RunStart"
+            },
+            {
+              "seq": 3,
+              "t_ns": 64341,
+              "event_seq": 248,
+              "u": 0,
+              "n": 2,
+              "command": {
+                "run": 24,
+                "vpid": 1073741824,
+                "seq": 46
+              },
+              "vpid": 1073741824,
+              "kind": "CmdStart"
+            },
+            {
+              "seq": 4,
+              "t_ns": 64341,
+              "event_seq": 249,
+              "u": 0,
+              "n": 2,
+              "command": {
+                "run": 24,
+                "vpid": 1073741824,
+                "seq": 46
+              },
+              "vpid": 1073741824,
+              "kind": "CmdExpanded",
+              "argv": [
+                "env",
+                "XDG_CONFIG_HOME=/tmp/cleanup-config-LrP3Ru",
+                "GIT_CONFIG_GLOBAL=/dev/null",
+                "GIT_CONFIG_NOSYSTEM=1",
+                "GIT_CONFIG_COUNT=1",
+                "GIT_CONFIG_KEY_0=core.hooksPath",
+                "GIT_CONFIG_VALUE_0=/dev/null",
+                "MISE_BUN_VERSION=1.4.4",
+                "MISE_WORKTRUNK_VERSION=0.80.0",
+                "mise",
+                "exec",
+                "--",
+                "bun",
+                "test",
+                "mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/scripts/cleanup-merged.test.ts",
+                "--test-name-pattern",
+                "lists only|session start asks|session start stays|dirty worktrees|exit zero|deleted outcome|array removal|removal matches"
+              ],
+              "assigns": [],
+              "resolved": "tool",
+              "redirs": []
+            },
+            {
+              "seq": 6,
+              "t_ns": 1421822,
+              "event_seq": 251,
+              "vpid": 1073741829,
+              "kind": "RunStart"
+            },
+            {
+              "seq": 8,
+              "t_ns": 1450516,
+              "event_seq": 253,
+              "u": 1,
+              "n": 2,
+              "command": {
+                "run": 25,
+                "vpid": 1073741829,
+                "seq": 47
+              },
+              "vpid": 1073741829,
+              "kind": "CmdStart"
+            },
+            {
+              "seq": 9,
+              "t_ns": 1450516,
+              "event_seq": 254,
+              "u": 1,
+              "n": 2,
+              "command": {
+                "run": 25,
+                "vpid": 1073741829,
+                "seq": 47
+              },
+              "vpid": 1073741829,
+              "kind": "CmdExpanded",
+              "argv": [
+                "export",
+                "XDG_CONFIG_HOME=/tmp/cleanup-config-LrP3Ru"
+              ],
+              "assigns": [],
+              "resolved": "intrinsic",
+              "redirs": []
+            },
+            {
+              "seq": 10,
+              "t_ns": 1466065,
+              "event_seq": 255,
+              "u": 1,
+              "n": 2,
+              "vpid": 1073741829,
+              "kind": "Assign",
+              "name": "XDG_CONFIG_HOME",
+              "value": "/tmp/cleanup-config-LrP3Ru",
+              "full_len": 26,
+              "scope": "subshell"
+            },
+            {
+              "seq": 11,
+              "t_ns": 1468710,
+              "event_seq": 256,
+              "u": 1,
+              "n": 2,
+              "command": {
+                "run": 25,
+                "vpid": 1073741829,
+                "seq": 47
+              },
+              "vpid": 1073741829,
+              "kind": "CmdEnd",
+              "status": 0,
+              "dur_ns": 18194,
+              "pipestatus": []
+            },
+            {
+              "seq": 12,
+              "t_ns": 1468710,
+              "event_seq": 257,
+              "u": 1,
+              "n": 7,
+              "command": {
+                "run": 25,
+                "vpid": 1073741829,
+                "seq": 48
+              },
+              "vpid": 1073741829,
+              "kind": "CmdStart"
+            },
+            {
+              "seq": 13,
+              "t_ns": 1468710,
+              "event_seq": 258,
+              "u": 1,
+              "n": 7,
+              "command": {
+                "run": 25,
+                "vpid": 1073741829,
+                "seq": 48
+              },
+              "vpid": 1073741829,
+              "kind": "CmdExpanded",
+              "argv": [
+                "export",
+                "GIT_CONFIG_GLOBAL=/dev/null"
+              ],
+              "assigns": [],
+              "resolved": "intrinsic",
+              "redirs": []
+            },
+            {
+              "seq": 14,
+              "t_ns": 1474691,
+              "event_seq": 259,
+              "u": 1,
+              "n": 7,
+              "vpid": 1073741829,
+              "kind": "Assign",
+              "name": "GIT_CONFIG_GLOBAL",
+              "value": "/dev/null",
+              "full_len": 9,
+              "scope": "subshell"
+            },
+            {
+              "seq": 15,
+              "t_ns": 1475232,
+              "event_seq": 260,
+              "u": 1,
+              "n": 7,
+              "command": {
+                "run": 25,
+                "vpid": 1073741829,
+                "seq": 48
+              },
+              "vpid": 1073741829,
+              "kind": "CmdEnd",
+              "status": 0,
+              "dur_ns": 6522,
+              "pipestatus": []
+            },
+            {
+              "seq": 16,
+              "t_ns": 1475232,
+              "event_seq": 261,
+              "u": 1,
+              "n": 12,
+              "command": {
+                "run": 25,
+                "vpid": 1073741829,
+                "seq": 49
+              },
+              "vpid": 1073741829,
+              "kind": "CmdStart"
+            },
+            {
+              "seq": 17,
+              "t_ns": 1475232,
+              "event_seq": 262,
+              "u": 1,
+              "n": 12,
+              "command": {
+                "run": 25,
+                "vpid": 1073741829,
+                "seq": 49
+              },
+              "vpid": 1073741829,
+              "kind": "CmdExpanded",
+              "argv": [
+                "export",
+                "GIT_CONFIG_NOSYSTEM=1"
+              ],
+              "assigns": [],
+              "resolved": "intrinsic",
+              "redirs": []
+            },
+            {
+              "seq": 18,
+              "t_ns": 1477968,
+              "event_seq": 263,
+              "u": 1,
+              "n": 12,
+              "vpid": 1073741829,
+              "kind": "Assign",
+              "name": "GIT_CONFIG_NOSYSTEM",
+              "value": "1",
+              "full_len": 1,
+              "scope": "subshell"
+            },
+            {
+              "seq": 19,
+              "t_ns": 1478388,
+              "event_seq": 264,
+              "u": 1,
+              "n": 12,
+              "command": {
+                "run": 25,
+                "vpid": 1073741829,
+                "seq": 49
+              },
+              "vpid": 1073741829,
+              "kind": "CmdEnd",
+              "status": 0,
+              "dur_ns": 3156,
+              "pipestatus": []
+            },
+            {
+              "seq": 20,
+              "t_ns": 1478388,
+              "event_seq": 265,
+              "u": 1,
+              "n": 17,
+              "command": {
+                "run": 25,
+                "vpid": 1073741829,
+                "seq": 50
+              },
+              "vpid": 1073741829,
+              "kind": "CmdStart"
+            },
+            {
+              "seq": 21,
+              "t_ns": 1478388,
+              "event_seq": 266,
+              "u": 1,
+              "n": 17,
+              "command": {
+                "run": 25,
+                "vpid": 1073741829,
+                "seq": 50
+              },
+              "vpid": 1073741829,
+              "kind": "CmdExpanded",
+              "argv": [
+                "export",
+                "GIT_CONFIG_COUNT=1"
+              ],
+              "assigns": [],
+              "resolved": "intrinsic",
+              "redirs": []
+            },
+            {
+              "seq": 22,
+              "t_ns": 1481224,
+              "event_seq": 267,
+              "u": 1,
+              "n": 17,
+              "vpid": 1073741829,
+              "kind": "Assign",
+              "name": "GIT_CONFIG_COUNT",
+              "value": "1",
+              "full_len": 1,
+              "scope": "subshell"
+            },
+            {
+              "seq": 23,
+              "t_ns": 1481514,
+              "event_seq": 268,
+              "u": 1,
+              "n": 17,
+              "command": {
+                "run": 25,
+                "vpid": 1073741829,
+                "seq": 50
+              },
+              "vpid": 1073741829,
+              "kind": "CmdEnd",
+              "status": 0,
+              "dur_ns": 3126,
+              "pipestatus": []
+            },
+            {
+              "seq": 24,
+              "t_ns": 1481514,
+              "event_seq": 269,
+              "u": 1,
+              "n": 22,
+              "command": {
+                "run": 25,
+                "vpid": 1073741829,
+                "seq": 51
+              },
+              "vpid": 1073741829,
+              "kind": "CmdStart"
+            },
+            {
+              "seq": 25,
+              "t_ns": 1481514,
+              "event_seq": 270,
+              "u": 1,
+              "n": 22,
+              "command": {
+                "run": 25,
+                "vpid": 1073741829,
+                "seq": 51
+              },
+              "vpid": 1073741829,
+              "kind": "CmdExpanded",
+              "argv": [
+                "export",
+                "GIT_CONFIG_KEY_0=core.hooksPath"
+              ],
+              "assigns": [],
+              "resolved": "intrinsic",
+              "redirs": []
+            },
+            {
+              "seq": 26,
+              "t_ns": 1483458,
+              "event_seq": 271,
+              "u": 1,
+              "n": 22,
+              "vpid": 1073741829,
+              "kind": "Assign",
+              "name": "GIT_CONFIG_KEY_0",
+              "value": "core.hooksPath",
+              "full_len": 14,
+              "scope": "subshell"
+            },
+            {
+              "seq": 27,
+              "t_ns": 1483788,
+              "event_seq": 272,
+              "u": 1,
+              "n": 22,
+              "command": {
+                "run": 25,
+                "vpid": 1073741829,
+                "seq": 51
+              },
+              "vpid": 1073741829,
+              "kind": "CmdEnd",
+              "status": 0,
+              "dur_ns": 2274,
+              "pipestatus": []
+            },
+            {
+              "seq": 28,
+              "t_ns": 1483788,
+              "event_seq": 273,
+              "u": 1,
+              "n": 27,
+              "command": {
+                "run": 25,
+                "vpid": 1073741829,
+                "seq": 52
+              },
+              "vpid": 1073741829,
+              "kind": "CmdStart"
+            },
+            {
+              "seq": 29,
+              "t_ns": 1483788,
+              "event_seq": 274,
+              "u": 1,
+              "n": 27,
+              "command": {
+                "run": 25,
+                "vpid": 1073741829,
+                "seq": 52
+              },
+              "vpid": 1073741829,
+              "kind": "CmdExpanded",
+              "argv": [
+                "export",
+                "GIT_CONFIG_VALUE_0=/dev/null"
+              ],
+              "assigns": [],
+              "resolved": "intrinsic",
+              "redirs": []
+            },
+            {
+              "seq": 30,
+              "t_ns": 1485993,
+              "event_seq": 275,
+              "u": 1,
+              "n": 27,
+              "vpid": 1073741829,
+              "kind": "Assign",
+              "name": "GIT_CONFIG_VALUE_0",
+              "value": "/dev/null",
+              "full_len": 9,
+              "scope": "subshell"
+            },
+            {
+              "seq": 31,
+              "t_ns": 1486283,
+              "event_seq": 276,
+              "u": 1,
+              "n": 27,
+              "command": {
+                "run": 25,
+                "vpid": 1073741829,
+                "seq": 52
+              },
+              "vpid": 1073741829,
+              "kind": "CmdEnd",
+              "status": 0,
+              "dur_ns": 2495,
+              "pipestatus": []
+            },
+            {
+              "seq": 32,
+              "t_ns": 1486283,
+              "event_seq": 277,
+              "u": 1,
+              "n": 32,
+              "command": {
+                "run": 25,
+                "vpid": 1073741829,
+                "seq": 53
+              },
+              "vpid": 1073741829,
+              "kind": "CmdStart"
+            },
+            {
+              "seq": 33,
+              "t_ns": 1486283,
+              "event_seq": 278,
+              "u": 1,
+              "n": 32,
+              "command": {
+                "run": 25,
+                "vpid": 1073741829,
+                "seq": 53
+              },
+              "vpid": 1073741829,
+              "kind": "CmdExpanded",
+              "argv": [
+                "export",
+                "MISE_BUN_VERSION=1.4.4"
+              ],
+              "assigns": [],
+              "resolved": "intrinsic",
+              "redirs": []
+            },
+            {
+              "seq": 34,
+              "t_ns": 1488227,
+              "event_seq": 279,
+              "u": 1,
+              "n": 32,
+              "vpid": 1073741829,
+              "kind": "Assign",
+              "name": "MISE_BUN_VERSION",
+              "value": "1.4.4",
+              "full_len": 5,
+              "scope": "subshell"
+            },
+            {
+              "seq": 35,
+              "t_ns": 1488547,
+              "event_seq": 280,
+              "u": 1,
+              "n": 32,
+              "command": {
+                "run": 25,
+                "vpid": 1073741829,
+                "seq": 53
+              },
+              "vpid": 1073741829,
+              "kind": "CmdEnd",
+              "status": 0,
+              "dur_ns": 2264,
+              "pipestatus": []
+            },
+            {
+              "seq": 36,
+              "t_ns": 1488547,
+              "event_seq": 281,
+              "u": 1,
+              "n": 37,
+              "command": {
+                "run": 25,
+                "vpid": 1073741829,
+                "seq": 54
+              },
+              "vpid": 1073741829,
+              "kind": "CmdStart"
+            },
+            {
+              "seq": 37,
+              "t_ns": 1488547,
+              "event_seq": 282,
+              "u": 1,
+              "n": 37,
+              "command": {
+                "run": 25,
+                "vpid": 1073741829,
+                "seq": 54
+              },
+              "vpid": 1073741829,
+              "kind": "CmdExpanded",
+              "argv": [
+                "export",
+                "MISE_WORKTRUNK_VERSION=0.80.0"
+              ],
+              "assigns": [],
+              "resolved": "intrinsic",
+              "redirs": []
+            },
+            {
+              "seq": 38,
+              "t_ns": 1497183,
+              "event_seq": 283,
+              "u": 1,
+              "n": 37,
+              "vpid": 1073741829,
+              "kind": "Assign",
+              "name": "MISE_WORKTRUNK_VERSION",
+              "value": "0.80.0",
+              "full_len": 6,
+              "scope": "subshell"
+            },
+            {
+              "seq": 39,
+              "t_ns": 1497514,
+              "event_seq": 284,
+              "u": 1,
+              "n": 37,
+              "command": {
+                "run": 25,
+                "vpid": 1073741829,
+                "seq": 54
+              },
+              "vpid": 1073741829,
+              "kind": "CmdEnd",
+              "status": 0,
+              "dur_ns": 8967,
+              "pipestatus": []
+            },
+            {
+              "seq": 40,
+              "t_ns": 1497514,
+              "event_seq": 285,
+              "u": 1,
+              "n": 42,
+              "command": {
+                "run": 25,
+                "vpid": 1073741829,
+                "seq": 55
+              },
+              "vpid": 1073741829,
+              "kind": "CmdStart"
+            },
+            {
+              "seq": 41,
+              "t_ns": 1497514,
+              "event_seq": 286,
+              "u": 1,
+              "n": 42,
+              "command": {
+                "run": 25,
+                "vpid": 1073741829,
+                "seq": 55
+              },
+              "vpid": 1073741829,
+              "kind": "CmdExpanded",
+              "argv": [
+                "exec",
+                "-a",
+                "mise",
+                "--",
+                "/home/zenobius/.local/bin/mise",
+                "exec",
+                "--",
+                "bun",
+                "test",
+                "mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/scripts/cleanup-merged.test.ts",
+                "--test-name-pattern",
+                "lists only|session start asks|session start stays|dirty worktrees|exit zero|deleted outcome|array removal|removal matches"
+              ],
+              "assigns": [],
+              "resolved": "intrinsic",
+              "redirs": []
+            },
+            {
+              "seq": 42,
+              "t_ns": 1507523,
+              "event_seq": 287,
+              "u": 1,
+              "n": 42,
+              "command": {
+                "run": 25,
+                "vpid": 1073741829,
+                "seq": 55
+              },
+              "vpid": 1073741829,
+              "kind": "CmdExpanded",
+              "argv": [
+                "/home/zenobius/.local/bin/mise",
+                "exec",
+                "--",
+                "bun",
+                "test",
+                "mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/scripts/cleanup-merged.test.ts",
+                "--test-name-pattern",
+                "lists only|session start asks|session start stays|dirty worktrees|exit zero|deleted outcome|array removal|removal matches"
+              ],
+              "assigns": [],
+              "resolved": "external",
+              "redirs": []
+            },
+            {
+              "seq": 43,
+              "t_ns": 1886382,
+              "event_seq": 288,
+              "u": 1,
+              "n": 42,
+              "command": {
+                "run": 25,
+                "vpid": 1073741829,
+                "seq": 55
+              },
+              "vpid": 1073741829,
+              "kind": "Spawn",
+              "pid": 545222,
+              "argv": [
+                "mise",
+                "exec",
+                "--",
+                "bun",
+                "test",
+                "mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/scripts/cleanup-merged.test.ts",
+                "--test-name-pattern",
+                "lists only|session start asks|session start stays|dirty worktrees|exit zero|deleted outcome|array removal|removal matches"
+              ]
+            },
+            {
+              "seq": 45,
+              "t_ns": 358838398,
+              "u": 1,
+              "n": 42,
+              "command": {
+                "run": 25,
+                "vpid": 1073741829,
+                "seq": 55
+              },
+              "vpid": 1073741829,
+              "kind": "Output",
+              "text": "bun test v1.4.4 (38afee6c8)\n\n 25 pass\n 3 filtered out\n 0 fail\n 91 expect() calls\nRan 25 tests across 1 file. [3.38s]\n",
+              "fd": 1
+            },
+            {
+              "seq": 46,
+              "t_ns": 3735146714,
+              "event_seq": 289,
+              "u": 1,
+              "n": 42,
+              "command": {
+                "run": 25,
+                "vpid": 1073741829,
+                "seq": 55
+              },
+              "vpid": 1073741829,
+              "kind": "CmdEnd",
+              "status": 0,
+              "dur_ns": 3733649200,
+              "pipestatus": []
+            },
+            {
+              "seq": 47,
+              "t_ns": 3735155651,
+              "event_seq": 290,
+              "vpid": 1073741829,
+              "kind": "RunEnd",
+              "status": 0
+            },
+            {
+              "seq": 48,
+              "t_ns": 3735293258,
+              "event_seq": 291,
+              "u": 0,
+              "n": 2,
+              "command": {
+                "run": 24,
+                "vpid": 1073741824,
+                "seq": 46
+              },
+              "vpid": 1073741824,
+              "kind": "CmdEnd",
+              "status": 0,
+              "dur_ns": 3735228917,
+              "pipestatus": []
+            },
+            {
+              "seq": 49,
+              "t_ns": 3735303177,
+              "event_seq": 292,
+              "vpid": 1073741824,
+              "kind": "RunEnd",
+              "status": 0
+            }
+          ]
+        }
+      }
+    }
+  },
+  "resolution_notes": [
+    "First isolated fixture attempt lacked a configured Bun version. Second attempt lacked a configured Worktrunk version. Fixture-scoped MISE_BUN_VERSION and MISE_WORKTRUNK_VERSION resolved these environment errors.",
+    "The combined smoke completed 35 owning-command checks before its old direct-import test invocation failed to resolve ajv@^8.17.1. Permanent tests now use the configured CLI runtime flags; the subsequent state and scoped existing regressions passed.",
+    "bun run --install=fallback test returned exit zero without running Bun tests and is discarded as verification."
+  ],
+  "source_status": {
+    "argv": [
+      "git",
+      "status",
+      "--porcelain"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records",
+    "exit": 0,
+    "stdout": ""
+  },
+  "persisted_assertions": [
+    "Current and historical recent state stayed byte-identical, including formatting.",
+    "Current and historical stale state retained repository identity and authored nested metadata after inspection.",
+    "Unknown/null/dual/duplicate identities, malformed UTF-8/JSON, mismatched repo, coercible or lossy numbers, immutable metadata and linked state refused without byte changes.",
+    "Native hook payloads were accepted unchanged. List did not write inspection evidence. Named unmerged removal refused and all branch names remained unchanged."
+  ]
+}
