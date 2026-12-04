@@ -1,0 +1,274 @@
+{
+  "kind": "result",
+  "operationId": "157a786e-5ec3-4fef-8c20-a52f0c2d6abb",
+  "ref": "file:///var/home/zenobius/.local/state/result-delivery/runs/157a786e-5ec3-4fef-8c20-a52f0c2d6abb/result.json",
+  "result": {
+    "axis": "Spec",
+    "blocking_findings": [],
+    "coverage": [
+      {
+        "criterion": 1,
+        "evidence": "Independently read owner-request-13 and original narrative setup at 32f03b1de98d9a5de018ab21106e22fbc6395c65. Current character, faction and continuity guidance consumes narrative-domain/workflow anchors. Common id/type/name/status/canon/era metadata is structural; authored anchor/body prose is not an envelope.",
+        "result": "Covered"
+      },
+      {
+        "criterion": 2,
+        "evidence": "Common owner schema plus file references to character-designer and faction-designer v1/v2 definitions. No copied specialist ownership. Historical fallback headers independently checked against original specialist guidance at the bound source commit.",
+        "result": "Covered"
+      },
+      {
+        "criterion": 3,
+        "evidence": "Fresh setup succeeded with separate repository/alignment roots. Reopen and repeated setup preserved complete SHA-256 file snapshots, directory entries, CRLF authored anchors, existing instruction bytes, unrelated binary data and six current/historical facets. No conversion occurred.",
+        "result": "Covered"
+      },
+      {
+        "criterion": 4,
+        "evidence": "Explicit common v1, unversioned common, genuine historical character v1 without era, historical faction v1, current character/faction v2 all accepted. Unknown identity, conflicting identity, incomplete unsafe metadata, duplicate IDs and destination-role conflicts refused setup/reopen with equal byte/directory snapshots. Unsupported upgrade exited 1. Fixtures removed.",
+        "result": "Covered by isolated public executable smoke"
+      },
+      {
+        "criterion": 5,
+        "evidence": "Public manifest validate and resolve for each of five accepted contracts exited 0. produces=[] reflects template-only setup; accepts and upgrades=[] are independent. Both writing package metadata versions are 0.1.16.",
+        "result": "Covered"
+      },
+      {
+        "criterion": 6,
+        "evidence": "Read complete guidance, three templates and example layout. Public setup/reopen accepted empty/adjacent, scalar, sequence and unrelated mapping YAML prose. Shared/nested facet layout read one record once and preserved custom authored anchor bytes. Opaque binary asset unchanged.",
+        "result": "Covered"
+      },
+      {
+        "result": "git status --porcelain=v1 empty at entry and exit; HEAD 639e4eac1b89298ce9820627e4aa05b9df0f9ced and tree 112f4443e429ebc5f42be131264418684eabab0e unchanged. Ignored node_modules remains present and empty.",
+        "verification": "Source entry and exit"
+      },
+      {
+        "preservation": "All successful reopen/repeated setup and all refused setup/reopen cases compared complete fixture file hashes and directory entries. No mismatch. Temporary paths in argv identify removed isolated fixtures.",
+        "public_commands": [
+          {
+            "argv": [
+              "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+              "setup",
+              "/tmp/spec-157a-1z5_3lr7/repository",
+              "/tmp/spec-157a-1z5_3lr7/alignment"
+            ],
+            "exit": 0
+          },
+          {
+            "argv": [
+              "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+              "reopen",
+              "/tmp/spec-157a-1z5_3lr7/repository",
+              "/tmp/spec-157a-1z5_3lr7/alignment"
+            ],
+            "exit": 0
+          },
+          {
+            "argv": [
+              "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+              "setup",
+              "/tmp/spec-157a-1z5_3lr7/repository",
+              "/tmp/spec-157a-1z5_3lr7/alignment"
+            ],
+            "exit": 0
+          },
+          {
+            "argv": [
+              "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+              "setup",
+              "/tmp/spec-157a-1z5_3lr7/repository",
+              "/tmp/spec-157a-1z5_3lr7/alignment"
+            ],
+            "exit": 1
+          },
+          {
+            "argv": [
+              "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+              "reopen",
+              "/tmp/spec-157a-1z5_3lr7/repository",
+              "/tmp/spec-157a-1z5_3lr7/alignment"
+            ],
+            "exit": 1
+          },
+          {
+            "argv": [
+              "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+              "setup",
+              "/tmp/spec-157a-1z5_3lr7/repository",
+              "/tmp/spec-157a-1z5_3lr7/alignment"
+            ],
+            "exit": 1
+          },
+          {
+            "argv": [
+              "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+              "reopen",
+              "/tmp/spec-157a-1z5_3lr7/repository",
+              "/tmp/spec-157a-1z5_3lr7/alignment"
+            ],
+            "exit": 1
+          },
+          {
+            "argv": [
+              "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+              "setup",
+              "/tmp/spec-157a-1z5_3lr7/repository",
+              "/tmp/spec-157a-1z5_3lr7/alignment"
+            ],
+            "exit": 1
+          },
+          {
+            "argv": [
+              "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+              "reopen",
+              "/tmp/spec-157a-1z5_3lr7/repository",
+              "/tmp/spec-157a-1z5_3lr7/alignment"
+            ],
+            "exit": 1
+          },
+          {
+            "argv": [
+              "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+              "setup",
+              "/tmp/spec-157a-1z5_3lr7/repository",
+              "/tmp/spec-157a-1z5_3lr7/alignment"
+            ],
+            "exit": 1
+          },
+          {
+            "argv": [
+              "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+              "reopen",
+              "/tmp/spec-157a-1z5_3lr7/repository",
+              "/tmp/spec-157a-1z5_3lr7/alignment"
+            ],
+            "exit": 1
+          },
+          {
+            "argv": [
+              "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+              "upgrade",
+              "/tmp/spec-157a-1z5_3lr7/repository",
+              "/tmp/spec-157a-1z5_3lr7/alignment"
+            ],
+            "exit": 1
+          },
+          {
+            "argv": [
+              "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch/mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+              "validate",
+              "--skill",
+              "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup"
+            ],
+            "exit": 0
+          },
+          {
+            "argv": [
+              "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch/mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+              "resolve",
+              "--skill",
+              "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup",
+              "--contract",
+              "narrative-facet/v1"
+            ],
+            "exit": 0
+          },
+          {
+            "argv": [
+              "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch/mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+              "resolve",
+              "--skill",
+              "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup",
+              "--contract",
+              "character-record/v1"
+            ],
+            "exit": 0
+          },
+          {
+            "argv": [
+              "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch/mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+              "resolve",
+              "--skill",
+              "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup",
+              "--contract",
+              "character-record/v2"
+            ],
+            "exit": 0
+          },
+          {
+            "argv": [
+              "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch/mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+              "resolve",
+              "--skill",
+              "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup",
+              "--contract",
+              "faction-record/v1"
+            ],
+            "exit": 0
+          },
+          {
+            "argv": [
+              "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch/mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+              "resolve",
+              "--skill",
+              "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup",
+              "--contract",
+              "faction-record/v2"
+            ],
+            "exit": 0
+          },
+          {
+            "argv": [
+              "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+              "setup",
+              "/tmp/spec-layout-157a-l22kjyi3/repository",
+              "/tmp/spec-layout-157a-l22kjyi3/repository",
+              "/tmp/spec-layout-157a-l22kjyi3/layout.json"
+            ],
+            "exit": 0
+          },
+          {
+            "argv": [
+              "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+              "reopen",
+              "/tmp/spec-layout-157a-l22kjyi3/repository",
+              "/tmp/spec-layout-157a-l22kjyi3/repository",
+              "/tmp/spec-layout-157a-l22kjyi3/layout.json"
+            ],
+            "exit": 0
+          },
+          {
+            "argv": [
+              "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+              "setup",
+              "/tmp/spec-layout-157a-l22kjyi3/repository",
+              "/tmp/spec-layout-157a-l22kjyi3/repository",
+              "/tmp/spec-layout-157a-l22kjyi3/layout.json"
+            ],
+            "exit": 1
+          },
+          {
+            "argv": [
+              "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+              "reopen",
+              "/tmp/spec-layout-157a-l22kjyi3/repository",
+              "/tmp/spec-layout-157a-l22kjyi3/repository",
+              "/tmp/spec-layout-157a-l22kjyi3/layout.json"
+            ],
+            "exit": 1
+          }
+        ]
+      }
+    ],
+    "limits": [
+      "No permanent suite or formatter run, as assigned. Caller-reported test-helper launch defect remains: router.test.ts:22 invokes mise exec -- bun router.ts without --install=fallback and cannot resolve ajv@8.17.1 with empty node_modules. This was not rerun. The absolute public executable succeeded through its fallback shebang; that does not repair the regression-test launcher.",
+      "No services, LSP, production workspace mutation or source edits. This Spec result does not establish aggregate review approval."
+    ],
+    "report": "No blocking Spec findings. All six acceptance criteria were checked against the full owner implementation and original consumer evidence, not the empty publication-base diff. Twenty-two isolated public command invocations covered fresh setup, separate roots, current and genuine historical readers, byte-preserving reopen/setup, ordinary prose exemptions, shared/custom layouts, manifest resolution and unchanged refusals. All fixtures were removed. Source identity and clean status were unchanged. The caller-reported permanent test-helper launch defect remains separate from the working public executable and must not be treated as a passing regression suite.",
+    "schemaVersion": "code-review-axis/v1",
+    "source_commit": "639e4eac1b89298ce9820627e4aa05b9df0f9ced",
+    "status": "completed"
+  },
+  "resultSchema": "code-review-axis/v1",
+  "runId": "157a786e-5ec3-4fef-8c20-a52f0c2d6abb",
+  "schemaVersion": "result-delivery/v2",
+  "sha256": "f77b1cdb62eee013b572fd9d42a194c622bbf31057ab072f0700c976a596c2a3"
+}

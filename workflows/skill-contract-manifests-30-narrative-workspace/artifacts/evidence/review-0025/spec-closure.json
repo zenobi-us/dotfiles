@@ -1,0 +1,51 @@
+{
+  "ack": {
+    "argv": [
+      "/home/zenobius/.omp/agent/bundles/agent-core/skills/result-delivery/scripts/router.ts",
+      "ack",
+      "--context",
+      "/var/home/zenobius/.local/state/result-delivery/runs/157a786e-5ec3-4fef-8c20-a52f0c2d6abb/context.json",
+      "--sha256",
+      "f77b1cdb62eee013b572fd9d42a194c622bbf31057ab072f0700c976a596c2a3"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch",
+    "exit_code": 0,
+    "stdout": "{\"schemaVersion\":\"result-delivery/v2\",\"kind\":\"acknowledgement\",\"runId\":\"157a786e-5ec3-4fef-8c20-a52f0c2d6abb\",\"operationId\":\"157a786e-5ec3-4fef-8c20-a52f0c2d6abb\",\"sha256\":\"f77b1cdb62eee013b572fd9d42a194c622bbf31057ab072f0700c976a596c2a3\",\"ref\":\"file:///var/home/zenobius/.local/state/result-delivery/runs/157a786e-5ec3-4fef-8c20-a52f0c2d6abb/result.json\",\"resultSchema\":\"code-review-axis/v1\"}\n",
+    "stderr": ""
+  },
+  "close": [
+    {
+      "argv": [
+        "hc",
+        "kill",
+        "t3xj"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch",
+      "exit_code": 0,
+      "stdout": "{\"address\":\"t3xj\",\"argv\":[\"/usr/bin/zsh\",\"-ic\",\"\\\"$@\\\"; exec \\\"$0\\\" -i\",\"/usr/bin/zsh\",\"env\",\"MUXER_SUBAGENT_DEPTH=2\",\"XDG_STATE_HOME=/home/zenobius/.local/state\",\"RESULT_DELIVERY_CONTEXT=/var/home/zenobius/.local/state/result-delivery/runs/157a786e-5ec3-4fef-8c20-a52f0c2d6abb/context.json\",\"MUXER_SUBAGENT_RUN_ID=157a786e-5ec3-4fef-8c20-a52f0c2d6abb\",\"MUXER_SUBAGENT_ROLE=child\",\"MUXER_SUBAGENT_PARENT_RUN_ID=95c2862c-368f-41c4-b76d-60e59293c9e2\",\"omp\",\"--\",\"@/home/zenobius/.local/state/muxer-subagents/runs/157a786e-5ec3-4fef-8c20-a52f0c2d6abb/prompt.md\"],\"cols\":120,\"created_ms\":1796400896847,\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch\",\"die_with_parent\":false,\"exit_code\":1,\"finished_ms\":1796401183435,\"identity\":\"ghostty 1.3.2-dev\",\"keep\":true,\"labels\":{\"herdr.seen\":\"0\",\"herdr.space\":\"spd32781d6db6480a0f3d06f0ca9a4578f\",\"herdr.tab\":\"tb0aab134fc8c4166e8134393a64c335fb\",\"where\":\"resolution-skill-contract-manifests-30-narrative-workspace-final-launch / skill-contract-manifests-30-narrative-workspace · spec\"},\"name\":null,\"notify\":true,\"parent\":null,\"pid\":2832293,\"reason\":\"killed\",\"reported\":true,\"rm\":false,\"rows\":40,\"screen\":\"exact\",\"signal\":null,\"state\":\"finished\",\"status\":null,\"status_ms\":1796401183435,\"template\":null,\"title\":\"π > 📜 SPEC: Review narrative workspace spec compliance\",\"turn\":1}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "hc",
+        "rm",
+        "t3xj"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch",
+      "exit_code": 0,
+      "stdout": "{\"removed\":\"t3xj\"}\n",
+      "stderr": ""
+    }
+  ],
+  "after": {
+    "argv": [
+      "/home/zenobius/.omp/agent/bundles/agent-core/skills/muxer-subagents/scripts/router.ts",
+      "resources",
+      "157a786e-5ec3-4fef-8c20-a52f0c2d6abb"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch",
+    "exit_code": 0,
+    "stdout": "{\"schemaVersion\":\"muxer-resource-report/v2\",\"manifest\":{\"schemaVersion\":\"muxer-run/v2\",\"runId\":\"157a786e-5ec3-4fef-8c20-a52f0c2d6abb\",\"muxer\":\"herdr-app\",\"agent\":\"omp\",\"target\":\"t3xj\",\"createdAt\":\"2026-12-04T16:14:56.831Z\",\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch\",\"operationId\":\"157a786e-5ec3-4fef-8c20-a52f0c2d6abb\",\"parentRunId\":\"95c2862c-368f-41c4-b76d-60e59293c9e2\"},\"resources\":{\"schemaVersion\":\"muxer-resources/v2\",\"runId\":\"157a786e-5ec3-4fef-8c20-a52f0c2d6abb\",\"observedAt\":\"2026-12-04T16:19:44.024Z\",\"processes\":[{\"pid\":2832839,\"bootId\":\"5991de78-8389-4819-a4c0-3afc5e717e55\",\"startTicks\":\"48997324\",\"command\":\"omp\",\"parentPid\":2832293,\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch\",\"state\":\"stopped\"},{\"pid\":2843589,\"bootId\":\"5991de78-8389-4819-a4c0-3afc5e717e55\",\"startTicks\":\"49011553\",\"command\":\"python\",\"parentPid\":2832839,\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch\",\"state\":\"stopped\"}],\"shutdown\":\"confirmed\"}}\n",
+    "stderr": ""
+  }
+}

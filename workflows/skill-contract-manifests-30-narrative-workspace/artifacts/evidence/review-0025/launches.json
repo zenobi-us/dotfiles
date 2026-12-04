@@ -1,0 +1,46 @@
+[
+  {
+    "axis": "standards",
+    "argv": [
+      "/home/zenobius/.omp/agent/bundles/agent-core/skills/muxer-subagents/scripts/router.ts",
+      "spawn",
+      "--muxer",
+      "herdr-app",
+      "--agent",
+      "omp",
+      "--cwd",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch",
+      "--result-schema",
+      "code-review-axis/v1",
+      "--prompt-file",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-30-narrative-workspace/artifacts/evidence/review-0025/standards-prompt.txt",
+      "--title",
+      "skill-contract-manifests-30-narrative-workspace · standards"
+    ],
+    "exit": 0,
+    "stdout": "{\"schemaVersion\":\"muxer-spawn/v2\",\"runId\":\"546ac34a-b336-4458-a167-c5fbd6ef42d5\",\"target\":\"t3xk\",\"parentRunId\":\"95c2862c-368f-41c4-b76d-60e59293c9e2\",\"operationId\":\"546ac34a-b336-4458-a167-c5fbd6ef42d5\",\"contextFile\":\"/var/home/zenobius/.local/state/result-delivery/runs/546ac34a-b336-4458-a167-c5fbd6ef42d5/context.json\",\"deliveryContext\":{\"schemaVersion\":\"result-delivery/v2\",\"kind\":\"context\",\"audience\":\"agent\",\"mode\":\"artifact-reference\",\"runId\":\"546ac34a-b336-4458-a167-c5fbd6ef42d5\",\"operationId\":\"546ac34a-b336-4458-a167-c5fbd6ef42d5\",\"target\":{\"path\":\"/var/home/zenobius/.local/state/result-delivery/runs/546ac34a-b336-4458-a167-c5fbd6ef42d5/result.json\",\"ref\":\"file:///var/home/zenobius/.local/state/result-delivery/runs/546ac34a-b336-4458-a167-c5fbd6ef42d5/result.json\",\"schema\":\"code-review-axis/v1\"}},\"resultTarget\":{\"path\":\"/var/home/zenobius/.local/state/result-delivery/runs/546ac34a-b336-4458-a167-c5fbd6ef42d5/result.json\",\"ref\":\"file:///var/home/zenobius/.local/state/result-delivery/runs/546ac34a-b336-4458-a167-c5fbd6ef42d5/result.json\",\"schema\":\"code-review-axis/v1\"},\"muxer\":\"herdr-app\",\"agent\":\"omp\",\"depth\":2}\n",
+    "stderr": ""
+  },
+  {
+    "axis": "spec",
+    "argv": [
+      "/home/zenobius/.omp/agent/bundles/agent-core/skills/muxer-subagents/scripts/router.ts",
+      "spawn",
+      "--muxer",
+      "herdr-app",
+      "--agent",
+      "omp",
+      "--cwd",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch",
+      "--result-schema",
+      "code-review-axis/v1",
+      "--prompt-file",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-30-narrative-workspace/artifacts/evidence/review-0025/spec-prompt.txt",
+      "--title",
+      "skill-contract-manifests-30-narrative-workspace · spec"
+    ],
+    "exit": 0,
+    "stdout": "{\"schemaVersion\":\"muxer-spawn/v2\",\"runId\":\"157a786e-5ec3-4fef-8c20-a52f0c2d6abb\",\"target\":\"t3xj\",\"parentRunId\":\"95c2862c-368f-41c4-b76d-60e59293c9e2\",\"operationId\":\"157a786e-5ec3-4fef-8c20-a52f0c2d6abb\",\"contextFile\":\"/var/home/zenobius/.local/state/result-delivery/runs/157a786e-5ec3-4fef-8c20-a52f0c2d6abb/context.json\",\"deliveryContext\":{\"schemaVersion\":\"result-delivery/v2\",\"kind\":\"context\",\"audience\":\"agent\",\"mode\":\"artifact-reference\",\"runId\":\"157a786e-5ec3-4fef-8c20-a52f0c2d6abb\",\"operationId\":\"157a786e-5ec3-4fef-8c20-a52f0c2d6abb\",\"target\":{\"path\":\"/var/home/zenobius/.local/state/result-delivery/runs/157a786e-5ec3-4fef-8c20-a52f0c2d6abb/result.json\",\"ref\":\"file:///var/home/zenobius/.local/state/result-delivery/runs/157a786e-5ec3-4fef-8c20-a52f0c2d6abb/result.json\",\"schema\":\"code-review-axis/v1\"}},\"resultTarget\":{\"path\":\"/var/home/zenobius/.local/state/result-delivery/runs/157a786e-5ec3-4fef-8c20-a52f0c2d6abb/result.json\",\"ref\":\"file:///var/home/zenobius/.local/state/result-delivery/runs/157a786e-5ec3-4fef-8c20-a52f0c2d6abb/result.json\",\"schema\":\"code-review-axis/v1\"},\"muxer\":\"herdr-app\",\"agent\":\"omp\",\"depth\":2}\n",
+    "stderr": ""
+  }
+]

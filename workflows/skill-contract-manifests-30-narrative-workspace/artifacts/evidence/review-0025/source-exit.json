@@ -1,0 +1,42 @@
+{
+  "checks": [
+    {
+      "argv": [
+        "git",
+        "status",
+        "--porcelain=v1"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD",
+        "HEAD^{tree}"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch",
+      "exit_code": 0,
+      "stdout": "639e4eac1b89298ce9820627e4aa05b9df0f9ced\n112f4443e429ebc5f42be131264418684eabab0e\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "branch",
+        "--show-current"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch",
+      "exit_code": 0,
+      "stdout": "resolution/skill-contract-manifests-30-narrative-workspace-final-launch\n",
+      "stderr": ""
+    }
+  ],
+  "node_modules": {
+    "exists": true,
+    "entries": []
+  }
+}

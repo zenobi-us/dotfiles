@@ -7,7 +7,7 @@ sequence: 30
 title: Adopt contracts in narrative workspace metadata
 triage: ready-for-agent
 type: enhancement
-work_status: "completed"
+work_status: "claimed"
 ---
 
 ## What to build
@@ -18,12 +18,12 @@ Implement this owner-specific slice under the existing initiative. Preserve its 
 
 ## Acceptance criteria
 
-- [x] Identify the structural workspace and facet metadata that actual consumers depend on. Distinguish those fields from authored domain and workflow prose.
-- [x] Define applicable owner contracts and validators. Reference specialist narrative contracts rather than assigning their ownership to workspace setup.
-- [x] Update actual setup and reopen operations without overwriting hand-written domain/workflow documents, changing unrelated content, or silently migrating an existing workspace.
-- [x] Exercise new and supported existing fixture workspaces. Confirm unknown versions and unsafe conversions leave the workspace unchanged.
-- [x] Declare actual produced and accepted contracts independently. Resolve every declaration through the public manifest validator. Do not invent a competing shared or external definition.
-- [x] Update the owning guidance and examples with the delivered behaviour. Keep ordinary prose and opaque assets exempt unless actual consumers rely on their structure.
+- [ ] Identify the structural workspace and facet metadata that actual consumers depend on. Distinguish those fields from authored domain and workflow prose.
+- [ ] Define applicable owner contracts and validators. Reference specialist narrative contracts rather than assigning their ownership to workspace setup.
+- [ ] Update actual setup and reopen operations without overwriting hand-written domain/workflow documents, changing unrelated content, or silently migrating an existing workspace.
+- [ ] Exercise new and supported existing fixture workspaces. Confirm unknown versions and unsafe conversions leave the workspace unchanged.
+- [ ] Declare actual produced and accepted contracts independently. Resolve every declaration through the public manifest validator. Do not invent a competing shared or external definition.
+- [ ] Update the owning guidance and examples with the delivered behaviour. Keep ordinary prose and opaque assets exempt unless actual consumers rely on their structure.
 
 ## Scope boundaries
 

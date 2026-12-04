@@ -1,0 +1,857 @@
+{
+  "runLog": [
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "mq",
+        "--allow-http-import",
+        "--lockfile",
+        "/tmp/review-0025-mq.lock",
+        "-I",
+        "json",
+        "-F",
+        "raw",
+        "--no-clobber",
+        "-o",
+        "/tmp/narrative-review-0025-C0O8SN/alignment/CONTEXT.md",
+        "import \"github.com/harehare/okf.mq\" | get(., \"body\")"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "mq",
+        "--allow-http-import",
+        "--lockfile",
+        "/tmp/review-0025-mq.lock",
+        "-I",
+        "json",
+        "-F",
+        "raw",
+        "--no-clobber",
+        "-o",
+        "/tmp/narrative-review-0025-C0O8SN/alignment/docs/agents/narrative-domain.md",
+        "import \"github.com/harehare/okf.mq\" | get(., \"body\")"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "mq",
+        "--allow-http-import",
+        "--lockfile",
+        "/tmp/review-0025-mq.lock",
+        "-I",
+        "json",
+        "-F",
+        "raw",
+        "--no-clobber",
+        "-o",
+        "/tmp/narrative-review-0025-C0O8SN/alignment/docs/agents/narrative-workflow.md",
+        "import \"github.com/harehare/okf.mq\" | get(., \"body\")"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "mq",
+        "--allow-http-import",
+        "--lockfile",
+        "/tmp/review-0025-mq.lock",
+        "-I",
+        "json",
+        "-F",
+        "raw",
+        "--no-clobber",
+        "-o",
+        "/tmp/narrative-review-0025-C0O8SN/source/AGENTS.md",
+        "import \"github.com/harehare/okf.mq\" | get(., \"body\")"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+        "setup",
+        "/tmp/narrative-review-0025-C0O8SN/source",
+        "/tmp/narrative-review-0025-C0O8SN/alignment"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch",
+      "exit_code": 0,
+      "stdout": "{\n  \"operation\": \"setup\",\n  \"repository\": \"/tmp/narrative-review-0025-C0O8SN/source\",\n  \"alignment\": \"/tmp/narrative-review-0025-C0O8SN/alignment\",\n  \"facets\": [],\n  \"created\": [\n    \"/tmp/narrative-review-0025-C0O8SN/source/characters\",\n    \"/tmp/narrative-review-0025-C0O8SN/source/stories\",\n    \"/tmp/narrative-review-0025-C0O8SN/source/timeline\",\n    \"/tmp/narrative-review-0025-C0O8SN/source/world/places\",\n    \"/tmp/narrative-review-0025-C0O8SN/source/world/factions\",\n    \"/tmp/narrative-review-0025-C0O8SN/source/world/technology\",\n    \"/tmp/narrative-review-0025-C0O8SN/source/world/history\",\n    \"/tmp/narrative-review-0025-C0O8SN/source/world/terms\",\n    \"/tmp/narrative-review-0025-C0O8SN/alignment/docs/adr\"\n  ],\n  \"preserved\": [\n    \"/tmp/narrative-review-0025-C0O8SN/alignment/CONTEXT.md\",\n    \"/tmp/narrative-review-0025-C0O8SN/alignment/docs/agents/narrative-domain.md\",\n    \"/tmp/narrative-review-0025-C0O8SN/alignment/docs/agents/narrative-workflow.md\"\n  ],\n  \"missing\": [],\n  \"review\": \"Review authored anchor content and existing instruction pointers manually. No records were converted.\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "mq",
+        "--allow-http-import",
+        "--lockfile",
+        "/tmp/review-0025-mq.lock",
+        "-I",
+        "json",
+        "-F",
+        "raw",
+        "--no-clobber",
+        "-o",
+        "/tmp/narrative-review-0025-C0O8SN/source/world/places/legacy.md",
+        "import \"github.com/harehare/okf.mq\" | get(., \"body\")"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "mq",
+        "--allow-http-import",
+        "--lockfile",
+        "/tmp/review-0025-mq.lock",
+        "-I",
+        "json",
+        "-F",
+        "raw",
+        "--no-clobber",
+        "-o",
+        "/tmp/narrative-review-0025-C0O8SN/source/world/places/current.md",
+        "import \"github.com/harehare/okf.mq\" | get(., \"body\")"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "mq",
+        "--allow-http-import",
+        "--lockfile",
+        "/tmp/review-0025-mq.lock",
+        "-I",
+        "json",
+        "-F",
+        "raw",
+        "--no-clobber",
+        "-o",
+        "/tmp/narrative-review-0025-C0O8SN/source/characters/1.md",
+        "import \"github.com/harehare/okf.mq\" | get(., \"body\")"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "mq",
+        "--allow-http-import",
+        "--lockfile",
+        "/tmp/review-0025-mq.lock",
+        "-I",
+        "json",
+        "-F",
+        "raw",
+        "--no-clobber",
+        "-o",
+        "/tmp/narrative-review-0025-C0O8SN/source/characters/2.md",
+        "import \"github.com/harehare/okf.mq\" | get(., \"body\")"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "mq",
+        "--allow-http-import",
+        "--lockfile",
+        "/tmp/review-0025-mq.lock",
+        "-I",
+        "json",
+        "-F",
+        "raw",
+        "--no-clobber",
+        "-o",
+        "/tmp/narrative-review-0025-C0O8SN/source/world/factions/1.md",
+        "import \"github.com/harehare/okf.mq\" | get(., \"body\")"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "mq",
+        "--allow-http-import",
+        "--lockfile",
+        "/tmp/review-0025-mq.lock",
+        "-I",
+        "json",
+        "-F",
+        "raw",
+        "--no-clobber",
+        "-o",
+        "/tmp/narrative-review-0025-C0O8SN/source/world/factions/2.md",
+        "import \"github.com/harehare/okf.mq\" | get(., \"body\")"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "mq",
+        "--allow-http-import",
+        "--lockfile",
+        "/tmp/review-0025-mq.lock",
+        "-I",
+        "json",
+        "-F",
+        "raw",
+        "--no-clobber",
+        "-o",
+        "/tmp/narrative-review-0025-C0O8SN/source/stories/prose-0.md",
+        "import \"github.com/harehare/okf.mq\" | get(., \"body\")"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "mq",
+        "--allow-http-import",
+        "--lockfile",
+        "/tmp/review-0025-mq.lock",
+        "-I",
+        "json",
+        "-F",
+        "raw",
+        "--no-clobber",
+        "-o",
+        "/tmp/narrative-review-0025-C0O8SN/source/stories/prose-1.md",
+        "import \"github.com/harehare/okf.mq\" | get(., \"body\")"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "mq",
+        "--allow-http-import",
+        "--lockfile",
+        "/tmp/review-0025-mq.lock",
+        "-I",
+        "json",
+        "-F",
+        "raw",
+        "--no-clobber",
+        "-o",
+        "/tmp/narrative-review-0025-C0O8SN/source/stories/prose-2.md",
+        "import \"github.com/harehare/okf.mq\" | get(., \"body\")"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "mq",
+        "--allow-http-import",
+        "--lockfile",
+        "/tmp/review-0025-mq.lock",
+        "-I",
+        "json",
+        "-F",
+        "raw",
+        "--no-clobber",
+        "-o",
+        "/tmp/narrative-review-0025-C0O8SN/source/stories/prose-3.md",
+        "import \"github.com/harehare/okf.mq\" | get(., \"body\")"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "mq",
+        "--allow-http-import",
+        "--lockfile",
+        "/tmp/review-0025-mq.lock",
+        "-I",
+        "json",
+        "-F",
+        "raw",
+        "--no-clobber",
+        "-o",
+        "/tmp/narrative-review-0025-C0O8SN/source/stories/prose-4.md",
+        "import \"github.com/harehare/okf.mq\" | get(., \"body\")"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+        "reopen",
+        "/tmp/narrative-review-0025-C0O8SN/source",
+        "/tmp/narrative-review-0025-C0O8SN/alignment"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch",
+      "exit_code": 0,
+      "stdout": "{\n  \"operation\": \"reopen\",\n  \"repository\": \"/tmp/narrative-review-0025-C0O8SN/source\",\n  \"alignment\": \"/tmp/narrative-review-0025-C0O8SN/alignment\",\n  \"facets\": [\n    {\n      \"path\": \"/tmp/narrative-review-0025-C0O8SN/source/characters/2.md\",\n      \"contract\": \"character-record/v2\"\n    },\n    {\n      \"path\": \"/tmp/narrative-review-0025-C0O8SN/source/characters/1.md\",\n      \"contract\": \"character-record/v1\"\n    },\n    {\n      \"path\": \"/tmp/narrative-review-0025-C0O8SN/source/world/places/current.md\",\n      \"contract\": \"narrative-facet/v1\"\n    },\n    {\n      \"path\": \"/tmp/narrative-review-0025-C0O8SN/source/world/places/legacy.md\",\n      \"contract\": \"narrative-facet/v1\"\n    },\n    {\n      \"path\": \"/tmp/narrative-review-0025-C0O8SN/source/world/factions/2.md\",\n      \"contract\": \"faction-record/v2\"\n    },\n    {\n      \"path\": \"/tmp/narrative-review-0025-C0O8SN/source/world/factions/1.md\",\n      \"contract\": \"faction-record/v1\"\n    }\n  ],\n  \"created\": [],\n  \"preserved\": [\n    \"/tmp/narrative-review-0025-C0O8SN/alignment/CONTEXT.md\",\n    \"/tmp/narrative-review-0025-C0O8SN/alignment/docs/agents/narrative-domain.md\",\n    \"/tmp/narrative-review-0025-C0O8SN/alignment/docs/agents/narrative-workflow.md\"\n  ],\n  \"missing\": [],\n  \"review\": \"Review authored anchor content and existing instruction pointers manually. No records were converted.\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+        "setup",
+        "/tmp/narrative-review-0025-C0O8SN/source",
+        "/tmp/narrative-review-0025-C0O8SN/alignment"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch",
+      "exit_code": 0,
+      "stdout": "{\n  \"operation\": \"setup\",\n  \"repository\": \"/tmp/narrative-review-0025-C0O8SN/source\",\n  \"alignment\": \"/tmp/narrative-review-0025-C0O8SN/alignment\",\n  \"facets\": [\n    {\n      \"path\": \"/tmp/narrative-review-0025-C0O8SN/source/characters/2.md\",\n      \"contract\": \"character-record/v2\"\n    },\n    {\n      \"path\": \"/tmp/narrative-review-0025-C0O8SN/source/characters/1.md\",\n      \"contract\": \"character-record/v1\"\n    },\n    {\n      \"path\": \"/tmp/narrative-review-0025-C0O8SN/source/world/places/current.md\",\n      \"contract\": \"narrative-facet/v1\"\n    },\n    {\n      \"path\": \"/tmp/narrative-review-0025-C0O8SN/source/world/places/legacy.md\",\n      \"contract\": \"narrative-facet/v1\"\n    },\n    {\n      \"path\": \"/tmp/narrative-review-0025-C0O8SN/source/world/factions/2.md\",\n      \"contract\": \"faction-record/v2\"\n    },\n    {\n      \"path\": \"/tmp/narrative-review-0025-C0O8SN/source/world/factions/1.md\",\n      \"contract\": \"faction-record/v1\"\n    }\n  ],\n  \"created\": [],\n  \"preserved\": [\n    \"/tmp/narrative-review-0025-C0O8SN/alignment/CONTEXT.md\",\n    \"/tmp/narrative-review-0025-C0O8SN/alignment/docs/agents/narrative-domain.md\",\n    \"/tmp/narrative-review-0025-C0O8SN/alignment/docs/agents/narrative-workflow.md\"\n  ],\n  \"missing\": [],\n  \"review\": \"Review authored anchor content and existing instruction pointers manually. No records were converted.\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "mq",
+        "--allow-http-import",
+        "--lockfile",
+        "/tmp/review-0025-mq.lock",
+        "-I",
+        "json",
+        "-F",
+        "raw",
+        "--no-clobber",
+        "-o",
+        "/tmp/narrative-review-0025-C0O8SN/bad-0/world/places/refused.md",
+        "import \"github.com/harehare/okf.mq\" | get(., \"body\")"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+        "setup",
+        "/tmp/narrative-review-0025-C0O8SN/bad-0",
+        "/tmp/narrative-review-0025-C0O8SN/bad-0"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Unknown explicit facet contract; preserve the workspace.\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+        "reopen",
+        "/tmp/narrative-review-0025-C0O8SN/bad-0",
+        "/tmp/narrative-review-0025-C0O8SN/bad-0"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Unknown explicit facet contract; preserve the workspace.\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "mq",
+        "--allow-http-import",
+        "--lockfile",
+        "/tmp/review-0025-mq.lock",
+        "-I",
+        "json",
+        "-F",
+        "raw",
+        "--no-clobber",
+        "-o",
+        "/tmp/narrative-review-0025-C0O8SN/bad-1/world/places/refused.md",
+        "import \"github.com/harehare/okf.mq\" | get(., \"body\")"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+        "setup",
+        "/tmp/narrative-review-0025-C0O8SN/bad-1",
+        "/tmp/narrative-review-0025-C0O8SN/bad-1"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Unknown explicit facet contract; preserve the workspace.\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+        "reopen",
+        "/tmp/narrative-review-0025-C0O8SN/bad-1",
+        "/tmp/narrative-review-0025-C0O8SN/bad-1"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Unknown explicit facet contract; preserve the workspace.\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "mq",
+        "--allow-http-import",
+        "--lockfile",
+        "/tmp/review-0025-mq.lock",
+        "-I",
+        "json",
+        "-F",
+        "raw",
+        "--no-clobber",
+        "-o",
+        "/tmp/narrative-review-0025-C0O8SN/bad-2/world/places/refused.md",
+        "import \"github.com/harehare/okf.mq\" | get(., \"body\")"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+        "setup",
+        "/tmp/narrative-review-0025-C0O8SN/bad-2",
+        "/tmp/narrative-review-0025-C0O8SN/bad-2"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Unsupported reserved identity field; preserve the workspace.\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+        "reopen",
+        "/tmp/narrative-review-0025-C0O8SN/bad-2",
+        "/tmp/narrative-review-0025-C0O8SN/bad-2"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Unsupported reserved identity field; preserve the workspace.\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "mq",
+        "--allow-http-import",
+        "--lockfile",
+        "/tmp/review-0025-mq.lock",
+        "-I",
+        "json",
+        "-F",
+        "raw",
+        "--no-clobber",
+        "-o",
+        "/tmp/narrative-review-0025-C0O8SN/bad-3/world/places/refused.md",
+        "import \"github.com/harehare/okf.mq\" | get(., \"body\")"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+        "setup",
+        "/tmp/narrative-review-0025-C0O8SN/bad-3",
+        "/tmp/narrative-review-0025-C0O8SN/bad-3"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Facet frontmatter is malformed or has duplicate keys.\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+        "reopen",
+        "/tmp/narrative-review-0025-C0O8SN/bad-3",
+        "/tmp/narrative-review-0025-C0O8SN/bad-3"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Facet frontmatter is malformed or has duplicate keys.\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "mq",
+        "--allow-http-import",
+        "--lockfile",
+        "/tmp/review-0025-mq.lock",
+        "-I",
+        "json",
+        "-F",
+        "raw",
+        "--no-clobber",
+        "-o",
+        "/tmp/narrative-review-0025-C0O8SN/bad-4/world/places/refused.md",
+        "import \"github.com/harehare/okf.mq\" | get(., \"body\")"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+        "setup",
+        "/tmp/narrative-review-0025-C0O8SN/bad-4",
+        "/tmp/narrative-review-0025-C0O8SN/bad-4"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Legacy facet must match exactly one accepted definition.\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+        "reopen",
+        "/tmp/narrative-review-0025-C0O8SN/bad-4",
+        "/tmp/narrative-review-0025-C0O8SN/bad-4"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Legacy facet must match exactly one accepted definition.\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+        "upgrade",
+        "/tmp/narrative-review-0025-C0O8SN/source",
+        "/tmp/narrative-review-0025-C0O8SN/alignment"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Usage: router.ts setup|reopen <repository-root> <resolved-alignment-root> [layout.json]\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+        "setup",
+        "/tmp/narrative-review-0025-C0O8SN/collision",
+        "/tmp/narrative-review-0025-C0O8SN/collision",
+        "/tmp/narrative-review-0025-C0O8SN/collision.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Workspace layout has conflicting file and directory roles.\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+        "reopen",
+        "/tmp/narrative-review-0025-C0O8SN/collision",
+        "/tmp/narrative-review-0025-C0O8SN/collision",
+        "/tmp/narrative-review-0025-C0O8SN/collision.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Workspace layout has conflicting file and directory roles.\n"
+    }
+  ],
+  "scenarios": [
+    {
+      "name": "new setup with separate roots preserves every authored anchor and instruction byte",
+      "before": {
+        "alignment/": "dir",
+        "alignment/CONTEXT.md": "IyBBdXRob3JlZCBjb250ZXh0DQpLZWVwIHRoaXMgZXhhY3QgbGFuZ3VhZ2UuDQo=",
+        "alignment/docs/": "dir",
+        "alignment/docs/agents/": "dir",
+        "alignment/docs/agents/narrative-domain.md": "IyBBdXRob3JlZCBkb21haW4KTm8gYXV0b21hdGljIHJldmlzaW9ucy4K",
+        "alignment/docs/agents/narrative-workflow.md": "IyBBdXRob3JlZCB3b3JrZmxvdwpDdXN0b20gc3RvcmFnZSBydWxlcy4K",
+        "source/": "dir",
+        "source/AGENTS.md": "IyBBdXRob3JlZCBpbnN0cnVjdGlvbnMKS2VlcC4K"
+      },
+      "after": {
+        "alignment/": "dir",
+        "alignment/CONTEXT.md": "IyBBdXRob3JlZCBjb250ZXh0DQpLZWVwIHRoaXMgZXhhY3QgbGFuZ3VhZ2UuDQo=",
+        "alignment/docs/": "dir",
+        "alignment/docs/adr/": "dir",
+        "alignment/docs/agents/": "dir",
+        "alignment/docs/agents/narrative-domain.md": "IyBBdXRob3JlZCBkb21haW4KTm8gYXV0b21hdGljIHJldmlzaW9ucy4K",
+        "alignment/docs/agents/narrative-workflow.md": "IyBBdXRob3JlZCB3b3JrZmxvdwpDdXN0b20gc3RvcmFnZSBydWxlcy4K",
+        "source/": "dir",
+        "source/AGENTS.md": "IyBBdXRob3JlZCBpbnN0cnVjdGlvbnMKS2VlcC4K",
+        "source/characters/": "dir",
+        "source/stories/": "dir",
+        "source/timeline/": "dir",
+        "source/world/": "dir",
+        "source/world/factions/": "dir",
+        "source/world/history/": "dir",
+        "source/world/places/": "dir",
+        "source/world/technology/": "dir",
+        "source/world/terms/": "dir"
+      }
+    },
+    {
+      "name": "all accepted common and specialist historical/current readers plus ordinary prose and opaque asset",
+      "before": {
+        "alignment/": "dir",
+        "alignment/CONTEXT.md": "IyBBdXRob3JlZCBjb250ZXh0DQpLZWVwIHRoaXMgZXhhY3QgbGFuZ3VhZ2UuDQo=",
+        "alignment/docs/": "dir",
+        "alignment/docs/adr/": "dir",
+        "alignment/docs/agents/": "dir",
+        "alignment/docs/agents/narrative-domain.md": "IyBBdXRob3JlZCBkb21haW4KTm8gYXV0b21hdGljIHJldmlzaW9ucy4K",
+        "alignment/docs/agents/narrative-workflow.md": "IyBBdXRob3JlZCB3b3JrZmxvdwpDdXN0b20gc3RvcmFnZSBydWxlcy4K",
+        "source/": "dir",
+        "source/AGENTS.md": "IyBBdXRob3JlZCBpbnN0cnVjdGlvbnMKS2VlcC4K",
+        "source/characters/": "dir",
+        "source/characters/1.md": "LS0tCmlkOiBjaGFyYWN0ZXIuZXhhbXBsZS0xCmtpbmQ6IGNoYXJhY3RlcgpuYW1lOiBFeGFtcGxlCnN0YXR1czogZHJhZnQKY2Fub246IG9yaWdpbmFsCmVyYTogcmVkCmV4dHJhOiA5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTkKLS0tCkF1dGhvcmVkIHNwZWNpYWxpc3QgYm9keQo=",
+        "source/characters/2.md": "LS0tCnNjaGVtYVZlcnNpb246IGNoYXJhY3Rlci1yZWNvcmQvdjIKaWQ6IGNoYXJhY3Rlci5leGFtcGxlLTIKa2luZDogY2hhcmFjdGVyCm5hbWU6IEV4YW1wbGUKc3RhdHVzOiBkcmFmdApjYW5vbjogb3JpZ2luYWwKZXJhOiByZWQKZXh0cmE6IDk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OQotLS0KQXV0aG9yZWQgc3BlY2lhbGlzdCBib2R5Cg==",
+        "source/stories/": "dir",
+        "source/stories/opaque.bin": "AP8K",
+        "source/stories/prose-0.md": "LS0tCgotLS0KIyBPcmRpbmFyeSBwcm9zZQo=",
+        "source/stories/prose-1.md": "LS0tCmZhbHNlCi0tLQojIE9yZGluYXJ5IHByb3NlCg==",
+        "source/stories/prose-2.md": "LS0tCjQyCi0tLQojIE9yZGluYXJ5IHByb3NlCg==",
+        "source/stories/prose-3.md": "LS0tCi0gYQotIGIKLS0tCiMgT3JkaW5hcnkgcHJvc2UK",
+        "source/stories/prose-4.md": "LS0tCnRpdGxlOiBOb3Rlcwp0YWdzOiBbZHJhZnRdCi0tLQojIE9yZGluYXJ5IHByb3NlCg==",
+        "source/timeline/": "dir",
+        "source/world/": "dir",
+        "source/world/factions/": "dir",
+        "source/world/factions/1.md": "LS0tCmlkOiBmYWN0aW9uLmV4YW1wbGUtMQpraW5kOiBmYWN0aW9uCm5hbWU6IEV4YW1wbGUKc3RhdHVzOiBkcmFmdApjYW5vbjogb3JpZ2luYWwKZXJhOiByZWQKZXh0cmE6IDk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OQotLS0KQXV0aG9yZWQgc3BlY2lhbGlzdCBib2R5Cg==",
+        "source/world/factions/2.md": "LS0tCnNjaGVtYVZlcnNpb246IGZhY3Rpb24tcmVjb3JkL3YyCmlkOiBmYWN0aW9uLmV4YW1wbGUtMgpraW5kOiBmYWN0aW9uCm5hbWU6IEV4YW1wbGUKc3RhdHVzOiBkcmFmdApjYW5vbjogb3JpZ2luYWwKZXJhOiByZWQKZXh0cmE6IDk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OQotLS0KQXV0aG9yZWQgc3BlY2lhbGlzdCBib2R5Cg==",
+        "source/world/history/": "dir",
+        "source/world/places/": "dir",
+        "source/world/places/current.md": "LS0tCnNjaGVtYVZlcnNpb246IG5hcnJhdGl2ZS1mYWNldC92MQppZDogcGxhY2UuY3VycmVudAp0eXBlOiBwbGFjZQpuYW1lOiBIYXJib3IKc3RhdHVzOiBhY3RpdmUKY2Fub246IG9yaWdpbmFsCmVyYTogcmVkCmV4dGVuc2lvbjogOTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5Ci0tLQpDdXJyZW50IGNvbW1vbiBib2R5Cg==",
+        "source/world/places/legacy.md": "LS0tCmlkOiBwbGFjZS5oYXJib3IKdHlwZTogcGxhY2UKbmFtZTogSGFyYm9yCnN0YXR1czogYWN0aXZlCmNhbm9uOiBvcmlnaW5hbAplcmE6IHJlZApleHRlbnNpb246IDk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OQotLS0KTGVnYWN5IGNvbW1vbiBib2R5DQo=",
+        "source/world/technology/": "dir",
+        "source/world/terms/": "dir"
+      },
+      "after": {
+        "alignment/": "dir",
+        "alignment/CONTEXT.md": "IyBBdXRob3JlZCBjb250ZXh0DQpLZWVwIHRoaXMgZXhhY3QgbGFuZ3VhZ2UuDQo=",
+        "alignment/docs/": "dir",
+        "alignment/docs/adr/": "dir",
+        "alignment/docs/agents/": "dir",
+        "alignment/docs/agents/narrative-domain.md": "IyBBdXRob3JlZCBkb21haW4KTm8gYXV0b21hdGljIHJldmlzaW9ucy4K",
+        "alignment/docs/agents/narrative-workflow.md": "IyBBdXRob3JlZCB3b3JrZmxvdwpDdXN0b20gc3RvcmFnZSBydWxlcy4K",
+        "source/": "dir",
+        "source/AGENTS.md": "IyBBdXRob3JlZCBpbnN0cnVjdGlvbnMKS2VlcC4K",
+        "source/characters/": "dir",
+        "source/characters/1.md": "LS0tCmlkOiBjaGFyYWN0ZXIuZXhhbXBsZS0xCmtpbmQ6IGNoYXJhY3RlcgpuYW1lOiBFeGFtcGxlCnN0YXR1czogZHJhZnQKY2Fub246IG9yaWdpbmFsCmVyYTogcmVkCmV4dHJhOiA5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTkKLS0tCkF1dGhvcmVkIHNwZWNpYWxpc3QgYm9keQo=",
+        "source/characters/2.md": "LS0tCnNjaGVtYVZlcnNpb246IGNoYXJhY3Rlci1yZWNvcmQvdjIKaWQ6IGNoYXJhY3Rlci5leGFtcGxlLTIKa2luZDogY2hhcmFjdGVyCm5hbWU6IEV4YW1wbGUKc3RhdHVzOiBkcmFmdApjYW5vbjogb3JpZ2luYWwKZXJhOiByZWQKZXh0cmE6IDk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OQotLS0KQXV0aG9yZWQgc3BlY2lhbGlzdCBib2R5Cg==",
+        "source/stories/": "dir",
+        "source/stories/opaque.bin": "AP8K",
+        "source/stories/prose-0.md": "LS0tCgotLS0KIyBPcmRpbmFyeSBwcm9zZQo=",
+        "source/stories/prose-1.md": "LS0tCmZhbHNlCi0tLQojIE9yZGluYXJ5IHByb3NlCg==",
+        "source/stories/prose-2.md": "LS0tCjQyCi0tLQojIE9yZGluYXJ5IHByb3NlCg==",
+        "source/stories/prose-3.md": "LS0tCi0gYQotIGIKLS0tCiMgT3JkaW5hcnkgcHJvc2UK",
+        "source/stories/prose-4.md": "LS0tCnRpdGxlOiBOb3Rlcwp0YWdzOiBbZHJhZnRdCi0tLQojIE9yZGluYXJ5IHByb3NlCg==",
+        "source/timeline/": "dir",
+        "source/world/": "dir",
+        "source/world/factions/": "dir",
+        "source/world/factions/1.md": "LS0tCmlkOiBmYWN0aW9uLmV4YW1wbGUtMQpraW5kOiBmYWN0aW9uCm5hbWU6IEV4YW1wbGUKc3RhdHVzOiBkcmFmdApjYW5vbjogb3JpZ2luYWwKZXJhOiByZWQKZXh0cmE6IDk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OQotLS0KQXV0aG9yZWQgc3BlY2lhbGlzdCBib2R5Cg==",
+        "source/world/factions/2.md": "LS0tCnNjaGVtYVZlcnNpb246IGZhY3Rpb24tcmVjb3JkL3YyCmlkOiBmYWN0aW9uLmV4YW1wbGUtMgpraW5kOiBmYWN0aW9uCm5hbWU6IEV4YW1wbGUKc3RhdHVzOiBkcmFmdApjYW5vbjogb3JpZ2luYWwKZXJhOiByZWQKZXh0cmE6IDk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OQotLS0KQXV0aG9yZWQgc3BlY2lhbGlzdCBib2R5Cg==",
+        "source/world/history/": "dir",
+        "source/world/places/": "dir",
+        "source/world/places/current.md": "LS0tCnNjaGVtYVZlcnNpb246IG5hcnJhdGl2ZS1mYWNldC92MQppZDogcGxhY2UuY3VycmVudAp0eXBlOiBwbGFjZQpuYW1lOiBIYXJib3IKc3RhdHVzOiBhY3RpdmUKY2Fub246IG9yaWdpbmFsCmVyYTogcmVkCmV4dGVuc2lvbjogOTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5Ci0tLQpDdXJyZW50IGNvbW1vbiBib2R5Cg==",
+        "source/world/places/legacy.md": "LS0tCmlkOiBwbGFjZS5oYXJib3IKdHlwZTogcGxhY2UKbmFtZTogSGFyYm9yCnN0YXR1czogYWN0aXZlCmNhbm9uOiBvcmlnaW5hbAplcmE6IHJlZApleHRlbnNpb246IDk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OQotLS0KTGVnYWN5IGNvbW1vbiBib2R5DQo=",
+        "source/world/technology/": "dir",
+        "source/world/terms/": "dir"
+      },
+      "contracts": [
+        {
+          "path": "/tmp/narrative-review-0025-C0O8SN/source/characters/2.md",
+          "contract": "character-record/v2"
+        },
+        {
+          "path": "/tmp/narrative-review-0025-C0O8SN/source/characters/1.md",
+          "contract": "character-record/v1"
+        },
+        {
+          "path": "/tmp/narrative-review-0025-C0O8SN/source/world/places/current.md",
+          "contract": "narrative-facet/v1"
+        },
+        {
+          "path": "/tmp/narrative-review-0025-C0O8SN/source/world/places/legacy.md",
+          "contract": "narrative-facet/v1"
+        },
+        {
+          "path": "/tmp/narrative-review-0025-C0O8SN/source/world/factions/2.md",
+          "contract": "faction-record/v2"
+        },
+        {
+          "path": "/tmp/narrative-review-0025-C0O8SN/source/world/factions/1.md",
+          "contract": "faction-record/v1"
+        }
+      ]
+    },
+    {
+      "name": "unchanged refusal 0",
+      "before": {
+        "world/": "dir",
+        "world/places/": "dir",
+        "world/places/refused.md": "LS0tCnNjaGVtYVZlcnNpb246IG5hcnJhdGl2ZS1mYWNldC92OTkKaWQ6IHBsYWNlLmhhcmJvcgp0eXBlOiBwbGFjZQpuYW1lOiBIYXJib3IKc3RhdHVzOiBhY3RpdmUKY2Fub246IG9yaWdpbmFsCmVyYTogcmVkCmV4dGVuc2lvbjogOTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5Ci0tLQpVbmNoYW5nZWQK"
+      },
+      "after": {
+        "world/": "dir",
+        "world/places/": "dir",
+        "world/places/refused.md": "LS0tCnNjaGVtYVZlcnNpb246IG5hcnJhdGl2ZS1mYWNldC92OTkKaWQ6IHBsYWNlLmhhcmJvcgp0eXBlOiBwbGFjZQpuYW1lOiBIYXJib3IKc3RhdHVzOiBhY3RpdmUKY2Fub246IG9yaWdpbmFsCmVyYTogcmVkCmV4dGVuc2lvbjogOTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5Ci0tLQpVbmNoYW5nZWQK"
+      }
+    },
+    {
+      "name": "unchanged refusal 1",
+      "before": {
+        "world/": "dir",
+        "world/places/": "dir",
+        "world/places/refused.md": "LS0tCnNjaGVtYVZlcnNpb246IG51bGwKaWQ6IHBsYWNlLmhhcmJvcgp0eXBlOiBwbGFjZQpuYW1lOiBIYXJib3IKc3RhdHVzOiBhY3RpdmUKY2Fub246IG9yaWdpbmFsCmVyYTogcmVkCmV4dGVuc2lvbjogOTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5Ci0tLQpVbmNoYW5nZWQK"
+      },
+      "after": {
+        "world/": "dir",
+        "world/places/": "dir",
+        "world/places/refused.md": "LS0tCnNjaGVtYVZlcnNpb246IG51bGwKaWQ6IHBsYWNlLmhhcmJvcgp0eXBlOiBwbGFjZQpuYW1lOiBIYXJib3IKc3RhdHVzOiBhY3RpdmUKY2Fub246IG9yaWdpbmFsCmVyYTogcmVkCmV4dGVuc2lvbjogOTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5Ci0tLQpVbmNoYW5nZWQK"
+      }
+    },
+    {
+      "name": "unchanged refusal 2",
+      "before": {
+        "world/": "dir",
+        "world/places/": "dir",
+        "world/places/refused.md": "LS0tCnNjaGVtYTogbmFycmF0aXZlLWZhY2V0L3YxCmlkOiBwbGFjZS5oYXJib3IKdHlwZTogcGxhY2UKbmFtZTogSGFyYm9yCnN0YXR1czogYWN0aXZlCmNhbm9uOiBvcmlnaW5hbAplcmE6IHJlZApleHRlbnNpb246IDk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OQotLS0KVW5jaGFuZ2VkCg=="
+      },
+      "after": {
+        "world/": "dir",
+        "world/places/": "dir",
+        "world/places/refused.md": "LS0tCnNjaGVtYTogbmFycmF0aXZlLWZhY2V0L3YxCmlkOiBwbGFjZS5oYXJib3IKdHlwZTogcGxhY2UKbmFtZTogSGFyYm9yCnN0YXR1czogYWN0aXZlCmNhbm9uOiBvcmlnaW5hbAplcmE6IHJlZApleHRlbnNpb246IDk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OQotLS0KVW5jaGFuZ2VkCg=="
+      }
+    },
+    {
+      "name": "unchanged refusal 3",
+      "before": {
+        "world/": "dir",
+        "world/places/": "dir",
+        "world/places/refused.md": "LS0tCmlkOiBwbGFjZS5oYXJib3IKdHlwZTogcGxhY2UKbmFtZTogSGFyYm9yCnN0YXR1czogYWN0aXZlCmNhbm9uOiBvcmlnaW5hbAplcmE6IHJlZApleHRlbnNpb246IDk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OQppZDogcGxhY2UuZHVwbGljYXRlCi0tLQpVbmNoYW5nZWQK"
+      },
+      "after": {
+        "world/": "dir",
+        "world/places/": "dir",
+        "world/places/refused.md": "LS0tCmlkOiBwbGFjZS5oYXJib3IKdHlwZTogcGxhY2UKbmFtZTogSGFyYm9yCnN0YXR1czogYWN0aXZlCmNhbm9uOiBvcmlnaW5hbAplcmE6IHJlZApleHRlbnNpb246IDk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OQppZDogcGxhY2UuZHVwbGljYXRlCi0tLQpVbmNoYW5nZWQK"
+      }
+    },
+    {
+      "name": "unchanged refusal 4",
+      "before": {
+        "world/": "dir",
+        "world/places/": "dir",
+        "world/places/refused.md": "LS0tCmlkOiBwbGFjZS51bnNhZmUKdHlwZTogcGxhY2UKLS0tClVuY2hhbmdlZAo="
+      },
+      "after": {
+        "world/": "dir",
+        "world/places/": "dir",
+        "world/places/refused.md": "LS0tCmlkOiBwbGFjZS51bnNhZmUKdHlwZTogcGxhY2UKLS0tClVuY2hhbmdlZAo="
+      }
+    },
+    {
+      "name": "unsupported conversion and role-collision refuse without mutation",
+      "before": {},
+      "after": {}
+    }
+  ],
+  "fixtures_removed": true
+}

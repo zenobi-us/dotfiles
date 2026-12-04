@@ -1,0 +1,45 @@
+[
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "test",
+      "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.test.ts"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch",
+    "exit_code": 1,
+    "stdout": "bun test v1.4.4 (38afee6c8)\n",
+    "stderr": "\nmise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.test.ts:\n24 | const common = \"id: place.harbor\\ntype: place\\nname: Harbor\\nstatus: active\\ncanon: original\\nera: red\\nextension: 999999999999999999999999999999\\n\";\n25 | \n26 | test(\"setup creates anchors; reopen and repeated setup preserve authored bytes\", async () => {\n27 |   const root = await mkdtemp(join(tmpdir(), \"narrative-workspace-\"));\n28 |   try {\n29 |     expect(run(\"setup\", root).exitCode).toBe(0);\n                                             ^\nerror: expect(received).toBe(expected)\n\nExpected: 0\nReceived: 1\n\n      at <anonymous> (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.test.ts:29:41)\n(fail) setup creates anchors; reopen and repeated setup preserve authored bytes [378.64ms]\n51 |         await writeFile(join(root, owner === \"character\" ? \"characters\" : \"world/factions\", `${version}.md`), `---\\n${identity}id: ${owner}.example-${version}\\nkind: ${owner}\\nname: Example\\nstatus: draft\\ncanon: original\\nera: red\\nextension: 999999999999999999999999999999\\n---\\nAuthored body\\n`);\n52 |       }\n53 |     }\n54 |     const before = await snapshot(root);\n55 |     const result = run(\"reopen\", root);\n56 |     expect(result.exitCode).toBe(0);\n                                 ^\nerror: expect(received).toBe(expected)\n\nExpected: 0\nReceived: 1\n\n      at <anonymous> (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.test.ts:56:29)\n(fail) current common and every accepted specialist historical/current reader preserve bytes [375.46ms]\n(pass) unknown identity, conflicting identity, malformed metadata and unsafe conversion refuse before setup writes [4765.63ms]\n79 |   const root = await mkdtemp(join(tmpdir(), \"narrative-layout-\"));\n80 |   try {\n81 |     await mkdir(join(root, \"cast\"));\n82 |     await writeFile(join(root, \"layout.json\"), JSON.stringify({ characters: \"cast\", \"docs/agents/narrative-domain.md\": \"domain.md\" }));\n83 |     await writeFile(join(root, \"domain.md\"), \"Authored domain at a custom path\\n\");\n84 |     expect(run(\"setup\", root, [join(root, \"layout.json\")]).exitCode).toBe(0);\n                                                                          ^\nerror: expect(received).toBe(expected)\n\nExpected: 0\nReceived: 1\n\n      at <anonymous> (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.test.ts:84:70)\n(fail) explicit existing layout preserves authored anchors and avoids duplicate default locations [368.60ms]\n(pass) conflicting destination roles refuse setup and reopen without changing either root [9604.99ms]\n130 |     await mkdir(join(root, \"cast/places\"), { recursive: true });\n131 |     await writeFile(join(root, \"cast/places/harbor.md\"), `---\\n${common}---\\nHarbor\\n`);\n132 |     const layout = join(root, \"layout.json\");\n133 |     await writeFile(layout, JSON.stringify({ characters: \"cast\", stories: \"cast\", \"world/places\": \"cast/places\" }));\n134 |     const result = run(\"setup\", root, [layout]);\n135 |     expect(result.exitCode).toBe(0);\n                                  ^\nerror: expect(received).toBe(expected)\n\nExpected: 0\nReceived: 1\n\n      at <anonymous> (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.test.ts:135:29)\n(fail) shared and nested facet directories read each record once [371.11ms]\n147 |     await writeFile(join(root, \"stories/empty.md\"), \"---\\n---\\n# Notes\\n\");\n148 |     for (const [index, metadata] of [\"\", \"\\n\", \"Notes\", \"false\", \"42\", \"- note\\n- another\", \"title: Notes\\ntags: [draft]\"].entries()) {\n149 |       await writeFile(join(root, \"stories\", `${index}.md`), `---\\n${metadata}\\n---\\n# Notes\\n`);\n150 |     }\n151 |     const before = await snapshot(root);\n152 |     expect(run(\"reopen\", root).exitCode).toBe(0);\n                                               ^\nerror: expect(received).toBe(expected)\n\nExpected: 0\nReceived: 1\n\n      at <anonymous> (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.test.ts:152:42)\n(fail) ordinary prose with empty, scalar, sequence or unrelated metadata stays exempt [372.84ms]\n\n 2 pass\n 5 fail\n 82 expect() calls\nRan 7 tests across 1 file. [16.28s]\n"
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-30-narrative-workspace/artifacts/evidence/review-start-0024/integration-smoke.mjs"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch",
+    "exit_code": 0,
+    "stdout": "Actual setup created the missing domain anchor; setup and reopen preserved authored context and domain bytes.\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+      "validate",
+      "--skill",
+      "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "error: Cannot find module '@crustjs/core@^0.0.19' from '/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch/mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts'\n\nBun v1.4.4 (Linux x64)\n"
+  }
+]

@@ -1,0 +1,75 @@
+{
+  "entry": {
+    "clean": true,
+    "commit": "639e4eac1b89298ce9820627e4aa05b9df0f9ced",
+    "tree": "112f4443e429ebc5f42be131264418684eabab0e"
+  },
+  "checks": [
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "--path-format=absolute",
+        "--git-common-dir"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch",
+      "exit_code": 0,
+      "stdout": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/.git\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+        "rev-parse",
+        "--path-format=absolute",
+        "--git-common-dir"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch",
+      "exit_code": 0,
+      "stdout": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/.git\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "merge-base",
+        "--is-ancestor",
+        "89a50ca2e49167a96b302497d1a52da03020a6f0",
+        "639e4eac1b89298ce9820627e4aa05b9df0f9ced"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--name-only",
+        "a6f7bb1d2ba05a5dc8cbb8626bd4eb4ec9f785d0",
+        "639e4eac1b89298ce9820627e4aa05b9df0f9ced"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "log",
+        "--oneline",
+        "58ad6e16c4c659d6b852e67a5ab89de953cfa9e2..89a50ca2e49167a96b302497d1a52da03020a6f0",
+        "--",
+        "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch",
+      "exit_code": 0,
+      "stdout": "89a50ca2 fix: skill-contract-manifests-30-narrative-workspace\nd555cd3a docs: skill-contract-manifests-30-narrative-workspace\n1e338a28 fix: skill-contract-manifests-30-narrative-workspace\n37f3d4cf feat: skill-contract-manifests-30-narrative-workspace\n",
+      "stderr": ""
+    }
+  ]
+}
