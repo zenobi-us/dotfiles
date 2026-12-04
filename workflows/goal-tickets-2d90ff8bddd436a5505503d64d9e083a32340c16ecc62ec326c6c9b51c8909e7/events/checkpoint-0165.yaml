@@ -1,0 +1,49 @@
+{
+  "schemaVersion": "worktree-goal/v2",
+  "run_id": "manifests-blockers-20261203-01a236ca",
+  "repository": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+  "workflow": {
+    "store": "repository",
+    "root": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7"
+  },
+  "initiative_ref": null,
+  "frozen_ticket_refs": [
+    "tracker/tickets/skill-contract-manifests-20-godot-session-decision.md",
+    "tracker/tickets/skill-contract-manifests-26-canon-records.md",
+    "tracker/tickets/skill-contract-manifests-27-character-records.md",
+    "tracker/tickets/skill-contract-manifests-28-continuity-records.md",
+    "tracker/tickets/skill-contract-manifests-29-faction-records.md",
+    "tracker/tickets/skill-contract-manifests-30-narrative-workspace.md",
+    "tracker/tickets/skill-contract-manifests-31-story-records.md",
+    "tracker/tickets/skill-contract-manifests-32-world-records.md",
+    "tracker/tickets/skill-contract-manifests-33-cleanup-records.md",
+    "tracker/tickets/skill-contract-manifests-34-pr-results.md",
+    "tracker/tickets/skill-contract-manifests-35-release-metadata.md",
+    "tracker/tickets/skill-contract-manifests-36-comfy-director.md",
+    "tracker/tickets/skill-contract-manifests-37-cloudflare-interchange.md",
+    "tracker/tickets/skill-contract-manifests-38-research-records.md"
+  ],
+  "coordinator": {
+    "session_id": "01a236ca-b378-7465-966c-27e5714167fc",
+    "muxer": "herdr-app",
+    "pane_id": "t369",
+    "agent": "omp"
+  },
+  "event_id": "checkpoint-0165",
+  "parent_event": "checkpoint-0164",
+  "kind": "checkpoint",
+  "created_at": "2026-12-04T12:32:11.576Z",
+  "ticket_ref": "tracker/tickets/skill-contract-manifests-26-canon-records.md",
+  "status": "completed",
+  "summary": "Reconciled six stale acceptance checkboxes with immutable SUCCESS review, unchanged current canon owner tree, completed terminal finish and remotely reachable accepted integration. Presentation only: no new phase/claim, backend state change, source edit or integration. Dispatch accounting and one-owned-ticket limit unchanged.",
+  "outputs": [
+    {
+      "kind": "artifact",
+      "ref": "workflows/skill-contract-manifests-26-canon-records/artifacts/evidence/goal-checklist-reconciliation/verification.json",
+      "sha256": "3789c159d4b9a93aeaf103edea2375bee095b02b3bae650fa72277959d5fceff",
+      "bytes": 3160,
+      "media_type": "application/json"
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "classification": "Tracker presentation only; no new phase, source change, reintegration, claim or backend status change",
+  "ticket_ref": "tracker/tickets/skill-contract-manifests-26-canon-records.md",
+  "terminal_mode": "complete",
+  "blockers": [],
+  "review_ref": "workflows/skill-contract-manifests-26-canon-records/events/review-0011.yaml",
+  "review_artifact": "workflows/skill-contract-manifests-26-canon-records/artifacts/reviews/review-review-0011.md",
+  "reviewed_commit": "394a4d98d2a170db1c884c145d4d8bd8d5362b64",
+  "reviewed_tree": "58f29cf94623c4c3902f570a388a2c62f06fceb1",
+  "finish_ref": "workflows/skill-contract-manifests-26-canon-records/events/finish-complete-0020.yaml",
+  "current_owner_matches_reviewed_tree": {
+    "argv": [
+      "git",
+      "rev-parse",
+      "394a4d98d2a170db1c884c145d4d8bd8d5362b64:mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward",
+      "HEAD:mise/conf.d/devtools-agent/bundles/writing/skills/fictional/canon-steward"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "stdout": "e948a174b65f5b71b0e1d9a5b00b44db44a04b0c\ne948a174b65f5b71b0e1d9a5b00b44db44a04b0c\n",
+    "stderr": "",
+    "exit_code": 0
+  },
+  "remote_integration_ancestry": {
+    "argv": [
+      "git",
+      "merge-base",
+      "--is-ancestor",
+      "8339c81c3aa15d77279cc1c5dc83fd7d6f45a77d",
+      "origin/master"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "stdout": "",
+    "stderr": "",
+    "exit_code": 0
+  },
+  "checkboxes_before": [
+    {
+      "type": "Text",
+      "value": "false"
+    },
+    {
+      "type": "Text",
+      "value": "false"
+    },
+    {
+      "type": "Text",
+      "value": "false"
+    },
+    {
+      "type": "Text",
+      "value": "false"
+    },
+    {
+      "type": "Text",
+      "value": "false"
+    },
+    {
+      "type": "Text",
+      "value": "false"
+    }
+  ],
+  "checkboxes_after": [
+    {
+      "type": "Text",
+      "value": "true"
+    },
+    {
+      "type": "Text",
+      "value": "true"
+    },
+    {
+      "type": "Text",
+      "value": "true"
+    },
+    {
+      "type": "Text",
+      "value": "true"
+    },
+    {
+      "type": "Text",
+      "value": "true"
+    },
+    {
+      "type": "Text",
+      "value": "true"
+    }
+  ],
+  "mutation": {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "mq",
+      "--allow-http-import",
+      "-I",
+      "raw",
+      "-F",
+      "raw",
+      "import \"github.com/harehare/okf.mq\" | replace(., \"- [ ] \", \"- [x] \")",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/tracker/tickets/skill-contract-manifests-26-canon-records.md",
+      "--atomic-output",
+      "always",
+      "-o",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/tracker/tickets/skill-contract-manifests-26-canon-records.md"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "stdout": "",
+    "stderr": "",
+    "exit_code": 0
+  },
+  "acceptance_coverage_ref": "workflows/skill-contract-manifests-26-canon-records/artifacts/reviews/review-review-0011.md#original-acceptance-coverage",
+  "new_runtime_checks_claimed": false
+}

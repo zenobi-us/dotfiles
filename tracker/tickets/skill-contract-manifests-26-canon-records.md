@@ -18,12 +18,12 @@ Implement this owner-specific slice under the existing initiative. Preserve its 
 
 ## Acceptance criteria
 
-- [ ] Identify actual consumed source-record fields, canon layers, uncertainty markers, citations, and conflict rules. Separate free-form commentary.
-- [ ] Define applicable authoritative contracts and validators and connect producers and consumers through manifest references.
-- [ ] Preserve attribution, source boundaries, uncertainty, authored interpretations, and supported historical records during authorised mutation.
-- [ ] Exercise an actual source-record and conflict-check workflow. Show that unsupported or lossy conversion preserves original records.
-- [ ] Declare actual produced and accepted contracts independently. Resolve every declaration through the public manifest validator. Do not invent a competing shared or external definition.
-- [ ] Update the owning guidance and examples with the delivered behaviour. Keep ordinary prose and opaque assets exempt unless actual consumers rely on their structure.
+- [x] Identify actual consumed source-record fields, canon layers, uncertainty markers, citations, and conflict rules. Separate free-form commentary.
+- [x] Define applicable authoritative contracts and validators and connect producers and consumers through manifest references.
+- [x] Preserve attribution, source boundaries, uncertainty, authored interpretations, and supported historical records during authorised mutation.
+- [x] Exercise an actual source-record and conflict-check workflow. Show that unsupported or lossy conversion preserves original records.
+- [x] Declare actual produced and accepted contracts independently. Resolve every declaration through the public manifest validator. Do not invent a competing shared or external definition.
+- [x] Update the owning guidance and examples with the delivered behaviour. Keep ordinary prose and opaque assets exempt unless actual consumers rely on their structure.
 
 ## Scope boundaries
 
