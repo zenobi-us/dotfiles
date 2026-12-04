@@ -65,3 +65,7 @@ The metadata resolution candidate is `558a75ea5a5e2e84fe309a1df6644dfc03448b36`,
 Verdict: SUCCESS. Reviewed commit: `558a75ea5a5e2e84fe309a1df6644dfc03448b36`. Reviewed tree: `027d59d034f6597db00ff49d6e61abe5dbb8e38d`. Timestamp: 2026-12-04T13:54:57.633Z.
 
 [Immutable review](../../workflows/skill-contract-manifests-37-cloudflare-interchange/artifacts/reviews/review-review-0019.md).
+
+### Published integration
+
+The approved source `558a75ea5a5e2e84fe309a1df6644dfc03448b36` passed [independent review review-0019](../../workflows/skill-contract-manifests-37-cloudflare-interchange/artifacts/reviews/review-review-0019.md). Squash `57d5d9e348c3bb27f4e0ed5640175ddde51447ad` passed all seven candidate-bound validation rows and is published to origin/master. [Publication checkpoint](../../workflows/skill-contract-manifests-37-cloudflare-interchange/events/finish-pushed-0024.yaml) records the boundary. Named cleanup remains pending.
