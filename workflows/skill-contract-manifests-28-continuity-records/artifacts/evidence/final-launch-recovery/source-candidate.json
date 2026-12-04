@@ -1,0 +1,53 @@
+{
+  "original": {
+    "action": "created",
+    "branch": "feature/skill-contract-manifests-28-continuity-records",
+    "path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-28-continuity-records",
+    "created_branch": true,
+    "base_branch": "30d4c1a1aa4832a49b2be63f644119235809ca56"
+  },
+  "candidate": {
+    "worktree": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-28-continuity-records-final-launch",
+    "branch": "resolution/skill-contract-manifests-28-continuity-records-final-launch",
+    "base_branch": "master",
+    "commit": "8d35c7bf11693d09f5063089bae01ac58a3b3cd6",
+    "tree": "6596bb06ae6fcf9ff8e6788768c49bed26214978"
+  },
+  "accepted_base": "b53515fd32ab0fab48594a9cb820e66ca21624a0",
+  "tree_equals_published_base": true,
+  "original_source_ancestor": true,
+  "merge_observation": {
+    "argv": [
+      "git",
+      "merge",
+      "--no-commit",
+      "--no-ff",
+      "b53515fd32ab0fab48594a9cb820e66ca21624a0"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-28-continuity-records-final-launch",
+    "stdout": "Auto-merging mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json\nCONFLICT (content): Merge conflict in mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json\nAuto-merging mise/conf.d/devtools-agent/bundles/writing/.claude-plugin/plugin.json\nCONFLICT (content): Merge conflict in mise/conf.d/devtools-agent/bundles/writing/.claude-plugin/plugin.json\nAutomatic merge failed; fix conflicts and then commit the result.\n",
+    "stderr": "Recorded preimage for 'mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json'\nRecorded preimage for 'mise/conf.d/devtools-agent/bundles/writing/.claude-plugin/plugin.json'\n",
+    "exit_code": 1
+  },
+  "resolution": "Both writing metadata conflicts select the published 0.1.15. No source-content change or runtime fix was made.",
+  "commit": {
+    "argv": [
+      "git",
+      "commit",
+      "-m",
+      "chore(skill-contract-manifests-28-continuity-records): align retained source with published integration base"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-28-continuity-records-final-launch",
+    "stdout": "[resolution/skill-contract-manifests-28-continuity-records-final-launch 8d35c7bf] chore(skill-contract-manifests-28-continuity-records): align retained source with published integration base\n",
+    "stderr": "  files - Fetching git status\n  files - Fetching staged files\n  files - Fetching staged files (1537 files)\n✔ files - Fetching staged files (1537 files)\n❯ bundle-versions\n  bundle-versions – 1536 files –  – mise run checks:agent-bundle-versions -- fix --staged\n  bundle-versions – [checks:agent-bundle-versions] $ /run/media/zenobius/Store/Projects/Mine/Github…\n✔ bundle-versions\nRecorded resolution for 'mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json'.\nRecorded resolution for 'mise/conf.d/devtools-agent/bundles/writing/.claude-plugin/plugin.json'.\n",
+    "exit_code": 0
+  },
+  "dependency_context": "An empty ignored node_modules directory models the actual combined checkout dependency-tree presence. The temporary symlink was removed because Git does not ignore directory-pattern symlinks. No root dependency content was changed.",
+  "failure_evidence": {
+    "kind": "artifact",
+    "ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/artifacts/evidence/final-verification/continuity-launch-diagnosis.json",
+    "sha256": "c03654ba8d19588088b9addb139b1339762c047e6984cd96c0cc05fc14054299",
+    "bytes": 9708,
+    "media_type": "application/json"
+  }
+}
