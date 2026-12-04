@@ -1,0 +1,131 @@
+{
+  "remote": {
+    "argv": [
+      "git",
+      "ls-remote",
+      "--heads",
+      "origin",
+      "master"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "stdout": "28d4f4a7cfb00151f9669c0cf6746491952d4837\trefs/heads/master\n",
+    "stderr": "",
+    "exit_code": 0
+  },
+  "ancestry": [
+    {
+      "argv": [
+        "git",
+        "merge-base",
+        "--is-ancestor",
+        "7d74e5d563613099a0ac0cb7dc7c1e4548500db8",
+        "28d4f4a7cfb00151f9669c0cf6746491952d4837"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "stdout": "",
+      "stderr": "",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "git",
+        "merge-base",
+        "--is-ancestor",
+        "3f726700630e3916429811ebee147a0d7a10f567",
+        "28d4f4a7cfb00151f9669c0cf6746491952d4837"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "stdout": "",
+      "stderr": "",
+      "exit_code": 0
+    }
+  ],
+  "retained_review": {
+    "argv": [
+      "git",
+      "rev-parse",
+      "refs/worktree-reviews/49ac8283dcd273f2e52e2cb72b3f8cf7179840ee"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "stdout": "49ac8283dcd273f2e52e2cb72b3f8cf7179840ee\n",
+    "stderr": "",
+    "exit_code": 0
+  },
+  "initial_bypassed_shebang_probe": {
+    "argv": [
+      "bun",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/router.ts",
+      "read",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/examples/current-place.md"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "stdout": "",
+    "stderr": "error: Cannot find package 'ajv@8.17.1' from '/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/records.ts'\n\nBun v1.4.4 (Linux x64)\n",
+    "exit_code": 1
+  },
+  "diagnosis": "Bare bun bypassed the configured mise x -- bun --install=fallback shebang; actual documented executable passed without any source or environment change.",
+  "post_cleanup_configured_owning_operation": {
+    "argv": [
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/router.ts",
+      "read",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/examples/current-place.md"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "stdout": "{\n  \"contract\": \"narrative-facet/v1\",\n  \"id\": \"place.grayline-district\",\n  \"type\": \"place\",\n  \"metadataYaml\": \"schemaVersion: narrative-facet/v1\\nid: place.grayline-district\\ntype: place\\nname: Grayline District\\nstatus: draft\\ncanon: original\\nera: red\\nsource: source.grayline-notes\",\n  \"body\": \"# Grayline District\\n\\nThe transit authority controls the bridge. Residents depend on water deliveries.\\nA blockade forces a choice between debt and a dangerous river crossing.\\n\\nSee [the water board](../factions/water-board.md). Source: source.grayline-notes, page 4.\\n\"\n}\n",
+    "stderr": "",
+    "exit_code": 0
+  },
+  "preserved_user_state": [
+    {
+      "path": "mise/conf.d/devtools-omp/config.yml",
+      "sha256": "9932e3c6478f74524006bf23d18072479ff9f8a04869a4eae2d1528e453cfa13",
+      "bytes": 2164
+    },
+    {
+      "path": "mise/conf.d/devtools-herdrapp/app/preferences/settings.json",
+      "sha256": "e2d654537bfb61236731d152a89b3d6f38fdb8d33e7ed630d5747b88edf8eda9",
+      "bytes": 241
+    },
+    {
+      "path": "workflows/skill-contract-manifests-30-narrative-workspace/artifacts/evidence/fix-0008/outcome.json",
+      "sha256": "01023104c40a50c61ab5870e8e930cc79e482f11bc2d681f0a56ef2f4b2c1ca8",
+      "bytes": 4228
+    },
+    {
+      "path": "workflows/skill-contract-manifests-30-narrative-workspace/artifacts/evidence/fix-0008/phase-context.json",
+      "sha256": "a441d1a688368b966e5b0bf12951b6fb1bb75f39665ed74a2e35e8a3138c7d21",
+      "bytes": 1208
+    },
+    {
+      "path": "workflows/skill-contract-manifests-30-narrative-workspace/artifacts/evidence/review-0005/outcome.json",
+      "sha256": "0a635a6d35f9c24b3d15c20b1536ef5d24b67d6fc981899e65684d20c2a8d902",
+      "bytes": 11330
+    },
+    {
+      "path": "workflows/skill-contract-manifests-30-narrative-workspace/artifacts/evidence/review-0005/phase-context.json",
+      "sha256": "af07e5efad0d5fea71766974bbd013ac7fe8a2190931f77fe3c9bf2268cc7e88",
+      "bytes": 1331
+    },
+    {
+      "path": "workflows/skill-contract-manifests-30-narrative-workspace/artifacts/evidence/review-0005/spec-prompt.txt",
+      "sha256": "75ec355604747e074220bd5e4922f157a582de54ef585687c05b27b5a5cf6ee2",
+      "bytes": 17154
+    },
+    {
+      "path": "workflows/skill-contract-manifests-30-narrative-workspace/artifacts/evidence/review-0005/standards-prompt.txt",
+      "sha256": "82e1904f9bc493ae155fdb8b1e69fd786457d7cacd4602528f3d61466fa4ca2a",
+      "bytes": 17654
+    },
+    {
+      "path": "workflows/skill-contract-manifests-30-narrative-workspace/projections/latest-status.md",
+      "sha256": "d73a444e163bb902328ea5ca17f5f983a80b98fbea88f6076d140dbe9353fd29",
+      "bytes": 323
+    },
+    {
+      "path": "workflows/skill-contract-manifests-31-story-records/artifacts/evidence/review-0005/owner-request-provenance.json",
+      "sha256": "46aacd5c41af8aab46edf59d6b6dcbbcdebb123f262c1b77690c5a41cc4034a4",
+      "bytes": 63156
+    }
+  ],
+  "all_ten_files_equal_to_preintegration": true
+}

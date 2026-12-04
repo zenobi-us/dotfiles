@@ -1,0 +1,97 @@
+{
+  "strategy": "Read-only cleanup eligibility; native Worktrunk removal with --no-hooks to avoid the global port-kill hook.",
+  "initial_human_inspection": {
+    "argv": [
+      "/home/zenobius/.omp/agent/bundles/developer/skills/git/cleanup-merged/scripts/cleanup-merged.ts",
+      "list",
+      "--min-age=0s"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "stdout": "remove  feature/skill-contract-manifests-32-world-records  /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records  (all changes in master)\nremove  integration/9c880488-aad0-4092-8c65-6f957211b710  /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-9c880488-aad0-4092-8c65-6f957211b710  (ancestor of master)\n",
+    "stderr": "",
+    "exit_code": 0
+  },
+  "initial_json_inspection": {
+    "argv": [
+      "/home/zenobius/.omp/agent/bundles/developer/skills/git/cleanup-merged/scripts/cleanup-merged.ts",
+      "list",
+      "--json",
+      "--min-age=0s"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "stdout": "{\n  \"repo\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles\",\n  \"target\": \"master\",\n  \"removable\": [\n    {\n      \"branch\": \"feature/skill-contract-manifests-32-world-records\",\n      \"branch_deleted\": true,\n      \"kind\": \"worktree\",\n      \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records\",\n      \"reason\": \"all changes in\",\n      \"target\": \"master\"\n    },\n    {\n      \"branch\": \"integration/9c880488-aad0-4092-8c65-6f957211b710\",\n      \"branch_deleted\": true,\n      \"kind\": \"worktree\",\n      \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-9c880488-aad0-4092-8c65-6f957211b710\",\n      \"reason\": \"ancestor of\",\n      \"target\": \"master\"\n    }\n  ],\n  \"kept\": []\n}\n",
+    "stderr": "",
+    "exit_code": 0
+  },
+  "commands": [
+    {
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/developer/skills/git/cleanup-merged/scripts/cleanup-merged.ts",
+        "list",
+        "--json",
+        "--min-age=0s"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "stdout": "{\n  \"repo\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles\",\n  \"target\": \"master\",\n  \"removable\": [\n    {\n      \"branch\": \"feature/skill-contract-manifests-32-world-records\",\n      \"branch_deleted\": true,\n      \"kind\": \"worktree\",\n      \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records\",\n      \"reason\": \"all changes in\",\n      \"target\": \"master\"\n    },\n    {\n      \"branch\": \"integration/9c880488-aad0-4092-8c65-6f957211b710\",\n      \"branch_deleted\": true,\n      \"kind\": \"worktree\",\n      \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-9c880488-aad0-4092-8c65-6f957211b710\",\n      \"reason\": \"ancestor of\",\n      \"target\": \"master\"\n    }\n  ],\n  \"kept\": []\n}\n",
+      "stderr": "",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "wt",
+        "-C",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+        "remove",
+        "feature/skill-contract-manifests-32-world-records",
+        "--foreground",
+        "--format=json",
+        "--no-hooks"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "stdout": "[\n  {\n    \"branch\": \"feature/skill-contract-manifests-32-world-records\",\n    \"branch_checked_out_at\": null,\n    \"branch_outcome\": \"deleted\",\n    \"kind\": \"worktree\",\n    \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records\"\n  }\n]\n",
+      "stderr": "◎ Removing feature/skill-contract-manifests-32-world-records worktree...\n✓ Removed feature/skill-contract-manifests-32-world-records worktree & branch (all changes in master, ⊂) (20,115 files · 450.7 MiB)\n",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/developer/skills/git/cleanup-merged/scripts/cleanup-merged.ts",
+        "list",
+        "--json",
+        "--min-age=0s"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "stdout": "{\n  \"repo\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles\",\n  \"target\": \"master\",\n  \"removable\": [\n    {\n      \"branch\": \"integration/9c880488-aad0-4092-8c65-6f957211b710\",\n      \"branch_deleted\": true,\n      \"kind\": \"worktree\",\n      \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-9c880488-aad0-4092-8c65-6f957211b710\",\n      \"reason\": \"ancestor of\",\n      \"target\": \"master\"\n    }\n  ],\n  \"kept\": []\n}\n",
+      "stderr": "",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "wt",
+        "-C",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+        "remove",
+        "integration/9c880488-aad0-4092-8c65-6f957211b710",
+        "--foreground",
+        "--format=json",
+        "--no-hooks"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "stdout": "[\n  {\n    \"branch\": \"integration/9c880488-aad0-4092-8c65-6f957211b710\",\n    \"branch_checked_out_at\": null,\n    \"branch_outcome\": \"deleted\",\n    \"kind\": \"worktree\",\n    \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-9c880488-aad0-4092-8c65-6f957211b710\"\n  }\n]\n",
+      "stderr": "◎ Removing integration/9c880488-aad0-4092-8c65-6f957211b710 worktree...\n✓ Removed integration/9c880488-aad0-4092-8c65-6f957211b710 worktree & branch (ancestor of master, ⊂) (20,157 files · 452.4 MiB)\n",
+      "exit_code": 0
+    }
+  ],
+  "removed": [
+    {
+      "branch": "feature/skill-contract-manifests-32-world-records",
+      "path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "branch_outcome": "deleted"
+    },
+    {
+      "branch": "integration/9c880488-aad0-4092-8c65-6f957211b710",
+      "path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-9c880488-aad0-4092-8c65-6f957211b710",
+      "branch_outcome": "deleted"
+    }
+  ],
+  "refused": []
+}
