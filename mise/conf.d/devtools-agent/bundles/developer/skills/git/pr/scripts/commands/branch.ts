@@ -3,6 +3,7 @@
  * from its parts. `pr.ts branch validate` and `pr.ts branch build` are the entry points.
  */
 import { captureResult, repoRoot } from "../core.ts";
+import { RESULT } from "../results.ts";
 
 export const TYPES = ["feat", "feature", "fix", "hotfix", "chore", "docs", "refactor", "perf", "test", "ci", "build", "style"];
 
@@ -19,6 +20,7 @@ export interface Parsed {
 }
 
 export interface Verdict extends Parsed {
+  schemaVersion: typeof RESULT.branch;
   branch: string;
   valid: boolean;
   errors: string[];
@@ -40,7 +42,7 @@ export function validate(branch: string, { requireTicket = false } = {}): Verdic
   const errors: string[] = [];
   const parsed = parse(branch);
 
-  if (!branch.trim()) return { branch, ...parsed, valid: false, errors: ["the branch name is empty"] };
+  if (!branch.trim()) return { schemaVersion: RESULT.branch, branch, ...parsed, valid: false, errors: ["the branch name is empty"] };
   if (RESERVED.includes(branch)) errors.push(`${branch} is a base branch, not a working branch`);
   if (/\.\.|[~^: \\?*[\]]|@\{|^-|\/$|\/\/|\.lock$/.test(branch)) errors.push("git rejects this name (see git check-ref-format)");
 
@@ -52,7 +54,7 @@ export function validate(branch: string, { requireTicket = false } = {}): Verdic
   if (parsed.slug === null) errors.push("the name needs a short description after the type");
   else if (!SLUG.test(parsed.slug)) errors.push(`"${parsed.slug}" must be lowercase words joined by single hyphens`);
 
-  return { branch, ...parsed, valid: errors.length === 0, errors };
+  return { schemaVersion: RESULT.branch, branch, ...parsed, valid: errors.length === 0, errors };
 }
 
 const kebab = (text: string): string =>

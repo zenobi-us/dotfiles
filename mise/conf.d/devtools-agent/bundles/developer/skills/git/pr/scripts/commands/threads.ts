@@ -7,6 +7,7 @@
  */
 import path from "node:path";
 import { captureResult, repoRoot, resolveCommand } from "../core.ts";
+import { assertResult, RESULT } from "../results.ts";
 
 const REPO_ROOT = repoRoot();
 const PAGE_SIZE = 100;
@@ -29,9 +30,22 @@ query(${QUERY_VARIABLES}) {
           path
           line
           comments(first: ${PAGE_SIZE}) {
+            pageInfo { hasNextPage endCursor }
             nodes { id databaseId body author { login } createdAt path line diffHunk }
           }
         }
+      }
+    }
+  }
+}`;
+
+const THREAD_COMMENTS_QUERY = `
+query($threadId: ID!, $cursor: String!) {
+  node(id: $threadId) {
+    ... on PullRequestReviewThread {
+      comments(first: ${PAGE_SIZE}, after: $cursor) {
+        pageInfo { hasNextPage endCursor }
+        nodes { body author { login } createdAt path line }
       }
     }
   }
@@ -193,6 +207,7 @@ export function summariseComments({
 }
 
 export interface ReviewState {
+  schemaVersion: typeof RESULT.reviews;
   prNumber: number;
   total: number;
   unresolved: number;
@@ -200,7 +215,9 @@ export interface ReviewState {
   comments: CommentItem[];
 }
 
-export function formatHuman({ prNumber, threads, comments = [] }: { prNumber: number; threads: Thread[]; comments?: CommentItem[] }): string {
+export function formatHuman(result: unknown): string {
+  assertResult(result, RESULT.reviews);
+  const { prNumber, threads, comments } = result;
   const unresolved = threads.filter((thread) => !thread.isResolved);
   const rows = threads.map((thread) => {
     const state = thread.isResolved ? "resolved" : "OPEN    ";
@@ -260,6 +277,7 @@ async function paginate(gh: string, { owner, repo, prNumber }: Target, query: st
   const nodes: any[] = [];
   let pullRequest: any = null;
   let cursor: string | null = null;
+  const seen = new Set<string>();
   do {
     const args = ["api", "graphql", "-f", `query=${query}`, "-f", `owner=${owner}`, "-f", `repo=${repo}`, "-F", `prNumber=${prNumber}`];
     if (cursor) args.push("-f", `cursor=${cursor}`);
@@ -268,7 +286,12 @@ async function paginate(gh: string, { owner, repo, prNumber }: Target, query: st
     const block = pullRequest?.[connection];
     if (!block) throw new Error(`no ${connection} in the response for PR #${prNumber}`);
     nodes.push(...(block.nodes ?? []));
-    cursor = block.pageInfo?.hasNextPage ? block.pageInfo.endCursor : null;
+    const next = block.pageInfo?.hasNextPage ? block.pageInfo.endCursor : null;
+    if (block.pageInfo?.hasNextPage && (typeof next !== "string" || !next || seen.has(next))) {
+      throw new Error(`Invalid pagination cursor for ${connection}`);
+    }
+    if (next) seen.add(next);
+    cursor = next;
   } while (cursor);
   return { pullRequest, nodes };
 }
@@ -285,8 +308,23 @@ export async function listComments(gh: string, pr: Target, ignoreAuthors: string
 }
 
 export async function fetchReviewState(gh: string, pr: Target, ignoreAuthors: string[] = []): Promise<ReviewState> {
-  const threads = summariseThreads((await paginate(gh, pr, THREADS_QUERY, "reviewThreads")).nodes);
+  const nodes = (await paginate(gh, pr, THREADS_QUERY, "reviewThreads")).nodes;
+  for (const thread of nodes) {
+    let block = thread.comments;
+    const seen = new Set<string>();
+    while (block?.pageInfo?.hasNextPage) {
+      const cursor = block.pageInfo.endCursor;
+      if (typeof cursor !== "string" || !cursor || seen.has(cursor)) throw new Error("Invalid thread comment pagination cursor");
+      seen.add(cursor);
+      const page = await ghJson(gh, ["api", "graphql", "-f", `query=${THREAD_COMMENTS_QUERY}`, "-f", `threadId=${thread.id}`, "-f", `cursor=${cursor}`]);
+      block = page?.data?.node?.comments;
+      if (!block || !Array.isArray(block.nodes)) throw new Error(`No comments for thread ${thread.id}`);
+      thread.comments.nodes.push(...block.nodes);
+    }
+  }
+  const threads = summariseThreads(nodes);
   return {
+    schemaVersion: RESULT.reviews,
     prNumber: pr.prNumber,
     total: threads.length,
     unresolved: threads.filter((thread) => !thread.isResolved).length,
@@ -305,7 +343,7 @@ export async function resolveThread(threadId: string) {
   const data = await ghJson(gh, ["api", "graphql", "-f", `query=${RESOLVE_MUTATION}`, "-f", `threadId=${threadId}`]);
   const thread = data?.data?.resolveReviewThread?.thread;
   if (!thread) throw new Error(`resolve returned no thread for ${threadId}`);
-  return { threadId: thread.id, isResolved: thread.isResolved };
+  return { schemaVersion: RESULT.resolution, threadId: thread.id, isResolved: thread.isResolved };
 }
 
 export async function replyToThread(threadId: string, bodyFile: string) {
@@ -322,7 +360,7 @@ export async function replyToThread(threadId: string, bodyFile: string) {
   ]);
   const comment = data?.data?.addPullRequestReviewThreadReply?.comment;
   if (!comment) throw new Error(`reply returned no comment for ${threadId}`);
-  return { threadId, commentId: comment.id, url: comment.url };
+  return { schemaVersion: RESULT.reply, threadId, commentId: comment.id, url: comment.url };
 }
 
 export function lineCommentArgs(
@@ -361,5 +399,5 @@ export async function commentOnLine(options: Options) {
       bodyFile: options.bodyFile as string,
     }),
   );
-  return { prNumber: pr.prNumber, commentId: comment.id, url: comment.html_url, path: comment.path, line: comment.line, side: comment.side };
+  return { schemaVersion: RESULT.comment, prNumber: pr.prNumber, commentId: comment.id, url: comment.html_url, path: comment.path, line: comment.line, side: comment.side };
 }

@@ -44,6 +44,11 @@ PR work MUST NOT commit directly on the default branch. Create or switch to the 
 | The `commit` skill | commit grouping, mechanics, and message format when a PR workflow needs commits |
 | `references/rules/portable-commands.md` | no shell features, and how to extend the scripts |
 
+## Result contracts
+
+Before interpreting script JSON, read [Result contracts](references/contracts.md).
+Native GitHub responses keep their external formats. Owned results require their exact `schemaVersion`.
+
 ## Scripts
 
 One executable, `scripts/pr.ts`, with a subcommand per job:

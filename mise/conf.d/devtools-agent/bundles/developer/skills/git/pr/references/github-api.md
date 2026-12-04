@@ -79,7 +79,7 @@ which are portable, and a shell variable mangles any comment body containing `\n
 It walks every page, so the result is the complete set:
 
 ```json
-{ "prNumber": 137, "total": 6, "unresolved": 0, "threads": [ { "id": "PRRT_...", "isResolved": false, "path": "a.md", "line": 12, "comments": [ ... ] } ], "comments": [ ... ] }
+{ "schemaVersion": "pr-review-state/v1", "prNumber": 137, "total": 1, "unresolved": 1, "threads": [{ "id": "PRRT_example", "isResolved": false, "isOutdated": false, "path": "a.md", "line": 12, "comments": [] }], "comments": [] }
 ```
 
 Omit `--json` for a human summary. The PR is a number or a URL of this repository; omit it to

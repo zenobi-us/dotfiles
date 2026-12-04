@@ -1,0 +1,799 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "PR script-derived results",
+  "oneOf": [
+    {
+      "$ref": "#/definitions/pr-metadata"
+    },
+    {
+      "$ref": "#/definitions/branch-verdict"
+    },
+    {
+      "$ref": "#/definitions/pr-review-state"
+    },
+    {
+      "$ref": "#/definitions/pr-thread-reply"
+    },
+    {
+      "$ref": "#/definitions/pr-thread-resolution"
+    },
+    {
+      "$ref": "#/definitions/pr-line-comment"
+    },
+    {
+      "$ref": "#/definitions/pr-watch-event"
+    }
+  ],
+  "definitions": {
+    "pr-metadata": {
+      "type": "object",
+      "properties": {
+        "currentBranch": {
+          "type": "string"
+        },
+        "defaultBranch": {
+          "type": "string"
+        },
+        "targetBranch": {
+          "type": "string"
+        },
+        "workingTreeShort": {
+          "type": "string"
+        },
+        "upstreamRef": {
+          "type": "string"
+        },
+        "fetchOk": {
+          "type": "boolean"
+        },
+        "branchOk": {
+          "type": "boolean"
+        },
+        "upstreamOk": {
+          "type": "boolean"
+        },
+        "changedFilesCount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "changedFiles": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "shortstat": {
+          "type": "string"
+        },
+        "commitsOneline": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "hasExistingPr": {
+          "type": "boolean"
+        },
+        "prNumber": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "prTitle": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "prUrl": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "remoteHeadSha": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "remoteOnlyCommits": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "schemaVersion": {
+          "const": "pr-metadata/v1"
+        },
+        "schema": false,
+        "version": false,
+        "schema_version": false,
+        "contract": false,
+        "contractVersion": false,
+        "$schema": false
+      },
+      "required": [
+        "schemaVersion",
+        "currentBranch",
+        "defaultBranch",
+        "targetBranch",
+        "workingTreeShort",
+        "upstreamRef",
+        "fetchOk",
+        "branchOk",
+        "upstreamOk",
+        "changedFilesCount",
+        "changedFiles",
+        "shortstat",
+        "commitsOneline",
+        "hasExistingPr",
+        "prNumber",
+        "prTitle",
+        "prUrl",
+        "remoteHeadSha",
+        "remoteOnlyCommits"
+      ],
+      "additionalProperties": true
+    },
+    "branch-verdict": {
+      "type": "object",
+      "properties": {
+        "branch": {
+          "type": "string"
+        },
+        "type": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "ticket": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "slug": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "valid": {
+          "type": "boolean"
+        },
+        "errors": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "schemaVersion": {
+          "const": "branch-verdict/v1"
+        },
+        "schema": false,
+        "version": false,
+        "schema_version": false,
+        "contract": false,
+        "contractVersion": false,
+        "$schema": false
+      },
+      "required": [
+        "schemaVersion",
+        "branch",
+        "type",
+        "ticket",
+        "slug",
+        "valid",
+        "errors"
+      ],
+      "additionalProperties": true
+    },
+    "pr-review-state": {
+      "type": "object",
+      "properties": {
+        "prNumber": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "total": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "unresolved": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "threads": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "isResolved": {
+                "type": "boolean"
+              },
+              "isOutdated": {
+                "type": "boolean"
+              },
+              "path": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "line": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 9007199254740991
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "comments": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "author": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "body": {
+                      "type": "string"
+                    },
+                    "createdAt": {
+                      "type": "string"
+                    },
+                    "path": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "line": {
+                      "anyOf": [
+                        {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 9007199254740991
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "author",
+                    "body",
+                    "createdAt",
+                    "path",
+                    "line"
+                  ],
+                  "additionalProperties": true
+                }
+              }
+            },
+            "required": [
+              "id",
+              "isResolved",
+              "isOutdated",
+              "path",
+              "line",
+              "comments"
+            ],
+            "additionalProperties": true
+          }
+        },
+        "comments": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "enum": [
+                  "comment",
+                  "review"
+                ]
+              },
+              "state": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "id": {
+                "type": "string"
+              },
+              "author": {
+                "type": "string"
+              },
+              "url": {
+                "type": "string"
+              },
+              "body": {
+                "type": "string"
+              },
+              "createdAt": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind",
+              "state",
+              "id",
+              "author",
+              "url",
+              "body",
+              "createdAt"
+            ],
+            "additionalProperties": true
+          }
+        },
+        "schemaVersion": {
+          "const": "pr-review-state/v1"
+        },
+        "schema": false,
+        "version": false,
+        "schema_version": false,
+        "contract": false,
+        "contractVersion": false,
+        "$schema": false
+      },
+      "required": [
+        "schemaVersion",
+        "prNumber",
+        "total",
+        "unresolved",
+        "threads",
+        "comments"
+      ],
+      "additionalProperties": true
+    },
+    "pr-thread-reply": {
+      "type": "object",
+      "properties": {
+        "threadId": {
+          "type": "string"
+        },
+        "commentId": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "schemaVersion": {
+          "const": "pr-thread-reply/v1"
+        },
+        "schema": false,
+        "version": false,
+        "schema_version": false,
+        "contract": false,
+        "contractVersion": false,
+        "$schema": false
+      },
+      "required": [
+        "schemaVersion",
+        "threadId",
+        "commentId",
+        "url"
+      ],
+      "additionalProperties": true
+    },
+    "pr-thread-resolution": {
+      "type": "object",
+      "properties": {
+        "threadId": {
+          "type": "string"
+        },
+        "isResolved": {
+          "type": "boolean"
+        },
+        "schemaVersion": {
+          "const": "pr-thread-resolution/v1"
+        },
+        "schema": false,
+        "version": false,
+        "schema_version": false,
+        "contract": false,
+        "contractVersion": false,
+        "$schema": false
+      },
+      "required": [
+        "schemaVersion",
+        "threadId",
+        "isResolved"
+      ],
+      "additionalProperties": true
+    },
+    "pr-line-comment": {
+      "type": "object",
+      "properties": {
+        "prNumber": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "commentId": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "url": {
+          "type": "string"
+        },
+        "path": {
+          "type": "string"
+        },
+        "line": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "side": {
+          "enum": [
+            "LEFT",
+            "RIGHT"
+          ]
+        },
+        "schemaVersion": {
+          "const": "pr-line-comment/v1"
+        },
+        "schema": false,
+        "version": false,
+        "schema_version": false,
+        "contract": false,
+        "contractVersion": false,
+        "$schema": false
+      },
+      "required": [
+        "schemaVersion",
+        "prNumber",
+        "commentId",
+        "url",
+        "path",
+        "line",
+        "side"
+      ],
+      "additionalProperties": true
+    },
+    "pr-watch-event": {
+      "type": "object",
+      "properties": {
+        "event": {
+          "enum": [
+            "closed",
+            "done",
+            "action-needed",
+            "timeout"
+          ]
+        },
+        "prNumber": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "url": {
+          "type": "string"
+        },
+        "state": {
+          "type": "string"
+        },
+        "baseRefName": {
+          "type": "string"
+        },
+        "headRefOid": {
+          "type": "string"
+        },
+        "localHeadMatches": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "checks": {
+          "type": "object",
+          "properties": {
+            "total": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "passed": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "pending": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "failed": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "bucket": {
+                    "type": "string"
+                  },
+                  "workflow": {
+                    "type": "string"
+                  },
+                  "link": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "name",
+                  "bucket",
+                  "workflow",
+                  "link"
+                ],
+                "additionalProperties": true
+              }
+            }
+          },
+          "required": [
+            "total",
+            "passed",
+            "pending",
+            "failed"
+          ],
+          "additionalProperties": true
+        },
+        "copilot": {
+          "type": "object",
+          "properties": {
+            "expected": {
+              "type": "boolean"
+            },
+            "reviewed": {
+              "type": "boolean"
+            },
+            "waitedOut": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "expected",
+            "reviewed",
+            "waitedOut"
+          ],
+          "additionalProperties": true
+        },
+        "threads": {
+          "type": "object",
+          "properties": {
+            "unresolved": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "path": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "line": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 9007199254740991
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "isOutdated": {
+                    "type": "boolean"
+                  },
+                  "author": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "id",
+                  "path",
+                  "line",
+                  "isOutdated",
+                  "author"
+                ],
+                "additionalProperties": true
+              }
+            }
+          },
+          "required": [
+            "unresolved",
+            "items"
+          ],
+          "additionalProperties": true
+        },
+        "comments": {
+          "type": "object",
+          "properties": {
+            "since": {
+              "type": "string"
+            },
+            "latestAt": {
+              "type": "string"
+            },
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "kind": {
+                    "enum": [
+                      "comment",
+                      "review"
+                    ]
+                  },
+                  "state": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "author": {
+                    "type": "string"
+                  },
+                  "url": {
+                    "type": "string"
+                  },
+                  "createdAt": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id",
+                  "kind",
+                  "state",
+                  "author",
+                  "url",
+                  "createdAt"
+                ],
+                "additionalProperties": true
+              }
+            }
+          },
+          "required": [
+            "since",
+            "latestAt",
+            "items"
+          ],
+          "additionalProperties": true
+        },
+        "schemaVersion": {
+          "const": "pr-watch-event/v1"
+        },
+        "schema": false,
+        "version": false,
+        "schema_version": false,
+        "contract": false,
+        "contractVersion": false,
+        "$schema": false
+      },
+      "required": [
+        "schemaVersion",
+        "event",
+        "prNumber",
+        "url",
+        "state",
+        "baseRefName",
+        "headRefOid",
+        "localHeadMatches",
+        "checks",
+        "copilot",
+        "threads",
+        "comments"
+      ],
+      "additionalProperties": true
+    }
+  }
+}

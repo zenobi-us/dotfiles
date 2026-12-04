@@ -46,6 +46,9 @@ rather than a change has nothing to commit - see Stage 4.4.
 
 **Always fetch fresh data from GitHub.** Never reuse cached or previously fetched context.
 
+Require `schemaVersion: pr-review-state/v1` for owned review state and `pr-metadata/v1` for owned metadata.
+Read [Result contracts](../contracts.md) before acting on results. Native `gh` JSON keeps its external format.
+
 ## Stage 1: Fetch PR context (always fresh)
 
 ### 1.1 PR details
@@ -62,7 +65,7 @@ If no PR is given, the current branch must have an open PR; use that one.
 <pr-skill>/scripts/pr.ts threads list --json <PR>
 ```
 
-It walks every page (the API caps one page at 100) and prints `{ prNumber, total,
+It walks every page (the API caps one page at 100) and prints `{ schemaVersion: "pr-review-state/v1", prNumber, total,
 unresolved, threads, comments }`. `comments` holds the top-level PR comments and the review
 bodies (`CHANGES_REQUESTED` or `COMMENTED`) written by people other than the PR author; bots,
 every login passed with `--ignore-author` and hidden comments are left out.

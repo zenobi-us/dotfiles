@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "skill-contract-manifest/v1",
+  "produces": [
+    "pr-metadata/v1",
+    "branch-verdict/v1",
+    "pr-review-state/v1",
+    "pr-thread-reply/v1",
+    "pr-thread-resolution/v1",
+    "pr-line-comment/v1",
+    "pr-watch-event/v1"
+  ],
+  "accepts": [
+    "pr-metadata/v1",
+    "branch-verdict/v1",
+    "pr-review-state/v1",
+    "pr-watch-event/v1"
+  ],
+  "contracts": {
+    "pr-metadata/v1": "file:references/contracts/results.schema.json",
+    "branch-verdict/v1": "file:references/contracts/results.schema.json",
+    "pr-review-state/v1": "file:references/contracts/results.schema.json",
+    "pr-thread-reply/v1": "file:references/contracts/results.schema.json",
+    "pr-thread-resolution/v1": "file:references/contracts/results.schema.json",
+    "pr-line-comment/v1": "file:references/contracts/results.schema.json",
+    "pr-watch-event/v1": "file:references/contracts/results.schema.json"
+  },
+  "upgrades": []
+}

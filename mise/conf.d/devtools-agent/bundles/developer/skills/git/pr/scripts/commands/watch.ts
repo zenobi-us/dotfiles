@@ -5,7 +5,8 @@
 import { setTimeout as sleep } from "node:timers/promises";
 import { captureResult, repoRoot } from "../core.ts";
 import { COPILOT_LOGIN, fetchReviewState, ghJson, ghPath, parsePrRef, resolvePr } from "./threads.ts";
-import type { CommentItem, PrRef, ReviewState, Target } from "./threads.ts";
+import type { CommentItem, PrRef, Target } from "./threads.ts";
+import { assertResult, RESULT } from "../results.ts";
 
 const REPO_ROOT = repoRoot();
 
@@ -97,7 +98,7 @@ export function newComments(comments: CommentItem[], since: string) {
 export interface Snapshot {
   pr: PrView;
   checks: Check[];
-  threads: ReviewState;
+  threads: unknown;
   localHead: string | null;
   headCommittedAt: string | null;
 }
@@ -107,6 +108,8 @@ export function assess(
   nowMs: number,
   options: Pick<WatchOptions, "copilotWait" | "copilotBases" | "since">,
 ) {
+  assertResult(threads, RESULT.reviews);
+  if (threads.prNumber !== pr.number) throw new Error("Review state belongs to another PR.");
   const checkSummary = summariseChecks(checks);
   const copilot = copilotStatus(pr, nowMs, options.copilotWait, options.copilotBases);
   const unresolved = threads.threads.filter((thread) => !thread.isResolved);
@@ -201,8 +204,8 @@ export async function watch(options: WatchOptions, deps: WatchDeps) {
     if (snapshot) {
       const { verdict, summary, key } = assess(snapshot, now(), options);
       lastSummary = summary;
-      if (verdict === "closed") return { event: "closed", ...summary };
-      if (key !== null && key === previousKey) return { event: verdict as string, ...summary };
+      if (verdict === "closed") return { schemaVersion: RESULT.watch, event: "closed", ...summary };
+      if (key !== null && key === previousKey) return { schemaVersion: RESULT.watch, event: verdict as string, ...summary };
       previousKey = key;
       const line = formatProgress(summary);
       if (line !== lastLine) log(`[${new Date(now()).toISOString()}] PR #${summary.prNumber}: ${line}`);
@@ -211,7 +214,7 @@ export async function watch(options: WatchOptions, deps: WatchDeps) {
 
     if (now() + intervalMs > deadline) {
       if (!lastSummary) throw new Error("no snapshot of the PR could be read before --max-wait");
-      return { event: "timeout", ...lastSummary };
+      return { schemaVersion: RESULT.watch, event: "timeout", ...lastSummary };
     }
     await wait(intervalMs);
   }

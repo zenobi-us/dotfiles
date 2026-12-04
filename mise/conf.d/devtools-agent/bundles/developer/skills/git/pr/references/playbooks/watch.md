@@ -59,6 +59,9 @@ CI and human comments. Do not ask Copilot for a new review.
 
 ## Step 2: Read the event
 
+Require `schemaVersion: pr-watch-event/v1` before selecting an action.
+See [Result contracts](../contracts.md). An unsupported result must not trigger PR or review writes.
+
 | `event` | Exit | Do |
 |---|---|---|
 | `done` | 0 | Step 5 |

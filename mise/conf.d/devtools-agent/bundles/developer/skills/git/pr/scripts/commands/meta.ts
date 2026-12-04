@@ -4,6 +4,7 @@
  * Everything goes to stdout: nothing here writes a file or creates a directory.
  */
 import { captureResult, repoRoot, resolveCommand } from "../core.ts";
+import { assertResult, RESULT } from "../results.ts";
 
 const REPO_ROOT = repoRoot();
 export const NO_UPSTREAM = "NO_UPSTREAM";
@@ -13,6 +14,7 @@ const lines = (text: string): string[] => text.split(/\r?\n/).filter(Boolean);
 export const parseLsRemote = (text: string): string | null => /^([0-9a-f]{40})\s/m.exec(text)?.[1] ?? null;
 
 export interface Meta {
+  schemaVersion: typeof RESULT.metadata;
   currentBranch: string;
   defaultBranch: string;
   targetBranch: string;
@@ -33,7 +35,8 @@ export interface Meta {
   remoteOnlyCommits: string[];
 }
 
-export function formatHuman(meta: Meta): string {
+export function formatHuman(meta: unknown): string {
+  assertResult(meta, RESULT.metadata);
   const scalar: [string, string | number | boolean][] = [
     ["currentBranch", meta.currentBranch],
     ["defaultBranch", meta.defaultBranch],
@@ -131,6 +134,7 @@ export async function collectMeta(targetOverride?: string): Promise<Meta> {
   const pr = await existingPr(gh, currentBranch);
 
   return {
+    schemaVersion: RESULT.metadata,
     currentBranch,
     defaultBranch: defaultBranchName,
     targetBranch,

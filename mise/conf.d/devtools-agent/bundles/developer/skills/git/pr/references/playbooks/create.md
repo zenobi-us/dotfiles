@@ -31,6 +31,9 @@ One call, one JSON object. Run it from anywhere; the script locates the repo its
 <pr-skill>/scripts/pr.ts meta --json
 ```
 
+Require `schemaVersion: pr-metadata/v1` before reading owned metadata.
+See [Result contracts](../contracts.md) for validation and external-format boundaries.
+
 Without `--json` the same script prints a human-readable snapshot. Read the JSON fields below
 and carry them in your working notes.
 

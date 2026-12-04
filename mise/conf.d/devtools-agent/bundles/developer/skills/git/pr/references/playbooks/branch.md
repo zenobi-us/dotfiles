@@ -6,6 +6,9 @@ or check the name of the current one.
 Load `../rules/branch-naming.md` first. Load `../rules/repository-conventions.md` when you
 have not yet read this repository's `CONTRIBUTING.md`.
 
+With `--json`, build and validate return `schemaVersion: branch-verdict/v1`.
+Read [Result contracts](../contracts.md) before interpreting the verdict.
+
 ## Steps
 
 1. MUST read the repository's own convention first. `CONTRIBUTING.md` and any branch-name

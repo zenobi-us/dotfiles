@@ -29,6 +29,7 @@ import {
   resolvePr,
 } from "./commands/threads.ts";
 import { COPILOT_REVIEWED_BASES, DEFAULTS, EXIT_CODES, snapshotReader, watch } from "./commands/watch.ts";
+import { assertResult, RESULT } from "./results.ts";
 
 const TICKET = /^[A-Z][A-Z0-9]+-\d+$/;
 
@@ -77,6 +78,7 @@ const branchValidate = branchCmd
     guard(async () => {
       const branch = args.branch ?? (await currentBranch());
       const verdict = validate(branch, { requireTicket: flags["require-ticket"] === true });
+      assertResult(verdict, RESULT.branch);
       if (flags.json === true) console.log(JSON.stringify(verdict));
       else if (verdict.valid) console.log(`ok: ${branch}`);
       else console.error([`invalid: ${branch}`, ...verdict.errors.map((line) => `  - ${line}`)].join("\n"));
@@ -103,6 +105,7 @@ const branchBuild = branchCmd
       }
       const branch = build(args.type, args.description.join(" "), flags.ticket);
       const verdict = validate(branch);
+      assertResult(verdict, RESULT.branch);
       print(flags.json === true, verdict, branch);
       return verdict.valid ? 0 : 1;
     }),
@@ -133,7 +136,9 @@ const threadsReply = threadsCmd
   .flags({ "body-file": { type: "string", required: true, description: "File holding the reply markdown." } })
   .run(({ args, flags }) =>
     guard(async () => {
-      console.log(JSON.stringify(await replyToThread(args["thread-id"], flags["body-file"])));
+      const result = await replyToThread(args["thread-id"], flags["body-file"]);
+      assertResult(result, RESULT.reply);
+      console.log(JSON.stringify(result));
       return 0;
     }),
   );
@@ -144,7 +149,9 @@ const threadsResolve = threadsCmd
   .args([{ name: "thread-id", type: "string", required: true, description: "Thread id from `threads list`." }])
   .run(({ args }) =>
     guard(async () => {
-      console.log(JSON.stringify(await resolveThread(args["thread-id"])));
+      const result = await resolveThread(args["thread-id"]);
+      assertResult(result, RESULT.resolution);
+      console.log(JSON.stringify(result));
       return 0;
     }),
   );
@@ -172,6 +179,7 @@ const threadsComment = threadsCmd
         side: flags.side,
         bodyFile: flags["body-file"],
       });
+      assertResult(result, RESULT.comment);
       console.log(JSON.stringify(result));
       return 0;
     }),
@@ -222,6 +230,7 @@ const watchCmd = app
       const gh = ghPath();
       const target = await resolvePr(gh, options.pr);
       const result = await watch(options, { fetchSnapshot: snapshotReader(gh, target, options.ignoreAuthors) });
+      assertResult(result, RESULT.watch);
       console.log(JSON.stringify(result));
       return EXIT_CODES[result.event] ?? 1;
     }),
