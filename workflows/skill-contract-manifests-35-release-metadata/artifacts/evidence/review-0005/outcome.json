@@ -1,0 +1,314 @@
+{
+  "status": "completed",
+  "verdict": "SUCCESS",
+  "findings": [],
+  "review_base_commit": "700c6102073ed2aed3715f51ed2789a013da51de",
+  "changed_scope": [
+    "mise/conf.d/devtools-agent/bundles/developer/skills/devtools/publishing-with-release-please-and-moonrepo-on-github-actions",
+    "mise/conf.d/devtools-agent/bundles/developer/.claude-plugin/plugin.json",
+    "mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json"
+  ],
+  "affected_contracts": [
+    "publish-metadata/v1",
+    "publish-metadata-legacy/v1",
+    "skill-contract-manifest/v1"
+  ],
+  "integration_checks": [
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "node",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-35-release-metadata/artifacts/evidence/review-start-0004/integration-smoke.mjs"
+      ]
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "mise/conf.d/devtools-agent/bundles/developer/skills/devtools/publishing-with-release-please-and-moonrepo-on-github-actions"
+      ]
+    }
+  ],
+  "evidence": {
+    "store": "repository",
+    "ref": "workflows/skill-contract-manifests-35-release-metadata/artifacts/evidence/review-0005"
+  },
+  "inputs": [
+    {
+      "kind": "ticket",
+      "ref": "tracker/tickets/skill-contract-manifests-35-release-metadata.md"
+    },
+    {
+      "kind": "receipt",
+      "ref": "workflows/skill-contract-manifests-35-release-metadata/events/review-start-0004.yaml"
+    },
+    {
+      "kind": "receipt",
+      "ref": "workflows/skill-contract-manifests-35-release-metadata/events/implementation-0002.yaml"
+    },
+    {
+      "kind": "receipt",
+      "ref": "workflows/skill-contract-manifests-35-release-metadata/events/start-complete-0003.yaml"
+    },
+    {
+      "kind": "dispatch",
+      "ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0131.yaml"
+    }
+  ],
+  "outputs": [
+    {
+      "kind": "artifact",
+      "ref": "artifacts/evidence/review-0005/standards-resources-closed.json",
+      "sha256": "ff85256c2057ceb29fe4d01ff7a18ed136328a79b3642b757239741b7073cef0",
+      "bytes": 902,
+      "media_type": "application/json"
+    },
+    {
+      "kind": "artifact",
+      "ref": "artifacts/evidence/review-0005/spec-resources-live.json",
+      "sha256": "ae49d2dbbbe507f332ae896a2583c0cd22c4f8d50a068b2e1d845017c38ae6b6",
+      "bytes": 880,
+      "media_type": "application/json"
+    },
+    {
+      "kind": "artifact",
+      "ref": "artifacts/evidence/review-0005/integration-2.json",
+      "sha256": "ec914d0615f326c111b01574018d1daf474f7c180208966b76d913d87a7906ed",
+      "bytes": 4307,
+      "media_type": "application/json"
+    },
+    {
+      "kind": "artifact",
+      "ref": "artifacts/evidence/review-0005/source-exit.json",
+      "sha256": "f4bc7612d6c11159ff45ef376b405f013b53edb99fd7a0bacaaba410cb6e1971",
+      "bytes": 415,
+      "media_type": "application/json"
+    },
+    {
+      "kind": "artifact",
+      "ref": "artifacts/evidence/review-0005/standards-result.json",
+      "sha256": "c37d18e1867bb6ce3bdc9fece9f14d3a50dbbef0f543e4c1c00135f0cc5236b0",
+      "bytes": 2451,
+      "media_type": "application/json"
+    },
+    {
+      "kind": "artifact",
+      "ref": "artifacts/evidence/review-0005/axis-runs.json",
+      "sha256": "7006147cf55d5c22c1e003daae60747713432f417c0309d237d58deb95024aca",
+      "bytes": 875,
+      "media_type": "application/json"
+    },
+    {
+      "kind": "artifact",
+      "ref": "artifacts/evidence/review-0005/owning-smoke/package-after-current.json",
+      "sha256": "4d31f5581a8d381de5b3a46bf09d7e7b4be2c970e5a78a20a382908328969531",
+      "bytes": 90,
+      "media_type": "application/json"
+    },
+    {
+      "kind": "artifact",
+      "ref": "artifacts/evidence/review-0005/owning-smoke/current.json",
+      "sha256": "2d8e688527440fa374d422e9d67c116fb94bf299b4ad09d8d291af8c8435f6ca",
+      "bytes": 229,
+      "media_type": "application/json"
+    },
+    {
+      "kind": "artifact",
+      "ref": "artifacts/evidence/review-0005/owning-smoke/smoke-checks.json",
+      "sha256": "c239d091f3fb78bb8b895da62e567dce3640b6f68df5eb1e10cc5483d40b9da0",
+      "bytes": 12610,
+      "media_type": "application/json"
+    },
+    {
+      "kind": "artifact",
+      "ref": "artifacts/evidence/review-0005/owning-smoke/package-after-historical.json",
+      "sha256": "4d31f5581a8d381de5b3a46bf09d7e7b4be2c970e5a78a20a382908328969531",
+      "bytes": 90,
+      "media_type": "application/json"
+    },
+    {
+      "kind": "artifact",
+      "ref": "artifacts/evidence/review-0005/owning-smoke/historical.json",
+      "sha256": "0af18e0d83002b47bcc718e6078f628680b003fa6b8f73b51567382dd25f96e3",
+      "bytes": 187,
+      "media_type": "application/json"
+    },
+    {
+      "kind": "artifact",
+      "ref": "artifacts/evidence/review-0005/spec-result.json",
+      "sha256": "4b3cade5975ea5e6c6fa4e45cd90ce6e292de3ddb27ff7f7c37975f6929ea82e",
+      "bytes": 2820,
+      "media_type": "application/json"
+    },
+    {
+      "kind": "artifact",
+      "ref": "artifacts/evidence/review-0005/spec-prompt.txt",
+      "sha256": "c5cbed99c2afe16071ae093d9c9bbce7eab329fb0a909737be7a2902978e963b",
+      "bytes": 3436,
+      "media_type": "text/plain"
+    },
+    {
+      "kind": "artifact",
+      "ref": "artifacts/evidence/review-0005/owning-smoke.json",
+      "sha256": "cde1889e64e1c257730a38def3c3d0f714573f333abc74a63d2ace32bdca0c93",
+      "bytes": 1287,
+      "media_type": "application/json"
+    },
+    {
+      "kind": "artifact",
+      "ref": "artifacts/evidence/review-0005/standards-resources-live.json",
+      "sha256": "36dd8672c4edf6de3196957fad1cb96c65367c4f868e2012f783d383e738cd50",
+      "bytes": 880,
+      "media_type": "application/json"
+    },
+    {
+      "kind": "artifact",
+      "ref": "artifacts/evidence/review-0005/spec-resources-closed.json",
+      "sha256": "fc859bfb84c7ee87865190b7b3678227c14dacaec48c0c64c0a35d21c1ff7475",
+      "bytes": 902,
+      "media_type": "application/json"
+    },
+    {
+      "kind": "artifact",
+      "ref": "artifacts/evidence/review-0005/policy-scenarios.json",
+      "sha256": "b1b366a488416a542a2fff0ea3aaacfdc413dfb2992c301d739d703f4c341707",
+      "bytes": 6253,
+      "media_type": "application/json"
+    },
+    {
+      "kind": "artifact",
+      "ref": "artifacts/evidence/review-0005/spec-axis-result.json",
+      "sha256": "5686fac35b4e1ee71dd6dd997b481a68716124887bf8c0e9f693ba0278bee1dd",
+      "bytes": 2821,
+      "media_type": "application/json"
+    },
+    {
+      "kind": "artifact",
+      "ref": "artifacts/evidence/review-0005/standards-prompt.txt",
+      "sha256": "15671e32f40533f5efe55c9860c8107be39b19aea2c9c3efb58e6fbe770632cf",
+      "bytes": 3791,
+      "media_type": "text/plain"
+    },
+    {
+      "kind": "artifact",
+      "ref": "artifacts/evidence/review-0005/integration-1.json",
+      "sha256": "9e2e3ca5c6a26d6070f59f50b8542959caceede68444eb12a9b19f2a0e72ea2a",
+      "bytes": 14011,
+      "media_type": "application/json"
+    },
+    {
+      "kind": "artifact",
+      "ref": "artifacts/evidence/review-0005/reviewer-resources.json",
+      "sha256": "e0a44475ed6a89dda0974f6f2b8fd78391b9b195d23781ee09258fd47c774a86",
+      "bytes": 1594,
+      "media_type": "application/json"
+    },
+    {
+      "kind": "review",
+      "ref": "artifacts/reviews/review-review-0005.md",
+      "sha256": "39ffac56c5f91ebbcecd72b8d5835ba10b8efa5b92dee7327a48307d527a7cb5",
+      "bytes": 10091,
+      "media_type": "text/markdown"
+    }
+  ],
+  "validation_results": [
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "node",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-35-release-metadata/artifacts/evidence/review-start-0004/integration-smoke.mjs"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-35-release-metadata",
+      "exit_code": 0,
+      "source_commit": "b213c49773e23721b4971704939953243688b7c4",
+      "source_tree": "7420778732b66fa8a0efdaa58abc5432ba89a4ef",
+      "ref": "artifacts/evidence/review-0005/integration-1.json",
+      "summary": "Actual isolated Moon/Bats producer and consumer scenarios passed."
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "mise/conf.d/devtools-agent/bundles/developer/skills/devtools/publishing-with-release-please-and-moonrepo-on-github-actions"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-35-release-metadata",
+      "exit_code": 0,
+      "source_commit": "b213c49773e23721b4971704939953243688b7c4",
+      "source_tree": "7420778732b66fa8a0efdaa58abc5432ba89a4ef",
+      "ref": "artifacts/evidence/review-0005/integration-2.json",
+      "summary": "Public manifest validation and all declaration resolutions passed."
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "node",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-35-release-metadata/artifacts/evidence/implementation-0002/smoke.mjs",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-35-release-metadata/mise/conf.d/devtools-agent/bundles/developer/skills/devtools/publishing-with-release-please-and-moonrepo-on-github-actions/references/pkgs-tools-deployment",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-35-release-metadata/artifacts/evidence/review-0005/owning-smoke",
+        "mise/conf.d/devtools-agent/bundles/developer/skills/devtools/publishing-with-release-please-and-moonrepo-on-github-actions/references/pkgs-tools-deployment",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-35-release-metadata"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-35-release-metadata",
+      "exit_code": 0,
+      "source_commit": "b213c49773e23721b4971704939953243688b7c4",
+      "source_tree": "7420778732b66fa8a0efdaa58abc5432ba89a4ef",
+      "ref": "artifacts/evidence/review-0005/owning-smoke.json",
+      "summary": "Actual isolated Moon/Bats producer and consumer scenarios passed."
+    }
+  ],
+  "source_clean": true,
+  "summary": "Full original implementation and fixes pass both fresh independent axes and actual isolated owner checks. No findings. Source remains frozen and clean. No real publication or deployment.",
+  "axis_results": [
+    {
+      "axis": "Standards",
+      "run_id": "62e1595f-075e-4e3b-9f14-c6bd6fc36840",
+      "verdict": "SUCCESS",
+      "shutdown": "confirmed"
+    },
+    {
+      "axis": "Spec",
+      "run_id": "35240624-06f7-4624-a4ed-cc7815f901a7",
+      "verdict": "SUCCESS",
+      "shutdown": "confirmed"
+    }
+  ],
+  "resource_shutdown": {
+    "status": "pending",
+    "reason": "Both axis tabs stopped and removed; reviewer agent and JS eval runtime await parent normal pane closure. No test service remains.",
+    "raw_signals_sent": false
+  },
+  "remaining_runtime": [
+    {
+      "pid": 1770375,
+      "boot_id": "5991de78-8389-4819-a4c0-3afc5e717e55",
+      "start_ticks": "46565981",
+      "run_id": "70a195f8-0663-4d3c-9ac0-8dca342223b6",
+      "kind": "reviewer-agent"
+    },
+    {
+      "pid": 1772127,
+      "boot_id": "5991de78-8389-4819-a4c0-3afc5e717e55",
+      "start_ticks": "46572578",
+      "run_id": "70a195f8-0663-4d3c-9ac0-8dca342223b6",
+      "kind": "js-eval-worker"
+    }
+  ]
+}
