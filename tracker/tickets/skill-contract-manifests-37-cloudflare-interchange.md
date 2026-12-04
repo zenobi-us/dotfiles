@@ -7,7 +7,7 @@ sequence: 37
 title: Adopt contracts in Cloudflare interchange records
 triage: ready-for-agent
 type: enhancement
-work_status: "claimed"
+work_status: "completed"
 ---
 
 ## What to build
@@ -18,12 +18,12 @@ Implement this owner-specific slice under the existing initiative. Preserve its 
 
 ## Acceptance criteria
 
-- [ ] Identify actual DNS/redirect CSV columns, interpretation, export semantics, and consuming operations. Distinguish locally owned interchange from Cloudflare-native API formats.
-- [ ] Define applicable authoritative contracts, validators, compatibility, and separate production/acceptance declarations. Preserve external syntax; do not inject internal identifier columns.
-- [ ] Update CSV generation, parsing, and authorised mutation preflight together. Preserve DNS values, redirect ordering, unknown data, and credential boundaries.
-- [ ] Exercise actual export/import preflight and rejected malformed or unsupported fixture inputs. No production DNS or redirect mutation is required for contract verification.
-- [ ] Declare actual produced and accepted contracts independently. Resolve every declaration through the public manifest validator. Do not invent a competing shared or external definition.
-- [ ] Update the owning guidance and examples with the delivered behaviour. Keep ordinary prose and opaque assets exempt unless actual consumers rely on their structure.
+- [x] Identify actual DNS/redirect CSV columns, interpretation, export semantics, and consuming operations. Distinguish locally owned interchange from Cloudflare-native API formats.
+- [x] Define applicable authoritative contracts, validators, compatibility, and separate production/acceptance declarations. Preserve external syntax; do not inject internal identifier columns.
+- [x] Update CSV generation, parsing, and authorised mutation preflight together. Preserve DNS values, redirect ordering, unknown data, and credential boundaries.
+- [x] Exercise actual export/import preflight and rejected malformed or unsupported fixture inputs. No production DNS or redirect mutation is required for contract verification.
+- [x] Declare actual produced and accepted contracts independently. Resolve every declaration through the public manifest validator. Do not invent a competing shared or external definition.
+- [x] Update the owning guidance and examples with the delivered behaviour. Keep ordinary prose and opaque assets exempt unless actual consumers rely on their structure.
 
 ## Scope boundaries
 
