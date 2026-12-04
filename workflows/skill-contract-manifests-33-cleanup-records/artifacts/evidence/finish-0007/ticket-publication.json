@@ -1,0 +1,96 @@
+{
+  "request": {
+    "fields": {
+      "work_status": "completed"
+    }
+  },
+  "backend_update": {
+    "backend": "local-markdown",
+    "changes": {
+      "dependency_edges_added": [],
+      "dependency_edges_removed": [],
+      "fields": {
+        "work_status": {
+          "after": "completed",
+          "before": "claimed"
+        }
+      }
+    },
+    "initiatives": [],
+    "ok": true,
+    "operation": "update",
+    "publication": {
+      "details": [
+        "Commit and publish the updated record if its store uses Git."
+      ],
+      "status": "required"
+    },
+    "rendered": null,
+    "schemaVersion": "tracker-result/v2",
+    "tickets": [
+      {
+        "blocked_by": [],
+        "id": "skill-contract-manifests-33-cleanup-records",
+        "ref": "tracker/tickets/skill-contract-manifests-33-cleanup-records.md",
+        "state": "completed",
+        "title": "Adopt contracts in cleanup state and results"
+      }
+    ],
+    "upgrade": {
+      "artifact": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/tracker/tickets/skill-contract-manifests-33-cleanup-records.md",
+      "changed": true,
+      "from": "tracker-ticket/v2",
+      "status": "completed",
+      "to": "tracker-ticket/v2"
+    },
+    "validation": {
+      "details": [
+        "Validated source, lossless conversion and requested mutation before atomic persistence."
+      ],
+      "status": "passed"
+    }
+  },
+  "tracker_commit": "f86a18fb09d8f66b0c6a8866ef0a06a030b01154",
+  "remote": {
+    "argv": [
+      "git",
+      "ls-remote",
+      "--heads",
+      "origin",
+      "master"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "stdout": "f86a18fb09d8f66b0c6a8866ef0a06a030b01154\trefs/heads/master\n",
+    "stderr": "",
+    "exit_code": 0
+  },
+  "ancestry": [
+    {
+      "argv": [
+        "git",
+        "merge-base",
+        "--is-ancestor",
+        "5e03c1fdea10713d15694dffc63996eb7bcda34a",
+        "f86a18fb09d8f66b0c6a8866ef0a06a030b01154"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "stdout": "",
+      "stderr": "",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "git",
+        "merge-base",
+        "--is-ancestor",
+        "f86a18fb09d8f66b0c6a8866ef0a06a030b01154",
+        "f86a18fb09d8f66b0c6a8866ef0a06a030b01154"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "stdout": "",
+      "stderr": "",
+      "exit_code": 0
+    }
+  ],
+  "acceptance": "All six marked only after exact independent SUCCESS and five actual candidate checks passed."
+}
