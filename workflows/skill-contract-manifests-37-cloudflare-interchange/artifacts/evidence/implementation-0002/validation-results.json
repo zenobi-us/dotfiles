@@ -1,0 +1,265 @@
+[
+  {
+    "argv": [
+      "/home/zenobius/.local/share/mise/installs/python/latest/bin/python3",
+      "-B",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange/mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/scripts/interchange.py",
+      "dns-export",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-37-cloudflare-interchange/artifacts/evidence/implementation-0002/captured-native-fixture.json",
+      "--output",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-37-cloudflare-interchange/artifacts/evidence/implementation-0002/export.csv"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange",
+    "exit_code": 0,
+    "source_commit": "2711e5c74f6bfe33e40b9f389a848cdaeed856e9",
+    "source_tree": "fd69a08be513fdfeaf886c960fb64f0394173ae1",
+    "summary": "Passed",
+    "ref": "artifacts/evidence/implementation-0002/check-01.json"
+  },
+  {
+    "argv": [
+      "/home/zenobius/.local/share/mise/installs/python/latest/bin/python3",
+      "-B",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange/mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/scripts/interchange.py",
+      "dns-preflight",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-37-cloudflare-interchange/artifacts/evidence/implementation-0002/export.csv",
+      "--output",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-37-cloudflare-interchange/artifacts/evidence/implementation-0002/dns-current.json",
+      "--contract",
+      "cloudflare-dns-csv/v1"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange",
+    "exit_code": 0,
+    "source_commit": "2711e5c74f6bfe33e40b9f389a848cdaeed856e9",
+    "source_tree": "fd69a08be513fdfeaf886c960fb64f0394173ae1",
+    "summary": "Passed",
+    "ref": "artifacts/evidence/implementation-0002/check-02.json"
+  },
+  {
+    "argv": [
+      "/home/zenobius/.local/share/mise/installs/python/latest/bin/python3",
+      "-B",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange/mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/scripts/interchange.py",
+      "dns-preflight",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-37-cloudflare-interchange/artifacts/evidence/implementation-0002/export.csv",
+      "--output",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-37-cloudflare-interchange/artifacts/evidence/implementation-0002/dns-historical.json",
+      "--legacy"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange",
+    "exit_code": 0,
+    "source_commit": "2711e5c74f6bfe33e40b9f389a848cdaeed856e9",
+    "source_tree": "fd69a08be513fdfeaf886c960fb64f0394173ae1",
+    "summary": "Passed",
+    "ref": "artifacts/evidence/implementation-0002/check-03.json"
+  },
+  {
+    "argv": [
+      "/home/zenobius/.local/share/mise/installs/python/latest/bin/python3",
+      "-B",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange/mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/scripts/interchange.py",
+      "redirect-preflight",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-37-cloudflare-interchange/artifacts/evidence/implementation-0002/redirects.csv",
+      "--output",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-37-cloudflare-interchange/artifacts/evidence/implementation-0002/redirect-current.json",
+      "--contract",
+      "cloudflare-redirect-csv/v1"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange",
+    "exit_code": 0,
+    "source_commit": "2711e5c74f6bfe33e40b9f389a848cdaeed856e9",
+    "source_tree": "fd69a08be513fdfeaf886c960fb64f0394173ae1",
+    "summary": "Passed",
+    "ref": "artifacts/evidence/implementation-0002/check-04.json"
+  },
+  {
+    "argv": [
+      "/home/zenobius/.local/share/mise/installs/python/latest/bin/python3",
+      "-B",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange/mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/scripts/interchange.py",
+      "redirect-preflight",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-37-cloudflare-interchange/artifacts/evidence/implementation-0002/redirects.csv",
+      "--output",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-37-cloudflare-interchange/artifacts/evidence/implementation-0002/redirect-historical.json",
+      "--legacy"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange",
+    "exit_code": 0,
+    "source_commit": "2711e5c74f6bfe33e40b9f389a848cdaeed856e9",
+    "source_tree": "fd69a08be513fdfeaf886c960fb64f0394173ae1",
+    "summary": "Passed",
+    "ref": "artifacts/evidence/implementation-0002/check-05.json"
+  },
+  {
+    "argv": [
+      "/home/zenobius/.local/share/mise/installs/python/latest/bin/python3",
+      "-B",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange/mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/scripts/interchange.py",
+      "dns-preflight",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-37-cloudflare-interchange/artifacts/evidence/implementation-0002/malformed.csv",
+      "--output",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-37-cloudflare-interchange/artifacts/evidence/implementation-0002/retained-output.json",
+      "--legacy"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange",
+    "exit_code": 1,
+    "source_commit": "2711e5c74f6bfe33e40b9f389a848cdaeed856e9",
+    "source_tree": "fd69a08be513fdfeaf886c960fb64f0394173ae1",
+    "summary": "Expected rejection; retained bytes verified",
+    "ref": "artifacts/evidence/implementation-0002/check-06.json"
+  },
+  {
+    "argv": [
+      "/home/zenobius/.local/share/mise/installs/python/latest/bin/python3",
+      "-B",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange/mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/scripts/interchange.py",
+      "dns-preflight",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-37-cloudflare-interchange/artifacts/evidence/implementation-0002/export.csv",
+      "--output",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-37-cloudflare-interchange/artifacts/evidence/implementation-0002/retained-output.json",
+      "--contract",
+      "cloudflare-dns-csv/v999"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange",
+    "exit_code": 1,
+    "source_commit": "2711e5c74f6bfe33e40b9f389a848cdaeed856e9",
+    "source_tree": "fd69a08be513fdfeaf886c960fb64f0394173ae1",
+    "summary": "Expected rejection; retained bytes verified",
+    "ref": "artifacts/evidence/implementation-0002/check-07.json"
+  },
+  {
+    "argv": [
+      "/home/zenobius/.local/share/mise/installs/python/latest/bin/python3",
+      "-B",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange/mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/scripts/interchange.py",
+      "redirect-preflight",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-37-cloudflare-interchange/artifacts/evidence/implementation-0002/unsafe-redirect.csv",
+      "--output",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-37-cloudflare-interchange/artifacts/evidence/implementation-0002/retained-output.json",
+      "--legacy"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange",
+    "exit_code": 1,
+    "source_commit": "2711e5c74f6bfe33e40b9f389a848cdaeed856e9",
+    "source_tree": "fd69a08be513fdfeaf886c960fb64f0394173ae1",
+    "summary": "Expected rejection; retained bytes verified",
+    "ref": "artifacts/evidence/implementation-0002/check-08.json"
+  },
+  {
+    "argv": [
+      "/home/zenobius/.local/share/mise/installs/python/latest/bin/python3",
+      "-B",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange/mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/scripts/interchange.py",
+      "dns-export",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-37-cloudflare-interchange/artifacts/evidence/implementation-0002/unknown-authored-field.json",
+      "--output",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-37-cloudflare-interchange/artifacts/evidence/implementation-0002/retained-output.json"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange",
+    "exit_code": 1,
+    "source_commit": "2711e5c74f6bfe33e40b9f389a848cdaeed856e9",
+    "source_tree": "fd69a08be513fdfeaf886c960fb64f0394173ae1",
+    "summary": "Expected rejection; retained bytes verified",
+    "ref": "artifacts/evidence/implementation-0002/check-09.json"
+  },
+  {
+    "argv": [
+      "/home/zenobius/.local/share/mise/installs/python/latest/bin/python3",
+      "-B",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange/mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/scripts/interchange.py",
+      "dns-export",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-37-cloudflare-interchange/artifacts/evidence/implementation-0002/conflicting-identity.json",
+      "--output",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-37-cloudflare-interchange/artifacts/evidence/implementation-0002/retained-output.json"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange",
+    "exit_code": 1,
+    "source_commit": "2711e5c74f6bfe33e40b9f389a848cdaeed856e9",
+    "source_tree": "fd69a08be513fdfeaf886c960fb64f0394173ae1",
+    "summary": "Expected rejection; retained bytes verified",
+    "ref": "artifacts/evidence/implementation-0002/check-10.json"
+  },
+  {
+    "argv": [
+      "/home/zenobius/.local/share/mise/installs/python/latest/bin/python3",
+      "-B",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange/mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/scripts/interchange.py",
+      "dns-export",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-37-cloudflare-interchange/artifacts/evidence/implementation-0002/incomplete-pagination.json",
+      "--output",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-37-cloudflare-interchange/artifacts/evidence/implementation-0002/retained-output.json"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange",
+    "exit_code": 1,
+    "source_commit": "2711e5c74f6bfe33e40b9f389a848cdaeed856e9",
+    "source_tree": "fd69a08be513fdfeaf886c960fb64f0394173ae1",
+    "summary": "Expected rejection; retained bytes verified",
+    "ref": "artifacts/evidence/implementation-0002/check-11.json"
+  },
+  {
+    "argv": [
+      "/home/zenobius/.local/share/mise/installs/python/latest/bin/python3",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange/mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/scripts",
+      "-p",
+      "test_interchange.py",
+      "-v"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange",
+    "exit_code": 0,
+    "source_commit": "2711e5c74f6bfe33e40b9f389a848cdaeed856e9",
+    "source_tree": "fd69a08be513fdfeaf886c960fb64f0394173ae1",
+    "summary": "Passed",
+    "ref": "artifacts/evidence/implementation-0002/check-12.json"
+  },
+  {
+    "argv": [
+      "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+      "validate",
+      "--skill",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange/mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange",
+    "exit_code": 0,
+    "source_commit": "2711e5c74f6bfe33e40b9f389a848cdaeed856e9",
+    "source_tree": "fd69a08be513fdfeaf886c960fb64f0394173ae1",
+    "summary": "Passed",
+    "ref": "artifacts/evidence/implementation-0002/check-13.json"
+  },
+  {
+    "argv": [
+      "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+      "resolve",
+      "--skill",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange/mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api",
+      "--contract",
+      "cloudflare-dns-csv/v1"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange",
+    "exit_code": 0,
+    "source_commit": "2711e5c74f6bfe33e40b9f389a848cdaeed856e9",
+    "source_tree": "fd69a08be513fdfeaf886c960fb64f0394173ae1",
+    "summary": "Passed",
+    "ref": "artifacts/evidence/implementation-0002/check-14.json"
+  },
+  {
+    "argv": [
+      "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+      "resolve",
+      "--skill",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange/mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api",
+      "--contract",
+      "cloudflare-redirect-csv/v1"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange",
+    "exit_code": 0,
+    "source_commit": "2711e5c74f6bfe33e40b9f389a848cdaeed856e9",
+    "source_tree": "fd69a08be513fdfeaf886c960fb64f0394173ae1",
+    "summary": "Passed",
+    "ref": "artifacts/evidence/implementation-0002/check-15.json"
+  }
+]
