@@ -7,7 +7,7 @@ sequence: 38
 title: Adopt contracts in structured research records
 triage: ready-for-agent
 type: enhancement
-work_status: "claimed"
+work_status: "completed"
 ---
 
 ## What to build
@@ -18,12 +18,12 @@ Implement this owner-specific slice under the existing initiative. Preserve its 
 
 ## Acceptance criteria
 
-- [ ] Trace the installed structured-research entry point to its actual persistent producers and consumers. Establish evidence for each consumed structure before defining a contract.
-- [ ] Define applicable authoritative record identities, validators, compatibility, and manifests; keep ordinary research prose and externally owned source formats separate.
-- [ ] Update the real research record creation, loading, and authorised update operations together. Preserve source citations, confidence, traceability, authored conclusions, and immutable evidence.
-- [ ] Exercise current and supported historical fixture records through actual owning operations. Unresolved ownership or unsafe conversion stops without rewriting research history.
-- [ ] Declare actual produced and accepted contracts independently. Resolve every declaration through the public manifest validator. Do not invent a competing shared or external definition.
-- [ ] Update the owning guidance and examples with the delivered behaviour. Keep ordinary prose and opaque assets exempt unless actual consumers rely on their structure.
+- [x] Trace the installed structured-research entry point to its actual persistent producers and consumers. Establish evidence for each consumed structure before defining a contract.
+- [x] Define applicable authoritative record identities, validators, compatibility, and manifests; keep ordinary research prose and externally owned source formats separate.
+- [x] Update the real research record creation, loading, and authorised update operations together. Preserve source citations, confidence, traceability, authored conclusions, and immutable evidence.
+- [x] Exercise current and supported historical fixture records through actual owning operations. Unresolved ownership or unsafe conversion stops without rewriting research history.
+- [x] Declare actual produced and accepted contracts independently. Resolve every declaration through the public manifest validator. Do not invent a competing shared or external definition.
+- [x] Update the owning guidance and examples with the delivered behaviour. Keep ordinary prose and opaque assets exempt unless actual consumers rely on their structure.
 
 ## Scope boundaries
 
