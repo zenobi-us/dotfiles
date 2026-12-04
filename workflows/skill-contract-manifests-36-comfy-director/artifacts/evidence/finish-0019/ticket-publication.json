@@ -1,0 +1,90 @@
+{
+  "canonical_result": {
+    "backend": "local-markdown",
+    "changes": {
+      "dependency_edges_added": [],
+      "dependency_edges_removed": [],
+      "fields": {
+        "work_status": {
+          "after": "completed",
+          "before": "claimed"
+        }
+      }
+    },
+    "initiatives": [],
+    "ok": true,
+    "operation": "update",
+    "publication": {
+      "details": [
+        "Commit and publish the updated record if its store uses Git."
+      ],
+      "status": "required"
+    },
+    "rendered": null,
+    "schemaVersion": "tracker-result/v2",
+    "tickets": [
+      {
+        "blocked_by": [],
+        "id": "skill-contract-manifests-36-comfy-director",
+        "ref": "tracker/tickets/skill-contract-manifests-36-comfy-director.md",
+        "state": "completed",
+        "title": "Adopt contracts in director recovery records"
+      }
+    ],
+    "upgrade": {
+      "artifact": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/tracker/tickets/skill-contract-manifests-36-comfy-director.md",
+      "changed": true,
+      "from": "tracker-ticket/v2",
+      "status": "completed",
+      "to": "tracker-ticket/v2"
+    },
+    "validation": {
+      "details": [
+        "Validated source, lossless conversion and requested mutation before atomic persistence."
+      ],
+      "status": "passed"
+    }
+  },
+  "tracker_publication_commit": "7dfb337c051745babd931d133ece9fb7d8b37cc1",
+  "remote": {
+    "argv": [
+      "git",
+      "ls-remote",
+      "origin",
+      "refs/heads/master"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "stdout": "7dfb337c051745babd931d133ece9fb7d8b37cc1\trefs/heads/master\n",
+    "stderr": "",
+    "exit_code": 0
+  },
+  "ancestry": [
+    {
+      "argv": [
+        "git",
+        "merge-base",
+        "--is-ancestor",
+        "ee913dbd34eb13366dc194cd5c4b75d540838f1e",
+        "7dfb337c051745babd931d133ece9fb7d8b37cc1"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "stdout": "",
+      "stderr": "",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "git",
+        "merge-base",
+        "--is-ancestor",
+        "7dfb337c051745babd931d133ece9fb7d8b37cc1",
+        "7dfb337c051745babd931d133ece9fb7d8b37cc1"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "stdout": "",
+      "stderr": "",
+      "exit_code": 0
+    }
+  ],
+  "all_six_criteria_checked": true
+}
