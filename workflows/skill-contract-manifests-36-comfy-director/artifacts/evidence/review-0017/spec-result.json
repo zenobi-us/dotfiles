@@ -1,0 +1,454 @@
+{
+  "axis": "Spec",
+  "checks": [
+    {
+      "argv": [
+        "git",
+        "status",
+        "--porcelain=v1"
+      ],
+      "details": "Entry and exit HEAD=27fbdcdad2d101404a369e7e1f2534c2e3016297, tree=62088fe37a31de9b212d07c43aee5a4585a22415; clean source at both checks.",
+      "exitCode": 0,
+      "name": "Frozen source entry and exit",
+      "stdout": ""
+    },
+    {
+      "details": "Read canonical ticket and initiative, CONTEXT-MAP.md, CONTEXT.md, domain configuration, ADR index, pinned original owner SKILL.md at 32f03b1de98d9a5de018ab21106e22fbc6395c65, full current records.ts and records.test.ts, three authoritative definitions, manifest, owner examples/guidance, and plugin/marketplace changes. No relevant ADR applies. Reviewed all original implementation behavior and both fixes, not prior review reports.",
+      "name": "Full source and requirement comparison",
+      "result": "PASS"
+    },
+    {
+      "argv": [
+        "sha256sum",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-18-manifest-coverage/artifacts/evidence/manifest-coverage/owner-requests.json"
+      ],
+      "details": "Group refers to original request_index 33. Verified that request identifies comfy-director mapping and both append-only logs; verified the original producer/consumer guidance from the specified source pin.",
+      "exitCode": 0,
+      "name": "owner-request-20 provenance",
+      "result": "PASS",
+      "sha256": "0e884e1462725776b786c6e486de0bc0d949bab2e49e3e3618ca7be5a57869ae"
+    },
+    {
+      "argvTemplate": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "resolve",
+        "--skill",
+        "mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director",
+        "--contract",
+        "CONTRACT"
+      ],
+      "contracts": [
+        "director-job-map/v1",
+        "director-event/v1",
+        "director-view/v1"
+      ],
+      "details": "Resolved each family independently through the public manifest owner. Each returned the declared local definition.",
+      "exitCode": 0,
+      "name": "Public family resolution",
+      "rawOutput": "artifact://14",
+      "result": "PASS"
+    },
+    {
+      "commands": [
+        {
+          "argv": [
+            "mise",
+            "exec",
+            "--",
+            "bun",
+            "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+            "resume",
+            "/tmp/director-spec-axis-PThRXk"
+          ],
+          "exitCode": 0,
+          "stderr": "",
+          "stdout": "{\"schemaVersion\":\"director-view/v1\",\"kind\":\"resume\",\"jobs\":[{\"jobName\":\"shot\",\"promptId\":\"27dd45b4\",\"line\":1,\"stale\":false,\"lastQC\":null,\"events\":[],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true},{\"jobName\":\"shot\",\"promptId\":\"{opaque}\",\"line\":2,\"stale\":false,\"lastQC\":null,\"events\":[],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true}],\"events\":[],\"notes\":[{\"path\":\"LOG.md\",\"text\":\"17:50 DECISION old casting stale\\r\\n\"},{\"path\":\"qc/QC_LOG.md\",\"text\":\"Frame 7: historical finding\"}],\"source\":{\"project\":\"/tmp/director-spec-axis-PThRXk\",\"mapping\":\"job_ids.txt\",\"log\":\"LOG.md\",\"qc\":\"qc/QC_LOG.md\"}}\n"
+        },
+        {
+          "argv": [
+            "mise",
+            "exec",
+            "--",
+            "bun",
+            "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+            "qc",
+            "/tmp/director-spec-axis-PThRXk"
+          ],
+          "exitCode": 0,
+          "stderr": "",
+          "stdout": "{\"schemaVersion\":\"director-view/v1\",\"kind\":\"qc\",\"jobs\":[{\"jobName\":\"shot\",\"promptId\":\"27dd45b4\",\"line\":1,\"stale\":false,\"lastQC\":null,\"events\":[],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true},{\"jobName\":\"shot\",\"promptId\":\"{opaque}\",\"line\":2,\"stale\":false,\"lastQC\":null,\"events\":[],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true}],\"events\":[],\"notes\":[{\"path\":\"LOG.md\",\"text\":\"17:50 DECISION old casting stale\\r\\n\"},{\"path\":\"qc/QC_LOG.md\",\"text\":\"Frame 7: historical finding\"}],\"source\":{\"project\":\"/tmp/director-spec-axis-PThRXk\",\"mapping\":\"job_ids.txt\",\"log\":\"LOG.md\",\"qc\":\"qc/QC_LOG.md\"}}\n"
+        },
+        {
+          "argv": [
+            "mise",
+            "exec",
+            "--",
+            "bun",
+            "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+            "record",
+            "/tmp/director-spec-axis-PThRXk",
+            "/tmp/director-spec-axis-PThRXk/event.json"
+          ],
+          "exitCode": 0,
+          "stderr": "",
+          "stdout": "{\"schemaVersion\":\"director-view/v1\",\"kind\":\"record\",\"event\":{\"schemaVersion\":\"director-event/v1\",\"kind\":\"submit\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot\",\"promptId\":\"fresh\",\"reason\":\"Owner-authored reason\"},\"source\":{\"project\":\"/tmp/director-spec-axis-PThRXk\",\"log\":\"LOG.md\"}}\n"
+        },
+        {
+          "argv": [
+            "mise",
+            "exec",
+            "--",
+            "bun",
+            "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+            "resume",
+            "/tmp/director-spec-axis-PThRXk"
+          ],
+          "exitCode": 0,
+          "stderr": "",
+          "stdout": "{\"schemaVersion\":\"director-view/v1\",\"kind\":\"resume\",\"jobs\":[{\"jobName\":\"shot\",\"promptId\":\"27dd45b4\",\"line\":1,\"stale\":false,\"lastQC\":null,\"events\":[],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true},{\"jobName\":\"shot\",\"promptId\":\"{opaque}\",\"line\":2,\"stale\":false,\"lastQC\":null,\"events\":[],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true},{\"jobName\":\"shot\",\"promptId\":\"fresh\",\"line\":3,\"stale\":false,\"lastQC\":null,\"events\":[{\"schemaVersion\":\"director-event/v1\",\"kind\":\"submit\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot\",\"promptId\":\"fresh\",\"reason\":\"Owner-authored reason\"}],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true}],\"events\":[{\"schemaVersion\":\"director-event/v1\",\"kind\":\"submit\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot\",\"promptId\":\"fresh\",\"reason\":\"Owner-authored reason\"}],\"notes\":[{\"path\":\"LOG.md\",\"text\":\"17:50 DECISION old casting stale\\r\\n\"},{\"path\":\"qc/QC_LOG.md\",\"text\":\"Frame 7: historical finding\"}],\"source\":{\"project\":\"/tmp/director-spec-axis-PThRXk\",\"mapping\":\"job_ids.txt\",\"log\":\"LOG.md\",\"qc\":\"qc/QC_LOG.md\"}}\n"
+        },
+        {
+          "argv": [
+            "mise",
+            "exec",
+            "--",
+            "bun",
+            "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+            "qc",
+            "/tmp/director-spec-axis-PThRXk"
+          ],
+          "exitCode": 0,
+          "stderr": "",
+          "stdout": "{\"schemaVersion\":\"director-view/v1\",\"kind\":\"qc\",\"jobs\":[{\"jobName\":\"shot\",\"promptId\":\"27dd45b4\",\"line\":1,\"stale\":false,\"lastQC\":null,\"events\":[],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true},{\"jobName\":\"shot\",\"promptId\":\"{opaque}\",\"line\":2,\"stale\":false,\"lastQC\":null,\"events\":[],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true},{\"jobName\":\"shot\",\"promptId\":\"fresh\",\"line\":3,\"stale\":false,\"lastQC\":null,\"events\":[{\"schemaVersion\":\"director-event/v1\",\"kind\":\"submit\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot\",\"promptId\":\"fresh\",\"reason\":\"Owner-authored reason\"}],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true}],\"events\":[],\"notes\":[{\"path\":\"LOG.md\",\"text\":\"17:50 DECISION old casting stale\\r\\n\"},{\"path\":\"qc/QC_LOG.md\",\"text\":\"Frame 7: historical finding\"}],\"source\":{\"project\":\"/tmp/director-spec-axis-PThRXk\",\"mapping\":\"job_ids.txt\",\"log\":\"LOG.md\",\"qc\":\"qc/QC_LOG.md\"}}\n"
+        },
+        {
+          "argv": [
+            "mise",
+            "exec",
+            "--",
+            "bun",
+            "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+            "record",
+            "/tmp/director-spec-axis-PThRXk",
+            "/tmp/director-spec-axis-PThRXk/event.json"
+          ],
+          "exitCode": 0,
+          "stderr": "",
+          "stdout": "{\"schemaVersion\":\"director-view/v1\",\"kind\":\"record\",\"event\":{\"schemaVersion\":\"director-event/v1\",\"kind\":\"resubmit\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot\",\"promptId\":\"again\",\"reason\":\"Owner-authored reason\",\"previousPromptId\":\"fresh\"},\"source\":{\"project\":\"/tmp/director-spec-axis-PThRXk\",\"log\":\"LOG.md\"}}\n"
+        },
+        {
+          "argv": [
+            "mise",
+            "exec",
+            "--",
+            "bun",
+            "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+            "resume",
+            "/tmp/director-spec-axis-PThRXk"
+          ],
+          "exitCode": 0,
+          "stderr": "",
+          "stdout": "{\"schemaVersion\":\"director-view/v1\",\"kind\":\"resume\",\"jobs\":[{\"jobName\":\"shot\",\"promptId\":\"27dd45b4\",\"line\":1,\"stale\":false,\"lastQC\":null,\"events\":[],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true},{\"jobName\":\"shot\",\"promptId\":\"{opaque}\",\"line\":2,\"stale\":false,\"lastQC\":null,\"events\":[],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true},{\"jobName\":\"shot\",\"promptId\":\"fresh\",\"line\":3,\"stale\":false,\"lastQC\":null,\"events\":[{\"schemaVersion\":\"director-event/v1\",\"kind\":\"submit\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot\",\"promptId\":\"fresh\",\"reason\":\"Owner-authored reason\"}],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true},{\"jobName\":\"shot\",\"promptId\":\"again\",\"line\":4,\"stale\":false,\"lastQC\":null,\"events\":[{\"schemaVersion\":\"director-event/v1\",\"kind\":\"resubmit\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot\",\"promptId\":\"again\",\"reason\":\"Owner-authored reason\",\"previousPromptId\":\"fresh\"}],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true}],\"events\":[{\"schemaVersion\":\"director-event/v1\",\"kind\":\"submit\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot\",\"promptId\":\"fresh\",\"reason\":\"Owner-authored reason\"},{\"schemaVersion\":\"director-event/v1\",\"kind\":\"resubmit\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot\",\"promptId\":\"again\",\"reason\":\"Owner-authored reason\",\"previousPromptId\":\"fresh\"}],\"notes\":[{\"path\":\"LOG.md\",\"text\":\"17:50 DECISION old casting stale\\r\\n\"},{\"path\":\"qc/QC_LOG.md\",\"text\":\"Frame 7: historical finding\"}],\"source\":{\"project\":\"/tmp/director-spec-axis-PThRXk\",\"mapping\":\"job_ids.txt\",\"log\":\"LOG.md\",\"qc\":\"qc/QC_LOG.md\"}}\n"
+        },
+        {
+          "argv": [
+            "mise",
+            "exec",
+            "--",
+            "bun",
+            "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+            "qc",
+            "/tmp/director-spec-axis-PThRXk"
+          ],
+          "exitCode": 0,
+          "stderr": "",
+          "stdout": "{\"schemaVersion\":\"director-view/v1\",\"kind\":\"qc\",\"jobs\":[{\"jobName\":\"shot\",\"promptId\":\"27dd45b4\",\"line\":1,\"stale\":false,\"lastQC\":null,\"events\":[],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true},{\"jobName\":\"shot\",\"promptId\":\"{opaque}\",\"line\":2,\"stale\":false,\"lastQC\":null,\"events\":[],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true},{\"jobName\":\"shot\",\"promptId\":\"fresh\",\"line\":3,\"stale\":false,\"lastQC\":null,\"events\":[{\"schemaVersion\":\"director-event/v1\",\"kind\":\"submit\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot\",\"promptId\":\"fresh\",\"reason\":\"Owner-authored reason\"}],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true},{\"jobName\":\"shot\",\"promptId\":\"again\",\"line\":4,\"stale\":false,\"lastQC\":null,\"events\":[{\"schemaVersion\":\"director-event/v1\",\"kind\":\"resubmit\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot\",\"promptId\":\"again\",\"reason\":\"Owner-authored reason\",\"previousPromptId\":\"fresh\"}],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true}],\"events\":[],\"notes\":[{\"path\":\"LOG.md\",\"text\":\"17:50 DECISION old casting stale\\r\\n\"},{\"path\":\"qc/QC_LOG.md\",\"text\":\"Frame 7: historical finding\"}],\"source\":{\"project\":\"/tmp/director-spec-axis-PThRXk\",\"mapping\":\"job_ids.txt\",\"log\":\"LOG.md\",\"qc\":\"qc/QC_LOG.md\"}}\n"
+        },
+        {
+          "argv": [
+            "mise",
+            "exec",
+            "--",
+            "bun",
+            "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+            "record",
+            "/tmp/director-spec-axis-PThRXk",
+            "/tmp/director-spec-axis-PThRXk/event.json"
+          ],
+          "exitCode": 0,
+          "stderr": "",
+          "stdout": "{\"schemaVersion\":\"director-view/v1\",\"kind\":\"record\",\"event\":{\"schemaVersion\":\"director-event/v1\",\"kind\":\"failure\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot\",\"promptId\":\"fresh\",\"reason\":\"Owner-authored reason\",\"code\":\"transient_auth\"},\"source\":{\"project\":\"/tmp/director-spec-axis-PThRXk\",\"log\":\"LOG.md\"}}\n"
+        },
+        {
+          "argv": [
+            "mise",
+            "exec",
+            "--",
+            "bun",
+            "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+            "resume",
+            "/tmp/director-spec-axis-PThRXk"
+          ],
+          "exitCode": 0,
+          "stderr": "",
+          "stdout": "{\"schemaVersion\":\"director-view/v1\",\"kind\":\"resume\",\"jobs\":[{\"jobName\":\"shot\",\"promptId\":\"27dd45b4\",\"line\":1,\"stale\":false,\"lastQC\":null,\"events\":[],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true},{\"jobName\":\"shot\",\"promptId\":\"{opaque}\",\"line\":2,\"stale\":false,\"lastQC\":null,\"events\":[],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true},{\"jobName\":\"shot\",\"promptId\":\"fresh\",\"line\":3,\"stale\":false,\"lastQC\":null,\"events\":[{\"schemaVersion\":\"director-event/v1\",\"kind\":\"submit\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot\",\"promptId\":\"fresh\",\"reason\":\"Owner-authored reason\"},{\"schemaVersion\":\"director-event/v1\",\"kind\":\"failure\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot\",\"promptId\":\"fresh\",\"reason\":\"Owner-authored reason\",\"code\":\"transient_auth\"}],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true},{\"jobName\":\"shot\",\"promptId\":\"again\",\"line\":4,\"stale\":false,\"lastQC\":null,\"events\":[{\"schemaVersion\":\"director-event/v1\",\"kind\":\"resubmit\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot\",\"promptId\":\"again\",\"reason\":\"Owner-authored reason\",\"previousPromptId\":\"fresh\"}],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true}],\"events\":[{\"schemaVersion\":\"director-event/v1\",\"kind\":\"submit\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot\",\"promptId\":\"fresh\",\"reason\":\"Owner-authored reason\"},{\"schemaVersion\":\"director-event/v1\",\"kind\":\"resubmit\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot\",\"promptId\":\"again\",\"reason\":\"Owner-authored reason\",\"previousPromptId\":\"fresh\"},{\"schemaVersion\":\"director-event/v1\",\"kind\":\"failure\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot\",\"promptId\":\"fresh\",\"reason\":\"Owner-authored reason\",\"code\":\"transient_auth\"}],\"notes\":[{\"path\":\"LOG.md\",\"text\":\"17:50 DECISION old casting stale\\r\\n\"},{\"path\":\"qc/QC_LOG.md\",\"text\":\"Frame 7: historical finding\"}],\"source\":{\"project\":\"/tmp/director-spec-axis-PThRXk\",\"mapping\":\"job_ids.txt\",\"log\":\"LOG.md\",\"qc\":\"qc/QC_LOG.md\"}}\n"
+        },
+        {
+          "argv": [
+            "mise",
+            "exec",
+            "--",
+            "bun",
+            "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+            "qc",
+            "/tmp/director-spec-axis-PThRXk"
+          ],
+          "exitCode": 0,
+          "stderr": "",
+          "stdout": "{\"schemaVersion\":\"director-view/v1\",\"kind\":\"qc\",\"jobs\":[{\"jobName\":\"shot\",\"promptId\":\"27dd45b4\",\"line\":1,\"stale\":false,\"lastQC\":null,\"events\":[],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true},{\"jobName\":\"shot\",\"promptId\":\"{opaque}\",\"line\":2,\"stale\":false,\"lastQC\":null,\"events\":[],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true},{\"jobName\":\"shot\",\"promptId\":\"fresh\",\"line\":3,\"stale\":false,\"lastQC\":null,\"events\":[{\"schemaVersion\":\"director-event/v1\",\"kind\":\"submit\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot\",\"promptId\":\"fresh\",\"reason\":\"Owner-authored reason\"},{\"schemaVersion\":\"director-event/v1\",\"kind\":\"failure\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot\",\"promptId\":\"fresh\",\"reason\":\"Owner-authored reason\",\"code\":\"transient_auth\"}],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true},{\"jobName\":\"shot\",\"promptId\":\"again\",\"line\":4,\"stale\":false,\"lastQC\":null,\"events\":[{\"schemaVersion\":\"director-event/v1\",\"kind\":\"resubmit\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot\",\"promptId\":\"again\",\"reason\":\"Owner-authored reason\",\"previousPromptId\":\"fresh\"}],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true}],\"events\":[],\"notes\":[{\"path\":\"LOG.md\",\"text\":\"17:50 DECISION old casting stale\\r\\n\"},{\"path\":\"qc/QC_LOG.md\",\"text\":\"Frame 7: historical finding\"}],\"source\":{\"project\":\"/tmp/director-spec-axis-PThRXk\",\"mapping\":\"job_ids.txt\",\"log\":\"LOG.md\",\"qc\":\"qc/QC_LOG.md\"}}\n"
+        },
+        {
+          "argv": [
+            "mise",
+            "exec",
+            "--",
+            "bun",
+            "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+            "record",
+            "/tmp/director-spec-axis-PThRXk",
+            "/tmp/director-spec-axis-PThRXk/event.json"
+          ],
+          "exitCode": 0,
+          "stderr": "",
+          "stdout": "{\"schemaVersion\":\"director-view/v1\",\"kind\":\"record\",\"event\":{\"schemaVersion\":\"director-event/v1\",\"kind\":\"invalidate\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot\",\"promptId\":\"fresh\",\"reason\":\"Owner-authored reason\",\"affectedPromptIds\":[\"fresh\"]},\"source\":{\"project\":\"/tmp/director-spec-axis-PThRXk\",\"log\":\"LOG.md\"}}\n"
+        },
+        {
+          "argv": [
+            "mise",
+            "exec",
+            "--",
+            "bun",
+            "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+            "resume",
+            "/tmp/director-spec-axis-PThRXk"
+          ],
+          "exitCode": 0,
+          "stderr": "",
+          "stdout": "{\"schemaVersion\":\"director-view/v1\",\"kind\":\"resume\",\"jobs\":[{\"jobName\":\"shot\",\"promptId\":\"27dd45b4\",\"line\":1,\"stale\":false,\"lastQC\":null,\"events\":[],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true},{\"jobName\":\"shot\",\"promptId\":\"{opaque}\",\"line\":2,\"stale\":false,\"lastQC\":null,\"events\":[],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true},{\"jobName\":\"shot\",\"promptId\":\"fresh\",\"line\":3,\"stale\":true,\"lastQC\":null,\"events\":[{\"schemaVersion\":\"director-event/v1\",\"kind\":\"submit\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot\",\"promptId\":\"fresh\",\"reason\":\"Owner-authored reason\"},{\"schemaVersion\":\"director-event/v1\",\"kind\":\"failure\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot\",\"promptId\":\"fresh\",\"reason\":\"Owner-authored reason\",\"code\":\"transient_auth\"},{\"schemaVersion\":\"director-event/v1\",\"kind\":\"invalidate\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot\",\"promptId\":\"fresh\",\"reason\":\"Owner-authored reason\",\"affectedPromptIds\":[\"fresh\"]}],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true},{\"jobName\":\"shot\",\"promptId\":\"again\",\"line\":4,\"stale\":false,\"lastQC\":null,\"events\":[{\"schemaVersion\":\"director-event/v1\",\"kind\":\"resubmit\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot\",\"promptId\":\"again\",\"reason\":\"Owner-authored reason\",\"previousPromptId\":\"fresh\"}],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true}],\"events\":[{\"schemaVersion\":\"director-event/v1\",\"kind\":\"submit\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot\",\"promptId\":\"fresh\",\"reason\":\"Owner-authored reason\"},{\"schemaVersion\":\"director-event/v1\",\"kind\":\"resubmit\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot\",\"promptId\":\"again\",\"reason\":\"Owner-authored reason\",\"previousPromptId\":\"fresh\"},{\"schemaVersion\":\"director-event/v1\",\"kind\":\"failure\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot\",\"promptId\":\"fresh\",\"reason\":\"Owner-authored reason\",\"code\":\"transient_auth\"},{\"schemaVersion\":\"director-event/v1\",\"kind\":\"invalidate\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot\",\"promptId\":\"fresh\",\"reason\":\"Owner-authored reason\",\"affectedPromptIds\":[\"fresh\"]}],\"notes\":[{\"path\":\"LOG.md\",\"text\":\"17:50 DECISION old casting stale\\r\\n\"},{\"path\":\"qc/QC_LOG.md\",\"text\":\"Frame 7: historical finding\"}],\"source\":{\"project\":\"/tmp/director-spec-axis-PThRXk\",\"mapping\":\"job_ids.txt\",\"log\":\"LOG.md\",\"qc\":\"qc/QC_LOG.md\"}}\n"
+        },
+        {
+          "argv": [
+            "mise",
+            "exec",
+            "--",
+            "bun",
+            "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+            "qc",
+            "/tmp/director-spec-axis-PThRXk"
+          ],
+          "exitCode": 0,
+          "stderr": "",
+          "stdout": "{\"schemaVersion\":\"director-view/v1\",\"kind\":\"qc\",\"jobs\":[{\"jobName\":\"shot\",\"promptId\":\"27dd45b4\",\"line\":1,\"stale\":false,\"lastQC\":null,\"events\":[],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true},{\"jobName\":\"shot\",\"promptId\":\"{opaque}\",\"line\":2,\"stale\":false,\"lastQC\":null,\"events\":[],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true},{\"jobName\":\"shot\",\"promptId\":\"fresh\",\"line\":3,\"stale\":true,\"lastQC\":null,\"events\":[{\"schemaVersion\":\"director-event/v1\",\"kind\":\"submit\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot\",\"promptId\":\"fresh\",\"reason\":\"Owner-authored reason\"},{\"schemaVersion\":\"director-event/v1\",\"kind\":\"failure\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot\",\"promptId\":\"fresh\",\"reason\":\"Owner-authored reason\",\"code\":\"transient_auth\"},{\"schemaVersion\":\"director-event/v1\",\"kind\":\"invalidate\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot\",\"promptId\":\"fresh\",\"reason\":\"Owner-authored reason\",\"affectedPromptIds\":[\"fresh\"]}],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true},{\"jobName\":\"shot\",\"promptId\":\"again\",\"line\":4,\"stale\":false,\"lastQC\":null,\"events\":[{\"schemaVersion\":\"director-event/v1\",\"kind\":\"resubmit\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot\",\"promptId\":\"again\",\"reason\":\"Owner-authored reason\",\"previousPromptId\":\"fresh\"}],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true}],\"events\":[],\"notes\":[{\"path\":\"LOG.md\",\"text\":\"17:50 DECISION old casting stale\\r\\n\"},{\"path\":\"qc/QC_LOG.md\",\"text\":\"Frame 7: historical finding\"}],\"source\":{\"project\":\"/tmp/director-spec-axis-PThRXk\",\"mapping\":\"job_ids.txt\",\"log\":\"LOG.md\",\"qc\":\"qc/QC_LOG.md\"}}\n"
+        },
+        {
+          "argv": [
+            "mise",
+            "exec",
+            "--",
+            "bun",
+            "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+            "record",
+            "/tmp/director-spec-axis-PThRXk",
+            "/tmp/director-spec-axis-PThRXk/event.json"
+          ],
+          "exitCode": 0,
+          "stderr": "",
+          "stdout": "{\"schemaVersion\":\"director-view/v1\",\"kind\":\"record\",\"event\":{\"schemaVersion\":\"director-event/v1\",\"kind\":\"canonical\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot\",\"promptId\":\"fresh\",\"reason\":\"Owner-authored reason\",\"reference\":\"ref.png\",\"affectedPromptIds\":[\"{opaque}\"],\"source\":{\"project\":\"forged\"}},\"source\":{\"project\":\"/tmp/director-spec-axis-PThRXk\",\"log\":\"LOG.md\"}}\n"
+        },
+        {
+          "argv": [
+            "mise",
+            "exec",
+            "--",
+            "bun",
+            "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+            "resume",
+            "/tmp/director-spec-axis-PThRXk"
+          ],
+          "exitCode": 0,
+          "stderr": "",
+          "stdout": "{\"schemaVersion\":\"director-view/v1\",\"kind\":\"resume\",\"jobs\":[{\"jobName\":\"shot\",\"promptId\":\"27dd45b4\",\"line\":1,\"stale\":false,\"lastQC\":null,\"events\":[],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true},{\"jobName\":\"shot\",\"promptId\":\"{opaque}\",\"line\":2,\"stale\":true,\"lastQC\":null,\"events\":[{\"schemaVersion\":\"director-event/v1\",\"kind\":\"canonical\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot\",\"promptId\":\"fresh\",\"reason\":\"Owner-authored reason\",\"reference\":\"ref.png\",\"affectedPromptIds\":[\"{opaque}\"],\"source\":{\"project\":\"forged\"}}],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true},{\"jobName\":\"shot\",\"promptId\":\"fresh\",\"line\":3,\"stale\":true,\"lastQC\":null,\"events\":[{\"schemaVersion\":\"director-event/v1\",\"kind\":\"submit\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot\",\"promptId\":\"fresh\",\"reason\":\"Owner-authored reason\"},{\"schemaVersion\":\"director-event/v1\",\"kind\":\"failure\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot\",\"promptId\":\"fresh\",\"reason\":\"Owner-authored reason\",\"code\":\"transient_auth\"},{\"schemaVersion\":\"director-event/v1\",\"kind\":\"invalidate\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot\",\"promptId\":\"fresh\",\"reason\":\"Owner-authored reason\",\"affectedPromptIds\":[\"fresh\"]},{\"schemaVersion\":\"director-event/v1\",\"kind\":\"canonical\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot\",\"promptId\":\"fresh\",\"reason\":\"Owner-authored reason\",\"reference\":\"ref.png\",\"affectedPromptIds\":[\"{opaque}\"],\"source\":{\"project\":\"forged\"}}],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true},{\"jobName\":\"shot\",\"promptId\":\"again\",\"line\":4,\"stale\":false,\"lastQC\":null,\"events\":[{\"schemaVersion\":\"director-event/v1\",\"kind\":\"resubmit\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot\",\"promptId\":\"again\",\"reason\":\"Owner-authored reason\",\"previousPromptId\":\"fresh\"}],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true}],\"events\":[{\"schemaVersion\":\"director-event/v1\",\"kind\":\"submit\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot\",\"promptId\":\"fresh\",\"reason\":\"Owner-authored reason\"},{\"schemaVersion\":\"director-event/v1\",\"kind\":\"resubmit\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot\",\"promptId\":\"again\",\"reason\":\"Owner-authored reason\",\"previousPromptId\":\"fresh\"},{\"schemaVersion\":\"director-event/v1\",\"kind\":\"failure\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot\",\"promptId\":\"fresh\",\"reason\":\"Owner-authored reason\",\"code\":\"transient_auth\"},{\"schemaVersion\":\"director-event/v1\",\"kind\":\"invalidate\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot\",\"promptId\":\"fresh\",\"reason\":\"Owner-authored reason\",\"affectedPromptIds\":[\"fresh\"]},{\"schemaVersion\":\"director-event/v1\",\"kind\":\"canonical\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot\",\"promptId\":\"fresh\",\"reason\":\"Owner-authored reason\",\"reference\":\"ref.png\",\"affectedPromptIds\":[\"{opaque}\"],\"source\":{\"project\":\"forged\"}}],\"notes\":[{\"path\":\"LOG.md\",\"text\":\"17:50 DECISION old casting stale\\r\\n\"},{\"path\":\"qc/QC_LOG.md\",\"text\":\"Frame 7: historical finding\"}],\"source\":{\"project\":\"/tmp/director-spec-axis-PThRXk\",\"mapping\":\"job_ids.txt\",\"log\":\"LOG.md\",\"qc\":\"qc/QC_LOG.md\"}}\n"
+        },
+        {
+          "argv": [
+            "mise",
+            "exec",
+            "--",
+            "bun",
+            "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+            "qc",
+            "/tmp/director-spec-axis-PThRXk"
+          ],
+          "exitCode": 0,
+          "stderr": "",
+          "stdout": "{\"schemaVersion\":\"director-view/v1\",\"kind\":\"qc\",\"jobs\":[{\"jobName\":\"shot\",\"promptId\":\"27dd45b4\",\"line\":1,\"stale\":false,\"lastQC\":null,\"events\":[],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true},{\"jobName\":\"shot\",\"promptId\":\"{opaque}\",\"line\":2,\"stale\":true,\"lastQC\":null,\"events\":[{\"schemaVersion\":\"director-event/v1\",\"kind\":\"canonical\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot\",\"promptId\":\"fresh\",\"reason\":\"Owner-authored reason\",\"reference\":\"ref.png\",\"affectedPromptIds\":[\"{opaque}\"],\"source\":{\"project\":\"forged\"}}],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true},{\"jobName\":\"shot\",\"promptId\":\"fresh\",\"line\":3,\"stale\":true,\"lastQC\":null,\"events\":[{\"schemaVersion\":\"director-event/v1\",\"kind\":\"submit\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot\",\"promptId\":\"fresh\",\"reason\":\"Owner-authored reason\"},{\"schemaVersion\":\"director-event/v1\",\"kind\":\"failure\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot\",\"promptId\":\"fresh\",\"reason\":\"Owner-authored reason\",\"code\":\"transient_auth\"},{\"schemaVersion\":\"director-event/v1\",\"kind\":\"invalidate\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot\",\"promptId\":\"fresh\",\"reason\":\"Owner-authored reason\",\"affectedPromptIds\":[\"fresh\"]},{\"schemaVersion\":\"director-event/v1\",\"kind\":\"canonical\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot\",\"promptId\":\"fresh\",\"reason\":\"Owner-authored reason\",\"reference\":\"ref.png\",\"affectedPromptIds\":[\"{opaque}\"],\"source\":{\"project\":\"forged\"}}],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true},{\"jobName\":\"shot\",\"promptId\":\"again\",\"line\":4,\"stale\":false,\"lastQC\":null,\"events\":[{\"schemaVersion\":\"director-event/v1\",\"kind\":\"resubmit\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot\",\"promptId\":\"again\",\"reason\":\"Owner-authored reason\",\"previousPromptId\":\"fresh\"}],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true}],\"events\":[],\"notes\":[{\"path\":\"LOG.md\",\"text\":\"17:50 DECISION old casting stale\\r\\n\"},{\"path\":\"qc/QC_LOG.md\",\"text\":\"Frame 7: historical finding\"}],\"source\":{\"project\":\"/tmp/director-spec-axis-PThRXk\",\"mapping\":\"job_ids.txt\",\"log\":\"LOG.md\",\"qc\":\"qc/QC_LOG.md\"}}\n"
+        },
+        {
+          "argv": [
+            "mise",
+            "exec",
+            "--",
+            "bun",
+            "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+            "record",
+            "/tmp/director-spec-axis-PThRXk",
+            "/tmp/director-spec-axis-PThRXk/event.json"
+          ],
+          "exitCode": 0,
+          "stderr": "",
+          "stdout": "{\"schemaVersion\":\"director-view/v1\",\"kind\":\"record\",\"event\":{\"schemaVersion\":\"director-event/v1\",\"kind\":\"qc\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot\",\"promptId\":\"fresh\",\"reason\":\"Owner-authored reason\",\"verdict\":\"pass\",\"findings\":\"Frame 12: face matches\"},\"source\":{\"project\":\"/tmp/director-spec-axis-PThRXk\",\"log\":\"LOG.md\"}}\n"
+        },
+        {
+          "argv": [
+            "mise",
+            "exec",
+            "--",
+            "bun",
+            "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+            "resume",
+            "/tmp/director-spec-axis-PThRXk"
+          ],
+          "exitCode": 0,
+          "stderr": "",
+          "stdout": "{\"schemaVersion\":\"director-view/v1\",\"kind\":\"resume\",\"jobs\":[{\"jobName\":\"shot\",\"promptId\":\"27dd45b4\",\"line\":1,\"stale\":false,\"lastQC\":null,\"events\":[],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true},{\"jobName\":\"shot\",\"promptId\":\"{opaque}\",\"line\":2,\"stale\":true,\"lastQC\":null,\"events\":[{\"schemaVersion\":\"director-event/v1\",\"kind\":\"canonical\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot\",\"promptId\":\"fresh\",\"reason\":\"Owner-authored reason\",\"reference\":\"ref.png\",\"affectedPromptIds\":[\"{opaque}\"],\"source\":{\"project\":\"forged\"}}],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true},{\"jobName\":\"shot\",\"promptId\":\"fresh\",\"line\":3,\"stale\":true,\"lastQC\":{\"schemaVersion\":\"director-event/v1\",\"kind\":\"qc\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot\",\"promptId\":\"fresh\",\"reason\":\"Owner-authored reason\",\"verdict\":\"pass\",\"findings\":\"Frame 12: face matches\"},\"events\":[{\"schemaVersion\":\"director-event/v1\",\"kind\":\"submit\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot\",\"promptId\":\"fresh\",\"reason\":\"Owner-authored reason\"},{\"schemaVersion\":\"director-event/v1\",\"kind\":\"failure\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot\",\"promptId\":\"fresh\",\"reason\":\"Owner-authored reason\",\"code\":\"transient_auth\"},{\"schemaVersion\":\"director-event/v1\",\"kind\":\"invalidate\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot\",\"promptId\":\"fresh\",\"reason\":\"Owner-authored reason\",\"affectedPromptIds\":[\"fresh\"]},{\"schemaVersion\":\"director-event/v1\",\"kind\":\"canonical\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot\",\"promptId\":\"fresh\",\"reason\":\"Owner-authored reason\",\"reference\":\"ref.png\",\"affectedPromptIds\":[\"{opaque}\"],\"source\":{\"project\":\"forged\"}},{\"schemaVersion\":\"director-event/v1\",\"kind\":\"qc\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot\",\"promptId\":\"fresh\",\"reason\":\"Owner-authored reason\",\"verdict\":\"pass\",\"findings\":\"Frame 12: face matches\"}],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true},{\"jobName\":\"shot\",\"promptId\":\"again\",\"line\":4,\"stale\":false,\"lastQC\":null,\"events\":[{\"schemaVersion\":\"director-event/v1\",\"kind\":\"resubmit\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot\",\"promptId\":\"again\",\"reason\":\"Owner-authored reason\",\"previousPromptId\":\"fresh\"}],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true}],\"events\":[{\"schemaVersion\":\"director-event/v1\",\"kind\":\"submit\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot\",\"promptId\":\"fresh\",\"reason\":\"Owner-authored reason\"},{\"schemaVersion\":\"director-event/v1\",\"kind\":\"resubmit\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot\",\"promptId\":\"again\",\"reason\":\"Owner-authored reason\",\"previousPromptId\":\"fresh\"},{\"schemaVersion\":\"director-event/v1\",\"kind\":\"failure\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot\",\"promptId\":\"fresh\",\"reason\":\"Owner-authored reason\",\"code\":\"transient_auth\"},{\"schemaVersion\":\"director-event/v1\",\"kind\":\"invalidate\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot\",\"promptId\":\"fresh\",\"reason\":\"Owner-authored reason\",\"affectedPromptIds\":[\"fresh\"]},{\"schemaVersion\":\"director-event/v1\",\"kind\":\"canonical\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot\",\"promptId\":\"fresh\",\"reason\":\"Owner-authored reason\",\"reference\":\"ref.png\",\"affectedPromptIds\":[\"{opaque}\"],\"source\":{\"project\":\"forged\"}},{\"schemaVersion\":\"director-event/v1\",\"kind\":\"qc\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot\",\"promptId\":\"fresh\",\"reason\":\"Owner-authored reason\",\"verdict\":\"pass\",\"findings\":\"Frame 12: face matches\"}],\"notes\":[{\"path\":\"LOG.md\",\"text\":\"17:50 DECISION old casting stale\\r\\n\"},{\"path\":\"qc/QC_LOG.md\",\"text\":\"Frame 7: historical finding\\n\"}],\"source\":{\"project\":\"/tmp/director-spec-axis-PThRXk\",\"mapping\":\"job_ids.txt\",\"log\":\"LOG.md\",\"qc\":\"qc/QC_LOG.md\"}}\n"
+        },
+        {
+          "argv": [
+            "mise",
+            "exec",
+            "--",
+            "bun",
+            "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+            "qc",
+            "/tmp/director-spec-axis-PThRXk"
+          ],
+          "exitCode": 0,
+          "stderr": "",
+          "stdout": "{\"schemaVersion\":\"director-view/v1\",\"kind\":\"qc\",\"jobs\":[{\"jobName\":\"shot\",\"promptId\":\"27dd45b4\",\"line\":1,\"stale\":false,\"lastQC\":null,\"events\":[],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true},{\"jobName\":\"shot\",\"promptId\":\"{opaque}\",\"line\":2,\"stale\":true,\"lastQC\":null,\"events\":[{\"schemaVersion\":\"director-event/v1\",\"kind\":\"canonical\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot\",\"promptId\":\"fresh\",\"reason\":\"Owner-authored reason\",\"reference\":\"ref.png\",\"affectedPromptIds\":[\"{opaque}\"],\"source\":{\"project\":\"forged\"}}],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true},{\"jobName\":\"shot\",\"promptId\":\"fresh\",\"line\":3,\"stale\":true,\"lastQC\":{\"schemaVersion\":\"director-event/v1\",\"kind\":\"qc\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot\",\"promptId\":\"fresh\",\"reason\":\"Owner-authored reason\",\"verdict\":\"pass\",\"findings\":\"Frame 12: face matches\"},\"events\":[{\"schemaVersion\":\"director-event/v1\",\"kind\":\"submit\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot\",\"promptId\":\"fresh\",\"reason\":\"Owner-authored reason\"},{\"schemaVersion\":\"director-event/v1\",\"kind\":\"failure\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot\",\"promptId\":\"fresh\",\"reason\":\"Owner-authored reason\",\"code\":\"transient_auth\"},{\"schemaVersion\":\"director-event/v1\",\"kind\":\"invalidate\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot\",\"promptId\":\"fresh\",\"reason\":\"Owner-authored reason\",\"affectedPromptIds\":[\"fresh\"]},{\"schemaVersion\":\"director-event/v1\",\"kind\":\"canonical\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot\",\"promptId\":\"fresh\",\"reason\":\"Owner-authored reason\",\"reference\":\"ref.png\",\"affectedPromptIds\":[\"{opaque}\"],\"source\":{\"project\":\"forged\"}},{\"schemaVersion\":\"director-event/v1\",\"kind\":\"qc\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot\",\"promptId\":\"fresh\",\"reason\":\"Owner-authored reason\",\"verdict\":\"pass\",\"findings\":\"Frame 12: face matches\"}],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true},{\"jobName\":\"shot\",\"promptId\":\"again\",\"line\":4,\"stale\":false,\"lastQC\":null,\"events\":[{\"schemaVersion\":\"director-event/v1\",\"kind\":\"resubmit\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot\",\"promptId\":\"again\",\"reason\":\"Owner-authored reason\",\"previousPromptId\":\"fresh\"}],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true}],\"events\":[{\"schemaVersion\":\"director-event/v1\",\"kind\":\"qc\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot\",\"promptId\":\"fresh\",\"reason\":\"Owner-authored reason\",\"verdict\":\"pass\",\"findings\":\"Frame 12: face matches\"}],\"notes\":[{\"path\":\"LOG.md\",\"text\":\"17:50 DECISION old casting stale\\r\\n\"},{\"path\":\"qc/QC_LOG.md\",\"text\":\"Frame 7: historical finding\\n\"}],\"source\":{\"project\":\"/tmp/director-spec-axis-PThRXk\",\"mapping\":\"job_ids.txt\",\"log\":\"LOG.md\",\"qc\":\"qc/QC_LOG.md\"}}\n"
+        },
+        {
+          "argv": [
+            "mise",
+            "exec",
+            "--",
+            "bun",
+            "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+            "resume",
+            "/tmp/director-spec-axis-PThRXk"
+          ],
+          "exitCode": 0,
+          "stderr": "",
+          "stdout": "{\"schemaVersion\":\"director-view/v1\",\"kind\":\"resume\",\"jobs\":[{\"jobName\":\"shot\",\"promptId\":\"27dd45b4\",\"line\":1,\"stale\":false,\"lastQC\":null,\"events\":[],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true},{\"jobName\":\"shot\",\"promptId\":\"{opaque}\",\"line\":2,\"stale\":true,\"lastQC\":null,\"events\":[{\"schemaVersion\":\"director-event/v1\",\"kind\":\"canonical\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot\",\"promptId\":\"fresh\",\"reason\":\"Owner-authored reason\",\"reference\":\"ref.png\",\"affectedPromptIds\":[\"{opaque}\"],\"source\":{\"project\":\"forged\"}}],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true},{\"jobName\":\"shot\",\"promptId\":\"fresh\",\"line\":3,\"stale\":true,\"lastQC\":{\"schemaVersion\":\"director-event/v1\",\"kind\":\"qc\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot\",\"promptId\":\"fresh\",\"reason\":\"Owner-authored reason\",\"verdict\":\"pass\",\"findings\":\"Frame 12: face matches\"},\"events\":[{\"schemaVersion\":\"director-event/v1\",\"kind\":\"submit\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot\",\"promptId\":\"fresh\",\"reason\":\"Owner-authored reason\"},{\"schemaVersion\":\"director-event/v1\",\"kind\":\"failure\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot\",\"promptId\":\"fresh\",\"reason\":\"Owner-authored reason\",\"code\":\"transient_auth\"},{\"schemaVersion\":\"director-event/v1\",\"kind\":\"invalidate\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot\",\"promptId\":\"fresh\",\"reason\":\"Owner-authored reason\",\"affectedPromptIds\":[\"fresh\"]},{\"schemaVersion\":\"director-event/v1\",\"kind\":\"canonical\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot\",\"promptId\":\"fresh\",\"reason\":\"Owner-authored reason\",\"reference\":\"ref.png\",\"affectedPromptIds\":[\"{opaque}\"],\"source\":{\"project\":\"forged\"}},{\"schemaVersion\":\"director-event/v1\",\"kind\":\"qc\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot\",\"promptId\":\"fresh\",\"reason\":\"Owner-authored reason\",\"verdict\":\"pass\",\"findings\":\"Frame 12: face matches\"}],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true},{\"jobName\":\"shot\",\"promptId\":\"again\",\"line\":4,\"stale\":false,\"lastQC\":null,\"events\":[{\"schemaVersion\":\"director-event/v1\",\"kind\":\"resubmit\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot\",\"promptId\":\"again\",\"reason\":\"Owner-authored reason\",\"previousPromptId\":\"fresh\"}],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true}],\"events\":[{\"schemaVersion\":\"director-event/v1\",\"kind\":\"submit\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot\",\"promptId\":\"fresh\",\"reason\":\"Owner-authored reason\"},{\"schemaVersion\":\"director-event/v1\",\"kind\":\"resubmit\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot\",\"promptId\":\"again\",\"reason\":\"Owner-authored reason\",\"previousPromptId\":\"fresh\"},{\"schemaVersion\":\"director-event/v1\",\"kind\":\"failure\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot\",\"promptId\":\"fresh\",\"reason\":\"Owner-authored reason\",\"code\":\"transient_auth\"},{\"schemaVersion\":\"director-event/v1\",\"kind\":\"invalidate\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot\",\"promptId\":\"fresh\",\"reason\":\"Owner-authored reason\",\"affectedPromptIds\":[\"fresh\"]},{\"schemaVersion\":\"director-event/v1\",\"kind\":\"canonical\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot\",\"promptId\":\"fresh\",\"reason\":\"Owner-authored reason\",\"reference\":\"ref.png\",\"affectedPromptIds\":[\"{opaque}\"],\"source\":{\"project\":\"forged\"}},{\"schemaVersion\":\"director-event/v1\",\"kind\":\"qc\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot\",\"promptId\":\"fresh\",\"reason\":\"Owner-authored reason\",\"verdict\":\"pass\",\"findings\":\"Frame 12: face matches\"}],\"notes\":[{\"path\":\"LOG.md\",\"text\":\"17:50 DECISION old casting stale\\r\\n\"},{\"path\":\"qc/QC_LOG.md\",\"text\":\"Frame 7: historical finding\\n\"}],\"source\":{\"project\":\"/tmp/director-spec-axis-PThRXk\",\"mapping\":\"job_ids.txt\",\"log\":\"LOG.md\",\"qc\":\"qc/QC_LOG.md\"}}\n"
+        },
+        {
+          "argv": [
+            "mise",
+            "exec",
+            "--",
+            "bun",
+            "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+            "qc",
+            "/tmp/director-spec-axis-PThRXk"
+          ],
+          "exitCode": 0,
+          "stderr": "",
+          "stdout": "{\"schemaVersion\":\"director-view/v1\",\"kind\":\"qc\",\"jobs\":[{\"jobName\":\"shot\",\"promptId\":\"27dd45b4\",\"line\":1,\"stale\":false,\"lastQC\":null,\"events\":[],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true},{\"jobName\":\"shot\",\"promptId\":\"{opaque}\",\"line\":2,\"stale\":true,\"lastQC\":null,\"events\":[{\"schemaVersion\":\"director-event/v1\",\"kind\":\"canonical\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot\",\"promptId\":\"fresh\",\"reason\":\"Owner-authored reason\",\"reference\":\"ref.png\",\"affectedPromptIds\":[\"{opaque}\"],\"source\":{\"project\":\"forged\"}}],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true},{\"jobName\":\"shot\",\"promptId\":\"fresh\",\"line\":3,\"stale\":true,\"lastQC\":{\"schemaVersion\":\"director-event/v1\",\"kind\":\"qc\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot\",\"promptId\":\"fresh\",\"reason\":\"Owner-authored reason\",\"verdict\":\"pass\",\"findings\":\"Frame 12: face matches\"},\"events\":[{\"schemaVersion\":\"director-event/v1\",\"kind\":\"submit\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot\",\"promptId\":\"fresh\",\"reason\":\"Owner-authored reason\"},{\"schemaVersion\":\"director-event/v1\",\"kind\":\"failure\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot\",\"promptId\":\"fresh\",\"reason\":\"Owner-authored reason\",\"code\":\"transient_auth\"},{\"schemaVersion\":\"director-event/v1\",\"kind\":\"invalidate\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot\",\"promptId\":\"fresh\",\"reason\":\"Owner-authored reason\",\"affectedPromptIds\":[\"fresh\"]},{\"schemaVersion\":\"director-event/v1\",\"kind\":\"canonical\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot\",\"promptId\":\"fresh\",\"reason\":\"Owner-authored reason\",\"reference\":\"ref.png\",\"affectedPromptIds\":[\"{opaque}\"],\"source\":{\"project\":\"forged\"}},{\"schemaVersion\":\"director-event/v1\",\"kind\":\"qc\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot\",\"promptId\":\"fresh\",\"reason\":\"Owner-authored reason\",\"verdict\":\"pass\",\"findings\":\"Frame 12: face matches\"}],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true},{\"jobName\":\"shot\",\"promptId\":\"again\",\"line\":4,\"stale\":false,\"lastQC\":null,\"events\":[{\"schemaVersion\":\"director-event/v1\",\"kind\":\"resubmit\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot\",\"promptId\":\"again\",\"reason\":\"Owner-authored reason\",\"previousPromptId\":\"fresh\"}],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true}],\"events\":[{\"schemaVersion\":\"director-event/v1\",\"kind\":\"qc\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"shot\",\"promptId\":\"fresh\",\"reason\":\"Owner-authored reason\",\"verdict\":\"pass\",\"findings\":\"Frame 12: face matches\"}],\"notes\":[{\"path\":\"LOG.md\",\"text\":\"17:50 DECISION old casting stale\\r\\n\"},{\"path\":\"qc/QC_LOG.md\",\"text\":\"Frame 7: historical finding\\n\"}],\"source\":{\"project\":\"/tmp/director-spec-axis-PThRXk\",\"mapping\":\"job_ids.txt\",\"log\":\"LOG.md\",\"qc\":\"qc/QC_LOG.md\"}}\n"
+        },
+        {
+          "argv": [
+            "mise",
+            "exec",
+            "--",
+            "bun",
+            "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+            "record",
+            "/tmp/director-spec-axis-PThRXk",
+            "/tmp/director-spec-axis-PThRXk/event.json"
+          ],
+          "exitCode": 1,
+          "stderr": "Unsupported event schemaVersion\n",
+          "stdout": ""
+        },
+        {
+          "argv": [
+            "mise",
+            "exec",
+            "--",
+            "bun",
+            "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+            "record",
+            "/tmp/director-spec-axis-PThRXk",
+            "/tmp/director-spec-axis-PThRXk/event.json"
+          ],
+          "exitCode": 1,
+          "stderr": "Resubmit must retain an earlier mapped prompt identity\n",
+          "stdout": ""
+        },
+        {
+          "argv": [
+            "mise",
+            "exec",
+            "--",
+            "bun",
+            "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+            "record",
+            "/tmp/director-spec-axis-PThRXk",
+            "/tmp/director-spec-axis-PThRXk/event.json"
+          ],
+          "exitCode": 1,
+          "stderr": "JSON mapping representations are unsupported; job_ids.txt requires headerless job_name prompt_id rows\n",
+          "stdout": ""
+        },
+        {
+          "argv": [
+            "mise",
+            "exec",
+            "--",
+            "bun",
+            "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+            "record",
+            "/tmp/director-spec-axis-PThRXk",
+            "/tmp/director-spec-axis-PThRXk/event.json"
+          ],
+          "exitCode": 1,
+          "stderr": "JSON mapping representations are unsupported; job_ids.txt requires headerless job_name prompt_id rows\n",
+          "stdout": ""
+        }
+      ],
+      "details": "Actual record/resume/qc; six event kinds; historical CRLF and no-final-newline; repeated names and opaque short IDs; byte-prefix preservation; resubmit retention; invalidation persists after pass; authoritative source; unsupported and unrepresentable refusal preserves whole tree and input",
+      "name": "Isolated actual owner operations",
+      "result": "PASS"
+    },
+    {
+      "details": "Only disposable fixture /tmp/director-spec-axis-PThRXk was allocated. Removed in finally after all synchronous subprocesses exited. No service, native job, browser, LSP or child session was started. No live owned process remains.",
+      "name": "Normal owned-resource cleanup",
+      "result": "PASS"
+    }
+  ],
+  "findings": [],
+  "frozen_commit": "27fbdcdad2d101404a369e7e1f2534c2e3016297",
+  "frozen_tree": "62088fe37a31de9b212d07c43aee5a4585a22415",
+  "limitations": [
+    "This axis did not run suites, build, lint, formatter or the four exact parent-owned integration checks. Existing tests were read only.",
+    "No Comfy provider, service, job-status, generation, purchase or media operation was called. Native status remains unobserved by design.",
+    "No crash injection or concurrent non-cooperating writer was exercised. The documented multi-file crash limit is not an atomic-transaction claim."
+  ],
+  "report": "SUCCESS. No Spec finding. The complete implementation and both fixes match the canonical ticket and initiative within comfy-director ownership. The original owner requires append-only mapping identity, event-time recovery decisions, and frame QC; the delivered contracts cover these consumers without versioning ordinary prose or native Comfy data. Production and acceptance declarations remain independent, and all three families resolve publicly. The record command validates the exact prospective mapping and both log byte sequences through the same owning reader before destination opens or directory creation. It writes those validated append buffers. Offline actual-command scenarios exercised all six event kinds, retained resubmit identities, historical CRLF and missing final newlines, repeated names, opaque short IDs, historical-note review, invalidation after passing QC, and authoritative source attribution. Unknown versions, absent predecessors, and unrepresentable submit/resubmit rows refused without changing project or event-input bytes. Source stayed clean at the frozen commit and tree. No relevant ADR applies. Fixtures were removed; no owned service remains.",
+  "schemaVersion": "code-review-axis/v1",
+  "verdict": "SUCCESS"
+}

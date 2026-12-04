@@ -1,0 +1,39 @@
+{
+  "axis": "Standards",
+  "checks": [
+    {
+      "exit_code": 0,
+      "name": "Frozen source entry and exit",
+      "observed": "git status --porcelain=v1 empty; HEAD and tree match the supplied freeze at entry and exit.",
+      "status": "PASS"
+    },
+    {
+      "name": "Full standards inspection",
+      "observed": "Read all changed owner source, tests, manifest, definitions and guidance, both fix diffs, plugin release changes, repository context/domain/ADR index, canonical ticket and initiative, owner-request-20 provenance and original owner at 32f03b1de98d9a5de018ab21106e22fbc6395c65. ADR index contains no adopted ADR relevant to this change.",
+      "status": "PASS"
+    },
+    {
+      "exit_code": 0,
+      "name": "Public family resolution",
+      "observed": "Public router resolve succeeded separately for director-job-map/v1, director-event/v1 and director-view/v1; each resolved its owner-local authoritative definition.",
+      "status": "PASS"
+    },
+    {
+      "exit_code": 0,
+      "name": "Isolated actual CLI smoke",
+      "observed": "Actual record resubmit, invalidate and QC operations followed by resume and qc reads passed. Verified historical byte prefix, opaque prompt identity, authored extension retention, stale after QC pass, nativeStatus=unobserved and read-only byte equality. Disposable project removed in finally.",
+      "status": "PASS"
+    }
+  ],
+  "findings": [],
+  "frozen_commit": "27fbdcdad2d101404a369e7e1f2534c2e3016297",
+  "frozen_tree": "62088fe37a31de9b212d07c43aee5a4585a22415",
+  "limitations": [
+    "Parent owns the four exact integration checks. This axis did not run the test suite, build, lint, formatter or LSP.",
+    "No network, Comfy service, native job, media generation or purchase operation ran. No source or tracker files changed.",
+    "No child sessions, background services or brokers were created by this axis. Only finite commands and a disposable fixture ran; the fixture was removed. Parent owns closure of this review tab."
+  ],
+  "report": "Standards: SUCCESS. No documented-standard breach or actionable baseline smell found. NO ADR applies. Reviewed the complete original owner implementation and both fixes, not prior verdicts. Contract ownership remains local; produced and accepted families stay independent. Historical headerless mappings and opaque notes are not converted. Native Comfy formats remain external. The producer validates the exact prospective mapping and both log buffers through the same reader before append destinations or directories open. appendRecords writes those same buffers. Public resolution passed for all three families. An independent offline owning-command smoke preserved historical prefixes, retained opaque identity and extension metadata, kept invalidated work stale after passing QC, and left read-only records unchanged. Source remained clean at the exact frozen commit/tree. The parent must integrate its four exact checks and the separate Spec verdict.",
+  "schemaVersion": "code-review-axis/v1",
+  "verdict": "SUCCESS"
+}

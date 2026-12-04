@@ -1,0 +1,165 @@
+[
+  {
+    "exit_code": 1,
+    "report": {
+      "schemaVersion": "muxer-resource-report/v2",
+      "manifest": {
+        "schemaVersion": "muxer-run/v2",
+        "runId": "36a67cf7-3211-458a-8ef4-abafc2a6de63",
+        "muxer": "herdr-app",
+        "agent": "omp",
+        "target": "t3vq",
+        "createdAt": "2026-12-04T11:10:25.394Z",
+        "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director",
+        "operationId": "36a67cf7-3211-458a-8ef4-abafc2a6de63"
+      },
+      "resources": {
+        "schemaVersion": "muxer-resources/v2",
+        "runId": "36a67cf7-3211-458a-8ef4-abafc2a6de63",
+        "observedAt": "2026-12-04T11:14:30.609Z",
+        "processes": [
+          {
+            "pid": 2242100,
+            "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+            "startTicks": "47170188",
+            "command": "omp",
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director",
+            "state": "running"
+          },
+          {
+            "pid": 2243523,
+            "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+            "startTicks": "47175186",
+            "command": "python",
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director",
+            "state": "running"
+          },
+          {
+            "pid": 2248748,
+            "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+            "startTicks": "47187847",
+            "command": "bun",
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director",
+            "state": "running"
+          },
+          {
+            "pid": 2248749,
+            "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+            "startTicks": "47187847",
+            "command": "bun",
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director",
+            "state": "running"
+          },
+          {
+            "pid": 2248878,
+            "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+            "startTicks": "47187908",
+            "command": "hc",
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director",
+            "state": "running"
+          },
+          {
+            "pid": 2248879,
+            "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+            "startTicks": "47187908",
+            "command": "hc",
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director",
+            "state": "running"
+          },
+          {
+            "pid": 2251416,
+            "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+            "startTicks": "47193005",
+            "command": "bun",
+            "parentPid": 2242100,
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director",
+            "state": "stopped"
+          },
+          {
+            "pid": 2252930,
+            "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+            "startTicks": "47194422",
+            "command": "bun",
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director",
+            "state": "running"
+          }
+        ],
+        "shutdown": "pending"
+      }
+    }
+  },
+  {
+    "exit_code": 1,
+    "report": {
+      "schemaVersion": "muxer-resource-report/v2",
+      "manifest": {
+        "schemaVersion": "muxer-run/v2",
+        "runId": "d42e7fb6-2c93-45d6-8684-9bde462d64bd",
+        "muxer": "herdr-app",
+        "agent": "omp",
+        "target": "t3vr",
+        "createdAt": "2026-12-04T11:12:15.862Z",
+        "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director",
+        "operationId": "d42e7fb6-2c93-45d6-8684-9bde462d64bd",
+        "parentRunId": "36a67cf7-3211-458a-8ef4-abafc2a6de63"
+      },
+      "resources": {
+        "schemaVersion": "muxer-resources/v2",
+        "runId": "d42e7fb6-2c93-45d6-8684-9bde462d64bd",
+        "observedAt": "2026-12-04T11:14:31.161Z",
+        "processes": [
+          {
+            "pid": 2244894,
+            "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+            "startTicks": "47181214",
+            "command": "omp",
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director",
+            "state": "running"
+          }
+        ],
+        "shutdown": "pending"
+      }
+    }
+  },
+  {
+    "exit_code": 1,
+    "report": {
+      "schemaVersion": "muxer-resource-report/v2",
+      "manifest": {
+        "schemaVersion": "muxer-run/v2",
+        "runId": "605d4554-6fcf-4e13-9d28-d0066e7d7d4f",
+        "muxer": "herdr-app",
+        "agent": "omp",
+        "target": "t3vs",
+        "createdAt": "2026-12-04T11:12:16.545Z",
+        "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director",
+        "operationId": "605d4554-6fcf-4e13-9d28-d0066e7d7d4f",
+        "parentRunId": "36a67cf7-3211-458a-8ef4-abafc2a6de63"
+      },
+      "resources": {
+        "schemaVersion": "muxer-resources/v2",
+        "runId": "605d4554-6fcf-4e13-9d28-d0066e7d7d4f",
+        "observedAt": "2026-12-04T11:14:31.709Z",
+        "processes": [
+          {
+            "pid": 2245049,
+            "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+            "startTicks": "47181279",
+            "command": "omp",
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director",
+            "state": "running"
+          },
+          {
+            "pid": 2251520,
+            "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+            "startTicks": "47193346",
+            "command": "omp",
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director",
+            "state": "running"
+          }
+        ],
+        "shutdown": "pending"
+      }
+    }
+  }
+]

@@ -1,0 +1,96 @@
+[
+  {
+    "run_id": "d42e7fb6-2c93-45d6-8684-9bde462d64bd",
+    "axis": "Standards",
+    "ack": {
+      "schemaVersion": "result-delivery/v2",
+      "kind": "acknowledgement",
+      "runId": "d42e7fb6-2c93-45d6-8684-9bde462d64bd",
+      "operationId": "d42e7fb6-2c93-45d6-8684-9bde462d64bd",
+      "sha256": "6fc5c13948dc648626cc289d50a23ac679caa1fdae67ad0d286d43a7ff492b9a",
+      "ref": "file:///var/home/zenobius/.local/state/result-delivery/runs/d42e7fb6-2c93-45d6-8684-9bde462d64bd/result.json",
+      "resultSchema": "code-review-axis/v1"
+    },
+    "before_close": {
+      "schemaVersion": "muxer-resource-report/v2",
+      "manifest": {
+        "schemaVersion": "muxer-run/v2",
+        "runId": "d42e7fb6-2c93-45d6-8684-9bde462d64bd",
+        "muxer": "herdr-app",
+        "agent": "omp",
+        "target": "t3vr",
+        "createdAt": "2026-12-04T11:12:15.862Z",
+        "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director",
+        "operationId": "d42e7fb6-2c93-45d6-8684-9bde462d64bd",
+        "parentRunId": "36a67cf7-3211-458a-8ef4-abafc2a6de63"
+      },
+      "resources": {
+        "schemaVersion": "muxer-resources/v2",
+        "runId": "d42e7fb6-2c93-45d6-8684-9bde462d64bd",
+        "observedAt": "2026-12-04T11:16:04.390Z",
+        "processes": [
+          {
+            "pid": 2244894,
+            "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+            "startTicks": "47181214",
+            "command": "omp",
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director",
+            "state": "running"
+          }
+        ],
+        "shutdown": "pending"
+      }
+    }
+  },
+  {
+    "run_id": "605d4554-6fcf-4e13-9d28-d0066e7d7d4f",
+    "axis": "Spec",
+    "ack": {
+      "schemaVersion": "result-delivery/v2",
+      "kind": "acknowledgement",
+      "runId": "605d4554-6fcf-4e13-9d28-d0066e7d7d4f",
+      "operationId": "605d4554-6fcf-4e13-9d28-d0066e7d7d4f",
+      "sha256": "e7b2e7d2ffea2b971c515881fbd797666a43aaded2c256728fb9f0bbba6a73bb",
+      "ref": "file:///var/home/zenobius/.local/state/result-delivery/runs/605d4554-6fcf-4e13-9d28-d0066e7d7d4f/result.json",
+      "resultSchema": "code-review-axis/v1"
+    },
+    "before_close": {
+      "schemaVersion": "muxer-resource-report/v2",
+      "manifest": {
+        "schemaVersion": "muxer-run/v2",
+        "runId": "605d4554-6fcf-4e13-9d28-d0066e7d7d4f",
+        "muxer": "herdr-app",
+        "agent": "omp",
+        "target": "t3vs",
+        "createdAt": "2026-12-04T11:12:16.545Z",
+        "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director",
+        "operationId": "605d4554-6fcf-4e13-9d28-d0066e7d7d4f",
+        "parentRunId": "36a67cf7-3211-458a-8ef4-abafc2a6de63"
+      },
+      "resources": {
+        "schemaVersion": "muxer-resources/v2",
+        "runId": "605d4554-6fcf-4e13-9d28-d0066e7d7d4f",
+        "observedAt": "2026-12-04T11:16:05.363Z",
+        "processes": [
+          {
+            "pid": 2245049,
+            "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+            "startTicks": "47181279",
+            "command": "omp",
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director",
+            "state": "running"
+          },
+          {
+            "pid": 2251520,
+            "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+            "startTicks": "47193346",
+            "command": "omp",
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director",
+            "state": "running"
+          }
+        ],
+        "shutdown": "pending"
+      }
+    }
+  }
+]
