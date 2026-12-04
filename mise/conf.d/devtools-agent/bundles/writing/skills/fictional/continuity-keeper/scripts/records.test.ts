@@ -10,7 +10,7 @@ const examples = fileURLToPath(new URL("../examples/", import.meta.url));
 const sha = (path: string) => createHash("sha256").update(readFileSync(path)).digest("hex");
 test("suggestions preserve sources; approved change retains prior verdict and exact authored bytes", () => {
  const cwd = mkdtempSync(join(tmpdir(), "continuity-"));
- const run = (...args: string[]) => Bun.spawnSync([process.execPath, cli, ...args], { cwd });
+ const run = (...args: string[]) => Bun.spawnSync([process.execPath, "--install=fallback", cli, ...args], { cwd });
  const save = (name: string, value: unknown) => writeFileSync(join(cwd,name), JSON.stringify(value));
  try {
   for (const name of ["story.md", "review.json", "promise.json"]) copyFileSync(join(examples,name),join(cwd,name));
@@ -41,7 +41,7 @@ test("suggestions preserve sources; approved change retains prior verdict and ex
 });
 test("unsupported identities, reserved aliases, invalid verdicts and duplicate keys refuse writes", () => {
  const cwd = mkdtempSync(join(tmpdir(),"continuity-invalid-"));
- const run = (...args: string[]) => Bun.spawnSync([process.execPath,cli,...args],{cwd});
+ const run = (...args: string[]) => Bun.spawnSync([process.execPath,"--install=fallback",cli,...args],{cwd});
  try {
   const current = JSON.parse(readFileSync(join(examples,"review.json"),"utf8"));
   for (const bad of [{...current,schemaVersion:"continuity-review/v99"},{...current,contract:"continuity-review/v1"},{...current,schemaVersion:null},{...current,verdict:"PASS"},{...current,schemaVersion:undefined}]) {
@@ -59,7 +59,7 @@ test("unsupported identities, reserved aliases, invalid verdicts and duplicate k
 });
 test("record family selects required evidence regardless of foreign metadata", () => {
  const cwd = mkdtempSync(join(tmpdir(), "continuity-evidence-"));
- const run = (...args: string[]) => Bun.spawnSync([process.execPath, cli, ...args], { cwd });
+ const run = (...args: string[]) => Bun.spawnSync([process.execPath, "--install=fallback", cli, ...args], { cwd });
  try {
   for (const name of ["story.md", "review.json"]) copyFileSync(join(examples, name), join(cwd, name));
   const story = readFileSync(join(cwd, "story.md"));

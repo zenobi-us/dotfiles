@@ -8,13 +8,13 @@ Story prose and local facet templates remain with `story-architect`, `character-
 
 ## Commands
 
-Invoke the installed `scripts/router.ts` with `mise exec -- bun`.
+Invoke the installed `scripts/router.ts` with `mise exec -- bun --install=fallback`.
 
 ```sh
-mise exec -- bun scripts/router.ts read review.json
-mise exec -- bun scripts/router.ts record draft-review.json new-review.json
-mise exec -- bun scripts/router.ts record promise-draft.json new-promise.json
-mise exec -- bun scripts/router.ts record-change change-draft.json new-change.json --authority 'Story owner' --decision 'fixture approval'
+mise exec -- bun --install=fallback scripts/router.ts read review.json
+mise exec -- bun --install=fallback scripts/router.ts record draft-review.json new-review.json
+mise exec -- bun --install=fallback scripts/router.ts record promise-draft.json new-promise.json
+mise exec -- bun --install=fallback scripts/router.ts record-change change-draft.json new-change.json --authority 'Story owner' --decision 'fixture approval'
 ```
 
 Run from the story workspace. Evidence paths resolve from the caller directory. Each evidence object has a `path` and the exact lowercase SHA-256 of that file. `record` verifies source bytes before exclusive creation. `read` validates the record without checking today's source against historical evidence. It returns the exact JSON bytes, including unknown authored metadata and unsafe numeric extensions.
