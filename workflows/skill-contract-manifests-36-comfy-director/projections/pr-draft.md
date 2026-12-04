@@ -48,3 +48,6 @@ No open implementation question remains within the selected finding.
 
 
 Parent validation FAILED at source `857f87eaec66246924577b7de6e2878bc9b1cf45`: accepted record writes a mapping that resume rejects. STD-01 cutover remains incomplete; `events/fix-complete-0009.yaml` and bound producer-roundtrip evidence govern. Receipt lifecycle completed under matching-child protocol; code acceptance rejected. No integration.
+
+
+Current full review FAILURE at source `857f87eaec66246924577b7de6e2878bc9b1cf45`: both axes retain STD-01. Review `artifacts/reviews/review-review-0011.md`, completion `events/review-complete-0012.yaml`. Fix prospective serialized bytes before append; no integration.

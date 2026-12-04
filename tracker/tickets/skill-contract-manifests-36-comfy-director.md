@@ -47,3 +47,6 @@ Review FAILURE for source `6ccba64352ecf09615890becb2e67512eeca79c2`, tree `4cc6
 
 
 Fix parent validation FAILED for source `857f87eaec66246924577b7de6e2878bc9b1cf45`, tree `6d2edf062468b1d7915815a047f13546dde78130`. STD-01 remains open at the producer/reader boundary. Evidence: [fix-complete-0009](../../workflows/skill-contract-manifests-36-comfy-director/events/fix-complete-0009.yaml). Child lifecycle reconciled; partial source preserved, no code acceptance or integration.
+
+
+Review FAILURE for current source `857f87eaec66246924577b7de6e2878bc9b1cf45`, tree `6d2edf062468b1d7915815a047f13546dde78130` at 2026-12-04T10:51:19.073Z. Both axes retain STD-01. Immutable full review: [review-review-0011](../../workflows/skill-contract-manifests-36-comfy-director/artifacts/reviews/review-review-0011.md). Fresh serialized-producer preflight fix required; no integration.

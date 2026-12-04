@@ -1,0 +1,34 @@
+{
+  "axis": "Spec",
+  "checks": [
+    "Entry and exit git status --porcelain=v1 were empty. HEAD and tree matched the frozen source identities.",
+    "Reviewed the full base...frozen diff, all changed implementation/tests/contracts/guidance, creator plugin and marketplace declarations.",
+    "Read canonical ticket, initiative, owner-request-20 source assessment, CONTEXT-MAP.md, CONTEXT.md, docs/agents/domain.md, and ADR index. The only indexed ADR concerns Pi Ink cleanup and does not apply.",
+    "Read actual comfy-director/SKILL.md at pin 32f03b1de98d9a5de018ab21106e22fbc6395c65; git ls-tree confirmed it was the sole original owner source file.",
+    "Public skill-contracts validate --skill frozen-source/comfy-director succeeded and resolved director-job-map/v1, director-event/v1, and director-view/v1 independently of support declarations.",
+    "Ran isolated owning commands with CRLF short-ID historical mapping and opaque production/QC notes: resume, resubmit, failure, canonical decision, QC, resume, QC. Checked preserved byte prefixes, retained identities, stale work, passing QC, and nativeStatus=unobserved. Removed the fixture in finally.",
+    "Inspected supplied exact-source producer-roundtrip-failure.json; did not rerun the known failure."
+  ],
+  "findings": [
+    {
+      "adr": "No applicable ADR. tracker/initiatives/skill-contract-manifests/index.md: Validation and upgrade behaviour; Testing Decisions.",
+      "description": "The producer can commit a mapping that every reader rejects. The ticket requires: 'Update real mapping production, resume, and QC consumption together while preserving append-only log history and existing job identity.' The initiative requires: 'Exercise current producers and consumers together after each field cutover.' In run(), validateHistory(candidate) checks parsed identities, but additions serialize them without applying readState's representation checks. The supplied exact-source producer-roundtrip-failure.json proves record exits 0 for jobName {\"schemaVersion\": and promptId \"director-job-map/v999\"}, producing a complete JSON mapping; resume then exits 1. The new reader guard therefore leaves the same cutover defect open. This blocks subsequent record, resume, and QC operations on successfully produced history.",
+      "file": "mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+      "id": "STD-01",
+      "line": 53,
+      "required_change": "Validate the complete prospective serialized mapping and log bytes through the same reader boundary before opening any append destination. Reject unrepresentable submissions without changing files, directories, or event input. Preserve valid opaque tokens and historical bytes; do not weaken unknown explicit representation rejection or rewrite history.",
+      "severity": "high",
+      "validation": "Retain STD-01. Add an owning-command regression for the supplied producer event: rejection preserves an empty project, or successful production must remain readable through both resume and qc. Cover accepted opaque identities and existing headerless histories. The supplied failure was inspected, not rerun."
+    }
+  ],
+  "frozen_commit": "857f87eaec66246924577b7de6e2878bc9b1cf45",
+  "frozen_tree": "6d2edf062468b1d7915815a047f13546dde78130",
+  "limitations": [
+    "No source edits, test-suite runs, builds, lint, or formatter runs. Test coverage was reviewed as source only.",
+    "No network research, Comfy service access, native status queries, media generation, purchases, or production changes.",
+    "Crash and I/O rollback paths were inspected, not fault-injected. Parent owns exact integration acceptance runs."
+  ],
+  "report": "FAILURE: STD-01 remains open. A successful submit can append a JSON-shaped mapping that resume, QC, and later mutation reject. The fix hardens readers but does not validate serialized producer output.\n\nThe remaining reviewed scope is coherent: the original pinned skill has prose consumers only; new guidance routes production, recovery, and QC through owning commands. Mapping identity, short IDs, historical prose, append-only records, explicit event rejection, independent produces/accepts declarations, and external native-status ownership have defined boundaries. The public validator resolved all three local definitions. No upgrades or historical rewrites are declared.\n\nAn independent isolated lifecycle preserved historical byte prefixes and exposed stale decisions, latest QC, and unobserved native status. That successful path does not override the supplied failing boundary. Parent integration acceptance remains required.",
+  "schemaVersion": "code-review-axis/v1",
+  "verdict": "FAILURE"
+}

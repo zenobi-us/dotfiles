@@ -1,0 +1,33 @@
+{
+  "axis": "Standards",
+  "checks": [
+    "Verified HEAD 857f87eaec66246924577b7de6e2878bc9b1cf45 and tree 6d2edf062468b1d7915815a047f13546dde78130; git status was empty at entry and exit.",
+    "Read canonical ticket, initiative, domain context, ADR index, approved owner-request-20 and original owner SKILL.md at 32f03b1de98d9a5de018ab21106e22fbc6395c65.",
+    "Reviewed full base-to-frozen diff and complete records implementation and tests.",
+    "Public skill-contracts validate exited 0 and resolved all three declarations.",
+    "Isolated records.ts resume and qc both exited 0 for repeated names, short/opaque IDs, CRLF and missing final newline; all original bytes remained unchanged, notes stayed exact, nativeStatus stayed unobserved, and historical review remained required. Fixture removed.",
+    "Inspected supplied exact-source producer-roundtrip failure; did not rerun the known failure."
+  ],
+  "findings": [
+    {
+      "adr": "NO ADR",
+      "description": "Hard contract breach: record validates candidate mappings only with validateHistory (lines 46–54). It does not validate the serialized mapping through readState and its new JSON discriminator (lines 80–97). The supplied exact-source evidence shows a successful submit with jobName {\"schemaVersion\": and promptId \"director-job-map/v999\"} writing a complete JSON mapping. record exits 0; resume then exits 1. Thus this producer can persist a mapping that its declared reader rejects, blocking resume, QC and subsequent recording. This violates the initiative requirement to exercise current producers and consumers together and the owning records.md requirement to validate all proposed records before opening destinations. The JSON-reader fix does not complete the producer/reader cutover.",
+      "file": "mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+      "id": "STD-01",
+      "line": 48,
+      "required_change": "Validate the prospective serialized record bytes with the same mapping/log readers before opening any destination. Reject unrepresentable submit/resubmit identities without changing existing files or creating directories. Preserve valid opaque tokens, short IDs, historical byte prefixes and the existing JSON refusal boundary. Do not weaken the reader or add a narrow example-specific blacklist.",
+      "severity": "high",
+      "validation": "Retain supplied fix-complete-0009/producer-roundtrip-failure.json as the observed failure; it was not rerun. Add producer-to-reader closure coverage for submit and resubmit. Every successful record must remain readable by resume and qc. Rejected candidate serialization must preserve the entire project tree and input event bytes."
+    }
+  ],
+  "frozen_commit": "857f87eaec66246924577b7de6e2878bc9b1cf45",
+  "frozen_tree": "6d2edf062468b1d7915815a047f13546dde78130",
+  "limitations": [
+    "No tests, builds, linters or formatters ran. Parent retains integration acceptance.",
+    "No network, native Comfy calls, media generation, purchases or production access occurred.",
+    "No source, tracker, workflow, receipt or projection was changed."
+  ],
+  "report": "FAILURE. STD-01 remains open at the producer/reader boundary. Full-source review covers the original implementation and JSON-reader fix, contracts, owner guidance, tests and plugin metadata. Manifest declarations resolve through the public validator. Historical readers preserve opaque notes and mapping identities in isolated owning-command scenarios. No separate baseline smell warrants a finding. The source was clean at entry and exit. No applicable ADR was listed.",
+  "schemaVersion": "code-review-axis/v1",
+  "verdict": "FAILURE"
+}

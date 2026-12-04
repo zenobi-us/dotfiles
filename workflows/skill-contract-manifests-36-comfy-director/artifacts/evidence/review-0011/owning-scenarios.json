@@ -1,0 +1,311 @@
+{
+  "calls": [
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "resume",
+        "/tmp/director-review-0011-62r7i0ao/project"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director",
+      "exit_code": 0,
+      "stdout": "{\"schemaVersion\":\"director-view/v1\",\"kind\":\"resume\",\"jobs\":[{\"jobName\":\"shot\",\"promptId\":\"27dd45b4\",\"line\":2,\"stale\":false,\"lastQC\":null,\"events\":[],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true}],\"events\":[],\"notes\":[{\"path\":\"LOG.md\",\"text\":\"17:50 DECISION old casting stale\\r\\n\"},{\"path\":\"qc/QC_LOG.md\",\"text\":\"Frame 12: original finding\"}],\"source\":{\"project\":\"/tmp/director-review-0011-62r7i0ao/project\",\"mapping\":\"job_ids.txt\",\"log\":\"LOG.md\",\"qc\":\"qc/QC_LOG.md\"}}\n",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "qc",
+        "/tmp/director-review-0011-62r7i0ao/project"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director",
+      "exit_code": 0,
+      "stdout": "{\"schemaVersion\":\"director-view/v1\",\"kind\":\"qc\",\"jobs\":[{\"jobName\":\"shot\",\"promptId\":\"27dd45b4\",\"line\":2,\"stale\":false,\"lastQC\":null,\"events\":[],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true}],\"events\":[],\"notes\":[{\"path\":\"LOG.md\",\"text\":\"17:50 DECISION old casting stale\\r\\n\"},{\"path\":\"qc/QC_LOG.md\",\"text\":\"Frame 12: original finding\"}],\"source\":{\"project\":\"/tmp/director-review-0011-62r7i0ao/project\",\"mapping\":\"job_ids.txt\",\"log\":\"LOG.md\",\"qc\":\"qc/QC_LOG.md\"}}\n",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "record",
+        "/tmp/director-review-0011-62r7i0ao/project",
+        "/tmp/director-review-0011-62r7i0ao/event.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director",
+      "exit_code": 0,
+      "stdout": "{\"schemaVersion\":\"director-view/v1\",\"kind\":\"record\",\"event\":{\"schemaVersion\":\"director-event/v1\",\"kind\":\"failure\",\"at\":\"2026-12-04T11:00:00Z\",\"jobName\":\"shot\",\"promptId\":\"27dd45b4\",\"reason\":\"Isolated review\",\"code\":\"transient_auth\"},\"source\":{\"project\":\"/tmp/director-review-0011-62r7i0ao/project\",\"log\":\"LOG.md\"}}\n",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "record",
+        "/tmp/director-review-0011-62r7i0ao/project",
+        "/tmp/director-review-0011-62r7i0ao/event.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director",
+      "exit_code": 0,
+      "stdout": "{\"schemaVersion\":\"director-view/v1\",\"kind\":\"record\",\"event\":{\"schemaVersion\":\"director-event/v1\",\"kind\":\"resubmit\",\"at\":\"2026-12-04T11:00:00Z\",\"jobName\":\"shot\",\"promptId\":\"next-id\",\"reason\":\"Isolated review\",\"previousPromptId\":\"27dd45b4\"},\"source\":{\"project\":\"/tmp/director-review-0011-62r7i0ao/project\",\"log\":\"LOG.md\"}}\n",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "record",
+        "/tmp/director-review-0011-62r7i0ao/project",
+        "/tmp/director-review-0011-62r7i0ao/event.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director",
+      "exit_code": 0,
+      "stdout": "{\"schemaVersion\":\"director-view/v1\",\"kind\":\"record\",\"event\":{\"schemaVersion\":\"director-event/v1\",\"kind\":\"canonical\",\"at\":\"2026-12-04T11:00:00Z\",\"jobName\":\"shot\",\"promptId\":\"27dd45b4\",\"reason\":\"Isolated review\",\"reference\":\"ref_new.png\",\"affectedPromptIds\":[\"27dd45b4\"]},\"source\":{\"project\":\"/tmp/director-review-0011-62r7i0ao/project\",\"log\":\"LOG.md\"}}\n",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "record",
+        "/tmp/director-review-0011-62r7i0ao/project",
+        "/tmp/director-review-0011-62r7i0ao/event.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director",
+      "exit_code": 0,
+      "stdout": "{\"schemaVersion\":\"director-view/v1\",\"kind\":\"record\",\"event\":{\"schemaVersion\":\"director-event/v1\",\"kind\":\"qc\",\"at\":\"2026-12-04T11:00:00Z\",\"jobName\":\"shot\",\"promptId\":\"27dd45b4\",\"reason\":\"Isolated review\",\"verdict\":\"pass\",\"findings\":\"Frame 12: clean\"},\"source\":{\"project\":\"/tmp/director-review-0011-62r7i0ao/project\",\"log\":\"LOG.md\"}}\n",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "resume",
+        "/tmp/director-review-0011-62r7i0ao/project"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director",
+      "exit_code": 0,
+      "stdout": "{\"schemaVersion\":\"director-view/v1\",\"kind\":\"resume\",\"jobs\":[{\"jobName\":\"shot\",\"promptId\":\"27dd45b4\",\"line\":2,\"stale\":true,\"lastQC\":{\"schemaVersion\":\"director-event/v1\",\"kind\":\"qc\",\"at\":\"2026-12-04T11:00:00Z\",\"jobName\":\"shot\",\"promptId\":\"27dd45b4\",\"reason\":\"Isolated review\",\"verdict\":\"pass\",\"findings\":\"Frame 12: clean\"},\"events\":[{\"schemaVersion\":\"director-event/v1\",\"kind\":\"failure\",\"at\":\"2026-12-04T11:00:00Z\",\"jobName\":\"shot\",\"promptId\":\"27dd45b4\",\"reason\":\"Isolated review\",\"code\":\"transient_auth\"},{\"schemaVersion\":\"director-event/v1\",\"kind\":\"canonical\",\"at\":\"2026-12-04T11:00:00Z\",\"jobName\":\"shot\",\"promptId\":\"27dd45b4\",\"reason\":\"Isolated review\",\"reference\":\"ref_new.png\",\"affectedPromptIds\":[\"27dd45b4\"]},{\"schemaVersion\":\"director-event/v1\",\"kind\":\"qc\",\"at\":\"2026-12-04T11:00:00Z\",\"jobName\":\"shot\",\"promptId\":\"27dd45b4\",\"reason\":\"Isolated review\",\"verdict\":\"pass\",\"findings\":\"Frame 12: clean\"}],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true},{\"jobName\":\"shot\",\"promptId\":\"next-id\",\"line\":3,\"stale\":false,\"lastQC\":null,\"events\":[{\"schemaVersion\":\"director-event/v1\",\"kind\":\"resubmit\",\"at\":\"2026-12-04T11:00:00Z\",\"jobName\":\"shot\",\"promptId\":\"next-id\",\"reason\":\"Isolated review\",\"previousPromptId\":\"27dd45b4\"}],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true}],\"events\":[{\"schemaVersion\":\"director-event/v1\",\"kind\":\"failure\",\"at\":\"2026-12-04T11:00:00Z\",\"jobName\":\"shot\",\"promptId\":\"27dd45b4\",\"reason\":\"Isolated review\",\"code\":\"transient_auth\"},{\"schemaVersion\":\"director-event/v1\",\"kind\":\"resubmit\",\"at\":\"2026-12-04T11:00:00Z\",\"jobName\":\"shot\",\"promptId\":\"next-id\",\"reason\":\"Isolated review\",\"previousPromptId\":\"27dd45b4\"},{\"schemaVersion\":\"director-event/v1\",\"kind\":\"canonical\",\"at\":\"2026-12-04T11:00:00Z\",\"jobName\":\"shot\",\"promptId\":\"27dd45b4\",\"reason\":\"Isolated review\",\"reference\":\"ref_new.png\",\"affectedPromptIds\":[\"27dd45b4\"]},{\"schemaVersion\":\"director-event/v1\",\"kind\":\"qc\",\"at\":\"2026-12-04T11:00:00Z\",\"jobName\":\"shot\",\"promptId\":\"27dd45b4\",\"reason\":\"Isolated review\",\"verdict\":\"pass\",\"findings\":\"Frame 12: clean\"}],\"notes\":[{\"path\":\"LOG.md\",\"text\":\"17:50 DECISION old casting stale\\r\\n\"},{\"path\":\"qc/QC_LOG.md\",\"text\":\"Frame 12: original finding\\n\"}],\"source\":{\"project\":\"/tmp/director-review-0011-62r7i0ao/project\",\"mapping\":\"job_ids.txt\",\"log\":\"LOG.md\",\"qc\":\"qc/QC_LOG.md\"}}\n",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "qc",
+        "/tmp/director-review-0011-62r7i0ao/project"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director",
+      "exit_code": 0,
+      "stdout": "{\"schemaVersion\":\"director-view/v1\",\"kind\":\"qc\",\"jobs\":[{\"jobName\":\"shot\",\"promptId\":\"27dd45b4\",\"line\":2,\"stale\":true,\"lastQC\":{\"schemaVersion\":\"director-event/v1\",\"kind\":\"qc\",\"at\":\"2026-12-04T11:00:00Z\",\"jobName\":\"shot\",\"promptId\":\"27dd45b4\",\"reason\":\"Isolated review\",\"verdict\":\"pass\",\"findings\":\"Frame 12: clean\"},\"events\":[{\"schemaVersion\":\"director-event/v1\",\"kind\":\"failure\",\"at\":\"2026-12-04T11:00:00Z\",\"jobName\":\"shot\",\"promptId\":\"27dd45b4\",\"reason\":\"Isolated review\",\"code\":\"transient_auth\"},{\"schemaVersion\":\"director-event/v1\",\"kind\":\"canonical\",\"at\":\"2026-12-04T11:00:00Z\",\"jobName\":\"shot\",\"promptId\":\"27dd45b4\",\"reason\":\"Isolated review\",\"reference\":\"ref_new.png\",\"affectedPromptIds\":[\"27dd45b4\"]},{\"schemaVersion\":\"director-event/v1\",\"kind\":\"qc\",\"at\":\"2026-12-04T11:00:00Z\",\"jobName\":\"shot\",\"promptId\":\"27dd45b4\",\"reason\":\"Isolated review\",\"verdict\":\"pass\",\"findings\":\"Frame 12: clean\"}],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true},{\"jobName\":\"shot\",\"promptId\":\"next-id\",\"line\":3,\"stale\":false,\"lastQC\":null,\"events\":[{\"schemaVersion\":\"director-event/v1\",\"kind\":\"resubmit\",\"at\":\"2026-12-04T11:00:00Z\",\"jobName\":\"shot\",\"promptId\":\"next-id\",\"reason\":\"Isolated review\",\"previousPromptId\":\"27dd45b4\"}],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true}],\"events\":[{\"schemaVersion\":\"director-event/v1\",\"kind\":\"qc\",\"at\":\"2026-12-04T11:00:00Z\",\"jobName\":\"shot\",\"promptId\":\"27dd45b4\",\"reason\":\"Isolated review\",\"verdict\":\"pass\",\"findings\":\"Frame 12: clean\"}],\"notes\":[{\"path\":\"LOG.md\",\"text\":\"17:50 DECISION old casting stale\\r\\n\"},{\"path\":\"qc/QC_LOG.md\",\"text\":\"Frame 12: original finding\\n\"}],\"source\":{\"project\":\"/tmp/director-review-0011-62r7i0ao/project\",\"mapping\":\"job_ids.txt\",\"log\":\"LOG.md\",\"qc\":\"qc/QC_LOG.md\"}}\n",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "record",
+        "/tmp/director-review-0011-62r7i0ao/project",
+        "/tmp/director-review-0011-62r7i0ao/event.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\nUnsupported event schemaVersion\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "record",
+        "/tmp/director-review-0011-62r7i0ao/project",
+        "/tmp/director-review-0011-62r7i0ao/event.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\nConflicting reserved event identity field\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "record",
+        "/tmp/director-review-0011-62r7i0ao/project",
+        "/tmp/director-review-0011-62r7i0ao/event.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\nResubmit must retain an earlier mapped prompt identity\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "record",
+        "/tmp/director-review-0011-62r7i0ao/project",
+        "/tmp/director-review-0011-62r7i0ao/event.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\nQC requires pass/fail verdict and frame findings\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "resume",
+        "/tmp/director-review-0011-62r7i0ao/unknown-map"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\nJSON mapping representations are unsupported; job_ids.txt requires headerless job_name prompt_id rows\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "qc",
+        "/tmp/director-review-0011-62r7i0ao/unknown-map"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\nJSON mapping representations are unsupported; job_ids.txt requires headerless job_name prompt_id rows\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "record",
+        "/tmp/director-review-0011-62r7i0ao/unknown-map",
+        "/tmp/director-review-0011-62r7i0ao/event.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\nJSON mapping representations are unsupported; job_ids.txt requires headerless job_name prompt_id rows\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "resume",
+        "/tmp/director-review-0011-62r7i0ao/extra-column"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\njob_ids.txt requires exactly job_name and prompt_id per nonblank line\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "qc",
+        "/tmp/director-review-0011-62r7i0ao/extra-column"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\njob_ids.txt requires exactly job_name and prompt_id per nonblank line\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "record",
+        "/tmp/director-review-0011-62r7i0ao/extra-column",
+        "/tmp/director-review-0011-62r7i0ao/event.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\njob_ids.txt requires exactly job_name and prompt_id per nonblank line\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "resume",
+        "/tmp/director-review-0011-62r7i0ao/duplicate-id"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\nDuplicate prompt_id mapping\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "qc",
+        "/tmp/director-review-0011-62r7i0ao/duplicate-id"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\nDuplicate prompt_id mapping\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "record",
+        "/tmp/director-review-0011-62r7i0ao/duplicate-id",
+        "/tmp/director-review-0011-62r7i0ao/event.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\nDuplicate prompt_id mapping\n"
+    }
+  ],
+  "snapshots": [
+    {
+      "stage": "historical-original",
+      "files": {
+        "LOG.md": {
+          "hex": "31373a3530204445434953494f4e206f6c642063617374696e67207374616c650d0a",
+          "sha256": "9e1e28aa5d57c10981fb4cc1f62c333dd53725a8644db6d2217ee3b0cf1e99fa"
+        },
+        "job_ids.txt": {
+          "hex": "0d0a73686f74203237646434356234",
+          "sha256": "e61bee07792901a020180aca2911e57251729ff2753294cc2927875becaad30b"
+        },
+        "qc/QC_LOG.md": {
+          "hex": "4672616d652031323a206f726967696e616c2066696e64696e67",
+          "sha256": "b731d32172513d3a4f25e752533392ef248e6157014418c574bd5bdf674203b7"
+        }
+      }
+    },
+    {
+      "stage": "after-valid-appends",
+      "files": {
+        "LOG.md": {
+          "hex": "31373a3530204445434953494f4e206f6c642063617374696e67207374616c650d0a3c212d2d206469726563746f722d7265636f7264207b22736368656d6156657273696f6e223a226469726563746f722d6576656e742f7631222c226b696e64223a226661696c757265222c226174223a22323032362d31322d30345431313a30303a30305a222c226a6f624e616d65223a2273686f74222c2270726f6d70744964223a223237646434356234222c22726561736f6e223a2249736f6c6174656420726576696577222c22636f6465223a227472616e7369656e745f61757468227d202d2d3e0a3c212d2d206469726563746f722d7265636f7264207b22736368656d6156657273696f6e223a226469726563746f722d6576656e742f7631222c226b696e64223a2272657375626d6974222c226174223a22323032362d31322d30345431313a30303a30305a222c226a6f624e616d65223a2273686f74222c2270726f6d70744964223a226e6578742d6964222c22726561736f6e223a2249736f6c6174656420726576696577222c2270726576696f757350726f6d70744964223a223237646434356234227d202d2d3e0a3c212d2d206469726563746f722d7265636f7264207b22736368656d6156657273696f6e223a226469726563746f722d6576656e742f7631222c226b696e64223a2263616e6f6e6963616c222c226174223a22323032362d31322d30345431313a30303a30305a222c226a6f624e616d65223a2273686f74222c2270726f6d70744964223a223237646434356234222c22726561736f6e223a2249736f6c6174656420726576696577222c227265666572656e6365223a227265665f6e65772e706e67222c22616666656374656450726f6d7074496473223a5b223237646434356234225d7d202d2d3e0a3c212d2d206469726563746f722d7265636f7264207b22736368656d6156657273696f6e223a226469726563746f722d6576656e742f7631222c226b696e64223a227163222c226174223a22323032362d31322d30345431313a30303a30305a222c226a6f624e616d65223a2273686f74222c2270726f6d70744964223a223237646434356234222c22726561736f6e223a2249736f6c6174656420726576696577222c2276657264696374223a2270617373222c2266696e64696e6773223a224672616d652031323a20636c65616e227d202d2d3e0a",
+          "sha256": "8322194661d4cc1bfdcbe9102e0cc207802df78a547a8997078b39cedb0d62f7"
+        },
+        "job_ids.txt": {
+          "hex": "0d0a73686f742032376464343562340a73686f74206e6578742d69640a",
+          "sha256": "f57be4dcb12ee6ff8f9a6f377626e9d4331a33d264942356c8c2866ab559024a"
+        },
+        "qc/QC_LOG.md": {
+          "hex": "4672616d652031323a206f726967696e616c2066696e64696e670a3c212d2d206469726563746f722d7265636f7264207b22736368656d6156657273696f6e223a226469726563746f722d6576656e742f7631222c226b696e64223a227163222c226174223a22323032362d31322d30345431313a30303a30305a222c226a6f624e616d65223a2273686f74222c2270726f6d70744964223a223237646434356234222c22726561736f6e223a2249736f6c6174656420726576696577222c2276657264696374223a2270617373222c2266696e64696e6773223a224672616d652031323a20636c65616e227d202d2d3e0a",
+          "sha256": "e6ccad0d1c7a02d8192b012c1e03e23fab62f8bd44cd9f6e4e7565822f132ca8"
+        }
+      }
+    },
+    {
+      "stage": "unknown-map",
+      "files": {
+        "job_ids.txt": {
+          "hex": "7b22736368656d6156657273696f6e223a226469726563746f722d6a6f622d6d61702f76393939227d0a",
+          "sha256": "f97c2d51b7f026eff3794eed9d9702bf0b8fb351a036a2af5cebce522b24c9c5"
+        }
+      }
+    },
+    {
+      "stage": "extra-column",
+      "files": {
+        "job_ids.txt": {
+          "hex": "73686f7420702065787472610a",
+          "sha256": "4071773755cde46d10d2ba43f228c0c7cdc638815d673b9e023be49849776924"
+        }
+      }
+    },
+    {
+      "stage": "duplicate-id",
+      "files": {
+        "job_ids.txt": {
+          "hex": "6f6e652073616d650a74776f2073616d650a",
+          "sha256": "f0e95e73c0f75f284b4f7e0f111d876c7206a8c87c0572fe2932f53040ff6525"
+        }
+      }
+    }
+  ],
+  "fixtures_removed": true,
+  "known_parent_failure_rerun": false
+}
