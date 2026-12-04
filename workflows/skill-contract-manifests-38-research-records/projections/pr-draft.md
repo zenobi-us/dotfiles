@@ -31,3 +31,7 @@ Unresolved questions: none.
 ## Independent review
 
 SUCCESS for 0421504c90ef61102fe5b4b1fc32238802b9d714; tree 2a8af3f5bd870a2910c750dd801b067647fc35d0. Both fresh axes passed all six criteria. See ../artifacts/reviews/review-review-0005.md and ../events/review-complete-0006.yaml. Every allocated process is stopped.
+
+## Integrated and finished
+
+Integration dfb4dc2141b193b59ef646ad6ff89f00e1531d3d is published on origin/master. The canonical ticket and all six criteria are complete. Both owned workspaces and all four allocated runs are removed or stopped. Installed CLI checks passed after cleanup. See ../events/finish-complete-0014.yaml.
