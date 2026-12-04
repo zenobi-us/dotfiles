@@ -1,0 +1,260 @@
+{
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/scripts/interchange.py",
+        "redirect-preflight",
+        "/tmp/review-0019-owning-oR9JYK/redirects.csv",
+        "--contract",
+        "cloudflare-redirect-csv/v1",
+        "--output",
+        "/tmp/review-0019-owning-oR9JYK/rules.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-37-cloudflare-interchange-0013",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/scripts/interchange.py",
+        "redirect-preflight",
+        "/tmp/review-0019-owning-oR9JYK/redirects.csv",
+        "--legacy",
+        "--output",
+        "/tmp/review-0019-owning-oR9JYK/legacy-rules.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-37-cloudflare-interchange-0013",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/scripts/interchange.py",
+        "redirect-preflight",
+        "/tmp/review-0019-owning-oR9JYK/bad-redirect.csv",
+        "--legacy",
+        "--output",
+        "/tmp/review-0019-owning-oR9JYK/rules.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-37-cloudflare-interchange-0013",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Interchange rejected: Redirect target must be an absolute HTTP(S) URL without credentials or whitespace\n"
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/scripts/interchange.py",
+        "redirect-preflight",
+        "/tmp/review-0019-owning-oR9JYK/bad-redirect.csv",
+        "--legacy",
+        "--output",
+        "/tmp/review-0019-owning-oR9JYK/rules.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-37-cloudflare-interchange-0013",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Interchange rejected: Redirect source must be a path without controls, query, or fragment\n"
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/scripts/interchange.py",
+        "redirect-preflight",
+        "/tmp/review-0019-owning-oR9JYK/bad-redirect.csv",
+        "--legacy",
+        "--output",
+        "/tmp/review-0019-owning-oR9JYK/rules.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-37-cloudflare-interchange-0013",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Interchange rejected: Unclosed CSV quote\n"
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/scripts/interchange.py",
+        "redirect-preflight",
+        "/tmp/review-0019-owning-oR9JYK/bad-redirect.csv",
+        "--legacy",
+        "--output",
+        "/tmp/review-0019-owning-oR9JYK/rules.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-37-cloudflare-interchange-0013",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Interchange rejected: Unexpected CSV column count or blank row\n"
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/scripts/interchange.py",
+        "redirect-preflight",
+        "/tmp/review-0019-owning-oR9JYK/redirects.csv",
+        "--contract",
+        "cloudflare-redirect-csv/v2",
+        "--output",
+        "/tmp/review-0019-owning-oR9JYK/rules.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-37-cloudflare-interchange-0013",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Interchange rejected: Unsupported contract for this operation\n"
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/scripts/interchange.py",
+        "dns-preflight",
+        "/tmp/review-0019-owning-oR9JYK/dns.csv",
+        "--legacy",
+        "--output",
+        "/tmp/review-0019-owning-oR9JYK/posts.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-37-cloudflare-interchange-0013",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/scripts/interchange.py",
+        "dns-preflight",
+        "/tmp/review-0019-owning-oR9JYK/bad-dns.csv",
+        "--contract",
+        "cloudflare-dns-csv/v1",
+        "--output",
+        "/tmp/review-0019-owning-oR9JYK/posts.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-37-cloudflare-interchange-0013",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Interchange rejected: DNS type needs fields outside this four-column interchange\n"
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/scripts/interchange.py",
+        "dns-preflight",
+        "/tmp/review-0019-owning-oR9JYK/bad-dns.csv",
+        "--contract",
+        "cloudflare-dns-csv/v1",
+        "--output",
+        "/tmp/review-0019-owning-oR9JYK/posts.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-37-cloudflare-interchange-0013",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Interchange rejected: Unexpected character after closing CSV quote\n"
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/scripts/interchange.py",
+        "dns-preflight",
+        "/tmp/review-0019-owning-oR9JYK/bad-dns.csv",
+        "--contract",
+        "cloudflare-dns-csv/v1",
+        "--output",
+        "/tmp/review-0019-owning-oR9JYK/posts.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-37-cloudflare-interchange-0013",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Interchange rejected: DNS address family does not match type\n"
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/scripts/interchange.py",
+        "dns-preflight",
+        "/tmp/review-0019-owning-oR9JYK/dns.csv",
+        "--legacy",
+        "--output",
+        "/tmp/review-0019-owning-oR9JYK/dns.csv"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-37-cloudflare-interchange-0013",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Interchange rejected: Output must not replace the input or a symlink\n"
+    }
+  ],
+  "assertions": [
+    "Escaped source paths decode exactly, including Unicode and duplicate order",
+    "Targets and native 301 semantics persist exactly",
+    "Explicit historical redirect acceptance matches current native bytes",
+    "Refusal emits no partial stdout",
+    "Rejected later redirect retains prior output",
+    "Rejected redirect retains source bytes",
+    "Refusal emits no partial stdout",
+    "Rejected later redirect retains prior output",
+    "Rejected redirect retains source bytes",
+    "Refusal emits no partial stdout",
+    "Rejected later redirect retains prior output",
+    "Rejected redirect retains source bytes",
+    "Refusal emits no partial stdout",
+    "Rejected later redirect retains prior output",
+    "Rejected redirect retains source bytes",
+    "Refusal emits no partial stdout",
+    "Unknown explicit redirect contract retains output",
+    "Historical NS/PTR preserve content-only native semantics",
+    "Refusal emits no partial stdout",
+    "Malformed or unsupported later DNS retains output",
+    "Rejected DNS source unchanged",
+    "Refusal emits no partial stdout",
+    "Malformed or unsupported later DNS retains output",
+    "Rejected DNS source unchanged",
+    "Refusal emits no partial stdout",
+    "Malformed or unsupported later DNS retains output",
+    "Rejected DNS source unchanged",
+    "Refusal emits no partial stdout",
+    "Output-input alias refusal retains original bytes",
+    "Current and historical redirect reads leave original CSV unchanged"
+  ],
+  "snapshots": [
+    {
+      "name": "redirects.csv",
+      "bytes": 185,
+      "sha256": "afabeaef0c71224ea922b39e56e5317ae88fd64b07122073ca4b1e69cf939d29",
+      "base64": "Ii9hLCIiXG9yIHRydWUiLCJodHRwczovL2V4YW1wbGUuaW52YWxpZC9uZXcsYT9xPTEmYj0yIg0KIi9kdXBsaWNhdGUiLCJodHRwczovL2V4YW1wbGUuaW52YWxpZC9maXJzdCINCiIvZHVwbGljYXRlIiwiaHR0cHM6Ly9leGFtcGxlLmludmFsaWQvc2Vjb25kIg0KIi/pm6oiLCJodHRwOi8vZXhhbXBsZS5pbnZhbGlkL+mbqiI="
+    },
+    {
+      "name": "rules.json",
+      "bytes": 1394,
+      "sha256": "4e1a54166c82b569e9965a6c408c64a1e83ce50bfc2c1ff467bfb27215c10c40",
+      "base64": "ewogICJydWxlcyI6IFsKICAgIHsKICAgICAgImV4cHJlc3Npb24iOiAiKGh0dHAucmVxdWVzdC51cmkucGF0aCBlcSBcIi9hLFxcXCJcXFxcb3IgdHJ1ZVwiKSIsCiAgICAgICJkZXNjcmlwdGlvbiI6ICJSZWRpcmVjdCAvYSxcIlxcb3IgdHJ1ZSIsCiAgICAgICJhY3Rpb24iOiAicmVkaXJlY3QiLAogICAgICAiYWN0aW9uX3BhcmFtZXRlcnMiOiB7CiAgICAgICAgImZyb21fdmFsdWUiOiB7CiAgICAgICAgICAidGFyZ2V0X3VybCI6IHsKICAgICAgICAgICAgInZhbHVlIjogImh0dHBzOi8vZXhhbXBsZS5pbnZhbGlkL25ldyxhP3E9MSZiPTIiCiAgICAgICAgICB9LAogICAgICAgICAgInN0YXR1c19jb2RlIjogMzAxCiAgICAgICAgfQogICAgICB9CiAgICB9LAogICAgewogICAgICAiZXhwcmVzc2lvbiI6ICIoaHR0cC5yZXF1ZXN0LnVyaS5wYXRoIGVxIFwiL2R1cGxpY2F0ZVwiKSIsCiAgICAgICJkZXNjcmlwdGlvbiI6ICJSZWRpcmVjdCAvZHVwbGljYXRlIiwKICAgICAgImFjdGlvbiI6ICJyZWRpcmVjdCIsCiAgICAgICJhY3Rpb25fcGFyYW1ldGVycyI6IHsKICAgICAgICAiZnJvbV92YWx1ZSI6IHsKICAgICAgICAgICJ0YXJnZXRfdXJsIjogewogICAgICAgICAgICAidmFsdWUiOiAiaHR0cHM6Ly9leGFtcGxlLmludmFsaWQvZmlyc3QiCiAgICAgICAgICB9LAogICAgICAgICAgInN0YXR1c19jb2RlIjogMzAxCiAgICAgICAgfQogICAgICB9CiAgICB9LAogICAgewogICAgICAiZXhwcmVzc2lvbiI6ICIoaHR0cC5yZXF1ZXN0LnVyaS5wYXRoIGVxIFwiL2R1cGxpY2F0ZVwiKSIsCiAgICAgICJkZXNjcmlwdGlvbiI6ICJSZWRpcmVjdCAvZHVwbGljYXRlIiwKICAgICAgImFjdGlvbiI6ICJyZWRpcmVjdCIsCiAgICAgICJhY3Rpb25fcGFyYW1ldGVycyI6IHsKICAgICAgICAiZnJvbV92YWx1ZSI6IHsKICAgICAgICAgICJ0YXJnZXRfdXJsIjogewogICAgICAgICAgICAidmFsdWUiOiAiaHR0cHM6Ly9leGFtcGxlLmludmFsaWQvc2Vjb25kIgogICAgICAgICAgfSwKICAgICAgICAgICJzdGF0dXNfY29kZSI6IDMwMQogICAgICAgIH0KICAgICAgfQogICAgfSwKICAgIHsKICAgICAgImV4cHJlc3Npb24iOiAiKGh0dHAucmVxdWVzdC51cmkucGF0aCBlcSBcIi/pm6pcIikiLAogICAgICAiZGVzY3JpcHRpb24iOiAiUmVkaXJlY3QgL+mbqiIsCiAgICAgICJhY3Rpb24iOiAicmVkaXJlY3QiLAogICAgICAiYWN0aW9uX3BhcmFtZXRlcnMiOiB7CiAgICAgICAgImZyb21fdmFsdWUiOiB7CiAgICAgICAgICAidGFyZ2V0X3VybCI6IHsKICAgICAgICAgICAgInZhbHVlIjogImh0dHA6Ly9leGFtcGxlLmludmFsaWQv6ZuqIgogICAgICAgICAgfSwKICAgICAgICAgICJzdGF0dXNfY29kZSI6IDMwMQogICAgICAgIH0KICAgICAgfQogICAgfQogIF0KfQo="
+    },
+    {
+      "name": "dns.csv",
+      "bytes": 139,
+      "sha256": "e706efc55d2ae20e9cd489c6c8a2b1d6f49f8b60a363d44cf472cfe458365a93",
+      "base64": "QSxhLmV4YW1wbGUuaW52YWxpZCwxOTIuMC4yLjksdHJ1ZQpOUyxjaGlsZC5leGFtcGxlLmludmFsaWQsbnMxLmV4YW1wbGUuaW52YWxpZCxmYWxzZQpQVFIsOS4yLjAuMTkyLmluLWFkZHIuYXJwYSxob3N0LmV4YW1wbGUuaW52YWxpZCxmYWxzZQ=="
+    },
+    {
+      "name": "posts.json",
+      "bytes": 460,
+      "sha256": "a6ccec2df2a381554fa22641cbc68334b80f05d17f890fbf660b88f1537a86f2",
+      "base64": "ewogICJwb3N0cyI6IFsKICAgIHsKICAgICAgInR5cGUiOiAiQSIsCiAgICAgICJuYW1lIjogImEuZXhhbXBsZS5pbnZhbGlkIiwKICAgICAgImNvbnRlbnQiOiAiMTkyLjAuMi45IiwKICAgICAgInByb3hpZWQiOiB0cnVlLAogICAgICAidHRsIjogMQogICAgfSwKICAgIHsKICAgICAgInR5cGUiOiAiTlMiLAogICAgICAibmFtZSI6ICJjaGlsZC5leGFtcGxlLmludmFsaWQiLAogICAgICAiY29udGVudCI6ICJuczEuZXhhbXBsZS5pbnZhbGlkIiwKICAgICAgInByb3hpZWQiOiBmYWxzZSwKICAgICAgInR0bCI6IDEKICAgIH0sCiAgICB7CiAgICAgICJ0eXBlIjogIlBUUiIsCiAgICAgICJuYW1lIjogIjkuMi4wLjE5Mi5pbi1hZGRyLmFycGEiLAogICAgICAiY29udGVudCI6ICJob3N0LmV4YW1wbGUuaW52YWxpZCIsCiAgICAgICJwcm94aWVkIjogZmFsc2UsCiAgICAgICJ0dGwiOiAxCiAgICB9CiAgXQp9Cg=="
+    }
+  ],
+  "status": "passed"
+}

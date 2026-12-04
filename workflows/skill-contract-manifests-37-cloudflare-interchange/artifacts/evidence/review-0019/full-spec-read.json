@@ -1,0 +1,22 @@
+{
+  "argv": [
+    "mise",
+    "exec",
+    "--",
+    "mq",
+    "--allow-http-import",
+    "--lockfile",
+    "/tmp/review-0019-mq.lock",
+    "-I",
+    "raw",
+    "-F",
+    "text",
+    "import \"github.com/harehare/okf.mq\" | okf::okf_parse(.) | .body",
+    "tracker/tickets/skill-contract-manifests-37-cloudflare-interchange.md",
+    "tracker/initiatives/skill-contract-manifests/index.md"
+  ],
+  "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "Error: mq::syntax\n\n  × Unknown selector `.body`\n   ╭─[:1:59]\n 1 │ import \"github.com/harehare/okf.mq\" | okf::okf_parse(.) | .body\n   ·                                                           ──┬──\n   ·                                                             ╰── unknown selector\n   ╰────\n  help: Unknown selector `.body`. A selector with a similar name exists:\n        `.code`.\n\n"
+}

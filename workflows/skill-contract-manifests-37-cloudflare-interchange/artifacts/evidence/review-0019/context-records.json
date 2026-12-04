@@ -1,0 +1,23 @@
+{
+  "argv": [
+    "mise",
+    "exec",
+    "--",
+    "mq",
+    "--allow-http-import",
+    "--lockfile",
+    "/tmp/review-0019-mq.lock",
+    "-I",
+    "raw",
+    "-F",
+    "json",
+    "import \"github.com/harehare/okf.mq\" | okf::okf_parse(.)",
+    "tracker/tickets/skill-contract-manifests-37-cloudflare-interchange.md",
+    "tracker/initiatives/skill-contract-manifests.md",
+    "docs/adr/index.md"
+  ],
+  "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "Error:   × No such file or directory (os error 2)\n\n"
+}

@@ -1,0 +1,453 @@
+[
+  {
+    "argv": [
+      "python3",
+      "-B",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-37-cloudflare-interchange-0013/mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/scripts/interchange.py",
+      "dns-export",
+      "/tmp/standards-1fa0de14-psz9h_om/input",
+      "--output",
+      "/tmp/standards-1fa0de14-psz9h_om/output"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "python3",
+      "-B",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-37-cloudflare-interchange-0013/mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/scripts/interchange.py",
+      "dns-preflight",
+      "/tmp/standards-1fa0de14-psz9h_om/input",
+      "--contract",
+      "cloudflare-dns-csv/v1",
+      "--output",
+      "/tmp/standards-1fa0de14-psz9h_om/output"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "python3",
+      "-B",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-37-cloudflare-interchange-0013/mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/scripts/interchange.py",
+      "dns-preflight",
+      "/tmp/standards-1fa0de14-psz9h_om/input",
+      "--legacy",
+      "--output",
+      "/tmp/standards-1fa0de14-psz9h_om/output"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "jq",
+      "-r",
+      ".result[] | [.type, .name, .content, .proxied] | @csv"
+    ],
+    "exit": 0,
+    "stdout": "\"A\",\"a.example\",\"192.0.2.4\",true\n\"AAAA\",\"aaaa.example\",\"2001:db8::4\",false\n\"CNAME\",\"cn.example\",\"target.example.\",true\n\"NS\",\"ns.example\",\"ns1.example.\",false\n\"PTR\",\"4.2.0.192.in-addr.arpa\",\"ptr.example.\",false\n\"TXT\",\"txt.example\",\"\"\"quoted\"\", 雪\r\nnext\\line\",false\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "python3",
+      "-B",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-37-cloudflare-interchange-0013/mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/scripts/interchange.py",
+      "dns-preflight",
+      "/tmp/standards-1fa0de14-psz9h_om/input",
+      "--legacy",
+      "--output",
+      "/tmp/standards-1fa0de14-psz9h_om/output"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "python3",
+      "-B",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-37-cloudflare-interchange-0013/mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/scripts/interchange.py",
+      "dns-preflight",
+      "/tmp/standards-1fa0de14-psz9h_om/input",
+      "--legacy",
+      "--output",
+      "/tmp/standards-1fa0de14-psz9h_om/output"
+    ],
+    "exit": 1,
+    "stdout": "",
+    "stderr": "Interchange rejected: Unexpected CSV column count or blank row\n"
+  },
+  {
+    "argv": [
+      "python3",
+      "-B",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-37-cloudflare-interchange-0013/mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/scripts/interchange.py",
+      "dns-preflight",
+      "/tmp/standards-1fa0de14-psz9h_om/input",
+      "--legacy",
+      "--output",
+      "/tmp/standards-1fa0de14-psz9h_om/output"
+    ],
+    "exit": 1,
+    "stdout": "",
+    "stderr": "Interchange rejected: Expected a supported DNS proxied boolean\n"
+  },
+  {
+    "argv": [
+      "python3",
+      "-B",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-37-cloudflare-interchange-0013/mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/scripts/interchange.py",
+      "dns-preflight",
+      "/tmp/standards-1fa0de14-psz9h_om/input",
+      "--legacy",
+      "--output",
+      "/tmp/standards-1fa0de14-psz9h_om/output"
+    ],
+    "exit": 1,
+    "stdout": "",
+    "stderr": "Interchange rejected: Quote inside unquoted CSV field\n"
+  },
+  {
+    "argv": [
+      "python3",
+      "-B",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-37-cloudflare-interchange-0013/mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/scripts/interchange.py",
+      "dns-preflight",
+      "/tmp/standards-1fa0de14-psz9h_om/input",
+      "--legacy",
+      "--output",
+      "/tmp/standards-1fa0de14-psz9h_om/output"
+    ],
+    "exit": 1,
+    "stdout": "",
+    "stderr": "Interchange rejected: Unexpected character after closing CSV quote\n"
+  },
+  {
+    "argv": [
+      "python3",
+      "-B",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-37-cloudflare-interchange-0013/mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/scripts/interchange.py",
+      "dns-preflight",
+      "/tmp/standards-1fa0de14-psz9h_om/input",
+      "--legacy",
+      "--output",
+      "/tmp/standards-1fa0de14-psz9h_om/output"
+    ],
+    "exit": 1,
+    "stdout": "",
+    "stderr": "Interchange rejected: Expected nonempty UTF-8 CSV without BOM or NUL\n"
+  },
+  {
+    "argv": [
+      "python3",
+      "-B",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-37-cloudflare-interchange-0013/mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/scripts/interchange.py",
+      "dns-preflight",
+      "/tmp/standards-1fa0de14-psz9h_om/input",
+      "--legacy",
+      "--output",
+      "/tmp/standards-1fa0de14-psz9h_om/output"
+    ],
+    "exit": 1,
+    "stdout": "",
+    "stderr": "Interchange rejected: Expected nonempty UTF-8 CSV without BOM or NUL\n"
+  },
+  {
+    "argv": [
+      "python3",
+      "-B",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-37-cloudflare-interchange-0013/mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/scripts/interchange.py",
+      "dns-preflight",
+      "/tmp/standards-1fa0de14-psz9h_om/input",
+      "--legacy",
+      "--output",
+      "/tmp/standards-1fa0de14-psz9h_om/output"
+    ],
+    "exit": 1,
+    "stdout": "",
+    "stderr": "Interchange rejected: Unexpected CSV column count or blank row\n"
+  },
+  {
+    "argv": [
+      "python3",
+      "-B",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-37-cloudflare-interchange-0013/mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/scripts/interchange.py",
+      "dns-preflight",
+      "/tmp/standards-1fa0de14-psz9h_om/input",
+      "--contract",
+      "cloudflare-dns-csv/v99",
+      "--output",
+      "/tmp/standards-1fa0de14-psz9h_om/output"
+    ],
+    "exit": 1,
+    "stdout": "",
+    "stderr": "Interchange rejected: Unsupported contract for this operation\n"
+  },
+  {
+    "argv": [
+      "python3",
+      "-B",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-37-cloudflare-interchange-0013/mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/scripts/interchange.py",
+      "dns-preflight",
+      "/tmp/standards-1fa0de14-psz9h_om/input",
+      "--output",
+      "/tmp/standards-1fa0de14-psz9h_om/output"
+    ],
+    "exit": 1,
+    "stdout": "",
+    "stderr": "Interchange rejected: Select --contract or --legacy explicitly\n"
+  },
+  {
+    "argv": [
+      "python3",
+      "-B",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-37-cloudflare-interchange-0013/mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/scripts/interchange.py",
+      "dns-export",
+      "/tmp/standards-1fa0de14-psz9h_om/input",
+      "--output",
+      "/tmp/standards-1fa0de14-psz9h_om/output"
+    ],
+    "exit": 1,
+    "stdout": "",
+    "stderr": "Interchange rejected: Authored DNS options cannot be preserved in CSV; retain the native response\n"
+  },
+  {
+    "argv": [
+      "python3",
+      "-B",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-37-cloudflare-interchange-0013/mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/scripts/interchange.py",
+      "dns-export",
+      "/tmp/standards-1fa0de14-psz9h_om/input",
+      "--output",
+      "/tmp/standards-1fa0de14-psz9h_om/output"
+    ],
+    "exit": 1,
+    "stdout": "",
+    "stderr": "Interchange rejected: Authored DNS options cannot be preserved in CSV; retain the native response\n"
+  },
+  {
+    "argv": [
+      "python3",
+      "-B",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-37-cloudflare-interchange-0013/mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/scripts/interchange.py",
+      "dns-export",
+      "/tmp/standards-1fa0de14-psz9h_om/input",
+      "--output",
+      "/tmp/standards-1fa0de14-psz9h_om/output"
+    ],
+    "exit": 1,
+    "stdout": "",
+    "stderr": "Interchange rejected: Authored DNS options cannot be preserved in CSV; retain the native response\n"
+  },
+  {
+    "argv": [
+      "python3",
+      "-B",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-37-cloudflare-interchange-0013/mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/scripts/interchange.py",
+      "dns-export",
+      "/tmp/standards-1fa0de14-psz9h_om/input",
+      "--output",
+      "/tmp/standards-1fa0de14-psz9h_om/output"
+    ],
+    "exit": 1,
+    "stdout": "",
+    "stderr": "Interchange rejected: Unknown DNS metadata; retain the native response\n"
+  },
+  {
+    "argv": [
+      "python3",
+      "-B",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-37-cloudflare-interchange-0013/mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/scripts/interchange.py",
+      "dns-export",
+      "/tmp/standards-1fa0de14-psz9h_om/input",
+      "--output",
+      "/tmp/standards-1fa0de14-psz9h_om/output"
+    ],
+    "exit": 1,
+    "stdout": "",
+    "stderr": "Interchange rejected: DNS TTL/proxied cannot be represented safely\n"
+  },
+  {
+    "argv": [
+      "python3",
+      "-B",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-37-cloudflare-interchange-0013/mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/scripts/interchange.py",
+      "dns-export",
+      "/tmp/standards-1fa0de14-psz9h_om/input",
+      "--output",
+      "/tmp/standards-1fa0de14-psz9h_om/output"
+    ],
+    "exit": 1,
+    "stdout": "",
+    "stderr": "Interchange rejected: DNS fields cannot be preserved in CSV; retain the native response\n"
+  },
+  {
+    "argv": [
+      "python3",
+      "-B",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-37-cloudflare-interchange-0013/mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/scripts/interchange.py",
+      "dns-export",
+      "/tmp/standards-1fa0de14-psz9h_om/input",
+      "--output",
+      "/tmp/standards-1fa0de14-psz9h_om/output"
+    ],
+    "exit": 1,
+    "stdout": "",
+    "stderr": "Interchange rejected: DNS fields cannot be preserved in CSV; retain the native response\n"
+  },
+  {
+    "argv": [
+      "python3",
+      "-B",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-37-cloudflare-interchange-0013/mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/scripts/interchange.py",
+      "dns-export",
+      "/tmp/standards-1fa0de14-psz9h_om/input",
+      "--output",
+      "/tmp/standards-1fa0de14-psz9h_om/output"
+    ],
+    "exit": 1,
+    "stdout": "",
+    "stderr": "Interchange rejected: Export requires proof of one complete page; retain the native response otherwise\n"
+  },
+  {
+    "argv": [
+      "python3",
+      "-B",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-37-cloudflare-interchange-0013/mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/scripts/interchange.py",
+      "dns-export",
+      "/tmp/standards-1fa0de14-psz9h_om/input",
+      "--output",
+      "/tmp/standards-1fa0de14-psz9h_om/output"
+    ],
+    "exit": 1,
+    "stdout": "",
+    "stderr": "Interchange rejected: Export requires proof of one complete page; retain the native response otherwise\n"
+  },
+  {
+    "argv": [
+      "python3",
+      "-B",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-37-cloudflare-interchange-0013/mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/scripts/interchange.py",
+      "dns-export",
+      "/tmp/standards-1fa0de14-psz9h_om/input",
+      "--output",
+      "/tmp/standards-1fa0de14-psz9h_om/output"
+    ],
+    "exit": 1,
+    "stdout": "",
+    "stderr": "Interchange rejected: Export requires proof of one complete page; retain the native response otherwise\n"
+  },
+  {
+    "argv": [
+      "python3",
+      "-B",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-37-cloudflare-interchange-0013/mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/scripts/interchange.py",
+      "redirect-preflight",
+      "/tmp/standards-1fa0de14-psz9h_om/input",
+      "--contract",
+      "cloudflare-redirect-csv/v1",
+      "--output",
+      "/tmp/standards-1fa0de14-psz9h_om/output"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "python3",
+      "-B",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-37-cloudflare-interchange-0013/mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/scripts/interchange.py",
+      "redirect-preflight",
+      "/tmp/standards-1fa0de14-psz9h_om/input",
+      "--legacy",
+      "--output",
+      "/tmp/standards-1fa0de14-psz9h_om/output"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "python3",
+      "-B",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-37-cloudflare-interchange-0013/mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/scripts/interchange.py",
+      "redirect-preflight",
+      "/tmp/standards-1fa0de14-psz9h_om/input",
+      "--legacy",
+      "--output",
+      "/tmp/standards-1fa0de14-psz9h_om/output"
+    ],
+    "exit": 1,
+    "stdout": "",
+    "stderr": "Interchange rejected: Redirect target must be an absolute HTTP(S) URL without credentials or whitespace\n"
+  },
+  {
+    "argv": [
+      "python3",
+      "-B",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-37-cloudflare-interchange-0013/mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/scripts/interchange.py",
+      "redirect-preflight",
+      "/tmp/standards-1fa0de14-psz9h_om/input",
+      "--legacy",
+      "--output",
+      "/tmp/standards-1fa0de14-psz9h_om/output"
+    ],
+    "exit": 1,
+    "stdout": "",
+    "stderr": "Interchange rejected: Redirect source must be a path without controls, query, or fragment\n"
+  },
+  {
+    "argv": [
+      "python3",
+      "-B",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-37-cloudflare-interchange-0013/mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/scripts/interchange.py",
+      "redirect-preflight",
+      "/tmp/standards-1fa0de14-psz9h_om/input",
+      "--legacy",
+      "--output",
+      "/tmp/standards-1fa0de14-psz9h_om/output"
+    ],
+    "exit": 1,
+    "stdout": "",
+    "stderr": "Interchange rejected: Redirect target must be an absolute HTTP(S) URL without credentials or whitespace\n"
+  },
+  {
+    "argv": [
+      "python3",
+      "-B",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-37-cloudflare-interchange-0013/mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/scripts/interchange.py",
+      "redirect-preflight",
+      "/tmp/standards-1fa0de14-psz9h_om/input",
+      "--legacy",
+      "--output",
+      "/tmp/standards-1fa0de14-psz9h_om/output"
+    ],
+    "exit": 1,
+    "stdout": "",
+    "stderr": "Interchange rejected: Unexpected CSV column count or blank row\n"
+  },
+  {
+    "argv": [
+      "python3",
+      "-B",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-37-cloudflare-interchange-0013/mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/scripts/interchange.py",
+      "redirect-preflight",
+      "/tmp/standards-1fa0de14-psz9h_om/input",
+      "--legacy",
+      "--output",
+      "/tmp/standards-1fa0de14-psz9h_om/output"
+    ],
+    "exit": 1,
+    "stdout": "",
+    "stderr": "Interchange rejected: Unclosed CSV quote\n"
+  }
+]

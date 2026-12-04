@@ -1,0 +1,60 @@
+{
+  "entry_status": "clean (git status --porcelain=v1 emitted no output)",
+  "exit_checks": [
+    {
+      "argv": [
+        "git",
+        "status",
+        "--porcelain=v1"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD",
+        "HEAD^{tree}"
+      ],
+      "exit": 0,
+      "stdout": "558a75ea5a5e2e84fe309a1df6644dfc03448b36\n027d59d034f6597db00ff49d6e61abe5dbb8e38d\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "merge-base",
+        "--is-ancestor",
+        "2711e5c74f6bfe33e40b9f389a848cdaeed856e9",
+        "558a75ea5a5e2e84fe309a1df6644dfc03448b36"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "558a75ea5a5e2e84fe309a1df6644dfc03448b36:mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api",
+        "deb780b74baa31fd511c713eda80c0caa18900cc:mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api"
+      ],
+      "exit": 0,
+      "stdout": "dee24616d81130780f5013954c16ba4cdd003115\ndee24616d81130780f5013954c16ba4cdd003115\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "32f03b1de98d9a5de018ab21106e22fbc6395c65:mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/SKILL.md",
+        "2eb90e53b8b61dbf732fc8d6d4ef544784003dfc:mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/SKILL.md"
+      ],
+      "exit": 0,
+      "stdout": "9840f6b57eb3320add227646b75ce8775583a3d0\n9840f6b57eb3320add227646b75ce8775583a3d0\n",
+      "stderr": ""
+    }
+  ]
+}

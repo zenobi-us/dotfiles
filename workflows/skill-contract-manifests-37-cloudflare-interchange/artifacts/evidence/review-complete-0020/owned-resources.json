@@ -1,0 +1,626 @@
+{
+  "status": "confirmed",
+  "normal_lead_closure": {
+    "target": "t3x1",
+    "removed": true
+  },
+  "broker_natural_exit": {
+    "pid": 2561442,
+    "result": "already_not_live",
+    "signals_sent": []
+  },
+  "runs": [
+    {
+      "run_id": "c3e60ba2-f9fe-4844-99f4-c57fd48d3413",
+      "exit_code": 0,
+      "stderr": "",
+      "schemaVersion": "muxer-resource-report/v2",
+      "manifest": {
+        "schemaVersion": "muxer-run/v2",
+        "runId": "c3e60ba2-f9fe-4844-99f4-c57fd48d3413",
+        "muxer": "herdr-app",
+        "agent": "omp",
+        "target": "t3vz",
+        "createdAt": "2026-12-04T11:37:07.285Z",
+        "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange",
+        "operationId": "c3e60ba2-f9fe-4844-99f4-c57fd48d3413"
+      },
+      "resources": {
+        "schemaVersion": "muxer-resources/v2",
+        "runId": "c3e60ba2-f9fe-4844-99f4-c57fd48d3413",
+        "observedAt": "2026-12-04T13:57:02.746Z",
+        "processes": [
+          {
+            "pid": 2303360,
+            "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+            "startTicks": "47330422",
+            "command": "omp",
+            "parentPid": 2302605,
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange",
+            "state": "stopped"
+          },
+          {
+            "pid": 2307666,
+            "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+            "startTicks": "47355796",
+            "command": "python",
+            "parentPid": 2303360,
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange",
+            "state": "stopped"
+          }
+        ],
+        "shutdown": "confirmed"
+      }
+    },
+    {
+      "run_id": "dabaf6ae-66fb-40dc-bd59-1746466b85fc",
+      "exit_code": 0,
+      "stderr": "",
+      "schemaVersion": "muxer-resource-report/v2",
+      "manifest": {
+        "schemaVersion": "muxer-run/v2",
+        "runId": "dabaf6ae-66fb-40dc-bd59-1746466b85fc",
+        "muxer": "herdr-app",
+        "agent": "omp",
+        "target": "t3w8",
+        "createdAt": "2026-12-04T12:01:36.976Z",
+        "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange",
+        "operationId": "dabaf6ae-66fb-40dc-bd59-1746466b85fc"
+      },
+      "resources": {
+        "schemaVersion": "muxer-resources/v2",
+        "runId": "dabaf6ae-66fb-40dc-bd59-1746466b85fc",
+        "observedAt": "2026-12-04T13:57:03.237Z",
+        "processes": [
+          {
+            "pid": 2339213,
+            "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+            "startTicks": "47477307",
+            "command": "omp",
+            "parentPid": 2338887,
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange",
+            "state": "stopped"
+          },
+          {
+            "pid": 2343772,
+            "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+            "startTicks": "47490685",
+            "command": "bun",
+            "parentPid": 2339213,
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+            "state": "stopped"
+          },
+          {
+            "pid": 2341166,
+            "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+            "startTicks": "47485042",
+            "command": "python",
+            "parentPid": 2339213,
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange",
+            "state": "stopped"
+          },
+          {
+            "pid": 2344914,
+            "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+            "startTicks": "47496071",
+            "command": "bun",
+            "parentPid": 2339213,
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange",
+            "state": "stopped"
+          },
+          {
+            "pid": 2344916,
+            "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+            "startTicks": "47496071",
+            "command": "bun",
+            "parentPid": 2339213,
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange",
+            "state": "stopped"
+          },
+          {
+            "pid": 2345098,
+            "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+            "startTicks": "47496135",
+            "command": "hc",
+            "parentPid": 2344914,
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange",
+            "state": "stopped"
+          },
+          {
+            "pid": 2345099,
+            "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+            "startTicks": "47496135",
+            "command": "hc",
+            "parentPid": 2344916,
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange",
+            "state": "stopped"
+          },
+          {
+            "pid": 2345299,
+            "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+            "startTicks": "47497374",
+            "command": "bun",
+            "parentPid": 2341166,
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange",
+            "state": "stopped"
+          },
+          {
+            "pid": 2347618,
+            "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+            "startTicks": "47508054",
+            "command": "bun",
+            "parentPid": 2341166,
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange",
+            "state": "stopped"
+          }
+        ],
+        "shutdown": "confirmed"
+      }
+    },
+    {
+      "run_id": "9ee65ffc-4953-4a10-91a5-41c25720b15c",
+      "exit_code": 0,
+      "stderr": "",
+      "schemaVersion": "muxer-resource-report/v2",
+      "manifest": {
+        "schemaVersion": "muxer-run/v2",
+        "runId": "9ee65ffc-4953-4a10-91a5-41c25720b15c",
+        "muxer": "herdr-app",
+        "agent": "omp",
+        "target": "t3w9",
+        "createdAt": "2026-12-04T12:03:10.377Z",
+        "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange",
+        "operationId": "9ee65ffc-4953-4a10-91a5-41c25720b15c",
+        "parentRunId": "dabaf6ae-66fb-40dc-bd59-1746466b85fc"
+      },
+      "resources": {
+        "schemaVersion": "muxer-resources/v2",
+        "runId": "9ee65ffc-4953-4a10-91a5-41c25720b15c",
+        "observedAt": "2026-12-04T13:57:03.696Z",
+        "processes": [
+          {
+            "pid": 2342103,
+            "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+            "startTicks": "47486670",
+            "command": "omp",
+            "parentPid": 2341498,
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange",
+            "state": "stopped"
+          },
+          {
+            "pid": 2345191,
+            "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+            "startTicks": "47496698",
+            "command": "python",
+            "parentPid": 2342103,
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange",
+            "state": "stopped"
+          }
+        ],
+        "shutdown": "confirmed"
+      }
+    },
+    {
+      "run_id": "1f269638-c17c-49a1-af0f-a213a4d5c473",
+      "exit_code": 0,
+      "stderr": "",
+      "schemaVersion": "muxer-resource-report/v2",
+      "manifest": {
+        "schemaVersion": "muxer-run/v2",
+        "runId": "1f269638-c17c-49a1-af0f-a213a4d5c473",
+        "muxer": "herdr-app",
+        "agent": "omp",
+        "target": "t3wb",
+        "createdAt": "2026-12-04T12:03:10.377Z",
+        "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange",
+        "operationId": "1f269638-c17c-49a1-af0f-a213a4d5c473",
+        "parentRunId": "dabaf6ae-66fb-40dc-bd59-1746466b85fc"
+      },
+      "resources": {
+        "schemaVersion": "muxer-resources/v2",
+        "runId": "1f269638-c17c-49a1-af0f-a213a4d5c473",
+        "observedAt": "2026-12-04T13:57:04.158Z",
+        "processes": [
+          {
+            "pid": 2342104,
+            "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+            "startTicks": "47486670",
+            "command": "omp",
+            "parentPid": 2341508,
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange",
+            "state": "stopped"
+          },
+          {
+            "pid": 2345203,
+            "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+            "startTicks": "47496755",
+            "command": "python",
+            "parentPid": 2342104,
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange",
+            "state": "stopped"
+          }
+        ],
+        "shutdown": "confirmed"
+      }
+    },
+    {
+      "run_id": "df371120-ff74-4a0a-9f48-481163b1d1ed",
+      "exit_code": 0,
+      "stderr": "",
+      "schemaVersion": "muxer-resource-report/v2",
+      "manifest": {
+        "schemaVersion": "muxer-run/v2",
+        "runId": "df371120-ff74-4a0a-9f48-481163b1d1ed",
+        "muxer": "herdr-app",
+        "agent": "omp",
+        "target": "t3wq",
+        "createdAt": "2026-12-04T12:41:30.891Z",
+        "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange",
+        "operationId": "df371120-ff74-4a0a-9f48-481163b1d1ed"
+      },
+      "resources": {
+        "schemaVersion": "muxer-resources/v2",
+        "runId": "df371120-ff74-4a0a-9f48-481163b1d1ed",
+        "observedAt": "2026-12-04T13:57:04.636Z",
+        "processes": [
+          {
+            "pid": 2413647,
+            "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+            "startTicks": "47716744",
+            "command": "omp",
+            "parentPid": 2412659,
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange",
+            "state": "stopped"
+          },
+          {
+            "pid": 2467931,
+            "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+            "startTicks": "47750431",
+            "command": "bun",
+            "parentPid": 2413647,
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange",
+            "state": "stopped"
+          },
+          {
+            "pid": 2449494,
+            "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+            "startTicks": "47736655",
+            "command": "python",
+            "parentPid": 2413647,
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange",
+            "state": "stopped"
+          }
+        ],
+        "shutdown": "confirmed"
+      }
+    },
+    {
+      "run_id": "c216515d-c460-4e7f-9dbb-9af4ef64b6e5",
+      "exit_code": 0,
+      "stderr": "",
+      "schemaVersion": "muxer-resource-report/v2",
+      "manifest": {
+        "schemaVersion": "muxer-run/v2",
+        "runId": "c216515d-c460-4e7f-9dbb-9af4ef64b6e5",
+        "muxer": "herdr-app",
+        "agent": "omp",
+        "target": "t3wv",
+        "createdAt": "2026-12-04T12:57:08.650Z",
+        "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange",
+        "operationId": "c216515d-c460-4e7f-9dbb-9af4ef64b6e5"
+      },
+      "resources": {
+        "schemaVersion": "muxer-resources/v2",
+        "runId": "c216515d-c460-4e7f-9dbb-9af4ef64b6e5",
+        "observedAt": "2026-12-04T13:57:05.133Z",
+        "processes": [
+          {
+            "pid": 2490073,
+            "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+            "startTicks": "47810501",
+            "command": "omp",
+            "parentPid": 2489387,
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange",
+            "state": "stopped"
+          },
+          {
+            "pid": 2493065,
+            "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+            "startTicks": "47815404",
+            "command": "python",
+            "parentPid": 2490073,
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange",
+            "state": "stopped"
+          },
+          {
+            "pid": 2497604,
+            "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+            "startTicks": "47831504",
+            "command": "bun",
+            "parentPid": 2490073,
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange",
+            "state": "stopped"
+          },
+          {
+            "pid": 2497605,
+            "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+            "startTicks": "47831504",
+            "command": "bun",
+            "parentPid": 2490073,
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange",
+            "state": "stopped"
+          },
+          {
+            "pid": 2497789,
+            "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+            "startTicks": "47831568",
+            "command": "hc",
+            "parentPid": 2497604,
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange",
+            "state": "stopped"
+          },
+          {
+            "pid": 2497790,
+            "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+            "startTicks": "47831568",
+            "command": "hc",
+            "parentPid": 2497605,
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange",
+            "state": "stopped"
+          },
+          {
+            "pid": 2497877,
+            "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+            "startTicks": "47832673",
+            "command": "bun",
+            "parentPid": 2493065,
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange",
+            "state": "stopped"
+          },
+          {
+            "pid": 2500297,
+            "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+            "startTicks": "47844774",
+            "command": "bun",
+            "parentPid": 2493065,
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange",
+            "state": "stopped"
+          }
+        ],
+        "shutdown": "confirmed"
+      }
+    },
+    {
+      "run_id": "3363c894-0890-4191-b722-bb3d2dd10906",
+      "exit_code": 0,
+      "stderr": "",
+      "schemaVersion": "muxer-resource-report/v2",
+      "manifest": {
+        "schemaVersion": "muxer-run/v2",
+        "runId": "3363c894-0890-4191-b722-bb3d2dd10906",
+        "muxer": "herdr-app",
+        "agent": "omp",
+        "target": "t3wx",
+        "createdAt": "2026-12-04T12:58:55.197Z",
+        "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange",
+        "operationId": "3363c894-0890-4191-b722-bb3d2dd10906",
+        "parentRunId": "c216515d-c460-4e7f-9dbb-9af4ef64b6e5"
+      },
+      "resources": {
+        "schemaVersion": "muxer-resources/v2",
+        "runId": "3363c894-0890-4191-b722-bb3d2dd10906",
+        "observedAt": "2026-12-04T13:57:05.591Z",
+        "processes": [
+          {
+            "pid": 2494784,
+            "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+            "startTicks": "47821157",
+            "command": "omp",
+            "parentPid": 2494167,
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange",
+            "state": "stopped"
+          },
+          {
+            "pid": 2498116,
+            "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+            "startTicks": "47833094",
+            "command": "python",
+            "parentPid": 2494784,
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange",
+            "state": "stopped"
+          }
+        ],
+        "shutdown": "confirmed"
+      }
+    },
+    {
+      "run_id": "f31d8c4b-fa90-4fa7-b41e-15ce4153a808",
+      "exit_code": 0,
+      "stderr": "",
+      "schemaVersion": "muxer-resource-report/v2",
+      "manifest": {
+        "schemaVersion": "muxer-run/v2",
+        "runId": "f31d8c4b-fa90-4fa7-b41e-15ce4153a808",
+        "muxer": "herdr-app",
+        "agent": "omp",
+        "target": "t3wy",
+        "createdAt": "2026-12-04T12:58:55.197Z",
+        "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange",
+        "operationId": "f31d8c4b-fa90-4fa7-b41e-15ce4153a808",
+        "parentRunId": "c216515d-c460-4e7f-9dbb-9af4ef64b6e5"
+      },
+      "resources": {
+        "schemaVersion": "muxer-resources/v2",
+        "runId": "f31d8c4b-fa90-4fa7-b41e-15ce4153a808",
+        "observedAt": "2026-12-04T13:57:06.062Z",
+        "processes": [
+          {
+            "pid": 2494785,
+            "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+            "startTicks": "47821157",
+            "command": "omp",
+            "parentPid": 2494177,
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange",
+            "state": "stopped"
+          },
+          {
+            "pid": 2497443,
+            "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+            "startTicks": "47830678",
+            "command": "python",
+            "parentPid": 2494785,
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange",
+            "state": "stopped"
+          }
+        ],
+        "shutdown": "confirmed"
+      }
+    },
+    {
+      "run_id": "e68d2b46-a5cf-4b01-a570-98d2374afd7c",
+      "exit_code": 0,
+      "stderr": "",
+      "schemaVersion": "muxer-resource-report/v2",
+      "manifest": {
+        "schemaVersion": "muxer-run/v2",
+        "runId": "e68d2b46-a5cf-4b01-a570-98d2374afd7c",
+        "muxer": "herdr-app",
+        "agent": "omp",
+        "target": "t3x1",
+        "createdAt": "2026-12-04T13:44:41.279Z",
+        "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-37-cloudflare-interchange-0013",
+        "operationId": "e68d2b46-a5cf-4b01-a570-98d2374afd7c"
+      },
+      "resources": {
+        "schemaVersion": "muxer-resources/v2",
+        "runId": "e68d2b46-a5cf-4b01-a570-98d2374afd7c",
+        "observedAt": "2026-12-04T13:57:06.542Z",
+        "processes": [
+          {
+            "pid": 2561442,
+            "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+            "startTicks": "48095772",
+            "command": "omp",
+            "parentPid": 2560725,
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-37-cloudflare-interchange-0013",
+            "state": "stopped"
+          },
+          {
+            "pid": 2561918,
+            "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+            "startTicks": "48096568",
+            "command": "omp",
+            "parentPid": 2561442,
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-37-cloudflare-interchange-0013",
+            "state": "stopped"
+          },
+          {
+            "pid": 2567904,
+            "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+            "startTicks": "48120597",
+            "command": "bun",
+            "parentPid": 2561918,
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-37-cloudflare-interchange-0013",
+            "state": "stopped"
+          },
+          {
+            "pid": 2571886,
+            "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+            "startTicks": "48144042",
+            "command": "bun",
+            "parentPid": 2561918,
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-37-cloudflare-interchange-0013",
+            "state": "stopped"
+          }
+        ],
+        "shutdown": "confirmed"
+      }
+    },
+    {
+      "run_id": "1fa0de14-a2b3-4e40-a2ad-6b3f74ea926c",
+      "exit_code": 0,
+      "stderr": "",
+      "schemaVersion": "muxer-resource-report/v2",
+      "manifest": {
+        "schemaVersion": "muxer-run/v2",
+        "runId": "1fa0de14-a2b3-4e40-a2ad-6b3f74ea926c",
+        "muxer": "herdr-app",
+        "agent": "omp",
+        "target": "t3x2",
+        "createdAt": "2026-12-04T13:47:24.452Z",
+        "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-37-cloudflare-interchange-0013",
+        "operationId": "1fa0de14-a2b3-4e40-a2ad-6b3f74ea926c",
+        "parentRunId": "e68d2b46-a5cf-4b01-a570-98d2374afd7c"
+      },
+      "resources": {
+        "schemaVersion": "muxer-resources/v2",
+        "runId": "1fa0de14-a2b3-4e40-a2ad-6b3f74ea926c",
+        "observedAt": "2026-12-04T13:57:07.017Z",
+        "processes": [
+          {
+            "pid": 2565380,
+            "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+            "startTicks": "48112078",
+            "command": "omp",
+            "parentPid": 2564813,
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-37-cloudflare-interchange-0013",
+            "state": "stopped"
+          },
+          {
+            "pid": 2568669,
+            "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+            "startTicks": "48123568",
+            "command": "python",
+            "parentPid": 2565380,
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-37-cloudflare-interchange-0013",
+            "state": "stopped"
+          }
+        ],
+        "shutdown": "confirmed"
+      }
+    },
+    {
+      "run_id": "77bc1211-8a76-46a7-aed3-291132424089",
+      "exit_code": 0,
+      "stderr": "",
+      "schemaVersion": "muxer-resource-report/v2",
+      "manifest": {
+        "schemaVersion": "muxer-run/v2",
+        "runId": "77bc1211-8a76-46a7-aed3-291132424089",
+        "muxer": "herdr-app",
+        "agent": "omp",
+        "target": "t3x3",
+        "createdAt": "2026-12-04T13:47:25.118Z",
+        "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-37-cloudflare-interchange-0013",
+        "operationId": "77bc1211-8a76-46a7-aed3-291132424089",
+        "parentRunId": "e68d2b46-a5cf-4b01-a570-98d2374afd7c"
+      },
+      "resources": {
+        "schemaVersion": "muxer-resources/v2",
+        "runId": "77bc1211-8a76-46a7-aed3-291132424089",
+        "observedAt": "2026-12-04T13:57:07.483Z",
+        "processes": [
+          {
+            "pid": 2565538,
+            "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+            "startTicks": "48112146",
+            "command": "omp",
+            "parentPid": 2564988,
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-37-cloudflare-interchange-0013",
+            "state": "stopped"
+          },
+          {
+            "pid": 2568031,
+            "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+            "startTicks": "48121188",
+            "command": "python",
+            "parentPid": 2565538,
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-37-cloudflare-interchange-0013",
+            "state": "stopped"
+          }
+        ],
+        "shutdown": "confirmed"
+      }
+    }
+  ]
+}

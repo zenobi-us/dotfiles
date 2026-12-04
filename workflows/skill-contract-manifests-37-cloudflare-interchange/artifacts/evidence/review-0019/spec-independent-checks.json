@@ -1,0 +1,332 @@
+{
+  "assertions": [
+    "Original feature is an ancestor of frozen candidate",
+    "Owner tree equals prior fixed source exactly",
+    "Both platform metadata versions are 0.1.4 and all base non-version fields remain exact",
+    "Three-dot feature diff contains only declared owner and metadata scope",
+    "Current and historical redirect commands preserve expression literals, Unicode, duplicate order and targets",
+    "Malformed later rows, BOM, extras, blank rows, unsafe URLs and invalid quoting refuse complete input and preserve source/output bytes",
+    "Exit source is clean and commit/tree remain frozen"
+  ],
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "merge-base",
+        "--is-ancestor",
+        "2711e5c74f6bfe33e40b9f389a848cdaeed856e9",
+        "558a75ea5a5e2e84fe309a1df6644dfc03448b36"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-37-cloudflare-interchange-0013",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--exit-code",
+        "deb780b74baa31fd511c713eda80c0caa18900cc",
+        "558a75ea5a5e2e84fe309a1df6644dfc03448b36",
+        "--",
+        "mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-37-cloudflare-interchange-0013",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "2eb90e53b8b61dbf732fc8d6d4ef544784003dfc:mise/conf.d/devtools-agent/bundles/platform/.claude-plugin/plugin.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-37-cloudflare-interchange-0013",
+      "exit_code": 0,
+      "stdout": "{\n  \"name\": \"platform\",\n  \"description\": \"Cloudflare, home automation, infra ops, and specialized deployment experts\",\n  \"version\": \"0.1.2\",\n  \"skills\": [\n    \"./skills/files/devtools/\",\n    \"./skills/files/devtools/cloudflare/\",\n    \"./skills/files/devtools/mise/\",\n    \"./skills/files/devtools/moonrepo/\",\n    \"./skills/files/devtools/pi-mono/\",\n    \"./skills/devtools/yubikey-bazzite/\",\n    \"./skills/homeassistant/\"\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "558a75ea5a5e2e84fe309a1df6644dfc03448b36:mise/conf.d/devtools-agent/bundles/platform/.claude-plugin/plugin.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-37-cloudflare-interchange-0013",
+      "exit_code": 0,
+      "stdout": "{\n  \"name\": \"platform\",\n  \"description\": \"Cloudflare, home automation, infra ops, and specialized deployment experts\",\n  \"version\": \"0.1.4\",\n  \"skills\": [\n    \"./skills/files/devtools/\",\n    \"./skills/files/devtools/cloudflare/\",\n    \"./skills/files/devtools/mise/\",\n    \"./skills/files/devtools/moonrepo/\",\n    \"./skills/files/devtools/pi-mono/\",\n    \"./skills/devtools/yubikey-bazzite/\",\n    \"./skills/homeassistant/\"\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "2eb90e53b8b61dbf732fc8d6d4ef544784003dfc:mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-37-cloudflare-interchange-0013",
+      "exit_code": 0,
+      "stdout": "{\n  \"name\": \"zenobius-agent-bundles\",\n  \"owner\": {\n    \"name\": \"Zeno Jiricek\"\n  },\n  \"plugins\": [\n    {\n      \"name\": \"agent-core\",\n      \"source\": \"./agent-core\",\n      \"description\": \"Superpowers, skill management, and shell environment for pi\",\n      \"version\": \"0.1.48\"\n    },\n    {\n      \"name\": \"creator\",\n      \"source\": \"./creator\",\n      \"description\": \"Design commands, UI/API building, and user-facing product experts\",\n      \"version\": \"0.1.16\"\n    },\n    {\n      \"name\": \"developer\",\n      \"source\": \"./developer\",\n      \"description\": \"Code writing, git workflow, testing, and language/quality experts\",\n      \"version\": \"0.2.96\"\n    },\n    {\n      \"name\": \"matt-pocock\",\n      \"source\": \"./matt-pocock\",\n      \"description\": \"Matt Pocock engineering workflow skills\",\n      \"version\": \"0.1.33\"\n    },\n    {\n      \"name\": \"platform\",\n      \"source\": \"./platform\",\n      \"description\": \"Cloudflare, home automation, infra ops, and specialized deployment experts\",\n      \"version\": \"0.1.2\"\n    },\n    {\n      \"name\": \"researcher\",\n      \"source\": \"./researcher\",\n      \"description\": \"Research methodology, deep analysis, and data/AI expert personas\",\n      \"version\": \"0.1.2\"\n    },\n    {\n      \"name\": \"writing\",\n      \"source\": \"./writing\",\n      \"description\": \"Business English writing styles and professional document writing skills\",\n      \"version\": \"0.1.15\"\n    }\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "558a75ea5a5e2e84fe309a1df6644dfc03448b36:mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-37-cloudflare-interchange-0013",
+      "exit_code": 0,
+      "stdout": "{\n  \"name\": \"zenobius-agent-bundles\",\n  \"owner\": {\n    \"name\": \"Zeno Jiricek\"\n  },\n  \"plugins\": [\n    {\n      \"name\": \"agent-core\",\n      \"source\": \"./agent-core\",\n      \"description\": \"Superpowers, skill management, and shell environment for pi\",\n      \"version\": \"0.1.48\"\n    },\n    {\n      \"name\": \"creator\",\n      \"source\": \"./creator\",\n      \"description\": \"Design commands, UI/API building, and user-facing product experts\",\n      \"version\": \"0.1.16\"\n    },\n    {\n      \"name\": \"developer\",\n      \"source\": \"./developer\",\n      \"description\": \"Code writing, git workflow, testing, and language/quality experts\",\n      \"version\": \"0.2.96\"\n    },\n    {\n      \"name\": \"matt-pocock\",\n      \"source\": \"./matt-pocock\",\n      \"description\": \"Matt Pocock engineering workflow skills\",\n      \"version\": \"0.1.33\"\n    },\n    {\n      \"name\": \"platform\",\n      \"source\": \"./platform\",\n      \"description\": \"Cloudflare, home automation, infra ops, and specialized deployment experts\",\n      \"version\": \"0.1.4\"\n    },\n    {\n      \"name\": \"researcher\",\n      \"source\": \"./researcher\",\n      \"description\": \"Research methodology, deep analysis, and data/AI expert personas\",\n      \"version\": \"0.1.2\"\n    },\n    {\n      \"name\": \"writing\",\n      \"source\": \"./writing\",\n      \"description\": \"Business English writing styles and professional document writing skills\",\n      \"version\": \"0.1.15\"\n    }\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--name-only",
+        "2eb90e53b8b61dbf732fc8d6d4ef544784003dfc",
+        "558a75ea5a5e2e84fe309a1df6644dfc03448b36"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-37-cloudflare-interchange-0013",
+      "exit_code": 0,
+      "stdout": "mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json\nmise/conf.d/devtools-agent/bundles/platform/.claude-plugin/plugin.json\nmise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/SKILL.md\nmise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/contracts.json\nmise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/contracts/dns-csv-v1.json\nmise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/contracts/redirect-csv-v1.json\nmise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/scripts/interchange.py\nmise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/scripts/test_interchange.py\nworkflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-observed-0174.yaml\nworkflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reconciled-0175.yaml\nworkflows/skill-contract-manifests-37-cloudflare-interchange/artifacts/evidence/finish-0013/prepare-command.json\nworkflows/skill-contract-manifests-37-cloudflare-interchange/artifacts/evidence/finish-0013/resolution-check-1.json\nworkflows/skill-contract-manifests-37-cloudflare-interchange/artifacts/evidence/finish-0013/resolution-check-2.json\nworkflows/skill-contract-manifests-37-cloudflare-interchange/artifacts/evidence/finish-0013/resolution-check-3.json\nworkflows/skill-contract-manifests-37-cloudflare-interchange/artifacts/evidence/finish-0013/resolution-check-4.json\nworkflows/skill-contract-manifests-37-cloudflare-interchange/artifacts/evidence/finish-0013/resolution-check-5.json\nworkflows/skill-contract-manifests-37-cloudflare-interchange/artifacts/evidence/finish-0013/resolution-check-6.json\nworkflows/skill-contract-manifests-37-cloudflare-interchange/artifacts/evidence/finish-0013/source-candidate-verification.json\nworkflows/skill-contract-manifests-37-cloudflare-interchange/artifacts/snapshots/pr-draft-source-candidate-0017.md\nworkflows/skill-contract-manifests-37-cloudflare-interchange/events/finish-blocked-0015.yaml\nworkflows/skill-contract-manifests-37-cloudflare-interchange/events/finish-complete-0016.yaml\nworkflows/skill-contract-manifests-37-cloudflare-interchange/events/finish-prepare-blocked-0014.yaml\nworkflows/skill-contract-manifests-37-cloudflare-interchange/events/source-candidate-approved-0017.yaml\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--name-only",
+        "2eb90e53b8b61dbf732fc8d6d4ef544784003dfc...558a75ea5a5e2e84fe309a1df6644dfc03448b36"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-37-cloudflare-interchange-0013",
+      "exit_code": 0,
+      "stdout": "mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json\nmise/conf.d/devtools-agent/bundles/platform/.claude-plugin/plugin.json\nmise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/SKILL.md\nmise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/contracts.json\nmise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/contracts/dns-csv-v1.json\nmise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/contracts/redirect-csv-v1.json\nmise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/scripts/interchange.py\nmise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/scripts/test_interchange.py\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-37-cloudflare-interchange-0013/mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/scripts/interchange.py",
+        "redirect-preflight",
+        "/tmp/spec-axis-yh25e7cz/input.csv",
+        "--output",
+        "/tmp/spec-axis-yh25e7cz/output.json",
+        "--contract",
+        "cloudflare-redirect-csv/v1"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-37-cloudflare-interchange-0013",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-37-cloudflare-interchange-0013/mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/scripts/interchange.py",
+        "redirect-preflight",
+        "/tmp/spec-axis-yh25e7cz/input.csv",
+        "--output",
+        "/tmp/spec-axis-yh25e7cz/output.json",
+        "--legacy"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-37-cloudflare-interchange-0013",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-37-cloudflare-interchange-0013/mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/scripts/interchange.py",
+        "redirect-preflight",
+        "/tmp/spec-axis-yh25e7cz/input.csv",
+        "--output",
+        "/tmp/spec-axis-yh25e7cz/output.json",
+        "--contract",
+        "cloudflare-redirect-csv/v1"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-37-cloudflare-interchange-0013",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Interchange rejected: Redirect target must be an absolute HTTP(S) URL without credentials or whitespace\n"
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-37-cloudflare-interchange-0013/mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/scripts/interchange.py",
+        "redirect-preflight",
+        "/tmp/spec-axis-yh25e7cz/input.csv",
+        "--output",
+        "/tmp/spec-axis-yh25e7cz/output.json",
+        "--contract",
+        "cloudflare-redirect-csv/v1"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-37-cloudflare-interchange-0013",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Interchange rejected: Unclosed CSV quote\n"
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-37-cloudflare-interchange-0013/mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/scripts/interchange.py",
+        "redirect-preflight",
+        "/tmp/spec-axis-yh25e7cz/input.csv",
+        "--output",
+        "/tmp/spec-axis-yh25e7cz/output.json",
+        "--contract",
+        "cloudflare-redirect-csv/v1"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-37-cloudflare-interchange-0013",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Interchange rejected: Redirect target must be an absolute HTTP(S) URL without credentials or whitespace\n"
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-37-cloudflare-interchange-0013/mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/scripts/interchange.py",
+        "redirect-preflight",
+        "/tmp/spec-axis-yh25e7cz/input.csv",
+        "--output",
+        "/tmp/spec-axis-yh25e7cz/output.json",
+        "--contract",
+        "cloudflare-redirect-csv/v1"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-37-cloudflare-interchange-0013",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Interchange rejected: Expected nonempty UTF-8 CSV without BOM or NUL\n"
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-37-cloudflare-interchange-0013/mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/scripts/interchange.py",
+        "redirect-preflight",
+        "/tmp/spec-axis-yh25e7cz/input.csv",
+        "--output",
+        "/tmp/spec-axis-yh25e7cz/output.json",
+        "--contract",
+        "cloudflare-redirect-csv/v1"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-37-cloudflare-interchange-0013",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Interchange rejected: Unexpected CSV column count or blank row\n"
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-37-cloudflare-interchange-0013/mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/scripts/interchange.py",
+        "redirect-preflight",
+        "/tmp/spec-axis-yh25e7cz/input.csv",
+        "--output",
+        "/tmp/spec-axis-yh25e7cz/output.json",
+        "--contract",
+        "cloudflare-redirect-csv/v1"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-37-cloudflare-interchange-0013",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Interchange rejected: Unexpected CSV column count or blank row\n"
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-37-cloudflare-interchange-0013/mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/scripts/interchange.py",
+        "dns-preflight",
+        "/tmp/spec-axis-yh25e7cz/input.csv",
+        "--output",
+        "/tmp/spec-axis-yh25e7cz/output.json",
+        "--legacy"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-37-cloudflare-interchange-0013",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Interchange rejected: Expected a supported DNS proxied boolean\n"
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-37-cloudflare-interchange-0013/mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/scripts/interchange.py",
+        "dns-preflight",
+        "/tmp/spec-axis-yh25e7cz/input.csv",
+        "--output",
+        "/tmp/spec-axis-yh25e7cz/output.json",
+        "--legacy"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-37-cloudflare-interchange-0013",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Interchange rejected: Quote inside unquoted CSV field\n"
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-37-cloudflare-interchange-0013/mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/scripts/interchange.py",
+        "dns-preflight",
+        "/tmp/spec-axis-yh25e7cz/input.csv",
+        "--output",
+        "/tmp/spec-axis-yh25e7cz/output.json",
+        "--legacy"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-37-cloudflare-interchange-0013",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Interchange rejected: Unexpected character after closing CSV quote\n"
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-37-cloudflare-interchange-0013/mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/scripts/interchange.py",
+        "dns-preflight",
+        "/tmp/spec-axis-yh25e7cz/input.csv",
+        "--output",
+        "/tmp/spec-axis-yh25e7cz/output.json",
+        "--legacy"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-37-cloudflare-interchange-0013",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Interchange rejected: CSV record separators must be LF or CRLF\n"
+    },
+    {
+      "argv": [
+        "git",
+        "status",
+        "--porcelain=v1"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-37-cloudflare-interchange-0013",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD",
+        "HEAD^{tree}"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-37-cloudflare-interchange-0013",
+      "exit_code": 0,
+      "stdout": "558a75ea5a5e2e84fe309a1df6644dfc03448b36\n027d59d034f6597db00ff49d6e61abe5dbb8e38d\n",
+      "stderr": ""
+    }
+  ]
+}

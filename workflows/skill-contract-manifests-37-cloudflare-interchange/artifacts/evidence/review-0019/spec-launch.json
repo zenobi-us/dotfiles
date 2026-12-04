@@ -1,0 +1,22 @@
+{
+  "argv": [
+    "/home/zenobius/.omp/agent/bundles/agent-core/skills/muxer-subagents/scripts/router.ts",
+    "spawn",
+    "--result-schema",
+    "review-axis/v1",
+    "--muxer",
+    "herdr-app",
+    "--agent",
+    "omp",
+    "--cwd",
+    "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-37-cloudflare-interchange-0013",
+    "--title",
+    "skill-contract-manifests-37-cloudflare-interchange · Spec",
+    "--prompt-file",
+    "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-37-cloudflare-interchange/artifacts/evidence/review-0019/spec-prompt.txt"
+  ],
+  "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-37-cloudflare-interchange-0013",
+  "exit_code": 0,
+  "stdout": "{\"schemaVersion\":\"muxer-spawn/v2\",\"runId\":\"77bc1211-8a76-46a7-aed3-291132424089\",\"target\":\"t3x3\",\"parentRunId\":\"e68d2b46-a5cf-4b01-a570-98d2374afd7c\",\"operationId\":\"77bc1211-8a76-46a7-aed3-291132424089\",\"contextFile\":\"/var/home/zenobius/.local/state/result-delivery/runs/77bc1211-8a76-46a7-aed3-291132424089/context.json\",\"deliveryContext\":{\"schemaVersion\":\"result-delivery/v2\",\"kind\":\"context\",\"audience\":\"agent\",\"mode\":\"artifact-reference\",\"runId\":\"77bc1211-8a76-46a7-aed3-291132424089\",\"operationId\":\"77bc1211-8a76-46a7-aed3-291132424089\",\"target\":{\"path\":\"/var/home/zenobius/.local/state/result-delivery/runs/77bc1211-8a76-46a7-aed3-291132424089/result.json\",\"ref\":\"file:///var/home/zenobius/.local/state/result-delivery/runs/77bc1211-8a76-46a7-aed3-291132424089/result.json\",\"schema\":\"review-axis/v1\"}},\"resultTarget\":{\"path\":\"/var/home/zenobius/.local/state/result-delivery/runs/77bc1211-8a76-46a7-aed3-291132424089/result.json\",\"ref\":\"file:///var/home/zenobius/.local/state/result-delivery/runs/77bc1211-8a76-46a7-aed3-291132424089/result.json\",\"schema\":\"review-axis/v1\"},\"muxer\":\"herdr-app\",\"agent\":\"omp\",\"depth\":2}\n",
+  "stderr": ""
+}

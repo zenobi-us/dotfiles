@@ -27,7 +27,7 @@ Only the two version conflicts were resolved. Normal commit hooks ran. Platform 
 5. Production remains DNS-only. Acceptance remains DNS and redirect CSV. Public validation and both resolutions pass.
 6. Owning guidance describes the same boundaries. Prose, credentials and opaque assets remain exempt.
 
-These statements retain the feature scope. The new candidate still requires fresh independent review. Prior source approval is not a verdict for this new commit.
+These statements retain the feature scope. A fresh independent full review passed on this exact candidate. The prior source verdict was not reused.
 
 ## Changed files
 
@@ -46,14 +46,18 @@ All six exact integration checks passed on the clean candidate. They include ten
 
 ## Review history and findings
 
-[Review-0005](../reviews/review-review-0005.md) returned FAILURE on the original implementation. [Fix-0008](../../events/fix-0008.yaml) resolved SPEC-01 and SPEC-02. [Review-0011](../reviews/review-review-0011.md) returned SUCCESS for `deb780b74baa31fd511c713eda80c0caa18900cc`. No new finding exists. The source transition invalidates reuse of that verdict. Fresh full review is pending for this candidate.
+[Review-0005](../reviews/review-review-0005.md) returned FAILURE on the original implementation. [Fix-0008](../../events/fix-0008.yaml) resolved SPEC-01 and SPEC-02. [Review-0011](../reviews/review-review-0011.md) returned SUCCESS for `deb780b74baa31fd511c713eda80c0caa18900cc`. No new finding exists. The source transition invalidates reuse of that verdict. Fresh full review review-0019 returned SUCCESS for this candidate.
 
 ## Limits and integration
 
-No Cloudflare call, credential read, production mutation or deployment ran. No original user staging was changed. The accepted base and original source remain unchanged. No integration or tracker completion is claimed. The parent must record the approved candidate transition and obtain a fresh full review.
+No Cloudflare call, credential read, production mutation or deployment ran. No original user staging was changed. The accepted base and original source remain unchanged. No integration or tracker completion is claimed. The source transition and fresh independent review are recorded. Integration remains pending.
 
 ## Current parent state
 
-The approved source transition is recorded in [review-start-0018](../events/review-start-0018.yaml). A fresh full independent review is running for `558a75ea5a5e2e84fe309a1df6644dfc03448b36`. The latest reviewer verdict is `null` for this candidate. The prior SUCCESS applies only to the retained original source. No new verdict transfers. No integration has occurred.
+The approved source transition is recorded in [review-start-0018](../events/review-start-0018.yaml). A fresh full independent review passed for `558a75ea5a5e2e84fe309a1df6644dfc03448b36`. The latest reviewer verdict is `SUCCESS` for this candidate. The prior SUCCESS applies only to the retained original source. No new verdict transfers. No integration has occurred.
 
 [Source approval](../events/source-candidate-approved-0017.yaml), [failed preparation](../events/finish-complete-0016.yaml), and [candidate draft](../artifacts/snapshots/pr-draft-source-candidate-0017.md) retain the full recovery history.
+
+## Independent review review-0019
+
+The verdict is SUCCESS for `558a75ea5a5e2e84fe309a1df6644dfc03448b36`, tree `027d59d034f6597db00ff49d6e61abe5dbb8e38d`. [Immutable full review](../artifacts/reviews/review-review-0019.md), [receipt](../events/review-0019.yaml), and [parent completion](../events/review-complete-0020.yaml) record the result. Both fresh axes passed. No findings remain. All six checks and ten tests passed. Independent owner scenarios and metadata preservation checks passed. All eleven allocated runs stopped. Integration remains pending. No live API or hardware validation ran.

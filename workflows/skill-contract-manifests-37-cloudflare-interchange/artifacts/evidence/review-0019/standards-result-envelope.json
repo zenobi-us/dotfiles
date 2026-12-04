@@ -1,0 +1,31 @@
+{
+  "kind": "result",
+  "operationId": "1fa0de14-a2b3-4e40-a2ad-6b3f74ea926c",
+  "ref": "file:///var/home/zenobius/.local/state/result-delivery/runs/1fa0de14-a2b3-4e40-a2ad-6b3f74ea926c/result.json",
+  "result": {
+    "axis": "Standards",
+    "findings": [],
+    "limits": [
+      "No build, lint, unit test, formatter, typing, or LSP checks were run, as required for this axis.",
+      "No Cloudflare API, network-based provider validation, credentials, production changes, or hardware operations were used.",
+      "Provider-side acceptance was not tested. The review exercised local preflight and export boundaries only."
+    ],
+    "owned_services": [],
+    "report": "Standards: SUCCESS. No documented-standard violation or actionable baseline smell found. Reviewed the complete original owner implementation and all DNS, guidance, and metadata fixes, not only the resolution commit. The owner uses one local content validator and the shared public manifest resolver. Production and acceptance declarations are independent. Native JSON and CSV syntax remain external; prose and opaque assets remain exempt. Explicit legacy selection does not imply an upgrade or mutation authority.\n\nReal isolated CLI scenarios preserved all six supported DNS types, exact TXT values, historical jq CSV, redirect order, duplicate paths, and expression data. Complete-input refusals preserved retained input and output bytes. Public validation and both contract resolutions passed. Platform metadata is 0.1.4 in both files; base non-version fields remain equal. The owner tree matches deb780b7 and retains the original feature ancestry. Source was clean at entry and exit at the assigned commit/tree. No applicable Cloudflare ADR appears in the canonical ADR index. No source files, tracker records, or workflow receipts were changed.",
+    "run_id": "1fa0de14-a2b3-4e40-a2ad-6b3f74ea926c",
+    "schemaVersion": "review-axis/v1",
+    "source_commit": "558a75ea5a5e2e84fe309a1df6644dfc03448b36",
+    "source_tree": "027d59d034f6597db00ff49d6e61abe5dbb8e38d",
+    "validation": [
+      "31 isolated real owner/jq commands with argv, exit, stdout, stderr: file:///var/home/zenobius/.local/state/result-delivery/runs/1fa0de14-a2b3-4e40-a2ad-6b3f74ea926c/standards-smoke-checks.json; sha256=7f5843c4f2c7938abc15555e1cf4a3c346fccf1dab5e8b7ce98869945408378c; bytes=17740",
+      "public manifest validate and both resolve commands: file:///var/home/zenobius/.local/state/result-delivery/runs/1fa0de14-a2b3-4e40-a2ad-6b3f74ea926c/standards-public-resolution.json; sha256=9f2191f07662c48a822683677d19c1b6ea7eef8372b4c7fceb4417a49635e45b; bytes=17773",
+      "version ownership, base non-version equality, and changed scope: file:///var/home/zenobius/.local/state/result-delivery/runs/1fa0de14-a2b3-4e40-a2ad-6b3f74ea926c/standards-metadata-checks.json; sha256=393512a3aad84f02528a16f1a884e53d1ad2cd523cb7aefd5f29bb7f84fea2c4; bytes=7396",
+      "clean source, frozen identity, ancestry and object equality: file:///var/home/zenobius/.local/state/result-delivery/runs/1fa0de14-a2b3-4e40-a2ad-6b3f74ea926c/standards-source-identity.json; sha256=550339d1d1cf15f69ef7e59e3b598b1a7f9b5181a360ecfa35ffc8d7a3f8a27e; bytes=1758"
+    ],
+    "verdict": "SUCCESS"
+  },
+  "resultSchema": "review-axis/v1",
+  "runId": "1fa0de14-a2b3-4e40-a2ad-6b3f74ea926c",
+  "schemaVersion": "result-delivery/v2",
+  "sha256": "7b1bafee48c01ca6ca1fbbc10bba734f992b209a6092dcb69ce44753c1b2fb42"
+}

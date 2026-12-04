@@ -1,0 +1,42 @@
+{
+  "metadata": {
+    "mise/conf.d/devtools-agent/bundles/platform/.claude-plugin/plugin.json": {
+      "base_version": "0.1.2",
+      "source_version": "0.1.4",
+      "all_non_version_fields_equal": true
+    },
+    "mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json": {
+      "base_version": "0.1.2",
+      "source_version": "0.1.4",
+      "all_non_version_fields_equal": true
+    }
+  },
+  "owner_equal_to": "deb780b74baa31fd511c713eda80c0caa18900cc",
+  "parents": [
+    "e42134097aecdd97d82932fb6406685675dcdf6d",
+    "deb780b74baa31fd511c713eda80c0caa18900cc"
+  ],
+  "original_ancestry": true,
+  "all_outside_scope_equal_to_original_base": true,
+  "original_base": "e42134097aecdd97d82932fb6406685675dcdf6d",
+  "review_base": "2eb90e53b8b61dbf732fc8d6d4ef544784003dfc",
+  "review_base_only_differences": [
+    "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-observed-0174.yaml",
+    "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reconciled-0175.yaml",
+    "workflows/skill-contract-manifests-37-cloudflare-interchange/artifacts/evidence/finish-0013/prepare-command.json",
+    "workflows/skill-contract-manifests-37-cloudflare-interchange/artifacts/evidence/finish-0013/resolution-check-1.json",
+    "workflows/skill-contract-manifests-37-cloudflare-interchange/artifacts/evidence/finish-0013/resolution-check-2.json",
+    "workflows/skill-contract-manifests-37-cloudflare-interchange/artifacts/evidence/finish-0013/resolution-check-3.json",
+    "workflows/skill-contract-manifests-37-cloudflare-interchange/artifacts/evidence/finish-0013/resolution-check-4.json",
+    "workflows/skill-contract-manifests-37-cloudflare-interchange/artifacts/evidence/finish-0013/resolution-check-5.json",
+    "workflows/skill-contract-manifests-37-cloudflare-interchange/artifacts/evidence/finish-0013/resolution-check-6.json",
+    "workflows/skill-contract-manifests-37-cloudflare-interchange/artifacts/evidence/finish-0013/source-candidate-verification.json",
+    "workflows/skill-contract-manifests-37-cloudflare-interchange/artifacts/snapshots/pr-draft-source-candidate-0017.md",
+    "workflows/skill-contract-manifests-37-cloudflare-interchange/events/finish-blocked-0015.yaml",
+    "workflows/skill-contract-manifests-37-cloudflare-interchange/events/finish-complete-0016.yaml",
+    "workflows/skill-contract-manifests-37-cloudflare-interchange/events/finish-prepare-blocked-0014.yaml",
+    "workflows/skill-contract-manifests-37-cloudflare-interchange/events/source-candidate-approved-0017.yaml"
+  ],
+  "review_base_only_difference_assessment": "Only later workflow journal/evidence exists on review base; no product source or unrelated user file differs.",
+  "user_config_equal": true
+}

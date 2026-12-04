@@ -1,0 +1,33 @@
+{
+  "kind": "result",
+  "operationId": "77bc1211-8a76-46a7-aed3-291132424089",
+  "ref": "file:///var/home/zenobius/.local/state/result-delivery/runs/77bc1211-8a76-46a7-aed3-291132424089/result.json",
+  "result": {
+    "axis": "Spec",
+    "findings": [],
+    "limits": [
+      "Offline isolated fixtures only; no Cloudflare API, network, credential, production or hardware operations.",
+      "No build, lint, unit-test suite, formatter, typing check or LSP session ran. Parent owns aggregate integration checks.",
+      "No applicable Cloudflare ADR appears in the canonical ADR index."
+    ],
+    "owned_services": [],
+    "report": "No actionable Spec findings. Reviewed the complete original feature and all fixes against all six ticket criteria, initiative rules, original owner-request-21 evidence and the pinned historical producer. Independently exercised realistic native metadata and all six content-only DNS types, including NS and PTR. The exact historical jq projection feeds successful legacy preflight. Current export/preflight preserves TXT quotes, commas, CR/LF, whitespace, Unicode and booleans. Unknown fields, authored options, incomplete responses and malformed later rows refuse complete input without replacing retained bytes. Current and historical redirects preserve expression literals, target values, duplicate paths and source order. Public manifest validation and both resolutions pass. DNS-only production remains separate from DNS/redirect acceptance; native JSON, CSV syntax, credentials, prose and opaque assets remain exempt. No upgrade or dispatch authority is invented. SPEC-01/SPEC-02 regression intent is covered by fresh command evidence. Original feature ancestry and owner-tree equality to deb780b7 pass. Both platform versions are 0.1.4; base non-version metadata is unchanged. The required three-dot diff contains only the declared scope. Source was clean at entry and exit and retains the exact frozen commit/tree.",
+    "schemaVersion": "review-axis/v1",
+    "session": {
+      "agent": "omp",
+      "muxer": "herdr-app",
+      "run_id": "77bc1211-8a76-46a7-aed3-291132424089"
+    },
+    "source_commit": "558a75ea5a5e2e84fe309a1df6644dfc03448b36",
+    "source_tree": "027d59d034f6597db00ff49d6e61abe5dbb8e38d",
+    "validation": [
+      "/var/home/zenobius/.local/state/result-delivery/runs/77bc1211-8a76-46a7-aed3-291132424089/spec-checks.json sha256=282c6341ee6c9cd13cd6a61aa96f55668892e0bf62d8e505c6db09114983a78d bytes=31998; five successful commands: two owning-command smokes (12 and 17 assertions), public validate and two resolves; full argv/exit/stdout/stderr retained.",
+      "/var/home/zenobius/.local/state/result-delivery/runs/77bc1211-8a76-46a7-aed3-291132424089/spec-independent-checks.json sha256=66471173b5b02ef3b347feac6a8b68f7f3c500b2e95b9481d00cf694bf29f142 bytes=21340; independent redirect literal/order and complete-input refusal scenarios, byte preservation, metadata/ancestry/owner equality and exit freeze. Fixtures removed."
+    ],
+    "verdict": "SUCCESS"
+  },
+  "resultSchema": "review-axis/v1",
+  "runId": "77bc1211-8a76-46a7-aed3-291132424089",
+  "schemaVersion": "result-delivery/v2",
+  "sha256": "829f236ae313c7a6e024630e55d8e73f5ea7aea14baef61d10c513c317020ee1"
+}
