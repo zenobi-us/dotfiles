@@ -1,12 +1,15 @@
 # Implementation status
 
-State: IMPLEMENTED
+State: FINISHED
 
-Receipt: implementation-0002
+Receipt: finish-complete-0040
 
-Source commit: 37f3d4cfa9967ac4dc144579e7a6379d59256abc
+Source commit: a58cd2513380d38b261f3503adbfb927d215cbac
 
-Source tree: 4844d77cd0b3c48ed91786e199b4520bcbd63495
+Source tree: c7bf0db8c9f3250dcd09dc575ca6ac563b209526
 
-Parent review and integration remain pending. See ../artifacts/snapshots/pr-draft-implementation-0002.md for the implementation draft.
+Independent review: SUCCESS (review-0031).
 
+Integration: 0c89f58b57e5b42220d68f9e6493f8dae957bb0a; published origin/master.
+
+All six canonical criteria are complete. All owned historical/current workspaces are absent and all registered runs are stopped. See ../events/finish-complete-0040.yaml and latest-status.yaml for current evidence. Original snapshots remain immutable.

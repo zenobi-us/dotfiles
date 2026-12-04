@@ -66,3 +66,25 @@ Keep Cyberpunk/Cyberwise requests retired. Do not recreate their deleted skills.
 - Timestamp: 2026-12-03T22:28:20.257Z
 - Terminal receipt: [Verified completion](../../workflows/skill-contract-manifests-30-narrative-workspace/events/finish-complete-0022.yaml)
 - Cleanup: source/candidate branches and workspaces removed; all eight allocated runs stopped. Separately approved shell normally closed after fresh exact identity checks. Unrelated files unchanged.
+
+## Worktree review review-0025
+
+- Verdict: FAILURE
+- Reviewed commit: `639e4eac1b89298ce9820627e4aa05b9df0f9ced`
+- Reviewed tree: `112f4443e429ebc5f42be131264418684eabab0e`
+- Timestamp: 2026-12-04T16:23:08.968Z
+- Artifact: [Independent regression review](../../workflows/skill-contract-manifests-30-narrative-workspace/artifacts/reviews/review-review-0025.md)
+
+## Worktree review review-0031
+
+- Verdict: SUCCESS
+- Reviewed commit: `a58cd2513380d38b261f3503adbfb927d215cbac`
+- Reviewed tree: `c7bf0db8c9f3250dcd09dc575ca6ac563b209526`
+- Timestamp: 2026-12-04T16:49:42.035Z
+- Artifact: [Independent renewed acceptance](../../workflows/skill-contract-manifests-30-narrative-workspace/artifacts/reviews/review-review-0031.md)
+
+## Worktree finish finish-complete-0040
+
+- Repair integration: `0c89f58b57e5b42220d68f9e6493f8dae957bb0a` (squash; origin/master).
+- Terminal record: [Verified renewed finish](../../workflows/skill-contract-manifests-30-narrative-workspace/events/finish-complete-0040.yaml).
+- Prior finished history remains retained; no earlier integration was repeated.
