@@ -1,0 +1,109 @@
+[
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "test",
+      "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.test.ts"
+    ]
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-30-narrative-workspace/artifacts/evidence/review-start-0024/integration-smoke.mjs"
+    ]
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "--install=fallback",
+      "mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+      "validate",
+      "--skill",
+      "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup"
+    ]
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "--install=fallback",
+      "mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+      "resolve",
+      "--skill",
+      "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup",
+      "--contract",
+      "narrative-facet/v1"
+    ]
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "--install=fallback",
+      "mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+      "resolve",
+      "--skill",
+      "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup",
+      "--contract",
+      "character-record/v1"
+    ]
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "--install=fallback",
+      "mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+      "resolve",
+      "--skill",
+      "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup",
+      "--contract",
+      "character-record/v2"
+    ]
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "--install=fallback",
+      "mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+      "resolve",
+      "--skill",
+      "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup",
+      "--contract",
+      "faction-record/v1"
+    ]
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "--install=fallback",
+      "mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+      "resolve",
+      "--skill",
+      "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup",
+      "--contract",
+      "faction-record/v2"
+    ]
+  }
+]
