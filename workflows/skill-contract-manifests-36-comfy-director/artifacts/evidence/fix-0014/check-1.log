@@ -1,0 +1,88 @@
+bun test v1.4.4 (38afee6c8)
+
+mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.test.ts:
+25 |   return readdirSync(root, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name)).map(entry =>
+26 |     [entry.name, entry.isDirectory() ? tree(join(root, entry.name)) : readFileSync(join(root, entry.name)).toString('hex')]);
+27 | }
+28 | 
+29 | test('resubmit retains identities; invalidation survives passing QC and forged source metadata', () => fixture(root => {
+30 |   expect(invoke('record', root, event('submit')).status).toBe(0);
+                                                              ^
+error: expect(received).toBe(expected)
+
+Expected: 0
+Received: 1
+
+      at <anonymous> (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.test.ts:30:58)
+      at fixture (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.test.ts:13:9)
+(fail) resubmit retains identities; invalidation survives passing QC and forged source metadata [13.54ms]
+55 |   const before = snapshot(root);
+56 |   const resumed = JSON.parse(invoke('resume', root).stdout);
+57 |   expect(resumed.jobs[0].requiresHistoricalReview).toBe(true);
+58 |   expect(resumed.notes[0].text).toBe(oldLog);
+59 |   expect(snapshot(root)).toEqual(before);
+60 |   expect(invoke('record', root, event('resubmit', { jobName: 'shot_resubmit', promptId: 'new-short', previousPromptId: '27dd45b4' })).status).toBe(0);
+                                                                                                                                                   ^
+error: expect(received).toBe(expected)
+
+Expected: 0
+Received: 1
+
+      at <anonymous> (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.test.ts:60:143)
+      at fixture (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.test.ts:13:9)
+(fail) historical CRLF, short IDs and prose survive authorised appends byte-for-byte [16.30ms]
+62 |   expect(readFileSync(join(root, 'LOG.md'), 'utf8').startsWith(oldLog + '\n')).toBe(true);
+63 |   expect(snapshot(root)[2]).toBe(before[2]);
+64 | }));
+65 | 
+66 | test('unknown identities, mismatched QC and unsafe records refuse before append', () => fixture(root => {
+67 |   expect(invoke('record', root, event('submit')).status).toBe(0);
+                                                              ^
+error: expect(received).toBe(expected)
+
+Expected: 0
+Received: 1
+
+      at <anonymous> (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.test.ts:67:58)
+      at fixture (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.test.ts:13:9)
+(fail) unknown identities, mismatched QC and unsafe records refuse before append [8.13ms]
+(pass) symlink and hardlink destinations cannot redirect appends [13.56ms]
+(pass) JSON mapping representations refuse resume, qc and record without changing any fixture bytes [745.89ms]
+136 |         [job.jobName, job.promptId, job.nativeStatus])).toEqual([
+137 |         ['shot', 'short', 'unobserved'], ['shot', '{opaque}', 'unobserved'],
+138 |       ]);
+139 |       expect(snapshot(root)).toEqual(before);
+140 |     }
+141 |     expect(invoke('record', root, event('resubmit', { promptId: 'next', previousPromptId: '{opaque}' })).status).toBe(0);
+                                                                                                                       ^
+error: expect(received).toBe(expected)
+
+Expected: 0
+Received: 1
+
+      at <anonymous> (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.test.ts:141:114)
+      at fixture (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.test.ts:13:9)
+      at <anonymous> (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.test.ts:127:87)
+(fail) headerless repeated names and opaque IDs retain every identity and byte prefix [22.82ms]
+(pass) unrepresentable submit and resubmit refuse without changing the project tree or event input [558.11ms]
+184 |       event('invalidate', { ...submitted, kind: 'invalidate', affectedPromptIds: ['{opaque}'] }),
+185 |       event('canonical', { ...submitted, kind: 'canonical', affectedPromptIds: ['{opaque}'], reference: 'ref.png' }),
+186 |       event('qc', { ...submitted, kind: 'qc', verdict: 'pass', findings: 'Frame 12 matches.' }),
+187 |     ];
+188 |     for (const [index, value] of events.entries()) {
+189 |       expect(invoke('record', root, value).status).toBe(0);
+                                                         ^
+error: expect(received).toBe(expected)
+
+Expected: 0
+Received: 1
+
+      at <anonymous> (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.test.ts:189:52)
+      at fixture (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.test.ts:13:9)
+      at <anonymous> (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.test.ts:176:50)
+(fail) every accepted event remains readable by resume and qc across historical line endings [8.60ms]
+
+ 3 pass
+ 5 fail
+ 469 expect() calls
+Ran 8 tests across 1 file. [1434.00ms]

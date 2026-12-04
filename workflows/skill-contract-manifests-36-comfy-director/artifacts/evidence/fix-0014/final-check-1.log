@@ -1,0 +1,16 @@
+bun test v1.4.4 (38afee6c8)
+
+mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.test.ts:
+(pass) resubmit retains identities; invalidation survives passing QC and forged source metadata [54.30ms]
+(pass) historical CRLF, short IDs and prose survive authorised appends byte-for-byte [15.88ms]
+(pass) unknown identities, mismatched QC and unsafe records refuse before append [93.43ms]
+(pass) symlink and hardlink destinations cannot redirect appends [12.74ms]
+(pass) JSON mapping representations refuse resume, qc and record without changing any fixture bytes [777.71ms]
+(pass) headerless repeated names and opaque IDs retain every identity and byte prefix [124.61ms]
+(pass) unrepresentable submit and resubmit refuse without changing the project tree or event input [554.81ms]
+(pass) every accepted event remains readable by resume and qc across historical line endings [616.76ms]
+
+ 8 pass
+ 0 fail
+ 924 expect() calls
+Ran 8 tests across 1 file. [2.29s]

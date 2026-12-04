@@ -1,0 +1,470 @@
+{
+  "status": "passed",
+  "runs": [
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "record",
+        "/tmp/director-prospective-v5NDMC/project-0",
+        "/tmp/director-prospective-v5NDMC/project-0/event.json"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "JSON mapping representations are unsupported; job_ids.txt requires headerless job_name prompt_id rows\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "resume",
+        "/tmp/director-prospective-v5NDMC/project-0"
+      ],
+      "exit": 0,
+      "stdout": "{\"schemaVersion\":\"director-view/v1\",\"kind\":\"resume\",\"jobs\":[],\"events\":[],\"notes\":[{\"path\":\"LOG.md\",\"text\":\"\"},{\"path\":\"qc/QC_LOG.md\",\"text\":\"\"}],\"source\":{\"project\":\"/tmp/director-prospective-v5NDMC/project-0\",\"mapping\":\"job_ids.txt\",\"log\":\"LOG.md\",\"qc\":\"qc/QC_LOG.md\"}}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "qc",
+        "/tmp/director-prospective-v5NDMC/project-0"
+      ],
+      "exit": 0,
+      "stdout": "{\"schemaVersion\":\"director-view/v1\",\"kind\":\"qc\",\"jobs\":[],\"events\":[],\"notes\":[{\"path\":\"LOG.md\",\"text\":\"\"},{\"path\":\"qc/QC_LOG.md\",\"text\":\"\"}],\"source\":{\"project\":\"/tmp/director-prospective-v5NDMC/project-0\",\"mapping\":\"job_ids.txt\",\"log\":\"LOG.md\",\"qc\":\"qc/QC_LOG.md\"}}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "record",
+        "/tmp/director-prospective-v5NDMC/project-0",
+        "/tmp/director-prospective-v5NDMC/project-0/event.json"
+      ],
+      "exit": 0,
+      "stdout": "{\"schemaVersion\":\"director-view/v1\",\"kind\":\"record\",\"event\":{\"schemaVersion\":\"director-event/v1\",\"kind\":\"submit\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"{\\\"schemaVersion\\\":\",\"promptId\":\"{opaque}\",\"previousPromptId\":\"old\",\"reason\":\"Serialization boundary\"},\"source\":{\"project\":\"/tmp/director-prospective-v5NDMC/project-0\",\"log\":\"LOG.md\"}}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "resume",
+        "/tmp/director-prospective-v5NDMC/project-0"
+      ],
+      "exit": 0,
+      "stdout": "{\"schemaVersion\":\"director-view/v1\",\"kind\":\"resume\",\"jobs\":[{\"jobName\":\"{\\\"schemaVersion\\\":\",\"promptId\":\"{opaque}\",\"line\":1,\"stale\":false,\"lastQC\":null,\"events\":[{\"schemaVersion\":\"director-event/v1\",\"kind\":\"submit\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"{\\\"schemaVersion\\\":\",\"promptId\":\"{opaque}\",\"previousPromptId\":\"old\",\"reason\":\"Serialization boundary\"}],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":false}],\"events\":[{\"schemaVersion\":\"director-event/v1\",\"kind\":\"submit\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"{\\\"schemaVersion\\\":\",\"promptId\":\"{opaque}\",\"previousPromptId\":\"old\",\"reason\":\"Serialization boundary\"}],\"notes\":[{\"path\":\"LOG.md\",\"text\":\"\"},{\"path\":\"qc/QC_LOG.md\",\"text\":\"\"}],\"source\":{\"project\":\"/tmp/director-prospective-v5NDMC/project-0\",\"mapping\":\"job_ids.txt\",\"log\":\"LOG.md\",\"qc\":\"qc/QC_LOG.md\"}}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "qc",
+        "/tmp/director-prospective-v5NDMC/project-0"
+      ],
+      "exit": 0,
+      "stdout": "{\"schemaVersion\":\"director-view/v1\",\"kind\":\"qc\",\"jobs\":[{\"jobName\":\"{\\\"schemaVersion\\\":\",\"promptId\":\"{opaque}\",\"line\":1,\"stale\":false,\"lastQC\":null,\"events\":[{\"schemaVersion\":\"director-event/v1\",\"kind\":\"submit\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"{\\\"schemaVersion\\\":\",\"promptId\":\"{opaque}\",\"previousPromptId\":\"old\",\"reason\":\"Serialization boundary\"}],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":false}],\"events\":[],\"notes\":[{\"path\":\"LOG.md\",\"text\":\"\"},{\"path\":\"qc/QC_LOG.md\",\"text\":\"\"}],\"source\":{\"project\":\"/tmp/director-prospective-v5NDMC/project-0\",\"mapping\":\"job_ids.txt\",\"log\":\"LOG.md\",\"qc\":\"qc/QC_LOG.md\"}}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "record",
+        "/tmp/director-prospective-v5NDMC/project-6",
+        "/tmp/director-prospective-v5NDMC/project-6/event.json"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "JSON mapping representations are unsupported; job_ids.txt requires headerless job_name prompt_id rows\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "resume",
+        "/tmp/director-prospective-v5NDMC/project-6"
+      ],
+      "exit": 0,
+      "stdout": "{\"schemaVersion\":\"director-view/v1\",\"kind\":\"resume\",\"jobs\":[],\"events\":[],\"notes\":[{\"path\":\"LOG.md\",\"text\":\"\"},{\"path\":\"qc/QC_LOG.md\",\"text\":\"\"}],\"source\":{\"project\":\"/tmp/director-prospective-v5NDMC/project-6\",\"mapping\":\"job_ids.txt\",\"log\":\"LOG.md\",\"qc\":\"qc/QC_LOG.md\"}}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "qc",
+        "/tmp/director-prospective-v5NDMC/project-6"
+      ],
+      "exit": 0,
+      "stdout": "{\"schemaVersion\":\"director-view/v1\",\"kind\":\"qc\",\"jobs\":[],\"events\":[],\"notes\":[{\"path\":\"LOG.md\",\"text\":\"\"},{\"path\":\"qc/QC_LOG.md\",\"text\":\"\"}],\"source\":{\"project\":\"/tmp/director-prospective-v5NDMC/project-6\",\"mapping\":\"job_ids.txt\",\"log\":\"LOG.md\",\"qc\":\"qc/QC_LOG.md\"}}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "record",
+        "/tmp/director-prospective-v5NDMC/project-9",
+        "/tmp/director-prospective-v5NDMC/project-9/event.json"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "JSON mapping representations are unsupported; job_ids.txt requires headerless job_name prompt_id rows\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "resume",
+        "/tmp/director-prospective-v5NDMC/project-9"
+      ],
+      "exit": 0,
+      "stdout": "{\"schemaVersion\":\"director-view/v1\",\"kind\":\"resume\",\"jobs\":[{\"jobName\":\"shot\",\"promptId\":\"old\",\"line\":1,\"stale\":false,\"lastQC\":null,\"events\":[],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true}],\"events\":[],\"notes\":[{\"path\":\"LOG.md\",\"text\":\"Historical notes\\n\"},{\"path\":\"qc/QC_LOG.md\",\"text\":\"\"}],\"source\":{\"project\":\"/tmp/director-prospective-v5NDMC/project-9\",\"mapping\":\"job_ids.txt\",\"log\":\"LOG.md\",\"qc\":\"qc/QC_LOG.md\"}}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "qc",
+        "/tmp/director-prospective-v5NDMC/project-9"
+      ],
+      "exit": 0,
+      "stdout": "{\"schemaVersion\":\"director-view/v1\",\"kind\":\"qc\",\"jobs\":[{\"jobName\":\"shot\",\"promptId\":\"old\",\"line\":1,\"stale\":false,\"lastQC\":null,\"events\":[],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true}],\"events\":[],\"notes\":[{\"path\":\"LOG.md\",\"text\":\"Historical notes\\n\"},{\"path\":\"qc/QC_LOG.md\",\"text\":\"\"}],\"source\":{\"project\":\"/tmp/director-prospective-v5NDMC/project-9\",\"mapping\":\"job_ids.txt\",\"log\":\"LOG.md\",\"qc\":\"qc/QC_LOG.md\"}}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "record",
+        "/tmp/director-prospective-v5NDMC/project-9",
+        "/tmp/director-prospective-v5NDMC/project-9/event.json"
+      ],
+      "exit": 0,
+      "stdout": "{\"schemaVersion\":\"director-view/v1\",\"kind\":\"record\",\"event\":{\"schemaVersion\":\"director-event/v1\",\"kind\":\"submit\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"{\\\"schemaVersion\\\":\",\"promptId\":\"{opaque}\",\"previousPromptId\":\"old\",\"reason\":\"Serialization boundary\"},\"source\":{\"project\":\"/tmp/director-prospective-v5NDMC/project-9\",\"log\":\"LOG.md\"}}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "resume",
+        "/tmp/director-prospective-v5NDMC/project-9"
+      ],
+      "exit": 0,
+      "stdout": "{\"schemaVersion\":\"director-view/v1\",\"kind\":\"resume\",\"jobs\":[{\"jobName\":\"shot\",\"promptId\":\"old\",\"line\":1,\"stale\":false,\"lastQC\":null,\"events\":[],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true},{\"jobName\":\"{\\\"schemaVersion\\\":\",\"promptId\":\"{opaque}\",\"line\":2,\"stale\":false,\"lastQC\":null,\"events\":[{\"schemaVersion\":\"director-event/v1\",\"kind\":\"submit\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"{\\\"schemaVersion\\\":\",\"promptId\":\"{opaque}\",\"previousPromptId\":\"old\",\"reason\":\"Serialization boundary\"}],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true}],\"events\":[{\"schemaVersion\":\"director-event/v1\",\"kind\":\"submit\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"{\\\"schemaVersion\\\":\",\"promptId\":\"{opaque}\",\"previousPromptId\":\"old\",\"reason\":\"Serialization boundary\"}],\"notes\":[{\"path\":\"LOG.md\",\"text\":\"Historical notes\\n\"},{\"path\":\"qc/QC_LOG.md\",\"text\":\"\"}],\"source\":{\"project\":\"/tmp/director-prospective-v5NDMC/project-9\",\"mapping\":\"job_ids.txt\",\"log\":\"LOG.md\",\"qc\":\"qc/QC_LOG.md\"}}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "qc",
+        "/tmp/director-prospective-v5NDMC/project-9"
+      ],
+      "exit": 0,
+      "stdout": "{\"schemaVersion\":\"director-view/v1\",\"kind\":\"qc\",\"jobs\":[{\"jobName\":\"shot\",\"promptId\":\"old\",\"line\":1,\"stale\":false,\"lastQC\":null,\"events\":[],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true},{\"jobName\":\"{\\\"schemaVersion\\\":\",\"promptId\":\"{opaque}\",\"line\":2,\"stale\":false,\"lastQC\":null,\"events\":[{\"schemaVersion\":\"director-event/v1\",\"kind\":\"submit\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"{\\\"schemaVersion\\\":\",\"promptId\":\"{opaque}\",\"previousPromptId\":\"old\",\"reason\":\"Serialization boundary\"}],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true}],\"events\":[],\"notes\":[{\"path\":\"LOG.md\",\"text\":\"Historical notes\\n\"},{\"path\":\"qc/QC_LOG.md\",\"text\":\"\"}],\"source\":{\"project\":\"/tmp/director-prospective-v5NDMC/project-9\",\"mapping\":\"job_ids.txt\",\"log\":\"LOG.md\",\"qc\":\"qc/QC_LOG.md\"}}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "record",
+        "/tmp/director-prospective-v5NDMC/project-15",
+        "/tmp/director-prospective-v5NDMC/project-15/event.json"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "JSON mapping representations are unsupported; job_ids.txt requires headerless job_name prompt_id rows\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "resume",
+        "/tmp/director-prospective-v5NDMC/project-15"
+      ],
+      "exit": 0,
+      "stdout": "{\"schemaVersion\":\"director-view/v1\",\"kind\":\"resume\",\"jobs\":[{\"jobName\":\"shot\",\"promptId\":\"old\",\"line\":1,\"stale\":false,\"lastQC\":null,\"events\":[],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true}],\"events\":[],\"notes\":[{\"path\":\"LOG.md\",\"text\":\"Historical notes\\n\"},{\"path\":\"qc/QC_LOG.md\",\"text\":\"\"}],\"source\":{\"project\":\"/tmp/director-prospective-v5NDMC/project-15\",\"mapping\":\"job_ids.txt\",\"log\":\"LOG.md\",\"qc\":\"qc/QC_LOG.md\"}}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "qc",
+        "/tmp/director-prospective-v5NDMC/project-15"
+      ],
+      "exit": 0,
+      "stdout": "{\"schemaVersion\":\"director-view/v1\",\"kind\":\"qc\",\"jobs\":[{\"jobName\":\"shot\",\"promptId\":\"old\",\"line\":1,\"stale\":false,\"lastQC\":null,\"events\":[],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true}],\"events\":[],\"notes\":[{\"path\":\"LOG.md\",\"text\":\"Historical notes\\n\"},{\"path\":\"qc/QC_LOG.md\",\"text\":\"\"}],\"source\":{\"project\":\"/tmp/director-prospective-v5NDMC/project-15\",\"mapping\":\"job_ids.txt\",\"log\":\"LOG.md\",\"qc\":\"qc/QC_LOG.md\"}}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "record",
+        "/tmp/director-prospective-v5NDMC/project-15",
+        "/tmp/director-prospective-v5NDMC/project-15/event.json"
+      ],
+      "exit": 0,
+      "stdout": "{\"schemaVersion\":\"director-view/v1\",\"kind\":\"record\",\"event\":{\"schemaVersion\":\"director-event/v1\",\"kind\":\"resubmit\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"{\\\"schemaVersion\\\":\",\"promptId\":\"{opaque}\",\"previousPromptId\":\"old\",\"reason\":\"Serialization boundary\"},\"source\":{\"project\":\"/tmp/director-prospective-v5NDMC/project-15\",\"log\":\"LOG.md\"}}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "resume",
+        "/tmp/director-prospective-v5NDMC/project-15"
+      ],
+      "exit": 0,
+      "stdout": "{\"schemaVersion\":\"director-view/v1\",\"kind\":\"resume\",\"jobs\":[{\"jobName\":\"shot\",\"promptId\":\"old\",\"line\":1,\"stale\":false,\"lastQC\":null,\"events\":[],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true},{\"jobName\":\"{\\\"schemaVersion\\\":\",\"promptId\":\"{opaque}\",\"line\":2,\"stale\":false,\"lastQC\":null,\"events\":[{\"schemaVersion\":\"director-event/v1\",\"kind\":\"resubmit\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"{\\\"schemaVersion\\\":\",\"promptId\":\"{opaque}\",\"previousPromptId\":\"old\",\"reason\":\"Serialization boundary\"}],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true}],\"events\":[{\"schemaVersion\":\"director-event/v1\",\"kind\":\"resubmit\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"{\\\"schemaVersion\\\":\",\"promptId\":\"{opaque}\",\"previousPromptId\":\"old\",\"reason\":\"Serialization boundary\"}],\"notes\":[{\"path\":\"LOG.md\",\"text\":\"Historical notes\\n\"},{\"path\":\"qc/QC_LOG.md\",\"text\":\"\"}],\"source\":{\"project\":\"/tmp/director-prospective-v5NDMC/project-15\",\"mapping\":\"job_ids.txt\",\"log\":\"LOG.md\",\"qc\":\"qc/QC_LOG.md\"}}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "qc",
+        "/tmp/director-prospective-v5NDMC/project-15"
+      ],
+      "exit": 0,
+      "stdout": "{\"schemaVersion\":\"director-view/v1\",\"kind\":\"qc\",\"jobs\":[{\"jobName\":\"shot\",\"promptId\":\"old\",\"line\":1,\"stale\":false,\"lastQC\":null,\"events\":[],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true},{\"jobName\":\"{\\\"schemaVersion\\\":\",\"promptId\":\"{opaque}\",\"line\":2,\"stale\":false,\"lastQC\":null,\"events\":[{\"schemaVersion\":\"director-event/v1\",\"kind\":\"resubmit\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"{\\\"schemaVersion\\\":\",\"promptId\":\"{opaque}\",\"previousPromptId\":\"old\",\"reason\":\"Serialization boundary\"}],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true}],\"events\":[],\"notes\":[{\"path\":\"LOG.md\",\"text\":\"Historical notes\\n\"},{\"path\":\"qc/QC_LOG.md\",\"text\":\"\"}],\"source\":{\"project\":\"/tmp/director-prospective-v5NDMC/project-15\",\"mapping\":\"job_ids.txt\",\"log\":\"LOG.md\",\"qc\":\"qc/QC_LOG.md\"}}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "record",
+        "/tmp/director-prospective-v5NDMC/project-21",
+        "/tmp/director-prospective-v5NDMC/project-21/event.json"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "JSON mapping representations are unsupported; job_ids.txt requires headerless job_name prompt_id rows\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "resume",
+        "/tmp/director-prospective-v5NDMC/project-21"
+      ],
+      "exit": 0,
+      "stdout": "{\"schemaVersion\":\"director-view/v1\",\"kind\":\"resume\",\"jobs\":[{\"jobName\":\"shot\",\"promptId\":\"old\",\"line\":1,\"stale\":false,\"lastQC\":null,\"events\":[],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true}],\"events\":[],\"notes\":[{\"path\":\"LOG.md\",\"text\":\"Historical notes\\r\\n\"},{\"path\":\"qc/QC_LOG.md\",\"text\":\"\"}],\"source\":{\"project\":\"/tmp/director-prospective-v5NDMC/project-21\",\"mapping\":\"job_ids.txt\",\"log\":\"LOG.md\",\"qc\":\"qc/QC_LOG.md\"}}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "qc",
+        "/tmp/director-prospective-v5NDMC/project-21"
+      ],
+      "exit": 0,
+      "stdout": "{\"schemaVersion\":\"director-view/v1\",\"kind\":\"qc\",\"jobs\":[{\"jobName\":\"shot\",\"promptId\":\"old\",\"line\":1,\"stale\":false,\"lastQC\":null,\"events\":[],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true}],\"events\":[],\"notes\":[{\"path\":\"LOG.md\",\"text\":\"Historical notes\\r\\n\"},{\"path\":\"qc/QC_LOG.md\",\"text\":\"\"}],\"source\":{\"project\":\"/tmp/director-prospective-v5NDMC/project-21\",\"mapping\":\"job_ids.txt\",\"log\":\"LOG.md\",\"qc\":\"qc/QC_LOG.md\"}}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "record",
+        "/tmp/director-prospective-v5NDMC/project-21",
+        "/tmp/director-prospective-v5NDMC/project-21/event.json"
+      ],
+      "exit": 0,
+      "stdout": "{\"schemaVersion\":\"director-view/v1\",\"kind\":\"record\",\"event\":{\"schemaVersion\":\"director-event/v1\",\"kind\":\"submit\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"{\\\"schemaVersion\\\":\",\"promptId\":\"{opaque}\",\"previousPromptId\":\"old\",\"reason\":\"Serialization boundary\"},\"source\":{\"project\":\"/tmp/director-prospective-v5NDMC/project-21\",\"log\":\"LOG.md\"}}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "resume",
+        "/tmp/director-prospective-v5NDMC/project-21"
+      ],
+      "exit": 0,
+      "stdout": "{\"schemaVersion\":\"director-view/v1\",\"kind\":\"resume\",\"jobs\":[{\"jobName\":\"shot\",\"promptId\":\"old\",\"line\":1,\"stale\":false,\"lastQC\":null,\"events\":[],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true},{\"jobName\":\"{\\\"schemaVersion\\\":\",\"promptId\":\"{opaque}\",\"line\":2,\"stale\":false,\"lastQC\":null,\"events\":[{\"schemaVersion\":\"director-event/v1\",\"kind\":\"submit\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"{\\\"schemaVersion\\\":\",\"promptId\":\"{opaque}\",\"previousPromptId\":\"old\",\"reason\":\"Serialization boundary\"}],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true}],\"events\":[{\"schemaVersion\":\"director-event/v1\",\"kind\":\"submit\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"{\\\"schemaVersion\\\":\",\"promptId\":\"{opaque}\",\"previousPromptId\":\"old\",\"reason\":\"Serialization boundary\"}],\"notes\":[{\"path\":\"LOG.md\",\"text\":\"Historical notes\\r\\n\"},{\"path\":\"qc/QC_LOG.md\",\"text\":\"\"}],\"source\":{\"project\":\"/tmp/director-prospective-v5NDMC/project-21\",\"mapping\":\"job_ids.txt\",\"log\":\"LOG.md\",\"qc\":\"qc/QC_LOG.md\"}}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "qc",
+        "/tmp/director-prospective-v5NDMC/project-21"
+      ],
+      "exit": 0,
+      "stdout": "{\"schemaVersion\":\"director-view/v1\",\"kind\":\"qc\",\"jobs\":[{\"jobName\":\"shot\",\"promptId\":\"old\",\"line\":1,\"stale\":false,\"lastQC\":null,\"events\":[],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true},{\"jobName\":\"{\\\"schemaVersion\\\":\",\"promptId\":\"{opaque}\",\"line\":2,\"stale\":false,\"lastQC\":null,\"events\":[{\"schemaVersion\":\"director-event/v1\",\"kind\":\"submit\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"{\\\"schemaVersion\\\":\",\"promptId\":\"{opaque}\",\"previousPromptId\":\"old\",\"reason\":\"Serialization boundary\"}],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true}],\"events\":[],\"notes\":[{\"path\":\"LOG.md\",\"text\":\"Historical notes\\r\\n\"},{\"path\":\"qc/QC_LOG.md\",\"text\":\"\"}],\"source\":{\"project\":\"/tmp/director-prospective-v5NDMC/project-21\",\"mapping\":\"job_ids.txt\",\"log\":\"LOG.md\",\"qc\":\"qc/QC_LOG.md\"}}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "record",
+        "/tmp/director-prospective-v5NDMC/project-27",
+        "/tmp/director-prospective-v5NDMC/project-27/event.json"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "JSON mapping representations are unsupported; job_ids.txt requires headerless job_name prompt_id rows\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "resume",
+        "/tmp/director-prospective-v5NDMC/project-27"
+      ],
+      "exit": 0,
+      "stdout": "{\"schemaVersion\":\"director-view/v1\",\"kind\":\"resume\",\"jobs\":[{\"jobName\":\"shot\",\"promptId\":\"old\",\"line\":1,\"stale\":false,\"lastQC\":null,\"events\":[],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true}],\"events\":[],\"notes\":[{\"path\":\"LOG.md\",\"text\":\"Historical notes\\r\\n\"},{\"path\":\"qc/QC_LOG.md\",\"text\":\"\"}],\"source\":{\"project\":\"/tmp/director-prospective-v5NDMC/project-27\",\"mapping\":\"job_ids.txt\",\"log\":\"LOG.md\",\"qc\":\"qc/QC_LOG.md\"}}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "qc",
+        "/tmp/director-prospective-v5NDMC/project-27"
+      ],
+      "exit": 0,
+      "stdout": "{\"schemaVersion\":\"director-view/v1\",\"kind\":\"qc\",\"jobs\":[{\"jobName\":\"shot\",\"promptId\":\"old\",\"line\":1,\"stale\":false,\"lastQC\":null,\"events\":[],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true}],\"events\":[],\"notes\":[{\"path\":\"LOG.md\",\"text\":\"Historical notes\\r\\n\"},{\"path\":\"qc/QC_LOG.md\",\"text\":\"\"}],\"source\":{\"project\":\"/tmp/director-prospective-v5NDMC/project-27\",\"mapping\":\"job_ids.txt\",\"log\":\"LOG.md\",\"qc\":\"qc/QC_LOG.md\"}}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "record",
+        "/tmp/director-prospective-v5NDMC/project-27",
+        "/tmp/director-prospective-v5NDMC/project-27/event.json"
+      ],
+      "exit": 0,
+      "stdout": "{\"schemaVersion\":\"director-view/v1\",\"kind\":\"record\",\"event\":{\"schemaVersion\":\"director-event/v1\",\"kind\":\"resubmit\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"{\\\"schemaVersion\\\":\",\"promptId\":\"{opaque}\",\"previousPromptId\":\"old\",\"reason\":\"Serialization boundary\"},\"source\":{\"project\":\"/tmp/director-prospective-v5NDMC/project-27\",\"log\":\"LOG.md\"}}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "resume",
+        "/tmp/director-prospective-v5NDMC/project-27"
+      ],
+      "exit": 0,
+      "stdout": "{\"schemaVersion\":\"director-view/v1\",\"kind\":\"resume\",\"jobs\":[{\"jobName\":\"shot\",\"promptId\":\"old\",\"line\":1,\"stale\":false,\"lastQC\":null,\"events\":[],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true},{\"jobName\":\"{\\\"schemaVersion\\\":\",\"promptId\":\"{opaque}\",\"line\":2,\"stale\":false,\"lastQC\":null,\"events\":[{\"schemaVersion\":\"director-event/v1\",\"kind\":\"resubmit\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"{\\\"schemaVersion\\\":\",\"promptId\":\"{opaque}\",\"previousPromptId\":\"old\",\"reason\":\"Serialization boundary\"}],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true}],\"events\":[{\"schemaVersion\":\"director-event/v1\",\"kind\":\"resubmit\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"{\\\"schemaVersion\\\":\",\"promptId\":\"{opaque}\",\"previousPromptId\":\"old\",\"reason\":\"Serialization boundary\"}],\"notes\":[{\"path\":\"LOG.md\",\"text\":\"Historical notes\\r\\n\"},{\"path\":\"qc/QC_LOG.md\",\"text\":\"\"}],\"source\":{\"project\":\"/tmp/director-prospective-v5NDMC/project-27\",\"mapping\":\"job_ids.txt\",\"log\":\"LOG.md\",\"qc\":\"qc/QC_LOG.md\"}}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "qc",
+        "/tmp/director-prospective-v5NDMC/project-27"
+      ],
+      "exit": 0,
+      "stdout": "{\"schemaVersion\":\"director-view/v1\",\"kind\":\"qc\",\"jobs\":[{\"jobName\":\"shot\",\"promptId\":\"old\",\"line\":1,\"stale\":false,\"lastQC\":null,\"events\":[],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true},{\"jobName\":\"{\\\"schemaVersion\\\":\",\"promptId\":\"{opaque}\",\"line\":2,\"stale\":false,\"lastQC\":null,\"events\":[{\"schemaVersion\":\"director-event/v1\",\"kind\":\"resubmit\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"{\\\"schemaVersion\\\":\",\"promptId\":\"{opaque}\",\"previousPromptId\":\"old\",\"reason\":\"Serialization boundary\"}],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true}],\"events\":[],\"notes\":[{\"path\":\"LOG.md\",\"text\":\"Historical notes\\r\\n\"},{\"path\":\"qc/QC_LOG.md\",\"text\":\"\"}],\"source\":{\"project\":\"/tmp/director-prospective-v5NDMC/project-27\",\"mapping\":\"job_ids.txt\",\"log\":\"LOG.md\",\"qc\":\"qc/QC_LOG.md\"}}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "record",
+        "/tmp/director-prospective-v5NDMC/project-33",
+        "/tmp/director-prospective-v5NDMC/project-33/event.json"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "JSON mapping representations are unsupported; job_ids.txt requires headerless job_name prompt_id rows\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "resume",
+        "/tmp/director-prospective-v5NDMC/project-33"
+      ],
+      "exit": 0,
+      "stdout": "{\"schemaVersion\":\"director-view/v1\",\"kind\":\"resume\",\"jobs\":[{\"jobName\":\"shot\",\"promptId\":\"old\",\"line\":1,\"stale\":false,\"lastQC\":null,\"events\":[],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true}],\"events\":[],\"notes\":[{\"path\":\"LOG.md\",\"text\":\"Historical notes\"},{\"path\":\"qc/QC_LOG.md\",\"text\":\"\"}],\"source\":{\"project\":\"/tmp/director-prospective-v5NDMC/project-33\",\"mapping\":\"job_ids.txt\",\"log\":\"LOG.md\",\"qc\":\"qc/QC_LOG.md\"}}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "qc",
+        "/tmp/director-prospective-v5NDMC/project-33"
+      ],
+      "exit": 0,
+      "stdout": "{\"schemaVersion\":\"director-view/v1\",\"kind\":\"qc\",\"jobs\":[{\"jobName\":\"shot\",\"promptId\":\"old\",\"line\":1,\"stale\":false,\"lastQC\":null,\"events\":[],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true}],\"events\":[],\"notes\":[{\"path\":\"LOG.md\",\"text\":\"Historical notes\"},{\"path\":\"qc/QC_LOG.md\",\"text\":\"\"}],\"source\":{\"project\":\"/tmp/director-prospective-v5NDMC/project-33\",\"mapping\":\"job_ids.txt\",\"log\":\"LOG.md\",\"qc\":\"qc/QC_LOG.md\"}}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "record",
+        "/tmp/director-prospective-v5NDMC/project-33",
+        "/tmp/director-prospective-v5NDMC/project-33/event.json"
+      ],
+      "exit": 0,
+      "stdout": "{\"schemaVersion\":\"director-view/v1\",\"kind\":\"record\",\"event\":{\"schemaVersion\":\"director-event/v1\",\"kind\":\"submit\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"{\\\"schemaVersion\\\":\",\"promptId\":\"{opaque}\",\"previousPromptId\":\"old\",\"reason\":\"Serialization boundary\"},\"source\":{\"project\":\"/tmp/director-prospective-v5NDMC/project-33\",\"log\":\"LOG.md\"}}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "resume",
+        "/tmp/director-prospective-v5NDMC/project-33"
+      ],
+      "exit": 0,
+      "stdout": "{\"schemaVersion\":\"director-view/v1\",\"kind\":\"resume\",\"jobs\":[{\"jobName\":\"shot\",\"promptId\":\"old\",\"line\":1,\"stale\":false,\"lastQC\":null,\"events\":[],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true},{\"jobName\":\"{\\\"schemaVersion\\\":\",\"promptId\":\"{opaque}\",\"line\":2,\"stale\":false,\"lastQC\":null,\"events\":[{\"schemaVersion\":\"director-event/v1\",\"kind\":\"submit\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"{\\\"schemaVersion\\\":\",\"promptId\":\"{opaque}\",\"previousPromptId\":\"old\",\"reason\":\"Serialization boundary\"}],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true}],\"events\":[{\"schemaVersion\":\"director-event/v1\",\"kind\":\"submit\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"{\\\"schemaVersion\\\":\",\"promptId\":\"{opaque}\",\"previousPromptId\":\"old\",\"reason\":\"Serialization boundary\"}],\"notes\":[{\"path\":\"LOG.md\",\"text\":\"Historical notes\\n\"},{\"path\":\"qc/QC_LOG.md\",\"text\":\"\"}],\"source\":{\"project\":\"/tmp/director-prospective-v5NDMC/project-33\",\"mapping\":\"job_ids.txt\",\"log\":\"LOG.md\",\"qc\":\"qc/QC_LOG.md\"}}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "qc",
+        "/tmp/director-prospective-v5NDMC/project-33"
+      ],
+      "exit": 0,
+      "stdout": "{\"schemaVersion\":\"director-view/v1\",\"kind\":\"qc\",\"jobs\":[{\"jobName\":\"shot\",\"promptId\":\"old\",\"line\":1,\"stale\":false,\"lastQC\":null,\"events\":[],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true},{\"jobName\":\"{\\\"schemaVersion\\\":\",\"promptId\":\"{opaque}\",\"line\":2,\"stale\":false,\"lastQC\":null,\"events\":[{\"schemaVersion\":\"director-event/v1\",\"kind\":\"submit\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"{\\\"schemaVersion\\\":\",\"promptId\":\"{opaque}\",\"previousPromptId\":\"old\",\"reason\":\"Serialization boundary\"}],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true}],\"events\":[],\"notes\":[{\"path\":\"LOG.md\",\"text\":\"Historical notes\\n\"},{\"path\":\"qc/QC_LOG.md\",\"text\":\"\"}],\"source\":{\"project\":\"/tmp/director-prospective-v5NDMC/project-33\",\"mapping\":\"job_ids.txt\",\"log\":\"LOG.md\",\"qc\":\"qc/QC_LOG.md\"}}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "record",
+        "/tmp/director-prospective-v5NDMC/project-39",
+        "/tmp/director-prospective-v5NDMC/project-39/event.json"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "JSON mapping representations are unsupported; job_ids.txt requires headerless job_name prompt_id rows\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "resume",
+        "/tmp/director-prospective-v5NDMC/project-39"
+      ],
+      "exit": 0,
+      "stdout": "{\"schemaVersion\":\"director-view/v1\",\"kind\":\"resume\",\"jobs\":[{\"jobName\":\"shot\",\"promptId\":\"old\",\"line\":1,\"stale\":false,\"lastQC\":null,\"events\":[],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true}],\"events\":[],\"notes\":[{\"path\":\"LOG.md\",\"text\":\"Historical notes\"},{\"path\":\"qc/QC_LOG.md\",\"text\":\"\"}],\"source\":{\"project\":\"/tmp/director-prospective-v5NDMC/project-39\",\"mapping\":\"job_ids.txt\",\"log\":\"LOG.md\",\"qc\":\"qc/QC_LOG.md\"}}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "qc",
+        "/tmp/director-prospective-v5NDMC/project-39"
+      ],
+      "exit": 0,
+      "stdout": "{\"schemaVersion\":\"director-view/v1\",\"kind\":\"qc\",\"jobs\":[{\"jobName\":\"shot\",\"promptId\":\"old\",\"line\":1,\"stale\":false,\"lastQC\":null,\"events\":[],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true}],\"events\":[],\"notes\":[{\"path\":\"LOG.md\",\"text\":\"Historical notes\"},{\"path\":\"qc/QC_LOG.md\",\"text\":\"\"}],\"source\":{\"project\":\"/tmp/director-prospective-v5NDMC/project-39\",\"mapping\":\"job_ids.txt\",\"log\":\"LOG.md\",\"qc\":\"qc/QC_LOG.md\"}}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "record",
+        "/tmp/director-prospective-v5NDMC/project-39",
+        "/tmp/director-prospective-v5NDMC/project-39/event.json"
+      ],
+      "exit": 0,
+      "stdout": "{\"schemaVersion\":\"director-view/v1\",\"kind\":\"record\",\"event\":{\"schemaVersion\":\"director-event/v1\",\"kind\":\"resubmit\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"{\\\"schemaVersion\\\":\",\"promptId\":\"{opaque}\",\"previousPromptId\":\"old\",\"reason\":\"Serialization boundary\"},\"source\":{\"project\":\"/tmp/director-prospective-v5NDMC/project-39\",\"log\":\"LOG.md\"}}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "resume",
+        "/tmp/director-prospective-v5NDMC/project-39"
+      ],
+      "exit": 0,
+      "stdout": "{\"schemaVersion\":\"director-view/v1\",\"kind\":\"resume\",\"jobs\":[{\"jobName\":\"shot\",\"promptId\":\"old\",\"line\":1,\"stale\":false,\"lastQC\":null,\"events\":[],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true},{\"jobName\":\"{\\\"schemaVersion\\\":\",\"promptId\":\"{opaque}\",\"line\":2,\"stale\":false,\"lastQC\":null,\"events\":[{\"schemaVersion\":\"director-event/v1\",\"kind\":\"resubmit\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"{\\\"schemaVersion\\\":\",\"promptId\":\"{opaque}\",\"previousPromptId\":\"old\",\"reason\":\"Serialization boundary\"}],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true}],\"events\":[{\"schemaVersion\":\"director-event/v1\",\"kind\":\"resubmit\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"{\\\"schemaVersion\\\":\",\"promptId\":\"{opaque}\",\"previousPromptId\":\"old\",\"reason\":\"Serialization boundary\"}],\"notes\":[{\"path\":\"LOG.md\",\"text\":\"Historical notes\\n\"},{\"path\":\"qc/QC_LOG.md\",\"text\":\"\"}],\"source\":{\"project\":\"/tmp/director-prospective-v5NDMC/project-39\",\"mapping\":\"job_ids.txt\",\"log\":\"LOG.md\",\"qc\":\"qc/QC_LOG.md\"}}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director/mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+        "qc",
+        "/tmp/director-prospective-v5NDMC/project-39"
+      ],
+      "exit": 0,
+      "stdout": "{\"schemaVersion\":\"director-view/v1\",\"kind\":\"qc\",\"jobs\":[{\"jobName\":\"shot\",\"promptId\":\"old\",\"line\":1,\"stale\":false,\"lastQC\":null,\"events\":[],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true},{\"jobName\":\"{\\\"schemaVersion\\\":\",\"promptId\":\"{opaque}\",\"line\":2,\"stale\":false,\"lastQC\":null,\"events\":[{\"schemaVersion\":\"director-event/v1\",\"kind\":\"resubmit\",\"at\":\"2026-12-04T12:00:00Z\",\"jobName\":\"{\\\"schemaVersion\\\":\",\"promptId\":\"{opaque}\",\"previousPromptId\":\"old\",\"reason\":\"Serialization boundary\"}],\"nativeStatus\":\"unobserved\",\"requiresHistoricalReview\":true}],\"events\":[],\"notes\":[{\"path\":\"LOG.md\",\"text\":\"Historical notes\\n\"},{\"path\":\"qc/QC_LOG.md\",\"text\":\"\"}],\"source\":{\"project\":\"/tmp/director-prospective-v5NDMC/project-39\",\"mapping\":\"job_ids.txt\",\"log\":\"LOG.md\",\"qc\":\"qc/QC_LOG.md\"}}\n",
+      "stderr": ""
+    }
+  ]
+}

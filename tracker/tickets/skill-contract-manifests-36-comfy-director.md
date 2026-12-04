@@ -50,3 +50,6 @@ Fix parent validation FAILED for source `857f87eaec66246924577b7de6e2878bc9b1cf4
 
 
 Review FAILURE for current source `857f87eaec66246924577b7de6e2878bc9b1cf45`, tree `6d2edf062468b1d7915815a047f13546dde78130` at 2026-12-04T10:51:19.073Z. Both axes retain STD-01. Immutable full review: [review-review-0011](../../workflows/skill-contract-manifests-36-comfy-director/artifacts/reviews/review-review-0011.md). Fresh serialized-producer preflight fix required; no integration.
+
+
+Prospective-byte fix committed as `27fbdcdad2d101404a369e7e1f2534c2e3016297`, tree `62088fe37a31de9b212d07c43aee5a4585a22415`; parent after-proof passed for STD-01, including complete refusal-tree preservation and valid opaque producer/read closure. Receipt [fix-complete-0015](../../workflows/skill-contract-manifests-36-comfy-director/events/fix-complete-0015.yaml). Fresh full independent review required; no integration.
