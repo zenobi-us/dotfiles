@@ -1,0 +1,49 @@
+{
+  "schemaVersion": "worktree-goal/v2",
+  "run_id": "manifests-blockers-20261203-01a236ca",
+  "repository": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+  "workflow": {
+    "store": "repository",
+    "root": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7"
+  },
+  "initiative_ref": null,
+  "frozen_ticket_refs": [
+    "tracker/tickets/skill-contract-manifests-20-godot-session-decision.md",
+    "tracker/tickets/skill-contract-manifests-26-canon-records.md",
+    "tracker/tickets/skill-contract-manifests-27-character-records.md",
+    "tracker/tickets/skill-contract-manifests-28-continuity-records.md",
+    "tracker/tickets/skill-contract-manifests-29-faction-records.md",
+    "tracker/tickets/skill-contract-manifests-30-narrative-workspace.md",
+    "tracker/tickets/skill-contract-manifests-31-story-records.md",
+    "tracker/tickets/skill-contract-manifests-32-world-records.md",
+    "tracker/tickets/skill-contract-manifests-33-cleanup-records.md",
+    "tracker/tickets/skill-contract-manifests-34-pr-results.md",
+    "tracker/tickets/skill-contract-manifests-35-release-metadata.md",
+    "tracker/tickets/skill-contract-manifests-36-comfy-director.md",
+    "tracker/tickets/skill-contract-manifests-37-cloudflare-interchange.md",
+    "tracker/tickets/skill-contract-manifests-38-research-records.md"
+  ],
+  "coordinator": {
+    "session_id": "01a236ca-b378-7465-966c-27e5714167fc",
+    "muxer": "herdr-app",
+    "pane_id": "t369",
+    "agent": "omp"
+  },
+  "event_id": "dispatch-observed-0112",
+  "parent_event": "dispatch-reserved-0111",
+  "kind": "dispatch_observed",
+  "created_at": "2026-12-04T01:32:19.870Z",
+  "dispatch_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/dispatch-reserved-0111.yaml",
+  "ticket_ref": "tracker/tickets/skill-contract-manifests-33-cleanup-records.md",
+  "phase": "review",
+  "attempt": 1,
+  "child_run_id": "bd7de35c-cbae-419a-8a61-e6ae3e102003",
+  "target": "t3rd",
+  "result_context": "/var/home/zenobius/.local/state/result-delivery/runs/bd7de35c-cbae-419a-8a61-e6ae3e102003/context.json",
+  "result_target": {
+    "path": "/var/home/zenobius/.local/state/result-delivery/runs/bd7de35c-cbae-419a-8a61-e6ae3e102003/result.json",
+    "ref": "file:///var/home/zenobius/.local/state/result-delivery/runs/bd7de35c-cbae-419a-8a61-e6ae3e102003/result.json",
+    "schema": "worktree-receipt/v4"
+  }
+}
