@@ -1,0 +1,23 @@
+import {mkdtemp,mkdir,readFile,writeFile,rm,readdir} from 'node:fs/promises';
+import {join} from 'node:path';
+import {tmpdir} from 'node:os';
+import {strict as a} from 'node:assert';
+const cwd=process.cwd(), root=await mkdtemp(join(tmpdir(),'world-review-lead-'));
+const router=join(cwd,'mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/router.ts');
+const shared=join(cwd,'mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts');
+const logs=[], snapshots=[], assertions=[];
+function run(script,args,expected=0){const argv=['mise','exec','--','bun',script,...args];const p=Bun.spawnSync(argv,{cwd,stdout:'pipe',stderr:'pipe'});const r={argv,cwd,exit_code:p.exitCode,stdout:p.stdout.toString(),stderr:p.stderr.toString()};logs.push(r);a.equal(r.exit_code,expected,JSON.stringify(r));return r;}
+const fixture=(type,explicit=true)=>`\uFEFF---\r\n${explicit?'schemaVersion: narrative-facet/v1\r\n':''}id: ${type}.review-probe\r\ntype: ${type}\r\nname: Review Probe\r\nstatus: draft\r\ncanon: original\r\nera: red\r\n# retained comment\r\nextensions: {large: 9007199254740993, zero: -0}\r\nsource: source.bridge-log\r\n---\r\n# Review Probe\r\nThe board controls the bridge. Neighbours dispute access. See source.bridge-log. 😀\r\n`;
+try {
+ const ws=join(root,'workspace');await mkdir(ws);run(shared,['setup',ws,ws]);
+ const draft=join(root,'draft.md'), note=join(root,'note.json');await writeFile(note,JSON.stringify({note:'The board closes the bridge. 😀 See source.bridge-log.'}));
+ const types=['place','faction','technology','history','term','event'];const paths=['places','factions','technology','history','terms',null];
+ for(let i=0;i<types.length;i++){let type=types[i],dest=paths[i]?join(ws,'world',paths[i],'review-probe.md'):join(ws,'timeline','review-probe.md');await writeFile(draft,fixture(type));run(router,['create',draft,dest]);a.equal(await readFile(dest,'utf8'),fixture(type));let out=JSON.parse(run(router,['read',dest]).stdout);a.equal(out.type,type);a.equal(out.metadataYaml.includes('9007199254740993'),true);snapshots.push({kind:'created',path:dest,content:await readFile(dest,'utf8')});}
+ const reopen=JSON.parse(run(shared,['reopen',ws,ws]).stdout);snapshots.push({kind:'workspace',value:reopen});for(let i=0;i<types.length;i++){const dest=paths[i]?join(ws,'world',paths[i],'review-probe.md'):join(ws,'timeline','review-probe.md');a.ok(reopen.facets.some(f=>f.path===dest&&f.contract==='narrative-facet/v1'),JSON.stringify(reopen));}assertions.push('all six world types created byte-exactly and recognized by unchanged workspace consumer');
+ const place=join(ws,'world/places/review-probe.md');run(router,['append-note',place,note]);const after=await readFile(place,'utf8');a.equal(after,fixture('place')+'\r\nThe board closes the bridge. 😀 See source.bridge-log.\r\n');run(router,['upgrade',place]);a.equal(await readFile(place,'utf8'),after);snapshots.push({kind:'appended',content:after});assertions.push('additive note and current upgrade preserve BOM/CRLF/numeric lexemes/institutions/conflicts/source and valid Unicode');
+ const history=join(root,'historical.md');await writeFile(history,fixture('place',false));run(router,['read',history]);run(router,['upgrade',history]);a.equal(await readFile(history,'utf8'),fixture('place',false));run(router,['append-note',history,note],1);a.equal(await readFile(history,'utf8'),fixture('place',false));assertions.push('historical accepted-family upgrade is exact no-op and append is refused');
+ for(const identity of ['schemaVersion: narrative-facet/v99','schemaVersion: null','schemaVersion: narrative-facet/v1\r\nschema: narrative-facet/v1']){let content=fixture('place').replace('schemaVersion: narrative-facet/v1',identity);await writeFile(draft,content);run(router,['read',draft],1);run(router,['append-note',draft,note],1);a.equal(await readFile(draft,'utf8'),content);}
+ await writeFile(note,JSON.stringify({note:'\ud800'}));run(router,['append-note',place,note],1);a.equal(await readFile(place,'utf8'),after);assertions.push('unknown/null/dual identity and malformed Unicode refuse without mutation');
+ const first=join(root,'first.md'), absent=join(ws,'world/places/preflight.md');await writeFile(first,fixture('place').replace('review-probe','first-probe'));run(router,['create',first,absent,draft,join(ws,'world/places/last.md')],1);a.equal((await readdir(join(ws,'world/places'))).includes('preflight.md'),false);assertions.push('later invalid input prevents the first package write');
+ console.log(JSON.stringify({status:'passed',logs,snapshots,assertions},null,2));
+}finally{await rm(root,{recursive:true,force:true});}

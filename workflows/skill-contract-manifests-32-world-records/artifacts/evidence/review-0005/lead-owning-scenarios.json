@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "mise",
+    "exec",
+    "--",
+    "bun",
+    "/tmp/world-lead-smoke.mjs"
+  ],
+  "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "11 | try {\n12 |  const ws=join(root,'workspace');await mkdir(ws);run(shared,['setup',ws,ws]);\n13 |  const draft=join(root,'draft.md'), note=join(root,'note.json');await writeFile(note,JSON.stringify({note:'The board closes the bridge. 😀 See source.bridge-log.'}));\n14 |  const types=['place','faction','technology','history','term','event'];const paths=['places','factions','technology','history','terms',null];\n15 |  for(let i=0;i<types.length;i++){let type=types[i],dest=paths[i]?join(ws,'world',paths[i],'review-probe.md'):join(ws,'timeline','review-probe.md');await writeFile(draft,fixture(type));run(router,['create',draft,dest]);a.equal(await readFile(dest,'utf8'),fixture(type));let out=JSON.parse(run(router,['read',dest]).stdout);a.equal(out.type,type);a.equal(out.metadataYaml.includes('9007199254740993'),true);snapshots.push({kind:'created',path:dest,content:await readFile(dest,'utf8')});}\n16 |  const reopen=JSON.parse(run(shared,['reopen',ws,ws]).stdout);snapshots.push({kind:'workspace',value:reopen});const recognized=JSON.stringify(reopen);for(const type of types)a.ok(recognized.includes(`${type}.review-probe`));assertions.push('all six world types created byte-exactly and recognized by unchanged workspace consumer');\n                                                                                                                                                                                     ^\nAssertionError: false == true\n generatedMessage: true,\n     actual: false,\n   expected: true,\n   operator: \"==\",\n       diff: \"simple\",\n       code: \"ERR_ASSERTION\"\n\n      at /tmp/world-lead-smoke.mjs:16:177\n\nBun v1.4.4 (Linux x64)\n"
+}

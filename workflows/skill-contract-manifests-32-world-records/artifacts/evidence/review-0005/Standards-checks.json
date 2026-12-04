@@ -1,0 +1,1911 @@
+{
+  "schemaVersion": "code-review-checks/v1",
+  "axis": "Standards",
+  "run_id": "47c20873-41e6-4892-b074-e4653db6453d",
+  "source_commit": "49ac8283dcd273f2e52e2cb72b3f8cf7179840ee",
+  "source_tree": "f600be930e082f3e3c37f29794ab7585d4fe71cf",
+  "review_base_commit": "3c14ccc06a0058d7b4f75011fe4bc58204b321a8",
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "status",
+        "--porcelain=v1"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD",
+        "HEAD^{tree}"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "exit": 0,
+      "stdout": "49ac8283dcd273f2e52e2cb72b3f8cf7179840ee\nf600be930e082f3e3c37f29794ab7585d4fe71cf\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "3c14ccc06a0058d7b4f75011fe4bc58204b321a8...49ac8283dcd273f2e52e2cb72b3f8cf7179840ee"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "exit": 0,
+      "stdout": "diff --git a/mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json b/mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json\nindex 432862a8..d15fca9b 100644\n--- a/mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json\n+++ b/mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json\n@@ -44,7 +44,7 @@\n       \"name\": \"writing\",\n       \"source\": \"./writing\",\n       \"description\": \"Business English writing styles and professional document writing skills\",\n-      \"version\": \"0.1.14\"\n+      \"version\": \"0.1.15\"\n     }\n   ]\n }\ndiff --git a/mise/conf.d/devtools-agent/bundles/writing/.claude-plugin/plugin.json b/mise/conf.d/devtools-agent/bundles/writing/.claude-plugin/plugin.json\nindex 151b69ba..9ec0f829 100644\n--- a/mise/conf.d/devtools-agent/bundles/writing/.claude-plugin/plugin.json\n+++ b/mise/conf.d/devtools-agent/bundles/writing/.claude-plugin/plugin.json\n@@ -1,5 +1,5 @@\n {\n   \"name\": \"writing\",\n   \"description\": \"Business English writing styles and professional document writing skills\",\n-  \"version\": \"0.1.14\"\n+  \"version\": \"0.1.15\"\n }\ndiff --git a/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/SKILL.md b/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/SKILL.md\nindex db40ff28..b5685b12 100644\n--- a/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/SKILL.md\n+++ b/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/SKILL.md\n@@ -74,6 +74,7 @@ Use frontmatter like this:\n \n ```yaml\n ---\n+schemaVersion: narrative-facet/v1\n id: place.grayline-district\n type: place\n name: Grayline District\n@@ -87,6 +88,31 @@ Use stable IDs in the form `<type>.<slug>`. Search existing IDs before creating\n \n Institutions with independent goals are `faction` facets. Infrastructure, customs, or public services belong in the relevant place facet unless they need independent agency.\n \n+## Persistent world operations\n+\n+`contracts.json` independently declares production and acceptance of `narrative-facet/v1`. The authoritative definition belongs to `narrative-repo-setup`. World operations cover `place`, `technology`, `history`, `term`, `event`, and common `faction` placeholders. Use `faction-designer` for specialist faction records. Story and character records remain with their owners.\n+\n+A facet package is a linked set of these Markdown files. It has no separate package envelope or contract. Ordinary lore prose and opaque assets remain exempt. The shared workspace consumer uses `id`, `type`, `name`, `status`, `canon`, and `era`; IDs must use their type prefix. Source claims, institutions, relationships, conflicts, dates, and lore remain authored metadata and prose. Review their meaning with the process below.\n+\n+Run `scripts/router.ts` from this installed skill:\n+\n+```sh\n+scripts/router.ts read world/places/grayline-district.md\n+scripts/router.ts create place-draft.md world/places/grayline-district.md technology-draft.md world/technology/pump.md\n+scripts/router.ts append-note world/places/grayline-district.md note.json\n+scripts/router.ts upgrade world/places/grayline-district.md\n+```\n+\n+Use `{\"note\":\"The water board closes the bridge. See source.bridge-log, page 4.\"}` for an authorised additive change. Existing lore is never replaced. The request accepts only a nonblank, well-formed Unicode `note`. Valid supplementary characters remain supported.\n+\n+Create destination directories through workspace setup first. Select paths from the project narrative-domain guidance. Search existing workspace IDs before creation. `create` validates every draft and destination before its first write, rejects duplicate package IDs and overlapping or occupied destinations, and copies exact draft bytes. It does not overwrite existing files. Runtime I/O failures can leave earlier creations persisted; this command is not a multi-file transaction.\n+\n+`read` returns authoritative identity separately from exact source YAML and body. Unknown metadata, numeric lexemes, comments, BOM, CRLF, references, and prose survive reading and additive changes. Reserved, conflicting, malformed, or unknown explicit identities fail before legacy detection. Read-only operations never rewrite files.\n+\n+The historical example reproduces the unversioned frontmatter documented by this skill before contract adoption. That type-based format remains readable under the shared definition, but it cannot be created or changed. No conversions are declared. `upgrade` is only a validation/no-change preflight, not permission to relabel a historical file. Immutable facets and event/receipt/evidence paths cannot be changed.\n+\n+Use `examples/current-place.md` for current creation and `examples/historical-place.md` for historical reading. Run the unchanged `narrative-repo-setup/scripts/router.ts reopen <repository> <alignment>` to confirm workspace recognition.\n+\n ## Canon and Original Material\n \n Mark each facet with its canon label:\ndiff --git a/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/contracts.json b/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/contracts.json\nnew file mode 100644\nindex 00000000..334599e1\n--- /dev/null\n+++ b/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/contracts.json\n@@ -0,0 +1,9 @@\n+{\n+  \"schemaVersion\": \"skill-contract-manifest/v1\",\n+  \"produces\": [\"narrative-facet/v1\"],\n+  \"accepts\": [\"narrative-facet/v1\"],\n+  \"contracts\": {\n+    \"narrative-facet/v1\": \"file:../narrative-repo-setup/references/narrative-facet-v1.schema.json\"\n+  },\n+  \"upgrades\": []\n+}\ndiff --git a/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/examples/current-place.md b/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/examples/current-place.md\nnew file mode 100644\nindex 00000000..7cb8ee07\n--- /dev/null\n+++ b/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/examples/current-place.md\n@@ -0,0 +1,16 @@\n+---\n+schemaVersion: narrative-facet/v1\n+id: place.grayline-district\n+type: place\n+name: Grayline District\n+status: draft\n+canon: original\n+era: red\n+source: source.grayline-notes\n+---\n+# Grayline District\n+\n+The transit authority controls the bridge. Residents depend on water deliveries.\n+A blockade forces a choice between debt and a dangerous river crossing.\n+\n+See [the water board](../factions/water-board.md). Source: source.grayline-notes, page 4.\ndiff --git a/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/examples/historical-place.md b/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/examples/historical-place.md\nnew file mode 100644\nindex 00000000..675db6b7\n--- /dev/null\n+++ b/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/examples/historical-place.md\n@@ -0,0 +1,11 @@\n+---\n+id: place.grayline-district\n+type: place\n+name: Grayline District\n+status: draft\n+canon: original\n+era: red\n+---\n+# Grayline District\n+\n+The transit authority controls the bridge.\ndiff --git a/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/owner.ts b/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/owner.ts\nnew file mode 100644\nindex 00000000..41e9f62a\n--- /dev/null\n+++ b/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/owner.ts\n@@ -0,0 +1,31 @@\n+// Additive world revisions keep institutions, relationships, source references and lore intact.\n+import type { UpgradeOwner } from \"../../../../../agent-core/skills/skill-contracts/scripts/upgrades.ts\";\n+import { detectLegacy, identify, parseRecord, readRecord } from \"./records.ts\";\n+\n+const owner: UpgradeOwner = {\n+  identify,\n+  detectLegacy,\n+  validate(contract, content) {\n+    try { return readRecord(content).contract === contract; } catch { return false; }\n+  },\n+  preservation(_contract, content) { return content; },\n+  mutable(path, content) {\n+    return !/(?:^|\\/)(?:events|receipts|artifacts|snapshots|evidence)(?:\\/|$)/.test(path)\n+      && parseRecord(content).metadata.immutable !== true;\n+  },\n+  destinations(operation) {\n+    if (![\"append-note\", \"upgrade\"].includes(operation)) throw new Error(\"Supported operations are append-note and upgrade preflight.\");\n+    return [\"narrative-facet/v1\"];\n+  },\n+  convert() { throw new Error(\"No world conversions are declared; preserve historical facets.\"); },\n+  mutate(operation, _contract, content, request) {\n+    if (operation !== \"append-note\" || !request || typeof request !== \"object\" || Array.isArray(request)) throw new Error(\"append-note requires only a note string.\");\n+    const fields = Object.keys(request);\n+    const note = (request as Record<string, unknown>).note;\n+    if (fields.length !== 1 || fields[0] !== \"note\" || typeof note !== \"string\" || !note.trim() || !note.isWellFormed()) throw new Error(\"note must be a nonblank, well-formed Unicode string; no other fields are accepted.\");\n+    if (identify(content) !== \"narrative-facet/v1\") throw new Error(\"Unversioned world facets are read-only; no identity conversion is declared.\");\n+    const newline = parseRecord(content).newline;\n+    return `${content}${content.endsWith(\"\\n\") ? newline : newline + newline}${note}${newline}`;\n+  },\n+};\n+export default owner;\ndiff --git a/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/records.test.ts b/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/records.test.ts\nnew file mode 100644\nindex 00000000..cc0056bb\n--- /dev/null\n+++ b/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/records.test.ts\n@@ -0,0 +1,52 @@\n+// Exercise consumer-visible refusal and exact persisted bytes through the real CLI.\n+import { expect, test } from \"bun:test\";\n+import { mkdtemp, readFile, writeFile, rm } from \"node:fs/promises\";\n+import { tmpdir } from \"node:os\";\n+import { join } from \"node:path\";\n+import { fileURLToPath } from \"node:url\";\n+\n+const router = fileURLToPath(new URL(\"router.ts\", import.meta.url));\n+function run(...args: string[]) {\n+  return Bun.spawnSync([\"mise\", \"exec\", \"--\", \"bun\", \"run\", \"--install=fallback\", router, ...args], { stdout: \"pipe\", stderr: \"pipe\" });\n+}\n+\n+test(\"identity refusal and historical read-only support preserve source bytes\", async () => {\n+  const directory = await mkdtemp(join(tmpdir(), \"world-test-\"));\n+  try {\n+    const current = await readFile(new URL(\"../examples/current-place.md\", import.meta.url), \"utf8\");\n+    const historical = await readFile(new URL(\"../examples/historical-place.md\", import.meta.url), \"utf8\");\n+    const record = join(directory, \"world.md\");\n+    const request = join(directory, \"note.json\");\n+    await writeFile(request, JSON.stringify({ note: \"The bridge closes.\" }));\n+    for (const content of [historical, current.replace(\"narrative-facet/v1\", \"narrative-facet/v99\"), historical.replace(\"id:\", \"schema: narrative-facet/v1\\nid:\"), current.replace(\"id:\", \"contract: narrative-facet/v1\\nid:\")]) {\n+      await writeFile(record, content);\n+      const result = run(\"read\", record);\n+      expect(result.exitCode).toBe(content === historical ? 0 : 1);\n+      expect(run(\"append-note\", record, request).exitCode).toBe(1);\n+      expect(await readFile(record, \"utf8\")).toBe(content);\n+    }\n+  } finally { await rm(directory, { recursive: true, force: true }); }\n+}, 20000);\n+\n+test(\"additive changes retain exact metadata and reject malformed new Unicode\", async () => {\n+  const directory = await mkdtemp(join(tmpdir(), \"world-test-\"));\n+  try {\n+    const current = await readFile(new URL(\"../examples/current-place.md\", import.meta.url), \"utf8\");\n+    const content = \"\\uFEFF\" + current.replace(\"source:\", \"# comment\\nextensions: {large: 9007199254740993, zero: -0, contract: unrelated/v9}\\nsource:\").replaceAll(\"\\n\", \"\\r\\n\");\n+    const record = join(directory, \"world.md\");\n+    const request = join(directory, \"note.json\");\n+    await writeFile(record, content);\n+    const read = run(\"read\", record);\n+    expect(read.exitCode).toBe(0);\n+    const result = JSON.parse(read.stdout.toString());\n+    expect(result.contract).toBe(\"narrative-facet/v1\");\n+    expect(result.metadataYaml).toContain(\"9007199254740993, zero: -0\");\n+    await writeFile(request, JSON.stringify({ note: \"The river freezes. \ud83d\ude00\" }));\n+    expect(run(\"append-note\", record, request).exitCode).toBe(0);\n+    const expected = content + \"\\r\\nThe river freezes. \ud83d\ude00\\r\\n\";\n+    expect(await readFile(record, \"utf8\")).toBe(expected);\n+    await writeFile(request, JSON.stringify({ note: \"\\ud800\" }));\n+    expect(run(\"append-note\", record, request).exitCode).toBe(1);\n+    expect(await readFile(record, \"utf8\")).toBe(expected);\n+  } finally { await rm(directory, { recursive: true, force: true }); }\n+}, 20000);\ndiff --git a/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/records.ts b/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/records.ts\nnew file mode 100644\nindex 00000000..a9883abe\n--- /dev/null\n+++ b/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/records.ts\n@@ -0,0 +1,42 @@\n+// World operations validate shared facet metadata while retaining exact authored YAML and lore.\n+import Ajv from \"ajv@8.17.1\";\n+import { parseDocument } from \"yaml@2.8.1\";\n+import { readFileSync } from \"node:fs\";\n+\n+const contract = \"narrative-facet/v1\";\n+const validate = new Ajv({ strict: false }).compile(JSON.parse(readFileSync(new URL(\"../../narrative-repo-setup/references/narrative-facet-v1.schema.json\", import.meta.url), \"utf8\")));\n+const types: Record<string, true> = { place: true, faction: true, technology: true, history: true, term: true, event: true };\n+\n+export function parseRecord(content: string) {\n+  if (!content.isWellFormed()) throw new Error(\"World text must contain well-formed Unicode.\");\n+  const header = /^(?:\\uFEFF)?---(\\r?\\n)([\\s\\S]*?)\\r?\\n---(?:\\r?\\n|$)/.exec(content);\n+  if (!header) throw new Error(\"World facets require closed YAML frontmatter; ordinary lore prose is exempt.\");\n+  const document = parseDocument(header[2]!, { uniqueKeys: true });\n+  if (document.errors.length) throw new Error(\"World frontmatter is malformed or has duplicate keys.\");\n+  const metadata = document.toJS({ maxAliasCount: 0 });\n+  if (!metadata || typeof metadata !== \"object\" || Array.isArray(metadata)) throw new Error(\"World frontmatter must be a mapping.\");\n+  for (const field of [\"schema\", \"schema_version\", \"contract\", \"contractVersion\"]) if (Object.hasOwn(metadata, field)) throw new Error(\"Unsupported reserved identity field; preserve the source.\");\n+  if (Object.hasOwn(metadata, \"immutable\") && typeof metadata.immutable !== \"boolean\") throw new Error(\"immutable must be a boolean.\");\n+  return { metadata: metadata as Record<string, unknown>, metadataYaml: header[2]!, body: content.slice(header[0].length), newline: header[1]! };\n+}\n+\n+export function identify(content: string): string | null {\n+  const { metadata } = parseRecord(content);\n+  if (!Object.hasOwn(metadata, \"schemaVersion\")) return null;\n+  if (typeof metadata.schemaVersion !== \"string\" || !metadata.schemaVersion) throw new Error(\"schemaVersion must be a nonempty string.\");\n+  return metadata.schemaVersion;\n+}\n+\n+export function readRecord(content: string) {\n+  const parsed = parseRecord(content);\n+  const explicit = identify(content);\n+  if (explicit !== null && explicit !== contract) throw new Error(\"Unknown explicit world contract; legacy fallback is forbidden.\");\n+  if (!validate({ metadata: parsed.metadata, body: parsed.body }) || !Object.hasOwn(types, String(parsed.metadata.type)) || !String(parsed.metadata.id).startsWith(`${parsed.metadata.type}.`)) throw new Error(\"World facet does not match its authoritative shared definition or world type.\");\n+  // Identity is authoritative outside the raw extensions, including unsafe integer lexemes.\n+  return { contract, id: String(parsed.metadata.id), type: String(parsed.metadata.type), metadataYaml: parsed.metadataYaml, body: parsed.body };\n+}\n+\n+export function detectLegacy(content: string): string[] {\n+  if (identify(content) !== null) return [];\n+  try { return [readRecord(content).contract]; } catch { return []; }\n+}\ndiff --git a/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/router.ts b/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/router.ts\nnew file mode 100755\nindex 00000000..13719078\n--- /dev/null\n+++ b/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/router.ts\n@@ -0,0 +1,53 @@\n+#!/usr/bin/env -S mise x -- bun --install=fallback\n+// A package is a set of linked facets, not a second persisted package format.\n+import { lstat, readFile, writeFile, realpath } from \"node:fs/promises\";\n+import { dirname, basename, join, sep } from \"node:path\";\n+import { fileURLToPath } from \"node:url\";\n+import { loadContracts } from \"../../../../../agent-core/skills/skill-contracts/scripts/contracts.ts\";\n+import { safeUpgrade } from \"../../../../../agent-core/skills/skill-contracts/scripts/upgrades.ts\";\n+import owner from \"./owner.ts\";\n+import { identify, readRecord } from \"./records.ts\";\n+\n+const skill = fileURLToPath(new URL(\"..\", import.meta.url));\n+async function main(): Promise<void> {\n+  const [command, ...paths] = process.argv.slice(2);\n+  const contracts = await loadContracts(skill);\n+  if (command === \"read\" && paths.length === 1) {\n+    console.log(JSON.stringify(readRecord(await text(paths[0]!)), null, 2));\n+  } else if (command === \"create\" && paths.length >= 2 && paths.length % 2 === 0) {\n+    const plan: { destination: string; content: string; id: string; contract: string }[] = [];\n+    const ids = new Set<string>();\n+    for (let index = 0; index < paths.length; index += 2) {\n+      const content = await text(paths[index]!);\n+      const record = readRecord(content);\n+      if (!contracts.manifest.produces.includes(record.contract) || identify(content) !== record.contract) throw new Error(\"Create requires an explicit produced contract; historical records remain read-only.\");\n+      const destination = join(await realpath(dirname(paths[index + 1]!)), basename(paths[index + 1]!));\n+      if (!await owner.mutable(destination, content)) throw new Error(\"Create requires a mutable world destination.\");\n+      for (const path of [destination, destination + \".contract-upgrade.lock\"]) {\n+        try { await lstat(path); } catch (error) { if ((error as NodeJS.ErrnoException).code === \"ENOENT\") continue; throw error; }\n+        throw new Error(\"A destination or its contract lock already exists.\");\n+      }\n+      if (ids.has(record.id)) throw new Error(\"Facet package IDs must be unique.\");\n+      ids.add(record.id);\n+      plan.push({ destination, content, id: record.id, contract: record.contract });\n+    }\n+    // Validate all inputs and normalized destinations before creating any facet.\n+    for (let index = 0; index < plan.length; index++) for (const other of plan.slice(index + 1)) {\n+      const path = plan[index]!.destination;\n+      if (path === other.destination || path.startsWith(other.destination + sep) || other.destination.startsWith(path + sep)) throw new Error(\"Facet package destinations overlap.\");\n+    }\n+    for (const item of plan) await writeFile(item.destination, item.content, { flag: \"wx\" });\n+    console.log(JSON.stringify({ created: plan.map(({ destination, id, contract }) => ({ path: destination, id, contract })) }));\n+  } else if ((command === \"append-note\" && paths.length === 2) || (command === \"upgrade\" && paths.length === 1)) {\n+    const result = await safeUpgrade({ skill, owner: \"file:scripts/owner.ts\", artifact: paths[0]!, operation: command, ...(command === \"append-note\" ? { request: JSON.parse(await text(paths[1]!)) } : {}) });\n+    console.log(JSON.stringify(result));\n+    if (result.status !== \"completed\") process.exitCode = 1;\n+  } else throw new Error(\"Usage: router.ts read <facet> | create <draft> <new-path> [<draft> <new-path> ...] | append-note <facet> <request.json> | upgrade <facet>\");\n+}\n+async function text(path: string): Promise<string> {\n+  const bytes = await readFile(path);\n+  const content = bytes.toString(\"utf8\");\n+  if (!Buffer.from(content).equals(bytes)) throw new Error(\"World text must decode as lossless UTF-8.\");\n+  return content;\n+}\n+if (import.meta.main) main().catch(error => { console.error(error instanceof Error ? error.message : \"World operation failed.\"); process.exitCode = 1; });\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "test",
+        "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/records.test.ts",
+        "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.test.ts"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "exit": 0,
+      "stdout": "bun test v1.4.4 (38afee6c8)\n",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n\nmise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/records.test.ts:\n(pass) identity refusal and historical read-only support preserve source bytes [3999.20ms]\n(pass) additive changes retain exact metadata and reject malformed new Unicode [1565.47ms]\n\nmise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.test.ts:\n(pass) setup creates anchors; reopen and repeated setup preserve authored bytes [1661.40ms]\n(pass) current common and every accepted specialist historical/current reader preserve bytes [535.42ms]\n(pass) unknown identity, conflicting identity, malformed metadata and unsafe conversion refuse before setup writes [6941.94ms]\n(pass) explicit existing layout preserves authored anchors and avoids duplicate default locations [566.40ms]\n(pass) conflicting destination roles refuse setup and reopen without changing either root [13880.87ms]\n(pass) shared and nested facet directories read each record once [1163.18ms]\n(pass) ordinary prose with empty, scalar, sequence or unrelated metadata stays exempt [1592.55ms]\n\n 9 pass\n 0 fail\n 126 expect() calls\nRan 9 tests across 2 files. [31.95s]\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-32-world-records/artifacts/evidence/review-start-0004/integration-smoke.mjs"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "exit": 0,
+      "stdout": "{\"status\":\"passed\",\"explicit_workspace_recognition\":true,\"exact_creation\":true,\"prefix_and_metadata_preserved\":true,\"unicode_and_source_preserved\":true,\"current_preflight_noop\":true}\n",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/router.ts",
+        "read",
+        "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/examples/historical-place.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "exit": 0,
+      "stdout": "{\n  \"contract\": \"narrative-facet/v1\",\n  \"id\": \"place.grayline-district\",\n  \"type\": \"place\",\n  \"metadataYaml\": \"id: place.grayline-district\\ntype: place\\nname: Grayline District\\nstatus: draft\\ncanon: original\\nera: red\",\n  \"body\": \"# Grayline District\\n\\nThe transit authority controls the bridge.\\n\"\n}\n",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "exit": 0,
+      "stdout": "{\n  \"manifest\": {\n    \"schemaVersion\": \"skill-contract-manifest/v1\",\n    \"produces\": [\n      \"narrative-facet/v1\"\n    ],\n    \"accepts\": [\n      \"narrative-facet/v1\"\n    ],\n    \"contracts\": {\n      \"narrative-facet/v1\": \"file:../narrative-repo-setup/references/narrative-facet-v1.schema.json\"\n    },\n    \"upgrades\": []\n  },\n  \"definitions\": {\n    \"narrative-facet/v1\": {\n      \"reference\": \"file:../narrative-repo-setup/references/narrative-facet-v1.schema.json\",\n      \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/references/narrative-facet-v1.schema.json\",\n      \"content\": \"{\\n  \\\"$schema\\\": \\\"http://json-schema.org/draft-07/schema#\\\",\\n  \\\"title\\\": \\\"Narrative facet v1\\\",\\n  \\\"description\\\": \\\"Common type-based facet frontmatter. Unversioned legacy facets use the same structural reader; setup never rewrites them. Specialist kind-based records retain their specialist owners.\\\",\\n  \\\"type\\\": \\\"object\\\",\\n  \\\"required\\\": [\\n    \\\"metadata\\\",\\n    \\\"body\\\"\\n  ],\\n  \\\"additionalProperties\\\": false,\\n  \\\"properties\\\": {\\n    \\\"metadata\\\": {\\n      \\\"type\\\": \\\"object\\\",\\n      \\\"required\\\": [\\n        \\\"id\\\",\\n        \\\"type\\\",\\n        \\\"name\\\",\\n        \\\"status\\\",\\n        \\\"canon\\\",\\n        \\\"era\\\"\\n      ],\\n      \\\"properties\\\": {\\n        \\\"schemaVersion\\\": {\\n          \\\"const\\\": \\\"narrative-facet/v1\\\"\\n        },\\n        \\\"schema\\\": false,\\n        \\\"schema_version\\\": false,\\n        \\\"contract\\\": false,\\n        \\\"contractVersion\\\": false,\\n        \\\"kind\\\": false,\\n        \\\"id\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"pattern\\\": \\\"^(story|character|place|faction|technology|history|term|event)\\\\\\\\.[a-z0-9]+(?:-[a-z0-9]+)*$\\\"\\n        },\\n        \\\"type\\\": {\\n          \\\"enum\\\": [\\n            \\\"story\\\",\\n            \\\"character\\\",\\n            \\\"place\\\",\\n            \\\"faction\\\",\\n            \\\"technology\\\",\\n            \\\"history\\\",\\n            \\\"term\\\",\\n            \\\"event\\\"\\n          ]\\n        },\\n        \\\"name\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n        },\\n        \\\"status\\\": {\\n          \\\"enum\\\": [\\n            \\\"draft\\\",\\n            \\\"active\\\",\\n            \\\"retired\\\",\\n            \\\"archived\\\"\\n          ]\\n        },\\n        \\\"canon\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n        },\\n        \\\"era\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n        }\\n      },\\n      \\\"additionalProperties\\\": true\\n    },\\n    \\\"body\\\": {\\n      \\\"type\\\": \\\"string\\\"\\n    }\\n  }\\n}\\n\"\n    }\n  },\n  \"procedures\": []\n}\n",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+        "setup",
+        "/tmp/standards-47c20873-00tkkscb",
+        "/tmp/standards-47c20873-00tkkscb"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "exit": 0,
+      "stdout": "{\n  \"operation\": \"setup\",\n  \"repository\": \"/tmp/standards-47c20873-00tkkscb\",\n  \"alignment\": \"/tmp/standards-47c20873-00tkkscb\",\n  \"facets\": [],\n  \"created\": [\n    \"/tmp/standards-47c20873-00tkkscb/characters\",\n    \"/tmp/standards-47c20873-00tkkscb/stories\",\n    \"/tmp/standards-47c20873-00tkkscb/timeline\",\n    \"/tmp/standards-47c20873-00tkkscb/world/places\",\n    \"/tmp/standards-47c20873-00tkkscb/world/factions\",\n    \"/tmp/standards-47c20873-00tkkscb/world/technology\",\n    \"/tmp/standards-47c20873-00tkkscb/world/history\",\n    \"/tmp/standards-47c20873-00tkkscb/world/terms\",\n    \"/tmp/standards-47c20873-00tkkscb/docs/adr\",\n    \"/tmp/standards-47c20873-00tkkscb/CONTEXT.md\",\n    \"/tmp/standards-47c20873-00tkkscb/docs/agents/narrative-domain.md\",\n    \"/tmp/standards-47c20873-00tkkscb/docs/agents/narrative-workflow.md\",\n    \"/tmp/standards-47c20873-00tkkscb/AGENTS.md\"\n  ],\n  \"preserved\": [],\n  \"missing\": [\n    \"/tmp/standards-47c20873-00tkkscb/CONTEXT.md\",\n    \"/tmp/standards-47c20873-00tkkscb/docs/agents/narrative-domain.md\",\n    \"/tmp/standards-47c20873-00tkkscb/docs/agents/narrative-workflow.md\"\n  ],\n  \"review\": \"Review authored anchor content and existing instruction pointers manually. No records were converted.\"\n}\n",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/router.ts",
+        "create",
+        "/tmp/standards-47c20873-00tkkscb/drafts/place.md",
+        "/tmp/standards-47c20873-00tkkscb/world/places/review.md",
+        "/tmp/standards-47c20873-00tkkscb/drafts/technology.md",
+        "/tmp/standards-47c20873-00tkkscb/world/technology/review.md",
+        "/tmp/standards-47c20873-00tkkscb/drafts/history.md",
+        "/tmp/standards-47c20873-00tkkscb/world/history/review.md",
+        "/tmp/standards-47c20873-00tkkscb/drafts/term.md",
+        "/tmp/standards-47c20873-00tkkscb/world/terms/review.md",
+        "/tmp/standards-47c20873-00tkkscb/drafts/event.md",
+        "/tmp/standards-47c20873-00tkkscb/timeline/review.md",
+        "/tmp/standards-47c20873-00tkkscb/drafts/faction.md",
+        "/tmp/standards-47c20873-00tkkscb/world/factions/review.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "exit": 0,
+      "stdout": "{\"created\":[{\"path\":\"/tmp/standards-47c20873-00tkkscb/world/places/review.md\",\"id\":\"place.review\",\"contract\":\"narrative-facet/v1\"},{\"path\":\"/tmp/standards-47c20873-00tkkscb/world/technology/review.md\",\"id\":\"technology.review\",\"contract\":\"narrative-facet/v1\"},{\"path\":\"/tmp/standards-47c20873-00tkkscb/world/history/review.md\",\"id\":\"history.review\",\"contract\":\"narrative-facet/v1\"},{\"path\":\"/tmp/standards-47c20873-00tkkscb/world/terms/review.md\",\"id\":\"term.review\",\"contract\":\"narrative-facet/v1\"},{\"path\":\"/tmp/standards-47c20873-00tkkscb/timeline/review.md\",\"id\":\"event.review\",\"contract\":\"narrative-facet/v1\"},{\"path\":\"/tmp/standards-47c20873-00tkkscb/world/factions/review.md\",\"id\":\"faction.review\",\"contract\":\"narrative-facet/v1\"}]}\n",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/router.ts",
+        "read",
+        "/tmp/standards-47c20873-00tkkscb/world/places/review.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "exit": 0,
+      "stdout": "{\n  \"contract\": \"narrative-facet/v1\",\n  \"id\": \"place.review\",\n  \"type\": \"place\",\n  \"metadataYaml\": \"schemaVersion: narrative-facet/v1\\nid: place.review\\ntype: place\\nname: Review\\nstatus: draft\\ncanon: original\\nera: red\\ninstitution: The water board\\nconflict: Blockade\\nrelationships: [faction.water-board]\\nsource: source.log\\nextensions: {large: 9007199254740993, zero: -0}\",\n  \"body\": \"# Review\\nThe water board controls the bridge. Blockade causes thirst.\\nSee [board](../factions/water-board.md). Source: source.log, page 4.\\n\"\n}\n",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/router.ts",
+        "read",
+        "/tmp/standards-47c20873-00tkkscb/world/technology/review.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "exit": 0,
+      "stdout": "{\n  \"contract\": \"narrative-facet/v1\",\n  \"id\": \"technology.review\",\n  \"type\": \"technology\",\n  \"metadataYaml\": \"schemaVersion: narrative-facet/v1\\nid: technology.review\\ntype: technology\\nname: Review\\nstatus: draft\\ncanon: original\\nera: red\\ninstitution: The water board\\nconflict: Blockade\\nrelationships: [faction.water-board]\\nsource: source.log\\nextensions: {large: 9007199254740993, zero: -0}\",\n  \"body\": \"# Review\\nThe water board controls the bridge. Blockade causes thirst.\\nSee [board](../factions/water-board.md). Source: source.log, page 4.\\n\"\n}\n",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/router.ts",
+        "read",
+        "/tmp/standards-47c20873-00tkkscb/world/history/review.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "exit": 0,
+      "stdout": "{\n  \"contract\": \"narrative-facet/v1\",\n  \"id\": \"history.review\",\n  \"type\": \"history\",\n  \"metadataYaml\": \"schemaVersion: narrative-facet/v1\\nid: history.review\\ntype: history\\nname: Review\\nstatus: draft\\ncanon: original\\nera: red\\ninstitution: The water board\\nconflict: Blockade\\nrelationships: [faction.water-board]\\nsource: source.log\\nextensions: {large: 9007199254740993, zero: -0}\",\n  \"body\": \"# Review\\nThe water board controls the bridge. Blockade causes thirst.\\nSee [board](../factions/water-board.md). Source: source.log, page 4.\\n\"\n}\n",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/router.ts",
+        "read",
+        "/tmp/standards-47c20873-00tkkscb/world/terms/review.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "exit": 0,
+      "stdout": "{\n  \"contract\": \"narrative-facet/v1\",\n  \"id\": \"term.review\",\n  \"type\": \"term\",\n  \"metadataYaml\": \"schemaVersion: narrative-facet/v1\\nid: term.review\\ntype: term\\nname: Review\\nstatus: draft\\ncanon: original\\nera: red\\ninstitution: The water board\\nconflict: Blockade\\nrelationships: [faction.water-board]\\nsource: source.log\\nextensions: {large: 9007199254740993, zero: -0}\",\n  \"body\": \"# Review\\nThe water board controls the bridge. Blockade causes thirst.\\nSee [board](../factions/water-board.md). Source: source.log, page 4.\\n\"\n}\n",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/router.ts",
+        "read",
+        "/tmp/standards-47c20873-00tkkscb/timeline/review.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "exit": 0,
+      "stdout": "{\n  \"contract\": \"narrative-facet/v1\",\n  \"id\": \"event.review\",\n  \"type\": \"event\",\n  \"metadataYaml\": \"schemaVersion: narrative-facet/v1\\nid: event.review\\ntype: event\\nname: Review\\nstatus: draft\\ncanon: original\\nera: red\\ninstitution: The water board\\nconflict: Blockade\\nrelationships: [faction.water-board]\\nsource: source.log\\nextensions: {large: 9007199254740993, zero: -0}\",\n  \"body\": \"# Review\\nThe water board controls the bridge. Blockade causes thirst.\\nSee [board](../factions/water-board.md). Source: source.log, page 4.\\n\"\n}\n",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/router.ts",
+        "read",
+        "/tmp/standards-47c20873-00tkkscb/world/factions/review.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "exit": 0,
+      "stdout": "{\n  \"contract\": \"narrative-facet/v1\",\n  \"id\": \"faction.review\",\n  \"type\": \"faction\",\n  \"metadataYaml\": \"schemaVersion: narrative-facet/v1\\nid: faction.review\\ntype: faction\\nname: Review\\nstatus: draft\\ncanon: original\\nera: red\\ninstitution: The water board\\nconflict: Blockade\\nrelationships: [faction.water-board]\\nsource: source.log\\nextensions: {large: 9007199254740993, zero: -0}\",\n  \"body\": \"# Review\\nThe water board controls the bridge. Blockade causes thirst.\\nSee [board](../factions/water-board.md). Source: source.log, page 4.\\n\"\n}\n",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+        "reopen",
+        "/tmp/standards-47c20873-00tkkscb",
+        "/tmp/standards-47c20873-00tkkscb"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "exit": 0,
+      "stdout": "{\n  \"operation\": \"reopen\",\n  \"repository\": \"/tmp/standards-47c20873-00tkkscb\",\n  \"alignment\": \"/tmp/standards-47c20873-00tkkscb\",\n  \"facets\": [\n    {\n      \"path\": \"/tmp/standards-47c20873-00tkkscb/timeline/review.md\",\n      \"contract\": \"narrative-facet/v1\"\n    },\n    {\n      \"path\": \"/tmp/standards-47c20873-00tkkscb/world/places/historical.md\",\n      \"contract\": \"narrative-facet/v1\"\n    },\n    {\n      \"path\": \"/tmp/standards-47c20873-00tkkscb/world/places/review.md\",\n      \"contract\": \"narrative-facet/v1\"\n    },\n    {\n      \"path\": \"/tmp/standards-47c20873-00tkkscb/world/factions/review.md\",\n      \"contract\": \"narrative-facet/v1\"\n    },\n    {\n      \"path\": \"/tmp/standards-47c20873-00tkkscb/world/technology/review.md\",\n      \"contract\": \"narrative-facet/v1\"\n    },\n    {\n      \"path\": \"/tmp/standards-47c20873-00tkkscb/world/history/review.md\",\n      \"contract\": \"narrative-facet/v1\"\n    },\n    {\n      \"path\": \"/tmp/standards-47c20873-00tkkscb/world/terms/review.md\",\n      \"contract\": \"narrative-facet/v1\"\n    }\n  ],\n  \"created\": [],\n  \"preserved\": [\n    \"/tmp/standards-47c20873-00tkkscb/CONTEXT.md\",\n    \"/tmp/standards-47c20873-00tkkscb/docs/agents/narrative-domain.md\",\n    \"/tmp/standards-47c20873-00tkkscb/docs/agents/narrative-workflow.md\"\n  ],\n  \"missing\": [],\n  \"review\": \"Review authored anchor content and existing instruction pointers manually. No records were converted.\"\n}\n",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/router.ts",
+        "read",
+        "/tmp/standards-47c20873-00tkkscb/world/places/historical.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "exit": 0,
+      "stdout": "{\n  \"contract\": \"narrative-facet/v1\",\n  \"id\": \"place.historical\",\n  \"type\": \"place\",\n  \"metadataYaml\": \"id: place.historical\\ntype: place\\nname: Review\\nstatus: draft\\ncanon: original\\nera: red\\ninstitution: The water board\\nconflict: Blockade\\nrelationships: [faction.water-board]\\nsource: source.log\\nextensions: {large: 9007199254740993, zero: -0}\",\n  \"body\": \"# Review\\nThe water board controls the bridge. Blockade causes thirst.\\nSee [board](../factions/water-board.md). Source: source.log, page 4.\\n\"\n}\n",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/router.ts",
+        "upgrade",
+        "/tmp/standards-47c20873-00tkkscb/world/places/historical.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "exit": 0,
+      "stdout": "{\"artifact\":\"/tmp/standards-47c20873-00tkkscb/world/places/historical.md\",\"changed\":false,\"from\":\"narrative-facet/v1\",\"to\":\"narrative-facet/v1\",\"status\":\"completed\"}\n",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/router.ts",
+        "append-note",
+        "/tmp/standards-47c20873-00tkkscb/world/places/historical.md",
+        "/tmp/standards-47c20873-00tkkscb/note.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "exit": 1,
+      "stdout": "",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\nUnversioned world facets are read-only; no identity conversion is declared.\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/router.ts",
+        "create",
+        "/tmp/standards-47c20873-00tkkscb/world/places/historical.md",
+        "/tmp/standards-47c20873-00tkkscb/world/places/historical-copy.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "exit": 1,
+      "stdout": "",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\nCreate requires an explicit produced contract; historical records remain read-only.\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/router.ts",
+        "read",
+        "/tmp/standards-47c20873-00tkkscb/world/places/rich.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "exit": 0,
+      "stdout": "{\n  \"contract\": \"narrative-facet/v1\",\n  \"id\": \"place.rich\",\n  \"type\": \"place\",\n  \"metadataYaml\": \"schemaVersion: narrative-facet/v1\\r\\nid: place.rich\\r\\ntype: place\\r\\nname: Review\\r\\nstatus: draft\\r\\ncanon: original\\r\\nera: red\\r\\ninstitution: The water board\\r\\nconflict: Blockade\\r\\nrelationships: [faction.water-board]\\r\\nsource: source.log\\r\\nextensions: {large: 9007199254740993, zero: -0}\",\n  \"body\": \"# Review\\r\\nThe water board controls the bridge. Blockade causes thirst.\\r\\nSee [board](../factions/water-board.md). Source: source.log, page 4.\\r\\n\"\n}\n",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/router.ts",
+        "append-note",
+        "/tmp/standards-47c20873-00tkkscb/world/places/rich.md",
+        "/tmp/standards-47c20873-00tkkscb/note.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "exit": 0,
+      "stdout": "{\"artifact\":\"/tmp/standards-47c20873-00tkkscb/world/places/rich.md\",\"changed\":true,\"from\":\"narrative-facet/v1\",\"to\":\"narrative-facet/v1\",\"status\":\"completed\"}\n",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/router.ts",
+        "append-note",
+        "/tmp/standards-47c20873-00tkkscb/world/places/rich.md",
+        "/tmp/standards-47c20873-00tkkscb/badnote.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "exit": 1,
+      "stdout": "",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\nnote must be a nonblank, well-formed Unicode string; no other fields are accepted.\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/router.ts",
+        "read",
+        "/tmp/standards-47c20873-00tkkscb/refused/unknown.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "exit": 1,
+      "stdout": "",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\nUnknown explicit world contract; legacy fallback is forbidden.\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/router.ts",
+        "upgrade",
+        "/tmp/standards-47c20873-00tkkscb/refused/unknown.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "exit": 1,
+      "stdout": "",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\nUnsupported explicit contract identifier; legacy detection is forbidden.\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/router.ts",
+        "append-note",
+        "/tmp/standards-47c20873-00tkkscb/refused/unknown.md",
+        "/tmp/standards-47c20873-00tkkscb/note.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "exit": 1,
+      "stdout": "",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\nUnsupported explicit contract identifier; legacy detection is forbidden.\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/router.ts",
+        "read",
+        "/tmp/standards-47c20873-00tkkscb/refused/dual.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "exit": 1,
+      "stdout": "",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\nUnsupported reserved identity field; preserve the source.\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/router.ts",
+        "upgrade",
+        "/tmp/standards-47c20873-00tkkscb/refused/dual.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "exit": 1,
+      "stdout": "",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\nUnsupported reserved identity field; preserve the source.\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/router.ts",
+        "append-note",
+        "/tmp/standards-47c20873-00tkkscb/refused/dual.md",
+        "/tmp/standards-47c20873-00tkkscb/note.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "exit": 1,
+      "stdout": "",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\nUnsupported reserved identity field; preserve the source.\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/router.ts",
+        "read",
+        "/tmp/standards-47c20873-00tkkscb/refused/null.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "exit": 1,
+      "stdout": "",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\nschemaVersion must be a nonempty string.\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/router.ts",
+        "upgrade",
+        "/tmp/standards-47c20873-00tkkscb/refused/null.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "exit": 1,
+      "stdout": "",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\nschemaVersion must be a nonempty string.\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/router.ts",
+        "append-note",
+        "/tmp/standards-47c20873-00tkkscb/refused/null.md",
+        "/tmp/standards-47c20873-00tkkscb/note.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "exit": 1,
+      "stdout": "",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\nschemaVersion must be a nonempty string.\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/router.ts",
+        "read",
+        "/tmp/standards-47c20873-00tkkscb/refused/wrong-field.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "exit": 1,
+      "stdout": "",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\nUnsupported reserved identity field; preserve the source.\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/router.ts",
+        "upgrade",
+        "/tmp/standards-47c20873-00tkkscb/refused/wrong-field.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "exit": 1,
+      "stdout": "",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\nUnsupported reserved identity field; preserve the source.\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/router.ts",
+        "append-note",
+        "/tmp/standards-47c20873-00tkkscb/refused/wrong-field.md",
+        "/tmp/standards-47c20873-00tkkscb/note.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "exit": 1,
+      "stdout": "",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\nUnsupported reserved identity field; preserve the source.\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/router.ts",
+        "read",
+        "/tmp/standards-47c20873-00tkkscb/refused/invalid-utf8.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "exit": 1,
+      "stdout": "",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\nWorld text must decode as lossless UTF-8.\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/router.ts",
+        "upgrade",
+        "/tmp/standards-47c20873-00tkkscb/refused/invalid-utf8.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "exit": 1,
+      "stdout": "",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\nArtifact must contain losslessly decoded UTF-8 text.\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/router.ts",
+        "append-note",
+        "/tmp/standards-47c20873-00tkkscb/refused/invalid-utf8.md",
+        "/tmp/standards-47c20873-00tkkscb/note.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "exit": 1,
+      "stdout": "",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\nArtifact must contain losslessly decoded UTF-8 text.\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/router.ts",
+        "read",
+        "/tmp/standards-47c20873-00tkkscb/refused/mismatched-type.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "exit": 1,
+      "stdout": "",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\nWorld facet does not match its authoritative shared definition or world type.\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/router.ts",
+        "upgrade",
+        "/tmp/standards-47c20873-00tkkscb/refused/mismatched-type.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "exit": 1,
+      "stdout": "",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\nFailed source content validation.\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/router.ts",
+        "append-note",
+        "/tmp/standards-47c20873-00tkkscb/refused/mismatched-type.md",
+        "/tmp/standards-47c20873-00tkkscb/note.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "exit": 1,
+      "stdout": "",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\nFailed source content validation.\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/router.ts",
+        "append-note",
+        "/tmp/standards-47c20873-00tkkscb/immutable.md",
+        "/tmp/standards-47c20873-00tkkscb/note.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "exit": 1,
+      "stdout": "",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\nImmutable artifact requires a historical reader; conversion is forbidden.\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/router.ts",
+        "append-note",
+        "/tmp/standards-47c20873-00tkkscb/evidence/facet.md",
+        "/tmp/standards-47c20873-00tkkscb/note.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "exit": 1,
+      "stdout": "",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\nImmutable artifact requires a historical reader; conversion is forbidden.\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/router.ts",
+        "create",
+        "/tmp/standards-47c20873-00tkkscb/drafts/place.md",
+        "/tmp/standards-47c20873-00tkkscb/world/places/preflight.md",
+        "/tmp/standards-47c20873-00tkkscb/bad.md",
+        "/tmp/standards-47c20873-00tkkscb/world/places/bad.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "exit": 1,
+      "stdout": "",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\nUnknown explicit world contract; legacy fallback is forbidden.\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/router.ts",
+        "create",
+        "/tmp/standards-47c20873-00tkkscb/drafts/place.md",
+        "/tmp/standards-47c20873-00tkkscb/world/places/preflight.md",
+        "/tmp/standards-47c20873-00tkkscb/drafts/technology.md",
+        "/tmp/standards-47c20873-00tkkscb/absent/other.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "exit": 1,
+      "stdout": "",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\nENOENT: no such file or directory, realpath '/tmp/standards-47c20873-00tkkscb/absent'\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/router.ts",
+        "create",
+        "/tmp/standards-47c20873-00tkkscb/drafts/place.md",
+        "/tmp/standards-47c20873-00tkkscb/world/places/preflight.md",
+        "/tmp/standards-47c20873-00tkkscb/drafts/technology.md",
+        "/tmp/standards-47c20873-00tkkscb/world/technology/review.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "exit": 1,
+      "stdout": "",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\nA destination or its contract lock already exists.\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/router.ts",
+        "create",
+        "/tmp/standards-47c20873-00tkkscb/drafts/place.md",
+        "/tmp/standards-47c20873-00tkkscb/world/places/preflight.md",
+        "/tmp/standards-47c20873-00tkkscb/drafts/place.md",
+        "/tmp/standards-47c20873-00tkkscb/world/places/duplicate.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "exit": 1,
+      "stdout": "",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\nFacet package IDs must be unique.\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/router.ts",
+        "create",
+        "/tmp/standards-47c20873-00tkkscb/drafts/place.md",
+        "/tmp/standards-47c20873-00tkkscb/world/places/preflight.md",
+        "/tmp/standards-47c20873-00tkkscb/drafts/technology.md",
+        "/tmp/standards-47c20873-00tkkscb/world/places/preflight.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "exit": 1,
+      "stdout": "",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\nFacet package destinations overlap.\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/router.ts",
+        "upgrade",
+        "/tmp/standards-47c20873-00tkkscb/world/places/rich.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "exit": 0,
+      "stdout": "{\"artifact\":\"/tmp/standards-47c20873-00tkkscb/world/places/rich.md\",\"changed\":false,\"from\":\"narrative-facet/v1\",\"to\":\"narrative-facet/v1\",\"status\":\"completed\"}\n",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+    },
+    {
+      "argv": [
+        "bash",
+        "-c",
+        "git show 32f03b1de98d9a5de018ab21106e22fbc6395c65:mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/SKILL.md | mise exec -- mq --allow-http-import --lockfile /tmp/standards-47c20873-mq.lock -I raw -F raw 'import \"github.com/harehare/okf.mq\" | .'"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "exit": 0,
+      "stdout": "---\nname: world-builder\ndescription: Create story-ready places, history, technology, institutions, social conditions, conflicts, and setting constraints, using existing facets and canon sources without creating disconnected lore.\n---\n\n# World Builder\n\nBuild setting material that creates pressure for characters and gives stories usable choices. Connect every new fact to a place, a person, a faction, a technology, a historical event, or a story need.\n\nDo not create a catalogue of disconnected details. Do not use world-building to avoid the story problem.\n\n## When to Use\n\nUse this skill when a story needs a new district, location, region, institution, technology, historical layer, social condition, or local conflict.\n\nUse `canon-steward` first when the request needs official setting facts, source research, or a canon reconciliation.\n\nUse `faction-designer` when an institution or group needs its own leadership, resources, agenda, relationships, or internal conflict.\n\nUse `character-designer` when a place, history, institution, or social condition forms a character's backstory or behavior.\n\nDo not use this skill to design a complete faction, outline a story arc, or settle an unsupported canon conflict.\n\n## References\n\nRead `references/showing-lore-through-pressure.md` when setting details need to enter through action, choice, or consequence.\n\n## Repository Anchors\n\nRead these files before you write:\n\n- `CONTEXT.md` for premise, tone, scope, core truths, canon boundary, and domain terms.\n- `docs/agents/narrative-domain.md` for facet types, metadata, IDs, and storage paths.\n- `docs/agents/narrative-workflow.md` for source-of-truth and update rules.\n- Relevant facets in `characters/`, `stories/`, `timeline/`, and `world/`.\n- Relevant source records in `docs/sources/`, when that path exists.\n- Relevant canon notes in `docs/canon/`, when that path exists.\n- Relevant decisions in `docs/adr/`, when that path exists.\n\nUse the active alignment root for `CONTEXT.md`, `docs/adr/`, and `docs/agents/` when the repository defines one. Keep world facets in the repository root.\n\n## World-Building Contract\n\nA usable setting package answers these questions:\n\n| Question | Required answer |\n|---|---|\n| Where is it? | A named place with boundaries and neighboring places. |\n| Why does it matter? | A direct connection to the story or a reusable world pressure. |\n| Who controls it? | A named institution, faction, community, or disputed authority. |\n| Who depends on it? | People or groups that need its services, resources, or protection. |\n| What can go wrong? | At least one active conflict with a visible cost. |\n| What changed it? | A history or recent event with a source or `original` label. |\n| What limits it? | Costs, scarcity, law, damage, distance, risk, or technology limits. |\n| What can characters do there? | Concrete actions, choices, leverage points, and consequences. |\n\nPrefer a small setting package with connected facts over many shallow facts.\n\n## Facet Storage\n\nStore one Markdown file per reusable facet:\n\n- Places in `world/places/`.\n- Factions in `world/factions/`.\n- Technology in `world/technology/`.\n- History in `world/history/`.\n- Terms in `world/terms/`.\n- Stories in `stories/`.\n- Dated events in `timeline/`.\n\nUse the existing paths in `docs/agents/narrative-domain.md` when they differ.\n\nUse frontmatter like this:\n\n```yaml\n---\nid: place.grayline-district\ntype: place\nname: Grayline District\nstatus: draft\ncanon: original\nera: red\n---\n```\n\nUse stable IDs in the form `<type>.<slug>`. Search existing IDs before creating a facet. Link related facets with relative Markdown links.\n\nInstitutions with independent goals are `faction` facets. Infrastructure, customs, or public services belong in the relevant place facet unless they need independent agency.\n\n## Canon and Original Material\n\nMark each facet with its canon label:\n\n- Use `official-primary`, `official-secondary`, or `official-other` for sourced official material.\n- Use `secondary` for non-primary sources.\n- Use `original` for new project material.\n- Use `unverified` when evidence is weak or missing.\n\nAdd a source ID and locator beside every sourced fact. Keep project additions separate from source claims.\n\nIf sources conflict, preserve the conflict and link the reconciliation note. Do not silently choose a fact. If no project rule resolves it, mark the relevant material `unresolved`.\n\n## Process\n\n### 1. Read the request and anchors\n\nIdentify the story need, setting scope, era, location, required canon, and intended reuse.\n\nRead the repository anchors and related facets before you design new material.\n\nIf the request does not name a story need, infer one from the existing story files. State the inferred need in the report.\n\n### 2. Set the design boundary\n\nChoose one primary setting unit:\n\n- District or neighborhood.\n- Building or site.\n- Region or route.\n- Institution or service.\n- Technology system.\n- Historical period or event.\n\nDefine its physical, social, temporal, and story boundaries. Do not expand the scope without a clear dependency.\n\n### 3. Map existing relationships\n\nSearch for existing places, factions, characters, technologies, terms, stories, and events that connect to the design boundary.\n\nReuse existing facets. Update them only when the new setting fact changes their shared meaning.\n\nList missing dependencies. Create only the facets required to make the setting coherent.\n\n### 4. Build the causal chain\n\nWrite the setting in this order:\n\n1. A resource, service, hazard, or opportunity.\n2. The people or groups that depend on it.\n3. The authority or system that controls it.\n4. The pressure that threatens it.\n5. The choices available to characters.\n6. The cost of each choice.\n\nMake the conflict come from the setting's material conditions. Do not add a random villain only to create action.\n\n### 5. Create the facet package\n\nCreate or update the primary facet. Add supporting facets only when they are reusable or necessary for links.\n\nA place facet normally includes:\n\n- Identity and boundaries.\n- Current condition.\n- Important sublocations.\n- Controlling and dependent groups.\n- Resources and services.\n- Social conditions.\n- Active conflicts.\n- Technology and infrastructure.\n- Recent history.\n- Story uses and consequences.\n- Source and continuity notes.\n\nA technology facet normally includes:\n\n- Function.\n- Users and owners.\n- Access limits.\n- Failure modes.\n- Cost.\n- Social effect.\n- Related places, factions, and stories.\n\nA history facet normally includes:\n\n- Date or date range.\n- Event.\n- Causes.\n- Immediate result.\n- Current consequence.\n- Source or `original` label.\n\n### 6. Hand off faction depth\n\nWhen an institution or group needs leaders, resources, territory, public identity, secret goals, allies, enemies, or internal conflict, create a linked placeholder only.\n\nReport the faction as a dependency for `faction-designer`. Do not duplicate faction design in the place facet.\n\n### 7. Check internal consistency\n\nMake sure that:\n\n- Every linked ID exists or is listed as a missing dependency.\n- Every sourced claim has a source record and locator when available.\n- Every original fact has `canon: original`.\n- Every dated event has a date or an explicit unknown date.\n- Technology has users, limits, and costs.\n- Conflicts have causes and consequences.\n- The setting gives characters choices, not only descriptions.\n- The new material does not contradict `CONTEXT.md` or an ADR.\n\n### 8. Report the result\n\nReport:\n\n- The design boundary.\n- The story need.\n- Facets created or updated.\n- Relationships added.\n- Faction dependencies for `faction-designer`.\n- Character dependencies for `character-designer`.\n- Canon sources used.\n- Unresolved questions.\n- Continuity effects.\n- Story actions and consequences enabled by the setting.\n\n## Common Mistakes\n\n| Mistake | Correct action |\n|---|---|\n| Build a complete encyclopedia entry | Build one bounded setting package around a story need. |\n| Add details with no story use | Connect each detail to pressure, choice, cost, or consequence. |\n| Create a new faction inside every place file | Link an existing faction or hand off faction design. |\n| Use official facts without source records | Run `canon-steward` and record each sourced claim. |\n| Resolve canon conflicts silently | Preserve both claims and link a reconciliation note. |\n| Make technology solve every problem | Give technology access limits, failure modes, and costs. |\n| Add history without present effects | Record the current consequence of each important event. |\n| Invent an exact date when none exists | Mark the date unknown or use a bounded date range. |\n| Create duplicate places or technologies | Search stable IDs before creating a facet. |\n| Change shared facts without checking stories | Read related stories and report continuity effects. |\n\n## Completion Criteria\n\nThe world-building task is complete only when:\n\n- The story need and design boundary are stated.\n- The relevant repository anchors and facets were read.\n- The setting has a clear place, authority, dependency, pressure, choice, and cost.\n- New facets use the repository metadata and paths.\n- Relationships use stable IDs and valid links.\n- Source claims and original additions are separate.\n- Faction depth is linked to `faction-designer` instead of duplicated.\n- Conflicts and unknowns are visible.\n- The material does not contradict `CONTEXT.md` or relevant ADRs.\n- The report lists all files created or updated and all follow-up dependencies.\n\n## State Machine\n\n```text\n[Setting need]\n      |\n      v\n[Read anchors and related facets]\n      |\n      v\n[Set design boundary]\n      |\n      v\n[Map existing relationships]\n      |\n      v\n[Build causal chain]\n      |\n      v\n[Resource, hazard, or opportunity]\n      |\n      v\n[Dependents and authority]\n      |\n      v\n[Active pressure]\n      |\n      v\n[Character choices and costs]\n      |\n      v\n[Create or update facet package]\n      |\n      v\n{Needs independent faction agency?}\n      | yes                         | no\n      v                             v\n[Create placeholder]          [Continue]\n      |                             |\n      v                             |\n[Hand off to faction-designer]-----+\n                                    |\n                                    v\n[Check links, sources, limits, conflicts]\n                                    |\n                                    v\n[Report facets, dependencies, and story uses]\n```\n",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/router.ts",
+        "read",
+        "/tmp/standards-47c20873-legacy-zalg60wr/place.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "exit": 0,
+      "stdout": "{\n  \"contract\": \"narrative-facet/v1\",\n  \"id\": \"place.review\",\n  \"type\": \"place\",\n  \"metadataYaml\": \"id: place.review\\ntype: place\\nname: Review\\nstatus: draft\\ncanon: original\\nera: red\\ninstitution: The water board\\nconflict: Blockade\\nrelationships: [faction.water-board]\\nsource: source.log\\nextensions: {large: 9007199254740993, zero: -0}\",\n  \"body\": \"# Review\\nThe water board controls the bridge. Blockade causes thirst.\\nSee [board](../factions/water-board.md). Source: source.log, page 4.\\n\"\n}\n",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/router.ts",
+        "upgrade",
+        "/tmp/standards-47c20873-legacy-zalg60wr/place.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "exit": 0,
+      "stdout": "{\"artifact\":\"/tmp/standards-47c20873-legacy-zalg60wr/place.md\",\"changed\":false,\"from\":\"narrative-facet/v1\",\"to\":\"narrative-facet/v1\",\"status\":\"completed\"}\n",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/router.ts",
+        "append-note",
+        "/tmp/standards-47c20873-legacy-zalg60wr/place.md",
+        "/tmp/standards-47c20873-legacy-zalg60wr/note.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "exit": 1,
+      "stdout": "",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\nUnversioned world facets are read-only; no identity conversion is declared.\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/router.ts",
+        "read",
+        "/tmp/standards-47c20873-legacy-zalg60wr/faction.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "exit": 0,
+      "stdout": "{\n  \"contract\": \"narrative-facet/v1\",\n  \"id\": \"faction.review\",\n  \"type\": \"faction\",\n  \"metadataYaml\": \"id: faction.review\\ntype: faction\\nname: Review\\nstatus: draft\\ncanon: original\\nera: red\\ninstitution: The water board\\nconflict: Blockade\\nrelationships: [faction.water-board]\\nsource: source.log\\nextensions: {large: 9007199254740993, zero: -0}\",\n  \"body\": \"# Review\\nThe water board controls the bridge. Blockade causes thirst.\\nSee [board](../factions/water-board.md). Source: source.log, page 4.\\n\"\n}\n",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/router.ts",
+        "upgrade",
+        "/tmp/standards-47c20873-legacy-zalg60wr/faction.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "exit": 0,
+      "stdout": "{\"artifact\":\"/tmp/standards-47c20873-legacy-zalg60wr/faction.md\",\"changed\":false,\"from\":\"narrative-facet/v1\",\"to\":\"narrative-facet/v1\",\"status\":\"completed\"}\n",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/router.ts",
+        "append-note",
+        "/tmp/standards-47c20873-legacy-zalg60wr/faction.md",
+        "/tmp/standards-47c20873-legacy-zalg60wr/note.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "exit": 1,
+      "stdout": "",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\nUnversioned world facets are read-only; no identity conversion is declared.\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/router.ts",
+        "read",
+        "/tmp/standards-47c20873-legacy-zalg60wr/technology.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "exit": 0,
+      "stdout": "{\n  \"contract\": \"narrative-facet/v1\",\n  \"id\": \"technology.review\",\n  \"type\": \"technology\",\n  \"metadataYaml\": \"id: technology.review\\ntype: technology\\nname: Review\\nstatus: draft\\ncanon: original\\nera: red\\ninstitution: The water board\\nconflict: Blockade\\nrelationships: [faction.water-board]\\nsource: source.log\\nextensions: {large: 9007199254740993, zero: -0}\",\n  \"body\": \"# Review\\nThe water board controls the bridge. Blockade causes thirst.\\nSee [board](../factions/water-board.md). Source: source.log, page 4.\\n\"\n}\n",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/router.ts",
+        "upgrade",
+        "/tmp/standards-47c20873-legacy-zalg60wr/technology.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "exit": 0,
+      "stdout": "{\"artifact\":\"/tmp/standards-47c20873-legacy-zalg60wr/technology.md\",\"changed\":false,\"from\":\"narrative-facet/v1\",\"to\":\"narrative-facet/v1\",\"status\":\"completed\"}\n",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/router.ts",
+        "append-note",
+        "/tmp/standards-47c20873-legacy-zalg60wr/technology.md",
+        "/tmp/standards-47c20873-legacy-zalg60wr/note.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "exit": 1,
+      "stdout": "",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\nUnversioned world facets are read-only; no identity conversion is declared.\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/router.ts",
+        "read",
+        "/tmp/standards-47c20873-legacy-zalg60wr/history.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "exit": 0,
+      "stdout": "{\n  \"contract\": \"narrative-facet/v1\",\n  \"id\": \"history.review\",\n  \"type\": \"history\",\n  \"metadataYaml\": \"id: history.review\\ntype: history\\nname: Review\\nstatus: draft\\ncanon: original\\nera: red\\ninstitution: The water board\\nconflict: Blockade\\nrelationships: [faction.water-board]\\nsource: source.log\\nextensions: {large: 9007199254740993, zero: -0}\",\n  \"body\": \"# Review\\nThe water board controls the bridge. Blockade causes thirst.\\nSee [board](../factions/water-board.md). Source: source.log, page 4.\\n\"\n}\n",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/router.ts",
+        "upgrade",
+        "/tmp/standards-47c20873-legacy-zalg60wr/history.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "exit": 0,
+      "stdout": "{\"artifact\":\"/tmp/standards-47c20873-legacy-zalg60wr/history.md\",\"changed\":false,\"from\":\"narrative-facet/v1\",\"to\":\"narrative-facet/v1\",\"status\":\"completed\"}\n",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/router.ts",
+        "append-note",
+        "/tmp/standards-47c20873-legacy-zalg60wr/history.md",
+        "/tmp/standards-47c20873-legacy-zalg60wr/note.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "exit": 1,
+      "stdout": "",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\nUnversioned world facets are read-only; no identity conversion is declared.\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/router.ts",
+        "read",
+        "/tmp/standards-47c20873-legacy-zalg60wr/term.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "exit": 0,
+      "stdout": "{\n  \"contract\": \"narrative-facet/v1\",\n  \"id\": \"term.review\",\n  \"type\": \"term\",\n  \"metadataYaml\": \"id: term.review\\ntype: term\\nname: Review\\nstatus: draft\\ncanon: original\\nera: red\\ninstitution: The water board\\nconflict: Blockade\\nrelationships: [faction.water-board]\\nsource: source.log\\nextensions: {large: 9007199254740993, zero: -0}\",\n  \"body\": \"# Review\\nThe water board controls the bridge. Blockade causes thirst.\\nSee [board](../factions/water-board.md). Source: source.log, page 4.\\n\"\n}\n",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/router.ts",
+        "upgrade",
+        "/tmp/standards-47c20873-legacy-zalg60wr/term.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "exit": 0,
+      "stdout": "{\"artifact\":\"/tmp/standards-47c20873-legacy-zalg60wr/term.md\",\"changed\":false,\"from\":\"narrative-facet/v1\",\"to\":\"narrative-facet/v1\",\"status\":\"completed\"}\n",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/router.ts",
+        "append-note",
+        "/tmp/standards-47c20873-legacy-zalg60wr/term.md",
+        "/tmp/standards-47c20873-legacy-zalg60wr/note.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "exit": 1,
+      "stdout": "",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\nUnversioned world facets are read-only; no identity conversion is declared.\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/router.ts",
+        "read",
+        "/tmp/standards-47c20873-legacy-zalg60wr/event.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "exit": 0,
+      "stdout": "{\n  \"contract\": \"narrative-facet/v1\",\n  \"id\": \"event.review\",\n  \"type\": \"event\",\n  \"metadataYaml\": \"id: event.review\\ntype: event\\nname: Review\\nstatus: draft\\ncanon: original\\nera: red\\ninstitution: The water board\\nconflict: Blockade\\nrelationships: [faction.water-board]\\nsource: source.log\\nextensions: {large: 9007199254740993, zero: -0}\",\n  \"body\": \"# Review\\nThe water board controls the bridge. Blockade causes thirst.\\nSee [board](../factions/water-board.md). Source: source.log, page 4.\\n\"\n}\n",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/router.ts",
+        "upgrade",
+        "/tmp/standards-47c20873-legacy-zalg60wr/event.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "exit": 0,
+      "stdout": "{\"artifact\":\"/tmp/standards-47c20873-legacy-zalg60wr/event.md\",\"changed\":false,\"from\":\"narrative-facet/v1\",\"to\":\"narrative-facet/v1\",\"status\":\"completed\"}\n",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/router.ts",
+        "append-note",
+        "/tmp/standards-47c20873-legacy-zalg60wr/event.md",
+        "/tmp/standards-47c20873-legacy-zalg60wr/note.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "exit": 1,
+      "stdout": "",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\nUnversioned world facets are read-only; no identity conversion is declared.\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/router.ts",
+        "create",
+        "/tmp/standards-47c20873-legacy-zalg60wr/draft.md",
+        "/tmp/standards-47c20873-legacy-zalg60wr/locktarget.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "exit": 1,
+      "stdout": "",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\nA destination or its contract lock already exists.\n"
+    },
+    {
+      "argv": [
+        "sha256sum",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-18-manifest-coverage/artifacts/evidence/manifest-coverage/owner-requests.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "exit": 0,
+      "stdout": "0e884e1462725776b786c6e486de0bc0d949bab2e49e3e3618ca7be5a57869ae  /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-18-manifest-coverage/artifacts/evidence/manifest-coverage/owner-requests.json\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "status",
+        "--porcelain=v1"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD",
+        "HEAD^{tree}"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "exit": 0,
+      "stdout": "49ac8283dcd273f2e52e2cb72b3f8cf7179840ee\nf600be930e082f3e3c37f29794ab7585d4fe71cf\n",
+      "stderr": ""
+    }
+  ],
+  "snapshots": [
+    {
+      "label": "bound-integration-script",
+      "path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-32-world-records/artifacts/evidence/review-start-0004/integration-smoke.mjs",
+      "sha256": "9c86cc9723b2bd1a5659181b4e6cb45864502a9e1b557c6603467754e326a187",
+      "bytes": 2331,
+      "base64": "aW1wb3J0IHsgbWtkdGVtcCwgcm0gfSBmcm9tICJub2RlOmZzL3Byb21pc2VzIjsgaW1wb3J0IHsgdG1wZGlyIH0gZnJvbSAibm9kZTpvcyI7IGltcG9ydCB7IGpvaW4gfSBmcm9tICJub2RlOnBhdGgiOyBpbXBvcnQgeyBzdHJpY3QgYXMgYXNzZXJ0IH0gZnJvbSAibm9kZTphc3NlcnQiOyBjb25zdCByb290ID0gYXdhaXQgbWtkdGVtcChqb2luKHRtcGRpcigpLCAid29ybGQtaW50ZWdyYXRpb24tIikpLCBjd2QgPSBwcm9jZXNzLmN3ZCgpLCBvd25lciA9IGpvaW4oY3dkLCAibWlzZS9jb25mLmQvZGV2dG9vbHMtYWdlbnQvYnVuZGxlcy93cml0aW5nL3NraWxscy9maWN0aW9uYWwvd29ybGQtYnVpbGRlciIpLCB3b3Jrc3BhY2UgPSBqb2luKGN3ZCwgIm1pc2UvY29uZi5kL2RldnRvb2xzLWFnZW50L2J1bmRsZXMvd3JpdGluZy9za2lsbHMvZmljdGlvbmFsL25hcnJhdGl2ZS1yZXBvLXNldHVwL3NjcmlwdHMvcm91dGVyLnRzIik7IGNvbnN0IHJ1biA9IChzY3JpcHQsIGFyZ3MpID0+IHsgY29uc3QgciA9IEJ1bi5zcGF3blN5bmMoW3Byb2Nlc3MuZXhlY1BhdGgsIHNjcmlwdCwgLi4uYXJnc10sIHsgc3Rkb3V0OiAicGlwZSIsIHN0ZGVycjogInBpcGUiIH0pOyBhc3NlcnQuZXF1YWwoci5leGl0Q29kZSwgMCwgQnVmZmVyLmZyb20oci5zdGRlcnIpLnRvU3RyaW5nKCkpOyByZXR1cm4gSlNPTi5wYXJzZShCdWZmZXIuZnJvbShyLnN0ZG91dCkudG9TdHJpbmcoKSk7IH07IHRyeSB7IHJ1bih3b3Jrc3BhY2UsIFsic2V0dXAiLCByb290LCByb290XSk7IGNvbnN0IHRhcmdldCA9IGpvaW4ocm9vdCwgIndvcmxkL3BsYWNlcy9ncmF5bGluZS1kaXN0cmljdC5tZCIpLCByb3V0ZXIgPSBqb2luKG93bmVyLCAic2NyaXB0cy9yb3V0ZXIudHMiKSwgZXhhbXBsZSA9IGpvaW4ob3duZXIsICJleGFtcGxlcy9jdXJyZW50LXBsYWNlLm1kIik7IHJ1bihyb3V0ZXIsIFsiY3JlYXRlIiwgZXhhbXBsZSwgdGFyZ2V0XSk7IGNvbnN0IGJlZm9yZSA9IEJ1ZmZlci5mcm9tKGF3YWl0IEJ1bi5maWxlKHRhcmdldCkuYnl0ZXMoKSk7IGFzc2VydC5kZWVwRXF1YWwoYmVmb3JlLCBCdWZmZXIuZnJvbShhd2FpdCBCdW4uZmlsZShleGFtcGxlKS5ieXRlcygpKSk7IGNvbnN0IHJlY29yZCA9IHJ1bihyb3V0ZXIsIFsicmVhZCIsIHRhcmdldF0pOyBhc3NlcnQuZXF1YWwocmVjb3JkLmNvbnRyYWN0LCAibmFycmF0aXZlLWZhY2V0L3YxIik7IGFzc2VydC5lcXVhbChyZWNvcmQudHlwZSwgInBsYWNlIik7IGNvbnN0IHJlY29nbmlzZWQgPSBydW4od29ya3NwYWNlLCBbInJlb3BlbiIsIHJvb3QsIHJvb3RdKTsgYXNzZXJ0Lm9rKHJlY29nbmlzZWQuZmFjZXRzLnNvbWUoeCA9PiB4LnBhdGggPT09IHRhcmdldCAmJiB4LmNvbnRyYWN0ID09PSAibmFycmF0aXZlLWZhY2V0L3YxIikpOyBjb25zdCBub3RlID0gam9pbihyb290LCAiY29uc2VxdWVuY2UuanNvbiIpOyBhd2FpdCBCdW4ud3JpdGUobm90ZSwgSlNPTi5zdHJpbmdpZnkoeyBub3RlOiAiVGhlIHdhdGVyIGJvYXJkIGNsb3NlcyB0aGUgYnJpZGdlLiBTb3VyY2U6IHNvdXJjZS5pbnRlZ3JhdGlvbiwgcGFnZSA1LiDwn5yBIiB9KSk7IHJ1bihyb3V0ZXIsIFsiYXBwZW5kLW5vdGUiLCB0YXJnZXQsIG5vdGVdKTsgY29uc3QgYWZ0ZXIgPSBCdWZmZXIuZnJvbShhd2FpdCBCdW4uZmlsZSh0YXJnZXQpLmJ5dGVzKCkpOyBhc3NlcnQuZGVlcEVxdWFsKGFmdGVyLnN1YmFycmF5KDAsIGJlZm9yZS5sZW5ndGgpLCBiZWZvcmUpOyBjb25zdCB1cGRhdGVkID0gcnVuKHJvdXRlciwgWyJyZWFkIiwgdGFyZ2V0XSk7IGFzc2VydC5lcXVhbCh1cGRhdGVkLm1ldGFkYXRhWWFtbCwgcmVjb3JkLm1ldGFkYXRhWWFtbCk7IGFzc2VydC5vayh1cGRhdGVkLmJvZHkuaW5jbHVkZXMoInNvdXJjZS5pbnRlZ3JhdGlvbiwgcGFnZSA1LiDwn5yBIikpOyBjb25zdCBub29wID0gcnVuKHJvdXRlciwgWyJ1cGdyYWRlIiwgdGFyZ2V0XSk7IGFzc2VydC5lcXVhbChub29wLmNoYW5nZWQsIGZhbHNlKTsgYXNzZXJ0LmRlZXBFcXVhbChCdWZmZXIuZnJvbShhd2FpdCBCdW4uZmlsZSh0YXJnZXQpLmJ5dGVzKCkpLCBhZnRlcik7IGNvbnNvbGUubG9nKEpTT04uc3RyaW5naWZ5KHsgc3RhdHVzOiAicGFzc2VkIiwgZXhwbGljaXRfd29ya3NwYWNlX3JlY29nbml0aW9uOiB0cnVlLCBleGFjdF9jcmVhdGlvbjogdHJ1ZSwgcHJlZml4X2FuZF9tZXRhZGF0YV9wcmVzZXJ2ZWQ6IHRydWUsIHVuaWNvZGVfYW5kX3NvdXJjZV9wcmVzZXJ2ZWQ6IHRydWUsIGN1cnJlbnRfcHJlZmxpZ2h0X25vb3A6IHRydWUgfSkpOyB9IGZpbmFsbHkgeyBhd2FpdCBybShyb290LCB7IHJlY3Vyc2l2ZTogdHJ1ZSwgZm9yY2U6IHRydWUgfSk7IH0K"
+    },
+    {
+      "label": "created-current-places",
+      "path": "/tmp/standards-47c20873-00tkkscb/world/places/review.md",
+      "sha256": "846672bc34d1a825d1d2ec7647acd20f8fdafe2eb4eab39bde3992033a1b4cdc",
+      "bytes": 414,
+      "base64": "LS0tCnNjaGVtYVZlcnNpb246IG5hcnJhdGl2ZS1mYWNldC92MQppZDogcGxhY2UucmV2aWV3CnR5cGU6IHBsYWNlCm5hbWU6IFJldmlldwpzdGF0dXM6IGRyYWZ0CmNhbm9uOiBvcmlnaW5hbAplcmE6IHJlZAppbnN0aXR1dGlvbjogVGhlIHdhdGVyIGJvYXJkCmNvbmZsaWN0OiBCbG9ja2FkZQpyZWxhdGlvbnNoaXBzOiBbZmFjdGlvbi53YXRlci1ib2FyZF0Kc291cmNlOiBzb3VyY2UubG9nCmV4dGVuc2lvbnM6IHtsYXJnZTogOTAwNzE5OTI1NDc0MDk5MywgemVybzogLTB9Ci0tLQojIFJldmlldwpUaGUgd2F0ZXIgYm9hcmQgY29udHJvbHMgdGhlIGJyaWRnZS4gQmxvY2thZGUgY2F1c2VzIHRoaXJzdC4KU2VlIFtib2FyZF0oLi4vZmFjdGlvbnMvd2F0ZXItYm9hcmQubWQpLiBTb3VyY2U6IHNvdXJjZS5sb2csIHBhZ2UgNC4K"
+    },
+    {
+      "label": "created-current-technology",
+      "path": "/tmp/standards-47c20873-00tkkscb/world/technology/review.md",
+      "sha256": "7d575b8bdffcfe054ffe40b04f8e9de5ea2f5fae5737408810890e9fdc64375b",
+      "bytes": 424,
+      "base64": "LS0tCnNjaGVtYVZlcnNpb246IG5hcnJhdGl2ZS1mYWNldC92MQppZDogdGVjaG5vbG9neS5yZXZpZXcKdHlwZTogdGVjaG5vbG9neQpuYW1lOiBSZXZpZXcKc3RhdHVzOiBkcmFmdApjYW5vbjogb3JpZ2luYWwKZXJhOiByZWQKaW5zdGl0dXRpb246IFRoZSB3YXRlciBib2FyZApjb25mbGljdDogQmxvY2thZGUKcmVsYXRpb25zaGlwczogW2ZhY3Rpb24ud2F0ZXItYm9hcmRdCnNvdXJjZTogc291cmNlLmxvZwpleHRlbnNpb25zOiB7bGFyZ2U6IDkwMDcxOTkyNTQ3NDA5OTMsIHplcm86IC0wfQotLS0KIyBSZXZpZXcKVGhlIHdhdGVyIGJvYXJkIGNvbnRyb2xzIHRoZSBicmlkZ2UuIEJsb2NrYWRlIGNhdXNlcyB0aGlyc3QuClNlZSBbYm9hcmRdKC4uL2ZhY3Rpb25zL3dhdGVyLWJvYXJkLm1kKS4gU291cmNlOiBzb3VyY2UubG9nLCBwYWdlIDQuCg=="
+    },
+    {
+      "label": "created-current-history",
+      "path": "/tmp/standards-47c20873-00tkkscb/world/history/review.md",
+      "sha256": "1ee3a0c497baec7bc286649a489f2f1f8fa9237e60617b408979d0d0c3c3052b",
+      "bytes": 418,
+      "base64": "LS0tCnNjaGVtYVZlcnNpb246IG5hcnJhdGl2ZS1mYWNldC92MQppZDogaGlzdG9yeS5yZXZpZXcKdHlwZTogaGlzdG9yeQpuYW1lOiBSZXZpZXcKc3RhdHVzOiBkcmFmdApjYW5vbjogb3JpZ2luYWwKZXJhOiByZWQKaW5zdGl0dXRpb246IFRoZSB3YXRlciBib2FyZApjb25mbGljdDogQmxvY2thZGUKcmVsYXRpb25zaGlwczogW2ZhY3Rpb24ud2F0ZXItYm9hcmRdCnNvdXJjZTogc291cmNlLmxvZwpleHRlbnNpb25zOiB7bGFyZ2U6IDkwMDcxOTkyNTQ3NDA5OTMsIHplcm86IC0wfQotLS0KIyBSZXZpZXcKVGhlIHdhdGVyIGJvYXJkIGNvbnRyb2xzIHRoZSBicmlkZ2UuIEJsb2NrYWRlIGNhdXNlcyB0aGlyc3QuClNlZSBbYm9hcmRdKC4uL2ZhY3Rpb25zL3dhdGVyLWJvYXJkLm1kKS4gU291cmNlOiBzb3VyY2UubG9nLCBwYWdlIDQuCg=="
+    },
+    {
+      "label": "created-current-terms",
+      "path": "/tmp/standards-47c20873-00tkkscb/world/terms/review.md",
+      "sha256": "1f531cecc27de8def9bdeba10d456f7191b98d365376abda150074fc3f3205a5",
+      "bytes": 412,
+      "base64": "LS0tCnNjaGVtYVZlcnNpb246IG5hcnJhdGl2ZS1mYWNldC92MQppZDogdGVybS5yZXZpZXcKdHlwZTogdGVybQpuYW1lOiBSZXZpZXcKc3RhdHVzOiBkcmFmdApjYW5vbjogb3JpZ2luYWwKZXJhOiByZWQKaW5zdGl0dXRpb246IFRoZSB3YXRlciBib2FyZApjb25mbGljdDogQmxvY2thZGUKcmVsYXRpb25zaGlwczogW2ZhY3Rpb24ud2F0ZXItYm9hcmRdCnNvdXJjZTogc291cmNlLmxvZwpleHRlbnNpb25zOiB7bGFyZ2U6IDkwMDcxOTkyNTQ3NDA5OTMsIHplcm86IC0wfQotLS0KIyBSZXZpZXcKVGhlIHdhdGVyIGJvYXJkIGNvbnRyb2xzIHRoZSBicmlkZ2UuIEJsb2NrYWRlIGNhdXNlcyB0aGlyc3QuClNlZSBbYm9hcmRdKC4uL2ZhY3Rpb25zL3dhdGVyLWJvYXJkLm1kKS4gU291cmNlOiBzb3VyY2UubG9nLCBwYWdlIDQuCg=="
+    },
+    {
+      "label": "created-current-timeline",
+      "path": "/tmp/standards-47c20873-00tkkscb/timeline/review.md",
+      "sha256": "6da0b4e77874c72c8c4105f10cc83bf817a82307ca52647cccab2ca7d81d68d1",
+      "bytes": 414,
+      "base64": "LS0tCnNjaGVtYVZlcnNpb246IG5hcnJhdGl2ZS1mYWNldC92MQppZDogZXZlbnQucmV2aWV3CnR5cGU6IGV2ZW50Cm5hbWU6IFJldmlldwpzdGF0dXM6IGRyYWZ0CmNhbm9uOiBvcmlnaW5hbAplcmE6IHJlZAppbnN0aXR1dGlvbjogVGhlIHdhdGVyIGJvYXJkCmNvbmZsaWN0OiBCbG9ja2FkZQpyZWxhdGlvbnNoaXBzOiBbZmFjdGlvbi53YXRlci1ib2FyZF0Kc291cmNlOiBzb3VyY2UubG9nCmV4dGVuc2lvbnM6IHtsYXJnZTogOTAwNzE5OTI1NDc0MDk5MywgemVybzogLTB9Ci0tLQojIFJldmlldwpUaGUgd2F0ZXIgYm9hcmQgY29udHJvbHMgdGhlIGJyaWRnZS4gQmxvY2thZGUgY2F1c2VzIHRoaXJzdC4KU2VlIFtib2FyZF0oLi4vZmFjdGlvbnMvd2F0ZXItYm9hcmQubWQpLiBTb3VyY2U6IHNvdXJjZS5sb2csIHBhZ2UgNC4K"
+    },
+    {
+      "label": "created-current-factions",
+      "path": "/tmp/standards-47c20873-00tkkscb/world/factions/review.md",
+      "sha256": "33833e31b80b8d5580cfeb759385a45fde15f032ff4fc1325437610d699d19d0",
+      "bytes": 418,
+      "base64": "LS0tCnNjaGVtYVZlcnNpb246IG5hcnJhdGl2ZS1mYWNldC92MQppZDogZmFjdGlvbi5yZXZpZXcKdHlwZTogZmFjdGlvbgpuYW1lOiBSZXZpZXcKc3RhdHVzOiBkcmFmdApjYW5vbjogb3JpZ2luYWwKZXJhOiByZWQKaW5zdGl0dXRpb246IFRoZSB3YXRlciBib2FyZApjb25mbGljdDogQmxvY2thZGUKcmVsYXRpb25zaGlwczogW2ZhY3Rpb24ud2F0ZXItYm9hcmRdCnNvdXJjZTogc291cmNlLmxvZwpleHRlbnNpb25zOiB7bGFyZ2U6IDkwMDcxOTkyNTQ3NDA5OTMsIHplcm86IC0wfQotLS0KIyBSZXZpZXcKVGhlIHdhdGVyIGJvYXJkIGNvbnRyb2xzIHRoZSBicmlkZ2UuIEJsb2NrYWRlIGNhdXNlcyB0aGlyc3QuClNlZSBbYm9hcmRdKC4uL2ZhY3Rpb25zL3dhdGVyLWJvYXJkLm1kKS4gU291cmNlOiBzb3VyY2UubG9nLCBwYWdlIDQuCg=="
+    },
+    {
+      "label": "historical-before",
+      "path": "/tmp/standards-47c20873-00tkkscb/world/places/historical.md",
+      "sha256": "058516ffa9c6e4cd881979f97058f3637b1c660c93fd6e66901383499aa4f58a",
+      "bytes": 384,
+      "base64": "LS0tCmlkOiBwbGFjZS5oaXN0b3JpY2FsCnR5cGU6IHBsYWNlCm5hbWU6IFJldmlldwpzdGF0dXM6IGRyYWZ0CmNhbm9uOiBvcmlnaW5hbAplcmE6IHJlZAppbnN0aXR1dGlvbjogVGhlIHdhdGVyIGJvYXJkCmNvbmZsaWN0OiBCbG9ja2FkZQpyZWxhdGlvbnNoaXBzOiBbZmFjdGlvbi53YXRlci1ib2FyZF0Kc291cmNlOiBzb3VyY2UubG9nCmV4dGVuc2lvbnM6IHtsYXJnZTogOTAwNzE5OTI1NDc0MDk5MywgemVybzogLTB9Ci0tLQojIFJldmlldwpUaGUgd2F0ZXIgYm9hcmQgY29udHJvbHMgdGhlIGJyaWRnZS4gQmxvY2thZGUgY2F1c2VzIHRoaXJzdC4KU2VlIFtib2FyZF0oLi4vZmFjdGlvbnMvd2F0ZXItYm9hcmQubWQpLiBTb3VyY2U6IHNvdXJjZS5sb2csIHBhZ2UgNC4K"
+    },
+    {
+      "label": "historical-after",
+      "path": "/tmp/standards-47c20873-00tkkscb/world/places/historical.md",
+      "sha256": "058516ffa9c6e4cd881979f97058f3637b1c660c93fd6e66901383499aa4f58a",
+      "bytes": 384,
+      "base64": "LS0tCmlkOiBwbGFjZS5oaXN0b3JpY2FsCnR5cGU6IHBsYWNlCm5hbWU6IFJldmlldwpzdGF0dXM6IGRyYWZ0CmNhbm9uOiBvcmlnaW5hbAplcmE6IHJlZAppbnN0aXR1dGlvbjogVGhlIHdhdGVyIGJvYXJkCmNvbmZsaWN0OiBCbG9ja2FkZQpyZWxhdGlvbnNoaXBzOiBbZmFjdGlvbi53YXRlci1ib2FyZF0Kc291cmNlOiBzb3VyY2UubG9nCmV4dGVuc2lvbnM6IHtsYXJnZTogOTAwNzE5OTI1NDc0MDk5MywgemVybzogLTB9Ci0tLQojIFJldmlldwpUaGUgd2F0ZXIgYm9hcmQgY29udHJvbHMgdGhlIGJyaWRnZS4gQmxvY2thZGUgY2F1c2VzIHRoaXJzdC4KU2VlIFtib2FyZF0oLi4vZmFjdGlvbnMvd2F0ZXItYm9hcmQubWQpLiBTb3VyY2U6IHNvdXJjZS5sb2csIHBhZ2UgNC4K"
+    },
+    {
+      "label": "rich-before",
+      "path": "/tmp/standards-47c20873-00tkkscb/world/places/rich.md",
+      "sha256": "38cfbd0843e934f39b1d04a72cd6d9f43f8af63be9ae748fa5fa70544b44f2e6",
+      "bytes": 432,
+      "base64": "77u/LS0tDQpzY2hlbWFWZXJzaW9uOiBuYXJyYXRpdmUtZmFjZXQvdjENCmlkOiBwbGFjZS5yaWNoDQp0eXBlOiBwbGFjZQ0KbmFtZTogUmV2aWV3DQpzdGF0dXM6IGRyYWZ0DQpjYW5vbjogb3JpZ2luYWwNCmVyYTogcmVkDQppbnN0aXR1dGlvbjogVGhlIHdhdGVyIGJvYXJkDQpjb25mbGljdDogQmxvY2thZGUNCnJlbGF0aW9uc2hpcHM6IFtmYWN0aW9uLndhdGVyLWJvYXJkXQ0Kc291cmNlOiBzb3VyY2UubG9nDQpleHRlbnNpb25zOiB7bGFyZ2U6IDkwMDcxOTkyNTQ3NDA5OTMsIHplcm86IC0wfQ0KLS0tDQojIFJldmlldw0KVGhlIHdhdGVyIGJvYXJkIGNvbnRyb2xzIHRoZSBicmlkZ2UuIEJsb2NrYWRlIGNhdXNlcyB0aGlyc3QuDQpTZWUgW2JvYXJkXSguLi9mYWN0aW9ucy93YXRlci1ib2FyZC5tZCkuIFNvdXJjZTogc291cmNlLmxvZywgcGFnZSA0Lg0K"
+    },
+    {
+      "label": "rich-after",
+      "path": "/tmp/standards-47c20873-00tkkscb/world/places/rich.md",
+      "sha256": "5da273541810f2d92bf8deeec2919f5ca63f5f0a60771b7c474f4ad286d73302",
+      "bytes": 468,
+      "base64": "77u/LS0tDQpzY2hlbWFWZXJzaW9uOiBuYXJyYXRpdmUtZmFjZXQvdjENCmlkOiBwbGFjZS5yaWNoDQp0eXBlOiBwbGFjZQ0KbmFtZTogUmV2aWV3DQpzdGF0dXM6IGRyYWZ0DQpjYW5vbjogb3JpZ2luYWwNCmVyYTogcmVkDQppbnN0aXR1dGlvbjogVGhlIHdhdGVyIGJvYXJkDQpjb25mbGljdDogQmxvY2thZGUNCnJlbGF0aW9uc2hpcHM6IFtmYWN0aW9uLndhdGVyLWJvYXJkXQ0Kc291cmNlOiBzb3VyY2UubG9nDQpleHRlbnNpb25zOiB7bGFyZ2U6IDkwMDcxOTkyNTQ3NDA5OTMsIHplcm86IC0wfQ0KLS0tDQojIFJldmlldw0KVGhlIHdhdGVyIGJvYXJkIGNvbnRyb2xzIHRoZSBicmlkZ2UuIEJsb2NrYWRlIGNhdXNlcyB0aGlyc3QuDQpTZWUgW2JvYXJkXSguLi9mYWN0aW9ucy93YXRlci1ib2FyZC5tZCkuIFNvdXJjZTogc291cmNlLmxvZywgcGFnZSA0Lg0KDQpUaGUgYm9hcmQgb3BlbnMgdGhlIGJyaWRnZS4g8J+YgA0K"
+    },
+    {
+      "label": "unknown-before",
+      "path": "/tmp/standards-47c20873-00tkkscb/refused/unknown.md",
+      "sha256": "dae13f522895d7cea684725da431658caeb8f3519bb87185acf71c1dc228413b",
+      "bytes": 415,
+      "base64": "LS0tCnNjaGVtYVZlcnNpb246IG5hcnJhdGl2ZS1mYWNldC92OTkKaWQ6IHBsYWNlLnJldmlldwp0eXBlOiBwbGFjZQpuYW1lOiBSZXZpZXcKc3RhdHVzOiBkcmFmdApjYW5vbjogb3JpZ2luYWwKZXJhOiByZWQKaW5zdGl0dXRpb246IFRoZSB3YXRlciBib2FyZApjb25mbGljdDogQmxvY2thZGUKcmVsYXRpb25zaGlwczogW2ZhY3Rpb24ud2F0ZXItYm9hcmRdCnNvdXJjZTogc291cmNlLmxvZwpleHRlbnNpb25zOiB7bGFyZ2U6IDkwMDcxOTkyNTQ3NDA5OTMsIHplcm86IC0wfQotLS0KIyBSZXZpZXcKVGhlIHdhdGVyIGJvYXJkIGNvbnRyb2xzIHRoZSBicmlkZ2UuIEJsb2NrYWRlIGNhdXNlcyB0aGlyc3QuClNlZSBbYm9hcmRdKC4uL2ZhY3Rpb25zL3dhdGVyLWJvYXJkLm1kKS4gU291cmNlOiBzb3VyY2UubG9nLCBwYWdlIDQuCg=="
+    },
+    {
+      "label": "unknown-after",
+      "path": "/tmp/standards-47c20873-00tkkscb/refused/unknown.md",
+      "sha256": "dae13f522895d7cea684725da431658caeb8f3519bb87185acf71c1dc228413b",
+      "bytes": 415,
+      "base64": "LS0tCnNjaGVtYVZlcnNpb246IG5hcnJhdGl2ZS1mYWNldC92OTkKaWQ6IHBsYWNlLnJldmlldwp0eXBlOiBwbGFjZQpuYW1lOiBSZXZpZXcKc3RhdHVzOiBkcmFmdApjYW5vbjogb3JpZ2luYWwKZXJhOiByZWQKaW5zdGl0dXRpb246IFRoZSB3YXRlciBib2FyZApjb25mbGljdDogQmxvY2thZGUKcmVsYXRpb25zaGlwczogW2ZhY3Rpb24ud2F0ZXItYm9hcmRdCnNvdXJjZTogc291cmNlLmxvZwpleHRlbnNpb25zOiB7bGFyZ2U6IDkwMDcxOTkyNTQ3NDA5OTMsIHplcm86IC0wfQotLS0KIyBSZXZpZXcKVGhlIHdhdGVyIGJvYXJkIGNvbnRyb2xzIHRoZSBicmlkZ2UuIEJsb2NrYWRlIGNhdXNlcyB0aGlyc3QuClNlZSBbYm9hcmRdKC4uL2ZhY3Rpb25zL3dhdGVyLWJvYXJkLm1kKS4gU291cmNlOiBzb3VyY2UubG9nLCBwYWdlIDQuCg=="
+    },
+    {
+      "label": "dual-before",
+      "path": "/tmp/standards-47c20873-00tkkscb/refused/dual.md",
+      "sha256": "828d1122a3bde501beb757735cc5f0051ab2101169081dff365033c7a20ac670",
+      "bytes": 441,
+      "base64": "LS0tCnNjaGVtYVZlcnNpb246IG5hcnJhdGl2ZS1mYWNldC92MQpzY2hlbWE6IG5hcnJhdGl2ZS1mYWNldC92MQppZDogcGxhY2UucmV2aWV3CnR5cGU6IHBsYWNlCm5hbWU6IFJldmlldwpzdGF0dXM6IGRyYWZ0CmNhbm9uOiBvcmlnaW5hbAplcmE6IHJlZAppbnN0aXR1dGlvbjogVGhlIHdhdGVyIGJvYXJkCmNvbmZsaWN0OiBCbG9ja2FkZQpyZWxhdGlvbnNoaXBzOiBbZmFjdGlvbi53YXRlci1ib2FyZF0Kc291cmNlOiBzb3VyY2UubG9nCmV4dGVuc2lvbnM6IHtsYXJnZTogOTAwNzE5OTI1NDc0MDk5MywgemVybzogLTB9Ci0tLQojIFJldmlldwpUaGUgd2F0ZXIgYm9hcmQgY29udHJvbHMgdGhlIGJyaWRnZS4gQmxvY2thZGUgY2F1c2VzIHRoaXJzdC4KU2VlIFtib2FyZF0oLi4vZmFjdGlvbnMvd2F0ZXItYm9hcmQubWQpLiBTb3VyY2U6IHNvdXJjZS5sb2csIHBhZ2UgNC4K"
+    },
+    {
+      "label": "dual-after",
+      "path": "/tmp/standards-47c20873-00tkkscb/refused/dual.md",
+      "sha256": "828d1122a3bde501beb757735cc5f0051ab2101169081dff365033c7a20ac670",
+      "bytes": 441,
+      "base64": "LS0tCnNjaGVtYVZlcnNpb246IG5hcnJhdGl2ZS1mYWNldC92MQpzY2hlbWE6IG5hcnJhdGl2ZS1mYWNldC92MQppZDogcGxhY2UucmV2aWV3CnR5cGU6IHBsYWNlCm5hbWU6IFJldmlldwpzdGF0dXM6IGRyYWZ0CmNhbm9uOiBvcmlnaW5hbAplcmE6IHJlZAppbnN0aXR1dGlvbjogVGhlIHdhdGVyIGJvYXJkCmNvbmZsaWN0OiBCbG9ja2FkZQpyZWxhdGlvbnNoaXBzOiBbZmFjdGlvbi53YXRlci1ib2FyZF0Kc291cmNlOiBzb3VyY2UubG9nCmV4dGVuc2lvbnM6IHtsYXJnZTogOTAwNzE5OTI1NDc0MDk5MywgemVybzogLTB9Ci0tLQojIFJldmlldwpUaGUgd2F0ZXIgYm9hcmQgY29udHJvbHMgdGhlIGJyaWRnZS4gQmxvY2thZGUgY2F1c2VzIHRoaXJzdC4KU2VlIFtib2FyZF0oLi4vZmFjdGlvbnMvd2F0ZXItYm9hcmQubWQpLiBTb3VyY2U6IHNvdXJjZS5sb2csIHBhZ2UgNC4K"
+    },
+    {
+      "label": "null-before",
+      "path": "/tmp/standards-47c20873-00tkkscb/refused/null.md",
+      "sha256": "26bdee08f377214405182f4580bddbae56a58a4543ab8f3de3444d21126e12d6",
+      "bytes": 400,
+      "base64": "LS0tCnNjaGVtYVZlcnNpb246IG51bGwKaWQ6IHBsYWNlLnJldmlldwp0eXBlOiBwbGFjZQpuYW1lOiBSZXZpZXcKc3RhdHVzOiBkcmFmdApjYW5vbjogb3JpZ2luYWwKZXJhOiByZWQKaW5zdGl0dXRpb246IFRoZSB3YXRlciBib2FyZApjb25mbGljdDogQmxvY2thZGUKcmVsYXRpb25zaGlwczogW2ZhY3Rpb24ud2F0ZXItYm9hcmRdCnNvdXJjZTogc291cmNlLmxvZwpleHRlbnNpb25zOiB7bGFyZ2U6IDkwMDcxOTkyNTQ3NDA5OTMsIHplcm86IC0wfQotLS0KIyBSZXZpZXcKVGhlIHdhdGVyIGJvYXJkIGNvbnRyb2xzIHRoZSBicmlkZ2UuIEJsb2NrYWRlIGNhdXNlcyB0aGlyc3QuClNlZSBbYm9hcmRdKC4uL2ZhY3Rpb25zL3dhdGVyLWJvYXJkLm1kKS4gU291cmNlOiBzb3VyY2UubG9nLCBwYWdlIDQuCg=="
+    },
+    {
+      "label": "null-after",
+      "path": "/tmp/standards-47c20873-00tkkscb/refused/null.md",
+      "sha256": "26bdee08f377214405182f4580bddbae56a58a4543ab8f3de3444d21126e12d6",
+      "bytes": 400,
+      "base64": "LS0tCnNjaGVtYVZlcnNpb246IG51bGwKaWQ6IHBsYWNlLnJldmlldwp0eXBlOiBwbGFjZQpuYW1lOiBSZXZpZXcKc3RhdHVzOiBkcmFmdApjYW5vbjogb3JpZ2luYWwKZXJhOiByZWQKaW5zdGl0dXRpb246IFRoZSB3YXRlciBib2FyZApjb25mbGljdDogQmxvY2thZGUKcmVsYXRpb25zaGlwczogW2ZhY3Rpb24ud2F0ZXItYm9hcmRdCnNvdXJjZTogc291cmNlLmxvZwpleHRlbnNpb25zOiB7bGFyZ2U6IDkwMDcxOTkyNTQ3NDA5OTMsIHplcm86IC0wfQotLS0KIyBSZXZpZXcKVGhlIHdhdGVyIGJvYXJkIGNvbnRyb2xzIHRoZSBicmlkZ2UuIEJsb2NrYWRlIGNhdXNlcyB0aGlyc3QuClNlZSBbYm9hcmRdKC4uL2ZhY3Rpb25zL3dhdGVyLWJvYXJkLm1kKS4gU291cmNlOiBzb3VyY2UubG9nLCBwYWdlIDQuCg=="
+    },
+    {
+      "label": "wrong-field-before",
+      "path": "/tmp/standards-47c20873-00tkkscb/refused/wrong-field.md",
+      "sha256": "87a3ea278e6faf58e6058f8160d443db7b79d1b97e87c4c32478da28fb001fa0",
+      "bytes": 416,
+      "base64": "LS0tCmNvbnRyYWN0VmVyc2lvbjogbmFycmF0aXZlLWZhY2V0L3YxCmlkOiBwbGFjZS5yZXZpZXcKdHlwZTogcGxhY2UKbmFtZTogUmV2aWV3CnN0YXR1czogZHJhZnQKY2Fub246IG9yaWdpbmFsCmVyYTogcmVkCmluc3RpdHV0aW9uOiBUaGUgd2F0ZXIgYm9hcmQKY29uZmxpY3Q6IEJsb2NrYWRlCnJlbGF0aW9uc2hpcHM6IFtmYWN0aW9uLndhdGVyLWJvYXJkXQpzb3VyY2U6IHNvdXJjZS5sb2cKZXh0ZW5zaW9uczoge2xhcmdlOiA5MDA3MTk5MjU0NzQwOTkzLCB6ZXJvOiAtMH0KLS0tCiMgUmV2aWV3ClRoZSB3YXRlciBib2FyZCBjb250cm9scyB0aGUgYnJpZGdlLiBCbG9ja2FkZSBjYXVzZXMgdGhpcnN0LgpTZWUgW2JvYXJkXSguLi9mYWN0aW9ucy93YXRlci1ib2FyZC5tZCkuIFNvdXJjZTogc291cmNlLmxvZywgcGFnZSA0Lgo="
+    },
+    {
+      "label": "wrong-field-after",
+      "path": "/tmp/standards-47c20873-00tkkscb/refused/wrong-field.md",
+      "sha256": "87a3ea278e6faf58e6058f8160d443db7b79d1b97e87c4c32478da28fb001fa0",
+      "bytes": 416,
+      "base64": "LS0tCmNvbnRyYWN0VmVyc2lvbjogbmFycmF0aXZlLWZhY2V0L3YxCmlkOiBwbGFjZS5yZXZpZXcKdHlwZTogcGxhY2UKbmFtZTogUmV2aWV3CnN0YXR1czogZHJhZnQKY2Fub246IG9yaWdpbmFsCmVyYTogcmVkCmluc3RpdHV0aW9uOiBUaGUgd2F0ZXIgYm9hcmQKY29uZmxpY3Q6IEJsb2NrYWRlCnJlbGF0aW9uc2hpcHM6IFtmYWN0aW9uLndhdGVyLWJvYXJkXQpzb3VyY2U6IHNvdXJjZS5sb2cKZXh0ZW5zaW9uczoge2xhcmdlOiA5MDA3MTk5MjU0NzQwOTkzLCB6ZXJvOiAtMH0KLS0tCiMgUmV2aWV3ClRoZSB3YXRlciBib2FyZCBjb250cm9scyB0aGUgYnJpZGdlLiBCbG9ja2FkZSBjYXVzZXMgdGhpcnN0LgpTZWUgW2JvYXJkXSguLi9mYWN0aW9ucy93YXRlci1ib2FyZC5tZCkuIFNvdXJjZTogc291cmNlLmxvZywgcGFnZSA0Lgo="
+    },
+    {
+      "label": "invalid-utf8-before",
+      "path": "/tmp/standards-47c20873-00tkkscb/refused/invalid-utf8.md",
+      "sha256": "6ad66278be0cccedbf4f837966df90151fa79cabee9badd92f2fc6588e4b8f75",
+      "bytes": 415,
+      "base64": "/y0tLQpzY2hlbWFWZXJzaW9uOiBuYXJyYXRpdmUtZmFjZXQvdjEKaWQ6IHBsYWNlLnJldmlldwp0eXBlOiBwbGFjZQpuYW1lOiBSZXZpZXcKc3RhdHVzOiBkcmFmdApjYW5vbjogb3JpZ2luYWwKZXJhOiByZWQKaW5zdGl0dXRpb246IFRoZSB3YXRlciBib2FyZApjb25mbGljdDogQmxvY2thZGUKcmVsYXRpb25zaGlwczogW2ZhY3Rpb24ud2F0ZXItYm9hcmRdCnNvdXJjZTogc291cmNlLmxvZwpleHRlbnNpb25zOiB7bGFyZ2U6IDkwMDcxOTkyNTQ3NDA5OTMsIHplcm86IC0wfQotLS0KIyBSZXZpZXcKVGhlIHdhdGVyIGJvYXJkIGNvbnRyb2xzIHRoZSBicmlkZ2UuIEJsb2NrYWRlIGNhdXNlcyB0aGlyc3QuClNlZSBbYm9hcmRdKC4uL2ZhY3Rpb25zL3dhdGVyLWJvYXJkLm1kKS4gU291cmNlOiBzb3VyY2UubG9nLCBwYWdlIDQuCg=="
+    },
+    {
+      "label": "invalid-utf8-after",
+      "path": "/tmp/standards-47c20873-00tkkscb/refused/invalid-utf8.md",
+      "sha256": "6ad66278be0cccedbf4f837966df90151fa79cabee9badd92f2fc6588e4b8f75",
+      "bytes": 415,
+      "base64": "/y0tLQpzY2hlbWFWZXJzaW9uOiBuYXJyYXRpdmUtZmFjZXQvdjEKaWQ6IHBsYWNlLnJldmlldwp0eXBlOiBwbGFjZQpuYW1lOiBSZXZpZXcKc3RhdHVzOiBkcmFmdApjYW5vbjogb3JpZ2luYWwKZXJhOiByZWQKaW5zdGl0dXRpb246IFRoZSB3YXRlciBib2FyZApjb25mbGljdDogQmxvY2thZGUKcmVsYXRpb25zaGlwczogW2ZhY3Rpb24ud2F0ZXItYm9hcmRdCnNvdXJjZTogc291cmNlLmxvZwpleHRlbnNpb25zOiB7bGFyZ2U6IDkwMDcxOTkyNTQ3NDA5OTMsIHplcm86IC0wfQotLS0KIyBSZXZpZXcKVGhlIHdhdGVyIGJvYXJkIGNvbnRyb2xzIHRoZSBicmlkZ2UuIEJsb2NrYWRlIGNhdXNlcyB0aGlyc3QuClNlZSBbYm9hcmRdKC4uL2ZhY3Rpb25zL3dhdGVyLWJvYXJkLm1kKS4gU291cmNlOiBzb3VyY2UubG9nLCBwYWdlIDQuCg=="
+    },
+    {
+      "label": "mismatched-type-before",
+      "path": "/tmp/standards-47c20873-00tkkscb/refused/mismatched-type.md",
+      "sha256": "81d3a56fa21a8023195a7ae49f3b38d8475f1a77d1410917d3115c71e1a5f1a4",
+      "bytes": 416,
+      "base64": "LS0tCnNjaGVtYVZlcnNpb246IG5hcnJhdGl2ZS1mYWNldC92MQppZDogcGxhY2UucmV2aWV3CnR5cGU6IGhpc3RvcnkKbmFtZTogUmV2aWV3CnN0YXR1czogZHJhZnQKY2Fub246IG9yaWdpbmFsCmVyYTogcmVkCmluc3RpdHV0aW9uOiBUaGUgd2F0ZXIgYm9hcmQKY29uZmxpY3Q6IEJsb2NrYWRlCnJlbGF0aW9uc2hpcHM6IFtmYWN0aW9uLndhdGVyLWJvYXJkXQpzb3VyY2U6IHNvdXJjZS5sb2cKZXh0ZW5zaW9uczoge2xhcmdlOiA5MDA3MTk5MjU0NzQwOTkzLCB6ZXJvOiAtMH0KLS0tCiMgUmV2aWV3ClRoZSB3YXRlciBib2FyZCBjb250cm9scyB0aGUgYnJpZGdlLiBCbG9ja2FkZSBjYXVzZXMgdGhpcnN0LgpTZWUgW2JvYXJkXSguLi9mYWN0aW9ucy93YXRlci1ib2FyZC5tZCkuIFNvdXJjZTogc291cmNlLmxvZywgcGFnZSA0Lgo="
+    },
+    {
+      "label": "mismatched-type-after",
+      "path": "/tmp/standards-47c20873-00tkkscb/refused/mismatched-type.md",
+      "sha256": "81d3a56fa21a8023195a7ae49f3b38d8475f1a77d1410917d3115c71e1a5f1a4",
+      "bytes": 416,
+      "base64": "LS0tCnNjaGVtYVZlcnNpb246IG5hcnJhdGl2ZS1mYWNldC92MQppZDogcGxhY2UucmV2aWV3CnR5cGU6IGhpc3RvcnkKbmFtZTogUmV2aWV3CnN0YXR1czogZHJhZnQKY2Fub246IG9yaWdpbmFsCmVyYTogcmVkCmluc3RpdHV0aW9uOiBUaGUgd2F0ZXIgYm9hcmQKY29uZmxpY3Q6IEJsb2NrYWRlCnJlbGF0aW9uc2hpcHM6IFtmYWN0aW9uLndhdGVyLWJvYXJkXQpzb3VyY2U6IHNvdXJjZS5sb2cKZXh0ZW5zaW9uczoge2xhcmdlOiA5MDA3MTk5MjU0NzQwOTkzLCB6ZXJvOiAtMH0KLS0tCiMgUmV2aWV3ClRoZSB3YXRlciBib2FyZCBjb250cm9scyB0aGUgYnJpZGdlLiBCbG9ja2FkZSBjYXVzZXMgdGhpcnN0LgpTZWUgW2JvYXJkXSguLi9mYWN0aW9ucy93YXRlci1ib2FyZC5tZCkuIFNvdXJjZTogc291cmNlLmxvZywgcGFnZSA0Lgo="
+    },
+    {
+      "label": "immutable-before",
+      "path": "/tmp/standards-47c20873-00tkkscb/immutable.md",
+      "sha256": "98b11b8f796d96c401840e0eec1f4df7c0d296440df98c0667236a0531f4a033",
+      "bytes": 430,
+      "base64": "LS0tCnNjaGVtYVZlcnNpb246IG5hcnJhdGl2ZS1mYWNldC92MQppbW11dGFibGU6IHRydWUKaWQ6IHBsYWNlLnJldmlldwp0eXBlOiBwbGFjZQpuYW1lOiBSZXZpZXcKc3RhdHVzOiBkcmFmdApjYW5vbjogb3JpZ2luYWwKZXJhOiByZWQKaW5zdGl0dXRpb246IFRoZSB3YXRlciBib2FyZApjb25mbGljdDogQmxvY2thZGUKcmVsYXRpb25zaGlwczogW2ZhY3Rpb24ud2F0ZXItYm9hcmRdCnNvdXJjZTogc291cmNlLmxvZwpleHRlbnNpb25zOiB7bGFyZ2U6IDkwMDcxOTkyNTQ3NDA5OTMsIHplcm86IC0wfQotLS0KIyBSZXZpZXcKVGhlIHdhdGVyIGJvYXJkIGNvbnRyb2xzIHRoZSBicmlkZ2UuIEJsb2NrYWRlIGNhdXNlcyB0aGlyc3QuClNlZSBbYm9hcmRdKC4uL2ZhY3Rpb25zL3dhdGVyLWJvYXJkLm1kKS4gU291cmNlOiBzb3VyY2UubG9nLCBwYWdlIDQuCg=="
+    },
+    {
+      "label": "immutable-after",
+      "path": "/tmp/standards-47c20873-00tkkscb/immutable.md",
+      "sha256": "98b11b8f796d96c401840e0eec1f4df7c0d296440df98c0667236a0531f4a033",
+      "bytes": 430,
+      "base64": "LS0tCnNjaGVtYVZlcnNpb246IG5hcnJhdGl2ZS1mYWNldC92MQppbW11dGFibGU6IHRydWUKaWQ6IHBsYWNlLnJldmlldwp0eXBlOiBwbGFjZQpuYW1lOiBSZXZpZXcKc3RhdHVzOiBkcmFmdApjYW5vbjogb3JpZ2luYWwKZXJhOiByZWQKaW5zdGl0dXRpb246IFRoZSB3YXRlciBib2FyZApjb25mbGljdDogQmxvY2thZGUKcmVsYXRpb25zaGlwczogW2ZhY3Rpb24ud2F0ZXItYm9hcmRdCnNvdXJjZTogc291cmNlLmxvZwpleHRlbnNpb25zOiB7bGFyZ2U6IDkwMDcxOTkyNTQ3NDA5OTMsIHplcm86IC0wfQotLS0KIyBSZXZpZXcKVGhlIHdhdGVyIGJvYXJkIGNvbnRyb2xzIHRoZSBicmlkZ2UuIEJsb2NrYWRlIGNhdXNlcyB0aGlyc3QuClNlZSBbYm9hcmRdKC4uL2ZhY3Rpb25zL3dhdGVyLWJvYXJkLm1kKS4gU291cmNlOiBzb3VyY2UubG9nLCBwYWdlIDQuCg=="
+    },
+    {
+      "label": "legacy-place-before",
+      "path": "/tmp/standards-47c20873-legacy-zalg60wr/place.md",
+      "sha256": "7d8cb71e139331275efd4311b3435166bb290c7e1c0e25bdc53b1fa2be9d4fdd",
+      "bytes": 380,
+      "base64": "LS0tCmlkOiBwbGFjZS5yZXZpZXcKdHlwZTogcGxhY2UKbmFtZTogUmV2aWV3CnN0YXR1czogZHJhZnQKY2Fub246IG9yaWdpbmFsCmVyYTogcmVkCmluc3RpdHV0aW9uOiBUaGUgd2F0ZXIgYm9hcmQKY29uZmxpY3Q6IEJsb2NrYWRlCnJlbGF0aW9uc2hpcHM6IFtmYWN0aW9uLndhdGVyLWJvYXJkXQpzb3VyY2U6IHNvdXJjZS5sb2cKZXh0ZW5zaW9uczoge2xhcmdlOiA5MDA3MTk5MjU0NzQwOTkzLCB6ZXJvOiAtMH0KLS0tCiMgUmV2aWV3ClRoZSB3YXRlciBib2FyZCBjb250cm9scyB0aGUgYnJpZGdlLiBCbG9ja2FkZSBjYXVzZXMgdGhpcnN0LgpTZWUgW2JvYXJkXSguLi9mYWN0aW9ucy93YXRlci1ib2FyZC5tZCkuIFNvdXJjZTogc291cmNlLmxvZywgcGFnZSA0Lgo="
+    },
+    {
+      "label": "legacy-place-after",
+      "path": "/tmp/standards-47c20873-legacy-zalg60wr/place.md",
+      "sha256": "7d8cb71e139331275efd4311b3435166bb290c7e1c0e25bdc53b1fa2be9d4fdd",
+      "bytes": 380,
+      "base64": "LS0tCmlkOiBwbGFjZS5yZXZpZXcKdHlwZTogcGxhY2UKbmFtZTogUmV2aWV3CnN0YXR1czogZHJhZnQKY2Fub246IG9yaWdpbmFsCmVyYTogcmVkCmluc3RpdHV0aW9uOiBUaGUgd2F0ZXIgYm9hcmQKY29uZmxpY3Q6IEJsb2NrYWRlCnJlbGF0aW9uc2hpcHM6IFtmYWN0aW9uLndhdGVyLWJvYXJkXQpzb3VyY2U6IHNvdXJjZS5sb2cKZXh0ZW5zaW9uczoge2xhcmdlOiA5MDA3MTk5MjU0NzQwOTkzLCB6ZXJvOiAtMH0KLS0tCiMgUmV2aWV3ClRoZSB3YXRlciBib2FyZCBjb250cm9scyB0aGUgYnJpZGdlLiBCbG9ja2FkZSBjYXVzZXMgdGhpcnN0LgpTZWUgW2JvYXJkXSguLi9mYWN0aW9ucy93YXRlci1ib2FyZC5tZCkuIFNvdXJjZTogc291cmNlLmxvZywgcGFnZSA0Lgo="
+    },
+    {
+      "label": "legacy-faction-before",
+      "path": "/tmp/standards-47c20873-legacy-zalg60wr/faction.md",
+      "sha256": "0d3b6c7503dc24994c4fa00b2b4dbaa00470cd8dd60062d7072f9e10abb7b12e",
+      "bytes": 384,
+      "base64": "LS0tCmlkOiBmYWN0aW9uLnJldmlldwp0eXBlOiBmYWN0aW9uCm5hbWU6IFJldmlldwpzdGF0dXM6IGRyYWZ0CmNhbm9uOiBvcmlnaW5hbAplcmE6IHJlZAppbnN0aXR1dGlvbjogVGhlIHdhdGVyIGJvYXJkCmNvbmZsaWN0OiBCbG9ja2FkZQpyZWxhdGlvbnNoaXBzOiBbZmFjdGlvbi53YXRlci1ib2FyZF0Kc291cmNlOiBzb3VyY2UubG9nCmV4dGVuc2lvbnM6IHtsYXJnZTogOTAwNzE5OTI1NDc0MDk5MywgemVybzogLTB9Ci0tLQojIFJldmlldwpUaGUgd2F0ZXIgYm9hcmQgY29udHJvbHMgdGhlIGJyaWRnZS4gQmxvY2thZGUgY2F1c2VzIHRoaXJzdC4KU2VlIFtib2FyZF0oLi4vZmFjdGlvbnMvd2F0ZXItYm9hcmQubWQpLiBTb3VyY2U6IHNvdXJjZS5sb2csIHBhZ2UgNC4K"
+    },
+    {
+      "label": "legacy-faction-after",
+      "path": "/tmp/standards-47c20873-legacy-zalg60wr/faction.md",
+      "sha256": "0d3b6c7503dc24994c4fa00b2b4dbaa00470cd8dd60062d7072f9e10abb7b12e",
+      "bytes": 384,
+      "base64": "LS0tCmlkOiBmYWN0aW9uLnJldmlldwp0eXBlOiBmYWN0aW9uCm5hbWU6IFJldmlldwpzdGF0dXM6IGRyYWZ0CmNhbm9uOiBvcmlnaW5hbAplcmE6IHJlZAppbnN0aXR1dGlvbjogVGhlIHdhdGVyIGJvYXJkCmNvbmZsaWN0OiBCbG9ja2FkZQpyZWxhdGlvbnNoaXBzOiBbZmFjdGlvbi53YXRlci1ib2FyZF0Kc291cmNlOiBzb3VyY2UubG9nCmV4dGVuc2lvbnM6IHtsYXJnZTogOTAwNzE5OTI1NDc0MDk5MywgemVybzogLTB9Ci0tLQojIFJldmlldwpUaGUgd2F0ZXIgYm9hcmQgY29udHJvbHMgdGhlIGJyaWRnZS4gQmxvY2thZGUgY2F1c2VzIHRoaXJzdC4KU2VlIFtib2FyZF0oLi4vZmFjdGlvbnMvd2F0ZXItYm9hcmQubWQpLiBTb3VyY2U6IHNvdXJjZS5sb2csIHBhZ2UgNC4K"
+    },
+    {
+      "label": "legacy-technology-before",
+      "path": "/tmp/standards-47c20873-legacy-zalg60wr/technology.md",
+      "sha256": "d5639d8dae4594af68ad905200b4dedc1b48cb259ed306052953cb4197a20bad",
+      "bytes": 390,
+      "base64": "LS0tCmlkOiB0ZWNobm9sb2d5LnJldmlldwp0eXBlOiB0ZWNobm9sb2d5Cm5hbWU6IFJldmlldwpzdGF0dXM6IGRyYWZ0CmNhbm9uOiBvcmlnaW5hbAplcmE6IHJlZAppbnN0aXR1dGlvbjogVGhlIHdhdGVyIGJvYXJkCmNvbmZsaWN0OiBCbG9ja2FkZQpyZWxhdGlvbnNoaXBzOiBbZmFjdGlvbi53YXRlci1ib2FyZF0Kc291cmNlOiBzb3VyY2UubG9nCmV4dGVuc2lvbnM6IHtsYXJnZTogOTAwNzE5OTI1NDc0MDk5MywgemVybzogLTB9Ci0tLQojIFJldmlldwpUaGUgd2F0ZXIgYm9hcmQgY29udHJvbHMgdGhlIGJyaWRnZS4gQmxvY2thZGUgY2F1c2VzIHRoaXJzdC4KU2VlIFtib2FyZF0oLi4vZmFjdGlvbnMvd2F0ZXItYm9hcmQubWQpLiBTb3VyY2U6IHNvdXJjZS5sb2csIHBhZ2UgNC4K"
+    },
+    {
+      "label": "legacy-technology-after",
+      "path": "/tmp/standards-47c20873-legacy-zalg60wr/technology.md",
+      "sha256": "d5639d8dae4594af68ad905200b4dedc1b48cb259ed306052953cb4197a20bad",
+      "bytes": 390,
+      "base64": "LS0tCmlkOiB0ZWNobm9sb2d5LnJldmlldwp0eXBlOiB0ZWNobm9sb2d5Cm5hbWU6IFJldmlldwpzdGF0dXM6IGRyYWZ0CmNhbm9uOiBvcmlnaW5hbAplcmE6IHJlZAppbnN0aXR1dGlvbjogVGhlIHdhdGVyIGJvYXJkCmNvbmZsaWN0OiBCbG9ja2FkZQpyZWxhdGlvbnNoaXBzOiBbZmFjdGlvbi53YXRlci1ib2FyZF0Kc291cmNlOiBzb3VyY2UubG9nCmV4dGVuc2lvbnM6IHtsYXJnZTogOTAwNzE5OTI1NDc0MDk5MywgemVybzogLTB9Ci0tLQojIFJldmlldwpUaGUgd2F0ZXIgYm9hcmQgY29udHJvbHMgdGhlIGJyaWRnZS4gQmxvY2thZGUgY2F1c2VzIHRoaXJzdC4KU2VlIFtib2FyZF0oLi4vZmFjdGlvbnMvd2F0ZXItYm9hcmQubWQpLiBTb3VyY2U6IHNvdXJjZS5sb2csIHBhZ2UgNC4K"
+    },
+    {
+      "label": "legacy-history-before",
+      "path": "/tmp/standards-47c20873-legacy-zalg60wr/history.md",
+      "sha256": "a4b4e4fb89975dc741d52d71cd40ea0d75627d0976281e43bf42eb6b970b72a1",
+      "bytes": 384,
+      "base64": "LS0tCmlkOiBoaXN0b3J5LnJldmlldwp0eXBlOiBoaXN0b3J5Cm5hbWU6IFJldmlldwpzdGF0dXM6IGRyYWZ0CmNhbm9uOiBvcmlnaW5hbAplcmE6IHJlZAppbnN0aXR1dGlvbjogVGhlIHdhdGVyIGJvYXJkCmNvbmZsaWN0OiBCbG9ja2FkZQpyZWxhdGlvbnNoaXBzOiBbZmFjdGlvbi53YXRlci1ib2FyZF0Kc291cmNlOiBzb3VyY2UubG9nCmV4dGVuc2lvbnM6IHtsYXJnZTogOTAwNzE5OTI1NDc0MDk5MywgemVybzogLTB9Ci0tLQojIFJldmlldwpUaGUgd2F0ZXIgYm9hcmQgY29udHJvbHMgdGhlIGJyaWRnZS4gQmxvY2thZGUgY2F1c2VzIHRoaXJzdC4KU2VlIFtib2FyZF0oLi4vZmFjdGlvbnMvd2F0ZXItYm9hcmQubWQpLiBTb3VyY2U6IHNvdXJjZS5sb2csIHBhZ2UgNC4K"
+    },
+    {
+      "label": "legacy-history-after",
+      "path": "/tmp/standards-47c20873-legacy-zalg60wr/history.md",
+      "sha256": "a4b4e4fb89975dc741d52d71cd40ea0d75627d0976281e43bf42eb6b970b72a1",
+      "bytes": 384,
+      "base64": "LS0tCmlkOiBoaXN0b3J5LnJldmlldwp0eXBlOiBoaXN0b3J5Cm5hbWU6IFJldmlldwpzdGF0dXM6IGRyYWZ0CmNhbm9uOiBvcmlnaW5hbAplcmE6IHJlZAppbnN0aXR1dGlvbjogVGhlIHdhdGVyIGJvYXJkCmNvbmZsaWN0OiBCbG9ja2FkZQpyZWxhdGlvbnNoaXBzOiBbZmFjdGlvbi53YXRlci1ib2FyZF0Kc291cmNlOiBzb3VyY2UubG9nCmV4dGVuc2lvbnM6IHtsYXJnZTogOTAwNzE5OTI1NDc0MDk5MywgemVybzogLTB9Ci0tLQojIFJldmlldwpUaGUgd2F0ZXIgYm9hcmQgY29udHJvbHMgdGhlIGJyaWRnZS4gQmxvY2thZGUgY2F1c2VzIHRoaXJzdC4KU2VlIFtib2FyZF0oLi4vZmFjdGlvbnMvd2F0ZXItYm9hcmQubWQpLiBTb3VyY2U6IHNvdXJjZS5sb2csIHBhZ2UgNC4K"
+    },
+    {
+      "label": "legacy-term-before",
+      "path": "/tmp/standards-47c20873-legacy-zalg60wr/term.md",
+      "sha256": "5f9071c24658cc7ffb049c28eef8f09a0853c46ea829898491124e268bec0827",
+      "bytes": 378,
+      "base64": "LS0tCmlkOiB0ZXJtLnJldmlldwp0eXBlOiB0ZXJtCm5hbWU6IFJldmlldwpzdGF0dXM6IGRyYWZ0CmNhbm9uOiBvcmlnaW5hbAplcmE6IHJlZAppbnN0aXR1dGlvbjogVGhlIHdhdGVyIGJvYXJkCmNvbmZsaWN0OiBCbG9ja2FkZQpyZWxhdGlvbnNoaXBzOiBbZmFjdGlvbi53YXRlci1ib2FyZF0Kc291cmNlOiBzb3VyY2UubG9nCmV4dGVuc2lvbnM6IHtsYXJnZTogOTAwNzE5OTI1NDc0MDk5MywgemVybzogLTB9Ci0tLQojIFJldmlldwpUaGUgd2F0ZXIgYm9hcmQgY29udHJvbHMgdGhlIGJyaWRnZS4gQmxvY2thZGUgY2F1c2VzIHRoaXJzdC4KU2VlIFtib2FyZF0oLi4vZmFjdGlvbnMvd2F0ZXItYm9hcmQubWQpLiBTb3VyY2U6IHNvdXJjZS5sb2csIHBhZ2UgNC4K"
+    },
+    {
+      "label": "legacy-term-after",
+      "path": "/tmp/standards-47c20873-legacy-zalg60wr/term.md",
+      "sha256": "5f9071c24658cc7ffb049c28eef8f09a0853c46ea829898491124e268bec0827",
+      "bytes": 378,
+      "base64": "LS0tCmlkOiB0ZXJtLnJldmlldwp0eXBlOiB0ZXJtCm5hbWU6IFJldmlldwpzdGF0dXM6IGRyYWZ0CmNhbm9uOiBvcmlnaW5hbAplcmE6IHJlZAppbnN0aXR1dGlvbjogVGhlIHdhdGVyIGJvYXJkCmNvbmZsaWN0OiBCbG9ja2FkZQpyZWxhdGlvbnNoaXBzOiBbZmFjdGlvbi53YXRlci1ib2FyZF0Kc291cmNlOiBzb3VyY2UubG9nCmV4dGVuc2lvbnM6IHtsYXJnZTogOTAwNzE5OTI1NDc0MDk5MywgemVybzogLTB9Ci0tLQojIFJldmlldwpUaGUgd2F0ZXIgYm9hcmQgY29udHJvbHMgdGhlIGJyaWRnZS4gQmxvY2thZGUgY2F1c2VzIHRoaXJzdC4KU2VlIFtib2FyZF0oLi4vZmFjdGlvbnMvd2F0ZXItYm9hcmQubWQpLiBTb3VyY2U6IHNvdXJjZS5sb2csIHBhZ2UgNC4K"
+    },
+    {
+      "label": "legacy-event-before",
+      "path": "/tmp/standards-47c20873-legacy-zalg60wr/event.md",
+      "sha256": "0e9ccc2170ebd2a6aa9524710abe4e7983ce56eb9720bdcd2bb227c761a8cf75",
+      "bytes": 380,
+      "base64": "LS0tCmlkOiBldmVudC5yZXZpZXcKdHlwZTogZXZlbnQKbmFtZTogUmV2aWV3CnN0YXR1czogZHJhZnQKY2Fub246IG9yaWdpbmFsCmVyYTogcmVkCmluc3RpdHV0aW9uOiBUaGUgd2F0ZXIgYm9hcmQKY29uZmxpY3Q6IEJsb2NrYWRlCnJlbGF0aW9uc2hpcHM6IFtmYWN0aW9uLndhdGVyLWJvYXJkXQpzb3VyY2U6IHNvdXJjZS5sb2cKZXh0ZW5zaW9uczoge2xhcmdlOiA5MDA3MTk5MjU0NzQwOTkzLCB6ZXJvOiAtMH0KLS0tCiMgUmV2aWV3ClRoZSB3YXRlciBib2FyZCBjb250cm9scyB0aGUgYnJpZGdlLiBCbG9ja2FkZSBjYXVzZXMgdGhpcnN0LgpTZWUgW2JvYXJkXSguLi9mYWN0aW9ucy93YXRlci1ib2FyZC5tZCkuIFNvdXJjZTogc291cmNlLmxvZywgcGFnZSA0Lgo="
+    },
+    {
+      "label": "legacy-event-after",
+      "path": "/tmp/standards-47c20873-legacy-zalg60wr/event.md",
+      "sha256": "0e9ccc2170ebd2a6aa9524710abe4e7983ce56eb9720bdcd2bb227c761a8cf75",
+      "bytes": 380,
+      "base64": "LS0tCmlkOiBldmVudC5yZXZpZXcKdHlwZTogZXZlbnQKbmFtZTogUmV2aWV3CnN0YXR1czogZHJhZnQKY2Fub246IG9yaWdpbmFsCmVyYTogcmVkCmluc3RpdHV0aW9uOiBUaGUgd2F0ZXIgYm9hcmQKY29uZmxpY3Q6IEJsb2NrYWRlCnJlbGF0aW9uc2hpcHM6IFtmYWN0aW9uLndhdGVyLWJvYXJkXQpzb3VyY2U6IHNvdXJjZS5sb2cKZXh0ZW5zaW9uczoge2xhcmdlOiA5MDA3MTk5MjU0NzQwOTkzLCB6ZXJvOiAtMH0KLS0tCiMgUmV2aWV3ClRoZSB3YXRlciBib2FyZCBjb250cm9scyB0aGUgYnJpZGdlLiBCbG9ja2FkZSBjYXVzZXMgdGhpcnN0LgpTZWUgW2JvYXJkXSguLi9mYWN0aW9ucy93YXRlci1ib2FyZC5tZCkuIFNvdXJjZTogc291cmNlLmxvZywgcGFnZSA0Lgo="
+    }
+  ],
+  "invariants": [
+    {
+      "check": 0,
+      "expected_exit": 0,
+      "passed": true
+    },
+    {
+      "check": 1,
+      "expected_exit": 0,
+      "passed": true
+    },
+    {
+      "check": 2,
+      "expected_exit": 0,
+      "passed": true
+    },
+    {
+      "check": 3,
+      "expected_exit": 0,
+      "passed": true
+    },
+    {
+      "check": 4,
+      "expected_exit": 0,
+      "passed": true
+    },
+    {
+      "check": 5,
+      "expected_exit": 0,
+      "passed": true
+    },
+    {
+      "check": 6,
+      "expected_exit": 0,
+      "passed": true
+    },
+    {
+      "check": 7,
+      "expected_exit": 0,
+      "passed": true
+    },
+    {
+      "check": 8,
+      "expected_exit": 0,
+      "passed": true
+    },
+    {
+      "invariant": "created exact bytes places",
+      "passed": true
+    },
+    {
+      "check": 9,
+      "expected_exit": 0,
+      "passed": true
+    },
+    {
+      "invariant": "created exact bytes technology",
+      "passed": true
+    },
+    {
+      "check": 10,
+      "expected_exit": 0,
+      "passed": true
+    },
+    {
+      "invariant": "created exact bytes history",
+      "passed": true
+    },
+    {
+      "check": 11,
+      "expected_exit": 0,
+      "passed": true
+    },
+    {
+      "invariant": "created exact bytes terms",
+      "passed": true
+    },
+    {
+      "check": 12,
+      "expected_exit": 0,
+      "passed": true
+    },
+    {
+      "invariant": "created exact bytes timeline",
+      "passed": true
+    },
+    {
+      "check": 13,
+      "expected_exit": 0,
+      "passed": true
+    },
+    {
+      "invariant": "created exact bytes factions",
+      "passed": true
+    },
+    {
+      "check": 14,
+      "expected_exit": 0,
+      "passed": true
+    },
+    {
+      "check": 15,
+      "expected_exit": 0,
+      "passed": true
+    },
+    {
+      "invariant": "all six created facets and historical are actually recognized",
+      "passed": true
+    },
+    {
+      "invariant": "ordinary lore is exempt",
+      "passed": true
+    },
+    {
+      "check": 16,
+      "expected_exit": 0,
+      "passed": true
+    },
+    {
+      "check": 17,
+      "expected_exit": 0,
+      "passed": true
+    },
+    {
+      "check": 18,
+      "expected_exit": 1,
+      "passed": true
+    },
+    {
+      "check": 19,
+      "expected_exit": 1,
+      "passed": true
+    },
+    {
+      "invariant": "historical exact no-op and refusals preserve bytes",
+      "passed": true
+    },
+    {
+      "check": 20,
+      "expected_exit": 0,
+      "passed": true
+    },
+    {
+      "check": 21,
+      "expected_exit": 0,
+      "passed": true
+    },
+    {
+      "invariant": "append retains original complete bytes and CRLF",
+      "passed": true
+    },
+    {
+      "check": 22,
+      "expected_exit": 1,
+      "passed": true
+    },
+    {
+      "invariant": "malformed Unicode request preserves bytes",
+      "passed": true
+    },
+    {
+      "check": 23,
+      "expected_exit": 1,
+      "passed": true
+    },
+    {
+      "check": 24,
+      "expected_exit": 1,
+      "passed": true
+    },
+    {
+      "check": 25,
+      "expected_exit": 1,
+      "passed": true
+    },
+    {
+      "invariant": "unknown no mutation",
+      "passed": true
+    },
+    {
+      "check": 26,
+      "expected_exit": 1,
+      "passed": true
+    },
+    {
+      "check": 27,
+      "expected_exit": 1,
+      "passed": true
+    },
+    {
+      "check": 28,
+      "expected_exit": 1,
+      "passed": true
+    },
+    {
+      "invariant": "dual no mutation",
+      "passed": true
+    },
+    {
+      "check": 29,
+      "expected_exit": 1,
+      "passed": true
+    },
+    {
+      "check": 30,
+      "expected_exit": 1,
+      "passed": true
+    },
+    {
+      "check": 31,
+      "expected_exit": 1,
+      "passed": true
+    },
+    {
+      "invariant": "null no mutation",
+      "passed": true
+    },
+    {
+      "check": 32,
+      "expected_exit": 1,
+      "passed": true
+    },
+    {
+      "check": 33,
+      "expected_exit": 1,
+      "passed": true
+    },
+    {
+      "check": 34,
+      "expected_exit": 1,
+      "passed": true
+    },
+    {
+      "invariant": "wrong-field no mutation",
+      "passed": true
+    },
+    {
+      "check": 35,
+      "expected_exit": 1,
+      "passed": true
+    },
+    {
+      "check": 36,
+      "expected_exit": 1,
+      "passed": true
+    },
+    {
+      "check": 37,
+      "expected_exit": 1,
+      "passed": true
+    },
+    {
+      "invariant": "invalid-utf8 no mutation",
+      "passed": true
+    },
+    {
+      "check": 38,
+      "expected_exit": 1,
+      "passed": true
+    },
+    {
+      "check": 39,
+      "expected_exit": 1,
+      "passed": true
+    },
+    {
+      "check": 40,
+      "expected_exit": 1,
+      "passed": true
+    },
+    {
+      "invariant": "mismatched-type no mutation",
+      "passed": true
+    },
+    {
+      "check": 41,
+      "expected_exit": 1,
+      "passed": true
+    },
+    {
+      "invariant": "immutable unchanged",
+      "passed": true
+    },
+    {
+      "check": 42,
+      "expected_exit": 1,
+      "passed": true
+    },
+    {
+      "invariant": "protected record unchanged",
+      "passed": true
+    },
+    {
+      "check": 43,
+      "expected_exit": 1,
+      "passed": true
+    },
+    {
+      "invariant": "bad-input preflight has no first write",
+      "passed": true
+    },
+    {
+      "check": 44,
+      "expected_exit": 1,
+      "passed": true
+    },
+    {
+      "invariant": "missing-parent preflight has no first write",
+      "passed": true
+    },
+    {
+      "check": 45,
+      "expected_exit": 1,
+      "passed": true
+    },
+    {
+      "invariant": "occupied preflight has no first write",
+      "passed": true
+    },
+    {
+      "check": 46,
+      "expected_exit": 1,
+      "passed": true
+    },
+    {
+      "invariant": "duplicate-id preflight has no first write",
+      "passed": true
+    },
+    {
+      "check": 47,
+      "expected_exit": 1,
+      "passed": true
+    },
+    {
+      "invariant": "overlap preflight has no first write",
+      "passed": true
+    },
+    {
+      "check": 48,
+      "expected_exit": 0,
+      "passed": true
+    },
+    {
+      "invariant": "current upgrade no-op",
+      "passed": true
+    },
+    {
+      "invariant": "owned fixture removed",
+      "passed": true
+    },
+    {
+      "check": 49,
+      "expected_exit": 0,
+      "passed": true
+    },
+    {
+      "check": 50,
+      "expected_exit": 0,
+      "passed": true
+    },
+    {
+      "check": 51,
+      "expected_exit": 0,
+      "passed": true
+    },
+    {
+      "check": 52,
+      "expected_exit": 1,
+      "passed": true
+    },
+    {
+      "invariant": "legacy place upgrade explicitly unchanged",
+      "passed": true
+    },
+    {
+      "invariant": "legacy place bytes preserved",
+      "passed": true
+    },
+    {
+      "check": 53,
+      "expected_exit": 0,
+      "passed": true
+    },
+    {
+      "check": 54,
+      "expected_exit": 0,
+      "passed": true
+    },
+    {
+      "check": 55,
+      "expected_exit": 1,
+      "passed": true
+    },
+    {
+      "invariant": "legacy faction upgrade explicitly unchanged",
+      "passed": true
+    },
+    {
+      "invariant": "legacy faction bytes preserved",
+      "passed": true
+    },
+    {
+      "check": 56,
+      "expected_exit": 0,
+      "passed": true
+    },
+    {
+      "check": 57,
+      "expected_exit": 0,
+      "passed": true
+    },
+    {
+      "check": 58,
+      "expected_exit": 1,
+      "passed": true
+    },
+    {
+      "invariant": "legacy technology upgrade explicitly unchanged",
+      "passed": true
+    },
+    {
+      "invariant": "legacy technology bytes preserved",
+      "passed": true
+    },
+    {
+      "check": 59,
+      "expected_exit": 0,
+      "passed": true
+    },
+    {
+      "check": 60,
+      "expected_exit": 0,
+      "passed": true
+    },
+    {
+      "check": 61,
+      "expected_exit": 1,
+      "passed": true
+    },
+    {
+      "invariant": "legacy history upgrade explicitly unchanged",
+      "passed": true
+    },
+    {
+      "invariant": "legacy history bytes preserved",
+      "passed": true
+    },
+    {
+      "check": 62,
+      "expected_exit": 0,
+      "passed": true
+    },
+    {
+      "check": 63,
+      "expected_exit": 0,
+      "passed": true
+    },
+    {
+      "check": 64,
+      "expected_exit": 1,
+      "passed": true
+    },
+    {
+      "invariant": "legacy term upgrade explicitly unchanged",
+      "passed": true
+    },
+    {
+      "invariant": "legacy term bytes preserved",
+      "passed": true
+    },
+    {
+      "check": 65,
+      "expected_exit": 0,
+      "passed": true
+    },
+    {
+      "check": 66,
+      "expected_exit": 0,
+      "passed": true
+    },
+    {
+      "check": 67,
+      "expected_exit": 1,
+      "passed": true
+    },
+    {
+      "invariant": "legacy event upgrade explicitly unchanged",
+      "passed": true
+    },
+    {
+      "invariant": "legacy event bytes preserved",
+      "passed": true
+    },
+    {
+      "check": 68,
+      "expected_exit": 1,
+      "passed": true
+    },
+    {
+      "invariant": "occupied destination lock prevents first write",
+      "passed": true
+    },
+    {
+      "invariant": "additional fixture removed",
+      "passed": true
+    },
+    {
+      "check": 69,
+      "expected_exit": 0,
+      "passed": true
+    },
+    {
+      "check": 70,
+      "expected_exit": 0,
+      "passed": true
+    },
+    {
+      "check": 71,
+      "expected_exit": 0,
+      "passed": true
+    },
+    {
+      "invariant": "source clean at exit",
+      "passed": true
+    },
+    {
+      "invariant": "source frozen at exit",
+      "passed": true
+    }
+  ],
+  "resources": {
+    "finite_command_processes": "Completed synchronously; no retained process handles.",
+    "services_started": [],
+    "lsp_services_started": [],
+    "temporary_fixtures": "Both explicitly owned /tmp/standards-47c20873-* fixture directories removed. The owned mq lock file was removed.",
+    "agent_cleanup": "Owned agent lifecycle remains with review lead."
+  },
+  "limits": [
+    "No build, TypeScript compiler, formatter, or LSP diagnostics were run. Runtime owning commands and the supplied tests were exercised.",
+    "No runtime disk-failure injection or adversarial concurrent-writer scenario was run. Multi-file creation is explicitly documented as non-transactional."
+  ]
+}

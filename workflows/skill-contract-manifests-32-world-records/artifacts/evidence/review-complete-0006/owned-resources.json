@@ -1,0 +1,390 @@
+{
+  "lead_before": {
+    "run_id": "eac326bc-450a-4025-bed4-34e9da26bccc",
+    "exit_code": 1,
+    "stderr": "",
+    "schemaVersion": "muxer-resource-report/v2",
+    "manifest": {
+      "schemaVersion": "muxer-run/v2",
+      "runId": "eac326bc-450a-4025-bed4-34e9da26bccc",
+      "muxer": "herdr-app",
+      "agent": "omp",
+      "target": "t3qr",
+      "createdAt": "2026-12-03T23:50:24.433Z",
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "operationId": "eac326bc-450a-4025-bed4-34e9da26bccc"
+    },
+    "resources": {
+      "schemaVersion": "muxer-resources/v2",
+      "runId": "eac326bc-450a-4025-bed4-34e9da26bccc",
+      "observedAt": "2026-12-04T00:05:19.469Z",
+      "processes": [
+        {
+          "pid": 291059,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "43090102",
+          "command": "omp",
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+          "state": "running"
+        },
+        {
+          "pid": 302034,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "43096636",
+          "command": "omp",
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+          "state": "running"
+        },
+        {
+          "pid": 321197,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "43105524",
+          "command": "bun",
+          "parentPid": 291059,
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+          "state": "stopped"
+        },
+        {
+          "pid": 333715,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "43111226",
+          "command": "omp daemon brok",
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+          "state": "running"
+        },
+        {
+          "pid": 333742,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "43111232",
+          "command": "omp",
+          "parentPid": 333715,
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+          "state": "stopped"
+        },
+        {
+          "pid": 345334,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "43119281",
+          "command": "bun",
+          "parentPid": 291059,
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+          "state": "stopped"
+        },
+        {
+          "pid": 345335,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "43119281",
+          "command": "bun",
+          "parentPid": 291059,
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+          "state": "stopped"
+        },
+        {
+          "pid": 345555,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "43119360",
+          "command": "hc",
+          "parentPid": 345334,
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+          "state": "stopped"
+        },
+        {
+          "pid": 345556,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "43119360",
+          "command": "hc",
+          "parentPid": 345335,
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+          "state": "stopped"
+        },
+        {
+          "pid": 349501,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "43124309",
+          "command": "bun",
+          "parentPid": 302034,
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+          "state": "stopped"
+        },
+        {
+          "pid": 353953,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "43148152",
+          "command": "bun",
+          "parentPid": 302034,
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+          "state": "stopped"
+        }
+      ],
+      "shutdown": "pending"
+    }
+  },
+  "acknowledgement": {
+    "schemaVersion": "result-delivery/v2",
+    "kind": "acknowledgement",
+    "runId": "eac326bc-450a-4025-bed4-34e9da26bccc",
+    "operationId": "eac326bc-450a-4025-bed4-34e9da26bccc",
+    "sha256": "57c9c5afcf3833dc2e2a322a64cf55085ce60e74772b664d01fb55ee7186db00",
+    "ref": "file:///var/home/zenobius/.local/state/result-delivery/runs/eac326bc-450a-4025-bed4-34e9da26bccc/result.json",
+    "resultSchema": "worktree-receipt/v4"
+  },
+  "normal_close": {
+    "argv": [
+      "hc",
+      "kill",
+      "t3qr"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "stdout": "{\"address\":\"t3qr\",\"argv\":[\"/usr/bin/zsh\",\"-ic\",\"\\\"$@\\\"; exec \\\"$0\\\" -i\",\"/usr/bin/zsh\",\"env\",\"MUXER_SUBAGENT_DEPTH=1\",\"XDG_STATE_HOME=/home/zenobius/.local/state\",\"RESULT_DELIVERY_CONTEXT=/var/home/zenobius/.local/state/result-delivery/runs/eac326bc-450a-4025-bed4-34e9da26bccc/context.json\",\"MUXER_SUBAGENT_RUN_ID=eac326bc-450a-4025-bed4-34e9da26bccc\",\"MUXER_SUBAGENT_ROLE=child\",\"omp\",\"--\",\"@/home/zenobius/.local/state/muxer-subagents/runs/eac326bc-450a-4025-bed4-34e9da26bccc/prompt.md\"],\"cols\":120,\"created_ms\":1796341824449,\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records\",\"die_with_parent\":false,\"exit_code\":1,\"finished_ms\":1796342719944,\"identity\":\"ghostty 1.3.2-dev\",\"keep\":true,\"labels\":{\"herdr.seen\":\"0\",\"herdr.space\":\"spca72ab0cec071689e0c803a13da9de7d\",\"herdr.tab\":\"tbffbc28985db90bfc04113363bb894fdf\",\"where\":\"feature-skill-contract-manifests-32-world-records / skill-contract-manifests-32-world-records · review\"},\"name\":null,\"notify\":true,\"parent\":null,\"pid\":290107,\"reason\":\"killed\",\"reported\":true,\"rm\":false,\"rows\":40,\"screen\":\"exact\",\"signal\":null,\"state\":\"finished\",\"status\":null,\"status_ms\":1796342719944,\"template\":null,\"title\":\"π > 🌍 WORLD: Review world record contracts\",\"turn\":1}\n",
+    "stderr": "",
+    "exit_code": 0
+  },
+  "pane_removal": {
+    "argv": [
+      "hc",
+      "rm",
+      "t3qr"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "stdout": "{\"removed\":\"t3qr\"}\n",
+    "stderr": "",
+    "exit_code": 0
+  },
+  "lead_after": {
+    "run_id": "eac326bc-450a-4025-bed4-34e9da26bccc",
+    "exit_code": 0,
+    "stderr": "",
+    "schemaVersion": "muxer-resource-report/v2",
+    "manifest": {
+      "schemaVersion": "muxer-run/v2",
+      "runId": "eac326bc-450a-4025-bed4-34e9da26bccc",
+      "muxer": "herdr-app",
+      "agent": "omp",
+      "target": "t3qr",
+      "createdAt": "2026-12-03T23:50:24.433Z",
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+      "operationId": "eac326bc-450a-4025-bed4-34e9da26bccc"
+    },
+    "resources": {
+      "schemaVersion": "muxer-resources/v2",
+      "runId": "eac326bc-450a-4025-bed4-34e9da26bccc",
+      "observedAt": "2026-12-04T00:07:27.251Z",
+      "processes": [
+        {
+          "pid": 291059,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "43090102",
+          "command": "omp",
+          "parentPid": 290107,
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+          "state": "stopped"
+        },
+        {
+          "pid": 302034,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "43096636",
+          "command": "omp",
+          "parentPid": 291059,
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+          "state": "stopped"
+        },
+        {
+          "pid": 321197,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "43105524",
+          "command": "bun",
+          "parentPid": 291059,
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+          "state": "stopped"
+        },
+        {
+          "pid": 333715,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "43111226",
+          "command": "omp daemon brok",
+          "parentPid": 291059,
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+          "state": "stopped"
+        },
+        {
+          "pid": 333742,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "43111232",
+          "command": "omp",
+          "parentPid": 333715,
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+          "state": "stopped"
+        },
+        {
+          "pid": 345334,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "43119281",
+          "command": "bun",
+          "parentPid": 291059,
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+          "state": "stopped"
+        },
+        {
+          "pid": 345335,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "43119281",
+          "command": "bun",
+          "parentPid": 291059,
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+          "state": "stopped"
+        },
+        {
+          "pid": 345555,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "43119360",
+          "command": "hc",
+          "parentPid": 345334,
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+          "state": "stopped"
+        },
+        {
+          "pid": 345556,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "43119360",
+          "command": "hc",
+          "parentPid": 345335,
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+          "state": "stopped"
+        },
+        {
+          "pid": 349501,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "43124309",
+          "command": "bun",
+          "parentPid": 302034,
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+          "state": "stopped"
+        },
+        {
+          "pid": 353953,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "43148152",
+          "command": "bun",
+          "parentPid": 302034,
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+          "state": "stopped"
+        }
+      ],
+      "shutdown": "confirmed"
+    }
+  },
+  "axes": [
+    {
+      "run_id": "47c20873-41e6-4892-b074-e4653db6453d",
+      "exit_code": 0,
+      "stderr": "",
+      "schemaVersion": "muxer-resource-report/v2",
+      "manifest": {
+        "schemaVersion": "muxer-run/v2",
+        "runId": "47c20873-41e6-4892-b074-e4653db6453d",
+        "muxer": "herdr-app",
+        "agent": "omp",
+        "target": "t3qt",
+        "createdAt": "2026-12-03T23:51:46.550Z",
+        "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+        "operationId": "47c20873-41e6-4892-b074-e4653db6453d",
+        "parentRunId": "eac326bc-450a-4025-bed4-34e9da26bccc"
+      },
+      "resources": {
+        "schemaVersion": "muxer-resources/v2",
+        "runId": "47c20873-41e6-4892-b074-e4653db6453d",
+        "observedAt": "2026-12-04T00:06:14.027Z",
+        "processes": [
+          {
+            "pid": 305209,
+            "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+            "startTicks": "43098319",
+            "command": "omp",
+            "parentPid": 304319,
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+            "state": "stopped"
+          },
+          {
+            "pid": 319988,
+            "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+            "startTicks": "43105073",
+            "command": "python",
+            "parentPid": 305209,
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+            "state": "stopped"
+          }
+        ],
+        "shutdown": "confirmed"
+      }
+    },
+    {
+      "run_id": "95c490b0-bf0d-4e03-a58f-cde018b58feb",
+      "exit_code": 0,
+      "stderr": "",
+      "schemaVersion": "muxer-resource-report/v2",
+      "manifest": {
+        "schemaVersion": "muxer-run/v2",
+        "runId": "95c490b0-bf0d-4e03-a58f-cde018b58feb",
+        "muxer": "herdr-app",
+        "agent": "omp",
+        "target": "t3qs",
+        "createdAt": "2026-12-03T23:51:46.550Z",
+        "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+        "operationId": "95c490b0-bf0d-4e03-a58f-cde018b58feb",
+        "parentRunId": "eac326bc-450a-4025-bed4-34e9da26bccc"
+      },
+      "resources": {
+        "schemaVersion": "muxer-resources/v2",
+        "runId": "95c490b0-bf0d-4e03-a58f-cde018b58feb",
+        "observedAt": "2026-12-04T00:06:14.502Z",
+        "processes": [
+          {
+            "pid": 305129,
+            "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+            "startTicks": "43098314",
+            "command": "omp",
+            "parentPid": 304309,
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+            "state": "stopped"
+          },
+          {
+            "pid": 334414,
+            "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+            "startTicks": "43111581",
+            "command": "python",
+            "parentPid": 305129,
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+            "state": "stopped"
+          },
+          {
+            "pid": 345496,
+            "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+            "startTicks": "43119330",
+            "command": "mise",
+            "parentPid": 334414,
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+            "state": "stopped"
+          },
+          {
+            "pid": 349816,
+            "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+            "startTicks": "43124480",
+            "command": "mise",
+            "parentPid": 334414,
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-32-world-records",
+            "state": "stopped"
+          }
+        ],
+        "shutdown": "confirmed"
+      }
+    }
+  ],
+  "broker_exit": {
+    "kind": "artifact",
+    "ref": "artifacts/evidence/review-complete-0006/broker-natural-exit.json",
+    "sha256": "9fbde0da0670dc228362e29176ea51acdaf8142a36d308892801927067bd617e",
+    "bytes": 351,
+    "media_type": "application/json"
+  },
+  "raw_signals_sent": false
+}

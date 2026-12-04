@@ -1,0 +1,20 @@
+{
+  "axis": "Standards",
+  "checks_ref": {
+    "bytes": 163545,
+    "kind": "artifact",
+    "media_type": "application/json",
+    "ref": "artifacts/evidence/review-0005/Standards-checks.json",
+    "sha256": "d2d93828687e76b33d039e6a0391d445add7778d5388701058b81ad7accad69e"
+  },
+  "findings": [],
+  "limits": [
+    "No build, TypeScript compiler, formatter, or LSP diagnostics were run. Runtime owning commands and the supplied tests were exercised.",
+    "No runtime disk-failure injection or adversarial concurrent-writer scenario was run. Multi-file creation is explicitly documented as non-transactional."
+  ],
+  "report": "No blocking standards defects or actionable baseline smells found. All six original acceptance criteria were reviewed against the canonical ticket and initiative, AGENTS.md, domain guidance, owner guidance, and the unchanged narrative workspace consumer. The indexed Pi Ink ADR does not apply to world records.\n\nThe original owner request checksum matches its recovery assessment. The source-bound pre-adoption world guidance documents the same unversioned common facet fields. The implementation references the existing narrative-facet/v1 definition and shared safe-upgrade owner. Production and acceptance remain separate declarations. No competing package envelope or shared-owner edit was introduced.\n\nAll four supplied exact checks passed: nine tests with 126 assertions, the checksum-bound integration scenario, historical example reading, and public manifest validation. Independent operations created all six current world types and confirmed actual facets[].path/contract recognition through unchanged workspace reopen. All six unversioned types passed reading and exact no-change upgrade; append was refused without byte changes.\n\nAdditional checks confirmed BOM, CRLF, unsafe-integer lexemes, institutions, conflicts, relationships, source references, authored lore, and valid supplementary Unicode preservation. Unknown, dual, null, wrong-field, mismatched-type, malformed UTF-8, malformed Unicode requests, immutable records, and evidence paths were refused without persisted changes. Invalid package inputs, missing parents, occupied destinations, duplicate IDs, overlapping destinations, and occupied locks failed before creation. Ordinary lore and opaque assets remained exempt.\n\nEvidence records 72 complete command results, byte snapshots, and 114 passing exit/status/content invariants. Source commit/tree and clean status matched at entry and exit. Owned temporary fixtures were removed. No service or LSP process was started.",
+  "review_base_commit": "3c14ccc06a0058d7b4f75011fe4bc58204b321a8",
+  "schemaVersion": "code-review-axis/v1",
+  "source_commit": "49ac8283dcd273f2e52e2cb72b3f8cf7179840ee",
+  "source_tree": "f600be930e082f3e3c37f29794ab7585d4fe71cf"
+}

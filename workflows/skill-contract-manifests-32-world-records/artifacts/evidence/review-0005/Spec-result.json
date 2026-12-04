@@ -1,0 +1,21 @@
+{
+  "axis": "Spec",
+  "checks_ref": {
+    "bytes": 243089,
+    "kind": "artifact",
+    "media_type": "application/json",
+    "ref": "workflows/skill-contract-manifests-32-world-records/artifacts/evidence/review-0005/Spec-checks.json",
+    "sha256": "ea481a106f703629dd2330cda749dbd9372006b1086ad35c0abc2fde2780ca71"
+  },
+  "findings": [],
+  "limits": [
+    "No build, static type check or LSP session was run. Required scoped tests and actual CLI operations passed.",
+    "Runtime-I/O rollback fault injection was not performed; creation documents nontransactional runtime-I/O failure limits.",
+    "mise reports the pre-existing undefined DOTFILE_REPO_ROOT warning; commands still completed with their recorded results."
+  ],
+  "report": "No Spec findings. All six original acceptance criteria are satisfied. The source-bound owner-request-15 evidence and original producer guidance support the shared narrative-facet/v1 boundary. Production and acceptance declarations independently resolve through the public manifest validator to narrative-repo-setup. No competing world or package contract was added. Independent actual operations created, read and appended all six world types. The unchanged workspace consumer explicitly returned all current and historical facet paths with their contract; prose and opaque assets stayed exempt. Historical append refused, while accepted-family upgrade returned changed:false and preserved exact bytes. Unknown, dual, null and malformed identities, unsupported owners, malformed UTF-8, malformed Unicode notes, immutable records and unsafe requests refused without mutation. Creation preflight rejected bad later inputs, duplicate IDs, normalized or aliased duplicate destinations, occupied and locked destinations, missing parents and protected paths before writing. BOM, CRLF, numeric YAML lexemes, supplementary Unicode, institutions, conflicts, relationships, sources and lore survived exact-byte checks. Required integration checks passed: nine scoped tests, checksum-bound integration smoke, historical example read and public manifest validation. Independent evidence contains 90 commands and 74 passing assertions. Frozen source remained clean and exact. All owned temporary fixtures were removed; no persistent service was started.",
+  "review_base_commit": "3c14ccc06a0058d7b4f75011fe4bc58204b321a8",
+  "schemaVersion": "code-review-axis/v1",
+  "source_commit": "49ac8283dcd273f2e52e2cb72b3f8cf7179840ee",
+  "source_tree": "f600be930e082f3e3c37f29794ab7585d4fe71cf"
+}
