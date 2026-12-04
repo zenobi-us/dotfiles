@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "mise",
+    "exec",
+    "--",
+    "bun",
+    "--install=fallback",
+    "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/scripts/router.ts",
+    "read",
+    "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/examples/approved-change.json"
+  ],
+  "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-90bfb896-23cb-4839-a477-cf55266d2e8d",
+  "exit_code": 0,
+  "output": "{\n  \"schemaVersion\": \"continuity-approved-change/v1\",\n  \"review\": {\n    \"path\": \"review.json\",\n    \"sha256\": \"d12b2c97f014fc63ea9027975891440d0e4b26d2247b3456fb16fbee3af02c6f\"\n  },\n  \"finding\": 0,\n  \"authority\": \"Story owner\",\n  \"decision\": \"Fixture owner approves recording explanation\",\n  \"chronology\": \"Death and appearance dates remain unchanged.\",\n  \"correction\": \"Identify the appearance as a recording.\",\n  \"changes\": [\n    {\n      \"before\": {\n        \"path\": \"story.md\",\n        \"sha256\": \"445636268023d55ed5fd8341c3c8d954e0fb6c10b2b71f0e2ffdf84e351e305f\"\n      },\n      \"after\": {\n        \"path\": \"after.md\",\n        \"sha256\": \"42b10491592113fe522076640aa25fbf5bbf744ae33cd15d05a3697ad1b4f89b\"\n      }\n    }\n  ]\n}\n",
+  "source_commit": "1432709bf6c6de92926eaa4de5a41b1d4fc6a3cc",
+  "source_tree": "2220037813baa703e46af2fc713a5c10d6f2bc3b"
+}

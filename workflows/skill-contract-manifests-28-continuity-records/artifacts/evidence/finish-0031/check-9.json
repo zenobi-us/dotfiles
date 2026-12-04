@@ -1,0 +1,20 @@
+{
+  "argv": [
+    "mise",
+    "exec",
+    "--",
+    "bun",
+    "--install=fallback",
+    "mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+    "resolve",
+    "--skill",
+    "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper",
+    "--contract",
+    "promise-reveal-record/v1"
+  ],
+  "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-90bfb896-23cb-4839-a477-cf55266d2e8d",
+  "exit_code": 0,
+  "output": "{\n  \"reference\": \"file:references/promise-reveal-record-v1.schema.json\",\n  \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-90bfb896-23cb-4839-a477-cf55266d2e8d/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/references/promise-reveal-record-v1.schema.json\",\n  \"content\": \"{\\n  \\\"$schema\\\": \\\"http://json-schema.org/draft-07/schema#\\\",\\n  \\\"type\\\": \\\"object\\\",\\n  \\\"required\\\": [\\n    \\\"schemaVersion\\\",\\n    \\\"promise\\\",\\n    \\\"location\\\",\\n    \\\"plannedReveal\\\",\\n    \\\"revealCondition\\\",\\n    \\\"changedPressure\\\",\\n    \\\"readerKnowledge\\\",\\n    \\\"whoKnows\\\",\\n    \\\"whoSuspects\\\",\\n    \\\"wrongBelief\\\",\\n    \\\"state\\\",\\n    \\\"evidence\\\"\\n  ],\\n  \\\"properties\\\": {\\n    \\\"schemaVersion\\\": {\\n      \\\"const\\\": \\\"promise-reveal-record/v1\\\"\\n    },\\n    \\\"promise\\\": {\\n      \\\"type\\\": \\\"string\\\",\\n      \\\"minLength\\\": 1,\\n      \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n    },\\n    \\\"location\\\": {\\n      \\\"type\\\": \\\"string\\\",\\n      \\\"minLength\\\": 1,\\n      \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n    },\\n    \\\"plannedReveal\\\": {\\n      \\\"type\\\": \\\"string\\\",\\n      \\\"minLength\\\": 1,\\n      \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n    },\\n    \\\"revealCondition\\\": {\\n      \\\"type\\\": \\\"string\\\",\\n      \\\"minLength\\\": 1,\\n      \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n    },\\n    \\\"changedPressure\\\": {\\n      \\\"type\\\": \\\"string\\\",\\n      \\\"minLength\\\": 1,\\n      \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n    },\\n    \\\"readerKnowledge\\\": {\\n      \\\"type\\\": \\\"string\\\",\\n      \\\"minLength\\\": 1,\\n      \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n    },\\n    \\\"whoKnows\\\": {\\n      \\\"type\\\": \\\"array\\\",\\n      \\\"items\\\": {\\n        \\\"type\\\": \\\"string\\\",\\n        \\\"minLength\\\": 1,\\n        \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n      }\\n    },\\n    \\\"whoSuspects\\\": {\\n      \\\"type\\\": \\\"array\\\",\\n      \\\"items\\\": {\\n        \\\"type\\\": \\\"string\\\",\\n        \\\"minLength\\\": 1,\\n        \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n      }\\n    },\\n    \\\"wrongBelief\\\": {\\n      \\\"type\\\": \\\"array\\\",\\n      \\\"items\\\": {\\n        \\\"type\\\": \\\"string\\\",\\n        \\\"minLength\\\": 1,\\n        \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n      }\\n    },\\n    \\\"state\\\": {\\n      \\\"enum\\\": [\\n        \\\"delivered\\\",\\n        \\\"delayed\\\",\\n        \\\"unresolved\\\"\\n      ]\\n    },\\n    \\\"evidence\\\": {\\n      \\\"type\\\": \\\"array\\\",\\n      \\\"items\\\": {\\n        \\\"type\\\": \\\"object\\\",\\n        \\\"required\\\": [\\n          \\\"path\\\",\\n          \\\"sha256\\\"\\n        ],\\n        \\\"properties\\\": {\\n          \\\"path\\\": {\\n            \\\"type\\\": \\\"string\\\",\\n            \\\"minLength\\\": 1,\\n            \\\"pattern\\\": \\\"\\\\\\\\S\\\"\\n          },\\n          \\\"sha256\\\": {\\n            \\\"type\\\": \\\"string\\\",\\n            \\\"pattern\\\": \\\"^[a-f0-9]{64}$\\\"\\n          }\\n        },\\n        \\\"additionalProperties\\\": false\\n      },\\n      \\\"minItems\\\": 1\\n    }\\n  },\\n  \\\"additionalProperties\\\": true\\n}\\n\"\n}\n",
+  "source_commit": "1432709bf6c6de92926eaa4de5a41b1d4fc6a3cc",
+  "source_tree": "2220037813baa703e46af2fc713a5c10d6f2bc3b"
+}

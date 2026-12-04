@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "mise",
+    "exec",
+    "--",
+    "bun",
+    "--install=fallback",
+    "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/scripts/router.ts",
+    "read",
+    "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/examples/review.json"
+  ],
+  "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-90bfb896-23cb-4839-a477-cf55266d2e8d",
+  "exit_code": 0,
+  "output": "{\n  \"schemaVersion\": \"continuity-review/v1\",\n  \"boundary\": \"Ava death and later appearance, fixture only\",\n  \"sources\": [\n    {\n      \"path\": \"story.md\",\n      \"sha256\": \"445636268023d55ed5fd8341c3c8d954e0fb6c10b2b71f0e2ffdf84e351e305f\"\n    }\n  ],\n  \"chronology\": [\n    \"2040-01-01: Ava dies.\",\n    \"2040-01-02: Ava appears; no recording is stated.\"\n  ],\n  \"findings\": [\n    {\n      \"severity\": \"critical\",\n      \"conflict\": \"Ava acts after her dated death.\",\n      \"evidence\": [\n        \"story.md#death\",\n        \"story.md#return\"\n      ],\n      \"impact\": \"The appearance breaks chronology.\",\n      \"correction\": \"Identify the later appearance as a recording, if the story owner approves.\",\n      \"uncertainty\": \"No scene exception is stated.\",\n      \"decisionOwner\": \"Story owner\",\n      \"status\": \"open\"\n    }\n  ],\n  \"acceptedConflicts\": [],\n  \"openDecisions\": [\n    \"Story owner must approve scene type.\"\n  ],\n  \"followUp\": [\n    \"Review the recording explanation after approval.\"\n  ],\n  \"verdict\": \"FAIL\"\n}\n",
+  "source_commit": "1432709bf6c6de92926eaa4de5a41b1d4fc6a3cc",
+  "source_tree": "2220037813baa703e46af2fc713a5c10d6f2bc3b"
+}
