@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/scripts/cleanup-merged.ts",
+    "list",
+    "--json",
+    "--min-age=0s"
+  ],
+  "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+  "stdout": "{\n  \"schemaVersion\": \"cleanup-list-result/v1\",\n  \"repo\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles\",\n  \"target\": \"master\",\n  \"removable\": [\n    {\n      \"branch\": \"feature/skill-contract-manifests-33-cleanup-records\",\n      \"branch_deleted\": true,\n      \"kind\": \"worktree\",\n      \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-33-cleanup-records\",\n      \"reason\": \"all changes in\",\n      \"target\": \"master\"\n    },\n    {\n      \"branch\": \"integration/c5073e56-685b-48dd-8785-7028a5bd22a7\",\n      \"branch_deleted\": true,\n      \"kind\": \"worktree\",\n      \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-c5073e56-685b-48dd-8785-7028a5bd22a7\",\n      \"reason\": \"same commit as\",\n      \"target\": \"master\"\n    }\n  ],\n  \"kept\": []\n}\n",
+  "stderr": "",
+  "exit_code": 0
+}

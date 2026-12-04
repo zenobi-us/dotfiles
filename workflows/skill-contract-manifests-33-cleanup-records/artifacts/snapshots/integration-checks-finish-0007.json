@@ -1,0 +1,44 @@
+[
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "-e",
+      "import {mkdtemp,rm} from \"node:fs/promises\"; const root=await mkdtemp(\"/tmp/cleanup-scoped-tests-\"); try {const env={...process.env,XDG_CONFIG_HOME:root,XDG_STATE_HOME:root+\"/state\",GIT_CONFIG_GLOBAL:\"/dev/null\",GIT_CONFIG_NOSYSTEM:\"1\",GIT_CONFIG_COUNT:\"1\",GIT_CONFIG_KEY_0:\"core.hooksPath\",GIT_CONFIG_VALUE_0:\"/dev/null\",MISE_BUN_VERSION:\"1.4.4\",MISE_WORKTRUNK_VERSION:\"0.80.0\",MUXER_SUBAGENT_DEPTH:\"0\"}; const p=Bun.spawnSync([process.execPath,\"test\",\"--install=fallback\",...[\"mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/scripts/state.test.ts\"]],{cwd:process.cwd(),env,stdout:\"pipe\",stderr:\"pipe\"}); process.stdout.write(p.stdout); process.stderr.write(p.stderr); if(p.exitCode!==0)process.exitCode=p.exitCode||1; else if(!/\\b[1-9]\\d* pass\\b/.test(Buffer.from(p.stdout).toString()+Buffer.from(p.stderr).toString()))throw Error(\"Bun executed no matching tests\");} finally {await rm(root,{recursive:true,force:true});}"
+    ]
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "-e",
+      "import {mkdtemp,rm} from \"node:fs/promises\"; const root=await mkdtemp(\"/tmp/cleanup-scoped-tests-\"); try {const env={...process.env,XDG_CONFIG_HOME:root,XDG_STATE_HOME:root+\"/state\",GIT_CONFIG_GLOBAL:\"/dev/null\",GIT_CONFIG_NOSYSTEM:\"1\",GIT_CONFIG_COUNT:\"1\",GIT_CONFIG_KEY_0:\"core.hooksPath\",GIT_CONFIG_VALUE_0:\"/dev/null\",MISE_BUN_VERSION:\"1.4.4\",MISE_WORKTRUNK_VERSION:\"0.80.0\",MUXER_SUBAGENT_DEPTH:\"0\"}; const p=Bun.spawnSync([process.execPath,\"test\",\"--install=fallback\",...[\"mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged/scripts/cleanup-merged.test.ts\",\"--test-name-pattern\",\"lists only|session start asks|session start stays|dirty worktrees|exit zero|deleted outcome|array removal|removal matches\"]],{cwd:process.cwd(),env,stdout:\"pipe\",stderr:\"pipe\"}); process.stdout.write(p.stdout); process.stderr.write(p.stderr); if(p.exitCode!==0)process.exitCode=p.exitCode||1; else if(!/\\b[1-9]\\d* pass\\b/.test(Buffer.from(p.stdout).toString()+Buffer.from(p.stderr).toString()))throw Error(\"Bun executed no matching tests\");} finally {await rm(root,{recursive:true,force:true});}"
+    ]
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-33-cleanup-records/artifacts/evidence/review-start-0004/integration-smoke.mjs"
+    ]
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "--install=fallback",
+      "mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+      "validate",
+      "--skill",
+      "mise/conf.d/devtools-agent/bundles/developer/skills/git/cleanup-merged"
+    ]
+  }
+]
