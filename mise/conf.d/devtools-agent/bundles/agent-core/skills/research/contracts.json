@@ -1,0 +1,11 @@
+{
+  "schemaVersion": "skill-contract-manifest/v1",
+  "produces": ["structured-research-record/v2"],
+  "accepts": ["structured-research-record/v1", "structured-research-record/v2", "research-synthesis-request/v1"],
+  "contracts": {
+    "structured-research-record/v1": "file:references/record-v1.md",
+    "structured-research-record/v2": "file:references/record-v2.md",
+    "research-synthesis-request/v1": "file:references/synthesis-request-v1.md"
+  },
+  "upgrades": []
+}

@@ -20,6 +20,26 @@ Use when delegating research that requires verified information from multiple au
 
 Use existing note or project planning storage if defined; otherwise store research documents in `.memory/<topic>/...` as markdown files. This command is ideal for architecture decision documentation, technology evaluation, best practices investigation, and team training materials.
 
+## Persistent record operations
+
+The installed directory is research; its frontmatter name is structured-research. Resolve that installed directory as RESEARCH_ROOT. Scripts below are relative to it, not the caller repository. Invoke absolute paths from any working directory. The mise shebang selects Bun and resolves pinned dependencies.
+
+Before creating or loading a unit, read [current records](references/record-v2.md), [historical input](references/record-v1.md), and the [synthetic example](examples/research-demo-parent-child.md). Keep source evidence in research.sources and declared confidence in research.claims. Keep the five Markdown sections for prose. Native source formats and ordinary prose have no added identity.
+
+Author the complete candidate, then use the owning operation:
+
+```sh
+"$RESEARCH_ROOT/scripts/records.ts" create --input /scratch/candidate.md --artifact /approved/research-hash-parent-child.md
+"$RESEARCH_ROOT/scripts/records.ts" load --artifact /approved/research-hash-parent-child.md
+"$RESEARCH_ROOT/scripts/records.ts" synthesize --artifact /approved/research-hash-parent-child.md --request /scratch/synthesis.json
+```
+
+Use load before re-reading and synthesis. Historical loading preserves bytes and does not parse evidence metadata. Review that evidence manually. Historical mutation and conversion are unsupported. Stop instead of relabelling history.
+
+For an authorised current update, read [synthesis requests](references/synthesis-request-v1.md). Use synthesize to update declared confidence and append conclusions and reasons. Retain conclusions, unknown metadata, source evidence and history. The shared locked writer validates exact prospective output before replacement. Do not bypass it with direct edits. New synthesis units use create. Conduct research only when separately authorised.
+
+Metadata validation does not verify source contents, agreement, truth or independence. Assess shared upstream sources and explain independence. Distinct URLs do not establish independence.
+
 ## Request Structure (REQUIRED)
 
 Before delegating, validate that you have:
@@ -74,7 +94,7 @@ For each major claim provide:
 
 If existing note or project planning storage system is already defined, use that. Otherwise store research documents in `.memory/<topic>/...` as markdown files.
 
-Output must be a single markdown file per research unit with this required filename prefix:
+Use create for each unit, with v2 frontmatter for source attribution and declared confidence. Output remains one Markdown file with this filename prefix:
 
 ```
 research-{hash}-{parent_topic}-{child_topic}.md
@@ -151,7 +171,7 @@ Inside that file, use these sections (not separate files):
    # ... repeat for all subtopics in PARALLEL
    ```
 
-6. **Validate subagent outputs:**
+6. **Validate subagent outputs with the owning load operation:**
    - [ ] Each subtopic produced research outputs in the existing storage system or `.memory/<topic>/...`
    - [ ] Every claim has confidence level (HIGH/MEDIUM/LOW)
    - [ ] All contradictions documented with explanations
@@ -162,7 +182,7 @@ Inside that file, use these sections (not separate files):
    - Merge subtopic findings into unified analysis
    - Cross-reference contradictions between subtopics
    - Identify patterns and relationships across research areas
-   - Update confidence levels based on synthesis
+   - Update declared confidence with synthesize and retain its reason and prior values
 
 ## Example: Proper Delegation with Parallel Subtopics
 
@@ -217,7 +237,7 @@ DURING RESEARCH:
 
 OUTPUT:
 - Produce research outputs in the existing storage system or `.memory/<topic>/...`
-- Include skill discovery results in thinking.md
+- Include skill discovery results in the Thinking section
 - Ensure all claims are evidence-traceable
 ```
 
