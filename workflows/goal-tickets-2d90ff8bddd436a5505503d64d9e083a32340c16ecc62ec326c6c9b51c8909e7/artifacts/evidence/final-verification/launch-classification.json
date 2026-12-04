@@ -1,0 +1,60 @@
+{
+  "observed_at": "2026-12-04T15:31:00.995Z",
+  "actual_public_readers": [
+    {
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-29-faction-records.md",
+      "entrypoint": "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/faction-designer/scripts/router.ts",
+      "mode": "0755",
+      "runtime": "shebang uses bun --install=fallback",
+      "observed_read_exit": 0
+    },
+    {
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-31-story-records.md",
+      "entrypoint": "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/story-architect/scripts/router.ts",
+      "mode": "0755",
+      "runtime": "shebang uses bun --install=fallback",
+      "observed_read_exit": 0
+    },
+    {
+      "ticket_ref": "tracker/tickets/skill-contract-manifests-32-world-records.md",
+      "entrypoint": "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/world-builder/scripts/router.ts",
+      "mode": "0755",
+      "runtime": "shebang uses bun --install=fallback",
+      "observed_read_exit": 0
+    }
+  ],
+  "workspace_public_operations": [
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+        "setup",
+        "/tmp/narrative-public-launch-2GICDj",
+        "/tmp/narrative-public-launch-2GICDj"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "stdout": "{\n  \"operation\": \"setup\",\n  \"repository\": \"/tmp/narrative-public-launch-2GICDj\",\n  \"alignment\": \"/tmp/narrative-public-launch-2GICDj\",\n  \"facets\": [],\n  \"created\": [\n    \"/tmp/narrative-public-launch-2GICDj/characters\",\n    \"/tmp/narrative-public-launch-2GICDj/stories\",\n    \"/tmp/narrative-public-launch-2GICDj/timeline\",\n    \"/tmp/narrative-public-launch-2GICDj/world/places\",\n    \"/tmp/narrative-public-launch-2GICDj/world/factions\",\n    \"/tmp/narrative-public-launch-2GICDj/world/technology\",\n    \"/tmp/narrative-public-launch-2GICDj/world/history\",\n    \"/tmp/narrative-public-launch-2GICDj/world/terms\",\n    \"/tmp/narrative-public-launch-2GICDj/docs/adr\",\n    \"/tmp/narrative-public-launch-2GICDj/CONTEXT.md\",\n    \"/tmp/narrative-public-launch-2GICDj/docs/agents/narrative-domain.md\",\n    \"/tmp/narrative-public-launch-2GICDj/docs/agents/narrative-workflow.md\",\n    \"/tmp/narrative-public-launch-2GICDj/AGENTS.md\"\n  ],\n  \"preserved\": [],\n  \"missing\": [\n    \"/tmp/narrative-public-launch-2GICDj/CONTEXT.md\",\n    \"/tmp/narrative-public-launch-2GICDj/docs/agents/narrative-domain.md\",\n    \"/tmp/narrative-public-launch-2GICDj/docs/agents/narrative-workflow.md\"\n  ],\n  \"review\": \"Review authored anchor content and existing instruction pointers manually. No records were converted.\"\n}\n",
+      "stderr": "",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+        "reopen",
+        "/tmp/narrative-public-launch-2GICDj",
+        "/tmp/narrative-public-launch-2GICDj"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "stdout": "{\n  \"operation\": \"reopen\",\n  \"repository\": \"/tmp/narrative-public-launch-2GICDj\",\n  \"alignment\": \"/tmp/narrative-public-launch-2GICDj\",\n  \"facets\": [],\n  \"created\": [],\n  \"preserved\": [\n    \"/tmp/narrative-public-launch-2GICDj/CONTEXT.md\",\n    \"/tmp/narrative-public-launch-2GICDj/docs/agents/narrative-domain.md\",\n    \"/tmp/narrative-public-launch-2GICDj/docs/agents/narrative-workflow.md\"\n  ],\n  \"missing\": [],\n  \"review\": \"Review authored anchor content and existing instruction pointers manually. No records were converted.\"\n}\n",
+      "stderr": "",
+      "exit_code": 0
+    }
+  ],
+  "classification": {
+    "28": "Owning reference commands and permanent regression child spawns omit fallback; genuine selected-owner repair.",
+    "29": "Documented executable works. The old verification command bypassed its shebang. Correct only the ephemeral verification launch.",
+    "30": "Documented executable setup/reopen work. Permanent regression subprocess helper bypasses its fallback shebang. Repair this test harness under ticket 30 after ticket 28.",
+    "31": "Documented executable works. Correct ephemeral launch; reused workspace tests depend on ticket 30 harness repair. No owner source repair.",
+    "32": "Documented executable works. Correct ephemeral launch; reused workspace tests depend on ticket 30 harness repair. No owner source repair."
+  },
+  "scope": "Only selected tickets 28 and 30 need source changes; one owned ticket at a time. Do not reopen or modify 29, 31 or 32."
+}
