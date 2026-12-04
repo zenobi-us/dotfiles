@@ -29,3 +29,7 @@ Source `deb780b74baa31fd511c713eda80c0caa18900cc`, tree `f4b545f6e2f4acd73af03fa
 - `mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/scripts/test_interchange.py`
 
 Ten regression tests and five supplied checks passed. Parent 11 real offline commands/17 assertions passed; [evidence](../artifacts/evidence/fix-complete-0009/native-dns-compatibility-results.json). Fresh independent review remains required.
+
+## Metadata resolution candidate
+
+Native preparation failed before integration. [Finish-complete-0016](../events/finish-complete-0016.yaml) records that failure. [Source approval 0017](../events/source-candidate-approved-0017.yaml) records candidate `558a75ea5a5e2e84fe309a1df6644dfc03448b36`, tree `027d59d034f6597db00ff49d6e61abe5dbb8e38d`. The original source remains a parent. All owner bytes match the original source. Only platform version conflicts changed relative to the feature; all base user fields remain intact. Six actual checks passed. [Candidate verification](../artifacts/evidence/finish-0013/source-candidate-verification.json) binds the full logs. [Fresh review 0018](../events/review-start-0018.yaml) is running.

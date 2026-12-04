@@ -57,3 +57,5 @@ Fix `fix-0008` recorded clean source `deb780b74baa31fd511c713eda80c0caa18900cc`,
 Verdict: SUCCESS. Reviewed commit: `deb780b74baa31fd511c713eda80c0caa18900cc`. Reviewed tree: `f4b545f6e2f4acd73af03fa97e9844befa6b0151`. Timestamp: 2026-12-04T13:05:03.187Z.
 
 [Immutable review](../../workflows/skill-contract-manifests-37-cloudflare-interchange/artifacts/reviews/review-review-0011.md).
+
+The metadata resolution candidate is `558a75ea5a5e2e84fe309a1df6644dfc03448b36`, tree `027d59d034f6597db00ff49d6e61abe5dbb8e38d`. The original reviewed source remains retained. [Immutable candidate draft](../../workflows/skill-contract-manifests-37-cloudflare-interchange/artifacts/snapshots/pr-draft-source-candidate-0017.md) and [source transition](../../workflows/skill-contract-manifests-37-cloudflare-interchange/events/review-start-0018.yaml) record the scope. Fresh independent review is running. No integration has occurred.
