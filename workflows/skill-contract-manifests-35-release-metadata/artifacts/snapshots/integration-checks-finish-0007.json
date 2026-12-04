@@ -1,0 +1,24 @@
+[
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "node",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-35-release-metadata/artifacts/evidence/review-start-0004/integration-smoke.mjs"
+    ]
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "--install=fallback",
+      "mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+      "validate",
+      "--skill",
+      "mise/conf.d/devtools-agent/bundles/developer/skills/devtools/publishing-with-release-please-and-moonrepo-on-github-actions"
+    ]
+  }
+]
