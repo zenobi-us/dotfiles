@@ -102,3 +102,6 @@ No full logs are embedded in the phase receipt. Parent review remains required.
 
 
 Parent accepted exact-source review SUCCESS; receipt `review-complete-0006`. Source unchanged; finish remains required.
+
+
+FINISHED. Published integration `43538e0099b57949c3f4f1ab78af9a6b9013751e`; canonical ticket completed. Terminal proof: `events/finish-complete-0014.yaml`. Named owned cleanup and installed-base safe CLI smoke passed.

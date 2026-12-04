@@ -1,0 +1,56 @@
+{
+  "remote": {
+    "argv": [
+      "git",
+      "ls-remote",
+      "origin",
+      "refs/heads/master"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "stdout": "059ddb017632146885f98cf6b5e4e32f04962048\trefs/heads/master\n",
+    "stderr": "",
+    "exit_code": 0
+  },
+  "ancestry": [
+    {
+      "argv": [
+        "git",
+        "merge-base",
+        "--is-ancestor",
+        "43538e0099b57949c3f4f1ab78af9a6b9013751e",
+        "059ddb017632146885f98cf6b5e4e32f04962048"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "stdout": "",
+      "stderr": "",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "git",
+        "merge-base",
+        "--is-ancestor",
+        "6e2e4b57815d3ed039f4e87a05244a8ed098d155",
+        "059ddb017632146885f98cf6b5e4e32f04962048"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "stdout": "",
+      "stderr": "",
+      "exit_code": 0
+    }
+  ],
+  "retained_review_source": {
+    "argv": [
+      "git",
+      "rev-parse",
+      "refs/worktree-reviews/3c4b08d0423bd6683a25e48a299b792e55faec72"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "stdout": "3c4b08d0423bd6683a25e48a299b792e55faec72\n",
+    "stderr": "",
+    "exit_code": 0
+  },
+  "tracker_commit": "6e2e4b57815d3ed039f4e87a05244a8ed098d155",
+  "integration_commit": "43538e0099b57949c3f4f1ab78af9a6b9013751e",
+  "configured_base_runtime_smoke": "artifacts/evidence/finish-0007/terminal-base-smoke.json"
+}
