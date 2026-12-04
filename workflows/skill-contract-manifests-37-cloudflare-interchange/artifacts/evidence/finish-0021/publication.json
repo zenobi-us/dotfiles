@@ -1,0 +1,29 @@
+{
+  "remote": {
+    "argv": [
+      "git",
+      "ls-remote",
+      "origin",
+      "refs/heads/master"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "stdout": "57d5d9e348c3bb27f4e0ed5640175ddde51447ad\trefs/heads/master\n",
+    "stderr": "",
+    "exit_code": 0
+  },
+  "ancestry": {
+    "argv": [
+      "git",
+      "merge-base",
+      "--is-ancestor",
+      "57d5d9e348c3bb27f4e0ed5640175ddde51447ad",
+      "57d5d9e348c3bb27f4e0ed5640175ddde51447ad"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "stdout": "",
+    "stderr": "",
+    "exit_code": 0
+  },
+  "integration_reachable": true,
+  "merged_commit": "57d5d9e348c3bb27f4e0ed5640175ddde51447ad"
+}

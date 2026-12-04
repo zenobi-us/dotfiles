@@ -1,0 +1,138 @@
+{
+  "schemaVersion": "goal-offline-smoke/v1",
+  "status": "passed",
+  "network_calls": 0,
+  "production_mutations": 0,
+  "assertions": [
+    "Native posts retain every represented DNS value, exact TXT whitespace/CRLF/Unicode, Boolean and order without internal identifiers",
+    "Explicit historical DNS context retains the same four-column meaning",
+    "Unknown explicit DNS identity preserves retained output bytes",
+    "Invalid later DNS row refuses the whole batch without replacing prior output",
+    "Malformed DNS source is byte-preserved",
+    "Redirect output is the native rules body, not a new local envelope",
+    "Redirect target values, duplicate paths and row order survive CSV quoting",
+    "Redirect native status semantics remain 301",
+    "Unsafe later redirect refuses the complete batch before replacing output",
+    "Native export source remains byte-identical",
+    "Current and historical DNS reads preserve CSV bytes",
+    "Redirect CSV remains byte-identical"
+  ],
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/scripts/interchange.py",
+        "dns-export",
+        "/tmp/cloudflare-goal-smoke-YZFumq/captured.json",
+        "--output",
+        "/tmp/cloudflare-goal-smoke-YZFumq/dns.csv"
+      ],
+      "cwd": ".",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/scripts/interchange.py",
+        "dns-preflight",
+        "/tmp/cloudflare-goal-smoke-YZFumq/dns.csv",
+        "--contract",
+        "cloudflare-dns-csv/v1",
+        "--output",
+        "/tmp/cloudflare-goal-smoke-YZFumq/dns-plan.json"
+      ],
+      "cwd": ".",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/scripts/interchange.py",
+        "dns-preflight",
+        "/tmp/cloudflare-goal-smoke-YZFumq/dns.csv",
+        "--legacy",
+        "--output",
+        "/tmp/cloudflare-goal-smoke-YZFumq/dns-historical.json"
+      ],
+      "cwd": ".",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/scripts/interchange.py",
+        "dns-preflight",
+        "/tmp/cloudflare-goal-smoke-YZFumq/dns.csv",
+        "--contract",
+        "cloudflare-dns-csv/v999",
+        "--output",
+        "/tmp/cloudflare-goal-smoke-YZFumq/dns-plan.json"
+      ],
+      "cwd": ".",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Interchange rejected: Unsupported contract for this operation\n"
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/scripts/interchange.py",
+        "dns-preflight",
+        "/tmp/cloudflare-goal-smoke-YZFumq/malformed.csv",
+        "--contract",
+        "cloudflare-dns-csv/v1",
+        "--output",
+        "/tmp/cloudflare-goal-smoke-YZFumq/dns-plan.json"
+      ],
+      "cwd": ".",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Interchange rejected: Unexpected CSV column count or blank row\n"
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/scripts/interchange.py",
+        "redirect-preflight",
+        "/tmp/cloudflare-goal-smoke-YZFumq/redirects.csv",
+        "--contract",
+        "cloudflare-redirect-csv/v1",
+        "--output",
+        "/tmp/cloudflare-goal-smoke-YZFumq/rules.json"
+      ],
+      "cwd": ".",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/scripts/interchange.py",
+        "redirect-preflight",
+        "/tmp/cloudflare-goal-smoke-YZFumq/bad-redirect.csv",
+        "--contract",
+        "cloudflare-redirect-csv/v1",
+        "--output",
+        "/tmp/cloudflare-goal-smoke-YZFumq/rules.json"
+      ],
+      "cwd": ".",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Interchange rejected: Redirect target must be an absolute HTTP(S) URL without credentials or whitespace\n"
+    }
+  ]
+}

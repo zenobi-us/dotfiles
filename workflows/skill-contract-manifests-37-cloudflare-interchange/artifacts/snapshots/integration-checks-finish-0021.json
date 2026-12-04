@@ -1,0 +1,79 @@
+[
+  {
+    "argv": [
+      "python3",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/scripts",
+      "-p",
+      "test_interchange.py",
+      "-v"
+    ]
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-37-cloudflare-interchange/artifacts/evidence/start-complete-0003/offline-roundtrip-smoke.mjs",
+      "."
+    ]
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "--install=fallback",
+      "mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+      "validate",
+      "--skill",
+      "mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api"
+    ]
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "--install=fallback",
+      "mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+      "resolve",
+      "--skill",
+      "mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api",
+      "--contract",
+      "cloudflare-dns-csv/v1"
+    ]
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "--install=fallback",
+      "mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+      "resolve",
+      "--skill",
+      "mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api",
+      "--contract",
+      "cloudflare-redirect-csv/v1"
+    ]
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-37-cloudflare-interchange/artifacts/evidence/fix-complete-0009/native-dns-compatibility-smoke.mjs",
+      "."
+    ]
+  }
+]
