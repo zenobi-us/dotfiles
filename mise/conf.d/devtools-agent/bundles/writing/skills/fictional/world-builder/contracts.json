@@ -1,0 +1,9 @@
+{
+  "schemaVersion": "skill-contract-manifest/v1",
+  "produces": ["narrative-facet/v1"],
+  "accepts": ["narrative-facet/v1"],
+  "contracts": {
+    "narrative-facet/v1": "file:../narrative-repo-setup/references/narrative-facet-v1.schema.json"
+  },
+  "upgrades": []
+}

@@ -74,6 +74,7 @@ Use frontmatter like this:
 
 ```yaml
 ---
+schemaVersion: narrative-facet/v1
 id: place.grayline-district
 type: place
 name: Grayline District
@@ -86,6 +87,31 @@ era: red
 Use stable IDs in the form `<type>.<slug>`. Search existing IDs before creating a facet. Link related facets with relative Markdown links.
 
 Institutions with independent goals are `faction` facets. Infrastructure, customs, or public services belong in the relevant place facet unless they need independent agency.
+
+## Persistent world operations
+
+`contracts.json` independently declares production and acceptance of `narrative-facet/v1`. The authoritative definition belongs to `narrative-repo-setup`. World operations cover `place`, `technology`, `history`, `term`, `event`, and common `faction` placeholders. Use `faction-designer` for specialist faction records. Story and character records remain with their owners.
+
+A facet package is a linked set of these Markdown files. It has no separate package envelope or contract. Ordinary lore prose and opaque assets remain exempt. The shared workspace consumer uses `id`, `type`, `name`, `status`, `canon`, and `era`; IDs must use their type prefix. Source claims, institutions, relationships, conflicts, dates, and lore remain authored metadata and prose. Review their meaning with the process below.
+
+Run `scripts/router.ts` from this installed skill:
+
+```sh
+scripts/router.ts read world/places/grayline-district.md
+scripts/router.ts create place-draft.md world/places/grayline-district.md technology-draft.md world/technology/pump.md
+scripts/router.ts append-note world/places/grayline-district.md note.json
+scripts/router.ts upgrade world/places/grayline-district.md
+```
+
+Use `{"note":"The water board closes the bridge. See source.bridge-log, page 4."}` for an authorised additive change. Existing lore is never replaced. The request accepts only a nonblank, well-formed Unicode `note`. Valid supplementary characters remain supported.
+
+Create destination directories through workspace setup first. Select paths from the project narrative-domain guidance. Search existing workspace IDs before creation. `create` validates every draft and destination before its first write, rejects duplicate package IDs and overlapping or occupied destinations, and copies exact draft bytes. It does not overwrite existing files. Runtime I/O failures can leave earlier creations persisted; this command is not a multi-file transaction.
+
+`read` returns authoritative identity separately from exact source YAML and body. Unknown metadata, numeric lexemes, comments, BOM, CRLF, references, and prose survive reading and additive changes. Reserved, conflicting, malformed, or unknown explicit identities fail before legacy detection. Read-only operations never rewrite files.
+
+The historical example reproduces the unversioned frontmatter documented by this skill before contract adoption. That type-based format remains readable under the shared definition, but it cannot be created or changed. No conversions are declared. `upgrade` is only a validation/no-change preflight, not permission to relabel a historical file. Immutable facets and event/receipt/evidence paths cannot be changed.
+
+Use `examples/current-place.md` for current creation and `examples/historical-place.md` for historical reading. Run the unchanged `narrative-repo-setup/scripts/router.ts reopen <repository> <alignment>` to confirm workspace recognition.
 
 ## Canon and Original Material
 
