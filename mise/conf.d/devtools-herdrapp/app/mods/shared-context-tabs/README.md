@@ -18,3 +18,11 @@ The custom tab strip remembers panel selection per space, includes Files/Changes
 - **Source:** [app/mods/shared-context-tabs/mod.json](mod.json)
 
 [Module overview](../../../README.md)
+
+## Default layout integration
+
+Set `content.props.actionsOnly` to `true` to show only Equalise and Shared context beside the shipped tab strip. This mode leaves tab controls and per-space panel restoration to the shipped mod.
+
+The layout must include the `equalise-panes` worker and `context`/`tracker` children under `panel-body`, using the `shared-context` mod with the matching `mode` prop. Clone `main` before adding these blocks; Herdr replaces shipped layouts during updates.
+
+The local `main-context` layout uses a personal `context-sheet-tabs` clone of the shipped tab strip. Its Equalise and Shared context buttons sit immediately before the window controls. The separate actions-only block is not used in this layout.
