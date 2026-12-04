@@ -1,0 +1,57 @@
+{
+  "observed_at": "2026-12-04T15:10:37.683Z",
+  "base": {
+    "commit": "630437d1100a4690633620b1d7864b4043905391",
+    "tree": "6193babead56babbb34f7c877b7597b510d423cd",
+    "remote": "origin",
+    "ref": "refs/heads/master",
+    "remote_observed_commit": "630437d1100a4690633620b1d7864b4043905391"
+  },
+  "failed_check": {
+    "ticket_ref": "tracker/tickets/skill-contract-manifests-28-continuity-records.md",
+    "kind": "declared-integration",
+    "check_index": 0,
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "test",
+      "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/scripts/records.test.ts"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "stdout": "bun test v1.4.4 (38afee6c8)\n",
+    "stderr": "\nmise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/scripts/records.test.ts:\n13 |  const run = (...args: string[]) => Bun.spawnSync([process.execPath, cli, ...args], { cwd });\n14 |  const save = (name: string, value: unknown) => writeFileSync(join(cwd,name), JSON.stringify(value));\n15 |  try {\n16 |   for (const name of [\"story.md\", \"review.json\", \"promise.json\"]) copyFileSync(join(examples,name),join(cwd,name));\n17 |   const original = readFileSync(join(cwd,\"story.md\"));\n18 |   expect(run(\"record\", \"review.json\", \"review-record.json\").exitCode).toBe(0);\n                                                                           ^\nerror: expect(received).toBe(expected)\n\nExpected: 0\nReceived: 1\n\n      at <anonymous> (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/scripts/records.test.ts:18:71)\n(fail) suggestions preserve sources; approved change retains prior verdict and exact authored bytes [9.75ms]\n52 |   }\n53 |   writeFileSync(join(cwd,\"bad.json\"),'{\"schemaVersion\":\"continuity-review/v1\",\"schemaVersion\":\"continuity-review/v99\"}');\n54 |   expect(run(\"read\",\"bad.json\").exitCode).toBe(1);\n55 |   const raw=JSON.stringify(current).replace(/}$/,',\"authoredNumber\":9007199254740993,\"negativeZero\":-0}');\n56 |   writeFileSync(join(cwd,\"exact.json\"),raw);\n57 |   const read=run(\"read\",\"exact.json\");expect(read.exitCode).toBe(0);expect(read.stdout.toString()).toBe(raw);\n                                                                 ^\nerror: expect(received).toBe(expected)\n\nExpected: 0\nReceived: 1\n\n      at <anonymous> (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/scripts/records.test.ts:57:61)\n(fail) unsupported identities, reserved aliases, invalid verdicts and duplicate keys refuse writes [60.91ms]\n70 |   ] as const) {\n71 |    const current = JSON.parse(readFileSync(join(examples, name), \"utf8\"));\n72 |    for (const metadata of [{}, { [foreign]: [] }, { [foreign]: [{ path: \"missing.md\", sha256: \"0\".repeat(64) }], note: \"Authored metadata\" }]) {\n73 |     const valid = JSON.stringify({ ...current, ...metadata }, null, 2) + \"\\n\";\n74 |     writeFileSync(join(cwd, \"draft.json\"), valid);\n75 |     expect(run(\"record\", \"draft.json\", \"new.json\").exitCode).toBe(0);\n                                                                  ^\nerror: expect(received).toBe(expected)\n\nExpected: 0\nReceived: 1\n\n      at <anonymous> (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/scripts/records.test.ts:75:62)\n(fail) record family selects required evidence regardless of foreign metadata [5.37ms]\n\n 0 pass\n 3 fail\n 19 expect() calls\nRan 3 tests across 1 file. [144.00ms]\n",
+    "exit_code": 1
+  },
+  "diagnostic": {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/scripts/router.ts",
+      "read",
+      "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/examples/review.json"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "stdout": "",
+    "stderr": "error: Cannot find package 'ajv@8.17.1' from '/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/scripts/router.ts'\n\nBun v1.4.4 (Linux x64)\n",
+    "exit_code": 1
+  },
+  "normal_shebang_error": "EACCES: router.ts is not executable",
+  "fallback_consumer": {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "--install=fallback",
+      "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/scripts/router.ts",
+      "read",
+      "mise/conf.d/devtools-agent/bundles/writing/skills/fictional/continuity-keeper/examples/review.json"
+    ],
+    "exit_code": 0
+  },
+  "assessment": "The bare Bun launch cannot resolve pinned ajv imports in the final repository context. Explicit fallback succeeds. Preserve the failure; determine the documented owning command and workflow recovery before any mutation."
+}

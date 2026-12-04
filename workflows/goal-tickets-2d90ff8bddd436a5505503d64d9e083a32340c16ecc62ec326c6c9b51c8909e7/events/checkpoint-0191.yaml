@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "worktree-goal/v2",
+  "run_id": "manifests-blockers-20261203-01a236ca",
+  "repository": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+  "workflow": {
+    "store": "repository",
+    "root": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7"
+  },
+  "initiative_ref": null,
+  "frozen_ticket_refs": [
+    "tracker/tickets/skill-contract-manifests-20-godot-session-decision.md",
+    "tracker/tickets/skill-contract-manifests-26-canon-records.md",
+    "tracker/tickets/skill-contract-manifests-27-character-records.md",
+    "tracker/tickets/skill-contract-manifests-28-continuity-records.md",
+    "tracker/tickets/skill-contract-manifests-29-faction-records.md",
+    "tracker/tickets/skill-contract-manifests-30-narrative-workspace.md",
+    "tracker/tickets/skill-contract-manifests-31-story-records.md",
+    "tracker/tickets/skill-contract-manifests-32-world-records.md",
+    "tracker/tickets/skill-contract-manifests-33-cleanup-records.md",
+    "tracker/tickets/skill-contract-manifests-34-pr-results.md",
+    "tracker/tickets/skill-contract-manifests-35-release-metadata.md",
+    "tracker/tickets/skill-contract-manifests-36-comfy-director.md",
+    "tracker/tickets/skill-contract-manifests-37-cloudflare-interchange.md",
+    "tracker/tickets/skill-contract-manifests-38-research-records.md"
+  ],
+  "coordinator": {
+    "session_id": "01a236ca-b378-7465-966c-27e5714167fc",
+    "muxer": "herdr-app",
+    "pane_id": "t369",
+    "agent": "omp"
+  },
+  "event_id": "checkpoint-0191",
+  "parent_event": "dispatch-reconciled-0190",
+  "kind": "checkpoint",
+  "created_at": "2026-12-04T15:16:54.667Z",
+  "ticket_ref": "tracker/tickets/skill-contract-manifests-28-continuity-records.md",
+  "status": "blocked",
+  "summary": "Final integrated verification found a reproducible documented launch failure within the selected continuity owner. Keep the goal active; preserve all terminal history and real failure evidence. Existing unlimited-fix authority within the frozen scope covers a fresh independent acceptance cycle, not replay of the earlier successful integration. Reconstitute retained source, align a separate candidate with current master, then require fresh failure/fix/review/finish. Dispatch and one-ticket limits remain unchanged.",
+  "outputs": [
+    {
+      "kind": "artifact",
+      "ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/artifacts/evidence/final-verification/continuity-launch-failure.json",
+      "sha256": "52a509acf408fafe5b5bb7edbd3e22a53f6f7cbc0f0ce5173d2b5fba0e1e71df",
+      "bytes": 5160,
+      "media_type": "application/json"
+    },
+    {
+      "kind": "artifact",
+      "ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/artifacts/evidence/final-verification/continuity-launch-diagnosis.json",
+      "sha256": "c03654ba8d19588088b9addb139b1339762c047e6984cd96c0cc05fc14054299",
+      "bytes": 9708,
+      "media_type": "application/json"
+    }
+  ]
+}
