@@ -1,0 +1,276 @@
+{
+  "checks": [
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+        "setup",
+        "/tmp/narrative-fix-0028-7bt_cif3/repository",
+        "/tmp/narrative-fix-0028-7bt_cif3/alignment"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch",
+      "exit_code": 0,
+      "stdout": "{\n  \"operation\": \"setup\",\n  \"repository\": \"/tmp/narrative-fix-0028-7bt_cif3/repository\",\n  \"alignment\": \"/tmp/narrative-fix-0028-7bt_cif3/alignment\",\n  \"facets\": [],\n  \"created\": [\n    \"/tmp/narrative-fix-0028-7bt_cif3/repository/characters\",\n    \"/tmp/narrative-fix-0028-7bt_cif3/repository/stories\",\n    \"/tmp/narrative-fix-0028-7bt_cif3/repository/timeline\",\n    \"/tmp/narrative-fix-0028-7bt_cif3/repository/world/places\",\n    \"/tmp/narrative-fix-0028-7bt_cif3/repository/world/factions\",\n    \"/tmp/narrative-fix-0028-7bt_cif3/repository/world/technology\",\n    \"/tmp/narrative-fix-0028-7bt_cif3/repository/world/history\",\n    \"/tmp/narrative-fix-0028-7bt_cif3/repository/world/terms\",\n    \"/tmp/narrative-fix-0028-7bt_cif3/alignment/docs/adr\",\n    \"/tmp/narrative-fix-0028-7bt_cif3/alignment/CONTEXT.md\",\n    \"/tmp/narrative-fix-0028-7bt_cif3/alignment/docs/agents/narrative-domain.md\",\n    \"/tmp/narrative-fix-0028-7bt_cif3/alignment/docs/agents/narrative-workflow.md\",\n    \"/tmp/narrative-fix-0028-7bt_cif3/repository/AGENTS.md\"\n  ],\n  \"preserved\": [],\n  \"missing\": [\n    \"/tmp/narrative-fix-0028-7bt_cif3/alignment/CONTEXT.md\",\n    \"/tmp/narrative-fix-0028-7bt_cif3/alignment/docs/agents/narrative-domain.md\",\n    \"/tmp/narrative-fix-0028-7bt_cif3/alignment/docs/agents/narrative-workflow.md\"\n  ],\n  \"review\": \"Review authored anchor content and existing instruction pointers manually. No records were converted.\"\n}\n",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+        "reopen",
+        "/tmp/narrative-fix-0028-7bt_cif3/repository",
+        "/tmp/narrative-fix-0028-7bt_cif3/alignment"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch",
+      "exit_code": 0,
+      "stdout": "{\n  \"operation\": \"reopen\",\n  \"repository\": \"/tmp/narrative-fix-0028-7bt_cif3/repository\",\n  \"alignment\": \"/tmp/narrative-fix-0028-7bt_cif3/alignment\",\n  \"facets\": [\n    {\n      \"path\": \"/tmp/narrative-fix-0028-7bt_cif3/repository/characters/2.md\",\n      \"contract\": \"character-record/v2\"\n    },\n    {\n      \"path\": \"/tmp/narrative-fix-0028-7bt_cif3/repository/characters/1.md\",\n      \"contract\": \"character-record/v1\"\n    },\n    {\n      \"path\": \"/tmp/narrative-fix-0028-7bt_cif3/repository/world/places/current.md\",\n      \"contract\": \"narrative-facet/v1\"\n    },\n    {\n      \"path\": \"/tmp/narrative-fix-0028-7bt_cif3/repository/world/factions/2.md\",\n      \"contract\": \"faction-record/v2\"\n    },\n    {\n      \"path\": \"/tmp/narrative-fix-0028-7bt_cif3/repository/world/factions/1.md\",\n      \"contract\": \"faction-record/v1\"\n    }\n  ],\n  \"created\": [],\n  \"preserved\": [\n    \"/tmp/narrative-fix-0028-7bt_cif3/alignment/CONTEXT.md\",\n    \"/tmp/narrative-fix-0028-7bt_cif3/alignment/docs/agents/narrative-domain.md\",\n    \"/tmp/narrative-fix-0028-7bt_cif3/alignment/docs/agents/narrative-workflow.md\"\n  ],\n  \"missing\": [],\n  \"review\": \"Review authored anchor content and existing instruction pointers manually. No records were converted.\"\n}\n",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+        "reopen",
+        "/tmp/narrative-fix-0028-7bt_cif3/repository",
+        "/tmp/narrative-fix-0028-7bt_cif3/alignment"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch",
+      "exit_code": 0,
+      "stdout": "{\n  \"operation\": \"reopen\",\n  \"repository\": \"/tmp/narrative-fix-0028-7bt_cif3/repository\",\n  \"alignment\": \"/tmp/narrative-fix-0028-7bt_cif3/alignment\",\n  \"facets\": [\n    {\n      \"path\": \"/tmp/narrative-fix-0028-7bt_cif3/repository/characters/2.md\",\n      \"contract\": \"character-record/v2\"\n    },\n    {\n      \"path\": \"/tmp/narrative-fix-0028-7bt_cif3/repository/characters/1.md\",\n      \"contract\": \"character-record/v1\"\n    },\n    {\n      \"path\": \"/tmp/narrative-fix-0028-7bt_cif3/repository/world/places/current.md\",\n      \"contract\": \"narrative-facet/v1\"\n    },\n    {\n      \"path\": \"/tmp/narrative-fix-0028-7bt_cif3/repository/world/factions/2.md\",\n      \"contract\": \"faction-record/v2\"\n    },\n    {\n      \"path\": \"/tmp/narrative-fix-0028-7bt_cif3/repository/world/factions/1.md\",\n      \"contract\": \"faction-record/v1\"\n    }\n  ],\n  \"created\": [],\n  \"preserved\": [\n    \"/tmp/narrative-fix-0028-7bt_cif3/alignment/CONTEXT.md\",\n    \"/tmp/narrative-fix-0028-7bt_cif3/alignment/docs/agents/narrative-domain.md\",\n    \"/tmp/narrative-fix-0028-7bt_cif3/alignment/docs/agents/narrative-workflow.md\"\n  ],\n  \"missing\": [],\n  \"review\": \"Review authored anchor content and existing instruction pointers manually. No records were converted.\"\n}\n",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+        "setup",
+        "/tmp/narrative-fix-0028-7bt_cif3/repository",
+        "/tmp/narrative-fix-0028-7bt_cif3/alignment"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch",
+      "exit_code": 0,
+      "stdout": "{\n  \"operation\": \"setup\",\n  \"repository\": \"/tmp/narrative-fix-0028-7bt_cif3/repository\",\n  \"alignment\": \"/tmp/narrative-fix-0028-7bt_cif3/alignment\",\n  \"facets\": [\n    {\n      \"path\": \"/tmp/narrative-fix-0028-7bt_cif3/repository/characters/2.md\",\n      \"contract\": \"character-record/v2\"\n    },\n    {\n      \"path\": \"/tmp/narrative-fix-0028-7bt_cif3/repository/characters/1.md\",\n      \"contract\": \"character-record/v1\"\n    },\n    {\n      \"path\": \"/tmp/narrative-fix-0028-7bt_cif3/repository/world/places/current.md\",\n      \"contract\": \"narrative-facet/v1\"\n    },\n    {\n      \"path\": \"/tmp/narrative-fix-0028-7bt_cif3/repository/world/factions/2.md\",\n      \"contract\": \"faction-record/v2\"\n    },\n    {\n      \"path\": \"/tmp/narrative-fix-0028-7bt_cif3/repository/world/factions/1.md\",\n      \"contract\": \"faction-record/v1\"\n    }\n  ],\n  \"created\": [],\n  \"preserved\": [\n    \"/tmp/narrative-fix-0028-7bt_cif3/alignment/CONTEXT.md\",\n    \"/tmp/narrative-fix-0028-7bt_cif3/alignment/docs/agents/narrative-domain.md\",\n    \"/tmp/narrative-fix-0028-7bt_cif3/alignment/docs/agents/narrative-workflow.md\"\n  ],\n  \"missing\": [],\n  \"review\": \"Review authored anchor content and existing instruction pointers manually. No records were converted.\"\n}\n",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+        "setup",
+        "/tmp/narrative-fix-0028-7bt_cif3/repository",
+        "/tmp/narrative-fix-0028-7bt_cif3/alignment"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch",
+      "exit_code": 0,
+      "stdout": "{\n  \"operation\": \"setup\",\n  \"repository\": \"/tmp/narrative-fix-0028-7bt_cif3/repository\",\n  \"alignment\": \"/tmp/narrative-fix-0028-7bt_cif3/alignment\",\n  \"facets\": [\n    {\n      \"path\": \"/tmp/narrative-fix-0028-7bt_cif3/repository/characters/2.md\",\n      \"contract\": \"character-record/v2\"\n    },\n    {\n      \"path\": \"/tmp/narrative-fix-0028-7bt_cif3/repository/characters/1.md\",\n      \"contract\": \"character-record/v1\"\n    },\n    {\n      \"path\": \"/tmp/narrative-fix-0028-7bt_cif3/repository/world/places/current.md\",\n      \"contract\": \"narrative-facet/v1\"\n    },\n    {\n      \"path\": \"/tmp/narrative-fix-0028-7bt_cif3/repository/world/factions/2.md\",\n      \"contract\": \"faction-record/v2\"\n    },\n    {\n      \"path\": \"/tmp/narrative-fix-0028-7bt_cif3/repository/world/factions/1.md\",\n      \"contract\": \"faction-record/v1\"\n    }\n  ],\n  \"created\": [],\n  \"preserved\": [\n    \"/tmp/narrative-fix-0028-7bt_cif3/alignment/CONTEXT.md\",\n    \"/tmp/narrative-fix-0028-7bt_cif3/alignment/docs/agents/narrative-domain.md\",\n    \"/tmp/narrative-fix-0028-7bt_cif3/alignment/docs/agents/narrative-workflow.md\"\n  ],\n  \"missing\": [],\n  \"review\": \"Review authored anchor content and existing instruction pointers manually. No records were converted.\"\n}\n",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+        "setup",
+        "/tmp/narrative-fix-0028-7bt_cif3/repository",
+        "/tmp/narrative-fix-0028-7bt_cif3/alignment"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\nUnknown explicit facet contract; preserve the workspace.\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+        "reopen",
+        "/tmp/narrative-fix-0028-7bt_cif3/repository",
+        "/tmp/narrative-fix-0028-7bt_cif3/alignment"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\nUnknown explicit facet contract; preserve the workspace.\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+        "setup",
+        "/tmp/narrative-fix-0028-7bt_cif3/repository",
+        "/tmp/narrative-fix-0028-7bt_cif3/alignment"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\nUnsupported reserved identity field; preserve the workspace.\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+        "reopen",
+        "/tmp/narrative-fix-0028-7bt_cif3/repository",
+        "/tmp/narrative-fix-0028-7bt_cif3/alignment"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\nUnsupported reserved identity field; preserve the workspace.\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+        "setup",
+        "/tmp/narrative-fix-0028-7bt_cif3/repository",
+        "/tmp/narrative-fix-0028-7bt_cif3/alignment"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\nUnknown explicit facet contract; preserve the workspace.\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+        "reopen",
+        "/tmp/narrative-fix-0028-7bt_cif3/repository",
+        "/tmp/narrative-fix-0028-7bt_cif3/alignment"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\nUnknown explicit facet contract; preserve the workspace.\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+        "setup",
+        "/tmp/narrative-fix-0028-7bt_cif3/repository",
+        "/tmp/narrative-fix-0028-7bt_cif3/alignment"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\nFacet frontmatter is malformed or has duplicate keys.\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+        "reopen",
+        "/tmp/narrative-fix-0028-7bt_cif3/repository",
+        "/tmp/narrative-fix-0028-7bt_cif3/alignment"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\nFacet frontmatter is malformed or has duplicate keys.\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+        "setup",
+        "/tmp/narrative-fix-0028-7bt_cif3/repository",
+        "/tmp/narrative-fix-0028-7bt_cif3/alignment"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\nFacet ID must use its type as the prefix.\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+        "reopen",
+        "/tmp/narrative-fix-0028-7bt_cif3/repository",
+        "/tmp/narrative-fix-0028-7bt_cif3/alignment"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\nFacet ID must use its type as the prefix.\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+        "setup",
+        "/tmp/narrative-fix-0028-7bt_cif3/repository",
+        "/tmp/narrative-fix-0028-7bt_cif3/alignment"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\nLegacy facet must match exactly one accepted definition.\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+        "reopen",
+        "/tmp/narrative-fix-0028-7bt_cif3/repository",
+        "/tmp/narrative-fix-0028-7bt_cif3/alignment"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\nLegacy facet must match exactly one accepted definition.\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+        "setup",
+        "/tmp/narrative-fix-0028-7bt_cif3/repository",
+        "/tmp/narrative-fix-0028-7bt_cif3/alignment",
+        "/tmp/narrative-fix-0028-7bt_cif3/unsafe.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\nLayout contains an unsupported or unsafe path.\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+        "reopen",
+        "/tmp/narrative-fix-0028-7bt_cif3/repository",
+        "/tmp/narrative-fix-0028-7bt_cif3/alignment",
+        "/tmp/narrative-fix-0028-7bt_cif3/unsafe.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\nLayout contains an unsupported or unsafe path.\n"
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.ts",
+        "upgrade",
+        "/tmp/narrative-fix-0028-7bt_cif3/repository",
+        "/tmp/narrative-fix-0028-7bt_cif3/alignment"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\nUsage: router.ts setup|reopen <repository-root> <resolved-alignment-root> [layout.json]\n"
+    }
+  ],
+  "preserved_snapshot": {
+    "alignment/": "directory",
+    "repository/": "directory",
+    "alignment/docs/": "directory",
+    "alignment/CONTEXT.md": "417574686f72656420434f4e544558542e6d640d0a4e6f2073657474696e672066616374732e0d0a",
+    "alignment/docs/agents/": "directory",
+    "alignment/docs/adr/": "directory",
+    "alignment/docs/agents/narrative-workflow.md": "417574686f72656420646f63732f6167656e74732f6e61727261746976652d776f726b666c6f772e6d640d0a4e6f2073657474696e672066616374732e0d0a",
+    "alignment/docs/agents/narrative-domain.md": "417574686f72656420646f63732f6167656e74732f6e61727261746976652d646f6d61696e2e6d640d0a4e6f2073657474696e672066616374732e0d0a",
+    "repository/world/": "directory",
+    "repository/timeline/": "directory",
+    "repository/stories/": "directory",
+    "repository/characters/": "directory",
+    "repository/AGENTS.md": "417574686f72656420696e737472756374696f6e730d0a",
+    "repository/world/terms/": "directory",
+    "repository/world/history/": "directory",
+    "repository/world/technology/": "directory",
+    "repository/world/factions/": "directory",
+    "repository/world/places/": "directory",
+    "repository/world/factions/2.md": "2d2d2d0a736368656d6156657273696f6e3a2066616374696f6e2d7265636f72642f76320a69643a2066616374696f6e2e6578616d706c652d320a6b696e643a2066616374696f6e0a6e616d653a204578616d706c650a7374617475733a2064726166740a63616e6f6e3a206f726967696e616c0a6572613a207265640a2d2d2d0a417574686f72656420626f64790d0a",
+    "repository/world/factions/1.md": "2d2d2d0a69643a2066616374696f6e2e6578616d706c652d310a6b696e643a2066616374696f6e0a6e616d653a204578616d706c650a7374617475733a2064726166740a63616e6f6e3a206f726967696e616c0a6572613a207265640a2d2d2d0a417574686f72656420626f64790d0a",
+    "repository/world/places/current.md": "2d2d2d0a736368656d6156657273696f6e3a206e61727261746976652d66616365742f76310a69643a20706c6163652e6578616d706c650a747970653a20706c6163650a6e616d653a204578616d706c650a7374617475733a206163746976650a63616e6f6e3a206f726967696e616c0a6572613a207265640a657874656e73696f6e3a203939393939393939393939393939393939393939393939393939393939390a2d2d2d0a417574686f72656420666163657420626f64790a",
+    "repository/stories/opaque.bin": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeff",
+    "repository/stories/notes.md": "2d2d2d0a7469746c653a204e6f7465730a2d2d2d0a417574686f7265642070726f73650d0a",
+    "repository/characters/2.md": "2d2d2d0a736368656d6156657273696f6e3a206368617261637465722d7265636f72642f76320a69643a206368617261637465722e6578616d706c652d320a6b696e643a206368617261637465720a6e616d653a204578616d706c650a7374617475733a2064726166740a63616e6f6e3a206f726967696e616c0a6572613a207265640a2d2d2d0a417574686f72656420626f64790d0a",
+    "repository/characters/1.md": "2d2d2d0a69643a206368617261637465722e6578616d706c652d310a6b696e643a206368617261637465720a6e616d653a204578616d706c650a7374617475733a2064726166740a63616e6f6e3a206f726967696e616c0a6572613a207265640a2d2d2d0a417574686f72656420626f64790d0a"
+  },
+  "refusals": 6,
+  "separate_roots": true,
+  "fixtures_removed": true
+}

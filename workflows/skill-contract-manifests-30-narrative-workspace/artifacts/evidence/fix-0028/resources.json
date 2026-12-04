@@ -1,0 +1,79 @@
+{
+  "before": [
+    {
+      "kind": "project",
+      "projectDir": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch",
+      "runtimeDir": "/home/zenobius/.omp/run/daemons/d65cefb23c4b498f",
+      "brokerPid": 2866648,
+      "daemons": [
+        {
+          "name": "omp.lsp.mux",
+          "id": "61d39000-5bed-487f-a95d-c0dda6c9887c",
+          "state": "ready",
+          "pid": 2866675,
+          "createdAt": 1796401952500,
+          "startedAt": 1796401952500,
+          "readyAt": 1796401952520,
+          "restartCount": 0,
+          "outputBytes": 87,
+          "readyMatch": "omp lsp mux listening on /home/zenobius/.omp/run/daemons/d65cefb23c4b498f/lsp-mux.sock",
+          "persist": false,
+          "detached": false,
+          "command": "/var/home/zenobius/.local/share/mise/installs/github-can1357-oh-my-pi/18.17.0/omp __omp_worker_lsp_mux",
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch",
+          "supervised": true
+        }
+      ]
+    }
+  ],
+  "stop": {
+    "argv": [
+      "omp",
+      "ps",
+      "stop",
+      "omp.lsp.mux",
+      "--dir",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch",
+      "--json"
+    ],
+    "exit_code": 0,
+    "stdout": "{\n  \"name\": \"omp.lsp.mux\",\n  \"id\": \"61d39000-5bed-487f-a95d-c0dda6c9887c\",\n  \"state\": \"exited\",\n  \"createdAt\": 1796401952500,\n  \"startedAt\": 1796401952500,\n  \"readyAt\": 1796401952520,\n  \"exitedAt\": 1796402127658,\n  \"exitCode\": 143,\n  \"restartCount\": 0,\n  \"outputBytes\": 87,\n  \"readyMatch\": \"omp lsp mux listening on /home/zenobius/.omp/run/daemons/d65cefb23c4b498f/lsp-mux.sock\",\n  \"persist\": false,\n  \"detached\": false\n}\n",
+    "stderr": ""
+  },
+  "after": [
+    {
+      "kind": "project",
+      "projectDir": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch",
+      "runtimeDir": "/home/zenobius/.omp/run/daemons/d65cefb23c4b498f",
+      "brokerPid": 2866648,
+      "daemons": [
+        {
+          "name": "omp.lsp.mux",
+          "id": "61d39000-5bed-487f-a95d-c0dda6c9887c",
+          "state": "exited",
+          "createdAt": 1796401952500,
+          "startedAt": 1796401952500,
+          "readyAt": 1796401952520,
+          "exitedAt": 1796402127658,
+          "exitCode": 143,
+          "restartCount": 0,
+          "outputBytes": 87,
+          "readyMatch": "omp lsp mux listening on /home/zenobius/.omp/run/daemons/d65cefb23c4b498f/lsp-mux.sock",
+          "persist": false,
+          "detached": false,
+          "command": "/var/home/zenobius/.local/share/mise/installs/github-can1357-oh-my-pi/18.17.0/omp __omp_worker_lsp_mux",
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch",
+          "supervised": true
+        }
+      ]
+    }
+  ],
+  "broker": {
+    "pid": 2866648,
+    "owner_pid": 2865082,
+    "state": "pending natural session shutdown; no raw signal"
+  },
+  "pane_id": "t3xm",
+  "session_id": "01a241e5-95aa-7692-9cc6-85b3a72ab8e9",
+  "fixtures_removed": true
+}

@@ -1,0 +1,16 @@
+[
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "test",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch/mise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.test.ts"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch",
+    "exit_code": 0,
+    "stdout": "bun test v1.4.4 (38afee6c8)\n",
+    "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n\nmise/conf.d/devtools-agent/bundles/writing/skills/fictional/narrative-repo-setup/scripts/router.test.ts:\n(pass) setup creates anchors; reopen and repeated setup preserve authored bytes [1577.53ms]\n(pass) current common and every accepted specialist historical/current reader preserve bytes [510.39ms]\n(pass) unknown identity, conflicting identity, malformed metadata and unsafe conversion refuse before setup writes [6536.87ms]\n(pass) explicit existing layout preserves authored anchors and avoids duplicate default locations [510.50ms]\n(pass) conflicting destination roles refuse setup and reopen without changing either root [13072.24ms]\n(pass) shared and nested facet directories read each record once [1030.24ms]\n(pass) ordinary prose with empty, scalar, sequence or unrelated metadata stays exempt [1545.94ms]\n\n 7 pass\n 0 fail\n 107 expect() calls\nRan 7 tests across 1 file. [24.79s]\n"
+  }
+]

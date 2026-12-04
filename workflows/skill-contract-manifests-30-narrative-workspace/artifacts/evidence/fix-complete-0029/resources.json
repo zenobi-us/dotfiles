@@ -1,0 +1,60 @@
+{
+  "run_id": "b1b1922a-e6e4-45ce-8829-6c28ac9b3d5e",
+  "exit_code": 0,
+  "stderr": "",
+  "schemaVersion": "muxer-resource-report/v2",
+  "manifest": {
+    "schemaVersion": "muxer-run/v2",
+    "runId": "b1b1922a-e6e4-45ce-8829-6c28ac9b3d5e",
+    "muxer": "herdr-app",
+    "agent": "omp",
+    "target": "t3xm",
+    "createdAt": "2026-12-04T16:31:32.415Z",
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch",
+    "operationId": "b1b1922a-e6e4-45ce-8829-6c28ac9b3d5e"
+  },
+  "resources": {
+    "schemaVersion": "muxer-resources/v2",
+    "runId": "b1b1922a-e6e4-45ce-8829-6c28ac9b3d5e",
+    "observedAt": "2026-12-04T16:38:46.724Z",
+    "processes": [
+      {
+        "pid": 2865082,
+        "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+        "startTicks": "49096882",
+        "command": "omp",
+        "parentPid": 2864423,
+        "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch",
+        "state": "stopped"
+      },
+      {
+        "pid": 2866648,
+        "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+        "startTicks": "49102665",
+        "command": "omp daemon brok",
+        "parentPid": 2865082,
+        "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch",
+        "state": "stopped"
+      },
+      {
+        "pid": 2866675,
+        "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+        "startTicks": "49102670",
+        "command": "omp",
+        "parentPid": 2866648,
+        "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch",
+        "state": "stopped"
+      },
+      {
+        "pid": 2867321,
+        "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+        "startTicks": "49106886",
+        "command": "python",
+        "parentPid": 2865082,
+        "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch",
+        "state": "stopped"
+      }
+    ],
+    "shutdown": "confirmed"
+  }
+}
