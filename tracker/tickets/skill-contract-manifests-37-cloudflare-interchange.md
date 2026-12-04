@@ -7,7 +7,7 @@ sequence: 37
 title: Adopt contracts in Cloudflare interchange records
 triage: ready-for-agent
 type: enhancement
-work_status: unclaimed
+work_status: "claimed"
 ---
 
 ## What to build
