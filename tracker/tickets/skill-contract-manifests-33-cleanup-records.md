@@ -7,7 +7,7 @@ sequence: 33
 title: Adopt contracts in cleanup state and results
 triage: ready-for-agent
 type: enhancement
-work_status: "claimed"
+work_status: "completed"
 ---
 
 ## What to build
@@ -18,12 +18,12 @@ Implement this owner-specific slice under the existing initiative. Preserve its 
 
 ## Acceptance criteria
 
-- [ ] Define the meaning, validation, identity, and historical interpretation of persisted checkedAt/repo state and each independently consumed CLI result.
-- [ ] Declare produced and accepted formats separately. Reference host-hook and Worktrunk inventory owners without changing their native formats.
-- [ ] Update state/result producers and readers together. Preserve repository identity, inspection meaning, and the distinction between observation and permission to remove resources.
-- [ ] Exercise actual read-only cleanup inspection and authorised state update with fixtures. Unsupported input must not trigger cleanup or mutate stored evidence.
-- [ ] Declare actual produced and accepted contracts independently. Resolve every declaration through the public manifest validator. Do not invent a competing shared or external definition.
-- [ ] Update the owning guidance and examples with the delivered behaviour. Keep ordinary prose and opaque assets exempt unless actual consumers rely on their structure.
+- [x] Define the meaning, validation, identity, and historical interpretation of persisted checkedAt/repo state and each independently consumed CLI result.
+- [x] Declare produced and accepted formats separately. Reference host-hook and Worktrunk inventory owners without changing their native formats.
+- [x] Update state/result producers and readers together. Preserve repository identity, inspection meaning, and the distinction between observation and permission to remove resources.
+- [x] Exercise actual read-only cleanup inspection and authorised state update with fixtures. Unsupported input must not trigger cleanup or mutate stored evidence.
+- [x] Declare actual produced and accepted contracts independently. Resolve every declaration through the public manifest validator. Do not invent a competing shared or external definition.
+- [x] Update the owning guidance and examples with the delivered behaviour. Keep ordinary prose and opaque assets exempt unless actual consumers rely on their structure.
 
 ## Scope boundaries
 
