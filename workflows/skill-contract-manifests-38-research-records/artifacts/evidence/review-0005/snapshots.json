@@ -1,0 +1,44 @@
+{
+  "source_commit": "0421504c90ef61102fe5b4b1fc32238802b9d714",
+  "source_tree": "2a8af3f5bd870a2910c750dd801b067647fc35d0",
+  "snapshots": [
+    {
+      "label": "load-current",
+      "utf8": "---\nschemaVersion: structured-research-record/v2\nresearch:\n  sources:\n    - id: primary\n      url: https://example.invalid/report\n      accessDate: \"2026-12-05\"\n      sourceType: synthetic fixture\n      publisher: Example publisher\n  claims:\n    - id: comparison\n      statement: This fixture demonstrates one evidence chain.\n      confidence: LOW\n      sources: [primary]\n      contradictions: This synthetic fixture asserts no contradiction.\n      explanation: One authored source; no independence or truth claim is verified.\nextensions:\n  authored: Keep this unknown metadata.\n---\n## Thinking\n\nSynthetic example only. No source was fetched.\n\n## Research\n\nCite https://example.invalid/report, accessed 2026-12-05.\n\n## Verification\n\nMetadata is structurally valid. Source contents remain unverified.\n\n## Insights\n\nRetain this authored conclusion during synthesis.\n\n## Summary\n\nThis example is not real research.\n"
+    },
+    {
+      "label": "load-synthesized-current",
+      "utf8": "---\nschemaVersion: structured-research-record/v2\nresearch:\n  sources:\n    - id: primary\n      url: https://example.invalid/report\n      accessDate: \"2026-12-05\"\n      sourceType: synthetic fixture\n      publisher: Example publisher\n  claims:\n    - id: comparison\n      statement: This fixture demonstrates one evidence chain.\n      confidence: \"HIGH\"\n      sources: [primary]\n      contradictions: This synthetic fixture asserts no contradiction.\n      explanation: One authored source; no independence or truth claim is verified.\nextensions:\n  authored: Keep this unknown metadata.\n---\n## Thinking\n\nSynthetic example only. No source was fetched.\n\n## Research\n\nCite https://example.invalid/report, accessed 2026-12-05.\n\n## Verification\n\nMetadata is structurally valid. Source contents remain unverified.\n\n\nSynthesis reason: Synthetic manually authorised reassessment; not source verification.\n\nDeclared confidence changes: [{\"claim\":\"comparison\",\"from\":\"LOW\",\"to\":\"HIGH\"}]\n\n## Insights\n\nRetain this authored conclusion during synthesis.\n\n\nSynthetic appended conclusion.\n\n## Summary\n\nThis example is not real research.\n\nSynthetic appended summary.\n\n"
+    },
+    {
+      "label": "load-unversioned",
+      "utf8": "## Thinking\n\nHistorical synthetic fixture. No sources were fetched.\n\n## Research\n\nClaim: The fixture records one authored source.\n\n## Verification\n\nSource URL: https://example.invalid/historical\nAccess Date: 2026-12-05\nSource Type: synthetic fixture\nAuthor/Publisher: Historical example publisher\nConfidence Level: LOW\nContradictions: None asserted in this fixture.\nExplanation: One source; independence and contents remain unverified.\n\n## Insights\n\nRetain this historical conclusion without rewriting it.\n\n## Summary\n\nRead-only historical research example.\n"
+    },
+    {
+      "label": "load-explicit-v1",
+      "utf8": "---\nschemaVersion: structured-research-record/v1\n---\n## Thinking\n\nHistorical synthetic fixture. No sources were fetched.\n\n## Research\n\nClaim: The fixture records one authored source.\n\n## Verification\n\nSource URL: https://example.invalid/historical\nAccess Date: 2026-12-05\nSource Type: synthetic fixture\nAuthor/Publisher: Historical example publisher\nConfidence Level: LOW\nContradictions: None asserted in this fixture.\nExplanation: One source; independence and contents remain unverified.\n\n## Insights\n\nRetain this historical conclusion without rewriting it.\n\n## Summary\n\nRead-only historical research example.\n"
+    }
+  ],
+  "checksums": [
+    {
+      "name": "current-before.md",
+      "sha256": "7aee82a4eef753b47a34e9123680fea2a953876622f38c0284177484380d439b",
+      "bytes": 913
+    },
+    {
+      "name": "current-after.md",
+      "sha256": "785499ae5f8e91dfe99ca825a5fa2dc77f90be6f34aced9e9199896b1d06dff3",
+      "bytes": 1148
+    },
+    {
+      "name": "unversioned-retained.md",
+      "sha256": "baefad82701a3d02f583161c97b844df16daa2df2af60de63be698c9a2f82ed0",
+      "bytes": 558
+    },
+    {
+      "name": "explicit-v1-retained.md",
+      "sha256": "fa21f69ef94a5aa1a481b99a4b3dee12cae938d3409f03310e3c061cb523d0e6",
+      "bytes": 611
+    }
+  ]
+}

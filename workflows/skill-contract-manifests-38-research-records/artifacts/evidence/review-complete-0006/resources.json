@@ -1,0 +1,199 @@
+[
+  {
+    "run_id": "2a91ebe8-68c2-4c95-bc59-75485ae809e1",
+    "exit_code": 0,
+    "stderr": "",
+    "schemaVersion": "muxer-resource-report/v2",
+    "manifest": {
+      "schemaVersion": "muxer-run/v2",
+      "runId": "2a91ebe8-68c2-4c95-bc59-75485ae809e1",
+      "muxer": "herdr-app",
+      "agent": "omp",
+      "target": "t3x4",
+      "createdAt": "2026-12-04T14:30:46.998Z",
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-38-research-records",
+      "operationId": "2a91ebe8-68c2-4c95-bc59-75485ae809e1"
+    },
+    "resources": {
+      "schemaVersion": "muxer-resources/v2",
+      "runId": "2a91ebe8-68c2-4c95-bc59-75485ae809e1",
+      "observedAt": "2026-12-04T14:59:41.833Z",
+      "processes": [
+        {
+          "pid": 2615311,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "48372338",
+          "command": "omp",
+          "parentPid": 2614677,
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-38-research-records",
+          "state": "stopped"
+        },
+        {
+          "pid": 2617897,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "48393031",
+          "command": "omp daemon brok",
+          "parentPid": 2615311,
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-38-research-records",
+          "state": "stopped"
+        },
+        {
+          "pid": 2617924,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "48393036",
+          "command": "omp",
+          "parentPid": 2617897,
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-38-research-records",
+          "state": "stopped"
+        },
+        {
+          "pid": 2618649,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "48400684",
+          "command": "omp",
+          "parentPid": 2615311,
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-38-research-records",
+          "state": "stopped"
+        }
+      ],
+      "shutdown": "confirmed"
+    }
+  },
+  {
+    "run_id": "433c2310-7013-49b7-8af0-f354f92cad7f",
+    "exit_code": 0,
+    "stderr": "",
+    "schemaVersion": "muxer-resource-report/v2",
+    "manifest": {
+      "schemaVersion": "muxer-run/v2",
+      "runId": "433c2310-7013-49b7-8af0-f354f92cad7f",
+      "muxer": "herdr-app",
+      "agent": "omp",
+      "target": "t3x5",
+      "createdAt": "2026-12-04T14:50:05.279Z",
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-38-research-records",
+      "operationId": "433c2310-7013-49b7-8af0-f354f92cad7f"
+    },
+    "resources": {
+      "schemaVersion": "muxer-resources/v2",
+      "runId": "433c2310-7013-49b7-8af0-f354f92cad7f",
+      "observedAt": "2026-12-04T14:59:42.326Z",
+      "processes": [
+        {
+          "pid": 2643782,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "48488162",
+          "command": "omp",
+          "parentPid": 2643124,
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-38-research-records",
+          "state": "stopped"
+        },
+        {
+          "pid": 2644088,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "48488768",
+          "command": "omp",
+          "parentPid": 2643782,
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-38-research-records",
+          "state": "stopped"
+        },
+        {
+          "pid": 2655419,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "48522969",
+          "command": "bun",
+          "parentPid": 2644088,
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-38-research-records",
+          "state": "stopped"
+        },
+        {
+          "pid": 2655680,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "48524305",
+          "command": "omp daemon brok",
+          "parentPid": 2919,
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-38-research-records",
+          "state": "stopped"
+        }
+      ],
+      "shutdown": "confirmed"
+    }
+  },
+  {
+    "run_id": "39199da2-7b9a-4302-8985-861259a58c75",
+    "exit_code": 0,
+    "stderr": "",
+    "schemaVersion": "muxer-resource-report/v2",
+    "manifest": {
+      "schemaVersion": "muxer-run/v2",
+      "runId": "39199da2-7b9a-4302-8985-861259a58c75",
+      "muxer": "herdr-app",
+      "agent": "omp",
+      "target": "t3x7",
+      "createdAt": "2026-12-04T14:51:25.264Z",
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-38-research-records",
+      "operationId": "39199da2-7b9a-4302-8985-861259a58c75",
+      "parentRunId": "433c2310-7013-49b7-8af0-f354f92cad7f"
+    },
+    "resources": {
+      "schemaVersion": "muxer-resources/v2",
+      "runId": "39199da2-7b9a-4302-8985-861259a58c75",
+      "observedAt": "2026-12-04T14:59:42.789Z",
+      "processes": [
+        {
+          "pid": 2645962,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "48496162",
+          "command": "omp",
+          "parentPid": 2645368,
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-38-research-records",
+          "state": "stopped"
+        }
+      ],
+      "shutdown": "confirmed"
+    }
+  },
+  {
+    "run_id": "ea3c0962-8c96-4d82-9a26-931140d13de3",
+    "exit_code": 0,
+    "stderr": "",
+    "schemaVersion": "muxer-resource-report/v2",
+    "manifest": {
+      "schemaVersion": "muxer-run/v2",
+      "runId": "ea3c0962-8c96-4d82-9a26-931140d13de3",
+      "muxer": "herdr-app",
+      "agent": "omp",
+      "target": "t3x6",
+      "createdAt": "2026-12-04T14:51:25.263Z",
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-38-research-records",
+      "operationId": "ea3c0962-8c96-4d82-9a26-931140d13de3",
+      "parentRunId": "433c2310-7013-49b7-8af0-f354f92cad7f"
+    },
+    "resources": {
+      "schemaVersion": "muxer-resources/v2",
+      "runId": "ea3c0962-8c96-4d82-9a26-931140d13de3",
+      "observedAt": "2026-12-04T14:59:43.278Z",
+      "processes": [
+        {
+          "pid": 2645921,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "48496162",
+          "command": "omp",
+          "parentPid": 2645357,
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-38-research-records",
+          "state": "stopped"
+        },
+        {
+          "pid": 2651917,
+          "bootId": "5991de78-8389-4819-a4c0-3afc5e717e55",
+          "startTicks": "48506928",
+          "command": "omp",
+          "parentPid": 2645921,
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-38-research-records",
+          "state": "stopped"
+        }
+      ],
+      "shutdown": "confirmed"
+    }
+  }
+]

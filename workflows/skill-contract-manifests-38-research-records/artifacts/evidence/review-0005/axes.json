@@ -1,0 +1,127 @@
+{
+  "standards": {
+    "kind": "result",
+    "operationId": "39199da2-7b9a-4302-8985-861259a58c75",
+    "ref": "file:///var/home/zenobius/.local/state/result-delivery/runs/39199da2-7b9a-4302-8985-861259a58c75/result.json",
+    "result": {
+      "axis": "Standards",
+      "checks": [
+        {
+          "command": "git status --short && git rev-parse HEAD HEAD^{tree}",
+          "exit_code": 0,
+          "name": "Frozen source identity at entry and exit",
+          "result": "Clean source; commit and tree match the assigned frozen target."
+        },
+        {
+          "command": "git diff c756308e0602017731ef2047b3acebac460adca9...0421504c90ef61102fe5b4b1fc32238802b9d714",
+          "exit_code": 0,
+          "name": "All changed files inspected",
+          "result": "Reviewed all 12 changed files and the pinned historical producer/consumer guidance."
+        },
+        {
+          "command": "set -o pipefail && mise/conf.d/devtools-agent/bundles/agent-core/skills/research/scripts/records.ts load --artifact mise/conf.d/devtools-agent/bundles/agent-core/skills/research/examples/research-demo-parent-child.md | cmp - mise/conf.d/devtools-agent/bundles/agent-core/skills/research/examples/research-demo-parent-child.md",
+          "exit_code": 0,
+          "name": "Current owner loading preserves bytes",
+          "result": "Exact stdout/source byte equality."
+        },
+        {
+          "command": "set -o pipefail && mise/conf.d/devtools-agent/bundles/agent-core/skills/research/scripts/records.ts load --artifact mise/conf.d/devtools-agent/bundles/agent-core/skills/research/examples/research-legacy-parent-child.md | cmp - mise/conf.d/devtools-agent/bundles/agent-core/skills/research/examples/research-legacy-parent-child.md",
+          "exit_code": 0,
+          "name": "Historical owner loading preserves bytes",
+          "result": "Exact stdout/source byte equality."
+        },
+        {
+          "command": "mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts validate --skill /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-38-research-records/mise/conf.d/devtools-agent/bundles/agent-core/skills/research",
+          "exit_code": 0,
+          "name": "Public manifest resolution",
+          "result": "All three declared domain definitions resolved; no upgrade declared."
+        }
+      ],
+      "findings": [],
+      "limits": [
+        "No builds, lints, tests, formatters or LSP sessions were run, as instructed. The lead owns integration verification.",
+        "No topic research, external source fetching, personal data access or historical evidence mutation was performed.",
+        "Focused owner checks were read-only. Mutation, rejection and explicit-v1 scenarios remain part of the lead's integration coverage."
+      ],
+      "report": "Documented standards: No breach found across all 12 changed files. Reviewed repository AGENTS context, CONTEXT-MAP.md, CONTEXT.md, docs/agents/domain.md and docs/adr/index.md. The only indexed ADR concerns Pi Ink cleanup and does not apply to this research owner. Reviewed the full original diff, owner CLI, adapter, regression tests, contracts, guidance, examples and plugin version changes. Checked the cited historical filename, section and synthesis consumer boundary at source commit 32f03b1de98d9a5de018ab21106e22fbc6395c65. The owner uses the shared manifest validator and safe-upgrade writer. Produced and accepted records remain separate. Historical input is read-only. External sources and ordinary prose remain outside metadata ownership. Guidance distinguishes metadata validity from truth and source independence. Baseline heuristics: No actionable smell found. This Standards result does not replace the independent Spec review or the lead's integration checks.",
+      "review_base_commit": "c756308e0602017731ef2047b3acebac460adca9",
+      "schemaVersion": "code-review-axis/v1",
+      "source_commit": "0421504c90ef61102fe5b4b1fc32238802b9d714",
+      "source_tree": "2a8af3f5bd870a2910c750dd801b067647fc35d0",
+      "verdict": "SUCCESS"
+    },
+    "resultSchema": "code-review-axis/v1",
+    "runId": "39199da2-7b9a-4302-8985-861259a58c75",
+    "schemaVersion": "result-delivery/v2",
+    "sha256": "9960ffcc8b1bc1226a2c6f426c63d332ce1cbd20806672ef751cd89dbd4aa497"
+  },
+  "spec": {
+    "kind": "result",
+    "operationId": "ea3c0962-8c96-4d82-9a26-931140d13de3",
+    "ref": "file:///var/home/zenobius/.local/state/result-delivery/runs/ea3c0962-8c96-4d82-9a26-931140d13de3/result.json",
+    "result": {
+      "axis": "Spec",
+      "checks": [
+        {
+          "details": "git status --porcelain=v1 was empty; HEAD and tree matched assigned identities at entry and exit.",
+          "name": "frozen-source-entry-and-exit",
+          "result": "PASS"
+        },
+        {
+          "details": "Read all 12 changed files; read original and recovery owner request plus source-bound producer/consumer guidance.",
+          "name": "full-original-diff-and-provenance",
+          "result": "PASS"
+        },
+        {
+          "argv": [
+            "mise",
+            "exec",
+            "--",
+            "bun",
+            "--install=fallback",
+            "mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+            "validate",
+            "--skill",
+            "mise/conf.d/devtools-agent/bundles/agent-core/skills/research"
+          ],
+          "details": "All produced/accepted definitions resolved.",
+          "exit": 0,
+          "name": "public-manifest-validation",
+          "result": "PASS"
+        },
+        {
+          "details": "Ran create, load and synthesize through records.ts from /tmp. Current HIGH→LOW confidence, old/new conclusions, source URL, large integer extension lexeme, scalar comment and prior/new confidence history were retained. Exact load output matched persisted content.",
+          "name": "isolated-owning-operations",
+          "result": "PASS"
+        },
+        {
+          "details": "Unversioned and explicit v1 inputs loaded exactly; synthesis exited 1 with no declared upgrade path; bytes remained equal.",
+          "name": "historical-acceptance-without-upgrade",
+          "result": "PASS"
+        },
+        {
+          "details": "Unknown identity, null identity and schema/schemaVersion conflict failed load and synthesis unchanged. immutable:true, unresolved source id and section-injecting synthesis failed unchanged. Existing-output creation returned EEXIST and retained bytes.",
+          "name": "rejected-boundaries",
+          "result": "PASS"
+        }
+      ],
+      "findings": [],
+      "limits": [
+        "No builds, lint, test suites or formatters ran, as instructed. Lead owns integration smoke.",
+        "No topic research, external fetch, personal data or historical evidence mutation occurred. Only synthetic isolated fixtures exercised owner commands.",
+        "Metadata validation cannot certify factual accuracy, source agreement or genuine independence.",
+        "The assessment artifact is not present inside the pinned source commit; its current retained request chain and the actual pinned producer/consumer source were read independently."
+      ],
+      "report": "Reviewed all 12 changed files against all six acceptance criteria. No blocking spec defect or scope creep found.\n\nAC1: Traced recovery owner-request-22 to original request 35. Independently read research/SKILL.md at pinned source 32f03b1de98d9a5de018ab21106e22fbc6395c65. Phase 5 defines the filename and five sections; delegation steps 6–7 consume citations, confidence, contradictions and conclusions.\n\nAC2: The installed research directory retains the structured-research name. Owner definitions separate current structured metadata from historical prose. Explicit unknown, malformed and dual identities fail before fallback. External formats and ordinary prose remain exempt.\n\nAC3: Creation, exact loading and synthesis use real owner commands. Synthesis changes requested confidence and appends conclusions and provenance. It preserves citations, previous conclusions, explanations, contradictions and unknown metadata lexemes. Immutable input fails unchanged.\n\nAC4: Both supported historical variants load byte-for-byte and reject synthesis without conversion. Current synthesis and rejected unsafe scenarios preserve the expected bytes.\n\nAC5: Public manifest validation resolves all three declarations. Production contains only v2; acceptance independently includes v1, v2 and the synthesis request. No historical upgrade or competing shared definition is declared.\n\nAC6: Guidance and both examples describe the operations and limits. Metadata validity does not claim source truth or independence.\n\nSource stayed clean at the frozen commit and tree. All isolated fixtures were removed.",
+      "review_base_commit": "c756308e0602017731ef2047b3acebac460adca9",
+      "schemaVersion": "code-review-axis/v1",
+      "source_commit": "0421504c90ef61102fe5b4b1fc32238802b9d714",
+      "source_tree": "2a8af3f5bd870a2910c750dd801b067647fc35d0",
+      "verdict": "SUCCESS"
+    },
+    "resultSchema": "code-review-axis/v1",
+    "runId": "ea3c0962-8c96-4d82-9a26-931140d13de3",
+    "schemaVersion": "result-delivery/v2",
+    "sha256": "6bb573a2624e189d52602c47e0ae93a2eb371befe66a79deff130d8ff057567a"
+  }
+}
