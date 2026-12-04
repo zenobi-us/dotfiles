@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "/home/zenobius/.omp/agent/bundles/agent-core/skills/result-delivery/scripts/router.ts",
+    "ack",
+    "--context",
+    "/var/home/zenobius/.local/state/result-delivery/runs/f31d8c4b-fa90-4fa7-b41e-15ce4153a808/context.json",
+    "--sha256",
+    "7f3bb1b059b521372b245b9c2c19fcea2e0924f00fb109635c6dc62b6cc2eace"
+  ],
+  "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange",
+  "exit_code": 0,
+  "stdout": "{\"schemaVersion\":\"result-delivery/v2\",\"kind\":\"acknowledgement\",\"runId\":\"f31d8c4b-fa90-4fa7-b41e-15ce4153a808\",\"operationId\":\"f31d8c4b-fa90-4fa7-b41e-15ce4153a808\",\"sha256\":\"7f3bb1b059b521372b245b9c2c19fcea2e0924f00fb109635c6dc62b6cc2eace\",\"ref\":\"file:///var/home/zenobius/.local/state/result-delivery/runs/f31d8c4b-fa90-4fa7-b41e-15ce4153a808/result.json\",\"resultSchema\":\"review-axis/v1\"}\n",
+  "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+}

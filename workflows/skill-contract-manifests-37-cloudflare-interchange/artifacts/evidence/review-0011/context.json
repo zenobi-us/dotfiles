@@ -1,0 +1,25 @@
+{
+  "argv": [
+    "mise",
+    "exec",
+    "--",
+    "mq",
+    "--allow-http-import",
+    "--lockfile",
+    "/tmp/review-0011-mq.lock",
+    "-I",
+    "raw",
+    "-F",
+    "raw",
+    "import \"github.com/harehare/okf.mq\" | .",
+    "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/CONTEXT-MAP.md",
+    "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/CONTEXT.md",
+    "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/docs/agents/domain.md",
+    "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/tracker/tickets/skill-contract-manifests-37-cloudflare-interchange.md",
+    "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/tracker/initiatives/skill-contract-manifests.md"
+  ],
+  "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange",
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\nError:   \u00d7 No such file or directory (os error 2)\n\n"
+}

@@ -1,0 +1,232 @@
+{
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange/mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/scripts/interchange.py",
+        "redirect-preflight",
+        "/tmp/review-0011-oozvt19f/redirect.csv",
+        "--legacy",
+        "--output",
+        "/tmp/review-0011-oozvt19f/rules.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange/mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/scripts/interchange.py",
+        "redirect-preflight",
+        "/tmp/review-0011-oozvt19f/redirect.csv",
+        "--contract",
+        "cloudflare-redirect-csv/v1",
+        "--output",
+        "/tmp/review-0011-oozvt19f/current.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange/mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/scripts/interchange.py",
+        "redirect-preflight",
+        "/tmp/review-0011-oozvt19f/malformed.csv",
+        "--contract",
+        "cloudflare-redirect-csv/v1",
+        "--output",
+        "/tmp/review-0011-oozvt19f/rules.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Interchange rejected: Unclosed CSV quote\n"
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange/mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/scripts/interchange.py",
+        "redirect-preflight",
+        "/tmp/review-0011-oozvt19f/control.csv",
+        "--contract",
+        "cloudflare-redirect-csv/v1",
+        "--output",
+        "/tmp/review-0011-oozvt19f/rules.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Interchange rejected: Redirect source must be a path without controls, query, or fragment\n"
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange/mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/scripts/interchange.py",
+        "redirect-preflight",
+        "/tmp/review-0011-oozvt19f/credential.csv",
+        "--contract",
+        "cloudflare-redirect-csv/v1",
+        "--output",
+        "/tmp/review-0011-oozvt19f/rules.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Interchange rejected: Redirect target must be an absolute HTTP(S) URL without credentials or whitespace\n"
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange/mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/scripts/interchange.py",
+        "redirect-preflight",
+        "/tmp/review-0011-oozvt19f/redirect.csv",
+        "--contract",
+        "cloudflare-redirect-csv/v2",
+        "--output",
+        "/tmp/review-0011-oozvt19f/rules.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Interchange rejected: Unsupported contract for this operation\n"
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange/mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/scripts/interchange.py",
+        "redirect-preflight",
+        "/tmp/review-0011-oozvt19f/redirect.csv",
+        "--output",
+        "/tmp/review-0011-oozvt19f/rules.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Interchange rejected: Select --contract or --legacy explicitly\n"
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange/mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/scripts/interchange.py",
+        "dns-preflight",
+        "/tmp/review-0011-oozvt19f/dns.csv",
+        "--contract",
+        "cloudflare-dns-csv/v1",
+        "--output",
+        "/tmp/review-0011-oozvt19f/dns.csv"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Interchange rejected: Output must not replace the input or a symlink\n"
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange/mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/scripts/interchange.py",
+        "dns-preflight",
+        "/tmp/review-0011-oozvt19f/dns.csv",
+        "--legacy",
+        "--output",
+        "/tmp/review-0011-oozvt19f/rules.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Interchange rejected: DNS type needs fields outside this four-column interchange\n"
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange/mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/scripts/interchange.py",
+        "dns-preflight",
+        "/tmp/review-0011-oozvt19f/dns.csv",
+        "--legacy",
+        "--output",
+        "/tmp/review-0011-oozvt19f/rules.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Interchange rejected: Quote inside unquoted CSV field\n"
+    }
+  ],
+  "assertions": [
+    "Current and historical redirect meaning matches exactly",
+    "Quoted backslash Unicode path escapes as expression data",
+    "Duplicates, order and values stay exact",
+    "Only native rules envelope and no identity",
+    "malformed later row refuses whole batch and preserves both files",
+    "control later row refuses whole batch and preserves both files",
+    "credential later row refuses whole batch and preserves both files",
+    "Unknown explicit redirect identity preserves output",
+    "Missing context refuses and preserves input/output",
+    "Same source/output refuses without rewriting source",
+    "Unsupported or malformed later DNS preserves all bytes 10",
+    "Unsupported or malformed later DNS preserves all bytes 11"
+  ],
+  "snapshots": {
+    "redirect_input_hex": "222f6122225ce99baa2c6f6e65222c2268747470733a2f2f6578616d706c652e696e76616c69642fe99baa3f612c62220d0a2f6475706c69636174652c68747470733a2f2f6578616d706c652e696e76616c69642f66697273740d0a2f6475706c69636174652c68747470733a2f2f6578616d706c652e696e76616c69642f7365636f6e640d0a",
+    "redirect_native": {
+      "rules": [
+        {
+          "expression": "(http.request.uri.path eq \"/a\\\"\\\\雪,one\")",
+          "description": "Redirect /a\"\\雪,one",
+          "action": "redirect",
+          "action_parameters": {
+            "from_value": {
+              "target_url": {
+                "value": "https://example.invalid/雪?a,b"
+              },
+              "status_code": 301
+            }
+          }
+        },
+        {
+          "expression": "(http.request.uri.path eq \"/duplicate\")",
+          "description": "Redirect /duplicate",
+          "action": "redirect",
+          "action_parameters": {
+            "from_value": {
+              "target_url": {
+                "value": "https://example.invalid/first"
+              },
+              "status_code": 301
+            }
+          }
+        },
+        {
+          "expression": "(http.request.uri.path eq \"/duplicate\")",
+          "description": "Redirect /duplicate",
+          "action": "redirect",
+          "action_parameters": {
+            "from_value": {
+              "target_url": {
+                "value": "https://example.invalid/second"
+              },
+              "status_code": 301
+            }
+          }
+        }
+      ]
+    }
+  },
+  "fixtures_removed": true,
+  "network_calls": 0,
+  "production_mutations": 0
+}

@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "/home/zenobius/.omp/agent/bundles/agent-core/skills/muxer-subagents/scripts/router.ts",
+    "resources",
+    "f31d8c4b-fa90-4fa7-b41e-15ce4153a808"
+  ],
+  "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange",
+  "exit_code": 0,
+  "stdout": "{\"schemaVersion\":\"muxer-resource-report/v2\",\"manifest\":{\"schemaVersion\":\"muxer-run/v2\",\"runId\":\"f31d8c4b-fa90-4fa7-b41e-15ce4153a808\",\"muxer\":\"herdr-app\",\"agent\":\"omp\",\"target\":\"t3wy\",\"createdAt\":\"2026-12-04T12:58:55.197Z\",\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange\",\"operationId\":\"f31d8c4b-fa90-4fa7-b41e-15ce4153a808\",\"parentRunId\":\"c216515d-c460-4e7f-9dbb-9af4ef64b6e5\"},\"resources\":{\"schemaVersion\":\"muxer-resources/v2\",\"runId\":\"f31d8c4b-fa90-4fa7-b41e-15ce4153a808\",\"observedAt\":\"2026-12-04T13:02:09.537Z\",\"processes\":[{\"pid\":2494785,\"bootId\":\"5991de78-8389-4819-a4c0-3afc5e717e55\",\"startTicks\":\"47821157\",\"command\":\"omp\",\"parentPid\":2494177,\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange\",\"state\":\"stopped\"},{\"pid\":2497443,\"bootId\":\"5991de78-8389-4819-a4c0-3afc5e717e55\",\"startTicks\":\"47830678\",\"command\":\"python\",\"parentPid\":2494785,\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange\",\"state\":\"stopped\"}],\"shutdown\":\"confirmed\"}}\n",
+  "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+}

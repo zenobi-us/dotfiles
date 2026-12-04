@@ -1,0 +1,22 @@
+{
+  "argv": [
+    "mise",
+    "exec",
+    "--",
+    "mq",
+    "--allow-http-import",
+    "--lockfile",
+    "/tmp/review-0011-mq.lock",
+    "-I",
+    "raw",
+    "-F",
+    "raw",
+    "import \"github.com/harehare/okf.mq\" | .",
+    "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/tracker/index.md",
+    "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/docs/adr/index.md"
+  ],
+  "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange",
+  "exit_code": 0,
+  "stdout": "# Local Markdown tracker\n\n## Collections\n\n- [Tickets](tickets/): Store one Markdown file per stable ticket ID.\n- [Initiatives](initiatives/): Store one directory per initiative, with an index that links its records.\n\n## Operations\n\nRead the [tracker configuration](../docs/agents/issue-tracker.md) before ticket work. Use the `reading-and-writing-tickets` skill for ticket operations. Resolve paths through the shared-context CLI.\n\nRead the [triage labels](../docs/agents/triage-labels.md) before changing ticket readiness. Keep `triage` separate from `work_status`.\n\n# Architecture decisions\n\nUse this directory for ADRs that record resolved architecture decisions. Use the shared-context CLI to resolve an ADR path before writing it. Add a link here when an ADR is created.\n\nRead the [domain configuration](../agents/domain.md) for domain document rules.\n\n\n- [Pi Ink cleanup trust boundary](0001-pi-ink-cleanup-trust-boundary.md) \u2014 Accepted trusted, exclusive-operation model; device execution still requires separate approval.\n",
+  "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-37-cloudflare-interchange/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+}

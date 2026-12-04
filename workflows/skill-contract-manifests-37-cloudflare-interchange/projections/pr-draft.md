@@ -63,11 +63,15 @@ Projection ownership: parent. Canonical views: `projections/pr-draft.md`, `proje
 
 The assigned tab is t3wq. The fresh native session is 01a24112-fdeb-73c9-a1cb-931a87d7afc9. No child agent or long-lived service was launched. The lead broker and tool interpreters remain live for parent normal closure or natural exit. Shutdown is pending, not confirmed. See the checksum-bound resource observation.
 
-Independent review and integration remain pending. The parent owns phase completion and current views. Open questions: none.
+Independent review succeeded on the exact source; integration remains pending. The parent owns phase completion and current views. Open questions: none.
 
 
 ## Current parent state
 
-Latest reviewer verdict: `null` for fixed source. Earlier review `review-0005` was FAILURE for `2711e5c74f6bfe33e40b9f389a848cdaeed856e9`; [immutable review](../artifacts/reviews/review-review-0005.md). Both findings are fixed with parent after-proof, pending fresh full independent review. Merge status: not integrated.
+Latest reviewer verdict: `SUCCESS` for fixed source. Earlier review `review-0005` was FAILURE for `2711e5c74f6bfe33e40b9f389a848cdaeed856e9`; [immutable review](../artifacts/reviews/review-review-0005.md). Both findings were independently verified resolved by SUCCESS review-0011. Merge status: not integrated.
 
 Parent [11-command/17-assertion compatibility proof](../artifacts/evidence/fix-complete-0009/native-dns-compatibility-results.json); [fix completion](../events/fix-complete-0009.yaml); [owned shutdown](../artifacts/evidence/fix-complete-0009/owned-resources.json). No remaining fixer-reported findings or questions.
+
+## Independent review review-0011
+
+SUCCESS for `deb780b74baa31fd511c713eda80c0caa18900cc` / `f4b545f6e2f4acd73af03fa97e9844befa6b0151`. [Immutable full review](../artifacts/reviews/review-review-0011.md), [receipt](../events/review-0011.yaml), [parent completion](../events/review-complete-0012.yaml). Both fresh axes passed original six criteria; SPEC-01/SPEC-02 resolved independently; no remaining findings. Six supplied checks and ten tests passed, plus independent actual offline scenarios. All eight allocated runs stopped. Merge remains pending. No live Cloudflare verification or production access.

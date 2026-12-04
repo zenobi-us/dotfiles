@@ -1,0 +1,138 @@
+[
+  {
+    "path": "mise/conf.d/devtools-agent/bundles/platform/.claude-plugin/plugin.json",
+    "non_version_fields_identical": true,
+    "before": {
+      "name": "platform",
+      "description": "Cloudflare, home automation, infra ops, and specialized deployment experts",
+      "version": "0.1.2",
+      "skills": [
+        "./skills/files/devtools/",
+        "./skills/files/devtools/cloudflare/",
+        "./skills/files/devtools/mise/",
+        "./skills/files/devtools/moonrepo/",
+        "./skills/files/devtools/pi-mono/",
+        "./skills/devtools/yubikey-bazzite/",
+        "./skills/homeassistant/"
+      ]
+    },
+    "after": {
+      "name": "platform",
+      "description": "Cloudflare, home automation, infra ops, and specialized deployment experts",
+      "version": "0.1.4",
+      "skills": [
+        "./skills/files/devtools/",
+        "./skills/files/devtools/cloudflare/",
+        "./skills/files/devtools/mise/",
+        "./skills/files/devtools/moonrepo/",
+        "./skills/files/devtools/pi-mono/",
+        "./skills/devtools/yubikey-bazzite/",
+        "./skills/homeassistant/"
+      ]
+    }
+  },
+  {
+    "path": "mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json",
+    "non_version_fields_identical": true,
+    "before": {
+      "name": "zenobius-agent-bundles",
+      "owner": {
+        "name": "Zeno Jiricek"
+      },
+      "plugins": [
+        {
+          "name": "agent-core",
+          "source": "./agent-core",
+          "description": "Superpowers, skill management, and shell environment for pi",
+          "version": "0.1.48"
+        },
+        {
+          "name": "creator",
+          "source": "./creator",
+          "description": "Design commands, UI/API building, and user-facing product experts",
+          "version": "0.1.16"
+        },
+        {
+          "name": "developer",
+          "source": "./developer",
+          "description": "Code writing, git workflow, testing, and language/quality experts",
+          "version": "0.2.96"
+        },
+        {
+          "name": "matt-pocock",
+          "source": "./matt-pocock",
+          "description": "Matt Pocock engineering workflow skills",
+          "version": "0.1.33"
+        },
+        {
+          "name": "platform",
+          "source": "./platform",
+          "description": "Cloudflare, home automation, infra ops, and specialized deployment experts",
+          "version": "0.1.2"
+        },
+        {
+          "name": "researcher",
+          "source": "./researcher",
+          "description": "Research methodology, deep analysis, and data/AI expert personas",
+          "version": "0.1.2"
+        },
+        {
+          "name": "writing",
+          "source": "./writing",
+          "description": "Business English writing styles and professional document writing skills",
+          "version": "0.1.15"
+        }
+      ]
+    },
+    "after": {
+      "name": "zenobius-agent-bundles",
+      "owner": {
+        "name": "Zeno Jiricek"
+      },
+      "plugins": [
+        {
+          "name": "agent-core",
+          "source": "./agent-core",
+          "description": "Superpowers, skill management, and shell environment for pi",
+          "version": "0.1.48"
+        },
+        {
+          "name": "creator",
+          "source": "./creator",
+          "description": "Design commands, UI/API building, and user-facing product experts",
+          "version": "0.1.16"
+        },
+        {
+          "name": "developer",
+          "source": "./developer",
+          "description": "Code writing, git workflow, testing, and language/quality experts",
+          "version": "0.2.96"
+        },
+        {
+          "name": "matt-pocock",
+          "source": "./matt-pocock",
+          "description": "Matt Pocock engineering workflow skills",
+          "version": "0.1.33"
+        },
+        {
+          "name": "platform",
+          "source": "./platform",
+          "description": "Cloudflare, home automation, infra ops, and specialized deployment experts",
+          "version": "0.1.4"
+        },
+        {
+          "name": "researcher",
+          "source": "./researcher",
+          "description": "Research methodology, deep analysis, and data/AI expert personas",
+          "version": "0.1.2"
+        },
+        {
+          "name": "writing",
+          "source": "./writing",
+          "description": "Business English writing styles and professional document writing skills",
+          "version": "0.1.15"
+        }
+      ]
+    }
+  }
+]
