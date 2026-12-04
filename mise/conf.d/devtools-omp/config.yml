@@ -4,6 +4,8 @@ modelRoles:
   plan: openai-codex/gpt-6-astra:medium
   commit: openai-codex/gpt-6-luna:off
   slow: strata/qwen3.8-flash-next-coder-iq1_m
+  dictation: local/parakeet-tdt-0.6b-v3
+  speech: local/kokoro
 symbolPreset: unicode
 theme:
   dark: dark-github
@@ -73,5 +75,3 @@ codexResets:
 hideThinkingBlock: false
 update:
   auto: false
-out:
-  enabled: true
