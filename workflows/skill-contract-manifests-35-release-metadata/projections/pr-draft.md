@@ -34,3 +34,6 @@ Parent owns review, fixes, tracker state, workflow projections, merge, and publi
 
 
 Parent accepted exact-source review SUCCESS; receipt `review-complete-0006`. No real publication or deployment was exercised. Finish remains required.
+
+
+FINISHED. Published integration `369f57d32a2ffa108b1fe694a0f8a9f38ee0aa70`; canonical ticket completed. Terminal proof: `events/finish-complete-0014.yaml`. Named owned cleanup and installed-base safe producer/consumer smoke passed.
