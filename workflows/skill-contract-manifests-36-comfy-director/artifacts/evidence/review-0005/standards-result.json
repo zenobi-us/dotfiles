@@ -1,0 +1,50 @@
+{
+  "axis": "Standards",
+  "checks": [
+    {
+      "commit": "6ccba64352ecf09615890becb2e67512eeca79c2",
+      "name": "Source identity entry/exit",
+      "outcome": "PASS",
+      "porcelain": "",
+      "tree": "4cc6a61cc6b16727ae143042d682064d9cfdcf7e"
+    },
+    {
+      "command": "mise exec -- bun --install=fallback mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts validate --skill mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director",
+      "exit": 0,
+      "name": "Public manifest validate",
+      "outcome": "PASS",
+      "output": "artifact://11"
+    },
+    {
+      "assertions": 18,
+      "name": "Isolated owning CLI historical/current/refusal smoke",
+      "outcome": "PASS",
+      "output": "artifact://13"
+    },
+    {
+      "name": "Explicit JSON mapping identity refusal",
+      "observed": "resume=0, qc=0, record=0; record changed mapping bytes",
+      "outcome": "FAIL",
+      "output": "artifact://15"
+    }
+  ],
+  "findings": [
+    {
+      "adr": "NO ADR",
+      "description": "A job_ids.txt containing the valid JSON object {\"schemaVersion\": \"director-job-map/v999\"} is split into two tokens and accepted as a fake job mapping. identityToken only checks the bare first token, so the JSON identity bypasses refusal. Both resume and qc exit zero; a subsequent record submit also exits zero and changes the mapping. The authoritative mapping definition explicitly rejects JSON, while shared skill-contracts forbids legacy fallback for unknown explicit identities.",
+      "file": "mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.ts",
+      "id": "STD-01",
+      "line": 85,
+      "required_change": "Detect and reject explicit structured mapping envelopes/identity declarations before headerless token parsing. Preserve genuine headerless history. Refuse read and append on unsupported input without changing any original record bytes.",
+      "severity": "P2",
+      "validation": "Use isolated job_ids.txt fixtures containing JSON schemaVersion envelopes with current and unknown versions, including whitespace after the colon. Assert resume, qc, and record return nonzero and all original bytes remain equal. Retain normal short-ID/headerless acceptance."
+    }
+  ],
+  "frozen_commit": "6ccba64352ecf09615890becb2e67512eeca79c2",
+  "limitations": [
+    "No build, lint, test suite, formatter, LSP process, media generation, service, or Comfy/network operation was run. Parent owns integration checks and publication.",
+    "No crash injection or concurrent non-cooperating writer scenario was exercised."
+  ],
+  "report": "FAILURE: one blocking compatibility defect. Reviewed the full original 10-file diff against f6ac1c2b91d4a7e931afb9586859aadeb349e3ee, owner definitions, guidance, tests, context map, engineering context, and ADR index. No relevant ADR applies. Source entry and exit were clean at the assigned commit/tree. Owner contracts resolve through the public validator. Isolated owning-command scenarios passed 18 checks for historical preservation, resubmit retention, failure/canonical/QC context, stale precedence, and unknown event refusal. A separate explicit mapping-identity scenario demonstrated an unsupported JSON envelope falling through to the headerless reader and permitting mutation. This contradicts job-map-v1.json:7 and skill-contracts' rule to reject unknown explicit identifiers without legacy detection. No additional maintainability blocker was found.",
+  "schemaVersion": "code-review-axis/v1"
+}

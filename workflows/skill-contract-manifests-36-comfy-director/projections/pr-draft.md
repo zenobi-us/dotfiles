@@ -59,3 +59,6 @@ The owned `omp.lsp.mux` service was stopped. The remaining run-owned broker is r
 - **Produced evidence:** `workflows/skill-contract-manifests-36-comfy-director/artifacts/evidence/implementation-0002/`.
 - **Result:** `workflows/skill-contract-manifests-36-comfy-director/events/implementation-0002.yaml`.
 
+
+
+Current review FAILURE: STD-01, unsupported structured mapping-envelope fallback. Source remains `6ccba64352ecf09615890becb2e67512eeca79c2`. Do not integrate; fresh fix and independent full re-review required.

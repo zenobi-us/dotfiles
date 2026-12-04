@@ -41,3 +41,6 @@ Keep Cyberpunk/Cyberwise requests retired. Do not recreate their deleted skills.
 
 ## Comments
 
+
+
+Review FAILURE for source `6ccba64352ecf09615890becb2e67512eeca79c2`, tree `4cc6a61cc6b16727ae143042d682064d9cfdcf7e` at 2026-12-04T10:20:11.234Z. Finding STD-01. Immutable review: [review-review-0005](../../workflows/skill-contract-manifests-36-comfy-director/artifacts/reviews/review-review-0005.md). Fresh fix and full independent re-review required; no integration authorised.
