@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "mise",
+    "exec",
+    "--",
+    "bun",
+    "-e",
+    "const p=Bun.spawnSync([process.execPath,\"test\",\"--install=fallback\",\"mise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.test.ts\"],{cwd:process.cwd(),stdout:\"pipe\",stderr:\"pipe\"});const output=new TextDecoder().decode(p.stdout)+new TextDecoder().decode(p.stderr);process.stdout.write(output);if(p.exitCode!==0)process.exit(p.exitCode||1);if(!/\\b[1-9]\\d*\\s+pass\\b/.test(output))throw new Error(\"No passing tests were observed\");"
+  ],
+  "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-36-comfy-director",
+  "stdout": "bun test v1.4.4 (38afee6c8)\n\nmise/conf.d/devtools-agent/bundles/creator/skills/comfy-director/scripts/records.test.ts:\n(pass) resubmit retains identities; invalidation survives passing QC and forged source metadata [69.41ms]\n(pass) historical CRLF, short IDs and prose survive authorised appends byte-for-byte [24.08ms]\n(pass) unknown identities, mismatched QC and unsafe records refuse before append [117.64ms]\n(pass) symlink and hardlink destinations cannot redirect appends [13.48ms]\n\n 4 pass\n 0 fail\n 54 expect() calls\nRan 4 tests across 1 file. [275.00ms]\n",
+  "stderr": "",
+  "exit_code": 0
+}
