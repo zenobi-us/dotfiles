@@ -1,0 +1,7 @@
+{
+  "contract": "publish-metadata-legacy/v1",
+  "identity": "Unversioned executable resolver output before publish-metadata/v1 adoption. All seven fields required by publish-metadata/v1 must exist and validate. No reserved identity property may exist, including null values.",
+  "definition": "publish-metadata-v1.json",
+  "validator": "pkgs-tools-deployment/validate-publish-metadata",
+  "compatibility": "Read-only historical acceptance of source-path tags and seven-field records. No conversion, relabeling or persisted rewrite. Unknown authored extension fields are preserved and ignored. The proposed component field and Moon-ID release tag shape are not supported historical formats."
+}

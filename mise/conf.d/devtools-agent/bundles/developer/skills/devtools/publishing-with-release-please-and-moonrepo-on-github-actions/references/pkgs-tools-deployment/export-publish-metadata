@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# Emits native GitHub environment lines only after the complete metadata preflight.
+set -euo pipefail
+[[ $# == 3 ]] || { echo "usage: $0 <metadata.json> <expected-target> <latest|next>" >&2; exit 1; }
+script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
+metadata="$(cat "$1")"
+"${script_dir}/validate-publish-metadata" <(printf '%s\n' "${metadata}")
+jq -er --arg target "$2" --arg channel "$3" '
+  select(.target == $target) |
+  select($channel == "latest" or $channel == "next") |
+  select(if $channel == "latest" then .version == .current_version else
+    (.current_version | capture("^(?<major>[0-9]+)\\.(?<minor>[0-9]+)\\.(?<patch>[0-9]+)")) as $base |
+    [($base.major + "." + (($base.minor | tonumber) + 1 | tostring) + ".0"),
+     ($base.major + "." + $base.minor + "." + (($base.patch | tonumber) + 1 | tostring))] as $bases |
+    (.version | capture("^(?<base>[0-9]+\\.[0-9]+\\.[0-9]+)-next\\.(?<distance>[0-9]+)\\.(?<attempt>[1-9][0-9]*)$")) as $next |
+    ($bases | index($next.base)) != null and ($next.distance | tonumber) == .commit_distance
+  end) |
+  "PUBLISH_TARGET=\(.target)\nPUBLISH_CHANNEL=\($channel)\nPUBLISH_VERSION=\(.version)\nPUBLISH_RELEASE_TAG=\(.release_tag)"
+' <<<"${metadata}" || { echo "ERROR: metadata does not match target or channel" >&2; exit 1; }

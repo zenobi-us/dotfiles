@@ -1,6 +1,6 @@
 # Release and publish workflow plan
 
-Status: proposed; no implementation applied.
+Status: workflow proposal only. The executable reference resolver and its consumers now use publish-metadata/v1. See ../SKILL.md for the delivered source-path tag policy. The proposed component field and Moon-ID tag policy below are not implemented and are not contract definitions.
 
 ## Goal
 

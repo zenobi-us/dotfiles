@@ -1,23 +1,16 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
 channel="${PUBLISH_CHANNEL:-}"
-version="${PUBLISH_VERSION:-}"
-
-case "${channel}" in
-  latest|next) ;;
-  *)
-    echo "ERROR: PUBLISH_CHANNEL is required (expected: latest or next)." >&2
-    exit 1
-    ;;
-esac
+metadata="$(cat "${PUBLISH_METADATA:?PUBLISH_METADATA must name the resolver JSON file}")"
+"${script_dir}/export-publish-metadata" <(printf '%s\n' "${metadata}") "${PUBLISH_TARGET:-}" "${channel}" >/dev/null
+version="$(jq -r '.version' <<<"${metadata}")"
+# The checked-out source version is authoritative, not an extension or environment override.
+jq -e --arg expected "$(jq -r '.current_version' <<<"${metadata}")" '.version == $expected' package.json >/dev/null \
+  || { echo "ERROR: package version does not match source metadata" >&2; exit 1; }
 
 if [[ "${channel}" == "next" ]]; then
-  if [[ -z "${version}" ]]; then
-    echo "ERROR: PUBLISH_VERSION is required for next publication." >&2
-    exit 1
-  fi
-
   node -e '
     const fs = require("node:fs");
     const pkgPath = "package.json";

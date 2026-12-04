@@ -81,7 +81,7 @@ fi
 
 release_tag="${tag_prefix}${version}"
 
-jq -n \
+metadata="$(jq -n \
   --arg target "${target}" \
   --arg source "${source}" \
   --arg current_version "${current_version}" \
@@ -90,6 +90,7 @@ jq -n \
   --arg version "${version}" \
   --arg release_tag "${release_tag}" \
   '{
+    schemaVersion: "publish-metadata/v1",
     target: $target,
     source: $source,
     current_version: $current_version,
@@ -97,4 +98,7 @@ jq -n \
     commit_distance: $commit_distance,
     version: $version,
     release_tag: $release_tag
-  }'
+  }')"
+script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
+"${script_dir}/validate-publish-metadata" <(printf '%s\n' "${metadata}")
+printf '%s\n' "${metadata}"

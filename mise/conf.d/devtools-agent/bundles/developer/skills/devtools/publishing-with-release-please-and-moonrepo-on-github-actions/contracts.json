@@ -1,0 +1,10 @@
+{
+  "schemaVersion": "skill-contract-manifest/v1",
+  "produces": ["publish-metadata/v1"],
+  "accepts": ["publish-metadata/v1", "publish-metadata-legacy/v1"],
+  "contracts": {
+    "publish-metadata/v1": "file:references/publish-metadata-v1.json",
+    "publish-metadata-legacy/v1": "file:references/publish-metadata-legacy-v1.json"
+  },
+  "upgrades": []
+}

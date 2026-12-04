@@ -1,0 +1,16 @@
+{
+  "contract": "publish-metadata/v1",
+  "identity": {"schemaVersion": "publish-metadata/v1"},
+  "required": ["target", "source", "current_version", "stable_tag", "commit_distance", "version", "release_tag"],
+  "validator": "pkgs-tools-deployment/validate-publish-metadata",
+  "semantics": {
+    "target": "Exact publishable Moon project ID.",
+    "source": "Moon source path without a trailing slash; defaults to dot.",
+    "current_version": "Source package.json version, otherwise Cargo metadata version.",
+    "stable_tag": "Highest version-sorted reachable stable source-path tag, or empty.",
+    "commit_distance": "Nonnegative integer first-parent count since stable_tag, or HEAD history count.",
+    "version": "latest retains current_version. next on main increments minor and resets patch; release/* increments patch. Append -next.<commit_distance>.<positive-run-attempt>.",
+    "release_tag": "source without leading ./ plus -v plus version; root source uses v plus version."
+  },
+  "compatibility": "Accept unknown non-identity extension properties without using them as authority. Reject schema, schema_version, contract, contractVersion and $schema fields. Reject unknown schemaVersion. No rewriting or upgrades. Channel and verified SHA stay native workflow values, not independently owned records. Validation does not authorize publication or prove source reachability."
+}

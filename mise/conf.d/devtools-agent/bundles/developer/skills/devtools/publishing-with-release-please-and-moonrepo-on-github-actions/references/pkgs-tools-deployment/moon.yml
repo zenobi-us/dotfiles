@@ -7,9 +7,15 @@ project:
 
 tasks:
   test:
-    command: "bash -n deploy-github-pages resolve-publish-metadata resolve-publish-metadata.test npm-publish && bash resolve-publish-metadata.test"
+    script: |
+      set -euo pipefail
+      bash resolve-publish-metadata.test
+      bats publish-metadata.bats
     inputs:
       - "deploy-github-pages"
       - "resolve-publish-metadata"
       - "resolve-publish-metadata.test"
       - "npm-publish"
+      - "validate-publish-metadata"
+      - "export-publish-metadata"
+      - "publish-metadata.bats"
