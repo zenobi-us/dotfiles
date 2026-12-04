@@ -7,7 +7,7 @@ sequence: 28
 title: Adopt contracts in continuity review records
 triage: ready-for-agent
 type: enhancement
-work_status: "claimed"
+work_status: "completed"
 ---
 
 ## What to build
@@ -18,12 +18,12 @@ Implement this owner-specific slice under the existing initiative. Preserve its 
 
 ## Acceptance criteria
 
-- [ ] Trace the actual continuity review outputs, promise/reveal fields, and approval records. Distinguish suggested changes from approved writes.
-- [ ] Define applicable owner contracts, validation, compatibility, and manifest declarations, referencing existing story/workspace owners.
-- [ ] Preserve chronology, evidence links, authored narrative, previous verdicts, and the authority required to record approved changes.
-- [ ] Exercise a real continuity review and an authorised update using fixtures. Verify suggestions alone do not change story records and rejected conversion preserves bytes.
-- [ ] Declare actual produced and accepted contracts independently. Resolve every declaration through the public manifest validator. Do not invent a competing shared or external definition.
-- [ ] Update the owning guidance and examples with the delivered behaviour. Keep ordinary prose and opaque assets exempt unless actual consumers rely on their structure.
+- [x] Trace the actual continuity review outputs, promise/reveal fields, and approval records. Distinguish suggested changes from approved writes.
+- [x] Define applicable owner contracts, validation, compatibility, and manifest declarations, referencing existing story/workspace owners.
+- [x] Preserve chronology, evidence links, authored narrative, previous verdicts, and the authority required to record approved changes.
+- [x] Exercise a real continuity review and an authorised update using fixtures. Verify suggestions alone do not change story records and rejected conversion preserves bytes.
+- [x] Declare actual produced and accepted contracts independently. Resolve every declaration through the public manifest validator. Do not invent a competing shared or external definition.
+- [x] Update the owning guidance and examples with the delivered behaviour. Keep ordinary prose and opaque assets exempt unless actual consumers rely on their structure.
 
 ## Scope boundaries
 
