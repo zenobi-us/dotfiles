@@ -1,0 +1,39 @@
+{
+  "original": {
+    "action": "created",
+    "branch": "feature/skill-contract-manifests-30-narrative-workspace",
+    "path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-30-narrative-workspace",
+    "created_branch": true,
+    "base_branch": "89a50ca2e49167a96b302497d1a52da03020a6f0"
+  },
+  "candidate": {
+    "worktree": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch",
+    "branch": "resolution/skill-contract-manifests-30-narrative-workspace-final-launch",
+    "base_branch": "master",
+    "commit": "639e4eac1b89298ce9820627e4aa05b9df0f9ced",
+    "tree": "112f4443e429ebc5f42be131264418684eabab0e"
+  },
+  "accepted_base": "a6f7bb1d2ba05a5dc8cbb8626bd4eb4ec9f785d0",
+  "original_source_ancestor": true,
+  "tree_equals_published_base": true,
+  "merge": {
+    "argv": [
+      "git",
+      "merge",
+      "--no-commit",
+      "--no-ff",
+      "a6f7bb1d2ba05a5dc8cbb8626bd4eb4ec9f785d0"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-skill-contract-manifests-30-narrative-workspace-final-launch",
+    "stdout": "Auto-merging mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json\nCONFLICT (content): Merge conflict in mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json\nAuto-merging mise/conf.d/devtools-agent/bundles/writing/.claude-plugin/plugin.json\nCONFLICT (content): Merge conflict in mise/conf.d/devtools-agent/bundles/writing/.claude-plugin/plugin.json\nAutomatic merge failed; fix conflicts and then commit the result.\n",
+    "stderr": "Recorded preimage for 'mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json'\nRecorded preimage for 'mise/conf.d/devtools-agent/bundles/writing/.claude-plugin/plugin.json'\n",
+    "exit_code": 1
+  },
+  "resolution": "Only both writing version conflicts select published 0.1.16. No owner code change.",
+  "dependency_context": "Ignored empty node_modules directory retains the ordinary dependency-tree presence that exposed the regression launch failure. No real dependency content is copied or changed.",
+  "ground_truth": {
+    "failed_attempt": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/artifacts/evidence/final-verification/attempt-1.json",
+    "classification": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/artifacts/evidence/final-verification/launch-classification.json",
+    "public_cli": "Normal executable setup/reopen succeed; bare-Bun permanent regression helper fails."
+  }
+}
