@@ -1,0 +1,76 @@
+{
+  "status": "passed",
+  "root_index_changed": false,
+  "working_file_changed": false,
+  "assertion": "Native Git private-index reapplication retains the exact staged skills deletion with only the reviewed implementation version updated",
+  "commands": [
+    {
+      "argv": [
+        "env",
+        "GIT_INDEX_FILE=/tmp/manifest-goal-dwWMbC/plugin-index-37-simulation",
+        "git",
+        "read-tree",
+        "2711e5c74f6bfe33e40b9f389a848cdaeed856e9"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "stdout": "",
+      "stderr": "",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "env",
+        "GIT_INDEX_FILE=/tmp/manifest-goal-dwWMbC/plugin-index-37-simulation",
+        "git",
+        "apply",
+        "--cached",
+        "--unidiff-zero",
+        "--check",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-37-cloudflare-interchange/artifacts/evidence/plugin-index-0163/staged-zero-context.patch"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "stdout": "",
+      "stderr": "",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "env",
+        "GIT_INDEX_FILE=/tmp/manifest-goal-dwWMbC/plugin-index-37-simulation",
+        "git",
+        "apply",
+        "--cached",
+        "--unidiff-zero",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-37-cloudflare-interchange/artifacts/evidence/plugin-index-0163/staged-zero-context.patch"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "stdout": "",
+      "stderr": "",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "env",
+        "GIT_INDEX_FILE=/tmp/manifest-goal-dwWMbC/plugin-index-37-simulation",
+        "git",
+        "show",
+        ":mise/conf.d/devtools-agent/bundles/platform/.claude-plugin/plugin.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "stdout": "{\n  \"name\": \"platform\",\n  \"description\": \"Cloudflare, home automation, infra ops, and specialized deployment experts\",\n  \"version\": \"0.1.2\",\n  \"skills\": [\n    \"./skills/files/devtools/\",\n    \"./skills/files/devtools/cloudflare/\",\n    \"./skills/files/devtools/mise/\",\n    \"./skills/files/devtools/moonrepo/\",\n    \"./skills/files/devtools/pi-mono/\",\n    \"./skills/homeassistant/\"\n  ]\n}\n",
+      "stderr": "",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        ":mise/conf.d/devtools-agent/bundles/platform/.claude-plugin/plugin.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "stdout": "{\n  \"name\": \"platform\",\n  \"description\": \"Cloudflare, home automation, infra ops, and specialized deployment experts\",\n  \"version\": \"0.1.1\",\n  \"skills\": [\n    \"./skills/files/devtools/\",\n    \"./skills/files/devtools/cloudflare/\",\n    \"./skills/files/devtools/mise/\",\n    \"./skills/files/devtools/moonrepo/\",\n    \"./skills/files/devtools/pi-mono/\",\n    \"./skills/homeassistant/\"\n  ]\n}\n",
+      "stderr": "",
+      "exit_code": 0
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "schemaVersion": "goal-plugin-index-lease/v1",
+  "approval_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/checkpoint-0163.yaml",
+  "path": "mise/conf.d/devtools-agent/bundles/platform/.claude-plugin/plugin.json",
+  "observed_at": "2026-12-04T12:29:00.794Z",
+  "original_head_version": "0.1.1",
+  "observed_implementation_version": "0.1.2",
+  "observed_implementation_commit": "2711e5c74f6bfe33e40b9f389a848cdaeed856e9",
+  "index_entry": "100644 6f218955db217b56acdefbe5e282cec8cd635086 0\tmise/conf.d/devtools-agent/bundles/platform/.claude-plugin/plugin.json\n",
+  "index_flags": "H mise/conf.d/devtools-agent/bundles/platform/.claude-plugin/plugin.json\n",
+  "original_layers": [
+    {
+      "kind": "artifact",
+      "ref": "artifacts/evidence/plugin-index-0163/original-head-plugin.bytes",
+      "sha256": "598c4c3b6052675c60ed372ccdc2f23fc46310e51b50860bc44ca32c2c98e4ba",
+      "bytes": 426,
+      "media_type": "application/json"
+    },
+    {
+      "kind": "artifact",
+      "ref": "artifacts/evidence/plugin-index-0163/original-index-plugin.bytes",
+      "sha256": "beda616ead12328631ef4464cca5a30c5f9ba32b28b0a28e7cf21596d5582288",
+      "bytes": 384,
+      "media_type": "application/json"
+    },
+    {
+      "kind": "artifact",
+      "ref": "artifacts/evidence/plugin-index-0163/original-working-plugin.bytes",
+      "sha256": "598c4c3b6052675c60ed372ccdc2f23fc46310e51b50860bc44ca32c2c98e4ba",
+      "bytes": 426,
+      "media_type": "application/json"
+    },
+    {
+      "kind": "artifact",
+      "ref": "artifacts/evidence/plugin-index-0163/original-staged.patch",
+      "sha256": "22c64faea74ef7221089ba2ca3fc1ca050f7d5ef7bbce2f8156f5903960b8bde",
+      "bytes": 562,
+      "media_type": "text/x-diff"
+    },
+    {
+      "kind": "artifact",
+      "ref": "artifacts/evidence/plugin-index-0163/original-unstaged.patch",
+      "sha256": "024fcd88587dfcad7f77655361cf68427fbbf517faf6b969fc82e596c421b7ac",
+      "bytes": 562,
+      "media_type": "text/x-diff"
+    },
+    {
+      "kind": "artifact",
+      "ref": "artifacts/evidence/plugin-index-0163/staged-zero-context.patch",
+      "sha256": "b1a25d9ad27311a717f1470c18ac16be4801af9f264fa9e2a2a3d070cd78e503",
+      "bytes": 402,
+      "media_type": "text/x-diff"
+    }
+  ],
+  "staged_intent": "Remove only ./skills/devtools/yubikey-bazzite/ from skills",
+  "working_intent": "Restore that entry; working bytes equal original committed bytes",
+  "authorized_reconciliation": "Reapply saved deletion only to index after reviewed version-only update; preserve all non-version fields and other user paths."
+}

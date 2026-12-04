@@ -1,0 +1,99 @@
+{
+  "schemaVersion": "worktree-goal/v2",
+  "run_id": "manifests-blockers-20261203-01a236ca",
+  "repository": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+  "workflow": {
+    "store": "repository",
+    "root": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7"
+  },
+  "initiative_ref": null,
+  "frozen_ticket_refs": [
+    "tracker/tickets/skill-contract-manifests-20-godot-session-decision.md",
+    "tracker/tickets/skill-contract-manifests-26-canon-records.md",
+    "tracker/tickets/skill-contract-manifests-27-character-records.md",
+    "tracker/tickets/skill-contract-manifests-28-continuity-records.md",
+    "tracker/tickets/skill-contract-manifests-29-faction-records.md",
+    "tracker/tickets/skill-contract-manifests-30-narrative-workspace.md",
+    "tracker/tickets/skill-contract-manifests-31-story-records.md",
+    "tracker/tickets/skill-contract-manifests-32-world-records.md",
+    "tracker/tickets/skill-contract-manifests-33-cleanup-records.md",
+    "tracker/tickets/skill-contract-manifests-34-pr-results.md",
+    "tracker/tickets/skill-contract-manifests-35-release-metadata.md",
+    "tracker/tickets/skill-contract-manifests-36-comfy-director.md",
+    "tracker/tickets/skill-contract-manifests-37-cloudflare-interchange.md",
+    "tracker/tickets/skill-contract-manifests-38-research-records.md"
+  ],
+  "coordinator": {
+    "session_id": "01a236ca-b378-7465-966c-27e5714167fc",
+    "muxer": "herdr-app",
+    "pane_id": "t369",
+    "agent": "omp"
+  },
+  "event_id": "checkpoint-0164",
+  "parent_event": "checkpoint-0163",
+  "kind": "checkpoint",
+  "created_at": "2026-12-04T12:29:42.298Z",
+  "ticket_ref": "tracker/tickets/skill-contract-manifests-37-cloudflare-interchange.md",
+  "status": "completed",
+  "approval_ref": "workflows/goal-tickets-2d90ff8bddd436a5505503d64d9e083a32340c16ecc62ec326c6c9b51c8909e7/events/checkpoint-0163.yaml",
+  "summary": "Captured exact original plugin HEAD/index/working layers and patches. Native private-index Git read-tree/apply proved saved staged removal can be restored around version-only change; real index and working file untouched. Actual integration still requires final successful review, fresh lease match and post-operation layer verification.",
+  "outputs": [
+    {
+      "kind": "artifact",
+      "ref": "workflows/skill-contract-manifests-37-cloudflare-interchange/artifacts/evidence/plugin-index-0163/original-head-plugin.bytes",
+      "sha256": "598c4c3b6052675c60ed372ccdc2f23fc46310e51b50860bc44ca32c2c98e4ba",
+      "bytes": 426,
+      "media_type": "application/json"
+    },
+    {
+      "kind": "artifact",
+      "ref": "workflows/skill-contract-manifests-37-cloudflare-interchange/artifacts/evidence/plugin-index-0163/original-index-plugin.bytes",
+      "sha256": "beda616ead12328631ef4464cca5a30c5f9ba32b28b0a28e7cf21596d5582288",
+      "bytes": 384,
+      "media_type": "application/json"
+    },
+    {
+      "kind": "artifact",
+      "ref": "workflows/skill-contract-manifests-37-cloudflare-interchange/artifacts/evidence/plugin-index-0163/original-working-plugin.bytes",
+      "sha256": "598c4c3b6052675c60ed372ccdc2f23fc46310e51b50860bc44ca32c2c98e4ba",
+      "bytes": 426,
+      "media_type": "application/json"
+    },
+    {
+      "kind": "artifact",
+      "ref": "workflows/skill-contract-manifests-37-cloudflare-interchange/artifacts/evidence/plugin-index-0163/original-staged.patch",
+      "sha256": "22c64faea74ef7221089ba2ca3fc1ca050f7d5ef7bbce2f8156f5903960b8bde",
+      "bytes": 562,
+      "media_type": "text/x-diff"
+    },
+    {
+      "kind": "artifact",
+      "ref": "workflows/skill-contract-manifests-37-cloudflare-interchange/artifacts/evidence/plugin-index-0163/original-unstaged.patch",
+      "sha256": "024fcd88587dfcad7f77655361cf68427fbbf517faf6b969fc82e596c421b7ac",
+      "bytes": 562,
+      "media_type": "text/x-diff"
+    },
+    {
+      "kind": "artifact",
+      "ref": "workflows/skill-contract-manifests-37-cloudflare-interchange/artifacts/evidence/plugin-index-0163/staged-zero-context.patch",
+      "sha256": "b1a25d9ad27311a717f1470c18ac16be4801af9f264fa9e2a2a3d070cd78e503",
+      "bytes": 402,
+      "media_type": "text/x-diff"
+    },
+    {
+      "kind": "artifact",
+      "ref": "workflows/skill-contract-manifests-37-cloudflare-interchange/artifacts/evidence/plugin-index-0163/lease.json",
+      "sha256": "07e2545948f3c4e3b8bd0f567cb3de112ed5a3d588c4092c4dcba9fbee64af3b",
+      "bytes": 2628,
+      "media_type": "application/json"
+    },
+    {
+      "kind": "artifact",
+      "ref": "workflows/skill-contract-manifests-37-cloudflare-interchange/artifacts/evidence/plugin-index-0163/native-index-simulation.json",
+      "sha256": "ab6e9f158c42d91164bd86b543a01c764be76c5f83507ac4701391d2dbac1033",
+      "bytes": 3206,
+      "media_type": "application/json"
+    }
+  ]
+}
