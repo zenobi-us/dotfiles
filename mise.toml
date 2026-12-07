@@ -1,6 +1,9 @@
 [settings]
 experimental = true
 
+[settings.shims]
+fallback_to_installed = true
+
 [tools]
 "github:cantino/mcfly" = "0.9.4"
 worktrunk = { version = "0.80.0", workflow = "release.yaml" }
