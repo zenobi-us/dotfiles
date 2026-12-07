@@ -57,7 +57,7 @@ Modules follow a `<domain>__<phase>.zsh` pattern:
 | Suffix | Phase | When Loaded | Example |
 |--------|-------|-------------|---------|
 | `__env` | Environment | Every shell (`.zshenv`) | `mise__env.zsh` |
-| `__profile` | Login | Login shells (`.zprofile`) | `mise__profile.zsh` |
+| `__profile` | Login | Login shells (`.zprofile`) | `alacritty__profile.zsh` |
 | `__config` | Interactive | Interactive shells | `mise__config.zsh` |
 | `__aliases` | Interactive | Interactive shells | `dotfiles__aliases.zsh` |
 

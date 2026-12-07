@@ -1,5 +1,4 @@
 #!/usr/bin/env zsh
-eval "$($HOME/.local/bin/mise activate zsh)"
 
 if [[ -n "$VSCODE_RESOLVING_ENVIRONMENT" && "$VSCODE_RESOLVING_ENVIRONMENT" == 1 ]]; then
     eval "$(mise activate zsh --yes --silent --shims)"

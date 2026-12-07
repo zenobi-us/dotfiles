@@ -42,7 +42,6 @@ zinit_load_env_modules() {
 # login/profile phase (explicit order) - constrained to config.d/enabled
 zinit_load_profile_modules() {
 	zinit_load_local_module "alacritty__profile.zsh"
-	zinit_load_local_module "mise__profile.zsh"
 }
 
 # interactive phase (explicit order) - constrained to config.d/enabled
