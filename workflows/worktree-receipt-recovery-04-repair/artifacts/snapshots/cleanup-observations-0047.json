@@ -1,0 +1,60 @@
+{
+  "removed_integration_and_review_branches": {
+    "schemaVersion": "cleanup-remove-result/v1",
+    "removed": [
+      "integration/d26b25f9-61a7-45b7-9235-eed7a7fd706f",
+      "resolve/worktree-receipt-recovery-04-repair"
+    ],
+    "refused": []
+  },
+  "historical_prune_refusals": {
+    "schemaVersion": "cleanup-remove-result/v1",
+    "removed": [],
+    "refused": [
+      {
+        "branch": "feature/worktree-receipt-recovery-04-repair",
+        "path": null,
+        "reason": "not a Worktrunk prune candidate: unmerged, dirty, or younger than the age guard"
+      },
+      {
+        "branch": "repair/worktree-receipt-recovery-04-repair",
+        "path": null,
+        "reason": "not a Worktrunk prune candidate: unmerged, dirty, or younger than the age guard"
+      }
+    ]
+  },
+  "historical_checkout_removals": [
+    {
+      "branch": "feature/worktree-receipt-recovery-04-repair",
+      "branch_checked_out_at": null,
+      "branch_outcome": "not_attempted",
+      "kind": "worktree",
+      "path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-receipt-recovery-04-repair"
+    },
+    {
+      "branch": "repair/worktree-receipt-recovery-04-repair",
+      "branch_checked_out_at": null,
+      "branch_outcome": "not_attempted",
+      "kind": "worktree",
+      "path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/repair-worktree-receipt-recovery-04-repair"
+    }
+  ],
+  "removed_workspace_paths": [
+    "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-receipt-recovery-04-repair",
+    "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/repair-worktree-receipt-recovery-04-repair",
+    "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolve-worktree-receipt-recovery-04-repair",
+    "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-d26b25f9-61a7-45b7-9235-eed7a7fd706f"
+  ],
+  "active_workspace_paths_absent": true,
+  "historical_branch_refs_retained": [
+    "feature/worktree-receipt-recovery-04-repair",
+    "repair/worktree-receipt-recovery-04-repair"
+  ],
+  "user_shell": {
+    "terminal": "t40m",
+    "pid": 2003350,
+    "preserved": true,
+    "cwd_after": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles"
+  },
+  "resource_safety": "All owned phase children and axes confirmed stopped. Empty listener checks preceded configured pre-remove hooks. Historical checkouts were clean and cwd-busy checks empty. No force, force-delete, reap or unrelated signals used."
+}
