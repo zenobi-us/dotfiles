@@ -1,0 +1,117 @@
+{
+  "schema": "worktree-integration/v2",
+  "integration_method": "squash",
+  "integration_via": "direct",
+  "reviewed_source_commit": "a2fd2ebf31f09bd390b67069442761bf3f9b4a7e",
+  "reviewed_source_tree": "14341e4abb8ddad893c1bc2ced574eaa522f3d67",
+  "base_branch": "master",
+  "base_before": "55c456bc2d583bcaf9e91cb10aae556e393c2008",
+  "expected_merge_tree": "df8451b5ede4a81de60b57e81d474b9721f94fc5",
+  "merged_commit": "81247021a3e7f352e3067f2d9a0ce67e2a2e7995",
+  "merged_tree": "df8451b5ede4a81de60b57e81d474b9721f94fc5",
+  "merged_parents": [
+    "55c456bc2d583bcaf9e91cb10aae556e393c2008"
+  ],
+  "validation_results": [
+    {
+      "argv": [
+        "wt",
+        "-C",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-d26b25f9-61a7-45b7-9235-eed7a7fd706f",
+        "hook",
+        "pre-merge",
+        "--var",
+        "target=master",
+        "--var",
+        "target_worktree_path=/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-d26b25f9-61a7-45b7-9235-eed7a7fd706f",
+      "exit_code": 0,
+      "output": "",
+      "source_commit": "81247021a3e7f352e3067f2d9a0ce67e2a2e7995",
+      "source_tree": "df8451b5ede4a81de60b57e81d474b9721f94fc5"
+    },
+    {
+      "argv": [
+        "bash",
+        "-c",
+        "set -e; mkdir -p node_modules; cp -aL /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolve-worktree-receipt-recovery-04-repair/node_modules/. node_modules/"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-d26b25f9-61a7-45b7-9235-eed7a7fd706f",
+      "exit_code": 0,
+      "output": "",
+      "source_commit": "81247021a3e7f352e3067f2d9a0ce67e2a2e7995",
+      "source_tree": "df8451b5ede4a81de60b57e81d474b9721f94fc5"
+    },
+    {
+      "argv": [
+        "bash",
+        "-c",
+        "set -e; state=$(mktemp -d /tmp/repair-04-integration.XXXXXX); trap 'rm -rf \"$state\"' EXIT; export XDG_STATE_HOME=\"$state\" BUN_OPTIONS=--install=fallback; mise exec -- bun test mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/repair.test.ts mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/receipt-size.test.ts mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/receipt-policy.test.ts"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-d26b25f9-61a7-45b7-9235-eed7a7fd706f",
+      "exit_code": 0,
+      "output": "bun test v1.4.4 (38afee6c8)\n",
+      "source_commit": "81247021a3e7f352e3067f2d9a0ce67e2a2e7995",
+      "source_tree": "df8451b5ede4a81de60b57e81d474b9721f94fc5"
+    },
+    {
+      "argv": [
+        "bash",
+        "-c",
+        "set -e; state=$(mktemp -d /tmp/repair-04-integration.XXXXXX); trap 'rm -rf \"$state\"' EXIT; export XDG_STATE_HOME=\"$state\" BUN_OPTIONS=--install=fallback; mise exec -- bun test mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/spawn.test.ts"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-d26b25f9-61a7-45b7-9235-eed7a7fd706f",
+      "exit_code": 0,
+      "output": "bun test v1.4.4 (38afee6c8)\n",
+      "source_commit": "81247021a3e7f352e3067f2d9a0ce67e2a2e7995",
+      "source_tree": "df8451b5ede4a81de60b57e81d474b9721f94fc5"
+    },
+    {
+      "argv": [
+        "bash",
+        "-c",
+        "set -e; state=$(mktemp -d /tmp/repair-04-integration.XXXXXX); trap 'rm -rf \"$state\"' EXIT; export XDG_STATE_HOME=\"$state\" BUN_OPTIONS=--install=fallback; mise exec -- bun test mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/inspect.test.ts --test-name-pattern 'history supplements|input refs|finish workspace repairs|relocation supplements'"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-d26b25f9-61a7-45b7-9235-eed7a7fd706f",
+      "exit_code": 0,
+      "output": "bun test v1.4.4 (38afee6c8)\n",
+      "source_commit": "81247021a3e7f352e3067f2d9a0ce67e2a2e7995",
+      "source_tree": "df8451b5ede4a81de60b57e81d474b9721f94fc5"
+    },
+    {
+      "argv": [
+        "bash",
+        "-c",
+        "set -e; state=$(mktemp -d /tmp/repair-04-integration.XXXXXX); trap 'rm -rf \"$state\"' EXIT; export XDG_STATE_HOME=\"$state\" BUN_OPTIONS=--install=fallback; mise exec -- bun test mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/view-contracts.test.ts -t 'an authorized view mutation|latest-status upgrades preserve'"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-d26b25f9-61a7-45b7-9235-eed7a7fd706f",
+      "exit_code": 0,
+      "output": "bun test v1.4.4 (38afee6c8)\n",
+      "source_commit": "81247021a3e7f352e3067f2d9a0ce67e2a2e7995",
+      "source_tree": "df8451b5ede4a81de60b57e81d474b9721f94fc5"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "-e",
+        "const root=\"mise/conf.d/devtools-agent/bundles/\"; const m=await Bun.file(root+\".claude-plugin/marketplace.json\").json(); for(const name of [\"agent-core\",\"developer\"]){const p=await Bun.file(root+name+\"/.claude-plugin/plugin.json\").json(); if(m.plugins.find(x=>x.name===name).version!==p.version)throw Error(name+\" version mismatch\");} console.log(\"Aligned manifests passed\");"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-d26b25f9-61a7-45b7-9235-eed7a7fd706f",
+      "exit_code": 0,
+      "output": "Aligned manifests passed\n",
+      "source_commit": "81247021a3e7f352e3067f2d9a0ce67e2a2e7995",
+      "source_tree": "df8451b5ede4a81de60b57e81d474b9721f94fc5"
+    }
+  ],
+  "candidate_branch": "integration/d26b25f9-61a7-45b7-9235-eed7a7fd706f",
+  "candidate_workspace": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-d26b25f9-61a7-45b7-9235-eed7a7fd706f",
+  "pushed": true,
+  "reviewed_source_ref": "refs/worktree-reviews/a2fd2ebf31f09bd390b67069442761bf3f9b4a7e",
+  "already_published": false,
+  "remote_observed_commit": "81247021a3e7f352e3067f2d9a0ce67e2a2e7995",
+  "integration_reachable": true
+}

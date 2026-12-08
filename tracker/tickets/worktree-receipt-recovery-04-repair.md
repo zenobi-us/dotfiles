@@ -1,10 +1,10 @@
 ---
-schema: "tracker-ticket/v1"
+schemaVersion: tracker-ticket/v2
 id: "worktree-receipt-recovery-04-repair"
 title: "Repair verified receipt path errors without changing history"
 type: "enhancement"
 triage: "ready-for-agent"
-work_status: "claimed"
+work_status: "completed"
 parent: "worktree-receipt-recovery"
 sequence: 4
 blocked_by: ["worktree-receipt-recovery-03-blockers"]
@@ -39,3 +39,5 @@ An operator must be able to preview and approve a targeted path repair. Extend t
 - **Review:** FAILURE. Reviewed commit `7603eac6685cb5abe2516759c4a7f8a6f50e3050`; tree `b57c7b947a97f992a61f9e5aeed25fc2d1ccde36`. Timestamp: `2026-12-08T10:02:02.469Z`. [Independent resolution review](../../workflows/worktree-receipt-recovery-04-repair/artifacts/reviews/review-review-0034.md). Shared repair-holder parent validation requires correction before publication.
 
 - **Review:** SUCCESS. Reviewed commit `a2fd2ebf31f09bd390b67069442761bf3f9b4a7e`; tree `14341e4abb8ddad893c1bc2ced574eaa522f3d67`. Timestamp: `2026-12-08T10:18:42.945Z`. [Independent publisher-validation review](../../workflows/worktree-receipt-recovery-04-repair/artifacts/reviews/review-review-0040.md). All current findings resolved.
+
+- **Completion:** Squash integration `81247021a3e7f352e3067f2d9a0ce67e2a2e7995` is published on `origin/master`. Source `a2fd2ebf31f09bd390b67069442761bf3f9b4a7e` passed independent review-0040. All declared integration-candidate checks passed. [Publication evidence](../../workflows/worktree-receipt-recovery-04-repair/events/finish-pushed-0045.yaml).
