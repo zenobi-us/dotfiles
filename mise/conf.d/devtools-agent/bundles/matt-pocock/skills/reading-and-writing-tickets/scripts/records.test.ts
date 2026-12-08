@@ -435,6 +435,45 @@ test("actual update upgrades a v1 ticket before mutation while preserving blocke
   expect(result.tickets[0]).toMatchObject({ id: "TASK-1", state: "claimed", blocked_by: ["TASK-2"] });
 }, timeout);
 
+test.each([
+  ["tracker-ticket/v1", "\n"],
+  ["'tracker-ticket/v1'", "\n"],
+  ['"tracker-ticket/v1"', "\r\n"],
+])("actual claim accepts schema %s and preserves unrelated bytes", async (identifier, newline) => {
+  const f = await fixture();
+  const content = (f.childText
+    .replace("---\n", `---\nschema: ${identifier} # contract comment\n`)
+    .replace("work_status: claimed", "work_status: unclaimed # owner comment")
+    + "\n<!-- authored child comment -->\n").replaceAll("\n", newline);
+  await markdown(f.child, content);
+  const request = path.join(f.directory, "claim.json");
+  await fs.writeFile(request, JSON.stringify({ fields: { work_status: "claimed" } }));
+  const result = commandResult(["update", "--repository", f.repository, "--shared-context-base", f.sharedContextBase, "--ticket", "TASK-1", "--request", request]);
+  expect(result).toMatchObject({ ok: true, upgrade: { from: "tracker-ticket/v1", to: "tracker-ticket/v2" } });
+  expect(await markdown(f.child)).toBe(content
+    .replace(`schema: ${identifier} # contract comment`, `schemaVersion: tracker-ticket/v2${newline}# contract comment`)
+    .replace("work_status: unclaimed # owner comment", 'work_status: "claimed" # owner comment'));
+  expect(result.tickets[0]).toMatchObject({ id: "TASK-1", state: "claimed", blocked_by: ["TASK-2"] });
+}, timeout);
+
+test.each([
+  'schema: "tracker-ticket/v99"',
+  'schema: tracker-ticket/v1\nschema: tracker-ticket/v1',
+  'schema: tracker-ticket/v1\nschemaVersion: tracker-ticket/v2',
+  'contract: &contract tracker-ticket/v1\nschema: *contract',
+  'schema: !!str tracker-ticket/v1',
+  'schema: >-\n  tracker-ticket/v1',
+])("actual claim rejects unsafe identifier %s without changing bytes", async (identifier) => {
+  const f = await fixture();
+  const content = f.childText.replace("---\n", `---\n${identifier}\n`);
+  await markdown(f.child, content);
+  const request = path.join(f.directory, "claim.json");
+  await fs.writeFile(request, JSON.stringify({ fields: { work_status: "claimed" } }));
+  const result = commandResult(["update", "--repository", f.repository, "--shared-context-base", f.sharedContextBase, "--ticket", "TASK-1", "--request", request]);
+  expect(result).toMatchObject({ ok: false, validation: { status: "failed" } });
+  expect(await markdown(f.child)).toBe(content);
+}, timeout);
+
 test("actual initiative update retains authored specification and direct child membership", async () => {
   const f = await fixture();
   const index = path.join(f.initiative, "index.md");
@@ -602,10 +641,14 @@ test("bulk upgrade through an ancestor alias reports persisted and rejected item
   const list = path.join(f.directory, "selected.json");
   await fs.writeFile(list, JSON.stringify(selected));
   const result = commandResult(["upgrade", "--repository", f.repository, "--shared-context-base", alias, "--artifacts", list]);
-  expect(result).toMatchObject({ ok: false, upgrade: { status: "partial", results: [
-    { artifact: selected[0], changed: true, status: "completed" },
-    { artifact: selected[1], changed: false, status: "failed" },
-  ] }, publication: { status: "required" } });
+  expect(result).toMatchObject({
+    ok: false, upgrade: {
+      status: "partial", results: [
+        { artifact: selected[0], changed: true, status: "completed" },
+        { artifact: selected[1], changed: false, status: "failed" },
+      ]
+    }, publication: { status: "required" }
+  });
   expect(recordDocument(valid).frontmatter.schemaVersion).toBe("tracker-ticket/v2");
   expect(await markdown(invalid)).toBe(rejected);
   expect(result.changes).not.toBeNull();

@@ -105,8 +105,10 @@ function withoutIdentifier(content: string): string {
   if (!keys.length) return content;
   const index = keys[0];
   const line = lines[index];
-  if (!/^(schema|schemaVersion):[ \t]+[a-z][a-z0-9-]*\/v[1-9][0-9]*(?:[ \t]+#.*)?[ \t]*$/.test(line)) throw new Error("The identifier must be a plain single-line contract string.");
-  const comment = /[ \t]+(#.*)$/.exec(line)?.[1];
+  const scalar = /^(schema|schemaVersion):[ \t]+(?:[a-z][a-z0-9-]*\/v[1-9][0-9]*|'(?:[^'\r\n]|'')*'|"(?:[^"\\\r\n]|\\.)*")(?:[ \t]+(#.*))?[ \t]*$/.exec(line);
+  const identifier = parsed.schemaVersion ?? parsed.schema;
+  if (!scalar || typeof identifier !== "string" || !/^[a-z][a-z0-9-]*\/v[1-9][0-9]*$/.test(identifier)) throw new Error("The identifier must be a single-line plain or quoted contract string.");
+  const comment = scalar[2];
   lines.splice(index, 1, ...(comment ? [comment] : []));
   return match[1] + lines.join(newline) + match[3] + content.slice(match[0].length);
 }
