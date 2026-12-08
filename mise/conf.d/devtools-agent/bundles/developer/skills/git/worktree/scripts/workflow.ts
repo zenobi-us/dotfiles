@@ -19,6 +19,8 @@ import type { ReceiptDiagnostic } from "./receipt-diagnostics";
 import { linkedWorkflowRoot, repositoryIdentity, validateReceipt, validateSourcePaths, validateSourceWorktree } from "./receipt-validation";
 import { relocateRepository } from "./repository-relocation";
 import { validateReceiptArtifacts } from "./receipt-size";
+import { provePathCorrection, repairFingerprint } from "./path-repair";
+import type { PathCorrection } from "./path-repair";
 
 type Fields = Record<string, unknown>;
 type Document = ParsedDocument;
@@ -359,7 +361,7 @@ async function historySupplements(
   const inputs = references(doc.fields.inputs, "history repair inputs");
   for (const value of list(doc.fields.history_supplements, "history supplements")) {
    const supplement = object(value, "history supplement");
-   if (Object.keys(supplement).some(key => !["ref", "sha256", "evidence", "normalize_workflow_root", "normalize_finish_workspace", "input_refs", "relocate_repository"].includes(key))) throw new Error("History supplements may only repair missing evidence, workflow roots, historical finish workspaces, absent input refs or moved repositories.");
+   if (Object.keys(supplement).some(key => !["ref", "sha256", "evidence", "normalize_workflow_root", "normalize_finish_workspace", "input_refs", "relocate_repository", "path_correction"].includes(key))) throw new Error("History supplement contains an unsupported correction.");
    const ref = text(supplement.ref, "history supplement ref");
    const file = join(record.root, ref);
    const original = documents.get(file);
@@ -371,6 +373,29 @@ async function historySupplements(
    let fields = { ...original.fields };
    if (supplement.relocate_repository != null) {
     fields = await relocateRepository(fields, supplement.relocate_repository, doc.fields, context.repositoryRoot, record.ref, exec);
+   }
+   if (supplement.path_correction != null) {
+    validateReceipt(doc.fields);
+    const current = doc.fields.schemaVersion === "worktree-receipt/v4";
+    if ((!current && doc.fields.schema !== "worktree-receipt/v2") || doc.fields.event !== "operator-approval" || doc.fields.status !== "approved") throw new Error("Path repair requires a v2 or v4 operator-approval holder.");
+    let plan: Fields;
+    if (current) {
+     const planRef = text(doc.fields.history_repair_plan_ref, "history repair plan ref");
+     const artifact = [...list(doc.fields.inputs, "repair inputs"), ...list(doc.fields.outputs, "repair outputs")].map(value => object(value, "repair reference")).find(value => value.ref === planRef);
+     const localRef = planRef.startsWith("artifacts/") ? `${record.ref}/${planRef}` : planRef;
+     const path = await contained(join(record.root, record.ref, "artifacts"), join(record.root, localRef));
+     plan = (await session.read(path, record.root)).fields;
+     if (!artifact || session.digest(path) !== artifact.sha256) throw new Error("Path repair plan artifact checksum mismatch.");
+    } else {
+     plan = object(doc.fields.history_repair_plan, "history repair plan");
+    }
+    if (plan.schema !== "worktree-path-repair-plan/v1" || repairFingerprint(plan) !== doc.fields.history_repair_plan_sha256
+     || repairFingerprint(plan.repairs) !== repairFingerprint(doc.fields.history_supplements) || !Array.isArray(plan.blockers) || plan.blockers.length) throw new Error("Path repair lacks exact unblocked plan approval.");
+    if (Object.keys(supplement).some(key => !["ref", "sha256", "path_correction"].includes(key))) throw new Error("Path repair cannot include other envelope changes.");
+    const correction = object(supplement.path_correction, "path correction");
+    if (Object.keys(correction).some(key => !["source_path", "original_paths", "original_roots", "source", "parent", "launch_ref", "launch_sha256", "launch_source_path", "launch_source_root", "source_ref", "source_sha256"].includes(key))) throw new Error("Path correction contains unsupported fields.");
+    for (const ref of [correction.launch_ref, correction.source_ref]) if (ref && !inputs.includes(String(ref))) throw new Error("Path repair must retain launch and source evidence in inputs.");
+    Object.assign(fields, await provePathCorrection(fields, correction as PathCorrection, record.root, record.ref, session, exec, false));
    }
    if (supplement.evidence != null) {
     if (fields.evidence != null) throw new Error("History supplements cannot replace existing evidence.");
@@ -415,7 +440,7 @@ async function historySupplements(
     }
     fields.inputs = patched;
    }
-   if (supplement.evidence == null && supplement.normalize_workflow_root == null && supplement.normalize_finish_workspace == null && supplement.input_refs == null && supplement.relocate_repository == null) throw new Error("History supplement has no envelope repair.");
+   if (supplement.evidence == null && supplement.normalize_workflow_root == null && supplement.normalize_finish_workspace == null && supplement.input_refs == null && supplement.relocate_repository == null && supplement.path_correction == null) throw new Error("History supplement has no envelope repair.");
    effective.set(file, fields);
   }
  }

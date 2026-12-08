@@ -132,6 +132,41 @@ The supplement changes only effective `repository` and `workflow.root` fields. P
 
 Reinspect after publication. Require valid history and unchanged original checksums. A relocation approval authorizes neither a new phase nor implementation takeover. If the source worktree is gone or belongs to another Git common directory, stop and recover repository identity first.
 
+### Targeted source path plans
+
+Use the absolute installed `scripts/repair.ts` entry point for a targeted path repair. `plan` reads state only. It does not create workflow directories, approve a phase, change a claim, or apply a historical repair.
+
+```sh
+"$WORKTREE_SKILL_ROOT/scripts/repair.ts" plan request.json
+"$WORKTREE_SKILL_ROOT/scripts/repair.ts" apply plan.json approval.json
+```
+
+Run both commands from the surviving context checkout. Save the complete `plan` JSON output as `plan.json`. The request names the canonical ticket and exact event references:
+
+```json
+{
+  "ticket_ref": "tracker/tickets/T-1.md",
+  "targets": [
+    {
+      "ref": "workflows/T-1/events/start-1.yaml",
+      "source_path": "/absolute/source-worktree",
+      "launch_ref": "workflows/T-1/artifacts/snapshots/retained-launch.json",
+      "source_ref": "workflows/T-1/artifacts/snapshots/retained-start.yaml"
+    }
+  ]
+}
+```
+
+The plan lists original receipt SHA-256 values, original paths, proposed paths, source observations, retained launch checksums, the full event inventory, and remaining blockers. The operator must approve its exact `plan_sha256`. A changed target, launch artifact, event inventory, workflow route, checkout identity, source branch, source HEAD or source tree requires a new plan and new approval. All targets are rechecked before the single immutable append. Apply and the normal receipt writer hold the same exclusive workflow publication lock. Repair keeps final inventory, history-tip, launch/source evidence, and source checks inside that lock through the immutable append. A competing publication either fails on the lock or invalidates the exact approved plan before repair can append. If a process leaves `events/.publication.lock`, inspect its recorded owner before explicitly removing the abandoned lock; no command automatically steals it. Rejection creates no repair receipt and changes no original event.
+
+`approval.json` contains `plan_sha256`, a non-empty `authorization` that records the operator's explicit approval, and `receipt`. Use the v4 envelope for `receipt`, with `event: operator-approval`, `status: approved`, and `attempt: 0`. Name a new receipt ID and the unique current history tip as its parent. Record the current repair session and exact source identity. Use a separate context checkout for publication. List every target, retained launch artifact, and retained source receipt in `inputs`, and the new event in `outputs`. File references require SHA-256, byte count, and media type. Supply a current `created_at` later than all retained events. Approval for a different plan is not valid.
+
+Path corrections change only `worktree` and `workspace_path` in the effective receipt. Both become `source_path`. Existing paths must resolve to that same physical checkout root, or to the recorded parent checkout. Git common-directory identity alone never selects between checkouts. For a parent-checkout mismatch, retain unchanged production muxer `run.json` bytes as `launch_ref` and a retained `worktree-receipt/v1` or `worktree-receipt/v2` phase-start receipt as `source_ref`. The native run must identify the recorded child pane, muxer, agent, and actual checkout through `target` and `cwd`. Validate its UUID `runId`; if the target records `run_id`, they must match. Do not assume the workflow `session_id` equals the muxer run ID. The source receipt must bind the ticket, workflow, repository, branch, base, phase, attempt, and source path to the target or its phase-start parent. Frozen phases require the same commit/tree. Implementation and fix may advance from the retained start commit only when Git proves its tree and ancestry. Keep the original retained record and its provenance; do not invent launch evidence to make a plan pass.
+
+Planning also verifies the source checkout's physical Git directory, common directory, and recorded commit-to-tree mapping. The current source HEAD may have advanced since the historical event. The plan freezes that current observation for apply; it does not replace the event's historical source commit or tree. Aliases of the same checkout need no launch artifact. Missing, unrelated, or ambiguous source paths remain blocked. Moved or removed worktree recovery is a separate operation.
+
+Apply appends a bounded v4 operator receipt with `history_repair_plan_ref`, its fingerprint, authorization, and checksum-bound `history_supplements[].path_correction`. The complete approved plan stays in an immutable JSON artifact under `artifacts/snapshots/`. Each correction retains `original_paths`, `source_path`, the observed `source`, and optional launch/source references and checksums. Inspection accepts retained v2 repair holders without changing their bytes. It validates the plan artifact for new v4 holders. It preserves raw fields, parent links, outcomes, source commits, and verdicts. Later source commits, detached HEAD, and normal worktree removal do not erase a verified historical correction. An existing replacement checkout, a retargeted alias, or changed original, plan, launch, or source receipt bytes still blocks inspection. A repair grants no implementation, takeover, review, or integration authority.
+
 ## Partial source closure
 
 A failed or blocked `phase-complete` for start, implementation, or fix can preserve incomplete source when `result_missing: true` names its matching phase-start parent. The writer observes the current commit, tree, and `source_dirty` instead of freezing the launch commit. Keep the source worktree and all partial files. The writer still checks the checkout, branch, repository, attempt, ticket, workflow, and session context.

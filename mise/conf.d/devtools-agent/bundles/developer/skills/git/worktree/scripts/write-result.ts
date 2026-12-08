@@ -16,6 +16,7 @@ import { receiptIdentity, strictReceipt } from "./contract-identity";
 import { readContextResolution } from "./context-resolution";
 import { relocateRepository } from "./repository-relocation";
 import { validateReceiptArtifacts, validateReceiptSize } from "./receipt-size";
+import { acquirePublicationLock } from "./publication-lock";
 
 const sharedContextCli = fileURLToPath(new URL("../../../../../agent-core/skills/shared-context/scripts/shared-context/cli.ts", import.meta.url));
 const app = new Crust("write-worktree-result").meta({ description: "Write one immutable worktree phase-result receipt and deliver the same object to its caller." }).flags({
@@ -30,6 +31,7 @@ const app = new Crust("write-worktree-result").meta({ description: "Write one im
   let receipt: Record<string, unknown> | undefined;
   let receiptWritten = false;
   let publicationAttempted = false;
+  let releasePublicationLock: (() => Promise<void>) | undefined;
   try {
     if (!isAbsolute(flags.repository)) throw new Error("--repository must be absolute");
     if (flags.format !== undefined && flags.format !== "human" && flags.format !== "json") throw new Error("--format must be human or json");
@@ -91,6 +93,8 @@ const app = new Crust("write-worktree-result").meta({ description: "Write one im
     }, Boolean(flags["parent-event"]));
     const workflow = object(receipt.workflow);
     if (!isAbsolute(String(target.path)) || target.store !== workflow.store || target.root !== workflow.root || target.ref !== workflow.ref) throw new Error("The receipt workflow does not match the resolved store, root and reference");
+    await mkdir(join(String(target.path), "events"), { recursive: true });
+    releasePublicationLock = await acquirePublicationLock(join(String(target.path), "events"));
     const repositories = await Promise.all([flags.repository, String(receipt.repository), ...(!flags["parent-event"] ? [String(receipt.worktree)] : [])].map(gitCommonDirectory));
     if (repositories.some((directory) => directory !== repositories[0])) throw new Error("The caller, receipt and worktree must belong to the same Git repository");
     if (strictReceipt(receipt) && target.store === "repository") {
@@ -179,6 +183,8 @@ const app = new Crust("write-worktree-result").meta({ description: "Write one im
       console.log(JSON.stringify(receipt, null, 2));
     }
     process.exitCode = 1;
+  } finally {
+    await releasePublicationLock?.();
   }
 });
 app.use(helpPlugin()).execute();
