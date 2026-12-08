@@ -1,37 +1,68 @@
-# Install and inspect Chrome DevTools MCP
+# Inspect a page with the Chrome DevTools CLI
 
 ## Result
 
-Install the version requested by this module and locate its installation directory. This task does not start Chrome DevTools MCP, create project files, or configure external services.
+List the pages in an isolated Chrome browser and inspect a page with a text snapshot.
 
 ## Prerequisites
 
-Install mise and obtain network access to the upstream package source. Use an operating system supported by the selected mise backend and upstream release. The npm backend also needs a usable Node.js/npm environment. Run these commands from the repository root. Installation downloads and executes third-party installation code; review the source first.
+Install mise and Chrome. The session examples use `uuidgen`. Run the commands from the Dotfiles repository root.
 
-## Steps
+## Use an isolated browser
 
-1. Read [mise.toml](../../mise.toml) and confirm the `npm:chrome-devtools-mcp` entry still requests `latest`.
-2. Install that explicit request. This does not rewrite the version declaration:
-
-   ```sh
-   mise install "npm:chrome-devtools-mcp@latest"
-   ```
-
-3. Locate the installed tool without assuming its executable has the package name:
+1. If the CLI is not installed, install the package declared by Dotfiles:
 
    ```sh
-   mise where "npm:chrome-devtools-mcp@latest"
+   mise install npm:chrome-devtools-mcp
    ```
+
+2. Generate a fresh session ID. List pages to start a headless, isolated browser:
+
+   ```sh
+   session_id=$(uuidgen)
+   mise exec -- chrome-devtools list_pages --sessionId="$session_id"
+   ```
+
+   If the CLI cannot find Chrome, start the same session with the path to your Chrome executable. Then list pages again:
+
+   ```sh
+   mise exec -- chrome-devtools start --sessionId="$session_id" --executablePath="/path/to/chrome"
+   mise exec -- chrome-devtools list_pages --sessionId="$session_id"
+   ```
+
+3. Take a snapshot with the page ID from the list. This example uses page `1`:
+
+   ```sh
+   mise exec -- chrome-devtools take_snapshot 1 --sessionId="$session_id"
+   ```
+
+4. When you finish, stop the daemon for this session:
+
+   ```sh
+   mise exec -- chrome-devtools stop --sessionId="$session_id"
+   ```
+
+In a mise-activated shell, omit `mise exec --` to run `chrome-devtools` directly.
 
 ## Verification
 
-The installation command should finish successfully. `mise where` should return an existing installation directory, not a missing-version error. This confirms installation only, not application behavior, editor activation, credentials, or service connectivity.
+The snapshot shows the page URL and its structure. If the browser opened a blank page, expect `about:blank`.
 
-Installing the npm package does not register it with an MCP client or launch a browser. Configure the client separately.
+## Attach to an existing Chrome Beta session
+
+Use this option only with the user's authorization. Chrome Beta must already be running with remote debugging enabled.
+
+```sh
+session_id=$(uuidgen)
+mise exec -- chrome-devtools start --sessionId="$session_id" --autoConnect --channel=beta
+mise exec -- chrome-devtools list_pages --sessionId="$session_id"
+```
+
+Approve the connection in Chrome if prompted. Use the same session ID for later commands. Stop only the daemon you started when you finish.
 
 ## Recovery
 
-If installation fails, retain the error and check network access, backend prerequisites, and upstream platform support. Keep version pins unchanged while diagnosing the failure. Re-run the same explicit installation request after fixing the cause. These steps do not change project data or start services, so no application rollback is required.
+If mise cannot find the CLI, run `mise which chrome-devtools` from the repository root. If page lookup fails, list pages again with the same session ID.
 
-[Read the Chrome DevTools MCP overview](README.md).
+[Chrome DevTools overview](README.md).
 

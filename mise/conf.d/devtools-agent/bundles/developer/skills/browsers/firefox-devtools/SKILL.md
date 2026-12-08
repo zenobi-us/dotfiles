@@ -104,7 +104,7 @@ command: |
 ```
 
 ### 3. MCPort Configuration
-Similar to chrome-devtools-mcporter, create Firefox equivalents:
+Example Firefox configuration:
 ```json
 {
   "firefox-debug": {
@@ -268,7 +268,7 @@ module.exports = {
 
 ## Related Skills
 
-- `.mise/conf.d/devtools-chrome-devtools-mcporter` - Chrome equivalent
+- [Chrome DevTools CLI](../chrome-devtools-cli/SKILL.md) - Chrome equivalent
 - `superpowers/systematic-debugging` - General debugging methodology
 - `experts/quality-security/debugger` - Debugging expert guidance
 - `superpowers/frontend-developer` - Frontend development context

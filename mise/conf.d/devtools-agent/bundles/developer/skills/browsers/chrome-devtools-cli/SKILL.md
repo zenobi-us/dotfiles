@@ -1,19 +1,21 @@
 ---
 name: chrome-devtools-cli
-description: Use this skill to write shell scripts or run shell commands to automate tasks in the browser or otherwise use Chrome DevTools via CLI.
+description: Use the chrome-devtools CLI for shell-based Chrome debugging and browser automation, including DOM inspection, network requests, and performance traces.
 ---
 
-The `chrome-devtools-mcp` CLI lets you interact with the browser from your terminal.
+For shell-based Chrome work, run the `chrome-devtools` CLI directly. If the client already exposes Chrome DevTools MCP tools, use the [MCP skill](../chrome-devtools/SKILL.md) for those tools.
 
 ## Setup
 
-_Note: If this is your very first time using the CLI, see [references/installation.md](references/installation.md) for setup. Installation is a one-time prerequisite and is **not** part of the regular AI workflow._
+Use `chrome-devtools` in a mise-activated shell. Without shell activation, prefix commands with `mise exec --`. If the executable is missing, see [Install with mise](references/installation.md).
 
 ## AI Workflow
 
-1. **Execute**: Run tools directly. If you don't know the target page's ID, run `chrome-devtools list_pages` to find it. The background server starts implicitly; **do not** run `start`/`status`/`stop` before each use.
+1. **List pages**: Run `chrome-devtools list_pages` to find the target page ID. The first command starts the background daemon if needed.
 2. **Inspect**: Use `chrome-devtools take_snapshot <pageId>` to get an element `<uid>`.
 3. **Act**: Use `chrome-devtools click <pageId> <uid>`, `chrome-devtools fill <pageId> <uid> <value>`, etc. State persists across commands.
+
+Use an isolated browser for routine work. Attach to a running browser only if the user authorizes that session.
 
 Snapshot example:
 

@@ -8,7 +8,7 @@ Browser automation clients and DevTools MCP servers.
 
 - **[Agent Browser](docs/agent-browser/README.md):** Automate browser interactions for agent workflows.
 
-- **[Chrome DevTools MCP](docs/chrome-devtools-mcp/README.md):** Expose Chrome debugging and automation through an MCP server.
+- **[Chrome DevTools](docs/chrome-devtools-mcp/README.md):** Debug and automate Chrome from the terminal or through an MCP client.
 
 - **[Firefox DevTools MCP](docs/firefox-devtools-mcp/README.md):** Expose Firefox debugging and automation through an MCP server.
 

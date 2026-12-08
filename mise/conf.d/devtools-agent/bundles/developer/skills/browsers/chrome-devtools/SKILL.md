@@ -1,7 +1,9 @@
 ---
 name: chrome-devtools
-description: Uses Chrome DevTools via MCP for efficient debugging, troubleshooting and browser automation. Use when debugging web pages, automating browser interactions, analyzing performance, or inspecting network requests. This skill does not apply to `--slim` mode (MCP configuration).
+description: Use Chrome DevTools MCP tools when the client already exposes them for browser automation, network inspection, and performance analysis. Does not apply to --slim mode.
 ---
+
+For shell commands and scripts, use the [Chrome DevTools CLI skill](../chrome-devtools-cli/SKILL.md).
 
 ## Core Concepts
 

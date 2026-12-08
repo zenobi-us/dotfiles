@@ -181,7 +181,7 @@ await client.disconnect();
 
 ## Related Skills
 
-- **[chrome-devtools-mcporter](../chrome-devtools-mcporter/)** - Chrome equivalent
+- **[Chrome DevTools CLI](../chrome-devtools-cli/SKILL.md)** - Chrome equivalent
 - **[systematic-debugging](../../superpowers/systematic-debugging/)** - Debugging methodology
 - **[debugger](../../experts/quality-security/debugger/)** - Debugging expert guidance
 - **[frontend-developer](../../superpowers/frontend-developer/)** - Frontend context
