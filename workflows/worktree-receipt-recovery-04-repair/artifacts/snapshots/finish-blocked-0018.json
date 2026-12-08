@@ -1,0 +1,53 @@
+{
+  "candidate_worktree": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/repair-worktree-receipt-recovery-04-repair",
+  "candidate_branch": "repair/worktree-receipt-recovery-04-repair",
+  "source_dirty": true,
+  "original_source": {
+    "worktree": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-receipt-recovery-04-repair",
+    "branch": "feature/worktree-receipt-recovery-04-repair",
+    "base_branch": "master",
+    "commit": "07c1cc32fcc9d2012dd3a370236100034ad6f51f",
+    "tree": "183718852c78b9f84cce3deb3b514244ff67e998"
+  },
+  "base_commit": "e9bc5fdf",
+  "merge_tree": "fea6d6ba503acd7ba83fb9556cc35ca413a12e8a",
+  "candidate_commit_created": false,
+  "integration_performed": false,
+  "pushed": false,
+  "checks": [
+    {
+      "argv": [
+        "bun",
+        "test",
+        "repair.test.ts",
+        "receipt-size.test.ts",
+        "spawn.test.ts"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/repair-worktree-receipt-recovery-04-repair",
+      "exit_code": 0,
+      "summary": "43 pass; 0 fail; 168 assertions; uncommitted candidate working tree",
+      "ref": "artifacts/evidence/candidate-focused-check-0018.log"
+    },
+    {
+      "argv": [
+        "bun",
+        "test",
+        "inspect.test.ts",
+        "--test-name-pattern",
+        "checksum-bound history supplements|missing input refs|historical v1 finish workspace|approved relocation supplements|parent operator approvals"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/repair-worktree-receipt-recovery-04-repair",
+      "exit_code": 0,
+      "summary": "5 pass; 0 fail; 84 assertions; uncommitted candidate working tree",
+      "ref": "artifacts/evidence/candidate-history-check-0018.log"
+    }
+  ],
+  "blocker": "The commit hook invokes mise. Installed mise 2026.10.5 rejects upstream settings.shims.fallback_to_installed in mise.toml and its global configuration alias. Hooks were not bypassed. A commit retry with eval runtime overrides still received the unchanged hook environment.",
+  "remaining": [
+    "Restore compatible mise configuration/runtime without bypassing hooks.",
+    "Commit the resolved source candidate.",
+    "Obtain exact candidate approval and fresh independent review.",
+    "Validate integration, publish, complete tracker and clean up verified resources."
+  ],
+  "initial_validation_limits": "An initial broad caller check could not load version-qualified dependencies; the later dependency-isolated broad invocation timed out and reported additional fixture failures. No broad success is claimed. Focused checks passed after isolated dependency setup."
+}
