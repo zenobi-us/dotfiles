@@ -1,0 +1,57 @@
+git merge-tree failed (1): 969e345f72ff7f071a07443331b4579d9d2e2a2f
+100644 e89269720d21fbeea9b804f348f808d768089a9f 1	mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json
+100644 eb3bbff70f0542b69fec11eeb6287392acf2d0eb 2	mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json
+100644 26445e10013126715a10c9c3d80314c49f028d15 3	mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json
+100644 a26afc4c36f3f55e52c107372ecdc0a788bfc142 1	mise/conf.d/devtools-agent/bundles/agent-core/.claude-plugin/plugin.json
+100644 6aa59f4baef80a001b55d544772b7691c41e3aa5 2	mise/conf.d/devtools-agent/bundles/agent-core/.claude-plugin/plugin.json
+100644 85d5dbd6c6bf88e93a933d9f78d2fd6e1d887359 3	mise/conf.d/devtools-agent/bundles/agent-core/.claude-plugin/plugin.json
+100644 408d1ce3986179501abe78b13d9026d65470e8d6 1	mise/conf.d/devtools-agent/bundles/developer/.claude-plugin/plugin.json
+100644 a167e07bca327a3d2f24807e38fc95a8b061a8f9 2	mise/conf.d/devtools-agent/bundles/developer/.claude-plugin/plugin.json
+100644 c97bab7b978433ce901eecd5acee10ed5c4e9ee1 3	mise/conf.d/devtools-agent/bundles/developer/.claude-plugin/plugin.json
+100644 07d4a63048cb3f83a3142d4716cde57ebed9e975 1	mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/receipts.md
+100644 9ec54046f87c7748c9d13eec9cffda19ef1b1735 2	mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/receipts.md
+100644 17445db42bba3d3969414b3527a0b58b643f91e6 3	mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/receipts.md
+100644 f14cd6d3a1457033cc809225c81a999cb57e41d1 1	mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/workflow.ts
+100644 58ca2bd7c2ba7aabffd54be06578b85e771dacf9 2	mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/workflow.ts
+100644 a28889f1f209c2f938156662eb7d9f9117123558 3	mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/workflow.ts
+100755 d599a1d74cd0e9a9cae1ed4cf0a3ae4b18d86e56 1	mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/write-result.ts
+100755 50099dd37a08906e119303f9006f54d035aa1c51 2	mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/write-result.ts
+100755 6309e4ae9d4778369ab5b46c9e491e9d99568304 3	mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/write-result.ts
+100644 2b81179fdfd554a0fdaae9bd206ed4837fc70502 1	tracker/tickets/worktree-receipt-recovery-04-repair.md
+100644 f62255e72d88f6cf85820bc9610d4d781e14e13d 2	tracker/tickets/worktree-receipt-recovery-04-repair.md
+100644 88d130a9b8fb0ff36c99f9f04f4456da7a8826af 3	tracker/tickets/worktree-receipt-recovery-04-repair.md
+100644 cbcb31317f4bd67c5401b826cad8f4d471310c99 2	workflows/worktree-receipt-recovery-04-repair/manifest.yaml
+100644 62145d8afcb19c15bb11d9853b71203366e7ebed 3	workflows/worktree-receipt-recovery-04-repair/manifest.yaml
+100644 fd05b2190c4746c41946f34512a864c31edb9ac1 2	workflows/worktree-receipt-recovery-04-repair/projections/implementation-log.md
+100644 f43d3080706a0518e6450a8f3bb450b69445c5dc 3	workflows/worktree-receipt-recovery-04-repair/projections/implementation-log.md
+100644 ba4c8b9d4117de8f7b1b0f3692ca2f144c84902d 2	workflows/worktree-receipt-recovery-04-repair/projections/latest-status.yaml
+100644 05803ba7c65082bef52688d533a6f416fa6fcf62 3	workflows/worktree-receipt-recovery-04-repair/projections/latest-status.yaml
+100644 d07a5280e3c6cbb8e0eed7898dec05cef0486290 2	workflows/worktree-receipt-recovery-04-repair/projections/pr-draft.md
+100644 a589ed4e9200c8b686d70b5087c033caf4c6bc6d 3	workflows/worktree-receipt-recovery-04-repair/projections/pr-draft.md
+
+Auto-merging mise.toml
+Auto-merging mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json
+CONFLICT (content): Merge conflict in mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json
+Auto-merging mise/conf.d/devtools-agent/bundles/agent-core/.claude-plugin/plugin.json
+CONFLICT (content): Merge conflict in mise/conf.d/devtools-agent/bundles/agent-core/.claude-plugin/plugin.json
+Auto-merging mise/conf.d/devtools-agent/bundles/agent-core/package.json
+Auto-merging mise/conf.d/devtools-agent/bundles/developer/.claude-plugin/plugin.json
+CONFLICT (content): Merge conflict in mise/conf.d/devtools-agent/bundles/developer/.claude-plugin/plugin.json
+Auto-merging mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/receipts.md
+CONFLICT (content): Merge conflict in mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/receipts.md
+Auto-merging mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/workflow.ts
+CONFLICT (content): Merge conflict in mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/workflow.ts
+Auto-merging mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/write-result.ts
+CONFLICT (content): Merge conflict in mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/write-result.ts
+Auto-merging tracker/tickets/worktree-receipt-recovery-04-repair.md
+CONFLICT (content): Merge conflict in tracker/tickets/worktree-receipt-recovery-04-repair.md
+Auto-merging workflows/worktree-receipt-recovery-04-repair/manifest.yaml
+CONFLICT (add/add): Merge conflict in workflows/worktree-receipt-recovery-04-repair/manifest.yaml
+Auto-merging workflows/worktree-receipt-recovery-04-repair/projections/implementation-log.md
+CONFLICT (add/add): Merge conflict in workflows/worktree-receipt-recovery-04-repair/projections/implementation-log.md
+Auto-merging workflows/worktree-receipt-recovery-04-repair/projections/latest-status.yaml
+CONFLICT (add/add): Merge conflict in workflows/worktree-receipt-recovery-04-repair/projections/latest-status.yaml
+Auto-merging workflows/worktree-receipt-recovery-04-repair/projections/pr-draft.md
+CONFLICT (add/add): Merge conflict in workflows/worktree-receipt-recovery-04-repair/projections/pr-draft.md
+
+

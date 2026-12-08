@@ -1,64 +1,45 @@
 ---
-receipt_id: fix-0024
 schemaVersion: worktree-pr-draft/v1
+workflow_id: worktree-receipt-recovery-04-repair
+receipt_id: finish-failed-0030
 source_commit: 80c2ed0da4ad567faf9ca614b076e6f6a7af24be
 source_tree: 653592420c3fe7b4f33670484c392ee13bd81997
 type: Concept
-workflow_id: worktree-receipt-recovery-04-repair
 ---
 
-# Metadata fix: worktree-receipt-recovery-04-repair
+# Receipt path repair
 
 ## Ticket and problem
 
-Ticket: `tracker/tickets/worktree-receipt-recovery-04-repair.md`.
-The approved candidate omitted six immutable finish records and downgraded generated views.
+[Ticket](../../../tracker/tickets/worktree-receipt-recovery-04-repair.md). Operators need an exact, read-only repair plan before they approve path corrections. Repairs must preserve original receipt bytes, source identity and parent links.
 
 ## Implementation
 
-Restore only the six authoritative publication-checkout files. Their bytes match frozen review base `78c6b059cd20e8f7f8ddd87d2f7f949a31e33435`.
-Upgrade source views through installed `write-view.ts`. Retain `finish-failed-0018` and `FINISH_FAILED`; clear the stale current SUCCESS.
-Product code and all existing historical bytes remain unchanged. Source is frozen at commit `80c2ed0da4ad567faf9ca614b076e6f6a7af24be`, tree `653592420c3fe7b4f33670484c392ee13bd81997`.
-New lifecycle records remain only in the publication checkout. Normal three-way integration retains base-only additions.
+Repair planning binds checksums, source evidence and native muxer launch records. Application rechecks the exact plan under the common publication lock and appends supported history supplements. Inspection consumes valid supplements and rejects ambiguous source identity. The resolved candidate preserves the generated v4 writer and retained history readers.
 
 ## Changed files
 
-- `workflows/worktree-receipt-recovery-04-repair/artifacts/evidence/candidate-focused-check-0018.log`.
-- `workflows/worktree-receipt-recovery-04-repair/artifacts/evidence/candidate-history-check-0018.log`.
-- `workflows/worktree-receipt-recovery-04-repair/artifacts/snapshots/finish-blocked-0018.json`.
-- `workflows/worktree-receipt-recovery-04-repair/events/finish-approval-0016.yaml`.
-- `workflows/worktree-receipt-recovery-04-repair/events/finish-failed-0018.yaml`.
-- `workflows/worktree-receipt-recovery-04-repair/events/finish-start-0017.yaml`.
-- `workflows/worktree-receipt-recovery-04-repair/manifest.yaml`.
-- `workflows/worktree-receipt-recovery-04-repair/projections/latest-status.yaml`.
+Product changes: `path-repair.ts`, `publication-lock.ts`, `repair.ts`, `repair.test.ts`, `workflow.ts`, `write-result.ts`, receipt guidance and aligned plugin manifests. All scripts are under `mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/`.
+
+Metadata fix restored three finish events, two logs and one snapshot without changing their bytes. It upgraded the candidate's manifest and latest-status through the owning view writer. [Exact metadata scope](../events/fix-0024.yaml).
 
 ## Validation
 
-- Six byte and SHA-256 comparisons against both publication files and frozen review base passed.
-- Both owning schema validators passed. Retained receipt parents and artifact checksums passed.
-- Narrow view-contracts tests: 2 passed, 0 failed; 28 unrelated tests filtered out.
-- Commit hooks ran through the selective commit operation.
-- Earlier product checks were not rerun for this metadata-only change.
+The post-fix reviewer passed 13 scoped tests with 149 assertions. Checks cover actual repair/inspection, ambiguous paths, changed checksums, stale plans, native launch evidence, publication ordering and historical consumers. The parent passed two owning view checks with 12 assertions. [Review validation](../events/review-0027.yaml).
 
 ## Review history
 
-- [review-0007: FAILURE](../reviews/review-review-0007.md), consumed by the earlier product fix.
-- [review-0014: SUCCESS](../reviews/review-review-0014.md), valid only for its old source.
-- [review-0021: FAILURE](../reviews/review-review-0021.md), consumed by this metadata fix.
+- **Initial review:** [review-0007: FAILURE](../artifacts/reviews/review-review-0007.md), corrected by fix-0011.
+- **Original source:** [review-0014: SUCCESS](../artifacts/reviews/review-review-0014.md), valid for its old source only.
+- **Resolved candidate:** [review-0021: FAILURE](../artifacts/reviews/review-review-0021.md), corrected by fix-0024.
+- **Post-fix candidate:** [review-0027: SUCCESS](../artifacts/reviews/review-review-0027.md), exact source `80c2ed0da4ad567faf9ca614b076e6f6a7af24be`.
 
-## Findings and questions
+## Findings and merge status
 
-Resolved: STD-1, STD-2, SPEC-1. Remaining findings: none from the consumed review.
-Open questions: none. Latest review verdict: FAILURE on the previous candidate; the new commit requires independent review.
-Merge status: not merged or pushed. Parent owns completion, review and finish.
+Resolved findings: STD-1, STD-2, SPEC-1. Remaining review findings: none. Latest reviewer verdict: SUCCESS.
 
-## Inputs and outputs
+Finish preparation failed on 11 current-base content/add-add conflicts. No integration or push occurred. Ticket remains claimed. Both source worktrees remain available; every review/fixer child and nested axis stopped. The existing source verdict does not approve conflict-resolution code.
 
-- [Review receipt](../../events/review-0021.yaml).
-- [Parent fix start](../../events/fix-start-0023.yaml).
-- [Fix result](../../events/fix-0024.yaml).
-- [Metadata validation](../evidence/metadata-check-fix-0024.log).
-- [View-contracts validation](../evidence/view-contracts-fix-0024.log).
-- Historical finish records: [approval](../../events/finish-approval-0016.yaml), [start](../../events/finish-start-0017.yaml), [failure](../../events/finish-failed-0018.yaml).
-- Historical artifacts: [focused check](../evidence/candidate-focused-check-0018.log), [history check](../evidence/candidate-history-check-0018.log), [blocked snapshot](finish-blocked-0018.json).
+## Supporting records
 
+[Implementation](../events/implementation-0002.yaml), [product fix](../events/fix-0011.yaml), [source approval](../events/source-approval-0019.yaml), [metadata fix](../events/fix-0024.yaml), [fix completion](../events/fix-complete-0025.yaml), [review completion](../events/review-complete-0028.yaml), [finish start](../events/finish-start-0029.yaml), [finish failure](../events/finish-failed-0030.yaml), [full preparation output](../artifacts/evidence/finish-prepare-0030.log).
