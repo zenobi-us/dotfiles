@@ -1,0 +1,46 @@
+{
+  "source_commit": "f69df15a2798f83ed2f1bc573cc086482803cd8d",
+  "source_tree": "d0f9a5c73aabeeb16ce54c727f0125af71a5e327",
+  "validation_results": [
+    {
+      "argv": [
+        "bun",
+        "test",
+        "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/source-recovery.test.ts",
+        "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/repair.test.ts",
+        "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/recovery.test.ts",
+        "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/inspect.test.ts",
+        "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/inspection-blockers.test.ts",
+        "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/session-actions.test.ts"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-receipt-recovery-05-worktree",
+      "exit_code": 0,
+      "source_commit": "f69df15a2798f83ed2f1bc573cc086482803cd8d",
+      "source_tree": "d0f9a5c73aabeeb16ce54c727f0125af71a5e327",
+      "result": "92 pass; 0 fail; 584 assertions; 6 files; 34.38 seconds",
+      "ref": "artifacts/evidence/implementation-0002/focused-tests.log"
+    }
+  ],
+  "coverage": [
+    "Moved dirty checkout located through Worktrunk; tracked and untracked changes preserved after approved repair",
+    "Removed committed source recreated through Worktrunk and inspected after approved repair",
+    "Physically removed source registration pruned through Worktrunk before recreation",
+    "Multiple real Worktrunk candidates rejected by discovery and repair",
+    "Lost uncommitted source reported unrecoverable despite retained commit; unknown source blocks recovery",
+    "Absent retained branch rejected",
+    "Occupied destinations and reoccupied historical paths preserved",
+    "Stale repair approvals rejected",
+    "Actual CLI locate/recover produces a repair request without phase or receipt publication"
+  ],
+  "verification_limits": [
+    "Focused behavioral tests passed. LSP diagnostics timed out after 40 seconds; no static-check success is claimed.",
+    "Initial test startup lacked version-qualified dependencies. Temporary links to existing owning-bundle dependencies fixed resolution; all links were removed after committed validation."
+  ],
+  "publication": {
+    "source_committed": true,
+    "source_pushed": false,
+    "merged": false,
+    "ticket_completed": false,
+    "review_performed": false
+  }
+}

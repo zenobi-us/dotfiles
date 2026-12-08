@@ -1,0 +1,116 @@
+{
+  "schemaVersion": "muxer-resource-report/v2",
+  "manifest": {
+    "schemaVersion": "muxer-run/v2",
+    "runId": "b8b06366-97ac-4838-addb-eab664c95536",
+    "muxer": "herdr-app",
+    "agent": "omp",
+    "target": "t417",
+    "createdAt": "2026-12-08T21:29:43.555Z",
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-receipt-recovery-05-worktree",
+    "operationId": "b8b06366-97ac-4838-addb-eab664c95536"
+  },
+  "resources": {
+    "schemaVersion": "muxer-resources/v2",
+    "runId": "b8b06366-97ac-4838-addb-eab664c95536",
+    "observedAt": "2026-12-08T21:47:41.345Z",
+    "processes": [
+      {
+        "pid": 2275300,
+        "bootId": "e743f429-edf5-46ae-9ad9-4445525dfcf5",
+        "startTicks": "21463161",
+        "command": "omp",
+        "parentPid": 2275047,
+        "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-receipt-recovery-05-worktree",
+        "state": "stopped"
+      },
+      {
+        "pid": 2278399,
+        "bootId": "e743f429-edf5-46ae-9ad9-4445525dfcf5",
+        "startTicks": "21493558",
+        "command": "node",
+        "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-receipt-recovery-05-worktree",
+        "state": "running"
+      },
+      {
+        "pid": 2278412,
+        "bootId": "e743f429-edf5-46ae-9ad9-4445525dfcf5",
+        "startTicks": "21493565",
+        "command": "node",
+        "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-receipt-recovery-05-worktree",
+        "state": "running"
+      },
+      {
+        "pid": 2278413,
+        "bootId": "e743f429-edf5-46ae-9ad9-4445525dfcf5",
+        "startTicks": "21493565",
+        "command": "node",
+        "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-receipt-recovery-05-worktree",
+        "state": "running"
+      },
+      {
+        "pid": 2278427,
+        "bootId": "e743f429-edf5-46ae-9ad9-4445525dfcf5",
+        "startTicks": "21493583",
+        "command": "node",
+        "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-receipt-recovery-05-worktree",
+        "state": "running"
+      },
+      {
+        "pid": 2279023,
+        "bootId": "e743f429-edf5-46ae-9ad9-4445525dfcf5",
+        "startTicks": "21504944",
+        "command": "bun",
+        "parentPid": 2275300,
+        "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-receipt-recovery-05-worktree",
+        "state": "stopped"
+      },
+      {
+        "pid": 2283061,
+        "bootId": "e743f429-edf5-46ae-9ad9-4445525dfcf5",
+        "startTicks": "21505774",
+        "command": "wt",
+        "parentPid": 2279023,
+        "cwd": "/tmp/source-recovery-kDiY3h/repo",
+        "state": "stopped"
+      },
+      {
+        "pid": 2283104,
+        "bootId": "e743f429-edf5-46ae-9ad9-4445525dfcf5",
+        "startTicks": "21505775",
+        "command": "git",
+        "parentPid": 2283061,
+        "cwd": "/tmp/source-recovery-kDiY3h/repo",
+        "state": "stopped"
+      },
+      {
+        "pid": 2283107,
+        "bootId": "e743f429-edf5-46ae-9ad9-4445525dfcf5",
+        "startTicks": "21505775",
+        "command": "git",
+        "parentPid": 2283104,
+        "cwd": "/tmp/source-recovery-kDiY3h/repo",
+        "state": "stopped"
+      },
+      {
+        "pid": 2283108,
+        "bootId": "e743f429-edf5-46ae-9ad9-4445525dfcf5",
+        "startTicks": "21505775",
+        "command": "git-remote-http",
+        "parentPid": 2283107,
+        "cwd": "/tmp/source-recovery-kDiY3h/repo",
+        "state": "stopped"
+      },
+      {
+        "pid": 2330323,
+        "bootId": "e743f429-edf5-46ae-9ad9-4445525dfcf5",
+        "startTicks": "21532305",
+        "command": "omp",
+        "parentPid": 2275300,
+        "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-receipt-recovery-05-worktree",
+        "state": "stopped"
+      }
+    ],
+    "shutdown": "pending"
+  }
+}
