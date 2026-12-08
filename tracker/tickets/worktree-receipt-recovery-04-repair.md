@@ -33,3 +33,5 @@ An operator must be able to preview and approve a targeted path repair. Extend t
 - **Review:** SUCCESS. Reviewed commit `07c1cc32fcc9d2012dd3a370236100034ad6f51f`; tree `183718852c78b9f84cce3deb3b514244ff67e998`. Timestamp: `2026-11-21T13:21:03.893Z`. [Independent review](../../workflows/worktree-receipt-recovery-04-repair/artifacts/reviews/review-review-0014.md).
 
 - **Review:** FAILURE. Reviewed commit `1f8fd736d642941efeb2334cb2c17d22bc313992`; tree `d01de9946506c31157e57443363c561f97ea0f67`. Timestamp: `2026-12-08T02:04:55.642Z`. [Independent candidate review](../../workflows/worktree-receipt-recovery-04-repair/artifacts/reviews/review-review-0021.md).
+
+- **Review:** SUCCESS. Reviewed commit `80c2ed0da4ad567faf9ca614b076e6f6a7af24be`; tree `653592420c3fe7b4f33670484c392ee13bd81997`. Timestamp: `2026-12-08T02:21:00.348Z`. [Independent post-fix review](../../workflows/worktree-receipt-recovery-04-repair/artifacts/reviews/review-review-0027.md).
