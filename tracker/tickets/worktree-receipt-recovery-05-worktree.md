@@ -1,10 +1,10 @@
 ---
-schema: "tracker-ticket/v1"
+schemaVersion: tracker-ticket/v2
 id: "worktree-receipt-recovery-05-worktree"
 title: "Recover a moved or removed source worktree"
 type: "enhancement"
 triage: "ready-for-agent"
-work_status: "unclaimed"
+work_status: "claimed"
 parent: "worktree-receipt-recovery"
 sequence: 5
 blocked_by: ["worktree-receipt-recovery-04-repair"]
