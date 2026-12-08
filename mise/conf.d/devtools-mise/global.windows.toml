@@ -1,0 +1,7 @@
+# mise reads windows_default_inline_shell_args only from global config.
+# mise.windows.toml links this file as the global config.windows.toml.
+
+[settings]
+# The mise PATH is longer than the 8191 characters cmd.exe accepts, so cmd.exe
+# cannot find tools such as bun or font-install. PowerShell has no such limit.
+windows_default_inline_shell_args = "powershell.exe -NoProfile -Command"

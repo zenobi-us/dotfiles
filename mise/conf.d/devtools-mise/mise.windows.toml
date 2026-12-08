@@ -1,4 +1,3 @@
-[settings]
-# The mise PATH is longer than the 8191 characters cmd.exe accepts, so cmd.exe
-# cannot find tools such as bun or font-install. PowerShell has no such limit.
-windows_default_inline_shell_args = "powershell.exe -NoProfile -Command"
+[dotfiles]
+"~/.config/mise/config.windows.toml" = { source = "./global.windows.toml", mode = "symlink" }
+"~/AppData/Local/mise/config.windows.toml" = { source = "./global.windows.toml", mode = "symlink" }
