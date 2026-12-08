@@ -1,0 +1,118 @@
+{
+  "source_workspace": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolve-worktree-receipt-recovery-04-repair",
+  "source_branch": "resolve/worktree-receipt-recovery-04-repair",
+  "head": "80c2ed0da4ad567faf9ca614b076e6f6a7af24be",
+  "merge_parent": "ce022165b1ddd375010716b2149cebee4f46f694",
+  "status": "resolved_working_tree_commit_blocked",
+  "files": [
+    {
+      "path": "mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json",
+      "sha256": "44c10dbc8a0e49d6b977f432f883e22efeecdd68324331d62200d3aefff3b076",
+      "bytes": 1391
+    },
+    {
+      "path": "mise/conf.d/devtools-agent/bundles/agent-core/.claude-plugin/plugin.json",
+      "sha256": "97928d3598b222c618acca2be892c59cde1dd1f397e3b37da33f077ef617f6fe",
+      "bytes": 432
+    },
+    {
+      "path": "mise/conf.d/devtools-agent/bundles/developer/.claude-plugin/plugin.json",
+      "sha256": "c5ecbaf25c0a1192fd3cae4eddf3aa6df36c82aa3b378a836cde7fd48b4ed78d",
+      "bytes": 386
+    },
+    {
+      "path": "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/receipts.md",
+      "sha256": "075848232675392554855cae3332364ab878151881a799eee5d15bdbb628528e",
+      "bytes": 52827
+    },
+    {
+      "path": "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/workflow.ts",
+      "sha256": "03700910dc9c75be8f71894637c4a8c3b07cfa0c3fa0d84f11f3ccfba5264b2e",
+      "bytes": 51196
+    },
+    {
+      "path": "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/write-result.ts",
+      "sha256": "289672371627712cc0130b930c19f23593f73abef0940f8526902068749512cc",
+      "bytes": 20927
+    },
+    {
+      "path": "tracker/tickets/worktree-receipt-recovery-04-repair.md",
+      "sha256": "e45d8e4fa1fe86addce6c4a719330840ad0bab634e8c13c205edf813a36ac1a2",
+      "bytes": 2830
+    },
+    {
+      "path": "workflows/worktree-receipt-recovery-04-repair/manifest.yaml",
+      "sha256": "bd3481582d604ea3e416599b4cfa6068bfafd7d87fbce1bb4bd7361ab53eb206",
+      "bytes": 407
+    },
+    {
+      "path": "workflows/worktree-receipt-recovery-04-repair/projections/implementation-log.md",
+      "sha256": "24e8d0c86601ce162a7635df26130730234a14cded0055d95ccdb48053daa90f",
+      "bytes": 3135
+    },
+    {
+      "path": "workflows/worktree-receipt-recovery-04-repair/projections/latest-status.yaml",
+      "sha256": "718c06f333d845e56f3746b5a306a658ffa7e9286a4e908918bc70729096631a",
+      "bytes": 631
+    },
+    {
+      "path": "workflows/worktree-receipt-recovery-04-repair/projections/pr-draft.md",
+      "sha256": "bf40cf69214caa2b623c02120614166abdf1ea722f8cbee47b6ab30a51372613",
+      "bytes": 3244
+    }
+  ],
+  "checks": [
+    {
+      "argv": [
+        "env",
+        "BUN_OPTIONS=--install=fallback",
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "test",
+        "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/repair.test.ts",
+        "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/receipt-size.test.ts",
+        "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/receipt-policy.test.ts",
+        "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/spawn.test.ts"
+      ],
+      "exit_code": 0,
+      "summary": "49 pass; 180 assertions; uncommitted resolved working tree."
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "test",
+        "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/inspect.test.ts",
+        "--test-name-pattern",
+        "history supplements|input refs|finish workspace repairs|relocation supplements"
+      ],
+      "exit_code": 0,
+      "summary": "4 pass; 78 assertions; uncommitted resolved working tree."
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "test",
+        "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/view-contracts.test.ts",
+        "-t",
+        "an authorized view mutation|latest-status upgrades preserve"
+      ],
+      "exit_code": 0,
+      "summary": "2 pass; 12 assertions; uncommitted resolved working tree."
+    }
+  ],
+  "additional_checks": [
+    "Agent-core and developer marketplace/plugin versions align.",
+    "Both regenerated Markdown projections pass OKF validation."
+  ],
+  "commit_error": "A merge is in progress; finish or abort it before using commit(). Use plain git commit for commits within that operation.",
+  "integration_performed": false,
+  "pushed": false
+}
