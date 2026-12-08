@@ -1,9 +1,6 @@
 [settings]
 experimental = true
 
-[settings.shims]
-fallback_to_installed = true
-
 [tools]
 "github:cantino/mcfly" = "0.9.4"
 worktrunk = { version = "0.80.0", workflow = "release.yaml" }
@@ -63,6 +60,7 @@ starship = "latest"
 "node" = "22"
 "npm" = "latest"
 "npm:@earendil-works/gondolin" = "latest"
+"npm:@earendil-works/pi-coding-agent" = "latest"
 "npm:@playwright/cli" = "0.1.22"
 "npm:chrome-devtools-mcp" = "latest"
 "npm:firefox-devtools-mcp" = "latest"
