@@ -1,0 +1,7 @@
+# The integrations ship Linux and macOS builds only, and the hook uses POSIX sh.
+[tasks."herdrapp:install-mods"]
+description = "Install pinned GitView, Neovim and Chat integrations into the running Herdr app"
+run = "bash {{ config_root }}/install-mods.sh"
+
+[bootstrap.hooks.post-dotfiles]
+run = "if herdr-app status >/dev/null 2>&1; then mise run herdrapp:install-mods; else printf '%s\\n' 'Open Herdr, then run mise run herdrapp:install-mods to install community mods.'; fi"

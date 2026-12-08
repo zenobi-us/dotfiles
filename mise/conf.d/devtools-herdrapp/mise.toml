@@ -3,22 +3,11 @@
 "github:ChmaraX/herdr-nvim" = { version = "1.3.1", matching = "herdr-nvim-app-", strip_components = 1, bin_path = "bin", os = ["linux", "macos"] }
 "github:ChmaraX/herdr-chat" = { version = "0.7.0", asset_pattern = "herdr-chat-*.tar.gz", strip_components = 1, bin_path = "bin", os = ["linux", "macos"] }
 
-[tasks."herdrapp:install-mods"]
-description = "Install pinned GitView, Neovim and Chat integrations into the running Herdr app"
-run = "bash {{ config_root }}/install-mods.sh"
-
-[bootstrap.hooks.post-dotfiles]
-run = "if herdr-app status >/dev/null 2>&1; then mise run herdrapp:install-mods; else printf '%s\\n' 'Open Herdr, then run mise run herdrapp:install-mods to install community mods.'; fi"
-
-[bootstrap.repos]
-"~/.local/share/herdr-app/community/herdr-mods" = { url = "https://github.com/dougcunha/herdr-mods.git", ref = "18c21e8c78738021f7c0ed04011fcf9aad4c8e48" }
-
 [dotfiles]
 "~/.local/bin/herdr-context" = { source = "./app/bin/herdr-context.mjs", mode = "symlink" }
 "~/.config/herdr-app/mods/shared-context" = { source = "./app/mods/shared-context/", mode = "symlink" }
 "~/.config/herdr-app/mods/shared-context-tabs" = { source = "./app/mods/shared-context-tabs/", mode = "symlink" }
 "~/.config/herdr-app/mods/equalise-panes" = { source = "./app/mods/equalise-panes/", mode = "symlink" }
-"~/.config/herdr-app/mods/space-deck" = { source = "~/.local/share/herdr-app/community/herdr-mods/space-deck-app/mods/space-deck", mode = "symlink" }
 # Upstream installers atomically replace these files, so deploy regular copies.
 "~/.config/herdr-app/layouts/zenobius.json" = { source = "./app/layouts/zenobius.json", mode = "copy" }
 "~/.config/herdr-app/keys.json" = { source = "./app/preferences/keys.json", mode = "copy" }
@@ -32,5 +21,4 @@ run = "if herdr-app status >/dev/null 2>&1; then mise run herdrapp:install-mods;
   "mods/shared-context",
   "mods/shared-context-tabs",
   "mods/equalise-panes",
-  "mods/space-deck",
 ] }
