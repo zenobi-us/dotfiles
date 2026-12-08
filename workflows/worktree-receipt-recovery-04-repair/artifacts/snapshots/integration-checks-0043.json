@@ -1,0 +1,47 @@
+[
+  {
+    "argv": [
+      "bash",
+      "-c",
+      "set -e; mkdir -p node_modules; cp -aL /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolve-worktree-receipt-recovery-04-repair/node_modules node_modules/"
+    ]
+  },
+  {
+    "argv": [
+      "bash",
+      "-c",
+      "set -e; state=$(mktemp -d /tmp/repair-04-integration.XXXXXX); trap 'rm -rf \"$state\"' EXIT; export XDG_STATE_HOME=\"$state\" BUN_OPTIONS=--install=fallback; mise exec -- bun test mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/repair.test.ts mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/receipt-size.test.ts mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/receipt-policy.test.ts"
+    ]
+  },
+  {
+    "argv": [
+      "bash",
+      "-c",
+      "set -e; state=$(mktemp -d /tmp/repair-04-integration.XXXXXX); trap 'rm -rf \"$state\"' EXIT; export XDG_STATE_HOME=\"$state\" BUN_OPTIONS=--install=fallback; mise exec -- bun test mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/spawn.test.ts"
+    ]
+  },
+  {
+    "argv": [
+      "bash",
+      "-c",
+      "set -e; state=$(mktemp -d /tmp/repair-04-integration.XXXXXX); trap 'rm -rf \"$state\"' EXIT; export XDG_STATE_HOME=\"$state\" BUN_OPTIONS=--install=fallback; mise exec -- bun test mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/inspect.test.ts --test-name-pattern 'history supplements|input refs|finish workspace repairs|relocation supplements'"
+    ]
+  },
+  {
+    "argv": [
+      "bash",
+      "-c",
+      "set -e; state=$(mktemp -d /tmp/repair-04-integration.XXXXXX); trap 'rm -rf \"$state\"' EXIT; export XDG_STATE_HOME=\"$state\" BUN_OPTIONS=--install=fallback; mise exec -- bun test mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/view-contracts.test.ts -t 'an authorized view mutation|latest-status upgrades preserve'"
+    ]
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "-e",
+      "const root=\"mise/conf.d/devtools-agent/bundles/\"; const m=await Bun.file(root+\".claude-plugin/marketplace.json\").json(); for(const name of [\"agent-core\",\"developer\"]){const p=await Bun.file(root+name+\"/.claude-plugin/plugin.json\").json(); if(m.plugins.find(x=>x.name===name).version!==p.version)throw Error(name+\" version mismatch\");} console.log(\"Aligned manifests passed\");"
+    ]
+  }
+]
