@@ -4,7 +4,7 @@ id: muxer-subagents-tern-windows
 title: Verify the muxer-subagents Tern route on native Windows Tern
 type: task
 triage: ready-for-agent
-work_status: unclaimed
+work_status: "claimed"
 blocked_by: []
 ---
 
