@@ -86,7 +86,7 @@ describe("muxer spawn", () => {
     process.env.PATH = saved.PATH;
     process.env.XDG_STATE_HOME = saved.XDG_STATE_HOME;
     delete process.env.FAKE_HERDR_LOG;
-    for (const key of ["RESULT_DELIVERY_CONTEXT", "MUXER_SUBAGENT_RUN_ID", "MUXER_SUBAGENT_PARENT_RUN_ID", "XDG_CONFIG_HOME", "HC_TERMINAL_ID", "FAKE_AGENT_CAPTURE", "FAKE_AGENT_EXECUTABLE", "FAKE_HERDR_STARTUP", "HERDR_APP_BIN", "TERN_PANE", "TERN_EXE"]) {
+    for (const key of ["RESULT_DELIVERY_CONTEXT", "MUXER_SUBAGENT_RUN_ID", "MUXER_SUBAGENT_PARENT_RUN_ID", "XDG_CONFIG_HOME", "HC_TERMINAL_ID", "FAKE_AGENT_CAPTURE", "FAKE_AGENT_EXECUTABLE", "FAKE_HERDR_STARTUP", "HERDR_APP_BIN", "TERN_PANE", "TERN_EXE", "FAKE_TERN_WAIT"]) {
       if (saved[key] === undefined) delete process.env[key];
       else process.env[key] = saved[key];
     }
@@ -443,6 +443,14 @@ appendFileSync(process.env.FAKE_HERDR_LOG, JSON.stringify(args) + "\\n");
 if (args[0] === "ls") console.log(JSON.stringify({ sessions: ${JSON.stringify(sessions)}, detached: [] }));
 else if (args[0] === "new" && args[1] === "tab") console.log(JSON.stringify({ session: 31, tab: 4294967297, block: 4294967298 }));
 else if (args[0] === "rename") console.log(JSON.stringify({ block: Number(args[1]) }));
+else if (args[0] === "wait") {
+  const mode = process.env.FAKE_TERN_WAIT ?? "running";
+  if (mode === "closed") { console.error("tern wait: the pane was closed"); process.exit(1); }
+  if (mode === "missing") { console.error("tern wait: no block is called \`" + args[1] + "\`"); process.exit(1); }
+  if (mode === "error") { console.error("tern wait: no daemon running"); process.exit(1); }
+  if (mode.startsWith("exit:")) process.exit(Number(mode.slice(5)));
+  setInterval(() => {}, 1 << 30);
+}
 else process.exit(1);
 `;
   }
@@ -477,6 +485,49 @@ else process.exit(1);
       muxer: "tern", agent: "claude", prompt: "task", cwd: root, depth: 1, resultSchema: "test-result/v1",
     })).rejects.toThrow("no Tern session holds block 32");
     expect(ternCalls().some((args) => args[0] === "new")).toBe(false);
+  });
+
+  async function spawnTern(): Promise<string> {
+    installFakeTern();
+    const spawned = await spawnAgent({
+      muxer: "tern", agent: "claude", prompt: "task", cwd: root, depth: 1, resultSchema: "test-result/v1",
+    });
+    await writeRunSignal(spawned.runId, "running", "process");
+    return spawned.runId;
+  }
+
+  test.each(["closed", "missing"])("records a Tern pane that is %s before completion as cancelled", async (mode) => {
+    const runId = await spawnTern();
+    process.env.FAKE_TERN_WAIT = mode;
+    expect(await waitForAgent({ runId, afterSequence: 0 })).toMatchObject({
+      state: "cancelled", source: "process", detail: "Tern pane 4294967298 closed before the launch script reported completion.",
+    });
+    await removeRun(runId);
+  });
+
+  test("records a Tern pane program that exits without a signal as failed", async () => {
+    const runId = await spawnTern();
+    process.env.FAKE_TERN_WAIT = "exit:137";
+    expect(await waitForAgent({ runId, afterSequence: 0 })).toMatchObject({
+      state: "failed", source: "process", exitCode: 137,
+      detail: "Tern pane 4294967298 program exited before the launch script reported completion.",
+    });
+    await removeRun(runId);
+  });
+
+  test("keeps the launch script's terminal signal when the Tern pane also ends", async () => {
+    const runId = await spawnTern();
+    await writeRunSignal(runId, "completed", "process", { exitCode: 0 });
+    process.env.FAKE_TERN_WAIT = "exit:0";
+    expect(await waitForAgent({ runId, afterSequence: 0 })).toMatchObject({ state: "completed", exitCode: 0 });
+    await removeRun(runId);
+  });
+
+  test.each(["running", "error"])("keeps waiting on the launch script while tern wait is %s", async (mode) => {
+    const runId = await spawnTern();
+    process.env.FAKE_TERN_WAIT = mode;
+    expect(await waitForAgent({ runId, afterSequence: 0, timeoutMs: 100 })).toBeNull();
+    await removeRun(runId);
   });
 
   test("rejects a Tern launch outside a Tern pane", async () => {

@@ -2,6 +2,7 @@
 
 ## 2026-12-10
 
+- Record a Tern child whose pane closes, or whose program dies, before the launch script signals. `wait` now returns `cancelled` or `failed` instead of waiting forever.
 - Add the `tern` muxer. Detect it from `TERN_PANE`, after the nested tmux, Zellij, and Herdr TUI markers and before `herdr-app`.
 - Open each child as a kept-open Tern tab in the parent pane's session, addressed by session id. The target is the block id.
 - Accept `--title` for Tern. Add `tern` to the `muxer-run/v2` muxer enum.

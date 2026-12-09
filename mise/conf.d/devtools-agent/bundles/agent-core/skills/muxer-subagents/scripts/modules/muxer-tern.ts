@@ -1,8 +1,8 @@
 // Launches Tern tabs beside the parent pane; process signals determine completion.
 // Tern CLI reference: `tern new --help`, `tern ls --help` (Tern 0.9).
 import { run, shellLaunch } from "../shell-launch.ts";
-import { waitForRunSignal } from "../signals.ts";
-import type { MuxerModule } from "./types.ts";
+import { waitForRunSignal, writeRunSignal, type RunSignal } from "../signals.ts";
+import type { MuxerModule, WaitRequest } from "./types.ts";
 
 export const muxer = {
   id: "tern",
@@ -23,8 +23,43 @@ export const muxer = {
     if (request.title !== undefined) run(tern, ["rename", target, request.title]);
     return { target };
   },
-  wait: ({ manifest, afterSequence, timeoutMs }) => waitForRunSignal(manifest.runId, afterSequence, timeoutMs),
+  wait: waitForTern,
 } satisfies MuxerModule;
+
+// The launch script's signal is the completion authority. A pane that closes,
+// or a program that dies, before the script reports leaves no signal, so the
+// native pane wait records that end instead of letting the run wait forever.
+async function waitForTern({ manifest, afterSequence, timeoutMs }: WaitRequest): Promise<RunSignal | null> {
+  const signal = waitForRunSignal(manifest.runId, afterSequence, timeoutMs);
+  const pane = Bun.spawn([ternCommand(), "wait", manifest.target, "--until", "exit"], { env: process.env, stdout: "ignore", stderr: "pipe" });
+  try {
+    const first = await Promise.race([
+      signal.then(() => undefined),
+      Promise.all([pane.exited, new Response(pane.stderr).text()]),
+    ]);
+    if (first) await recordPaneEnd(manifest.runId, manifest.target, first[0], first[1]);
+    return await signal;
+  } finally {
+    pane.kill();
+  }
+}
+
+async function recordPaneEnd(runId: string, target: string, exitCode: number, stderr: string): Promise<void> {
+  let end: Parameters<typeof writeRunSignal> | undefined;
+  if (/the pane was closed|no block is called/.test(stderr)) {
+    end = [runId, "cancelled", "process", { detail: `Tern pane ${target} closed before the launch script reported completion.` }];
+  } else if (!stderr.trim()) {
+    end = [runId, "failed", "process", { exitCode, detail: `Tern pane ${target} program exited before the launch script reported completion.` }];
+  }
+  // Any other tern error says nothing about the child; keep waiting on its signal.
+  if (!end) return;
+  try {
+    await writeRunSignal(...end);
+  } catch (error) {
+    // The launch script reported first; its terminal signal stands.
+    if (!(error instanceof Error && error.message === "Terminal completion evidence is immutable")) throw error;
+  }
+}
 
 // Tern sets TERN_EXE in its panes; PATH wins so a caller can pin another build.
 function ternCommand(): string {

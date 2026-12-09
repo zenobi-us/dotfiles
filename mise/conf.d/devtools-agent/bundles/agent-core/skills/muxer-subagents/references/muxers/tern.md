@@ -55,7 +55,15 @@ A Tern tab gets its environment from the Tern session daemon, not from the calle
 tern capture <block> --scrollback
 ```
 
-The process signal from the launch script is the completion authority. Do not use `tern wait` or pane text as proof of completion.
+The process signal from the launch script is the completion authority. The router also runs `tern wait <block> --until exit`, but only to detect a child that ended without a signal:
+
+| `tern wait` result | Recorded signal |
+|---|---|
+| `the pane was closed` or `no block is called` | `cancelled`, source `process` |
+| Exit status with no error text | `failed`, with that `exitCode` |
+| Any other `tern` error | none; the router keeps waiting on the launch script |
+
+A terminal signal from the launch script always wins. Do not use pane text as proof of completion.
 
 ## Close only the child
 
@@ -69,7 +77,7 @@ tern close <block>
 
 `tern close` on a stale id fails with ``no block is called `<id>` ``. Inspect `tern ls --json` before you retry.
 
-If you close a block before its run ends, the launch script's signal traps do not run. The run stays `running` and `wait` never returns. `resources` still reports the process shutdown. Record the run as cancelled in the phase handoff. Do not reuse the run.
+If you close a block before its run ends, the launch script's signal traps do not run. The router `wait` then records `cancelled` from the Tern pane wait. Do not reuse the run.
 
 ## Platform scope
 
@@ -81,5 +89,5 @@ Checked 2026-12-10 against Tern 0.9.50 on WSL2.
 
 - `tern new tab <sessionId> ... --json` returned `{"session","tab","block"}`. The session name and the session id both worked.
 - Real launches with exit status 0 and 3 produced `completed` and `failed` signals. Their output stayed readable with `--keep-open`, and the titles were applied. Neither tab became the shown tab. After `tern close`, `resources` reported `confirmed`.
-- A child closed during its run left the signal at `running`. Shutdown was still `confirmed`.
+- A child closed during its run left the signal at `running`. Shutdown was still `confirmed`. After the fix, a real early close produced `cancelled`, and real exits with status 0 and 5 still produced `completed` and `failed`.
 - A probe showed that the child did not inherit the caller's `PATH`.
