@@ -1,6 +1,6 @@
 ---
 name: muxer-subagents
-description: Spawn a child agent in a terminal multiplexer pane, tab, or workspace. Detects the active muxer (herdr, herdr-app, zellij, tmux) and agent CLI (claude, omp, pi, zot), then resolves the contract that says how to open, launch, wait, read, and close a session.
+description: Spawn a child agent in a terminal multiplexer pane, tab, or workspace. Detects the active muxer (herdr, herdr-app, zellij, tmux, tern) and agent CLI (claude, omp, pi, zot), then resolves the contract that says how to open, launch, wait, read, and close a session.
 ---
 
 Use this skill whenever a parent agent must start a child agent in its own pane.
@@ -21,11 +21,15 @@ MUST resolve the muxer before opening a pane, every time, in this order:
 
 The Claude `SessionStart` hook and the OMP `hooks/pre/muxer-session.ts` hook both inject this tag. Both call `scripts/session-context.ts`, so they render the same context.
 
-Either source gives `herdr-app`, `herdr`, `zellij`, `tmux`, or `unknown-muxer`. If detection is wrong, pass `--muxer <actual>` to `contracts`.
+Either source gives `herdr-app`, `herdr`, `zellij`, `tmux`, `tern`, or `unknown-muxer`. If detection is wrong, pass `--muxer <actual>` to `contracts`.
 
 # Desktop app versus TUI
 
 `herdr-app` is separate from the older `herdr` TUI. `HC_TERMINAL_ID` identifies a herdr-core terminal; it does not prove that the app window is open. Explicit TUI, Zellij, and tmux markers take precedence over an inherited core address. Read `references/muxers/herdr-app.md` before using the desktop route. Never use `herdr agent` or `herdr worktree` commands for the desktop app.
+
+# Tern
+
+`TERN_PANE` identifies a Tern pane. Nested tmux, Zellij, and Herdr TUI markers take precedence over it. Read `references/muxers/tern.md` before using this route. A Tern child gets its environment from the Tern daemon, not from the caller.
 
 # Rule 2: detect the agent
 
@@ -70,8 +74,8 @@ scripts/router.ts spawn --result-schema <domain-schema> [--prompt <text> | --pro
 - If stdin is empty, pass `--prompt` or `--prompt-file`.
 - Do not pass both prompt options.
 - The child runs in `--cwd`, or in the current directory by default.
-- For ticket work in herdr-app, the caller MUST pass `--title` with the active ticket ID. For concurrent children on one ticket, append the role, such as `TICKET-123 · review`. The caller resolves the ticket; this skill does not infer it.
-- `--title` sets the herdr-app tab display name without changing run IDs or terminal addresses. Blank titles and explicit titles for other muxers are rejected before resource creation. Without a title, herdr-app uses `agent-<first-eight-run-id-characters>`.
+- For ticket work in herdr-app or tern, the caller MUST pass `--title` with the active ticket ID. For concurrent children on one ticket, append the role, such as `TICKET-123 · review`. The caller resolves the ticket; this skill does not infer it.
+- `--title` sets the herdr-app or tern tab display name without changing run IDs or terminal addresses. Blank titles and explicit titles for other muxers are rejected before resource creation. Without a title, herdr-app uses `agent-<first-eight-run-id-characters>`.
 - The router sets `MUXER_SUBAGENT_DEPTH` to the parent depth plus one.
 - The router rejects invalid depth and depth at or above the configured maximum.
 - If muxer or agent detection is unknown, pass its explicit option.
@@ -82,7 +86,7 @@ The command prints a `schemaVersion: muxer-spawn/v2` JSON record with `runId`, m
 - `--result-target` and `--result-ref` must be supplied together. The target must be absolute and its parent directory must already exist.
 - Without a custom target, the router allocates `$XDG_STATE_HOME/result-delivery/runs/<runId>/result.json`, with a file URI reference. The fallback state root is `~/.local/state`. The router resolves its own spool directory to its real path before assigning the context and default target. This supports symlinked home or state directories without relaxing delivery’s no-symlink checks. Caller-assigned target paths and references remain unchanged.
 - `--operation-id` defaults to the child run ID.
-- Before launch, the router writes an artifact-reference context and passes `RESULT_DELIVERY_CONTEXT`, `MUXER_SUBAGENT_RUN_ID`, and the explicit child role through every muxer path. It also passes `MUXER_SUBAGENT_PARENT_RUN_ID` when the incoming run identity is known. Herdr TUI receives these values through tab `--env` flags. The desktop route passes them as `env` arguments in a new tab.
+- Before launch, the router writes an artifact-reference context and passes `RESULT_DELIVERY_CONTEXT`, `MUXER_SUBAGENT_RUN_ID`, and the explicit child role through every muxer path. It also passes `MUXER_SUBAGENT_PARENT_RUN_ID` when the incoming run identity is known. Herdr TUI receives these values through tab `--env` flags. tmux, Zellij, and Tern receive them as exports in the launch script. The desktop route passes them as `env` arguments in a new tab.
 - The child uses its existing operation CLI or the shared result-delivery library. Do not add a second reporting CLI. Read the `result-delivery` skill for the delivery protocol.
 - After completion, read and verify the delivered artifact with the saved context, validate the domain result, then acknowledge its hash. A result artifact or exit code zero does not prove domain success.
 - Result artifacts and contexts survive muxer run cleanup and acknowledgement.
@@ -133,7 +137,7 @@ Use one pane for each independent task. Give each child a short name, one clear 
 
 | Kind | Contracts |
 |---|---|
-| Muxer | `references/muxers/herdr-app.md`, `references/muxers/herdr.md`, `zellij.md`, `tmux.md`, `unknown-muxer.md` |
+| Muxer | `references/muxers/herdr-app.md`, `references/muxers/herdr.md`, `zellij.md`, `tmux.md`, `tern.md`, `unknown-muxer.md` |
 | Agent | `references/agents/claude.md`, `omp.md`, `pi.md`, `zot.md` |
 | Completion | `references/completion-signals.md` |
 

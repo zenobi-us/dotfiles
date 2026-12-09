@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-10
+
+- Add the `tern` muxer. Detect it from `TERN_PANE`, after the nested tmux, Zellij, and Herdr TUI markers and before `herdr-app`.
+- Open each child as a kept-open Tern tab in the parent pane's session, addressed by session id. The target is the block id.
+- Accept `--title` for Tern. Add `tern` to the `muxer-run/v2` muxer enum.
+- Verify real completed and failed launches, title, non-focusing creation, capture, close, and confirmed shutdown against Tern 0.9.50.
+
 ## 2026-11-21
 
 - Add the muxer contract manifest and authoritative current and historical definitions.
