@@ -14,5 +14,5 @@
     "jsx-a11y/no-noninteractive-tabindex": ["error", { "roles": ["region"] }],
     "no-underscore-dangle": ["warn", { "allow": ["_meta"] }]
   },
-  "ignorePatterns": ["dist", ".content-collections", "src/routeTree.gen.ts", "lint/fixtures"]
+  "ignorePatterns": ["dist", ".content-collections", "src/routeTree.gen.ts", "lint/fixtures", "public/artifacts/**"]
 }
