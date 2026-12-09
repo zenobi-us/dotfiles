@@ -19,6 +19,24 @@ describe("desktop muxer detection", () => {
   });
 });
 
+describe("tern muxer detection", () => {
+  test("detects a Tern pane from its block id", () => {
+    expect(detectMuxer({ TERN_PANE: "32" })).toBe("tern");
+    expect(detectMuxer({ TERN_PANE: "" })).toBe("unknown-muxer");
+    expect(detectMuxer({ TERM_PROGRAM: "tern" })).toBe("unknown-muxer");
+  });
+
+  test("keeps nested muxers started inside a Tern pane ahead of Tern", () => {
+    expect(detectMuxer({ TERN_PANE: "32", TMUX: "/tmp/tmux" })).toBe("tmux");
+    expect(detectMuxer({ TERN_PANE: "32", ZELLIJ: "1" })).toBe("zellij");
+    expect(detectMuxer({ TERN_PANE: "32", HERDR_ENV: "1" })).toBe("herdr");
+  });
+
+  test("prefers the Tern marker over an inherited core terminal address", () => {
+    expect(detectMuxer({ TERN_PANE: "32", HC_TERMINAL_ID: "t7" })).toBe("tern");
+  });
+});
+
 describe("agent detection", () => {
   test("detects each agent from its marker", () => {
     expect(detectAgent(undefined, { OMPCODE: "1" })).toBe("omp");

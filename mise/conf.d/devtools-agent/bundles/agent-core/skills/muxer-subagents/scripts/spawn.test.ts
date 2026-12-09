@@ -78,13 +78,15 @@ describe("muxer spawn", () => {
     delete process.env.FAKE_AGENT_EXECUTABLE;
     delete process.env.FAKE_HERDR_STARTUP;
     delete process.env.HERDR_APP_BIN;
+    delete process.env.TERN_EXE;
+    process.env.TERN_PANE = "32";
   });
 
   afterEach(() => {
     process.env.PATH = saved.PATH;
     process.env.XDG_STATE_HOME = saved.XDG_STATE_HOME;
     delete process.env.FAKE_HERDR_LOG;
-    for (const key of ["RESULT_DELIVERY_CONTEXT", "MUXER_SUBAGENT_RUN_ID", "MUXER_SUBAGENT_PARENT_RUN_ID", "XDG_CONFIG_HOME", "HC_TERMINAL_ID", "FAKE_AGENT_CAPTURE", "FAKE_AGENT_EXECUTABLE", "FAKE_HERDR_STARTUP", "HERDR_APP_BIN"]) {
+    for (const key of ["RESULT_DELIVERY_CONTEXT", "MUXER_SUBAGENT_RUN_ID", "MUXER_SUBAGENT_PARENT_RUN_ID", "XDG_CONFIG_HOME", "HC_TERMINAL_ID", "FAKE_AGENT_CAPTURE", "FAKE_AGENT_EXECUTABLE", "FAKE_HERDR_STARTUP", "HERDR_APP_BIN", "TERN_PANE", "TERN_EXE"]) {
       if (saved[key] === undefined) delete process.env[key];
       else process.env[key] = saved[key];
     }
@@ -431,7 +433,61 @@ if (args[0] === "ls") {
     await removeRun(spawned.runId);
   });
 
-  for (const muxer of ["tmux", "zellij"] as const) {
+  // A fake Tern CLI reports the parent pane 32 in session 31 and answers
+  // `new tab` with a block id, as Tern 0.9 does.
+  function fakeTern(sessions: unknown = [{ id: 31, tabs: [{ id: 33, blocks: [{ id: 32 }] }] }]): string {
+    return `#!/usr/bin/env bun
+import { appendFileSync } from "node:fs";
+const args = process.argv.slice(2);
+appendFileSync(process.env.FAKE_HERDR_LOG, JSON.stringify(args) + "\\n");
+if (args[0] === "ls") console.log(JSON.stringify({ sessions: ${JSON.stringify(sessions)}, detached: [] }));
+else if (args[0] === "new" && args[1] === "tab") console.log(JSON.stringify({ session: 31, tab: 4294967297, block: 4294967298 }));
+else if (args[0] === "rename") console.log(JSON.stringify({ block: Number(args[1]) }));
+else process.exit(1);
+`;
+  }
+
+  function installFakeTern(sessions?: unknown): void {
+    const executable = join(root, "tern");
+    writeFileSync(executable, fakeTern(sessions));
+    chmodSync(executable, 0o755);
+  }
+
+  function ternCalls(): string[][] {
+    return readFileSync(log, "utf8").trim().split("\n").map((line) => JSON.parse(line) as string[]);
+  }
+
+  test("opens a kept-open Tern tab in the parent pane's session and titles it", async () => {
+    installFakeTern();
+    const spawned = await spawnAgent({
+      muxer: "tern", agent: "claude", prompt: "task", cwd: root, depth: 1,
+      resultSchema: "test-result/v1", title: "TICKET-123 · review",
+    });
+    expect(spawned.target).toBe("4294967298");
+    const calls = ternCalls();
+    const open = calls.find((args) => args[0] === "new");
+    expect(open?.slice(0, 9)).toEqual(["new", "tab", "31", "--cwd", root, "--keep-open", "--json", "--", "sh"]);
+    expect(calls.find((args) => args[0] === "rename")).toEqual(["rename", "4294967298", "TICKET-123 · review"]);
+    await removeRun(spawned.runId);
+  });
+
+  test("rejects a Tern launch when no session holds the parent pane", async () => {
+    installFakeTern([{ id: 8, tabs: [{ id: 16, blocks: [{ id: 15 }] }] }]);
+    await expect(spawnAgent({
+      muxer: "tern", agent: "claude", prompt: "task", cwd: root, depth: 1, resultSchema: "test-result/v1",
+    })).rejects.toThrow("no Tern session holds block 32");
+    expect(ternCalls().some((args) => args[0] === "new")).toBe(false);
+  });
+
+  test("rejects a Tern launch outside a Tern pane", async () => {
+    installFakeTern();
+    delete process.env.TERN_PANE;
+    await expect(spawnAgent({
+      muxer: "tern", agent: "claude", prompt: "task", cwd: root, depth: 1, resultSchema: "test-result/v1",
+    })).rejects.toThrow("TERN_PANE");
+  });
+
+  for (const muxer of ["tmux", "zellij", "tern"] as const) {
     test(`propagates context and run identities through ${muxer} without starting an agent`, async () => {
       const commands: string[][] = [];
       process.env.MUXER_SUBAGENT_RUN_ID = "parent-run";
@@ -439,9 +495,12 @@ if (args[0] === "ls") {
       const shell = join(root, "sh");
       writeFileSync(shell, `#!/bin/sh\nshift\nexec /bin/sh -c "$1"\n`);
       chmodSync(shell, 0o755);
-      const executable = join(root, muxer);
-      writeFileSync(executable, `#!/usr/bin/env bun\nimport { appendFileSync } from "node:fs";\nappendFileSync(process.env.FAKE_HERDR_LOG, JSON.stringify(process.argv.slice(2)) + "\\n");\nconsole.log("%fake-pane");\n`);
-      chmodSync(executable, 0o755);
+      if (muxer === "tern") installFakeTern();
+      else {
+        const executable = join(root, muxer);
+        writeFileSync(executable, `#!/usr/bin/env bun\nimport { appendFileSync } from "node:fs";\nappendFileSync(process.env.FAKE_HERDR_LOG, JSON.stringify(process.argv.slice(2)) + "\\n");\nconsole.log("%fake-pane");\n`);
+        chmodSync(executable, 0o755);
+      }
       let promptFile: string | undefined;
       try {
         const spawned = await spawnAgent({
@@ -450,7 +509,9 @@ if (args[0] === "ls") {
         commands.push(...readFileSync(log, "utf8").trim().split("\n").map((line) => JSON.parse(line)));
         const launch = commands.find((command) => muxer === "tmux"
           ? command[0] === "split-window"
-          : command[0] === "action" && command[1] === "new-pane")?.at(-1);
+          : muxer === "tern"
+            ? command[0] === "new" && command[1] === "tab"
+            : command[0] === "action" && command[1] === "new-pane")?.at(-1);
         if (!launch) throw new Error("Fake muxer did not capture a launch command");
         await deliverResult({ schema: "test-result/v1", status: "failed", checks: ["domain failure"] }, spawned.deliveryContext);
         expect(await waitForAgent({ runId: spawned.runId, afterSequence: 0, timeoutMs: 10 })).toBeNull();

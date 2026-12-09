@@ -3,6 +3,7 @@ export const MUXERS = [
   "herdr-app",
   "zellij",
   "tmux",
+  "tern",
   "unknown-muxer",
 ] as const;
 

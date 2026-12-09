@@ -62,7 +62,7 @@ export async function spawnAgent(options: SpawnOptions): Promise<SpawnResult> {
   }
   if (options.title !== undefined) {
     if (!options.title.trim()) throw new Error("A non-empty title is required.");
-    if (muxer.id !== "herdr-app") throw new Error(`${muxer.id} does not support custom titles.`);
+    if (muxer.id !== "herdr-app" && muxer.id !== "tern") throw new Error(`${muxer.id} does not support custom titles.`);
   }
   const parentRunId = sessionMetadata().runId;
   const run = await createRun(options.muxer, options.agent, {
