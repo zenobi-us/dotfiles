@@ -64,4 +64,12 @@ Report: <report link>
 
 ## 4. Record
 
-Write `$RUN_DIR/applied.json` with each applied action, its result, and each skipped action. For each `estimate` action, also write `mode` (`decided` or `proposed`) and `target` (`field`, `label`, or `comment`). Commit and push it as in [Collate and publish](collate.md). Then give the handoff from `SKILL.md`.
+Write `$RUN_DIR/applied.json` with each applied action, its result, and each skipped action. For each `estimate` action, also write `mode` (`decided` or `proposed`) and `target` (`field`, `label`, or `comment`).
+
+The report TL;DR groups each ticket by its next step. Without `applied.json` it uses the report verdict. With it, a ticket whose applied `action` starts with `transition Cancel` moves to the cancel group. When the user's decision differs from the report in another way, add an `outcomes` entry for that ticket. `group` is a verdict and `next_step` is one or two sentences:
+
+```json
+{ "outcomes": { "ABC-123": { "group": "action", "next_step": "Kept open with a narrower scope: ..." } } }
+```
+
+Render the report again with `grooming-report.ts render`, then commit and push `applied.json` and the report as in [Collate and publish](collate.md). Then give the handoff from `SKILL.md`.

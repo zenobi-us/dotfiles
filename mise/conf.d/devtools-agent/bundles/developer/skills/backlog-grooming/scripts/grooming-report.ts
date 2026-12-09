@@ -6,7 +6,7 @@ import { basename, join } from "node:path";
 import { loadContracts } from "../../../../agent-core/skills/skill-contracts/scripts/contracts.ts";
 import { bulkUpgrade } from "../../../../agent-core/skills/skill-contracts/scripts/upgrades.ts";
 import { readActions } from "./report-owner.ts";
-import { parseReport, VERDICTS, type Report } from "./reports.ts";
+import { isRecord, isVerdict, parseReport, sectionBody, text, type Report, type Verdict } from "./reports.ts";
 
 interface Loaded {
   reports: Report[];
@@ -61,18 +61,76 @@ function anchor(ticket: string): string {
   return `ticket-${ticket.replace(/[^A-Za-z0-9_-]/g, "-")}`;
 }
 
-function renderHtml(title: string, reports: Report[]): string {
-  const counts = VERDICTS.map((verdict) => `${reports.filter((r) => r.verdict === verdict).length} ${verdict}`).join(" · ");
-  const summary = reports
-    .map(
-      (r) =>
-        `<li class="v-${r.verdict}"><a href="#${anchor(r.ticket)}">${escapeHtml(summaryLine(r))}</a> <span class="muted">${escapeHtml(r.title)}</span></li>`,
-    )
-    .join("\n");
+// TL;DR groups, in reading order: work that can start first, cancellations last.
+const NEXT_STEP_GROUPS: { verdict: Verdict; heading: string }[] = [
+  { verdict: "groomed", heading: "Ready to build" },
+  { verdict: "action", heading: "Needs another step first" },
+  { verdict: "clarify", heading: "Needs answers" },
+  { verdict: "cancel", heading: "Cancel" },
+];
+
+function inlineMarkdown(value: string): string {
+  const html = Bun.markdown.html(value, { noHtmlBlocks: true, noHtmlSpans: true, autolinks: true }).trim();
+  return html.replace(/^<p>([\s\S]*)<\/p>$/, "$1");
+}
+
+function nextStep(report: Report): string {
+  return (sectionBody(report.body, "Next action") ?? "").replace(/\s+/g, " ").trim() || summaryLine(report);
+}
+
+interface Outcome {
+  group: Verdict;
+  nextStep?: string;
+}
+
+// After the propose phase, applied.json records what the user decided. A ticket moved to
+// Cancelled groups as cancel; `outcomes` overrides the group and next step of any ticket.
+function loadOutcomes(runDir: string): Map<string, Outcome> {
+  const outcomes = new Map<string, Outcome>();
+  const file = join(runDir, "applied.json");
+  if (!existsSync(file)) return outcomes;
+  const applied: unknown = JSON.parse(readFileSync(file, "utf8"));
+  if (!isRecord(applied)) return outcomes;
+  if (Array.isArray(applied.applied)) {
+    for (const item of applied.applied) {
+      const ticket = isRecord(item) ? text(item.ticket) : undefined;
+      if (ticket && /^transition cancel/i.test(text(item.action) ?? "")) outcomes.set(ticket, { group: "cancel" });
+    }
+  }
+  if (isRecord(applied.outcomes)) {
+    for (const [ticket, value] of Object.entries(applied.outcomes)) {
+      if (isRecord(value) && isVerdict(value.group)) outcomes.set(ticket, { group: value.group, nextStep: text(value.next_step) });
+    }
+  }
+  return outcomes;
+}
+
+function renderTldr(reports: Report[], outcomes: Map<string, Outcome>): string {
+  const groupOf = (r: Report) => outcomes.get(r.ticket)?.group ?? r.verdict;
+  const nextStepOf = (r: Report) => outcomes.get(r.ticket)?.nextStep ?? nextStep(r);
+  return NEXT_STEP_GROUPS.flatMap(({ verdict, heading }) => {
+    const group = reports.filter((r) => groupOf(r) === verdict);
+    if (group.length === 0) return [];
+    const items = group
+      .map(
+        (r) => `<li class="v-${verdict}"><a class="key" href="#${anchor(r.ticket)}" title="Go to the ${escapeHtml(r.ticket)} report">[${escapeHtml(r.ticket)}]</a>
+<p><span class="label">Original ticket:</span> ${escapeHtml(r.title)}</p>
+<p><span class="label">Next step:</span> ${inlineMarkdown(nextStepOf(r))}</p></li>`,
+      )
+      .join("\n");
+    return [`<h3 class="v-${verdict}">${heading} (${group.length})</h3>\n<ul class="tldr">\n${items}\n</ul>`];
+  }).join("\n");
+}
+
+function renderHtml(title: string, reports: Report[], outcomes: Map<string, Outcome>): string {
+  const counts = NEXT_STEP_GROUPS.map(
+    ({ verdict, heading }) => `${reports.filter((r) => (outcomes.get(r.ticket)?.group ?? r.verdict) === verdict).length} ${heading.toLowerCase()}`,
+  ).join(" · ");
+  const summary = renderTldr(reports, outcomes);
   const sections = reports
     .map((r) => {
       const heading = r.url
-        ? `<a href="${escapeHtml(r.url)}">${escapeHtml(r.ticket)}</a>`
+        ? `<a class="key" href="${escapeHtml(r.url)}" title="Open ${escapeHtml(r.ticket)} in the tracker">${escapeHtml(r.ticket)}</a>`
         : escapeHtml(r.ticket);
       return `<section id="${anchor(r.ticket)}" class="report v-${r.verdict}">
 <header><h2>${heading} <span class="badge">${escapeHtml(r.verdict)}</span></h2><p>${escapeHtml(r.title)}</p></header>
@@ -99,9 +157,18 @@ body { margin:0; background:var(--bg); color:var(--fg); font:15px/1.55 system-ui
 main { max-width: 920px; margin: 0 auto; padding: 32px 16px 64px; }
 h1 { font-size: 1.6rem; margin: 0 0 4px; }
 .muted { color: var(--muted); }
-.tldr { list-style: none; padding: 0; margin: 16px 0 32px; border-top: 1px solid var(--line); }
+.tldr { list-style: none; padding: 0; margin: 8px 0 24px; border-top: 1px solid var(--line); }
 .tldr li { padding: 8px 0 8px 12px; border-bottom: 1px solid var(--line); border-left: 3px solid var(--accent); }
-.tldr a { color: inherit; font-family: ui-monospace, monospace; text-decoration: none; }
+.tldr li p { margin: 2px 0 0; }
+.key { color: inherit; font-family: ui-monospace, monospace; font-weight: 600; text-decoration: none; }
+.key:hover, .key:focus-visible { color: var(--action); text-decoration: underline; }
+.key::after { content: ""; display: inline-block; width: .8em; height: .8em; margin-left: .3em; vertical-align: -.05em;
+  background: currentColor; opacity: .4; transition: opacity .15s;
+  -webkit-mask: var(--link-icon) no-repeat center / contain; mask: var(--link-icon) no-repeat center / contain; }
+.key:hover::after, .key:focus-visible::after { opacity: 1; }
+:root { --link-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71'/%3E%3Cpath d='M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71'/%3E%3C/svg%3E"); }
+.tldr .label { color: var(--muted); }
+h3.v-groomed, h3.v-clarify, h3.v-cancel, h3.v-action { color: var(--accent); font-size: 1rem; margin: 20px 0 0; }
 .v-groomed { --accent: var(--groomed); } .v-clarify { --accent: var(--clarify); }
 .v-cancel { --accent: var(--cancel); } .v-action { --accent: var(--action); }
 .report { background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--accent);
@@ -161,7 +228,7 @@ const renderCmd = new Crust("render")
       .map((r) => ({ ticket: r.ticket, title: r.title, verdict: r.verdict, proposed_actions: r.proposedActions }));
     const actionContent = `${JSON.stringify({ schemaVersion: "grooming-actions/v2", tickets: actions }, null, 2)}\n`;
     readActions(actionContent);
-    writeFileSync(join(args.runDir, "index.html"), renderHtml(flags.title, reports));
+    writeFileSync(join(args.runDir, "index.html"), renderHtml(flags.title, reports, loadOutcomes(args.runDir)));
     writeFileSync(join(args.runDir, "summary.md"), `${summary}\n`);
     writeFileSync(join(args.runDir, "actions.json"), actionContent);
     console.log(summary);

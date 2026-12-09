@@ -12,7 +12,7 @@ const SECTIONS = [
   "Claims",
 ];
 
-type Verdict = (typeof VERDICTS)[number];
+export type Verdict = (typeof VERDICTS)[number];
 
 interface ProposedAction {
   id: string;
@@ -36,19 +36,19 @@ export interface Report {
 }
 
 
-function isRecord(value: unknown): value is Record<string, unknown> {
+export function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
-function isVerdict(value: unknown): value is Verdict {
+export function isVerdict(value: unknown): value is Verdict {
   return typeof value === "string" && (VERDICTS as readonly string[]).includes(value);
 }
 
-function text(value: unknown): string | undefined {
+export function text(value: unknown): string | undefined {
   return typeof value === "string" && value.trim() !== "" ? value.trim() : undefined;
 }
 
-function sectionBody(body: string, heading: string): string | undefined {
+export function sectionBody(body: string, heading: string): string | undefined {
   const lines = body.split("\n");
   const start = lines.findIndex((line) => line.trim() === `## ${heading}`);
   if (start < 0) return undefined;
