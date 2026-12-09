@@ -1,9 +1,9 @@
 // Uses real disposable child processes; never signals a process discovered from cwd.
-import { afterEach, beforeEach, expect, test } from "bun:test";
+import { afterEach, beforeEach, describe, expect, test } from "bun:test";
 import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
-import { observeResources, type ProcessAccess } from "./resources.ts";
+import { observeResources, parseDarwinSnapshot, parseWindowsSnapshot, type ProcessAccess, type ProcessSnapshot, type ProcessSnapshotSource } from "./resources.ts";
 import { createRun, readRun, runSignalPath, writeRunSignal } from "./signals.ts";
 import { waitForAgent } from "./wait.ts";
 
@@ -133,3 +133,78 @@ for (const uncertainty of ["unrelated", "registered", "tagged"] as const) {
     expect(result.processes[0]?.state).toBe(uncertainty === "registered" ? "unconfirmed" : "stopped");
   });
 }
+
+test("an in-process launcher registers its own PID", async () => {
+  const run = await createRun("tern", "omp");
+  const saved = process.env.MUXER_SUBAGENT_RUN_ID;
+  process.env.MUXER_SUBAGENT_RUN_ID = run.runId;
+  try {
+    const result = await observeResources(run.runId, process.pid);
+    expect(result.processes).toContainEqual(expect.objectContaining({ pid: process.pid, state: "running" }));
+  } finally {
+    if (saved === undefined) delete process.env.MUXER_SUBAGENT_RUN_ID;
+    else process.env.MUXER_SUBAGENT_RUN_ID = saved;
+  }
+});
+
+describe("snapshot process sources", () => {
+  const bootId = "0f1e2d3c-4b5a-6978-8796-a5b4c3d2e1f0";
+  function source(processes: ProcessSnapshot[]): ProcessSnapshotSource {
+    return { kind: "snapshot", snapshot: async () => ({ bootId, processes }) };
+  }
+  const launcher: ProcessSnapshot = { pid: 40, parentPid: 1, bootId, startTicks: "100", command: "bun.exe", state: "running" };
+  const agent: ProcessSnapshot = { pid: 41, parentPid: 40, bootId, startTicks: "101", command: "claude.exe", state: "running" };
+  const unrelated: ProcessSnapshot = { pid: 50, parentPid: 1, bootId, startTicks: "102", command: "claude.exe", state: "running" };
+
+  test("claim the registered launcher and its descendants, then confirm their absence", async () => {
+    const run = await createRun("tern", "omp");
+    const saved = process.env.MUXER_SUBAGENT_RUN_ID;
+    process.env.MUXER_SUBAGENT_RUN_ID = run.runId;
+    try {
+      const running = await observeResources(run.runId, process.pid, source([{ ...launcher, pid: process.pid }, { ...agent, parentPid: process.pid }, unrelated]));
+      expect(running.shutdown).toBe("pending");
+      expect(running.processes.map(item => item.pid).sort()).toEqual([41, process.pid].sort());
+      const stopped = await observeResources(run.runId, undefined, source([unrelated]));
+      expect(stopped).toMatchObject({ shutdown: "confirmed" });
+      expect(stopped.processes.every(item => item.state === "stopped")).toBe(true);
+    } finally {
+      if (saved === undefined) delete process.env.MUXER_SUBAGENT_RUN_ID;
+      else process.env.MUXER_SUBAGENT_RUN_ID = saved;
+    }
+  });
+
+  test("a failed snapshot leaves shutdown unconfirmed", async () => {
+    const run = await createRun("tern", "omp");
+    const failing: ProcessSnapshotSource = { kind: "snapshot", snapshot: async () => { throw new Error("powershell unavailable"); } };
+    expect(await observeResources(run.runId, undefined, failing)).toMatchObject({ shutdown: "unconfirmed", processes: [] });
+  });
+
+  test("parses a Windows CIM snapshot with exact 64-bit times", () => {
+    const parsed = parseWindowsSnapshot(JSON.stringify({
+      boot: "134089344000000001",
+      processes: [
+        { pid: 4, ppid: 0, name: "System", start: "0" },
+        { pid: 812, ppid: 4, name: "claude.exe", start: "134089344123456789" },
+      ],
+    }));
+    expect(parsed.bootId).toMatch(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/);
+    expect(parseWindowsSnapshot(JSON.stringify({ boot: "134089344000000001", processes: [] })).bootId).toBe(parsed.bootId);
+    expect(parsed.processes).toContainEqual({ pid: 812, parentPid: 4, bootId: parsed.bootId, startTicks: "134089344123456789", command: "claude.exe", state: "running" });
+  });
+
+  test("parses a single-process Windows snapshot", () => {
+    const parsed = parseWindowsSnapshot(JSON.stringify({ boot: "1", processes: { pid: 9, ppid: 4, name: "a.exe", start: "7" } }));
+    expect(parsed.processes).toHaveLength(1);
+  });
+
+  test("parses a macOS ps snapshot", () => {
+    const parsed = parseDarwinSnapshot(
+      "  812     1 Ss   Thu Dec 10 10:00:00 2026     /usr/bin/claude code\n  813   812 Z    Thu Dec 10 10:00:05 2026     sleep\n",
+      "{ sec = 1765300000, usec = 12345 } Thu Dec 10 00:00:00 2026",
+    );
+    expect(parsed.processes).toEqual([
+      { pid: 812, parentPid: 1, bootId: parsed.bootId, startTicks: String(Date.parse("Thu Dec 10 10:00:00 2026") / 1000), command: "/usr/bin/claude code", state: "running" },
+      { pid: 813, parentPid: 812, bootId: parsed.bootId, startTicks: String(Date.parse("Thu Dec 10 10:00:05 2026") / 1000), command: "sleep", state: "stopped" },
+    ]);
+  });
+});
