@@ -42,11 +42,10 @@
     {
       "id": "mise-shell-integration",
       "title": "Mise shell integration",
-      "description": "Activate mise for environment, login, and interactive Zsh phases.",
+      "description": "Activate mise for environment and interactive Zsh phases.",
       "kind": "integration",
       "sources": [
         "modules/mise__env.zsh",
-        "modules/mise__profile.zsh",
         "modules/mise__config.zsh",
         "zinit.zsh"
       ],
