@@ -14,7 +14,8 @@
     "worktree-latest-status/v2",
     "worktree-view-result/v1",
     "worktree-pr-draft/v1",
-    "worktree-integration/v2"
+    "worktree-integration/v2",
+    "worktree-squash-recovery-plan/v1"
   ],
   "accepts": [
     "worktree-receipt/v4",
@@ -37,7 +38,10 @@
     "tracker-initiative/v2",
     "result-delivery/v1",
     "result-delivery/v2",
-    "shared-context-resolution/v1"
+    "shared-context-resolution/v1",
+    "worktree-squash-recovery-request/v1",
+    "worktree-squash-recovery-plan/v1",
+    "worktree-squash-recovery-approval/v1"
   ],
   "contracts": {
     "worktree-receipt/v1": "file:references/contracts/receipt-v1.json",
@@ -65,7 +69,10 @@
     "tracker-initiative/v2": "file:../../../../matt-pocock/skills/reading-and-writing-tickets/references/contracts/initiative-v2.json",
     "result-delivery/v1": "file:../../../../agent-core/skills/result-delivery/references/contracts/delivery-v1.json",
     "result-delivery/v2": "file:../../../../agent-core/skills/result-delivery/references/contracts/delivery-v2.json",
-    "shared-context-resolution/v1": "file:../../../../agent-core/skills/shared-context/references/contracts.md"
+    "shared-context-resolution/v1": "file:../../../../agent-core/skills/shared-context/references/contracts.md",
+    "worktree-squash-recovery-request/v1": "file:references/contracts/squash-recovery-request-v1.json",
+    "worktree-squash-recovery-plan/v1": "file:references/contracts/squash-recovery-plan-v1.json",
+    "worktree-squash-recovery-approval/v1": "file:references/contracts/squash-recovery-approval-v1.json"
   },
   "upgrades": [
     {

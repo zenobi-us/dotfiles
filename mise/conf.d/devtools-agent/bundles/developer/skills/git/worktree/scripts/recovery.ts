@@ -1,4 +1,5 @@
 // Shared decisions for read-only inspection and the explorer. Execution must inspect again.
+import { isSquashRecoveryApproval } from "./squash-recovery";
 export type WorktreeAction = "start" | "review" | "fix" | "finish" | "submit";
 export type RecoveryMode = "begin" | "reconcile" | "retry" | "takeover" | "observe" | "blocked" | "complete";
 export interface RecoveryDecision {
@@ -42,12 +43,15 @@ interface Workflow {
 export function recoveryDecision(ticket: Ticket, snapshot: { tickets: Ticket[] }, workflow?: Workflow): RecoveryDecision {
   if (!workflow) return { mode: "blocked", label: "Inspect workflow", reason: "Load the current workflow before choosing a recovery action.", requiredApproval: false, inputs: [ticket.ref] };
   const inspection = workflow.inspection;
-  const receipts = chronologicalReceipts(workflow.receipts).reverse().map(receipt => ({ ...receipt, phase: receiptPhase(receipt), event: receiptEvent(receipt) }));
+  const history = chronologicalReceipts(workflow.receipts).reverse().map(receipt => ({ ...receipt, phase: receiptPhase(receipt), event: receiptEvent(receipt) }));
+  const boundary = history.findIndex(receipt => isSquashRecoveryApproval(receipt.fields));
+  const squashApproval = boundary < 0 ? undefined : history[boundary];
+  const receipts = boundary < 0 ? history : history.slice(0, boundary);
   const latest = receipts.find(receipt => receipt.event !== "operator-approval");
-  const inputs = [...new Set([ticket.ref, ...receipts.flatMap(receipt => [receipt.ref, ...receipt.outputs])])];
+  const inputs = [...new Set([ticket.ref, ...history.flatMap(receipt => [receipt.ref, ...receipt.outputs])])];
   const decision = (action: WorktreeAction | undefined, mode: RecoveryMode, label: string, reason: string, approval = false, alternatives?: WorktreeAction[]): RecoveryDecision => ({
     ...(action ? { action } : {}), mode, label, reason, requiredApproval: approval,
-    ...(latest ? { parentReceipt: latest.ref } : {}), inputs, ...(alternatives ? { alternatives } : {}),
+    ...(latest || squashApproval ? { parentReceipt: (latest ?? squashApproval)!.ref } : {}), inputs, ...(alternatives ? { alternatives } : {}),
   });
   if (ticket.documentType && !["ticket", "issue", "task", "bug", "fix", "feature", "enhancement", "chore"].includes(ticket.documentType.trim().toLowerCase())) return decision(undefined, "blocked", "Not executable", "This record is not an executable ticket.");
   if (workflow.ticketId !== ticket.id) return decision(undefined, "blocked", "Reload ticket workflow", "The workflow belongs to a different ticket. Reload its canonical history before choosing an action.");
@@ -57,7 +61,7 @@ export function recoveryDecision(ticket: Ticket, snapshot: { tickets: Ticket[] }
   if (inspection?.ownership === "active") return decision(undefined, "observe", "Observe active owner", "An agent may still own this workspace. Observe that session; do not restart or terminate it.");
   const unknownOwner = inspection?.ownership !== "inactive";
   const finishedTracker = completed(ticket);
-  if (latest?.phase === "finish" || finishedTracker) return decision("finish", "reconcile", "Reconcile finish", inspection?.finishIntegrated ? "Integration is recorded. Reconcile publication, ticket completion, and cleanup without repeating the merge." : inspection?.finishError ?? "Inspect the finish mapping, integration, publication, and cleanup before any merge. Tracker state alone does not prove finish.", true);
+  if (latest?.phase === "finish" || finishedTracker && !squashApproval) return decision("finish", "reconcile", "Reconcile finish", inspection?.finishIntegrated ? "Integration is recorded. Reconcile publication, ticket completion, and cleanup without repeating the merge." : inspection?.finishError ?? "Inspect the finish mapping, integration, publication, and cleanup before any merge. Tracker state alone does not prove finish.", true);
   if (latest?.phase === "submit") {
     if (inspection?.submission?.merged) return decision("finish", "reconcile", "Reconcile merged submission", "A merged pull request was observed. Establish the durable reviewed-source-to-integration mapping before publication or cleanup; do not merge again.", true);
     const submittedReview = receipts.find(receipt => receipt.phase === "review" && receipt.verdict === "SUCCESS" && receipt.sourceCommit === latest.sourceCommit && receipt.sourceTree === latest.sourceTree && receipt.sourceBranch === latest.sourceBranch && usableReview(receipt, workflow));
@@ -71,6 +75,13 @@ export function recoveryDecision(ticket: Ticket, snapshot: { tickets: Ticket[] }
   const currentTree = source?.tree ?? workflow.sourceTree;
   const sourceUnavailable = source ? source.state !== "available" : !currentCommit || !currentTree;
   const sameSource = (receipt: Receipt): boolean => receipt.sourceCommit === currentCommit && receipt.sourceTree === currentTree && (source?.branch === undefined || source.branch === receipt.sourceBranch);
+  if (squashApproval && !latest) {
+    if (inspection?.inventoryError || inspection?.commitsError) return decision(undefined, "blocked", "Retry inspection", inspection.inventoryError ?? inspection.commitsError!);
+    if (sourceUnavailable) return decision(undefined, "blocked", "Locate continuation worktree", source?.error ?? "The approved squash continuation source is unavailable.");
+    if (!sameSource(squashApproval) || source?.branch !== squashApproval.sourceBranch) return decision(undefined, "blocked", "Resolve continuation source", "The continuation source differs from the exact approved commit, tree, or branch. Obtain a new plan before starting.");
+    if (source?.dirty !== false) return decision(undefined, "blocked", "Preserve continuation source", "The approved continuation must be clean before its fresh start. Preserve changes and resolve source cleanliness first.");
+    return decision("start", "begin", "Start squash continuation", "The approved squash recovery preserves history but proves no new implementation or review. Start a fresh implementation after ownership and reservation checks.", unknownOwner);
+  }
   const review = receipts.find(receipt => receipt.phase === "review" && receipt.verdict && receipt.event !== "phase-start");
   const interrupted = latest && (latest.event === "phase-start" || latest.status === "started" || (["failed", "blocked"].includes(latest.status) && !(latest.phase === "review" && latest.verdict)));
   // A child result must be reconciled by its parent, not rerun or promoted to success.

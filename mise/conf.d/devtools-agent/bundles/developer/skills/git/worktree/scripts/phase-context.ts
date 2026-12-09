@@ -4,7 +4,8 @@ import { isAbsolute } from "node:path";
 import type { Exec } from "../../../../../agent-core/skills/shared-context/scripts/shared-context/lib";
 import { linkedWorkflowRoot, validateReceipt } from "./receipt-validation";
 import { contractIdentity } from "./contract-identity";
-import { approvedSourceTransition, frozenSource, sourceIdentityChanged, sourceTransitionAncestryIssue } from "./source-transition";
+import { approvedSourceTransition, approvedSquashContinuation, frozenSource, sourceIdentityChanged, sourceTransitionAncestryIssue } from "./source-transition";
+import { isSquashRecoveryApproval } from "./squash-recovery";
 
 type Fields = Record<string, unknown>;
 const identityKeys = ["schema", "schemaVersion", "receipt_id", "event", "phase", "attempt", "parent_receipt", "repository", "worktree", "workspace_path", "source_branch", "base_branch", "source_commit", "source_tree", "source_dirty", "ticket", "ticket_ref", "workflow_id", "workflow", "muxer", "agent", "pane_id", "session_id", "goal_run_id", "goal_dispatch_ref"];
@@ -68,7 +69,8 @@ export async function generateReceipt(context: Fields, outcome: Fields, reposito
     && (outcome.status === "failed" || outcome.status === "blocked") && outcome.result_missing !== true
     && parent?.event === "phase-result" && (parent.status === "failed" || parent.status === "blocked")
     && parent.phase === (phase === "start" ? "implementation" : phase);
-  const frozen = frozenSource({ ...outcome, event, phase }, parent);
+  const squashContinuation = parent != null && isSquashRecoveryApproval(parent);
+  const frozen = frozenSource({ ...outcome, event, phase }, parent) || squashContinuation;
   if ((source.commit == null) !== (source.tree == null)) throw new Error("Source commit and tree expectations must be supplied together");
   if (frozen && (source.commit == null || source.tree == null)) throw new Error("This phase requires frozen source commit and tree expectations");
   let root: string;
@@ -85,11 +87,12 @@ export async function generateReceipt(context: Fields, outcome: Fields, reposito
       throw error;
     });
     const identity = {
-      ...outcome, event, phase, ticket_ref: ticket.ref, workflow_id: workflowId,
+      ...outcome, schemaVersion: context.receipt_schema, event, phase, ticket, parent_receipt: context.parent_receipt, ticket_ref: ticket.ref, workflow_id: workflowId,
       worktree: root, workspace_path: root, source_branch: branch, base_branch: base,
       source_commit: source.commit, source_tree: source.tree,
     };
     const transition = approvedSourceTransition(identity, parent);
+    if ((squashContinuation || outcome.squash_continuation != null) && !approvedSquashContinuation(identity, parent)) throw new Error("Squash recovery requires its exact approved source and a fresh start with squash_continuation");
     if ((outcome.source_transition != null || sourceIdentityChanged(identity, { ...parent, worktree: parentRoot, workspace_path: parentRoot })) && !transition) throw new Error("Source transition requires exact operator-approved candidate identity and a fresh review start");
     if (transition) {
       const issue = await sourceTransitionAncestryIssue({ source_commit: source.commit }, parent, repository, exec);

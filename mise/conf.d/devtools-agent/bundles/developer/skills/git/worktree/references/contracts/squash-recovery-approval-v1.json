@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "worktree-squash-recovery-approval/v1",
+  "title": "Approval of an exact squash recovery plan",
+  "type": "object",
+  "required": ["schemaVersion", "plan_sha256", "difference_sha256", "authorization", "receipt"],
+  "properties": {
+    "schemaVersion": {"const": "worktree-squash-recovery-approval/v1"},
+    "plan_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "difference_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "authorization": {"type": "string", "minLength": 1},
+    "receipt": {
+      "type": "object",
+      "required": ["schemaVersion", "event", "status", "attempt", "parent_receipt"],
+      "properties": {
+        "schemaVersion": {"const": "worktree-receipt/v4"},
+        "event": {"const": "operator-approval"},
+        "status": {"const": "approved"},
+        "attempt": {"const": 0},
+        "parent_receipt": {"type": "string", "minLength": 1}
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": false,
+  "x-owner-validator": "scripts/squash-repair.ts",
+  "x-receipt-definition": "receipt-v4.json",
+  "x-semantics": "Authorization approves the exact plan fingerprint, including integration differences and the new continuation baseline. Apply rechecks the plan under the workflow publication lock before an exclusive append. Approval does not establish a successful review, implementation, finish, or production authorization. Existing receipt bytes remain unchanged."
+}

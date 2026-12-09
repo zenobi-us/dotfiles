@@ -14,6 +14,16 @@ Resolve the canonical ticket and absolute installed `WORKTREE_SKILL_ROOT`. From 
 
 Follow the shared decision and execution gates in `references/receipts.md` before the normal process below. This command recovers its own interrupted attempt. Inspection is read-only; the playbook performs any authorized reconciliation or retry. If a different action is recommended, dispatch that playbook rather than bypassing its gates. Observe active owners, check reservations and ownership, obtain required scoped takeover approval, and never auto-kill a session. Append recovery provenance; preserve prior receipts and partial source.
 
+### Approved squash continuation
+
+If inspection selects a fresh start after squash recovery, read [Squash recovery](../squash-recovery.md).
+Reuse the exact clean continuation worktree in the approved plan. Do not create another worktree during this start.
+Set the new start's parent to the recovery receipt and its outcome `squash_continuation` to that receipt ID.
+Supply the approved source commit and tree in the phase context.
+Use a fresh implementation session and a new attempt number.
+Keep the normal claim, blocker, ownership, reservation, and production authorization gates.
+Carry forward unfinished ticket requirements. Do not carry forward an earlier review verdict as authority for the new source.
+
 ## Preconditions
 
 - Read `references/receipts.md`.

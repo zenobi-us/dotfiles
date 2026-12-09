@@ -37,3 +37,56 @@ test("binds child results to the matching ticket and launch phase", () => {
   expect(receiptParentIssues(result, { ...start, phase: "review" })).toEqual([expect.objectContaining({ code: "result_parent_not_start", severity: "error" })]);
   expect(receiptParentIssues(result, { ...start, ticket_ref: "tracker/tickets/T-2.md" })).toEqual([expect.objectContaining({ code: "parent_ticket_mismatch", severity: "error" })]);
 });
+
+const squashApproval = {
+  ...child, schema: undefined, schemaVersion: "worktree-receipt/v4", receipt_id: "squash-approval",
+  parent_receipt: child.receipt_id, event: "operator-approval", status: "approved", phase: "start",
+  ticket_ref: "tracker/tickets/T-1.md", ticket: { id: "T-1", backend: "local-markdown", ref: "tracker/tickets/T-1.md" },
+  worktree: "/continuation", workspace_path: "/continuation", base_branch: "main",
+  source_branch: "continuation/T-1", source_commit: "c".repeat(40), source_tree: "d".repeat(40),
+  created_at: "2026-11-01T00:01:00Z",
+  squash_recovery: { plan_ref: "artifacts/snapshots/squash-plan.json", plan_sha256: "e".repeat(64) },
+};
+const continuation = {
+  ...squashApproval, receipt_id: "fresh-start", parent_receipt: squashApproval.receipt_id,
+  event: "phase-start", status: "started", squash_recovery: undefined,
+  squash_continuation: squashApproval.receipt_id, created_at: "2026-11-01T00:02:00Z",
+};
+
+test("squash approval permits its changed source but requires an explicit exact fresh start child", () => {
+  expect(receiptParentIssues(squashApproval, { ...child, ticket_ref: squashApproval.ticket_ref })).toEqual([]);
+  expect(receiptParentIssues(continuation, squashApproval)).toEqual([]);
+  for (const changes of [
+    { squash_continuation: undefined }, { squash_continuation: true }, { squash_continuation: "another-approval" },
+    { phase: "review" }, { phase: "finish" }, { event: "phase-result" }, { event: "phase-complete" },
+    { schemaVersion: "worktree-receipt/v3" }, { source_commit: child.source_commit }, { source_tree: child.source_tree },
+    { source_branch: child.source_branch }, { base_branch: "other" }, { worktree: "/other", workspace_path: "/other" },
+    { source_transition: squashApproval.receipt_id },
+    { workspace_path: "/other" }, { ticket_ref: "tracker/tickets/T-2.md" },
+    { ticket: { ...continuation.ticket, id: "T-2" } }, { workflow_id: "T-2" },
+  ]) {
+    expect(receiptParentIssues({ ...continuation, ...changes }, squashApproval)).toEqual(
+      expect.arrayContaining([expect.objectContaining({ code: "invalid_squash_continuation", severity: "error" })]),
+    );
+  }
+});
+
+test("squash markers cannot authorize ordinary approvals, roots, or review source transitions", () => {
+  const ordinary = { ...squashApproval, squash_recovery: undefined };
+  expect(receiptParentIssues(continuation, ordinary)).toEqual(
+    expect.arrayContaining([expect.objectContaining({ code: "invalid_squash_continuation" })]),
+  );
+  expect(receiptParentIssues({ ...continuation, parent_receipt: null })).toEqual(
+    expect.arrayContaining([expect.objectContaining({ code: "invalid_squash_continuation" })]),
+  );
+  expect(receiptParentIssues({ ...child, parent_receipt: null, squash_continuation: null })).toEqual(
+    expect.arrayContaining([expect.objectContaining({ code: "invalid_squash_continuation" })]),
+  );
+  const review = {
+    ...continuation, phase: "review", squash_continuation: undefined, source_transition: squashApproval.receipt_id,
+  };
+  expect(receiptParentIssues(review, {
+    ...squashApproval,
+    source_candidate: { worktree: review.worktree, branch: review.source_branch, base_branch: review.base_branch, commit: review.source_commit, tree: review.source_tree },
+  })).toEqual(expect.arrayContaining([expect.objectContaining({ code: "invalid_source_transition" })]));
+});

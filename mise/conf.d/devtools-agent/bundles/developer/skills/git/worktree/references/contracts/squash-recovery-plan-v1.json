@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "worktree-squash-recovery-plan/v1",
+  "title": "Immutable squash recovery proof and continuation baseline",
+  "type": "object",
+  "required": ["schemaVersion", "request", "workflow", "inventory", "targets", "tip", "source", "integration", "continuation", "coordination", "blockers"],
+  "properties": {
+    "schemaVersion": {"const": "worktree-squash-recovery-plan/v1"},
+    "request": {"$ref": "squash-recovery-request-v1.json"},
+    "workflow": {
+      "type": "object", "required": ["root", "ref", "path", "store"],
+      "properties": {"root": {"type": "string"}, "ref": {"type": "string"}, "path": {"type": "string"}, "store": {"type": "string"}},
+      "additionalProperties": false
+    },
+    "inventory": {"type": "array", "items": {"$ref": "#/$defs/event"}},
+    "targets": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/event"}},
+    "tip": {"type": "string", "minLength": 1},
+    "source": {"$ref": "#/$defs/source"},
+    "integration": {
+      "type": "object", "required": ["commit", "tree", "target_commit", "target_tree", "base_parent", "merge_base", "expected_tree", "merge_result", "difference"],
+      "properties": {
+        "commit": {"$ref": "#/$defs/object"}, "tree": {"$ref": "#/$defs/object"},
+        "target_commit": {"$ref": "#/$defs/object"}, "target_tree": {"$ref": "#/$defs/object"},
+        "base_parent": {"$ref": "#/$defs/object"}, "merge_base": {"$ref": "#/$defs/object"}, "expected_tree": {"$ref": "#/$defs/object"},
+        "merge_result": {
+          "type": "object", "required": ["exit_code", "output"],
+          "properties": {"exit_code": {"enum": [0, 1]}, "output": {"$ref": "#/$defs/encoded"}}, "additionalProperties": false
+        },
+        "difference": {"$ref": "#/$defs/encoded"}
+      },
+      "additionalProperties": false
+    },
+    "continuation": {
+      "type": "object", "required": ["worktree", "branch", "base_branch", "commit", "tree"],
+      "properties": {
+        "worktree": {"type": "string", "pattern": "^/"}, "branch": {"type": "string", "minLength": 1}, "base_branch": {"type": "string", "minLength": 1},
+        "commit": {"$ref": "#/$defs/object"}, "tree": {"$ref": "#/$defs/object"}
+      },
+      "additionalProperties": false
+    },
+    "coordination": {
+      "type": "object", "required": ["sha256", "ownership", "reservation_refs", "blockers"],
+      "properties": {
+        "sha256": {"$ref": "#/$defs/digest"}, "ownership": {"type": "string"},
+        "reservation_refs": {"type": "array", "items": {"type": "string"}}, "blockers": {"type": "array", "items": {"type": "string"}}
+      },
+      "additionalProperties": false
+    },
+    "blockers": {"type": "array", "items": {"type": "string"}},
+    "plan_sha256": {"$ref": "#/$defs/digest"}
+  },
+  "$defs": {
+    "object": {"type": "string", "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$"},
+    "digest": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "event": {
+      "type": "object", "required": ["ref", "sha256"],
+      "properties": {"ref": {"type": "string", "minLength": 1}, "sha256": {"$ref": "#/$defs/digest"}}, "additionalProperties": false
+    },
+    "source": {
+      "type": "object", "required": ["commit", "tree"],
+      "properties": {"commit": {"$ref": "#/$defs/object"}, "tree": {"$ref": "#/$defs/object"}}, "additionalProperties": false
+    },
+    "encoded": {
+      "type": "object", "required": ["encoding", "content", "sha256", "bytes"],
+      "properties": {"encoding": {"const": "base64"}, "content": {"type": "string"}, "sha256": {"$ref": "#/$defs/digest"}, "bytes": {"type": "integer", "minimum": 0}}, "additionalProperties": false
+    }
+  },
+  "additionalProperties": false,
+  "x-owner-validator": "scripts/squash-recovery.ts and scripts/squash-repair.ts",
+  "x-semantics": "The plan preserves exact original event inventory and target hashes, historical source identity, computed merge evidence, actual integration identity, explicit differences and continuation source. The optional CLI plan_sha256 is the hash of the plan without that field. Apply rechecks under the publication lock. Retained inspection validates immutable proof without requiring removed historical checkouts. The operator approves difference_sha256 separately. The plan does not establish a successful historical phase or transfer a review verdict."
+}

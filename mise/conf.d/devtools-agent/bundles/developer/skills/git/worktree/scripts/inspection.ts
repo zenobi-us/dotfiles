@@ -11,6 +11,7 @@ import type { WorkflowInspection } from "./recovery";
 import { receiptEvent, receiptPhase } from "./recovery";
 import { verifyIntegration } from "./integration";
 import { strictReceipt } from "./contract-identity";
+import { isSquashRecoveryApproval } from "./squash-recovery";
 
 export async function inspectWorkflow(context: SharedAgentContext, ticket: TicketRecord, workflow: TicketWorkflow, exec: Exec): Promise<WorkflowInspection> {
   const inspection: WorkflowInspection = {
@@ -32,6 +33,8 @@ export async function inspectWorkflow(context: SharedAgentContext, ticket: Ticke
     }));
   } catch (error) { inspection.inventoryError = message(error); }
   const latest = workflow.receipts[0];
+  const boundary = workflow.receipts.findIndex(receipt => isSquashRecoveryApproval(receipt.fields));
+  const currentReceipts = boundary < 0 ? workflow.receipts : workflow.receipts.slice(0, boundary);
   const workflowId = ticket.backend === "github" ? `GH-${ticket.id}` : ticket.id;
   const token = new RegExp(`(?:^|[/_.-])${workflowId.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?:$|[/_.-])`, "i");
   const candidates = inspection.worktrees.filter(row => latest ? row.path === latest.workspacePath || row.branch === latest.sourceBranch : row.branch && token.test(row.branch));
@@ -62,7 +65,7 @@ export async function inspectWorkflow(context: SharedAgentContext, ticket: Ticke
   try { await inspectCommits(context, ticket, workflow, inspection, exec); }
   catch (error) { inspection.commitsError = message(error); }
   if (inspection.historyValid) {
-    for (const receipt of workflow.receipts) {
+    for (const receipt of currentReceipts) {
       if (receiptPhase(receipt) !== "review") continue;
       const outputs = Array.isArray(receipt.fields.outputs) ? receipt.fields.outputs.map(record) : [];
       const refs = receipt.outputs.filter(ref => /(?:^|\/)artifacts\/reviews\//.test(ref) || outputs.some(output => output.ref === ref && ["review", "review-artifact", "review_artifact"].includes(String(output.kind))));
@@ -136,13 +139,14 @@ async function inspectCommits(context: SharedAgentContext, ticket: TicketRecord,
 
 async function inspectFinish(context: SharedAgentContext, ticket: TicketRecord, workflow: TicketWorkflow, inspection: WorkflowInspection, exec: Exec): Promise<void> {
   const finish = workflow.receipts[0];
-  if (!finish || receiptPhase(finish) !== "finish") return;
+  if (!finish || isSquashRecoveryApproval(finish.fields) || receiptPhase(finish) !== "finish") return;
   const byId = new Map(workflow.receipts.map(receipt => [receipt.id, receipt]));
   const chain: TicketWorkflow["receipts"] = [];
   const seen = new Set<string>();
   let current: typeof finish | undefined = finish;
   while (current && !seen.has(current.id)) {
     seen.add(current.id);
+    if (isSquashRecoveryApproval(current.fields)) break;
     chain.push(current);
     current = current.parentReceipt ? byId.get(current.parentReceipt) : undefined;
   }

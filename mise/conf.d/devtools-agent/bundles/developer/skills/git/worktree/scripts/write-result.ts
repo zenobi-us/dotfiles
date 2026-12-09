@@ -17,6 +17,8 @@ import { readContextResolution } from "./context-resolution";
 import { relocateRepository } from "./repository-relocation";
 import { validateReceiptArtifacts, validateReceiptSize } from "./receipt-size";
 import { acquirePublicationLock } from "./publication-lock";
+import { isSquashRecoveryApproval } from "./squash-recovery";
+import { repairFingerprint } from "./path-repair";
 
 const sharedContextCli = fileURLToPath(new URL("../../../../../agent-core/skills/shared-context/scripts/shared-context/cli.ts", import.meta.url));
 const app = new Crust("write-worktree-result").meta({ description: "Write one immutable worktree phase-result receipt and deliver the same object to its caller." }).flags({
@@ -40,6 +42,7 @@ const app = new Crust("write-worktree-result").meta({ description: "Write one im
     if (context && context.mode !== "artifact-reference" && flags.format) context = { ...context, mode: flags.format, audience: flags.format === "human" ? "human" : "machine" };
     const text = flags.input ? await Bun.file(flags.input).text() : await Bun.stdin.text();
     const input = object(JSON.parse(text));
+    if (input.squash_recovery != null) throw new Error("Publish squash recovery approvals through repair.ts squash apply");
     const phaseContext = flags["phase-context"] ? object(await Bun.file(flags["phase-context"]).json()) : undefined;
     if (!phaseContext && input.schema !== "worktree-receipt/v1") throw new Error("New receipt publication requires --phase-context; full envelopes are retained v1 only");
     const workflowId = phaseContext?.workflow_id ?? input.workflow_id;
@@ -80,6 +83,7 @@ const app = new Crust("write-worktree-result").meta({ description: "Write one im
       if (!effective?.fields) throw new Error("The validated historical parent is unavailable.");
       parent = object(effective.fields);
     }
+    if (parent && isSquashRecoveryApproval(parent)) await validateSquashParent(flags.repository, parent);
     receipt = phaseContext ? await generateReceipt(phaseContext, input, flags.repository, target, parent, async (command, args) => {
       const result = Bun.spawnSync([command, ...args], { stdout: "pipe", stderr: "pipe" });
       return { code: result.exitCode, stdout: new TextDecoder().decode(result.stdout) };
@@ -170,6 +174,7 @@ const app = new Crust("write-worktree-result").meta({ description: "Write one im
     await mkdir(dirname(destination), { recursive: true });
     // Store roots can use system aliases such as /home; workflow descendants still require no-follow traversal.
     const storageDestination = join(await realpath(String(target.root)), relative(String(target.root), destination));
+    if (parent && isSquashRecoveryApproval(parent)) await validateSquashParent(flags.repository, parent);
     publicationAttempted = true;
     receiptWritten = await publishImmutableFile(storageDestination, serialized);
     if (!receiptWritten) throw new Error("The receipt already exists. Inspect it; do not repeat the phase. Use delivery recovery to resend an existing result.");
@@ -202,6 +207,23 @@ async function gitCommonDirectory(repository: string): Promise<string> {
   const result = Bun.spawnSync(["git", "-C", repository, "rev-parse", "--path-format=absolute", "--git-common-dir"], { stdout: "pipe", stderr: "pipe" });
   if (result.exitCode !== 0) throw new Error("A receipt repository identity is unavailable");
   return realpath(new TextDecoder().decode(result.stdout).trim());
+}
+
+async function validateSquashParent(repository: string, parent: Record<string, unknown>): Promise<void> {
+  const inspected = Bun.spawnSync([fileURLToPath(new URL("./inspect.ts", import.meta.url)), String(parent.ticket_ref), "--json"], { cwd: repository, stdout: "pipe", stderr: "pipe" });
+  if (inspected.exitCode !== 0) throw new Error("Inspect squash recovery history before starting a continuation");
+  const history = object(object(JSON.parse(new TextDecoder().decode(inspected.stdout))).workflow);
+  if (object(history.inspection).historyValid !== true || !Array.isArray(history.receipts)) throw new Error("Squash continuation requires validated recovery history");
+  const source = object(object(history.inspection).source);
+  if (source.state !== "available" || source.path !== parent.worktree || source.branch !== parent.source_branch
+    || source.commit !== parent.source_commit || source.tree !== parent.source_tree || source.dirty !== false) {
+    throw new Error("Squash continuation source changed or is dirty; obtain a fresh recovery plan");
+  }
+  const receipts = history.receipts as { id: string; parentReceipt?: string; fields: Record<string, unknown> }[];
+  const tips = receipts.filter(row => !receipts.some(other => other.parentReceipt === row.id));
+  const approved = receipts.find(row => row.id === parent.receipt_id);
+  if (tips.length !== 1 || tips[0]!.id !== parent.receipt_id || !approved
+    || repairFingerprint(approved.fields) !== repairFingerprint(parent)) throw new Error("Squash recovery approval is stale or already consumed");
 }
 
 // The inspector orders receipts by created_at, so a typed or stale time reorders the workflow history.

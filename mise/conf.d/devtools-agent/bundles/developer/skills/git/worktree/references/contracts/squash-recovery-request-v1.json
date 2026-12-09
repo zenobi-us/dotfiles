@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "worktree-squash-recovery-request/v1",
+  "title": "Squash recovery request",
+  "type": "object",
+  "required": ["schemaVersion", "ticket_ref", "targets", "source_commit", "integration_commit", "target_branch", "continuation_worktree", "liveness"],
+  "properties": {
+    "schemaVersion": {"const": "worktree-squash-recovery-request/v1"},
+    "ticket_ref": {"type": "string", "minLength": 1},
+    "targets": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+    "source_commit": {"$ref": "#/$defs/commit"},
+    "integration_commit": {"$ref": "#/$defs/commit"},
+    "target_branch": {"type": "string", "minLength": 1},
+    "continuation_worktree": {"type": "string", "pattern": "^/"},
+    "merge_base": {"$ref": "#/$defs/commit"},
+    "liveness": {
+      "type": "object",
+      "required": ["ownership", "observed_at", "operator", "evidence"],
+      "properties": {
+        "ownership": {"const": "inactive"},
+        "observed_at": {"type": "string", "format": "date-time"},
+        "operator": {"type": "string", "minLength": 1},
+        "evidence": {"type": "string", "minLength": 1}
+      },
+      "additionalProperties": false
+    }
+  },
+  "$defs": {"commit": {"type": "string", "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$"}},
+  "additionalProperties": false,
+  "x-owner-validator": "scripts/squash-repair.ts",
+  "x-semantics": "Targets identify exact historical events, not replacement paths. The source commit must match historical source evidence. The integration must be a squash commit reachable from target_branch. The continuation must be a clean checkout of the same current repository. Planning reads state only. New requests require this identifier; no legacy conversion exists."
+}

@@ -13,6 +13,8 @@ import type { Exec, SharedAgentContext } from "../../../../../agent-core/skills/
 import type { TicketRecord } from "../../../../../matt-pocock/skills/reading-and-writing-tickets/scripts/model";
 import type { TicketWorkflow } from "./model";
 import { prepareIntegration } from "./integration";
+import { captureSquashMapping, squashPlanHash } from "./squash-recovery";
+import type { SquashRecoveryPlan } from "./squash-recovery";
 
 const directories: string[] = [];
 afterEach(async () => { await Promise.all(directories.splice(0).map(path => rm(path, { recursive: true, force: true }))); });
@@ -924,3 +926,141 @@ test("approved relocation supplements recover a moved base without rewriting his
   await mkdir(old);
   expect((await loadTicketWorkflow(context, ticket, inventory)).inspection?.historyValid).toBe(false);
 });
+
+test("squash continuation inspection uses the approval workspace and retires old review evidence", async () => {
+  const { context, ticket, root } = await fixture();
+  const commit = await run("git", ["-C", context.repositoryRoot, "rev-parse", "HEAD"]);
+  const tree = await run("git", ["-C", context.repositoryRoot, "rev-parse", "HEAD^{tree}"]);
+  const oldPath = join(root, "retired-source");
+  const historical = {
+    id: "old-review", ref: "workflows/T-1/events/old-review.json", workflowId: ticket.id,
+    phase: "review", status: "completed", verdict: "SUCCESS", sourceCommit: commit, sourceTree: tree,
+    sourceBranch: "feature/T-1", baseBranch: "main", workspacePath: oldPath,
+    createdAt: "2026-10-01T00:00:00Z", outputs: ["workflows/T-1/artifacts/reviews/old-review.md"],
+    fields: { event: "phase-result" }, body: "",
+  };
+  const approval = {
+    ...historical, id: "squash-approval", ref: "workflows/T-1/events/squash-approval.json",
+    phase: "start", status: "approved", verdict: undefined, sourceBranch: "main",
+    workspacePath: context.repositoryRoot, parentReceipt: historical.id, outputs: [],
+    createdAt: "2026-10-02T00:00:00Z",
+    fields: {
+      schemaVersion: "worktree-receipt/v4", event: "operator-approval", status: "approved",
+      squash_recovery: { plan_ref: "artifacts/snapshots/squash-plan.json", plan_sha256: "a".repeat(64) },
+    },
+  };
+  const workflow: TicketWorkflow = { ticketId: ticket.id, receipts: [approval, historical] };
+  const observedPaths: string[] = [];
+  const inventory: Exec = async (command, args, cwd) => {
+    if (command === "wt") return { code: 0, stdout: JSON.stringify({ schema: 2, items: [
+      { branch: "main", path: context.repositoryRoot },
+      { branch: "feature/T-1", path: oldPath, marker: "working" },
+    ] }) };
+    if (command === "git" && args.includes("--show-toplevel")) observedPaths.push(args[args.indexOf("-C") + 1]!);
+    return exec(command, args, cwd);
+  };
+  workflow.inspection = await inspectWorkflow(context, ticket, workflow, inventory);
+  expect(workflow.inspection.source).toMatchObject({ state: "available", path: context.repositoryRoot, branch: "main", commit, tree, dirty: false, candidates: 1 });
+  expect(observedPaths).toEqual([context.repositoryRoot]);
+  expect(workflow.inspection.ownership).toBe("unknown");
+  expect(workflow.inspection.artifacts).toEqual([]);
+  expect(workflow.inspection.finishVerified).toBeUndefined();
+  expect(recoveryDecision(ticket, { tickets: [ticket] }, workflow)).toMatchObject({ action: "start", mode: "begin", parentReceipt: approval.ref });
+  await run("git", ["-C", context.repositoryRoot, "commit", "--allow-empty", "-m", "Advance continuation"]);
+  workflow.inspection = await inspectWorkflow(context, ticket, workflow, inventory);
+  expect(workflow.inspection.historyValid).toBe(true);
+  expect(workflow.inspection.source.commit).not.toBe(commit);
+  expect(recoveryDecision(ticket, { tickets: [ticket] }, workflow)).toMatchObject({ mode: "blocked", label: "Resolve continuation source" });
+}, 60_000);
+
+test("history loading validates squash proofs before retiring paths and preserves raw identities", async () => {
+  const { context, ticket, root } = await fixture();
+  const repository = context.repositoryRoot;
+  await put(join(repository, ".git/info/exclude"), "/workflows/\n");
+  await run("git", ["-C", repository, "checkout", "-b", "historical/T-1"]);
+  await put(join(repository, "product.txt"), "Historical implementation\n");
+  await run("git", ["-C", repository, "add", "product.txt"]);
+  await run("git", ["-C", repository, "commit", "-m", "Historical implementation"]);
+  const sourceCommit = await run("git", ["-C", repository, "rev-parse", "HEAD"]);
+  const sourceTree = await run("git", ["-C", repository, "rev-parse", "HEAD^{tree}"]);
+  await run("git", ["-C", repository, "checkout", "main"]);
+  await run("git", ["-C", repository, "merge", "--squash", "historical/T-1"]);
+  await run("git", ["-C", repository, "commit", "-m", "Squash historical implementation"]);
+  const integration = await run("git", ["-C", repository, "rev-parse", "HEAD"]);
+  const continuation = join(root, "continuation");
+  await run("git", ["-C", repository, "worktree", "add", "-b", "continuation/T-1", continuation]);
+  const retiredRepository = join(root, "retired-publication");
+  const retiredSource = join(root, "retired-source");
+  await mkdir(retiredRepository);
+  await mkdir(retiredSource);
+  const historicalRef = "workflows/T-1/events/historical.json";
+  const original = {
+    schemaVersion: "worktree-receipt/v3", receipt_id: "historical", workflow_id: ticket.id,
+    phase: "start", event: "phase-start", status: "started", attempt: 1, parent_receipt: null,
+    repository: retiredRepository, worktree: retiredSource, workspace_path: retiredSource,
+    source_branch: "historical/T-1", base_branch: "main", source_commit: sourceCommit, source_tree: sourceTree,
+    muxer: "herdr-app", pane_id: null, agent: "omp", session_id: "historical",
+    created_at: "2026-10-01T00:00:00Z", ticket: { id: ticket.id, ref: ticket.ref, backend: ticket.backend },
+    ticket_ref: ticket.ref, workflow: { root: retiredRepository, store: "repository", ref: "workflows/T-1" },
+    inputs: [], outputs: [],
+  };
+  const historicalBytes = JSON.stringify(original);
+  const sha256 = (content: string): string => createHash("sha256").update(content).digest("hex");
+  const target = { ref: historicalRef, sha256: sha256(historicalBytes) };
+  await put(join(repository, historicalRef), historicalBytes);
+  const request = {
+    schemaVersion: "worktree-squash-recovery-request/v1" as const,
+    ticket_ref: ticket.ref, targets: [historicalRef], source_commit: sourceCommit,
+    integration_commit: integration, target_branch: "main", continuation_worktree: continuation,
+    liveness: { ownership: "inactive" as const, observed_at: new Date().toISOString(), operator: "Fixture operator", evidence: "Fixture has no running phase sessions or reservations." },
+  };
+  const mapping = await captureSquashMapping(request, context, exec);
+  const plan: SquashRecoveryPlan = {
+    schemaVersion: "worktree-squash-recovery-plan/v1", request,
+    workflow: { root: repository, ref: "workflows/T-1", path: join(repository, "workflows/T-1"), store: "repository" },
+    inventory: [target], targets: [target], tip: original.receipt_id, ...mapping, blockers: [],
+    coordination: { sha256: sha256("Isolated fixture ownership observation"), ownership: "inactive", reservation_refs: [], blockers: [] },
+  };
+  const planRef = "workflows/T-1/artifacts/snapshots/squash-plan.json";
+  const planBytes = JSON.stringify(plan);
+  await put(join(repository, planRef), planBytes);
+  const approval = {
+    ...original, schemaVersion: "worktree-receipt/v4", receipt_id: "squash-approval",
+    parent_receipt: original.receipt_id, event: "operator-approval", status: "approved", attempt: 0,
+    repository, workflow: { ...original.workflow, root: repository },
+    worktree: continuation, workspace_path: continuation, source_branch: mapping.continuation.branch,
+    source_commit: mapping.continuation.commit, source_tree: mapping.continuation.tree,
+    session_id: "recovery", created_at: new Date(Date.now() + 1000).toISOString(),
+    history_repair_authorization: "Operator approves this exact squash mapping and fresh implementation boundary.",
+    squash_recovery: { plan_ref: planRef, plan_sha256: squashPlanHash(plan), difference_sha256: mapping.integration.difference.sha256 },
+    inputs: [
+      { kind: "receipt", ...target, bytes: Buffer.byteLength(historicalBytes), media_type: "application/json" },
+      { kind: "artifact", ref: planRef, sha256: sha256(planBytes), bytes: Buffer.byteLength(planBytes), media_type: "application/json" },
+    ],
+  };
+  const approvalFile = join(repository, "workflows/T-1/events/squash-approval.json");
+  await put(approvalFile, JSON.stringify(approval));
+  const inventory: Exec = async (command, args, cwd) => command === "wt"
+    ? { code: 0, stdout: JSON.stringify({ schema: 2, items: [{ branch: mapping.continuation.branch, path: continuation }] }) }
+    : exec(command, args, cwd);
+  const workflow = await loadTicketWorkflow(context, ticket, inventory);
+  expect(workflow.error).toBeUndefined();
+  expect(workflow.inspection?.historyValid).toBe(true);
+  expect(workflow.receipts.find(receipt => receipt.id === original.receipt_id)?.fields).toEqual(original);
+  expect(workflow.events?.find(event => event.ref === historicalRef)?.fields).toEqual(original);
+  expect(workflow.inspection?.source.path).toBe(continuation);
+  expect(recoveryDecision(ticket, { tickets: [ticket] }, workflow)).toMatchObject({ action: "start", mode: "begin" });
+  const observation = await loadTicketWorkflow(context, ticket, inventory, { mode: "coordination" });
+  expect(observation.inspection?.historyValid).toBe(false);
+  expect(observation.inventory?.envelopesValid).not.toBe(true);
+  expect(observation.error).toContain("Git proof is unverified");
+  await put(join(repository, historicalRef), JSON.stringify({ ...original, status: "blocked" }));
+  expect((await loadTicketWorkflow(context, ticket, inventory)).inspection?.historyValid).toBe(false);
+  await put(join(repository, historicalRef), historicalBytes);
+  await put(approvalFile, JSON.stringify({ ...approval, source_commit: sourceCommit, source_tree: sourceTree }));
+  expect((await loadTicketWorkflow(context, ticket, inventory)).inspection?.historyValid).toBe(false);
+  await put(approvalFile, JSON.stringify(approval));
+  await run("git", ["init", "--quiet", retiredSource]);
+  expect((await loadTicketWorkflow(context, ticket, inventory)).inspection?.historyValid).toBe(false);
+  expect(await readFile(join(repository, historicalRef), "utf8")).toBe(historicalBytes);
+}, 60_000);

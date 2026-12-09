@@ -14,6 +14,7 @@ import { publishImmutableFile } from "../../../../../agent-core/skills/result-de
 import { inspectReceiptDiagnostics, receiptParentIssues } from "./receipt-diagnostics";
 import { acquirePublicationLock } from "./publication-lock";
 import { validateReceiptArtifacts, validateReceiptSize } from "./receipt-size";
+import { runSquashRepair } from "./squash-repair";
 
 type Request = { ticket_ref: string; targets: { ref: string; source_path: string; launch_ref?: string; source_ref?: string }[] };
 export type RepairPlan = {
@@ -193,8 +194,13 @@ async function appendApprovedRepair(plan: RepairPlan, approval: RepairApproval, 
 
 if (import.meta.main) {
  try {
+  if (["--help", "-h"].includes(process.argv[2] ?? "")) {
+   console.log("Usage: repair.ts plan <request.json> | apply <plan.json> <approval.json> | squash plan <request.json> | squash apply <plan.json> <approval.json>");
+  } else if (process.argv[2] === "squash") {
+   await runSquashRepair(process.argv.slice(3));
+  } else {
   const [mode, input, approvalFile, ...extra] = process.argv.slice(2);
-  if (!input || extra.length || !["plan", "apply"].includes(mode ?? "") || (mode === "apply" && !approvalFile) || (mode === "plan" && approvalFile)) throw new Error("Usage: repair.ts plan <request.json> | apply <plan.json> <approval.json>");
+  if (!input || extra.length || !["plan", "apply"].includes(mode ?? "") || (mode === "apply" && !approvalFile) || (mode === "plan" && approvalFile)) throw new Error("Usage: repair.ts plan <request.json> | apply <plan.json> <approval.json> | squash plan <request.json> | squash apply <plan.json> <approval.json>");
   const exec: Exec = async (command, args, cwd) => {
    const child = Bun.spawn([command, ...args], { cwd, stdout: "pipe", stderr: "pipe", env: { ...process.env, GIT_OPTIONAL_LOCKS: "0" } });
    const [stdout, stderr, code] = await Promise.all([new Response(child.stdout).text(), new Response(child.stderr).text(), child.exited]);
@@ -210,6 +216,7 @@ if (import.meta.main) {
    const { plan_sha256: _digest, ...plan } = data;
    const ref = await applyRepair(plan as RepairPlan, JSON.parse(await readFile(resolve(approvalFile!), "utf8")), context, exec);
    console.log(JSON.stringify({ receipt: ref }));
+  }
   }
  } catch (error) { console.error(error instanceof Error ? error.message : String(error)); process.exitCode = 1; }
 }

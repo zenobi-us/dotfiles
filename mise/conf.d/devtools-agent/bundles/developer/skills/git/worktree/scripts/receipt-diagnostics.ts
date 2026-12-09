@@ -1,6 +1,7 @@
 // Shared relationship checks keep publication and read-only inspection consistent.
 import type { Exec } from "../../../../../agent-core/skills/shared-context/scripts/shared-context/lib";
-import { approvedSourceTransition, sourceIdentityChanged, sourceTransitionAncestryIssue } from "./source-transition";
+import { approvedSourceTransition, approvedSquashContinuation, sourceIdentityChanged, sourceTransitionAncestryIssue } from "./source-transition";
+import { isSquashRecoveryApproval } from "./squash-recovery";
 
 type Fields = Record<string, unknown>;
 export interface ReceiptIssue {
@@ -14,6 +15,8 @@ export interface ReceiptDiagnostic extends ReceiptIssue { ref: string }
 export function receiptParentIssues(receipt: Fields, parent?: Fields): ReceiptIssue[] {
   const issues: ReceiptIssue[] = [];
   const strict = receipt.schema === "worktree-receipt/v2" || ["worktree-receipt/v3", "worktree-receipt/v4"].includes(String(receipt.schemaVersion));
+  const squashContinuation = parent && approvedSquashContinuation(receipt, parent);
+  if ((Object.hasOwn(receipt, "squash_continuation") || parent && isSquashRecoveryApproval(parent)) && !squashContinuation) issues.push({ code: "invalid_squash_continuation", severity: "error", message: "Squash recovery requires its explicit approval marker on an exact fresh v4 start." });
   if (receipt.parent_receipt == null) {
     if (strict && ((receipt.event === "phase-result" && receipt.phase !== "finish") || (receipt.event === "phase-complete" && receipt.status === "completed"))) issues.push({ code: "missing_parent", severity: "error", message: "A child result or successful phase completion requires its parent receipt." });
     return issues;
@@ -25,7 +28,9 @@ export function receiptParentIssues(receipt: Fields, parent?: Fields): ReceiptIs
   if (receipt.receipt_id === parent.receipt_id) issues.push({ code: "self_parent", severity: "error", message: "A receipt cannot name itself as its parent." });
   if (Date.parse(String(parent.created_at)) > Date.parse(String(receipt.created_at))) issues.push({ code: "parent_after_child", severity: "error", message: "The receipt timestamp precedes its parent timestamp." });
   if (strict && receipt.ticket_ref !== parent.ticket_ref) issues.push({ code: "parent_ticket_mismatch", severity: "error", message: "The parent event identifies a different ticket." });
-  if ((receipt.source_transition != null || strict && sourceIdentityChanged(receipt, parent)) && !approvedSourceTransition(receipt, parent)) issues.push({ code: "invalid_source_transition", severity: "error", message: "A source transition requires an exact approved candidate and a fresh review start." });
+  if ((receipt.source_transition != null || strict && sourceIdentityChanged(receipt, parent))
+    && !approvedSourceTransition(receipt, parent) && !squashContinuation
+    && !(isSquashRecoveryApproval(receipt) && receipt.source_transition == null && receipt.squash_continuation == null)) issues.push({ code: "invalid_source_transition", severity: "error", message: "A source transition requires an exact approved candidate and a fresh review start, or a validated squash recovery and fresh start." });
   if (strict && receipt.event === "phase-result" && ["implementation", "review", "fix"].includes(String(receipt.phase))) {
     const phase = receipt.phase === "implementation" ? "start" : receipt.phase;
     if (parent.event !== "phase-start" || parent.phase !== phase) issues.push({ code: "result_parent_not_start", severity: "error", message: "A child result must name its matching phase-start receipt as parent." });

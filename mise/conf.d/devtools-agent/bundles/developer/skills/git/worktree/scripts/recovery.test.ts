@@ -294,3 +294,61 @@ test("a review completion that repeats the verdict still uses the result receipt
   state.receipts.push(receipt("review", { id: "review-complete-2", verdict: "FAILURE", parentReceipt: "review-1", createdAt: "2026-10-02T00:00:00Z" }));
   expect(recoveryDecision(ticket, snapshot, state)).toMatchObject({ action: "fix", mode: "begin" });
 });
+
+function squashRecovery(state: TicketWorkflow): WorkflowReceipt {
+  const parent = state.receipts[0]!;
+  const approval = receipt("start", {
+    id: "squash-approval", ref: "workflows/T-1/events/squash-approval.json", status: "approved",
+    parentReceipt: parent.id, createdAt: "2026-10-03T00:00:00Z",
+    fields: {
+      schemaVersion: "worktree-receipt/v4", event: "operator-approval", status: "approved",
+      squash_recovery: { plan_ref: "artifacts/snapshots/squash-plan.json", plan_sha256: "c".repeat(64) },
+    },
+  });
+  state.receipts.unshift(approval);
+  return approval;
+}
+
+test.each(["SUCCESS", "FAILURE"] as const)("squash recovery starts a new implementation epoch after old %s", verdict => {
+  const state = reviewed(verdict);
+  const oldReview = state.receipts[0]!;
+  const approval = squashRecovery(state);
+  const decision = recoveryDecision(ticket, snapshot, state);
+  expect(decision).toMatchObject({ action: "start", mode: "begin", parentReceipt: approval.ref });
+  expect(decision.inputs).toContain(oldReview.ref);
+  expect(decision.inputs).toContain(approval.ref);
+  expect(recoveryState(decision)).toBe("READY");
+  expect(recoveryDecision({ ...ticket, status: "completed" }, snapshot, state)).toMatchObject({ action: "start", mode: "begin" });
+});
+
+test("fresh implementation after squash recovery does not reuse retired findings", () => {
+  const state = reviewed("FAILURE");
+  const approval = squashRecovery(state);
+  state.receipts.unshift(receipt("implementation", {
+    id: "new-implementation", parentReceipt: approval.id, createdAt: "2026-10-04T00:00:00Z",
+  }));
+  expect(recoveryDecision(ticket, snapshot, state)).toMatchObject({ action: "review", mode: "begin" });
+});
+
+test("squash recovery preserves blocker, ownership, availability, and clean-source gates", () => {
+  const state = reviewed("SUCCESS");
+  squashRecovery(state);
+  expect(recoveryDecision({ ...ticket, blockedBy: ["T-2"] }, snapshot, state)).toMatchObject({ mode: "blocked", label: "Resolve blockers" });
+  state.inspection!.ownership = "active";
+  expect(recoveryDecision(ticket, snapshot, state)).toMatchObject({ mode: "observe" });
+  state.inspection!.ownership = "unknown";
+  expect(recoveryDecision(ticket, snapshot, state)).toMatchObject({ action: "start", requiredApproval: true });
+  state.inspection!.ownership = "inactive";
+  for (const source of [
+    { ...state.inspection!.source, state: "missing" as const },
+    { ...state.inspection!.source, commit: "d".repeat(40) },
+    { ...state.inspection!.source, tree: "d".repeat(40) },
+    { ...state.inspection!.source, branch: "other" },
+    { ...state.inspection!.source, dirty: true },
+    { ...state.inspection!.source, dirty: undefined },
+  ]) {
+    expect(recoveryDecision(ticket, snapshot, { ...state, inspection: { ...state.inspection!, source } })).toMatchObject({ mode: "blocked" });
+  }
+  state.inspection!.historyValid = false;
+  expect(recoveryDecision(ticket, snapshot, state)).toMatchObject({ mode: "blocked", label: "Repair workflow history" });
+});

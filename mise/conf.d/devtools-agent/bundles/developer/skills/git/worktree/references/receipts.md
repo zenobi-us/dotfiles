@@ -132,6 +132,13 @@ The supplement changes only effective `repository` and `workflow.root` fields. P
 
 Reinspect after publication. Require valid history and unchanged original checksums. A relocation approval authorizes neither a new phase nor implementation takeover. If the source worktree is gone or belongs to another Git common directory, stop and recover repository identity first.
 
+### Squash integration after checkout removal
+
+If an operator integrated the source through squash and removed both checkouts, use [Squash recovery](squash-recovery.md).
+Do not substitute a new checkout for a historical source path.
+The squash recovery operation preserves the original receipt bytes and requires approval of an exact integration plan.
+Its approval starts a new implementation attempt. It does not retain an earlier review verdict or establish ticket completion.
+
 ### Targeted source path plans
 
 Use the absolute installed `scripts/repair.ts` entry point for a targeted path repair. `plan` reads state only. It does not create workflow directories, approve a phase, change a claim, or apply a historical repair.

@@ -14,6 +14,17 @@
     "inputs": {"type": "array", "items": {"$ref": "#/$defs/reference"}},
     "outputs": {"type": "array", "items": {"$ref": "#/$defs/reference"}},
     "integration_via": {"enum": ["direct", "pull-request"], "default": "direct"},
+    "squash_recovery": {
+      "type": "object",
+      "required": ["plan_ref", "plan_sha256", "difference_sha256"],
+      "properties": {
+        "plan_ref": {"type": "string", "minLength": 1},
+        "plan_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+        "difference_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+      },
+      "additionalProperties": false
+    },
+    "squash_continuation": {"type": "string", "minLength": 1},
     "pull_request_url": {"type": "string", "pattern": "^https://[^/\\s]+/\\S+$"},
     "pull_request_number": {"type": "integer", "minimum": 1},
     "pull_request_head": {"type": "string", "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$"},

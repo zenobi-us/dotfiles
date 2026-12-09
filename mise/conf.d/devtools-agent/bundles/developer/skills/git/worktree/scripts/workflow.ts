@@ -21,6 +21,7 @@ import { relocateRepository } from "./repository-relocation";
 import { validateReceiptArtifacts } from "./receipt-size";
 import { provePathCorrection, repairFingerprint } from "./path-repair";
 import type { PathCorrection } from "./path-repair";
+import { isSquashRecoveryApproval, validateSquashRecovery } from "./squash-recovery";
 
 type Fields = Record<string, unknown>;
 type Document = ParsedDocument;
@@ -214,6 +215,17 @@ async function loadWorkflowHistory(context: SharedAgentContext, ticket: TicketRe
   const eventFiles = await session.collect(events, /\.(md|yaml|yml|json)$/, record.root);
   const { documents, errors: readErrors } = await session.readAll(eventFiles.map(file => ({ file, root: record.root! })));
   const repositoryIdentities = options?.repositoryIdentities ?? new Map<string, Promise<string | undefined>>();
+  const retired = new Set<string>();
+  for (const doc of documents.values()) {
+   if (doc.fields.squash_recovery == null) continue;
+   if (!isSquashRecoveryApproval(doc.fields)) throw new Error("Squash recovery requires an approved v4 operator receipt.");
+   if (options) throw new Error("Squash recovery Git proof is unverified in coordination mode; inspect with repository Git access.");
+   const recovery = await validateSquashRecovery(doc.fields, documents, { ...record, root: record.root }, context, session, exec);
+   for (const file of recovery.targets) {
+    if (retired.has(file)) throw new Error("Duplicate squash recovery target.");
+    retired.add(file);
+   }
+  }
   const supplements = await historySupplements(documents, { root: record.root, ref: record.ref }, context, workflowId, session, exec);
   const envelopes: { ref: string; fields: Fields }[] = [];
   const validationCodes = new Map<string, string>();
@@ -226,6 +238,7 @@ async function loadWorkflowHistory(context: SharedAgentContext, ticket: TicketRe
     if (readErrors.has(file)) throw readErrors.get(file);
     const doc = documents.get(file)!;
     const fields = supplements.get(file) ?? doc.fields;
+    if (retired.has(file) && supplements.has(file)) throw new Error("Squash recovery cannot replace historical receipt fields through supplements.");
     envelopes.push({ ref, fields });
     event.fields = doc.fields;
     event.body = doc.body;
@@ -238,15 +251,16 @@ async function loadWorkflowHistory(context: SharedAgentContext, ticket: TicketRe
     const repository = text(fields.repository, "receipt repository");
     const workspacePath = validateSourcePaths(fields);
     const historicalWorktree = archive && workflow.store === "repository" && repository === workspacePath;
-    const compatibleRoot = await linkedWorkflowRoot(fields, record, exec, repositoryIdentities);
+    const retiredSource = retired.has(file);
+    const compatibleRoot = !retiredSource && await linkedWorkflowRoot(fields, record, exec, repositoryIdentities);
     for (const field of ["ref", "store", "root"] as const) {
-     if (workflow[field] !== record[field] && !(field === "root" && ((historicalWorktree && workflow.root === workspacePath) || compatibleRoot))) {
+     if (workflow[field] !== record[field] && !(field === "root" && ((retiredSource && typeof workflow.root === "string" && isAbsolute(workflow.root)) || (historicalWorktree && workflow.root === workspacePath) || compatibleRoot))) {
       if (field === "root" && typeof workflow.root === "string" && isAbsolute(workflow.root) && !await exists(workflow.root)) throw new Error("[historical_root_unavailable] Receipt workflow.root is unavailable; establish its repository identity before repairing the historical storage reference.");
       throw new Error(`Receipt workflow.${field} does not match the resolved workflow${field === "root" ? " store root (not the workflow directory)" : ""}.`);
      }
     }
     if (!isAbsolute(repository)) throw new Error("Receipt repository does not match the current repository.");
-    if (resolve(repository) !== resolve(context.repositoryRoot) && !historicalWorktree) {
+    if (resolve(repository) !== resolve(context.repositoryRoot) && !historicalWorktree && !retiredSource) {
      const [recordedIdentity, currentIdentity] = await Promise.all([repositoryIdentity(repository, exec, repositoryIdentities), repositoryIdentity(context.repositoryRoot, exec, repositoryIdentities)]);
      if (!recordedIdentity || recordedIdentity !== currentIdentity) throw new Error("Receipt repository does not match the current repository.");
     }
@@ -263,7 +277,7 @@ async function loadWorkflowHistory(context: SharedAgentContext, ticket: TicketRe
      await validateReceiptArtifacts(fields, { ...record }, evidenceRecord ? { ...evidenceRecord } : undefined);
     }
     // Historical receipts can outlive removed worktrees.
-    if (await exists(workspacePath)) {
+    if (!retiredSource && await exists(workspacePath)) {
      validationCode = "path_inconsistency";
      await validateSourceWorktree(fields, exec);
     }
