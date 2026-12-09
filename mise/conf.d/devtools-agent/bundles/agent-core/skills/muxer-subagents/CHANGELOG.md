@@ -2,6 +2,8 @@
 
 ## 2026-12-10
 
+- Replace the POSIX launch script with `scripts/launch.ts`. On POSIX, a login shell `exec`s it, so the agent environment is unchanged. On Windows, the muxer starts it directly.
+- Add macOS (`ps`) and Windows (PowerShell CIM) process snapshots for resource observations. Linux still reads `/proc`.
 - Record a Tern child whose pane closes, or whose program dies, before the launch script signals. `wait` now returns `cancelled` or `failed` instead of waiting forever.
 - Add the `tern` muxer. Detect it from `TERN_PANE`, after the nested tmux, Zellij, and Herdr TUI markers and before `herdr-app`.
 - Open each child as a kept-open Tern tab in the parent pane's session, addressed by session id. The target is the block id.

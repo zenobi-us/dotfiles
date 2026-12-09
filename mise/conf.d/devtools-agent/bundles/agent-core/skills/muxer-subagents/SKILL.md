@@ -163,12 +163,12 @@ When changing muxer or agent behaviour, use the interfaces in `scripts/modules/t
 
 Register modules explicitly in `scripts/modules/index.ts`. Detection order is authoritative there; preserve precedence when adding a module. Agent modules own detection and command arguments. Muxer modules own detection, compatibility, launch, native waiting and prompt lifetime. Check compatibility before allocating a run or opening a terminal.
 
-Keep delivery context and run allocation in `spawn.ts`, shared completion handling in `wait.ts`, and lifecycle records in `signals.ts`. Use `shell-launch.ts` for shared shell quoting and process signals. A completed lifecycle signal does not establish domain-result success.
+Keep delivery context and run allocation in `spawn.ts`, shared completion handling in `wait.ts`, and lifecycle records in `signals.ts`. Use `shell-launch.ts` to write the launch spec and build the pane program. `launch.ts` is that pane program: it registers ownership, runs the agent, and writes the process completion signal. On POSIX, a login shell `exec`s it, so the agent keeps the profile environment. On Windows, the muxer starts it directly. A completed lifecycle signal does not establish domain-result success.
 
 
 # Owned resources at phase handoff
 
-The run manifest records the target, target directory, operation identity, and parent run identity when known. Process records use the assigned run identity, PID, boot identity, and process start ticks. The router registers shell launchers before agent execution. It discovers tagged processes and their live descendants at launch, wait, and explicit resource observations. These records survive terminal completion.
+The run manifest records the target, target directory, operation identity, and parent run identity when known. Process records use the assigned run identity, PID, boot identity, and process start ticks. The launcher registers its own PID before agent execution. Linux observations read `/proc` and also claim processes tagged with the run identity. macOS (`ps`) and Windows (PowerShell CIM) observations read a process-table snapshot. They cannot read environments, so they claim only the registered launcher and its descendants. Observations run at launch, wait, and explicit resource requests. These records survive terminal completion.
 
 - MUST preserve `MUXER_SUBAGENT_RUN_ID` in launched service environments. Run `resources <runId>` while each service is live to register its ownership before handoff. If a service clears that environment, observe it while its owned ancestor is still live.
 - MUST record non-process resources, such as external service handles, in the domain handoff. Stop and verify them through their owning tools. This process observer does not confirm their shutdown.

@@ -37,7 +37,7 @@ The router does these steps:
 1. Reads `tern ls --json` and finds the session that holds `TERN_PANE`. It fails before it opens anything if no session holds that block.
 2. Opens a new tab in that session by session **id**. Session names need not be unique.
 3. Passes `--keep-open`, so a child that exits with status 0 stays readable until the caller closes it.
-4. Starts `sh -lc <launch>`. The launch script exports depth, run identity, role, and result context, then runs the agent.
+4. Starts the launcher (`scripts/launch.ts`) with a launch spec. On POSIX the pane program is `sh -lc 'exec <bun> launch.ts <spec>'`. On Windows it is `<bun.exe> launch.ts <spec>`. The launcher sets depth, run identity, role, and result context, then runs the agent.
 5. Applies `--title` with `tern rename`. Without a title, Tern shows the program title.
 
 The returned `target` is the new block id as a decimal string. Block ids can exceed 2^32.
@@ -46,7 +46,7 @@ The new tab does not become the shown tab, and the window keeps its shown sessio
 
 ## Environment
 
-A Tern tab gets its environment from the Tern session daemon, not from the caller. The launch script exports only the variables that the router assigns. The child does not get the caller's `PATH`, mise activation, or shell variables. The agent CLI MUST be on the daemon's login `PATH`. Do not rely on a caller-only `PATH` entry or shim.
+A Tern tab gets its environment from the Tern session daemon, not from the caller. On POSIX, the login shell adds the profile environment, and the launcher adds only the variables that the router assigns. The child does not get the caller's `PATH`, mise activation, or shell variables. The agent CLI MUST be on the login `PATH` (POSIX) or the user `PATH` (Windows). Do not rely on a caller-only `PATH` entry or shim.
 
 ## Wait and read
 
@@ -81,7 +81,14 @@ If you close a block before its run ends, the launch script's signal traps do no
 
 ## Platform scope
 
-The launch uses `sh -lc`. It works on Linux, macOS, and WSL. Native Windows Tern is not supported by this route.
+The launcher runs on Linux, macOS, WSL, and Windows. Native Windows Tern is not yet verified end to end (Phase 3):
+
+- Confirm that `TERN_PANE` is set in a Windows pane.
+- Confirm that `tern.exe new tab -- bun.exe launch.ts <spec>` starts the launcher.
+- Confirm that `Bun.spawn` starts `.cmd` agent shims, such as `claude.cmd`.
+- Confirm what closing a ConPTY pane delivers to the launcher.
+
+On Windows, process ownership comes from the launcher PID and its descendants only. The Windows snapshot was checked against real Windows from WSL. macOS snapshot parsing is covered by unit tests only.
 
 ## Verification
 
