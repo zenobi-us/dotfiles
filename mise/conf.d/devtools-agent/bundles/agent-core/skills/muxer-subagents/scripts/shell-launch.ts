@@ -1,6 +1,7 @@
-// Shell muxers share quoting and process-exit signals, not terminal commands.
+// Muxers that start a pane program share the launcher argv, not terminal commands.
 import { spawnSync } from "node:child_process";
-import { dirname } from "node:path";
+import { writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import type { LaunchRequest } from "./modules/types.ts";
 
@@ -17,29 +18,36 @@ export function shellQuote(value: string): string {
   return `'${value.replaceAll("'", "'\\''")}'`;
 }
 
-export function shellLaunch(request: LaunchRequest): string {
-  const { cwd, depth, runId, environment, promptFile: handoffFile } = request;
-  const command = request.agent.argv.map(shellQuote).join(" ");
-  return [
-    `cd ${shellQuote(cwd)} || exit $?`,
-    "umask 077",
-    `run_id=${shellQuote(runId)}`,
-    "emit_signal() {",
-    `  ${shellQuote(process.execPath)} ${shellQuote(fileURLToPath(new URL("./signals.ts", import.meta.url)))} "$run_id" "$1" "\${2-}"`,
-    "}",
-    `cleanup() { rm -f ${shellQuote(handoffFile)}; rmdir ${shellQuote(dirname(handoffFile))} 2>/dev/null; }`,
-    "trap 'emit_signal cancelled 130; cleanup; exit 130' INT",
-    "trap 'emit_signal cancelled 143; cleanup; exit 143' TERM",
-    "trap 'emit_signal cancelled 129; cleanup; exit 129' HUP",
-    "trap 'emit_signal cancelled 131; cleanup; exit 131' QUIT",
-    `export MUXER_SUBAGENT_DEPTH=${depth}`,
-    ...Object.entries(environment).map(([key, value]) => `export ${key}=${shellQuote(value)}`),
-    `${shellQuote(process.execPath)} ${shellQuote(fileURLToPath(new URL("./resources.ts", import.meta.url)))} "$run_id" "$$" || exit $?`,
-    "emit_signal running || exit $?",
-    `${command}`,
-    "status=$?",
-    "if [ \"$status\" -eq 0 ]; then emit_signal completed 0; else emit_signal failed \"$status\"; fi",
-    "cleanup",
-    "exit \"$status\"",
-  ].join("\n");
+// What scripts/launch.ts reads. It lives beside the prompt, so launch cleanup removes both.
+export interface LaunchSpec {
+  runId: string;
+  cwd: string;
+  depth: number;
+  promptFile: string;
+  environment: Record<string, string>;
+  argv: string[];
+}
+
+export function launchSpecPath(promptFile: string): string {
+  return join(dirname(promptFile), "launch.json");
+}
+
+// Writes the launch spec and returns the pane program. On POSIX a login shell
+// execs the launcher, so the agent keeps the profile environment (PATH, mise)
+// that the muxer server's own environment can lack. Windows has no login
+// shell; the pane environment is already the user's environment.
+export function prepareLaunch(request: LaunchRequest, platform: NodeJS.Platform = process.platform): string[] {
+  const spec: LaunchSpec = {
+    runId: request.runId,
+    cwd: request.cwd,
+    depth: request.depth,
+    promptFile: request.promptFile,
+    environment: { ...request.environment },
+    argv: [...request.agent.argv],
+  };
+  const specFile = launchSpecPath(request.promptFile);
+  writeFileSync(specFile, `${JSON.stringify(spec)}\n`, { mode: 0o600, flag: "wx" });
+  const launcher = fileURLToPath(new URL("./launch.ts", import.meta.url));
+  if (platform === "win32") return [process.execPath, launcher, specFile];
+  return ["sh", "-lc", `exec ${[process.execPath, launcher, specFile].map(shellQuote).join(" ")}`];
 }

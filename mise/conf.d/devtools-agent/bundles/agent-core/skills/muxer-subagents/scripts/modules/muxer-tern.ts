@@ -1,6 +1,6 @@
 // Launches Tern tabs beside the parent pane; process signals determine completion.
 // Tern CLI reference: `tern new --help`, `tern ls --help` (Tern 0.9).
-import { run, shellLaunch } from "../shell-launch.ts";
+import { prepareLaunch, run } from "../shell-launch.ts";
 import { waitForRunSignal, writeRunSignal, type RunSignal } from "../signals.ts";
 import type { MuxerModule, WaitRequest } from "./types.ts";
 
@@ -16,7 +16,7 @@ export const muxer = {
     // --keep-open keeps a successful child readable until the caller closes it.
     const opened = JSON.parse(run(tern, [
       "new", "tab", session, "--cwd", request.cwd, "--keep-open", "--json",
-      "--", "sh", "-lc", shellLaunch(request),
+      "--", ...prepareLaunch(request),
     ])) as { block?: unknown };
     if (typeof opened.block !== "number") throw new Error("tern new tab did not return a block id.");
     const target = String(opened.block);

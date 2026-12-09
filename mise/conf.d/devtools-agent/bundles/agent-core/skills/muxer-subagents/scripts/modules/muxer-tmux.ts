@@ -1,5 +1,5 @@
 // Launches tmux panes; process signals determine completion.
-import { run, shellLaunch } from "../shell-launch.ts";
+import { prepareLaunch, run } from "../shell-launch.ts";
 import { waitForRunSignal } from "../signals.ts";
 import type { MuxerModule } from "./types.ts";
 
@@ -13,7 +13,7 @@ export const muxer = {
     const target = run("tmux", [
       "split-window", "-d", "-P", "-F", "#{pane_id}", "-c", request.cwd,
       "-e", `MUXER_SUBAGENT_DEPTH=${request.depth}`,
-      "sh", "-lc", shellLaunch(request),
+      ...prepareLaunch(request),
     ]);
     return { target };
   },
