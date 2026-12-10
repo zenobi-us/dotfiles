@@ -55,15 +55,15 @@ A Tern tab gets its environment from the Tern session daemon, not from the calle
 tern capture <block> --scrollback
 ```
 
-The process signal from the launch script is the completion authority. The router also runs `tern wait <block> --until exit`, but only to detect a child that ended without a signal:
+The process signal from the launcher is the completion authority. The router also runs `tern wait <block> --until exit`, but only to detect a child that ended without a signal:
 
 | `tern wait` result | Recorded signal |
 |---|---|
 | `the pane was closed` or `no block is called` | `cancelled`, source `process` |
 | Exit status with no error text | `failed`, with that `exitCode` |
-| Any other `tern` error | none; the router keeps waiting on the launch script |
+| Any other `tern` error | none; the router keeps waiting on the launcher |
 
-A terminal signal from the launch script always wins. Do not use pane text as proof of completion.
+A terminal signal from the launcher always wins. Do not use pane text as proof of completion.
 
 ## Close only the child
 
@@ -77,18 +77,24 @@ tern close <block>
 
 `tern close` on a stale id fails with ``no block is called `<id>` ``. Inspect `tern ls --json` before you retry.
 
-If you close a block before its run ends, the launch script's signal traps do not run. The router `wait` then records `cancelled` from the Tern pane wait. Do not reuse the run.
+If you close a block before its run ends, the launcher or the Tern pane wait records `cancelled`. Do not reuse the run.
 
 ## Platform scope
 
-The launcher runs on Linux, macOS, WSL, and Windows. Native Windows Tern is not yet verified end to end (Phase 3):
+The launcher runs on Linux, macOS, WSL, and native Windows. macOS snapshot parsing is covered by unit tests only.
 
-- Confirm that `TERN_PANE` is set in a Windows pane.
-- Confirm that `tern.exe new tab -- bun.exe launch.ts <spec>` starts the launcher.
-- Confirm that `Bun.spawn` starts `.cmd` agent shims, such as `claude.cmd`.
-- Confirm what closing a ConPTY pane delivers to the launcher.
+### Native Windows
 
-On Windows, process ownership comes from the launcher PID and its descendants only. The Windows snapshot was checked against real Windows from WSL. macOS snapshot parsing is covered by unit tests only.
+A native Windows Tern pane sets `TERN_PANE` (block id), `TERN_EXE`, and `TERN_PANE_SOCKET` (a named pipe). The router runs `bun.exe launch.ts <spec>` with no POSIX shell. These Windows facts affect the route:
+
+- Tern runs the `--` command through the user's PowerShell. The block program is `pwsh.exe`, the PowerShell profile runs first, and the block exit status is the shell's, not the agent's. The launcher signal stays the completion authority. Startup to `running` takes about 8 seconds with a large profile.
+- `TERN_EXE` names the `tern.com` console launcher. Bun cannot spawn it by path, so the router uses the `tern.exe` beside it when `tern` is not on `PATH`.
+- A pane close kills the agent and hangs up the launcher in the same millisecond, after the agent exit is seen. The launcher waits 100 ms before it chooses the signal, and the Tern pane wait also records `cancelled`.
+- Windows refuses to rename over `signal.json` while another process reads it. Record writes retry `EPERM`, `EACCES`, and `EBUSY` renames for about 2.5 seconds.
+- Process ownership comes from the launcher PID and its descendants only. Windows cannot read another process's environment. The observer excludes its own `powershell.exe` query.
+- One resource observation takes 0.65 to 0.9 seconds in process, and about 1.2 seconds through `router.ts resources`.
+- Closing the last tab of a session ends the session.
+- A PowerShell profile can make `PATH` longer than the 8191 characters that `cmd.exe` accepts. Then `cmd.exe` ignores `PATH`, so a `.cmd` agent shim cannot find other programs through it. mise warns about this. The `claude` mise shim is `claude.exe` and is not affected.
 
 ## Verification
 
@@ -98,3 +104,5 @@ Checked 2026-12-10 against Tern 0.9.50 on WSL2.
 - Real launches with exit status 0 and 3 produced `completed` and `failed` signals. Their output stayed readable with `--keep-open`, and the titles were applied. Neither tab became the shown tab. After `tern close`, `resources` reported `confirmed`.
 - A child closed during its run left the signal at `running`. Shutdown was still `confirmed`. After the fix, a real early close produced `cancelled`, and real exits with status 0 and 5 still produced `completed` and `failed`.
 - A probe showed that the child did not inherit the caller's `PATH`.
+
+Checked 2026-12-10 on native Windows with Tern 0.9.50 and Windows bun 1.4.0. The parent ran in a native Windows Tern pane from the Windows checkout of the dotfiles repository. A `.cmd` agent shim gave `completed` for three exits with status 0 and `failed` for exit status 3. An early close gave `cancelled`. All five runs reported `confirmed` shutdown. `router.ts detect-muxer`, `contracts`, `wait`, and `resources` passed from the Windows checkout.
