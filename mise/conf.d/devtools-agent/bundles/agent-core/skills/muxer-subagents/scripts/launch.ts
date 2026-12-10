@@ -13,6 +13,8 @@ import type { LaunchSpec } from "./shell-launch.ts";
 // The former script trapped these. Windows delivers only SIGINT and SIGHUP.
 const TRAPPED: readonly NodeJS.Signals[] = process.platform === "win32" ? ["SIGINT", "SIGHUP"] : ["SIGINT", "SIGTERM", "SIGHUP", "SIGQUIT"];
 
+const HANGUP_GRACE_MS = 100;
+
 function readSpec(path: string): LaunchSpec {
   const spec = JSON.parse(readFileSync(path, "utf8")) as LaunchSpec;
   const strings = (value: unknown) => typeof value === "object" && value !== null && Object.values(value).every(item => typeof item === "string");
@@ -61,6 +63,9 @@ async function main(specFile: string): Promise<number> {
     await child.exited;
     status = shellStatus(child.exitCode, child.signalCode as NodeJS.Signals | null);
   }
+  // A Windows pane close kills the agent and hangs up this launcher in the
+  // same millisecond, after the agent exit is seen. Wait so that hangup counts.
+  await Bun.sleep(HANGUP_GRACE_MS);
 
   if (pending) {
     status = 128 + (constants.signals[pending] ?? 0);

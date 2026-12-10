@@ -51,9 +51,18 @@ const processAccess: ProcessAccess = {
 };
 
 function defaultProcessSource(): ProcessAccess | ProcessSnapshotSource {
-  if (process.platform === "win32") return { kind: "snapshot", snapshot: async () => parseWindowsSnapshot(capture("powershell.exe", ["-NoProfile", "-NonInteractive", "-Command", WINDOWS_SNAPSHOT])) };
+  // The query process is a child of the observer, so it is excluded by its PID.
+  if (process.platform === "win32") {
+    return { kind: "snapshot", snapshot: async () => {
+      const query = capture("powershell.exe", ["-NoProfile", "-NonInteractive", "-Command", WINDOWS_SNAPSHOT]);
+      return parseWindowsSnapshot(query.stdout, query.pid);
+    } };
+  }
   if (process.platform === "darwin") {
-    return { kind: "snapshot", snapshot: async () => parseDarwinSnapshot(capture("ps", ["-A", "-o", "pid=,ppid=,stat=,lstart=,comm="]), capture("sysctl", ["-n", "kern.boottime"])) };
+    return { kind: "snapshot", snapshot: async () => {
+      const query = capture("ps", ["-A", "-o", "pid=,ppid=,stat=,lstart=,comm="]);
+      return parseDarwinSnapshot(query.stdout, capture("sysctl", ["-n", "kern.boottime"]).stdout, query.pid);
+    } };
   }
   return processAccess;
 }
@@ -190,11 +199,11 @@ async function snapshotView(source: ProcessSnapshotSource, runId: string, launch
   };
 }
 
-function capture(command: string, args: string[]): string {
+function capture(command: string, args: string[]): { stdout: string; pid: number } {
   const result = spawnSync(command, args, { encoding: "utf8", env: { ...process.env, LC_ALL: "C" } });
   if (result.error) throw result.error;
   if (result.status !== 0) throw new Error(result.stderr.trim() || `${command} exited ${result.status}`);
-  return result.stdout;
+  return { stdout: result.stdout, pid: result.pid };
 }
 
 // Record identities need a UUID-shaped boot id; hashing the boot time gives a stable one.
@@ -210,28 +219,28 @@ export const WINDOWS_SNAPSHOT = [
   "[pscustomobject]@{ boot = $boot; processes = $processes } | ConvertTo-Json -Compress -Depth 3",
 ].join("; ");
 
-export function parseWindowsSnapshot(text: string): { bootId: string; processes: ProcessSnapshot[] } {
+export function parseWindowsSnapshot(text: string, observerPid?: number): { bootId: string; processes: ProcessSnapshot[] } {
   const parsed = JSON.parse(text) as { boot: string; processes: unknown };
   const bootId = bootUuid(String(parsed.boot));
   // ConvertTo-Json writes a one-element array as a bare object.
   const rows = (Array.isArray(parsed.processes) ? parsed.processes : [parsed.processes]) as Array<{ pid: number; ppid: number; name: string; start: string }>;
   return {
     bootId,
-    processes: rows.filter(row => row.pid > 0).map(row => ({
+    processes: rows.filter(row => row.pid > 0 && row.pid !== observerPid).map(row => ({
       pid: row.pid, parentPid: row.ppid, bootId, startTicks: String(row.start), command: row.name, state: "running" as const,
     })),
   };
 }
 
 // `ps -o lstart` prints a five-word C-locale date, such as "Thu Dec 10 10:00:00 2026".
-export function parseDarwinSnapshot(ps: string, boottime: string): { bootId: string; processes: ProcessSnapshot[] } {
+export function parseDarwinSnapshot(ps: string, boottime: string, observerPid?: number): { bootId: string; processes: ProcessSnapshot[] } {
   const boot = /sec = (\d+)/.exec(boottime)?.[1];
   if (!boot) throw new Error("Invalid kern.boottime");
   const bootId = bootUuid(boot);
   const processes: ProcessSnapshot[] = [];
   for (const line of ps.split("\n")) {
     const match = /^\s*(\d+)\s+(\d+)\s+(\S+)\s+(\S+\s+\S+\s+\d+\s+[\d:]+\s+\d+)\s+(.*)$/.exec(line);
-    if (!match) continue;
+    if (!match || Number(match[1]) === observerPid) continue;
     const started = Date.parse(match[4]!);
     if (Number.isNaN(started)) throw new Error(`Invalid process start: ${match[4]}`);
     processes.push({

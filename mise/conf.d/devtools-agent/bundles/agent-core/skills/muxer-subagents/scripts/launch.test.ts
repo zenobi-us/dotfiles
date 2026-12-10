@@ -88,3 +88,10 @@ test("a missing agent fails like the shell's command-not-found status", async ()
   expect(await launch(launchRequest)).toBe(127);
   expect((await readRun(launchRequest.runId)).signal).toMatchObject({ state: "failed", exitCode: 127 });
 });
+
+test("a hangup that arrives just after the agent dies is recorded as cancelled", async () => {
+  // A Windows pane close kills the agent and hangs up the launcher in the same millisecond.
+  const launchRequest = await request(["sh", "-c", 'launcher=$PPID; (sleep 0.03; kill -HUP "$launcher") & exit 58']);
+  expect(await launch(launchRequest)).toBe(129);
+  expect((await readRun(launchRequest.runId)).signal).toMatchObject({ state: "cancelled", exitCode: 129 });
+});

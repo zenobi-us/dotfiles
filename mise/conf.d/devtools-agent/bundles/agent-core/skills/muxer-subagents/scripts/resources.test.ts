@@ -192,6 +192,13 @@ describe("snapshot process sources", () => {
     expect(parsed.processes).toContainEqual({ pid: 812, parentPid: 4, bootId: parsed.bootId, startTicks: "134089344123456789", command: "claude.exe", state: "running" });
   });
 
+  test("excludes the observer process from a snapshot", () => {
+    const windows = parseWindowsSnapshot(JSON.stringify({ boot: "1", processes: [{ pid: 9, ppid: 4, name: "powershell.exe", start: "7" }, { pid: 10, ppid: 4, name: "a.exe", start: "8" }] }), 9);
+    expect(windows.processes.map(item => item.pid)).toEqual([10]);
+    const darwin = parseDarwinSnapshot("  9 4 R Thu Dec 10 10:00:00 2026 ps\n  10 4 S Thu Dec 10 10:00:00 2026 a\n", "{ sec = 1 }", 9);
+    expect(darwin.processes.map(item => item.pid)).toEqual([10]);
+  });
+
   test("parses a single-process Windows snapshot", () => {
     const parsed = parseWindowsSnapshot(JSON.stringify({ boot: "1", processes: { pid: 9, ppid: 4, name: "a.exe", start: "7" } }));
     expect(parsed.processes).toHaveLength(1);
