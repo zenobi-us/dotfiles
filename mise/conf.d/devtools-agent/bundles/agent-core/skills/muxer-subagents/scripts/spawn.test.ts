@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, test } from "bun:test";
 import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import { deliverResult, readDeliveredResult } from "../../result-delivery/scripts/delivery.ts";
 import { removeRun, runPromptPath, writeRunSignal } from "./signals.ts";
 import { spawnAgent } from "./spawn.ts";
@@ -476,6 +476,20 @@ else process.exit(1);
     const open = calls.find((args) => args[0] === "new");
     expect(open?.slice(0, 9)).toEqual(["new", "tab", "31", "--cwd", root, "--keep-open", "--json", "--", "sh"]);
     expect(calls.find((args) => args[0] === "rename")).toEqual(["rename", "4294967298", "TICKET-123 · review"]);
+    await removeRun(spawned.runId);
+  });
+
+  test("uses the tern.exe beside a TERN_EXE that names the tern.com console launcher", async () => {
+    const install = join(root, "Tern");
+    mkdirSync(install);
+    writeFileSync(join(install, "tern.exe"), fakeTern());
+    chmodSync(join(install, "tern.exe"), 0o755);
+    process.env.PATH = dirname(process.execPath);
+    process.env.TERN_EXE = join(install, "tern.com");
+    const spawned = await spawnAgent({
+      muxer: "tern", agent: "claude", prompt: "task", cwd: root, depth: 1, resultSchema: "test-result/v1",
+    });
+    expect(spawned.target).toBe("4294967298");
     await removeRun(spawned.runId);
   });
 

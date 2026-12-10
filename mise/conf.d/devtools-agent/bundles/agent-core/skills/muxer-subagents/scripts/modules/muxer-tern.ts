@@ -1,5 +1,6 @@
 // Launches Tern tabs beside the parent pane; process signals determine completion.
 // Tern CLI reference: `tern new --help`, `tern ls --help` (Tern 0.9).
+import { existsSync } from "node:fs";
 import { prepareLaunch, run } from "../shell-launch.ts";
 import { waitForRunSignal, writeRunSignal, type RunSignal } from "../signals.ts";
 import type { MuxerModule, WaitRequest } from "./types.ts";
@@ -62,10 +63,15 @@ async function recordPaneEnd(runId: string, target: string, exitCode: number, st
 }
 
 // Tern sets TERN_EXE in its panes; PATH wins so a caller can pin another build.
+// On Windows TERN_EXE names the tern.com console launcher, which Bun cannot
+// spawn by path, so the tern.exe installed beside it is used instead.
 function ternCommand(): string {
-  const command = Bun.which("tern", { PATH: process.env.PATH }) || process.env.TERN_EXE;
-  if (!command) throw new Error("tern is not on PATH and TERN_EXE is not set.");
-  return command;
+  const fromPath = Bun.which("tern", { PATH: process.env.PATH });
+  if (fromPath) return fromPath;
+  const configured = process.env.TERN_EXE;
+  if (!configured) throw new Error("tern is not on PATH and TERN_EXE is not set.");
+  const beside = configured.replace(/\.com$/i, ".exe");
+  return beside !== configured && existsSync(beside) ? beside : configured;
 }
 
 // Session names need not be unique, so the child tab is addressed by session id.
