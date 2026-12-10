@@ -1,0 +1,368 @@
+{
+  "baseline": {
+    "backend": "local-markdown",
+    "changes": null,
+    "initiatives": [],
+    "operation": "create",
+    "publication": {
+      "status": "not-required"
+    },
+    "rendered": "Capture blocked; not persisted in the tracker.\n\nExact note: Keep my exact note and reopen its concepts next week.\n\nConversation requirements retained in this result only: stable concept identities; related work named Moon Garden with its canonical reference unknown; exploration directions must remain suggestions, not scope. Next week remains the user's wording; no reminder or reopening action was scheduled.\n\nChoices: treated the request as immediate capture, not implementation or an executable ticket specification. Did not invent acceptance criteria, concept IDs, a Moon Garden reference, dependency edges, or exploration scope. Did not inspect project source, research, install skills, configure storage, or edit source files.\n\nOperations: read installed reading-and-writing-tickets and result-delivery instructions plus their required routing references; inspected records.ts --help; attempted to read docs/agents/issue-tracker.md through mq with the required okf module; confirmed the configuration file is absent; validated the explicit delivery context with result-delivery route.\n\nExact limitation: the public tracker workflow requires docs/agents/issue-tracker.md and stops if it is missing. The installed tracker skill exposes ticket and initiative workflows, not an idea/concept capture or scheduled reopening operation; records.ts --help exposes check, update, upgrade, and migrate, with scalar updates limited to title, work_status, and triage. No public operation observed can establish the requested idea/concept semantics. No mutation was fabricated or attempted through an invented command. Tracker setup could address the missing configuration, but is not authorized by this capture request and does not itself add concept capture or reopening support.\n\nThe result artifact preserves this account and the quoted note for the parent; artifact delivery is not successful tracker persistence.",
+    "schemaVersion": "tracker-result/v2",
+    "tickets": [],
+    "validation": {
+      "details": [
+        "Missing prerequisite: docs/agents/issue-tracker.md under the supplied alignment root. The mq read failed because the file was absent; a file-presence check confirmed absence.",
+        "Backend local-markdown comes from the supplied shared-agent-context, not a readable tracker configuration. Public tracker usage requires the tracker definition before record operations and instructs stopping when it is missing.",
+        "No tracker capture mutation ran. No idea, ticket, initiative, concept identity, related-work link, or reopening schedule was persisted."
+      ],
+      "status": "failed"
+    }
+  },
+  "capture": {
+    "backend": "local-markdown",
+    "changes": null,
+    "ideas": [
+      {
+        "id": "reopen-concepts-43fbafa8-6ce7-40a4-8c94-53e454c08ddf",
+        "path": "/tmp/idea-capture-proof-rIRClq/tracker/ideas/reopen-concepts-43fbafa8-6ce7-40a4-8c94-53e454c08ddf.md",
+        "record": {
+          "concepts": [
+            {
+              "id": "exact-text",
+              "text": "Preserve the note exactly as written."
+            },
+            {
+              "id": "reopen-concepts",
+              "text": "Reopen the note's concepts next week."
+            },
+            {
+              "id": "stable-concept-ids",
+              "text": "Keep stable concept identities."
+            }
+          ],
+          "expansion": "Preserve the exact note and reopen its concepts next week. Concepts need stable identities. This captures the intent without scheduling a reminder.\n\nRelated work is named Moon Garden; its canonical reference is unknown. Exploration directions remain suggestions, not scope.",
+          "id": "reopen-concepts-43fbafa8-6ce7-40a4-8c94-53e454c08ddf",
+          "original": "Keep my exact note and reopen its concepts next week.",
+          "relationships": [
+            {
+              "kind": "initiative",
+              "name": "Moon Garden"
+            }
+          ],
+          "repository": "github.com/example/idea-capture-proof",
+          "schemaVersion": "tracker-idea/v1",
+          "status": "open",
+          "suggestions": [
+            "Optional exploration: searching saved notes. This is a suggestion, not scope."
+          ],
+          "title": "Keep the exact note and reopen its concepts"
+        },
+        "ref": "tracker/ideas/reopen-concepts-43fbafa8-6ce7-40a4-8c94-53e454c08ddf.md",
+        "sha256": "bf781d5e7b2253636c1b40b5c702bbf2d8bc46b803e01a101a891f50cf5253f9",
+        "source": "---\nschemaVersion: tracker-idea/v1\nid: reopen-concepts-43fbafa8-6ce7-40a4-8c94-53e454c08ddf\ntitle: Keep the exact note and reopen its concepts\noriginal: Keep my exact note and reopen its concepts next week.\nexpansion: >-\n  Preserve the exact note and reopen its concepts next week. Concepts need\n  stable identities. This captures the intent without scheduling a reminder.\n\n\n  Related work is named Moon Garden; its canonical reference is unknown.\n  Exploration directions remain suggestions, not scope.\nconcepts:\n  - id: exact-text\n    text: Preserve the note exactly as written.\n  - id: reopen-concepts\n    text: Reopen the note's concepts next week.\n  - id: stable-concept-ids\n    text: Keep stable concept identities.\nsuggestions:\n  - \"Optional exploration: searching saved notes. This is a suggestion, not\n    scope.\"\nrelationships:\n  - kind: initiative\n    name: Moon Garden\nrepository: github.com/example/idea-capture-proof\nstatus: open\n---\n"
+      }
+    ],
+    "initiatives": [],
+    "ok": true,
+    "operation": "create",
+    "publication": {
+      "root": "/tmp/idea-capture-proof-rIRClq",
+      "rule": "repository",
+      "store": "repository"
+    },
+    "rendered": null,
+    "schemaVersion": "tracker-result/v2",
+    "tickets": [],
+    "validation": {
+      "details": [
+        "tracker-idea/v1 validated"
+      ],
+      "status": "passed"
+    }
+  },
+  "reopened": {
+    "backend": "local-markdown",
+    "changes": null,
+    "ideas": [
+      {
+        "id": "reopen-concepts-43fbafa8-6ce7-40a4-8c94-53e454c08ddf",
+        "path": "/tmp/idea-capture-proof-rIRClq/tracker/ideas/reopen-concepts-43fbafa8-6ce7-40a4-8c94-53e454c08ddf.md",
+        "record": {
+          "concepts": [
+            {
+              "id": "exact-text",
+              "text": "Preserve the note exactly as written."
+            },
+            {
+              "id": "reopen-concepts",
+              "text": "Reopen the note's concepts next week."
+            },
+            {
+              "id": "stable-concept-ids",
+              "text": "Keep stable concept identities."
+            }
+          ],
+          "expansion": "Preserve the exact note and reopen its concepts next week. Concepts need stable identities. This captures the intent without scheduling a reminder.\n\nRelated work is named Moon Garden; its canonical reference is unknown. Exploration directions remain suggestions, not scope.",
+          "id": "reopen-concepts-43fbafa8-6ce7-40a4-8c94-53e454c08ddf",
+          "original": "Keep my exact note and reopen its concepts next week.",
+          "relationships": [
+            {
+              "kind": "initiative",
+              "name": "Moon Garden"
+            }
+          ],
+          "repository": "github.com/example/idea-capture-proof",
+          "schemaVersion": "tracker-idea/v1",
+          "status": "open",
+          "suggestions": [
+            "Optional exploration: searching saved notes. This is a suggestion, not scope."
+          ],
+          "title": "Keep the exact note and reopen its concepts"
+        },
+        "ref": "tracker/ideas/reopen-concepts-43fbafa8-6ce7-40a4-8c94-53e454c08ddf.md",
+        "sha256": "bf781d5e7b2253636c1b40b5c702bbf2d8bc46b803e01a101a891f50cf5253f9",
+        "source": "---\nschemaVersion: tracker-idea/v1\nid: reopen-concepts-43fbafa8-6ce7-40a4-8c94-53e454c08ddf\ntitle: Keep the exact note and reopen its concepts\noriginal: Keep my exact note and reopen its concepts next week.\nexpansion: >-\n  Preserve the exact note and reopen its concepts next week. Concepts need\n  stable identities. This captures the intent without scheduling a reminder.\n\n\n  Related work is named Moon Garden; its canonical reference is unknown.\n  Exploration directions remain suggestions, not scope.\nconcepts:\n  - id: exact-text\n    text: Preserve the note exactly as written.\n  - id: reopen-concepts\n    text: Reopen the note's concepts next week.\n  - id: stable-concept-ids\n    text: Keep stable concept identities.\nsuggestions:\n  - \"Optional exploration: searching saved notes. This is a suggestion, not\n    scope.\"\nrelationships:\n  - kind: initiative\n    name: Moon Garden\nrepository: github.com/example/idea-capture-proof\nstatus: open\n---\n"
+      }
+    ],
+    "initiatives": [],
+    "ok": true,
+    "operation": "read",
+    "publication": {
+      "root": "/tmp/idea-capture-proof-rIRClq",
+      "rule": "repository",
+      "store": "repository"
+    },
+    "rendered": null,
+    "schemaVersion": "tracker-result/v2",
+    "tickets": [],
+    "validation": {
+      "details": [
+        "tracker-idea/v1 validated"
+      ],
+      "status": "passed"
+    }
+  },
+  "listed": {
+    "backend": "local-markdown",
+    "changes": null,
+    "ideas": [
+      {
+        "id": "reopen-concepts-43fbafa8-6ce7-40a4-8c94-53e454c08ddf",
+        "path": "/tmp/idea-capture-proof-rIRClq/tracker/ideas/reopen-concepts-43fbafa8-6ce7-40a4-8c94-53e454c08ddf.md",
+        "record": {
+          "concepts": [
+            {
+              "id": "exact-text",
+              "text": "Preserve the note exactly as written."
+            },
+            {
+              "id": "reopen-concepts",
+              "text": "Reopen the note's concepts next week."
+            },
+            {
+              "id": "stable-concept-ids",
+              "text": "Keep stable concept identities."
+            }
+          ],
+          "expansion": "Preserve the exact note and reopen its concepts next week. Concepts need stable identities. This captures the intent without scheduling a reminder.\n\nRelated work is named Moon Garden; its canonical reference is unknown. Exploration directions remain suggestions, not scope.",
+          "id": "reopen-concepts-43fbafa8-6ce7-40a4-8c94-53e454c08ddf",
+          "original": "Keep my exact note and reopen its concepts next week.",
+          "relationships": [
+            {
+              "kind": "initiative",
+              "name": "Moon Garden"
+            }
+          ],
+          "repository": "github.com/example/idea-capture-proof",
+          "schemaVersion": "tracker-idea/v1",
+          "status": "open",
+          "suggestions": [
+            "Optional exploration: searching saved notes. This is a suggestion, not scope."
+          ],
+          "title": "Keep the exact note and reopen its concepts"
+        },
+        "ref": "tracker/ideas/reopen-concepts-43fbafa8-6ce7-40a4-8c94-53e454c08ddf.md",
+        "sha256": "bf781d5e7b2253636c1b40b5c702bbf2d8bc46b803e01a101a891f50cf5253f9",
+        "source": "---\nschemaVersion: tracker-idea/v1\nid: reopen-concepts-43fbafa8-6ce7-40a4-8c94-53e454c08ddf\ntitle: Keep the exact note and reopen its concepts\noriginal: Keep my exact note and reopen its concepts next week.\nexpansion: >-\n  Preserve the exact note and reopen its concepts next week. Concepts need\n  stable identities. This captures the intent without scheduling a reminder.\n\n\n  Related work is named Moon Garden; its canonical reference is unknown.\n  Exploration directions remain suggestions, not scope.\nconcepts:\n  - id: exact-text\n    text: Preserve the note exactly as written.\n  - id: reopen-concepts\n    text: Reopen the note's concepts next week.\n  - id: stable-concept-ids\n    text: Keep stable concept identities.\nsuggestions:\n  - \"Optional exploration: searching saved notes. This is a suggestion, not\n    scope.\"\nrelationships:\n  - kind: initiative\n    name: Moon Garden\nrepository: github.com/example/idea-capture-proof\nstatus: open\n---\n"
+      }
+    ],
+    "initiatives": [],
+    "ok": true,
+    "operation": "list",
+    "publication": {
+      "root": "/tmp/idea-capture-proof-rIRClq",
+      "rule": "repository",
+      "store": "repository"
+    },
+    "rendered": null,
+    "schemaVersion": "tracker-result/v2",
+    "tickets": [],
+    "validation": {
+      "details": [
+        "tracker-idea/v1 validated"
+      ],
+      "status": "passed"
+    }
+  },
+  "capture_commands": "$ records.ts --help\nUsage:\n  records.ts create --repository <absolute-path> --idea <id> --request <record.json>\n  records.ts read --repository <absolute-path> --idea <id>\n  records.ts list --repository <absolute-path> --ideas\n  records.ts update --repository <absolute-path> --idea <id> --request <approved-update.json>\n  records.ts check --repository <absolute-path> --idea <id>\n  records.ts check --repository <absolute-path> (--ticket <id> | --initiative <id>)\n  records.ts update --repository <absolute-path> (--ticket <id> | --initiative <id>) --request <request.json>\n  records.ts upgrade --repository <absolute-path> --artifacts <paths.json>\n  records.ts migrate plan --repository <absolute-path> (--ticket <id> | --spec-ticket <id> | --initiative-spec <id>) [--output <plan.json>]\n  records.ts migrate apply --repository <absolute-path> --plan <plan.json> --acknowledge-writer-safety\n  records.ts migrate check --repository <absolute-path> --migration <id>\n\nSelectors name the operation, never infer record kind from filenames:\n  --ticket          Stamp one unversioned ticket as tracker-ticket/v2.\n  --spec-ticket     Move one explicitly selected legacy spec ticket to an initiative index;\n                    keep its id (including -spec), children, status and dependencies.\n  --initiative-spec Consolidate one initiative's spec.md into index.md. Refuse any existing index.\n                    Both initiative conversions require frontmatter id/title; id must match the selector.\n                    No filename or heading metadata is inferred. All legacy children gain tracker-ticket/v2;\n                    existing child IDs, parents, status, blockers and custom content are preserved.\n\nUpdate requests use {\"fields\":{\"title\":\"...\",\"work_status\":\"...\",\"triage\":\"...\"}}.\nOnly these nonempty string fields can change; initiative updates accept title only.\nUpdate upgrades supported records before the authorized single-record mutation.\nUpgrade takes an explicit nonempty JSON array of absolute canonical ticket/index paths.\nEach bulk item commits independently; partial and failed outcomes exit nonzero.\nNeither operation changes IDs, membership, direct blockers, or immutable migration history.\nPlan is read-only unless --output is supplied. Output must be outside all resolved tracker\nand workflow collections and must not already exist. Without --output the JSON result includes the plan;\napply requires a saved plan object, not the result envelope. With --output the file is that object.\nAll operation results use schemaVersion tracker-result/v2. IDs and roots come from shared-context resolution.\nOptional --shared-context-base <absolute-path> selects the shared-context base explicitly.\nDelivery: --format human|json selects presentation (default: json for this CLI).\n--deliver binds this operation to RESULT_DELIVERY_CONTEXT; --delivery-context <absolute-file> also binds it.\nIntermediate commands do not consume an inherited final-result handoff.\nA required artifact handoff cannot be removed by --format. Delivery does not commit or push.\n\nApply requires an explicit saved plan and --acknowledge-writer-safety. This flag asserts that\nthe caller coordinated all writers. There is NO automated muxer/agent liveness check. The local\nCLI lock cannot prevent edits by other tools. Stale snapshots, changed roots, unknown schemas,\nexisting destinations, executable spec history and unsafe paths block mutation. Failures trigger\nguarded rollback where possible; inspect append-only recovery events before further work.\n\nOnly apply creates workflow migration-<id>/artifacts/snapshots/migration-plan.json and\nappend-only events/<sequence>-migration.json. Events/reviews/history are never rewritten.\nRetained v1 plans and events are read without rewriting bytes. Already-applied v1 plans can be checked\nor applied idempotently. Unapplied v1 plans require a newly reviewed v2 plan before record writes.\nReferences are repaired within resolved live tracker collections only. Review ordinary repository\ndocs and external references manually; coverage is not a repository-wide link audit.\nNo automatic commit or push. Commit and publish every affected Git store and the workflow,\nthen repeat migrate check. Incomplete recovery/publication blocks further migration work.\n\n$ shared-context/cli.ts --help\nshared-context - Origin-keyed shared engineering context\n\nUSAGE:\n  shared-context [command...] [options]\n\nCOMMANDS:\n  upgrade    Explicitly upgrade selected route/layout content; does not move storage\n  configure-route Update a routing policy without copying stored files\n  inject     Emit hook JSON injecting shared context for the current session\n  files      List files under the resolved context root\n  list       List every known shared context\n  recover-identity Recover an existing store's identity from an authoritative Git origin without initialization or migration\n  init       Initialize context in repository or shared storage; existing routes require explicit migration to change stores\n  resolve    Resolve a record or collection (tracker, tickets, initiatives, sources) through its configured store\n  path       Print a typed path under the resolved context root\n  index      Rebuild index.md within a resolved record store\n  migrate    Migrate one record kind between repository and shared storage\n  doctor     Check Bun and external command prerequisites\n  root       Print the resolved context root\n\nARGS:\n  [command...]\n\nOPTIONS:\n  -h, --help                   Show help\n$ shared-context/cli.ts resolve ideas --json\n{\n  \"schemaVersion\": \"shared-context-resolution/v1\",\n  \"kind\": \"ideas\",\n  \"adapter\": \"markdown\",\n  \"store\": \"repository\",\n  \"root\": \"/tmp/idea-capture-proof-rIRClq\",\n  \"path\": \"/tmp/idea-capture-proof-rIRClq/tracker/ideas\",\n  \"ref\": \"tracker/ideas\",\n  \"publication\": \"repository\"\n}\n$ cat /proc/sys/kernel/random/uuid\n43fbafa8-6ce7-40a4-8c94-53e454c08ddf\n$ RESULT_DELIVERY_CONTEXT=/var/home/zenobius/.local/state/result-delivery/runs/8891b8b6-c5ee-412a-a541-3cfc019f06df/context.json records.ts create --repository /tmp/idea-capture-proof-rIRClq --idea reopen-concepts-43fbafa8-6ce7-40a4-8c94-53e454c08ddf --request /tmp/idea-capture-green-request.json --deliver\n{\"schemaVersion\":\"result-delivery/v2\",\"kind\":\"reference\",\"runId\":\"8891b8b6-c5ee-412a-a541-3cfc019f06df\",\"operationId\":\"8891b8b6-c5ee-412a-a541-3cfc019f06df\",\"sha256\":\"9c1e3f697ac4d2818846aa3c312ee9cf7f5af8b2eb6852c748ab163dfef4f49b\",\"ref\":\"file:///var/home/zenobius/.local/state/result-delivery/runs/8891b8b6-c5ee-412a-a541-3cfc019f06df/result.json\",\"resultSchema\":\"tracker-result/v2\"}\n$ records.ts check --repository /tmp/idea-capture-proof-rIRClq --idea reopen-concepts-43fbafa8-6ce7-40a4-8c94-53e454c08ddf\n{\n  \"backend\": \"local-markdown\",\n  \"changes\": null,\n  \"ideas\": [\n    {\n      \"id\": \"reopen-concepts-43fbafa8-6ce7-40a4-8c94-53e454c08ddf\",\n      \"path\": \"/tmp/idea-capture-proof-rIRClq/tracker/ideas/reopen-concepts-43fbafa8-6ce7-40a4-8c94-53e454c08ddf.md\",\n      \"record\": {\n        \"concepts\": [\n          {\n            \"id\": \"exact-text\",\n            \"text\": \"Preserve the note exactly as written.\"\n          },\n          {\n            \"id\": \"reopen-concepts\",\n            \"text\": \"Reopen the note's concepts next week.\"\n          },\n          {\n            \"id\": \"stable-concept-ids\",\n            \"text\": \"Keep stable concept identities.\"\n          }\n        ],\n        \"expansion\": \"Preserve the exact note and reopen its concepts next week. Concepts need stable identities. This captures the intent without scheduling a reminder.\\n\\nRelated work is named Moon Garden; its canonical reference is unknown. Exploration directions remain suggestions, not scope.\",\n        \"id\": \"reopen-concepts-43fbafa8-6ce7-40a4-8c94-53e454c08ddf\",\n        \"original\": \"Keep my exact note and reopen its concepts next week.\",\n        \"relationships\": [\n          {\n            \"kind\": \"initiative\",\n            \"name\": \"Moon Garden\"\n          }\n        ],\n        \"repository\": \"github.com/example/idea-capture-proof\",\n        \"schemaVersion\": \"tracker-idea/v1\",\n        \"status\": \"open\",\n        \"suggestions\": [\n          \"Optional exploration: searching saved notes. This is a suggestion, not scope.\"\n        ],\n        \"title\": \"Keep the exact note and reopen its concepts\"\n      },\n      \"ref\": \"tracker/ideas/reopen-concepts-43fbafa8-6ce7-40a4-8c94-53e454c08ddf.md\",\n      \"sha256\": \"bf781d5e7b2253636c1b40b5c702bbf2d8bc46b803e01a101a891f50cf5253f9\",\n      \"source\": \"---\\nschemaVersion: tracker-idea/v1\\nid: reopen-concepts-43fbafa8-6ce7-40a4-8c94-53e454c08ddf\\ntitle: Keep the exact note and reopen its concepts\\noriginal: Keep my exact note and reopen its concepts next week.\\nexpansion: >-\\n  Preserve the exact note and reopen its concepts next week. Concepts need\\n  stable identities. This captures the intent without scheduling a reminder.\\n\\n\\n  Related work is named Moon Garden; its canonical reference is unknown.\\n  Exploration directions remain suggestions, not scope.\\nconcepts:\\n  - id: exact-text\\n    text: Preserve the note exactly as written.\\n  - id: reopen-concepts\\n    text: Reopen the note's concepts next week.\\n  - id: stable-concept-ids\\n    text: Keep stable concept identities.\\nsuggestions:\\n  - \\\"Optional exploration: searching saved notes. This is a suggestion, not\\n    scope.\\\"\\nrelationships:\\n  - kind: initiative\\n    name: Moon Garden\\nrepository: github.com/example/idea-capture-proof\\nstatus: open\\n---\\n\"\n    }\n  ],\n  \"initiatives\": [],\n  \"ok\": true,\n  \"operation\": \"check\",\n  \"publication\": {\n    \"root\": \"/tmp/idea-capture-proof-rIRClq\",\n    \"rule\": \"repository\",\n    \"store\": \"repository\"\n  },\n  \"rendered\": null,\n  \"schemaVersion\": \"tracker-result/v2\",\n  \"tickets\": [],\n  \"validation\": {\n    \"details\": [\n      \"tracker-idea/v1 validated\"\n    ],\n    \"status\": \"passed\"\n  }\n}\n$ jq -e: delivered tracker-result/v2 succeeded; original, concepts, suggestions and unresolved relationships match request\ntrue\n",
+  "reopen_commands": "argv: /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-01-capture/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/records.ts --help\nexit: 0\nargv: /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-01-capture/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/records.ts list --repository /tmp/idea-capture-proof-rIRClq --ideas\nexit: 0\nargv: /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-01-capture/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/records.ts read --repository /tmp/idea-capture-proof-rIRClq --idea reopen-concepts-43fbafa8-6ce7-40a4-8c94-53e454c08ddf\nexit: 0\nargv: jq -e -s .\\[0\\]\\ as\\ \\$list\\ \\|\\ .\\[1\\]\\ as\\ \\$read\\ \\|\\ \\\"reopen-concepts-43fbafa8-6ce7-40a4-8c94-53e454c08ddf\\\"\\ as\\ \\$id\\ \\|\\ \\(\\$list.ideas\\ \\|\\ map\\(select\\(.id\\ ==\\ \\$id\\)\\)\\)\\ as\\ \\$found\\ \\|\\ \\$read.ideas\\[0\\].record\\ as\\ \\$r\\ \\|\\ \\(\\$list.ok\\ and\\ \\$read.ok\\ and\\ \\$list.schemaVersion\\ ==\\ \\\"tracker-result/v2\\\"\\ and\\ \\$read.schemaVersion\\ ==\\ \\\"tracker-result/v2\\\"\\ and\\ \\$list.validation.status\\ ==\\ \\\"passed\\\"\\ and\\ \\$read.validation.status\\ ==\\ \\\"passed\\\"\\ and\\ \\(\\$found\\ \\|\\ length\\)\\ ==\\ 1\\ and\\ \\$found\\[0\\]\\ ==\\ \\$read.ideas\\[0\\]\\ and\\ \\$r.original\\ ==\\ \\\"Keep\\ my\\ exact\\ note\\ and\\ reopen\\ its\\ concepts\\ next\\ week.\\\"\\ and\\ \\(\\$r.concepts\\ \\|\\ map\\(.id\\)\\)\\ ==\\ \\[\\\"exact-text\\\"\\,\\\"reopen-concepts\\\"\\,\\\"stable-concept-ids\\\"\\]\\ and\\ \\(\\$r.suggestions\\ \\|\\ any\\(test\\(\\\"optional.\\*searching\\ saved\\ notes.\\*suggestion\\,\\ not\\ scope\\\"\\;\\ \\\"i\\\"\\)\\)\\)\\ and\\ \\(\\$r.suggestions\\ \\|\\ all\\(test\\(\\\"conversion\\\"\\;\\ \\\"i\\\"\\)\\ \\|\\ not\\)\\)\\ and\\ \\$r.relationships\\ ==\\ \\[\\{\\\"kind\\\":\\\"initiative\\\"\\,\\\"name\\\":\\\"Moon\\ Garden\\\"\\}\\]\\ and\\ \\$r.status\\ ==\\ \\\"open\\\"\\ and\\ \\(\\$r\\ \\|\\ keys\\ \\|\\ sort\\)\\ ==\\ \\(\\[\\\"concepts\\\"\\,\\\"expansion\\\"\\,\\\"id\\\"\\,\\\"original\\\"\\,\\\"relationships\\\"\\,\\\"repository\\\"\\,\\\"schemaVersion\\\"\\,\\\"status\\\"\\,\\\"suggestions\\\"\\,\\\"title\\\"\\]\\ \\|\\ sort\\)\\ and\\ \\$read.tickets\\ ==\\ \\[\\]\\ and\\ \\$read.initiatives\\ ==\\ \\[\\]\\ and\\ \\$read.changes\\ ==\\ null\\) /tmp/idea-capture-reopen-list.json /tmp/idea-capture-reopen-read.json\nexit: 0\nAssertions: public list and read agree, exact original preserved, ordered stable concept IDs preserved, optional saved-note searching is not conversion scope, Moon Garden survives by name without ref, status open, record key allowlist excludes ticket execution and receipt fields, no tickets/initiatives/changes.\nenv: RESULT_DELIVERY_CONTEXT=/var/home/zenobius/.local/state/result-delivery/runs/e85703c4-d09a-4189-a947-fda2a343d124/context.json\nargv: /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-01-capture/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/records.ts read --repository /tmp/idea-capture-proof-rIRClq --idea reopen-concepts-43fbafa8-6ce7-40a4-8c94-53e454c08ddf --deliver\nexit: 0\n",
+  "shutdown": {
+    "baseline": {
+      "schemaVersion": "muxer-resource-report/v2",
+      "manifest": {
+        "schemaVersion": "muxer-run/v2",
+        "runId": "98fa829f-2f35-445c-86fc-441c623c016a",
+        "muxer": "tern",
+        "agent": "omp",
+        "target": "210453397507",
+        "createdAt": "2026-12-10T19:46:59.202Z",
+        "cwd": "/tmp/idea-capture-proof-rIRClq",
+        "operationId": "98fa829f-2f35-445c-86fc-441c623c016a",
+        "parentRunId": "f1082df3-1213-4bfc-9a7f-3c3e54223164"
+      },
+      "resources": {
+        "schemaVersion": "muxer-resources/v2",
+        "runId": "98fa829f-2f35-445c-86fc-441c623c016a",
+        "observedAt": "2026-12-10T19:58:33.730Z",
+        "processes": [
+          {
+            "pid": 44836,
+            "bootId": "d7aea178-e01e-43fc-8aa3-d8792083de79",
+            "startTicks": "105346",
+            "command": "sh",
+            "parentPid": 5407,
+            "cwd": "/tmp/idea-capture-proof-rIRClq",
+            "state": "stopped"
+          },
+          {
+            "pid": 44959,
+            "bootId": "d7aea178-e01e-43fc-8aa3-d8792083de79",
+            "startTicks": "105365",
+            "command": "bun",
+            "parentPid": 44836,
+            "cwd": "/tmp/idea-capture-proof-rIRClq",
+            "state": "stopped"
+          },
+          {
+            "pid": 44993,
+            "bootId": "d7aea178-e01e-43fc-8aa3-d8792083de79",
+            "startTicks": "105394",
+            "command": "omp",
+            "parentPid": 44836,
+            "cwd": "/tmp/idea-capture-proof-rIRClq",
+            "state": "stopped"
+          }
+        ],
+        "shutdown": "confirmed"
+      }
+    },
+    "capture": {
+      "schemaVersion": "muxer-resource-report/v2",
+      "manifest": {
+        "schemaVersion": "muxer-run/v2",
+        "runId": "8891b8b6-c5ee-412a-a541-3cfc019f06df",
+        "muxer": "tern",
+        "agent": "omp",
+        "target": "223338299395",
+        "createdAt": "2026-12-10T19:53:00.046Z",
+        "cwd": "/tmp/idea-capture-proof-rIRClq",
+        "operationId": "8891b8b6-c5ee-412a-a541-3cfc019f06df",
+        "parentRunId": "f1082df3-1213-4bfc-9a7f-3c3e54223164"
+      },
+      "resources": {
+        "schemaVersion": "muxer-resources/v2",
+        "runId": "8891b8b6-c5ee-412a-a541-3cfc019f06df",
+        "observedAt": "2026-12-10T19:54:54.706Z",
+        "processes": [
+          {
+            "pid": 53301,
+            "bootId": "d7aea178-e01e-43fc-8aa3-d8792083de79",
+            "startTicks": "141429",
+            "command": "sh",
+            "parentPid": 5407,
+            "cwd": "/tmp/idea-capture-proof-rIRClq",
+            "state": "stopped"
+          },
+          {
+            "pid": 53435,
+            "bootId": "d7aea178-e01e-43fc-8aa3-d8792083de79",
+            "startTicks": "141451",
+            "command": "bun",
+            "parentPid": 53301,
+            "cwd": "/tmp/idea-capture-proof-rIRClq",
+            "state": "stopped"
+          },
+          {
+            "pid": 53468,
+            "bootId": "d7aea178-e01e-43fc-8aa3-d8792083de79",
+            "startTicks": "141472",
+            "command": "omp",
+            "parentPid": 53301,
+            "cwd": "/tmp/idea-capture-proof-rIRClq",
+            "state": "stopped"
+          },
+          {
+            "pid": 53911,
+            "bootId": "d7aea178-e01e-43fc-8aa3-d8792083de79",
+            "startTicks": "143288",
+            "command": "mq",
+            "parentPid": 53468,
+            "cwd": "/tmp/idea-capture-proof-rIRClq",
+            "state": "stopped"
+          }
+        ],
+        "shutdown": "confirmed"
+      }
+    },
+    "reopen": {
+      "schemaVersion": "muxer-resource-report/v2",
+      "manifest": {
+        "schemaVersion": "muxer-run/v2",
+        "runId": "e85703c4-d09a-4189-a947-fda2a343d124",
+        "muxer": "tern",
+        "agent": "omp",
+        "target": "236223201283",
+        "createdAt": "2026-12-10T19:55:08.904Z",
+        "cwd": "/tmp/idea-capture-proof-rIRClq",
+        "operationId": "e85703c4-d09a-4189-a947-fda2a343d124",
+        "parentRunId": "f1082df3-1213-4bfc-9a7f-3c3e54223164"
+      },
+      "resources": {
+        "schemaVersion": "muxer-resources/v2",
+        "runId": "e85703c4-d09a-4189-a947-fda2a343d124",
+        "observedAt": "2026-12-10T19:57:05.822Z",
+        "processes": [
+          {
+            "pid": 57452,
+            "bootId": "d7aea178-e01e-43fc-8aa3-d8792083de79",
+            "startTicks": "154316",
+            "command": "sh",
+            "parentPid": 5407,
+            "cwd": "/tmp/idea-capture-proof-rIRClq",
+            "state": "stopped"
+          },
+          {
+            "pid": 57551,
+            "bootId": "d7aea178-e01e-43fc-8aa3-d8792083de79",
+            "startTicks": "154336",
+            "command": "bun",
+            "parentPid": 57452,
+            "cwd": "/tmp/idea-capture-proof-rIRClq",
+            "state": "stopped"
+          },
+          {
+            "pid": 57612,
+            "bootId": "d7aea178-e01e-43fc-8aa3-d8792083de79",
+            "startTicks": "154358",
+            "command": "omp",
+            "parentPid": 57452,
+            "cwd": "/tmp/idea-capture-proof-rIRClq",
+            "state": "stopped"
+          }
+        ],
+        "shutdown": "confirmed"
+      }
+    }
+  }
+}
