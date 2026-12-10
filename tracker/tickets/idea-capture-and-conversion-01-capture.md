@@ -1,13 +1,13 @@
 ---
+schemaVersion: tracker-ticket/v2
 blocked_by: []
 id: idea-capture-and-conversion-01-capture
 parent: idea-capture-and-conversion
-schema: tracker-ticket/v1
 sequence: 1
 title: Capture and reopen an idea
 triage: ready-for-agent
 type: enhancement
-work_status: unclaimed
+work_status: "claimed"
 ---
 
 ## What to build
