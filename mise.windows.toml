@@ -1,6 +1,3 @@
-[dotfiles]
-"~/AppData/Local/mise/config.toml" = { source = "./mise.toml", mode = "symlink" }
-
 # MISE_DATA_DIR moves installs and shims to C:\mise. A mise shim starts its tool
 # with every install bin path on PATH; under %LOCALAPPDATA% that PATH passes the
 # 8191 characters cmd.exe accepts. It is a user variable, not mise config,
