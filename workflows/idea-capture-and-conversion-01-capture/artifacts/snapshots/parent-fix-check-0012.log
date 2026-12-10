@@ -1,0 +1,63 @@
+bun test v1.4.4 (38afee6c8)
+killed 1 dangling process
+
+mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/ideas.test.ts:
+
+# Unhandled error between tests
+-------------------------------
+37 | async function call(f: { repository: string; sharedContextBase: string; root: string }, operation: string, request?: unknown, id = "note") {
+38 |   const args = [operation, "--repository", f.repository, "--shared-context-base", f.sharedContextBase, ...(operation === "list" ? ["--ideas"] : ["--idea", id])];
+39 |   if (request !== undefined) { const file = path.join(f.root, "request.json"); await fs.writeFile(file, JSON.stringify(request)); args.push("--request", file); }
+40 |   const process = spawnSync(cli, args, { encoding: "utf8" });
+41 |   if (process.error) throw process.error;
+42 |   return { exit: process.status, result: JSON.parse(process.stdout) };
+                                                   ^
+SyntaxError: JSON Parse error: Unexpected EOF
+      at call (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-01-capture/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/ideas.test.ts:42:47)
+      at async <anonymous> (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-01-capture/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/ideas.test.ts:86:19)
+-------------------------------
+
+(fail) approved update preserves original, concept identities, unknown metadata, comments and authored body [5016.02ms]
+  ^ this test timed out after 5000ms.
+killed 1 dangling process
+
+# Unhandled error between tests
+-------------------------------
+37 | async function call(f: { repository: string; sharedContextBase: string; root: string }, operation: string, request?: unknown, id = "note") {
+38 |   const args = [operation, "--repository", f.repository, "--shared-context-base", f.sharedContextBase, ...(operation === "list" ? ["--ideas"] : ["--idea", id])];
+39 |   if (request !== undefined) { const file = path.join(f.root, "request.json"); await fs.writeFile(file, JSON.stringify(request)); args.push("--request", file); }
+40 |   const process = spawnSync(cli, args, { encoding: "utf8" });
+41 |   if (process.error) throw process.error;
+42 |   return { exit: process.status, result: JSON.parse(process.stdout) };
+                                                   ^
+SyntaxError: JSON Parse error: Unexpected EOF
+      at call (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-01-capture/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/ideas.test.ts:42:47)
+      at <anonymous> (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-01-capture/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/ideas.test.ts:120:19)
+-------------------------------
+
+(fail) public ambiguous and unmatched relationship corrections reject without changing saved bytes [5006.11ms]
+  ^ this test timed out after 5000ms.
+killed 1 dangling process
+
+# Unhandled error between tests
+-------------------------------
+37 | async function call(f: { repository: string; sharedContextBase: string; root: string }, operation: string, request?: unknown, id = "note") {
+38 |   const args = [operation, "--repository", f.repository, "--shared-context-base", f.sharedContextBase, ...(operation === "list" ? ["--ideas"] : ["--idea", id])];
+39 |   if (request !== undefined) { const file = path.join(f.root, "request.json"); await fs.writeFile(file, JSON.stringify(request)); args.push("--request", file); }
+40 |   const process = spawnSync(cli, args, { encoding: "utf8" });
+41 |   if (process.error) throw process.error;
+42 |   return { exit: process.status, result: JSON.parse(process.stdout) };
+                                                   ^
+SyntaxError: JSON Parse error: Unexpected EOF
+      at call (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-01-capture/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/ideas.test.ts:42:47)
+      at <anonymous> (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-01-capture/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/ideas.test.ts:137:17)
+-------------------------------
+
+(fail) public relationship removal is explicit and additions preserve retained metadata [5010.07ms]
+  ^ this test timed out after 5000ms.
+
+ 8 pass
+ 3 fail
+ 3 errors
+ 130 expect() calls
+Ran 11 tests across 1 file. [32.62s]
