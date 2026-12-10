@@ -47,8 +47,32 @@ export async function buildDependencyForest(roots: string[], loadTicket: LoadTic
   return { roots: [...new Set(roots)], tickets, blockedBy };
 }
 
-export function renderDependencyGraph(graph: DependencyGraph): string {
-  const lines: string[] = [];
+export interface GraphMeta {
+  initiative?: string;
+  epic?: string;
+  spec?: string;
+}
+
+/**
+ * Render a dependency graph as a `worktree-task-dep` fenced report, schema v1.
+ *
+ * The body is a stable feed for downstream renderers (for example a Tern UI
+ * mod) and stays human-scannable:
+ *
+ * - Line 1 is the schema marker `# worktree-task-dep/v1`.
+ * - `# <key>: <value>` header lines follow: `roots`, then any of `initiative`,
+ *   `epic`, and `spec` that the backend supplies. Parsers ignore unknown keys.
+ * - One line per rendered ticket, indented two spaces per depth:
+ *   `<id> | <type> | <title> | <status>[ | blocked-by: <id>, <id>]`.
+ * - `blocked-by` names direct blockers; an absent field means none. Indentation
+ *   mirrors the blocker hierarchy; parsers may rebuild the tree from edges.
+ * - Splitting a line on ` | ` is safe: `field()` replaces `|` with `¦` and
+ *   collapses whitespace in every id, type, title, and status.
+ * - `<status>` is the normalized display status: `WAITING` while any blocker
+ *   is not `COMPLETED`, otherwise the normalized ticket status.
+ */
+export function renderDependencyGraph(graph: DependencyGraph, meta: GraphMeta = {}): string {
+  const rows: string[] = [];
   const emitted = new Set<string>();
   function render(id: string, depth: number): void {
     const ticket = graph.tickets.get(id);
@@ -56,14 +80,23 @@ export function renderDependencyGraph(graph: DependencyGraph): string {
     const blockers = graph.blockedBy.get(id) ?? [];
     const waiting = blockers.some((blocker) => formatStatus(graph.tickets.get(blocker)?.status) !== "COMPLETED");
     const status = waiting ? "WAITING" : formatStatus(ticket.status);
-    const blockerLabel = blockers.length > 0 ? ` · blocked by ${blockers.join(", ")}` : "";
-    lines.push(`${"  ".repeat(depth)}- [${ticket.type}] ${ticket.id} - ${ticket.title}  ${status}${blockerLabel}`);
+    const fields = [field(ticket.id), field(ticket.type), field(ticket.title), field(status)];
+    if (blockers.length > 0) fields.push(`blocked-by: ${blockers.map(field).join(", ")}`);
+    rows.push(`${"  ".repeat(depth)}${fields.join(" | ")}`);
     if (emitted.has(id)) return;
     emitted.add(id);
-    for (const dependency of graph.blockedBy.get(id) ?? []) render(dependency, depth + 1);
+    for (const dependency of blockers) render(dependency, depth + 1);
   }
   for (const root of graph.roots) render(root, 0);
-  return lines.join("\n");
+  const header = ["# worktree-task-dep/v1", `# roots: ${graph.roots.map(field).join(", ")}`];
+  if (meta.initiative) header.push(`# initiative: ${field(meta.initiative)}`);
+  if (meta.epic) header.push(`# epic: ${field(meta.epic)}`);
+  if (meta.spec) header.push(`# spec: ${field(meta.spec)}`);
+  return ["```worktree-task-dep", ...header, ...rows, "```"].join("\n");
+}
+
+function field(value: string): string {
+  return value.replaceAll("|", "¦").replace(/\s+/g, " ").trim();
 }
 
 function formatStatus(status: string | undefined): string {

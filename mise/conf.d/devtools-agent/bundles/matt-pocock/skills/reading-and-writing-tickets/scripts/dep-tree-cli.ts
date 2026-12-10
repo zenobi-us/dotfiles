@@ -7,7 +7,7 @@ import { markdownGraph } from "./dep-tree-markdown.ts";
 import { getJiraIssue, queryJiraIssues, runTwgCli, type JiraIssueRecord } from "./twg-jira.ts";
 
 const cli = new Crust("dep-tree-cli")
-  .meta({ description: "Print typed ticket DAGs from Jira, GitHub, or Markdown." })
+  .meta({ description: "Print typed ticket DAGs as worktree-task-dep fenced reports from Jira, GitHub, or Markdown." })
   .use(helpPlugin())
   .command("markdown", (cmd) => cmd
     .meta({ description: "Build a DAG from configured Markdown stores for a repository." })
@@ -43,7 +43,7 @@ async function jiraGraph(ticketKey: string | undefined, epicKey: string | undefi
   const roots = await jiraEpicChildren(selectedEpic);
   if (roots.length === 0) throw new Error(`Epic ${selectedEpic} has no child tickets.`);
   const graph = await buildDependencyForest(roots, jiraLoadTicket);
-  return renderDependencyGraph(graph);
+  return renderDependencyGraph(graph, { epic: selectedEpic });
 }
 
 async function jiraLoadTicket(key: string): Promise<{ ticket: Ticket; blockedBy: string[] }> {
@@ -81,7 +81,7 @@ async function githubGraph(repository: string, ticketNumber: string | undefined,
     const issue = await githubIssue(repository, number);
     return { ticket: { id: issue.number, title: issue.title, type: issue.type, status: issue.status }, blockedBy: issue.blockedBy };
   });
-  return renderDependencyGraph(graph);
+  return renderDependencyGraph(graph, { spec: selectedSpec });
 }
 
 async function discoverGitHubSpec(repository: string, ticketNumber: string): Promise<string> {

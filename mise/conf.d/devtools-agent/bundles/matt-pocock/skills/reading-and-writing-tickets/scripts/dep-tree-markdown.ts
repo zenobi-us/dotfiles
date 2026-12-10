@@ -94,7 +94,7 @@ export async function markdownGraph(
     if (!found) throw new Error(`initiative ${initiative.id} references ticket ${id}, but that ticket was not found`);
     return found;
   });
-  return renderDependencyGraph(graph);
+  return renderDependencyGraph(graph, { initiative: initiative.id });
 }
 
 function markdownRows(root: string, pattern: string, fields: string): unknown[] {

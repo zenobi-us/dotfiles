@@ -37,4 +37,4 @@ mq --allow-http-import --allow-read="$INITIATIVES_ROOT" --args root "$INITIATIVE
 
 Extract the initiative ID from each returned path matching `<ID>/index.md` relative to the resolved collection. Display the IDs as the available initiatives. Do not use filesystem commands or derive an alternate tracker path. An empty result means no initiative index files were found.
 
-Run the graph command and return its rendered tree. Report errors and coverage limits as given; do not treat missing blocker records as an empty result. The CLI follows direct blocker relationships from the selected initiative/epic/spec roots.
+Run the graph command and return its `worktree-task-dep` fenced block verbatim, including the fence, the `# worktree-task-dep/v1` marker, header lines, and every ticket line exactly as printed. Downstream renderers such as Tern UI mods key on the fence language and schema marker. Report errors and coverage limits as given; do not treat missing blocker records as an empty result. The CLI follows direct blocker relationships from the selected initiative/epic/spec roots.

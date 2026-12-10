@@ -57,14 +57,14 @@ test("initiative DAG matches CLI direct roots and includes transitive blockers o
     const ticket = snapshot.tickets.find(ticket => ticket.id === id)!;
     return { ticket: { id, title: ticket.title, type: "ticket", status: ticket.status }, blockedBy: ticket.blockedBy };
   });
-  expect(graph).toEqual({ text: renderDependencyGraph(expected) });
+  expect(graph).toEqual({ text: renderDependencyGraph(expected, { initiative: snapshot.initiatives[0].id }) });
   expect(graph.text).toContain("Outside blocker");
   expect(graph.text).not.toContain("Expanded child");
   const changed = structuredClone(snapshot);
   changed.tickets[0].title = "Changed blocker";
   expect((await initiativeDag(changed.initiatives[0], changed)).text).toContain("Changed blocker");
   changed.initiatives[0].rootTicketIds = ["T-1", "T-2"];
-  expect((await initiativeDag(changed.initiatives[0], changed)).text.split("\n")[0]).toContain("T-1");
+  expect((await initiativeDag(changed.initiatives[0], changed)).text).toContain("# roots: T-1, T-2");
 });
 
 test("invalid DAGs show canonical errors without an invented diagram", async () => {
@@ -300,11 +300,11 @@ test("DAG uses canonical GitHub types and local work_status before caching", asy
   expect((await initiativeDag(snapshot.initiatives[0], snapshot)).text).toContain("IN PROGRESS");
   snapshot.tickets[0].backend = "github";
   snapshot.tickets[0].fields = { labels: ["wayfinder:research"] };
-  expect((await initiativeDag(snapshot.initiatives[0], snapshot)).text).toContain("[research]");
+  expect((await initiativeDag(snapshot.initiatives[0], snapshot)).text).toContain("| research |");
   snapshot.tickets[0].fields = { labels: ["wayfinder:map"] };
-  expect((await initiativeDag(snapshot.initiatives[0], snapshot)).text).toContain("[map]");
+  expect((await initiativeDag(snapshot.initiatives[0], snapshot)).text).toContain("| map |");
   snapshot.tickets[0].fields = { labels: [] };
-  expect((await initiativeDag(snapshot.initiatives[0], snapshot)).text).toContain("[issue]");
+  expect((await initiativeDag(snapshot.initiatives[0], snapshot)).text).toContain("| issue |");
 });
 
 test("ADR and tracker records with the same numeric ID retain distinct queues, DAG, copies and detail selection", async () => {

@@ -56,7 +56,7 @@ async function fixture(options: { docs?: boolean; mixed?: boolean; customRoots?:
   return { repositoryRoot, sharedBase, ticketsRoot, initiativeRoot };
 }
 
-const expected = "- [task] T-1 - First task  IN PROGRESS · blocked by T-2\n  - [research] T-2 - Prerequisite  COMPLETED";
+const expected = "```worktree-task-dep\n# worktree-task-dep/v1\n# roots: T-1\n# initiative: release\nT-1 | task | First task | IN PROGRESS | blocked-by: T-2\n  T-2 | research | Prerequisite | COMPLETED\n```";
 
 describe("Markdown dependency graphs", () => {
   test("retains default layout and ticket-to-initiative discovery", async () => {
@@ -83,7 +83,7 @@ describe("Markdown dependency graphs", () => {
   test("shows WAITING only while a blocker is not completed", async () => {
     const { repositoryRoot, sharedBase, ticketsRoot } = await fixture();
     await fs.writeFile(path.join(ticketsRoot, "T-2.md"), '---\nid: T-2\ntitle: Prerequisite\ntype: research\nwork_status: claimed\nblocked_by: []\n---\n');
-    expect(await markdownGraph(repositoryRoot, "T-1", undefined, sharedBase)).toBe("- [task] T-1 - First task  WAITING · blocked by T-2\n  - [research] T-2 - Prerequisite  IN PROGRESS");
+    expect(await markdownGraph(repositoryRoot, "T-1", undefined, sharedBase)).toBe("```worktree-task-dep\n# worktree-task-dep/v1\n# roots: T-1\n# initiative: release\nT-1 | task | First task | WAITING | blocked-by: T-2\n  T-2 | research | Prerequisite | IN PROGRESS\n```");
   });
 
   test("rejects invalid layout rather than reading default collections", async () => {

@@ -17,17 +17,17 @@ export function initiativeDag(initiative: InitiativeRecord, snapshot: TrackerSna
     for (const blocker of ticket?.blockedBy ?? []) visit(blocker);
   };
   roots.forEach(visit);
-  const key = JSON.stringify([roots, [...closure].sort(([a], [b]) => a.localeCompare(b)).map(([id, ticket]) =>
+  const key = JSON.stringify([initiative.id, roots, [...closure].sort(([a], [b]) => a.localeCompare(b)).map(([id, ticket]) =>
     [id, ticket?.ticket.title, ticket?.ticket.type, ticket?.ticket.status, ticket?.blockedBy])]);
   const existing = diagrams.get(key);
   if (existing) return existing;
-  const result = renderDag(roots, closure);
+  const result = renderDag(roots, closure, initiative.id);
   diagrams.set(key, result);
   if (diagrams.size > 32) diagrams.delete(diagrams.keys().next().value!);
   return result;
 }
 
-async function renderDag(roots: string[], closure: Map<string, DagRecord | undefined>): Promise<InitiativeDag> {
+async function renderDag(roots: string[], closure: Map<string, DagRecord | undefined>, initiativeId: string): Promise<InitiativeDag> {
   if (!roots.length) return { text: "No direct membership roots recorded." };
   const load = async (id: string) => {
     const ticket = closure.get(id);
@@ -35,7 +35,7 @@ async function renderDag(roots: string[], closure: Map<string, DagRecord | undef
     return ticket;
   };
   try {
-    return { text: renderDependencyGraph(await buildDependencyForest(roots, load)) };
+    return { text: renderDependencyGraph(await buildDependencyForest(roots, load), { initiative: initiativeId }) };
   } catch (error) {
     return { text: "", error: error instanceof Error ? error.message : String(error) };
   }
