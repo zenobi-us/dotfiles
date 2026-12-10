@@ -1,9 +1,16 @@
 [dotfiles]
 "~/AppData/Local/mise/config.toml" = { source = "./mise.toml", mode = "symlink" }
 
+# MISE_DATA_DIR moves installs and shims to C:\mise. A mise shim starts its tool
+# with every install bin path on PATH; under %LOCALAPPDATA% that PATH passes the
+# 8191 characters cmd.exe accepts. It is a user variable, not mise config,
+# because mise resolves its data directory before it reads config.
+# The PATH command has no $ or |, so it runs the same under cmd.exe and PowerShell.
 [bootstrap.hooks.post-dotfiles]
 run = """
 powershell.exe -NoProfile -Command "[Environment]::SetEnvironmentVariable('MISE_GLOBAL_CONFIG_ROOT', '{{ config_root }}', 'User')"
+powershell.exe -NoProfile -Command "[Environment]::SetEnvironmentVariable('MISE_DATA_DIR', 'C:\\mise', 'User')"
+powershell.exe -NoProfile -Command "[Environment]::SetEnvironmentVariable('PATH', ('C:\\mise\\shims' + (';' + [Environment]::GetEnvironmentVariable('PATH', 'User') + ';').Replace(';' + [Environment]::GetFolderPath('LocalApplicationData') + '\\mise\\shims;', ';').Replace(';C:\\mise\\shims;', ';').TrimEnd(';')), 'User')"
 """
 
 [bootstrap.packages]
