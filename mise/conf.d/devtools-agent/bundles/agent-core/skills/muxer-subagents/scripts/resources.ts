@@ -3,10 +3,10 @@
 // Linux reads /proc. macOS and Windows read a whole process-table snapshot.
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { readdir, readFile, readlink, rename, writeFile } from "node:fs/promises";
+import { readdir, readFile, readlink, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { readRun, runSignalPath } from "./signals.ts";
-import { readRecord, validateRecord, assertRunPath } from "./records.ts";
+import { readRecord, replaceFile, validateRecord, assertRunPath } from "./records.ts";
 
 export interface OwnedProcess {
   pid: number;
@@ -282,7 +282,7 @@ async function saveObservation(path: string, runId: string, processes: OwnedProc
   await assertRunPath(path);
   const temporary = `${path}.${process.pid}.tmp`;
   await writeFile(temporary, `${JSON.stringify(observation)}\n`, { mode: 0o600, flag: "wx" });
-  await rename(temporary, path);
+  await replaceFile(temporary, path);
   return observation;
 }
 

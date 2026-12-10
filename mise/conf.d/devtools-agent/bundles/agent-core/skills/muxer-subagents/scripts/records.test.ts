@@ -6,6 +6,7 @@ import { dirname, join } from "node:path";
 import { createRun, readRun, removeRun, runSignalPath, updateRunTarget, writeRunSignal } from "./signals.ts";
 import { observeResources } from "./resources.ts";
 import { readRunEvidence } from "./evidence.ts";
+import { replaceFile } from "./records.ts";
 import { waitForAgent } from "./wait.ts";
 
 let root: string;
@@ -98,4 +99,34 @@ test("a process record cannot claim a different filename identity", async () => 
   await expect(observeResources(run.runId)).rejects.toThrow("identity does not match filename");
   await expect(readRunEvidence(run.runId)).rejects.toThrow("identity does not match filename");
   expect(await bytes(run.runId)).toEqual(before);
+});
+
+test("replaceFile retries a Windows rename that a reader blocks, then succeeds", async () => {
+  const calls: string[] = [];
+  const busy = () => Object.assign(new Error("operation not permitted"), { code: "EPERM" });
+  let failures = 2;
+  await replaceFile("a.tmp", "a.json", {
+    platform: "win32",
+    rename: async (from, to) => { calls.push(`${from}->${to}`); if (failures-- > 0) throw busy(); },
+    sleep: async () => {},
+  });
+  expect(calls).toEqual(["a.tmp->a.json", "a.tmp->a.json", "a.tmp->a.json"]);
+});
+
+test("replaceFile does not retry on POSIX or for other errors", async () => {
+  const busy = Object.assign(new Error("operation not permitted"), { code: "EPERM" });
+  let calls = 0;
+  await expect(replaceFile("a.tmp", "a.json", { platform: "linux", rename: async () => { calls++; throw busy; }, sleep: async () => {} })).rejects.toThrow("not permitted");
+  expect(calls).toBe(1);
+  const missing = Object.assign(new Error("no such file"), { code: "ENOENT" });
+  calls = 0;
+  await expect(replaceFile("a.tmp", "a.json", { platform: "win32", rename: async () => { calls++; throw missing; }, sleep: async () => {} })).rejects.toThrow("no such file");
+  expect(calls).toBe(1);
+});
+
+test("replaceFile gives up after its Windows retry budget", async () => {
+  const busy = Object.assign(new Error("resource busy"), { code: "EBUSY" });
+  let calls = 0;
+  await expect(replaceFile("a.tmp", "a.json", { platform: "win32", rename: async () => { calls++; throw busy; }, sleep: async () => {} })).rejects.toThrow("resource busy");
+  expect(calls).toBeGreaterThan(5);
 });

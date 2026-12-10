@@ -1,7 +1,7 @@
 // Validates muxer-owned records. Historical reads retain original wire fields.
 import Ajv from "ajv@^8.17.1";
 import { constants } from "node:fs";
-import { lstat, open } from "node:fs/promises";
+import { lstat, open, rename } from "node:fs/promises";
 import { dirname, parse, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { loadContracts } from "../../skill-contracts/scripts/contracts.ts";
@@ -70,3 +70,26 @@ export async function readRecord(path: string): Promise<unknown> {
   finally { await file.close(); }
 }
 
+
+// Windows refuses to rename over a file that another process has open, such
+// as a parent reading signal.json while a child replaces it. The reader holds
+// the file only briefly, so a Windows rename retries for about 2.5 seconds.
+const RENAME_RETRY_CODES = new Set(["EPERM", "EACCES", "EBUSY"]);
+const RENAME_ATTEMPTS = 20;
+
+export async function replaceFile(
+  from: string,
+  to: string,
+  options: { platform?: NodeJS.Platform; rename?: (from: string, to: string) => Promise<void>; sleep?: (ms: number) => Promise<void> } = {},
+): Promise<void> {
+  const { platform = process.platform, rename: move = rename, sleep = Bun.sleep } = options;
+  for (let attempt = 1; ; attempt++) {
+    try {
+      return await move(from, to);
+    } catch (error) {
+      const code = error instanceof Error && "code" in error ? String(error.code) : "";
+      if (platform !== "win32" || !RENAME_RETRY_CODES.has(code) || attempt >= RENAME_ATTEMPTS) throw error;
+      await sleep(Math.min(10 * 2 ** (attempt - 1), 200));
+    }
+  }
+}
