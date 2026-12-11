@@ -1,0 +1,48 @@
+{
+  "source_commit": "81c2ea4ae5a8c62978552e457ea7faffe4c9e91f",
+  "source_tree": "773fc24e2edb7bbe4039fa4e17ec7036d583e6fe",
+  "checks": [
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "test",
+        "--timeout",
+        "20000",
+        "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/ideas.test.ts"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-01-capture",
+      "exit_code": 0,
+      "source_commit": "81c2ea4ae5a8c62978552e457ea7faffe4c9e91f",
+      "source_tree": "773fc24e2edb7bbe4039fa4e17ec7036d583e6fe",
+      "ref": "artifacts/snapshots/test-fix-0023.log",
+      "summary": "15 tests passed; 206 assertions; 0 failed."
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "mise/conf.d/devtools-agent/bundles/matt-pocock/node_modules/typescript/bin/tsc",
+        "--noEmit",
+        "-p",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/idea-capture-and-conversion-01-capture/artifacts/snapshots/typecheck-config-implementation-0002.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-01-capture",
+      "exit_code": 0,
+      "source_commit": "81c2ea4ae5a8c62978552e457ea7faffe4c9e91f",
+      "source_tree": "773fc24e2edb7bbe4039fa4e17ec7036d583e6fe",
+      "ref": "artifacts/snapshots/typecheck-fix-0023.log",
+      "summary": "Scoped TypeScript passed."
+    }
+  ],
+  "limits": [
+    "Checks ran after the final source edit and before the commit. No later source edit occurred.",
+    "No broad boundary suite ran; the focused public tests cover unchanged caller interfaces.",
+    "No application services or subagents started. Tool-managed language servers remain untouched.",
+    "No fresh review ran. Historical FAILURE remains bound to 5615efd4f4319ff9799de32d872eea153171ef98."
+  ]
+}

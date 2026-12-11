@@ -72,3 +72,27 @@ Parent verified authoritative fix identity, thirteen referenced file hashes and 
 ## review-0020
 
 Fresh review returned FAILURE on `5615efd4f4319ff9799de32d872eea153171ef98`. Earlier SPEC-1, STD-01 and STD-02 are resolved. Standards has one medium blocker, STD-03; Spec has none. Parent idea check passed 14 tests and 196 assertions with `--timeout 20000`. Reviewer scoped TypeScript passed. Extra boundary run timed out before a summary and is not counted as passing. Full finding remains in the [single review artifact](../artifacts/reviews/review-review-0020.md). [Result](../events/review-0020.yaml), [completion](../events/review-complete-0021.yaml), [snapshot](../artifacts/snapshots/pr-draft-review-0020.md). Source unchanged; reviewer and axis shutdown confirmed.
+
+
+## fix-0023
+
+Source commit: `81c2ea4ae5a8c62978552e457ea7faffe4c9e91f`. Source tree: `773fc24e2edb7bbe4039fa4e17ec7036d583e6fe`. Consumed review-0020 under fix-start-0022. Resolved STD-03 by restricting concept correction writes to text and preserving saved metadata. No unresolved findings in this fix scope. Historical FAILURE remains bound to the previous source; fresh review is pending.
+
+Changed files:
+- mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/ideas.ts
+- mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/ideas.test.ts
+
+Validation: 15 public idea tests passed with 206 assertions; scoped TypeScript passed. New public cases cover null conflicts, nested replacements, new unknown properties, wording corrections, and reordered stable IDs. Existing relationship and public-output tests remain green. No broad boundary suite repeated.
+
+No open questions. No application service or subagent started. Tool-managed language servers remain untouched. Parent owns pane shutdown and workflow/tracker commits. No merge or push ran.
+
+- [Authority](../events/fix-start-0022.yaml)
+- [Fix result](../events/fix-0023.yaml)
+- [Fix snapshot](../artifacts/snapshots/pr-draft-fix-0023.md)
+- [Source-bound validation](../artifacts/snapshots/validation-fix-0023.json)
+- [Idea tests](../artifacts/snapshots/test-fix-0023.log)
+- [Scoped TypeScript](../artifacts/snapshots/typecheck-fix-0023.log)
+
+## fix-complete-0024
+
+Parent verified STD-03 correction on clean commit `81c2ea4ae5a8c62978552e457ea7faffe4c9e91f`. Public regression file passed 15 tests and 206 assertions with `--timeout 20000`; fixer scoped TypeScript passed. Conflicting null/object metadata, new unknown fields and normal wording/order cases are covered. [Check](../artifacts/snapshots/parent-fix-check-0024.log), [completion](../events/fix-complete-0024.yaml), [shutdown](../artifacts/snapshots/fixer-shutdown-0024.json). Fixer closed; managed LSP cleanup pending. Fresh review required.
