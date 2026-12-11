@@ -1,0 +1,69 @@
+{
+  "source_commit": "5615efd4f4319ff9799de32d872eea153171ef98",
+  "source_tree": "cb9bcced9af997b619d006204406e8b4c4a00b4f",
+  "checks": [
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "test",
+        "--timeout",
+        "20000",
+        "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/ideas.test.ts"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-01-capture",
+      "exit_code": 0,
+      "source_commit": "5615efd4f4319ff9799de32d872eea153171ef98",
+      "source_tree": "cb9bcced9af997b619d006204406e8b4c4a00b4f",
+      "summary": "14 tests passed; 196 assertions. Includes public write metadata, read/list non-mutation, human references, and SPEC-1 relationship cases.",
+      "ref": "artifacts/snapshots/test-fix-0017.log"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "test",
+        "--timeout",
+        "20000",
+        "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/records.test.ts",
+        "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/validate-result.test.ts",
+        "mise/conf.d/devtools-agent/bundles/agent-core/skills/result-delivery/scripts/delivery.test.ts"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-01-capture",
+      "exit_code": 0,
+      "source_commit": "5615efd4f4319ff9799de32d872eea153171ef98",
+      "source_tree": "cb9bcced9af997b619d006204406e8b4c4a00b4f",
+      "summary": "82 directly affected boundary tests passed; 436 assertions. Expected negative-fixture mq diagnostics appear in the log.",
+      "ref": "artifacts/snapshots/boundaries-fix-0017.log"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "mise/conf.d/devtools-agent/bundles/matt-pocock/node_modules/typescript/bin/tsc",
+        "--noEmit",
+        "-p",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/idea-capture-and-conversion-01-capture/artifacts/snapshots/typecheck-config-implementation-0002.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-01-capture",
+      "exit_code": 0,
+      "source_commit": "5615efd4f4319ff9799de32d872eea153171ef98",
+      "source_tree": "cb9bcced9af997b619d006204406e8b4c4a00b4f",
+      "summary": "Scoped TypeScript passed with no diagnostics.",
+      "ref": "artifacts/snapshots/typecheck-fix-0017.log"
+    }
+  ],
+  "resources": {
+    "application_services_started": false,
+    "owned_services": [],
+    "harness_managed_language_servers": "Preserved; shutdown belongs to the harness.",
+    "pane": "403726925826",
+    "session": "01a262b7-8c63-746d-ab4a-6c792242a5a1"
+  }
+}

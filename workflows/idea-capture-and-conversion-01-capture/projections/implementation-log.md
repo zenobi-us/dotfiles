@@ -43,3 +43,28 @@ Parent verified the authoritative fix, eight file hashes and clean source. Same 
 ## review-0014
 
 Fresh review returned FAILURE on `a0c482beedddd704c51d5c508b9a0fc9e38dc111`. SPEC-1 is resolved. Standards has two P2 blockers: STD-01 and STD-02. Spec has none. Parent public-operation check passed 11 tests and 136 assertions with `--timeout 20000`. Reviewer scoped TypeScript passed. Full findings stay in the [single review artifact](../artifacts/reviews/review-review-0014.md). [Result](../events/review-0014.yaml), [completion](../events/review-complete-0015.yaml), [current draft](../artifacts/snapshots/pr-draft-review-0014.md). Source unchanged; reviewer closed; managed LSP cleanup pending.
+
+## fix-0017
+
+Source commit: `5615efd4f4319ff9799de32d872eea153171ef98`. Source tree: `cb9bcced9af997b619d006204406e8b4c4a00b4f`.
+Consumed review-0014. Resolved STD-01 and STD-02. Actual changed fields and observed store publication requirements now use the existing tracker result. Shared human presentation receives canonical idea references through references. SPEC-1 relationship operations remain unchanged.
+
+Changed files:
+- mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/ideas.test.ts
+- mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/ideas.ts
+
+Validation: 14 public idea tests passed (196 assertions); 82 caller/result boundary tests passed (436 assertions); scoped TypeScript passed. Checks exercised the final source bytes before commit. No later source edits occurred. No open questions. Current source is pending fresh review; review-0014 FAILURE is historical.
+
+- [Fix authority](../events/fix-start-0016.yaml)
+- [Fix result](../events/fix-0017.yaml)
+- [Fix snapshot](../artifacts/snapshots/pr-draft-fix-0017.md)
+- [Validation commands](../artifacts/snapshots/validation-fix-0017.json)
+- [Idea tests](../artifacts/snapshots/test-fix-0017.log)
+- [Boundary tests](../artifacts/snapshots/boundaries-fix-0017.log)
+- [TypeScript](../artifacts/snapshots/typecheck-fix-0017.log)
+
+No services started. Harness-managed language servers remain untouched. Parent owns pane shutdown. No merge, push, tracker completion, or publication-store commit ran.
+
+## fix-complete-0018
+
+Parent verified authoritative fix identity, thirteen referenced file hashes and exact clean source. Public operations passed 14 tests with 196 assertions using `--timeout 20000`. Fixer caller/result-boundary checks passed 82 tests; scoped TypeScript passed. STD-01 and STD-02 are resolved in this fix scope; fresh independent review is pending. [Parent check](../artifacts/snapshots/parent-fix-check-0018.log), [completion](../events/fix-complete-0018.yaml), [shutdown observation](../artifacts/snapshots/fixer-shutdown-0018.json). Fixer pane closed; tool-managed LSP cleanup remains pending.
