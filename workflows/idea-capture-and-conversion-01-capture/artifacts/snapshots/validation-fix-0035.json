@@ -1,0 +1,38 @@
+[
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "test",
+      "--timeout",
+      "20000",
+      "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/ideas.test.ts"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-01-capture",
+    "exit_code": 0,
+    "source_commit": "976e7a208089f9672b74a16bbc0603df6b09d74a",
+    "source_tree": "2136087ea406a6d4065ab3e58799bde7b1db3223",
+    "summary": "18 passed; 0 failed; 383 assertions. Append, reorder, duplicate matching, occurrence removal, unrelated changes and exact no-op bytes passed.",
+    "ref": "workflows/idea-capture-and-conversion-01-capture/artifacts/snapshots/test-fix-0035.log"
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "mise/conf.d/devtools-agent/bundles/matt-pocock/node_modules/typescript/bin/tsc",
+      "--noEmit",
+      "-p",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/idea-capture-and-conversion-01-capture/artifacts/snapshots/typecheck-config-implementation-0002.json"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-01-capture",
+    "exit_code": 0,
+    "source_commit": "976e7a208089f9672b74a16bbc0603df6b09d74a",
+    "source_tree": "2136087ea406a6d4065ab3e58799bde7b1db3223",
+    "summary": "Scoped TypeScript passed without diagnostics.",
+    "ref": "workflows/idea-capture-and-conversion-01-capture/artifacts/snapshots/typecheck-fix-0035.log"
+  }
+]

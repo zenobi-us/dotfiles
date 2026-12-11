@@ -125,3 +125,17 @@ Parent verified STD-04 correction on clean commit `1493e948121e18729d1fcff3574fd
 ## review-complete-0033
 
 Reviewed clean source `1493e948121e18729d1fcff3574fde25b3067b9b`, tree `ed2cfb3ce73e5be8f1a7c1523a241bf89f3cd676`, against exact base `78485119efb5407f226480b7dc920d7973cd86af`. [review-0032](../events/review-0032.yaml): FAILURE; one Standards P2 blocker, STD-05; no Spec blockers. STD-04 resolved. Full findings only in the [immutable artifact](../artifacts/reviews/review-review-0032.md). Parent rerun: 17 tests and 298 assertions passed. Reviewer scoped TypeScript and six schema tests passed. Twenty-eight artifact hashes verified; source stayed exact/clean. Tracker comment and schema validated. Reviewer pane closed; managed LSP cleanup pending. [Completion](../events/review-complete-0033.yaml), [parent tests](../artifacts/snapshots/parent-review-check-0033.log), [shutdown](../artifacts/snapshots/reviewer-shutdown-0033.json). No source edit, merge or push. Current FAILURE requires an authorized fresh fixer.
+
+## fix-0035
+
+Source commit: `976e7a208089f9672b74a16bbc0603df6b09d74a`. Source tree: `2136087ea406a6d4065ab3e58799bde7b1db3223`. Consumed review-0032 under fix-start-0034. Resolved STD-05 in fix scope. Retained suggestions preserve YAML scalar nodes and comments through append, reorder and removal. Duplicate strings select the first unmatched saved occurrence. Earlier corrections remain intact.
+
+Validation after the final source edit: 18 public tests passed, 383 assertions, --timeout 20000. Scoped TypeScript passed. No application services or nested agents started. Tool-managed language servers remain untouched. Parent owns pane shutdown and workflow commits. Fresh independent review is required.
+
+- [Fix result](../events/fix-0035.yaml)
+- [Snapshot](../artifacts/snapshots/pr-draft-fix-0035.md)
+- [Source-bound validation](../artifacts/snapshots/validation-fix-0035.json)
+
+## fix-complete-0036
+
+Parent verified STD-05 correction on clean committed source `976e7a208089f9672b74a16bbc0603df6b09d74a`, tree `2136087ea406a6d4065ab3e58799bde7b1db3223`. Public rerun passed 18 tests and 383 assertions with --timeout 20000; fixer scoped TypeScript passed. Append, reorder, duplicate occurrence matching/removal, sequence/block/inline comments, unrelated fields and exact no-op bytes are covered. Sixteen file hashes verified before current-view updates. [Fix](../events/fix-0035.yaml), [completion](../events/fix-complete-0036.yaml), [parent tests](../artifacts/snapshots/parent-fix-check-0036.log), [shutdown](../artifacts/snapshots/fixer-shutdown-0036.json). Fixer pane closed; managed LSP cleanup pending. Prior artifacts remain unchanged. No merge or push. Fresh independent review required because source changed.

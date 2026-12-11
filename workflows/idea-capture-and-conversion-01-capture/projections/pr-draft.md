@@ -2,29 +2,27 @@
 
 ## Current state
 
-REVIEW_FAILED on commit `1493e948121e18729d1fcff3574fde25b3067b9b`, tree `ed2cfb3ce73e5be8f1a7c1523a241bf89f3cd676`. Ticket remains claimed. Not merged or pushed. Review base `78485119efb5407f226480b7dc920d7973cd86af`.
+FIXED on commit `976e7a208089f9672b74a16bbc0603df6b09d74a`, tree `2136087ea406a6d4065ab3e58799bde7b1db3223`. Fresh independent review required. Ticket remains claimed. Not merged or pushed.
 
-## Review
+## Correction
 
-[review-0032](../events/review-0032.yaml): FAILURE. Standards has one P2 blocker, STD-05; Spec has none. Full finding and verification requirements remain only in the [immutable review](../artifacts/reviews/review-review-0032.md). [Parent completion](../events/review-complete-0033.yaml). STD-04 is resolved for this source. Next action requires a fresh fixer session authorized for the current finding.
+[fix-0035](../events/fix-0035.yaml) consumed [review-0032](../events/review-0032.yaml) under [fix-start-0034](../events/fix-start-0034.yaml). STD-05 is resolved in this fix scope. Retained suggestion scalar nodes and their sequence keep authored comments during approved list changes. Duplicate strings match saved occurrences in original order. Only additions create nodes. Previous concept, relationship, metadata, selector and public-result protections remain. Full finding content stays in the [immutable review](../artifacts/reviews/review-review-0032.md).
 
 ## Validation
 
-Parent public ideas.test.ts rerun passed 17 tests and 298 assertions with --timeout 20000. Reviewer scoped TypeScript passed; record-schema.test.ts passed 6 tests and 49 assertions. Public no-op, rejection and retained-node probes passed. The separate public suggestion probe reproduced the blocker; its exit zero means probe completion, not acceptance.
+Parent public regression rerun passed 18 tests and 383 assertions with --timeout 20000. Fixer scoped TypeScript passed without diagnostics. Public cases cover sequence/block/inline comments, append, reorder, duplicate values and removal, unrelated field changes, original text, unknown metadata and body. Identical no-op preserves exact bytes and returns null changes/publication. Source remained exact and clean; sixteen referenced file hashes verified before updating current views.
 
-- [Parent test log](../artifacts/snapshots/parent-review-check-0033.log)
-- [Reviewer tests](../artifacts/snapshots/review-review-0032-tests.log)
-- [TypeScript](../artifacts/snapshots/review-review-0032-typecheck.log)
-- [Schema checks](../artifacts/snapshots/review-review-0032-schema.log)
-- [Integrity checks](../artifacts/snapshots/parent-review-integrity-0033.json)
-- [Tracker check](../artifacts/snapshots/tracker-review-check-0033.json)
+- [Parent tests](../artifacts/snapshots/parent-fix-check-0036.log)
+- [Fixer tests](../artifacts/snapshots/test-fix-0035.log)
+- [TypeScript](../artifacts/snapshots/typecheck-fix-0035.log)
+- [Source-bound commands](../artifacts/snapshots/validation-fix-0035.json)
+- [Parent completion](../events/fix-complete-0036.yaml)
+- [Immutable current draft](../artifacts/snapshots/pr-draft-fix-0035.md)
 
 ## Preserved history
 
-[Implementation](../events/implementation-0002.yaml). Corrections: [fix-0011](../events/fix-0011.yaml), [fix-0017](../events/fix-0017.yaml), [fix-0023](../events/fix-0023.yaml), [fix-0029](../events/fix-0029.yaml).
-
-Earlier immutable reviews: [review-0008](../artifacts/reviews/review-review-0008.md), [review-0014](../artifacts/reviews/review-review-0014.md), [review-0020](../artifacts/reviews/review-review-0020.md), [review-0026](../artifacts/reviews/review-review-0026.md). Each verdict covers only its recorded source. Previous correction draft remains [pr-draft-fix-0029](../artifacts/snapshots/pr-draft-fix-0029.md). No artifact or receipt was overwritten.
+[Original implementation](../events/implementation-0002.yaml). Prior fixes: [fix-0011](../events/fix-0011.yaml), [fix-0017](../events/fix-0017.yaml), [fix-0023](../events/fix-0023.yaml), [fix-0029](../events/fix-0029.yaml). Prior immutable reviews: [review-0008](../artifacts/reviews/review-review-0008.md), [review-0014](../artifacts/reviews/review-review-0014.md), [review-0020](../artifacts/reviews/review-review-0020.md), [review-0026](../artifacts/reviews/review-review-0026.md), [review-0032](../artifacts/reviews/review-review-0032.md). Earlier correction draft: [pr-draft-fix-0029](../artifacts/snapshots/pr-draft-fix-0029.md). Earlier verdicts apply only to their recorded source; none accepts this new commit.
 
 ## Resources and limits
 
-Reviewer and owned axis panes closed; delivery verified. Tool-managed TypeScript cleanup remains pending, with [exact observation](../artifacts/snapshots/reviewer-shutdown-0033.json). No owned application service remains. Incomplete unrelated inventory does not establish a global blocker or compatibility proof. Integration must check the combined candidate against its then-current base. Original cross-session capture evidence remains historical; no new live capture session is claimed.
+OMP fixer pane 781684047874 closed. Tool-managed TypeScript cleanup remains pending; [exact observation](../artifacts/snapshots/fixer-shutdown-0036.json). No application service or nested agent started. No new UI or live capture session is claimed. Unrelated inventory and bundle import limits remain out of scope. User changes and unrelated panes remain untouched.
