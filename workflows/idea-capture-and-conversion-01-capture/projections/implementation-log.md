@@ -96,3 +96,7 @@ No open questions. No application service or subagent started. Tool-managed lang
 ## fix-complete-0024
 
 Parent verified STD-03 correction on clean commit `81c2ea4ae5a8c62978552e457ea7faffe4c9e91f`. Public regression file passed 15 tests and 206 assertions with `--timeout 20000`; fixer scoped TypeScript passed. Conflicting null/object metadata, new unknown fields and normal wording/order cases are covered. [Check](../artifacts/snapshots/parent-fix-check-0024.log), [completion](../events/fix-complete-0024.yaml), [shutdown](../artifacts/snapshots/fixer-shutdown-0024.json). Fixer closed; managed LSP cleanup pending. Fresh review required.
+
+## review-0026
+
+Fresh review returned FAILURE on `81c2ea4ae5a8c62978552e457ea7faffe4c9e91f`. All earlier findings are resolved. Standards has one P2 blocker, STD-04; Spec has none. Parent idea test passed 15 cases and 206 assertions. Reviewer scoped TypeScript, 6 schema tests and 4 selected layout tests passed. Public comment-loss reproduction remains blocking. Full finding stays in the [single review artifact](../artifacts/reviews/review-review-0026.md). [Result](../events/review-0026.yaml), [completion](../events/review-complete-0027.yaml), [snapshot](../artifacts/snapshots/pr-draft-review-0026.md). Source unchanged; owned reviewer pane closed; tool-managed LSP cleanup pending.

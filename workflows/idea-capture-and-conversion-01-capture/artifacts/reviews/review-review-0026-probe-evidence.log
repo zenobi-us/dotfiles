@@ -1,0 +1,44 @@
+{
+  "source_commit": "81c2ea4ae5a8c62978552e457ea7faffe4c9e91f",
+  "source_tree": "773fc24e2edb7bbe4039fa4e17ec7036d583e6fe",
+  "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-01-capture",
+  "comment_probe": {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "/tmp/217b0ea0-comment-probe.ts"
+    ],
+    "exit_code": 0,
+    "script": "import { promises as fs } from 'node:fs';\nimport { execFileSync } from 'node:child_process';\nimport os from 'node:os';\nimport path from 'node:path';\nimport { ideaOperation } from '/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-01-capture/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/ideas.ts';\nconst root = await fs.mkdtemp(path.join(os.tmpdir(), 'idea-comment-review-'));\ntry {\n const repository = path.join(root, 'repo'); await fs.mkdir(repository); execFileSync('git', ['init', '-q', repository]); execFileSync('git', ['-C', repository, 'remote', 'add', 'origin', 'https://github.com/review/isolated.git']);\n const options = { repository, sharedContextBase: path.join(root, 'shared') };\n const input = { schemaVersion: 'tracker-idea/v1', id: 'note', title: 'Note', original: 'Keep this.', expansion: 'Keep this.', concepts: [{ id: 'keep', text: 'Keep this', custom: { label: 'saved' } }], suggestions: [], relationships: [] };\n const created: any = await ideaOperation(options, 'create', 'note', input);\n const file = created.ideas[0].path;\n const source = execFileSync('mq', ['--allow-http-import', '--lockfile', '/tmp/217b0ea0-mq.lock', '-I', 'raw', '-F', 'raw', 'import \"github.com/harehare/okf.mq\" | gsub(., \"text: Keep this\", \"text: Keep this # authored intent rationale\") | gsub(., \"label: saved\", \"label: saved # authored metadata rationale\")'], { input: created.ideas[0].source, encoding: 'utf8' });\n execFileSync('mq', ['--allow-http-import', '--lockfile', '/tmp/217b0ea0-mq.lock', '-I', 'raw', '-F', 'raw', '-o', file, 'import \"github.com/harehare/okf.mq\" | .'], { input: source });\n const before: any = await ideaOperation(options, 'read', 'note');\n const result: any = await ideaOperation(options, 'update', 'note', { approved: true, expected_sha256: before.ideas[0].sha256, fields: { concepts: [{ id: 'keep', text: 'Keep exact text' }] } });\n console.log(JSON.stringify({ beforeHasIntentComment: before.ideas[0].source.includes('# authored intent rationale'), beforeHasMetadataComment: before.ideas[0].source.includes('# authored metadata rationale'), afterHasIntentComment: result.ideas[0].source.includes('# authored intent rationale'), afterHasMetadataComment: result.ideas[0].source.includes('# authored metadata rationale'), savedMetadata: result.ideas[0].record.concepts[0].custom, ok: result.ok }));\n} finally { await fs.rm(root, { recursive: true, force: true }); }\n",
+    "observation": {
+      "beforeHasIntentComment": true,
+      "beforeHasMetadataComment": true,
+      "afterHasIntentComment": false,
+      "afterHasMetadataComment": false,
+      "savedMetadata": {
+        "label": "saved"
+      },
+      "ok": true
+    }
+  },
+  "spec_probe": {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "/tmp/spec907-probe.ts"
+    ],
+    "reported_by": "907ace6b-fe91-46f7-8a70-431f87b47ff6",
+    "exit_code": 0,
+    "script": "import { strict as a } from 'node:assert';\nimport { mkdtemp, mkdir, rm, readFile } from 'node:fs/promises';\nimport { spawnSync } from 'node:child_process';\nimport { ideaOperation } from '/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-01-capture/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/ideas.ts';\nconst root = await mkdtemp('/tmp/spec907-');\nfunction run(cmd: string, args: string[]) { const r = spawnSync(cmd, args, { encoding: 'utf8' }); a.equal(r.status, 0, r.stderr); return r.stdout; }\ntry {\n const repository = root + '/repo'; await mkdir(repository); run('git', ['init', '-q', repository]); run('git', ['-C', repository, 'remote', 'add', 'origin', 'https://github.com/review-probes/ideas.git']);\n const o = { repository, sharedContextBase: root + '/shared' };\n const request = { schemaVersion: 'tracker-idea/v1', id: 'probe', title: 'Probe', original: '  exact\\r\\n“sentence”\\t ', expansion: 'Only supplied context.', concepts: [{ id: 'a', text: 'First', custom: { nested: { saved: true } } }, { id: 'b', text: 'Second' }], suggestions: ['Separate'], relationships: [{ kind: 'ticket', name: 'Unresolved', custom: { saved: true } }], unknown: { retained: true } };\n let result: any = await ideaOperation(o, 'create', 'probe', request); let saved = result.ideas[0]; a.equal(saved.record.original, request.original); a.ok(result.changes); a.equal(result.publication.status, 'required');\n async function update(fields: unknown) { const r: any = await ideaOperation(o, 'update', 'probe', { approved: true, expected_sha256: saved.sha256, fields }); saved = r.ideas[0]; return r; }\n for (const custom of [null, { nested: { saved: false } }]) { await update({ concepts: [{ id: 'b', text: 'Reordered', custom }, { id: 'a', text: 'Corrected', custom, submitted: 'ignore' }] }); a.deepEqual(saved.record.concepts, [{ id: 'b', text: 'Reordered' }, { id: 'a', text: 'Corrected', custom: { nested: { saved: true } } }]); }\n await update({ relationships: { update: [{ match: { kind: 'ticket', name: 'Unresolved' }, fields: { name: 'Resolved', ref: 'tracker/tickets/resolved.md' } }], add: [{ kind: 'initiative', name: 'Added' }] } }); a.deepEqual(saved.record.relationships[0].custom, { saved: true });\n const before = saved.source;\n for (const relationships of [\n  { update: [{ match: { kind: 'ticket', name: 'Missing' }, fields: { name: 'bad' } }] },\n  { remove: [{ kind: 'initiative', name: 'Added' }, { kind: 'initiative', name: 'Added' }] },\n ]) { await a.rejects(ideaOperation(o, 'update', 'probe', { approved: true, expected_sha256: saved.sha256, fields: { title: 'Do not write', relationships } })); a.equal(await readFile(saved.path, 'utf8'), before); }\n await update({ relationships: { add: [{ kind: 'initiative', name: 'Added' }] } });\n const ambiguous = saved.source;\n await a.rejects(ideaOperation(o, 'update', 'probe', { approved: true, expected_sha256: saved.sha256, fields: { relationships: { remove: [{ kind: 'initiative', name: 'Added' }] } } })); a.equal(await readFile(saved.path, 'utf8'), ambiguous);\n await update({ relationships: { remove: [{ kind: 'ticket', ref: 'tracker/tickets/resolved.md' }] } }); a.equal(saved.record.relationships.length, 2);\n const noOp = await update({ title: 'Probe' }); a.equal(noOp.changes, null); a.equal(noOp.publication, null);\n for (const operation of ['read', 'check', 'list']) { const r: any = await ideaOperation(o, operation, operation === 'list' ? undefined : 'probe'); a.equal(r.changes, null); a.equal(r.publication, null); a.equal(r.ideas[0].record.original, request.original); a.deepEqual(r.ideas[0].record.unknown, { retained: true }); }\n console.log('PASS: isolated create/read/list/check, exact CRLF sentence, concept metadata attacks/reorder, relationship update/add/remove and no-match/repeated/ambiguous rejection, no-op result reporting.');\n} finally { await rm(root, { recursive: true, force: true }); }\n",
+    "validation": {
+      "command": "mise exec -- bun /tmp/spec907-probe.ts",
+      "details": "Temporary repository without tracker configuration. Exercised create/read/list/check, exact CRLF/whitespace sentence preservation, saved concept metadata under custom:null and nested replacement attempts, submitted unknown metadata rejection by omission, wording/order identity preservation, relationship add/update/remove, no-match/repeated/ambiguous rejection with unchanged record bytes, and no-op change/publication reporting. Temporary records removed.",
+      "name": "Independent isolated review probes",
+      "status": "passed"
+    }
+  }
+}
