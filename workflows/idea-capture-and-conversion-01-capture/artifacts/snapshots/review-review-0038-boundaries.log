@@ -1,0 +1,38 @@
+Source commit 976e7a208089f9672b74a16bbc0603df6b09d74a
+Source tree 2136087ea406a6d4065ab3e58799bde7b1db3223
+Command: mise exec -- bun /tmp/idea-review7/boundary-probe.ts
+Probe source:
+import { spawnSync, execFileSync } from 'node:child_process';
+import { mkdtempSync, writeFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+import assert from 'node:assert/strict';
+const cli = path.join(process.cwd(), 'mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/records.ts');
+const root = mkdtempSync(path.join(tmpdir(), 'review6-boundary-'));
+const run = (op: string, req?: unknown) => { const args = [op, '--repository', root, '--idea', 'edge']; if (req) { writeFileSync(path.join(root, 'request.json'), JSON.stringify(req)); args.push('--request', path.join(root, 'request.json')); } const p = spawnSync(cli, args, { encoding: 'utf8' }); return { exit: p.status, value: JSON.parse(p.stdout) }; };
+try {
+  execFileSync('git', ['init', '-q', root]); execFileSync('git', ['-C', root, 'remote', 'add', 'origin', 'https://github.com/example/review6.git']);
+  const input = { schemaVersion: 'tracker-idea/v1', id: 'edge', title: 'Edge', original: '  Exact\r\nsentence. ', expansion: 'Bounded context.', concepts: [{ id: 'a', text: 'A', custom: { nested: 'saved' } }, { id: 'b', text: 'B' }], relationships: [{ kind: 'ticket', name: 'Known', ref: 'tracker/tickets/known.md', custom: { nested: 'saved' } }, { kind: 'initiative', name: 'Unknown' }], suggestions: [] };
+  assert.equal(run('create', input).exit, 0);
+  let before = run('read').value.ideas[0];
+  const source = before.source.replace('text: A', 'text: A # retained concept').replace('nested: saved', 'nested: saved # retained nested').replace('name: Known', 'name: Known # retained relation') + '\nAuthored body.  \n';
+  execFileSync('mq', ['--allow-http-import', '--lockfile', '/tmp/review6-mq.lock', '-I', 'raw', '-F', 'raw', '-o', before.path, 'import "github.com/harehare/okf.mq" | .'], { input: source });
+  before = run('read').value.ideas[0];
+  for (const fields of [{ concepts: [{ id: 'a', text: 'A', custom: null, injected: 'ignored' }, { id: 'b', text: 'B' }] }, { relationships: { update: [{ match: { kind: 'ticket', ref: 'tracker/tickets/known.md' }, fields: { name: 'Known' } }] } }, { relationships: { add: [], remove: [] } }]) {
+    const result = run('update', { approved: true, expected_sha256: before.sha256, fields }); assert.equal(result.exit, 0); assert.equal(result.value.changes, null); assert.equal(result.value.publication, null); assert.equal(result.value.ideas[0].source, before.source);
+  }
+  console.log('PASS three no-op updates retain exact commented bytes and report no write/publication');
+  for (const fields of [{ relationships: { update: [{ match: { kind: 'ticket', ref: 'tracker/tickets/missing.md' }, fields: { name: 'wrong' } }] }, title: 'Must not save' }, { relationships: { update: [{ match: { kind: 'initiative', name: 'Unknown' }, fields: { name: 'Renamed' } }], remove: [{ kind: 'initiative', name: 'Unknown' }] } }, { concepts: [{ id: 'a', text: 'A' }, { id: 'a', text: 'duplicate' }] }]) {
+    assert.equal(run('update', { approved: true, expected_sha256: before.sha256, fields }).exit, 1); assert.equal(run('read').value.ideas[0].source, before.source);
+  }
+  console.log('PASS unmatched/repeated relationship and duplicate concept selections reject without changing commented bytes');
+  const result = run('update', { approved: true, expected_sha256: before.sha256, fields: { title: 'Retain untouched nodes' } }); assert.equal(result.exit, 0); const after = result.value.ideas[0];
+  for (const comment of ['# retained concept', '# retained nested', '# retained relation']) assert.ok(after.source.includes(comment));
+  assert.ok(after.source.endsWith('Authored body.  \n')); assert.equal(after.record.original, input.original); assert.deepEqual(after.record.concepts, before.record.concepts); assert.deepEqual(after.record.relationships, before.record.relationships);
+  console.log('PASS unrelated scalar update retains unchanged concept/relation comments, metadata, CRLF original and body');
+} finally { rmSync(root, { recursive: true, force: true }); }
+
+Observed result:
+PASS three no-op updates retain exact commented bytes and report no write/publication
+PASS unmatched/repeated relationship and duplicate concept selections reject without changing commented bytes
+PASS unrelated scalar update retains unchanged concept/relation comments, metadata, CRLF original and body
