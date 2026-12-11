@@ -1,0 +1,38 @@
+{
+  "operation": "public create then approved update",
+  "request": {
+    "approved": true,
+    "expected_sha256": "b2876d5a959b5056e43f3809130ab6b177fcd53139dc19b7e9452921dc750c33",
+    "fields": {
+      "concepts": [
+        {
+          "id": "keep",
+          "text": "Retain note",
+          "custom": null
+        }
+      ]
+    }
+  },
+  "before": [
+    {
+      "custom": {
+        "source": "authored"
+      },
+      "id": "keep",
+      "text": "Keep note"
+    }
+  ],
+  "after": [
+    {
+      "custom": null,
+      "id": "keep",
+      "text": "Retain note"
+    }
+  ],
+  "validation": {
+    "details": [
+      "tracker-idea/v1 validated"
+    ],
+    "status": "passed"
+  }
+}

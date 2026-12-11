@@ -2,32 +2,34 @@
 
 ## Current state
 
-FIXED on commit `5615efd4f4319ff9799de32d872eea153171ef98`, tree `cb9bcced9af997b619d006204406e8b4c4a00b4f`. Clean source requires fresh review. Not merged or pushed. Ticket remains claimed.
+REVIEW_FAILED on `5615efd4f4319ff9799de32d872eea153171ef98`, tree `cb9bcced9af997b619d006204406e8b4c4a00b4f`. Source remains clean and unchanged. Not merged or pushed. Ticket remains claimed.
 
 ## Implementation and changed files
 
-Idea writes report actual field changes and publication requirements. Read-only operations and no-op updates report no write changes. Human output uses the existing supported canonical-reference field. Ideas remain a distinct record kind. [Current fix snapshot](../artifacts/snapshots/pr-draft-fix-0017.md) retains changed files and details.
+Capture and public idea operations preserve bounded intent. [Implementation snapshot](../artifacts/snapshots/pr-draft-implementation-0002.md) lists the original scope. [Relationship fix](../artifacts/snapshots/pr-draft-fix-0011.md) and [public result fix](../artifacts/snapshots/pr-draft-fix-0017.md) retain changed-file lists and checks.
 
 ## Validation
 
-Parent public-operation check: 14 passed, 196 assertions, with `--timeout 20000`. Fixer boundary checks: 82 passed, 436 assertions. Scoped TypeScript passed. [Parent log](../artifacts/snapshots/parent-fix-check-0018.log), [boundary log](../artifacts/snapshots/boundaries-fix-0017.log), [TypeScript log](../artifacts/snapshots/typecheck-fix-0017.log).
+Parent idea tests: 14 passed, 196 assertions, with `--timeout 20000`. Reviewer scoped TypeScript passed. Public reproduction confirmed the current metadata defect. Extra boundary run hit its outer 60-second deadline with exit 124 and no final summary; it is not counted as passing. [Parent check](../artifacts/snapshots/parent-review-check-0021.log), [review checks](../artifacts/reviews/review-review-0020-validation.log), [TypeScript](../artifacts/reviews/review-review-0020-typecheck.log), [reproduction](../artifacts/reviews/review-review-0020-metadata-evidence.log), [timed-out boundary run](../artifacts/reviews/review-review-0020-boundaries.log).
 
-## Review and fix history
+## Review history
 
-Original implementation: [implementation-0002](../events/implementation-0002.yaml), [snapshot](../artifacts/snapshots/pr-draft-implementation-0002.md). Initial review launch failed before target creation. [review-0008](../artifacts/reviews/review-review-0008.md) returned FAILURE on old commit 12489cab. [fix-0011](../events/fix-0011.yaml) resolved SPEC-1. [review-0014](../artifacts/reviews/review-review-0014.md) returned FAILURE on a0c482be for STD-01 and STD-02. [fix-0017](../events/fix-0017.yaml) resolves both. Earlier verdicts do not cover current source.
+Initial reviewer launch failed before target creation. [review-0008](../artifacts/reviews/review-review-0008.md) returned FAILURE on 12489cab. Fix-0011 resolved SPEC-1. [review-0014](../artifacts/reviews/review-review-0014.md) returned FAILURE on a0c482be. Fix-0017 resolved STD-01 and STD-02. [Current review](../artifacts/reviews/review-review-0020.md) returns FAILURE on current source: one medium Standards blocker; no Spec blocker. Full findings remain only in their single immutable artifacts.
 
 ## Findings
 
-Resolved in authorized fix scope: STD-01, STD-02. Earlier SPEC-1 correction preserved. No unresolved finding in current fix scope; independent review pending. Full historic findings remain only in their immutable review artifacts.
+Resolved: SPEC-1, STD-01, STD-02. Remaining: STD-03.
 
-## Phase references
+## Receipts
 
-- [Fix authority](../events/fix-start-0016.yaml)
-- [Fix result](../events/fix-0017.yaml)
-- [Fix completion](../events/fix-complete-0018.yaml)
-- [Implementation log](implementation-log.md)
-- [Source-bound validation](../artifacts/snapshots/validation-fix-0017.json)
+- [Implementation](../events/implementation-0002.yaml)
+- [Relationship fix](../events/fix-0011.yaml)
+- [Public-result fix](../events/fix-0017.yaml)
+- [Prior fix completion](../events/fix-complete-0018.yaml)
+- [Current review start](../events/review-start-0019.yaml)
+- [Current review result](../events/review-0020.yaml)
+- [Current review completion](../events/review-complete-0021.yaml)
 
 ## Cleanup and next action
 
-Fixer pane closed. Tool-managed TypeScript processes remain; no application service started. Review current clean source in a fresh session.
+Reviewer and both axis panes closed; owned-process shutdown confirmed. No application service started. Fix the current finding in a fresh session after inspecting source and ownership.

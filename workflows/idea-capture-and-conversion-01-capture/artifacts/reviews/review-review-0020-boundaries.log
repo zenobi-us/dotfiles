@@ -1,0 +1,38 @@
+bun test v1.4.4 (38afee6c8)
+Error: mq::runtime
+
+  × Runtime error: Failed to parse YAML: String("schema"): duplicated key in
+  │ mapping at byte 34 line 2 column 9
+    ╭─[yaml.mq:75:3]
+ 74 │ def yaml_parse(input):
+ 75 │   _yaml_parse(to_string(input))
+    ·   ─────┬─────
+    ·        ╰── error occurred here
+ 76 │ end
+    ╰────
+  help: A runtime error occurred during evaluation.
+
+Error: mq::runtime
+
+  × Runtime error: Failed to read file /tmp/records-migration-bgEX7o/
+  │ repository/records/issues/missing.md: /tmp/records-migration-bgEX7o/
+  │ repository/records/issues/missing.md not found
+   ╭─[:1:39]
+ 1 │ import "github.com/harehare/okf.mq" | read_file(filename)
+   ·                                       ────┬────
+   ·                                           ╰── error occurred here
+   ╰────
+  help: A runtime error occurred during evaluation.
+
+Error: mq::runtime
+
+  × Runtime error: Failed to read file /tmp/records-migration-bgEX7o/
+  │ repository/records/issues/missing.md: /tmp/records-migration-bgEX7o/
+  │ repository/records/issues/missing.md not found
+   ╭─[:1:39]
+ 1 │ import "github.com/harehare/okf.mq" | read_file(filename)
+   ·                                       ────┬────
+   ·                                           ╰── error occurred here
+   ╰────
+  help: A runtime error occurred during evaluation.
+

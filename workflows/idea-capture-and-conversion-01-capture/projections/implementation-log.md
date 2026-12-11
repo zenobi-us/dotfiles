@@ -68,3 +68,7 @@ No services started. Harness-managed language servers remain untouched. Parent o
 ## fix-complete-0018
 
 Parent verified authoritative fix identity, thirteen referenced file hashes and exact clean source. Public operations passed 14 tests with 196 assertions using `--timeout 20000`. Fixer caller/result-boundary checks passed 82 tests; scoped TypeScript passed. STD-01 and STD-02 are resolved in this fix scope; fresh independent review is pending. [Parent check](../artifacts/snapshots/parent-fix-check-0018.log), [completion](../events/fix-complete-0018.yaml), [shutdown observation](../artifacts/snapshots/fixer-shutdown-0018.json). Fixer pane closed; tool-managed LSP cleanup remains pending.
+
+## review-0020
+
+Fresh review returned FAILURE on `5615efd4f4319ff9799de32d872eea153171ef98`. Earlier SPEC-1, STD-01 and STD-02 are resolved. Standards has one medium blocker, STD-03; Spec has none. Parent idea check passed 14 tests and 196 assertions with `--timeout 20000`. Reviewer scoped TypeScript passed. Extra boundary run timed out before a summary and is not counted as passing. Full finding remains in the [single review artifact](../artifacts/reviews/review-review-0020.md). [Result](../events/review-0020.yaml), [completion](../events/review-complete-0021.yaml), [snapshot](../artifacts/snapshots/pr-draft-review-0020.md). Source unchanged; reviewer and axis shutdown confirmed.
