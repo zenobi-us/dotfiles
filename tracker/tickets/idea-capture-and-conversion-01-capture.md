@@ -51,3 +51,5 @@ The user approved this as the first vertical slice. It has no blocking tickets.
 - Review FAILURE at 2026-12-11T00:14:56.753Z. Commit `a0c482beedddd704c51d5c508b9a0fc9e38dc111`; tree `16431496d96f3d4f1ec0d46ae358403df2564d85`. [Review artifact](../../workflows/idea-capture-and-conversion-01-capture/artifacts/reviews/review-review-0014.md).
 
 - Review FAILURE at 2026-12-11T01:48:56.134Z. Commit `5615efd4f4319ff9799de32d872eea153171ef98`; tree `cb9bcced9af997b619d006204406e8b4c4a00b4f`. [Review artifact](../../workflows/idea-capture-and-conversion-01-capture/artifacts/reviews/review-review-0020.md).
+
+- Review FAILURE at 2026-12-11T03:02:20.630Z. Commit `81c2ea4ae5a8c62978552e457ea7faffe4c9e91f`; tree `773fc24e2edb7bbe4039fa4e17ec7036d583e6fe`. [Review artifact](../../workflows/idea-capture-and-conversion-01-capture/artifacts/reviews/review-review-0026.md).
