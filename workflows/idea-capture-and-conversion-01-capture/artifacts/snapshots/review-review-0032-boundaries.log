@@ -1,0 +1,3 @@
+PASS three no-op updates retain exact commented bytes and report no write/publication
+PASS unmatched/repeated relationship and duplicate concept selections reject without changing commented bytes
+PASS unrelated scalar update retains unchanged concept/relation comments, metadata, CRLF original and body
