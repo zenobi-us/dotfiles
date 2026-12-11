@@ -100,3 +100,24 @@ Parent verified STD-03 correction on clean commit `81c2ea4ae5a8c62978552e457ea7f
 ## review-0026
 
 Fresh review returned FAILURE on `81c2ea4ae5a8c62978552e457ea7faffe4c9e91f`. All earlier findings are resolved. Standards has one P2 blocker, STD-04; Spec has none. Parent idea test passed 15 cases and 206 assertions. Reviewer scoped TypeScript, 6 schema tests and 4 selected layout tests passed. Public comment-loss reproduction remains blocking. Full finding stays in the [single review artifact](../artifacts/reviews/review-review-0026.md). [Result](../events/review-0026.yaml), [completion](../events/review-complete-0027.yaml), [snapshot](../artifacts/snapshots/pr-draft-review-0026.md). Source unchanged; owned reviewer pane closed; tool-managed LSP cleanup pending.
+
+## fix-0029
+
+Source commit: `1493e948121e18729d1fcff3574fde25b3067b9b`. Source tree: `ed2cfb3ce73e5be8f1a7c1523a241bf89f3cd676`. Consumed review-0026 under fix-start-0028. Resolved STD-04 in fix scope. Concepts and retained relationships preserve authored YAML nodes and comments. No prior correction changed. Pending fresh independent review.
+
+Changed files:
+- mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/ideas.ts
+- mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/ideas.test.ts
+
+Validation: 17 public tests passed, 298 assertions, --timeout 20000. Scoped TypeScript passed without diagnostics. Checks ran after the final edit. No open questions. No application service started. Tool-managed language servers remain untouched. Parent owns shutdown and workflow/tracker commits.
+
+- [Authority](../events/fix-start-0028.yaml)
+- [Fix result](../events/fix-0029.yaml)
+- [Snapshot](../artifacts/snapshots/pr-draft-fix-0029.md)
+- [Source-bound validation](../artifacts/snapshots/validation-fix-0029.json)
+- [Test log](../artifacts/snapshots/test-fix-0029.log)
+- [TypeScript log](../artifacts/snapshots/typecheck-fix-0029.log)
+
+## fix-complete-0030
+
+Parent verified STD-04 correction on clean commit `1493e948121e18729d1fcff3574fde25b3067b9b`. Public regression file passed 17 tests and 298 assertions with `--timeout 20000`; fixer scoped TypeScript passed. Authored concept text/nested metadata comments, order changes, and retained canonical/unresolved relationship comments during add/update/remove are covered. [Check](../artifacts/snapshots/parent-fix-check-0030.log), [completion](../events/fix-complete-0030.yaml), [shutdown](../artifacts/snapshots/fixer-shutdown-0030.json). Fixer closed; managed LSP cleanup pending. Fresh review required.
