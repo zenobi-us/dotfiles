@@ -1,0 +1,331 @@
+{
+  "axes": [
+    {
+      "run": "0489cd6c-e104-497d-92f4-f7d313878666",
+      "before": {
+        "schemaVersion": "muxer-resource-report/v2",
+        "manifest": {
+          "schemaVersion": "muxer-run/v2",
+          "runId": "0489cd6c-e104-497d-92f4-f7d313878666",
+          "muxer": "tern",
+          "agent": "omp",
+          "target": "369367187458",
+          "createdAt": "2026-12-11T00:10:04.117Z",
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-01-capture",
+          "operationId": "0489cd6c-e104-497d-92f4-f7d313878666",
+          "parentRunId": "8a845d2d-6a29-4a3a-a014-1bdc65edd064"
+        },
+        "resources": {
+          "schemaVersion": "muxer-resources/v2",
+          "runId": "0489cd6c-e104-497d-92f4-f7d313878666",
+          "observedAt": "2026-12-11T00:13:14.958Z",
+          "processes": [
+            {
+              "pid": 225882,
+              "bootId": "d7aea178-e01e-43fc-8aa3-d8792083de79",
+              "startTicks": "1683836",
+              "command": "sh",
+              "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-01-capture",
+              "state": "running"
+            },
+            {
+              "pid": 226083,
+              "bootId": "d7aea178-e01e-43fc-8aa3-d8792083de79",
+              "startTicks": "1683868",
+              "command": "bun",
+              "parentPid": 225882,
+              "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-01-capture",
+              "state": "stopped"
+            },
+            {
+              "pid": 226148,
+              "bootId": "d7aea178-e01e-43fc-8aa3-d8792083de79",
+              "startTicks": "1683892",
+              "command": "omp",
+              "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-01-capture",
+              "state": "running"
+            },
+            {
+              "pid": 228819,
+              "bootId": "d7aea178-e01e-43fc-8aa3-d8792083de79",
+              "startTicks": "1689545",
+              "command": "node",
+              "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-01-capture",
+              "state": "running"
+            },
+            {
+              "pid": 228841,
+              "bootId": "d7aea178-e01e-43fc-8aa3-d8792083de79",
+              "startTicks": "1689552",
+              "command": "node",
+              "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-01-capture",
+              "state": "running"
+            },
+            {
+              "pid": 228843,
+              "bootId": "d7aea178-e01e-43fc-8aa3-d8792083de79",
+              "startTicks": "1689553",
+              "command": "node",
+              "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-01-capture",
+              "state": "running"
+            },
+            {
+              "pid": 228890,
+              "bootId": "d7aea178-e01e-43fc-8aa3-d8792083de79",
+              "startTicks": "1689571",
+              "command": "node",
+              "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-01-capture",
+              "state": "running"
+            }
+          ],
+          "shutdown": "pending"
+        }
+      },
+      "after": {
+        "schemaVersion": "muxer-resource-report/v2",
+        "manifest": {
+          "schemaVersion": "muxer-run/v2",
+          "runId": "0489cd6c-e104-497d-92f4-f7d313878666",
+          "muxer": "tern",
+          "agent": "omp",
+          "target": "369367187458",
+          "createdAt": "2026-12-11T00:10:04.117Z",
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-01-capture",
+          "operationId": "0489cd6c-e104-497d-92f4-f7d313878666",
+          "parentRunId": "8a845d2d-6a29-4a3a-a014-1bdc65edd064"
+        },
+        "resources": {
+          "schemaVersion": "muxer-resources/v2",
+          "runId": "0489cd6c-e104-497d-92f4-f7d313878666",
+          "observedAt": "2026-12-11T00:13:16.919Z",
+          "processes": [
+            {
+              "pid": 225882,
+              "bootId": "d7aea178-e01e-43fc-8aa3-d8792083de79",
+              "startTicks": "1683836",
+              "command": "sh",
+              "parentPid": 5407,
+              "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-01-capture",
+              "state": "stopped"
+            },
+            {
+              "pid": 226083,
+              "bootId": "d7aea178-e01e-43fc-8aa3-d8792083de79",
+              "startTicks": "1683868",
+              "command": "bun",
+              "parentPid": 225882,
+              "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-01-capture",
+              "state": "stopped"
+            },
+            {
+              "pid": 226148,
+              "bootId": "d7aea178-e01e-43fc-8aa3-d8792083de79",
+              "startTicks": "1683892",
+              "command": "omp",
+              "parentPid": 225882,
+              "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-01-capture",
+              "state": "stopped"
+            },
+            {
+              "pid": 228819,
+              "bootId": "d7aea178-e01e-43fc-8aa3-d8792083de79",
+              "startTicks": "1689545",
+              "command": "node",
+              "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-01-capture",
+              "state": "running"
+            },
+            {
+              "pid": 228841,
+              "bootId": "d7aea178-e01e-43fc-8aa3-d8792083de79",
+              "startTicks": "1689552",
+              "command": "node",
+              "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-01-capture",
+              "state": "running"
+            },
+            {
+              "pid": 228843,
+              "bootId": "d7aea178-e01e-43fc-8aa3-d8792083de79",
+              "startTicks": "1689553",
+              "command": "node",
+              "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-01-capture",
+              "state": "running"
+            },
+            {
+              "pid": 228890,
+              "bootId": "d7aea178-e01e-43fc-8aa3-d8792083de79",
+              "startTicks": "1689571",
+              "command": "node",
+              "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-01-capture",
+              "state": "running"
+            }
+          ],
+          "shutdown": "pending"
+        }
+      }
+    },
+    {
+      "run": "b20cf00b-ac6c-49b6-a711-76fb45f01a99",
+      "before": {
+        "schemaVersion": "muxer-resource-report/v2",
+        "manifest": {
+          "schemaVersion": "muxer-run/v2",
+          "runId": "b20cf00b-ac6c-49b6-a711-76fb45f01a99",
+          "muxer": "tern",
+          "agent": "omp",
+          "target": "365072220162",
+          "createdAt": "2026-12-11T00:10:04.117Z",
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-01-capture",
+          "operationId": "b20cf00b-ac6c-49b6-a711-76fb45f01a99",
+          "parentRunId": "8a845d2d-6a29-4a3a-a014-1bdc65edd064"
+        },
+        "resources": {
+          "schemaVersion": "muxer-resources/v2",
+          "runId": "b20cf00b-ac6c-49b6-a711-76fb45f01a99",
+          "observedAt": "2026-12-11T00:13:16.124Z",
+          "processes": [
+            {
+              "pid": 225881,
+              "bootId": "d7aea178-e01e-43fc-8aa3-d8792083de79",
+              "startTicks": "1683836",
+              "command": "sh",
+              "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-01-capture",
+              "state": "running"
+            },
+            {
+              "pid": 226084,
+              "bootId": "d7aea178-e01e-43fc-8aa3-d8792083de79",
+              "startTicks": "1683868",
+              "command": "bun",
+              "parentPid": 225881,
+              "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-01-capture",
+              "state": "stopped"
+            },
+            {
+              "pid": 226165,
+              "bootId": "d7aea178-e01e-43fc-8aa3-d8792083de79",
+              "startTicks": "1683892",
+              "command": "omp",
+              "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-01-capture",
+              "state": "running"
+            },
+            {
+              "pid": 231133,
+              "bootId": "d7aea178-e01e-43fc-8aa3-d8792083de79",
+              "startTicks": "1693256",
+              "command": "node",
+              "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-01-capture",
+              "state": "running"
+            },
+            {
+              "pid": 231146,
+              "bootId": "d7aea178-e01e-43fc-8aa3-d8792083de79",
+              "startTicks": "1693264",
+              "command": "node",
+              "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-01-capture",
+              "state": "running"
+            },
+            {
+              "pid": 231147,
+              "bootId": "d7aea178-e01e-43fc-8aa3-d8792083de79",
+              "startTicks": "1693264",
+              "command": "node",
+              "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-01-capture",
+              "state": "running"
+            },
+            {
+              "pid": 231160,
+              "bootId": "d7aea178-e01e-43fc-8aa3-d8792083de79",
+              "startTicks": "1693282",
+              "command": "node",
+              "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-01-capture",
+              "state": "running"
+            }
+          ],
+          "shutdown": "pending"
+        }
+      },
+      "after": {
+        "schemaVersion": "muxer-resource-report/v2",
+        "manifest": {
+          "schemaVersion": "muxer-run/v2",
+          "runId": "b20cf00b-ac6c-49b6-a711-76fb45f01a99",
+          "muxer": "tern",
+          "agent": "omp",
+          "target": "365072220162",
+          "createdAt": "2026-12-11T00:10:04.117Z",
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-01-capture",
+          "operationId": "b20cf00b-ac6c-49b6-a711-76fb45f01a99",
+          "parentRunId": "8a845d2d-6a29-4a3a-a014-1bdc65edd064"
+        },
+        "resources": {
+          "schemaVersion": "muxer-resources/v2",
+          "runId": "b20cf00b-ac6c-49b6-a711-76fb45f01a99",
+          "observedAt": "2026-12-11T00:13:17.610Z",
+          "processes": [
+            {
+              "pid": 225881,
+              "bootId": "d7aea178-e01e-43fc-8aa3-d8792083de79",
+              "startTicks": "1683836",
+              "command": "sh",
+              "parentPid": 5407,
+              "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-01-capture",
+              "state": "stopped"
+            },
+            {
+              "pid": 226084,
+              "bootId": "d7aea178-e01e-43fc-8aa3-d8792083de79",
+              "startTicks": "1683868",
+              "command": "bun",
+              "parentPid": 225881,
+              "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-01-capture",
+              "state": "stopped"
+            },
+            {
+              "pid": 226165,
+              "bootId": "d7aea178-e01e-43fc-8aa3-d8792083de79",
+              "startTicks": "1683892",
+              "command": "omp",
+              "parentPid": 225881,
+              "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-01-capture",
+              "state": "stopped"
+            },
+            {
+              "pid": 231133,
+              "bootId": "d7aea178-e01e-43fc-8aa3-d8792083de79",
+              "startTicks": "1693256",
+              "command": "node",
+              "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-01-capture",
+              "state": "running"
+            },
+            {
+              "pid": 231146,
+              "bootId": "d7aea178-e01e-43fc-8aa3-d8792083de79",
+              "startTicks": "1693264",
+              "command": "node",
+              "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-01-capture",
+              "state": "running"
+            },
+            {
+              "pid": 231147,
+              "bootId": "d7aea178-e01e-43fc-8aa3-d8792083de79",
+              "startTicks": "1693264",
+              "command": "node",
+              "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-01-capture",
+              "state": "running"
+            },
+            {
+              "pid": 231160,
+              "bootId": "d7aea178-e01e-43fc-8aa3-d8792083de79",
+              "startTicks": "1693282",
+              "command": "node",
+              "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-01-capture",
+              "state": "running"
+            }
+          ],
+          "shutdown": "pending"
+        }
+      }
+    }
+  ],
+  "limits": "Owned axis panes closed. Agent and shell processes stopped. Harness-managed LSP node processes remain live and were preserved. No application service started. Parent owns reviewer pane closure."
+}

@@ -39,3 +39,7 @@ Validation: 11 public-operation tests passed with 136 assertions. Scoped TypeScr
 ## fix-complete-0012
 
 Parent verified the authoritative fix, eight file hashes and clean source. Same public regression cases passed with an explicit 20-second per-test limit: 11 passed, 136 assertions. Default 5-second limit timed out in three CLI-heavy cases. [Failed timing attempt](../artifacts/snapshots/parent-fix-check-0012.log), [passing run](../artifacts/snapshots/parent-fix-check-timeout-0012.log), [completion receipt](../events/fix-complete-0012.yaml). Fixer pane closed; tool-managed LSP cleanup remains pending.
+
+## review-0014
+
+Fresh review returned FAILURE on `a0c482beedddd704c51d5c508b9a0fc9e38dc111`. SPEC-1 is resolved. Standards has two P2 blockers: STD-01 and STD-02. Spec has none. Parent public-operation check passed 11 tests and 136 assertions with `--timeout 20000`. Reviewer scoped TypeScript passed. Full findings stay in the [single review artifact](../artifacts/reviews/review-review-0014.md). [Result](../events/review-0014.yaml), [completion](../events/review-complete-0015.yaml), [current draft](../artifacts/snapshots/pr-draft-review-0014.md). Source unchanged; reviewer closed; managed LSP cleanup pending.
