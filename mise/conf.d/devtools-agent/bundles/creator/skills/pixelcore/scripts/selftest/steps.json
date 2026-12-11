@@ -1,0 +1,36 @@
+{
+  "width": 960,
+  "height": 540,
+  "vars": { "out": "selftest-out", "page": "scripts/selftest/webgl2.html" },
+  "steps": [
+    { "log": "harness self-test: WebGL2, keyboard, mouse, screenshots, perf" },
+    { "goto": "{{page}}" },
+    { "waitFor": "window.__selftest && window.__selftest.ok", "timeout": 8000 },
+    { "eval": "({ title: document.title, renderer: __selftest.renderer, floatFbo: __selftest.floatFbo, fbo: __selftest.fboFormat, size: [innerWidth, innerHeight] })" },
+    { "shot": "{{out}}/01_start.png" },
+
+    { "key": "ArrowRight", "action": "down" },
+    { "wait": 400 },
+    { "eval": "({ held: __selftest.keys.ArrowRight, x: +__selftest.pos.x.toFixed(3) })" },
+    { "shotSeq": { "prefix": "{{out}}/seq_", "count": 6, "everyMs": 100 } },
+    { "key": "ArrowRight", "action": "up" },
+    { "key": "ArrowUp", "action": "press", "ms": 300 },
+    { "key": "Space", "action": "press", "ms": 60 },
+    { "key": "a", "action": "press", "ms": 60 },
+    { "key": "Shift", "action": "down" },
+    { "key": "KeyZ", "action": "press", "ms": 40 },
+    { "key": "Shift", "action": "up" },
+    { "key": "Enter" },
+    { "key": "Escape" },
+    { "mouse": { "action": "move", "x": 480, "y": 270 } },
+    { "mouse": { "action": "click", "x": 500, "y": 300 } },
+    { "wait": 250 },
+    { "eval": "({ pos: [+__selftest.pos.x.toFixed(2), +__selftest.pos.y.toFixed(2)], mouse: __selftest.mouse, keys: __selftest.keyLog.join(' ') })" },
+    { "eval": "if (!(__selftest.pos.x > 0.3 && __selftest.pos.y > 0.15 && __selftest.mouse.clicks === 1)) throw new Error('input did not reach the page'); 'input ok'" },
+    { "shot": "{{out}}/02_after_input.png" },
+
+    { "evalToFile": { "expr": "__selftest.snapshot()", "out": "{{out}}/03_canvas_toDataURL.png" } },
+    { "evalToFile": { "expr": "JSON.stringify(window.__px.stats(), null, 2)", "out": "{{out}}/stats.json" } },
+    { "perf": { "seconds": 3 } }
+  ]
+}

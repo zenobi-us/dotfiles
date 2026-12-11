@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>selftest: starting</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #0b0d14; overflow: hidden; }
+  canvas { display: block; width: 100vw; height: 100vh; image-rendering: pixelated; }
+  #hud { position: fixed; left: 8px; top: 8px; font: 12px/1.45 ui-monospace, Menlo, monospace; color: #dfe6f0;
+         background: rgba(0, 0, 0, .55); padding: 6px 8px; white-space: pre; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="hud">selftest starting...</div>
+<script>
+// WebGL2 self-test for scripts/selftest.mjs: creates a WebGL2 context, checks EXT_color_buffer_float,
+// renders an animated triangle into a low-res (320x180) FBO and upscales it with nearest filtering.
+// Results: window.__selftest, document.title ("selftest OK | <renderer> | rAF xx.xHz"), console.
+// Arrow keys / WASD move the triangle (used to verify synthetic key input).
+(() => {
+  const st = window.__selftest = {
+    ok: false, stage: 'init', error: null, renderer: null, vendor: null, version: null, floatFbo: false, fboFormat: null,
+    frames: 0, rafHz: 0, keys: {}, keyLog: [], mouse: { x: 0, y: 0, down: false, clicks: 0 }, pos: { x: 0, y: 0 },
+    centerPixel: null, lowRes: [320, 180],
+  };
+  const hud = document.getElementById('hud');
+  const canvas = document.getElementById('c');
+  const fail = (msg) => { st.error = msg; st.stage = 'failed'; document.title = 'selftest FAIL: ' + msg; hud.textContent = 'FAIL: ' + msg; console.error('selftest FAIL: ' + msg); };
+
+  addEventListener('keydown', (e) => { st.keys[e.code] = true; st.keyLog.push(`down:${e.code}:${e.key}:${e.keyCode}`); if (e.code.startsWith('Arrow') || e.code === 'Space') e.preventDefault(); });
+  addEventListener('keyup', (e) => { st.keys[e.code] = false; st.keyLog.push(`up:${e.code}:${e.key}:${e.keyCode}`); });
+  addEventListener('mousemove', (e) => { st.mouse.x = e.clientX; st.mouse.y = e.clientY; });
+  addEventListener('mousedown', () => { st.mouse.down = true; });
+  addEventListener('mouseup', () => { st.mouse.down = false; });
+  addEventListener('click', () => { st.mouse.clicks++; });
+
+  const gl = canvas.getContext('webgl2', { antialias: false, alpha: false, powerPreference: 'high-performance' });
+  if (!gl) return fail('no WebGL2 context');
+  const dbg = gl.getExtension('WEBGL_debug_renderer_info');
+  st.renderer = dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER);
+  st.vendor = dbg ? gl.getParameter(dbg.UNMASKED_VENDOR_WEBGL) : gl.getParameter(gl.VENDOR);
+  st.version = gl.getParameter(gl.VERSION);
+  st.maxTextureSize = gl.getParameter(gl.MAX_TEXTURE_SIZE);
+  st.floatFbo = !!gl.getExtension('EXT_color_buffer_float');
+  st.floatLinear = !!gl.getExtension('OES_texture_float_linear');
+
+  function program(vs, fs) {
+    const p = gl.createProgram();
+    for (const [type, src] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) {
+      const s = gl.createShader(type);
+      gl.shaderSource(s, src); gl.compileShader(s);
+      if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error('shader: ' + gl.getShaderInfoLog(s));
+      gl.attachShader(p, s);
+    }
+    gl.linkProgram(p);
+    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error('link: ' + gl.getProgramInfoLog(p));
+    return p;
+  }
+
+  let scene, tri, blitp, fbo, tex, vao, triVao;
+  const [LW, LH] = st.lowRes;
+  try {
+    // background: checker + gradient, drawn with a fullscreen triangle
+    scene = program(`#version 300 es
+      out vec2 uv; void main(){ vec2 p = vec2((gl_VertexID << 1) & 2, gl_VertexID & 2); uv = p; gl_Position = vec4(p * 2.0 - 1.0, 0.0, 1.0); }`,
+      `#version 300 es
+      precision highp float; in vec2 uv; out vec4 o; uniform float t;
+      void main(){ vec2 px = floor(uv * vec2(${LW}.0, ${LH}.0)); float c = mod(floor(px.x / 10.0) + floor(px.y / 10.0), 2.0);
+        vec3 a = mix(vec3(0.06, 0.08, 0.14), vec3(0.10, 0.14, 0.22), c);
+        a += 0.10 * vec3(uv.x, 0.5 + 0.5 * sin(t + uv.y * 6.0), 1.0 - uv.x);
+        o = vec4(a * 1.5, 1.0); }`);
+    tri = program(`#version 300 es
+      layout(location = 0) in vec2 pos; layout(location = 1) in vec3 col; uniform float ang; uniform vec2 off; out vec3 vc;
+      void main(){ float c = cos(ang), s = sin(ang); vec2 p = vec2(pos.x * c - pos.y * s, pos.x * s + pos.y * c);
+        p.x *= ${LH}.0 / ${LW}.0; vc = col; gl_Position = vec4(p + off, 0.0, 1.0); }`,
+      `#version 300 es
+      precision highp float; in vec3 vc; out vec4 o; void main(){ o = vec4(vc * 2.0, 1.0); }`); // HDR values > 1 exercise the float target
+    blitp = program(`#version 300 es
+      out vec2 uv; void main(){ vec2 p = vec2((gl_VertexID << 1) & 2, gl_VertexID & 2); uv = p; gl_Position = vec4(p * 2.0 - 1.0, 0.0, 1.0); }`,
+      `#version 300 es
+      precision highp float; in vec2 uv; out vec4 o; uniform sampler2D src;
+      void main(){ vec3 c = texture(src, uv).rgb; c = c / (1.0 + c); o = vec4(pow(c, vec3(1.0 / 2.2)), 1.0); }`); // tonemap + gamma
+
+    vao = gl.createVertexArray();
+    triVao = gl.createVertexArray();
+    gl.bindVertexArray(triVao);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([
+      0.0, 0.62, 1.0, 0.25, 0.2,
+      -0.54, -0.31, 0.2, 1.0, 0.3,
+      0.54, -0.31, 0.25, 0.4, 1.0,
+    ]), gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 20, 0);
+    gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 3, gl.FLOAT, false, 20, 8);
+    gl.bindVertexArray(null);
+
+    tex = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, tex);
+    if (st.floatFbo) { gl.texStorage2D(gl.TEXTURE_2D, 1, gl.RGBA16F, LW, LH); st.fboFormat = 'RGBA16F'; }
+    else { gl.texStorage2D(gl.TEXTURE_2D, 1, gl.RGBA8, LW, LH); st.fboFormat = 'RGBA8'; }
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    fbo = gl.createFramebuffer();
+    gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
+    gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex, 0);
+    const status = gl.checkFramebufferStatus(gl.FRAMEBUFFER);
+    if (status !== gl.FRAMEBUFFER_COMPLETE) throw new Error('FBO incomplete 0x' + status.toString(16) + ' (' + st.fboFormat + ')');
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+  } catch (e) {
+    return fail(e.message);
+  }
+
+  const uT = gl.getUniformLocation(scene, 't'), uAng = gl.getUniformLocation(tri, 'ang'), uOff = gl.getUniformLocation(tri, 'off');
+  let drawCalls = 0, lastSec = -1;
+  function render(tSec) {
+    if (canvas.width !== innerWidth || canvas.height !== innerHeight) { canvas.width = innerWidth; canvas.height = innerHeight; }
+    // the step follows TIME, not frames (0.72 units a second = 0.012 a frame at 60 Hz): a display at 30 Hz (energy
+    // saver, a loaded machine) moves the mark as far in the same half second, so the input check holds there too
+    const dt = lastSec < 0 ? 1 / 60 : Math.min(0.1, Math.max(0, tSec - lastSec)); lastSec = tSec;
+    const k = st.keys, sp = 0.72 * dt;
+    if (k.ArrowLeft || k.KeyA) st.pos.x -= sp;
+    if (k.ArrowRight || k.KeyD) st.pos.x += sp;
+    if (k.ArrowUp || k.KeyW) st.pos.y += sp;
+    if (k.ArrowDown || k.KeyS) st.pos.y -= sp;
+    drawCalls = 0;
+    gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
+    gl.viewport(0, 0, LW, LH);
+    gl.useProgram(scene); gl.uniform1f(uT, tSec); gl.bindVertexArray(vao); gl.drawArrays(gl.TRIANGLES, 0, 3); drawCalls++;
+    gl.useProgram(tri); gl.uniform1f(uAng, tSec * 1.3); gl.uniform2f(uOff, st.pos.x, st.pos.y);
+    gl.bindVertexArray(triVao); gl.drawArrays(gl.TRIANGLES, 0, 3); drawCalls++;
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    gl.useProgram(blitp); gl.bindTexture(gl.TEXTURE_2D, tex); gl.bindVertexArray(vao); gl.drawArrays(gl.TRIANGLES, 0, 3); drawCalls++;
+  }
+
+  // Render + read back synchronously (toDataURL on a WebGL canvas only works in the same task as the draw).
+  st.snapshot = () => { render(performance.now() / 1000); return canvas.toDataURL('image/png'); };
+
+  let hzT0 = 0, hzN = 0, lastHud = 0;
+  function frame(tMs) {
+    try {
+      render(tMs / 1000);
+    } catch (e) { return fail(e.message); }
+    st.frames++;
+    if (st.frames === 1) {
+      const px = new Uint8Array(4);
+      gl.readPixels(canvas.width >> 1, canvas.height >> 1, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px);
+      st.centerPixel = Array.from(px);
+      const err = gl.getError();
+      if (err) return fail('GL error 0x' + err.toString(16));
+      if (px[0] + px[1] + px[2] === 0) return fail('rendered frame is black');
+      st.stage = 'rendering';
+      console.log(`selftest: WebGL2 ok | ${st.renderer} | ${st.version} | EXT_color_buffer_float=${st.floatFbo} | FBO ${st.fboFormat} ${LW}x${LH}`);
+    }
+    if (!hzT0) { hzT0 = tMs; hzN = 0; } else hzN++;
+    if (tMs - hzT0 >= 500 && hzN > 0) {
+      st.rafHz = +(hzN * 1000 / (tMs - hzT0)).toFixed(1); hzT0 = tMs; hzN = 0;
+      if (!st.ok) { st.ok = true; st.stage = 'ok'; console.log(`selftest: OK rAF ${st.rafHz}Hz`); }
+      document.title = `selftest OK | ${st.renderer} | rAF ${st.rafHz}Hz`;
+    }
+    if (tMs - lastHud > 200) {
+      lastHud = tMs;
+      const held = Object.keys(st.keys).filter((c) => st.keys[c]).join(' ') || '-';
+      hud.textContent = `selftest ${st.ok ? 'OK' : '...'}  frame ${st.frames}  rAF ${st.rafHz}Hz\n${st.renderer}\n${st.version}  float FBO: ${st.floatFbo} (${st.fboFormat})\ncanvas ${canvas.width}x${canvas.height}  low-res ${LW}x${LH}\nkeys: ${held}   pos ${st.pos.x.toFixed(2)}, ${st.pos.y.toFixed(2)}\nmouse ${st.mouse.x},${st.mouse.y} clicks ${st.mouse.clicks}`;
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+
+  // Page-contract stats hook: the harness "perf" step includes its return value.
+  window.__px = { stats: () => ({ frames: st.frames, rafHz: st.rafHz, drawCalls, renderer: st.renderer, lowRes: st.lowRes }) };
+})();
+</script>
+</body>
+</html>

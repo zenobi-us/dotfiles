@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>pixelcore fixture</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+  canvas { position: absolute; image-rendering: pixelated; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script type="module">
+// @ts-check
+// Fixture page for the pixelcore scripts: a tiny layered WebGL2 scene that implements the page contract
+// (window.__px) without the engine, so shot / record / rigid / selftest can be proven on their own.
+//
+// URL params: size=WxH (default 320x180), seed, paused=1, t=<sec>, cam=x,y, view=<name>, nohud=1, scale=n,
+//             bad=1  -> a deliberately SCREEN-anchored light on the background layers (rigid.mjs must fail it)
+//             nobloom=1 -> start with the bloom pass off
+// Views: final, depth (grey = 1 - z, empty/sky = dark magenta 102,0,102), albedo, light, emissive.
+// Every background term is a function of the pixel's own layer position (lx = x + floor(cam.x * parallax)),
+// except the bad=1 light. Deterministic: integer hashes, fixed 1/60 s tick.
+
+const q = new URLSearchParams(location.search);
+const [W, H] = (q.get('size') || '320x180').split('x').map(Number);
+const SEED = Number(q.get('seed') || 1) >>> 0;
+const BAD = q.get('bad') === '1';
+
+/** layer table, near -> far (index = shader layer id) */
+const LAYERS = [
+  { name: 'near', z: 0.10, parallax: 1.25 },
+  { name: 'actor', z: 0.40, parallax: 1 },
+  { name: 'surface', z: 0.45, parallax: 1 },
+  { name: 'bg1', z: 0.68, parallax: 0.75 },
+  { name: 'bg2', z: 0.80, parallax: 0.5 },
+  { name: 'bg3', z: 0.92, parallax: 0.25 },
+  { name: 'sky', z: 1.0, parallax: 0.1 },
+];
+const VIEWS = { final: 0, depth: 1, albedo: 2, light: 3, emissive: 4 };
+
+const canvas = /** @type {HTMLCanvasElement} */ (document.getElementById('c'));
+canvas.width = W; canvas.height = H;
+const gl = /** @type {WebGL2RenderingContext} */ (canvas.getContext('webgl2', { antialias: false, alpha: false, preserveDrawingBuffer: false }));
+if (!gl) throw new Error('fixture: no WebGL2');
+
+const VS = `#version 300 es
+void main() { vec2 p = vec2(float((gl_VertexID << 1) & 2), float(gl_VertexID & 2)); gl_Position = vec4(p * 2.0 - 1.0, 0.0, 1.0); }`;
+const FS = `#version 300 es
+precision highp float; precision highp int;
+uniform ivec2 uSize; uniform ivec2 uCam; uniform int uView; uniform int uBad; uniform int uBloom; uniform int uHud;
+uniform vec2 uActor; uniform uint uSeed; uniform float uZ[7]; uniform float uPar[7]; uniform int uFlipY;
+out vec4 o;
+uint hsh(uint x) { x ^= x >> 16; x *= 0x7feb352du; x ^= x >> 15; x *= 0x846ca68bu; x ^= x >> 16; return x; }
+float h2(int x, int y, uint s) { return float(hsh(uint(x) * 73856093u ^ uint(y) * 19349663u ^ hsh(s)) & 0xffffu) / 65535.0; }
+int fdiv(int a, int b) { return int(floor(float(a) / float(b))); }
+int fmod_(int a, int b) { return a - b * fdiv(a, b); }
+void main() {
+  ivec2 p = ivec2(gl_FragCoord.xy);
+  if (uFlipY == 1) p.y = uSize.y - 1 - p.y;
+  float Hf = float(uSize.y);
+  int layer = 6; ivec2 l = p;
+  vec3 alb = vec3(0.0); vec3 emis = vec3(0.0);
+  for (int i = 0; i < 7; i++) {
+    ivec2 c = p + ivec2(floor(vec2(uCam) * uPar[i]));
+    bool hit = false;
+    if (i == 0) { int m = fmod_(c.x, 200); hit = m < 9 + int(4.0 * sin(float(c.y) * 0.09)); }
+    else if (i == 1) { int ax = int(uActor.x), ay = int(uActor.y); hit = c.x >= ax && c.x < ax + 6 && c.y >= ay - 10 && c.y < ay; }
+    else if (i == 2) { hit = float(c.y) > Hf * 0.82 + floor(2.0 * sin(float(c.x) * 0.2)); }
+    else if (i == 3) { int col = fdiv(c.x, 26), m = fmod_(c.x, 26); hit = h2(col, 3, uSeed) > 0.35 && m >= 4 && m < 22 && float(c.y) > Hf * (0.30 + 0.3 * h2(col, 4, uSeed)); }
+    else if (i == 4) { int col = fdiv(c.x, 18), m = fmod_(c.x, 18); hit = m < 15 && float(c.y) > Hf * (0.38 + 0.22 * h2(col, 2, uSeed)); }
+    else if (i == 5) { float x = float(c.x); hit = float(c.y) > Hf * 0.42 + floor(14.0 * sin(x * 0.021) + 6.0 * sin(x * 0.057)); }
+    else { hit = true; }
+    if (hit) { layer = i; l = c; break; }
+  }
+  float tex = 0.85 + 0.15 * h2(fdiv(l.x, 2), fdiv(l.y, 2), uSeed + uint(layer));
+  if (layer == 0) alb = vec3(0.05, 0.05, 0.06);
+  else if (layer == 1) { alb = vec3(0.75, 0.70, 0.62); if (l.y >= int(uActor.y) - 8 && l.y < int(uActor.y) - 6 && l.x >= int(uActor.x) + 2 && l.x < int(uActor.x) + 4) emis = vec3(1.2, 0.9, 0.5); }
+  else if (layer == 2) alb = vec3(0.32, 0.30, 0.27) * tex;
+  else if (layer == 3) { alb = vec3(0.30, 0.31, 0.36) * tex; int wx = fmod_(l.x, 4), wy = fmod_(l.y, 5); if (wx >= 1 && wx <= 2 && wy >= 1 && wy <= 2 && h2(fdiv(l.x, 4), fdiv(l.y, 5), uSeed + 9u) > 0.72) emis = vec3(0.9, 0.7, 0.35); }
+  else if (layer == 4) alb = vec3(0.36, 0.40, 0.46) * tex;
+  else if (layer == 5) alb = vec3(0.42, 0.48, 0.55) * tex;
+  else alb = mix(vec3(0.55, 0.62, 0.72), vec3(0.30, 0.36, 0.48), float(l.y) / Hf);
+  // light: key from above + one pool per background layer at a fixed LAYER position (rigid by construction)
+  float light = 0.35 + 0.55 * (1.0 - float(l.y) / Hf * 0.6);
+  if (layer >= 3 && layer <= 5) { vec2 c0 = vec2(float(layer) * 70.0 - 60.0, Hf * 0.55); float d = length(vec2(l) - c0); light += 0.8 * exp(-d * d / (2.0 * 40.0 * 40.0)); }
+  if (uBad == 1 && uPar[layer] < 1.0) { vec2 sc = vec2(uSize) * 0.5; float d = length(vec2(p) - sc); light += 0.7 * exp(-d * d / (2.0 * 50.0 * 50.0)); }
+  vec3 col = alb * light + emis;
+  if (uBloom == 1) { vec2 a = vec2(uActor.x + 3.0, uActor.y - 7.0) - vec2(uCam); float d = length(vec2(p) - a); col += vec3(1.0, 0.8, 0.5) * 0.3 * exp(-d * d / (2.0 * 5.0 * 5.0)); }
+  col = floor(clamp(col, 0.0, 1.0) * 12.0 + 0.5) / 12.0;
+  if (uHud == 1 && p.x >= 4 && p.x < 44 && p.y >= 4 && p.y < 12) col = (p.y == 4 || p.y == 11) ? vec3(0.9) : vec3(0.15, 0.15, 0.2);
+  vec3 outc = col;
+  if (uView == 1) outc = layer == 6 ? vec3(0.4, 0.0, 0.4) : vec3(1.0 - uZ[layer]);
+  else if (uView == 2) outc = alb;
+  else if (uView == 3) outc = vec3(light * 0.5);
+  else if (uView == 4) outc = emis;
+  o = vec4(outc, 1.0);
+}`;
+
+function compile(type, src) {
+  const s = /** @type {WebGLShader} */ (gl.createShader(type));
+  gl.shaderSource(s, src); gl.compileShader(s);
+  if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error('fixture shader: ' + gl.getShaderInfoLog(s));
+  return s;
+}
+const prog = /** @type {WebGLProgram} */ (gl.createProgram());
+gl.attachShader(prog, compile(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, FS));
+gl.linkProgram(prog);
+if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error('fixture link: ' + gl.getProgramInfoLog(prog));
+gl.useProgram(prog);
+const U = {};
+for (const n of ['uSize', 'uCam', 'uView', 'uBad', 'uBloom', 'uHud', 'uActor', 'uSeed', 'uZ', 'uPar', 'uFlipY']) U[n] = gl.getUniformLocation(prog, n);
+gl.uniform1fv(U.uZ, LAYERS.map((L) => L.z));
+gl.uniform1fv(U.uPar, LAYERS.map((L) => L.parallax));
+gl.uniform2i(U.uSize, W, H);
+gl.uniform1ui(U.uSeed, SEED);
+gl.uniform1i(U.uBad, BAD ? 1 : 0);
+const vao = gl.createVertexArray(); gl.bindVertexArray(vao);
+
+// capture target (internal size, RGBA8)
+const fbTex = gl.createTexture();
+gl.bindTexture(gl.TEXTURE_2D, fbTex);
+gl.texStorage2D(gl.TEXTURE_2D, 1, gl.RGBA8, W, H);
+const fbo = gl.createFramebuffer();
+gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
+gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, fbTex, 0);
+gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+
+const st = {
+  tick: 0, time: 0, paused: q.get('paused') === '1', cam: { x: 0, y: 0 }, hud: q.get('nohud') !== '1',
+  view: q.get('view') || 'final', passes: { bloom: q.get('nobloom') !== '1' }, frame: 0, fps: 0,
+};
+if (q.get('cam')) { const [x, y] = q.get('cam').split(',').map(Number); st.cam = { x: x | 0, y: y | 0 }; }
+if (q.get('t')) { st.time = Number(q.get('t')); st.tick = Math.round(st.time * 60); }
+
+function actorPos() {
+  return [Math.round(W * 0.35 + 40 * Math.sin(st.time * 1.5)), Math.round(H * 0.82)];
+}
+
+/** draw one view into the bound framebuffer */
+function draw(viewName, toFbo) {
+  gl.bindFramebuffer(gl.FRAMEBUFFER, toFbo ? fbo : null);
+  gl.viewport(0, 0, W, H);
+  const [ax, ay] = actorPos();
+  gl.uniform2i(U.uCam, st.cam.x, st.cam.y);
+  gl.uniform1i(U.uView, VIEWS[viewName] ?? 0);
+  gl.uniform1i(U.uBloom, st.passes.bloom ? 1 : 0);
+  gl.uniform1i(U.uHud, st.hud && viewName === 'final' ? 1 : 0);
+  gl.uniform2f(U.uActor, ax, ay);
+  gl.uniform1i(U.uFlipY, toFbo ? 0 : 1);
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+}
+function render() { draw(st.view, false); st.frame++; }
+
+function layout() {
+  const s = Math.max(1, Math.floor(Math.min(innerWidth / W, innerHeight / H)));
+  canvas.style.width = W * s + 'px'; canvas.style.height = H * s + 'px';
+  canvas.style.left = ((innerWidth - W * s) >> 1) + 'px'; canvas.style.top = ((innerHeight - H * s) >> 1) + 'px';
+}
+addEventListener('resize', layout); layout();
+
+const cap = document.createElement('canvas');
+const pixels = new Uint8Array(W * H * 4);
+/** @param {string} [view] @param {number} [scale] */
+function capture(view = 'final', scale = 1) {
+  scale = Math.max(1, scale | 0);
+  draw(view, true);
+  gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
+  gl.readPixels(0, 0, W, H, gl.RGBA, gl.UNSIGNED_BYTE, pixels);
+  gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+  cap.width = W * scale; cap.height = H * scale;
+  const g = /** @type {CanvasRenderingContext2D} */ (cap.getContext('2d'));
+  const img = g.createImageData(W * scale, H * scale);
+  for (let y = 0; y < H * scale; y++) {
+    const sy = ((y / scale) | 0); // FBO rows are already top-down (fragment y = image y)
+    for (let x = 0; x < W * scale; x++) {
+      const s = (sy * W + ((x / scale) | 0)) * 4, d = (y * W * scale + x) * 4;
+      img.data[d] = pixels[s]; img.data[d + 1] = pixels[s + 1]; img.data[d + 2] = pixels[s + 2]; img.data[d + 3] = 255;
+    }
+  }
+  g.putImageData(img, 0, 0);
+  render();
+  return cap.toDataURL('image/png');
+}
+
+const renderer = {
+  width: W, height: H,
+  settle() {},
+  /** @param {string} name @param {boolean} on */
+  setPassEnabled(name, on) { if (name in st.passes) st.passes[name] = !!on; },
+  stats: { passes: st.passes },
+};
+
+window.__px = {
+  ready: false,
+  stats: () => ({ frame: st.frame, tick: st.tick, scene: 'fixture', fps: st.fps, time: st.time, cam: { ...st.cam }, width: W, height: H }),
+  step(n = 1) { st.paused = true; st.tick += Math.max(0, n | 0); st.time = st.tick / 60; render(); return st.tick; },
+  pause(on = true) { st.paused = !!on; },
+  time(t) { st.paused = true; st.time = Number(t) || 0; st.tick = Math.round(st.time * 60); render(); return st.time; },
+  set(o = {}) {
+    if (o.cam) st.cam = { x: Math.round(o.cam.x ?? st.cam.x), y: Math.round(o.cam.y ?? st.cam.y) };
+    if ('hud' in o) st.hud = !!o.hud;
+    if (o.view) st.view = o.view;
+    render();
+    return { cam: { ...st.cam }, hud: st.hud };
+  },
+  capture,
+  layers: () => LAYERS.map((L) => ({ ...L })),
+  renderer,
+  app: null,
+};
+
+let last = 0, acc = 0, fpsN = 0, fpsT = 0;
+function loop(ms) {
+  if (!st.paused) {
+    if (last) acc += Math.min(0.25, (ms - last) / 1000);
+    while (acc >= 1 / 60) { acc -= 1 / 60; st.tick++; st.time = st.tick / 60; }
+    render();
+  }
+  last = ms;
+  fpsN++; if (ms - fpsT >= 500) { st.fps = Math.round(fpsN * 1000 / (ms - fpsT)); fpsN = 0; fpsT = ms; }
+  requestAnimationFrame(loop);
+}
+render();
+window.__px.ready = true;
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
