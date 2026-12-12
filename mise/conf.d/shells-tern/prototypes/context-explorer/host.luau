@@ -6,7 +6,7 @@ local data = require("./data")
 type Record = data.Record
 type Group = { id: string, title: string, kind: string, icon: string }
 type Row = { id: string, title: string, depth: number, icon: string, kind: string, record: Record?, branch: boolean }
-type State = { pane: number, closed: { [string]: boolean }, selected: string, query: string, cursor: number, searching: boolean, inspected: string?, metadataOpen: boolean, context: data.Context?, revealed: string?, resetScroll: boolean?, cols: number, rows: number, extent: number, records: { Record }, byKey: { [string]: Record }, loading: boolean, error: string?, database: string?, slug: string?, notice: string? }
+type State = { pane: number, closed: { [string]: boolean }, selected: string, query: string, cursor: number, searching: boolean, inspected: string?, drawerTab: "detail" | "related", metadataOpen: boolean, context: data.Context?, revealed: string?, resetScroll: boolean?, cols: number, rows: number, extent: number, records: { Record }, byKey: { [string]: Record }, loading: boolean, error: string?, database: string?, slug: string?, notice: string? }
 
 local groups: { Group } = {
 	{ id = "ideas", title = "Ideas", kind = "IDEA", icon = "lightbulb" },
@@ -69,18 +69,23 @@ local function rows(state: State): { Row }
 	return result
 end
 
-local function selectRow(state: State, row: Row)
+local function snapExtent(extent: number): number
+	return if extent < 0.625 then 0.5 elseif extent < 0.825 then 0.75 else 0.9
+end
+
+local function selectRecord(state: State, record: Record?, selected: string)
 	state.metadataOpen = false
 	if not state.inspected then state.extent = 0.5 end
-	state.selected = row.id
-	state.inspected = if row.record then row.record.key else nil
-	if row.record and row.record.preview == nil and not data.preview(state.pane, row.record.key) then
+	local inspected = if record then record.key else nil
+	if state.inspected ~= inspected then state.drawerTab = "detail" end
+	state.selected, state.inspected = selected, inspected
+	if record and record.preview == nil and not data.preview(state.pane, record.key) then
 		state.error = "Context database watcher is not running. Retry loading the context."
 	end
 end
 
 local function activate(state: State, row: Row)
-	selectRow(state, row)
+	selectRecord(state, row.record, row.id)
 	if row.branch then state.closed[row.id] = not state.closed[row.id] end
 end
 
@@ -168,11 +173,44 @@ local function repositoryDrawer(context: data.Context, database: string?): Node
 	})
 end
 
+local function relatedItems(state: State, record: Record): Node
+	local function section(key: string, title: string, links: { data.Relation }, empty: string): Node
+		local items: { Node } = { ui.text({ ui.span(title, "strong"), ui.span(" (" .. #links .. ")", "muted") }) }
+		if #links == 0 then table.insert(items, ui.text({ ui.span(empty, "muted") })) end
+		for _, link in links do
+			if link.key then
+				local target = state.byKey[link.key]
+				table.insert(items, node("el", link.key, {
+					tag = "button", role = "context.related-item",
+					aria = "Open related item: " .. target.title .. ", " .. target.id,
+					actions = { click = "open-related=" .. target.key },
+				}, {
+					node("text", "title", { text = target.title, wrap = "word" }),
+					node("row", "identity", { gap = "sm", wrap = true }, {
+						node("text", "id", { text = target.id, role = "context.record-id", wrap = "char", grow = 1, min = { w = 0 } }),
+						ui.badge(if target.status == "" then "Status unavailable" else target.status, "neutral"),
+					}),
+				}))
+			else
+				table.insert(items, node("row", link.id, { gap = "sm", wrap = true }, {
+					node("text", "id", { text = link.id, wrap = "char" }),
+					ui.badge(if link.issue == "ambiguous" then "Ambiguous ID" else "Not indexed", "warning"),
+				}))
+			end
+		end
+		return node("col", key, { gap = "sm" }, items)
+	end
+	return node("col", "related", { gap = "lg" }, {
+		section("blocked-by", "Blocked by", record.blockedBy, "No blocking items."),
+		section("blocks", "Blocks", record.blocks, "Does not block any items."),
+	})
+end
+
 local explorer: BlockDef<State> = {
 	font = "sans",
 	features = { "edit" :: "edit" },
 	init = function(cx, _args, _saved): State
-		local state: State = { pane = cx.pane, closed = {}, selected = "", query = "", cursor = 0, searching = true, metadataOpen = false, cols = cx.cols, rows = cx.rows, extent = 0.5, records = {}, byKey = {}, loading = true }
+		local state: State = { pane = cx.pane, closed = {}, selected = "", query = "", cursor = 0, searching = true, drawerTab = "detail", metadataOpen = false, cols = cx.cols, rows = cx.rows, extent = 0.5, records = {}, byKey = {}, loading = true }
 		startData(state, cx)
 		return state
 	end,
@@ -254,7 +292,7 @@ local explorer: BlockDef<State> = {
 				}, {
 					ui.col({}),
 					node("col", "inspector", { gap = "none", grow = 1, min = { h = 0 } }, {
-						node("el", "frame", { tag = "div", role = "context.inspector", aria = "Record details: " .. record.title }, {
+						node("el", "frame", { tag = "div", role = "context.inspector", attrs = { ["data-drawer-size"] = tostring(math.round(snapExtent(state.extent) * 100)) }, aria = "Record details: " .. record.title }, {
 							node("el", "header", { tag = "header", role = "context.inspector-header" }, {
 								node("row", "heading", { gap = "sm", align = "start" }, {
 									node("icon", "kind", { name = icons[record.kind], tone = "accent" }),
@@ -282,17 +320,18 @@ local explorer: BlockDef<State> = {
 										node("text", "value", { text = record.id, wrap = "char", grow = 1, min = { w = 0 } }),
 									}),
 								}),
-								node("row", "store", { gap = "sm", align = "start" }, {
-									node("text", "label", { text = "Store", role = "context.inspector-label" }),
-									node("text", "value", { text = record.store, wrap = "word", grow = 1, min = { w = 0 } }),
-								}),
 								node("row", "path", { gap = "sm", align = "start" }, {
 									node("text", "label", { text = "Path", role = "context.inspector-label" }),
 									node("text", "value", { text = record.path, wrap = "char", grow = 1, min = { w = 0 } }),
 								}),
 							}),
-							node("scroll", "content", { role = "context.inspector-content", grow = 1, min = { h = 0 } }, {
-								if record.preview == nil then ui.text("Loading record…")
+							node("tabs", "tabs", {
+								role = "context.inspector-tabs", active = state.drawerTab,
+								items = { { id = "detail", label = "Detail" }, { id = "related", label = "Related (" .. (#record.blockedBy + #record.blocks) .. ")" } },
+							}),
+							node("scroll", "content/" .. record.key .. "/" .. state.drawerTab, { role = "context.inspector-content", grow = 1, min = { h = 0 } }, {
+								if state.drawerTab == "related" then relatedItems(state, record)
+								elseif record.preview == nil then ui.text("Loading record…")
 								elseif record.preview == "" then ui.text("This record is empty.")
 								else ui.md(record.preview, { cwd = record.previewCwd, run = false }),
 							}),
@@ -341,6 +380,23 @@ local explorer: BlockDef<State> = {
 			state.searching = state.inspected == nil
 		elseif state.metadataOpen then
 			return
+		elseif ev.ev == "select" and (ev.id == "layer.drawer-right.inspector.frame.tabs" or ev.id == "layer.drawer-bottom.inspector.frame.tabs") then
+			state.drawerTab = ev.item :: ("detail" | "related")
+		elseif ev.ev == "action" and ev.act == "open-related" then
+			local record = state.byKey[ev.value]
+			if record then
+				updateQuery(state, "", 0)
+				for _, group in groups do
+					if group.kind == record.kind then
+						state.closed[group.id] = false
+						selectRecord(state, record, group.id .. "/" .. record.key)
+						break
+					end
+				end
+				state.searching = false
+			else
+				cx:toast("info", "Related item is no longer indexed.")
+			end
 		elseif ev.ev == "action" and ev.act == "choose" then
 			state.searching = false
 			for _, row in rows(state) do if row.id == ev.value then activate(state, row); break end end
@@ -360,7 +416,7 @@ local explorer: BlockDef<State> = {
 			startData(state, cx)
 		elseif ev.ev == "change" and (ev.id == "layer.drawer-right" or ev.id == "layer.drawer-bottom") then
 			local extent: number = ev.value[2]
-			local snapped = if extent < 0.625 then 0.5 elseif extent < 0.825 then 0.75 else 0.9
+			local snapped = snapExtent(extent)
 			state.extent = extent
 			if extent ~= snapped then
 				local inspected = state.inspected
@@ -404,6 +460,10 @@ local explorer: BlockDef<State> = {
 			state.searching = true
 			return true
 		end
+		if state.inspected and not state.searching and (key.name == "[" or key.name == "]") then
+			state.drawerTab = if key.name == "[" then "detail" else "related"
+			return true
+		end
 		if state.searching then
 			if key.name == "enter" or key.name == "tab" then state.searching = false
 			elseif key.name == "down" or key.name == "up" then
@@ -438,7 +498,8 @@ local explorer: BlockDef<State> = {
 		local index = 1
 		for i, row in visible do if row.id == state.selected then index = i; break end end
 		if key.name == "down" or key.name == "up" then
-			selectRow(state, visible[math.clamp(index + (if key.name == "down" then 1 else -1), 1, #visible)])
+			local row = visible[math.clamp(index + (if key.name == "down" then 1 else -1), 1, #visible)]
+			selectRecord(state, row.record, row.id)
 		elseif key.name == "enter" or key.name == "space" then activate(state, visible[index])
 		elseif key.name == "left" or key.name == "right" then
 			local row = visible[index]
