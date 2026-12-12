@@ -1,5 +1,6 @@
 --!strict
-export type Query = { kinds: { [string]: boolean }, restricted: boolean, matcher: string }
+export type Prefix = { from: number, to: number, kind: string }
+export type Query = { kinds: { [string]: boolean }, restricted: boolean, matcher: string, prefixes: { Prefix } }
 
 local kinds: { [string]: string } = {
 	idea = "IDEA", ideas = "IDEA",
@@ -10,18 +11,24 @@ local kinds: { [string]: string } = {
 }
 
 local function parse(text: string): Query
-	local query: Query = { kinds = {}, restricted = false, matcher = text }
+	local query: Query = { kinds = {}, restricted = false, matcher = text, prefixes = {} }
 	while true do
 		local _, last, prefix = string.find(query.matcher, "^%s*([%a,]+):%s*")
 		if not last or not prefix then break end
-		local selected: { string } = {}
+		local offset = #text - #query.matcher + (string.find(query.matcher, "%a") :: number) - 1
+		local selected: { Prefix } = {}
 		local valid = true
-		for name in string.gmatch(string.lower(prefix), "[^,]+") do
-			local kind = kinds[name]
-			if kind then table.insert(selected, kind) else valid = false; break end
+		for first, name, after in string.gmatch(prefix, "()([%a]+)()") do
+			local kind = kinds[string.lower(name :: string)]
+			if not kind then valid = false; break end
+			local finish = after :: number
+			table.insert(selected, { from = offset + first - 1, to = offset + finish - 1 + (if finish > #prefix then 1 else 0), kind = kind })
 		end
 		if not valid or #selected == 0 then break end
-		for _, kind in selected do query.kinds[kind] = true end
+		for _, token in selected do
+			query.kinds[token.kind] = true
+			table.insert(query.prefixes, token)
+		end
 		query.restricted = true
 		query.matcher = string.sub(query.matcher, last + 1)
 	end

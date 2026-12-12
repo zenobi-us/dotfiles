@@ -1,11 +1,12 @@
 --!strict
 local ui = tern.ui
 local filter = require("./filter")
+local data = require("./data")
 
-type Record = { id: string, kind: string, title: string, status: string, store: string, path: string, members: { string }? }
+type Record = data.Record
 type Group = { id: string, title: string, kind: string, icon: string }
 type Row = { id: string, title: string, depth: number, icon: string, kind: string, record: Record?, branch: boolean }
-type State = { closed: { [string]: boolean }, selected: string, query: string, cursor: number, searching: boolean, inspected: string?, cols: number, rows: number, extent: number }
+type State = { pane: number, closed: { [string]: boolean }, selected: string, query: string, cursor: number, searching: boolean, inspected: string?, metadataOpen: boolean, context: data.Context?, revealed: string?, resetScroll: boolean?, cols: number, rows: number, extent: number, records: { Record }, byKey: { [string]: Record }, loading: boolean, error: string?, database: string?, slug: string?, notice: string? }
 
 local groups: { Group } = {
 	{ id = "ideas", title = "Ideas", kind = "IDEA", icon = "lightbulb" },
@@ -14,22 +15,7 @@ local groups: { Group } = {
 	{ id = "research", title = "Research", kind = "RESEARCH", icon = "search" },
 	{ id = "adrs", title = "ADRs", kind = "ADR", icon = "branch" },
 }
-local records: { Record } = {
-	{ id = "IDEA-014", kind = "IDEA", title = "Browse project context in Tern", status = "open", store = "repository", path = "ideas/IDEA-014.md" },
-	{ id = "IDEA-009", kind = "IDEA", title = "Portable workstation profiles", status = "done · converted", store = "shared", path = "ideas/IDEA-009.md" },
-	{ id = "INIT-003", kind = "INIT", title = "Context navigation", status = "active", store = "repository", path = "tracker/initiatives/INIT-003/index.md", members = { "TASK-021", "TASK-022", "RES-008" } },
-	{ id = "INIT-004", kind = "INIT", title = "Workstation recovery", status = "planned", store = "shared", path = "tracker/initiatives/INIT-004/index.md" },
-	{ id = "TASK-021", kind = "TASK", title = "Resolve record collections", status = "in progress", store = "repository", path = "tracker/tickets/TASK-021.md" },
-	{ id = "TASK-022", kind = "TASK", title = "Add keyboard navigation", status = "ready", store = "repository", path = "tracker/tickets/TASK-022.md" },
-	{ id = "TASK-023", kind = "TASK", title = "Handle a very long record title without losing the record ID or hiding its storage boundary", status = "blocked", store = "shared", path = "tracker/tickets/TASK-023.md" },
-	{ id = "RES-008", kind = "RESEARCH", title = "Tern surface lifecycle", status = "complete", store = "repository", path = "research/RES-008.md" },
-	{ id = "RES-010", kind = "RESEARCH", title = "Remote context discovery", status = "draft", store = "shared", path = "research/RES-010.md" },
-	{ id = "ADR-001", kind = "ADR", title = "Resolve paths at the host boundary", status = "accepted", store = "repository", path = "docs/adr/0001-host-resolution.md" },
-	{ id = "ADR-002", kind = "ADR", title = "Keep the explorer read-only", status = "proposed", store = "shared", path = "docs/adr/0002-read-only.md" },
-}
-local byId: { [string]: Record } = {}
 local icons: { [string]: string } = {}
-for _, record in records do byId[record.id] = record end
 for _, group in groups do icons[group.kind] = group.icon end
 
 local function node(kind: string, key: string, props: { [string]: any }, children: { Node }?): Node
@@ -57,11 +43,11 @@ local function rows(state: State): { Row }
 	local query = filter.parse(state.query)
 	local filtered = query.restricted or query.matcher ~= ""
 	local function add(record: Record, key: string, depth: number)
-		table.insert(result, { id = key, title = record.id .. "  " .. record.title, depth = depth, icon = icons[record.kind], kind = record.kind, record = record, branch = record.members ~= nil and #record.members > 0 })
+		table.insert(result, { id = key, title = record.title, depth = depth, icon = icons[record.kind], kind = record.kind, record = record, branch = record.members ~= nil and #record.members > 0 })
 	end
 	for _, group in groups do
 		local found: { Record } = {}
-		for _, record in records do
+		for _, record in state.records do
 			local match = filter.matches(record.kind, record.id .. " " .. record.title .. " " .. record.status .. " " .. record.store .. " " .. record.path, query)
 			if record.kind == group.kind and match then table.insert(found, record) end
 		end
@@ -69,11 +55,11 @@ local function rows(state: State): { Row }
 			table.insert(result, { id = group.id, title = group.title .. "  (" .. #found .. ")", depth = 0, icon = group.icon, kind = group.kind, branch = true })
 			if not state.closed[group.id] or state.query ~= "" then
 				for _, record in found do
-					local key = group.id .. "/" .. record.id
+					local key = group.id .. "/" .. record.key
 					add(record, key, 1)
 					if not filtered and record.members and not state.closed[key] then
 						for _, member in record.members do
-							add(byId[member], key .. "/" .. member, 2)
+							add(state.byKey[member], key .. "/" .. member, 2)
 						end
 					end
 				end
@@ -84,9 +70,13 @@ local function rows(state: State): { Row }
 end
 
 local function selectRow(state: State, row: Row)
+	state.metadataOpen = false
 	if not state.inspected then state.extent = 0.5 end
 	state.selected = row.id
-	state.inspected = if row.record then row.record.id else nil
+	state.inspected = if row.record then row.record.key else nil
+	if row.record and row.record.preview == nil and not data.preview(state.pane, row.record.key) then
+		state.error = "Context database watcher is not running. Retry loading the context."
+	end
 end
 
 local function activate(state: State, row: Row)
@@ -95,7 +85,7 @@ local function activate(state: State, row: Row)
 end
 
 local function updateQuery(state: State, query: string, cursor: number)
-	if state.query ~= query then state.inspected = nil end
+	if state.query ~= query then state.inspected = nil; state.resetScroll = true; state.revealed = nil end
 	state.query, state.cursor = query, cursor
 	local visible = rows(state)
 	for _, row in visible do if row.id == state.selected then return end end
@@ -110,13 +100,83 @@ local function replaceText(state: State, first: number, last: number, text: stri
 	updateQuery(state, string.sub(state.query, 1, first) .. text .. string.sub(state.query, last + 1), first + #text)
 end
 
+local function startData(state: State, cx: BlockCx)
+	state.loading = #state.records == 0
+	state.error = nil
+	data.start(cx, function(snapshot: data.Snapshot)
+		state.records = snapshot.records
+		state.byKey = {}
+		for _, record in state.records do state.byKey[record.key] = record end
+		state.loading = false
+		state.error = nil
+		state.database, state.slug = snapshot.database, snapshot.slug
+		state.context = snapshot.context
+		state.notice = if #snapshot.warnings > 0 then table.concat(snapshot.warnings, "\n") else nil
+		if state.inspected and not state.byKey[state.inspected] then state.inspected = nil end
+		updateQuery(state, state.query, state.cursor)
+		if state.inspected then data.preview(state.pane, state.inspected) end
+		cx:render()
+	end, function(message: string)
+		state.loading = false
+		state.error = message
+		cx:render()
+	end, function(key: string, text: string, cwd: string)
+		local record = state.byKey[key]
+		if record then record.preview, record.previewCwd = text, cwd; cx:render() end
+	end)
+end
+
+local function repositoryDrawer(context: data.Context, database: string?): Node
+	local routeRows: { { string } } = {}
+	for _, kind in { "alignment", "tickets", "initiatives", "workflows", "evidence", "sources" } do
+		local route = context.routes[kind]
+		local inherited = if route.inherits then context.routes[route.inherits] else nil
+		local store = (if inherited then inherited.store else route.store) or "External"
+		table.insert(routeRows, { kind, store .. " · " .. route.adapter .. (if route.inherits then " · inherits " .. route.inherits else "") })
+	end
+	local layoutRows: { { string } } = {}
+	for _, entry in { { "tracker", "Tracker" }, { "tickets", "Tickets" }, { "initiatives", "Initiatives" }, { "sources", "Sources" } } do
+		table.insert(layoutRows, { entry[2], if context.layout then context.layout[entry[1]] or "Not configured" else "Not configured" })
+	end
+	local delivery = if not context.source then "No agent instruction file resolved"
+		elseif context.storage == "shared" and context.instructions then "Included in agent context"
+		else "Loaded separately by the agent"
+	local sections: { Node } = {
+		ui.text({ ui.span("Repository", "strong") }),
+		ui.kv({ { "Origin", context.origin }, { "Storage mode", context.mode }, { "Default store", context.storage }, { "Route configuration", context.routeSource or "Not configured" } }),
+		ui.text({ ui.span("Context roots", "strong") }),
+		ui.kv({ { "Repository", context.repositoryRoot }, { "Alignment", context.alignmentRoot }, { "Shared context", context.sharedRoot }, { "SQL cache", database or "Unavailable" } }),
+		ui.text({ ui.span("Storage routes", "strong") }),
+		ui.kv(routeRows),
+		ui.text({ ui.span("Collection paths", "strong") }),
+		ui.kv(layoutRows),
+		ui.text({ ui.span("Agent instructions", "strong") }),
+		ui.kv({ { "Source", context.source or "Not configured" }, { "Delivery", delivery } }),
+	}
+	if context.instructions then table.insert(sections, ui.md(context.instructions, { cwd = context.alignmentRoot, run = false })) end
+	return ui.node("col", { role = "context-explorer.root" }, {
+		node("overlay", "repository-context", {
+			role = "context.repository-details", anchor = "top", size = "lg", modal = true,
+			head = "Repository context", meta = context.slug, icon = "git-branch",
+			aria = "Shared-context repository details",
+			["end"] = "layer.repository-context.close",
+			actions = { outside = "close-context" },
+		}, {
+			node("button", "close", { text = "", icon = "x", size = "sm", variant = "quiet", title = "Close repository context", actions = { click = "close-context" } }),
+			node("col", "sections", { role = "context.repository-sections", gap = "md" }, sections),
+		}),
+	})
+end
+
 local explorer: BlockDef<State> = {
 	font = "sans",
 	features = { "edit" :: "edit" },
 	init = function(cx, _args, _saved): State
-		return { closed = {}, selected = "ideas/IDEA-014", query = "", cursor = 0, searching = true, cols = cx.cols, rows = cx.rows, extent = 0.5 }
+		local state: State = { pane = cx.pane, closed = {}, selected = "", query = "", cursor = 0, searching = true, metadataOpen = false, cols = cx.cols, rows = cx.rows, extent = 0.5, records = {}, byKey = {}, loading = true }
+		startData(state, cx)
+		return state
 	end,
-	title = function() return "Context / fake data" end,
+	title = function(state: State) return "Context / " .. (state.slug or "loading") end,
 	resize = function(state: State, cols, rows, _cx)
 		state.cols, state.rows = cols, rows
 	end,
@@ -125,31 +185,67 @@ local explorer: BlockDef<State> = {
 		local query = filter.parse(state.query)
 		local children: { Node } = {}
 		for _, row in visible do
-			table.insert(children, node("item", row.id, {
-				role = "context.row." .. row.depth,
-				label = (if row.branch then (if state.closed[row.id] and state.query == "" then "+ " else "- ") else "") .. row.title,
-				detail = if row.record then row.record.status else "",
-				value = if row.record then row.record.store else "",
-				icon = row.icon,
-				tone = if row.record then "accent" else "muted",
-				title = row.kind .. " · " .. row.title,
+			local attrs: { [string]: string } = {
+				role = "treeitem", ["aria-level"] = tostring(row.depth + 1),
+				["aria-selected"] = tostring(row.id == state.selected),
+			}
+			if row.branch then attrs["aria-expanded"] = tostring(not state.closed[row.id] or state.query ~= "") end
+			local copy: { Node } = { node("text", "title", { text = row.title, wrap = "word" }) }
+			if row.record then
+				local identity: { Node } = { node("text", "id", { role = "context.record-id", text = row.record.id, wrap = "char", grow = 1, min = { w = 0 } }) }
+				if row.record.status ~= "" then table.insert(identity, ui.badge(row.record.status, "neutral")) end
+				table.insert(copy, node("row", "identity", { gap = "sm", wrap = true, align = "start" }, identity))
+			end
+			table.insert(children, node("el", row.id, {
+				tag = "div", attrs = attrs, role = "context.row." .. row.depth,
+				mark = if row.id == state.selected then "pick" else nil,
+				aria = row.kind .. ": " .. row.title .. (if row.record then ", " .. row.record.id else ""),
 				actions = { click = "choose=" .. row.id },
+			}, {
+				node("row", "line", { gap = "sm", align = "start" }, {
+					if row.branch then node("text", "fold", { spans = { ui.span(if state.closed[row.id] and state.query == "" then "+" else "−", "muted") }, role = "context.fold" })
+						else node("el", "fold-space", { tag = "span", role = "context.fold-space" }),
+					node("icon", "kind", { name = row.icon, tone = if row.record then "accent" else "muted", role = "context.kind-icon" }),
+					node("col", "copy", { grow = 1, min = { w = 0 }, gap = "xs" }, copy),
+				}),
 			}))
 		end
-		local listing = node("list", "listing", {
-			role = "context.listing",
-			selected = "main.listing." .. state.selected,
-			filter = query.matcher,
-			empty = "No matching records.",
-		}, children)
-		local focusOps: { { any } } = { { "focus", if state.searching then "main.filter" else tern.json.null } }
+		if #visible == 0 then
+			table.insert(children, ui.text(if state.loading then "Indexing shared context…" elseif state.error then "Context data is unavailable." else "No matching records."))
+		end
+		local listing = node("scroll", "listing", { role = "context.listing", grow = 1, min = { h = 0 } }, {
+			node("el", "tree", { tag = "div", attrs = { role = "tree", ["aria-label"] = "Project context records" }, role = "context.tree" }, {
+				node("col", "rows", { gap = "none" }, children),
+			}),
+		})
+		local decor: { { [string]: any } } = {}
+		for _, prefix in query.prefixes do
+			table.insert(decor, { from = prefix.from, to = prefix.to, s = "code accent" })
+		end
+		local lastPrefix = query.prefixes[#query.prefixes]
+		if lastPrefix then
+			local finish = utf16Length(state.query)
+			if lastPrefix.to < finish then
+				table.insert(decor, { from = lastPrefix.to, to = finish, s = "code" })
+			end
+		end
+		local focusOps: { { any } } = { { "focus", if state.searching and not state.metadataOpen then "main.filter" else tern.json.null } }
+		if state.resetScroll then
+			table.insert(focusOps, { "scroll", "main.listing", "start" })
+			state.resetScroll = false
+		elseif not state.searching and not state.metadataOpen and state.selected ~= "" and state.revealed ~= state.selected then
+			table.insert(focusOps, { "reveal", "main.listing.tree.rows." .. state.selected, "nearest" })
+			state.revealed = state.selected
+		end
 		cx:frame(focusOps)
 		local layer: Node? = nil
-		if state.inspected then
-			local record = byId[state.inspected]
+		if state.metadataOpen and state.context then
+			layer = repositoryDrawer(state.context, state.database)
+		elseif state.inspected then
+			local record = state.byKey[state.inspected]
 			local side = if state.cols >= 120 or (state.cols >= 80 and state.rows < 24) then "right" else "bottom"
 			local key = "drawer-" .. side
-			layer = ui.col({
+			layer = ui.node("col", { role = "context-explorer.root" }, {
 				node("split", key, {
 					role = "context.drawer." .. side,
 					variant = "gutter",
@@ -157,47 +253,98 @@ local explorer: BlockDef<State> = {
 					sizes = { 1 - state.extent, state.extent }, min = { 0.1, 0.5 }, h = 1,
 				}, {
 					ui.col({}),
-					node("card", "inspector", {
-						role = "context.inspector",
-						head = record.title, meta = record.id, icon = icons[record.kind],
-						aria = "Record details: " .. record.title,
-						["end"] = "layer." .. key .. ".inspector.controls",
-					}, {
-						node("row", "controls", { gap = "sm" }, {
-							ui.button(tostring(math.round(state.extent * 100)) .. "%", {
-								size = "sm", variant = "quiet", title = "Resize drawer: 50%, 75%, 90%",
-								actions = { click = "cycle-drawer-size" },
+					node("col", "inspector", { gap = "none", grow = 1, min = { h = 0 } }, {
+						node("el", "frame", { tag = "div", role = "context.inspector", aria = "Record details: " .. record.title }, {
+							node("el", "header", { tag = "header", role = "context.inspector-header" }, {
+								node("row", "heading", { gap = "sm", align = "start" }, {
+									node("icon", "kind", { name = icons[record.kind], tone = "accent" }),
+									node("text", "title", { spans = { ui.span(record.title, "strong") }, wrap = "word", grow = 1, min = { w = 0 } }),
+									node("row", "controls", { gap = "sm" }, {
+										ui.button(tostring(math.round(state.extent * 100)) .. "%", {
+											size = "sm", variant = "quiet", title = "Resize drawer: 50%, 75%, 90%",
+											actions = { click = "cycle-drawer-size" },
+										}),
+										ui.button("", {
+											icon = "x", size = "sm", variant = "quiet",
+											title = "Close record details", keys = { "esc" },
+											actions = { click = "close-inspector" },
+										}),
+									}),
+								}),
+								ui.row({ ui.badge(record.kind, "accent"), ui.badge(if record.status == "" then "Status unavailable" else record.status, "neutral") }),
+								node("row", "identity", { gap = "sm", align = "center" }, {
+									node("text", "label", { text = "ID", role = "context.inspector-label" }),
+									node("el", "copy", {
+										tag = "button", role = "context.copy-record-id",
+										title = "Copy record ID", aria = "Copy record ID: " .. record.id,
+										actions = { click = "copy" },
+									}, {
+										node("text", "value", { text = record.id, wrap = "char", grow = 1, min = { w = 0 } }),
+									}),
+								}),
+								node("row", "store", { gap = "sm", align = "start" }, {
+									node("text", "label", { text = "Store", role = "context.inspector-label" }),
+									node("text", "value", { text = record.store, wrap = "word", grow = 1, min = { w = 0 } }),
+								}),
+								node("row", "path", { gap = "sm", align = "start" }, {
+									node("text", "label", { text = "Path", role = "context.inspector-label" }),
+									node("text", "value", { text = record.path, wrap = "char", grow = 1, min = { w = 0 } }),
+								}),
 							}),
-							ui.button("", {
-								icon = "x", size = "sm", variant = "quiet",
-								title = "Close record details", keys = { "esc" },
-								actions = { click = "close-inspector" },
+							node("scroll", "content", { role = "context.inspector-content", grow = 1, min = { h = 0 } }, {
+								if record.preview == nil then ui.text("Loading record…")
+								elseif record.preview == "" then ui.text("This record is empty.")
+								else ui.md(record.preview, { cwd = record.previewCwd, run = false }),
 							}),
 						}),
-						ui.row({ ui.badge(record.kind, "accent"), ui.badge(record.status, "neutral") }),
-						ui.kv({ { "ID", record.id }, { "Store", record.store }, { "Path", record.path } }),
-						ui.text({ ui.span("Static sample record. No project file is read or changed.", "muted") }),
 					}),
 				}),
 			})
 		end
-		return {
-			main = ui.col({
-				node("input", "filter", {
-					text = state.query,
-					cursor = utf16Length(string.sub(state.query, 1, state.cursor)),
-					placeholder = "Filter records…  idea: task:matcher",
-					aria = "Filter records by type and fuzzy text",
-					icon = "search", variant = "field", clear = true,
-					keys = { "/" },
-				}),
-				listing,
+		local main: { Node } = {
+			node("button", "repository", {
+				role = "context.repository", text = state.slug or "Resolving repository…",
+				icon = "git-branch", size = "sm", variant = "quiet", on = state.metadataOpen,
+				disabled = state.context == nil, aria = "Show repository context",
+				title = "Repository context · " .. (state.slug or "loading"),
+				actions = { click = "toggle-context" },
 			}),
+			node("input", "filter", {
+				role = "context.filter", decor = decor,
+				text = state.query,
+				cursor = utf16Length(string.sub(state.query, 1, state.cursor)),
+				placeholder = "Filter records…  idea: task:matcher",
+				aria = "Filter records by type and fuzzy text",
+				icon = "search", variant = "field", clear = true,
+				keys = { "/" },
+			}),
+		}
+		if state.error then
+			table.insert(main, ui.card("Context database error", {
+				ui.text(state.error),
+				ui.button("Retry", { icon = "repeat", actions = { click = "reload-data" } }),
+			}))
+		end
+		if state.notice then table.insert(main, ui.text({ ui.span(state.notice, "warning") })) end
+		table.insert(main, listing)
+		return {
+			main = ui.node("col", { role = "context-explorer.root" }, main),
 			layer = layer,
 		}
 	end,
 	event = function(state: State, ev, cx)
-		if ev.ev == "focus" and ev.id == "main.filter" then
+		if ev.ev == "action" and ev.act == "toggle-context" and state.context then
+			state.metadataOpen = not state.metadataOpen
+			state.searching = not state.metadataOpen and state.inspected == nil
+		elseif ev.ev == "action" and ev.act == "close-context" then
+			state.metadataOpen = false
+			state.searching = state.inspected == nil
+		elseif state.metadataOpen then
+			return
+		elseif ev.ev == "action" and ev.act == "choose" then
+			state.searching = false
+			for _, row in rows(state) do if row.id == ev.value then activate(state, row); break end end
+		elseif ev.ev == "focus" and ev.id == "main.filter" then
 			state.inspected = nil
 			state.searching = true
 		elseif ev.ev == "edit" and ev.id == "main.filter" then
@@ -209,6 +356,8 @@ local explorer: BlockDef<State> = {
 			updateQuery(state, "", 0)
 			state.inspected = nil
 			state.searching = true
+		elseif ev.ev == "action" and ev.act == "reload-data" then
+			startData(state, cx)
 		elseif ev.ev == "change" and (ev.id == "layer.drawer-right" or ev.id == "layer.drawer-bottom") then
 			local extent: number = ev.value[2]
 			local snapped = if extent < 0.625 then 0.5 elseif extent < 0.825 then 0.75 else 0.9
@@ -227,12 +376,19 @@ local explorer: BlockDef<State> = {
 		elseif ev.ev == "action" and ev.act == "close-inspector" then
 			state.inspected = nil
 			state.searching = true
-		elseif ev.ev == "action" and ev.act == "choose" then
-			state.searching = false
-			for _, row in rows(state) do if row.id == ev.value then activate(state, row); break end end
 		end
 	end,
-	key = function(state: State, key, _cx)
+	key = function(state: State, key, cx)
+		if state.metadataOpen then
+			if key.name == "escape" then
+				state.metadataOpen = false
+				state.searching = state.inspected == nil
+			else
+				local direction = ({ up = "line-up", down = "line-down", pageup = "page-up", pagedown = "page-down", home = "start", ["end"] = "end" })[key.name]
+				if direction then cx:frame({ { "scroll", "layer.repository-context.sections", direction } }) end
+			end
+			return true
+		end
 		if key.name == "escape" then
 			if state.inspected then
 				state.inspected = nil
