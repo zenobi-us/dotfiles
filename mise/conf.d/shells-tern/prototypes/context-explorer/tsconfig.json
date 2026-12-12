@@ -1,0 +1,11 @@
+{
+  "extends": "../../../devtools-agent/bundles/tsconfig.base.json",
+  "compilerOptions": {
+    "typeRoots": ["../../../devtools-agent/bundles/agent-core/node_modules/@types"]
+  },
+  "include": [
+    "data.ts",
+    "data.test.ts",
+    "../../../devtools-agent/bundles/agent-core/types/versioned-imports.d.ts"
+  ]
+}
