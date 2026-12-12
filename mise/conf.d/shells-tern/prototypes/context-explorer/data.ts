@@ -7,7 +7,8 @@ import { resolveContextRecord, resolveSharedContext, type Exec, type SharedAgent
 type Root = { path: string; store: string };
 type Catalog = { slug: string; database: string; context: SharedAgentContext; roots: Root[]; paths: string[]; directories: string[]; tickets?: string; initiatives: string; adrs: string; warnings: string[] };
 type DocumentRow = { path: string; title: string | null; properties: string };
-type RecordRow = { key: string; id: string; kind: string; title: string; status: string; store: string; path: string; parent?: string; members: string[] };
+type Relation = { id: string; key?: string; issue?: "missing" | "ambiguous" };
+type RecordRow = { key: string; id: string; kind: string; title: string; status: string; store: string; path: string; parent?: string; members: string[]; blockedBy: Relation[]; blocks: Relation[] };
 type Snapshot = { database: string; slug: string; context: SharedAgentContext; records: RecordRow[]; warnings: string[] };
 const activeChildren = new Set<{ kill(): void }>();
 
@@ -149,11 +150,16 @@ async function indexAndRead(source: Catalog): Promise<Snapshot> {
     if (!kind) continue;
     const root = source.roots.filter(root => inside(root.path, path)).sort((a, b) => b.path.length - a.path.length)[0];
     if (!root) continue;
+    const blockedBy = kind === "TASK" ? meta.blocked_by : undefined;
+    if (blockedBy !== undefined && (!Array.isArray(blockedBy) || blockedBy.some(id => typeof id !== "string"))) {
+      throw new Error(`Invalid blocked_by in ${path}: expected a list of ticket IDs.`);
+    }
     const row: RecordRow = {
       key: path, id: String(meta.id || file.replace(/\.md$/i, "")), kind,
       title: String(meta.title || doc.title || file.replace(/\.md$/i, "")),
       status: String(meta.work_status || meta.status || meta.triage || ""), store: root.store, path,
-      parent: typeof meta.parent === "string" ? meta.parent : undefined, members: []
+      parent: typeof meta.parent === "string" ? meta.parent : undefined, members: [],
+      blockedBy: blockedBy === undefined ? [] : Array.from(new Set(blockedBy as string[]), id => ({ id })), blocks: []
     };
     records.push(row);
   }
@@ -166,6 +172,22 @@ async function indexAndRead(source: Catalog): Promise<Snapshot> {
   for (const record of records) if (record.parent) {
     const parents = initiatives.get(record.parent);
     if (parents?.length === 1) parents[0]!.members.push(record.key);
+  }
+  const tickets = new Map<string, RecordRow[]>();
+  for (const record of records) if (record.kind === "TASK") {
+    const matches = tickets.get(record.id);
+    if (matches) matches.push(record);
+    else tickets.set(record.id, [record]);
+  }
+  for (const record of records) for (const relation of record.blockedBy) {
+    const matches = tickets.get(relation.id);
+    if (!matches) relation.issue = "missing";
+    else if (matches.length !== 1) relation.issue = "ambiguous";
+    else {
+      const target = matches[0]!;
+      relation.key = target.key;
+      target.blocks.push({ id: record.id, key: record.key });
+    }
   }
   return { database: source.database, slug: source.slug, context: source.context, records, warnings: source.warnings };
 }

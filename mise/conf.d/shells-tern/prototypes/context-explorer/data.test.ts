@@ -9,7 +9,7 @@ type Message = {
   slug?: string;
   database?: string;
   context?: SharedAgentContext;
-  records?: { key: string; id: string; kind: string; title: string; status: string; members: string[] }[];
+  records?: { key: string; id: string; kind: string; title: string; status: string; members: string[]; blockedBy: { id: string; key?: string; issue?: string }[]; blocks: { id: string; key?: string; issue?: string }[] }[];
   preview?: { key: string; text: string; cwd: string };
 };
 const backend = resolve(import.meta.dir, "data.ts");
@@ -68,7 +68,10 @@ test("SQL records stay synchronized across edits, deletion, concurrent readers a
   const ideaText = "---\ntype: idea\nid: idea-a\ntitle: Portable context\nstatus: open\n---\n" + ideaBody;
   const idea = await write("ideas/owner's idea.md", ideaText);
   const initiative = await write("tracker/initiatives/navigation/index.md", "---\nschemaVersion: tracker-initiative/v2\nid: navigation\ntitle: Context navigation\n---\n\n# Context navigation\n");
-  const task = await write("tracker/tickets/move.md", "---\nschemaVersion: tracker-ticket/v2\nid: move\ntitle: Move context\nwork_status: unclaimed\nblocked_by: []\nparent: navigation\n---\n\n# Move context\n");
+  const foundation = await write("tracker/initiatives/foundation/index.md", "---\nschemaVersion: tracker-initiative/v2\nid: foundation\ntitle: Foundation\n---\n");
+  const bootstrap = await write("tracker/tickets/bootstrap.md", "---\nschemaVersion: tracker-ticket/v2\nid: bootstrap\ntitle: Prepare foundation\nwork_status: completed\nblocked_by: []\nparent: foundation\n---\n");
+  const task = await write("tracker/tickets/move.md", "---\nschemaVersion: tracker-ticket/v2\nid: move\ntitle: Move context\nwork_status: unclaimed\nblocked_by: [bootstrap]\nparent: navigation\n---\n\n# Move context\n");
+  const ship = await write("tracker/tickets/ship.md", "---\nschemaVersion: tracker-ticket/v2\nid: ship\ntitle: Ship context\nwork_status: unclaimed\nblocked_by: [move]\nparent: foundation\n---\n");
   const researchBody = "\n# Index research\n\nA complete research document.\n";
   const research = await write("notes/lookup.markdown", "---\ntype: research\nid: lookup\ntitle: Index research\n---\n" + researchBody);
   const adrText = "# Keep a disposable cache\n\n---\n\nA body rule is not front matter.\n\n```text\n---\n```\n";
@@ -101,7 +104,7 @@ test("SQL records stay synchronized across edits, deletion, concurrent readers a
   try {
     const initial = await next(message => message.records !== undefined);
     expect(initial.records!.map(record => [record.id, record.kind]).sort()).toEqual([
-      ["0001-cache", "ADR"], ["idea-a", "IDEA"], ["lookup", "RESEARCH"], ["move", "TASK"], ["navigation", "INIT"],
+      ["0001-cache", "ADR"], ["bootstrap", "TASK"], ["foundation", "INIT"], ["idea-a", "IDEA"], ["lookup", "RESEARCH"], ["move", "TASK"], ["navigation", "INIT"], ["ship", "TASK"],
     ]);
     expect(initial.context).toMatchObject({
       slug: initial.slug, repositoryRoot: project, alignmentRoot: project,
@@ -112,6 +115,12 @@ test("SQL records stay synchronized across edits, deletion, concurrent readers a
     expect(initial.context!.routeSource).toContain(".context-routes.toml");
     expect(initial.records!.find(record => record.id === "navigation")!.members).toEqual([task]);
     expect(initial.records!.find(record => record.id === "move")!.status).toBe("unclaimed");
+    expect(initial.records!.find(record => record.id === "move")!.blockedBy).toEqual([{ id: "bootstrap", key: bootstrap }]);
+    expect(initial.records!.find(record => record.id === "move")!.blocks).toEqual([{ id: "ship", key: ship }]);
+    expect(initial.records!.find(record => record.id === "bootstrap")!.blockedBy).toEqual([]);
+    expect(initial.records!.find(record => record.id === "bootstrap")!.blocks).toEqual([{ id: "move", key: task }]);
+    expect(initial.records!.find(record => record.id === "ship")!.blockedBy).toEqual([{ id: "move", key: task }]);
+    expect(initial.records!.find(record => record.id === "ship")!.blocks).toEqual([]);
     expect(initial.database).toBe(resolve(cache, "shared-context", `${initial.slug}.db`));
     expect((await stat(initial.database!)).mode & 0o777).toBe(0o600);
     worker.stdin.write(`${JSON.stringify({ preview: idea })}\n`);
@@ -134,16 +143,28 @@ test("SQL records stay synchronized across edits, deletion, concurrent readers a
     await write("tracker/tickets/move.md", "---\nschemaVersion: tracker-ticket/v2\nid: move\ntitle: Context moved\nwork_status: completed\nblocked_by: []\nparent: navigation\n---\n");
     const updated = await next(message => message.records?.some(record => record.id === "move" && record.title === "Context moved") === true);
     expect(updated.records!.find(record => record.id === "move")!.status).toBe("completed");
+    expect(updated.records!.find(record => record.id === "bootstrap")!.blocks).toEqual([]);
+    expect(updated.records!.find(record => record.id === "move")!.blockedBy).toEqual([]);
     const added = await write("new-folder/nested/second.md", "---\ntype: idea\nid: second\ntitle: A newly created idea\n---\n");
     await next(message => message.records?.some(record => record.id === "second") === true);
     await unlink(added);
-    const removed = await next(message => message.records?.length === 5);
+    const removed = await next(message => message.records?.length === 8);
     expect(removed.records!.some(record => record.id === "second")).toBe(false);
     await unlink(initial.database!);
     const rebuilt = await next(message => message.database === initial.database);
     expect(rebuilt.records).toEqual(updated.records);
     expect(await Bun.file(initial.database!).exists()).toBe(true);
-    await Promise.all([idea, initiative, task, research, adr, overview, readme].map(path => unlink(path)));
+    const duplicate = await write("tracker/tickets/move-shadow.md", "---\ntype: task\nid: move\ntitle: Legacy duplicate\nblocked_by: []\n---\n");
+    const ambiguous = await next(message => message.records?.find(record => record.id === "ship")?.blockedBy[0]?.issue === "ambiguous");
+    expect(ambiguous.records!.find(record => record.id === "ship")!.blockedBy).toEqual([{ id: "move", issue: "ambiguous" }]);
+    expect(ambiguous.records!.find(record => record.key === task)!.blocks).toEqual([]);
+    await unlink(duplicate);
+    const resolved = await next(message => message.records?.find(record => record.id === "ship")?.blockedBy[0]?.key === task);
+    expect(resolved.records!.find(record => record.id === "ship")!.blockedBy).toEqual([{ id: "move", key: task }]);
+    await unlink(task);
+    const missing = await next(message => message.records?.find(record => record.id === "ship")?.blockedBy[0]?.issue === "missing");
+    expect(missing.records!.find(record => record.id === "ship")!.blockedBy).toEqual([{ id: "move", issue: "missing" }]);
+    await Promise.all([idea, initiative, foundation, bootstrap, ship, research, adr, overview, readme].map(path => unlink(path)));
     const empty = await next(message => message.records?.length === 0);
     expect(empty.records).toEqual([]);
     worker.stdin.end();
