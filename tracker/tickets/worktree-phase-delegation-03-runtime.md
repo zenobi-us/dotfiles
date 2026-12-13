@@ -7,7 +7,7 @@ sequence: 3
 title: Capture and verify active session models
 triage: ready-for-agent
 type: enhancement
-work_status: unclaimed
+work_status: "claimed"
 ---
 
 ## What to build
