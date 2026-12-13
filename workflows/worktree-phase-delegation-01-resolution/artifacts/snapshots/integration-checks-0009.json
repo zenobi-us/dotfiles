@@ -1,0 +1,9 @@
+[
+  {
+    "argv": [
+      "bash",
+      "-c",
+      "set -eu\ncore=mise/conf.d/devtools-agent/bundles/agent-core\nowned_links=''\nfor bundle in agent-core matt-pocock; do\n nm=\"mise/conf.d/devtools-agent/bundles/$bundle/node_modules\"\n if [ ! -e \"$nm\" ] && [ ! -L \"$nm\" ]; then ln -s '/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/mise/conf.d/devtools-agent/bundles/agent-core/node_modules' \"$nm\"; owned_links=\"$owned_links $nm\"; fi\ndone\ncleanup() { for nm in $owned_links; do rm \"$nm\"; done; }\ntrap cleanup EXIT\nbun test \"$core/skills/shared-context/scripts/shared-context/test/layout.test.ts\" \"$core/skills/shared-context/scripts/shared-context/test/shared-context.test.ts\" \"$core/skills/shared-context/scripts/shared-context/test/api.test.ts\" \"$core/skills/shared-context/scripts/shared-context/test/contracts.test.ts\" mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/ideas.test.ts\n(cd \"$core\" && ./node_modules/.bin/tsc --noEmit --lib ESNext --target ESNext --module Preserve --moduleResolution bundler --types bun --allowImportingTsExtensions --verbatimModuleSyntax --moduleDetection force --allowJs --strict --noFallthroughCasesInSwitch --skipLibCheck skills/shared-context/scripts/shared-context/*.ts types/*.d.ts)\nbun -e 'const p=await Bun.file(\"mise/conf.d/devtools-agent/bundles/agent-core/.claude-plugin/plugin.json\").json();const m=await Bun.file(\"mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json\").json();const e=m.plugins.find(x=>x.name===\"agent-core\");if(!e||e.version!==p.version)throw Error(\"plugin version mismatch\");console.log(\"plugin versions coherent: \"+p.version);'"
+    ]
+  }
+]
