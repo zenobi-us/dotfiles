@@ -18,6 +18,7 @@
     "worktree-squash-recovery-plan/v1"
   ],
   "accepts": [
+    "worktree-config/v1",
     "worktree-receipt/v4",
     "worktree-receipt/v3",
     "worktree-phase-context/v2",
@@ -44,6 +45,7 @@
     "worktree-squash-recovery-approval/v1"
   ],
   "contracts": {
+    "worktree-config/v1": "file:references/contracts/config-v1.json",
     "worktree-receipt/v1": "file:references/contracts/receipt-v1.json",
     "worktree-receipt/v2": "file:references/contracts/receipt-v2.json",
     "worktree-receipt/v3": "file:references/contracts/receipt-v3.json",

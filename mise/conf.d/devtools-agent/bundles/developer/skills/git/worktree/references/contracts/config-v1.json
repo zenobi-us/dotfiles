@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "worktree-config/v1",
+  "title": "worktree-config/v1",
+  "type": "object",
+  "required": ["schemaVersion"],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": { "const": "worktree-config/v1" },
+    "defaults": { "$ref": "#/$defs/phase" },
+    "phases": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "start": { "$ref": "#/$defs/phase" },
+        "review": { "$ref": "#/$defs/phase" },
+        "fix": { "$ref": "#/$defs/phase" },
+        "submit": { "$ref": "#/$defs/phase" },
+        "finish": { "$ref": "#/$defs/phase" }
+      }
+    },
+    "aliases": {
+      "type": "object",
+      "propertyNames": { "pattern": "\\S", "not": { "const": "inherit" } },
+      "additionalProperties": {
+        "type": "object", "minProperties": 1,
+        "propertyNames": { "pattern": "\\S" },
+        "additionalProperties": { "$ref": "#/$defs/native" }
+      }
+    }
+  },
+  "$defs": {
+    "native": {
+      "type": "object", "required": ["model"], "additionalProperties": false,
+      "properties": {
+        "model": { "type": "string", "pattern": "\\S" },
+        "provider": { "type": "string", "pattern": "\\S" }
+      }
+    },
+    "phase": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "model": { "oneOf": [{ "type": "string", "minLength": 1 }, { "$ref": "#/$defs/native" }] },
+        "instructions": { "type": "string" }
+      }
+    }
+  },
+  "x-compatibility": "Worktree owns TOML parsing and semantic validation in scripts/policy.ts. Strings must be inherit or a declared alias. Alias targets are native tables, never alias chains. There is no retained unversioned policy or automatic conversion."
+}

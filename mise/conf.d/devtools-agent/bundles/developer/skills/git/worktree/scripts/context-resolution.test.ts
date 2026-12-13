@@ -60,3 +60,9 @@ test.each(["kind", "adapter", "store", "root", "path", "ref", "publication"])("b
     await expect(readContextResolution(input)).rejects.toThrow();
   }
 });
+
+test("worktree config accepts the owner's versioned and retained location", async () => {
+  const retained = { ...await fixture(), kind: "worktree-config" };
+  expect(await readContextResolution(retained)).toEqual(retained);
+  expect(await readContextResolution({ schemaVersion: "shared-context-resolution/v1", ...retained })).toEqual(retained);
+});

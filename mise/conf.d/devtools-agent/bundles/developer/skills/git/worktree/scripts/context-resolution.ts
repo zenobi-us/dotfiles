@@ -22,7 +22,7 @@ export async function readContextResolution(input: unknown): Promise<Location> {
     if (typeof fields[key] !== "string" || !fields[key] || fields[key] !== fields[key].trim()) throw new Error("Invalid resolution field: " + key);
   }
   const { kind, adapter, store, root, path, ref, publication } = fields as unknown as Location;
-  if (!["alignment", "tracker", "tickets", "initiatives", "sources", "ticket", "initiative", "workflow", "evidence", "source", "adr"].includes(kind)
+  if (!["alignment", "tracker", "tickets", "initiatives", "sources", "ticket", "initiative", "workflow", "evidence", "source", "adr", "worktree-config"].includes(kind)
     || !/^[a-z][a-z0-9-]*$/.test(adapter) || !["repository", "shared"].includes(store)
     || !isAbsolute(root) || !isAbsolute(path)) throw new Error("Invalid resolution location.");
   const child = relative(root, path);

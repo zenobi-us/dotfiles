@@ -6,6 +6,7 @@ import { existsSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { runInspectCommand } from "./inspect";
+import { runPolicyCommand } from "./inspect-policy";
 
 const scriptDir = dirname(fileURLToPath(import.meta.url));
 const skillDir = resolve(scriptDir, "..");
@@ -89,4 +90,20 @@ const inspectCmd = app
     await runInspectCommand(args["ticket-ref"], Boolean(flags.json));
   });
 
-app.use(helpPlugin()).command(routeCmd).command(doctorCmd).command(inspectCmd).execute();
+const policyCmd = app
+  .sub("inspect-policy")
+  .meta({ description: "Inspect phase policy from the designated context checkout without launching workers." })
+  .flags({
+    repository: { type: "string", required: true, description: "Absolute designated context checkout." },
+    agent: { type: "string", required: true, description: "Selected worker agent." },
+    "caller-model": { type: "string", description: "Explicit caller active selector, not a startup default." },
+    "caller-provider": { type: "string", description: "Explicit caller provider." },
+  })
+  .run(async ({ flags }) => {
+    const argv = ["--repository", flags.repository, "--agent", flags.agent];
+    if (flags["caller-model"] !== undefined) argv.push("--caller-model", flags["caller-model"]);
+    if (flags["caller-provider"] !== undefined) argv.push("--caller-provider", flags["caller-provider"]);
+    await runPolicyCommand(argv);
+  });
+
+app.use(helpPlugin()).command(routeCmd).command(doctorCmd).command(inspectCmd).command(policyCmd).execute();

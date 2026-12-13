@@ -121,3 +121,7 @@ Known failure modes live in the `worktree` skill’s `references/troubleshooting
 - `blocker-cycle.md`
 
 For `unknown-muxer` or `unknown-agent`, see the `muxer-subagents` skill’s `references/troubleshooting/muxer-or-agent-undetected.md` file.
+
+## Phase policy inspection
+
+For read-only phase-model and instruction inspection, read [Phase policy](references/configuration.md). Use `scripts/inspect-policy.ts --repository <absolute-designated-context-checkout> --agent <agent>`. This command does not authorize or launch a phase.

@@ -49,3 +49,7 @@ A retained v2 `start` completion names an `implementation` phase-result. The own
 `shared-context-resolution/v1` is accepted, not produced. Its authoritative definition is the shared-context owner’s `references/contracts.md`, extending `layout.md`. The adopted definition is byte-identical to commit `3a70f87bac3f44cd6ceb41cebd0887c11ebdbb59` (SHA-256 `9523366fbe7c608d248a131604cab4adb456879cb283904b336a45aafbc090ae`), under the same owner path. This definition-only adoption does not adopt or approve the owner runtime.
 
 At publication boundaries, `context-resolution.ts` accepts tagged v1 output or one retained unversioned shape with neither identity field. Both require the same valid kind, adapter, store, absolute contained paths, reference and publication. Explicit unknown or mixed identities fail. The reader projects location fields separately in memory for comparison. It never stamps, sorts or rewrites retained snapshots; their bytes and hashes remain authoritative. Current typed producer output must remain v1. Legacy input support does not authorize legacy production.
+
+## Phase policy configuration
+
+Worktree accepts `worktree-config/v1` in TOML. Its structural definition is `contracts/config-v1.json`; `scripts/policy.ts` owns parsing and semantic validation. Read [Phase policy](configuration.md) for selection precedence, aliases, instructions, errors, and read-only inspection. No unversioned configuration or automatic upgrade is supported. A native selector is not an observed runtime identity.
