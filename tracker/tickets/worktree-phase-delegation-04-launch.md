@@ -1,0 +1,52 @@
+---
+blocked_by: 
+  - worktree-phase-delegation-02-policy
+  - worktree-phase-delegation-03-runtime
+id: worktree-phase-delegation-04-launch
+parent: worktree-phase-delegation
+schemaVersion: tracker-ticket/v2
+sequence: 4
+title: Launch workers with verified model selections
+triage: ready-for-agent
+type: enhancement
+work_status: unclaimed
+---
+
+## What to build
+
+Launch independent workers through the common delegation API with the resolved model and provider. Verify the worker's selected model before phase work. Preserve launch evidence for failures and recovery across every supported muxer route.
+
+## Acceptance criteria
+
+- Accept typed resolved selections through the router, spawn API, agent invocation, and native adapters. Preserve requested selector, source, caller identity, and expected native identity.
+- Pass native model/provider arguments correctly for OMP, Claude, Pi, Codex, and Zot where their verified capabilities permit the request.
+- Cover Herdr TUI, Herdr desktop, Tern, tmux, and Zellij. Herdr TUI receives its own argument delimiter before forwarded agent arguments, while the agent's delimiter remains intact.
+- Preserve argument quoting, target-directory placement, focus behavior, compatibility rejection, and completion behavior. Zot on Herdr remains unsupported before resource allocation.
+- Reject malformed policy, missing runtime evidence, unsupported capabilities, and incompatible cross-agent inheritance before creating a run or pane.
+- Start a runtime handshake before releasing phase work. Resolve native aliases through the native registry and compare the observed worker identity with the expected identity.
+- On a model mismatch, stop before phase mutations and retain expected/observed evidence. Do not substitute or retry on another model automatically.
+- If the selected session model changes during work, prevent further phase work, preserve actual effects, and return an explicit recovery outcome.
+- Retain non-secret launch selection evidence through launch failure and prompt cleanup. Keep selected-model verification distinct from claims about provider-internal request routing.
+- Declare required persistent-contract changes with historical readers. Include usage instructions and focused consumer-visible launch tests.
+
+## Proposed file changes
+
+Paths are relative to mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/.
+
+- scripts/router.ts and scripts/spawn.ts: selection input, preflight, startup handshake, and evidence.
+- scripts/modules/types.ts: typed selections and adapter capabilities.
+- scripts/modules/agent-omp.ts, agent-claude.ts, agent-pi.ts, agent-codex.ts, and agent-zot.ts: native argument translation.
+- scripts/modules/muxer-herdr.ts: correct outer argument delimiter.
+- scripts/session-context.ts: session-bound runtime evidence.
+- scripts/signals.ts, scripts/records.ts, and scripts/evidence.ts: retained selection evidence and inspection.
+- contracts.json and affected contract definitions: declare record changes without rewriting history.
+- SKILL.md, agent references, the Herdr reference, and focused spawn/Tern/session/record tests.
+
+Worktree continues to own configuration and phase policy. This ticket establishes generic launch evidence; the recovery ticket binds worktree snapshots to receipts.
+
+## Verification
+
+Assert actual child arguments and observed startup selection on every muxer route. Cover quotes, provider IDs, native aliases, invalid preflight without resources, startup mismatch, model change, failed launches, and retained historical bytes.
+
+## Comments
+

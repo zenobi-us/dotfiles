@@ -1,0 +1,48 @@
+---
+blocked_by: 
+  - worktree-phase-delegation-04-launch
+id: worktree-phase-delegation-06-recovery
+parent: worktree-phase-delegation
+schemaVersion: tracker-ticket/v2
+sequence: 6
+title: Recover delegated phases and finish after source removal
+triage: ready-for-agent
+type: enhancement
+work_status: unclaimed
+---
+
+## What to build
+
+Extend worktree lifecycle and recovery support for delegated submit and finish operations. Bind durable launch-policy evidence to bounded receipts. Permit authorized finish delivery after source removal without weakening reviewed-source or cleanup rules.
+
+## Acceptance criteria
+
+- Validate matching start/result/completion relationships for submit and finish as well as existing phases. Preserve finish checkpoint chains and exact source identity.
+- Store a launch-policy snapshot before launch. Retain config reference/hash, phase, caller identity, requested selector, selected agent, native target, and complete effective custom instructions.
+- Keep observed worker identity separate from requested selection. Reference snapshots from bounded receipts with verified artifact metadata. Temporary prompt deletion does not erase policy evidence.
+- A valid child result without parent completion requires reconciliation, not a new push, pull request, or merge. Confirm actual remote effects before retrying interrupted operations.
+- Observe submit and finish workers by recorded run/session identity even when execution occurs in a surviving checkout. Do not infer ownership from source cwd alone.
+- Permit a finish child result after source removal through frozen Git objects, verified repository identity, explicit authorization, and durable checkpoint evidence. Do not broadly skip source checks.
+- Intermediate finish checkpoints preserve final delivery capacity. The final worker result and parent completion remain distinct.
+- Keep control-session shutdown separate from source/candidate cleanup. The parent verifies worker shutdown after result delivery. Preserve cleanup's busy-process and ownership guards.
+- Preserve pending pull requests, partial publication, failed cleanup, and uncertain effects as explicit recovery states. Never invent FINISHED.
+- Declare required contract versions and retain historical records unchanged. Add focused receipt, delivery, recovery, and artifact checks.
+
+## Proposed file changes
+
+Paths are relative to mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/.
+
+- scripts/receipt-diagnostics.ts: extend child parent/completion relationships.
+- scripts/phase-context.ts and scripts/write-result.ts: authorized source-removed child publication and checkpoint delivery.
+- scripts/recovery.ts and scripts/inspection.ts: observed worker ownership and side-effect reconciliation.
+- Affected receipt/context definitions, contracts.json, validators, and bounded artifact handling.
+- scripts/receipt-diagnostics.test.ts, delivery-integration.test.ts, recovery.test.ts, and related focused receipt/policy tests.
+
+The preceding launch ticket supplies verified worker selection and retained generic launch evidence. This ticket supplies safe worktree lifecycle support before fresh submit/finish dispatch.
+
+## Verification
+
+Exercise removed-source child delivery, matching and mismatching parent chains, pending PRs, push/merge success followed by missing completion, active workers outside source cwd, checkpoint delivery, artifact hashes, and cleanup pending. Assert that recovery does not repeat verified mutations.
+
+## Comments
+

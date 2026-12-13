@@ -1,0 +1,44 @@
+---
+blocked_by: 
+  - worktree-phase-delegation-07-entrypoints
+id: worktree-phase-delegation-08-documentation
+parent: worktree-phase-delegation
+schemaVersion: tracker-ticket/v2
+sequence: 8
+title: Document and verify phase delegation configuration
+triage: ready-for-agent
+type: enhancement
+work_status: unclaimed
+---
+
+## What to build
+
+Complete user documentation for project maintainers, worktree users, and agent-adapter maintainers. Reconcile the existing README, documentation website, guides, skill references, and examples against the delivered five-phase behavior. This ticket checks completeness; it does not defer essential instructions from implementation tickets.
+
+## Acceptance criteria
+
+- Explain policy location and shared-context resolution for repository, shared, and mixed stores. Describe absence, invalid policy, initialization, and migration behavior.
+- Document defaults, all five phases, model precedence, explicit inherit, additive instructions, portable aliases, and native model tables. Include a usable example.
+- Explain fresh sessions, dispatcher/worker roles, explorer and goal entrypoints, nested reviewers, approval gates, and direct finish without mandatory submit.
+- Document active-session model semantics, verified agent/version capabilities, unsupported cases, startup mismatch, selection changes, and enforcement limits. Do not claim proof of invisible provider routing.
+- Explain immutable launch evidence, requested versus observed model, interrupted submit/finish recovery, removed-source delivery, and cleanup-pending outcomes.
+- Reuse canonical documentation ownership and existing module/capability/guide hierarchy. Link shared references instead of duplicating schemas or creating a new website.
+- Verify every documented command and configuration example against the delivered implementation. Verify internal links and reachable navigation.
+- Where website content changes, verify actual rendering, relevant navigation, and narrow layout through the existing website workflow.
+- Report remaining unsupported cases explicitly. Documentation matches delivered behavior, not proposed APIs that did not land.
+
+## Proposed file changes
+
+- README.md: update the relevant agent/worktree capability entry and links.
+- Existing canonical worktree and shared-context guides and examples under their owning skills.
+- Existing affected documentation pages under docs/website/, using its source-ownership and build conventions.
+- Related module/capability navigation and links where the delivered feature belongs.
+
+Read DESIGN.md and UI_FOUNDATION.md before website changes. Use the website-documentation skill for source ownership and rendered checks. Resolve exact page paths from the existing hierarchy rather than inventing a second documentation tree.
+
+## Verification
+
+Run each documented command and parse each configuration example with the delivered owner. Verify local links and source ownership. Build the affected site once and inspect the changed surfaces where website content changes. Record actual results and explicit coverage limits.
+
+## Comments
+
