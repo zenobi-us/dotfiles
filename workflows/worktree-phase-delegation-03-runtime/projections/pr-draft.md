@@ -43,11 +43,11 @@ Resolved SPEC-01 through the permitted unsupported-capture correction. Codex 0.7
 
 ## Review history
 
-- [Initial implementation](../../events/implementation-0002.yaml).
-- [First review](../reviews/review-review-result-0005.md): FAILURE at the original source for SPEC-01.
-- [Fix result](../../events/fix-result-0009.yaml): SPEC-01 resolved through unsupported Codex capture reporting.
-- [Current review](../reviews/review-review-result-0012.md): SUCCESS at `19a231a336786c9f48acfbc977f9a1045f1ee699`. Standards: zero findings. Spec: zero findings.
-- [Parent completion](../../events/review-complete-0013.yaml).
+- [Initial implementation](../events/implementation-0002.yaml).
+- [First review](../artifacts/reviews/review-review-result-0005.md): FAILURE at the original source for SPEC-01.
+- [Fix result](../events/fix-result-0009.yaml): SPEC-01 resolved through unsupported Codex capture reporting.
+- [Current review](../artifacts/reviews/review-review-result-0012.md): SUCCESS at `19a231a336786c9f48acfbc977f9a1045f1ee699`. Standards: zero findings. Spec: zero findings.
+- [Parent completion](../events/review-complete-0013.yaml).
 
 ## Findings
 
@@ -59,9 +59,14 @@ Codex capture and worker observation remain unsupported. Claude and Zot retain d
 
 ## Publication and resources
 
-Source remains unmerged and unpushed. The reviewer and both axis panes are closed. Both axes confirmed shutdown. Reviewer launcher and agent stopped. Four tool-managed language-server processes remain, so cleanup is pending. No process signals were sent.
+Squash integration 7708f28af9d745c7f416fab3a6bfa6ec2b29b3fb is published on origin/master. The ticket is completed. Source and both candidate worktrees are removed. The reviewer and both axis panes are closed. Both axes confirmed shutdown. Reviewer launcher and agent stopped. All recorded reviewer resources stopped. Cleanup is complete. No process signals were sent.
 
 ## Canonical references
 
 Ticket: tracker/tickets/worktree-phase-delegation-03-runtime.md. Initiative: tracker/initiatives/worktree-phase-delegation/index.md. Result: ../../events/review-result-0012.yaml. Validation: review-validation-review-result-0012.json. Current source branch: feature/worktree-phase-delegation-03-runtime. Base branch: master. Review base: f4dde2cf088a28fd8b9356633331d8dc20711540.
 
+
+
+## Finish
+
+[Terminal receipt](../events/finish-0023.yaml). [Cleanup evidence](../artifacts/snapshots/cleanup-finish-0022.json). All finish operations are complete. Unrelated changes remain untouched.

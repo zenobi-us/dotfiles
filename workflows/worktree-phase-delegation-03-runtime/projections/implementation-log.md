@@ -106,3 +106,10 @@ No phase-owned long-lived service was started. Validation subprocesses exited. T
 SUCCESS for source `19a231a336786c9f48acfbc977f9a1045f1ee699`, tree `cfe7e1262658b9bc6ebf0d4b40ac2163c04f3146`. Review base `f4dde2cf088a28fd8b9356633331d8dc20711540`. Standards: zero findings. Spec: zero findings. SPEC-01 is resolved. The review covers all 20 changed paths.
 
 [Review](../artifacts/reviews/review-review-result-0012.md). [Result](../events/review-result-0012.yaml). [Completion](../events/review-complete-0013.yaml). Reviewer passed 27 tests, strict scoped TypeScript, native lifecycle checks and contracts. Parent repeated 27 tests and 121 assertions. Both axis panes closed with confirmed shutdown. Reviewer pane closed; launcher and agent stopped. Four tool-managed Node language servers remain, so cleanup is pending. No source changes, merge or push occurred.
+
+
+## Finish finish-0023
+
+Squash integration `7708f28af9d745c7f416fab3a6bfa6ec2b29b3fb` is published on origin/master. [SUCCESS review](../artifacts/reviews/review-review-result-0012.md) covers the exact source. Candidate runtime/session tests, native lifecycle fixture and scoped TypeScript all passed. The first candidate failed only its temporary dependency cleanliness guard and never integrated. The second clean candidate passed and integrated once. Ticket completion commit `6a19ca02f4f06b2bdd5746b10b4d74f5ebfbcb59` is published.
+
+[Finish receipt](../events/finish-0023.yaml). [Cleanup evidence](../artifacts/snapshots/cleanup-finish-0022.json). Source and both candidate branches/worktrees are removed. Reviewer resources stopped. No owned Tern workspace remains. Unrelated base edits and worktrees are preserved.
