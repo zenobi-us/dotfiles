@@ -46,7 +46,9 @@ The temporary ignored-use dependency link was removed. No services were started.
 
 ## Review and merge
 
-No independent review yet. No reviewer verdict. No review findings or resolved findings.
+Independent review: SUCCESS for source 36256f9640c66b139c20710c879192792aef5f2b. No blocking findings.
+Review: [review-0005](../events/review-0005.yaml). Artifact: [independent review](../artifacts/reviews/review-review-0005.md).
+Parent review completion: [review-complete-0006](../events/review-complete-0006.yaml).
 Source commit: 36256f9640c66b139c20710c879192792aef5f2b. Source tree: 84493312799df4a4c48ddc90658242065cfe58d0.
 No merge, push, submission, or ticket completion occurred.
 
