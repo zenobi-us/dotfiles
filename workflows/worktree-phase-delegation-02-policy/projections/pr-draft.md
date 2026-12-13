@@ -1,7 +1,7 @@
 ---
 schemaVersion: worktree-pr-draft/v1
 workflow_id: worktree-phase-delegation-02-policy
-receipt_id: review-result-0005
+receipt_id: finish-0016
 source_commit: 98def6af3d41114b5d5bdac2d310b25b54ba38a0
 source_tree: fd59512f1bd950942d0323d460fdd59cec41a420
 ---
@@ -38,7 +38,7 @@ Exact argv, cwd, exit codes, source commit, and source tree appear in the valida
 
 ## Review and merge status
 
-Review review-result-0005: SUCCESS for commit 98def6af3d41114b5d5bdac2d310b25b54ba38a0. Standards and Spec contain no blocking findings. No merge or publication has run. The ticket remains incomplete.
+Review review-result-0005: SUCCESS for commit 98def6af3d41114b5d5bdac2d310b25b54ba38a0. Standards and Spec contain no blocking findings. Squash integration 418ff280e9a68b91e8ba50b49ed266fda8ab9e83 is published on origin/master. The ticket is completed.
 
 ## Open questions
 
@@ -62,4 +62,12 @@ Review review-result-0005: SUCCESS for commit 98def6af3d41114b5d5bdac2d310b25b54
 ## Review history
 
 - SUCCESS: [review-result-0005](../artifacts/reviews/review-review-result-0005.md). Frozen source: 98def6af3d41114b5d5bdac2d310b25b54ba38a0. Parent completion: events/review-complete-0006.yaml.
-- Parent validation: 88 focused tests and real policy CLI passed. Review and axis panes closed. Tool-managed language-server cleanup remains pending.
+- Parent validation: 88 focused tests and real policy CLI passed. Review and axis panes closed. Phase-owned process shutdown is confirmed.
+
+## Finish
+
+Squash integration: 418ff280e9a68b91e8ba50b49ed266fda8ab9e83. Published to origin/master. Ticket completion is published. Source and both recorded integration candidates are removed. Phase-owned resource shutdown is confirmed.
+
+Candidate validation: pre-merge hook, focused policy/resolution/view tests, and real policy CLI passed on the integrated commit. Source review remains bound to 98def6af3d41114b5d5bdac2d310b25b54ba38a0.
+
+Terminal receipt: events/finish-0016.yaml. Integration evidence: artifacts/snapshots/integration-result-finish-0012.json. Cleanup evidence: artifacts/snapshots/cleanup-result-finish-0015.json.
