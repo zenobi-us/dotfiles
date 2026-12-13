@@ -1,0 +1,11 @@
+{
+  "schemaVersion": "skill-contract-manifest/v1",
+  "produces": ["tracker-idea/v1", "tracker-result/v2"],
+  "accepts": ["tracker-idea/v1", "tracker-result/v2", "shared-context-resolution/v1"],
+  "contracts": {
+    "tracker-idea/v1": "file:../reading-and-writing-tickets/references/contracts/idea-v1.json",
+    "tracker-result/v2": "file:../reading-and-writing-tickets/references/contracts/result-v2.json",
+    "shared-context-resolution/v1": "file:../../../agent-core/skills/shared-context/references/contracts.md"
+  },
+  "upgrades": []
+}

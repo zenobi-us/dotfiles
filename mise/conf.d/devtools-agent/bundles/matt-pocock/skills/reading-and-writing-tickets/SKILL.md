@@ -8,6 +8,10 @@ user-invocable: true
 
 Own tracker setup, initiatives, and ticket operations. Use the `iso-24495-1` and `shared-context` skills. Keep setup configuration separate from record changes.
 
+## Idea records
+
+For explicit idea capture, use `capturing-ideas`. For idea create, read, list, check, or approved update, read [Idea operations](references/ideas.md) instead of ticket setup or usage. Ideas require no ticket adapter configuration.
+
 ## Subcommand router
 
 1. Select the requested operation and record kind. An initiative holds the complete specification and groups executable tickets. “Spec” and “initiative” name the same record. Publishing a spec creates or updates an initiative, not an executable ticket.

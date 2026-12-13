@@ -1,0 +1,43 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "tracker-idea/v1",
+  "description": "A bounded idea, not executable work. Associations never establish concept coverage. Unknown authored metadata is retained.",
+  "type": "object",
+  "required": ["schemaVersion", "id", "title", "repository", "status", "original", "expansion", "concepts", "suggestions", "relationships"],
+  "properties": {
+    "schemaVersion": {"const": "tracker-idea/v1"},
+    "id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"},
+    "title": {"type": "string", "pattern": "\\S"},
+    "repository": {"type": "string", "pattern": "\\S"},
+    "status": {"enum": ["open", "done", "archived"]},
+    "original": {"type": "string", "pattern": "\\S"},
+    "expansion": {"type": "string", "pattern": "\\S"},
+    "concepts": {"type": "array", "minItems": 1, "items": {
+      "type": "object", "required": ["id", "text"],
+      "properties": {"id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"}, "text": {"type": "string", "pattern": "\\S"}},
+      "additionalProperties": true
+    }},
+    "suggestions": {"type": "array", "items": {"type": "string", "pattern": "\\S"}},
+    "relationships": {"type": "array", "items": {
+      "type": "object", "required": ["kind", "name"],
+      "properties": {"kind": {"enum": ["initiative", "ticket"]}, "name": {"type": "string", "pattern": "\\S"}, "ref": {"type": "string", "pattern": "\\S"}},
+      "additionalProperties": true
+    }}
+  },
+  "allOf": [
+    {"not": {"required": ["schema"]}},
+    {"not": {"required": ["work_status"]}},
+    {"not": {"required": ["blocked_by"]}},
+    {"not": {"required": ["triage"]}},
+    {"not": {"required": ["parent"]}},
+    {"not": {"required": ["sequence"]}},
+    {"not": {"required": ["claim"]}},
+    {"not": {"required": ["claims"]}},
+    {"not": {"required": ["claimed_by"]}},
+    {"not": {"required": ["receipt"]}},
+    {"not": {"required": ["receipts"]}},
+    {"not": {"required": ["workflow"]}},
+    {"not": {"required": ["coverage"]}}
+  ],
+  "additionalProperties": true
+}

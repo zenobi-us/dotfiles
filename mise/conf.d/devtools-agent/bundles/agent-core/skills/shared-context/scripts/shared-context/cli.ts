@@ -181,6 +181,7 @@ function recordOptions(kind: string, flags: RecordFlags, operation: string): Rec
     case "tracker":
     case "tickets":
     case "initiatives":
+    case "ideas":
     case "sources":
       return { kind };
     case "alignment":
@@ -188,6 +189,9 @@ function recordOptions(kind: string, flags: RecordFlags, operation: string): Rec
     case "ticket":
       if (!flags.id) throw new Error(`${operation} ticket requires --id`);
       return { kind: "ticket", id: flags.id };
+    case "idea":
+      if (!flags.id) throw new Error(`${operation} idea requires --id`);
+      return { kind: "idea", id: flags.id };
     case "initiative":
     case "workflow":
     case "adr":

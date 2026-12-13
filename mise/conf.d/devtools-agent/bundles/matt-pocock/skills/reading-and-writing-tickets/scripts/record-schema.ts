@@ -1,4 +1,5 @@
 // Shared validation for versioned tracker readers and explicit migration tooling.
+import { validateIdea } from "./idea-schema.ts";
 export const TICKET_SCHEMA = "tracker-ticket/v2";
 export const INITIATIVE_SCHEMA = "tracker-initiative/v2";
 export const RESULT_SCHEMA = "tracker-result/v2";
@@ -7,7 +8,8 @@ export type RecordKind = "ticket" | "initiative";
 type ValidationOptions = { allowLegacy?: boolean; expectedId?: string };
 const statuses = ["unclaimed", "claimed", "implemented", "merged", "completed"];
 
-export function validateRecord(fields: Record<string, unknown>, kind: RecordKind, options: ValidationOptions = {}): string[] {
+export function validateRecord(fields: Record<string, unknown>, kind: RecordKind | "idea", options: ValidationOptions = {}): string[] {
+  if (kind === "idea") return validateIdea(fields, options.expectedId);
   const current = kind === "ticket" ? TICKET_SCHEMA : INITIATIVE_SCHEMA;
   const historical = kind === "ticket" ? "tracker-ticket/v1" : "tracker-initiative/v1";
   const hasCurrent = Object.hasOwn(fields, "schemaVersion");
@@ -31,7 +33,7 @@ export function validateRecord(fields: Record<string, unknown>, kind: RecordKind
   return errors;
 }
 
-export function assertRecord(fields: Record<string, unknown>, kind: RecordKind, options: ValidationOptions = {}): void {
+export function assertRecord(fields: Record<string, unknown>, kind: RecordKind | "idea", options: ValidationOptions = {}): void {
   const errors = validateRecord(fields, kind, options);
   if (errors.length) throw new Error(`Invalid ${kind} record: ${errors.join(" ")}`);
 }

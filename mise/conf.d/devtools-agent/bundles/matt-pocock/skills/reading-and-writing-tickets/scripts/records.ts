@@ -6,8 +6,14 @@ import { applyMigration, checkMigration, checkRecord, describePlanRecords, planM
 import { RESULT_SCHEMA } from "./record-schema.ts";
 import { assertTrackerResult } from "./validate-result.ts";
 import { deliverResult, loadDeliveryContext, type DeliveryContext } from "../../../../agent-core/skills/result-delivery/scripts/delivery.ts";
+import { ideaOperation } from "./ideas.ts";
 
 const help = `Usage:
+  records.ts create --repository <absolute-path> --idea <id> --request <record.json>
+  records.ts read --repository <absolute-path> --idea <id>
+  records.ts list --repository <absolute-path> --ideas
+  records.ts update --repository <absolute-path> --idea <id> --request <approved-update.json>
+  records.ts check --repository <absolute-path> --idea <id>
   records.ts check --repository <absolute-path> (--ticket <id> | --initiative <id>)
   records.ts update --repository <absolute-path> (--ticket <id> | --initiative <id>) --request <request.json>
   records.ts upgrade --repository <absolute-path> --artifacts <paths.json>
@@ -63,9 +69,14 @@ export async function main(argv = process.argv.slice(2)): Promise<void> {
   const values: Record<string, string> = {};
   let acknowledged = false;
   let deliver = false;
-  const allowed: Record<string, true> = { repository: true, ticket: true, initiative: true, "spec-ticket": true, "initiative-spec": true, output: true, plan: true, migration: true, request: true, artifacts: true, "shared-context-base": true, format: true, "delivery-context": true };
+  const allowed: Record<string, true> = { repository: true, idea: true, ticket: true, initiative: true, "spec-ticket": true, "initiative-spec": true, output: true, plan: true, migration: true, request: true, artifacts: true, "shared-context-base": true, format: true, "delivery-context": true };
   while (argv.length) {
     const argument = argv.shift()!;
+    if (argument === "--ideas") {
+      if (values.ideas) throw new Error("--ideas was supplied more than once");
+      values.ideas = "true";
+      continue;
+    }
     if (argument === "--acknowledge-writer-safety") {
       if (acknowledged) throw new Error("Writer-safety acknowledgement was supplied more than once");
       acknowledged = true;
@@ -86,15 +97,20 @@ export async function main(argv = process.argv.slice(2)): Promise<void> {
   if (values["shared-context-base"] && !path.isAbsolute(values["shared-context-base"])) throw new Error("--shared-context-base must be absolute");
   const options = { repository: values.repository, sharedContextBase: values["shared-context-base"] };
   const permitted: Record<string, string[]> = {
-    check: ["ticket", "initiative"], update: ["ticket", "initiative", "request"], upgrade: ["artifacts"], "migrate plan": ["ticket", "spec-ticket", "initiative-spec", "output"],
+    create: ["idea", "request"], read: ["idea"], list: ["ideas"],
+    check: ["ticket", "initiative", "idea"], update: ["ticket", "initiative", "idea", "request"], upgrade: ["artifacts"], "migrate plan": ["ticket", "spec-ticket", "initiative-spec", "output"],
     "migrate apply": ["plan"], "migrate check": ["migration"],
   };
   if (!permitted[operation]) throw new Error("Unknown command; use --help");
   for (const key of Object.keys(values)) if (!["repository", "shared-context-base", "format", "delivery-context", ...permitted[operation]!].includes(key)) throw new Error(`--${key} is not valid for this command`);
   if (acknowledged && operation !== "migrate apply") throw new Error("Writer-safety acknowledgement is only valid for migrate apply");
+  if (["create", "read", "list"].includes(operation) && !values.idea && !values.ideas) throw new Error("Select --idea <id>, or --ideas for list");
   const delivery = await recordDeliveryContext(values["delivery-context"], values.format, deliver);
   let result: Record<string, unknown>;
-  if (operation === "check" || operation === "update") {
+  if (values.idea || values.ideas) {
+    if (values.ticket || values.initiative) throw new Error("Select only one record kind");
+    result = await ideaOperation(options, operation, values.idea, values.request ? JSON.parse(await fs.readFile(values.request, "utf8")) : undefined);
+  } else if (operation === "check" || operation === "update") {
     const selection = ["ticket", "initiative"].filter((kind) => values[kind]);
     if (selection.length !== 1) throw new Error("Check and update require exactly one --ticket or --initiative selector");
     const kind = selection[0] as "ticket" | "initiative";

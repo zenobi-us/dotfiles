@@ -27,3 +27,7 @@ Read-only report, resolution, and index input inspection never upgrade configura
 
 Only route v2 to v3 and layout v1 to v2 have supported conversions. Source bodies, unmanaged indexes, machine configuration, project identities, receipt chains, and external formats have no bulk conversion. Unsupported paths, unsafe syntax, unknown explicit versions, and ambiguous identification fail without changing the rejected artifact.
 
+
+## Idea resolution
+
+Public `resolve ideas` and `resolve idea --id <id>` return `shared-context-resolution/v1`. Both use the resolved initiative route, including its store and publication rule, independently of the ticket adapter. Collection paths are `<layout.tracker>/ideas`; record paths append `<id>.md`. IDs and symlink containment use the existing record-path validators. No new route table, configuration rewrite, implicit initialization, or migration is required.

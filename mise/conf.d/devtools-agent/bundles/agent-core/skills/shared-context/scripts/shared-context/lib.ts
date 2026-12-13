@@ -36,7 +36,7 @@ export type ContextRoutes = Record<RecordKind, RecordRoute>;
 
 export type ResolvedRecord = {
   schemaVersion: "shared-context-resolution/v1";
-  kind: RecordKind | "adr" | "tracker" | "ticket" | "initiative" | "workflow" | "source";
+  kind: RecordKind | "adr" | "tracker" | "ticket" | "initiative" | "workflow" | "source" | "idea" | "ideas";
   adapter: string;
   store?: Store;
   root?: string;
@@ -483,6 +483,8 @@ export async function resolveContextRecord(
     | { kind: "tracker" }
     | { kind: "tickets" }
     | { kind: "initiatives" }
+    | { kind: "ideas" }
+    | { kind: "idea"; id: string }
     | { kind: "sources" }
     | { kind: "ticket"; id: string }
     | { kind: "initiative"; id: string }
@@ -493,7 +495,7 @@ export async function resolveContextRecord(
 ): Promise<ResolvedRecord> {
   const kind: RecordKind = options.kind === "tracker" ? "tickets" : options.kind === "adr" ? "alignment"
     : options.kind === "ticket" ? "tickets"
-      : options.kind === "initiative" ? "initiatives"
+      : options.kind === "initiative" || options.kind === "idea" || options.kind === "ideas" ? "initiatives"
         : options.kind === "workflow" ? "workflows"
           : options.kind === "source" ? "sources"
             : options.kind;
@@ -510,6 +512,11 @@ export async function resolveContextRecord(
   else if (options.kind === "tracker") relative = layout.tracker;
   else if (options.kind === "tickets") relative = layout.tickets;
   else if (options.kind === "initiatives") relative = layout.initiatives;
+  else if (options.kind === "ideas") relative = path.join(layout.tracker, "ideas");
+  else if (options.kind === "idea") {
+    assertSegment(options.id, "id");
+    relative = path.join(layout.tracker, "ideas", `${options.id}.md`);
+  }
   else if (options.kind === "sources") relative = layout.sources;
   else if (options.kind === "ticket") {
     assertSegment(options.id, "id");
@@ -818,7 +825,8 @@ export function renderSharedContext(context: SharedAgentContext): string {
 }
 
 export type ContextPathOptions =
-  | { kind: "tracker" | "tickets" | "initiatives" | "sources" }
+  | { kind: "tracker" | "tickets" | "initiatives" | "sources" | "ideas" }
+  | { kind: "idea"; id: string }
   | { kind: "ticket"; id: string }
   | { kind: "initiative"; id: string }
   | { kind: "workflow"; id: string }
