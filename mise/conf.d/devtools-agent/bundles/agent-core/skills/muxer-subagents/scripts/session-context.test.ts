@@ -19,6 +19,33 @@ describe("desktop muxer detection", () => {
   });
 });
 
+describe("Tern muxer detection", () => {
+  test("uses an explicit caller pane ahead of inherited core identity", () => {
+    expect(detectMuxer({ TERN_PANE: "4294967305" })).toBe("tern");
+    expect(detectMuxer({ TERN_PANE: "4294967305", HC_TERMINAL_ID: "t7" })).toBe("tern");
+  });
+
+  test("does not infer a caller pane from window or daemon hints", () => {
+    expect(detectMuxer({ TERN_PANE: "" })).toBe("unknown-muxer");
+    expect(detectMuxer({ TERN_WINDOW_KEY: "" })).toBe("unknown-muxer");
+    expect(detectMuxer({ TERN_WINDOW_KEY: "window" })).toBe("unknown-muxer");
+    expect(detectMuxer({ TERN_DAEMON_SOCKET: "/tmp/tern.sock" })).toBe("unknown-muxer");
+    expect(detectMuxer({
+      TERN_PANE: "", TERN_WINDOW_KEY: "", TERN_DAEMON_SOCKET: "/tmp/tern.sock", HC_TERMINAL_ID: "t7",
+    })).toBe("herdr-app");
+  });
+
+  test.each([
+    ["HERDR_ENV", "1", "herdr"],
+    ["ZELLIJ", "1", "zellij"],
+    ["TMUX", "/tmp/tmux", "tmux"],
+  ] as const)("keeps nested %s ahead of an inherited Tern pane", (marker, value, expected) => {
+    expect(detectMuxer({
+      TERN_PANE: "4294967305", HC_TERMINAL_ID: "t7", [marker]: value,
+    })).toBe(expected);
+  });
+});
+
 describe("agent detection", () => {
   test("detects each agent from its marker", () => {
     expect(detectAgent(undefined, { OMPCODE: "1" })).toBe("omp");
