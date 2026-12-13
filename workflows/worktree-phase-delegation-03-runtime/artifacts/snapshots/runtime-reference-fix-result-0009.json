@@ -1,0 +1,22 @@
+{
+  "argv": [
+    "mise",
+    "exec",
+    "--",
+    "mq",
+    "--allow-http-import",
+    "-I",
+    "raw",
+    "-F",
+    "json",
+    "-e",
+    "import \"github.com/harehare/okf.mq\" | contains(\"Codex capture and worker observation are unsupported.\") && contains(\"Unsupported; no owned runtime producer\") && contains(\"including retained state from the former parser\")",
+    "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/references/model-runtime.md"
+  ],
+  "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-03-runtime",
+  "exit_code": 0,
+  "source_commit": "19a231a336786c9f48acfbc977f9a1045f1ee699",
+  "source_tree": "cfe7e1262658b9bc6ebf0d4b40ac2163c04f3146",
+  "stdout": "true\n",
+  "stderr": ""
+}

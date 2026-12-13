@@ -1,0 +1,23 @@
+{
+  "argv": [
+    "mise",
+    "exec",
+    "--",
+    "mq",
+    "--allow-http-import",
+    "-I",
+    "raw",
+    "-F",
+    "json",
+    "import \"github.com/harehare/okf.mq\" | okf::okf_parse(.) | okf::okf_validate(.)",
+    "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/worktree-phase-delegation-03-runtime/artifacts/snapshots/pr-draft-fix-result-0009.md",
+    "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/worktree-phase-delegation-03-runtime/projections/pr-draft.md",
+    "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/worktree-phase-delegation-03-runtime/projections/implementation-log.md"
+  ],
+  "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+  "exit_code": 0,
+  "source_commit": "19a231a336786c9f48acfbc977f9a1045f1ee699",
+  "source_tree": "cfe7e1262658b9bc6ebf0d4b40ac2163c04f3146",
+  "stdout": "[]\n[]\n[]\n",
+  "stderr": ""
+}
