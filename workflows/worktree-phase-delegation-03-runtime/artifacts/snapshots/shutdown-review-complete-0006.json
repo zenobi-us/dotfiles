@@ -1,0 +1,201 @@
+{
+  "reviewer": {
+    "schemaVersion": "muxer-resource-report/v2",
+    "manifest": {
+      "schemaVersion": "muxer-run/v2",
+      "runId": "d4d279f1-8c01-4c10-b56f-0d1889436396",
+      "muxer": "tern",
+      "agent": "omp",
+      "target": "2392296783875",
+      "createdAt": "2026-12-13T19:02:05.914Z",
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-03-runtime",
+      "operationId": "d4d279f1-8c01-4c10-b56f-0d1889436396"
+    },
+    "resources": {
+      "schemaVersion": "muxer-resources/v2",
+      "runId": "d4d279f1-8c01-4c10-b56f-0d1889436396",
+      "observedAt": "2026-12-13T19:11:26.667Z",
+      "processes": [
+        {
+          "pid": 3939265,
+          "bootId": "d7aea178-e01e-43fc-8aa3-d8792083de79",
+          "startTicks": "25756016",
+          "command": "bun",
+          "parentPid": 5407,
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-03-runtime",
+          "state": "stopped"
+        },
+        {
+          "pid": 3939361,
+          "bootId": "d7aea178-e01e-43fc-8aa3-d8792083de79",
+          "startTicks": "25756060",
+          "command": "omp",
+          "parentPid": 3939265,
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-03-runtime",
+          "state": "stopped"
+        }
+      ],
+      "shutdown": "confirmed"
+    }
+  },
+  "axes": [
+    {
+      "schemaVersion": "muxer-resource-report/v2",
+      "manifest": {
+        "schemaVersion": "muxer-run/v2",
+        "runId": "4e0a381d-a592-42cf-a4d7-de84a6149054",
+        "muxer": "tern",
+        "agent": "omp",
+        "target": "2409476653058",
+        "createdAt": "2026-12-13T19:03:13.488Z",
+        "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-03-runtime",
+        "operationId": "4e0a381d-a592-42cf-a4d7-de84a6149054",
+        "parentRunId": "d4d279f1-8c01-4c10-b56f-0d1889436396"
+      },
+      "resources": {
+        "schemaVersion": "muxer-resources/v2",
+        "runId": "4e0a381d-a592-42cf-a4d7-de84a6149054",
+        "observedAt": "2026-12-13T19:11:59.245Z",
+        "processes": [
+          {
+            "pid": 3941474,
+            "bootId": "d7aea178-e01e-43fc-8aa3-d8792083de79",
+            "startTicks": "25762773",
+            "command": "bun",
+            "parentPid": 5407,
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-03-runtime",
+            "state": "stopped"
+          },
+          {
+            "pid": 3941763,
+            "bootId": "d7aea178-e01e-43fc-8aa3-d8792083de79",
+            "startTicks": "25762819",
+            "command": "omp",
+            "parentPid": 3941474,
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-03-runtime",
+            "state": "stopped"
+          },
+          {
+            "pid": 3943454,
+            "bootId": "d7aea178-e01e-43fc-8aa3-d8792083de79",
+            "startTicks": "25768948",
+            "command": "node",
+            "parentPid": 16634,
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-03-runtime",
+            "state": "stopped"
+          },
+          {
+            "pid": 3943467,
+            "bootId": "d7aea178-e01e-43fc-8aa3-d8792083de79",
+            "startTicks": "25768964",
+            "command": "node",
+            "parentPid": 3943454,
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-03-runtime",
+            "state": "stopped"
+          },
+          {
+            "pid": 3943482,
+            "bootId": "d7aea178-e01e-43fc-8aa3-d8792083de79",
+            "startTicks": "25768964",
+            "command": "node",
+            "parentPid": 3943454,
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-03-runtime",
+            "state": "stopped"
+          },
+          {
+            "pid": 3943501,
+            "bootId": "d7aea178-e01e-43fc-8aa3-d8792083de79",
+            "startTicks": "25769007",
+            "command": "node",
+            "parentPid": 3943482,
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-03-runtime",
+            "state": "stopped"
+          }
+        ],
+        "shutdown": "confirmed"
+      }
+    },
+    {
+      "schemaVersion": "muxer-resource-report/v2",
+      "manifest": {
+        "schemaVersion": "muxer-run/v2",
+        "runId": "8efd4d5e-3abd-45fb-a4cc-6a6fdfae8d94",
+        "muxer": "tern",
+        "agent": "omp",
+        "target": "2413771620354",
+        "createdAt": "2026-12-13T19:03:13.494Z",
+        "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-03-runtime",
+        "operationId": "8efd4d5e-3abd-45fb-a4cc-6a6fdfae8d94",
+        "parentRunId": "d4d279f1-8c01-4c10-b56f-0d1889436396"
+      },
+      "resources": {
+        "schemaVersion": "muxer-resources/v2",
+        "runId": "8efd4d5e-3abd-45fb-a4cc-6a6fdfae8d94",
+        "observedAt": "2026-12-13T19:12:00.455Z",
+        "processes": [
+          {
+            "pid": 3941487,
+            "bootId": "d7aea178-e01e-43fc-8aa3-d8792083de79",
+            "startTicks": "25762775",
+            "command": "bun",
+            "parentPid": 5407,
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-03-runtime",
+            "state": "stopped"
+          },
+          {
+            "pid": 3941762,
+            "bootId": "d7aea178-e01e-43fc-8aa3-d8792083de79",
+            "startTicks": "25762819",
+            "command": "omp",
+            "parentPid": 3941487,
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-03-runtime",
+            "state": "stopped"
+          },
+          {
+            "pid": 3943393,
+            "bootId": "d7aea178-e01e-43fc-8aa3-d8792083de79",
+            "startTicks": "25768850",
+            "command": "node",
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-03-runtime",
+            "state": "running"
+          },
+          {
+            "pid": 3943407,
+            "bootId": "d7aea178-e01e-43fc-8aa3-d8792083de79",
+            "startTicks": "25768869",
+            "command": "node",
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-03-runtime",
+            "state": "running"
+          },
+          {
+            "pid": 3943408,
+            "bootId": "d7aea178-e01e-43fc-8aa3-d8792083de79",
+            "startTicks": "25768869",
+            "command": "node",
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-03-runtime",
+            "state": "running"
+          },
+          {
+            "pid": 3943423,
+            "bootId": "d7aea178-e01e-43fc-8aa3-d8792083de79",
+            "startTicks": "25768911",
+            "command": "node",
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-03-runtime",
+            "state": "running"
+          },
+          {
+            "pid": 3945136,
+            "bootId": "d7aea178-e01e-43fc-8aa3-d8792083de79",
+            "startTicks": "25778917",
+            "command": "omp",
+            "parentPid": 3941762,
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-03-runtime",
+            "state": "stopped"
+          }
+        ],
+        "shutdown": "pending"
+      }
+    }
+  ],
+  "shutdown": "pending"
+}

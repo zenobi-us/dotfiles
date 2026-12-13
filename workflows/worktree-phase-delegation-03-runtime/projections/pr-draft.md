@@ -1,5 +1,5 @@
 ---
-receipt_id: implementation-0002
+receipt_id: review-result-0005
 schemaVersion: worktree-pr-draft/v1
 source_commit: 0b57090a9944d4048c487b3ca8427e3fed6cb5c9
 source_tree: 848967d40399e8a899c856c1bcb75b439454d520
@@ -19,12 +19,14 @@ Delegation needs current session-selected models, not startup defaults or inheri
 - Bind observations to actual agent, version, session and random activation identity.
 - Refresh OMP and Pi from live runtime contexts immediately before delegation through a Unix socket.
 - Preserve native selectors separately from resolved and observed provider/model identities.
-- Capture Claude lifecycle input, versioned Codex app-server responses and Zot native protocol interceptions.
+- Capture Claude and Zot native events; parse versioned Codex app-server responses. Codex runtime capture remains blocked by SPEC-01.
 - Expose selection-change events and revision guards.
 - Reject unverified versions, stale evidence, missing identity, unsupported resolution and worker mismatch.
 
 ## Changed files
 
+- `mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json`
+- `mise/conf.d/devtools-agent/bundles/agent-core/.claude-plugin/plugin.json`
 - `mise/conf.d/devtools-agent/bundles/agent-core/extensions/model-runtime/omp.ts`
 - `mise/conf.d/devtools-agent/bundles/agent-core/extensions/model-runtime/pi.ts`
 - `mise/conf.d/devtools-agent/bundles/agent-core/extensions/model-runtime/zot/extension.json`
@@ -62,9 +64,9 @@ OMP and Pi support live probes. Claude lacks provider identity and synchronous t
 
 See `workflows/worktree-phase-delegation-03-runtime/artifacts/snapshots/runtime-capability-research-implementation-0002.json`. Repository-wide typecheck is known non-green and was not rerun.
 
-## Open questions
+## Open findings
 
-None. The verified capability limits are explicit, not uninvestigated host gaps.
+SPEC-01 (high): Codex caller/worker capture is advertised without a delivered runtime producer. Full finding and validation: workflows/worktree-phase-delegation-03-runtime/artifacts/reviews/review-review-result-0005.md.
 
 ## Canonical references
 
@@ -75,7 +77,7 @@ None. The verified capability limits are explicit, not uninvestigated host gaps.
 
 ## Review history
 
-Independent review has not run. Latest verdict: null. Resolved findings: not assessed. Remaining findings: not assessed.
+Review review-result-0005: FAILURE for source 0b57090a9944d4048c487b3ca8427e3fed6cb5c9. Standards: zero blocking findings. Spec: SPEC-01 (high). Parent validation passed 26 focused tests; source remains unchanged. Completion: events/review-complete-0006.yaml. Reviewer and axis panes are closed; one axis retains pending tool-managed language-server cleanup.
 
 ## Merge status
 

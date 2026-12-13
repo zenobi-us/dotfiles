@@ -1,1 +1,20 @@
-{schemaVersion: worktree-latest-status/v2,workflow_id: worktree-phase-delegation-03-runtime,ticket: tracker/tickets/worktree-phase-delegation-03-runtime.md,state: IMPLEMENTED,latest_receipt: implementation-0002,latest_source_commit: 0b57090a9944d4048c487b3ca8427e3fed6cb5c9,latest_source_tree: 848967d40399e8a899c856c1bcb75b439454d520,latest_review_verdict: null,open_findings: []}
+{
+  schemaVersion: worktree-latest-status/v2,
+  workflow_id: worktree-phase-delegation-03-runtime,
+  ticket: tracker/tickets/worktree-phase-delegation-03-runtime.md,
+  state: REVIEW_FAILED,
+  latest_receipt: review-complete-0006,
+  latest_source_commit: 0b57090a9944d4048c487b3ca8427e3fed6cb5c9,
+  latest_source_tree: 848967d40399e8a899c856c1bcb75b439454d520,
+  latest_review_verdict: FAILURE,
+  open_findings:
+    [
+      {
+          file: mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/model-state.ts,
+          id: SPEC-01,
+          line: 33,
+          ref: workflows/worktree-phase-delegation-03-runtime/artifacts/reviews/review-review-result-0005.md,
+          severity: high
+        }
+    ]
+}
