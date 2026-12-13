@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "agent-model-state/v1",
+  "title": "Session-selected model observation",
+  "description": "Owned by muxer-subagents. Transient activation evidence, not launch-policy or provider-request proof. Preserve immutable snapshots with their original schema; v1 readers reject unknown explicit versions. Never upgrade historical receipt bytes. Live use requires an agent/session/instance match and a fresh host probe; lifecycle observations do not provide live refresh. capturedAt is Unix milliseconds. revision changes on model selection, not heartbeat.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "agent", "version", "session", "instance", "observed", "revision", "capturedAt", "channel"],
+  "properties": {
+    "schemaVersion": { "const": "agent-model-state/v1" },
+    "agent": { "enum": ["omp", "pi", "claude", "codex", "zot"] },
+    "version": { "type": "string", "minLength": 1 },
+    "session": { "type": "string", "minLength": 1 },
+    "instance": { "type": "string", "minLength": 1 },
+    "observed": {
+      "type": "object", "additionalProperties": false, "required": ["model", "provider"],
+      "properties": { "model": { "type": "string", "minLength": 1 }, "provider": { "type": ["string", "null"], "minLength": 1 } }
+    },
+    "revision": { "type": "integer", "minimum": 1 },
+    "capturedAt": { "type": "number", "minimum": 0 },
+    "channel": { "enum": ["live-extension", "claude-lifecycle", "zot-before-agent-start", "codex-app-server-response"] }
+  }
+}

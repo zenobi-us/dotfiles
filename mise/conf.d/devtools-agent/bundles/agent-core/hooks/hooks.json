@@ -10,6 +10,30 @@
           {
             "type": "command",
             "command": "\"${CLAUDE_PLUGIN_ROOT}/skills/muxer-subagents/scripts/router.ts\" session-context | jq -c '{continue: true, hookSpecificOutput: {hookEventName: \"SessionStart\", additionalContext: (. // \"\")}}'"
+          },
+          {
+            "type": "command",
+            "command": "bun \"${CLAUDE_PLUGIN_ROOT}/skills/muxer-subagents/scripts/runtime/claude-hook.ts\""
+          }
+        ]
+      }
+    ],
+    "PostModelSwitch": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bun \"${CLAUDE_PLUGIN_ROOT}/skills/muxer-subagents/scripts/runtime/claude-hook.ts\""
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bun \"${CLAUDE_PLUGIN_ROOT}/skills/muxer-subagents/scripts/runtime/claude-hook.ts\""
           }
         ]
       }

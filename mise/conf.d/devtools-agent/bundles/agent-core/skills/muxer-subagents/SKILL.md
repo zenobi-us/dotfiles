@@ -178,3 +178,7 @@ The run manifest records the target, target directory, operation identity, and p
 - MUST preserve user and unrelated resources. A matching working directory is not proof of ownership. Normal owned child closure is permitted. Signals outside that closure require explicit approval for the named process identities and a fresh identity check. Never use broad process-name or process-group kills.
 - MUST keep domain acceptance and cleanup status separate. Published acceptance can remain valid while cleanup is pending. Pane closure, a completion signal, or a delivered result does not prove service shutdown. Unknown ownership or unconfirmed shutdown blocks cleanup, not publication of existing acceptance.
 - MUST retain lifecycle records and shutdown observations for recovery. A launch failure can occur after pane creation. The error supplies the retained run identity when launch was attempted. Inspect that run before retrying.
+
+# Session-selected models
+
+Read [Session model runtime](references/model-runtime.md) before capturing caller models, resolving native model selectors, observing workers, or guarding selection changes. It defines exact host versions, capability limits and the live probe interface.

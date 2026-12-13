@@ -1,4 +1,5 @@
 import type { ExtensionAPI } from "@oh-my-pi/pi-coding-agent";
+import { installOmpRuntime } from "../../extensions/model-runtime/omp.ts";
 
 import {
   detectAgent,
@@ -8,6 +9,7 @@ import {
 
 export default function muxerSession(pi: ExtensionAPI): void {
   pi.setLabel("Muxer Session");
+  const runtime = installOmpRuntime(pi);
 
   let contextBlock: string | undefined;
 
@@ -23,11 +25,14 @@ export default function muxerSession(pi: ExtensionAPI): void {
     refresh();
   });
 
-  pi.on("before_agent_start", event => {
+  pi.on("before_agent_start", async (event, ctx) => {
+    const state = await runtime.capture(ctx);
+    const owner = { agent: state.agent, version: state.version, session: state.session, instance: state.instance };
+    const runtimeBlock = `Runtime model probe identity: ${JSON.stringify(owner)}. Probe the live runtime immediately before delegation; inherited environment is not worker evidence.`;
     if (!contextBlock) return;
 
     return {
-      systemPrompt: [...event.systemPrompt, contextBlock],
+      systemPrompt: [...event.systemPrompt, contextBlock, runtimeBlock],
     };
   });
 }
