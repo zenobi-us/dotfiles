@@ -1,0 +1,112 @@
+{
+  "schema": "worktree-integration/v2",
+  "integration_method": "squash",
+  "integration_via": "direct",
+  "reviewed_source_commit": "19a231a336786c9f48acfbc977f9a1045f1ee699",
+  "reviewed_source_tree": "cfe7e1262658b9bc6ebf0d4b40ac2163c04f3146",
+  "base_branch": "master",
+  "base_before": "e69d4b069a4acc9892b98da358e2d972f38b9232",
+  "expected_merge_tree": "e0a99fe1afe85c2d2797782668b0dc464c9235ea",
+  "merged_commit": "7708f28af9d745c7f416fab3a6bfa6ec2b29b3fb",
+  "merged_tree": "e0a99fe1afe85c2d2797782668b0dc464c9235ea",
+  "merged_parents": [
+    "e69d4b069a4acc9892b98da358e2d972f38b9232"
+  ],
+  "validation_results": [
+    {
+      "argv": [
+        "wt",
+        "-C",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-66a1cd38-85f3-4711-9fe7-ec600a32b72b",
+        "hook",
+        "pre-merge",
+        "--var",
+        "target=master",
+        "--var",
+        "target_worktree_path=/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-66a1cd38-85f3-4711-9fe7-ec600a32b72b",
+      "exit_code": 0,
+      "output": "",
+      "source_commit": "7708f28af9d745c7f416fab3a6bfa6ec2b29b3fb",
+      "source_tree": "e0a99fe1afe85c2d2797782668b0dc464c9235ea"
+    },
+    {
+      "argv": [
+        "bash",
+        "-c",
+        "mkdir -p node_modules; for p in '/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-03-runtime'/node_modules/*; do ln -s \"$p\" \"node_modules/$(basename \"$p\")\"; done"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-66a1cd38-85f3-4711-9fe7-ec600a32b72b",
+      "exit_code": 0,
+      "output": "",
+      "source_commit": "7708f28af9d745c7f416fab3a6bfa6ec2b29b3fb",
+      "source_tree": "e0a99fe1afe85c2d2797782668b0dc464c9235ea"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "test",
+        "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/runtime.test.ts",
+        "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/session-context.test.ts"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-66a1cd38-85f3-4711-9fe7-ec600a32b72b",
+      "exit_code": 0,
+      "output": "bun test v1.4.4 (38afee6c8)\n",
+      "source_commit": "7708f28af9d745c7f416fab3a6bfa6ec2b29b3fb",
+      "source_tree": "e0a99fe1afe85c2d2797782668b0dc464c9235ea"
+    },
+    {
+      "argv": [
+        "bash",
+        "-c",
+        "set -euo pipefail\nR=$(mktemp -d /tmp/amr-native-XXXXXX)\ntrap 'rm -rf \"$R\"' EXIT\nexport XDG_RUNTIME_DIR=\"$R\"\nHOOK=mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/claude-hook.ts\nprintf '%s\\n' '{\"hook_event_name\":\"SessionStart\",\"session_id\":\"native-hook-fixture\",\"model\":\"claude-sonnet-5\"}' | mise exec -- bun \"$HOOK\"\nprintf '%s\\n' '{\"hook_event_name\":\"PostModelSwitch\",\"session_id\":\"native-hook-fixture\",\"from_model\":\"claude-sonnet-5\",\"to_model\":\"claude-opus-5\",\"requested_model\":\"opus\"}' | mise exec -- bun \"$HOOK\"\njq -se 'map(select(has(\"observed\"))) | length == 1 and .[0].observed.model == \"claude-opus-5\" and .[0].observed.provider == null and .[0].revision == 2' \"$R\"/agent-model-runtime/*.json\nprintf '%s\\n' '{\"hook_event_name\":\"SessionEnd\",\"session_id\":\"native-hook-fixture\"}' | mise exec -- bun \"$HOOK\"\ntest -z \"$(find \"$R\" -type f -print -quit)\"\njq -e '.hooks.SessionStart and .hooks.PostModelSwitch and .hooks.SessionEnd' mise/conf.d/devtools-agent/bundles/agent-core/hooks/hooks.json\nzot --version\nzot --help | grep -E -- '--model|--provider|--ext'\nclaude --version\nclaude --help | grep -A 2 -- '--model'\n"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-66a1cd38-85f3-4711-9fe7-ec600a32b72b",
+      "exit_code": 0,
+      "output": "{\"hookSpecificOutput\":{\"hookEventName\":\"SessionStart\",\"additionalContext\":\"Runtime model lifecycle identity: {\\\"agent\\\":\\\"claude\\\",\\\"version\\\":\\\"2.1.294\\\",\\\"session\\\":\\\"native-hook-fixture\\\",\\\"instance\\\":\\\"e619ede2-672f-4d47-a68b-cd9d119224d7\\\"}. Live tool-boundary model refresh is unsupported; do not treat lifecycle state as a delegation probe.\"}}\n{\"hookSpecificOutput\":{\"hookEventName\":\"PostModelSwitch\",\"additionalContext\":\"Runtime model lifecycle identity: {\\\"agent\\\":\\\"claude\\\",\\\"version\\\":\\\"2.1.294\\\",\\\"session\\\":\\\"native-hook-fixture\\\",\\\"instance\\\":\\\"e619ede2-672f-4d47-a68b-cd9d119224d7\\\"}. Live tool-boundary model refresh is unsupported; do not treat lifecycle state as a delegation probe.\"}}\ntrue\n{}\ntrue\nzot 0.4.20 (0ef02f0, 2026-10-08T09:21:00Z)\n  zot --ext ./path/to/ext\n  --provider\n  --model ID\n2.1.294 (Claude Code)\n  --model <model>                       Model for the current session. Provide\n                                        an alias for the latest model (e.g.\n                                        'fable', 'opus', or 'sonnet') or a\n",
+      "source_commit": "7708f28af9d745c7f416fab3a6bfa6ec2b29b3fb",
+      "source_tree": "e0a99fe1afe85c2d2797782668b0dc464c9235ea"
+    },
+    {
+      "argv": [
+        "node_modules/typescript/bin/tsc",
+        "--noEmit",
+        "--target",
+        "esnext",
+        "--module",
+        "esnext",
+        "--moduleResolution",
+        "bundler",
+        "--allowImportingTsExtensions",
+        "--strict",
+        "--skipLibCheck",
+        "--types",
+        "bun",
+        "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/model-state.ts",
+        "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/live.ts",
+        "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/channels.ts",
+        "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/claude-hook.ts",
+        "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/probe.ts",
+        "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/runtime.test.ts",
+        "mise/conf.d/devtools-agent/bundles/agent-core/extensions/model-runtime/pi.ts",
+        "mise/conf.d/devtools-agent/bundles/agent-core/extensions/model-runtime/zot/main.ts"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-66a1cd38-85f3-4711-9fe7-ec600a32b72b",
+      "exit_code": 0,
+      "output": "",
+      "source_commit": "7708f28af9d745c7f416fab3a6bfa6ec2b29b3fb",
+      "source_tree": "e0a99fe1afe85c2d2797782668b0dc464c9235ea"
+    }
+  ],
+  "candidate_branch": "integration/66a1cd38-85f3-4711-9fe7-ec600a32b72b",
+  "candidate_workspace": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-66a1cd38-85f3-4711-9fe7-ec600a32b72b",
+  "pushed": true,
+  "reviewed_source_ref": "refs/worktree-reviews/19a231a336786c9f48acfbc977f9a1045f1ee699",
+  "already_published": false,
+  "remote_observed_commit": "7708f28af9d745c7f416fab3a6bfa6ec2b29b3fb",
+  "integration_reachable": true
+}

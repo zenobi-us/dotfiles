@@ -1,0 +1,13 @@
+{"hookSpecificOutput":{"hookEventName":"SessionStart","additionalContext":"Runtime model lifecycle identity: {\"agent\":\"claude\",\"version\":\"2.1.294\",\"session\":\"native-hook-fixture\",\"instance\":\"e619ede2-672f-4d47-a68b-cd9d119224d7\"}. Live tool-boundary model refresh is unsupported; do not treat lifecycle state as a delegation probe."}}
+{"hookSpecificOutput":{"hookEventName":"PostModelSwitch","additionalContext":"Runtime model lifecycle identity: {\"agent\":\"claude\",\"version\":\"2.1.294\",\"session\":\"native-hook-fixture\",\"instance\":\"e619ede2-672f-4d47-a68b-cd9d119224d7\"}. Live tool-boundary model refresh is unsupported; do not treat lifecycle state as a delegation probe."}}
+true
+{}
+true
+zot 0.4.20 (0ef02f0, 2026-10-08T09:21:00Z)
+  zot --ext ./path/to/ext
+  --provider
+  --model ID
+2.1.294 (Claude Code)
+  --model <model>                       Model for the current session. Provide
+                                        an alias for the latest model (e.g.
+                                        'fable', 'opus', or 'sonnet') or a

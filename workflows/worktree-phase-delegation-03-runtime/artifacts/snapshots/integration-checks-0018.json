@@ -1,0 +1,52 @@
+[
+  {
+    "argv": [
+      "bash",
+      "-c",
+      "mkdir -p node_modules; for p in '/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-03-runtime'/node_modules/*; do ln -s \"$p\" \"node_modules/$(basename \"$p\")\"; done"
+    ]
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "test",
+      "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/runtime.test.ts",
+      "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/session-context.test.ts"
+    ]
+  },
+  {
+    "argv": [
+      "bash",
+      "-c",
+      "set -euo pipefail\nR=$(mktemp -d /tmp/amr-native-XXXXXX)\ntrap 'rm -rf \"$R\"' EXIT\nexport XDG_RUNTIME_DIR=\"$R\"\nHOOK=mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/claude-hook.ts\nprintf '%s\\n' '{\"hook_event_name\":\"SessionStart\",\"session_id\":\"native-hook-fixture\",\"model\":\"claude-sonnet-5\"}' | mise exec -- bun \"$HOOK\"\nprintf '%s\\n' '{\"hook_event_name\":\"PostModelSwitch\",\"session_id\":\"native-hook-fixture\",\"from_model\":\"claude-sonnet-5\",\"to_model\":\"claude-opus-5\",\"requested_model\":\"opus\"}' | mise exec -- bun \"$HOOK\"\njq -se 'map(select(has(\"observed\"))) | length == 1 and .[0].observed.model == \"claude-opus-5\" and .[0].observed.provider == null and .[0].revision == 2' \"$R\"/agent-model-runtime/*.json\nprintf '%s\\n' '{\"hook_event_name\":\"SessionEnd\",\"session_id\":\"native-hook-fixture\"}' | mise exec -- bun \"$HOOK\"\ntest -z \"$(find \"$R\" -type f -print -quit)\"\njq -e '.hooks.SessionStart and .hooks.PostModelSwitch and .hooks.SessionEnd' mise/conf.d/devtools-agent/bundles/agent-core/hooks/hooks.json\nzot --version\nzot --help | grep -E -- '--model|--provider|--ext'\nclaude --version\nclaude --help | grep -A 2 -- '--model'\n"
+    ]
+  },
+  {
+    "argv": [
+      "node_modules/typescript/bin/tsc",
+      "--noEmit",
+      "--target",
+      "esnext",
+      "--module",
+      "esnext",
+      "--moduleResolution",
+      "bundler",
+      "--allowImportingTsExtensions",
+      "--strict",
+      "--skipLibCheck",
+      "--types",
+      "bun",
+      "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/model-state.ts",
+      "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/live.ts",
+      "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/channels.ts",
+      "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/claude-hook.ts",
+      "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/probe.ts",
+      "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/runtime.test.ts",
+      "mise/conf.d/devtools-agent/bundles/agent-core/extensions/model-runtime/pi.ts",
+      "mise/conf.d/devtools-agent/bundles/agent-core/extensions/model-runtime/zot/main.ts"
+    ]
+  }
+]
