@@ -52,6 +52,32 @@ async function fixture() {
   return { root, context, ticket };
 }
 
+test("tracker planning with research evidence permits start but mixed source commits require recovery", async () => {
+  const { context, ticket } = await fixture();
+  const root = context.repositoryRoot;
+  await put(join(root, "docs/research/planning.md"), "# Research\n\nPlanning evidence.\n");
+  await put(join(root, ticket.ref), "---\nid: T-1\ntitle: Recover ticket\nwork_status: unclaimed\nblocked_by: []\n---\n");
+  await run("git", ["-C", root, "add", "."]);
+  await run("git", ["-C", root, "commit", "-m", "docs(tracker): plan initiative"]);
+  const planningCommit = await run("git", ["-C", root, "rev-parse", "HEAD"]);
+  const inventory: Exec = async (command, args, cwd) => command === "wt"
+    ? { code: 0, stdout: JSON.stringify({ schema: 2, items: [] }) }
+    : exec(command, args, cwd);
+  let workflow = await loadTicketWorkflow(context, { ...ticket, status: "unclaimed" }, inventory);
+  expect(workflow.inspection?.commits.find(item => item.commit === planningCommit)).toMatchObject({ kind: "tracker-evidence-only", relatedBy: "ticket-path" });
+  expect(recoveryDecision({ ...ticket, status: "unclaimed" }, { tickets: [ticket] }, workflow)).toMatchObject({ action: "start", mode: "begin", requiredApproval: false });
+
+  for (const path of ["src/product.ts", "docs/guide.md", "docs/research/tool.ts"]) {
+    await put(join(root, path), "implementation\n");
+    await run("git", ["-C", root, "add", "."]);
+    await run("git", ["-C", root, "commit", "-m", "T-1 implement product"]);
+    const sourceCommit = await run("git", ["-C", root, "rev-parse", "HEAD"]);
+    workflow = await loadTicketWorkflow(context, { ...ticket, status: "unclaimed" }, inventory);
+    expect(workflow.inspection?.commits.find(item => item.commit === sourceCommit)?.kind).toBe("source");
+    expect(recoveryDecision({ ...ticket, status: "unclaimed" }, { tickets: [ticket] }, workflow)).toMatchObject({ action: "start", mode: "takeover", requiredApproval: true });
+  }
+});
+
 test("active receipts retain their base-checkout identity when inspected from a linked checkout", async () => {
   const { context, ticket, root } = await fixture();
   const base = context.repositoryRoot;
@@ -952,10 +978,14 @@ test("squash continuation inspection uses the approval workspace and retires old
   const workflow: TicketWorkflow = { ticketId: ticket.id, receipts: [approval, historical] };
   const observedPaths: string[] = [];
   const inventory: Exec = async (command, args, cwd) => {
-    if (command === "wt") return { code: 0, stdout: JSON.stringify({ schema: 2, items: [
-      { branch: "main", path: context.repositoryRoot },
-      { branch: "feature/T-1", path: oldPath, marker: "working" },
-    ] }) };
+    if (command === "wt") return {
+      code: 0, stdout: JSON.stringify({
+        schema: 2, items: [
+          { branch: "main", path: context.repositoryRoot },
+          { branch: "feature/T-1", path: oldPath, marker: "working" },
+        ]
+      })
+    };
     if (command === "git" && args.includes("--show-toplevel")) observedPaths.push(args[args.indexOf("-C") + 1]!);
     return exec(command, args, cwd);
   };

@@ -124,6 +124,8 @@ async function inspectCommits(context: SharedAgentContext, ticket: TicketRecord,
   const metadataRoots = [...tracker, initiatives, workflows].filter(route => route.path && route.store === "repository").map(route => relative(context.repositoryRoot, route.path!).split("\\").join("/"));
   metadataRoots.push(context.layout?.tracker ?? "tracker");
   metadataRoots.push(workflows.store === "repository" && workflows.path ? relative(context.repositoryRoot, resolve(workflows.path, "..")).split("\\").join("/") : "workflows");
+  const researchRoot = relative(context.repositoryRoot, resolve(context.alignmentRoot, "docs/research")).split("\\").join("/");
+  metadataRoots.push(relative(context.repositoryRoot, resolve(context.alignmentRoot, "docs/agents/issue-tracker.md")).split("\\").join("/"));
   const token = new RegExp(`(?:^|[^A-Za-z0-9])${ticket.id.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?:$|[^A-Za-z0-9])`, "i");
   for (const commit of candidates) {
     if (!/^(?:[a-f0-9]{40}|[a-f0-9]{64})$/.test(commit)) continue;
@@ -131,7 +133,8 @@ async function inspectCommits(context: SharedAgentContext, ticket: TicketRecord,
     const paths = (await run(exec, "git", ["-C", context.repositoryRoot, "diff-tree", "--root", "--no-commit-id", "--name-only", "-r", "-z", commit])).split("\0").filter(Boolean);
     const ticketPath = paths.includes(ticket.ref);
     if (!related.has(commit) && !ticketPath && !token.test(subject)) continue;
-    const kind = paths.some(path => !metadataRoots.some(root => path === root || path.startsWith(`${root}/`))) ? "source" : "tracker-evidence-only";
+    const kind = paths.some(path => !metadataRoots.some(root => path === root || path.startsWith(`${root}/`))
+      && !(path.startsWith(`${researchRoot}/`) && path.endsWith(".md"))) ? "source" : "tracker-evidence-only";
     // A message is only correlation: the changed paths remain visible and no phase result is inferred.
     inspection.commits.push({ commit, paths, kind, relatedBy: related.has(commit) ? "receipt" : ticketPath ? "ticket-path" : "message-and-diff" });
   }
