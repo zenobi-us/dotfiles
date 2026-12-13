@@ -1,6 +1,6 @@
 ---
 name: muxer-subagents
-description: Spawn a child agent in a terminal multiplexer pane, tab, or workspace. Detects the active muxer (herdr, herdr-app, zellij, tmux) and agent CLI (claude, omp, pi, zot), then resolves the contract that says how to open, launch, wait, read, and close a session.
+description: Spawn a child agent in a terminal multiplexer pane, tab, or workspace. Detects the active muxer (herdr, herdr-app, zellij, tmux, tern) and agent CLI (claude, omp, pi, zot), then resolves the contract that says how to open, launch, wait, read, and close a session.
 ---
 
 Use this skill whenever a parent agent must start a child agent in its own pane.
@@ -21,11 +21,13 @@ MUST resolve the muxer before opening a pane, every time, in this order:
 
 The Claude `SessionStart` hook and the OMP `hooks/pre/muxer-session.ts` hook both inject this tag. Both call `scripts/session-context.ts`, so they render the same context.
 
-Either source gives `herdr-app`, `herdr`, `zellij`, `tmux`, or `unknown-muxer`. If detection is wrong, pass `--muxer <actual>` to `contracts`.
+Either source gives `herdr-app`, `herdr`, `zellij`, `tmux`, `tern`, or `unknown-muxer`. If detection is wrong, pass `--muxer <actual>` to `contracts`.
 
 # Desktop app versus TUI
 
-`herdr-app` is separate from the older `herdr` TUI. `HC_TERMINAL_ID` identifies a herdr-core terminal; it does not prove that the app window is open. Explicit TUI, Zellij, and tmux markers take precedence over an inherited core address. Read `references/muxers/herdr-app.md` before using the desktop route. Never use `herdr agent` or `herdr worktree` commands for the desktop app.
+`herdr-app` is separate from the older `herdr` TUI. `HC_TERMINAL_ID` identifies a herdr-core terminal; it does not prove that the app window is open. Explicit TUI, Zellij, tmux, and Tern pane markers take precedence over an inherited core address. Read `references/muxers/herdr-app.md` before using the desktop route. Never use `herdr agent` or `herdr worktree` commands for the desktop app.
+
+For Tern, a non-empty `TERN_PANE` identifies the caller pane. Explicit Herdr TUI, Zellij, and tmux markers take precedence over an inherited Tern pane. Window and daemon hints alone do not select Tern. Read `references/muxers/tern.md` for explicit selection, target-directory placement, and focus restoration.
 
 # Rule 2: detect the agent
 
@@ -101,7 +103,7 @@ Herdr's `agent start` does not support `zot`. The router reports this combinatio
 
 A caller that requires an independent agent session MUST get a new pane or tab. Apply these mechanics:
 
-- Reuse the workspace for the caller’s target directory, not the orchestrator’s workspace. Create a new tab in it. Do not create a second workspace for the same directory. For a missing herdr-app space, follow the desktop contract’s target-directory creation rule.
+- Reuse the workspace for the caller’s target directory, not the orchestrator’s workspace. Create a new tab in it. Do not create a second workspace for the same directory. For a missing herdr-app space, follow the desktop contract’s target-directory creation rule. For Tern, match sessions by canonical block working directories; follow the Tern contract when none or several match.
 - Address the workspace by its absolute path, never by its name.
 - Launch a new agent process in the returned pane.
 - MUST NOT send text to, resume, or reuse an earlier child pane.
@@ -114,7 +116,7 @@ A caller that requires an independent agent session MUST get a new pane or tab. 
 3. MUST receive the target directory from the caller. This skill does not create it.
 4. For a formal handoff, MUST use `scripts/router.ts spawn --result-schema <domain-schema>` to allocate the delivery context before opening the pane. Save its delivery fields.
 5. The router opens the pane and launches the child through the resolved contracts. For manual launches, apply the same assigned context and run identity to the child environment.
-   For herdr-app, MUST preserve the user's current selection during child creation. Apply the desktop contract's non-focusing creation rule for router and manual launches.
+   For herdr-app, MUST preserve the user's current selection during child creation. Apply the desktop contract's non-focusing creation rule for router and manual launches. For Tern, restore the identified parent block after creation, as required by its contract.
 6. MUST wait for completion through the muxer contract. Do not poll a status command in a loop where the contract offers a wait or an event stream.
 7. MUST read the child output through the muxer contract's read command.
 8. MUST record owned resources with `scripts/router.ts resources <runId>` before closing the pane. Stop owned services through their normal shutdown commands.
@@ -133,7 +135,7 @@ Use one pane for each independent task. Give each child a short name, one clear 
 
 | Kind | Contracts |
 |---|---|
-| Muxer | `references/muxers/herdr-app.md`, `references/muxers/herdr.md`, `zellij.md`, `tmux.md`, `unknown-muxer.md` |
+| Muxer | `references/muxers/herdr-app.md`, `references/muxers/herdr.md`, `zellij.md`, `tmux.md`, `tern.md`, `unknown-muxer.md` |
 | Agent | `references/agents/claude.md`, `omp.md`, `pi.md`, `zot.md` |
 | Completion | `references/completion-signals.md` |
 

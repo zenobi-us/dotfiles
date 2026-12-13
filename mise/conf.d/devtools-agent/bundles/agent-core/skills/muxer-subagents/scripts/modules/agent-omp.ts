@@ -1,9 +1,14 @@
 // Owns omp detection and invocation arguments.
+import { fileURLToPath } from "node:url";
 import type { AgentModule } from "./types.ts";
 
 export const agent = {
   id: "omp",
   contract: "references/agents/omp.md",
   detect: (environment) => environment.OMPCODE === "1",
-  command: ({ promptFile }) => ["omp", "--", `@${promptFile}`],
+  command: ({ muxer, promptFile }) => [
+    "omp",
+    ...(muxer === "tern" ? ["--extension", fileURLToPath(new URL("../omp-completion.ts", import.meta.url))] : []),
+    "--", `@${promptFile}`,
+  ],
 } satisfies AgentModule;

@@ -2,7 +2,7 @@
 
 ## Detection
 
-None of `HERDR_ENV`, `$ZELLIJ`, or `$TMUX` are set, and no `--muxer` override was given. There is no multiplexer to open a pane in — treat this the same whether it means "genuinely no muxer" or "an active muxer this script cannot recognize."
+No supported marker identifies a muxer: `HERDR_ENV=1`, non-empty `ZELLIJ`, `TMUX`, `TERN_PANE`, or `HC_TERMINAL_ID`. No `--muxer` override was given. `TERN_WINDOW_KEY` and `TERN_DAEMON_SOCKET` alone do not identify a caller pane. There is no multiplexer to open a pane in — treat this the same whether it means "genuinely no muxer" or "an active muxer this script cannot recognize."
 
 ## Worktree awareness
 

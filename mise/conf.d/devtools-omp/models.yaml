@@ -7,7 +7,7 @@ providers:
     models:
       - id: "unsloth/Qwen4-35B-A3B-GGUF:Q8_0"
         name: Qwen4 35B A3B (Unsloth Q8_0)
-        contextWindow: 120000
+        contextWindow: 240000
         maxTokens: 8192
         reasoning: true
         input: [text, image]

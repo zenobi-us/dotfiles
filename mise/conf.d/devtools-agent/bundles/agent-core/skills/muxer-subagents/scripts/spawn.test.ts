@@ -147,7 +147,7 @@ await deliverResult({ schema: context.target.schema, status: "failed", checks: [
     expect(existsSync(log)).toBe(false);
   });
 
-  test.each(["herdr", "tmux", "zellij"] as const)("rejects a title for %s before allocating resources", async (muxer) => {
+  test.each(["herdr", "tmux", "zellij", "tern"] as const)("rejects a title for %s before allocating resources", async (muxer) => {
     await expect(spawnAgent({
       muxer, agent: "omp", prompt: "task", cwd: root, depth: 1,
       resultSchema: "test-result/v1", title: "TICKET-123",
