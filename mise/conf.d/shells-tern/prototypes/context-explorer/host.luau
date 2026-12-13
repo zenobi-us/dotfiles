@@ -43,7 +43,7 @@ local function rows(state: State): { Row }
 	local query = filter.parse(state.query)
 	local filtered = query.restricted or query.matcher ~= ""
 	local function add(record: Record, key: string, depth: number)
-		table.insert(result, { id = key, title = record.title, depth = depth, icon = icons[record.kind], kind = record.kind, record = record, branch = record.members ~= nil and #record.members > 0 })
+		table.insert(result, { id = key, title = record.title, depth = depth, icon = icons[record.kind], kind = record.kind, record = record, branch = not filtered and record.members ~= nil and #record.members > 0 })
 	end
 	for _, group in groups do
 		local found: { Record } = {}
@@ -53,7 +53,7 @@ local function rows(state: State): { Row }
 		end
 		if #found > 0 then
 			table.insert(result, { id = group.id, title = group.title .. "  (" .. #found .. ")", depth = 0, icon = group.icon, kind = group.kind, branch = true })
-			if not state.closed[group.id] or state.query ~= "" then
+			if not state.closed[group.id] then
 				for _, record in found do
 					local key = group.id .. "/" .. record.key
 					add(record, key, 1)
@@ -75,7 +75,7 @@ end
 
 local function selectRecord(state: State, record: Record?, selected: string)
 	state.metadataOpen = false
-	if not state.inspected then state.extent = 0.5 end
+	if not state.inspected then state.extent = snapExtent(state.extent) end
 	local inspected = if record then record.key else nil
 	if state.inspected ~= inspected then state.drawerTab = "detail" end
 	state.selected, state.inspected = selected, inspected
@@ -85,12 +85,21 @@ local function selectRecord(state: State, record: Record?, selected: string)
 end
 
 local function activate(state: State, row: Row)
-	selectRecord(state, row.record, row.id)
-	if row.branch then state.closed[row.id] = not state.closed[row.id] end
+	if row.record then
+		selectRecord(state, row.record, row.id)
+	else
+		state.selected = row.id
+		if row.branch then state.closed[row.id] = not state.closed[row.id] end
+	end
 end
 
 local function updateQuery(state: State, query: string, cursor: number)
-	if state.query ~= query then state.inspected = nil; state.resetScroll = true; state.revealed = nil end
+	if state.query ~= query then
+		state.inspected = nil; state.resetScroll = true; state.revealed = nil
+		if query ~= "" then
+			for _, group in groups do state.closed[group.id] = nil end
+		end
+	end
 	state.query, state.cursor = query, cursor
 	local visible = rows(state)
 	for _, row in visible do if row.id == state.selected then return end end
@@ -173,6 +182,23 @@ local function repositoryDrawer(context: data.Context, database: string?): Node
 	})
 end
 
+local statusIcons: { [string]: string } = {
+	completed = "check", claimed = "user", unclaimed = "inbox",
+	open = "inbox", draft = "pen", active = "activity",
+	planned = "clock", viable = "lightbulb", ["review-for-agent"] = "eye",
+}
+
+local function headerBadge(key: string, label: string, icon: string, tone: string, compact: boolean): Node
+	return node("el", key, {
+		tag = "span", role = "context.header-badge", tone = tone,
+		title = label, aria = label,
+		attrs = { ["data-compact"] = tostring(compact), ["data-badge"] = key },
+	}, {
+		node("icon", "icon", { name = icon }),
+		node("text", "label", { text = label, role = "context.header-badge-label" }),
+	})
+end
+
 local function relatedItems(state: State, record: Record): Node
 	local function section(key: string, title: string, links: { data.Relation }, empty: string): Node
 		local items: { Node } = { ui.text({ ui.span(title, "strong"), ui.span(" (" .. #links .. ")", "muted") }) }
@@ -180,15 +206,21 @@ local function relatedItems(state: State, record: Record): Node
 		for _, link in links do
 			if link.key then
 				local target = state.byKey[link.key]
+				local completed = target.kind == "TASK" and target.status == "completed"
 				table.insert(items, node("el", link.key, {
 					tag = "button", role = "context.related-item",
-					aria = "Open related item: " .. target.title .. ", " .. target.id,
+					attrs = { ["data-completed"] = tostring(completed) },
+					aria = "Open related item: " .. target.title .. ", " .. target.id .. ", " .. (if completed then "completed" else "not completed"),
 					actions = { click = "open-related=" .. target.key },
 				}, {
-					node("text", "title", { text = target.title, wrap = "word" }),
-					node("row", "identity", { gap = "sm", wrap = true }, {
-						node("text", "id", { text = target.id, role = "context.record-id", wrap = "char", grow = 1, min = { w = 0 } }),
-						ui.badge(if target.status == "" then "Status unavailable" else target.status, "neutral"),
+					node("el", "completion", {
+						tag = "input", type = "checkbox", checked = completed, disabled = true,
+						role = "context.related-completion", aria = if completed then "Completed" else "Not completed",
+						attrs = { ["aria-readonly"] = "true" },
+					}),
+					node("col", "copy", { gap = "xs", grow = 1, min = { w = 0 } }, {
+						node("text", "title", { text = target.title, wrap = "word" }),
+						node("text", "id", { text = target.id, role = "context.record-id", wrap = "char" }),
 					}),
 				}))
 			else
@@ -227,7 +259,7 @@ local explorer: BlockDef<State> = {
 				role = "treeitem", ["aria-level"] = tostring(row.depth + 1),
 				["aria-selected"] = tostring(row.id == state.selected),
 			}
-			if row.branch then attrs["aria-expanded"] = tostring(not state.closed[row.id] or state.query ~= "") end
+			if row.branch then attrs["aria-expanded"] = tostring(not state.closed[row.id]) end
 			local copy: { Node } = { node("text", "title", { text = row.title, wrap = "word" }) }
 			if row.record then
 				local identity: { Node } = { node("text", "id", { role = "context.record-id", text = row.record.id, wrap = "char", grow = 1, min = { w = 0 } }) }
@@ -241,7 +273,12 @@ local explorer: BlockDef<State> = {
 				actions = { click = "choose=" .. row.id },
 			}, {
 				node("row", "line", { gap = "sm", align = "start" }, {
-					if row.branch then node("text", "fold", { spans = { ui.span(if state.closed[row.id] and state.query == "" then "+" else "−", "muted") }, role = "context.fold" })
+					if row.branch then node("el", "fold", {
+						tag = "button", text = if state.closed[row.id] then "+" else "−", role = "context.fold",
+						aria = (if state.closed[row.id] then "Expand " else "Collapse ") .. row.title,
+						attrs = { ["aria-expanded"] = tostring(not state.closed[row.id]) },
+						actions = { click = "fold=" .. row.id },
+					})
 						else node("el", "fold-space", { tag = "span", role = "context.fold-space" }),
 					node("icon", "kind", { name = row.icon, tone = if row.record then "accent" else "muted", role = "context.kind-icon" }),
 					node("col", "copy", { grow = 1, min = { w = 0 }, gap = "xs" }, copy),
@@ -283,6 +320,7 @@ local explorer: BlockDef<State> = {
 			local record = state.byKey[state.inspected]
 			local side = if state.cols >= 120 or (state.cols >= 80 and state.rows < 24) then "right" else "bottom"
 			local key = "drawer-" .. side
+			local compactType = state.cols * (if side == "right" then state.extent else 1) < 60
 			layer = ui.node("col", { role = "context-explorer.root" }, {
 				node("split", key, {
 					role = "context.drawer." .. side,
@@ -295,21 +333,17 @@ local explorer: BlockDef<State> = {
 						node("el", "frame", { tag = "div", role = "context.inspector", attrs = { ["data-drawer-size"] = tostring(math.round(snapExtent(state.extent) * 100)) }, aria = "Record details: " .. record.title }, {
 							node("el", "header", { tag = "header", role = "context.inspector-header" }, {
 								node("row", "heading", { gap = "sm", align = "start" }, {
-									node("icon", "kind", { name = icons[record.kind], tone = "accent" }),
+									headerBadge("type", record.kind, icons[record.kind], "accent", compactType),
 									node("text", "title", { spans = { ui.span(record.title, "strong") }, wrap = "word", grow = 1, min = { w = 0 } }),
-									node("row", "controls", { gap = "sm" }, {
-										ui.button(tostring(math.round(state.extent * 100)) .. "%", {
-											size = "sm", variant = "quiet", title = "Resize drawer: 50%, 75%, 90%",
-											actions = { click = "cycle-drawer-size" },
-										}),
-										ui.button("", {
-											icon = "x", size = "sm", variant = "quiet",
-											title = "Close record details", keys = { "esc" },
-											actions = { click = "close-inspector" },
-										}),
+									ui.button("Close", {
+										icon = "x", size = "sm", variant = "quiet",
+										role = "context.close-inspector", title = "Close record details",
+										actions = { click = "close-inspector" },
 									}),
 								}),
-								ui.row({ ui.badge(record.kind, "accent"), ui.badge(if record.status == "" then "Status unavailable" else record.status, "neutral") }),
+								ui.row({
+									headerBadge("status", if record.status == "" then "Status unavailable" else record.status, if record.status == "" then "help" else statusIcons[record.status] or "tag", "neutral", false),
+								}),
 								node("row", "identity", { gap = "sm", align = "center" }, {
 									node("text", "label", { text = "ID", role = "context.inspector-label" }),
 									node("el", "copy", {
@@ -397,6 +431,15 @@ local explorer: BlockDef<State> = {
 			else
 				cx:toast("info", "Related item is no longer indexed.")
 			end
+		elseif ev.ev == "action" and ev.act == "fold" then
+			state.searching = false
+			for _, row in rows(state) do
+				if row.id == ev.value and row.branch then
+					state.selected = row.id
+					state.closed[row.id] = not state.closed[row.id]
+					break
+				end
+			end
 		elseif ev.ev == "action" and ev.act == "choose" then
 			state.searching = false
 			for _, row in rows(state) do if row.id == ev.value then activate(state, row); break end end
@@ -427,8 +470,6 @@ local explorer: BlockDef<State> = {
 					end
 				end)
 			end
-		elseif ev.ev == "action" and ev.act == "cycle-drawer-size" then
-			state.extent = if state.extent < 0.75 then 0.75 elseif state.extent < 0.9 then 0.9 else 0.5
 		elseif ev.ev == "action" and ev.act == "close-inspector" then
 			state.inspected = nil
 			state.searching = true
@@ -499,7 +540,7 @@ local explorer: BlockDef<State> = {
 		for i, row in visible do if row.id == state.selected then index = i; break end end
 		if key.name == "down" or key.name == "up" then
 			local row = visible[math.clamp(index + (if key.name == "down" then 1 else -1), 1, #visible)]
-			selectRecord(state, row.record, row.id)
+			state.selected = row.id
 		elseif key.name == "enter" or key.name == "space" then activate(state, visible[index])
 		elseif key.name == "left" or key.name == "right" then
 			local row = visible[index]
