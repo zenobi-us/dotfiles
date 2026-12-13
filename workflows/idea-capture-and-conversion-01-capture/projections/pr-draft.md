@@ -32,3 +32,7 @@ Earlier immutable reviews: [review-0008](../artifacts/reviews/review-review-0008
 Future integration must preserve base-only creator/developer marketplace entries and validate the combined candidate against its then-current base. Frozen source acceptance does not approve that future candidate. Unknown unrelated inventory is neither compatibility proof nor a global blocker.
 
 Reviewer and both owned axis panes closed; typed delivery verified. Tool-managed TypeScript cleanup remains pending, with [exact observation](../artifacts/snapshots/reviewer-shutdown-0039.json). No owned application service remains. Original capture/reopen evidence remains historical; no new live capture session is claimed. User changes and unrelated panes remain untouched.
+
+## Finish blocked
+
+[finish-failed-0041](../events/finish-failed-0041.yaml) records accepted-base synchronization blocked by divergence and conflicting unrelated staged Tern edits. No merge, push or ticket completion occurred. Source remains clean at the accepted commit. Reconciliation approval was cancelled; preserve user changes and published history before retrying finish. [Observed conflicts](../artifacts/snapshots/staged-sync-conflicts-0040.log).
