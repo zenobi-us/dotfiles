@@ -1,0 +1,6 @@
+[
+  {"argv":["mise","exec","--","bun","install","--frozen-lockfile","--ignore-scripts"]},
+  {"argv":["mise","exec","--","bun","test","--timeout","20000","mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/ideas.test.ts","mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/record-schema.test.ts"]},
+  {"argv":["mise","exec","--","bun","test","--timeout","20000","mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/records.test.ts","-t","CLI failures retain|standalone ticket check"]},
+  {"argv":["mise","run","checks:agent-bundle-versions","--","check"]}
+]

@@ -1,0 +1,109 @@
+{
+  "schema": "worktree-integration/v2",
+  "integration_method": "squash",
+  "integration_via": "direct",
+  "reviewed_source_commit": "fe73fddd84943add65f2debf6f241206db730620",
+  "reviewed_source_tree": "90c1e7fb910996e2f58da90e7224f9226940d4af",
+  "base_branch": "master",
+  "base_before": "9cf594edaa43f949d8b48f0e68990ff70e4e4e66",
+  "expected_merge_tree": "a7e5c9c3098c17624e0075898b0946bd3b42ffaa",
+  "merged_commit": "013c8ba4fef27a54f0511c609bf528b00f77c3e6",
+  "merged_tree": "a7e5c9c3098c17624e0075898b0946bd3b42ffaa",
+  "merged_parents": [
+    "9cf594edaa43f949d8b48f0e68990ff70e4e4e66"
+  ],
+  "validation_results": [
+    {
+      "argv": [
+        "wt",
+        "-C",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-377a8844-35e2-4094-b1e7-523645ffa232",
+        "hook",
+        "pre-merge",
+        "--var",
+        "target=master",
+        "--var",
+        "target_worktree_path=/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-377a8844-35e2-4094-b1e7-523645ffa232",
+      "exit_code": 0,
+      "output": "",
+      "source_commit": "013c8ba4fef27a54f0511c609bf528b00f77c3e6",
+      "source_tree": "a7e5c9c3098c17624e0075898b0946bd3b42ffaa"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "install",
+        "--frozen-lockfile",
+        "--ignore-scripts"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-377a8844-35e2-4094-b1e7-523645ffa232",
+      "exit_code": 0,
+      "output": "bun install v1.4.4 (38afee6c8)\n\n+ typescript@5.9.3\n+ @types/nconf@0.10.7\n+ nconf@0.13.0\n\n443 packages installed [2.64s]\n",
+      "source_commit": "013c8ba4fef27a54f0511c609bf528b00f77c3e6",
+      "source_tree": "a7e5c9c3098c17624e0075898b0946bd3b42ffaa"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "test",
+        "--timeout",
+        "20000",
+        "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/ideas.test.ts",
+        "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/record-schema.test.ts"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-377a8844-35e2-4094-b1e7-523645ffa232",
+      "exit_code": 0,
+      "output": "bun test v1.4.4 (38afee6c8)\n",
+      "source_commit": "013c8ba4fef27a54f0511c609bf528b00f77c3e6",
+      "source_tree": "a7e5c9c3098c17624e0075898b0946bd3b42ffaa"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "test",
+        "--timeout",
+        "20000",
+        "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/records.test.ts",
+        "-t",
+        "CLI failures retain|standalone ticket check"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-377a8844-35e2-4094-b1e7-523645ffa232",
+      "exit_code": 0,
+      "output": "bun test v1.4.4 (38afee6c8)\n",
+      "source_commit": "013c8ba4fef27a54f0511c609bf528b00f77c3e6",
+      "source_tree": "a7e5c9c3098c17624e0075898b0946bd3b42ffaa"
+    },
+    {
+      "argv": [
+        "mise",
+        "run",
+        "checks:agent-bundle-versions",
+        "--",
+        "check"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-377a8844-35e2-4094-b1e7-523645ffa232",
+      "exit_code": 0,
+      "output": "",
+      "source_commit": "013c8ba4fef27a54f0511c609bf528b00f77c3e6",
+      "source_tree": "a7e5c9c3098c17624e0075898b0946bd3b42ffaa"
+    }
+  ],
+  "candidate_branch": "integration/377a8844-35e2-4094-b1e7-523645ffa232",
+  "candidate_workspace": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-377a8844-35e2-4094-b1e7-523645ffa232",
+  "pushed": true,
+  "reviewed_source_ref": "refs/worktree-reviews/fe73fddd84943add65f2debf6f241206db730620",
+  "already_published": false,
+  "remote_observed_commit": "013c8ba4fef27a54f0511c609bf528b00f77c3e6",
+  "integration_reachable": true
+}
