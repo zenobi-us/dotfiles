@@ -1,0 +1,142 @@
+$ tsc --noEmit -p tsconfig.json
+../agent-core/skills/skill-contracts/scripts/contracts.ts(45,42): error TS7006: Parameter 'error' implicitly has an 'any' type.
+../agent-core/skills/skill-contracts/scripts/contracts.ts(49,21): error TS18046: 'value' is of type 'unknown'.
+../agent-core/skills/skill-contracts/scripts/contracts.ts(52,31): error TS18046: 'value' is of type 'unknown'.
+../agent-core/skills/skill-contracts/scripts/contracts.ts(52,50): error TS18046: 'value' is of type 'unknown'.
+../agent-core/skills/skill-contracts/scripts/contracts.ts(52,68): error TS18046: 'value' is of type 'unknown'.
+../agent-core/skills/skill-contracts/scripts/contracts.ts(52,94): error TS7031: Binding element 'from' implicitly has an 'any' type.
+../agent-core/skills/skill-contracts/scripts/contracts.ts(52,100): error TS7031: Binding element 'to' implicitly has an 'any' type.
+../agent-core/skills/skill-contracts/scripts/contracts.ts(54,61): error TS18046: 'value' is of type 'unknown'.
+../agent-core/skills/skill-contracts/scripts/contracts.ts(59,25): error TS18046: 'value' is of type 'unknown'.
+../agent-core/skills/skill-contracts/scripts/contracts.ts(67,56): error TS18046: 'value' is of type 'unknown'.
+../agent-core/skills/skill-contracts/scripts/contracts.ts(68,52): error TS2345: Argument of type 'unknown' is not assignable to parameter of type 'string'.
+../agent-core/skills/skill-contracts/scripts/contracts.ts(68,69): error TS18046: 'value' is of type 'unknown'.
+../agent-core/skills/skill-contracts/scripts/contracts.ts(74,25): error TS18046: 'value' is of type 'unknown'.
+../agent-core/skills/skill-contracts/scripts/contracts.ts(74,103): error TS18046: 'value' is of type 'unknown'.
+../agent-core/skills/skill-contracts/scripts/contracts.ts(75,12): error TS2322: Type 'unknown' is not assignable to type 'ContractManifest'.
+skills/backlog-grooming/scripts/grooming-report.ts(2,10): error TS2305: Module '"@crustjs/core@^0.0.19"' has no exported member 'Crust'.
+skills/backlog-grooming/scripts/grooming-report.ts(3,10): error TS2305: Module '"@crustjs/plugins@^0.1.2"' has no exported member 'helpPlugin'.
+skills/backlog-grooming/scripts/grooming-report.ts(210,17): error TS7031: Binding element 'args' implicitly has an 'any' type.
+skills/backlog-grooming/scripts/grooming-report.ts(221,17): error TS7031: Binding element 'args' implicitly has an 'any' type.
+skills/backlog-grooming/scripts/grooming-report.ts(221,23): error TS7031: Binding element 'flags' implicitly has an 'any' type.
+skills/backlog-grooming/scripts/grooming-report.ts(241,17): error TS7031: Binding element 'args' implicitly has an 'any' type.
+skills/backlog-grooming/scripts/grooming-report.ts(249,17): error TS7031: Binding element 'args' implicitly has an 'any' type.
+skills/browsers/collect-evidence/scripts/browser-evidence/tui-plan.ts(25,17): error TS2339: Property 'locator' does not exist on type '{ do: "navigate"; says: string; to: string; shot?: string | undefined; } | { do: "click"; says: string; locator: string; dom?: boolean | undefined; shot?: string | undefined; } | { do: "capture"; ... 4 more ...; shot?: string | undefined; } | { ...; } | { ...; } | { ...; }'.
+  Property 'locator' does not exist on type '{ do: "navigate"; says: string; to: string; shot?: string | undefined; }'.
+skills/browsers/collect-evidence/scripts/collect-evidence.ts(3,10): error TS2305: Module '"@crustjs/core@0.0.19"' has no exported member 'Crust'.
+skills/browsers/collect-evidence/scripts/collect-evidence.ts(4,10): error TS2305: Module '"@crustjs/plugins@0.1.2"' has no exported member 'helpPlugin'.
+skills/browsers/collect-evidence/scripts/collect-evidence.ts(86,52): error TS7006: Parameter '_context' implicitly has an 'any' type.
+skills/browsers/collect-evidence/scripts/collect-evidence.ts(86,62): error TS7006: Parameter 'next' implicitly has an 'any' type.
+skills/browsers/collect-evidence/scripts/collect-evidence.ts(112,24): error TS7031: Binding element 'flags' implicitly has an 'any' type.
+skills/browsers/collect-evidence/scripts/collect-evidence.ts(113,148): error TS7031: Binding element 'args' implicitly has an 'any' type.
+skills/browsers/collect-evidence/scripts/collect-evidence.ts(113,154): error TS7031: Binding element 'flags' implicitly has an 'any' type.
+skills/browsers/collect-feedback/scripts/collect-feedback/commands.ts(2,10): error TS2305: Module '"@crustjs/core@0.0.19"' has no exported member 'Crust'.
+skills/browsers/collect-feedback/scripts/collect-feedback/commands.ts(3,10): error TS2305: Module '"@crustjs/plugins@0.1.2"' has no exported member 'helpPlugin'.
+skills/browsers/collect-feedback/scripts/collect-feedback/commands.ts(41,19): error TS7031: Binding element 'args' implicitly has an 'any' type.
+skills/browsers/collect-feedback/scripts/collect-feedback/commands.ts(41,32): error TS7031: Binding element 'options' implicitly has an 'any' type.
+skills/browsers/collect-feedback/scripts/collect-feedback/request.ts(29,41): error TS2345: Argument of type 'number | ReadableStream<Uint8Array<ArrayBuffer>> | undefined' is not assignable to parameter of type 'BodyInit | null | undefined'.
+  Type 'number' is not assignable to type 'BodyInit | null | undefined'.
+skills/browsers/collect-feedback/scripts/collect-feedback/test/history-workflow.test.ts(73,13): error TS2339: Property 'writeToken' does not exist on type 'unknown'.
+skills/browsers/collect-feedback/scripts/collect-feedback/test/history-workflow.test.ts(73,25): error TS2339: Property 'session' does not exist on type 'unknown'.
+skills/browsers/collect-feedback/scripts/collect-feedback/test/history-workflow.test.ts(109,56): error TS18046: 'legacyApi' is of type 'unknown'.
+skills/browsers/collect-feedback/scripts/collect-feedback/test/history-workflow.test.ts(112,12): error TS2571: Object is of type 'unknown'.
+skills/browsers/collect-feedback/scripts/collect-feedback/test/request-workflow.test.ts(38,20): error TS18048: 'server.stdout' is possibly 'undefined'.
+skills/browsers/collect-feedback/scripts/collect-feedback/test/request-workflow.test.ts(38,34): error TS2339: Property 'getReader' does not exist on type 'number | ReadableStream<Uint8Array<ArrayBuffer>>'.
+  Property 'getReader' does not exist on type 'number'.
+skills/browsers/collect-feedback/scripts/collect-feedback/test/request-workflow.test.ts(45,12): error TS18046: 'served' is of type 'unknown'.
+skills/browsers/collect-feedback/scripts/collect-feedback/test/request-workflow.test.ts(46,12): error TS18046: 'served' is of type 'unknown'.
+skills/browsers/collect-feedback/scripts/collect-feedback/test/request-workflow.test.ts(121,24): error TS18048: 'server.stdout' is possibly 'undefined'.
+skills/browsers/collect-feedback/scripts/collect-feedback/test/request-workflow.test.ts(121,38): error TS2339: Property 'getReader' does not exist on type 'number | ReadableStream<Uint8Array<ArrayBuffer>>'.
+  Property 'getReader' does not exist on type 'number'.
+skills/browsers/collect-feedback/scripts/collect-feedback/test/request-workflow.test.ts(126,16): error TS2571: Object is of type 'unknown'.
+skills/browsers/collect-feedback/scripts/collect-feedback/test/video-workflow.test.ts(43,22): error TS18048: 'server.stdout' is possibly 'undefined'.
+skills/browsers/collect-feedback/scripts/collect-feedback/test/video-workflow.test.ts(43,36): error TS2339: Property 'getReader' does not exist on type 'number | ReadableStream<Uint8Array<ArrayBuffer>>'.
+  Property 'getReader' does not exist on type 'number'.
+skills/browsers/collect-feedback/scripts/collect-feedback/test/video-workflow.test.ts(46,14): error TS2571: Object is of type 'unknown'.
+skills/browsers/collect-feedback/scripts/collect-feedback/test/video-workflow.test.ts(62,16): error TS2571: Object is of type 'unknown'.
+skills/browsers/collect-feedback/scripts/collect-feedback/test/video-workflow.test.ts(116,12): error TS2571: Object is of type 'unknown'.
+skills/browsers/collect-feedback/scripts/collect-feedback/test/workflow.test.ts(89,13): error TS2339: Property 'writeToken' does not exist on type 'unknown'.
+skills/browsers/collect-feedback/scripts/collect-feedback/test/workflow.test.ts(102,17): error TS2571: Object is of type 'unknown'.
+skills/browsers/collect-feedback/scripts/collect-feedback/test/workflow.test.ts(104,12): error TS2571: Object is of type 'unknown'.
+skills/browsers/collect-feedback/scripts/collect-feedback/test/workflow.test.ts(106,12): error TS2571: Object is of type 'unknown'.
+skills/browsers/collect-feedback/scripts/collect-feedback/test/workflow.test.ts(122,82): error TS18046: 'clientTwo' is of type 'unknown'.
+skills/browsers/collect-feedback/scripts/collect-feedback/test/workflow.test.ts(126,13): error TS2571: Object is of type 'unknown'.
+skills/browsers/collect-feedback/scripts/collect-feedback/test/workflow.test.ts(132,21): error TS2571: Object is of type 'unknown'.
+skills/browsers/collect-feedback/scripts/collect-feedback/test/workflow.test.ts(139,26): error TS2571: Object is of type 'unknown'.
+skills/browsers/collect-feedback/scripts/collect-feedback/test/workflow.test.ts(159,12): error TS2571: Object is of type 'unknown'.
+skills/browsers/collect-feedback/scripts/collect-feedback/test/workflow.test.ts(285,13): error TS2571: Object is of type 'unknown'.
+skills/browsers/collect-feedback/scripts/collect-feedback/test/workflow.test.ts(351,26): error TS2571: Object is of type 'unknown'.
+skills/browsers/collect-feedback/scripts/collect-feedback/test/workflow.test.ts(379,12): error TS2571: Object is of type 'unknown'.
+skills/devtools/writing-reports/scripts/report-cli.ts(2,10): error TS2305: Module '"@crustjs/core@^0.0.19"' has no exported member 'Crust'.
+skills/devtools/writing-reports/scripts/report-cli.ts(3,10): error TS2305: Module '"@crustjs/plugins@^0.1.2"' has no exported member 'helpPlugin'.
+skills/devtools/writing-reports/scripts/report-cli.ts(15,159): error TS7031: Binding element 'flags' implicitly has an 'any' type.
+skills/devtools/writing-reports/scripts/report-cli.ts(16,146): error TS7031: Binding element 'args' implicitly has an 'any' type.
+skills/devtools/writing-reports/scripts/report-cli.ts(17,149): error TS7031: Binding element 'args' implicitly has an 'any' type.
+skills/devtools/writing-reports/scripts/report-cli.ts(26,19): error TS7031: Binding element 'args' implicitly has an 'any' type.
+skills/devtools/writing-reports/scripts/report-cli.ts(26,25): error TS7031: Binding element 'flags' implicitly has an 'any' type.
+skills/devtools/writing-reports/scripts/report-cli.ts(43,22): error TS7006: Parameter 'context' implicitly has an 'any' type.
+skills/devtools/writing-reports/scripts/report-cli.ts(43,31): error TS7006: Parameter 'next' implicitly has an 'any' type.
+skills/devtools/writing-reports/scripts/validate-report.ts(13,37): error TS2307: Cannot find module 'entities@6.0.1' or its corresponding type declarations.
+skills/game-dev/ttrpg-gm/scripts/campaign-owner.ts(34,7): error TS7022: 'owner' implicitly has type 'any' because it does not have a type annotation and is referenced directly or indirectly in its own initializer.
+skills/git/cleanup-merged/scripts/cleanup-merged.test.ts(16,30): error TS18048: 'child.stdin' is possibly 'undefined'.
+skills/git/cleanup-merged/scripts/cleanup-merged.test.ts(16,56): error TS18048: 'child.stdin' is possibly 'undefined'.
+skills/git/pr/scripts/pr.ts(17,10): error TS2305: Module '"@crustjs/core@^0.0.19"' has no exported member 'Crust'.
+skills/git/pr/scripts/pr.ts(18,10): error TS2305: Module '"@crustjs/plugins@^0.1.2"' has no exported member 'helpPlugin'.
+skills/git/pr/scripts/pr.ts(59,11): error TS7031: Binding element 'args' implicitly has an 'any' type.
+skills/git/pr/scripts/pr.ts(59,17): error TS7031: Binding element 'flags' implicitly has an 'any' type.
+skills/git/pr/scripts/pr.ts(77,11): error TS7031: Binding element 'args' implicitly has an 'any' type.
+skills/git/pr/scripts/pr.ts(77,17): error TS7031: Binding element 'flags' implicitly has an 'any' type.
+skills/git/pr/scripts/pr.ts(100,11): error TS7031: Binding element 'args' implicitly has an 'any' type.
+skills/git/pr/scripts/pr.ts(100,17): error TS7031: Binding element 'flags' implicitly has an 'any' type.
+skills/git/pr/scripts/pr.ts(124,11): error TS7031: Binding element 'args' implicitly has an 'any' type.
+skills/git/pr/scripts/pr.ts(124,17): error TS7031: Binding element 'flags' implicitly has an 'any' type.
+skills/git/pr/scripts/pr.ts(137,11): error TS7031: Binding element 'args' implicitly has an 'any' type.
+skills/git/pr/scripts/pr.ts(137,17): error TS7031: Binding element 'flags' implicitly has an 'any' type.
+skills/git/pr/scripts/pr.ts(150,11): error TS7031: Binding element 'args' implicitly has an 'any' type.
+skills/git/pr/scripts/pr.ts(169,11): error TS7031: Binding element 'args' implicitly has an 'any' type.
+skills/git/pr/scripts/pr.ts(169,17): error TS7031: Binding element 'flags' implicitly has an 'any' type.
+skills/git/pr/scripts/pr.ts(207,11): error TS7031: Binding element 'args' implicitly has an 'any' type.
+skills/git/pr/scripts/pr.ts(207,17): error TS7031: Binding element 'flags' implicitly has an 'any' type.
+skills/git/pr/scripts/pr.ts(226,69): error TS7006: Parameter 'base' implicitly has an 'any' type.
+skills/git/worktree/scripts/context-resolution.test.ts(66,57): error TS2769: No overload matches this call.
+  Overload 1 of 2, '(expected: Location): void', gave the following error.
+    Argument of type '{ kind: string; adapter: string; store: string; root: string; path: string; ref: string; publication: string; }' is not assignable to parameter of type 'Location'.
+      Types of property 'store' are incompatible.
+        Type 'string' is not assignable to type '"repository" | "shared"'.
+  Overload 2 of 2, '(expected: NoInfer<Location>): void', gave the following error.
+    Argument of type '{ kind: string; adapter: string; store: string; root: string; path: string; ref: string; publication: string; }' is not assignable to parameter of type 'Location'.
+      Types of property 'store' are incompatible.
+        Type 'string' is not assignable to type '"repository" | "shared"'.
+skills/git/worktree/scripts/context-resolution.test.ts(67,111): error TS2769: No overload matches this call.
+  Overload 1 of 2, '(expected: Location): void', gave the following error.
+    Argument of type '{ kind: string; adapter: string; store: string; root: string; path: string; ref: string; publication: string; }' is not assignable to parameter of type 'Location'.
+      Types of property 'store' are incompatible.
+        Type 'string' is not assignable to type '"repository" | "shared"'.
+  Overload 2 of 2, '(expected: NoInfer<Location>): void', gave the following error.
+    Argument of type '{ kind: string; adapter: string; store: string; root: string; path: string; ref: string; publication: string; }' is not assignable to parameter of type 'Location'.
+      Types of property 'store' are incompatible.
+        Type 'string' is not assignable to type '"repository" | "shared"'.
+skills/git/worktree/scripts/delivery-integration.test.ts(748,10): error TS18046: 'receipt' is of type 'unknown'.
+skills/git/worktree/scripts/delivery-integration.test.ts(899,10): error TS18046: 'recorded' is of type 'unknown'.
+skills/git/worktree/scripts/delivery-integration.test.ts(1062,10): error TS18046: 'saved' is of type 'unknown'.
+skills/git/worktree/scripts/delivery-integration.test.ts(1063,10): error TS18046: 'saved' is of type 'unknown'.
+skills/git/worktree/scripts/delivery-integration.test.ts(1064,10): error TS18046: 'saved' is of type 'unknown'.
+skills/git/worktree/scripts/delivery-integration.test.ts(1092,10): error TS18046: 'persisted' is of type 'unknown'.
+skills/git/worktree/scripts/delivery-integration.test.ts(1114,10): error TS2571: Object is of type 'unknown'.
+skills/git/worktree/scripts/delivery-integration.test.ts(1171,10): error TS18046: 'persisted' is of type 'unknown'.
+skills/git/worktree/scripts/delivery-integration.test.ts(1172,10): error TS18046: 'persisted' is of type 'unknown'.
+skills/git/worktree/scripts/router.ts(3,10): error TS2305: Module '"@crustjs/core@^0.0.19"' has no exported member 'Crust'.
+skills/git/worktree/scripts/router.ts(4,10): error TS2305: Module '"@crustjs/plugins@^0.1.2"' has no exported member 'helpPlugin'.
+skills/git/worktree/scripts/router.ts(40,11): error TS7031: Binding element 'args' implicitly has an 'any' type.
+skills/git/worktree/scripts/router.ts(89,17): error TS7031: Binding element 'args' implicitly has an 'any' type.
+skills/git/worktree/scripts/router.ts(89,23): error TS7031: Binding element 'flags' implicitly has an 'any' type.
+skills/git/worktree/scripts/router.ts(102,17): error TS7031: Binding element 'flags' implicitly has an 'any' type.
+skills/git/worktree/scripts/view-contracts.ts(3,10): error TS2305: Module '"yaml@2.8.1"' has no exported member 'isMap'.
+skills/git/worktree/scripts/view-contracts.ts(3,17): error TS2305: Module '"yaml@2.8.1"' has no exported member 'isScalar'.
+skills/git/worktree/scripts/view-contracts.ts(3,27): error TS2305: Module '"yaml@2.8.1"' has no exported member 'parseDocument'.
+skills/git/worktree/scripts/view-contracts.ts(42,42): error TS7006: Parameter 'item' implicitly has an 'any' type.
+skills/git/worktree/scripts/view-contracts.ts(71,42): error TS7006: Parameter 'item' implicitly has an 'any' type.
+skills/git/worktree/scripts/view-contracts.ts(91,76): error TS7006: Parameter 'item' implicitly has an 'any' type.
+skills/git/worktree/scripts/write-result.ts(3,10): error TS2305: Module '"@crustjs/core@^0.0.19"' has no exported member 'Crust'.
+skills/git/worktree/scripts/write-result.ts(4,10): error TS2305: Module '"@crustjs/plugins@^0.1.2"' has no exported member 'helpPlugin'.
+skills/git/worktree/scripts/write-result.ts(32,17): error TS7031: Binding element 'flags' implicitly has an 'any' type.
