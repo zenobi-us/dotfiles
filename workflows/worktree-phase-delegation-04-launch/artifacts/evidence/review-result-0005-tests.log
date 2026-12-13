@@ -1,0 +1,46 @@
+bun test v1.4.4 (38afee6c8)
+
+mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/selection-launch.test.ts:
+88 |     expect(args.cwd).toBe(root);
+89 |     expect(args.argv.slice(0, agent === "omp" ? 2 : 4)).toEqual(agent === "omp" ? ["--model", "@native"] : ["--provider", model.provider, "--model", model.model]);
+90 |     expect(args.argv.at(-2)).toBe("--");
+91 |     expect(args.argv.at(-1)).toStartWith("@");
+92 |     expect(args.bootstrap).not.toContain("Implement the unique authorized fixture operation");
+93 |     expect(await file(join(root, "worker.handoff"))).toContain("Implement the unique authorized fixture operation");
+                                                          ^
+error: expect(received).toContain(expected)
+
+Expected to contain: "Implement the unique authorized fixture operation"
+Received: ""
+
+      at <anonymous> (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-04-launch/mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/selection-launch.test.ts:93:54)
+(fail) native API fixture observes pi child argv and startup on herdr-app [204.38ms]
+88 |     expect(args.cwd).toBe(root);
+89 |     expect(args.argv.slice(0, agent === "omp" ? 2 : 4)).toEqual(agent === "omp" ? ["--model", "@native"] : ["--provider", model.provider, "--model", model.model]);
+90 |     expect(args.argv.at(-2)).toBe("--");
+91 |     expect(args.argv.at(-1)).toStartWith("@");
+92 |     expect(args.bootstrap).not.toContain("Implement the unique authorized fixture operation");
+93 |     expect(await file(join(root, "worker.handoff"))).toContain("Implement the unique authorized fixture operation");
+                                                          ^
+error: expect(received).toContain(expected)
+
+Expected to contain: "Implement the unique authorized fixture operation"
+Received: ""
+
+      at <anonymous> (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-04-launch/mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/selection-launch.test.ts:93:54)
+(fail) native API fixture observes pi child argv and startup on zellij [833.52ms]
+108 |   const exact = { ...selection, native: model, workerVersion: "0.83.0" };
+109 |   const result = await spawnAgent({ muxer: "herdr-app", agent: "pi", prompt: "phase work", cwd: root, depth: 1, resultSchema: "fixture/v1", selection: exact });
+110 |   expect(JSON.parse(await file(join(root, "worker.argv"))).argv.slice(0, 4)).toEqual(["--provider", model.provider, "--model", model.model]);
+111 |   await file(join(root, "worker.effect"));
+112 |   writeFileSync(join(root, "command"), "change");
+113 |   const observation = JSON.parse(await file(join(root, "worker.blocked")));
+                                 ^
+SyntaxError: JSON Parse error: Unexpected EOF
+      at <anonymous> (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-04-launch/mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/selection-launch.test.ts:113:28)
+(fail) Pi exact provider quoting and sticky model-change recovery prevent later tool effects [514.75ms]
+
+ 140 pass
+ 3 fail
+ 567 expect() calls
+Ran 143 tests across 10 files. [37.44s]
