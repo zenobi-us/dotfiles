@@ -95,3 +95,24 @@ test("a hangup that arrives just after the agent dies is recorded as cancelled",
   expect(await launch(launchRequest)).toBe(129);
   expect((await readRun(launchRequest.runId)).signal).toMatchObject({ state: "cancelled", exitCode: 129 });
 });
+
+test.each([[0, false, 0], [7, false, 7], [0, true, 143]] as const)(
+  "preserves agent completion and cleans up after exit %i with cancellation %s",
+  async (code, cancelled, expectedStatus) => {
+    const agent = join(root, "completed-agent.ts");
+    writeFileSync(agent, `
+import { writeRunSignal } from ${JSON.stringify(new URL("./signals.ts", import.meta.url).href)};
+await writeRunSignal(process.env.MUXER_SUBAGENT_RUN_ID!, "completed", "agent", { detail: "Typed result accepted" });
+${cancelled ? 'process.kill(process.ppid, "SIGTERM");' : ""}
+process.exit(${code});
+`);
+    const launchRequest = await request([process.execPath, agent]);
+    expect(await launch(launchRequest)).toBe(expectedStatus);
+    expect((await readRun(launchRequest.runId)).signal).toMatchObject({
+      state: "completed", source: "agent", detail: "Typed result accepted",
+    });
+    expect(existsSync(launchRequest.promptFile)).toBe(false);
+    expect(existsSync(join(launchRequest.promptFile, "..", "launch.json"))).toBe(false);
+    expect(existsSync(join(launchRequest.promptFile, ".."))).toBe(false);
+  },
+);

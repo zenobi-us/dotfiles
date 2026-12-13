@@ -19,7 +19,7 @@ function readSpec(path: string): LaunchSpec {
   const spec = JSON.parse(readFileSync(path, "utf8")) as LaunchSpec;
   const strings = (value: unknown) => typeof value === "object" && value !== null && Object.values(value).every(item => typeof item === "string");
   if (typeof spec.runId !== "string" || typeof spec.cwd !== "string" || typeof spec.promptFile !== "string" ||
-      !Number.isInteger(spec.depth) || !Array.isArray(spec.argv) || spec.argv.length === 0 || !strings(spec.argv) || !strings(spec.environment)) {
+    !Number.isInteger(spec.depth) || !Array.isArray(spec.argv) || spec.argv.length === 0 || !strings(spec.argv) || !strings(spec.environment)) {
     throw new Error(`Invalid launch spec: ${path}`);
   }
   return spec;
@@ -67,15 +67,20 @@ async function main(specFile: string): Promise<number> {
   // same millisecond, after the agent exit is seen. Wait so that hangup counts.
   await Bun.sleep(HANGUP_GRACE_MS);
 
-  if (pending) {
-    status = 128 + (constants.signals[pending] ?? 0);
-    await writeRunSignal(runId, "cancelled", "process", { exitCode: status });
-  } else if (status === 0) {
-    await writeRunSignal(runId, "completed", "process", { exitCode: 0 });
-  } else {
-    await writeRunSignal(runId, "failed", "process", { exitCode: status });
+  try {
+    if (pending) {
+      status = 128 + (constants.signals[pending] ?? 0);
+      await writeRunSignal(runId, "cancelled", "process", { exitCode: status });
+    } else if (status === 0) {
+      await writeRunSignal(runId, "completed", "process", { exitCode: 0 });
+    } else {
+      await writeRunSignal(runId, "failed", "process", { exitCode: status });
+    }
+  } catch (error) {
+    if (!(error instanceof Error && error.message === "Terminal completion evidence is immutable")) throw error;
+  } finally {
+    cleanup(spec, specFile);
   }
-  cleanup(spec, specFile);
   return status;
 }
 
