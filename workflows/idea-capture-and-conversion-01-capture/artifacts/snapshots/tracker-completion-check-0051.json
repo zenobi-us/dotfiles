@@ -1,0 +1,37 @@
+{
+  "backend": "local-markdown",
+  "changes": null,
+  "coverage": "Resolved tracker collections; normal Markdown graph and explorer discovery",
+  "graph": "```worktree-task-dep\n# worktree-task-dep/v1\n# roots: idea-capture-and-conversion-01-capture, idea-capture-and-conversion-02-herdr, idea-capture-and-conversion-03-research, idea-capture-and-conversion-04-grilling, idea-capture-and-conversion-05-to-spec, idea-capture-and-conversion-06-to-tickets, idea-capture-and-conversion-07-corrections\n# initiative: idea-capture-and-conversion\nidea-capture-and-conversion-01-capture | enhancement | Capture and reopen an idea | COMPLETED\nidea-capture-and-conversion-02-herdr | enhancement | Browse, ask about, and archive ideas in Herdr | NOT STARTED | blocked-by: idea-capture-and-conversion-01-capture\n  idea-capture-and-conversion-01-capture | enhancement | Capture and reopen an idea | COMPLETED\nidea-capture-and-conversion-03-research | enhancement | Research ideas and attach concept evidence | WAITING | blocked-by: idea-capture-and-conversion-02-herdr\n  idea-capture-and-conversion-02-herdr | enhancement | Browse, ask about, and archive ideas in Herdr | NOT STARTED | blocked-by: idea-capture-and-conversion-01-capture\nidea-capture-and-conversion-04-grilling | enhancement | Grill concepts and resolve clarifications | WAITING | blocked-by: idea-capture-and-conversion-03-research\n  idea-capture-and-conversion-03-research | enhancement | Research ideas and attach concept evidence | WAITING | blocked-by: idea-capture-and-conversion-02-herdr\nidea-capture-and-conversion-05-to-spec | enhancement | Convert an idea into an initiative | WAITING | blocked-by: idea-capture-and-conversion-04-grilling\n  idea-capture-and-conversion-04-grilling | enhancement | Grill concepts and resolve clarifications | WAITING | blocked-by: idea-capture-and-conversion-03-research\nidea-capture-and-conversion-06-to-tickets | enhancement | Convert an idea directly into tickets | WAITING | blocked-by: idea-capture-and-conversion-05-to-spec\n  idea-capture-and-conversion-05-to-spec | enhancement | Convert an idea into an initiative | WAITING | blocked-by: idea-capture-and-conversion-04-grilling\nidea-capture-and-conversion-07-corrections | enhancement | Correct converted ideas without losing valid coverage | WAITING | blocked-by: idea-capture-and-conversion-05-to-spec\n  idea-capture-and-conversion-05-to-spec | enhancement | Convert an idea into an initiative | WAITING | blocked-by: idea-capture-and-conversion-04-grilling\n```",
+  "graphScope": "initiative dependency graph",
+  "id": "idea-capture-and-conversion-01-capture",
+  "initiatives": [],
+  "kind": "ticket",
+  "legacy": false,
+  "normalTrackerDiscovery": {
+    "initiatives": 12,
+    "tickets": 108
+  },
+  "ok": true,
+  "operation": "check",
+  "publication": null,
+  "recordSchema": "tracker-ticket/v2",
+  "ref": "tracker/tickets/idea-capture-and-conversion-01-capture.md",
+  "rendered": "```worktree-task-dep\n# worktree-task-dep/v1\n# roots: idea-capture-and-conversion-01-capture, idea-capture-and-conversion-02-herdr, idea-capture-and-conversion-03-research, idea-capture-and-conversion-04-grilling, idea-capture-and-conversion-05-to-spec, idea-capture-and-conversion-06-to-tickets, idea-capture-and-conversion-07-corrections\n# initiative: idea-capture-and-conversion\nidea-capture-and-conversion-01-capture | enhancement | Capture and reopen an idea | COMPLETED\nidea-capture-and-conversion-02-herdr | enhancement | Browse, ask about, and archive ideas in Herdr | NOT STARTED | blocked-by: idea-capture-and-conversion-01-capture\n  idea-capture-and-conversion-01-capture | enhancement | Capture and reopen an idea | COMPLETED\nidea-capture-and-conversion-03-research | enhancement | Research ideas and attach concept evidence | WAITING | blocked-by: idea-capture-and-conversion-02-herdr\n  idea-capture-and-conversion-02-herdr | enhancement | Browse, ask about, and archive ideas in Herdr | NOT STARTED | blocked-by: idea-capture-and-conversion-01-capture\nidea-capture-and-conversion-04-grilling | enhancement | Grill concepts and resolve clarifications | WAITING | blocked-by: idea-capture-and-conversion-03-research\n  idea-capture-and-conversion-03-research | enhancement | Research ideas and attach concept evidence | WAITING | blocked-by: idea-capture-and-conversion-02-herdr\nidea-capture-and-conversion-05-to-spec | enhancement | Convert an idea into an initiative | WAITING | blocked-by: idea-capture-and-conversion-04-grilling\n  idea-capture-and-conversion-04-grilling | enhancement | Grill concepts and resolve clarifications | WAITING | blocked-by: idea-capture-and-conversion-03-research\nidea-capture-and-conversion-06-to-tickets | enhancement | Convert an idea directly into tickets | WAITING | blocked-by: idea-capture-and-conversion-05-to-spec\n  idea-capture-and-conversion-05-to-spec | enhancement | Convert an idea into an initiative | WAITING | blocked-by: idea-capture-and-conversion-04-grilling\nidea-capture-and-conversion-07-corrections | enhancement | Correct converted ideas without losing valid coverage | WAITING | blocked-by: idea-capture-and-conversion-05-to-spec\n  idea-capture-and-conversion-05-to-spec | enhancement | Convert an idea into an initiative | WAITING | blocked-by: idea-capture-and-conversion-04-grilling\n```",
+  "schemaVersion": "tracker-result/v2",
+  "tickets": [
+    {
+      "blocked_by": [],
+      "id": "idea-capture-and-conversion-01-capture",
+      "ref": "tracker/tickets/idea-capture-and-conversion-01-capture.md",
+      "state": "completed",
+      "title": "Capture and reopen an idea"
+    }
+  ],
+  "validation": {
+    "details": [
+      "Validated the selected record through the normal graph and tracker explorer readers."
+    ],
+    "status": "passed"
+  }
+}
