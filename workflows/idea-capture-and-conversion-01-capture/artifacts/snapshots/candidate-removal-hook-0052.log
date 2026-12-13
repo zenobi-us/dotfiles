@@ -1,0 +1,2 @@
+○ pre-remove user:server would run:
+  lsof -ti :12168 -sTCP:LISTEN | xargs kill 2>/dev/null || true
