@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, test } from "bun:test";
 import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import { deliverResult, readDeliveredResult } from "../../result-delivery/scripts/delivery.ts";
 import { removeRun, runPromptPath, writeRunSignal } from "./signals.ts";
 import { spawnAgent } from "./spawn.ts";
@@ -78,13 +78,15 @@ describe("muxer spawn", () => {
     delete process.env.FAKE_AGENT_EXECUTABLE;
     delete process.env.FAKE_HERDR_STARTUP;
     delete process.env.HERDR_APP_BIN;
+    delete process.env.TERN_EXE;
+    process.env.TERN_PANE = "32";
   });
 
   afterEach(() => {
     process.env.PATH = saved.PATH;
     process.env.XDG_STATE_HOME = saved.XDG_STATE_HOME;
     delete process.env.FAKE_HERDR_LOG;
-    for (const key of ["RESULT_DELIVERY_CONTEXT", "MUXER_SUBAGENT_RUN_ID", "MUXER_SUBAGENT_PARENT_RUN_ID", "XDG_CONFIG_HOME", "HC_TERMINAL_ID", "FAKE_AGENT_CAPTURE", "FAKE_AGENT_EXECUTABLE", "FAKE_HERDR_STARTUP", "HERDR_APP_BIN"]) {
+    for (const key of ["RESULT_DELIVERY_CONTEXT", "MUXER_SUBAGENT_RUN_ID", "MUXER_SUBAGENT_PARENT_RUN_ID", "XDG_CONFIG_HOME", "HC_TERMINAL_ID", "FAKE_AGENT_CAPTURE", "FAKE_AGENT_EXECUTABLE", "FAKE_HERDR_STARTUP", "HERDR_APP_BIN", "TERN_PANE", "TERN_EXE", "FAKE_TERN_WAIT"]) {
       if (saved[key] === undefined) delete process.env[key];
       else process.env[key] = saved[key];
     }
@@ -147,7 +149,7 @@ await deliverResult({ schema: context.target.schema, status: "failed", checks: [
     expect(existsSync(log)).toBe(false);
   });
 
-  test.each(["herdr", "tmux", "zellij", "tern"] as const)("rejects a title for %s before allocating resources", async (muxer) => {
+  test.each(["herdr", "tmux", "zellij"] as const)("rejects a title for %s before allocating resources", async (muxer) => {
     await expect(spawnAgent({
       muxer, agent: "omp", prompt: "task", cwd: root, depth: 1,
       resultSchema: "test-result/v1", title: "TICKET-123",
@@ -431,7 +433,130 @@ if (args[0] === "ls") {
     await removeRun(spawned.runId);
   });
 
-  for (const muxer of ["tmux", "zellij"] as const) {
+  // A fake Tern CLI reports the parent pane 32 in session 31 and answers
+  // `new tab` with a block id, as Tern 0.9 does.
+  function fakeTern(sessions: unknown = [{ id: 31, tabs: [{ id: 33, blocks: [{ id: 32, cwd: root }] }] }]): string {
+    return `#!/usr/bin/env bun
+import { appendFileSync } from "node:fs";
+const args = process.argv.slice(2);
+appendFileSync(process.env.FAKE_HERDR_LOG, JSON.stringify(args) + "\\n");
+if (args[0] === "ls") console.log(JSON.stringify({ sessions: ${JSON.stringify(sessions)}, detached: [] }));
+else if (args[0] === "new") console.log(JSON.stringify({ session: 31, tab: 4294967297, block: 4294967298 }));
+else if (args[0] === "rename" || args[0] === "focus") console.log(JSON.stringify({ block: Number(args[1]) }));
+else if (args[0] === "wait") {
+  const mode = process.env.FAKE_TERN_WAIT ?? "running";
+  if (mode === "closed") { console.error("tern wait: the pane was closed"); process.exit(1); }
+  if (mode === "missing") { console.error("tern wait: no block is called \`" + args[1] + "\`"); process.exit(1); }
+  if (mode === "error") { console.error("tern wait: no daemon running"); process.exit(1); }
+  if (mode.startsWith("exit:")) process.exit(Number(mode.slice(5)));
+  setInterval(() => {}, 1 << 30);
+}
+else process.exit(1);
+`;
+  }
+
+  function installFakeTern(sessions?: unknown): void {
+    const executable = join(root, "tern");
+    writeFileSync(executable, fakeTern(sessions));
+    chmodSync(executable, 0o755);
+  }
+
+  function ternCalls(): string[][] {
+    return readFileSync(log, "utf8").trim().split("\n").map((line) => JSON.parse(line) as string[]);
+  }
+
+  test("opens a kept-open Tern tab in the target session and titles it", async () => {
+    installFakeTern();
+    const spawned = await spawnAgent({
+      muxer: "tern", agent: "claude", prompt: "task", cwd: root, depth: 1,
+      resultSchema: "test-result/v1", title: "TICKET-123 · review",
+    });
+    expect(spawned.target).toBe("4294967298");
+    const calls = ternCalls();
+    const open = calls.find((args) => args[0] === "new");
+    expect(open?.slice(0, 9)).toEqual(["new", "tab", "31", "--cwd", root, "--keep-open", "--json", "--", "sh"]);
+    expect(calls.find((args) => args[0] === "rename")).toEqual(["rename", "4294967298", "TICKET-123 · review"]);
+    await removeRun(spawned.runId);
+  });
+
+  test("uses the tern.exe beside a TERN_EXE that names the tern.com console launcher", async () => {
+    const install = join(root, "Tern");
+    mkdirSync(install);
+    writeFileSync(join(install, "tern.exe"), fakeTern());
+    chmodSync(join(install, "tern.exe"), 0o755);
+    process.env.PATH = dirname(process.execPath);
+    process.env.TERN_EXE = join(install, "tern.com");
+    const spawned = await spawnAgent({
+      muxer: "tern", agent: "claude", prompt: "task", cwd: root, depth: 1, resultSchema: "test-result/v1",
+    });
+    expect(spawned.target).toBe("4294967298");
+    await removeRun(spawned.runId);
+  });
+
+  test("creates a target session when the parent session has another directory", async () => {
+    installFakeTern([{ id: 8, tabs: [{ id: 16, blocks: [{ id: 15, cwd: "" }] }] }]);
+    const spawned = await spawnAgent({
+      muxer: "tern", agent: "claude", prompt: "task", cwd: root, depth: 1, resultSchema: "test-result/v1",
+    });
+    expect(ternCalls().find((args) => args[0] === "new")?.slice(0, 2)).toEqual(["new", "session"]);
+    await removeRun(spawned.runId);
+  });
+
+  async function spawnTern(): Promise<string> {
+    installFakeTern();
+    const spawned = await spawnAgent({
+      muxer: "tern", agent: "claude", prompt: "task", cwd: root, depth: 1, resultSchema: "test-result/v1",
+    });
+    await writeRunSignal(spawned.runId, "running", "process");
+    return spawned.runId;
+  }
+
+  test.each(["closed", "missing"])("records a Tern pane that is %s before completion as cancelled", async (mode) => {
+    const runId = await spawnTern();
+    process.env.FAKE_TERN_WAIT = mode;
+    expect(await waitForAgent({ runId, afterSequence: 0 })).toMatchObject({
+      state: "cancelled", source: "process", detail: "Tern pane 4294967298 closed before the launch script reported completion.",
+    });
+    await removeRun(runId);
+  });
+
+  test("records a Tern pane program that exits without a signal as failed", async () => {
+    const runId = await spawnTern();
+    process.env.FAKE_TERN_WAIT = "exit:137";
+    expect(await waitForAgent({ runId, afterSequence: 0 })).toMatchObject({
+      state: "failed", source: "process", exitCode: 137,
+      detail: "Tern pane 4294967298 program exited before the launch script reported completion.",
+    });
+    await removeRun(runId);
+  });
+
+  test("keeps the launch script's terminal signal when the Tern pane also ends", async () => {
+    const runId = await spawnTern();
+    await writeRunSignal(runId, "completed", "process", { exitCode: 0 });
+    process.env.FAKE_TERN_WAIT = "exit:0";
+    expect(await waitForAgent({ runId, afterSequence: 0 })).toMatchObject({ state: "completed", exitCode: 0 });
+    await removeRun(runId);
+  });
+
+  test.each(["running", "error"])("keeps waiting on the launch script while tern wait is %s", async (mode) => {
+    const runId = await spawnTern();
+    process.env.FAKE_TERN_WAIT = mode;
+    expect(await waitForAgent({ runId, afterSequence: 0, timeoutMs: 100 })).toBeNull();
+    await removeRun(runId);
+  });
+
+  test("allows an explicit Tern launch without a parent marker in a known target session", async () => {
+    installFakeTern();
+    delete process.env.TERN_PANE;
+    const spawned = await spawnAgent({
+      muxer: "tern", agent: "claude", prompt: "task", cwd: root, depth: 1, resultSchema: "test-result/v1",
+    });
+    expect(spawned.target).toBe("4294967298");
+    expect(ternCalls().some((args) => args[0] === "focus")).toBe(false);
+    await removeRun(spawned.runId);
+  });
+
+  for (const muxer of ["tmux", "zellij", "tern"] as const) {
     test(`propagates context and run identities through ${muxer} without starting an agent`, async () => {
       const commands: string[][] = [];
       process.env.MUXER_SUBAGENT_RUN_ID = "parent-run";
@@ -439,9 +564,12 @@ if (args[0] === "ls") {
       const shell = join(root, "sh");
       writeFileSync(shell, `#!/bin/sh\nshift\nexec /bin/sh -c "$1"\n`);
       chmodSync(shell, 0o755);
-      const executable = join(root, muxer);
-      writeFileSync(executable, `#!/usr/bin/env bun\nimport { appendFileSync } from "node:fs";\nappendFileSync(process.env.FAKE_HERDR_LOG, JSON.stringify(process.argv.slice(2)) + "\\n");\nconsole.log("%fake-pane");\n`);
-      chmodSync(executable, 0o755);
+      if (muxer === "tern") installFakeTern();
+      else {
+        const executable = join(root, muxer);
+        writeFileSync(executable, `#!/usr/bin/env bun\nimport { appendFileSync } from "node:fs";\nappendFileSync(process.env.FAKE_HERDR_LOG, JSON.stringify(process.argv.slice(2)) + "\\n");\nconsole.log("%fake-pane");\n`);
+        chmodSync(executable, 0o755);
+      }
       let promptFile: string | undefined;
       try {
         const spawned = await spawnAgent({
@@ -450,7 +578,9 @@ if (args[0] === "ls") {
         commands.push(...readFileSync(log, "utf8").trim().split("\n").map((line) => JSON.parse(line)));
         const launch = commands.find((command) => muxer === "tmux"
           ? command[0] === "split-window"
-          : command[0] === "action" && command[1] === "new-pane")?.at(-1);
+          : muxer === "tern"
+            ? command[0] === "new" && command[1] === "tab"
+            : command[0] === "action" && command[1] === "new-pane")?.at(-1);
         if (!launch) throw new Error("Fake muxer did not capture a launch command");
         await deliverResult({ schema: "test-result/v1", status: "failed", checks: ["domain failure"] }, spawned.deliveryContext);
         expect(await waitForAgent({ runId: spawned.runId, afterSequence: 0, timeoutMs: 10 })).toBeNull();

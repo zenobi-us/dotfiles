@@ -2,6 +2,11 @@
 	name = Zeno Jiricek
 	email = airtonix@users.noreply.github.com
 
+[core]
+	# Git for Windows cannot read paths over 260 characters without this, and
+	# then reports those files as modified. Other platforms ignore it.
+	longpaths = true
+
 [pull]
 	rebase = false
 

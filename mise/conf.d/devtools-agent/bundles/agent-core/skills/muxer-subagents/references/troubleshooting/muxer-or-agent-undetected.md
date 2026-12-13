@@ -14,6 +14,8 @@ Anything outside those markers reports `unknown-muxer`/`unknown-agent` on purpos
 
 For the desktop app, a non-empty `HC_TERMINAL_ID` selects `herdr-app` only when no explicit nested muxer marker wins. The older TUI still uses `HERDR_ENV=1`. A core address does not prove that the window is open; check `herdr-app ls` before launching. Read `../muxers/herdr-app.md`.
 
+For Tern, a non-empty `TERN_PANE` selects `tern` only when no nested tmux, Zellij, or Herdr TUI marker wins. `TERM_PROGRAM=tern` alone is not a marker. Read `../muxers/tern.md`.
+
 ## Fix
 
 - Pass the override explicitly to the installed router: `"$SKILL_DIR/scripts/router.ts" contracts --muxer tern --agent omp`, after confirming the active muxer and agent. Pass the same explicit options to `spawn` when detection cannot see the caller pane.

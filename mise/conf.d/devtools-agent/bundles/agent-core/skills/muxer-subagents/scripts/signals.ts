@@ -1,11 +1,11 @@
 // Owns run identity and immutable completion sequences, not domain success.
 import { randomUUID } from "node:crypto";
 import { watch } from "node:fs";
-import { mkdir, rename, rm, writeFile } from "node:fs/promises";
+import { mkdir, rm, writeFile } from "node:fs/promises";
 import { homedir } from "node:os";
 import { join } from "node:path";
 import type { Agent, Muxer } from "./types.ts";
-import { assertRunPath, readRecord, validateManifest, validateRecord } from "./records.ts";
+import { assertRunPath, readRecord, replaceFile, validateManifest, validateRecord } from "./records.ts";
 
 export type SignalState =
   | "starting"
@@ -112,7 +112,7 @@ export async function updateRunTarget(runId: string, target: string, agentName?:
   validateRecord(updated, "muxer-run", runId);
   const temporaryPath = join(directory, `run-${randomUUID()}.tmp`);
   await writeFile(temporaryPath, `${JSON.stringify(updated)}\n`, { mode: 0o600, flag: "wx" });
-  await rename(temporaryPath, join(directory, "run.json"));
+  await replaceFile(temporaryPath, join(directory, "run.json"));
   return updated;
 }
 
@@ -155,7 +155,7 @@ export async function writeRunSignal(
   await writeFile(join(directory, `signal-${sequence}.json`), `${JSON.stringify(signal)}\n`, { mode: 0o600, flag: "wx" });
   const temporaryPath = join(directory, `signal-${randomUUID()}.tmp`);
   await writeFile(temporaryPath, `${JSON.stringify(signal)}\n`, { mode: 0o600, flag: "wx" });
-  await rename(temporaryPath, join(directory, "signal.json"));
+  await replaceFile(temporaryPath, join(directory, "signal.json"));
   return signal;
 }
 

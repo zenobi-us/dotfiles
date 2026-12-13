@@ -1,79 +1,61 @@
 # Muxer contract: Tern
 
-## Detection and window scope
+## Detection
 
-A non-empty `TERN_PANE` identifies the caller's Tern block. Herdr TUI, Zellij, and tmux markers take precedence over an inherited Tern pane; Tern takes precedence over inherited `HC_TERMINAL_ID`.
+A non-empty `TERN_PANE` identifies the caller block. Herdr TUI, Zellij and tmux markers take precedence over inherited Tern identity. Tern takes precedence over inherited `HC_TERMINAL_ID`.
 
-`TERN_WINDOW_KEY` and `TERN_DAEMON_SOCKET` alone do not establish that the caller is in Tern. An empty window key is valid for the first window, not proof of an active pane. When the user explicitly selects Tern, pass `--muxer tern` even if pane detection is unavailable.
-
-The CLI scopes commands to the window owning `TERN_PANE`, otherwise `TERN_WINDOW_KEY`, otherwise the first window. A global `--window <key>` selects another window. Keep this option before the child-command separator `--`; otherwise it becomes a child argument. Do not guess another window or modify unrelated user blocks.
+`TERM_PROGRAM`, `TERN_WINDOW_KEY` and `TERN_DAEMON_SOCKET` alone do not identify a caller pane. An empty window key can identify the first window. Use `--muxer tern` for explicit selection when detection is unavailable.
 
 ## Target-directory session placement
 
 The caller supplies an existing absolute directory through `--cwd`. This skill does not create worktrees.
 
-The router reads `tern ls --json`. The inventory has `sessions` and `detached`; each session has `id`, `name`, `shown`, and `tabs`. Tabs contain `id`, `shown`, and `blocks`. Blocks expose `id`, `cwd`, `focused`, `exited`, and `live`.
+The router reads `tern ls --json`. Sessions contain `id`, `name`, `shown` and `tabs`. Tabs contain `id`, `shown` and `blocks`. Blocks expose `id`, `cwd`, `focused`, `exited` and `live`.
 
-Match sessions using canonical block working directories against the requested target directory, not the parent's session or the shown session. With one matching session, open a fresh tab there. With none, create a session named after the target directory's basename. Multiple matching sessions are ambiguous: stop before creation. Names are display labels, not placement identifiers.
+Match sessions by canonical block working directories against the requested directory. Do not select the parent session merely because it contains `TERN_PANE`. With one match, create a fresh tab there. With no match, create a session named after the target directory basename. Multiple matches are ambiguous; stop before creation. Names are labels, not placement identifiers.
 
 ## Fresh child launch
 
-Resolve `SKILL_DIR` to the absolute installed directory containing this skill's `SKILL.md`. Run the router by its absolute path from any working directory:
+Resolve `SKILL_DIR` to the installed skill directory. Run its router by absolute path:
 
 ```sh
-"$SKILL_DIR/scripts/router.ts" contracts --muxer tern --agent omp
 "$SKILL_DIR/scripts/router.ts" spawn --muxer tern --agent omp \
-  --cwd /absolute/existing/worktree --result-schema <domain-schema> \
-  --prompt-file /absolute/handoff.txt
+  --cwd /absolute/existing/worktree --title "TICKET-123 · review" \
+  --result-schema <domain-schema> --prompt-file /absolute/handoff.txt
 ```
 
-All registered agents use the shared shell launcher. Custom `--title` remains herdr-app-only; omit it for Tern. Save the returned run ID, target block, and delivery fields before waiting.
+All registered agents use `scripts/launch.ts`. On POSIX, the pane program is `sh -lc 'exec <bun> launch.ts <spec>'`. On Windows, it is `<bun.exe> launch.ts <spec>`. The launcher sets depth, role, run identity and delivery context before agent execution.
 
-The router uses these creation forms, with the shell launcher as the first process:
+The router uses `tern new tab <session-id>` or `tern new session <name>`, with `--cwd`, `--keep-open`, `--json` and the launcher after `--`. Creation returns `session`, `tab` and `block`. Positive safe integer IDs and equivalent decimal strings are accepted. The returned target is the block ID as a string; IDs can exceed 2^32. Validate the created session before accepting it.
 
-```sh
-tern new tab <session-id> --cwd <directory> --keep-open --json -- sh -lc <shell-launch-wrapper>
-tern new session <name> --cwd <directory> --keep-open --json -- sh -lc <shell-launch-wrapper>
-```
+`--title` sets the child block name through `tern rename`. For ticket work, use the ticket ID and role. Retain the run ID, target, context and delivery fields. If creation or parsing fails, inspect the retained run before retrying. Do not create a second block to hide a failed launch.
 
-The shared wrapper passes the assigned delivery context, run identity, parent identity when known, child role, and depth before starting the agent. It records process lifecycle signals. Do not replace it with typed input to an existing block. Never use `tern run` to reuse or resume a previous child.
-
-Creation returns an object with `session`, `tab`, and `block` IDs. Numeric IDs must be positive safe integers; equivalent positive decimal string IDs are also accepted. The router returns the block ID as a string target. If creation fails or its response is malformed, inspect the retained run before retrying. Do not create another block merely because the response could not be parsed.
+Do not use `tern run` or `tern send` to reuse a shell or child. Do not use `tern ctl` for ID-addressed operations. Never run `tern kill session`, `tern ctl quit` or `tern restart`; they affect user sessions or windows.
 
 ## Preserve parent focus
 
-Tern creation has no non-focusing flag. Before creation, record the parent from `TERN_PANE`, or from the unique focused block in the shown tab of the shown session in the inventory. Do not guess an unrelated parent.
+Before creation, identify the parent from `TERN_PANE`. Without that marker, use only the unique focused block in the shown tab and session. Do not guess a parent.
 
-After creation, restore that block:
+After creation, restore the identified block with `tern focus <parent-block-id> --json`. Preserve the parent even when creation fails. This does not authorize selecting another user block.
 
-```sh
-tern focus <parent-block-id> --json
-```
+## Environment
 
-The response identifies `block`. This restores the original caller after opening a new tab or session; it does not authorize selecting another user block.
+A Tern tab gets its environment from the session daemon, not the caller. On POSIX, the login shell supplies the profile environment. The launcher adds assigned context and run variables. The agent executable must be available on the login PATH, or the Windows user PATH. Do not depend on caller-only PATH or mise activation.
 
 ## Wait and read
 
-Use the router's signal waiter for the formal handoff:
-
 ```sh
 "$SKILL_DIR/scripts/router.ts" wait <run-id>
-tern capture <child-block-id>
+tern capture <child-block-id> --scrollback
 ```
 
-The shell wrapper records `completed` for exit code zero, `failed` for nonzero exit, or `cancelled` for a caught termination signal. The router waits on those lifecycle records, not pane text or idleness. `--keep-open` retains the exited block for inspection. Verify the typed domain result separately with the saved delivery context; process completion does not prove domain success. Tern provides no native structured-result transport.
+Launcher lifecycle signals determine process completion. The router also runs `tern wait <block> --until exit` to detect a pane that ends without a signal. A closed or missing pane records `cancelled`. A program exit without error text records `failed` with its exit code. Other Tern errors establish no child outcome; keep waiting on the launcher signal. An existing terminal signal remains authoritative.
 
-OMP stays interactive after its initial task. Its Tern invocation loads the owned `scripts/omp-completion.ts` extension.
-On the real `agent_end` event, the extension validates the assigned typed result and records `completed` with source `agent`.
-Without a result, it records no completion. An invalid result does not establish completion.
-This signal proves the agent turn ended, not that the domain result succeeded or the process stopped.
-After result validation, close the owned idle block and observe its process shutdown.
+OMP remains interactive after its task. Its invocation loads `scripts/omp-completion.ts`. On `agent_end`, that extension validates the assigned result and records completion with source `agent`. No valid result means no completion signal. This does not establish domain success or process shutdown. After result validation, close the owned idle block and observe its resources.
 
-For direct process diagnostics, `tern wait <block-id> --until exit --timeout <seconds>` returns the program's exit status. Do not use `--until idle` as completion evidence or as a replacement for router lifecycle records. `tern capture` also accepts `--html`, `--ansi`, `--scrollback`, and `--surfaces`. `tern inspect --json` inspects the current scope and accepts no block argument.
+Do not use pane text or `--until idle` as completion evidence. `--keep-open` retains exited blocks for inspection. Verify the typed domain result independently. Tern provides no native structured-result transport.
 
 ## Close only the owned child
-
-After verified lifecycle completion and result collection, record resources, stop owned services through their normal commands, and close only the block created for this run:
 
 ```sh
 "$SKILL_DIR/scripts/router.ts" resources <run-id>
@@ -81,8 +63,26 @@ tern close <child-block-id> --json
 "$SKILL_DIR/scripts/router.ts" resources <run-id>
 ```
 
-The close response identifies `block`. Preserve the session and all unrelated blocks; do not kill processes or remove a workspace to clean up one child. Keep resource-shutdown evidence separate from process completion and domain acceptance. Retain the run and delivery artifacts for recovery.
+Record resources before and after closure. Stop owned services through their normal commands. Preserve the session and unrelated blocks. A stale ID returns `no block is called`; inspect inventory before retrying. Closing a running block can record cancellation. Never reuse that run.
 
-## CLI authority
+Keep process shutdown, domain acceptance and delivery acknowledgement separate. Do not signal unrelated processes or close the workspace to clean up one child.
 
-These command shapes and inventory fields come from the installed `tern --help` and observed `ls`, `new tab`, `focus`, and `close` JSON responses. Consult the installed command help when the CLI changes; do not substitute another muxer's protocol.
+## Platform scope
+
+The launcher supports Linux, macOS, WSL and native Windows. macOS process snapshot parsing has unit coverage only.
+
+Native Windows panes set `TERN_PANE`, `TERN_EXE` and `TERN_PANE_SOCKET`. PATH takes precedence over `TERN_EXE`. When the configured executable ends in `tern.com`, use the adjacent `tern.exe` if present. Bun cannot spawn the console launcher directly.
+
+Tern runs the Windows command through PowerShell. The profile runs first, and the pane exit status belongs to the shell. Launcher signals remain the completion authority. A large profile can delay startup by about eight seconds.
+
+A pane close can kill the agent as it hangs up the launcher. The launcher waits 100 ms before it selects the signal; native pane waiting also records cancellation. Windows record writes retry blocked renames for about 2.5 seconds.
+
+Windows ownership comes from the registered launcher and descendants. The observer cannot read another process environment and excludes its own PowerShell query. Process observations take about 0.65–0.9 seconds in process, or 1.2 seconds through the router. Closing the last session tab ends that session.
+
+PowerShell profiles can exceed the 8191-character PATH limit in `cmd.exe`. A `.cmd` agent shim can then lose access to other programs. The `claude.exe` mise shim avoids that limit.
+
+## Retained verification
+
+Remote changes record Tern 0.9.50 checks on WSL2 and native Windows on 2026-12-10. Successful and nonzero exits produced separate lifecycle signals. Early pane closure produced cancellation. Typed results remained separate from those signals. Titles, retained blocks and confirmed shutdown were observed. A probe confirmed that children did not inherit caller PATH. These are historical checks, not new native Windows observations from this reconciliation.
+
+Consult installed `tern <command> --help` when command shapes change. The online manual is <https://docs.stencil.so/tern/>.

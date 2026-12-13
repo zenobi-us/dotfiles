@@ -41,7 +41,7 @@ const detectMuxerCmd = app
   .sub("detect-muxer")
   .meta({
     description:
-      "Print the active terminal multiplexer: herdr, herdr-app, zellij, tmux, or unknown-muxer.",
+      "Print the active terminal multiplexer: herdr, herdr-app, zellij, tmux, tern, or unknown-muxer.",
   })
   .run(() => {
     console.log(detectMuxer());
@@ -187,7 +187,7 @@ const spawnCmd = app
     },
     title: {
       type: "string",
-      description: "Display title for a herdr-app child tab, such as a ticket ID.",
+      description: "Display title for a herdr-app or tern child tab, such as a ticket ID.",
     },
     "result-schema": {
       type: "string",

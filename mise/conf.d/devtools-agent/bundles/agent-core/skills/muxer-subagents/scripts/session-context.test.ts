@@ -26,6 +26,7 @@ describe("Tern muxer detection", () => {
   });
 
   test("does not infer a caller pane from window or daemon hints", () => {
+    expect(detectMuxer({ TERM_PROGRAM: "tern" })).toBe("unknown-muxer");
     expect(detectMuxer({ TERN_PANE: "" })).toBe("unknown-muxer");
     expect(detectMuxer({ TERN_WINDOW_KEY: "" })).toBe("unknown-muxer");
     expect(detectMuxer({ TERN_WINDOW_KEY: "window" })).toBe("unknown-muxer");

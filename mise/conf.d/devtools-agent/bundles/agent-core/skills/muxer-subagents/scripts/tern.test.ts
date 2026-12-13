@@ -18,7 +18,7 @@ interface FakeState {
 }
 
 const fakeTern = `#!${process.execPath}
-import { readFileSync, writeFileSync } from "node:fs";
+import { readFileSync, watch, writeFileSync } from "node:fs";
 const file = process.env.FAKE_TERN_STATE;
 const state = JSON.parse(readFileSync(file, "utf8"));
 const args = process.argv.slice(2);
@@ -46,6 +46,10 @@ if (args[0] === "ls" && args[1] === "--json") {
   if (state.focusFailure) { console.error("focus failed"); process.exit(1); }
   console.log(JSON.stringify({ block: Number(args[1]) }));
 } else {
+  if (args[0] === "wait") {
+    watch(file, () => {});
+    await new Promise(() => {});
+  }
   throw new Error("Unexpected Tern command");
 }
 `;
@@ -228,6 +232,6 @@ describe("Tern fresh-session launch", () => {
     expect(await waitForAgent({ runId: spawned.runId, afterSequence: 0 })).toMatchObject({ state: exitCode === 0 ? "completed" : "failed", exitCode });
     expect((await readRun(spawned.runId)).manifest.target).toBe(spawned.target);
     expect((await readDeliveredResult(spawned.deliveryContext)).result).toEqual({ schema: "tern-result/v1", status: "failed", checks: ["domain rejection"] });
-    expect(state().calls.some((args) => ["run", "wait", "capture", "close"].includes(args[0]))).toBe(false);
+    expect(state().calls.some((args) => ["run", "capture", "close"].includes(args[0]))).toBe(false);
   });
 });
