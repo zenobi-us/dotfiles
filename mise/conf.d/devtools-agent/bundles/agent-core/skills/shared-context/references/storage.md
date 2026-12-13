@@ -97,3 +97,17 @@ project-level routing policy. Repository initialization instead writes
 `.context-routes.toml` in the checkout and creates no shared directory. The
 repository manifest is used when no shared manifest or legacy shared policy
 exists. `context-layout.toml` selects paths within stores, not storage mode.
+
+## Worktree policy storage
+
+`resolve worktree-config --json` uses the alignment route, independent of ticket, workflow, and evidence stores.
+It reads no model policy and does not initialize storage.
+
+Repository initialization preserves an authored `docs/agents/worktree.toml`.
+Shared initialization carries that policy with the layout and tracker configuration without changing its bytes.
+Before any initialization writes, different destination content produces an explicit conflict error.
+Existing matching content remains intact.
+
+`migrate alignment --to shared` carries the policy in `docs/agents/`.
+`migrate alignment --to repository` carries it back.
+Migration rejects conflicting content and escaping or dangling policy symlinks before copying files or changing routes.

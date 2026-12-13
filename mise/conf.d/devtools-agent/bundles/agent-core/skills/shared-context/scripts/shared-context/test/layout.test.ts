@@ -2,7 +2,7 @@ import { afterEach, expect, test } from "bun:test";
 import { promises as fs } from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { buildContextIndex, initializeSharedContext, migrateContextRoute, resolveContextPath,
+import { buildContextIndex, initializeRepositoryContext, initializeSharedContext, migrateContextRoute, resolveContextPath,
   resolveContextRecord, resolveSharedContext, slugifyGitRemote } from "../lib";
 import type { Exec } from "../lib";
 
@@ -30,7 +30,7 @@ async function fixture(layout = 'schema = 1\n[paths]\ntracker = "docs/tracker"\n
   return { sandbox, repo, base, shared: path.join(base, slugifyGitRemote(origin)) };
 }
 
-async function routes(shared: string, stores: { alignment?: string; tickets?: string; initiatives?: string; sources?: string } = {}) {
+async function routes(shared: string, stores: { alignment?: string; tickets?: string; initiatives?: string; sources?: string; workflows?: string; evidence?: string } = {}) {
   await fs.mkdir(shared, { recursive: true });
   const lines = ["schema = 2"];
   for (const kind of ["alignment", "tickets", "initiatives", "workflows", "evidence", "sources"] as const) {
@@ -156,11 +156,22 @@ test("linked worktrees share origin routes but load repository layout from their
   await fs.mkdir(path.join(linked, "docs/agents"), { recursive: true });
   await fs.writeFile(path.join(linked, "docs/agents/context-layout.toml"), 'schema = 1\n[paths]\ntracker = "linked/tracker"\nsources = "linked/sources"\n');
   await routes(shared, { tickets: "shared", sources: "shared" });
+  await fs.writeFile(path.join(repo, "docs/agents/worktree.toml"), "main policy");
+  await fs.writeFile(path.join(linked, "docs/agents/worktree.toml"), "linked policy");
   const context = (await resolveSharedContext(exec, linked, base))!;
   expect(context.repositoryRoot).toBe(linked);
   expect(context.candidateSharedRoot).toBe(shared);
   expect((await resolveContextRecord(context, { kind: "tickets" })).path).toBe(path.join(shared, "linked/tracker/tickets"));
   expect((await resolveContextRecord(context, { kind: "initiatives" })).path).toBe(path.join(linked, "linked/tracker/initiatives"));
+  const policy = await resolveContextRecord(context, { kind: "worktree-config" });
+  expect(policy.path).toBe(path.join(linked, "docs/agents/worktree.toml"));
+  const fromOtherCwd: Exec = async (command, args) => {
+    const result = Bun.spawnSync([command, ...args], { cwd: repo, stdout: "pipe", stderr: "pipe" });
+    return { stdout: Buffer.from(result.stdout).toString(), code: result.exitCode };
+  };
+  const prepared = (await resolveSharedContext(fromOtherCwd, linked, base))!;
+  expect(await resolveContextRecord(prepared, { kind: "worktree-config" })).toEqual(policy);
+  expect(await fs.readFile(policy.path!, "utf8")).toBe("linked policy");
 });
 
 test("absent layout preserves default collection paths", async () => {
@@ -192,7 +203,7 @@ test("collection selectors expose typed CLI records without changing machine con
   await fs.mkdir(path.join(home, ".config/shared-agent-context"), { recursive: true });
   await fs.writeFile(path.join(home, ".config/shared-agent-context/config.json"), JSON.stringify({ storage_path: base }));
   for (const [kind, relative] of [["tracker", "docs/tracker"], ["tickets", "docs/tracker/tickets"],
-    ["initiatives", "docs/tracker/initiatives"], ["sources", "docs/sources"]] as const) {
+    ["initiatives", "docs/tracker/initiatives"], ["sources", "docs/sources"], ["worktree-config", "docs/agents/worktree.toml"]] as const) {
     const result = Bun.spawnSync([process.execPath, path.join(import.meta.dir, "../cli.ts"), "resolve", kind, "--json"], {
       cwd: repo, env: { ...process.env, HOME: home }, stdout: "pipe", stderr: "pipe",
     });
@@ -201,4 +212,132 @@ test("collection selectors expose typed CLI records without changing machine con
       kind, path: path.join(repo, relative), root: repo, store: "repository", ref: relative,
     });
   }
+});
+
+async function snapshot(directory: string): Promise<Array<[string, string]>> {
+  const entries = await fs.readdir(directory, { recursive: true, withFileTypes: true });
+  return Promise.all(entries.map(async (entry): Promise<[string, string]> => {
+    const file = path.join(entry.parentPath, entry.name);
+    return [path.relative(directory, file), entry.isDirectory() ? "directory"
+      : entry.isSymbolicLink() ? `link:${await fs.readlink(file)}` : (await fs.readFile(file)).toString("base64")];
+  })).then((files) => files.sort(([a], [b]) => a.localeCompare(b)));
+}
+
+for (const alignment of ["repository", "shared"] as const) {
+  for (const other of ["repository", "shared"] as const) {
+    test(`worktree policy follows ${alignment} alignment with ${other} independent routes without writes`, async () => {
+      const { sandbox, repo, base, shared } = await fixture();
+      await routes(shared, { alignment, tickets: other, initiatives: other, sources: other, workflows: other, evidence: other });
+      const before = await snapshot(sandbox);
+      const context = (await resolveSharedContext(exec, repo, base))!;
+      const root = alignment === "repository" ? repo : shared;
+      const record = await resolveContextRecord(context, { kind: "worktree-config" });
+      expect(record).toEqual({
+        schemaVersion: "shared-context-resolution/v1", kind: "worktree-config", adapter: "markdown",
+        store: alignment, root, path: path.join(root, "docs/agents/worktree.toml"),
+        ref: `${alignment === "shared" ? "shared://" : ""}docs/agents/worktree.toml`,
+        publication: alignment === "shared" ? "push-if-remote" : "repository",
+      });
+      expect(await snapshot(sandbox)).toEqual(before);
+      expect(Object.keys(context.routes).sort()).toEqual(["alignment", "evidence", "initiatives", "sources", "tickets", "workflows"]);
+    });
+  }
+}
+
+test("absent shared store remains absent after policy resolution", async () => {
+  const { sandbox, repo, base, shared } = await fixture();
+  await fs.unlink(path.join(repo, "docs/agents/context-layout.toml"));
+  await routes(repo, { alignment: "shared" });
+  const before = await snapshot(sandbox);
+  const context = (await resolveSharedContext(exec, repo, base))!;
+  expect((await resolveContextRecord(context, { kind: "worktree-config" })).path).toBe(path.join(shared, "docs/agents/worktree.toml"));
+  expect(await snapshot(sandbox)).toEqual(before);
+});
+
+for (const target of ["outside", "dangling", "parent-outside", "parent-dangling"] as const) {
+  test(`policy ${target} symlink rejects resolution, init and migration before mutation`, async () => {
+    const { sandbox, repo, base, shared } = await fixture();
+    const context = (await resolveSharedContext(exec, repo, base))!;
+    const outside = path.join(sandbox, "outside");
+    await fs.mkdir(outside);
+    await fs.writeFile(path.join(outside, "policy.toml"), "external policy");
+    const linkTarget = path.join(outside, target.includes("dangling") ? "missing" : target.startsWith("parent") ? "." : "policy.toml");
+    if (target.startsWith("parent")) {
+      await fs.rm(path.join(repo, "docs/agents"), { recursive: true });
+      await fs.symlink(linkTarget, path.join(repo, "docs/agents"));
+    } else await fs.symlink(linkTarget, path.join(repo, "docs/agents/worktree.toml"));
+    const before = await snapshot(sandbox);
+    await expect(resolveContextRecord(context, { kind: "worktree-config" })).rejects.toThrow("symlink");
+    await expect(initializeSharedContext(context)).rejects.toThrow("symlink");
+    await expect(migrateContextRoute(context, "alignment", "shared")).rejects.toThrow("symlink");
+    expect(await snapshot(sandbox)).toEqual(before);
+    await expect(fs.stat(shared)).rejects.toMatchObject({ code: "ENOENT" });
+  });
+}
+
+test("initialization preserves authored policy in both stores and rejects conflicts before writes", async () => {
+  const { sandbox, repo, base, shared } = await fixture();
+  const relative = "docs/agents/worktree.toml";
+  const authored = "# authored\nunparsed = [\n";
+  await fs.writeFile(path.join(repo, relative), authored);
+  const context = (await resolveSharedContext(exec, repo, base))!;
+  await initializeRepositoryContext(context);
+  expect(await fs.readFile(path.join(repo, relative), "utf8")).toBe(authored);
+  await fs.mkdir(path.join(shared, "docs/agents"), { recursive: true });
+  await fs.writeFile(path.join(shared, relative), "other authored policy");
+  const before = await snapshot(sandbox);
+  await expect(initializeSharedContext(context)).rejects.toThrow("Initialization target differs");
+  expect(await snapshot(sandbox)).toEqual(before);
+  await fs.writeFile(path.join(shared, relative), authored);
+  await initializeSharedContext(context);
+  expect(await fs.readFile(path.join(shared, relative), "utf8")).toBe(authored);
+  await initializeSharedContext((await resolveSharedContext(exec, repo, base))!);
+  expect(await fs.readFile(path.join(shared, relative), "utf8")).toBe(authored);
+});
+
+test("initialization copies authored policy without parsing or changing source", async () => {
+  const { repo, base, shared } = await fixture();
+  const relative = "docs/agents/worktree.toml";
+  const authored = "# keep bytes\nnot policy syntax\n";
+  await fs.writeFile(path.join(repo, relative), authored);
+  await initializeSharedContext((await resolveSharedContext(exec, repo, base))!);
+  expect(await fs.readFile(path.join(repo, relative), "utf8")).toBe(authored);
+  expect(await fs.readFile(path.join(shared, relative), "utf8")).toBe(authored);
+});
+
+for (const destination of ["conflict", "escape", "dangling"] as const) {
+  test(`alignment migration rejects policy destination ${destination} before route or file mutation`, async () => {
+    const { sandbox, repo, base, shared } = await fixture();
+    await fs.writeFile(path.join(repo, "docs/agents/worktree.toml"), "source policy");
+    await routes(shared);
+    const context = (await resolveSharedContext(exec, repo, base))!;
+    await fs.mkdir(path.join(shared, "docs/agents"), { recursive: true });
+    const target = path.join(shared, "docs/agents/worktree.toml");
+    if (destination === "conflict") await fs.writeFile(target, "destination policy");
+    else {
+      const outside = path.join(sandbox, "outside.toml");
+      if (destination === "escape") await fs.writeFile(outside, "outside policy");
+      await fs.symlink(outside, target);
+    }
+    const before = await snapshot(sandbox);
+    await expect(migrateContextRoute(context, "alignment", "shared")).rejects.toThrow(destination === "conflict" ? "Migration target differs" : "symlink");
+    await expect(initializeSharedContext(context)).rejects.toThrow(destination === "conflict" ? "Initialization target differs" : "symlink");
+    expect(await snapshot(sandbox)).toEqual(before);
+  });
+}
+
+test("alignment migration carries policy both ways, including contained policy symlinks", async () => {
+  const { repo, base, shared } = await fixture();
+  const relative = "docs/agents/worktree.toml";
+  await fs.writeFile(path.join(repo, "docs/agents/authored.toml"), "# authored policy\n");
+  await fs.symlink("authored.toml", path.join(repo, relative));
+  await migrateContextRoute((await resolveSharedContext(exec, repo, base))!, "alignment", "shared");
+  let context = (await resolveSharedContext(exec, repo, base))!;
+  expect((await resolveContextRecord(context, { kind: "worktree-config" })).store).toBe("shared");
+  expect(await fs.readFile(path.join(shared, relative), "utf8")).toBe("# authored policy\n");
+  await fs.unlink(path.join(repo, relative));
+  await migrateContextRoute(context, "alignment", "repository");
+  context = (await resolveSharedContext(exec, repo, base))!;
+  expect((await resolveContextRecord(context, { kind: "worktree-config" })).path).toBe(path.join(repo, relative));
+  expect(await fs.readFile(path.join(repo, relative), "utf8")).toBe("# authored policy\n");
 });

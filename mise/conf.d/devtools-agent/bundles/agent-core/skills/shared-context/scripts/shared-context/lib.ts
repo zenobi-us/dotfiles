@@ -12,6 +12,7 @@ const MAX_AGENTS_BYTES = 100_000;
 export const ROUTE_MANIFEST_FILE = ".context-routes.toml";
 const LEGACY_STORAGE_FILE = ".storage";
 const PROJECT_IDENTITY_FILE = ".context-project.json";
+const WORKTREE_CONFIG_FILE = "docs/agents/worktree.toml";
 const DEFAULT_CONTEXT_MAP = `# Context map
 
 Use this file for stable entry points. Do not list individual workflow receipts.
@@ -36,7 +37,7 @@ export type ContextRoutes = Record<RecordKind, RecordRoute>;
 
 export type ResolvedRecord = {
   schemaVersion: "shared-context-resolution/v1";
-  kind: RecordKind | "adr" | "tracker" | "ticket" | "initiative" | "workflow" | "source" | "idea" | "ideas";
+  kind: RecordKind | "adr" | "tracker" | "ticket" | "initiative" | "workflow" | "source" | "worktree-config" | "idea" | "ideas";
   adapter: string;
   store?: Store;
   root?: string;
@@ -416,6 +417,18 @@ export async function initializeRepositoryContext(context: SharedAgentContext): 
 
 export async function initializeSharedContext(context: SharedAgentContext): Promise<{ agents: string; created: boolean }> {
   if (!context.candidateSharedRoot) throw new Error("Cannot initialize shared context without a canonical git origin");
+  const carry: Array<{ source: string; target: string }> = [];
+  for (const relative of [LAYOUT_FILE, "docs/agents/issue-tracker.md", WORKTREE_CONFIG_FILE]) {
+    await validateStorePath(context.alignmentRoot, relative);
+    await validateStorePath(context.candidateSharedRoot, relative);
+    const source = path.join(context.alignmentRoot, relative);
+    const target = path.join(context.candidateSharedRoot, relative);
+    if (source === target || !await exists(source)) continue;
+    if (await exists(target)) {
+      const [sourceContent, targetContent] = await Promise.all([fs.readFile(source), fs.readFile(target)]);
+      if (!sourceContent.equals(targetContent)) throw new Error(`Initialization target differs:\n${target}`);
+    } else carry.push({ source, target });
+  }
   await fs.mkdir(context.candidateSharedRoot, { recursive: true });
   await writeProjectIdentity(context);
   const agents = path.join(context.candidateSharedRoot, "AGENTS.md");
@@ -431,16 +444,9 @@ export async function initializeSharedContext(context: SharedAgentContext): Prom
   } catch (error) {
     if ((error as NodeJS.ErrnoException).code !== "EEXIST") throw error;
   }
-  for (const relative of [LAYOUT_FILE, "docs/agents/issue-tracker.md"]) {
-    const source = path.join(context.alignmentRoot, relative);
-    const target = path.join(context.candidateSharedRoot, relative);
-    if (source === target || !await exists(source)) continue;
-    await validateStorePath(context.alignmentRoot, relative);
-    await validateStorePath(context.candidateSharedRoot, relative);
+  for (const { source, target } of carry) {
     await fs.mkdir(path.dirname(target), { recursive: true });
-    try { await fs.copyFile(source, target, constants.COPYFILE_EXCL); } catch (error) {
-      if ((error as NodeJS.ErrnoException).code !== "EEXIST") throw error;
-    }
+    await fs.copyFile(source, target, constants.COPYFILE_EXCL);
   }
   if (!await exists(path.join(context.candidateSharedRoot, ROUTE_MANIFEST_FILE))) {
     const routes = context.storage === "shared" && context.routeSource
@@ -480,6 +486,7 @@ export async function resolveContextRecord(
   context: SharedAgentContext,
   options:
     | { kind: "alignment" }
+    | { kind: "worktree-config" }
     | { kind: "tracker" }
     | { kind: "tickets" }
     | { kind: "initiatives" }
@@ -493,7 +500,7 @@ export async function resolveContextRecord(
     | { kind: "source"; source: string; ticket?: string; library?: boolean }
     | { kind: "adr"; id: string },
 ): Promise<ResolvedRecord> {
-  const kind: RecordKind = options.kind === "tracker" ? "tickets" : options.kind === "adr" ? "alignment"
+  const kind: RecordKind = options.kind === "tracker" ? "tickets" : options.kind === "adr" || options.kind === "worktree-config" ? "alignment"
     : options.kind === "ticket" ? "tickets"
       : options.kind === "initiative" || options.kind === "idea" || options.kind === "ideas" ? "initiatives"
         : options.kind === "workflow" ? "workflows"
@@ -509,6 +516,7 @@ export async function resolveContextRecord(
   let relative: string;
   const layout = context.layout ?? DEFAULT_LAYOUT;
   if (options.kind === "alignment") relative = "";
+  else if (options.kind === "worktree-config") relative = WORKTREE_CONFIG_FILE;
   else if (options.kind === "tracker") relative = layout.tracker;
   else if (options.kind === "tickets") relative = layout.tickets;
   else if (options.kind === "initiatives") relative = layout.initiatives;
@@ -585,7 +593,7 @@ export function renderContextReport(context: SharedAgentContext): string {
     ...((context.layout && (context.layout.tracker !== "tracker" || context.layout.sources !== "sources"
       || context.layout.tickets !== "tracker/tickets" || context.layout.initiatives !== "tracker/initiatives"))
       ? [`tracker path: ${context.layout.tracker}`, `tickets path: ${context.layout.tickets}`,
-        `initiatives path: ${context.layout.initiatives}`, `sources path: ${context.layout.sources}`] : []),
+      `initiatives path: ${context.layout.initiatives}`, `sources path: ${context.layout.sources}`] : []),
   ].join("\n");
 }
 
@@ -672,6 +680,8 @@ export async function migrateContextRoute(
     }
   }
   if (kind === "alignment") {
+    await validateStorePath(from, WORKTREE_CONFIG_FILE);
+    await validateStorePath(to, WORKTREE_CONFIG_FILE);
     const instructions = sourceStore === "shared"
       ? path.join(from, "AGENTS.md")
       : await existingRepositoryInstructions(context.repositoryRoot);
@@ -691,6 +701,10 @@ export async function migrateContextRoute(
       const segments = path.relative(from, file.source).split(path.sep);
       return !segments.some((segment, index) => segment === "artifacts" && segments[index + 1] === "evidence");
     });
+  if (kind === "alignment" && await exists(path.join(from, WORKTREE_CONFIG_FILE))
+    && !files.some((file) => file.source === path.join(from, WORKTREE_CONFIG_FILE))) {
+    files.push({ source: path.join(from, WORKTREE_CONFIG_FILE), target: path.join(to, WORKTREE_CONFIG_FILE) });
+  }
   for (const file of files) {
     await validateStorePath(from, path.relative(from, file.source));
     await validateStorePath(to, path.relative(to, file.target));

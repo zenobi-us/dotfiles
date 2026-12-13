@@ -214,3 +214,18 @@ with the other alignment records. Initialization carries these two configuration
 files into a newly selected shared alignment root without overwriting existing
 files. Resolve again after changing routes or configuration.
 
+
+## Worktree configuration
+
+`resolve worktree-config --json` returns `docs/agents/worktree.toml` in the alignment store.
+The fixed location does not use the tracker layout or another storage route.
+Repository storage returns `ref: docs/agents/worktree.toml` and `publication: repository`.
+Shared storage returns `ref: shared://docs/agents/worktree.toml` and `publication: push-if-remote`.
+
+The policy is optional. Resolution returns its location even when the file or store directory is absent.
+Resolution creates no files or directories. Escaping and dangling symlinks fail instead of reporting an absent policy.
+Shared-context does not parse policy content.
+
+Pass the intended checkout explicitly to `resolveSharedContext(exec, checkout, sharedBase)` before a prepared launch.
+Retain that context for `resolveContextRecord(context, { kind: "worktree-config" })`.
+The execution directory does not replace the selected checkout.

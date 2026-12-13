@@ -28,6 +28,19 @@ Read-only report, resolution, and index input inspection never upgrade configura
 Only route v2 to v3 and layout v1 to v2 have supported conversions. Source bodies, unmanaged indexes, machine configuration, project identities, receipt chains, and external formats have no bulk conversion. Unsupported paths, unsafe syntax, unknown explicit versions, and ambiguous identification fail without changing the rejected artifact.
 
 
+## Worktree configuration resolution
+
+`shared-context-resolution/v1` accepts `kind: worktree-config` with the existing location fields.
+The record uses the alignment adapter and store. It adds no route or layout key.
+Its fixed relative path is `docs/agents/worktree.toml`.
+An absent policy returns a valid proposed location. Invalid containment throws and produces no resolution record.
+Read-only resolution writes no identity, directory, configuration, or policy.
+
+Initialization preserves authored bytes and reports different destination content before mutation.
+Alignment migration includes this policy in the existing agent-configuration subtree.
+Policy content remains opaque to shared-context. Policy parsing belongs to the worktree owner.
+An explicitly resolved checkout remains authoritative when execution uses a different working directory.
+
 ## Idea resolution
 
 Public `resolve ideas` and `resolve idea --id <id>` return `shared-context-resolution/v1`. Both use the resolved initiative route, including its store and publication rule, independently of the ticket adapter. Collection paths are `<layout.tracker>/ideas`; record paths append `<id>.md`. IDs and symlink containment use the existing record-path validators. No new route table, configuration rewrite, implicit initialization, or migration is required.

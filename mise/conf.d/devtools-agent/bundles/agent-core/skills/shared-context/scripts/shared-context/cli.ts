@@ -185,7 +185,8 @@ function recordOptions(kind: string, flags: RecordFlags, operation: string): Rec
     case "sources":
       return { kind };
     case "alignment":
-      return { kind: "alignment" };
+    case "worktree-config":
+      return { kind };
     case "ticket":
       if (!flags.id) throw new Error(`${operation} ticket requires --id`);
       return { kind: "ticket", id: flags.id };
