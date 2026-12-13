@@ -8,7 +8,7 @@ sequence: 2
 title: Resolve phase models, aliases, and instructions
 triage: ready-for-agent
 type: enhancement
-work_status: "claimed"
+work_status: "completed"
 ---
 
 ## What to build
