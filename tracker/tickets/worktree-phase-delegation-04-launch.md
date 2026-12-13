@@ -9,7 +9,7 @@ sequence: 4
 title: Launch workers with verified model selections
 triage: ready-for-agent
 type: enhancement
-work_status: unclaimed
+work_status: "claimed"
 ---
 
 ## What to build
