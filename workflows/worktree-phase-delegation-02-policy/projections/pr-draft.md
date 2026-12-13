@@ -1,7 +1,7 @@
 ---
 schemaVersion: worktree-pr-draft/v1
 workflow_id: worktree-phase-delegation-02-policy
-receipt_id: implementation-0002
+receipt_id: review-result-0005
 source_commit: 98def6af3d41114b5d5bdac2d310b25b54ba38a0
 source_tree: fd59512f1bd950942d0323d460fdd59cec41a420
 ---
@@ -38,7 +38,7 @@ Exact argv, cwd, exit codes, source commit, and source tree appear in the valida
 
 ## Review and merge status
 
-No review has run. No findings were resolved or invented. Latest reviewer verdict: none. Remaining findings: none recorded. This implementation does not mark the ticket completed or merge source.
+Review review-result-0005: SUCCESS for commit 98def6af3d41114b5d5bdac2d310b25b54ba38a0. Standards and Spec contain no blocking findings. No merge or publication has run. The ticket remains incomplete.
 
 ## Open questions
 
@@ -57,3 +57,9 @@ No review has run. No findings were resolved or invented. Latest reviewer verdic
 - workflows/worktree-phase-delegation-02-policy/artifacts/snapshots/policy-cli-implementation-0002.json
 - workflows/worktree-phase-delegation-02-policy/artifacts/snapshots/policy-router-implementation-0002.json
 - workflows/worktree-phase-delegation-02-policy/artifacts/snapshots/contract-validation-implementation-0002.json
+
+
+## Review history
+
+- SUCCESS: [review-result-0005](../artifacts/reviews/review-review-result-0005.md). Frozen source: 98def6af3d41114b5d5bdac2d310b25b54ba38a0. Parent completion: events/review-complete-0006.yaml.
+- Parent validation: 88 focused tests and real policy CLI passed. Review and axis panes closed. Tool-managed language-server cleanup remains pending.
