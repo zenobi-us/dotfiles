@@ -1,0 +1,30 @@
+PROBE SOURCE
+import { mkdtempSync, writeFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { spawnSync } from 'node:child_process';
+import assert from 'node:assert/strict';
+const root = mkdtempSync(join(tmpdir(), 'idea-review8-'));
+const cli = join(process.cwd(), 'mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/records.ts');
+function run(cmd: string, args: string[], input?: string) { const p = spawnSync(cmd, args, { encoding: 'utf8', input }); if (p.error) throw p.error; return p; }
+function call(op: string, request?: unknown) { const args = [op, '--repository', root, '--idea', 'probe', '--format', 'json']; if (request) { const p = join(root, 'request.json'); writeFileSync(p, JSON.stringify(request)); args.push('--request', p); } const p = run(cli, args); return { exit: p.status, data: JSON.parse(p.stdout) }; }
+try {
+ assert.equal(run('git', ['init', '-q', root]).status, 0); assert.equal(run('git', ['-C', root, 'remote', 'add', 'origin', 'https://github.com/review8/probe.git']).status, 0);
+ const initial = { schemaVersion: 'tracker-idea/v1', id: 'probe', title: 'Probe', original: ' Exact\r\noriginal. ', expansion: 'Only supplied intent.', concepts: [{ id: 'a', text: 'A', custom: { keep: 'value' } }, { id: 'b', text: 'B' }], suggestions: ['Same', 'Other', 'Same'], relationships: [{ kind: 'ticket', name: 'Saved', ref: 'tracker/tickets/saved.md', custom: { keep: 'value' } }] };
+ let saved = call('create', initial); assert.equal(saved.exit, 0); let idea = saved.data.ideas[0];
+ const authored = idea.source.replace('concepts:\n', 'concepts: # concept sequence\n').replace('text: A', 'text: A # concept text').replace('keep: value', 'keep: value # nested concept').replace('relationships:\n', 'relationships: # relationship sequence\n').replace('name: Saved', 'name: Saved # relationship name').replace('suggestions:\n', 'suggestions: # suggestion sequence\n').replace('  - Same', '  # first occurrence\n  - Same # suggestion inline') + '\nAuthored body.  \n';
+ assert.equal(run('mq', ['--allow-http-import', '-I', 'raw', '-F', 'raw', '-o', idea.path, 'import "github.com/harehare/okf.mq" | .'], authored).status, 0);
+ idea = call('read').data.ideas[0]; assert.equal(idea.source, authored);
+ let result = call('update', { approved: true, expected_sha256: idea.sha256, fields: { title: 'Changed' } }); assert.equal(result.exit, 0); idea = result.data.ideas[0];
+ for (const c of ['concept sequence', 'concept text', 'nested concept', 'relationship sequence', 'relationship name', 'suggestion sequence', 'first occurrence', 'suggestion inline']) assert.ok(idea.source.includes('# ' + c), c);
+ assert.equal(idea.record.original, initial.original); assert.ok(idea.source.endsWith('Authored body.  \n'));
+ for (const fields of [{ concepts: [{ id: 'a', text: 'A', custom: null, submitted: 'ignored' }, { id: 'b', text: 'B' }] }, { relationships: { update: [{ match: { kind: 'ticket', ref: 'tracker/tickets/saved.md' }, fields: { name: 'Saved' } }] } }, { suggestions: initial.suggestions }]) {
+  const no = call('update', { approved: true, expected_sha256: idea.sha256, fields }); assert.equal(no.exit, 0); assert.equal(no.data.changes, null); assert.equal(no.data.publication, null); assert.equal(no.data.ideas[0].source, idea.source);
+ }
+ for (const fields of [{ concepts: [{ id: 'a', text: 'A' }, { id: 'a', text: 'B' }] }, { relationships: { update: [{ match: { kind: 'ticket', ref: 'tracker/tickets/saved.md' }, fields: { name: 'New' } }], remove: [{ kind: 'ticket', ref: 'tracker/tickets/saved.md' }] } }]) { assert.equal(call('update', { approved: true, expected_sha256: idea.sha256, fields: { title: 'Must not save', ...fields } }).exit, 1); assert.equal(call('read').data.ideas[0].source, idea.source); }
+ console.log('PASS: unrelated scalar preserves all retained nodes; CRLF original/body; ignored-metadata, relationship and suggestion exact no-ops; duplicate concepts and repeated relationship rejection preserve exact bytes.');
+} finally { rmSync(root, { recursive: true, force: true }); }
+
+OBSERVED OUTPUT
+PASS: unrelated scalar preserves all retained nodes; CRLF original/body; ignored-metadata, relationship and suggestion exact no-ops; duplicate concepts and repeated relationship rejection preserve exact bytes.
+exit_code=0
