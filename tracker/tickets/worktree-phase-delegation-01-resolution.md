@@ -7,7 +7,7 @@ sequence: 1
 title: Resolve worktree configuration through shared-context
 triage: ready-for-agent
 type: enhancement
-work_status: "claimed"
+work_status: "completed"
 ---
 
 ## What to build

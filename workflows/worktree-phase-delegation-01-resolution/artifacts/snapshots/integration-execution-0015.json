@@ -1,0 +1,54 @@
+{
+  "schema": "worktree-integration/v2",
+  "integration_method": "squash",
+  "integration_via": "direct",
+  "reviewed_source_commit": "8bb52b3ea97f6ad0a5b131b7b25ca73f2ab67bc3",
+  "reviewed_source_tree": "bdfb38318dd5b4c42c1e51109880b20bb2ba0bc4",
+  "base_branch": "master",
+  "base_before": "a89c20969b1af6c4eca0f33476cb78aa718a9003",
+  "expected_merge_tree": "ffbc1a5136b145b159acc26a7fbfa6d38b18457d",
+  "merged_commit": "b797c949224442e2d5b736b6e4cdc73f4f25c798",
+  "merged_tree": "ffbc1a5136b145b159acc26a7fbfa6d38b18457d",
+  "merged_parents": [
+    "a89c20969b1af6c4eca0f33476cb78aa718a9003"
+  ],
+  "validation_results": [
+    {
+      "argv": [
+        "wt",
+        "-C",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-a2d08790-3aec-43e3-acb7-89b66898d438",
+        "hook",
+        "pre-merge",
+        "--var",
+        "target=master",
+        "--var",
+        "target_worktree_path=/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-a2d08790-3aec-43e3-acb7-89b66898d438",
+      "exit_code": 0,
+      "output": "",
+      "source_commit": "b797c949224442e2d5b736b6e4cdc73f4f25c798",
+      "source_tree": "ffbc1a5136b145b159acc26a7fbfa6d38b18457d"
+    },
+    {
+      "argv": [
+        "bash",
+        "-c",
+        "set -eu\ncore=mise/conf.d/devtools-agent/bundles/agent-core\nowned_links=''\nfor bundle in agent-core matt-pocock; do\n nm=\"mise/conf.d/devtools-agent/bundles/$bundle/node_modules\"\n if [ ! -e \"$nm\" ] && [ ! -L \"$nm\" ]; then ln -s '/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/mise/conf.d/devtools-agent/bundles/agent-core/node_modules' \"$nm\"; owned_links=\"$owned_links $nm\"; fi\ndone\ncleanup() { for nm in $owned_links; do rm \"$nm\"; done; }\ntrap cleanup EXIT\nbun test \"$core/skills/shared-context/scripts/shared-context/test/layout.test.ts\" \"$core/skills/shared-context/scripts/shared-context/test/shared-context.test.ts\" \"$core/skills/shared-context/scripts/shared-context/test/api.test.ts\" \"$core/skills/shared-context/scripts/shared-context/test/contracts.test.ts\"\nbun test mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/ideas.test.ts --test-name-pattern 'public capture/read/list preserve content and existing mixed|typed resolver and record APIs'\n(cd \"$core\" && ./node_modules/.bin/tsc --noEmit --lib ESNext --target ESNext --module Preserve --moduleResolution bundler --types bun --allowImportingTsExtensions --verbatimModuleSyntax --moduleDetection force --allowJs --strict --noFallthroughCasesInSwitch --skipLibCheck skills/shared-context/scripts/shared-context/*.ts types/*.d.ts)\nbun -e 'const p=await Bun.file(\"mise/conf.d/devtools-agent/bundles/agent-core/.claude-plugin/plugin.json\").json();const m=await Bun.file(\"mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json\").json();const e=m.plugins.find(x=>x.name===\"agent-core\");if(!e||e.version!==p.version)throw Error(\"plugin version mismatch\");console.log(\"plugin versions coherent: \"+p.version);'"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-a2d08790-3aec-43e3-acb7-89b66898d438",
+      "exit_code": 0,
+      "output": "bun test v1.4.4 (38afee6c8)\nbun test v1.4.4 (38afee6c8)\nplugin versions coherent: 0.1.56\n",
+      "source_commit": "b797c949224442e2d5b736b6e4cdc73f4f25c798",
+      "source_tree": "ffbc1a5136b145b159acc26a7fbfa6d38b18457d"
+    }
+  ],
+  "candidate_branch": "integration/a2d08790-3aec-43e3-acb7-89b66898d438",
+  "candidate_workspace": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-a2d08790-3aec-43e3-acb7-89b66898d438",
+  "pushed": true,
+  "reviewed_source_ref": "refs/worktree-reviews/8bb52b3ea97f6ad0a5b131b7b25ca73f2ab67bc3",
+  "already_published": false,
+  "remote_observed_commit": "b797c949224442e2d5b736b6e4cdc73f4f25c798",
+  "integration_reachable": true
+}
