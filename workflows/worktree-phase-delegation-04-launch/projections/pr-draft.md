@@ -111,3 +111,12 @@ None.
 ## Merge status
 
 Not merged or pushed. The parent owns independent review and phase completion.
+
+
+## Independent review update
+
+FAILURE for source `9f11deb4b567b585429f563dec037cd1c34dce16`. This update supersedes the earlier pending review status. Open findings: SPEC-1 (P1), INTEGRATION-1 (P2). No findings are resolved.
+
+[Review](../artifacts/reviews/review-review-result-0005.md). [Review result](../events/review-result-0005.yaml). [Parent completion](../events/review-complete-0006.yaml).
+
+Reviewer checks: 140 passed, 3 failed. Parent reproduced the model-roundtrip gap. Reviewer pane closed; tool-managed language-server cleanup pending. No merge or push.
