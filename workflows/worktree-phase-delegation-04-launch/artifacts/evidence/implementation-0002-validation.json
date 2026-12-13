@@ -1,0 +1,63 @@
+{
+  "results": [
+    {
+      "argv": [
+        "bun",
+        "test",
+        "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/selection-launch.test.ts",
+        "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/spawn.test.ts",
+        "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/tern.test.ts",
+        "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/session-context.test.ts",
+        "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/records.test.ts",
+        "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/runtime.test.ts",
+        "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/launch.test.ts",
+        "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/wait.test.ts",
+        "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/omp-completion.test.ts",
+        "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/resources.test.ts"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-04-launch",
+      "exit_code": 0,
+      "source_commit": "9f11deb4b567b585429f563dec037cd1c34dce16",
+      "source_tree": "ac1c048f27f0efab033008cfa1981c166d1241b5",
+      "ref": "workflows/worktree-phase-delegation-04-launch/artifacts/evidence/implementation-0002-validation.log"
+    },
+    {
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-04-launch/mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-04-launch",
+      "exit_code": 0,
+      "source_commit": "9f11deb4b567b585429f563dec037cd1c34dce16",
+      "source_tree": "ac1c048f27f0efab033008cfa1981c166d1241b5",
+      "ref": "workflows/worktree-phase-delegation-04-launch/artifacts/evidence/implementation-0002-contracts.json"
+    },
+    {
+      "argv": [
+        "bash",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/worktree-phase-delegation-04-launch/artifacts/evidence/implementation-0002-cli.sh"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-04-launch",
+      "exit_code": 0,
+      "source_commit": "9f11deb4b567b585429f563dec037cd1c34dce16",
+      "source_tree": "ac1c048f27f0efab033008cfa1981c166d1241b5",
+      "ref": "workflows/worktree-phase-delegation-04-launch/artifacts/evidence/implementation-0002-cli.log"
+    }
+  ],
+  "test_summary": "143 tests passed, 0 failed, 577 assertions across 10 focused files.",
+  "prior_attempts": [
+    "Initial test execution could not resolve the pre-existing ajv alias in the fresh source checkout. Tests used a temporary symlink to existing publication dependencies; it was removed before freezing source.",
+    "Initial fixture runs exposed an over-broad bootstrap substring assertion and duplicate filesystem command events. Both fixture issues were corrected before the passing runs.",
+    "The first CLI wrapper asserted that the entire XDG state root must be absent. The mise interpreter creates its own state. The final assertion checks only run and delivery allocation, and passes."
+  ],
+  "limitations": [
+    "Launch matrix uses subprocess native-API fixtures, not provider-backed child sessions. The actual caller live probe is retained separately.",
+    "Verified workers support OMP 19.4.9 and Pi 0.83.0. Claude, Codex and Zot reject verified requests before allocation because synchronous guards are unavailable.",
+    "OMP detects changes at exposed work boundaries and probes. Neither host proves unobserved transient changes or provider-internal request routing.",
+    "Generic launches without a typed selection remain session-only. Phase callers must provide a selection; worktree phase wiring belongs to ticket 05.",
+    "LSP initialization failed because its server could not locate TypeScript. No LSP diagnostics or whole-repository typecheck is claimed."
+  ],
+  "runtime_evidence": "Actual caller socket probe retained separately. Child runtime/model observations are subprocess fixtures. No paid model request or additional independent implementation session was launched."
+}
