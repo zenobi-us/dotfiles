@@ -35,7 +35,7 @@ The router writes each completion to an exclusive `signal-<sequence>.json` file,
 - `starting`: the router created the run record.
 - `running`: the agent launch succeeded.
 - `blocked`: Herdr TUI or herdr-core reports that the agent is blocked. This state is not terminal.
-- `completed`: the agent process exited with code `0`, or Herdr TUI/herdr-core reported `done`.
+- `completed`: the process exited with code `0`, Herdr reported `done`, or the owned Tern OMP extension accepted its assigned result at `agent_end`. Tern OMP completion can precede process exit. It proves neither domain success nor resource shutdown.
 - `failed`: the agent process exited with a non-zero code.
 - `cancelled`: the launcher caught an interrupt or termination signal.
 
@@ -43,7 +43,9 @@ For Herdr, `wait` uses Herdr's agent state. It does not read pane text. It retur
 
 For herdr-app, `wait` reads native herdr-core state through `hc wait --json`. It accepts explicit `done`, `blocked`, `error`, or a confirmed process exit. Startup idle and terminal loss without an exit code or signal do not confirm completion. Read `muxers/herdr-app.md` for message interruptions and resumption.
 
-For tmux, Zellij, and Tern, a shell wrapper writes `running` before it starts the agent. The wrapper writes `completed`, `failed`, or `cancelled` after the process exits. A pane becoming idle does not mean that the agent completed.
+For tmux, Zellij and Tern, the cross-platform launcher writes `running` before agent execution. After process exit, it publishes a terminal signal only if no terminal signal exists. It preserves an existing terminal signal and cleans up its handoff. The actual process exit status remains separate.
+
+For Tern OMP, the owned completion extension accepts only `agent_end` with a valid delivered result for the assigned run. It writes `completed` with source `agent` while the interactive process can remain live. Artifact presence and pane idleness alone cannot complete a run. The parent must validate the domain result, close the owned pane and observe resource shutdown separately.
 
 ## Waiting and resuming
 
@@ -85,7 +87,7 @@ Transport history belongs to result-delivery. Its explicit historical reader acc
 
 The router does not parse pane output. It does not ask the child agent to run a second reporting CLI. The launcher records process exit; Herdr TUI and herdr-app supply native agent state through their separate CLIs.
 
-If a process is killed in a way that prevents the wrapper from writing its final signal, the router cannot confirm completion. A timed-out wait reports that it has no terminal signal. It does not infer success or emit `lost`.
+If the launcher cannot publish its final signal, another authoritative source must establish completion. Tern's native pane wait records a closed or missing pane as `cancelled`, or an unsignalled program exit as `failed`. Other Tern errors establish no completion. An existing terminal signal remains unchanged. Without authoritative evidence, a timed-out wait reports no terminal signal; it does not infer success or emit `lost`.
 
 
 ## Resource ownership is separate
