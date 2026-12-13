@@ -7,7 +7,7 @@ sequence: 1
 title: Capture and reopen an idea
 triage: ready-for-agent
 type: enhancement
-work_status: "claimed"
+work_status: "completed"
 ---
 
 ## What to build
