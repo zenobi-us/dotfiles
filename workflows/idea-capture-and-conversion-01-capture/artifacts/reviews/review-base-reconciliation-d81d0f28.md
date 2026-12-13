@@ -1,0 +1,25 @@
+# Isolated base reconciliation review: d81d0f28
+
+FAILURE. Source commit d81d0f2804b37e9ef8dba28bf8bd241bc9161e5a; tree 4c57c685cb7001776681743d755b8a4fe949958a.
+
+## Code
+
+Zero findings. I reviewed the reconciled launcher and Tern adapter against both input histories, their callers, and the focused regression tests. Canonical target-directory placement, unique-session rejection, safe string and number IDs, and focus restoration remain intact. The combined code retains titles, the cross-platform launcher, tern.exe fallback, native pane cancellation and failure handling, and immutable completion signals.
+
+OMP completion still requires agent_end and a verified typed result for the assigned run. It does not promote domain failure into domain success. In launch.ts:70-84, the launcher preserves an existing terminal signal, propagates unrelated publication errors, cleans the handoff in finally, and returns the process or cancellation status. The three public launcher regressions assert these outcomes after agent completion for zero exit, nonzero exit, and cancellation. I found no concrete compatibility defect in this correction or the combined behavior.
+
+Validation: static source and regression-test inspection, two-parent diff comparison, and LSP caller tracing. I did not rerun tests or typechecks. The parent reports 105 tests and 300 assertions passing after the final edit, plus a passing scoped muxer TypeScript check. Native Windows behavior was not runtime-verified in this review. No source files changed.
+
+## Contracts
+
+Independent accepted-base contract review for idea-capture-and-conversion-01-capture. One finding.
+
+P2 — Correct the shared completion contract for Tern OMP completion. File: mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/references/completion-signals.md, lines 38 and 46, with the related unconditional limit at line 88. The completed-state definition permits only process exit zero or Herdr done. The newly expanded Tern paragraph says the wrapper publishes a terminal state after process exit. This contradicts references/muxers/tern.md and scripts/omp-completion.ts:9-23: OMP publishes completed/source=agent after agent_end validates its delivered result, while the interactive process remains live. It also contradicts scripts/launch.ts:70-84: subsequent failed or cancelled process completion preserves the earlier agent signal rather than publishing a replacement. The shared contract currently gives consumers the wrong lifecycle boundary and omits this immutable-signal exception. Its unconditional claim that missing wrapper signals prevent completion also excludes Tern's native pane-end detection. Required correction: update the shared completed-state definition and Tern paragraph to document result-validated agent completion before process exit; state that later process exit preserves that signal and that resource shutdown needs separate observation. Qualify the missing-wrapper-signal limit for Tern's native wait. This concerns lifecycle semantics, not style.
+
+Other reviewed contracts agree. Canonical target-directory matching, ambiguity rejection, fresh tab/session creation, positive safe-integer IDs, parent-focus restoration, title validation, launcher argv, and native pane waiting match the Tern module and module interfaces. The run schema has one tern enum entry. New and historical identity rules remain unchanged; no history conversion was introduced. The native Windows evidence is explicitly dated historical evidence in the Tern contract. This Linux review does not provide native Windows runtime coverage.
+
+The prior launcher defect is corrected independently of the documentation finding. Only the exact immutable-terminal error is tolerated; unrelated errors propagate. The finally block removes the handoff. Process status remains separate from the retained agent signal. The three public regression cases assert zero exit, nonzero exit, and cancellation after agent completion, including handoff cleanup and process status.
+
+Scope checks: HEAD and tree match the assigned identities. Remote master and d80d1b02 are ancestors. d80d1b02 and 54e9389 have identical trees; the ancestry-only merge changes no files. No workflow files differ from the staged checkpoint. The original root's listed unstaged configs, prototype changes, and peer workflow paths add no changes relative to that checkpoint in this integration. Windows configuration changes come from remote master, not the root's unstaged work. Reviewed package metadata remains separate from generated plugin versions; marketplace versions match their plugin records.
+
+Validation: read-only source, schema, Git object/diff, Markdown-through-mq/OKF, and LSP caller inspection. No code changes or tests run. Parent-reported 105 tests/300 assertions and scoped TypeScript success were not rerun. Whole-bundle research/owner.ts errors remain outside scope. This running child provides Linux launch evidence only; completion delivery and parent cleanup remain separate. Capture source and review-0038 were not re-reviewed.

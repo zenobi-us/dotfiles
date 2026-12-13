@@ -1,0 +1,22 @@
+{
+  "authorization": "User approved exact candidate fe73fddd84943add65f2debf6f241206db730620 / 90c1e7fb910996e2f58da90e7224f9226940d4af through candidate=approve-review-finish",
+  "candidate": {
+    "worktree": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-01-capture-resolved",
+    "branch": "feature/idea-capture-and-conversion-01-capture-resolved",
+    "base_branch": "master",
+    "commit": "fe73fddd84943add65f2debf6f241206db730620",
+    "tree": "90c1e7fb910996e2f58da90e7224f9226940d4af"
+  },
+  "original_source": {
+    "worktree": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-01-capture",
+    "commit": "976e7a208089f9672b74a16bbc0603df6b09d74a",
+    "tree": "2136087ea406a6d4065ab3e58799bde7b1db3223"
+  },
+  "accepted_base": "de31ed2eb9b982f9c3f68f0bfa0dcb2f980aed48",
+  "manual_resolution": [
+    "mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json",
+    "mise/conf.d/devtools-agent/bundles/agent-core/.claude-plugin/plugin.json"
+  ],
+  "policy": "Preserve combined feature/base intents. Existing bundle-version task advanced agent-core to 0.1.56. No capture code was manually changed.",
+  "preliminary_checks": "24 tests/432 assertions and scoped TypeScript passed after conflict edits. Owner version validation passed after metadata generation. Fresh independent review and integration checks still required."
+}
