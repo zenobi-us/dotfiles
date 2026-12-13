@@ -1,0 +1,64 @@
+{
+  "checkedAt": "2026-12-13T12:04:50.312Z",
+  "source_commit": "0b57090a9944d4048c487b3ca8427e3fed6cb5c9",
+  "source_tree": "848967d40399e8a899c856c1bcb75b439454d520",
+  "capabilities": [
+    {
+      "agent": "omp",
+      "version": "19.4.9",
+      "channel": "live extension ctx.models.current/resolve; getSessionId",
+      "evidence": "versioned upstream types.ts and runner.ts; isolated native API fixture",
+      "limits": "no model_select event; selection guards refresh at tool/delegation boundaries",
+      "sources": [
+        "https://github.com/can1357/oh-my-pi/blob/v19.4.9/packages/coding-agent/src/extensibility/extensions/types.ts",
+        "https://github.com/can1357/oh-my-pi/blob/v19.4.9/packages/coding-agent/src/extensibility/extensions/runner.ts"
+      ]
+    },
+    {
+      "agent": "pi",
+      "version": "0.83.0",
+      "channel": "live extension ctx.model; sessionManager.getSessionId; model_select and session_start",
+      "evidence": "installed published distribution declarations and runner; isolated native API fixture",
+      "limits": "no OMP session_switch event; native aliases unsupported; exact provider/model supported",
+      "sources": [
+        "https://www.npmjs.com/package/@earendil-works/pi-coding-agent/v/0.83.0"
+      ]
+    },
+    {
+      "agent": "claude",
+      "version": "2.1.294",
+      "channel": "SessionStart.model; PostModelSwitch.to_model; SessionEnd",
+      "evidence": "installed CLI --version/help; native command executed with fixture lifecycle JSON; upstream changelog introduces model-switch events in 2.1.294",
+      "limits": "provider absent; asynchronous model-change hooks cannot prove synchronous delegation selection; native alias resolution unsupported",
+      "sources": [
+        "https://code.claude.com/docs/en/hooks",
+        "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#21294"
+      ]
+    },
+    {
+      "agent": "codex",
+      "version": "0.72.0",
+      "channel": "owned app-server JSON-RPC correlated ThreadStartResponse/ThreadResumeResponse",
+      "evidence": "rust-v0.72.0 v2.rs declares model and model_provider serialized camelCase; fixtures test request/session correlation and turn invalidation",
+      "limits": "no binary installed; no paid call made; capability based on versioned primary sources, not absence; attached TUI and post-turn current-model observation unsupported",
+      "sources": [
+        "https://github.com/openai/codex/blob/rust-v0.72.0/codex-rs/app-server-protocol/src/protocol/v2.rs",
+        "https://github.com/openai/codex/blob/rust-v0.72.0/codex-rs/app-server/README.md"
+      ]
+    },
+    {
+      "agent": "zot",
+      "version": "0.4.20",
+      "commit": "0ef02f0",
+      "channel": "protocol 1 before_agent_start interception with session_id/provider/model; session_start/session_end invalidation",
+      "evidence": "installed CLI --version/help; version-scoped native JSONL subprocess fixture; primary protocol/implementation at installed commit",
+      "limits": "hello_ack default ignored; no arbitrary tool-boundary refresh or native alias resolver; host interception can fail open, so ticket04 must reject absent verification",
+      "sources": [
+        "https://github.com/patriceckhart/zot/blob/0ef02f0/docs/extensions.md",
+        "https://github.com/patriceckhart/zot/blob/0ef02f0/packages/agent/extensions/before_start.go",
+        "https://github.com/patriceckhart/zot/blob/0ef02f0/packages/agent/extensions/lifecycle.go"
+      ]
+    }
+  ],
+  "verificationLimit": "No provider-backed live capture is claimed. Version-scoped fixtures and local CLI entrypoints only. Repository-wide typecheck is known non-green; it was not rerun. Scoped strict TypeScript including the installed Pi API passed."
+}

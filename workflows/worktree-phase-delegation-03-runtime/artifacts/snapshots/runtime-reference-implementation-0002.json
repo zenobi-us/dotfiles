@@ -1,0 +1,21 @@
+{
+  "argv": [
+    "mise",
+    "exec",
+    "--",
+    "mq",
+    "--allow-http-import",
+    "-I",
+    "raw",
+    "-F",
+    "json",
+    "import \"github.com/harehare/okf.mq\" | okf::okf_parse(.) | okf::okf_validate(.)",
+    "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/references/model-runtime.md"
+  ],
+  "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-03-runtime",
+  "exit_code": 0,
+  "source_commit": "0b57090a9944d4048c487b3ca8427e3fed6cb5c9",
+  "source_tree": "848967d40399e8a899c856c1bcb75b439454d520",
+  "stdout": "[]\n",
+  "stderr": ""
+}
