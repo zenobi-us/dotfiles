@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "muxer-spawn/v2",
+  "runId": "d4d279f1-8c01-4c10-b56f-0d1889436396",
+  "target": "2392296783875",
+  "operationId": "d4d279f1-8c01-4c10-b56f-0d1889436396",
+  "contextFile": "/var/home/zenobius/.local/state/result-delivery/runs/d4d279f1-8c01-4c10-b56f-0d1889436396/context.json",
+  "deliveryContext": {
+    "schemaVersion": "result-delivery/v2",
+    "kind": "context",
+    "audience": "agent",
+    "mode": "artifact-reference",
+    "runId": "d4d279f1-8c01-4c10-b56f-0d1889436396",
+    "operationId": "d4d279f1-8c01-4c10-b56f-0d1889436396",
+    "target": {
+      "path": "/var/home/zenobius/.local/state/result-delivery/runs/d4d279f1-8c01-4c10-b56f-0d1889436396/result.json",
+      "ref": "file:///var/home/zenobius/.local/state/result-delivery/runs/d4d279f1-8c01-4c10-b56f-0d1889436396/result.json",
+      "schema": "worktree-receipt/v4"
+    }
+  },
+  "resultTarget": {
+    "path": "/var/home/zenobius/.local/state/result-delivery/runs/d4d279f1-8c01-4c10-b56f-0d1889436396/result.json",
+    "ref": "file:///var/home/zenobius/.local/state/result-delivery/runs/d4d279f1-8c01-4c10-b56f-0d1889436396/result.json",
+    "schema": "worktree-receipt/v4"
+  },
+  "muxer": "tern",
+  "agent": "omp",
+  "depth": 1
+}
