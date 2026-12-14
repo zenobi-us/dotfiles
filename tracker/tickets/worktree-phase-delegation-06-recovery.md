@@ -50,3 +50,6 @@ Exercise removed-source child delivery, matching and mismatching parent chains, 
 - 2026-12-14T06:01:44.983Z: FAILURE. Reviewed commit `be5ef66e9335ce625624d0c70108942e5477e340`, tree `58b7d57d8dc6facbfe938ac6c7312421aeee595b`. [Independent review](../../workflows/worktree-phase-delegation-06-recovery/artifacts/reviews/review-review-result-0008.md).
 
 - 2026-12-14T08:09:54.415Z: FAILURE. Reviewed commit `d719a60d888f65e397faf4d25373a389c7451a1e`, tree `7a6ff898cb214d49df51180bc90f88fb75142995`. [Independent review](../../workflows/worktree-phase-delegation-06-recovery/artifacts/reviews/review-review-result-0014.md).
+
+
+- 2026-12-14T11:29:40.919Z: FAILURE. Reviewed commit `40a24b62727272d924436eefda48ee5e1f9696d6`, tree `3caf281edc1a0e2fe6ffab97cfbfe73d2f40ca7c`. [Independent review](../../workflows/worktree-phase-delegation-06-recovery/artifacts/reviews/review-review-result-0021.md).
