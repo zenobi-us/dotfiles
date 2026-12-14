@@ -1,0 +1,54 @@
+{
+  "review_base_commit": "e9a2ed688b3ca46e5e849382bb43aae224ea06a4",
+  "source_commit": "d719a60d888f65e397faf4d25373a389c7451a1e",
+  "source_tree": "7a6ff898cb214d49df51180bc90f88fb75142995",
+  "scope_paths": [
+    "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree",
+    "mise/conf.d/devtools-agent/bundles/developer/.claude-plugin/plugin.json",
+    "mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json"
+  ],
+  "owner_session": "01a272e8-f952-7545-bcec-024e8492c575",
+  "authorization": "User requested review after validated fix completion. Same parent continues workflow; no takeover.",
+  "previous_worker_shutdown": "workflows/worktree-phase-delegation-06-recovery/artifacts/snapshots/fix-shutdown-0012.json",
+  "reservations": [],
+  "assessment": "Current source matches clean fix result. No target reservations; parent owns workflow. Prior fixer shutdown confirmed. Unique source-directory Tern placement retained. Review is read-only and exact-source; other historical missing workspaces, cleanup-only streams and malformed old journals remain untouched.",
+  "hazards": [
+    {
+      "ticketRef": "tracker/tickets/idea-capture-and-conversion-01-capture.md",
+      "assessment": "cleanup-only",
+      "overlaps": [
+        {
+          "proposed": "mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json",
+          "active": "mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json"
+        }
+      ]
+    },
+    {
+      "ticketRef": "tracker/tickets/worktree-phase-delegation-01-resolution.md",
+      "assessment": "cleanup-only",
+      "overlaps": [
+        {
+          "proposed": "mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json",
+          "active": "mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json"
+        }
+      ]
+    },
+    {
+      "ticketRef": "tracker/tickets/worktree-receipt-recovery-05-worktree.md",
+      "assessment": "overlap-risk",
+      "overlaps": [
+        {
+          "proposed": "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree",
+          "active": "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree"
+        }
+      ]
+    }
+  ],
+  "inventory_complete": false,
+  "inputs": [
+    "workflows/worktree-phase-delegation-06-recovery/events/fix-complete-0012.yaml",
+    "workflows/worktree-phase-delegation-06-recovery/events/fix-result-0011.yaml",
+    "workflows/worktree-phase-delegation-06-recovery/events/review-result-0008.yaml"
+  ],
+  "source_session_id": 3478923509761
+}
