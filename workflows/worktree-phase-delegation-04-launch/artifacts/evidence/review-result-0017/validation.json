@@ -1,0 +1,108 @@
+[
+  {
+    "argv": [
+      "bun",
+      "test",
+      "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/selection-publication.test.ts",
+      "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/selection-launch.test.ts"
+    ],
+    "exit_code": 0,
+    "summary": "26 pass, 0 fail; 281 assertions",
+    "ref": "artifacts/evidence/review-result-0017/selection-tests.log",
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-04-launch",
+    "source_commit": "cd35b2553c03355dd82887264d9d081e6a1f1ec9",
+    "source_tree": "7754568f71cce8381d4472f9970edaa39299a01b"
+  },
+  {
+    "argv": [
+      "bun",
+      "test",
+      "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/spawn.test.ts",
+      "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/tern.test.ts",
+      "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/session-context.test.ts",
+      "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/records.test.ts",
+      "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/runtime.test.ts",
+      "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/launch.test.ts",
+      "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/wait.test.ts",
+      "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/omp-completion.test.ts",
+      "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/resources.test.ts",
+      "mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/contracts.test.ts",
+      "mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/upgrades.test.ts"
+    ],
+    "exit_code": 0,
+    "summary": "200 pass, 0 fail; 693 assertions",
+    "ref": "artifacts/evidence/review-result-0017/consumer-tests.log",
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-04-launch",
+    "source_commit": "cd35b2553c03355dd82887264d9d081e6a1f1ec9",
+    "source_tree": "7754568f71cce8381d4472f9970edaa39299a01b"
+  },
+  {
+    "argv": [
+      "bun",
+      "test",
+      "/tmp/review-0017/publication-extra.test.ts"
+    ],
+    "exit_code": 0,
+    "summary": "2 pass, 0 fail; 28 assertions; changed/failed stages, competing producers, EIO/ENOSPC, strict retained corruption",
+    "ref": "artifacts/evidence/review-result-0017/publication-extra.log",
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-04-launch",
+    "source_commit": "cd35b2553c03355dd82887264d9d081e6a1f1ec9",
+    "source_tree": "7754568f71cce8381d4472f9970edaa39299a01b"
+  },
+  {
+    "argv": [
+      "timeout",
+      "20s",
+      "omp",
+      "--cwd",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-04-launch",
+      "--mode",
+      "rpc",
+      "--no-ui",
+      "--no-extensions",
+      "--no-skills",
+      "--no-rules",
+      "--no-context-files",
+      "--no-lsp",
+      "--no-title",
+      "--no-session",
+      "--no-prewalk",
+      "--model",
+      "openai-codex/gpt-6.1-sol",
+      "--extension",
+      "/tmp/review-0017/native-worker-proof.ts"
+    ],
+    "exit_code": 0,
+    "summary": "Actual raw worker loader and initializeExtensions; live handshake/release, one-shot handoff, A-B-A revision 1-to-3, sticky guards, prior effect retained, zero provider requests",
+    "ref": "artifacts/evidence/review-result-0017/native-result-2.json",
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-04-launch",
+    "source_commit": "cd35b2553c03355dd82887264d9d081e6a1f1ec9",
+    "source_tree": "7754568f71cce8381d4472f9970edaa39299a01b"
+  },
+  {
+    "argv": [
+      "node",
+      "/tmp/review-0017/pi-loader.mjs"
+    ],
+    "exit_code": 0,
+    "summary": "Pi 0.83.0 native loader loads raw worker graph and registers all five handlers; no provider request",
+    "ref": "artifacts/evidence/review-result-0017/pi-loader.json",
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-04-launch",
+    "source_commit": "cd35b2553c03355dd82887264d9d081e6a1f1ec9",
+    "source_tree": "7754568f71cce8381d4472f9970edaa39299a01b"
+  },
+  {
+    "argv": [
+      "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+      "validate",
+      "--skill",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-04-launch/mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents"
+    ],
+    "exit_code": 0,
+    "summary": "All manifest definitions validate",
+    "ref": "artifacts/evidence/review-result-0017/contracts.json",
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-04-launch",
+    "source_commit": "cd35b2553c03355dd82887264d9d081e6a1f1ec9",
+    "source_tree": "7754568f71cce8381d4472f9970edaa39299a01b"
+  }
+]

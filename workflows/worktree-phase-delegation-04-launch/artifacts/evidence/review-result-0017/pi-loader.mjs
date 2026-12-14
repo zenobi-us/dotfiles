@@ -1,0 +1,10 @@
+import {strict as assert} from 'node:assert';
+import {loadExtensions} from '/var/home/zenobius/.local/share/mise/installs/npm-earendil-works-pi-coding-agent/0.83.0/node_modules/@earendil-works/pi-coding-agent/dist/core/extensions/loader.js';
+const source='/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-04-launch';
+process.env.MUXER_SUBAGENT_RUN_ID='review-0017-pi-load-only';
+const path=source+'/mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/worker-pi.ts';
+const result=await loadExtensions([path],source);
+assert.deepEqual(result.errors,[]);assert.equal(result.extensions.length,1);
+const extension=result.extensions[0];const events=[...extension.handlers.keys()];
+for(const event of ['session_start','model_select','before_agent_start','tool_call','session_shutdown'])assert(events.includes(event));
+console.log(JSON.stringify({status:'passed',host:'Pi 0.83.0',path,events,errors:result.errors,scope:'Native loader and event registration only; focused fixture tests cover Pi callbacks.'},null,2));

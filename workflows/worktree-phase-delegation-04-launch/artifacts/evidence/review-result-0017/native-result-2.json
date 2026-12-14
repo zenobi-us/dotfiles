@@ -1,0 +1,96 @@
+{
+  "status": "passed",
+  "hostVersion": "19.4.9",
+  "extensionPath": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-04-launch/mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/worker-omp.ts",
+  "loaded": [
+    "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-04-launch/mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/worker-omp.ts",
+    "<inline-0>",
+    "<inline-1>"
+  ],
+  "registeredEvents": [
+    "session_start",
+    "before_agent_start",
+    "tool_call",
+    "before_subagent_spawn"
+  ],
+  "startup": {
+    "schemaVersion": "muxer-model-check/v1",
+    "runId": "a693f00f-341e-4e71-ac46-2e5391bd9934",
+    "stage": "startup",
+    "status": "accepted",
+    "state": {
+      "agent": "omp",
+      "version": "19.4.9",
+      "session": "01a272a1-8fd5-77c4-a7f3-9b56584125b7",
+      "instance": "1a5e3fc9-159a-4415-996d-224dda09f7a0",
+      "schemaVersion": "agent-model-state/v1",
+      "observed": {
+        "provider": "openai-codex",
+        "model": "gpt-6.1-sol"
+      },
+      "revision": 1,
+      "capturedAt": 1797219521674,
+      "channel": "live-extension"
+    }
+  },
+  "released": {
+    "schemaVersion": "muxer-model-check/v1",
+    "runId": "a693f00f-341e-4e71-ac46-2e5391bd9934",
+    "stage": "released",
+    "status": "accepted",
+    "state": {
+      "agent": "omp",
+      "version": "19.4.9",
+      "session": "01a272a1-8fd5-77c4-a7f3-9b56584125b7",
+      "instance": "1a5e3fc9-159a-4415-996d-224dda09f7a0",
+      "schemaVersion": "agent-model-state/v1",
+      "observed": {
+        "provider": "openai-codex",
+        "model": "gpt-6.1-sol"
+      },
+      "revision": 1,
+      "capturedAt": 1797219521687,
+      "channel": "live-extension"
+    }
+  },
+  "changed": {
+    "schemaVersion": "muxer-model-check/v1",
+    "runId": "a693f00f-341e-4e71-ac46-2e5391bd9934",
+    "stage": "changed",
+    "status": "recovery_required",
+    "state": {
+      "agent": "omp",
+      "version": "19.4.9",
+      "session": "01a272a1-8fd5-77c4-a7f3-9b56584125b7",
+      "instance": "1a5e3fc9-159a-4415-996d-224dda09f7a0",
+      "schemaVersion": "agent-model-state/v1",
+      "observed": {
+        "provider": "openai-codex",
+        "model": "gpt-6.1-sol"
+      },
+      "revision": 3,
+      "capturedAt": 1797219521706,
+      "channel": "live-extension"
+    },
+    "reason": "Recovery required; preserve actual effects: Error: Session model selection changed"
+  },
+  "handoff": "Authorized native worker handoff: preserve exactly one prior effect.",
+  "effects": 1,
+  "effectBytes": "1",
+  "stickyBlock": true,
+  "journal": [
+    {
+      "model": "openai-codex/gpt-6.1-sol"
+    },
+    {
+      "model": "openai-codex/gpt-5.6-luna",
+      "role": "default"
+    },
+    {
+      "model": "openai-codex/gpt-6.1-sol",
+      "role": "default"
+    }
+  ],
+  "providerRequests": 0,
+  "runId": "a693f00f-341e-4e71-ac46-2e5391bd9934"
+}
