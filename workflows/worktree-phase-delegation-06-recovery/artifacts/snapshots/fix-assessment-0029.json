@@ -1,0 +1,24 @@
+{
+  "authorization": "User requested current STD-7 fix. Same coordinator retains ownership after approved takeover and completed review; fresh fixer only.",
+  "owner_session": "01a273a1-d80d-7438-b90b-919c9c7833df",
+  "inventory_complete": false,
+  "hard_blockers": [],
+  "reservations": [],
+  "source_observations": [
+    {
+      "checkout": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "source": {
+        "state": "available",
+        "path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-06-recovery",
+        "branch": "feature/worktree-phase-delegation-06-recovery",
+        "commit": "f9620aff122a721003519c083432338ece9162a7",
+        "candidates": 1
+      },
+      "errors": []
+    }
+  ],
+  "finding_ids": [
+    "STD-7"
+  ],
+  "assessment": "Prior reviewer and axis shutdown confirmed; no active source agent or source-directory Tern block remains. No direct blockers or ticket reservations. Retain unrelated damaged journals/stale linked copies and missing recovery-05 overlap as uncertainty. No integration or other-stream mutation authorized."
+}
