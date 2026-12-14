@@ -1,0 +1,106 @@
+---
+receipt_id: fix-result-0018
+schemaVersion: worktree-pr-draft/v1
+source_commit: 40a24b62727272d924436eefda48ee5e1f9696d6
+source_tree: 3caf281edc1a0e2fe6ffab97cfbfe73d2f40ca7c
+title: Delegated recovery evidence fix
+type: Concept
+workflow_id: worktree-phase-delegation-06-recovery
+---
+
+# Recover delegated phases and finish after source removal
+
+## Ticket summary
+Fix STD-3, STD-4, and SPEC-3 from review-result-0014 for tracker/tickets/worktree-phase-delegation-06-recovery.md.
+
+## Problem statement
+History and subsequent publication accepted removed-source results without complete authorization evidence. Missing required fields also bypassed delegated validation and shutdown requirements.
+
+## Implementation summary
+- Share removed-source authorization between receipt generation and the history/publication evidence validator.
+- Require exact authorization checksums, matching phase-start identity, same-worker removal checkpoints, frozen Git objects, and physical repository identity.
+- Validate the declared delegated contract before optional worker fields select a path. Require nonempty run, operation, policy, and model references.
+- Derive parent shutdown requirements from the validated delegated result. Retain unmarked parent finish handling and historical v1-v3 bytes.
+- Preserve remote-effect reconciliation, pending effects, cleanup guards, and independent workspace ownership.
+
+## Source identity
+- Branch: feature/worktree-phase-delegation-06-recovery
+- Base: master
+- Commit: 40a24b62727272d924436eefda48ee5e1f9696d6
+- Tree: 3caf281edc1a0e2fe6ffab97cfbfe73d2f40ca7c
+
+## Changed files
+- `mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json`
+- `mise/conf.d/devtools-agent/bundles/developer/.claude-plugin/plugin.json`
+- `mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/delivery-integration.test.ts`
+- `mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/inspect.test.ts`
+- `mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/phase-context.ts`
+- `mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/phase-evidence.ts`
+- `mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/receipt-contract.ts`
+- `mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/workflow.ts`
+- `mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/write-result.ts`
+
+The commit operation reported both catalog paths during amendment, although its draft selected only the test timeout change. A tool report records this discrepancy. Both catalog versions match 0.2.110.
+
+## Validation results
+- 84 tests passed; 470 assertions. Evidence: workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/fix-result-0018/final-receipt-recovery.log
+- 6 tests passed; 303 assertions. Evidence: workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/fix-result-0018/final-history-inspection.log
+- 2 tests passed; 202 assertions. Evidence: workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/fix-result-0018/final-required-fields-delivery.log
+- 1 test passed; 238 assertions. Evidence: workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/fix-result-0018/final-removed-source-delivery.log
+- 8 tests passed; 180 assertions. Evidence: workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/fix-result-0018/final-retained-delivery.log
+- 42 tests passed; 150 assertions. Evidence: workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/fix-result-0018/final-reader-callers.log
+- Scoped production TypeScript passed. Evidence: workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/fix-result-0018/final-types.log
+- Owner contract manifest and definitions passed. Evidence: workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/fix-result-0018/final-contracts.log
+- Developer plugin and marketplace versions match: 0.2.110. Evidence: workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/fix-result-0018/final-catalogs.log
+
+All 143 focused tests passed after the final source edit and commit. The validation records retain exact argv, cwd, source commit, and source tree. No broad suite ran.
+
+The negative cases cover missing/changed authorization, missing/wrong-worker checkpoints, removal flags, wrong repository/source bindings, and unavailable frozen objects. Valid removed-source history and parent completion pass. Both submit and finish cover every nonempty subset of required-field deletions, empty/blank values, and shutdown rejection. The tests preserve receipt bytes on rejection.
+
+Initial attempts exposed a TypeScript annotation error, a fixture run-ID error, and a default timeout in the expanded history matrix. The fixes passed the final checks. One combined delivery run reached its deadline. Split delivery runs passed. The evidence directory retains all attempt logs.
+
+LSP could not locate TypeScript. Static caller tracing and the scoped production compiler supplied the source checks. The first compiler command could not find tsc on PATH. The installed bundle compiler passed.
+
+## Review history
+- implementation-0002 supplied the initial source.
+- Review attempt 1 failed before reviewer allocation.
+- review-result-0008 returned FAILURE. fix-result-0011 resolved STD-1, STD-2, SPEC-1, and SPEC-2.
+- review-result-0014 returned FAILURE at d719a60d888f65e397faf4d25373a389c7451a1e.
+- review-complete-0015 retains that verdict. operator-approval-0016 and fix-start-0017 authorize this fresh fix attempt.
+- This fix consumes review-result-0014 and review-complete-0015. It does not establish independent review success.
+
+## Resolved findings
+- STD-3: History and subsequent publication enforce the same removed-source authorization, checkpoint, repository, and frozen-object requirements as generation.
+- STD-4: Required delegated fields cannot select historical compatibility or suppress the parent shutdown requirement.
+- SPEC-3: Invalid removed-source history blocks recovery. Valid authorized history remains readable.
+
+## Remaining findings
+None from the consumed review remain unresolved by this fix. A fresh independent review must assess the new source.
+
+## Latest reviewer verdict
+No current verdict. The retained FAILURE applies to the earlier source. The new state is FIXED, not REVIEW_PASSED.
+
+## Merge status
+No merge, rebase, push, ticket completion, review launch, or source cleanup ran. The parent owns result validation, acknowledgement, worker shutdown, and completion 0019.
+
+## Open questions
+None within the scoped findings. Unrelated workflows and ownership remain unchanged.
+
+## Consumed references
+- tracker/tickets/worktree-phase-delegation-06-recovery.md
+- workflows/worktree-phase-delegation-06-recovery/events/review-result-0014.yaml
+- workflows/worktree-phase-delegation-06-recovery/events/review-complete-0015.yaml
+- workflows/worktree-phase-delegation-06-recovery/events/operator-approval-0016.yaml
+- workflows/worktree-phase-delegation-06-recovery/events/fix-start-0017.yaml
+- workflows/worktree-phase-delegation-06-recovery/artifacts/reviews/review-review-result-0014.md
+- workflows/worktree-phase-delegation-06-recovery/artifacts/snapshots/pr-draft-fix-result-0011.md
+
+## Produced references
+- workflows/worktree-phase-delegation-06-recovery/events/fix-result-0018.yaml
+- workflows/worktree-phase-delegation-06-recovery/artifacts/snapshots/pr-draft-fix-result-0018.md
+- workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/fix-result-0018/validation-attempts.json
+- workflows/worktree-phase-delegation-06-recovery/manifest.yaml
+- workflows/worktree-phase-delegation-06-recovery/projections/latest-status.yaml
+- workflows/worktree-phase-delegation-06-recovery/projections/pr-draft.md
+- workflows/worktree-phase-delegation-06-recovery/projections/implementation-log.md
+

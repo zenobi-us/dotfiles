@@ -95,3 +95,46 @@ Independent review attempt 1 failed before reviewer allocation. Attempt 2 return
 ### Unresolved questions
 
 None. No ticket completion, push, merge, source removal, or workspace closure ran.
+
+## review-result-0014
+Independent review returned FAILURE on d719a60d888f65e397faf4d25373a389c7451a1e. STD-3, STD-4, and SPEC-3 blocked acceptance.
+- Result: workflows/worktree-phase-delegation-06-recovery/events/review-result-0014.yaml
+- Completion: workflows/worktree-phase-delegation-06-recovery/events/review-complete-0015.yaml
+- Findings: workflows/worktree-phase-delegation-06-recovery/artifacts/reviews/review-review-result-0014.md
+
+## fix-result-0018
+- Source: `40a24b62727272d924436eefda48ee5e1f9696d6` / `3caf281edc1a0e2fe6ffab97cfbfe73d2f40ca7c`
+- Parent: workflows/worktree-phase-delegation-06-recovery/events/fix-start-0017.yaml
+- Result: workflows/worktree-phase-delegation-06-recovery/events/fix-result-0018.yaml
+- Snapshot: workflows/worktree-phase-delegation-06-recovery/artifacts/snapshots/pr-draft-fix-result-0018.md
+- Consumed review: review-result-0014 and review-complete-0015.
+- Resolved IDs: STD-3, STD-4, SPEC-3.
+- Unresolved IDs: none.
+- Independent review: required for the new source.
+
+### Changed files
+- `mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json`
+- `mise/conf.d/devtools-agent/bundles/developer/.claude-plugin/plugin.json`
+- `mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/delivery-integration.test.ts`
+- `mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/inspect.test.ts`
+- `mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/phase-context.ts`
+- `mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/phase-evidence.ts`
+- `mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/receipt-contract.ts`
+- `mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/workflow.ts`
+- `mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/write-result.ts`
+
+### Validation
+- 84 tests passed; 470 assertions. workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/fix-result-0018/final-receipt-recovery.log
+- 6 tests passed; 303 assertions. workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/fix-result-0018/final-history-inspection.log
+- 2 tests passed; 202 assertions. workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/fix-result-0018/final-required-fields-delivery.log
+- 1 test passed; 238 assertions. workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/fix-result-0018/final-removed-source-delivery.log
+- 8 tests passed; 180 assertions. workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/fix-result-0018/final-retained-delivery.log
+- 42 tests passed; 150 assertions. workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/fix-result-0018/final-reader-callers.log
+- Scoped production TypeScript passed. workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/fix-result-0018/final-types.log
+- Owner contract manifest and definitions passed. workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/fix-result-0018/final-contracts.log
+- Developer plugin and marketplace versions match: 0.2.110. workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/fix-result-0018/final-catalogs.log
+
+All 143 focused tests passed. The immutable evidence directory retains failed and corrected attempts. No broad suite ran. LSP was unavailable.
+
+### Unresolved questions
+None within this fix scope. The parent retains result acceptance, worker shutdown, completion, and subsequent review ownership.

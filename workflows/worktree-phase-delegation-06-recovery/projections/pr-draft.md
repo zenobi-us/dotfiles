@@ -1,9 +1,9 @@
 ---
-receipt_id: fix-result-0011
+receipt_id: fix-result-0018
 schemaVersion: worktree-pr-draft/v1
-source_commit: d719a60d888f65e397faf4d25373a389c7451a1e
-source_tree: 7a6ff898cb214d49df51180bc90f88fb75142995
-title: Delegated recovery fix
+source_commit: 40a24b62727272d924436eefda48ee5e1f9696d6
+source_tree: 3caf281edc1a0e2fe6ffab97cfbfe73d2f40ca7c
+title: Delegated recovery evidence fix
 type: Concept
 workflow_id: worktree-phase-delegation-06-recovery
 ---
@@ -11,113 +11,96 @@ workflow_id: worktree-phase-delegation-06-recovery
 # Recover delegated phases and finish after source removal
 
 ## Ticket summary
-
-Implement the fixes for tracker/tickets/worktree-phase-delegation-06-recovery.md.
+Fix STD-3, STD-4, and SPEC-3 from review-result-0014 for tracker/tickets/worktree-phase-delegation-06-recovery.md.
 
 ## Problem statement
-
-History readers accepted incomplete delegated evidence. A stopped worker cleared independent active ownership. Unbound child results bypassed removed-source authorization.
+History and subsequent publication accepted removed-source results without complete authorization evidence. Missing required fields also bypassed delegated validation and shutdown requirements.
 
 ## Implementation summary
-
-- Use one phase-evidence inspector at the writer and normal history-reader boundaries. Validate ancestor evidence before further publication.
-- Retain independent active ownership. Keep the stopped worker observation separate from workspace ownership.
-- Require the assigned handoff for delegated child publication. Apply removed-source authorization to delegated child identity, not transport presentation.
-- Preserve exact frozen Git objects, repository identity, source bindings, checkpoint bindings, and retained parent finish handling.
-- Keep historical receipt bytes, recovery decisions, remote-effect reconciliation, and cleanup guards unchanged.
+- Share removed-source authorization between receipt generation and the history/publication evidence validator.
+- Require exact authorization checksums, matching phase-start identity, same-worker removal checkpoints, frozen Git objects, and physical repository identity.
+- Validate the declared delegated contract before optional worker fields select a path. Require nonempty run, operation, policy, and model references.
+- Derive parent shutdown requirements from the validated delegated result. Retain unmarked parent finish handling and historical v1-v3 bytes.
+- Preserve remote-effect reconciliation, pending effects, cleanup guards, and independent workspace ownership.
 
 ## Source identity
-
-- Commit: `d719a60d888f65e397faf4d25373a389c7451a1e`
-- Tree: `7a6ff898cb214d49df51180bc90f88fb75142995`
-- Branch: `feature/worktree-phase-delegation-06-recovery`
-- Base: `master`
+- Branch: feature/worktree-phase-delegation-06-recovery
+- Base: master
+- Commit: 40a24b62727272d924436eefda48ee5e1f9696d6
+- Tree: 3caf281edc1a0e2fe6ffab97cfbfe73d2f40ca7c
 
 ## Changed files
-
+- `mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json`
+- `mise/conf.d/devtools-agent/bundles/developer/.claude-plugin/plugin.json`
 - `mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/delivery-integration.test.ts`
 - `mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/inspect.test.ts`
-- `mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/inspection.ts`
 - `mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/phase-context.ts`
 - `mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/phase-evidence.ts`
+- `mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/receipt-contract.ts`
 - `mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/workflow.ts`
 - `mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/write-result.ts`
 
+The commit operation reported both catalog paths during amendment, although its draft selected only the test timeout change. A tool report records this discrepancy. Both catalog versions match 0.2.110.
+
 ## Validation results
+- 84 tests passed; 470 assertions. Evidence: workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/fix-result-0018/final-receipt-recovery.log
+- 6 tests passed; 303 assertions. Evidence: workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/fix-result-0018/final-history-inspection.log
+- 2 tests passed; 202 assertions. Evidence: workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/fix-result-0018/final-required-fields-delivery.log
+- 1 test passed; 238 assertions. Evidence: workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/fix-result-0018/final-removed-source-delivery.log
+- 8 tests passed; 180 assertions. Evidence: workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/fix-result-0018/final-retained-delivery.log
+- 42 tests passed; 150 assertions. Evidence: workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/fix-result-0018/final-reader-callers.log
+- Scoped production TypeScript passed. Evidence: workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/fix-result-0018/final-types.log
+- Owner contract manifest and definitions passed. Evidence: workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/fix-result-0018/final-contracts.log
+- Developer plugin and marketplace versions match: 0.2.110. Evidence: workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/fix-result-0018/final-catalogs.log
 
-| Check | Result |
-| --- | --- |
-| History, inspection, and recovery | 82 tests passed |
-| Delegated delivery and retained publication | 6 tests passed |
-| Coordination and receipt callers | 46 tests passed |
-| Scoped production TypeScript | Passed |
-| Owner contract definitions | Passed |
-| Test-inclusive TypeScript | Nine existing YAML typing errors outside changed lines |
+All 143 focused tests passed after the final source edit and commit. The validation records retain exact argv, cwd, source commit, and source tree. No broad suite ran.
 
-The 134 tests passed after the final source edit and source commit. Logs retain all output. The regressions cover both submit and finish history, missing references, missing files, changed bytes, and no-write rejection. They also cover an active independent owner with a stopped worker and active workers outside the source cwd.
+The negative cases cover missing/changed authorization, missing/wrong-worker checkpoints, removal flags, wrong repository/source bindings, and unavailable frozen objects. Valid removed-source history and parent completion pass. Both submit and finish cover every nonempty subset of required-field deletions, empty/blank values, and shutdown rejection. The tests preserve receipt bytes on rejection.
 
-Removed-source checks cover assigned and unbound child calls, missing authorization, missing checkpoints, mismatched repository/source/start/workflow authorization, valid authorization, retained parent finish, and frozen-object rejection.
+Initial attempts exposed a TypeScript annotation error, a fixture run-ID error, and a default timeout in the expanded history matrix. The fixes passed the final checks. One combined delivery run reached its deadline. Split delivery runs passed. The evidence directory retains all attempt logs.
 
-LSP references were unavailable because the TypeScript server could not locate TypeScript. The scoped production compiler passed. No full monorepo check ran.
+LSP could not locate TypeScript. Static caller tracing and the scoped production compiler supplied the source checks. The first compiler command could not find tsc on PATH. The installed bundle compiler passed.
 
 ## Review history
-
-- Implementation-local review corrected shutdown-record validation before implementation-0002.
-- Independent review attempt 1 failed before reviewer allocation.
-- Independent review attempt 2 returned FAILURE for commit be5ef66e9335ce625624d0c70108942e5477e340 and tree 58b7d57d8dc6facbfe938ac6c7312421aeee595b.
-- Review result: workflows/worktree-phase-delegation-06-recovery/events/review-result-0008.yaml.
-- Parent completion: workflows/worktree-phase-delegation-06-recovery/events/review-complete-0009.yaml.
-- Immutable findings: workflows/worktree-phase-delegation-06-recovery/artifacts/reviews/review-review-result-0008.md.
-- This fix consumes review-result-0008. Independent review attempt 3 returned FAILURE for d719a60d888f65e397faf4d25373a389c7451a1e. Result: workflows/worktree-phase-delegation-06-recovery/events/review-result-0014.yaml. Completion: workflows/worktree-phase-delegation-06-recovery/events/review-complete-0015.yaml. Full findings: workflows/worktree-phase-delegation-06-recovery/artifacts/reviews/review-review-result-0014.md.
+- implementation-0002 supplied the initial source.
+- Review attempt 1 failed before reviewer allocation.
+- review-result-0008 returned FAILURE. fix-result-0011 resolved STD-1, STD-2, SPEC-1, and SPEC-2.
+- review-result-0014 returned FAILURE at d719a60d888f65e397faf4d25373a389c7451a1e.
+- review-complete-0015 retains that verdict. operator-approval-0016 and fix-start-0017 authorize this fresh fix attempt.
+- This fix consumes review-result-0014 and review-complete-0015. It does not establish independent review success.
 
 ## Resolved findings
-
-| ID | Fix and regression |
-| --- | --- |
-| STD-1 | Shared evidence and ancestor validation rejects invalid history and further publication. |
-| STD-2 | A stopped worker cannot clear independent active ownership. |
-| SPEC-1 | Delegated publication requires its assigned handoff and exact removed-source authorization. |
-| SPEC-2 | Recovery observes the active owner instead of permitting reconciliation. |
+- STD-3: History and subsequent publication enforce the same removed-source authorization, checkpoint, repository, and frozen-object requirements as generation.
+- STD-4: Required delegated fields cannot select historical compatibility or suppress the parent shutdown requirement.
+- SPEC-3: Invalid removed-source history blocks recovery. Valid authorized history remains readable.
 
 ## Remaining findings
-
-Prior findings pass their reported regression paths. Current open IDs: STD-3, STD-4, SPEC-3. Full evidence and required changes remain only in the immutable review artifact.
+None from the consumed review remain unresolved by this fix. A fresh independent review must assess the new source.
 
 ## Latest reviewer verdict
-
-FAILURE at d719a60d888f65e397faf4d25373a389c7451a1e. Standards: two High blocking findings. Spec: one High blocking finding. Current state: REVIEW_FAILED.
+No current verdict. The retained FAILURE applies to the earlier source. The new state is FIXED, not REVIEW_PASSED.
 
 ## Merge status
-
-Not merged or pushed. The source worktree and workspace remain available. The parent owns result validation, acknowledgement, shutdown, and the next review.
+No merge, rebase, push, ticket completion, review launch, or source cleanup ran. The parent owns result validation, acknowledgement, worker shutdown, and completion 0019.
 
 ## Open questions
-
-None. The missing recovery-05 history and unrelated journal problems remain unchanged.
+None within the scoped findings. Unrelated workflows and ownership remain unchanged.
 
 ## Consumed references
-
 - tracker/tickets/worktree-phase-delegation-06-recovery.md
-- tracker/initiatives/worktree-phase-delegation/index.md
-- workflows/worktree-phase-delegation-06-recovery/events/implementation-0002.yaml
-- workflows/worktree-phase-delegation-06-recovery/events/review-result-0008.yaml
-- workflows/worktree-phase-delegation-06-recovery/events/review-complete-0009.yaml
-- workflows/worktree-phase-delegation-06-recovery/events/fix-start-0010.yaml
-- workflows/worktree-phase-delegation-06-recovery/artifacts/reviews/review-review-result-0008.md
-- workflows/worktree-phase-delegation-06-recovery/artifacts/snapshots/pr-draft-implementation-0002.md
-- workflows/worktree-phase-delegation-06-recovery/artifacts/snapshots/fix-assessment-0010.json
-- workflows/worktree-phase-delegation-06-recovery/artifacts/snapshots/launch-policy-fix-0010.json
+- workflows/worktree-phase-delegation-06-recovery/events/review-result-0014.yaml
+- workflows/worktree-phase-delegation-06-recovery/events/review-complete-0015.yaml
+- workflows/worktree-phase-delegation-06-recovery/events/operator-approval-0016.yaml
+- workflows/worktree-phase-delegation-06-recovery/events/fix-start-0017.yaml
+- workflows/worktree-phase-delegation-06-recovery/artifacts/reviews/review-review-result-0014.md
+- workflows/worktree-phase-delegation-06-recovery/artifacts/snapshots/pr-draft-fix-result-0011.md
 
 ## Produced references
-
-- workflows/worktree-phase-delegation-06-recovery/events/fix-result-0011.yaml
-- workflows/worktree-phase-delegation-06-recovery/artifacts/snapshots/pr-draft-fix-result-0011.md
-- workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/fix-result-0011/committed-history-inspection-recovery.log
-- workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/fix-result-0011/committed-delegated-delivery.log
-- workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/fix-result-0011/committed-reader-callers.log
-- workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/fix-result-0011/committed-types.log
-- workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/fix-result-0011/committed-contracts.json
-- workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/fix-result-0011/types-tests-preexisting.log
-- workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/fix-result-0011/tsconfig.json
-- workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/fix-result-0011/tsconfig-production.json
+- workflows/worktree-phase-delegation-06-recovery/events/fix-result-0018.yaml
+- workflows/worktree-phase-delegation-06-recovery/artifacts/snapshots/pr-draft-fix-result-0018.md
+- workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/fix-result-0018/validation-attempts.json
+- workflows/worktree-phase-delegation-06-recovery/manifest.yaml
+- workflows/worktree-phase-delegation-06-recovery/projections/latest-status.yaml
+- workflows/worktree-phase-delegation-06-recovery/projections/pr-draft.md
+- workflows/worktree-phase-delegation-06-recovery/projections/implementation-log.md
 

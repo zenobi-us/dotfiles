@@ -1,0 +1,380 @@
+{
+  "source_commit": "40a24b62727272d924436eefda48ee5e1f9696d6",
+  "source_tree": "3caf281edc1a0e2fe6ffab97cfbfe73d2f40ca7c",
+  "final_validation": [
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "test",
+        "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/receipt-diagnostics.test.ts",
+        "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/recovery.test.ts",
+        "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/receipt-policy.test.ts",
+        "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/integration.test.ts",
+        "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/squash-continuation.test.ts"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-06-recovery",
+      "exit_code": 0,
+      "source_commit": "40a24b62727272d924436eefda48ee5e1f9696d6",
+      "source_tree": "3caf281edc1a0e2fe6ffab97cfbfe73d2f40ca7c",
+      "ref": "workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/fix-result-0018/final-receipt-recovery.log",
+      "summary": "84 tests passed; 470 assertions."
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "test",
+        "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/inspect.test.ts",
+        "--test-name-pattern",
+        "active .*worker|stopped .*worker|delegated .*evidence|phase evidence"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-06-recovery",
+      "exit_code": 0,
+      "source_commit": "40a24b62727272d924436eefda48ee5e1f9696d6",
+      "source_tree": "3caf281edc1a0e2fe6ffab97cfbfe73d2f40ca7c",
+      "ref": "workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/fix-result-0018/final-history-inspection.log",
+      "summary": "6 tests passed; 303 assertions."
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "test",
+        "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/delivery-integration.test.ts",
+        "--test-name-pattern",
+        "declared delegated"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-06-recovery",
+      "exit_code": 0,
+      "source_commit": "40a24b62727272d924436eefda48ee5e1f9696d6",
+      "source_tree": "3caf281edc1a0e2fe6ffab97cfbfe73d2f40ca7c",
+      "ref": "workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/fix-result-0018/final-required-fields-delivery.log",
+      "summary": "2 tests passed; 202 assertions."
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "test",
+        "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/delivery-integration.test.ts",
+        "--test-name-pattern",
+        "finish checkpoints retain"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-06-recovery",
+      "exit_code": 0,
+      "source_commit": "40a24b62727272d924436eefda48ee5e1f9696d6",
+      "source_tree": "3caf281edc1a0e2fe6ffab97cfbfe73d2f40ca7c",
+      "ref": "workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/fix-result-0018/final-removed-source-delivery.log",
+      "summary": "1 test passed; 238 assertions."
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "test",
+        "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/delivery-integration.test.ts",
+        "--test-name-pattern",
+        "delegated submit|policy capture|generated v1 identity|owning start/result/inspection preserves|retained v3 results"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-06-recovery",
+      "exit_code": 0,
+      "source_commit": "40a24b62727272d924436eefda48ee5e1f9696d6",
+      "source_tree": "3caf281edc1a0e2fe6ffab97cfbfe73d2f40ca7c",
+      "ref": "workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/fix-result-0018/final-retained-delivery.log",
+      "summary": "8 tests passed; 180 assertions."
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "test",
+        "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/coordination.test.ts",
+        "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/session-preparation.test.ts"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-06-recovery",
+      "exit_code": 0,
+      "source_commit": "40a24b62727272d924436eefda48ee5e1f9696d6",
+      "source_tree": "3caf281edc1a0e2fe6ffab97cfbfe73d2f40ca7c",
+      "ref": "workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/fix-result-0018/final-reader-callers.log",
+      "summary": "42 tests passed; 150 assertions."
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "mise/conf.d/devtools-agent/bundles/developer/node_modules/typescript/bin/tsc",
+        "--noEmit",
+        "-p",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/fix-result-0011/tsconfig-production.json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-06-recovery",
+      "exit_code": 0,
+      "source_commit": "40a24b62727272d924436eefda48ee5e1f9696d6",
+      "source_tree": "3caf281edc1a0e2fe6ffab97cfbfe73d2f40ca7c",
+      "ref": "workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/fix-result-0018/final-types.log",
+      "summary": "Scoped production TypeScript passed."
+    },
+    {
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-06-recovery/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-06-recovery",
+      "exit_code": 0,
+      "source_commit": "40a24b62727272d924436eefda48ee5e1f9696d6",
+      "source_tree": "3caf281edc1a0e2fe6ffab97cfbfe73d2f40ca7c",
+      "ref": "workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/fix-result-0018/final-contracts.log",
+      "summary": "Owner contract manifest and definitions passed."
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "-e",
+        "const root = \"mise/conf.d/devtools-agent/bundles\"; const plugin = await Bun.file(root + \"/developer/.claude-plugin/plugin.json\").json(); const marketplace = await Bun.file(root + \"/.claude-plugin/marketplace.json\").json(); const entry = marketplace.plugins.find(p => p.name === plugin.name); if (!entry || entry.version !== plugin.version || !Bun.semver.satisfies(plugin.version, \">=0.0.0\")) throw new Error(\"Invalid or mismatched developer bundle version\"); console.log(\"Developer plugin and marketplace versions match: \" + plugin.version);"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-06-recovery",
+      "exit_code": 0,
+      "source_commit": "40a24b62727272d924436eefda48ee5e1f9696d6",
+      "source_tree": "3caf281edc1a0e2fe6ffab97cfbfe73d2f40ca7c",
+      "ref": "workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/fix-result-0018/final-catalogs.log",
+      "summary": "Developer plugin and marketplace versions match: 0.2.110."
+    }
+  ],
+  "retained_attempt_logs": [
+    {
+      "kind": "artifact",
+      "ref": "workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/fix-result-0018/committed-contracts.log",
+      "sha256": "b69eddf56771fe36450bd921f19568b4c849256cb3a1e4103cf74becafbaa392",
+      "bytes": 91275,
+      "media_type": "text/plain"
+    },
+    {
+      "kind": "artifact",
+      "ref": "workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/fix-result-0018/committed-history-inspection.log",
+      "sha256": "9af62d3fc84f8ba1db122ccc2b911baa605a39a0fb8b5f84cef2ff371094b946",
+      "bytes": 2545,
+      "media_type": "text/plain"
+    },
+    {
+      "kind": "artifact",
+      "ref": "workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/fix-result-0018/committed-reader-callers.log",
+      "sha256": "5220301ccd01169080714ccf68d73aff2503e6a8f766cb9e339bb0be789ccf41",
+      "bytes": 104,
+      "media_type": "text/plain"
+    },
+    {
+      "kind": "artifact",
+      "ref": "workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/fix-result-0018/committed-receipt-recovery.log",
+      "sha256": "083e3f4d4b2b227d5813f37087ce748324d62903289f4333e86451be761df2ed",
+      "bytes": 104,
+      "media_type": "text/plain"
+    },
+    {
+      "kind": "artifact",
+      "ref": "workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/fix-result-0018/committed-removed-source-delivery.log",
+      "sha256": "743629afbf068a0bc7afe5e71399504079a697b68fd469a8722886e20057b35c",
+      "bytes": 117,
+      "media_type": "text/plain"
+    },
+    {
+      "kind": "artifact",
+      "ref": "workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/fix-result-0018/committed-required-fields-delivery.log",
+      "sha256": "4e56616b63d94388406babf36e9eb57cfb35507d320e39a957d33e570814759f",
+      "bytes": 118,
+      "media_type": "text/plain"
+    },
+    {
+      "kind": "artifact",
+      "ref": "workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/fix-result-0018/committed-retained-delivery.log",
+      "sha256": "67dd9d71019200c9fe6d1859ec8bc1c4369fa57bad9990efeda91ca4c5dce615",
+      "bytes": 118,
+      "media_type": "text/plain"
+    },
+    {
+      "kind": "artifact",
+      "ref": "workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/fix-result-0018/committed-types.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "media_type": "text/plain"
+    },
+    {
+      "kind": "artifact",
+      "ref": "workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/fix-result-0018/contracts.log",
+      "sha256": "b69eddf56771fe36450bd921f19568b4c849256cb3a1e4103cf74becafbaa392",
+      "bytes": 91275,
+      "media_type": "text/plain"
+    },
+    {
+      "kind": "artifact",
+      "ref": "workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/fix-result-0018/delegated-delivery.log",
+      "sha256": "bbe6a94c29cc8d3ff5a1792a5abae1f1122aed0642111b52036ab7e0b2b2ca47",
+      "bytes": 28,
+      "media_type": "text/plain"
+    },
+    {
+      "kind": "artifact",
+      "ref": "workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/fix-result-0018/final-catalogs.log",
+      "sha256": "e38aa3ebd095e668476aebafe7dec689269767bd37b9ba86e190ed81d9751c44",
+      "bytes": 57,
+      "media_type": "text/plain"
+    },
+    {
+      "kind": "artifact",
+      "ref": "workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/fix-result-0018/final-contracts.log",
+      "sha256": "b69eddf56771fe36450bd921f19568b4c849256cb3a1e4103cf74becafbaa392",
+      "bytes": 91275,
+      "media_type": "text/plain"
+    },
+    {
+      "kind": "artifact",
+      "ref": "workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/fix-result-0018/final-history-inspection.log",
+      "sha256": "3532176e4d7179b540815e3cd8bf5af27e812bf9d5b93d9515022d3f63cf6370",
+      "bytes": 117,
+      "media_type": "text/plain"
+    },
+    {
+      "kind": "artifact",
+      "ref": "workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/fix-result-0018/final-reader-callers.log",
+      "sha256": "5c20b4842bc8f80224da5fd9a6788f86e63bebc2e73dd0e06520cb74ae047045",
+      "bytes": 104,
+      "media_type": "text/plain"
+    },
+    {
+      "kind": "artifact",
+      "ref": "workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/fix-result-0018/final-receipt-recovery.log",
+      "sha256": "7c7a0aa73ad6a6275bc73a6b8323af2b8dee401485b821b85f0a0cf84437bc71",
+      "bytes": 104,
+      "media_type": "text/plain"
+    },
+    {
+      "kind": "artifact",
+      "ref": "workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/fix-result-0018/final-removed-source-delivery.log",
+      "sha256": "0f19c7e20e6ddcb15790e3f94ab923fdfc61b9a424f8c98d8a704f1a2749b52c",
+      "bytes": 117,
+      "media_type": "text/plain"
+    },
+    {
+      "kind": "artifact",
+      "ref": "workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/fix-result-0018/final-required-fields-delivery.log",
+      "sha256": "09e0715f50e480ea1f53f62c387ca08b84c9780ffa17b3c7fa6195edfc2550ab",
+      "bytes": 118,
+      "media_type": "text/plain"
+    },
+    {
+      "kind": "artifact",
+      "ref": "workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/fix-result-0018/final-retained-delivery.log",
+      "sha256": "868a348fa5a09c68eb22e789b180285739c23c84c562c14e31fa1b6e985b2b5d",
+      "bytes": 118,
+      "media_type": "text/plain"
+    },
+    {
+      "kind": "artifact",
+      "ref": "workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/fix-result-0018/final-types.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "media_type": "text/plain"
+    },
+    {
+      "kind": "artifact",
+      "ref": "workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/fix-result-0018/history-deadline-corrected.log",
+      "sha256": "2c83ae0481524bc7797ee9a0583abeec32bcc4d651506be1bf56b84f6131c3a6",
+      "bytes": 118,
+      "media_type": "text/plain"
+    },
+    {
+      "kind": "artifact",
+      "ref": "workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/fix-result-0018/history-inspection.log",
+      "sha256": "68bfce0c865e4c730d971abdb237c3c6b53c1ebc582a7b1e3e0761208e40a6a9",
+      "bytes": 117,
+      "media_type": "text/plain"
+    },
+    {
+      "kind": "artifact",
+      "ref": "workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/fix-result-0018/reader-callers.log",
+      "sha256": "b92ad2baa4fcdb57f2226eea75f4609701fd622583ba2eb5e180e37093d19321",
+      "bytes": 104,
+      "media_type": "text/plain"
+    },
+    {
+      "kind": "artifact",
+      "ref": "workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/fix-result-0018/receipt-recovery.log",
+      "sha256": "ebb1ad2290210128face9328b6199c7349962cfe8324dadc295ce0aac0a2f89e",
+      "bytes": 104,
+      "media_type": "text/plain"
+    },
+    {
+      "kind": "artifact",
+      "ref": "workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/fix-result-0018/removed-source-corrected.log",
+      "sha256": "3d9e59a7909730524f38bbdb030b5da723816c2635eedaa3a9aa0f99bfcf01b6",
+      "bytes": 117,
+      "media_type": "text/plain"
+    },
+    {
+      "kind": "artifact",
+      "ref": "workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/fix-result-0018/removed-source-delivery.log",
+      "sha256": "a7fc7b4fed5d02fb723e2e442d5ceaaef86a56414f0c76f37a3b44904fa4e2eb",
+      "bytes": 1239,
+      "media_type": "text/plain"
+    },
+    {
+      "kind": "artifact",
+      "ref": "workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/fix-result-0018/required-fields-delivery.log",
+      "sha256": "1ba041865c02c43df54ebe07f0ddbfc050bed4ef2764886e1dc215bddcbcfbb4",
+      "bytes": 118,
+      "media_type": "text/plain"
+    },
+    {
+      "kind": "artifact",
+      "ref": "workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/fix-result-0018/retained-delivery.log",
+      "sha256": "18acfcb0b03ef90df99e77b5e692ebf8e754e57b1c38d904428a9f3e14c9efa1",
+      "bytes": 118,
+      "media_type": "text/plain"
+    },
+    {
+      "kind": "artifact",
+      "ref": "workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/fix-result-0018/types-compiler.log",
+      "sha256": "84b92eccdd8f8503f1c67b89a7ac9c4a64e966298ad9c844f3f020f0b728498b",
+      "bytes": 483,
+      "media_type": "text/plain"
+    },
+    {
+      "kind": "artifact",
+      "ref": "workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/fix-result-0018/types-corrected.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "media_type": "text/plain"
+    },
+    {
+      "kind": "artifact",
+      "ref": "workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/fix-result-0018/types.log",
+      "sha256": "61dd083ed7bd311c4b3d4d28f101716db242ea2d54dffb5cbbdf5394e64d3ca4",
+      "bytes": 188,
+      "media_type": "text/plain"
+    }
+  ],
+  "notes": [
+    "Only final-* validation entries establish acceptance on the final committed source.",
+    "Earlier logs retain the unavailable tsc command, corrected TypeScript annotation, corrected fixture run ID, expanded history timeout and combined delivery deadline.",
+    "The commit amendment reported two catalog paths outside its selected draft. The tool report was submitted. Both catalog versions match 0.2.110."
+  ]
+}

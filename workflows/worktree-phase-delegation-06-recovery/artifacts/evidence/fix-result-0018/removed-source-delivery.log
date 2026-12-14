@@ -1,0 +1,27 @@
+bun test v1.4.4 (38afee6c8)
+
+mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/delivery-integration.test.ts:
+1451 |     expect(JSON.parse(await readFile(f.delivery.target, "utf8")).result).toEqual(delivered);
+1452 |     for (const [path, value] of originals) await writeFile(path, value);
+1453 |     await writeFile(authorizationPath, authorizationBytes);
+1454 |   }
+1455 |   const complete = await f.publish(completion, completeOutcome, true);
+1456 |   expect(complete.stderr).toBe("");
+                                 ^
+error: expect(received).toBe(expected)
+
+- ""
++ "[invalid_phase_evidence] finish-complete: Invalid muxer-resources: data/runId must match pattern "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
++ "
+
+- Expected  - 1
++ Received  + 2
+
+      at <anonymous> (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-06-recovery/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/delivery-integration.test.ts:1456:27)
+(fail) finish checkpoints retain final capacity and authorize exact removed-source child delivery [47125.38ms]
+
+ 0 pass
+ 73 filtered out
+ 1 fail
+ 235 expect() calls
+Ran 1 test across 1 file. [47.48s]

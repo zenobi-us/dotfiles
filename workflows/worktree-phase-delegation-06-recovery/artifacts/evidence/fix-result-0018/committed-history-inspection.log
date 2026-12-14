@@ -1,0 +1,53 @@
+bun test v1.4.4 (38afee6c8)
+killed 1 dangling process
+
+mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/inspect.test.ts:
+(fail) history rejects missing or changed delegated submit evidence without rewriting receipts [5008.21ms]
+  ^ this test timed out after 5000ms.
+
+# Unhandled error between tests
+-------------------------------
+1207 |       expect(recoveryDecision(ticket, { tickets: [ticket] }, history).mode).toBe("blocked");
+1208 |       for (let i = 0; i < paths.length; i++) expect(await readFile(paths[i], "utf8")).toBe(originals[i]);
+1209 |     }
+1210 |     await put(path, original);
+1211 |   }
+1212 |   expect((await loadTicketWorkflow(context, ticket, observe)).inspection?.historyValid).toBe(true);
+                                                                                               ^
+error: expect(received).toBe(expected)
+
+Expected: true
+Received: false
+
+      at <anonymous> (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-06-recovery/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/inspect.test.ts:1212:89)
+-------------------------------
+
+killed 1 dangling process
+
+# Unhandled error between tests
+-------------------------------
+1203 |       if (changed === undefined) await rm(path);
+1204 |       else await put(path, changed);
+1205 |       const history = await loadTicketWorkflow(context, ticket, observe);
+1206 |       expect(history.inspection?.historyValid).toBe(false);
+1207 |       expect(recoveryDecision(ticket, { tickets: [ticket] }, history).mode).toBe("blocked");
+1208 |       for (let i = 0; i < paths.length; i++) expect(await readFile(paths[i], "utf8")).toBe(originals[i]);
+                                                                 ^
+ENOENT: no such file or directory, open '/tmp/worktree-inspect-I6119p/repo/workflows/T-1/events/start.json'
+    path: "/tmp/worktree-inspect-I6119p/repo/workflows/T-1/events/start.json",
+ syscall: "open",
+   errno: -2,
+    code: "ENOENT"
+
+      at async <anonymous> (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-06-recovery/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/inspect.test.ts:1208:59)
+-------------------------------
+
+(fail) history rejects missing or changed delegated finish evidence without rewriting receipts [5007.65ms]
+  ^ this test timed out after 5000ms.
+
+ 4 pass
+ 28 filtered out
+ 2 fail
+ 2 errors
+ 286 expect() calls
+Ran 6 tests across 1 file. [11.10s]
