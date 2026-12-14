@@ -77,3 +77,13 @@ SUCCESS for source `cd35b2553c03355dd82887264d9d081e6a1f1ec9`. This update super
 [Review artifact](../artifacts/reviews/review-review-result-0017.md). [Result](../events/review-result-0017.yaml). [Completion](../events/review-complete-0018.yaml).
 
 Reviewer: 228 focused tests passed, native OMP handshake and guards passed, native Pi loader passed. Parent: 7 publication tests passed; artifact/source checks passed. All owned reviewer processes stopped. No merge, push or ticket completion.
+
+## Published finish
+
+FINISHED. Squash integration `54fdb8c244d36b7e32cde3cd1b6537f14d30e549` is published to origin/master. Ticket completed and published by `83e733653c9011680ae1a564a937ab0155976639`. This update supersedes earlier not-merged status.
+
+Reviewed source: `cd35b2553c03355dd82887264d9d081e6a1f1ec9`. Candidate-bound dependency setup, normal pre-merge hook check and focused producer/consumer tests passed. Independent source review remains SUCCESS.
+
+Source and integration worktrees/branches removed through guarded cleanup. All phase-owned processes stopped; no matching Tern blocks remain. Unrelated user edits preserved.
+
+[Finish receipt](../events/finish-complete-0025.yaml). [Integration mapping](../events/finish-merged-0021.yaml). [Publication](../events/finish-pushed-0022.yaml). [Cleanup](../artifacts/evidence/finish-0024-cleanup.json).
