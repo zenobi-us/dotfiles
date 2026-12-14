@@ -1,0 +1,59 @@
+{
+  "review_base_commit": "b9f8045194ffe5fcc4b6df268cb5cf153dbdf5be",
+  "source_commit": "be5ef66e9335ce625624d0c70108942e5477e340",
+  "source_tree": "58b7d57d8dc6facbfe938ac6c7312421aeee595b",
+  "scope_paths": [
+    "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree",
+    "mise/conf.d/devtools-agent/bundles/developer/.claude-plugin/plugin.json",
+    "mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json"
+  ],
+  "owner_session": "01a272e8-f952-7545-bcec-024e8492c575",
+  "authorization": "User approved adding a fresh worktree-directory tab to existing session and retrying. User then closed the other Dotfiles session; current inventory confirms unique source-directory placement.",
+  "previous_worker_shutdown": "workflows/worktree-phase-delegation-06-recovery/artifacts/snapshots/implementation-shutdown-0003.json",
+  "reservations": [],
+  "assessment": "No proposed-ticket reservation. Owner session in latest completion is this parent. Previous implementation run shutdown confirmed by muxer. Review is read-only in exact source; no shared source or integration mutation. Missing recovery-05 workspace and cleanup-only old workspaces remain untouched. Catalog overlaps are generated metadata; no integration occurs. Canonical publication tracker overrides linked snapshot drift. Unrelated journal and inventory defects are preserved.",
+  "hazards": [
+    {
+      "ticketRef": "tracker/tickets/idea-capture-and-conversion-01-capture.md",
+      "assessment": "cleanup-only",
+      "overlaps": [
+        {
+          "proposed": "mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json",
+          "active": "mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json"
+        }
+      ]
+    },
+    {
+      "ticketRef": "tracker/tickets/worktree-phase-delegation-01-resolution.md",
+      "assessment": "cleanup-only",
+      "overlaps": [
+        {
+          "proposed": "mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json",
+          "active": "mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json"
+        }
+      ]
+    },
+    {
+      "ticketRef": "tracker/tickets/worktree-receipt-recovery-05-worktree.md",
+      "assessment": "overlap-risk",
+      "overlaps": [
+        {
+          "proposed": "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree",
+          "active": "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree"
+        }
+      ]
+    }
+  ],
+  "inventory_complete": false,
+  "inputs": [
+    "workflows/worktree-phase-delegation-06-recovery/events/start-complete-0003.yaml",
+    "workflows/worktree-receipt-recovery-05-worktree/events/start-complete-0003.yaml"
+  ],
+  "prior_attempt": "workflows/worktree-phase-delegation-06-recovery/events/review-complete-0006.yaml",
+  "prior_run": "9d365fd9-b2ab-4b7e-b7ee-970e2312a056",
+  "placement": {
+    "session": 3478923509761,
+    "tab": 3547642986497,
+    "block": 3547642986498
+  }
+}
