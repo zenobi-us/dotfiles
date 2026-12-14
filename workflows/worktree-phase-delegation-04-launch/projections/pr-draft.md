@@ -68,3 +68,12 @@ Not merged or pushed. Ticket remains claimed. Latest independent reviewer verdic
 
 
 [Current immutable fix snapshot](../artifacts/snapshots/pr-draft-fix-result-0014.md).
+
+
+## Independent review attempt 3
+
+SUCCESS for source `cd35b2553c03355dd82887264d9d081e6a1f1ec9`. This update supersedes prior pending review and earlier failed-source verdicts for the current source. No blocking findings remain; optional prior duplication remains out of scope.
+
+[Review artifact](../artifacts/reviews/review-review-result-0017.md). [Result](../events/review-result-0017.yaml). [Completion](../events/review-complete-0018.yaml).
+
+Reviewer: 228 focused tests passed, native OMP handshake and guards passed, native Pi loader passed. Parent: 7 publication tests passed; artifact/source checks passed. All owned reviewer processes stopped. No merge, push or ticket completion.
