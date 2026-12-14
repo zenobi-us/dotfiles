@@ -48,3 +48,50 @@ type: Concept
 
 None.
 
+
+## review-result-0008
+
+Independent review attempt 1 failed before reviewer allocation. Attempt 2 returned FAILURE at be5ef66e9335ce625624d0c70108942e5477e340.
+
+- Result: workflows/worktree-phase-delegation-06-recovery/events/review-result-0008.yaml
+- Completion: workflows/worktree-phase-delegation-06-recovery/events/review-complete-0009.yaml
+- Findings: workflows/worktree-phase-delegation-06-recovery/artifacts/reviews/review-review-result-0008.md
+
+## fix-result-0011
+
+- Source: `d719a60d888f65e397faf4d25373a389c7451a1e` / `7a6ff898cb214d49df51180bc90f88fb75142995`
+- Parent: workflows/worktree-phase-delegation-06-recovery/events/fix-start-0010.yaml
+- Result: workflows/worktree-phase-delegation-06-recovery/events/fix-result-0011.yaml
+- Snapshot: workflows/worktree-phase-delegation-06-recovery/artifacts/snapshots/pr-draft-fix-result-0011.md
+- Resolved IDs: STD-1, STD-2, SPEC-1, SPEC-2.
+- Unresolved IDs: none.
+- Independent review: required for the new source. The retained FAILURE remains historical evidence.
+
+### Changed files
+
+- `mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/delivery-integration.test.ts`
+- `mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/inspect.test.ts`
+- `mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/inspection.ts`
+- `mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/phase-context.ts`
+- `mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/phase-evidence.ts`
+- `mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/workflow.ts`
+- `mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/write-result.ts`
+
+### Validation
+
+- History, inspection, and recovery: 82 tests passed.
+- Delegated delivery: 6 tests passed.
+- Reader callers: 46 tests passed.
+- Scoped production TypeScript: passed.
+- Owner contract definitions: passed.
+- Test-inclusive TypeScript: nine existing YAML typing errors outside changed lines.
+- workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/fix-result-0011/committed-history-inspection-recovery.log
+- workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/fix-result-0011/committed-delegated-delivery.log
+- workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/fix-result-0011/committed-reader-callers.log
+- workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/fix-result-0011/committed-types.log
+- workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/fix-result-0011/committed-contracts.json
+- workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/fix-result-0011/types-tests-preexisting.log
+
+### Unresolved questions
+
+None. No ticket completion, push, merge, source removal, or workspace closure ran.
