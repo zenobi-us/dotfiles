@@ -1,0 +1,35 @@
+{
+  "schemaVersion": "review-axis/v1",
+  "axis": "spec",
+  "source_commit": "6fd68b37386abc2c8c1c3ae5dd9e45c526d2c507",
+  "findings": [
+    {
+      "id": "SPEC-01",
+      "severity": "P1",
+      "file": "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/modules/native-selection.ts",
+      "line": 15,
+      "standard_or_spec": "Ticket acceptance: \"Start a runtime handshake before releasing phase work. Resolve native aliases through the native registry and compare the observed worker identity with the expected identity.\"",
+      "bug": "Verified launch forwards the raw worker-omp.ts extension. Its selection.ts -> signals.ts/records.ts import chain requires ajv@^8.17.1, which the native OMP loader cannot resolve in the reviewed source checkout. The retained unlinked native RPC log reports Failed to load extension: Cannot find package 'ajv@^8.17.1'. The integration reviewer observed that adding a temporary dependency link removes the error; the link is not part of the delivered implementation. A bundled harness bypasses this shipped loading path.",
+      "impact": "The OMP process can remain healthy and answer get_state, but the worker extension never registers its session_start handler or writes startup evidence. Verified launch cannot complete its handshake or release phase work on the documented native route.",
+      "required_change": "Make the shipped extension dependency graph resolvable by the actual native host, or ship and launch a properly built artifact. Do not rely on manual checkout links. Validate the exact extension path produced by workerExtension without the temporary alias.",
+      "validation": "Read retained native-omp-loader-unlinked.log:1 and native-omp-loader.log in publication workflows/worktree-phase-delegation-04-launch/artifacts/evidence/review-result-0011/. Integration reviewer supplied the paired unlinked/linked native OMP RPC commands; no provider request was made. Verify extension registration and startup evidence, not only host exit code or get_state success."
+    },
+    {
+      "id": "SPEC-02",
+      "severity": "P2",
+      "file": "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/selection.ts",
+      "line": 81,
+      "standard_or_spec": "Ticket acceptance: \"Start a runtime handshake before releasing phase work.\" Also: \"Retain non-secret launch selection evidence through launch failure and prompt cleanup.\"",
+      "bug": "saveCheck opens the final model-<stage>.json path with writeFile before its JSON is complete. waitCheck wakes on directory creation and readCheck immediately parses that visible file. Only ENOENT is retried, so an empty or partial publication aborts a valid handshake. Atomic fixture publication does not fix the production writer.",
+      "impact": "Valid startup/release handshakes intermittently fail with JSON Unexpected EOF, yielding false recovery and potentially exposing incomplete retained evidence after interruption.",
+      "required_change": "Publish complete check records atomically while preserving exclusive immutable stage creation. Apply the same invariant to any concurrently consumed new selection evidence. Add a focused concurrent production writer/reader regression case.",
+      "validation": "Ran publication artifacts/evidence/review-result-0011/check-publication-repro.ts against the unmodified saveCheck and readCheck functions. A normal accepted startup record failed at attempt 421 of 500 with SyntaxError: JSON Parse error: Unexpected EOF; see check-publication-repro.log. The driver follows waitCheck's read/watch/read ordering. Bundling only resolves the installed Ajv dependency; no source changes, delayed-write injection, or provider calls."
+    }
+  ],
+  "report": "FAILURE. Two acceptance blockers remain. The actual unbundled OMP extension fails dependency loading, so a passing bundled harness does not establish native verified launch. A focused concurrent producer/consumer check also reproduced a partial production handshake record: one Unexpected EOF in 500 normal startup publications. The fix delta preserves the OMP journal cursor across captures, consumes explicit A-B-A selections before current sampling, excludes fallback/prewalk entries, and makes fixture output publication atomic. Those prior fixes do not address native dependency loading or production check publication. Static review otherwise found the typed selection propagation, native argument delimiters, supported capability rejection before allocation, withheld handoff, sticky model-change recovery, retained selection evidence, and unchanged historical-reader paths consistent with ticket scope.",
+  "limitations": [
+    "Read-only source review: no source, tests, configuration, tracker, or workflow records changed; support scripts and logs only in the caller-approved publication evidence directory.",
+    "No provider calls or full test suite. This worker ran only the focused 500-trial publication repro. Broader fixture counts and paired native loader executions were supplied by the integration reviewer; both native log files were independently read.",
+    "A full native provider-backed worker launch was not executed. Native extension load failure alone prevents the required startup handshake."
+  ]
+}
