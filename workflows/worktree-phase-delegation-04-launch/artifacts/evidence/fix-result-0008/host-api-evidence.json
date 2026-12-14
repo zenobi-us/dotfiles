@@ -1,0 +1,22 @@
+{
+  "host": "omp",
+  "version": "19.4.9",
+  "sources": [
+    {
+      "url": "https://github.com/can1357/oh-my-pi/blob/v19.4.9/packages/coding-agent/src/extensibility/extensions/types.ts",
+      "observation": "ExtensionContext exposes readonly sessionManager and models.current/resolve. No model_select event."
+    },
+    {
+      "url": "https://github.com/can1357/oh-my-pi/blob/v19.4.9/packages/coding-agent/src/session/session-manager.ts",
+      "observation": "ReadonlySessionManager exposes getEntries. It returns a shallow copy of all entries, not just the active branch."
+    },
+    {
+      "url": "https://github.com/can1357/oh-my-pi/blob/v19.4.9/packages/coding-agent/src/session/model-controls.ts",
+      "observation": "setModel and setModelTemporary append model_change entries using formatModelStringWithRouting after selecting the model."
+    },
+    {
+      "url": "https://github.com/can1357/oh-my-pi/blob/v19.4.9/packages/coding-agent/src/session/session-entries.ts",
+      "observation": "model_change has model and role. fallback and prewalk mark non-user-selection transitions. temporary marks an explicit session pick."
+    }
+  ]
+}

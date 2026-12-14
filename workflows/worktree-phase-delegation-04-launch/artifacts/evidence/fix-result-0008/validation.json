@@ -1,0 +1,68 @@
+[
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "test",
+      "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/selection-launch.test.ts",
+      "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/spawn.test.ts",
+      "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/tern.test.ts",
+      "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/session-context.test.ts",
+      "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/records.test.ts",
+      "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/runtime.test.ts",
+      "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/launch.test.ts",
+      "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/wait.test.ts",
+      "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/omp-completion.test.ts",
+      "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/resources.test.ts"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-04-launch",
+    "exit_code": 0,
+    "source_commit": "6fd68b37386abc2c8c1c3ae5dd9e45c526d2c507",
+    "source_tree": "a6cd186c1eb714b40d4cc62e40ee102ca410edd3",
+    "result": "147 pass; 0 fail; 602 assertions"
+  },
+  {
+    "argv": [
+      "omp",
+      "--cwd",
+      "/tmp/real-omp-0008-4CfAv7",
+      "--mode",
+      "rpc",
+      "--no-ui",
+      "--no-extensions",
+      "--no-skills",
+      "--no-rules",
+      "--no-context-files",
+      "--no-lsp",
+      "--no-title",
+      "--no-session",
+      "--no-prewalk",
+      "--model",
+      "openai/gpt-4.1",
+      "--extension",
+      "/tmp/fix-0008-bundle/fix-0008-real-omp.js",
+      "--max-time",
+      "10s"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-04-launch",
+    "exit_code": 0,
+    "source_commit": "6fd68b37386abc2c8c1c3ae5dd9e45c526d2c507",
+    "source_tree": "a6cd186c1eb714b40d4cc62e40ee102ca410edd3",
+    "result": "Real OMP 19.4.9 API setModel A\u2192B\u2192A; journal replay revision 1\u21923; two later guarded operations rejected; one prior effect retained; no provider request"
+  },
+  {
+    "argv": [
+      "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+      "validate",
+      "--skill",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-04-launch/mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-04-launch",
+    "exit_code": 0,
+    "source_commit": "6fd68b37386abc2c8c1c3ae5dd9e45c526d2c507",
+    "source_tree": "a6cd186c1eb714b40d4cc62e40ee102ca410edd3",
+    "result": "Manifest and declared definitions valid"
+  }
+]

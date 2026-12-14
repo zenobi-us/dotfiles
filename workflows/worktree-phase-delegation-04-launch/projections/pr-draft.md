@@ -1,122 +1,73 @@
 ---
-receipt_id: implementation-0002
+receipt_id: fix-result-0008
 schemaVersion: worktree-pr-draft/v1
-source_commit: 9f11deb4b567b585429f563dec037cd1c34dce16
-source_tree: ac1c048f27f0efab033008cfa1981c166d1241b5
+source_commit: 6fd68b37386abc2c8c1c3ae5dd9e45c526d2c507
+source_tree: a6cd186c1eb714b40d4cc62e40ee102ca410edd3
+title: Launch worker review fixes
 type: Report
 workflow_id: worktree-phase-delegation-04-launch
 ---
 
-# Verified worker launch implementation
+# Launch worker review fixes
 
-## Ticket summary
+## Ticket and problem
 
-Launch workers with verified model selections.
+Ticket: [worktree-phase-delegation-04-launch](../../../tracker/tickets/worktree-phase-delegation-04-launch.md).
+Initiative: [worktree-phase-delegation](../../../tracker/initiatives/worktree-phase-delegation/index.md).
 
-## Problem statement
+OMP sampled only the current selection. It lost A→B→A changes between guards. Fixture readers could observe empty, incomplete output files.
 
-Workers used startup defaults without a verified caller-to-worker model binding.
+## Fix summary
 
-## Implementation summary
+SPEC-1: Replay explicit OMP `model_change` journal entries before live captures and probes. Use the supported OMP 19.4.9 `ctx.sessionManager.getEntries()` and `ctx.models.resolve()` APIs. Both caller capture and the worker gate use the adapter. Exclude fallback/prewalk markers. Preserve the existing sticky recovery guard and prior effects.
 
-Add typed model-selection preflight, native argument forwarding, a fresh-worker startup handshake, withheld phase handoffs, sticky work-boundary guards, immutable launch evidence, explicit historical readers and usage instructions. Preserve muxer placement, focus, completion and owned-resource behavior. Separate Herdr and agent argument delimiters.
-
-## Source
-
-- Commit: `9f11deb4b567b585429f563dec037cd1c34dce16`
-- Tree: `ac1c048f27f0efab033008cfa1981c166d1241b5`
-- Branch: `feature/worktree-phase-delegation-04-launch`
+INTEGRATION-1: Publish fixture outputs and commands through same-directory temporary files and atomic rename. Keep handoff and JSON content assertions. Cover valid empty output and duplicate publications. Exercise OMP and Pi changes and roundtrips with a guarded mutation counter.
 
 ## Changed files
 
-- `mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/CHANGELOG.md`
-- `mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/contracts.json`
-- `mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/references/agents/claude.md`
-- `mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/references/agents/codex.md`
-- `mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/references/agents/omp.md`
-- `mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/references/agents/pi.md`
-- `mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/references/agents/zot.md`
-- `mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/references/contracts/cli-v2.json`
-- `mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/references/contracts/muxer-model-check-v1.json`
-- `mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/references/contracts/muxer-selection-v1.json`
+- `mise/conf.d/devtools-agent/bundles/agent-core/extensions/model-runtime/omp.ts`
 - `mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/references/model-runtime.md`
-- `mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/references/muxers/herdr.md`
-- `mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/evidence.ts`
-- `mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/modules/agent-claude.ts`
-- `mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/modules/agent-codex.ts`
-- `mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/modules/agent-omp.ts`
-- `mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/modules/agent-pi.ts`
-- `mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/modules/agent-zot.ts`
-- `mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/modules/muxer-herdr.ts`
-- `mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/modules/native-selection.ts`
-- `mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/modules/types.ts`
-- `mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/router.ts`
+- `mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/adapter-fixture.ts`
+- `mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/fixture-output.ts`
 - `mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/live.ts`
-- `mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/selection.ts`
+- `mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/omp-context.ts`
 - `mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/worker-fixture.ts`
 - `mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/worker-omp.ts`
-- `mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/worker-pi.ts`
 - `mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/selection-launch.test.ts`
-- `mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/signals.ts`
-- `mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/spawn.ts`
-- `mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/wait.ts`
-- `mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/SKILL.md`
 
 ## Validation
 
-- `bun test`: 143 passed, 0 failed, 577 assertions across 10 focused files.
-- Skill contract manifest validation: passed.
-- Router malformed-selection preflight: rejected input without run or delivery allocation.
-- Actual caller runtime probe: retained. Child startup observations use native-API subprocess fixtures.
+- Focused owner and consumer tests: 147 pass, 0 fail, 602 assertions across 10 files. This includes every supported muxer, provider quoting, native aliases, startup mismatch, retained evidence, OMP/Pi sticky changes and roundtrips, and completion/resource consumers.
+- Actual OMP 19.4.9 API/journal: `pi.setModel` switched openai/gpt-4.1 → openai/gpt-4o → openai/gpt-4.1 between guards. Revision advanced 1→3. Both later guarded operations rejected recovery. Exactly one prior effect remained. The host process exited zero. No provider request ran.
+- The actual-host harness released its own test gate. It does not establish a real delegated-launch handshake. Bundling preserved source-relative schema paths and changed no runtime logic.
+- Launch manifest and declared contracts: valid.
+- LSP references resolved for LiveContext and WorkerGate after temporary dependency links. Diagnostics remain limited by missing host and Node declarations; no clean typecheck claim.
 
-## Open questions and limits
-
-- Launch matrix uses subprocess native-API fixtures, not provider-backed child sessions. The actual caller live probe is retained separately.
-- Verified workers support OMP 19.4.9 and Pi 0.83.0. Claude, Codex and Zot reject verified requests before allocation because synchronous guards are unavailable.
-- OMP detects changes at exposed work boundaries and probes. Neither host proves unobserved transient changes or provider-internal request routing.
-- Generic launches without a typed selection remain session-only. Phase callers must provide a selection; worktree phase wiring belongs to ticket 05.
-- LSP initialization failed because its server could not locate TypeScript. No LSP diagnostics or whole-repository typecheck is claimed.
-
-## Canonical references
-
-- [Ticket](../../../tracker/tickets/worktree-phase-delegation-04-launch.md)
-- [Initiative](../../../tracker/initiatives/worktree-phase-delegation/index.md)
-- [Start receipt](../events/start-0001.yaml)
-- [Implementation receipt](../events/implementation-0002.yaml)
-- [Validation details](../artifacts/evidence/implementation-0002-validation.json)
-- [Test output](../artifacts/evidence/implementation-0002-validation.log)
-- [Contract validation](../artifacts/evidence/implementation-0002-contracts.json)
-- [Caller runtime probe](../artifacts/evidence/implementation-0002-runtime-probe.json)
-
-## Review and integration
-
-Independent review is pending. No review verdict, merge, push, or ticket completion is claimed.
+Evidence: [focused tests](../artifacts/evidence/fix-result-0008/focused-tests.log), [real-host result](../artifacts/evidence/fix-result-0008/real-omp-roundtrip.json), [real-host script](../artifacts/evidence/fix-result-0008/real-omp-roundtrip.ts), [harness builder](../artifacts/evidence/fix-result-0008/build-real-omp-harness.ts), [contracts](../artifacts/evidence/fix-result-0008/launch-contracts.json), [diagnostic limit](../artifacts/evidence/fix-result-0008/diagnostics-limit.log), [resource observations](../artifacts/evidence/fix-result-0008/resource-observations.log).
 
 ## Review history
 
-No independent review has run.
+- [Implementation start](../events/start-0001.yaml).
+- [Implementation result](../events/implementation-0002.yaml) and [snapshot](../artifacts/snapshots/pr-draft-implementation-0002.md).
+- [Implementation completion](../events/start-complete-0003.yaml).
+- [Independent review start](../events/review-start-0004.yaml).
+- [Independent review result](../events/review-result-0005.yaml): FAILURE. Standards found no blocking violations. Spec found SPEC-1 P1. Parent integration found INTEGRATION-1 P2.
+- [Full immutable review](../artifacts/reviews/review-review-result-0005.md). Its findings and evidence remain unchanged.
+- [Review completion](../events/review-complete-0006.yaml).
+- [Fix authorization](../events/fix-start-0007.yaml).
+- [Fix result](../events/fix-result-0008.yaml), pending parent validation and fresh independent review.
 
-## Resolved findings
+## Resolved and remaining findings
 
-No reviewer findings have been recorded.
+SPEC-1 and INTEGRATION-1 are resolved by this fix, pending fresh independent review. No known implementation finding remains. The latest reviewer verdict remains FAILURE for the prior source commit. This fix does not claim review SUCCESS.
 
-## Remaining findings
+## Open limits and questions
 
-No independent findings assessment is available.
+The unbundled real-host harness could not resolve the existing version-qualified Ajv import in OMP's extension loader. The bundled harness passed. This result does not claim an unbundled production worker launch or provider-backed request. The public journal API makes a shallow copy per capture; only new entries are replayed. Historical journal entries present before activation do not count as new work-session changes.
 
-## Latest reviewer verdict
-
-None.
+The tool-managed language server remains owned by its tool. No process signal was sent. Temporary source dependency links were removed before the source commit. Parent owns pane closure. No tracker state, merge, push, unrelated user changes, or historical artifacts changed.
 
 ## Merge status
 
-Not merged or pushed. The parent owns independent review and phase completion.
+Not merged or pushed. Ticket remains claimed. Fresh independent review must cover source commit `6fd68b37386abc2c8c1c3ae5dd9e45c526d2c507` and tree `a6cd186c1eb714b40d4cc62e40ee102ca410edd3`.
 
-
-## Independent review update
-
-FAILURE for source `9f11deb4b567b585429f563dec037cd1c34dce16`. This update supersedes the earlier pending review status. Open findings: SPEC-1 (P1), INTEGRATION-1 (P2). No findings are resolved.
-
-[Review](../artifacts/reviews/review-review-result-0005.md). [Review result](../events/review-result-0005.yaml). [Parent completion](../events/review-complete-0006.yaml).
-
-Reviewer checks: 140 passed, 3 failed. Parent reproduced the model-roundtrip gap. Reviewer pane closed; tool-managed language-server cleanup pending. No merge or push.

@@ -2,26 +2,10 @@
   schemaVersion: worktree-latest-status/v2,
   workflow_id: worktree-phase-delegation-04-launch,
   ticket: tracker/tickets/worktree-phase-delegation-04-launch.md,
-  state: REVIEW_FAILED,
-  latest_receipt: review-complete-0006,
-  latest_source_commit: 9f11deb4b567b585429f563dec037cd1c34dce16,
-  latest_source_tree: ac1c048f27f0efab033008cfa1981c166d1241b5,
+  state: FIXED,
+  latest_receipt: fix-result-0008,
+  latest_source_commit: 6fd68b37386abc2c8c1c3ae5dd9e45c526d2c507,
+  latest_source_tree: a6cd186c1eb714b40d4cc62e40ee102ca410edd3,
   latest_review_verdict: FAILURE,
-  open_findings:
-    [
-      {
-          file: mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/worker-omp.ts,
-          id: SPEC-1,
-          line: 9,
-          ref: workflows/worktree-phase-delegation-04-launch/artifacts/reviews/review-review-result-0005.md,
-          severity: P1
-        },
-      {
-          file: mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/selection-launch.test.ts,
-          id: INTEGRATION-1,
-          line: 54,
-          ref: workflows/worktree-phase-delegation-04-launch/artifacts/reviews/review-review-result-0005.md,
-          severity: P2
-        }
-    ]
+  open_findings: []
 }

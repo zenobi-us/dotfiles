@@ -1,0 +1,29 @@
+{
+  "status": "passed",
+  "host": "omp",
+  "version": "19.4.9",
+  "initial": {
+    "provider": "openai",
+    "model": "gpt-4.1"
+  },
+  "returned": {
+    "provider": "openai",
+    "model": "gpt-4.1"
+  },
+  "baselineRevision": 1,
+  "changedRevision": 3,
+  "effects": 1,
+  "journal": [
+    {
+      "model": "openai/gpt-4.1"
+    },
+    {
+      "model": "openai/gpt-4o",
+      "role": "default"
+    },
+    {
+      "model": "openai/gpt-4.1",
+      "role": "default"
+    }
+  ]
+}
