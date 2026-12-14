@@ -1,0 +1,96 @@
+{
+  "schemaVersion": "muxer-evidence/v1",
+  "manifest": {
+    "schemaVersion": "muxer-run/v2",
+    "runId": "9d365fd9-b2ab-4b7e-b7ee-970e2312a056",
+    "muxer": "tern",
+    "agent": "omp",
+    "target": "",
+    "createdAt": "2026-12-14T05:44:19.526Z",
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-06-recovery",
+    "operationId": "9d365fd9-b2ab-4b7e-b7ee-970e2312a056"
+  },
+  "signal": {
+    "schemaVersion": "muxer-completion/v2",
+    "runId": "9d365fd9-b2ab-4b7e-b7ee-970e2312a056",
+    "sequence": 1,
+    "state": "failed",
+    "source": "launcher",
+    "timestamp": "2026-12-14T05:44:19.620Z",
+    "detail": "Launch did not confirm a target; resource cleanup is pending."
+  },
+  "resources": {
+    "schemaVersion": "muxer-resources/v2",
+    "runId": "9d365fd9-b2ab-4b7e-b7ee-970e2312a056",
+    "observedAt": "2026-12-14T05:44:19.793Z",
+    "processes": [],
+    "shutdown": "unconfirmed"
+  },
+  "completions": [
+    {
+      "schemaVersion": "muxer-completion/v2",
+      "runId": "9d365fd9-b2ab-4b7e-b7ee-970e2312a056",
+      "sequence": 0,
+      "state": "starting",
+      "source": "launcher",
+      "timestamp": "2026-12-14T05:44:19.537Z"
+    },
+    {
+      "schemaVersion": "muxer-completion/v2",
+      "runId": "9d365fd9-b2ab-4b7e-b7ee-970e2312a056",
+      "sequence": 1,
+      "state": "failed",
+      "source": "launcher",
+      "timestamp": "2026-12-14T05:44:19.620Z",
+      "detail": "Launch did not confirm a target; resource cleanup is pending."
+    }
+  ],
+  "processes": [],
+  "selection": {
+    "schemaVersion": "muxer-selection/v1",
+    "runId": "9d365fd9-b2ab-4b7e-b7ee-970e2312a056",
+    "agent": "omp",
+    "selection": {
+      "requested": "inherit",
+      "source": "caller",
+      "caller": {
+        "agent": "omp",
+        "version": "19.4.9",
+        "session": "01a272e8-f952-7545-bcec-024e8492c575",
+        "instance": "f2ed74b5-9f40-40c7-83bb-d7764f608a14"
+      },
+      "native": {
+        "provider": "openai-codex",
+        "model": "gpt-6.1-sol"
+      },
+      "expected": {
+        "provider": "openai-codex",
+        "model": "gpt-6.1-sol"
+      },
+      "workerVersion": "19.4.9"
+    },
+    "callerState": {
+      "agent": "omp",
+      "version": "19.4.9",
+      "session": "01a272e8-f952-7545-bcec-024e8492c575",
+      "instance": "f2ed74b5-9f40-40c7-83bb-d7764f608a14",
+      "schemaVersion": "agent-model-state/v1",
+      "observed": {
+        "provider": "openai-codex",
+        "model": "gpt-6.1-sol"
+      },
+      "revision": 1,
+      "capturedAt": 1797227059514,
+      "channel": "live-extension"
+    }
+  },
+  "modelChecks": [
+    {
+      "schemaVersion": "muxer-model-check/v1",
+      "runId": "9d365fd9-b2ab-4b7e-b7ee-970e2312a056",
+      "stage": "failed",
+      "status": "recovery_required",
+      "reason": "Error: tern new: a session is already called `feature-worktree-phase-delegation-06-recovery`"
+    }
+  ]
+}
