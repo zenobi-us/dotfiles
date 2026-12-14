@@ -1,0 +1,36 @@
+{"argv":["mise","exec","--","bun","test","mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/runtime.test.ts","mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/selection-publication.test.ts"],"cwd":"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-06-recovery","source_commit":"40a24b62727272d924436eefda48ee5e1f9696d6","source_tree":"3caf281edc1a0e2fe6ffab97cfbfe73d2f40ca7c","exit_code":0}
+
+STDOUT
+bun test v1.4.4 (38afee6c8)
+
+STDERR
+
+mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/selection-publication.test.ts:
+(pass) startup handshake waits for complete exclusive publication [46.84ms]
+(pass) startup concurrent first publication has one winner and preserves its bytes [6.96ms]
+(pass) startup interrupted writes leave no final or temporary record; retained corruption is rejected [9.65ms]
+(pass) released handshake waits for complete exclusive publication [13.85ms]
+(pass) released concurrent first publication has one winner and preserves its bytes [5.42ms]
+(pass) released interrupted writes leave no final or temporary record; retained corruption is rejected [10.88ms]
+(pass) selection readers see absent or complete bytes and duplicate producers cannot replace them [8.83ms]
+
+mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/runtime.test.ts:
+(pass) session-bound runtime > rejects unknown versions and distinguishes scoped capabilities [0.19ms]
+(pass) session-bound runtime > missing identity, stale and future captures fail [0.35ms]
+(pass) session-bound runtime > same-cwd callers and parent metadata cannot overwrite or verify a worker [0.82ms]
+(pass) session-bound runtime > model switches emit revisions; same selection refreshes without false change [0.19ms]
+(pass) session-bound runtime > live delegation probe refreshes switched models and resolves native aliases separately [8.42ms]
+(pass) session-bound runtime > two live callers in the same directory have isolated transports [3.26ms]
+(pass) session-bound runtime > probe CLI reads the live host instead of inherited parent environment [58.46ms]
+(pass) version-scoped native channels > Claude 2.1.294 lifecycle captures switches without inventing a provider [0.35ms]
+(pass) version-scoped native channels > Claude hook persists lineage, isolates sessions and invalidates missing model input [3.71ms]
+(pass) version-scoped native channels > Codex capture and worker verification reject unsupported observations [0.41ms]
+(pass) version-scoped native channels > probe CLI reports unsupported Codex capture without using saved or inherited state [78.24ms]
+(pass) version-scoped native channels > Zot 0.4.20 ignores handshake defaults and captures model/session changes [0.47ms]
+(pass) version-scoped native channels > Zot entrypoint performs the native handshake and intercept response [49.24ms]
+(pass) version-scoped native channels > OMP and Pi use their distinct native extension APIs [99.41ms]
+
+ 21 pass
+ 0 fail
+ 168 expect() calls
+Ran 21 tests across 2 files. [800.00ms]

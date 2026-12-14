@@ -1,0 +1,59 @@
+[
+  {
+    "argv": [
+      "/home/zenobius/.omp/agent/bundles/developer/skills/git/worktree/scripts/write-view.ts",
+      "--repository",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "--id",
+      "worktree-phase-delegation-06-recovery",
+      "--kind",
+      "manifest",
+      "--input",
+      "/tmp/fix24-manifest.json"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "source_commit": "f9620aff122a721003519c083432338ece9162a7",
+    "source_tree": "301245c8fa72d3c5eb5eae38d5d778ae722b1259",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "View update can change only generated status fields.\n"
+  },
+  {
+    "argv": [
+      "/home/zenobius/.omp/agent/bundles/developer/skills/git/worktree/scripts/write-view.ts",
+      "--repository",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "--id",
+      "worktree-phase-delegation-06-recovery",
+      "--kind",
+      "manifest",
+      "--input",
+      "/tmp/fix24-manifest.json"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "source_commit": "f9620aff122a721003519c083432338ece9162a7",
+    "source_tree": "301245c8fa72d3c5eb5eae38d5d778ae722b1259",
+    "exit_code": 0,
+    "stdout": "{\"schemaVersion\":\"worktree-view-result/v1\",\"artifact\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/worktree-phase-delegation-06-recovery/manifest.yaml\",\"changed\":true,\"from\":\"worktree-workflow/v3\",\"to\":\"worktree-workflow/v3\",\"status\":\"completed\"}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/home/zenobius/.omp/agent/bundles/developer/skills/git/worktree/scripts/write-view.ts",
+      "--repository",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "--id",
+      "worktree-phase-delegation-06-recovery",
+      "--kind",
+      "latest-status",
+      "--input",
+      "/tmp/fix24-latest.json"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "source_commit": "f9620aff122a721003519c083432338ece9162a7",
+    "source_tree": "301245c8fa72d3c5eb5eae38d5d778ae722b1259",
+    "exit_code": 0,
+    "stdout": "{\"schemaVersion\":\"worktree-view-result/v1\",\"artifact\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/worktree-phase-delegation-06-recovery/projections/latest-status.yaml\",\"changed\":true,\"from\":\"worktree-latest-status/v2\",\"to\":\"worktree-latest-status/v2\",\"status\":\"completed\"}\n",
+    "stderr": ""
+  }
+]

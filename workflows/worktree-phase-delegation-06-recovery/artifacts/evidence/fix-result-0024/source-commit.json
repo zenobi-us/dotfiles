@@ -1,0 +1,23 @@
+{
+  "source_commit": "f9620aff122a721003519c083432338ece9162a7",
+  "source_tree": "301245c8fa72d3c5eb5eae38d5d778ae722b1259",
+  "subject": "fix(worktree): validate worktree-phase-delegation-06-recovery",
+  "parent": "40a24b62727272d924436eefda48ee5e1f9696d6",
+  "changed_files": [
+    "mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json",
+    "mise/conf.d/devtools-agent/bundles/agent-core/.claude-plugin/plugin.json",
+    "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/selection.ts",
+    "mise/conf.d/devtools-agent/bundles/developer/.claude-plugin/plugin.json",
+    "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/delivery-integration.test.ts",
+    "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/inspect.test.ts",
+    "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/phase-evidence.ts"
+  ],
+  "selected_source_files": [
+    "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/selection.ts",
+    "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/delivery-integration.test.ts",
+    "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/inspect.test.ts",
+    "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/phase-evidence.ts"
+  ],
+  "amendment_note": "Amend selected only the corrected authorization assertion. The tool also reported plugin catalog paths; the discrepancy was reported. No unrelated edits were discarded.",
+  "source_clean": true
+}

@@ -1,0 +1,206 @@
+[
+  {
+    "argv": [
+      "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+      "validate",
+      "--skill",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-06-recovery/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-06-recovery",
+    "source_commit": "f9620aff122a721003519c083432338ece9162a7",
+    "source_tree": "301245c8fa72d3c5eb5eae38d5d778ae722b1259",
+    "exit_code": 0,
+    "ref": "workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/fix-result-0024/verified-worktree-contracts.log",
+    "summary": "Owner contract manifest and definition discovery passed"
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "test",
+      "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/receipt-diagnostics.test.ts",
+      "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/recovery.test.ts"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-06-recovery",
+    "source_commit": "f9620aff122a721003519c083432338ece9162a7",
+    "source_tree": "301245c8fa72d3c5eb5eae38d5d778ae722b1259",
+    "exit_code": 0,
+    "ref": "workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/fix-result-0024/verified-receipt-recovery.log",
+    "summary": "48 pass;  0 fail;  184 expect() calls"
+  },
+  {
+    "argv": [
+      "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+      "validate",
+      "--skill",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-06-recovery/mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-06-recovery",
+    "source_commit": "f9620aff122a721003519c083432338ece9162a7",
+    "source_tree": "301245c8fa72d3c5eb5eae38d5d778ae722b1259",
+    "exit_code": 0,
+    "ref": "workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/fix-result-0024/verified-muxer-contracts.log",
+    "summary": "Owner contract manifest and definition discovery passed"
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "mise/conf.d/devtools-agent/bundles/developer/node_modules/typescript/bin/tsc",
+      "--noEmit",
+      "-p",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/fix-result-0011/tsconfig-production.json"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-06-recovery",
+    "source_commit": "f9620aff122a721003519c083432338ece9162a7",
+    "source_tree": "301245c8fa72d3c5eb5eae38d5d778ae722b1259",
+    "exit_code": 0,
+    "ref": "workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/fix-result-0024/verified-types.log",
+    "summary": "Scoped production TypeScript passed"
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "test",
+      "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/inspect.test.ts",
+      "--test-name-pattern",
+      "active .*worker|stopped .*worker|delegated .*evidence|phase evidence|retained v.*phase evidence"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-06-recovery",
+    "source_commit": "f9620aff122a721003519c083432338ece9162a7",
+    "source_tree": "301245c8fa72d3c5eb5eae38d5d778ae722b1259",
+    "exit_code": 0,
+    "ref": "workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/fix-result-0024/verified-history-readers.log",
+    "summary": "9 pass;  28 filtered out;  0 fail;  315 expect() calls"
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "test",
+      "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/runtime.test.ts",
+      "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/selection-publication.test.ts",
+      "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/selection-launch.test.ts"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-06-recovery",
+    "source_commit": "f9620aff122a721003519c083432338ece9162a7",
+    "source_tree": "301245c8fa72d3c5eb5eae38d5d778ae722b1259",
+    "exit_code": 0,
+    "ref": "workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/fix-result-0024/verified-model-owner.log",
+    "summary": "40 pass;  0 fail;  368 expect() calls"
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "test",
+      "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/coordination.test.ts",
+      "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/session-preparation.test.ts"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-06-recovery",
+    "source_commit": "f9620aff122a721003519c083432338ece9162a7",
+    "source_tree": "301245c8fa72d3c5eb5eae38d5d778ae722b1259",
+    "exit_code": 0,
+    "ref": "workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/fix-result-0024/verified-reader-callers.log",
+    "summary": "42 pass;  0 fail;  150 expect() calls"
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "test",
+      "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/delivery-integration.test.ts",
+      "--test-name-pattern",
+      "finish checkpoints retain"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-06-recovery",
+    "source_commit": "f9620aff122a721003519c083432338ece9162a7",
+    "source_tree": "301245c8fa72d3c5eb5eae38d5d778ae722b1259",
+    "exit_code": 0,
+    "ref": "workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/fix-result-0024/verified-removed-source.log",
+    "summary": "1 pass;  78 filtered out;  0 fail;  238 expect() calls"
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "test",
+      "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/delivery-integration.test.ts",
+      "--test-name-pattern",
+      "declared delegated"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-06-recovery",
+    "source_commit": "f9620aff122a721003519c083432338ece9162a7",
+    "source_tree": "301245c8fa72d3c5eb5eae38d5d778ae722b1259",
+    "exit_code": 0,
+    "ref": "workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/fix-result-0024/verified-required-fields.log",
+    "summary": "2 pass;  77 filtered out;  0 fail;  202 expect() calls"
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "test",
+      "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/delivery-integration.test.ts",
+      "--test-name-pattern",
+      "owning .* validation blocks"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-06-recovery",
+    "source_commit": "f9620aff122a721003519c083432338ece9162a7",
+    "source_tree": "301245c8fa72d3c5eb5eae38d5d778ae722b1259",
+    "exit_code": 0,
+    "ref": "workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/fix-result-0024/verified-owning-consumers.log",
+    "summary": "5 pass;  74 filtered out;  0 fail;  892 expect() calls"
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "test",
+      "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/delivery-integration.test.ts",
+      "--test-name-pattern",
+      "delegated submit|policy capture|generated v1 identity|owning start/result/inspection preserves|retained v3 results"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-06-recovery",
+    "source_commit": "f9620aff122a721003519c083432338ece9162a7",
+    "source_tree": "301245c8fa72d3c5eb5eae38d5d778ae722b1259",
+    "exit_code": 0,
+    "ref": "workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/fix-result-0024/verified-retained-delivery.log",
+    "summary": "8 pass;  71 filtered out;  0 fail;  180 expect() calls"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-06-recovery",
+      "status",
+      "--porcelain=v1",
+      "--untracked-files=all"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-06-recovery",
+    "source_commit": "f9620aff122a721003519c083432338ece9162a7",
+    "source_tree": "301245c8fa72d3c5eb5eae38d5d778ae722b1259",
+    "exit_code": 0,
+    "ref": "workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/fix-result-0024/verified-source-clean.log",
+    "summary": "Source clean"
+  }
+]

@@ -1,0 +1,451 @@
+[
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "mise/conf.d/devtools-agent/bundles/developer/node_modules/typescript/bin/tsc",
+      "--noEmit",
+      "-p",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/fix-result-0011/tsconfig-production.json"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-06-recovery",
+    "source_commit": "40a24b62727272d924436eefda48ee5e1f9696d6",
+    "source_tree": "3caf281edc1a0e2fe6ffab97cfbfe73d2f40ca7c",
+    "exit_code": 2,
+    "ref": "workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/fix-result-0024/initial-types.log",
+    "summary": "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/selection.ts(112,18): error TS2352: Conversion of type '{ [x: string]: {}; }' to type 'ModelCheck' may be a mistake because neither type sufficiently overlaps with the other. If this was intentional, convert the expression to 'unknown' first.\n  Type '{ [x: string]: {}; }' is missing the following properties from type 'ModelCheck': schemaVersion, runId, stage, status"
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "test",
+      "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/delivery-integration.test.ts",
+      "--test-name-pattern",
+      "owning .* validation blocks"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-06-recovery",
+    "source_commit": "40a24b62727272d924436eefda48ee5e1f9696d6",
+    "source_tree": "3caf281edc1a0e2fe6ffab97cfbfe73d2f40ca7c",
+    "exit_code": 0,
+    "ref": "workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/fix-result-0024/initial-owning-consumers.log",
+    "summary": "\n 5 pass\n 74 filtered out\n 0 fail\n 892 expect() calls\nRan 5 tests across 1 file. [53.18s]"
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "test",
+      "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/runtime.test.ts",
+      "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/selection-publication.test.ts"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-06-recovery",
+    "source_commit": "40a24b62727272d924436eefda48ee5e1f9696d6",
+    "source_tree": "3caf281edc1a0e2fe6ffab97cfbfe73d2f40ca7c",
+    "exit_code": 0,
+    "ref": "workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/fix-result-0024/precommit-model-owner.log",
+    "summary": "(pass) version-scoped native channels > OMP and Pi use their distinct native extension APIs [99.41ms]\n\n 21 pass\n 0 fail\n 168 expect() calls\nRan 21 tests across 2 files. [800.00ms]"
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "mise/conf.d/devtools-agent/bundles/developer/node_modules/typescript/bin/tsc",
+      "--noEmit",
+      "-p",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/fix-result-0011/tsconfig-production.json"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-06-recovery",
+    "source_commit": "40a24b62727272d924436eefda48ee5e1f9696d6",
+    "source_tree": "3caf281edc1a0e2fe6ffab97cfbfe73d2f40ca7c",
+    "exit_code": 0,
+    "ref": "workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/fix-result-0024/precommit-types.log",
+    "summary": ""
+  },
+  {
+    "argv": [
+      "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+      "validate",
+      "--skill",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-06-recovery/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-06-recovery",
+    "source_commit": "46ac4f89d83c8835468240f9733def1838f3a18a",
+    "source_tree": "5384cb30885da9362f7130805ce2bc14668c6bf1",
+    "exit_code": 0,
+    "ref": "workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/fix-result-0024/final-contracts.log",
+    "summary": "      \"reference\": \"file:references/contracts/view-upgrade.md\",\n      \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-06-recovery/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/contracts/view-upgrade.md\",\n      \"content\": \"# Mutable view upgrade\\n\\nThis procedure applies only to generated `manifest.yaml` and `projections/latest-status.yaml` in the resolved workflow. It is not authority to mutate a workflow.\\n\\n1. Validate the exact source contract and path with `scripts/view-contracts.ts`. Bind `manifest.yaml` to the `worktree-workflow` family and `projections/latest-status.yaml` to `worktree-latest-status`, for both current and historical versions. Swapped families fail before conversion or mutation, including public bulk upgrades.\\n2. For `worktree-workflow/v2` to `worktree-workflow/v3`, rename the scalar key `schema` to `schemaVersion` and change its value. For `worktree-latest-status/v1` to `worktree-latest-status/v2`, apply the same field change.\\n3. Preserve every other YAML node, unknown property, comment and authored value. Compare canonical YAML after normalizing only the contract key/value. Reject aliases, explicit tags and numeric values that cannot be represented safely.\\n4. Validate the destination and the requested generated-field update before replacing bytes through the shared safe-upgrade operation. All writers must honor its sibling lock.\\n\\nNo unversioned detector is declared. Unknown or conflicting identifiers fail. Events, receipts, reviews, snapshots and hash-linked history are immutable and have no upgrade path. Read them through their explicit historical readers. Rejected requests leave source bytes unchanged.\\n\\n## Initiative boundary\\n\\nCurrent manifests require `initiative: null` or a nonempty initiative ID containing letters, digits, dots, underscores or hyphens. Historical v2 validation retains its original semantics. Conversion requires an explicit valid initiative. Missing or invalid historical membership needs an owner decision; the converter never invents membership or writes a supposedly lossless upgrade.\\n\"\n    }\n  ]\n}"
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "test",
+      "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/receipt-diagnostics.test.ts",
+      "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/recovery.test.ts"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-06-recovery",
+    "source_commit": "46ac4f89d83c8835468240f9733def1838f3a18a",
+    "source_tree": "5384cb30885da9362f7130805ce2bc14668c6bf1",
+    "exit_code": 0,
+    "ref": "workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/fix-result-0024/final-receipt-recovery.log",
+    "summary": "(pass) a delivered finish result reconciles without another mutation [0.50ms]\n\n 48 pass\n 0 fail\n 184 expect() calls\nRan 48 tests across 2 files. [355.00ms]"
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "mise/conf.d/devtools-agent/bundles/developer/node_modules/typescript/bin/tsc",
+      "--noEmit",
+      "-p",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/fix-result-0011/tsconfig-production.json"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-06-recovery",
+    "source_commit": "46ac4f89d83c8835468240f9733def1838f3a18a",
+    "source_tree": "5384cb30885da9362f7130805ce2bc14668c6bf1",
+    "exit_code": 0,
+    "ref": "workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/fix-result-0024/final-types.log",
+    "summary": ""
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "test",
+      "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/inspect.test.ts",
+      "--test-name-pattern",
+      "active .*worker|stopped .*worker|delegated .*evidence|phase evidence|retained v.*phase evidence"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-06-recovery",
+    "source_commit": "46ac4f89d83c8835468240f9733def1838f3a18a",
+    "source_tree": "5384cb30885da9362f7130805ce2bc14668c6bf1",
+    "exit_code": 0,
+    "ref": "workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/fix-result-0024/final-history-readers.log",
+    "summary": "\n 9 pass\n 28 filtered out\n 0 fail\n 315 expect() calls\nRan 9 tests across 1 file. [9.87s]"
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "test",
+      "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/runtime.test.ts",
+      "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/selection-publication.test.ts",
+      "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/selection-launch.test.ts"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-06-recovery",
+    "source_commit": "46ac4f89d83c8835468240f9733def1838f3a18a",
+    "source_tree": "5384cb30885da9362f7130805ce2bc14668c6bf1",
+    "exit_code": 0,
+    "ref": "workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/fix-result-0024/final-model-owner.log",
+    "summary": "(pass) version-scoped native channels > OMP and Pi use their distinct native extension APIs [80.38ms]\n\n 40 pass\n 0 fail\n 368 expect() calls\nRan 40 tests across 3 files. [10.95s]"
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "test",
+      "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/coordination.test.ts",
+      "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/session-preparation.test.ts"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-06-recovery",
+    "source_commit": "46ac4f89d83c8835468240f9733def1838f3a18a",
+    "source_tree": "5384cb30885da9362f7130805ce2bc14668c6bf1",
+    "exit_code": 0,
+    "ref": "workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/fix-result-0024/final-reader-callers.log",
+    "summary": "(pass) a current goal event with an incomplete envelope cannot establish a reservation [196.64ms]\n\n 42 pass\n 0 fail\n 150 expect() calls\nRan 42 tests across 2 files. [13.35s]"
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "test",
+      "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/delivery-integration.test.ts",
+      "--test-name-pattern",
+      "finish checkpoints retain"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-06-recovery",
+    "source_commit": "46ac4f89d83c8835468240f9733def1838f3a18a",
+    "source_tree": "5384cb30885da9362f7130805ce2bc14668c6bf1",
+    "exit_code": 1,
+    "ref": "workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/fix-result-0024/final-removed-source.log",
+    "summary": "\n 0 pass\n 78 filtered out\n 1 fail\n 33 expect() calls\nRan 1 test across 1 file. [16.75s]"
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "test",
+      "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/delivery-integration.test.ts",
+      "--test-name-pattern",
+      "declared delegated"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-06-recovery",
+    "source_commit": "46ac4f89d83c8835468240f9733def1838f3a18a",
+    "source_tree": "5384cb30885da9362f7130805ce2bc14668c6bf1",
+    "exit_code": 0,
+    "ref": "workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/fix-result-0024/final-required-fields.log",
+    "summary": "\n 2 pass\n 77 filtered out\n 0 fail\n 202 expect() calls\nRan 2 tests across 1 file. [52.91s]"
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "test",
+      "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/delivery-integration.test.ts",
+      "--test-name-pattern",
+      "owning .* validation blocks|delegated submit|policy capture|generated v1 identity|owning start/result/inspection preserves|retained v3 results"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-06-recovery",
+    "source_commit": "46ac4f89d83c8835468240f9733def1838f3a18a",
+    "source_tree": "5384cb30885da9362f7130805ce2bc14668c6bf1",
+    "exit_code": 0,
+    "ref": "workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/fix-result-0024/final-owning-consumers.log",
+    "summary": "\n 13 pass\n 66 filtered out\n 0 fail\n 1072 expect() calls\nRan 13 tests across 1 file. [131.05s]"
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "test",
+      "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/delivery-integration.test.ts",
+      "--test-name-pattern",
+      "finish checkpoints retain"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-06-recovery",
+    "source_commit": "46ac4f89d83c8835468240f9733def1838f3a18a",
+    "source_tree": "5384cb30885da9362f7130805ce2bc14668c6bf1",
+    "exit_code": 0,
+    "ref": "workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/fix-result-0024/corrected-finish-assertion.log",
+    "summary": "\n 1 pass\n 78 filtered out\n 0 fail\n 238 expect() calls\nRan 1 test across 1 file. [27.13s]"
+  },
+  {
+    "argv": [
+      "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+      "validate",
+      "--skill",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-06-recovery/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-06-recovery",
+    "source_commit": "f9620aff122a721003519c083432338ece9162a7",
+    "source_tree": "301245c8fa72d3c5eb5eae38d5d778ae722b1259",
+    "exit_code": 0,
+    "ref": "workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/fix-result-0024/verified-worktree-contracts.log",
+    "summary": "      \"reference\": \"file:references/contracts/view-upgrade.md\",\n      \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-06-recovery/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/contracts/view-upgrade.md\",\n      \"content\": \"# Mutable view upgrade\\n\\nThis procedure applies only to generated `manifest.yaml` and `projections/latest-status.yaml` in the resolved workflow. It is not authority to mutate a workflow.\\n\\n1. Validate the exact source contract and path with `scripts/view-contracts.ts`. Bind `manifest.yaml` to the `worktree-workflow` family and `projections/latest-status.yaml` to `worktree-latest-status`, for both current and historical versions. Swapped families fail before conversion or mutation, including public bulk upgrades.\\n2. For `worktree-workflow/v2` to `worktree-workflow/v3`, rename the scalar key `schema` to `schemaVersion` and change its value. For `worktree-latest-status/v1` to `worktree-latest-status/v2`, apply the same field change.\\n3. Preserve every other YAML node, unknown property, comment and authored value. Compare canonical YAML after normalizing only the contract key/value. Reject aliases, explicit tags and numeric values that cannot be represented safely.\\n4. Validate the destination and the requested generated-field update before replacing bytes through the shared safe-upgrade operation. All writers must honor its sibling lock.\\n\\nNo unversioned detector is declared. Unknown or conflicting identifiers fail. Events, receipts, reviews, snapshots and hash-linked history are immutable and have no upgrade path. Read them through their explicit historical readers. Rejected requests leave source bytes unchanged.\\n\\n## Initiative boundary\\n\\nCurrent manifests require `initiative: null` or a nonempty initiative ID containing letters, digits, dots, underscores or hyphens. Historical v2 validation retains its original semantics. Conversion requires an explicit valid initiative. Missing or invalid historical membership needs an owner decision; the converter never invents membership or writes a supposedly lossless upgrade.\\n\"\n    }\n  ]\n}"
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "test",
+      "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/receipt-diagnostics.test.ts",
+      "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/recovery.test.ts"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-06-recovery",
+    "source_commit": "f9620aff122a721003519c083432338ece9162a7",
+    "source_tree": "301245c8fa72d3c5eb5eae38d5d778ae722b1259",
+    "exit_code": 0,
+    "ref": "workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/fix-result-0024/verified-receipt-recovery.log",
+    "summary": "(pass) a delivered finish result reconciles without another mutation [0.06ms]\n\n 48 pass\n 0 fail\n 184 expect() calls\nRan 48 tests across 2 files. [265.00ms]"
+  },
+  {
+    "argv": [
+      "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+      "validate",
+      "--skill",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-06-recovery/mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-06-recovery",
+    "source_commit": "f9620aff122a721003519c083432338ece9162a7",
+    "source_tree": "301245c8fa72d3c5eb5eae38d5d778ae722b1259",
+    "exit_code": 0,
+    "ref": "workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/fix-result-0024/verified-muxer-contracts.log",
+    "summary": "      \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-06-recovery/mise/conf.d/devtools-agent/bundles/agent-core/skills/result-delivery/references/contracts/delivery-v2.json\",\n      \"content\": \"{\\n  \\\"$schema\\\": \\\"http://json-schema.org/draft-07/schema#\\\",\\n  \\\"title\\\": \\\"result-delivery/v2\\\",\\n  \\\"description\\\": \\\"Current transport. Domain payloads remain owned and validated by their domain.\\\",\\n  \\\"type\\\": \\\"object\\\",\\n  \\\"required\\\": [\\n    \\\"schemaVersion\\\",\\n    \\\"kind\\\"\\n  ],\\n  \\\"not\\\": {\\n    \\\"required\\\": [\\n      \\\"schema\\\"\\n    ]\\n  },\\n  \\\"properties\\\": {\\n    \\\"schemaVersion\\\": {\\n      \\\"const\\\": \\\"result-delivery/v2\\\"\\n    },\\n    \\\"kind\\\": {\\n      \\\"enum\\\": [\\n        \\\"context\\\",\\n        \\\"result\\\",\\n        \\\"reference\\\",\\n        \\\"acknowledgement\\\"\\n      ]\\n    },\\n    \\\"runId\\\": {\\n      \\\"type\\\": \\\"string\\\",\\n      \\\"minLength\\\": 1,\\n      \\\"pattern\\\": \\\"^[^\\\\\\\\u0000-\\\\\\\\u001f\\\\\\\\u007f]*$\\\",\\n      \\\"not\\\": { \\\"pattern\\\": \\\"^\\\\\\\\s*$\\\" }\\n    },\\n    \\\"operationId\\\": {\\n      \\\"type\\\": \\\"string\\\",\\n      \\\"minLength\\\": 1,\\n      \\\"pattern\\\": \\\"^[^\\\\\\\\u0000-\\\\\\\\u001f\\\\\\\\u007f]*$\\\",\\n      \\\"not\\\": { \\\"pattern\\\": \\\"^\\\\\\\\s*$\\\" }\\n    },\\n    \\\"audience\\\": {\\n      \\\"enum\\\": [\\n        \\\"human\\\",\\n        \\\"machine\\\",\\n        \\\"agent\\\"\\n      ]\\n    },\\n    \\\"mode\\\": {\\n      \\\"enum\\\": [\\n        \\\"human\\\",\\n        \\\"json\\\",\\n        \\\"artifact-reference\\\"\\n      ]\\n    },\\n    \\\"target\\\": {\\n      \\\"type\\\": \\\"object\\\",\\n      \\\"required\\\": [\\n        \\\"path\\\",\\n        \\\"ref\\\",\\n        \\\"schema\\\"\\n      ],\\n      \\\"properties\\\": {\\n        \\\"path\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"pattern\\\": \\\"^/\\\"\\n        },\\n        \\\"ref\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"minLength\\\": 1,\\n          \\\"pattern\\\": \\\"^[^\\\\\\\\u0000-\\\\\\\\u001f\\\\\\\\u007f]*$\\\",\\n          \\\"not\\\": { \\\"pattern\\\": \\\"^\\\\\\\\s*$\\\" }\\n        },\\n        \\\"schema\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"minLength\\\": 1,\\n          \\\"pattern\\\": \\\"^[^\\\\\\\\u0000-\\\\\\\\u001f\\\\\\\\u007f]*$\\\",\\n          \\\"not\\\": { \\\"pattern\\\": \\\"^\\\\\\\\s*$\\\" }\\n        }\\n      },\\n      \\\"additionalProperties\\\": false\\n    },\\n    \\\"sha256\\\": {\\n      \\\"type\\\": \\\"string\\\",\\n      \\\"pattern\\\": \\\"^[a-f0-9]{64}$\\\"\\n    },\\n    \\\"ref\\\": {\\n      \\\"type\\\": \\\"string\\\",\\n      \\\"minLength\\\": 1,\\n      \\\"pattern\\\": \\\"^[^\\\\\\\\u0000-\\\\\\\\u001f\\\\\\\\u007f]*$\\\",\\n      \\\"not\\\": { \\\"pattern\\\": \\\"^\\\\\\\\s*$\\\" }\\n    },\\n    \\\"resultSchema\\\": {\\n      \\\"type\\\": \\\"string\\\",\\n      \\\"minLength\\\": 1,\\n      \\\"pattern\\\": \\\"^[^\\\\\\\\u0000-\\\\\\\\u001f\\\\\\\\u007f]*$\\\",\\n      \\\"not\\\": { \\\"pattern\\\": \\\"^\\\\\\\\s*$\\\" }\\n    },\\n    \\\"result\\\": {\\n      \\\"type\\\": \\\"object\\\"\\n    }\\n  },\\n  \\\"additionalProperties\\\": false,\\n  \\\"oneOf\\\": [\\n    {\\n      \\\"properties\\\": {\\n        \\\"kind\\\": {\\n          \\\"const\\\": \\\"context\\\"\\n        }\\n      },\\n      \\\"required\\\": [\\n        \\\"audience\\\",\\n        \\\"mode\\\"\\n      ],\\n      \\\"oneOf\\\": [\\n        {\\n          \\\"properties\\\": {\\n            \\\"audience\\\": {\\n              \\\"const\\\": \\\"human\\\"\\n            },\\n            \\\"mode\\\": {\\n              \\\"const\\\": \\\"human\\\"\\n            }\\n          }\\n        },\\n        {\\n          \\\"properties\\\": {\\n            \\\"audience\\\": {\\n              \\\"const\\\": \\\"machine\\\"\\n            },\\n            \\\"mode\\\": {\\n              \\\"const\\\": \\\"json\\\"\\n            }\\n          }\\n        },\\n        {\\n          \\\"properties\\\": {\\n            \\\"audience\\\": {\\n              \\\"const\\\": \\\"agent\\\"\\n            },\\n            \\\"mode\\\": {\\n              \\\"const\\\": \\\"artifact-reference\\\"\\n            }\\n          },\\n          \\\"required\\\": [\\n            \\\"runId\\\",\\n            \\\"operationId\\\",\\n            \\\"target\\\"\\n          ]\\n        }\\n      ]\\n    },\\n    {\\n      \\\"properties\\\": {\\n        \\\"kind\\\": {\\n          \\\"const\\\": \\\"result\\\"\\n        }\\n      },\\n      \\\"required\\\": [\\n        \\\"runId\\\",\\n        \\\"operationId\\\",\\n        \\\"sha256\\\",\\n        \\\"ref\\\",\\n        \\\"resultSchema\\\",\\n        \\\"result\\\"\\n      ]\\n    },\\n    {\\n      \\\"properties\\\": {\\n        \\\"kind\\\": {\\n          \\\"enum\\\": [\\n            \\\"reference\\\",\\n            \\\"acknowledgement\\\"\\n          ]\\n        }\\n      },\\n      \\\"required\\\": [\\n        \\\"runId\\\",\\n        \\\"operationId\\\",\\n        \\\"sha256\\\",\\n        \\\"ref\\\",\\n        \\\"resultSchema\\\"\\n      ]\\n    }\\n  ]\\n}\\n\"\n    }\n  },\n  \"procedures\": []\n}"
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "mise/conf.d/devtools-agent/bundles/developer/node_modules/typescript/bin/tsc",
+      "--noEmit",
+      "-p",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/fix-result-0011/tsconfig-production.json"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-06-recovery",
+    "source_commit": "f9620aff122a721003519c083432338ece9162a7",
+    "source_tree": "301245c8fa72d3c5eb5eae38d5d778ae722b1259",
+    "exit_code": 0,
+    "ref": "workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/fix-result-0024/verified-types.log",
+    "summary": ""
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "test",
+      "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/inspect.test.ts",
+      "--test-name-pattern",
+      "active .*worker|stopped .*worker|delegated .*evidence|phase evidence|retained v.*phase evidence"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-06-recovery",
+    "source_commit": "f9620aff122a721003519c083432338ece9162a7",
+    "source_tree": "301245c8fa72d3c5eb5eae38d5d778ae722b1259",
+    "exit_code": 0,
+    "ref": "workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/fix-result-0024/verified-history-readers.log",
+    "summary": "\n 9 pass\n 28 filtered out\n 0 fail\n 315 expect() calls\nRan 9 tests across 1 file. [6.25s]"
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "test",
+      "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/runtime.test.ts",
+      "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/selection-publication.test.ts",
+      "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/selection-launch.test.ts"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-06-recovery",
+    "source_commit": "f9620aff122a721003519c083432338ece9162a7",
+    "source_tree": "301245c8fa72d3c5eb5eae38d5d778ae722b1259",
+    "exit_code": 0,
+    "ref": "workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/fix-result-0024/verified-model-owner.log",
+    "summary": "(pass) version-scoped native channels > OMP and Pi use their distinct native extension APIs [58.14ms]\n\n 40 pass\n 0 fail\n 368 expect() calls\nRan 40 tests across 3 files. [6.88s]"
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "test",
+      "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/coordination.test.ts",
+      "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/session-preparation.test.ts"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-06-recovery",
+    "source_commit": "f9620aff122a721003519c083432338ece9162a7",
+    "source_tree": "301245c8fa72d3c5eb5eae38d5d778ae722b1259",
+    "exit_code": 0,
+    "ref": "workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/fix-result-0024/verified-reader-callers.log",
+    "summary": "(pass) a current goal event with an incomplete envelope cannot establish a reservation [108.26ms]\n\n 42 pass\n 0 fail\n 150 expect() calls\nRan 42 tests across 2 files. [8.09s]"
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "test",
+      "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/delivery-integration.test.ts",
+      "--test-name-pattern",
+      "finish checkpoints retain"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-06-recovery",
+    "source_commit": "f9620aff122a721003519c083432338ece9162a7",
+    "source_tree": "301245c8fa72d3c5eb5eae38d5d778ae722b1259",
+    "exit_code": 0,
+    "ref": "workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/fix-result-0024/verified-removed-source.log",
+    "summary": "\n 1 pass\n 78 filtered out\n 0 fail\n 238 expect() calls\nRan 1 test across 1 file. [30.11s]"
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "test",
+      "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/delivery-integration.test.ts",
+      "--test-name-pattern",
+      "declared delegated"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-06-recovery",
+    "source_commit": "f9620aff122a721003519c083432338ece9162a7",
+    "source_tree": "301245c8fa72d3c5eb5eae38d5d778ae722b1259",
+    "exit_code": 0,
+    "ref": "workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/fix-result-0024/verified-required-fields.log",
+    "summary": "\n 2 pass\n 77 filtered out\n 0 fail\n 202 expect() calls\nRan 2 tests across 1 file. [31.19s]"
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "test",
+      "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/delivery-integration.test.ts",
+      "--test-name-pattern",
+      "owning .* validation blocks"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-06-recovery",
+    "source_commit": "f9620aff122a721003519c083432338ece9162a7",
+    "source_tree": "301245c8fa72d3c5eb5eae38d5d778ae722b1259",
+    "exit_code": 0,
+    "ref": "workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/fix-result-0024/verified-owning-consumers.log",
+    "summary": "\n 5 pass\n 74 filtered out\n 0 fail\n 892 expect() calls\nRan 5 tests across 1 file. [52.58s]"
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "test",
+      "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/delivery-integration.test.ts",
+      "--test-name-pattern",
+      "delegated submit|policy capture|generated v1 identity|owning start/result/inspection preserves|retained v3 results"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-06-recovery",
+    "source_commit": "f9620aff122a721003519c083432338ece9162a7",
+    "source_tree": "301245c8fa72d3c5eb5eae38d5d778ae722b1259",
+    "exit_code": 0,
+    "ref": "workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/fix-result-0024/verified-retained-delivery.log",
+    "summary": "\n 8 pass\n 71 filtered out\n 0 fail\n 180 expect() calls\nRan 8 tests across 1 file. [81.39s]"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-06-recovery",
+      "status",
+      "--porcelain=v1",
+      "--untracked-files=all"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-06-recovery",
+    "source_commit": "f9620aff122a721003519c083432338ece9162a7",
+    "source_tree": "301245c8fa72d3c5eb5eae38d5d778ae722b1259",
+    "exit_code": 0,
+    "ref": "workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/fix-result-0024/verified-source-clean.log",
+    "summary": ""
+  }
+]

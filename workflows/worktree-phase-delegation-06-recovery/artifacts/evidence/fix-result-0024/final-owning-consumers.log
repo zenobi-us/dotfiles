@@ -1,0 +1,27 @@
+{"argv":["mise","exec","--","bun","test","mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/delivery-integration.test.ts","--test-name-pattern","owning .* validation blocks|delegated submit|policy capture|generated v1 identity|owning start/result/inspection preserves|retained v3 results"],"cwd":"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-06-recovery","source_commit":"46ac4f89d83c8835468240f9733def1838f3a18a","source_tree":"5384cb30885da9362f7130805ce2bc14668c6bf1","exit_code":0}
+
+STDOUT
+bun test v1.4.4 (38afee6c8)
+
+STDERR
+
+mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/delivery-integration.test.ts:
+(pass) generated v1 identity requires a retained phase-start and its assigned live handoff [6017.97ms]
+(pass) owning start/result/inspection preserves v2 history and recovers without replay [6364.70ms]
+(pass) owning start/result/inspection preserves v3 history and recovers without replay [6293.28ms]
+(pass) owning start/result/inspection preserves v4 history and recovers without replay [7751.30ms]
+(pass) retained v3 results preserve large historical outcomes but cannot authorize a fresh v3 phase [9645.97ms]
+(pass) delegated submit delivers once and requires separate shutdown before parent completion [10445.06ms]
+(pass) declared delegated submit required fields cannot bypass parent publication or shutdown [26637.57ms]
+(pass) policy capture keeps full instructions and live caller identity in an immutable artifact [4488.64ms]
+(pass) owning policy validation blocks actual history and next publication [9379.41ms]
+(pass) owning check validation blocks actual history and next publication [10513.81ms]
+(pass) owning state validation blocks actual history and next publication [11740.68ms]
+(pass) owning authorization validation blocks actual history and next publication [10954.80ms]
+(pass) owning capture validation blocks actual history and next publication [10244.84ms]
+
+ 13 pass
+ 66 filtered out
+ 0 fail
+ 1072 expect() calls
+Ran 13 tests across 1 file. [131.05s]

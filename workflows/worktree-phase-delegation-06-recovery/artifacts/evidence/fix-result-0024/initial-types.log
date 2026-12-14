@@ -1,0 +1,7 @@
+{"argv":["mise","exec","--","bun","mise/conf.d/devtools-agent/bundles/developer/node_modules/typescript/bin/tsc","--noEmit","-p","/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/fix-result-0011/tsconfig-production.json"],"cwd":"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-06-recovery","source_commit":"40a24b62727272d924436eefda48ee5e1f9696d6","source_tree":"3caf281edc1a0e2fe6ffab97cfbfe73d2f40ca7c","exit_code":2}
+
+STDOUT
+mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/selection.ts(112,18): error TS2352: Conversion of type '{ [x: string]: {}; }' to type 'ModelCheck' may be a mistake because neither type sufficiently overlaps with the other. If this was intentional, convert the expression to 'unknown' first.
+  Type '{ [x: string]: {}; }' is missing the following properties from type 'ModelCheck': schemaVersion, runId, stage, status
+
+STDERR

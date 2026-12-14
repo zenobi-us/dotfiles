@@ -1,0 +1,16 @@
+{"argv":["mise","exec","--","bun","test","mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/delivery-integration.test.ts","--test-name-pattern","declared delegated"],"cwd":"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-06-recovery","source_commit":"46ac4f89d83c8835468240f9733def1838f3a18a","source_tree":"5384cb30885da9362f7130805ce2bc14668c6bf1","exit_code":0}
+
+STDOUT
+bun test v1.4.4 (38afee6c8)
+
+STDERR
+
+mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/delivery-integration.test.ts:
+(pass) declared delegated submit required fields cannot bypass parent publication or shutdown [29056.52ms]
+(pass) declared delegated finish required fields cannot bypass parent publication or shutdown [23152.11ms]
+
+ 2 pass
+ 77 filtered out
+ 0 fail
+ 202 expect() calls
+Ran 2 tests across 1 file. [52.91s]

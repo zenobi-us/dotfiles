@@ -1,0 +1,19 @@
+{"argv":["mise","exec","--","bun","test","mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/delivery-integration.test.ts","--test-name-pattern","owning .* validation blocks"],"cwd":"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-06-recovery","source_commit":"40a24b62727272d924436eefda48ee5e1f9696d6","source_tree":"3caf281edc1a0e2fe6ffab97cfbfe73d2f40ca7c","exit_code":0}
+
+STDOUT
+bun test v1.4.4 (38afee6c8)
+
+STDERR
+
+mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/delivery-integration.test.ts:
+(pass) owning policy validation blocks actual history and next publication [9839.63ms]
+(pass) owning check validation blocks actual history and next publication [8096.26ms]
+(pass) owning state validation blocks actual history and next publication [9757.07ms]
+(pass) owning authorization validation blocks actual history and next publication [11234.43ms]
+(pass) owning capture validation blocks actual history and next publication [13838.61ms]
+
+ 5 pass
+ 74 filtered out
+ 0 fail
+ 892 expect() calls
+Ran 5 tests across 1 file. [53.18s]

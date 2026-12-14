@@ -1,0 +1,28 @@
+{"argv":["mise","exec","--","bun","test","mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/delivery-integration.test.ts","--test-name-pattern","finish checkpoints retain"],"cwd":"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-06-recovery","source_commit":"46ac4f89d83c8835468240f9733def1838f3a18a","source_tree":"5384cb30885da9362f7130805ce2bc14668c6bf1","exit_code":1}
+
+STDOUT
+bun test v1.4.4 (38afee6c8)
+
+STDERR
+
+mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/delivery-integration.test.ts:
+1371 |       schemaVersion: "worktree-finish-authorization/v1", workflow_id: "TASK-1", phase_start: "finish-start",
+1372 |       source: a.source, repository_common_dir: common, allow_source_removal: true, authorization: "Fixture authorization", ...patch,
+1373 |     });
+1374 |     const changedStart = { ...startReceipt, finish_authorization_ref: changed.ref, inputs: [a.policy, changed] };
+1375 |     await expect(generateReceipt(final, { ...outcome, finish_authorization_ref: changed.ref, inputs: [a.policy, changed, a.worker] },
+1376 |       f.repository, f.workflow, checkpointReceipt, execute, handoff, [checkpointReceipt, pushedReceipt, changedStart])).rejects.toThrow("authorization does not match");
+                                                                                                                                       ^
+error: expect(received).toThrow(expected)
+
+Expected substring: "authorization does not match"
+Received message: "Invalid finish authorization: data/allow_source_removal must be equal to constant"
+
+      at <anonymous> (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-06-recovery/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/delivery-integration.test.ts:1376:129)
+(fail) finish checkpoints retain final capacity and authorize exact removed-source child delivery [16099.64ms]
+
+ 0 pass
+ 78 filtered out
+ 1 fail
+ 33 expect() calls
+Ran 1 test across 1 file. [16.75s]

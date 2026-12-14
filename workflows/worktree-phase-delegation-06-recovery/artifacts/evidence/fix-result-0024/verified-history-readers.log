@@ -1,0 +1,23 @@
+{"argv":["mise","exec","--","bun","test","mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/inspect.test.ts","--test-name-pattern","active .*worker|stopped .*worker|delegated .*evidence|phase evidence|retained v.*phase evidence"],"cwd":"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-06-recovery","source_commit":"f9620aff122a721003519c083432338ece9162a7","source_tree":"301245c8fa72d3c5eb5eae38d5d778ae722b1259","exit_code":0}
+
+STDOUT
+bun test v1.4.4 (38afee6c8)
+
+STDERR
+
+mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/inspect.test.ts:
+(pass) observes an active submit worker outside the source cwd by run identity [89.45ms]
+(pass) observes an active finish worker outside the source cwd by run identity [52.59ms]
+(pass) history rejects missing or changed delegated submit evidence without rewriting receipts [2674.04ms]
+(pass) history rejects missing or changed delegated finish evidence without rewriting receipts [2563.59ms]
+(pass) stopped prior submit worker cannot clear a different active workspace owner [66.59ms]
+(pass) stopped prior finish worker cannot clear a different active workspace owner [76.38ms]
+(pass) retained v1 phase evidence keeps its historical bytes and recovery semantics [95.79ms]
+(pass) retained v2 phase evidence keeps its historical bytes and recovery semantics [149.27ms]
+(pass) retained v3 phase evidence keeps its historical bytes and recovery semantics [92.78ms]
+
+ 9 pass
+ 28 filtered out
+ 0 fail
+ 315 expect() calls
+Ran 9 tests across 1 file. [6.25s]

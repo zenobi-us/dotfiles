@@ -1,0 +1,57 @@
+{"argv":["mise","exec","--","bun","test","mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/runtime.test.ts","mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/selection-publication.test.ts","mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/selection-launch.test.ts"],"cwd":"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-06-recovery","source_commit":"f9620aff122a721003519c083432338ece9162a7","source_tree":"301245c8fa72d3c5eb5eae38d5d778ae722b1259","exit_code":0}
+
+STDOUT
+bun test v1.4.4 (38afee6c8)
+
+STDERR
+
+mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/selection-launch.test.ts:
+(pass) native API fixture observes omp child argv and startup on herdr [471.37ms]
+(pass) native API fixture observes pi child argv and startup on herdr [409.05ms]
+(pass) native API fixture observes omp child argv and startup on herdr-app [229.91ms]
+(pass) native API fixture observes pi child argv and startup on herdr-app [266.69ms]
+(pass) native API fixture observes omp child argv and startup on tern [665.32ms]
+(pass) native API fixture observes pi child argv and startup on tern [571.40ms]
+(pass) native API fixture observes omp child argv and startup on tmux [551.01ms]
+(pass) native API fixture observes pi child argv and startup on tmux [504.85ms]
+(pass) native API fixture observes omp child argv and startup on zellij [574.57ms]
+(pass) native API fixture observes pi child argv and startup on zellij [628.96ms]
+(pass) omp change recovery prevents later tool effects and retains earlier effects [257.84ms]
+(pass) omp roundtrip recovery prevents later tool effects and retains earlier effects [271.71ms]
+(pass) pi change recovery prevents later tool effects and retains earlier effects [219.62ms]
+(pass) pi roundtrip recovery prevents later tool effects and retains earlier effects [252.25ms]
+(pass) complete fixture publication accepts empty content and duplicate publications [3.74ms]
+(pass) startup mismatch retains expected and observed identities without phase effects [337.43ms]
+(pass) malformed, absent runtime, unsupported and cross-agent inherited selections allocate nothing [8.95ms]
+(pass) native adapters preserve their own delimiters and supported provider arguments [1.44ms]
+(pass) failed launches retain immutable selection evidence after prompt cleanup [123.85ms]
+
+mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/selection-publication.test.ts:
+(pass) startup handshake waits for complete exclusive publication [19.54ms]
+(pass) startup concurrent first publication has one winner and preserves its bytes [4.15ms]
+(pass) startup interrupted writes leave no final or temporary record; retained corruption is rejected [8.51ms]
+(pass) released handshake waits for complete exclusive publication [15.84ms]
+(pass) released concurrent first publication has one winner and preserves its bytes [8.07ms]
+(pass) released interrupted writes leave no final or temporary record; retained corruption is rejected [7.35ms]
+(pass) selection readers see absent or complete bytes and duplicate producers cannot replace them [5.51ms]
+
+mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/runtime.test.ts:
+(pass) session-bound runtime > rejects unknown versions and distinguishes scoped capabilities [0.24ms]
+(pass) session-bound runtime > missing identity, stale and future captures fail [0.45ms]
+(pass) session-bound runtime > same-cwd callers and parent metadata cannot overwrite or verify a worker [0.92ms]
+(pass) session-bound runtime > model switches emit revisions; same selection refreshes without false change [0.64ms]
+(pass) session-bound runtime > live delegation probe refreshes switched models and resolves native aliases separately [4.41ms]
+(pass) session-bound runtime > two live callers in the same directory have isolated transports [2.03ms]
+(pass) session-bound runtime > probe CLI reads the live host instead of inherited parent environment [37.67ms]
+(pass) version-scoped native channels > Claude 2.1.294 lifecycle captures switches without inventing a provider [0.30ms]
+(pass) version-scoped native channels > Claude hook persists lineage, isolates sessions and invalidates missing model input [1.53ms]
+(pass) version-scoped native channels > Codex capture and worker verification reject unsupported observations [0.32ms]
+(pass) version-scoped native channels > probe CLI reports unsupported Codex capture without using saved or inherited state [40.39ms]
+(pass) version-scoped native channels > Zot 0.4.20 ignores handshake defaults and captures model/session changes [0.47ms]
+(pass) version-scoped native channels > Zot entrypoint performs the native handshake and intercept response [36.95ms]
+(pass) version-scoped native channels > OMP and Pi use their distinct native extension APIs [58.14ms]
+
+ 40 pass
+ 0 fail
+ 368 expect() calls
+Ran 40 tests across 3 files. [6.88s]

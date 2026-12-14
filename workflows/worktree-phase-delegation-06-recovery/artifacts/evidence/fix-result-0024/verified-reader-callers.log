@@ -1,0 +1,57 @@
+{"argv":["mise","exec","--","bun","test","mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/coordination.test.ts","mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/session-preparation.test.ts"],"cwd":"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-06-recovery","source_commit":"f9620aff122a721003519c083432338ece9162a7","source_tree":"301245c8fa72d3c5eb5eae38d5d778ae722b1259","exit_code":0}
+
+STDOUT
+bun test v1.4.4 (38afee6c8)
+
+STDERR
+
+mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/session-preparation.test.ts:
+(pass) changed acceptance criteria require a new confirmation even when prompt summaries are unchanged [2.97ms]
+(pass) cancelling the changed handoff never returns an approved request [0.37ms]
+(pass) unrelated record edits do not interrupt confirmation [0.33ms]
+(pass) changes while waiting for idle invalidate approval before dispatch [0.43ms]
+(pass) review artifact changes, source changes and route changes all invalidate workflow approval [2.12ms]
+(pass) failed revalidation cannot return an approved request [0.28ms]
+(pass) planning reads current canonical records without inspecting unrelated workflows [265.61ms]
+
+mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/coordination.test.ts:
+(pass) reports another initiative's owner, actual Git paths, and explicit hard prerequisite without treating overlap as a lock [358.06ms]
+(pass) missing proposed or active scope remains unknown, including claimed tickets without receipts [151.94ms]
+(pass) declared scope and directory boundaries remain separate from compatibility and blockers [117.20ms]
+(pass) inventories reservations from other goal journals and retains unverified reconciliation [131.61ms]
+(pass) releases a reconciled completed reservation only after validated parent completion [201.16ms]
+(pass) releases a reconciled failed reservation only after validated parent completion [371.71ms]
+(pass) releases a reconciled blocked reservation only after validated parent completion [178.84ms]
+(pass) broken goal parent chains and unavailable worktree inventory are visible errors [111.30ms]
+(pass) canonical entrypoint and JSON CLI do not change source, index, or receipt bytes [2082.24ms]
+(pass) rejects traversal and glob scope rather than claiming compatibility [54.24ms]
+(pass) Jira's mirror gives complete cross-initiative inventory until a blocker is not in the mirror [159.05ms]
+(pass) observed Git paths never hide missing planned scope [224.28ms]
+(pass) the proposed ticket exposes its own outstanding reservation before launch [159.38ms]
+(pass) completed archives without source workspaces do not require remote finish verification or block unrelated starts [115.99ms]
+(pass) completed retained workspaces remain visible as cleanup-only without becoming compatibility blockers [140.94ms]
+(pass) completed integration candidates remain visible when their source workspaces are absent [111.41ms]
+(pass) a reservation held only in another verified linked checkout prevents a duplicate canonical-ticket dispatch [165.25ms]
+(pass) byte-identical copied journals count once and inconsistent linked event copies stay ambiguous [306.24ms]
+(pass) linked-checkout-only phase receipts contribute their actual workspace owner and Git scope [230.64ms]
+(pass) an independent damaged workflow remains a scoped assessment issue rather than a direct prerequisite blocker [126.55ms]
+(pass) inconsistent linked ticket copies remain explicit and cannot clear a direct prerequisite [177.46ms]
+(pass) coordination reports an unrelated malformed ticket while ordinary snapshots remain strict [116.64ms]
+(pass) a malformed direct blocker remains unresolved in partial coordination inventory [82.57ms]
+(pass) a malformed proposed ticket fails explicitly instead of becoming an empty compatible inventory [82.35ms]
+(pass) a malformed prerequisite copy cannot be cleared by a completed record in another checkout [170.73ms]
+(pass) coordination never invokes remote publication checks or repository history scans for stale archived copies [166.81ms]
+(pass) coordination envelope observations never claim fully validated workflow history [82.92ms]
+(pass) unpublished drift summaries preserve retrieval references and digests without duplicating full tickets [162.61ms]
+(pass) valid-looking wrong-source envelopes cannot clear the proposed ticket's reconciled reservation [213.08ms]
+(pass) a linked owner of the proposed ticket remains visible without a goal reservation or receipt [153.01ms]
+(pass) another stream's envelope-only reconciliation stays observable without triggering full verification [127.30ms]
+(pass) noncanonical journal kinds remain visible and cannot reconcile reservations [112.50ms]
+(pass) v1 goal reservations remain visible without journal rewrites [105.88ms]
+(pass) v2 goal reservations remain visible without journal rewrites [98.64ms]
+(pass) a current goal event with an incomplete envelope cannot establish a reservation [108.26ms]
+
+ 42 pass
+ 0 fail
+ 150 expect() calls
+Ran 42 tests across 2 files. [8.09s]

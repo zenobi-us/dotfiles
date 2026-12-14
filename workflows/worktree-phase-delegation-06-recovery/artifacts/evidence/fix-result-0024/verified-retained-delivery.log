@@ -1,0 +1,22 @@
+{"argv":["mise","exec","--","bun","test","mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/delivery-integration.test.ts","--test-name-pattern","delegated submit|policy capture|generated v1 identity|owning start/result/inspection preserves|retained v3 results"],"cwd":"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-06-recovery","source_commit":"f9620aff122a721003519c083432338ece9162a7","source_tree":"301245c8fa72d3c5eb5eae38d5d778ae722b1259","exit_code":0}
+
+STDOUT
+bun test v1.4.4 (38afee6c8)
+
+STDERR
+
+mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/delivery-integration.test.ts:
+(pass) generated v1 identity requires a retained phase-start and its assigned live handoff [3435.12ms]
+(pass) owning start/result/inspection preserves v2 history and recovers without replay [24245.76ms]
+(pass) owning start/result/inspection preserves v3 history and recovers without replay [4012.57ms]
+(pass) owning start/result/inspection preserves v4 history and recovers without replay [4518.24ms]
+(pass) retained v3 results preserve large historical outcomes but cannot authorize a fresh v3 phase [13065.36ms]
+(pass) delegated submit delivers once and requires separate shutdown before parent completion [16181.74ms]
+(pass) declared delegated submit required fields cannot bypass parent publication or shutdown [12460.06ms]
+(pass) policy capture keeps full instructions and live caller identity in an immutable artifact [3080.69ms]
+
+ 8 pass
+ 71 filtered out
+ 0 fail
+ 180 expect() calls
+Ran 8 tests across 1 file. [81.39s]

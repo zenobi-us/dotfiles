@@ -1,0 +1,63 @@
+{"argv":["mise","exec","--","bun","test","mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/receipt-diagnostics.test.ts","mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/recovery.test.ts"],"cwd":"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-06-recovery","source_commit":"46ac4f89d83c8835468240f9733def1838f3a18a","source_tree":"5384cb30885da9362f7130805ce2bc14668c6bf1","exit_code":0}
+
+STDOUT
+bun test v1.4.4 (38afee6c8)
+
+STDERR
+
+mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/receipt-diagnostics.test.ts:
+(pass) rejects a completion that changes the child's source_commit [0.70ms]
+(pass) rejects a completion that changes the child's source_tree [0.04ms]
+(pass) rejects a completion that changes the child's source_branch [0.02ms]
+(pass) preserves explicit legacy reconciliation as a diagnostic, not new v2 authority [0.09ms]
+(pass) requires existing workflow parents and causal timestamps [0.13ms]
+(pass) binds child results to the matching ticket and launch phase [0.11ms]
+(pass) squash approval permits its changed source but requires an explicit exact fresh start child [1.54ms]
+(pass) squash markers cannot authorize ordinary approvals, roots, or review source transitions [0.16ms]
+(pass) delegated submit preserves matching start, result and completion [0.34ms]
+(pass) delegated finish preserves matching start, result and completion [0.27ms]
+
+mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/recovery.test.ts:
+(pass) canonical untouched tracker states allow a new start without takeover [0.97ms]
+(pass) progress-only aliases do not authorize an initial workflow action [0.18ms]
+(pass) claimed, implemented, and merged tracker states never prove phase completion [0.70ms]
+(pass) tracker-only history leaves an unclaimed ticket available without takeover approval [0.21ms]
+(pass) source history and workspaces require inspection without inventing implementation receipts [0.18ms]
+(pass) inspection failures block a new start and retain the specific error [0.14ms]
+(pass) an active owner and unresolved blockers override tracker-only history [0.16ms]
+(pass) interrupted start preserves work and requires scoped approval for unknown ownership [0.12ms]
+(pass) child results reconcile their phase instead of repeating work or claiming success [0.33ms]
+(pass) a blocked review without a verdict reconciles before any retry [0.86ms]
+(pass) a failed review without a verdict reconciles before any retry [0.10ms]
+(pass) interrupted review retries in a fresh session [0.34ms]
+(pass) review success needs a readable source-bound artifact and clean current source [0.35ms]
+(pass) current failure offers fix but source changes after either verdict require review [0.64ms]
+(pass) ownership approvals preserve the current failed review decision and inputs [0.10ms]
+(pass) review ownership approvals are not unusable review results [0.32ms]
+(pass) interrupted fix takes over only traceable findings and preserves dirty source [0.33ms]
+(pass) missing source does not erase history or block finish reconciliation [0.31ms]
+(pass) completed tracker state reconciles finish until terminal evidence is verified [0.09ms]
+(pass) submission recovery observes existing publication rather than repeating push [0.11ms]
+(pass) detached and different source branches cannot authorize review or finish [0.17ms]
+(pass) unloaded, wrong-ticket, and unknown tracker states cannot start a fresh phase [0.13ms]
+(pass) review child with missing evidence retries without inventing a successful completion [0.11ms]
+(pass) start lifecycle completion requires an actual successful product result before review [0.22ms]
+(pass) dirty interrupted review remains a review recovery but must obtain clean source first [0.40ms]
+(pass) failed child results are reconciled as failures, never promoted to a next-phase success [0.08ms]
+(pass) legacy phase suffixes and lifecycle aliases keep the interrupted phase [0.32ms]
+(pass) missing child permits a failed parent envelope but never claims successful work [0.10ms]
+(pass) verified submission leaves publication recovery only with a current successful review [0.17ms]
+(pass) branch-only candidates require inspection while ambiguous workspaces block selection [0.09ms]
+(pass) failed or missing-result review cannot become a successful next phase from a copied verdict [0.11ms]
+(pass) a review completion that repeats the verdict still uses the result receipt's artifact [0.11ms]
+(pass) squash recovery starts a new implementation epoch after old SUCCESS [0.31ms]
+(pass) squash recovery starts a new implementation epoch after old FAILURE [0.10ms]
+(pass) fresh implementation after squash recovery does not reuse retired findings [0.51ms]
+(pass) squash recovery preserves blocker, ownership, availability, and clean-source gates [0.76ms]
+(pass) a delivered submit result reconciles without another mutation [0.14ms]
+(pass) a delivered finish result reconciles without another mutation [0.50ms]
+
+ 48 pass
+ 0 fail
+ 184 expect() calls
+Ran 48 tests across 2 files. [355.00ms]

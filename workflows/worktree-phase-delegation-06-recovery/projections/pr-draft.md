@@ -1,9 +1,9 @@
 ---
-receipt_id: fix-result-0018
+receipt_id: fix-result-0024
 schemaVersion: worktree-pr-draft/v1
-source_commit: 40a24b62727272d924436eefda48ee5e1f9696d6
-source_tree: 3caf281edc1a0e2fe6ffab97cfbfe73d2f40ca7c
-title: Delegated recovery evidence fix
+source_commit: f9620aff122a721003519c083432338ece9162a7
+source_tree: 301245c8fa72d3c5eb5eae38d5d778ae722b1259
+title: Delegated recovery artifact validation fix
 type: Concept
 workflow_id: worktree-phase-delegation-06-recovery
 ---
@@ -111,3 +111,40 @@ None within the scoped findings. Unrelated workflows and ownership remain unchan
 Independent review returned FAILURE for `40a24b62727272d924436eefda48ee5e1f9696d6`. Standards has two Medium blocking findings, STD-5 and STD-6, and one Low nonblocking heuristic. Spec has no findings. The prior blocking findings are resolved.
 
 [Immutable review](../artifacts/reviews/review-review-result-0021.md), [review result](../events/review-result-0021.yaml), and [parent completion](../events/review-complete-0022.yaml) retain the source and validation evidence. Parent verification passed 48 tests. Review delivery is acknowledged and worker shutdown is confirmed. Source remains clean. No merge or push ran. A fresh fix must address STD-5 and STD-6 before another review.
+
+## Fix result fix-result-0024
+
+This fresh fix consumes review-result-0021 and review-complete-0022. It resolves STD-5 and STD-6 only. STD-H1 remains a nonblocking heuristic outside this fix.
+
+### Current source
+- Commit: `f9620aff122a721003519c083432338ece9162a7`
+- Tree: `301245c8fa72d3c5eb5eae38d5d778ae722b1259`
+- Branch: feature/worktree-phase-delegation-06-recovery; base: master.
+
+### Current implementation
+- Compile the owning launch-policy and finish-authorization definitions before interpreting artifact fields. Reject mixed, unknown, and missing explicit identities.
+- Reuse the muxer owner's model-check validator for both live checks and retained worker snapshots. It validates the owning check/state definitions and existing runtime bindings.
+- Require a valid captured_at calendar timestamp. Compare capture with the matching phase start and durable worker observation. Do not use the current clock to invent historical launch evidence.
+- Keep the shared history/publication boundary, retained v1-v3 bytes, unmarked parent finish handling, authorization/checkpoint guards, and earlier STD-3, STD-4, and SPEC-3 fixes.
+
+### Current validation
+155 focused tests and 2,529 assertions passed after the final source edit and commit. Scoped production TypeScript and both worktree/muxer owner contract checks passed. The source-clean check found no staged, unstaged, or untracked files. No whole suite ran.
+
+The new cases use actual loadTicketWorkflow, recoveryDecision, and next publication. They reject mixed/unknown/missing policy, authorization, check, and state identities; invalid owning content; missing/malformed/calendar-invalid/after-start/after-result captures; and a policy captured after its worker boundary. Valid prelaunch controls and retained-version byte-preservation controls pass. The old review probe's BUG-acceptance assertions are not acceptance evidence.
+
+- [Result](../events/fix-result-0024.yaml)
+- [Snapshot](../artifacts/snapshots/pr-draft-fix-result-0024.md)
+- [Exact commands and results](../artifacts/evidence/fix-result-0024/validation-results.json)
+- [All attempts](../artifacts/evidence/fix-result-0024/validation-attempts.json)
+- [Consumed review](../artifacts/reviews/review-review-result-0021.md)
+
+### Current limits and ownership
+LSP could not locate TypeScript. Static caller tracing and the scoped compiler supplied source checks. Initial checks found a TypeScript assertion error and an old authorization-message assertion; both corrections passed final checks. The commit amendment selected one assertion but also reported plugin catalog paths. The discrepancy was reported; no unrelated edits were discarded.
+
+The state is FIXED, not REVIEW_PASSED. The retained FAILURE covers the old source. The parent owns receipt validation, acknowledgement, worker shutdown, completion 0025, and any later review. No merge, rebase, push, finish, ticket completion, source cleanup, or review launch ran.
+
+
+
+## Parent completion fix-complete-0025
+
+Parent validation passed 91 receipt, recovery, model-owner and history tests on the exact clean fixed source. Artifact checksums match the authoritative result. Delivery is acknowledged, the owned fixer pane is closed, and process shutdown is confirmed. [Completion receipt](../events/fix-complete-0025.yaml). A fresh independent review is required.
