@@ -148,3 +148,9 @@ The state is FIXED, not REVIEW_PASSED. The retained FAILURE covers the old sourc
 ## Parent completion fix-complete-0025
 
 Parent validation passed 91 receipt, recovery, model-owner and history tests on the exact clean fixed source. Artifact checksums match the authoritative result. Delivery is acknowledged, the owned fixer pane is closed, and process shutdown is confirmed. [Completion receipt](../events/fix-complete-0025.yaml). A fresh independent review is required.
+
+## Review result review-result-0027
+
+Independent review returned FAILURE for `f9620aff122a721003519c083432338ece9162a7`. Standards has STD-7, a Medium blocking removed-source authorization bypass, and nonblocking STD-H1. Spec has no findings. STD-5 and STD-6 are resolved.
+
+[Immutable review](../artifacts/reviews/review-review-result-0027.md), [review result](../events/review-result-0027.yaml), and [parent completion](../events/review-complete-0028.yaml) retain the source and validation evidence. Parent verification passed 48 tests. Delivery is acknowledged and reviewer shutdown is confirmed. Source remains clean. No merge or push ran. A fresh fix must address STD-7 before another review.

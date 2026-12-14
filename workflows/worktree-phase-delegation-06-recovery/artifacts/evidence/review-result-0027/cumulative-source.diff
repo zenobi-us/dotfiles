@@ -1,0 +1,752 @@
+diff --git a/mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json b/mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json
+index cfb4e422..8237f05a 100644
+--- a/mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json
++++ b/mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json
+@@ -8,7 +8,7 @@
+       "name": "agent-core",
+       "source": "./agent-core",
+       "description": "Superpowers, skill management, and shell environment for pi",
+-      "version": "0.1.62"
++      "version": "0.1.63"
+     },
+     {
+       "name": "creator",
+@@ -20,7 +20,7 @@
+       "name": "developer",
+       "source": "./developer",
+       "description": "Code writing, git workflow, testing, and language/quality experts",
+-      "version": "0.2.105"
++      "version": "0.2.112"
+     },
+     {
+       "name": "matt-pocock",
+diff --git a/mise/conf.d/devtools-agent/bundles/agent-core/.claude-plugin/plugin.json b/mise/conf.d/devtools-agent/bundles/agent-core/.claude-plugin/plugin.json
+index 66dd3be1..4009af22 100644
+--- a/mise/conf.d/devtools-agent/bundles/agent-core/.claude-plugin/plugin.json
++++ b/mise/conf.d/devtools-agent/bundles/agent-core/.claude-plugin/plugin.json
+@@ -1,7 +1,7 @@
+ {
+   "name": "agent-core",
+   "description": "Superpowers, skill management, and shell environment for pi",
+-  "version": "0.1.62",
++  "version": "0.1.63",
+   "commands": "./prompts/",
+   "skills": [
+     "./skills/documents/",
+diff --git a/mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/selection.ts b/mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/selection.ts
+index 22a587f4..922b7e54 100644
+--- a/mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/selection.ts
++++ b/mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/selection.ts
+@@ -5,6 +5,14 @@ import { runSignalPath, writeRunSignal } from "../signals.ts";
+ import { publishFile, readRecord } from "../records.ts";
+ import { probeRuntime, type LiveRuntime, type ProbeResult } from "./live.ts";
+ import { assertBound, capabilities, nonempty, sameModel, verifyWorker, type Agent, type ModelIdentity, type ModelState, type NativeSelection, type SessionIdentity } from "./model-state.ts";
++import { Ajv } from "../../../../schema-validator.ts";
++import checkDefinition from "../../references/contracts/muxer-model-check-v1.json";
++import stateDefinition from "../../references/contracts/agent-model-state-v1.json";
++
++const { $schema: _stateDialect, ...stateSchema } = stateDefinition;
++const modelAjv = new Ajv({ allErrors: true, ownProperties: true, strict: false });
++modelAjv.addSchema(stateSchema, "agent-model-state-v1.json");
++const validModelCheck = modelAjv.compile<ModelCheck>(checkDefinition);
+ 
+ export interface LaunchSelection {
+   requested: string | NativeSelection;
+@@ -96,13 +104,14 @@ export async function readCheck(runId: string, stage: ModelCheck["stage"]): Prom
+   let value: unknown;
+   try { value = await readRecord(selectionPath(runId, stage)); }
+   catch (error) { if ((error as NodeJS.ErrnoException).code === "ENOENT") return undefined; throw error; }
+-  const record = value as ModelCheck;
+-  if (!record || record.schemaVersion !== "muxer-model-check/v1" || record.runId !== runId || record.stage !== stage ||
+-    !["accepted", "recovery_required"].includes(record.status) || Object.keys(record).some(key => !["schemaVersion", "runId", "stage", "status", "state", "reason"].includes(key))) throw new Error("Invalid model check record");
++  validateModelCheck(value, runId, stage);
++  return value;
++}
++export function validateModelCheck(value: unknown, runId: string, stage: ModelCheck["stage"]): asserts value is ModelCheck {
++  if (!validModelCheck(value)) throw new Error(`Invalid model check record: ${modelAjv.errorsText(validModelCheck.errors)}`);
++  const record = value;
++  if (record.runId !== runId || record.stage !== stage) throw new Error("Model check does not match its run and stage");
+   if (record.state) assertBound(record.state, record.state, record.state.capturedAt);
+-  if (record.status === "accepted" && !record.state) throw new Error("Accepted check requires worker evidence");
+-  if (record.status === "recovery_required") nonempty(record.reason, "recovery reason");
+-  return record;
+ }
+ async function waitCheck(runId: string, stage: ModelCheck["stage"], timeoutMs: number): Promise<ModelCheck> {
+   const directory = dirname(selectionPath(runId));
+diff --git a/mise/conf.d/devtools-agent/bundles/developer/.claude-plugin/plugin.json b/mise/conf.d/devtools-agent/bundles/developer/.claude-plugin/plugin.json
+index a9d89282..c934fb26 100644
+--- a/mise/conf.d/devtools-agent/bundles/developer/.claude-plugin/plugin.json
++++ b/mise/conf.d/devtools-agent/bundles/developer/.claude-plugin/plugin.json
+@@ -1,7 +1,7 @@
+ {
+   "name": "developer",
+   "description": "Code writing, git workflow, testing, and language/quality experts",
+-  "version": "0.2.105",
++  "version": "0.2.112",
+   "skills": [
+     "./skills/atlassian/",
+     "./skills/better-auth/",
+diff --git a/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/contracts.json b/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/contracts.json
+index d158fb53..8a0911a1 100644
+--- a/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/contracts.json
++++ b/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/contracts.json
+@@ -1,6 +1,9 @@
+ {
+   "schemaVersion": "skill-contract-manifest/v1",
+   "produces": [
++    "worktree-launch-policy/v1",
++    "worktree-finish-authorization/v1",
++    "worktree-delegated-phase/v1",
+     "worktree-receipt/v4",
+     "worktree-receipt/v3",
+     "worktree-receipt/v1",
+@@ -18,6 +21,11 @@
+     "worktree-squash-recovery-plan/v1"
+   ],
+   "accepts": [
++    "worktree-launch-policy/v1",
++    "worktree-finish-authorization/v1",
++    "worktree-delegated-phase/v1",
++    "muxer-model-check/v1",
++    "muxer-resources/v2",
+     "worktree-config/v1",
+     "worktree-receipt/v4",
+     "worktree-receipt/v3",
+@@ -45,6 +53,11 @@
+     "worktree-squash-recovery-approval/v1"
+   ],
+   "contracts": {
++    "worktree-launch-policy/v1": "file:references/contracts/launch-policy-v1.json",
++    "worktree-finish-authorization/v1": "file:references/contracts/finish-authorization-v1.json",
++    "worktree-delegated-phase/v1": "file:references/contracts/delegated-phase-v1.json",
++    "muxer-model-check/v1": "file:../../../../agent-core/skills/muxer-subagents/references/contracts/muxer-model-check-v1.json",
++    "muxer-resources/v2": "file:../../../../agent-core/skills/muxer-subagents/references/contracts/muxer-resources-v2.json",
+     "worktree-config/v1": "file:references/contracts/config-v1.json",
+     "worktree-receipt/v1": "file:references/contracts/receipt-v1.json",
+     "worktree-receipt/v2": "file:references/contracts/receipt-v2.json",
+diff --git a/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/contracts/delegated-phase-v1.json b/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/contracts/delegated-phase-v1.json
+new file mode 100644
+index 00000000..f7cdaccd
+--- /dev/null
++++ b/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/contracts/delegated-phase-v1.json
+@@ -0,0 +1,18 @@
++{
++  "$schema": "https://json-schema.org/draft/2020-12/schema",
++  "$id": "worktree-delegated-phase/v1",
++  "type": "object",
++  "required": ["schemaVersion", "delegation_contract", "run_id", "operation_id", "launch_policy_ref", "worker_model_ref"],
++  "properties": {
++    "schemaVersion": {"const": "worktree-receipt/v4"},
++    "delegation_contract": {"const": "worktree-delegated-phase/v1"},
++    "run_id": {"type": "string", "minLength": 1},
++    "operation_id": {"type": "string", "minLength": 1},
++    "launch_policy_ref": {"type": "string", "minLength": 1},
++    "worker_model_ref": {"type": "string", "minLength": 1},
++    "finish_authorization_ref": {"type": "string", "minLength": 1},
++    "source_removed": {"type": "boolean"}
++  },
++  "x-owner-validator": "scripts/phase-evidence.ts",
++  "x-compatibility": "Versioned extension of bounded v4 worker results, not a replacement receipt identity. Submit and finish results bind their matching start; finish permits same-attempt checkpoint ancestors. Checkpoints use parent-event and do not consume final delivery. Parent completion binds result source/status and separately retains confirmed worker shutdown. Historical unmarked parent finish records retain their existing semantics."
++}
+diff --git a/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/contracts/finish-authorization-v1.json b/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/contracts/finish-authorization-v1.json
+new file mode 100644
+index 00000000..e665f5f1
+--- /dev/null
++++ b/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/contracts/finish-authorization-v1.json
+@@ -0,0 +1,19 @@
++{
++  "$schema": "https://json-schema.org/draft/2020-12/schema",
++  "$id": "worktree-finish-authorization/v1",
++  "type": "object",
++  "required": ["schemaVersion", "workflow_id", "phase_start", "source", "repository_common_dir", "allow_source_removal", "authorization"],
++  "properties": {
++    "schemaVersion": {"const": "worktree-finish-authorization/v1"},
++    "workflow_id": {"type": "string", "minLength": 1},
++    "phase_start": {"type": "string", "minLength": 1},
++    "source": {"type": "object", "required": ["worktree", "branch", "base_branch", "commit", "tree"]},
++    "repository_common_dir": {"type": "string", "minLength": 1},
++    "allow_source_removal": {"const": true},
++    "authorization": {"type": "string", "minLength": 1}
++  },
++  "not": {"required": ["schema"]},
++  "additionalProperties": false,
++  "x-owner-validator": "scripts/phase-evidence.ts",
++  "x-compatibility": "Immutable explicit authorization. The finish start binds its exact bytes before source removal. Child delivery also requires a same-worker checkpoint chain, verified frozen Git objects, the same physical Git common directory, and durable publication/completion/removal evidence. It does not authorize cleanup or waive busy-process guards."
++}
+diff --git a/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/contracts/launch-policy-v1.json b/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/contracts/launch-policy-v1.json
+new file mode 100644
+index 00000000..a439a389
+--- /dev/null
++++ b/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/contracts/launch-policy-v1.json
+@@ -0,0 +1,22 @@
++{
++  "$schema": "https://json-schema.org/draft/2020-12/schema",
++  "$id": "worktree-launch-policy/v1",
++  "type": "object",
++  "required": ["schemaVersion", "workflow_id", "phase", "phase_start", "captured_at", "config", "caller", "requested_selector", "selected_agent", "native_target", "expected_model", "instructions"],
++  "properties": {
++    "schemaVersion": {"const": "worktree-launch-policy/v1"},
++    "workflow_id": {"type": "string", "minLength": 1},
++    "phase": {"enum": ["start", "review", "fix", "submit", "finish"]},
++    "phase_start": {"type": "string", "minLength": 1},
++    "captured_at": {"type": "string", "format": "date-time"},
++    "config": {"type": "object", "required": ["ref", "present", "sha256"], "properties": {"ref": {"type": "string"}, "present": {"type": "boolean"}, "sha256": {"type": ["string", "null"]}}},
++    "caller": {"type": "object", "required": ["agent", "version", "session", "instance"]},
++    "selected_agent": {"type": "string", "minLength": 1},
++    "native_target": {"type": "object", "required": ["model"]},
++    "expected_model": {"type": "object", "required": ["model", "provider"]},
++    "instructions": {"type": "string"}
++  },
++  "not": {"required": ["schema"]},
++  "x-owner-validator": "scripts/phase-evidence.ts",
++  "x-compatibility": "Immutable artifact. Retain complete effective instructions and actual caller activation. Observed worker identity belongs to a separate muxer-model-check/v1 artifact. Receipts retain only checksum-bound metadata. Do not convert historical receipts or snapshots."
++}
+diff --git a/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/capture-policy.ts b/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/capture-policy.ts
+new file mode 100755
+index 00000000..bf6a33f2
+--- /dev/null
++++ b/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/capture-policy.ts
+@@ -0,0 +1,51 @@
++#!/usr/bin/env -S mise x -- bun --install=fallback
++import { Crust } from "@crustjs/core@^0.0.19";
++import { helpPlugin } from "@crustjs/plugins@^0.1.2";
++import { mkdir } from "node:fs/promises";
++import { join } from "node:path";
++import { isDeepStrictEqual } from "node:util";
++import { resolveContextRecord, resolveSharedContext } from "../../../../../agent-core/skills/shared-context/scripts/shared-context/lib";
++import { publishImmutableFile } from "../../../../../agent-core/skills/result-delivery/scripts/delivery";
++import { preflightSelection } from "../../../../../agent-core/skills/muxer-subagents/scripts/runtime/selection";
++import type { Agent } from "../../../../../agent-core/skills/muxer-subagents/scripts/runtime/model-state";
++import { inspectPolicy, POLICY_PHASES, type PolicyPhase } from "./policy";
++import { artifactMetadata } from "./phase-evidence";
++
++new Crust("capture-worktree-policy").flags({
++  repository: { type: "string", required: true },
++  id: { type: "string", required: true },
++  receipt: { type: "string", required: true },
++  phase: { type: "string", required: true },
++  agent: { type: "string", required: true },
++  selection: { type: "string", required: true },
++}).run(async ({ flags }) => {
++  try {
++    if (![flags.id, flags.receipt].every(value => /^[A-Za-z0-9][A-Za-z0-9._-]*$/.test(value)) || !POLICY_PHASES.includes(flags.phase as PolicyPhase)) throw new Error("Invalid workflow, receipt or phase");
++    const execute = async (command: string, args: string[]) => {
++      const child = Bun.spawnSync([command, ...args], { stdout: "pipe", stderr: "pipe" });
++      return { code: child.exitCode, stdout: new TextDecoder().decode(child.stdout) };
++    };
++    const { selection, callerState } = await preflightSelection(await Bun.file(flags.selection).json(), flags.agent as Agent);
++    const policy = await inspectPolicy(flags.repository, flags.agent, execute, { model: callerState.observed.model, ...(callerState.observed.provider ? { provider: callerState.observed.provider } : {}) });
++    const phase = policy.phases.find(row => row.phase === flags.phase)!;
++    const target = selection.requested === "inherit" ? selection.expected : selection.native;
++    if (!isDeepStrictEqual(phase.requested, selection.requested) || phase.provenance !== selection.source
++      || phase.selection?.model !== target.model || phase.selection?.provider !== target.provider) throw new Error("Launch selection differs from resolved phase policy");
++    const context = await resolveSharedContext(execute, flags.repository);
++    if (!context || context.error) throw new Error(context?.error ?? "Cannot resolve publication repository");
++    const workflow = await resolveContextRecord(context, { kind: "workflow", id: flags.id });
++    if (!workflow.path || !workflow.ref) throw new Error("Cannot resolve workflow");
++    const name = `launch-policy-${flags.receipt}.json`;
++    const bytes = Buffer.from(JSON.stringify({ schemaVersion: "worktree-launch-policy/v1", workflow_id: flags.id, phase: flags.phase, phase_start: flags.receipt, captured_at: new Date().toISOString(),
++      config: policy.config, caller: selection.caller, caller_state: callerState, requested_selector: selection.requested,
++      selection_source: selection.source, selected_agent: flags.agent, native_target: selection.native,
++      expected_model: selection.expected, worker_version: selection.workerVersion, instructions: phase.instructions }, null, 2) + "\n");
++    const directory = join(workflow.path, "artifacts/snapshots");
++    await mkdir(directory, { recursive: true });
++    if (!await publishImmutableFile(join(directory, name), bytes.toString("utf8"))) throw new Error("Launch-policy snapshot already exists");
++    console.log(JSON.stringify(artifactMetadata(`${workflow.ref}/artifacts/snapshots/${name}`, bytes)));
++  } catch (error) {
++    console.error(error instanceof Error ? error.message : String(error));
++    process.exitCode = 1;
++  }
++}).use(helpPlugin()).execute();
+diff --git a/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/inspection.ts b/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/inspection.ts
+index 30df1c27..5269c099 100644
+--- a/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/inspection.ts
++++ b/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/inspection.ts
+@@ -39,6 +39,22 @@ export async function inspectWorkflow(context: SharedAgentContext, ticket: Ticke
+   const token = new RegExp(`(?:^|[/_.-])${workflowId.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?:$|[/_.-])`, "i");
+   const candidates = inspection.worktrees.filter(row => latest ? row.path === latest.workspacePath || row.branch === latest.sourceBranch : row.branch && token.test(row.branch));
+   if (candidates.some(row => row.marker && /🤖|💬|(?:^|\W)(?:working|waiting|active)(?:$|\W)/i.test(row.marker))) inspection.ownership = "active";
++  const worker = currentReceipts.find(receipt => receipt.fields.run_id != null && receiptPhase(receipt) === receiptPhase(latest!) && receipt.fields.attempt === latest?.fields.attempt);
++  if (worker) {
++    const observation: NonNullable<WorkflowInspection["worker"]> = { runId: String(worker.fields.run_id), sessionId: worker.sessionId, state: "unknown" };
++    inspection.worker = observation;
++    try {
++      const router = fileURLToPath(new URL("../../../../../agent-core/skills/muxer-subagents/scripts/router.ts", import.meta.url));
++      const evidence = record(JSON.parse(await run(exec, router, ["read", observation.runId])));
++      const manifest = record(evidence.manifest), signal = record(evidence.signal), resources = record(evidence.resources ?? {});
++      if (manifest.runId !== observation.runId || manifest.operationId !== worker.fields.operation_id || manifest.agent !== worker.fields.agent) throw new Error("Worker run identity differs from its receipt");
++      const checks = Array.isArray(evidence.modelChecks) ? evidence.modelChecks.map(record) : [];
++      if (checks.some(check => record(check.state ?? {}).session != null && record(check.state).session !== worker.sessionId)) throw new Error("Worker session differs from retained model evidence");
++      if (["starting", "running", "blocked"].includes(String(signal.state)) || resources.shutdown === "pending") observation.state = "active";
++      else if (resources.shutdown === "confirmed" && ["completed", "failed", "cancelled"].includes(String(signal.state))) observation.state = "inactive";
++      if (inspection.ownership !== "active") inspection.ownership = observation.state;
++    } catch (error) { observation.error = message(error); }
++  }
+   const sourcePath = latest?.workspacePath ?? (candidates.length === 1 ? candidates[0]!.path : undefined);
+   if (sourcePath) {
+     inspection.source.path = sourcePath;
+@@ -154,6 +170,12 @@ async function inspectFinish(context: SharedAgentContext, ticket: TicketRecord,
+     current = current.parentReceipt ? byId.get(current.parentReceipt) : undefined;
+   }
+   const field = (key: string): unknown => chain.find(receipt => receipt.fields[key] != null)?.fields[key];
++    inspection.finishState = "integration_uncertain";
++    if (field("integration_via") === "pull-request" && field("pull_request_state") === "open" && field("merged_commit") == null) {
++      inspection.finishState = "pending_pr";
++      inspection.finishError = "Pull request is pending. Observe its actual merge state; do not create or merge another PR.";
++      return;
++    }
+   try {
+     const ids = ["merged_commit", "base_before", "expected_merge_tree", "reviewed_source_commit", "reviewed_source_tree"] as const;
+     const mapping: Record<string, string> = {};
+@@ -183,6 +205,7 @@ async function inspectFinish(context: SharedAgentContext, ticket: TicketRecord,
+     }
+     if (field("integration_via") !== "pull-request") await run(exec, "git", ["-C", context.repositoryRoot, "merge-base", "--is-ancestor", mapping.merged_commit!, finish.baseBranch]);
+     inspection.finishIntegrated = true;
++    inspection.finishState = "integrated";
+     const remote = field("remote");
+     const remoteRef = field("remote_ref");
+     if (typeof remote !== "string" || !remote || remote.startsWith("-") || typeof remoteRef !== "string" || !remoteRef.startsWith("refs/heads/")) throw new Error("Finish mapping has no exact remote branch to inspect.");
+@@ -191,6 +214,7 @@ async function inspectFinish(context: SharedAgentContext, ticket: TicketRecord,
+     const object = await exec("git", ["-C", context.repositoryRoot, "cat-file", "-e", `${observed}^{commit}`]);
+     if (object.code !== 0) throw new Error(`Remote verification unavailable: observed ${observed} is not available locally. Fetch ${remote} ${remoteRef}, then inspect again; do not repeat integration.`);
+     await run(exec, "git", ["-C", context.repositoryRoot, "merge-base", "--is-ancestor", mapping.merged_commit!, observed]);
++    inspection.finishState = "published";
+     const workspace = inspection.source;
+     const removed = workspace.state === "missing" && !inspection.inventoryError && !inspection.worktrees.some(row => row.path === finish.workspacePath);
+     let candidatesRemoved = true;
+@@ -209,6 +233,8 @@ async function inspectFinish(context: SharedAgentContext, ticket: TicketRecord,
+       }
+     }
+     inspection.finishVerified = finish.status === "FINISHED" && finish.fields.pushed === true && finish.fields.ticket_completed === true && finish.fields.worktree_removed === true && finish.fields.workspace_closed === true && removed && candidatesRemoved && ["completed", "done", "closed", "resolved", "complete"].includes(ticket.status.trim().toLowerCase());
++    if (field("ticket_completed") === true && (!removed || !candidatesRemoved)) inspection.finishState = "cleanup_pending";
++    if (inspection.finishVerified) inspection.finishState = "finished";
+   } catch (error) {
+     inspection.finishError = message(error);
+   }
+diff --git a/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/phase-context.ts b/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/phase-context.ts
+index 070a2cb1..6106c159 100644
+--- a/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/phase-context.ts
++++ b/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/phase-context.ts
+@@ -6,12 +6,13 @@ import { linkedWorkflowRoot, validateReceipt } from "./receipt-validation";
+ import { contractIdentity } from "./contract-identity";
+ import { approvedSourceTransition, approvedSquashContinuation, frozenSource, sourceIdentityChanged, sourceTransitionAncestryIssue } from "./source-transition";
+ import { isSquashRecoveryApproval } from "./squash-recovery";
++import { authorizeRemovedFinish } from "./phase-evidence";
+ 
+ type Fields = Record<string, unknown>;
+-const identityKeys = ["schema", "schemaVersion", "receipt_id", "event", "phase", "attempt", "parent_receipt", "repository", "worktree", "workspace_path", "source_branch", "base_branch", "source_commit", "source_tree", "source_dirty", "ticket", "ticket_ref", "workflow_id", "workflow", "muxer", "agent", "pane_id", "session_id", "goal_run_id", "goal_dispatch_ref"];
++const identityKeys = ["schema", "schemaVersion", "receipt_id", "event", "phase", "attempt", "parent_receipt", "repository", "worktree", "workspace_path", "source_branch", "base_branch", "source_commit", "source_tree", "source_dirty", "source_removed", "ticket", "ticket_ref", "workflow_id", "workflow", "muxer", "agent", "pane_id", "session_id", "run_id", "operation_id", "goal_run_id", "goal_dispatch_ref"];
+ 
+ /** Validate the complete context before the writer creates directories or delivers a result. */
+-export async function generateReceipt(context: Fields, outcome: Fields, repository: string, workflow: Fields, parent: Fields | undefined, exec: Exec, handoff?: { runId?: string; operationId?: string }): Promise<Fields> {
++export async function generateReceipt(context: Fields, outcome: Fields, repository: string, workflow: Fields, parent: Fields | undefined, exec: Exec, handoff?: { runId?: string; operationId?: string }, ancestors: Fields[] = parent ? [parent] : []): Promise<Fields> {
+   const contextContract = contractIdentity(context, "worktree-phase-context", 2, [1]);
+   const supported = contextContract === "worktree-phase-context/v2" ? ["worktree-receipt/v3", "worktree-receipt/v4"] : ["worktree-receipt/v1", "worktree-receipt/v2"];
+   if (!supported.includes(String(context.receipt_schema))) throw new Error("Phase context requires its supported receipt_schema");
+@@ -55,6 +56,9 @@ export async function generateReceipt(context: Fields, outcome: Fields, reposito
+   for (const key of ["muxer", "agent", "session_id"]) text(session[key], "phase session " + key);
+   if (!Object.hasOwn(session, "pane_id")) throw new Error("Phase session requires pane_id (null for a parent without a pane)");
+   if (handoff && (!handoff.runId || !handoff.operationId || session.run_id !== handoff.runId || session.operation_id !== handoff.operationId)) throw new Error("Phase session does not match the assigned result handoff");
++  const delegatedChild = context.receipt_schema === "worktree-receipt/v4" && event === "phase-result"
++    && ["submit", "finish"].includes(phase) && (handoff != null || session.run_id != null || session.operation_id != null);
++  if (delegatedChild && !handoff) throw new Error("Delegated child publication requires its assigned result handoff");
+   const source = record(context.source, "phase source");
+   const requestedRoot = text(source.worktree, "phase source worktree");
+   if (!isAbsolute(requestedRoot)) throw new Error("Phase source worktree must be absolute");
+@@ -105,8 +109,10 @@ export async function generateReceipt(context: Fields, outcome: Fields, reposito
+   if (removed) {
+     commit = text(source.commit, "removed source commit");
+     tree = text(source.tree, "removed source tree");
+-    const observed = await git(exec, repository, ["rev-parse", commit + "^{commit}", commit + "^{tree}"]);
+-    if (observed !== commit + "\n" + tree) throw new Error("Removed source objects do not match frozen identity");
++    if (!delegatedChild) {
++      const observed = await git(exec, repository, ["rev-parse", commit + "^{commit}", commit + "^{tree}"]);
++      if (observed !== commit + "\n" + tree) throw new Error("Removed source objects do not match frozen identity");
++    }
+   } else {
+     const top = await git(exec, root, ["rev-parse", "--show-toplevel"]);
+     if (await realpath(top) !== root) throw new Error("Phase source path must identify the worktree root");
+@@ -128,12 +134,18 @@ export async function generateReceipt(context: Fields, outcome: Fields, reposito
+     muxer: session.muxer, agent: session.agent, pane_id: session.pane_id, session_id: session.session_id,
+   };
+   if (partialClosure || partialResultClosure) receipt.source_dirty = dirty;
++  if (removed && context.receipt_schema === "worktree-receipt/v4") receipt.source_removed = true;
++  if (context.receipt_schema === "worktree-receipt/v4") {
++    for (const key of ["run_id", "operation_id"]) if (session[key] != null) receipt[key] = text(session[key], "phase session " + key);
++    if (delegatedChild) receipt.delegation_contract = "worktree-delegated-phase/v1";
++  }
+   if ((context.goal_run_id == null) !== (context.goal_dispatch_ref == null)) throw new Error("Phase goal run and dispatch identity are required together");
+   for (const key of ["goal_run_id", "goal_dispatch_ref"]) {
+     // Each phase start reserves a new dispatch; its result and completion retain that reservation.
+     if (parent?.[key] != null && context[key] !== parent[key] && !(key === "goal_dispatch_ref" && event === "phase-start")) throw new Error("Phase goal identity differs from its parent");
+     if (context[key] != null) receipt[key] = text(context[key], "phase " + key);
+   }
++  if (removed && delegatedChild) await authorizeRemovedFinish(receipt, repository, workflow, ancestors, exec);
+   return receipt;
+ }
+ 
+diff --git a/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/phase-evidence.ts b/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/phase-evidence.ts
+new file mode 100644
+index 00000000..57cf9bdf
+--- /dev/null
++++ b/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/phase-evidence.ts
+@@ -0,0 +1,173 @@
++import { createHash } from "node:crypto";
++import { realpath } from "node:fs/promises";
++import { resolve } from "node:path";
++import type { Exec } from "../../../../../agent-core/skills/shared-context/scripts/shared-context/lib";
++import { validateReceiptArtifacts } from "./receipt-size";
++import { receiptParentIssues } from "./receipt-diagnostics";
++import type { ReceiptDiagnostic } from "./receipt-diagnostics";
++import { validateReceiptContract } from "./receipt-contract";
++import { validateRecord } from "../../../../../agent-core/skills/muxer-subagents/scripts/records";
++import { validateModelCheck } from "../../../../../agent-core/skills/muxer-subagents/scripts/runtime/selection";
++import { Ajv } from "../../../../../agent-core/schema-validator";
++import { contractIdentity } from "./contract-identity";
++import policyDefinition from "../references/contracts/launch-policy-v1.json";
++import authorizationDefinition from "../references/contracts/finish-authorization-v1.json";
++
++const artifactAjv = new Ajv({ allErrors: true, ownProperties: true, strict: false });
++artifactAjv.addFormat("date-time", value => {
++  if (!/^\d{4}-\d{2}-\d{2}[tT](?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:[zZ]|[+-](?:[01]\d|2[0-3]):[0-5]\d)$/.test(value) || !Number.isFinite(Date.parse(value))) return false;
++  const date = new Date(value.slice(0, 10) + "T00:00:00Z");
++  return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === value.slice(0, 10);
++});
++const { $schema: _policyDialect, ...policySchema } = policyDefinition;
++const { $schema: _authorizationDialect, ...authorizationSchema } = authorizationDefinition;
++const validPolicy = artifactAjv.compile(policySchema);
++const validAuthorization = artifactAjv.compile(authorizationSchema);
++
++type Fields = Record<string, unknown>;
++function record(value: unknown): Fields {
++  if (!value || typeof value !== "object" || Array.isArray(value)) throw new Error("Phase evidence requires an object");
++  return value as Fields;
++}
++
++function validateAuthorization(authorization: Fields): void {
++  contractIdentity(authorization, "worktree-finish-authorization", 1);
++  if (!validAuthorization(authorization)) throw new Error(`Invalid finish authorization: ${artifactAjv.errorsText(validAuthorization.errors)}`);
++}
++export async function readPhaseArtifact(receipt: Fields, key: string, workflow: Fields): Promise<Fields> {
++  const ref = receipt[key];
++  const entries = [...(Array.isArray(receipt.inputs) ? receipt.inputs : []), ...(Array.isArray(receipt.outputs) ? receipt.outputs : [])];
++  const artifact = entries.find(entry => entry?.ref === ref);
++  if (typeof ref !== "string" || !artifact) throw new Error(`Phase requires checksum-bound ${key}`);
++  await validateReceiptArtifacts({ schemaVersion: "worktree-receipt/v4", inputs: [artifact], outputs: [] }, workflow);
++  const prefix = String(workflow.ref) + "/";
++  const local = ref.startsWith(prefix) ? ref.slice(prefix.length) : ref;
++  const bytes = await Bun.file(resolve(String(workflow.path), local)).bytes();
++  if (bytes.byteLength !== artifact.bytes || artifact.sha256 !== createHash("sha256").update(bytes).digest("hex")) throw new Error("Phase artifact changed during reading");
++  return record(JSON.parse(new TextDecoder().decode(bytes)));
++}
++
++export function phaseStart(receipt: Fields, ancestors: Fields[]): Fields | undefined {
++  let child = receipt;
++  for (const parent of ancestors) {
++    const errors = receiptParentIssues(child, parent).filter(issue => issue.severity === "error");
++    if (errors.length) throw new Error(errors.map(issue => issue.message).join("\n"));
++    if (parent.phase !== receipt.phase || parent.attempt !== receipt.attempt) return undefined;
++    if (parent.event === "phase-start") return parent;
++    if (parent.event !== "phase-checkpoint") return undefined;
++    child = parent;
++  }
++}
++
++function sameArtifact(receipt: Fields, start: Fields, key: string): boolean {
++  const left = [...(Array.isArray(receipt.inputs) ? receipt.inputs : []), ...(Array.isArray(receipt.outputs) ? receipt.outputs : [])].find(entry => entry?.ref === receipt[key]);
++  const right = [...(Array.isArray(start.inputs) ? start.inputs : []), ...(Array.isArray(start.outputs) ? start.outputs : [])].find(entry => entry?.ref === start[key]);
++  return receipt[key] === start[key] && Boolean(left && right && ["sha256", "bytes", "media_type"].every(field => left[field] === right[field]));
++}
++function delegatedResult(receipt: Fields, ancestors: Fields[]): boolean {
++  if (receipt.schemaVersion !== "worktree-receipt/v4" || receipt.event !== "phase-result" || !["submit", "finish"].includes(String(receipt.phase))) return false;
++  const start = phaseStart(receipt, ancestors);
++  const delegated = receipt.delegation_contract != null || receipt.run_id != null || receipt.operation_id != null
++    || Boolean(start?.launch_policy_ref && start.session_id !== receipt.session_id);
++  if (delegated) {
++    if (receipt.delegation_contract !== "worktree-delegated-phase/v1") throw new Error("Delegated publication requires its declared phase contract");
++    validateReceiptContract(receipt);
++  }
++  return delegated;
++}
++
++export async function validatePhaseEvidence(receipt: Fields, ancestors: Fields[], workflow: Fields, repository: string, exec: Exec): Promise<void> {
++  if (receipt.schemaVersion !== "worktree-receipt/v4") return;
++  const delegated = delegatedResult(receipt, ancestors);
++  if (receipt.launch_policy_ref != null) {
++    const policy = await readPhaseArtifact(receipt, "launch_policy_ref", workflow);
++    contractIdentity(policy, "worktree-launch-policy", 1);
++    if (!validPolicy(policy)) throw new Error(`Invalid launch-policy snapshot: ${artifactAjv.errorsText(validPolicy.errors)}`);
++    const capture = Date.parse(String(policy.captured_at));
++    const start = receipt.event === "phase-start" ? receipt : ancestors.find(parent => parent.event === "phase-start" && parent.receipt_id === policy.phase_start);
++    if (capture > Date.parse(String(receipt.created_at)) || start && capture > Date.parse(String(start.created_at))) throw new Error("Launch policy capture must precede its phase start");
++    const config = record(policy.config), caller = record(policy.caller), native = record(policy.native_target);
++    if (policy.workflow_id !== receipt.workflow_id
++      || policy.phase !== (receipt.phase === "implementation" ? "start" : receipt.phase)
++      || (config.present ? !/^[a-f0-9]{64}$/.test(String(config.sha256)) : config.sha256 !== null)
++      || ["agent", "version", "session", "instance"].some(key => typeof caller[key] !== "string" || !caller[key])
++      || typeof native.model !== "string" || policy.requested_selector == null) throw new Error("Invalid launch-policy snapshot");
++    if (receipt.event === "phase-start" && policy.phase_start !== receipt.receipt_id) throw new Error("Launch policy belongs to a different phase start");
++    if (receipt.event === "phase-result" && policy.selected_agent !== receipt.agent) throw new Error("Result agent differs from retained launch policy");
++  }
++  if (receipt.finish_authorization_ref != null) validateAuthorization(await readPhaseArtifact(receipt, "finish_authorization_ref", workflow));
++  if (delegated) {
++    const start = phaseStart(receipt, ancestors);
++    if (!start || !start.launch_policy_ref || !sameArtifact(receipt, start, "launch_policy_ref")) throw new Error("Delegated publication requires its matching phase-start launch policy");
++    const policy = await readPhaseArtifact(receipt, "launch_policy_ref", workflow);
++    const check = await readPhaseArtifact(receipt, "worker_model_ref", workflow);
++    validateModelCheck(check, String(receipt.run_id), "released");
++    const state = record(check.state), expected = record(policy.expected_model), observed = record(state.observed);
++    const workerState = check.state!;
++    if (Date.parse(String(policy.captured_at)) > workerState.capturedAt) throw new Error("Launch policy capture must precede the worker observation");
++    if (check.status !== "accepted"
++      || state.session !== receipt.session_id || state.agent !== receipt.agent
++      || state.session === record(policy.caller).session || observed.model !== expected.model || observed.provider !== expected.provider) throw new Error("Worker model evidence does not match the selected launch and actual child session");
++    for (const checkpoint of ancestors.slice(0, ancestors.indexOf(start))) {
++      if (checkpoint.run_id !== receipt.run_id || checkpoint.operation_id !== receipt.operation_id || checkpoint.session_id !== receipt.session_id) throw new Error("Finish checkpoint belongs to a different worker");
++    }
++    if (receipt.phase === "finish" && receipt.source_removed === true) await authorizeRemovedFinish(receipt, repository, workflow, ancestors, exec);
++  }
++  if (receipt.event === "phase-complete" && ["submit", "finish"].includes(String(receipt.phase)) && ancestors[0] && delegatedResult(ancestors[0], ancestors.slice(1))) {
++    const shutdown = await readPhaseArtifact(receipt, "worker_shutdown_ref", workflow);
++    validateRecord(shutdown, "muxer-resources", String(ancestors[0].run_id));
++    if (shutdown.schemaVersion !== "muxer-resources/v2" || shutdown.runId !== ancestors[0].run_id || shutdown.shutdown !== "confirmed"
++      || !Array.isArray(shutdown.processes) || !shutdown.processes.length || shutdown.processes.some(row => record(row).state !== "stopped")) throw new Error("Parent completion requires separate confirmed worker shutdown evidence");
++    if (Date.parse(String(shutdown.observedAt)) < Date.parse(String(ancestors[0].created_at))) throw new Error("Worker shutdown observation predates its result");
++  }
++}
++
++export async function inspectPhaseEvidence(entries: { ref: string; fields: Fields }[], workflow: Fields, repository: string, exec: Exec): Promise<ReceiptDiagnostic[]> {
++  const diagnostics: ReceiptDiagnostic[] = [];
++  const byId = new Map(entries.map(({ fields }) => [fields.receipt_id, fields]));
++  for (const { ref, fields } of entries) {
++    if (fields.schemaVersion !== "worktree-receipt/v4") continue;
++    const ancestors: Fields[] = [];
++    const seen = new Set([fields.receipt_id]);
++    let parent = byId.get(fields.parent_receipt);
++    while (parent && !seen.has(parent.receipt_id)) {
++      seen.add(parent.receipt_id);
++      ancestors.push(parent);
++      parent = byId.get(parent.parent_receipt);
++    }
++    try { await validatePhaseEvidence(fields, ancestors, workflow, repository, exec); }
++    catch (error) {
++      diagnostics.push({ ref, code: "invalid_phase_evidence", severity: "error", message: error instanceof Error ? error.message : String(error) });
++    }
++  }
++  return diagnostics;
++}
++
++export async function authorizeRemovedFinish(identity: Fields, repository: string, workflow: Fields, ancestors: Fields[], exec: Exec): Promise<void> {
++  const source: Fields = { worktree: identity.worktree, branch: identity.source_branch, base_branch: identity.base_branch, commit: identity.source_commit, tree: identity.source_tree };
++  const start = phaseStart(identity, ancestors);
++  const checkpoint = ancestors[0];
++  if (!start || checkpoint?.event !== "phase-checkpoint" || checkpoint.checkpoint !== "worktree_removed"
++    || checkpoint.worktree_removed !== true || checkpoint.pushed !== true || checkpoint.ticket_completed !== true
++    || !start.finish_authorization_ref || !sameArtifact(identity, start, "finish_authorization_ref")) throw new Error("Removed-source child delivery requires explicit authorization and a durable worktree_removed checkpoint");
++  for (const checkpoint of ancestors.slice(0, ancestors.indexOf(start))) {
++    if (["run_id", "operation_id", "session_id", "agent", "muxer"].some(key => checkpoint[key] !== identity[key])) throw new Error("Finish checkpoint belongs to a different worker");
++  }
++  const authorization = await readPhaseArtifact(identity, "finish_authorization_ref", workflow);
++  validateAuthorization(authorization);
++  const authorizedSource = record(authorization.source);
++  const common = await exec("git", ["-C", repository, "rev-parse", "--path-format=absolute", "--git-common-dir"]);
++  const recordedCommon = await exec("git", ["-C", String(identity.repository), "rev-parse", "--path-format=absolute", "--git-common-dir"]);
++  const objects = await exec("git", ["-C", repository, "rev-parse", String(source.commit) + "^{commit}", String(source.commit) + "^{tree}"]);
++  if (objects.code !== 0 || objects.stdout.trim() !== source.commit + "\n" + source.tree) throw new Error("Removed source objects do not match frozen identity");
++  if (common.code !== 0 || authorization.schemaVersion !== "worktree-finish-authorization/v1"
++    || authorization.allow_source_removal !== true || typeof authorization.authorization !== "string" || !authorization.authorization.trim()
++    || authorization.workflow_id !== identity.workflow_id || authorization.phase_start !== start.receipt_id
++    || recordedCommon.code !== 0 || await realpath(recordedCommon.stdout.trim()) !== await realpath(common.stdout.trim())
++    || authorization.repository_common_dir !== await realpath(common.stdout.trim())
++    || ["worktree", "branch", "base_branch", "commit", "tree"].some(key => authorizedSource[key] !== source[key])) throw new Error("Removed-source delivery authorization does not match frozen source and repository identity");
++}
++
++export function artifactMetadata(ref: string, bytes: Uint8Array) {
++  return { kind: "snapshot", ref, sha256: createHash("sha256").update(bytes).digest("hex"), bytes: bytes.byteLength, media_type: "application/json" };
++}
+diff --git a/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/receipt-contract.ts b/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/receipt-contract.ts
+index b4c680a9..7f49f3c9 100644
+--- a/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/receipt-contract.ts
++++ b/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/receipt-contract.ts
+@@ -5,6 +5,13 @@ import { validateReceiptSize } from "./receipt-size";
+ export function validateReceiptContract(fields: Record<string, unknown>): void {
+   validateReceiptSize(fields);
+   if (!strictReceipt(fields)) return;
++  if (fields.delegation_contract != null && fields.delegation_contract !== "worktree-delegated-phase/v1") throw new Error("Unsupported delegated phase contract");
++  if (fields.delegation_contract === "worktree-delegated-phase/v1") {
++    if (fields.schemaVersion !== "worktree-receipt/v4" || fields.event !== "phase-result" || !["submit", "finish"].includes(String(fields.phase))) throw new Error("Delegated phase contract requires a v4 submit or finish result");
++    for (const key of ["run_id", "operation_id", "launch_policy_ref", "worker_model_ref"]) {
++      if (typeof fields[key] !== "string" || !String(fields[key]).trim()) throw new Error(`Delegated phase contract requires non-empty ${key}`);
++    }
++  }
+   if (!["start", "implementation", "review", "fix", "submit", "finish"].includes(String(fields.phase))) throw new Error("V2 receipts require a canonical phase name.");
+   if (fields.phase === "review" && fields.event === "phase-complete" && fields.verdict != null) throw new Error("A parent review completion cannot supply its own verdict.");
+   if (fields.phase === "review" && fields.status === "completed" && fields.event !== "phase-complete") {
+diff --git a/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/receipt-diagnostics.ts b/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/receipt-diagnostics.ts
+index fad7a630..25789e07 100644
+--- a/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/receipt-diagnostics.ts
++++ b/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/receipt-diagnostics.ts
+@@ -18,7 +18,7 @@ export function receiptParentIssues(receipt: Fields, parent?: Fields): ReceiptIs
+   const squashContinuation = parent && approvedSquashContinuation(receipt, parent);
+   if ((Object.hasOwn(receipt, "squash_continuation") || parent && isSquashRecoveryApproval(parent)) && !squashContinuation) issues.push({ code: "invalid_squash_continuation", severity: "error", message: "Squash recovery requires its explicit approval marker on an exact fresh v4 start." });
+   if (receipt.parent_receipt == null) {
+-    if (strict && ((receipt.event === "phase-result" && receipt.phase !== "finish") || (receipt.event === "phase-complete" && receipt.status === "completed"))) issues.push({ code: "missing_parent", severity: "error", message: "A child result or successful phase completion requires its parent receipt." });
++    if (strict && ((receipt.event === "phase-result" && (receipt.phase !== "finish" || receipt.run_id != null)) || (receipt.event === "phase-complete" && ["completed", "FINISHED"].includes(String(receipt.status))))) issues.push({ code: "missing_parent", severity: "error", message: "A child result or successful phase completion requires its parent receipt." });
+     return issues;
+   }
+   if (!parent || parent.receipt_id !== receipt.parent_receipt || parent.workflow_id !== receipt.workflow_id) {
+@@ -28,20 +28,25 @@ export function receiptParentIssues(receipt: Fields, parent?: Fields): ReceiptIs
+   if (receipt.receipt_id === parent.receipt_id) issues.push({ code: "self_parent", severity: "error", message: "A receipt cannot name itself as its parent." });
+   if (Date.parse(String(parent.created_at)) > Date.parse(String(receipt.created_at))) issues.push({ code: "parent_after_child", severity: "error", message: "The receipt timestamp precedes its parent timestamp." });
+   if (strict && receipt.ticket_ref !== parent.ticket_ref) issues.push({ code: "parent_ticket_mismatch", severity: "error", message: "The parent event identifies a different ticket." });
++  if (strict && ["phase-result", "phase-complete", "phase-checkpoint"].includes(String(receipt.event)) && receipt.attempt != null && parent.attempt != null && receipt.attempt !== parent.attempt) issues.push({ code: "parent_attempt_mismatch", severity: "error", message: "A phase result, checkpoint or completion must retain its attempt." });
+   if ((receipt.source_transition != null || strict && sourceIdentityChanged(receipt, parent))
+     && !approvedSourceTransition(receipt, parent) && !squashContinuation
+     && !(isSquashRecoveryApproval(receipt) && receipt.source_transition == null && receipt.squash_continuation == null)) issues.push({ code: "invalid_source_transition", severity: "error", message: "A source transition requires an exact approved candidate and a fresh review start, or a validated squash recovery and fresh start." });
+-  if (strict && receipt.event === "phase-result" && ["implementation", "review", "fix"].includes(String(receipt.phase))) {
++  const delegatedPublication = receipt.schemaVersion === "worktree-receipt/v4" && ["submit", "finish"].includes(String(receipt.phase)) && typeof receipt.run_id === "string";
++  if (strict && receipt.event === "phase-result" && (["implementation", "review", "fix"].includes(String(receipt.phase)) || delegatedPublication)) {
+     const phase = receipt.phase === "implementation" ? "start" : receipt.phase;
+-    if (parent.event !== "phase-start" || parent.phase !== phase) issues.push({ code: "result_parent_not_start", severity: "error", message: "A child result must name its matching phase-start receipt as parent." });
++    const checkpoint = delegatedPublication && receipt.phase === "finish" && parent.event === "phase-checkpoint" && parent.phase === "finish" && parent.attempt === receipt.attempt;
++    if (!(parent.event === "phase-start" && parent.phase === phase) && !checkpoint) issues.push({ code: "result_parent_not_start", severity: "error", message: "A child result must name its matching phase-start or finish checkpoint as parent." });
+   }
+-  const completion = receipt.event === "phase-complete" && ["start", "implementation", "review", "fix"].includes(String(receipt.phase));
++  if (delegatedPublication && receipt.phase === "finish" && receipt.event === "phase-checkpoint"
++    && (parent.phase !== "finish" || parent.attempt !== receipt.attempt || !["phase-start", "phase-checkpoint"].includes(String(parent.event)))) issues.push({ code: "checkpoint_parent_mismatch", severity: "error", message: "A finish checkpoint must continue the same finish attempt." });
++  const completion = receipt.event === "phase-complete" && (["start", "implementation", "review", "fix"].includes(String(receipt.phase)) || receipt.schemaVersion === "worktree-receipt/v4" && ["submit", "finish"].includes(String(receipt.phase)) && (typeof parent.run_id === "string" || parent.launch_policy_ref != null));
+   if (!completion) return issues;
+   const phase = receipt.phase === "start" ? "implementation" : receipt.phase;
+   const result = parent.event === "phase-result" && parent.phase === phase;
+   // Failed launches can close an attempt without a child result. They cannot claim success.
+   if (!result) {
+-    if (receipt.status === "completed") issues.push({ code: "completion_parent_not_result", severity: strict ? "error" : "warning", message: "A successful phase completion must name its matching child result as parent; legacy reconciliation requires separate evidence." });
++    if (["completed", "FINISHED"].includes(String(receipt.status))) issues.push({ code: "completion_parent_not_result", severity: strict ? "error" : "warning", message: "A successful phase completion must name its matching child result as parent; legacy reconciliation requires separate evidence." });
+     return issues;
+   }
+   if (["source_commit", "source_tree", "source_branch"].some(key => receipt[key] !== parent[key])) issues.push({ code: "completion_source_mismatch", severity: strict ? "error" : "warning", message: "The phase completion source commit, tree or branch differs from its child result." });
+diff --git a/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/recovery.ts b/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/recovery.ts
+index 1d34dedb..4544345c 100644
+--- a/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/recovery.ts
++++ b/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/recovery.ts
+@@ -26,6 +26,8 @@ export interface WorkflowInspection {
+   finishVerified?: boolean;
+   finishError?: string;
+   submission?: { remoteCommit?: string; pullRequests?: string[]; verified?: boolean; merged?: boolean; error?: string };
++  worker?: { runId: string; sessionId?: string; state: "active" | "inactive" | "unknown"; error?: string };
++  finishState?: "pending_pr" | "integration_uncertain" | "integrated" | "published" | "cleanup_pending" | "finished";
+ }
+ interface Ticket {
+   id: string; ref: string; status: string; blockedBy: string[]; documentType?: string;
+@@ -56,10 +58,11 @@ export function recoveryDecision(ticket: Ticket, snapshot: { tickets: Ticket[] }
+   if (ticket.documentType && !["ticket", "issue", "task", "bug", "fix", "feature", "enhancement", "chore"].includes(ticket.documentType.trim().toLowerCase())) return decision(undefined, "blocked", "Not executable", "This record is not an executable ticket.");
+   if (workflow.ticketId !== ticket.id) return decision(undefined, "blocked", "Reload ticket workflow", "The workflow belongs to a different ticket. Reload its canonical history before choosing an action.");
+   if (inspection?.historyValid === false || (!inspection && workflow.error)) return decision(undefined, "blocked", "Repair workflow history", inspection?.historyError ?? workflow.error ?? "Receipt history is invalid. Preserve the receipts and repair their identity or parent graph.");
+-  if (inspection?.finishVerified) return decision(undefined, "complete", "Finished", "Verified finish history records integration, publication, and ticket completion.");
++  if (inspection?.finishVerified && latest?.event !== "phase-result") return decision(undefined, "complete", "Finished", "Verified finish history records integration, publication, and ticket completion.");
+   if (inspection?.finishError?.startsWith("Remote verification unavailable:")) return decision(undefined, "blocked", "Fetch remote verification objects", inspection.finishError);
+   if (inspection?.ownership === "active") return decision(undefined, "observe", "Observe active owner", "An agent may still own this workspace. Observe that session; do not restart or terminate it.");
+   const unknownOwner = inspection?.ownership !== "inactive";
++  if (latest?.event === "phase-result" && ["submit", "finish"].includes(latest.phase)) return decision(actionFor(latest.phase), "reconcile", `Reconcile ${latest.phase} result`, "Validate the existing worker result and actual remote effects, then append parent completion after worker shutdown. Do not repeat push, PR creation or merge.", unknownOwner);
+   const finishedTracker = completed(ticket);
+   if (latest?.phase === "finish" || finishedTracker && !squashApproval) return decision("finish", "reconcile", "Reconcile finish", inspection?.finishIntegrated ? "Integration is recorded. Reconcile publication, ticket completion, and cleanup without repeating the merge." : inspection?.finishError ?? "Inspect the finish mapping, integration, publication, and cleanup before any merge. Tracker state alone does not prove finish.", true);
+   if (latest?.phase === "submit") {
+diff --git a/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/workflow.ts b/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/workflow.ts
+index a9206796..07499818 100644
+--- a/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/workflow.ts
++++ b/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/workflow.ts
+@@ -22,6 +22,7 @@ import { validateReceiptArtifacts } from "./receipt-size";
+ import { provePathCorrection, repairFingerprint } from "./path-repair";
+ import type { PathCorrection } from "./path-repair";
+ import { isSquashRecoveryApproval, validateSquashRecovery } from "./squash-recovery";
++import { inspectPhaseEvidence } from "./phase-evidence";
+ 
+ type Fields = Record<string, unknown>;
+ type Document = ParsedDocument;
+@@ -301,6 +302,7 @@ async function loadWorkflowHistory(context: SharedAgentContext, ticket: TicketRe
+   });
+   result.receipts = chronologicalReceipts(result.receipts).reverse();
+   const diagnostics = await inspectReceiptDiagnostics(envelopes, options ? undefined : context.repositoryRoot, options ? undefined : exec);
++  if (!options) diagnostics.push(...await inspectPhaseEvidence(envelopes, { ...record }, context.repositoryRoot, exec));
+   for (const event of result.events!) {
+    if (event.error) diagnostics.push({ ref: event.ref, code: event.error.startsWith("[historical_root_unavailable]") ? "historical_root_unavailable" : validationCodes.get(event.ref) ?? "invalid_receipt", severity: "error", message: event.error });
+    const issues = diagnostics.filter(issue => issue.ref === event.ref && issue.severity === "error");
+diff --git a/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/write-result.ts b/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/write-result.ts
+index 8be05306..3ff6dd5e 100755
+--- a/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/write-result.ts
++++ b/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/write-result.ts
+@@ -19,6 +19,7 @@ import { validateReceiptArtifacts, validateReceiptSize } from "./receipt-size";
+ import { acquirePublicationLock } from "./publication-lock";
+ import { isSquashRecoveryApproval } from "./squash-recovery";
+ import { repairFingerprint } from "./path-repair";
++import { inspectPhaseEvidence } from "./phase-evidence";
+ 
+ const sharedContextCli = fileURLToPath(new URL("../../../../../agent-core/skills/shared-context/scripts/shared-context/cli.ts", import.meta.url));
+ const app = new Crust("write-worktree-result").meta({ description: "Write one immutable worktree phase-result receipt and deliver the same object to its caller." }).flags({
+@@ -84,10 +85,25 @@ const app = new Crust("write-worktree-result").meta({ description: "Write one im
+       parent = object(effective.fields);
+     }
+     if (parent && isSquashRecoveryApproval(parent)) await validateSquashParent(flags.repository, parent);
++    const ancestors: Record<string, unknown>[] = [];
++    let ancestor = parent;
++    const seen = new Set<unknown>();
++    while (ancestor) {
++      if (seen.has(ancestor.receipt_id)) throw new Error("Phase parent graph contains a cycle");
++      seen.add(ancestor.receipt_id);
++      ancestors.push(ancestor);
++      const id = ancestor.parent_receipt;
++      if (id == null) break;
++      if (typeof id !== "string" || !/^[A-Za-z0-9][A-Za-z0-9._-]*$/.test(id)) throw new Error("Invalid ancestor receipt ID");
++      const yaml = Bun.file(join(String(target.path), "events", id + ".yaml"));
++      const json = Bun.file(join(String(target.path), "events", id + ".json"));
++      ancestor = await yaml.exists() ? object(Bun.YAML.parse(await yaml.text())) : await json.exists() ? object(await json.json()) : undefined;
++      if (!ancestor) throw new Error("Phase ancestor is missing");
++    }
+     receipt = phaseContext ? await generateReceipt(phaseContext, input, flags.repository, target, parent, async (command, args) => {
+       const result = Bun.spawnSync([command, ...args], { stdout: "pipe", stderr: "pipe" });
+       return { code: result.exitCode, stdout: new TextDecoder().decode(result.stdout) };
+-    }, context?.mode === "artifact-reference" ? { runId: context.runId, operationId: context.operationId } : undefined) : input;
++    }, context?.mode === "artifact-reference" ? { runId: context.runId, operationId: context.operationId } : undefined, ancestors) : input;
+     receipt.created_at ??= new Date().toISOString();
+     validateReceipt(receipt, Boolean(flags["parent-event"]));
+     if (context?.mode === "artifact-reference" && context.target?.schema !== receiptIdentity(receipt)) throw new Error("Receipt schema must match the assigned result handoff");
+@@ -99,7 +115,7 @@ const app = new Crust("write-worktree-result").meta({ description: "Write one im
+     if (!isAbsolute(String(target.path)) || target.store !== workflow.store || target.root !== workflow.root || target.ref !== workflow.ref) throw new Error("The receipt workflow does not match the resolved store, root and reference");
+     await mkdir(join(String(target.path), "events"), { recursive: true });
+     releasePublicationLock = await acquirePublicationLock(join(String(target.path), "events"));
+-    const repositories = await Promise.all([flags.repository, String(receipt.repository), ...(!flags["parent-event"] ? [String(receipt.worktree)] : [])].map(gitCommonDirectory));
++    const repositories = await Promise.all([flags.repository, String(receipt.repository), ...(!flags["parent-event"] && receipt.source_removed !== true ? [String(receipt.worktree)] : [])].map(gitCommonDirectory));
+     if (repositories.some((directory) => directory !== repositories[0])) throw new Error("The caller, receipt and worktree must belong to the same Git repository");
+     if (strictReceipt(receipt) && target.store === "repository") {
+       const sourceRoot = phaseContext ? String(receipt.worktree) : await realpath(String(receipt.worktree)).catch(error => {
+@@ -174,6 +190,11 @@ const app = new Crust("write-worktree-result").meta({ description: "Write one im
+     await mkdir(dirname(destination), { recursive: true });
+     // Store roots can use system aliases such as /home; workflow descendants still require no-follow traversal.
+     const storageDestination = join(await realpath(String(target.root)), relative(String(target.root), destination));
++    const evidenceIssues = await inspectPhaseEvidence([receipt, ...ancestors].map(fields => ({ ref: String(fields.receipt_id), fields })), target, flags.repository, async (command, args) => {
++      const result = Bun.spawnSync([command, ...args], { stdout: "pipe", stderr: "pipe" });
++      return { code: result.exitCode, stdout: new TextDecoder().decode(result.stdout) };
++    });
++    if (evidenceIssues.length) throw new Error(evidenceIssues.map(issue => `[${issue.code}] ${issue.ref}: ${issue.message}`).join("\n"));
+     if (parent && isSquashRecoveryApproval(parent)) await validateSquashParent(flags.repository, parent);
+     publicationAttempted = true;
+     receiptWritten = await publishImmutableFile(storageDestination, serialized);
+@@ -232,7 +253,8 @@ const createdAtTolerance = 10 * 60_000;
+ function validateReceipt(receipt: Record<string, unknown>, parent: boolean): void {
+   validateEnvelope(receipt);
+   if (!parent && receipt.event !== "phase-result") throw new Error("Expected a child phase-result");
+-  if (!parent && !["implementation", "review", "fix"].includes(String(receipt.phase))) throw new Error("A child phase-result phase must be implementation, review or fix; the parent records start and finish");
++  if (!parent && !["implementation", "review", "fix", "submit", "finish"].includes(String(receipt.phase))) throw new Error("A child phase-result requires a supported worker phase");
++  if (!parent && ["submit", "finish"].includes(String(receipt.phase)) && (!receipt.run_id || !receipt.operation_id)) throw new Error("Delegated submit and finish require an assigned worker run");
+   const createdAt = Date.parse(String(receipt.created_at));
+   if (Number.isNaN(createdAt) || Math.abs(createdAt - Date.now()) > createdAtTolerance) throw new Error("created_at must be the current UTC time; omit it and the writer records the time");
+   if (parent && !["phase-start", "phase-complete", "phase-checkpoint", "operator-approval", "operator-decision-required", "phase-result"].includes(String(receipt.event))) throw new Error("Unsupported parent event");
+@@ -249,7 +271,7 @@ function validateReceipt(receipt: Record<string, unknown>, parent: boolean): voi
+   if (!parent) {
+     for (const key of ["parent_receipt", "session_id"]) if (typeof receipt[key] !== "string" || !String(receipt[key]).trim()) throw new Error("The child result requires " + key);
+   }
+-  if (!parent && !["completed", "failed", "blocked"].includes(String(receipt.status))) throw new Error("The child result status must be completed, failed or blocked");
++  if (!parent && !(receipt.phase === "finish" ? ["FINISHED", "FINISH_FAILED", "blocked"] : ["completed", "failed", "blocked"]).includes(String(receipt.status))) throw new Error("The child result status does not match its phase");
+   if ((!parent || receipt.pane_id !== null) && typeof receipt.pane_id !== "string" && typeof receipt.pane_id !== "number") throw new Error("The result must identify its pane");
+   if (parent && (typeof receipt.session_id !== "string" || !receipt.session_id.trim() || !Object.hasOwn(receipt, "parent_receipt"))) throw new Error("Parent events require session_id and parent_receipt (null for the first event)");
+   if (!parent && receipt.phase === "review" && (receipt.status === "completed" || receipt.verdict !== undefined) && !["SUCCESS", "FAILURE"].includes(String(receipt.verdict))) throw new Error("A completed review requires a SUCCESS or FAILURE verdict; an explicit verdict must also be valid");
