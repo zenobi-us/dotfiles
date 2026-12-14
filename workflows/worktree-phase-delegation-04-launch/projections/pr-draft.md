@@ -1,82 +1,70 @@
 ---
-receipt_id: fix-result-0008
+receipt_id: fix-result-0014
 schemaVersion: worktree-pr-draft/v1
-source_commit: 6fd68b37386abc2c8c1c3ae5dd9e45c526d2c507
-source_tree: a6cd186c1eb714b40d4cc62e40ee102ca410edd3
-title: Launch worker review fixes
+source_commit: cd35b2553c03355dd82887264d9d081e6a1f1ec9
+source_tree: 7754568f71cce8381d4472f9970edaa39299a01b
+title: Verified launch blocking fixes
 type: Report
 workflow_id: worktree-phase-delegation-04-launch
 ---
 
-# Launch worker review fixes
+# Verified launch blocking fixes
 
-## Ticket and problem
+## Summary and source
 
 Ticket: [worktree-phase-delegation-04-launch](../../../tracker/tickets/worktree-phase-delegation-04-launch.md).
 Initiative: [worktree-phase-delegation](../../../tracker/initiatives/worktree-phase-delegation/index.md).
+Source commit: cd35b2553c03355dd82887264d9d081e6a1f1ec9. Source tree: 7754568f71cce8381d4472f9970edaa39299a01b.
+Source commits: 43da0566b8 (native loader) and cd35b2553c (exclusive publication).
 
-OMP sampled only the current selection. It lost A→B→A changes between guards. Fixture readers could observe empty, incomplete output files.
+## Resolved findings
 
-## Fix summary
+STD-01 and SPEC-01: Load the declared Ajv CommonJS entry through one bundle-owned module. Both record validation and contract validation use it. The raw OMP worker graph loads through the supported native loader. No bundle, manual dependency alias, global environment edit, retry or alternate resolver is used. Install declared bundle dependencies through the documented frozen-lockfile command. The same dependency entry serves the Pi worker graph; focused Pi launch and adapter callers pass.
 
-SPEC-1: Replay explicit OMP `model_change` journal entries before live captures and probes. Use the supported OMP 19.4.9 `ctx.sessionManager.getEntries()` and `ctx.models.resolve()` APIs. Both caller capture and the worker gate use the adapter. Exclude fallback/prewalk markers. Preserve the existing sticky recovery guard and prior effects.
+STD-02 and SPEC-02: Write complete selection and model-check bytes to a private same-directory temporary file. Link that file exclusively into the final name. Existing stages cannot be replaced. Remove temporary files after success and rejected publication. Readers retain strict corruption errors.
 
-INTEGRATION-1: Publish fixture outputs and commands through same-directory temporary files and atomic rename. Keep handoff and JSON content assertions. Cover valid empty output and duplicate publications. Exercise OMP and Pi changes and roundtrips with a guarded mutation counter.
+No blocking finding remains known in this fix. Optional SMELL-01 remains unchanged and out of scope. Prior SPEC-1 and INTEGRATION-1 behavior remains covered. Fresh independent review is required; this result does not claim review SUCCESS.
 
 ## Changed files
 
-- `mise/conf.d/devtools-agent/bundles/agent-core/extensions/model-runtime/omp.ts`
-- `mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/references/model-runtime.md`
-- `mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/adapter-fixture.ts`
-- `mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/fixture-output.ts`
-- `mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/live.ts`
-- `mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/omp-context.ts`
-- `mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/worker-fixture.ts`
-- `mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/worker-omp.ts`
-- `mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/selection-launch.test.ts`
+- mise/conf.d/devtools-agent/bundles/agent-core/schema-validator.ts
+- mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/records.ts
+- mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/selection.ts
+- mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/selection-publication.test.ts
+- mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/references/model-runtime.md
+- mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/contracts.ts
 
 ## Validation
 
-- Focused owner and consumer tests: 147 pass, 0 fail, 602 assertions across 10 files. This includes every supported muxer, provider quoting, native aliases, startup mismatch, retained evidence, OMP/Pi sticky changes and roundtrips, and completion/resource consumers.
-- Actual OMP 19.4.9 API/journal: `pi.setModel` switched openai/gpt-4.1 → openai/gpt-4o → openai/gpt-4.1 between guards. Revision advanced 1→3. Both later guarded operations rejected recovery. Exactly one prior effect remained. The host process exited zero. No provider request ran.
-- The actual-host harness released its own test gate. It does not establish a real delegated-launch handshake. Bundling preserved source-relative schema paths and changed no runtime logic.
-- Launch manifest and declared contracts: valid.
-- LSP references resolved for LiveContext and WorkerGate after temporary dependency links. Diagnostics remain limited by missing host and Node declarations; no clean typecheck claim.
+- Focused tests: 193 pass, 0 fail, 852 assertions across 12 files. This includes the requested selection-launch, spawn, Tern, session-context, records, runtime, launch, wait, OMP completion and resources consumers, plus contract readers.
+- Deterministic production publication tests delay partially written temporary bytes while real readers and handshake consumers run. Startup and release stages stay absent until complete. Concurrent producers have one winner. Duplicate writes preserve original bytes. Interrupted writes clean up. Corrupt retained JSON raises SyntaxError in consumers rather than a retry.
+- Actual OMP 19.4.9 native SDK: supported loader loads exactly the raw path returned by workerExtension. Standard initializeExtensions registers and runs the startup hook. The parent live-probes the observed worker and calls releaseWorker. The real registered before-agent hook returns the actual withheld handoff once. Native tool hooks allow one prior file effect, then reject twice after real model changes return A→B→A. Revision advances 1→3. The prior file remains "1". The observed provider-request count is zero.
+- The current native registry uses openai-codex/gpt-6.1-sol and openai-codex/gpt-5.6-luna. Earlier proof setup with openai/gpt-4.1 could not resolve a second registered OpenAI model. No production behavior was changed for that fixture limitation.
+- Manifest validation and muxer-model-check/v1 resolution pass. Historical readers and schema validation remain enabled.
+- LSP cannot initialize its TypeScript server in this checkout. No clean diagnostics or typecheck claim is made.
 
-Evidence: [focused tests](../artifacts/evidence/fix-result-0008/focused-tests.log), [real-host result](../artifacts/evidence/fix-result-0008/real-omp-roundtrip.json), [real-host script](../artifacts/evidence/fix-result-0008/real-omp-roundtrip.ts), [harness builder](../artifacts/evidence/fix-result-0008/build-real-omp-harness.ts), [contracts](../artifacts/evidence/fix-result-0008/launch-contracts.json), [diagnostic limit](../artifacts/evidence/fix-result-0008/diagnostics-limit.log), [resource observations](../artifacts/evidence/fix-result-0008/resource-observations.log).
+Evidence: [focused tests](../artifacts/evidence/fix-result-0014/focused-tests-final.log), [native proof result](../artifacts/evidence/fix-result-0014/native-result-final.json), [native proof script](../artifacts/evidence/fix-result-0014/native-worker-proof.ts), [native host log](../artifacts/evidence/fix-result-0014/native-host-final.log), [validation commands](../artifacts/evidence/fix-result-0014/validation.json).
 
-## Review history
+## Retained history
 
-- [Implementation start](../events/start-0001.yaml).
-- [Implementation result](../events/implementation-0002.yaml) and [snapshot](../artifacts/snapshots/pr-draft-implementation-0002.md).
-- [Implementation completion](../events/start-complete-0003.yaml).
-- [Independent review start](../events/review-start-0004.yaml).
-- [Independent review result](../events/review-result-0005.yaml): FAILURE. Standards found no blocking violations. Spec found SPEC-1 P1. Parent integration found INTEGRATION-1 P2.
-- [Full immutable review](../artifacts/reviews/review-review-result-0005.md). Its findings and evidence remain unchanged.
-- [Review completion](../events/review-complete-0006.yaml).
-- [Fix authorization](../events/fix-start-0007.yaml).
-- [Fix result](../events/fix-result-0008.yaml), pending parent validation and fresh independent review.
+- [Implementation result](../events/implementation-0002.yaml).
+- [Initial independent review](../artifacts/reviews/review-review-result-0005.md) and [result](../events/review-result-0005.yaml).
+- [Prior fix result](../events/fix-result-0008.yaml) and [snapshot](../artifacts/snapshots/pr-draft-fix-result-0008.md).
+- [Current independent review](../artifacts/reviews/review-review-result-0011.md), [result](../events/review-result-0011.yaml) and [completion](../events/review-complete-0012.yaml): FAILURE at the previous source commit.
+- [Current fix authorization](../events/fix-start-0013.yaml).
+- [Current fix result](../events/fix-result-0014.yaml), pending parent validation and fresh independent review.
 
-## Resolved and remaining findings
+## Limits and resources
 
-SPEC-1 and INTEGRATION-1 are resolved by this fix, pending fresh independent review. No known implementation finding remains. The latest reviewer verdict remains FAILURE for the prior source commit. This fix does not claim review SUCCESS.
+No paid provider request or provider-internal routing proof. The native proof uses real SDK session and extension-runner APIs without sending an agent prompt to a provider. No full repository suite or build ran. No website or UI changed.
 
-## Open limits and questions
+The native host process exited zero after the SDK session disposal and runtime closure. No long-lived service was started. The tool-managed language server remains untouched. Parent owns fixer-pane closure and subsequent shutdown observation.
 
-The unbundled real-host harness could not resolve the existing version-qualified Ajv import in OMP's extension loader. The bundled harness passed. This result does not claim an unbundled production worker launch or provider-backed request. The public journal API makes a shallow copy per capture; only new entries are replayed. Historical journal entries present before activation do not count as new work-session changes.
-
-The tool-managed language server remains owned by its tool. No process signal was sent. Temporary source dependency links were removed before the source commit. Parent owns pane closure. No tracker state, merge, push, unrelated user changes, or historical artifacts changed.
+Historical workflow records, tracker state, unrelated base edits, optional duplication, merge and push remain untouched. No separate evidence-run record is invented.
 
 ## Merge status
 
-Not merged or pushed. Ticket remains claimed. Fresh independent review must cover source commit `6fd68b37386abc2c8c1c3ae5dd9e45c526d2c507` and tree `a6cd186c1eb714b40d4cc62e40ee102ca410edd3`.
+Not merged or pushed. Ticket remains claimed. Latest independent reviewer verdict remains FAILURE for the old source. The current source needs a fresh independent review.
 
 
-
-## Independent review attempt 2
-
-FAILURE for fixed source `6fd68b37386abc2c8c1c3ae5dd9e45c526d2c507`. This update supersedes the prior pending-review status. Prior SPEC-1 and INTEGRATION-1 are addressed. Blocking axis IDs: STD-01, STD-02, SPEC-01, SPEC-02. SMELL-01 is optional. No merge or push.
-
-[Review artifact](../artifacts/reviews/review-review-result-0011.md). [Result](../events/review-result-0011.yaml). [Completion](../events/review-complete-0012.yaml).
-
-147 focused tests passed with temporary Ajv alias. Actual native loader and production publication checks identify remaining defects. Parent contract and artifact validation passed. All owned reviewer processes stopped.
+[Current immutable fix snapshot](../artifacts/snapshots/pr-draft-fix-result-0014.md).

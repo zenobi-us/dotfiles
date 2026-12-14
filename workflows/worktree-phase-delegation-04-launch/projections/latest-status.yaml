@@ -2,40 +2,10 @@
   schemaVersion: worktree-latest-status/v2,
   workflow_id: worktree-phase-delegation-04-launch,
   ticket: tracker/tickets/worktree-phase-delegation-04-launch.md,
-  state: REVIEW_FAILED,
-  latest_receipt: review-complete-0012,
-  latest_source_commit: 6fd68b37386abc2c8c1c3ae5dd9e45c526d2c507,
-  latest_source_tree: a6cd186c1eb714b40d4cc62e40ee102ca410edd3,
+  state: FIXED,
+  latest_receipt: fix-result-0014,
+  latest_source_commit: cd35b2553c03355dd82887264d9d081e6a1f1ec9,
+  latest_source_tree: 7754568f71cce8381d4472f9970edaa39299a01b,
   latest_review_verdict: FAILURE,
-  open_findings:
-    [
-      {
-          file: mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/worker-omp.ts,
-          id: STD-01,
-          line: 5,
-          ref: artifacts/reviews/review-review-result-0011.md,
-          severity: high
-        },
-      {
-          file: mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/selection.ts,
-          id: STD-02,
-          line: 81,
-          ref: artifacts/reviews/review-review-result-0011.md,
-          severity: medium
-        },
-      {
-          file: mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/modules/native-selection.ts,
-          id: SPEC-01,
-          line: 15,
-          ref: artifacts/reviews/review-review-result-0011.md,
-          severity: P1
-        },
-      {
-          file: mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/selection.ts,
-          id: SPEC-02,
-          line: 81,
-          ref: artifacts/reviews/review-review-result-0011.md,
-          severity: P2
-        }
-    ]
+  open_findings: []
 }

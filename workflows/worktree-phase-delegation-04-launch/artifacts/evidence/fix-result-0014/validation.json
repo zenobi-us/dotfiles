@@ -1,0 +1,89 @@
+[
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "test",
+      "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/selection-publication.test.ts",
+      "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/selection-launch.test.ts",
+      "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/spawn.test.ts",
+      "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/tern.test.ts",
+      "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/session-context.test.ts",
+      "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/records.test.ts",
+      "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/runtime.test.ts",
+      "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/launch.test.ts",
+      "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/wait.test.ts",
+      "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/omp-completion.test.ts",
+      "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/resources.test.ts",
+      "mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/contracts.test.ts"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-04-launch",
+    "exit_code": 0,
+    "source_commit": "cd35b2553c03355dd82887264d9d081e6a1f1ec9",
+    "source_tree": "7754568f71cce8381d4472f9970edaa39299a01b",
+    "summary": "193 pass; 0 fail; 852 assertions across 12 focused files. Deterministic startup/release publication, competing producers, interrupted writes, corrupt retained records and cleanup pass.",
+    "ref": "artifacts/evidence/fix-result-0014/focused-tests-final.log"
+  },
+  {
+    "argv": [
+      "timeout",
+      "20s",
+      "omp",
+      "--cwd",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-04-launch",
+      "--mode",
+      "rpc",
+      "--no-ui",
+      "--no-extensions",
+      "--no-skills",
+      "--no-rules",
+      "--no-context-files",
+      "--no-lsp",
+      "--no-title",
+      "--no-session",
+      "--no-prewalk",
+      "--model",
+      "openai-codex/gpt-6.1-sol",
+      "--extension",
+      "/tmp/fix-0014-native.ts"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-04-launch",
+    "exit_code": 0,
+    "source_commit": "cd35b2553c03355dd82887264d9d081e6a1f1ec9",
+    "source_tree": "7754568f71cce8381d4472f9970edaa39299a01b",
+    "summary": "Native OMP 19.4.9 SDK loads the exact raw workerExtension path through its supported loader and standard initializeExtensions. Startup, live handshake, one-shot handoff, A-B-A revision 1-to-3, sticky guard and retained prior file effect pass. Observed provider request count: zero.",
+    "ref": "artifacts/evidence/fix-result-0014/native-result-final.json"
+  },
+  {
+    "argv": [
+      "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+      "validate",
+      "--skill",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-04-launch/mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-04-launch",
+    "exit_code": 0,
+    "source_commit": "cd35b2553c03355dd82887264d9d081e6a1f1ec9",
+    "source_tree": "7754568f71cce8381d4472f9970edaa39299a01b",
+    "summary": "Manifest and all declared definitions validate.",
+    "ref": "artifacts/evidence/fix-result-0014/contracts-final.json"
+  },
+  {
+    "argv": [
+      "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+      "resolve",
+      "--skill",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-04-launch/mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents",
+      "--contract",
+      "muxer-model-check/v1"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-04-launch",
+    "exit_code": 0,
+    "source_commit": "cd35b2553c03355dd82887264d9d081e6a1f1ec9",
+    "source_tree": "7754568f71cce8381d4472f9970edaa39299a01b",
+    "summary": "Current model-check definition resolves without record conversion.",
+    "ref": "artifacts/evidence/fix-result-0014/check-contract-final.json"
+  }
+]

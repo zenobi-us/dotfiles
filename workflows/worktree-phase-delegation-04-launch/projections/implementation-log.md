@@ -80,3 +80,24 @@ Validation: 147 focused tests pass; 0 fail; 602 assertions. Actual OMP 19.4.9 A�
 References: [fix receipt](../events/fix-result-0008.yaml), [fix snapshot](../artifacts/snapshots/pr-draft-fix-result-0008.md), [validation](../artifacts/evidence/fix-result-0008/validation.json). Prior reviews and findings above remain unchanged. Latest reviewer verdict remains FAILURE for the old source.
 
 Limits: missing host/Node declarations prevent clean LSP diagnostics. The real-host harness required bundled dependencies; no unbundled production launch or provider-request claim. Parent owns pane closure. The tool owns its language server. No open implementation question remains.
+
+## Fix result fix-result-0014
+
+Source commit `cd35b2553c03355dd82887264d9d081e6a1f1ec9`, tree `7754568f71cce8381d4472f9970edaa39299a01b`.
+
+Resolved STD-01, SPEC-01, STD-02 and SPEC-02 pending fresh independent review. Use the bundle-owned declared Ajv entry for the raw native loader. Publish complete selection and model-check bytes through exclusive same-directory links. Preserve strict corruption errors and original evidence. Optional SMELL-01 remains unchanged and outside this fix.
+
+Changed files:
+
+- `mise/conf.d/devtools-agent/bundles/agent-core/schema-validator.ts`
+- `mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/records.ts`
+- `mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/selection.ts`
+- `mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/selection-publication.test.ts`
+- `mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/references/model-runtime.md`
+- `mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/contracts.ts`
+
+Validation: 193 focused tests pass; 0 fail; 852 assertions. Deterministic startup/release readers, concurrent exclusive creation, interrupted writes, corrupt retained records and temporary-file cleanup pass. The actual OMP 19.4.9 loader loads the exact raw workerExtension artifact and standard initialization runs its hook. Live handshake and one-shot withheld handoff pass. Real A→B→A advances revision 1→3; two later native tool boundaries block; the prior effect file remains "1". Provider-request observers record zero requests. Manifest validation and model-check contract resolution pass.
+
+References: [fix authorization](../events/fix-start-0013.yaml), [fix receipt](../events/fix-result-0014.yaml), [fix snapshot](../artifacts/snapshots/pr-draft-fix-result-0014.md), [current failed review](../artifacts/reviews/review-review-result-0011.md), [validation](../artifacts/evidence/fix-result-0014/validation.json), [native proof](../artifacts/evidence/fix-result-0014/native-worker-proof.ts). All prior history remains unchanged. Latest independent review remains FAILURE for the old source.
+
+Limits: the TypeScript language server cannot initialize; no clean LSP or typecheck claim. Install declared bundle dependencies before native loading. No paid request, global dependency edit, manual alias, alternate bundle, full repository suite, merge or push. Parent owns fix completion and pane closure. No blocking implementation question remains known in this fix.
