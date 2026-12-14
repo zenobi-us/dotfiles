@@ -71,3 +71,12 @@ The tool-managed language server remains owned by its tool. No process signal wa
 
 Not merged or pushed. Ticket remains claimed. Fresh independent review must cover source commit `6fd68b37386abc2c8c1c3ae5dd9e45c526d2c507` and tree `a6cd186c1eb714b40d4cc62e40ee102ca410edd3`.
 
+
+
+## Independent review attempt 2
+
+FAILURE for fixed source `6fd68b37386abc2c8c1c3ae5dd9e45c526d2c507`. This update supersedes the prior pending-review status. Prior SPEC-1 and INTEGRATION-1 are addressed. Blocking axis IDs: STD-01, STD-02, SPEC-01, SPEC-02. SMELL-01 is optional. No merge or push.
+
+[Review artifact](../artifacts/reviews/review-review-result-0011.md). [Result](../events/review-result-0011.yaml). [Completion](../events/review-complete-0012.yaml).
+
+147 focused tests passed with temporary Ajv alias. Actual native loader and production publication checks identify remaining defects. Parent contract and artifact validation passed. All owned reviewer processes stopped.
