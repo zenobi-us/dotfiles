@@ -1,0 +1,21 @@
+{
+  "authorization": "User requested fix worktree-phase-delegation-06-recovery; existing parent coordinator owns claim.",
+  "scope_paths": [
+    "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree"
+  ],
+  "source_commit": "be5ef66e9335ce625624d0c70108942e5477e340",
+  "source_tree": "58b7d57d8dc6facbfe938ac6c7312421aeee595b",
+  "owner_session": "01a272e8-f952-7545-bcec-024e8492c575",
+  "reservations": [],
+  "prior_worker_shutdown": "workflows/worktree-phase-delegation-06-recovery/artifacts/snapshots/review-shutdown-0009.json",
+  "source_session_id": 3478923509761,
+  "assessment": "Current clean source matches persisted FAILURE review. Previous reviewer and axis workers stopped; no fixer or goal reservation. Existing source-directory anchor supplies unique Tern placement. Overlapping historical recovery-05 stream remains missing and untouched; no branch or workspace takeover. Unrelated damaged journals and stale linked tracker copies do not change canonical ticket or this source. No integration authorized.",
+  "consumed_review": "workflows/worktree-phase-delegation-06-recovery/events/review-result-0008.yaml",
+  "finding_ids": [
+    "STD-1",
+    "STD-2",
+    "SPEC-1",
+    "SPEC-2"
+  ],
+  "inventory_complete": false
+}
