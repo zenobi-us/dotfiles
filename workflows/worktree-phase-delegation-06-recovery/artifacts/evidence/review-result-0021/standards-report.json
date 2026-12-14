@@ -1,0 +1,88 @@
+{
+  "axis": "Standards",
+  "findings": [
+    {
+      "blocking": true,
+      "description": "Hard documented-standard violation, not a smell. Current evidence consumers accept mixed/unknown explicit artifact identities. Hash verification proves which bytes were supplied, but does not establish their valid contract identity. This blocks completion because reconciliation trusts explicitly invalid current evidence. The shared publication ancestor path also calls inspectPhaseEvidence; that reachability is static evidence, not a separately executed publication reproduction.",
+      "evidence": "Ran mise exec -- bun /tmp/recovery-standards-0020.ts against the actual loadTicketWorkflow and recoveryDecision consumers. Case 'mixed launch policy identity accepted' supplies otherwise valid checksum-bound worktree-launch-policy/v1 bytes with schema:unexpected/v999. Observed historyValid:true, diagnostics:[], action:submit, mode:reconcile. Cases 'mixed model check identity accepted' and 'mixed worker state identity accepted' likewise pass after adding the same second identity. A valid delegated-submit control passes. Every event remains byte-identical after inspection. The changed validator checks policy.schemaVersion and check.schemaVersion directly but does not reject schema. Probe output: /tmp/recovery-standards-0020.log. All assertions exited zero; these negative acceptance assertions demonstrate defects, not successful contract enforcement.",
+      "file": "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/phase-evidence.ts",
+      "id": "STD-5",
+      "line": 66,
+      "required_change": "Apply the owning artifact identity and content validators before interpreting launch-policy, finish-authorization and observed model records. Reject schema plus schemaVersion and unknown explicit identities. Keep owner definitions authoritative and historical bytes unchanged. Cover mixed identities through actual history loading and next publication, alongside valid current and retained-version controls. Reproduce with mise exec -- bun /tmp/recovery-standards-0020.ts; change the mixed-identity cases to require invalid history and blocked recovery after repair.",
+      "requirement": "references/contracts.md:18: Exactly one identifier field is valid; unknown explicit versions, both fields and absent identifiers fail interpretation-dependent operations. references/contracts/launch-policy-v1.json:19 explicitly rejects an object containing schema. NO ADR: the indexed Pi Ink cleanup ADR does not apply to delegated recovery.",
+      "severity": "medium"
+    },
+    {
+      "blocking": true,
+      "description": "Hard documented-standard violation. The consumer neither requires the declared capture timestamp nor checks that capture precedes its matching phase start and observed worker launch. Recovery therefore accepts evidence that cannot establish the required prelaunch boundary. This blocks completion of durable prelaunch policy validation. The current capture command writing a correct timestamp does not validate a retained snapshot consumed later.",
+      "evidence": "The isolated actual-reader probe /tmp/recovery-standards-0020.ts separately removes policy.captured_at and sets it to 2099-01-01T00:00:00Z while the matching start/result timestamps remain in 2026. Both policies retain verified SHA-256/byte-count metadata. loadTicketWorkflow returns historyValid:true with diagnostics:[]; recoveryDecision returns action:submit, mode:reconcile. Receipt byte-preservation assertions pass. validatePhaseEvidence's launch-policy checks omit captured_at entirely. Output cases 'missing required policy captured_at accepted' and 'policy captured after result accepted' are retained in /tmp/recovery-standards-0020.log.",
+      "file": "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/phase-evidence.ts",
+      "id": "STD-6",
+      "line": 66,
+      "required_change": "Validate captured_at with the authoritative policy shape, require a valid timestamp, and compare it with the matching phase-start/worker launch boundary without rewriting retained evidence. Apply the invariant through the shared history/publication validator. Add missing, malformed and after-start capture cases, plus a valid prelaunch control. Reproduce with mise exec -- bun /tmp/recovery-standards-0020.ts; after repair, the two capture cases must return invalid history and blocked recovery.",
+      "requirement": "references/contracts/launch-policy-v1.json:5 requires captured_at; line 11 requires a date-time string. references/receipts.md:578 requires the immutable policy snapshot before phase start and worker launch. NO ADR: the indexed Pi Ink cleanup ADR does not apply.",
+      "severity": "medium"
+    },
+    {
+      "blocking": false,
+      "description": "Possible Duplicated Code. The same metadata lookup is repeated in readPhaseArtifact and sameArtifact. A future input/output lookup change could leave those two evidence checks inconsistent. This is a maintainability judgment only and does not block completion.",
+      "evidence": "Cumulative new-file hunk: '+  const entries = [...(Array.isArray(receipt.inputs) ? receipt.inputs : []), ...(Array.isArray(receipt.outputs) ? receipt.outputs : [])];' followed by '+  const artifact = entries.find(entry => entry?.ref === ref);'. sameArtifact repeats the shape: '+  const left = [...(Array.isArray(receipt.inputs) ? receipt.inputs : []), ...(Array.isArray(receipt.outputs) ? receipt.outputs : [])].find(entry => entry?.ref === receipt[key]);' and the corresponding start lookup.",
+      "file": "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/phase-evidence.ts",
+      "id": "STD-H1",
+      "line": 20,
+      "required_change": "Consider one private artifact-reference lookup helper for both callers. Preserve the existing checksum validation boundary; no generalized abstraction is needed.",
+      "requirement": "Fowler baseline: possible Duplicated Code is a heuristic, not a hard rule. Repeated logic shapes can share a private helper. No repository override found. NO ADR.",
+      "severity": "low"
+    }
+  ],
+  "report": "FAILURE. Two blocking documented-standard violations remain; worst severity Medium. One Low heuristic is nonblocking. NO ADR: the only indexed ADR concerns unrelated Pi Ink cleanup. Ticket: tracker/tickets/worktree-phase-delegation-06-recovery.md. Branch feature/worktree-phase-delegation-06-recovery against master; reviewed 40a24b62727272d924436eefda48ee5e1f9696d6. Timestamp: 2026-12-14T11:25:38Z.\n\nSTD-5 — Medium — phase-evidence.ts:66-86. references/contracts.md:18 requires exactly one contract identifier. launch-policy-v1.json:19 explicitly prohibits schema. An actual loadTicketWorkflow probe accepts checksum-bound launch policies containing both schemaVersion:worktree-launch-policy/v1 and schema:unexpected/v999. Mixed model-check and worker-state identities also pass. History remains valid, diagnostics stay empty, and recovery recommends reconciliation. Reject mixed identities before interpreting artifact contents. This blocks completion because invalid explicitly versioned evidence remains authoritative recovery input.\n\nSTD-6 — Medium — phase-evidence.ts:66-72. launch-policy-v1.json:5,11 requires captured_at; references/receipts.md:578 requires capture before phase start and launch. The same consumer accepts a missing captured_at and a capture timestamp in 2099, after the recorded 2026 worker result. Both histories remain valid and reconcile. Validate the required timestamp and its prelaunch ordering. This blocks completion because recovery accepts evidence that cannot establish the required prelaunch boundary.\n\nHeuristic STD-H1 — Low, nonblocking — phase-evidence.ts:20,44-45. Possible Duplicated Code: readPhaseArtifact and sameArtifact repeat the inputs/outputs merge and matching-ref lookup, including ‘...(Array.isArray(receipt.inputs) ? receipt.inputs : [])’. A private lookup helper would centralize this shape.\n\nPrior STD-3 and STD-4 now reject their reported missing-authorization/checkpoint and missing-delegated-field cases through actual history/recovery consumers. Shared authorizeRemovedFinish now reaches generation and history/publication, addressing the same SPEC-3 boundary statically. Cumulative scope includes readers, publication, checkpoint delivery, ownership, recovery and retained-version paths. No historical bytes changed.\n\nVerification: owner manifest discovery passed. Eight isolated consumer assertions passed, including positive control and bug-detection cases. Parent suites were not rerun. LSP navigation failed because the server cannot locate TypeScript. No external mutation, source edit or broad suite ran.",
+  "reviewed_diff": "git diff a01e3ea300459a69033ec848dc4e60a7d2f9cbcb...40a24b62727272d924436eefda48ee5e1f9696d6",
+  "schemaVersion": "review-axis-report/v1",
+  "source_commit": "40a24b62727272d924436eefda48ee5e1f9696d6",
+  "source_tree": "3caf281edc1a0e2fe6ffab97cfbfe73d2f40ca7c",
+  "status": "completed",
+  "validation_results": [
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/tmp/recovery-standards-0020.ts"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-06-recovery",
+      "exit_code": 0,
+      "ref": "/tmp/recovery-standards-0020.log",
+      "source_commit": "40a24b62727272d924436eefda48ee5e1f9696d6",
+      "source_tree": "3caf281edc1a0e2fe6ffab97cfbfe73d2f40ca7c",
+      "summary": "Eight isolated actual-reader cases passed their assertions. Valid submit accepted; prior STD-3 and STD-4 defects rejected. Mixed policy/model/state identities, missing capture timestamp and capture-after-result remained accepted. Negative acceptance assertions demonstrate bugs. Event bytes stayed unchanged; temporary repository removed; no live remote mutation."
+    },
+    {
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-06-recovery/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-06-recovery",
+      "exit_code": 0,
+      "ref": "/tmp/recovery-standards-contracts.json",
+      "source_commit": "40a24b62727272d924436eefda48ee5e1f9696d6",
+      "source_tree": "3caf281edc1a0e2fe6ffab97cfbfe73d2f40ca7c",
+      "summary": "Manifest and authoritative definition discovery passed. This does not prove runtime content validation."
+    },
+    {
+      "argv": [
+        "lsp",
+        "symbols",
+        "--file",
+        "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/phase-evidence.ts",
+        "--timeout",
+        "5"
+      ],
+      "summary": "Unavailable: TypeScript language server initialization failed because it cannot find a valid TypeScript installation. Used static caller tracing. No environment repair attempted."
+    }
+  ],
+  "verdict": "FAILURE",
+  "worst_severity": "medium"
+}

@@ -1,0 +1,8 @@
+{"name":"valid delegated submit","historyValid":true,"diagnostics":[],"decision":{"action":"submit","mode":"reconcile"}}
+{"name":"STD-3 removed finish without authorization or checkpoint rejected","historyValid":false,"diagnostics":[{"ref":"workflows/T-1/events/result.json","code":"invalid_phase_evidence","severity":"error","message":"Removed-source child delivery requires explicit authorization and a durable worktree_removed checkpoint"}],"decision":{"mode":"blocked"}}
+{"name":"STD-4 declared delegation missing required fields rejected","historyValid":false,"diagnostics":[{"ref":"workflows/T-1/events/result.json","code":"invalid_phase_evidence","severity":"error","message":"Delegated phase contract requires non-empty run_id"},{"ref":"workflows/T-1/events/result.json","code":"invalid_receipt","severity":"error","message":"Delegated phase contract requires non-empty run_id"}],"decision":{"mode":"blocked"}}
+{"name":"mixed launch policy identity accepted","historyValid":true,"diagnostics":[],"decision":{"action":"submit","mode":"reconcile"}}
+{"name":"mixed model check identity accepted","historyValid":true,"diagnostics":[],"decision":{"action":"submit","mode":"reconcile"}}
+{"name":"mixed worker state identity accepted","historyValid":true,"diagnostics":[],"decision":{"action":"submit","mode":"reconcile"}}
+{"name":"missing required policy captured_at accepted","historyValid":true,"diagnostics":[],"decision":{"action":"submit","mode":"reconcile"}}
+{"name":"policy captured after result accepted","historyValid":true,"diagnostics":[],"decision":{"action":"submit","mode":"reconcile"}}

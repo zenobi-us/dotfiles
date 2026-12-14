@@ -1,0 +1,89 @@
+{
+  "review_base_commit": "a01e3ea300459a69033ec848dc4e60a7d2f9cbcb",
+  "changed_scope": [
+    "mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json",
+    "mise/conf.d/devtools-agent/bundles/developer/.claude-plugin/plugin.json",
+    "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/contracts.json",
+    "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/contracts.md",
+    "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/contracts/delegated-phase-v1.json",
+    "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/contracts/finish-authorization-v1.json",
+    "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/contracts/launch-policy-v1.json",
+    "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/receipts.md",
+    "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/capture-policy.ts",
+    "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/delivery-integration.test.ts",
+    "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/inspect.test.ts",
+    "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/inspection.ts",
+    "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/phase-context.ts",
+    "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/phase-evidence.ts",
+    "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/receipt-contract.ts",
+    "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/receipt-diagnostics.test.ts",
+    "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/receipt-diagnostics.ts",
+    "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/recovery.test.ts",
+    "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/recovery.ts",
+    "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/workflow.ts",
+    "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/write-result.ts"
+  ],
+  "affected_contracts": [
+    "worktree-receipt/v4",
+    "worktree-phase-context/v2",
+    "worktree-delegated-phase/v1",
+    "worktree-launch-policy/v1",
+    "worktree-finish-authorization/v1",
+    "muxer-run/v2",
+    "muxer-resources/v2",
+    "muxer-model-check/v1",
+    "agent-model-state/v1",
+    "result-delivery/v2",
+    "retained worktree-receipt/v1-v3 readers",
+    "recovery side-effect reconciliation"
+  ],
+  "integration_checks": [
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "test",
+        "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/receipt-diagnostics.test.ts",
+        "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/recovery.test.ts"
+      ]
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "test",
+        "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/delivery-integration.test.ts",
+        "--test-name-pattern",
+        "declared delegated"
+      ]
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "test",
+        "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/delivery-integration.test.ts",
+        "--test-name-pattern",
+        "finish checkpoints retain"
+      ]
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "test",
+        "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/inspect.test.ts",
+        "--test-name-pattern",
+        "active .*worker|stopped .*worker|delegated .*evidence|phase evidence"
+      ]
+    }
+  ]
+}

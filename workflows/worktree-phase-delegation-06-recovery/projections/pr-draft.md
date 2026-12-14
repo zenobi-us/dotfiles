@@ -104,3 +104,10 @@ None within the scoped findings. Unrelated workflows and ownership remain unchan
 - workflows/worktree-phase-delegation-06-recovery/projections/pr-draft.md
 - workflows/worktree-phase-delegation-06-recovery/projections/implementation-log.md
 
+
+
+## Review result review-result-0021
+
+Independent review returned FAILURE for `40a24b62727272d924436eefda48ee5e1f9696d6`. Standards has two Medium blocking findings, STD-5 and STD-6, and one Low nonblocking heuristic. Spec has no findings. The prior blocking findings are resolved.
+
+[Immutable review](../artifacts/reviews/review-review-result-0021.md), [review result](../events/review-result-0021.yaml), and [parent completion](../events/review-complete-0022.yaml) retain the source and validation evidence. Parent verification passed 48 tests. Review delivery is acknowledged and worker shutdown is confirmed. Source remains clean. No merge or push ran. A fresh fix must address STD-5 and STD-6 before another review.

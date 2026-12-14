@@ -1,0 +1,54 @@
+{
+  "axis": "Spec",
+  "findings": [],
+  "report": "SUCCESS. No blocking Spec findings. Reviewed tracker/tickets/worktree-phase-delegation-06-recovery.md, Local Markdown, on 2026-12-14. Source branch feature/worktree-phase-delegation-06-recovery; base master. Review covers the complete supplied three-commit diff, not only the last fix. NO ADR: the index contains only an unrelated Pi Ink cleanup decision.\n\nAll acceptance criteria received static review. Submit/finish results bind matching starts, attempts, source identity and checkpoint ancestry. Policy capture retains config reference/hash, actual caller, requested selector, selected agent, native target and complete instructions before the documented launch boundary. Hash-bound policy/model snapshots remain separate from worker selection. Recovery selects reconciliation for delivered results, observes actual publication evidence, and does not authorize another push, PR or merge. Worker observation uses recorded run/operation/session identity outside source cwd and preserves independent active ownership.\n\nRemoved-source child publication requires its assigned handoff, frozen Git objects, physical repository identity, exact start-bound authorization and same-worker removal checkpoints. Parent-event checkpoints leave final delivery available. Parent completion separately requires confirmed stopped-process evidence. Pending PR, uncertain integration, integrated/published and cleanup-pending observations remain explicit. FINISHED requires integration, publication, ticket completion and cleanup evidence. New contract versions are declared; v1-v3 records bypass the new extension without byte conversion. Focused regression bodies cover the requested boundaries.\n\nPrior SPEC-1 and SPEC-2 remain resolved in their reported forms. SPEC-3 and the related STD-3 omission are resolved: authorizeRemovedFinish now runs from the shared evidence validator used by history and subsequent publication, not generation alone. The STD-4 failure mode is also resolved: declared delegation validates required nonempty fields before compatibility selection, and completion shutdown derives from the validated result. I assessed these repairs independently from the fixer claims. No unrequested scope expansion found.\n\nValidation: exact HEAD/tree matched the handoff; cumulative diff and caller paths were inspected. LSP references failed because the server cannot locate TypeScript. I did not rerun parent-owned tests or claim their results. No source, tests, configuration, tickets or receipts changed. No live publication, cleanup or external effects ran.",
+  "reviewed_diff": "git diff a01e3ea300459a69033ec848dc4e60a7d2f9cbcb...40a24b62727272d924436eefda48ee5e1f9696d6",
+  "schemaVersion": "review-axis-report/v1",
+  "source_commit": "40a24b62727272d924436eefda48ee5e1f9696d6",
+  "source_tree": "3caf281edc1a0e2fe6ffab97cfbfe73d2f40ca7c",
+  "status": "completed",
+  "validation_results": [
+    {
+      "argv": [
+        "git",
+        "diff",
+        "a01e3ea300459a69033ec848dc4e60a7d2f9cbcb...40a24b62727272d924436eefda48ee5e1f9696d6",
+        "--",
+        "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts",
+        ":!*.test.ts"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-06-recovery",
+      "exit_code": 0,
+      "summary": "Cumulative production diff inspected; source contracts, regression bodies and affected caller paths read separately. Static review only."
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD",
+        "HEAD^{tree}"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-06-recovery",
+      "exit_code": 0,
+      "summary": "Observed exactly the assigned commit and tree."
+    },
+    {
+      "argv": [
+        "lsp",
+        "references",
+        "--file",
+        "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/phase-evidence.ts",
+        "--line",
+        "74",
+        "--symbol",
+        "validatePhaseEvidence",
+        "--timeout",
+        "5"
+      ],
+      "status": "unavailable",
+      "summary": "TypeScript language server initialization failed: cannot locate a valid TypeScript installation. Static caller tracing used instead."
+    }
+  ],
+  "verdict": "SUCCESS",
+  "worst_severity": null
+}
