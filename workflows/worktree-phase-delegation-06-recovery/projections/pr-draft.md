@@ -68,7 +68,7 @@ LSP references were unavailable because the TypeScript server could not locate T
 - Review result: workflows/worktree-phase-delegation-06-recovery/events/review-result-0008.yaml.
 - Parent completion: workflows/worktree-phase-delegation-06-recovery/events/review-complete-0009.yaml.
 - Immutable findings: workflows/worktree-phase-delegation-06-recovery/artifacts/reviews/review-review-result-0008.md.
-- This fix consumes review-result-0008. It does not establish independent review success.
+- This fix consumes review-result-0008. Independent review attempt 3 returned FAILURE for d719a60d888f65e397faf4d25373a389c7451a1e. Result: workflows/worktree-phase-delegation-06-recovery/events/review-result-0014.yaml. Completion: workflows/worktree-phase-delegation-06-recovery/events/review-complete-0015.yaml. Full findings: workflows/worktree-phase-delegation-06-recovery/artifacts/reviews/review-review-result-0014.md.
 
 ## Resolved findings
 
@@ -81,11 +81,11 @@ LSP references were unavailable because the TypeScript server could not locate T
 
 ## Remaining findings
 
-None from the consumed review remain unresolved by this implementation. A fresh independent review must validate the changed source.
+Prior findings pass their reported regression paths. Current open IDs: STD-3, STD-4, SPEC-3. Full evidence and required changes remain only in the immutable review artifact.
 
 ## Latest reviewer verdict
 
-No current verdict. The source changed after the retained FAILURE. latest_review_verdict is null. The workflow state is FIXED, not REVIEW_PASSED.
+FAILURE at d719a60d888f65e397faf4d25373a389c7451a1e. Standards: two High blocking findings. Spec: one High blocking finding. Current state: REVIEW_FAILED.
 
 ## Merge status
 
