@@ -21,14 +21,15 @@ async function run(argv: string[], cwd?: string, stdin?: string): Promise<string
   return out;
 }
 
-const exec: Exec = async (command, args, cwd) => {
+async function execute(command: string, args: string[], cwd: string | undefined, reportErrors: boolean): Promise<{ stdout: string; code: number }> {
   const child = Bun.spawn([command, ...args], { cwd, stdout: "pipe", stderr: "pipe" });
   activeChildren.add(child);
   const [stdout, stderr, code] = await Promise.all([new Response(child.stdout).text(), new Response(child.stderr).text(), child.exited]);
   activeChildren.delete(child);
-  if (code !== 0 && stderr) process.stderr.write(stderr);
+  if (reportErrors && code !== 0 && stderr) process.stderr.write(stderr);
   return { stdout, code };
-};
+}
+const exec: Exec = (command, args, cwd) => execute(command, args, cwd, true);
 
 function inside(root: string, file: string): boolean {
   const rel = relative(root, file);
@@ -283,7 +284,11 @@ process.on("SIGTERM", () => process.exit(0));
 process.on("SIGINT", () => process.exit(0));
 const mode = process.argv[2];
 try {
-  if (mode === "locked") {
+  if (mode === "identity") {
+    const context = await resolveSharedContext((command, args, cwd) => execute(command, args, cwd, false), resolve(process.argv[3] || process.cwd()));
+    if (context?.error) throw new Error(context.error);
+    process.stdout.write(JSON.stringify({ slug: context?.slug ?? null }));
+  } else if (mode === "locked") {
     const source = JSON.parse(await Bun.stdin.text()) as Catalog;
     process.stdout.write(JSON.stringify(await indexAndRead(source)));
   } else if (mode === "watch") {
@@ -291,7 +296,7 @@ try {
   } else if (mode === "snapshot") {
     const cwd = resolve(process.argv[3] || process.cwd());
     process.stdout.write(JSON.stringify(await snapshot(await catalog(cwd), cwd)));
-  } else throw new Error("Usage: data.ts snapshot|watch <project-directory>");
+  } else throw new Error("Usage: data.ts identity|snapshot|watch <project-directory>");
 } catch (error) {
   process.stderr.write(`${error instanceof Error ? error.message : String(error)}\n`);
   process.exitCode = 1;

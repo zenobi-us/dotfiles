@@ -1,0 +1,23 @@
+bun test v1.4.4 (38afee6c8)
+
+mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/delivery-integration.test.ts:
+1335 |   const parentFinish = { ...final, session: { muxer: "tmux", agent: "omp", pane_id: null, session_id: "caller-session" } };
+1336 |   const retainedParent = await generateReceipt(parentFinish, { ...integration, status: "FINISHED", worktree_removed: true, workspace_closed: true }, f.repository, f.workflow, checkpointReceipt, execute, undefined, ancestors);
+1337 |   expect(retainedParent).toMatchObject({ source_removed: true, source_commit: f.receipt.source_commit, source_tree: f.receipt.source_tree });
+1338 |   const invalidObjects = { ...parentFinish, source: { ...a.source, tree: "0".repeat(40) } };
+1339 |   const invalidParent = { ...checkpointReceipt, source_tree: "0".repeat(40) };
+1340 |   await expect(generateReceipt(invalidObjects, { status: "FINISHED" }, f.repository, f.workflow, invalidParent, execute)).rejects.toThrow("frozen identity");
+                                                                                                                                         ^
+error: expect(received).toThrow(expected)
+
+Expected substring: "frozen identity"
+Received message: "V2 finish source must identify the exact reviewed source, not the integration candidate."
+
+      at <anonymous> (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-06-recovery/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/delivery-integration.test.ts:1340:131)
+(fail) finish checkpoints retain final capacity and authorize exact removed-source child delivery [4360.95ms]
+
+ 5 pass
+ 66 filtered out
+ 1 fail
+ 121 expect() calls
+Ran 6 tests across 1 file. [19.27s]

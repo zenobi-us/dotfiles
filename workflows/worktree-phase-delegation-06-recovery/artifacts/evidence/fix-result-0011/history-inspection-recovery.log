@@ -1,0 +1,36 @@
+bun test v1.4.4 (38afee6c8)
+
+mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/inspect.test.ts:
+1173 |     if (command === "wt") return { code: 0, stdout: "[]" };
+1174 |     if (command.endsWith("/muxer-subagents/scripts/router.ts")) return { code: 1, stdout: "No live fixture worker" };
+1175 |     if (command === "gh" || args.includes("ls-remote")) return { code: 0, stdout: command === "gh" ? "[]" : "" };
+1176 |     return exec(command, args, cwd);
+1177 |   };
+1178 |   expect((await loadTicketWorkflow(context, ticket, observe)).inspection?.historyValid).toBe(true);
+                                                                                               ^
+error: expect(received).toBe(expected)
+
+Expected: true
+Received: false
+
+      at <anonymous> (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-06-recovery/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/inspect.test.ts:1178:89)
+(fail) history rejects missing or changed delegated submit evidence without rewriting receipts [67.61ms]
+1173 |     if (command === "wt") return { code: 0, stdout: "[]" };
+1174 |     if (command.endsWith("/muxer-subagents/scripts/router.ts")) return { code: 1, stdout: "No live fixture worker" };
+1175 |     if (command === "gh" || args.includes("ls-remote")) return { code: 0, stdout: command === "gh" ? "[]" : "" };
+1176 |     return exec(command, args, cwd);
+1177 |   };
+1178 |   expect((await loadTicketWorkflow(context, ticket, observe)).inspection?.historyValid).toBe(true);
+                                                                                               ^
+error: expect(received).toBe(expected)
+
+Expected: true
+Received: false
+
+      at <anonymous> (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-06-recovery/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/inspect.test.ts:1178:89)
+(fail) history rejects missing or changed delegated finish evidence without rewriting receipts [65.36ms]
+
+ 80 pass
+ 2 fail
+ 488 expect() calls
+Ran 82 tests across 3 files. [8.76s]

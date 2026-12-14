@@ -176,3 +176,43 @@ test("SQL records stay synchronized across edits, deletion, concurrent readers a
     await rm(temporary, { recursive: true, force: true });
   }
 }, 20000);
+
+test("repository identity follows origin across directories without building a context database", async () => {
+  const temporary = await mkdtemp(resolve(tmpdir(), "tern-context-identity-"));
+  const first = resolve(temporary, "first 😀");
+  const nested = resolve(first, "nested");
+  const second = resolve(temporary, "second");
+  const outside = resolve(temporary, "outside");
+  const cache = resolve(temporary, "cache");
+  await Promise.all([nested, second, outside].map(path => mkdir(path, { recursive: true })));
+  const invoke = async (argv: string[], cwd: string) => {
+    const child = Bun.spawn(argv, { cwd, env: { ...process.env, XDG_CACHE_HOME: cache }, stdout: "pipe", stderr: "pipe" });
+    const [stdout, stderr, code] = await Promise.all([new Response(child.stdout).text(), new Response(child.stderr).text(), child.exited]);
+    expect(stderr).toBe("");
+    expect(code).toBe(0);
+    return stdout;
+  };
+  const identity = async (cwd: string): Promise<{ slug: string | null }> =>
+    JSON.parse(await invoke([process.execPath, backend, "identity", cwd], cwd)) as { slug: string | null };
+  try {
+    await invoke(["git", "init", "--quiet"], first);
+    await invoke(["git", "init", "--quiet"], second);
+    expect(await identity(outside)).toEqual({ slug: null });
+    expect(await identity(first)).toEqual({ slug: null });
+    await invoke(["git", "remote", "add", "origin", "https://example.invalid/team/first.git"], first);
+    await invoke(["git", "remote", "add", "origin", "https://example.invalid/team/second.git"], second);
+    const firstIdentity = await identity(first);
+    const secondIdentity = await identity(second);
+    expect(firstIdentity.slug).toContain("first");
+    expect(secondIdentity.slug).toContain("second");
+    expect(secondIdentity).not.toEqual(firstIdentity);
+    expect(await identity(nested)).toEqual(firstIdentity);
+    await invoke(["git", "remote", "set-url", "origin", "https://example.invalid/team/first.git"], second);
+    expect(await identity(second)).toEqual(firstIdentity);
+    for (const { slug } of [firstIdentity, secondIdentity]) {
+      await expect(stat(resolve(cache, "shared-context", `${slug}.db`))).rejects.toMatchObject({ code: "ENOENT" });
+    }
+  } finally {
+    await rm(temporary, { recursive: true, force: true });
+  }
+});
