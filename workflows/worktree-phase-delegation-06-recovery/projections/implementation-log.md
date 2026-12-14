@@ -177,3 +177,25 @@ LSP could not locate TypeScript. Static caller tracing and the scoped compiler s
 
 The state is FIXED, not REVIEW_PASSED. The retained FAILURE covers the old source. The parent owns receipt validation, acknowledgement, worker shutdown, completion 0025, and any later review. No merge, rebase, push, finish, ticket completion, source cleanup, or review launch ran.
 
+## fix-result-0030
+
+- Source: `c596db5c5f226162fea3d97fa71c1f528d0b87cd` / `d788e3ff8d1d32dfefc20d3f2926fef2d444695c`.
+- Parent: workflows/worktree-phase-delegation-06-recovery/events/fix-start-0029.yaml; fix attempt 6.
+- Consumed: review-result-0027, review-complete-0028, and artifacts/reviews/review-review-result-0027.md.
+- Resolved: STD-7. Unresolved blocking IDs: none. STD-H1 remains a nonblocking heuristic outside scope.
+- Result: workflows/worktree-phase-delegation-06-recovery/events/fix-result-0030.yaml.
+- Snapshot: workflows/worktree-phase-delegation-06-recovery/artifacts/snapshots/pr-draft-fix-result-0030.md.
+
+### Changed files
+- `mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/phase-context.ts`
+- `mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/phase-evidence.ts`
+- `mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/removed-finish-consumer.test.ts`
+
+### Validation
+122 focused tests passed with 2,749 assertions. The adapted 19-case owning-consumer review probe passed. Both scoped type checks and both owner manifests passed. All 18 final commands returned exit 0 on the final committed source. Exact argv, cwd, result, source identity, and log references: workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/fix-result-0030/validation-results.json. Source status is clean.
+
+The new 19-case history matrix covers absent/false claims, contradictory claims, missing authorization/checkpoints, alternate artifact refs, authorized completion, later legitimate cleanup, unrelated/echo cleanup, and retained v1-v3 bytes. Existing-source and generation controls also pass.
+
+### Unresolved questions and ownership
+None within STD-7. LSP could not locate TypeScript; static tracing and scoped compilers supplied source checks. One precommit test-type error was corrected before commit; all final checks passed. Fresh independent review is required. Parent owns result validation, acknowledgement, shutdown and completion0031. No integration, publication to a remote, review launch, or cleanup ran.
+

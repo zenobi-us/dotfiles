@@ -2,19 +2,10 @@
   schemaVersion: worktree-latest-status/v2,
   workflow_id: worktree-phase-delegation-06-recovery,
   ticket: tracker/tickets/worktree-phase-delegation-06-recovery.md,
-  state: REVIEW_FAILED,
-  latest_receipt: review-complete-0028,
-  latest_source_commit: f9620aff122a721003519c083432338ece9162a7,
-  latest_source_tree: 301245c8fa72d3c5eb5eae38d5d778ae722b1259,
-  latest_review_verdict: FAILURE,
-  open_findings:
-    [
-      {
-          file: mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/phase-evidence.ts,
-          id: STD-7,
-          line: 114,
-          ref: workflows/worktree-phase-delegation-06-recovery/artifacts/reviews/review-review-result-0027.md,
-          severity: Medium
-        }
-    ]
+  state: FIXED,
+  latest_receipt: fix-complete-0031,
+  latest_source_commit: c596db5c5f226162fea3d97fa71c1f528d0b87cd,
+  latest_source_tree: d788e3ff8d1d32dfefc20d3f2926fef2d444695c,
+  latest_review_verdict: null,
+  open_findings: []
 }

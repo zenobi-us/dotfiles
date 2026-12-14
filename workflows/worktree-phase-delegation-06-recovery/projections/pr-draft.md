@@ -1,9 +1,9 @@
 ---
-receipt_id: fix-result-0024
+receipt_id: fix-result-0030
 schemaVersion: worktree-pr-draft/v1
-source_commit: f9620aff122a721003519c083432338ece9162a7
-source_tree: 301245c8fa72d3c5eb5eae38d5d778ae722b1259
-title: Delegated recovery artifact validation fix
+source_commit: c596db5c5f226162fea3d97fa71c1f528d0b87cd
+source_tree: d788e3ff8d1d32dfefc20d3f2926fef2d444695c
+title: Delegated finish removal authorization fix
 type: Concept
 workflow_id: worktree-phase-delegation-06-recovery
 ---
@@ -154,3 +154,47 @@ Parent validation passed 91 receipt, recovery, model-owner and history tests on 
 Independent review returned FAILURE for `f9620aff122a721003519c083432338ece9162a7`. Standards has STD-7, a Medium blocking removed-source authorization bypass, and nonblocking STD-H1. Spec has no findings. STD-5 and STD-6 are resolved.
 
 [Immutable review](../artifacts/reviews/review-review-result-0027.md), [review result](../events/review-result-0027.yaml), and [parent completion](../events/review-complete-0028.yaml) retain the source and validation evidence. Parent verification passed 48 tests. Delivery is acknowledged and reviewer shutdown is confirmed. Source remains clean. No merge or push ran. A fresh fix must address STD-7 before another review.
+
+## Fix result fix-result-0030
+
+This independent fix consumes review-result-0027 and review-complete-0028 under fix-start-0029, attempt 6. It resolves blocking STD-7 only. STD-H1 remains a nonblocking heuristic outside this fix.
+
+### Current source
+- Commit: `c596db5c5f226162fea3d97fa71c1f528d0b87cd`
+- Tree: `d788e3ff8d1d32dfefc20d3f2926fef2d444695c`
+- Branch: feature/worktree-phase-delegation-06-recovery; base: master.
+
+### Current removal invariants
+- [Shared removal validation](file:///run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-06-recovery/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/phase-evidence.ts#L146-L200) derives removal from receipt claims, same-attempt checkpoints, and the observed source path. An omitted or false optional flag cannot suppress the boundary.
+- Explicit false claims conflict with positive receipt or checkpoint removal evidence. Missing permission or a removal checkpoint blocks history, recovery, and next publication.
+- Earlier nonremoved results remain valid when a later removal record matches the exact source and follows a validated descendant chain. A completion echo or unrelated cleanup record supplies no such proof. A result that itself records removal still requires exact authorization.
+- [Receipt generation](file:///run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-06-recovery/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/phase-context.ts#L148) uses the same boundary even while the source exists. Exact authorization bytes, source/repository/worker bindings, frozen Git objects, owning validators, capture ordering, and assigned handoffs remain enforced.
+- Retained unmarked parent finish and immutable v1-v3 history keep their existing semantics. Pending effects, cleanup guards, and independent worker shutdown remain separate.
+
+### Changed files in this fix
+- `mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/phase-context.ts`
+- `mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/phase-evidence.ts`
+- `mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/removed-finish-consumer.test.ts`
+
+### Final validation
+122 focused tests passed with 2,749 assertions after the final source edit and commit. The adapted retained review probe passed all 19 cases with rejection assertions, not old bug-acceptance assertions. Production and new-test scoped TypeScript passed. Both owning contract manifests passed. All 18 final check commands returned exit 0. No whole suite ran.
+
+The new test runs 19 removal/history cases plus existing-source and generation controls. Cases cover omitted/false source flags, missing permission/checkpoints, absent source with suppressed claims, contradictory flags, output artifact refs, valid authorized history/completion, later delegated or parent cleanup, unrelated cleanup, completion echoes, and retained v1-v3 bytes. Rejections preserve prior event bytes.
+
+- [Exact final commands and source-bound results](../artifacts/evidence/fix-result-0030/validation-results.json)
+- [Adapted review probe](../artifacts/evidence/fix-result-0030/standards-consumer-probe.ts)
+- [Final source identity and clean status](../artifacts/evidence/fix-result-0030/final-source-state.log)
+- [Consumed independent review](../artifacts/reviews/review-review-result-0027.md)
+- [Fix result](../events/fix-result-0030.yaml)
+- [Immutable draft snapshot](../artifacts/snapshots/pr-draft-fix-result-0030.md)
+
+### Limits and ownership
+LSP could not locate TypeScript. Static caller tracing and scoped compilers supplied source checks. One precommit test-type check rejected extra recovery-input fields; the corrected input passed before commit and in final verification. The selective commit reported exactly the three intended source paths and no index discrepancies. No catalog or unrelated source edits occurred.
+
+The source is clean and the state is FIXED, not REVIEW_PASSED. The retained FAILURE applies to f9620aff. Fresh independent review remains required. The parent owns validation, acknowledgement, pane closure, shutdown observation, and completion0031. No merge, rebase, push, finish, tracker completion, review launch, or source cleanup ran.
+
+
+
+## Parent completion fix-complete-0031
+
+Parent validation passed 49 receipt, recovery and removal-consumer tests, including 19 removal/history cases and existing-source/generation controls, on exact clean source `c596db5c5f226162fea3d97fa71c1f528d0b87cd`. Artifact checksums match the authoritative result. Delivery is acknowledged and owned fixer shutdown is confirmed. [Completion receipt](../events/fix-complete-0031.yaml). Fresh independent review remains required.

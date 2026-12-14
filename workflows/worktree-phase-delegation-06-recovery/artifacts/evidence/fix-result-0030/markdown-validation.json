@@ -1,0 +1,99 @@
+{
+  "checks": [
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "mq",
+        "--allow-http-import",
+        "--no-lockfile",
+        "-I",
+        "raw",
+        "-F",
+        "raw",
+        "-o",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/worktree-phase-delegation-06-recovery/projections/pr-draft.md",
+        "import \"github.com/harehare/okf.mq\" | .",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/worktree-phase-delegation-06-recovery/artifacts/snapshots/pr-draft-fix-result-0030.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "mq",
+        "--allow-http-import",
+        "--no-lockfile",
+        "-I",
+        "raw",
+        "-F",
+        "text",
+        "-o",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/worktree-phase-delegation-06-recovery/projections/implementation-log.md",
+        "import \"github.com/harehare/okf.mq\" | let doc = okf::okf_parse(.) | okf::okf_stringify({\"frontmatter\": doc[\"frontmatter\"], \"body\": doc[\"body\"] + \"\\n\\n## fix-result-0030\\n\\n- Source: `c596db5c5f226162fea3d97fa71c1f528d0b87cd` / `d788e3ff8d1d32dfefc20d3f2926fef2d444695c`.\\n- Parent: workflows/worktree-phase-delegation-06-recovery/events/fix-start-0029.yaml; fix attempt 6.\\n- Consumed: review-result-0027, review-complete-0028, and artifacts/reviews/review-review-result-0027.md.\\n- Resolved: STD-7. Unresolved blocking IDs: none. STD-H1 remains a nonblocking heuristic outside scope.\\n- Result: workflows/worktree-phase-delegation-06-recovery/events/fix-result-0030.yaml.\\n- Snapshot: workflows/worktree-phase-delegation-06-recovery/artifacts/snapshots/pr-draft-fix-result-0030.md.\\n\\n### Changed files\\n- `mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/phase-context.ts`\\n- `mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/phase-evidence.ts`\\n- `mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/removed-finish-consumer.test.ts`\\n\\n### Validation\\n122 focused tests passed with 2,749 assertions. The adapted 19-case owning-consumer review probe passed. Both scoped type checks and both owner manifests passed. All 18 final commands returned exit 0 on the final committed source. Exact argv, cwd, result, source identity, and log references: workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/fix-result-0030/validation-results.json. Source status is clean.\\n\\nThe new 19-case history matrix covers absent/false claims, contradictory claims, missing authorization/checkpoints, alternate artifact refs, authorized completion, later legitimate cleanup, unrelated/echo cleanup, and retained v1-v3 bytes. Existing-source and generation controls also pass.\\n\\n### Unresolved questions and ownership\\nNone within STD-7. LSP could not locate TypeScript; static tracing and scoped compilers supplied source checks. One precommit test-type error was corrected before commit; all final checks passed. Fresh independent review is required. Parent owns result validation, acknowledgement, shutdown and completion0031. No integration, publication to a remote, review launch, or cleanup ran.\\n\"})",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/worktree-phase-delegation-06-recovery/projections/implementation-log.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "mq",
+        "--allow-http-import",
+        "--no-lockfile",
+        "-I",
+        "raw",
+        "-F",
+        "json",
+        "import \"github.com/harehare/okf.mq\" | okf::okf_validate(okf::okf_parse(.))",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/worktree-phase-delegation-06-recovery/artifacts/snapshots/pr-draft-fix-result-0030.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "mq",
+        "--allow-http-import",
+        "--no-lockfile",
+        "-I",
+        "raw",
+        "-F",
+        "json",
+        "import \"github.com/harehare/okf.mq\" | okf::okf_validate(okf::okf_parse(.))",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/worktree-phase-delegation-06-recovery/projections/pr-draft.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "mq",
+        "--allow-http-import",
+        "--no-lockfile",
+        "-I",
+        "raw",
+        "-F",
+        "json",
+        "import \"github.com/harehare/okf.mq\" | okf::okf_validate(okf::okf_parse(.))",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/worktree-phase-delegation-06-recovery/projections/implementation-log.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "exit_code": 0
+    }
+  ],
+  "bundle_check": "Not applicable: standalone workflow documents, not an OKF bundle."
+}
