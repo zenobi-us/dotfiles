@@ -1,1 +1,41 @@
-{schemaVersion: worktree-latest-status/v2,workflow_id: worktree-phase-delegation-06-recovery,ticket: tracker/tickets/worktree-phase-delegation-06-recovery.md,state: IMPLEMENTED,latest_receipt: implementation-0002,latest_source_commit: be5ef66e9335ce625624d0c70108942e5477e340,latest_source_tree: 58b7d57d8dc6facbfe938ac6c7312421aeee595b,latest_review_verdict: null,open_findings: []}
+{
+  schemaVersion: worktree-latest-status/v2,
+  workflow_id: worktree-phase-delegation-06-recovery,
+  ticket: tracker/tickets/worktree-phase-delegation-06-recovery.md,
+  state: REVIEW_FAILED,
+  latest_receipt: review-complete-0009,
+  latest_source_commit: be5ef66e9335ce625624d0c70108942e5477e340,
+  latest_source_tree: 58b7d57d8dc6facbfe938ac6c7312421aeee595b,
+  latest_review_verdict: FAILURE,
+  open_findings:
+    [
+      {
+          file: mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/write-result.ts,
+          id: STD-1,
+          line: 193,
+          ref: workflows/worktree-phase-delegation-06-recovery/artifacts/reviews/review-review-result-0008.md,
+          severity: high
+        },
+      {
+          file: mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/inspection.ts,
+          id: STD-2,
+          line: 53,
+          ref: workflows/worktree-phase-delegation-06-recovery/artifacts/reviews/review-review-result-0008.md,
+          severity: high
+        },
+      {
+          file: mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/phase-context.ts,
+          id: SPEC-1,
+          line: 110,
+          ref: workflows/worktree-phase-delegation-06-recovery/artifacts/reviews/review-review-result-0008.md,
+          severity: high
+        },
+      {
+          file: mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/inspection.ts,
+          id: SPEC-2,
+          line: 55,
+          ref: workflows/worktree-phase-delegation-06-recovery/artifacts/reviews/review-review-result-0008.md,
+          severity: high
+        }
+    ]
+}

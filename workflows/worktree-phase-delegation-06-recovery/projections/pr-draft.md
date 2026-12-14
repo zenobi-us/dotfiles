@@ -74,7 +74,7 @@ All focused checks ran after the final source edit. The 161 tests cover authoriz
 
 ## Review history
 
-Implementation-local standards and specification review corrected incomplete shutdown-record validation. Independent review has not run.
+Implementation-local standards and specification review corrected incomplete shutdown-record validation. Independent review attempt 1 failed before reviewer allocation. Attempt 2 completed with FAILURE at be5ef66e9335ce625624d0c70108942e5477e340. Review result: workflows/worktree-phase-delegation-06-recovery/events/review-result-0008.yaml. Parent completion: workflows/worktree-phase-delegation-06-recovery/events/review-complete-0009.yaml. Review artifact: workflows/worktree-phase-delegation-06-recovery/artifacts/reviews/review-review-result-0008.md.
 
 ## Resolved findings
 
@@ -82,15 +82,15 @@ Shutdown evidence now uses the muxer owner validator. Stale observations and inc
 
 ## Remaining findings
 
-None from implementation-local review.
+Open finding IDs: STD-1, STD-2, SPEC-1, SPEC-2. Full evidence and required changes remain only in the immutable review artifact. No independent review finding is resolved.
 
 ## Latest reviewer verdict
 
-Not reviewed. The parent owns independent review.
+FAILURE. Standards: 2 high-severity blocking findings. Spec: 2 high-severity blocking findings. Review recorded at 2026-12-14T06:01:44.983Z.
 
 ## Merge status
 
-Not merged or pushed. Keep the source worktree for review.
+Not merged or pushed. Keep the source worktree for fixes and a fresh review.
 
 ## Open questions
 
