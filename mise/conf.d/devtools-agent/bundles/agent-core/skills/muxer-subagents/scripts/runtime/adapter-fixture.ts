@@ -26,10 +26,17 @@ for (const agent of ["omp", "pi"] as const) {
   // The runtime packages are supplied by their hosts, not this test process.
   if (agent === "omp") installOmpRuntime(api as never); else installPiRuntime(api as never);
   let model = { provider: "openai", id: "gpt-5.1-codex" }, session = `${agent}-first`;
+  const entries: Array<{ type: "model_change"; model: string; role: string }> = [];
   const ctx = {
     get model() { return model; },
-    sessionManager: { getSessionId: () => session },
-    models: { current: () => model, resolve: (spec: string) => spec === "@smol" ? { provider: "anthropic", id: "claude-haiku-4-5" } : undefined },
+    sessionManager: { getSessionId: () => session, getEntries: () => entries.slice() },
+    models: {
+      current: () => model, resolve: (spec: string) => {
+        if (spec === "@smol") return { provider: "anthropic", id: "claude-haiku-4-5" };
+        const split = spec.indexOf("/");
+        return split < 0 ? undefined : { provider: spec.slice(0, split), id: spec.slice(split + 1) };
+      }
+    },
     modelRegistry: { find: (provider: string, id: string) => provider === model.provider && id === model.id ? model : undefined },
   };
   const emit = async (name: string) => {
@@ -49,6 +56,15 @@ for (const agent of ["omp", "pi"] as const) {
       const alias = await probeRuntime({ owner: first, selection: { model: "@smol" } });
       assert.deepEqual(alias.requested, { model: "@smol" });
       assert.deepEqual(alias.resolved, { provider: "anthropic", model: "claude-haiku-4-5" });
+      entries.push({ type: "model_change", model: "openai/gpt-5.1-codex", role: "temporary" });
+      entries.push({ type: "model_change", model: "anthropic/claude-sonnet-4-5", role: "temporary" });
+      const roundtrip = await probeRuntime({ owner: first });
+      assert.equal(roundtrip.state.revision, result.state.revision + 2);
+      assert.deepEqual(roundtrip.state.observed, result.state.observed);
+      entries.push({ type: "model_change", model: "anthropic/claude-sonnet-4-5", role: "temporary" });
+      entries.push({ type: "model_change", model: "openai/gpt-5.1-codex", role: "fallback" });
+      entries.push({ type: "model_change", model: "openai/gpt-5.1-codex", role: "prewalk" });
+      assert.equal((await probeRuntime({ owner: first })).state.revision, roundtrip.state.revision);
     } else {
       assert.equal(handlers.has("session_switch"), false);
       await assert.rejects(probeRuntime({ owner: first, selection: { model: "@smol" } }), /aliases are unsupported/);

@@ -206,6 +206,10 @@ const spawnCmd = app
       type: "string",
       description: "Operation identity for delivery. Defaults to the child run id.",
     },
+    "selection-file": {
+      type: "string",
+      description: "Typed resolved model selection JSON; requires a live caller and a guarded worker.",
+    },
   })
   .run(async ({ flags }) => {
     if (flags.prompt !== undefined && flags["prompt-file"] !== undefined) {
@@ -264,6 +268,7 @@ const spawnCmd = app
         resultRef: flags["result-ref"],
         operationId: flags["operation-id"],
         title: flags.title,
+        selection: flags["selection-file"] === undefined ? undefined : await Bun.file(flags["selection-file"]).json(),
       });
       console.log(JSON.stringify({ ...result, muxer, agent, depth: depth + 1 }));
     } catch (error) {

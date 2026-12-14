@@ -11,3 +11,8 @@ The upstream zot project does not document a self-identifying environment variab
 ```bash
 zot <task or -- @handoff-file>
 ```
+
+
+## Selected models
+
+The native adapter forwards `--provider <id> --model <id>`. Verified launch is unsupported because interception does not cover arbitrary work boundaries. Herdr TUI rejects Zot before allocation. Read [Session model runtime](../model-runtime.md#verified-launch) before using the typed selection API. Native arguments alone do not verify a session.

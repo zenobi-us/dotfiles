@@ -208,6 +208,7 @@ export async function removeRun(runId: string): Promise<void> {
   await readRun(runId);
   // Cleanup never removes run identity, completion evidence or delivery artifacts.
   await rm(runPromptPath(runId), { force: true });
+  await rm(join(runDirectory(runId), "phase.txt"), { force: true });
 }
 
 // Shell launchers use this same validator and writer; no second wire producer.

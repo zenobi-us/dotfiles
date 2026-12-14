@@ -1,6 +1,7 @@
 // Shared contracts keep agent commands separate from terminal lifecycle.
 import type { Agent, Muxer } from "../types.ts";
 import type { RunManifest, RunSignal } from "../signals.ts";
+import type { NativeSelection } from "../runtime/model-state.ts";
 
 export type Environment = Readonly<Record<string, string | undefined>>;
 export type MuxerId = Exclude<Muxer, "unknown-muxer">;
@@ -13,7 +14,7 @@ export interface ModuleIdentity<Id extends string> {
 }
 
 export interface AgentModule extends ModuleIdentity<AgentId> {
-  command(request: { muxer: MuxerId; promptFile: string }): readonly string[];
+  command(request: { muxer: MuxerId; promptFile: string; selection?: NativeSelection }): readonly string[];
 }
 
 export interface AgentInvocation {

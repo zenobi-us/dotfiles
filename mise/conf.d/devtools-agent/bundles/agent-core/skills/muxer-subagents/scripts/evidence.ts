@@ -3,6 +3,7 @@ import { readdir } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { readRun, runSignalPath } from "./signals.ts";
 import { readRecord, validateRecord } from "./records.ts";
+import { readCheck, readSelection } from "./runtime/selection.ts";
 /** Explicit historical input support never normalizes, observes, or deletes evidence. */
 export async function readRunEvidence(runId: string, historical = false): Promise<Record<string, unknown>> {
   const run = await readRun(runId, historical);
@@ -29,5 +30,7 @@ export async function readRunEvidence(runId: string, historical = false): Promis
       processes.push(record);
     }
   }
-  return { schemaVersion: "muxer-evidence/v1", ...run, resources, completions, processes };
+  const selection = await readSelection(runId);
+  const modelChecks = selection ? (await Promise.all((["startup", "released", "changed", "failed"] as const).map(stage => readCheck(runId, stage)))).filter(check => check !== undefined) : [];
+  return { schemaVersion: "muxer-evidence/v1", ...run, resources, completions, processes, ...(selection ? { selection, modelChecks } : {}) };
 }

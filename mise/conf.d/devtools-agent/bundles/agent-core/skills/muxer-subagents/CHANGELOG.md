@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-14
+
+- Add typed verified model launches with a live caller preflight, a fresh-worker handshake, and withheld phase instructions.
+- Block tools after a session model change. Retain immutable selection and check records through launch failure and prompt cleanup.
+- Separate Herdr and agent argument delimiters. Reject unsupported verified channels before allocation.
+
+
 ## 2026-12-10
 
 - Verify the Tern route on native Windows. Use `tern.exe` when `TERN_EXE` names `tern.com`. Record a Windows pane close as `cancelled`. Retry record renames that Windows readers block. Exclude the observer process from snapshots.

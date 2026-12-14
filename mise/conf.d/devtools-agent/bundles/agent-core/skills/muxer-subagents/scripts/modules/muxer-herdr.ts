@@ -102,7 +102,7 @@ async function spawnHerdr(agent: AgentInvocation, cwd: string, depth: number, en
   for (; ;) {
     try {
       run("herdr", [
-        "agent", "start", agentName, "--kind", agent.id, "--pane", String(paneId), ...agent.argv.slice(1),
+        "agent", "start", agentName, "--kind", agent.id, "--pane", String(paneId), "--", ...agent.argv.slice(1),
       ]);
       break;
     } catch (error) {

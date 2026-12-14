@@ -182,3 +182,6 @@ The run manifest records the target, target directory, operation identity, and p
 # Session-selected models
 
 Read [Session model runtime](references/model-runtime.md) before capturing caller models, resolving native model selectors, observing workers, or guarding selection changes. It defines exact host versions, capability limits and the live probe interface.
+
+
+Use `spawn --selection-file <absolute-json-file>` for verified model selection. Phase callers must supply it. Read [Session model runtime](references/model-runtime.md#verified-launch) for the typed value, native capability limits, handshake, recovery, and retained contracts. Generic launches without this flag provide session mechanics only.

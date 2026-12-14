@@ -20,13 +20,13 @@
     "muxer-evidence/v1": {
       "identity": {"schemaVersion": "muxer-evidence/v1"},
       "required": ["manifest", "signal", "completions", "processes"],
-      "optional": ["resources"],
+      "optional": ["resources", "selection", "modelChecks"],
       "semantics": "Read-only view. Nested records preserve their own current identities or explicit historical wire fields. Completion sequences and process filenames must match their payload identities. No observation, normalization, conversion, cleanup or domain acceptance."
     },
     "muxer-spawn/v2": {
       "identity": {"schemaVersion": "muxer-spawn/v2"},
       "required": ["runId", "target", "operationId", "contextFile", "deliveryContext", "resultTarget"],
-      "optional": ["parentRunId", "muxer", "agent", "depth"],
+      "optional": ["parentRunId", "muxer", "agent", "depth", "selectionEvidence"],
       "semantics": "Allocated run and launched target. Context creation emits result-delivery/v2. Run identity is not operation identity; launch does not prove completion, transport delivery, domain success, or resource shutdown. Replaces the unversioned spawn response."
     }
   },

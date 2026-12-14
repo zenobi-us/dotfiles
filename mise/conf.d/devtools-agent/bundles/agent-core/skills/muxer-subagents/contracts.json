@@ -2,6 +2,8 @@
   "schemaVersion": "skill-contract-manifest/v1",
   "produces": [
     "agent-model-state/v1",
+    "muxer-selection/v1",
+    "muxer-model-check/v1",
     "muxer-run/v2",
     "muxer-completion/v2",
     "muxer-resources/v2",
@@ -15,6 +17,8 @@
   ],
   "accepts": [
     "agent-model-state/v1",
+    "muxer-selection/v1",
+    "muxer-model-check/v1",
     "muxer-run/v1",
     "muxer-run/v2",
     "muxer-completion/v1",
@@ -28,6 +32,8 @@
   ],
   "contracts": {
     "agent-model-state/v1": "file:references/contracts/agent-model-state-v1.json",
+    "muxer-selection/v1": "file:references/contracts/muxer-selection-v1.json",
+    "muxer-model-check/v1": "file:references/contracts/muxer-model-check-v1.json",
     "muxer-run/v1": "file:references/contracts/muxer-run-v1.json",
     "muxer-run/v2": "file:references/contracts/muxer-run-v2.json",
     "muxer-completion/v1": "file:references/contracts/muxer-completion-v1.json",

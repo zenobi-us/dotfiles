@@ -1,0 +1,18 @@
+{
+  "title": "Immutable worker selection check",
+  "description": "Validator: scripts/runtime/selection.ts. One exclusive model-<stage>.json per stage and run. startup observes the fresh activation; released records the parent's live verification; changed and failed require explicit recovery. Retain all records after prompt cleanup. These records do not prove domain success, process shutdown or provider-internal request routing.",
+  "type": "object", "additionalProperties": false,
+  "required": ["schemaVersion", "runId", "stage", "status"],
+  "properties": {
+    "schemaVersion": { "const": "muxer-model-check/v1" },
+    "runId": { "type": "string", "minLength": 1 },
+    "stage": { "enum": ["startup", "released", "changed", "failed"] },
+    "status": { "enum": ["accepted", "recovery_required"] },
+    "state": { "$ref": "agent-model-state-v1.json" },
+    "reason": { "type": "string", "minLength": 1 }
+  },
+  "allOf": [
+    { "if": { "properties": { "status": { "const": "accepted" } } }, "then": { "required": ["state"] } },
+    { "if": { "properties": { "status": { "const": "recovery_required" } } }, "then": { "required": ["reason"] } }
+  ]
+}

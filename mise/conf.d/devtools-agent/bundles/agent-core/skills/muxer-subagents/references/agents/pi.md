@@ -14,3 +14,8 @@ Other pi env vars (`PI_SESSION_ID`, `PI_SESSION_FILE`, `PI_PROVIDER`, `PI_MODEL`
 pi <task or -- @handoff-file>
 ```
 
+
+
+## Selected models
+
+The native adapter forwards `--provider <id> --model <id>`. Verified launches require exact IDs and load the owned worker extension. Read [Session model runtime](../model-runtime.md#verified-launch) before using the typed selection API. Native arguments alone do not verify a session.

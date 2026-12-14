@@ -1,24 +1,23 @@
-// OMP has no Pi model_select event. Read its live model facade at every tool
-// boundary and on demand; do not substitute a request-level fallback model.
+// OMP journal capture preserves explicit model roundtrips between boundaries.
 import { VERSION, type ExtensionAPI, type ExtensionContext } from "@oh-my-pi/pi-coding-agent";
 import { LiveRuntime } from "../../skills/muxer-subagents/scripts/runtime/live.ts";
-import { nonempty, type ModelState } from "../../skills/muxer-subagents/scripts/runtime/model-state.ts";
+import { type ModelState } from "../../skills/muxer-subagents/scripts/runtime/model-state.ts";
+import { ompContext } from "../../skills/muxer-subagents/scripts/runtime/omp-context.ts";
+import type { LiveContext } from "../../skills/muxer-subagents/scripts/runtime/live.ts";
 
 export function installOmpRuntime(pi: ExtensionAPI): { capture(ctx: ExtensionContext): Promise<ModelState> } {
   const runtime = new LiveRuntime("omp", VERSION);
   runtime.onChange(state => pi.events.emit("agent_model_selection_changed", state));
-  const capture = (ctx: ExtensionContext): Promise<ModelState> => runtime.refresh({
-    session: () => ctx.sessionManager.getSessionId(),
-    model: () => {
-      const model = ctx.models.current();
-      return { provider: nonempty(model?.provider, "provider"), model: nonempty(model?.id, "model") };
-    },
-    resolve: selection => {
-      const model = ctx.models.resolve(selection.provider ? `${selection.provider}/${selection.model}` : selection.model);
-      if (!model) throw new Error(`Unresolved OMP native selector: ${selection.model}`);
-      return { provider: model.provider, model: model.id };
-    },
-  });
+  let context: LiveContext | undefined;
+  let session: string | undefined;
+  const capture = (ctx: ExtensionContext): Promise<ModelState> => {
+    const currentSession = ctx.sessionManager.getSessionId();
+    if (!context || currentSession !== session) {
+      context = ompContext(ctx);
+      session = currentSession;
+    }
+    return runtime.refresh(context);
+  };
   pi.on("session_start", async (_event, ctx) => { await capture(ctx); });
   pi.on("session_switch", async (_event, ctx) => { await capture(ctx); });
   pi.on("session_clear", async (_event, ctx) => { await capture(ctx); });

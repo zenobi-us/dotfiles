@@ -1,0 +1,30 @@
+{
+  "title": "Immutable verified-launch selection",
+  "description": "Validator: scripts/runtime/selection.ts. Persist selection.json before launch. Live use additionally requires a bound caller probe. Native selectors and requested policy selectors are not observations. No provider-internal routing claim. No conversion of retained records.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "runId", "agent", "selection", "callerState"],
+  "properties": {
+    "schemaVersion": { "const": "muxer-selection/v1" },
+    "runId": { "type": "string", "minLength": 1 },
+    "agent": { "enum": ["omp", "pi", "claude", "codex", "zot"] },
+    "selection": { "$ref": "#/$defs/selection" },
+    "callerState": { "$ref": "agent-model-state-v1.json" }
+  },
+  "$defs": {
+    "native": { "type": "object", "additionalProperties": false, "required": ["model"], "properties": { "model": { "type": "string", "minLength": 1 }, "provider": { "type": "string", "minLength": 1 } } },
+    "owner": { "type": "object", "additionalProperties": false, "required": ["agent", "version", "session", "instance"], "properties": { "agent": { "enum": ["omp", "pi", "claude", "codex", "zot"] }, "version": { "type": "string", "minLength": 1 }, "session": { "type": "string", "minLength": 1 }, "instance": { "type": "string", "minLength": 1 } } },
+    "selection": {
+      "type": "object", "additionalProperties": false,
+      "required": ["requested", "source", "caller", "native", "expected", "workerVersion"],
+      "properties": {
+        "requested": { "oneOf": [{ "type": "string", "minLength": 1 }, { "$ref": "#/$defs/native" }] },
+        "source": { "enum": ["caller", "defaults", "phase"] },
+        "caller": { "$ref": "#/$defs/owner" },
+        "native": { "$ref": "#/$defs/native" },
+        "expected": { "allOf": [{ "$ref": "#/$defs/native" }, { "required": ["provider"] }] },
+        "workerVersion": { "type": "string", "minLength": 1 }
+      }
+    }
+  }
+}

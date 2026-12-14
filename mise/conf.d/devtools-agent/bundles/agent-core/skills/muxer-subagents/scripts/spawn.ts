@@ -16,6 +16,7 @@ import { agents, muxers } from "./modules/index.ts";
 import type { AgentModule, MuxerModule } from "./modules/types.ts";
 import { observeResources } from "./resources.ts";
 import { validateManifest } from "./records.ts";
+import { preflightSelection, releaseWorker, saveCheck, saveSelection, selectionPath, type LaunchSelection } from "./runtime/selection.ts";
 
 export type SpawnMuxer = Exclude<Muxer, "unknown-muxer">;
 export type SpawnAgent = Exclude<Agent, "unknown-agent">;
@@ -31,6 +32,7 @@ export interface SpawnOptions {
   resultRef?: string;
   operationId?: string;
   title?: string;
+  selection?: LaunchSelection;
 }
 
 export interface SpawnResult {
@@ -42,6 +44,7 @@ export interface SpawnResult {
   contextFile: string;
   deliveryContext: DeliveryContext;
   resultTarget: NonNullable<DeliveryContext["target"]>;
+  selectionEvidence?: string;
 }
 
 export async function spawnAgent(options: SpawnOptions): Promise<SpawnResult> {
@@ -64,6 +67,8 @@ export async function spawnAgent(options: SpawnOptions): Promise<SpawnResult> {
     if (!options.title.trim()) throw new Error("A non-empty title is required.");
     if (muxer.id !== "herdr-app" && muxer.id !== "tern") throw new Error(`${muxer.id} does not support custom titles.`);
   }
+  if (!Number.isSafeInteger(options.depth) || options.depth < 1 || options.depth > 2) throw new Error("Invalid child depth");
+  const selected = options.selection === undefined ? undefined : await preflightSelection(options.selection, agent.id);
   const parentRunId = sessionMetadata().runId;
   const run = await createRun(options.muxer, options.agent, {
     cwd: resolve(options.cwd), operationId: options.operationId, parentRunId,
@@ -71,6 +76,8 @@ export async function spawnAgent(options: SpawnOptions): Promise<SpawnResult> {
   let directory: string | undefined;
   let launchAttempted = false;
   try {
+    const selectionRecord = selected ? { schemaVersion: "muxer-selection/v1" as const, runId: run.runId, agent: agent.id, ...selected } : undefined;
+    if (selectionRecord) await saveSelection(selectionRecord);
     const stateRoot = process.env.XDG_STATE_HOME || join(homedir(), ".local", "state");
     const allocatedDirectory = resolve(stateRoot, "result-delivery", "runs", run.runId);
     mkdirSync(allocatedDirectory, { recursive: true, mode: 0o700 });
@@ -99,6 +106,7 @@ export async function spawnAgent(options: SpawnOptions): Promise<SpawnResult> {
       MUXER_SUBAGENT_RUN_ID: run.runId,
       MUXER_SUBAGENT_ROLE: "child",
       ...(parentRunId ? { MUXER_SUBAGENT_PARENT_RUN_ID: parentRunId } : {}),
+      ...(selected && process.env.XDG_RUNTIME_DIR ? { XDG_RUNTIME_DIR: process.env.XDG_RUNTIME_DIR } : {}),
     };
     // Native-state muxers retain the prompt until the reported turn ends.
     // Shell-launch muxers remove it when the process exits.
@@ -110,7 +118,8 @@ export async function spawnAgent(options: SpawnOptions): Promise<SpawnResult> {
       handoffFile = join(directory, "prompt.md");
     }
     const handoff = `${options.prompt}\n\nResult handoff: Read the result-delivery skill. Use the operation CLI or shared delivery library with RESULT_DELIVERY_CONTEXT=${JSON.stringify(contextFile)}. Deliver the required ${JSON.stringify(options.resultSchema)} domain result to ${JSON.stringify(resultPath)}. Do not replace artifact delivery with a chat summary. Completion signals remain separate from domain success.\n`;
-    writeFileSync(handoffFile, handoff, { encoding: "utf8", mode: 0o600 });
+    if (selected) writeFileSync(join(dirname(selectionPath(run.runId)), "phase.txt"), handoff, { encoding: "utf8", mode: 0o600, flag: "wx" });
+    writeFileSync(handoffFile, selected ? "Wait for the verified launch extension to provide the phase handoff. Without that handoff, do not use tools or perform phase work. Report a blocked launch instead.\\n" : handoff, { encoding: "utf8", mode: 0o600 });
     launchAttempted = true;
     const { target, agentName } = await muxer.launch({
       runId: run.runId,
@@ -121,13 +130,15 @@ export async function spawnAgent(options: SpawnOptions): Promise<SpawnResult> {
       title: options.title,
       agent: {
         id: agent.id,
-        argv: agent.command({ muxer: muxer.id, promptFile: handoffFile }),
+        argv: agent.command({ muxer: muxer.id, promptFile: handoffFile, selection: selected?.selection.native }),
       },
     });
     await updateRunTarget(run.runId, target, agentName);
     await observeResources(run.runId);
-    return { schemaVersion: "muxer-spawn/v2", runId: run.runId, target, parentRunId, operationId, contextFile, deliveryContext, resultTarget: deliveryContext.target! };
+    if (selectionRecord) await releaseWorker(selectionRecord);
+    return { schemaVersion: "muxer-spawn/v2", runId: run.runId, target, parentRunId, operationId, contextFile, deliveryContext, resultTarget: deliveryContext.target!, ...(selected ? { selectionEvidence: selectionPath(run.runId) } : {}) };
   } catch (error) {
+    if (selected) await saveCheck({ schemaVersion: "muxer-model-check/v1", runId: run.runId, stage: "failed", status: "recovery_required", reason: String(error) });
     if (!launchAttempted) {
       if (directory) rmSync(directory, { recursive: true, force: true });
       await removeRun(run.runId);

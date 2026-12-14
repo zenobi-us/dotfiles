@@ -1,7 +1,8 @@
 // Validates muxer-owned records. Historical reads retain original wire fields.
-import Ajv from "ajv@^8.17.1";
+import { Ajv } from "../../../schema-validator.ts";
+import { randomUUID } from "node:crypto";
 import { constants } from "node:fs";
-import { lstat, open, rename } from "node:fs/promises";
+import { link, lstat, open, rename, rm, writeFile } from "node:fs/promises";
 import { dirname, parse, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { loadContracts } from "../../skill-contracts/scripts/contracts.ts";
@@ -68,6 +69,19 @@ export async function readRecord(path: string): Promise<unknown> {
   const file = await open(path, constants.O_RDONLY | constants.O_NOFOLLOW);
   try { return JSON.parse(await file.readFile("utf8")); }
   finally { await file.close(); }
+}
+
+// Link only complete bytes into the final name. Unlike rename, link rejects
+// an existing destination, so concurrent producers cannot replace evidence.
+export async function publishFile(path: string, content: string): Promise<void> {
+  await assertRunPath(path);
+  const temporary = `${path}.${randomUUID()}.tmp`;
+  try {
+    await writeFile(temporary, content, { mode: 0o600, flag: "wx" });
+    await link(temporary, path);
+  } finally {
+    await rm(temporary, { force: true });
+  }
 }
 
 

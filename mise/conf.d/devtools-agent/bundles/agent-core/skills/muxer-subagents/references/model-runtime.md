@@ -29,9 +29,9 @@ A Unix socket answers from the live host context. The probe cannot discover a ca
 
 Workers publish their own state. Use `verifyWorker(caller, workerState, expectedWorker, selected)` to reject parent identity, session mismatch and model mismatch. The launch owner must establish `expectedWorker` from the fresh worker handshake, not from caller metadata. A missing provider fails exact provider verification. Claude therefore cannot prove an exact provider/model launch through these hooks.
 
-`ModelSession.onChange` reports selection revisions. `ModelSession.guard` rejects a changed revision. OMP and Pi emit `agent_model_selection_changed` on their event bus. OMP has no Pi `model_select` event: it checks the live model at tool, agent-start, subagent-start and session boundaries, and on each probe. Pi consumes its real `model_select` event. Pi re-emits `session_start` when sessions change; it has no OMP `session_switch` event.
+`ModelSession.onChange` reports selection revisions. `ModelSession.guard` rejects a changed revision. OMP and Pi emit `agent_model_selection_changed` on their event bus. OMP has no Pi `model_select` event. It consumes new explicit `model_change` entries through the public `ctx.sessionManager.getEntries()` journal before each live capture or probe. This preserves A→B→A changes between boundaries. It excludes fallback and prewalk entries, then samples the current model. The public journal snapshot requires a shallow array copy per capture; journal replay processes only new entries. Pi consumes its real `model_select` event. Pi re-emits `session_start` when sessions change; it has no OMP `session_switch` event.
 
-Ticket 04 must guard each work boundary and stop on a changed selection. These primitives do not enforce startup authorization or launch arguments. They cannot stop effects that already occurred. They do not prove invisible provider-internal per-request fallback.
+The launch gate below uses these primitives at startup and work boundaries. It preserves completed effects and does not prove provider-internal per-request fallback.
 
 ## Lifecycle channels and limits
 
@@ -59,3 +59,39 @@ Muxer-subagents owns `agent-model-state/v1`, declared in `contracts.json`. The d
 
 Version-scoped fixtures exercise the native channel shapes and extension callbacks. The extension fixture runs in a separate process so mocked host packages cannot affect other tests. The probe and Zot protocol entrypoints run as real subprocesses against local fixture hosts. These checks do not claim a live provider-backed session or a paid model request.
 
+
+## Verified launch
+
+Pass `--selection-file <absolute-json-file>` to `scripts/router.ts spawn`. The API accepts the same value as `SpawnOptions.selection`.
+
+```json
+{
+  "requested": "small",
+  "source": "phase",
+  "caller": {"agent": "omp", "version": "19.4.9", "session": "<live-session>", "instance": "<live-activation>"},
+  "native": {"model": "@smol"},
+  "expected": {"provider": "anthropic", "model": "claude-haiku-4-5"},
+  "workerVersion": "19.4.9"
+}
+```
+
+Use the current context's exact caller identity. Resolve `expected` through its live native registry before constructing this value. `requested` retains the policy selector. `native` retains its native target. `source` is `caller`, `defaults`, or `phase`. Worktree owns policy parsing and portable aliases.
+
+Before allocation, the router probes the caller again and checks the expected native identity. Inheritance requires the same agent and caller model. Cross-agent explicit selection requires exact provider/model IDs. Pi requires exact IDs. OMP resolves native aliases through `ctx.models.resolve`.
+
+Verified workers currently require OMP 19.4.9 or Pi 0.83.0. Claude, Codex, and Zot fail before run or pane creation: their inspected channels cannot enforce synchronous work-boundary verification. Their native adapters retain supported model arguments, but this does not authorize verified work. Unknown host versions also fail. Omitting `selection` retains the generic session-only launch API; it does not inherit or verify a model. Phase callers must supply a selection.
+
+The selected launch passes only a bootstrap prompt to the agent. The extension reports its own fresh activation and blocks phase handoff until the parent probes that activation and releases it. A missing or broken extension never receives phase instructions. Startup mismatch retains both identities and requires recovery; it does not retry or substitute a model.
+
+The extension checks each tool boundary and agent start. OMP also checks native subagent starts. Pi captures `model_select`. A changed model, provider, revision, or session permanently rejects further tools in that activation. The run reports `failed` with an explicit recovery reason. Preserve actual effects; they cannot be rolled back by this gate. OMP can observe model changes only at its exposed boundaries and live probes. Neither host proves an invisible change that starts and ends between observations, or provider-internal request routing.
+
+`selection.json` uses `muxer-selection/v1`. Immutable `model-startup.json`, `model-released.json`, `model-changed.json`, and `model-failed.json` use `muxer-model-check/v1` when those stages occur. `read <runId>` includes these records. `selectionEvidence` in the spawn result identifies the selection file. Selection and check records survive launch failure and prompt cleanup. Old runs without these files remain readable; historical reads preserve original bytes and never synthesize verification.
+## Native worker dependencies
+
+Install the agent-core bundle dependencies before loading verified OMP or Pi workers. From the Dotfiles repository root, run:
+
+```sh
+mise exec -- bun install --filter @zenobis/agent-bundle-agent-core --frozen-lockfile --ignore-scripts
+```
+
+Workers use the bundle-owned Ajv entry point. Do not add version-qualified package aliases or global dependency links to repair a launch. Selection and handshake records become visible only after their complete bytes are ready. A competing producer cannot replace an existing stage. Malformed retained records remain errors.

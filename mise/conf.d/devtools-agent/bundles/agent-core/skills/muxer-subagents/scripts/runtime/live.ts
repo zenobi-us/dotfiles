@@ -8,6 +8,7 @@ export interface LiveContext {
   session(): string;
   model(): ModelIdentity;
   resolve(selection: NativeSelection): ModelIdentity;
+  changes?(): Iterable<ModelIdentity>;
 }
 export interface ProbeResult { state: ModelState; requested?: NativeSelection; resolved?: ModelIdentity }
 export interface ProbeRequest { owner: SessionIdentity; selection?: NativeSelection; expectedRevision?: number }
@@ -20,6 +21,10 @@ export class LiveRuntime {
   private changeHandlers = new Set<(state: ModelState) => void>();
   constructor(readonly agent: Agent, readonly version: string, readonly root = stateRoot()) {
     if (!capabilities(agent, version).liveRefresh) throw new Error(`Live refresh is unsupported for ${agent}`);
+  }
+  owner(): SessionIdentity {
+    if (!this.session) throw new Error("Runtime not initialized");
+    return this.session.owner;
   }
   onChange(handler: (state: ModelState) => void): () => void {
     this.changeHandlers.add(handler);
@@ -54,6 +59,7 @@ export class LiveRuntime {
       await ready.promise;
       this.server.unref();
     }
+    for (const model of context.changes?.() ?? []) this.session!.observe(model);
     const state = this.session!.observe(context.model());
     publish(state, this.root);
     return state;
@@ -61,6 +67,7 @@ export class LiveRuntime {
   probe(request: ProbeRequest): ProbeResult {
     if (!this.context || !this.session) throw new Error("Runtime not initialized");
     if (this.context.session() !== this.session.owner.session) throw new Error("Session switched; refresh required");
+    for (const model of this.context.changes?.() ?? []) this.session.observe(model);
     const state = this.session.observe(this.context.model());
     assertBound(state, request.owner);
     if (request.expectedRevision !== undefined && request.expectedRevision !== state.revision) throw new Error("Session model selection changed");

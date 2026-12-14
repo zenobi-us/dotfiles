@@ -23,3 +23,8 @@ CLAUDECODE= claude -p --no-session-persistence --model=haiku --tools='' --disabl
 ## Resume
 
 `claude --continue` resumes the most recent session in the current directory.
+
+
+## Selected models
+
+The native adapter forwards `--model <selector>`. A provider argument is unsupported. Verified launch is unsupported because the lifecycle hook lacks a synchronous work-boundary guard and exact provider evidence. Read [Session model runtime](../model-runtime.md#verified-launch) before using the typed selection API. Native arguments alone do not verify a session.

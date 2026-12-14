@@ -1,5 +1,4 @@
-import { rm } from "node:fs/promises";
-import { readRun, runPromptPath, type RunSignal } from "./signals.ts";
+import { readRun, removeRun, type RunSignal } from "./signals.ts";
 import { muxers } from "./modules/index.ts";
 import { observeResources } from "./resources.ts";
 
@@ -17,7 +16,7 @@ function isTerminal(signal: RunSignal): boolean {
 
 // The run has ended, so the agent no longer needs its prompt file.
 async function removePromptWhenEnded(signal: RunSignal | null): Promise<RunSignal | null> {
-  if (signal && isTerminal(signal)) await rm(runPromptPath(signal.runId), { force: true });
+  if (signal && isTerminal(signal)) await removeRun(signal.runId);
   if (signal) await observeResources(signal.runId);
   return signal;
 }

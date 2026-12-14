@@ -25,3 +25,8 @@ Use this form only for short one-shot work. Use the interactive launch for full 
 ## Resume
 
 `omp --continue` resumes the most recent session in the current directory.
+
+
+## Selected models
+
+The native adapter forwards `--provider <id> --model <selector>`. Native aliases use the live registry. Verified launches load the owned worker extension. Read [Session model runtime](../model-runtime.md#verified-launch) before using the typed selection API. Native arguments alone do not verify a session.

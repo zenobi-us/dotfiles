@@ -53,3 +53,14 @@ The spawn router waits through an explicit `agent_pane_busy` rejection only whil
 - Do not use `git worktree` directly. Worktrunk (`wt`) creates and removes the worktree; Herdr only opens a pane onto its path.
 - Do not use Zellij commands inside a Herdr session.
 
+
+
+## Native argument boundaries
+
+Use two distinct delimiters when forwarding agent arguments:
+
+```sh
+herdr agent start <name> --kind omp --pane <pane> -- --model <native-model> -- @<bootstrap-file>
+```
+
+The first `--` belongs to Herdr. The second belongs to the agent. Keep model/provider values as separate arguments. Use the router for the verified startup handshake; native readiness alone does not authorize phase work.

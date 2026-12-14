@@ -1,5 +1,5 @@
 // Shared manifest validation resolves declarations, not owner-specific artifact content.
-import Ajv from "ajv@^8.17.1";
+import { Ajv } from "../../../schema-validator.ts";
 import { mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { isAbsolute, resolve } from "node:path";
