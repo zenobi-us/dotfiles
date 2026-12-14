@@ -1,0 +1,19 @@
+{
+  "ticket": "tracker/tickets/worktree-phase-delegation-06-recovery.md",
+  "scope_paths": [
+    "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/contracts",
+    "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/contracts.json",
+    "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts"
+  ],
+  "ownership": "New unclaimed ticket; no receipts, source or reservations before this start. Parent owns the new claim.",
+  "prerequisite": "worktree-phase-delegation-04-launch completed in designated context",
+  "hazards": [
+    "Other recovery-05 stream overlaps worktree skill; recorded source missing and implementation complete. No workspace is reused and no existing branch is changed. Preserve its source and receipts.",
+    "Incomplete inventory includes unrelated old goal journals and stale linked ticket copies. Canonical context remains authoritative. No reservations target this ticket.",
+    "Unrelated dirty base files remain untouched."
+  ],
+  "inputs": [
+    "tracker/tickets/worktree-phase-delegation-04-launch.md",
+    "workflows/worktree-receipt-recovery-05-worktree/events/start-complete-0003.yaml"
+  ]
+}

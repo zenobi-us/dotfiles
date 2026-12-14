@@ -1,0 +1,26 @@
+{
+  "config": {
+    "ref": "docs/agents/worktree.toml",
+    "present": false,
+    "sha256": null
+  },
+  "phase": "start",
+  "caller": {
+    "agent": "omp",
+    "version": "19.4.9",
+    "session": "01a272e8-f952-7545-bcec-024e8492c575",
+    "instance": "f2ed74b5-9f40-40c7-83bb-d7764f608a14"
+  },
+  "requested": "inherit",
+  "selected_agent": "omp",
+  "native_target": {
+    "provider": "openai-codex",
+    "model": "gpt-6.1-sol"
+  },
+  "expected": {
+    "provider": "openai-codex",
+    "model": "gpt-6.1-sol"
+  },
+  "effective_custom_instructions": "",
+  "observed_worker": null
+}
