@@ -2,54 +2,10 @@
   schemaVersion: worktree-latest-status/v2,
   workflow_id: worktree-phase-delegation-05-sessions,
   ticket: tracker/tickets/worktree-phase-delegation-05-sessions.md,
-  state: REVIEW_FAILED,
-  latest_receipt: review-complete-0007,
-  latest_source_commit: a7adcdb6e936390d78f74570046c35e50137d184,
-  latest_source_tree: 56f1a9345186cd5e73302a9933aeb1d4fe4483de,
-  latest_review_verdict: FAILURE,
-  open_findings:
-    [
-      {
-          file: mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/phase-dispatch.ts,
-          id: STD-01,
-          line: 151,
-          ref: workflows/worktree-phase-delegation-05-sessions/artifacts/reviews/review-review-result-0006.md,
-          severity: high
-        },
-      {
-          file: mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/phase-dispatch.ts,
-          id: STD-02,
-          line: 182,
-          ref: workflows/worktree-phase-delegation-05-sessions/artifacts/reviews/review-review-result-0006.md,
-          severity: medium
-        },
-      {
-          file: mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/phase-dispatch.ts,
-          id: SPEC-01,
-          line: 106,
-          ref: workflows/worktree-phase-delegation-05-sessions/artifacts/reviews/review-review-result-0006.md,
-          severity: high
-        },
-      {
-          file: mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/phase-dispatch.ts,
-          id: SPEC-02,
-          line: 182,
-          ref: workflows/worktree-phase-delegation-05-sessions/artifacts/reviews/review-review-result-0006.md,
-          severity: high
-        },
-      {
-          file: mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/phase-dispatch.ts,
-          id: SPEC-03,
-          line: 102,
-          ref: workflows/worktree-phase-delegation-05-sessions/artifacts/reviews/review-review-result-0006.md,
-          severity: high
-        },
-      {
-          file: mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/receipts.md,
-          id: SPEC-04,
-          line: 576,
-          ref: workflows/worktree-phase-delegation-05-sessions/artifacts/reviews/review-review-result-0006.md,
-          severity: medium
-        }
-    ]
+  state: FIXED,
+  latest_receipt: fix-complete-0010,
+  latest_source_commit: c7f279c2b0bfde9c241010243f410517bb95e361,
+  latest_source_tree: 52487ac694d45808f049aee77ea3fce225db8d36,
+  latest_review_verdict: null,
+  open_findings: []
 }
