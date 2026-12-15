@@ -1,0 +1,71 @@
+{
+  "schemaVersion": "muxer-resources/v2",
+  "runId": "26e06418-7fff-4239-b0ec-28ebe637a65f",
+  "observedAt": "2026-12-15T23:54:08.507Z",
+  "processes": [
+    {
+      "pid": 3648795,
+      "bootId": "d7aea178-e01e-43fc-8aa3-d8792083de79",
+      "startTicks": "44644340",
+      "command": "bun",
+      "parentPid": 5407,
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "state": "stopped"
+    },
+    {
+      "pid": 3648979,
+      "bootId": "d7aea178-e01e-43fc-8aa3-d8792083de79",
+      "startTicks": "44644433",
+      "command": "omp",
+      "parentPid": 3648795,
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "state": "stopped"
+    },
+    {
+      "pid": 3665428,
+      "bootId": "d7aea178-e01e-43fc-8aa3-d8792083de79",
+      "startTicks": "44674530",
+      "command": "omp",
+      "parentPid": 3648979,
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "state": "stopped"
+    },
+    {
+      "pid": 3666860,
+      "bootId": "d7aea178-e01e-43fc-8aa3-d8792083de79",
+      "startTicks": "44679247",
+      "command": "node",
+      "parentPid": 16634,
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "state": "stopped"
+    },
+    {
+      "pid": 3666873,
+      "bootId": "d7aea178-e01e-43fc-8aa3-d8792083de79",
+      "startTicks": "44679261",
+      "command": "node",
+      "parentPid": 3666860,
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "state": "stopped"
+    },
+    {
+      "pid": 3666874,
+      "bootId": "d7aea178-e01e-43fc-8aa3-d8792083de79",
+      "startTicks": "44679262",
+      "command": "node",
+      "parentPid": 3666860,
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "state": "stopped"
+    },
+    {
+      "pid": 3666888,
+      "bootId": "d7aea178-e01e-43fc-8aa3-d8792083de79",
+      "startTicks": "44679299",
+      "command": "node",
+      "parentPid": 3666874,
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "state": "stopped"
+    }
+  ],
+  "shutdown": "confirmed"
+}
