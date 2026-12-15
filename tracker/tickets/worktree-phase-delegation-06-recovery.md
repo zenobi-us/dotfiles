@@ -8,7 +8,7 @@ sequence: 6
 title: Recover delegated phases and finish after source removal
 triage: ready-for-agent
 type: enhancement
-work_status: "claimed"
+work_status: "completed"
 ---
 
 ## What to build
