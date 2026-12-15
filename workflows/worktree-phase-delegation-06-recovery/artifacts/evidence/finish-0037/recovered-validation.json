@@ -1,0 +1,123 @@
+{
+  "validation_results": [
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "-e",
+        "const f=require('node:fs');for(const x of ['node_modules',...['developer','agent-core','matt-pocock'].map(n=>'mise/conf.d/devtools-agent/bundles/'+n+'/node_modules')]){const a=\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles\"+'/'+x,b=process.cwd()+'/'+x;if(!f.existsSync(a))continue;f.mkdirSync(b,{recursive:true});for(const n of f.readdirSync(a))if(!f.existsSync(b+'/'+n))f.symlinkSync(a+'/'+n,b+'/'+n)}console.log('Real ignored dependency directories prepared')"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-c50be377-a1e0-49ea-a2f4-44af6ca62d99",
+      "exit_code": 0,
+      "source_commit": "3dd0d1ad32c8ec3e55f85219683850d2a6f000cd",
+      "source_tree": "0858c43d3a423a4f0ed6141246ba5c787b0a1540",
+      "output_ref": "workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/finish-0037/recovered-candidate-check-0.log"
+    },
+    {
+      "argv": [
+        "bash",
+        "-c",
+        "'mise' 'exec' '--' 'bun' '--install=fallback' 'test' 'mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/receipt-diagnostics.test.ts' 'mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/recovery.test.ts' 2>&1"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-c50be377-a1e0-49ea-a2f4-44af6ca62d99",
+      "exit_code": 0,
+      "source_commit": "3dd0d1ad32c8ec3e55f85219683850d2a6f000cd",
+      "source_tree": "0858c43d3a423a4f0ed6141246ba5c787b0a1540",
+      "output_ref": "workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/finish-0037/recovered-candidate-check-1.log"
+    },
+    {
+      "argv": [
+        "bash",
+        "-c",
+        "'mise' 'exec' '--' 'bun' '--install=fallback' 'test' 'mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/inspect.test.ts' '--test-name-pattern' 'active .*worker|stopped .*worker|delegated .*evidence|phase evidence' 2>&1"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-c50be377-a1e0-49ea-a2f4-44af6ca62d99",
+      "exit_code": 0,
+      "source_commit": "3dd0d1ad32c8ec3e55f85219683850d2a6f000cd",
+      "source_tree": "0858c43d3a423a4f0ed6141246ba5c787b0a1540",
+      "output_ref": "workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/finish-0037/recovered-candidate-check-2.log"
+    },
+    {
+      "argv": [
+        "bash",
+        "-c",
+        "'mise' 'exec' '--' 'bun' '--install=fallback' 'test' 'mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/runtime.test.ts' 'mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/selection-publication.test.ts' 'mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/selection-launch.test.ts' 2>&1"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-c50be377-a1e0-49ea-a2f4-44af6ca62d99",
+      "exit_code": 0,
+      "source_commit": "3dd0d1ad32c8ec3e55f85219683850d2a6f000cd",
+      "source_tree": "0858c43d3a423a4f0ed6141246ba5c787b0a1540",
+      "output_ref": "workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/finish-0037/recovered-candidate-check-3.log"
+    },
+    {
+      "argv": [
+        "bash",
+        "-c",
+        "'mise' 'exec' '--' 'bun' '--install=fallback' 'test' 'mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/removed-finish-consumer.test.ts' 2>&1"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-c50be377-a1e0-49ea-a2f4-44af6ca62d99",
+      "exit_code": 0,
+      "source_commit": "3dd0d1ad32c8ec3e55f85219683850d2a6f000cd",
+      "source_tree": "0858c43d3a423a4f0ed6141246ba5c787b0a1540",
+      "output_ref": "workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/finish-0037/recovered-candidate-check-4.log"
+    },
+    {
+      "argv": [
+        "bash",
+        "-c",
+        "'mise' 'exec' '--' 'bun' '-e' 'const f=require('\\''node:fs'\\''),p=require('\\''node:path'\\''),r=process.cwd(),d=r+'\\''/mise/conf.d/devtools-agent/bundles/developer'\\'',s=d+'\\''/skills/git/worktree/scripts/'\\'',t=f.mkdtempSync('\\''/tmp/integration-types-'\\''),c=t+'\\''/tsconfig.json'\\'';f.writeFileSync(c,JSON.stringify({extends:d+'\\''/tsconfig.json'\\'',compilerOptions:{typeRoots:[d+'\\''/node_modules/@types'\\'']},include:['\\''phase-evidence'\\'','\\''phase-context'\\'','\\''write-result'\\'','\\''workflow'\\'','\\''inspection'\\'','\\''removed-finish-consumer.test'\\''].map(n=>s+n+'\\''.ts'\\'').concat(d+'\\''/types/**/*.d.ts'\\'')}));try{const x=Bun.spawnSync([d+'\\''/node_modules/.bin/tsc'\\'','\\''--noEmit'\\'','\\''-p'\\'',c],{stdout:'\\''inherit'\\'',stderr:'\\''inherit'\\''});process.exitCode=x.exitCode}finally{f.rmSync(t,{recursive:true})}' 2>&1"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-c50be377-a1e0-49ea-a2f4-44af6ca62d99",
+      "exit_code": 0,
+      "source_commit": "3dd0d1ad32c8ec3e55f85219683850d2a6f000cd",
+      "source_tree": "0858c43d3a423a4f0ed6141246ba5c787b0a1540",
+      "output_ref": "workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/finish-0037/recovered-candidate-check-5.log"
+    }
+  ],
+  "outputs": [
+    {
+      "kind": "artifact",
+      "ref": "workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/finish-0037/recovered-candidate-check-0.log",
+      "sha256": "3e0050678de06fd8f241ed8e00b023df4137191d4adc3da9e9148a60005eb9d0",
+      "bytes": 45,
+      "media_type": "text/plain"
+    },
+    {
+      "kind": "artifact",
+      "ref": "workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/finish-0037/recovered-candidate-check-1.log",
+      "sha256": "f54b08c52f86f22ec2974d136d3288d82f5c08ed57ba77ee1eb83a5bbe6452d5",
+      "bytes": 106,
+      "media_type": "text/plain"
+    },
+    {
+      "kind": "artifact",
+      "ref": "workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/finish-0037/recovered-candidate-check-2.log",
+      "sha256": "2942985103f6e62bb74b891667afaaf1b1c4ea0fd358ffdbec20c7a74cc5bd37",
+      "bytes": 117,
+      "media_type": "text/plain"
+    },
+    {
+      "kind": "artifact",
+      "ref": "workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/finish-0037/recovered-candidate-check-3.log",
+      "sha256": "92bb781408a2284b93f9b122bf890baf2a7110effa68274df68426f5cddc720b",
+      "bytes": 103,
+      "media_type": "text/plain"
+    },
+    {
+      "kind": "artifact",
+      "ref": "workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/finish-0037/recovered-candidate-check-4.log",
+      "sha256": "853da10bee24cd2adcfccb9a1ad9ca940a6f200ab1c53bd277b4495c0043a2da",
+      "bytes": 284,
+      "media_type": "text/plain"
+    },
+    {
+      "kind": "artifact",
+      "ref": "workflows/worktree-phase-delegation-06-recovery/artifacts/evidence/finish-0037/recovered-candidate-check-5.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "media_type": "text/plain"
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "schema": 2,
+  "repo": {
+    "default_branch": "master",
+    "forge": {
+      "url": "https://github.com/zenobi-us/dotfiles",
+      "provider": "github",
+      "host": "github.com",
+      "owner": "zenobi-us",
+      "name": "dotfiles",
+      "remote": "origin"
+    }
+  },
+  "collected": {
+    "ci": false,
+    "summary": false
+  },
+  "items": [
+    {
+      "branch": "master",
+      "head": {
+        "sha": "83d661584a2693a8ddf1c7c93b36f684a0339d79",
+        "short_sha": "83d66158",
+        "subject": "chore(tracker): complete worktree-phase-delegation-06-recovery",
+        "committed_at": "2026-12-15T05:09:15Z"
+      },
+      "worktree": {
+        "path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+        "main": true,
+        "current": true,
+        "previous": true,
+        "detached": false,
+        "branch_mismatch": false,
+        "duplicate_branch": false,
+        "changes": {
+          "staged": false,
+          "modified": true,
+          "untracked": true,
+          "renamed": false,
+          "deleted": false,
+          "conflicted": false,
+          "diff": {
+            "added": 624,
+            "deleted": 9
+          }
+        }
+      },
+      "upstream": {
+        "remote": "origin",
+        "branch": "master",
+        "ahead": 0,
+        "behind": 0
+      },
+      "display": {
+        "state": "is_main",
+        "symbols": "!?^|",
+        "statusline": "master  \u001b[36m!\u001b[39m\u001b[36m?\u001b[39m\u001b[2m^\u001b[22m\u001b[2m|\u001b[22m  @\u001b[32m+624\u001b[0m \u001b[31m-9\u001b[0m"
+      }
+    },
+    {
+      "branch": null,
+      "head": {
+        "sha": "c5d0efdd05b9f948abd658731b1e2eb87562eb8c",
+        "short_sha": "c5d0efdd",
+        "subject": null,
+        "committed_at": null
+      },
+      "worktree": {
+        "path": "/tmp/roguelite-pages-publish",
+        "main": false,
+        "current": false,
+        "previous": false,
+        "detached": true,
+        "prunable": {
+          "reason": "gitdir file points to non-existent location"
+        },
+        "branch_mismatch": false,
+        "duplicate_branch": false,
+        "operation": null,
+        "changes": null
+      },
+      "default_branch": {
+        "ahead": null,
+        "behind": null,
+        "diff": null,
+        "orphan": null,
+        "integration": null,
+        "merge_conflicts": null
+      },
+      "upstream": null,
+      "marker": null,
+      "display": {
+        "symbols": "⊟",
+        "statusline": "c5d0efdd  \u001b[33m⊟\u001b[39m"
+      }
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+[
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "-e",
+      "const f=require('node:fs');for(const x of ['node_modules',...['developer','agent-core','matt-pocock'].map(n=>'mise/conf.d/devtools-agent/bundles/'+n+'/node_modules')]){const a=\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles\"+'/'+x,b=process.cwd()+'/'+x;if(!f.existsSync(a))continue;f.mkdirSync(b,{recursive:true});for(const n of f.readdirSync(a))if(!f.existsSync(b+'/'+n))f.symlinkSync(a+'/'+n,b+'/'+n)}console.log('Real ignored dependency directories prepared')"
+    ]
+  },
+  {
+    "argv": [
+      "bash",
+      "-c",
+      "'mise' 'exec' '--' 'bun' '--install=fallback' 'test' 'mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/receipt-diagnostics.test.ts' 'mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/recovery.test.ts' 2>&1"
+    ]
+  },
+  {
+    "argv": [
+      "bash",
+      "-c",
+      "'mise' 'exec' '--' 'bun' '--install=fallback' 'test' 'mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/inspect.test.ts' '--test-name-pattern' 'active .*worker|stopped .*worker|delegated .*evidence|phase evidence' 2>&1"
+    ]
+  },
+  {
+    "argv": [
+      "bash",
+      "-c",
+      "'mise' 'exec' '--' 'bun' '--install=fallback' 'test' 'mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/runtime.test.ts' 'mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/selection-publication.test.ts' 'mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/selection-launch.test.ts' 2>&1"
+    ]
+  },
+  {
+    "argv": [
+      "bash",
+      "-c",
+      "'mise' 'exec' '--' 'bun' '--install=fallback' 'test' 'mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/removed-finish-consumer.test.ts' 2>&1"
+    ]
+  },
+  {
+    "argv": [
+      "bash",
+      "-c",
+      "'mise' 'exec' '--' 'bun' '-e' 'const f=require('\\''node:fs'\\''),p=require('\\''node:path'\\''),r=process.cwd(),d=r+'\\''/mise/conf.d/devtools-agent/bundles/developer'\\'',s=d+'\\''/skills/git/worktree/scripts/'\\'',t=f.mkdtempSync('\\''/tmp/integration-types-'\\''),c=t+'\\''/tsconfig.json'\\'';f.writeFileSync(c,JSON.stringify({extends:d+'\\''/tsconfig.json'\\'',compilerOptions:{typeRoots:[d+'\\''/node_modules/@types'\\'']},include:['\\''phase-evidence'\\'','\\''phase-context'\\'','\\''write-result'\\'','\\''workflow'\\'','\\''inspection'\\'','\\''removed-finish-consumer.test'\\''].map(n=>s+n+'\\''.ts'\\'').concat(d+'\\''/types/**/*.d.ts'\\'')}));try{const x=Bun.spawnSync([d+'\\''/node_modules/.bin/tsc'\\'','\\''--noEmit'\\'','\\''-p'\\'',c],{stdout:'\\''inherit'\\'',stderr:'\\''inherit'\\''});process.exitCode=x.exitCode}finally{f.rmSync(t,{recursive:true})}' 2>&1"
+    ]
+  }
+]
