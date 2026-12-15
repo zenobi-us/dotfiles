@@ -1,0 +1,10 @@
+{
+  "review_base": "e23a94a74416d172e43211cb8b0405db47d56e65",
+  "accepted_base": "d968ebf84e3d43bc2c66c60a673ab65942ada3e1",
+  "remote_before": "309c1301629b4c214d01653a06520995437dc6a0",
+  "assessment": "Accepted origin changes retain exact OMP 19.4.9 behavior while permitting newer host versions. Dependency/type declarations and lock updates preserve runtime interfaces. Local review/tracker metadata retained through non-rewriting merge d968ebf84e3d43bc2c66c60a673ab65942ada3e1. Run reviewed producer/consumer tests plus changed runtime tests on candidate. No product conflict resolution required.",
+  "coordination": "No hard blockers or reservations. Parent explicitly owns review-complete-0013 and authorized finish-start-0014. Linked ticket differences are comments only. Preserve unavailable older overlapping recovery stream and unrelated historical records. No exclusive resource except target integration reservation.",
+  "prerequisite": "worktree-phase-delegation-06-recovery completed",
+  "hooks": "No pre-merge/post-merge hooks. User pre-remove server hook kills port owners; assess named ports for unrelated processes before cleanup.",
+  "unrelated_dirty_preserved": "mise/conf.d/shells-tern/prototypes/context-explorer/window.luau"
+}

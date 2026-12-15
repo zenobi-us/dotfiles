@@ -1,0 +1,30 @@
+{
+  "observed_at": "2026-12-15T23:40:23.661Z",
+  "source": {
+    "branch": "feature/worktree-phase-delegation-05-sessions",
+    "workspace": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-phase-delegation-05-sessions",
+    "absent": true
+  },
+  "candidate": {
+    "branch": "integration/d75e716d-e862-429b-b718-8dfb2ed5841a",
+    "workspace": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-d75e716d-e862-429b-b718-8dfb2ed5841a",
+    "absent": true
+  },
+  "worktrunk_authority_ref": "workflows/worktree-phase-delegation-05-sessions/artifacts/snapshots/cleanup-remove-finish-0019.json",
+  "source_blocks_before": [],
+  "candidate_blocks_after": [],
+  "source_candidate_workspace_closed": true,
+  "action": "No Tern block closure required: exact source/candidate resources already have no blocks. Preserve surviving base and unrelated sessions. Parent owns finish control worker closure.",
+  "pre_remove_hooks": {
+    "source_port": 11013,
+    "candidate_port": 16247,
+    "listeners_before_removal": [],
+    "approval": "User hooks already configured; no project hooks"
+  },
+  "unrelated_resources": "Unrelated stale /tmp/roguelite-pages-publish not removed; older overlapping recovery branch and records preserved.",
+  "unrelated_dirty": {
+    "path": "mise/conf.d/shells-tern/prototypes/context-explorer/window.luau",
+    "sha256": "d7df2bc8e2bb425ccef4216088cae99f295509c143fcba03da1c35b7f38daacf",
+    "unchanged": true
+  }
+}
