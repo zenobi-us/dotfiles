@@ -1,0 +1,5 @@
+[vars]
+tern_plugin_root = "{{ config_source | canonicalize | dirname }}/prototypes"
+
+[bootstrap.hooks.post-tools]
+run = "mise install bun@1.4.4 github:harehare/mq-db@0.4.2"
