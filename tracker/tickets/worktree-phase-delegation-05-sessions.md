@@ -8,7 +8,7 @@ sequence: 5
 title: Dispatch all five phases into fresh sessions
 triage: ready-for-agent
 type: enhancement
-work_status: "claimed"
+work_status: "completed"
 ---
 
 ## What to build
