@@ -15,11 +15,15 @@ const temp = (): string => mkdtempSync(join(tmpdir(), "amr-"));
 const ownerOf = (state: ModelState) => ({ agent: state.agent, version: state.version, session: state.session, instance: state.instance });
 
 describe("session-bound runtime", () => {
-  test("rejects unknown versions and distinguishes scoped capabilities", () => {
+  test("rejects older or malformed versions, accepts newer, and distinguishes scoped capabilities", () => {
     for (const [agent, version] of [["omp", "19.4.9"], ["pi", "0.83.0"], ["claude", "2.1.294"], ["codex", "0.72.0"], ["zot", "0.4.20"]] as const) {
       expect(capabilities(agent, version).explicitSelection).toBe(true);
-      expect(() => capabilities(agent, "999.0.0")).toThrow("Unverified");
+      expect(capabilities(agent, "999.0.0").explicitSelection).toBe(true);
+      expect(() => capabilities(agent, "0.0.1")).toThrow("Unverified");
+      expect(() => capabilities(agent, "latest")).toThrow("Unverified");
     }
+    expect(capabilities("claude", "2.1.348").explicitSelection).toBe(true);
+    expect(() => capabilities("claude", "2.1.293")).toThrow("Unverified");
     expect(capabilities("omp", "19.4.9").nativeAliasResolution).toBe(true);
     expect(capabilities("pi", "0.83.0").nativeAliasResolution).toBe(false);
     expect(() => new LiveRuntime("codex", "0.72.0")).toThrow("unsupported");
@@ -168,7 +172,7 @@ describe("version-scoped native channels", () => {
   test("probe CLI reports unsupported Codex capture without using saved or inherited state", async () => {
     const dir = temp();
     try {
-      for (const version of ["0.72.0", "999.0.0"]) {
+      for (const version of ["0.72.0", "0.0.1"]) {
         const child = Bun.spawn([process.execPath, join(import.meta.dir, "probe.ts")], {
           stdin: "pipe", stdout: "pipe", stderr: "pipe",
           env: { ...process.env, XDG_RUNTIME_DIR: dir, CODEX_THREAD_ID: "parent-thread", OPENAI_MODEL: selected.model },

@@ -24,10 +24,25 @@ export interface Capabilities {
   liveRefresh: boolean;
   scope: string;
 }
-const versions: Record<Agent, string> = { omp: "19.4.9", pi: "0.83.0", claude: "2.1.294", codex: "0.72.0", zot: "0.4.20" };
+// Oldest verified host version per agent. Newer versions pass: hosts update
+// themselves, and an exact pin breaks the SessionStart hook on each update.
+const minimumVersions: Record<Agent, string> = { omp: "19.4.9", pi: "0.83.0", claude: "2.1.294", codex: "0.72.0", zot: "0.4.20" };
+
+function versionCore(version: string): number[] | undefined {
+  const match = /^(\d+)\.(\d+)\.(\d+)(?:-[0-9A-Za-z.-]+)?$/.exec(version);
+  return match ? match.slice(1, 4).map(Number) : undefined;
+}
+
+function isVerifiedVersion(agent: Agent, version: string): boolean {
+  const actual = versionCore(version);
+  const minimum = versionCore(minimumVersions[agent])!;
+  if (!actual) return false;
+  for (let i = 0; i < 3; i++) if (actual[i] !== minimum[i]) return actual[i] > minimum[i];
+  return true;
+}
 
 export function capabilities(agent: Agent, version: string): Capabilities {
-  if (versions[agent] !== version) throw new Error(`Unverified ${agent} host version: ${version}`);
+  if (!isVerifiedVersion(agent, version)) throw new Error(`Unverified ${agent} host version: ${version}`);
   return {
     explicitSelection: true,
     callerCapture: agent !== "codex",
