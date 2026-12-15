@@ -57,7 +57,8 @@ export async function generateReceipt(context: Fields, outcome: Fields, reposito
   if (!Object.hasOwn(session, "pane_id")) throw new Error("Phase session requires pane_id (null for a parent without a pane)");
   if (handoff && (!handoff.runId || !handoff.operationId || session.run_id !== handoff.runId || session.operation_id !== handoff.operationId)) throw new Error("Phase session does not match the assigned result handoff");
   const delegatedChild = context.receipt_schema === "worktree-receipt/v4" && event === "phase-result"
-    && ["submit", "finish"].includes(phase) && (handoff != null || session.run_id != null || session.operation_id != null);
+    && (["submit", "finish"].includes(phase) || parent?.authorized_operation_id != null || outcome.worker_model_ref != null)
+    && (handoff != null || session.run_id != null || session.operation_id != null);
   if (delegatedChild && !handoff) throw new Error("Delegated child publication requires its assigned result handoff");
   const source = record(context.source, "phase source");
   const requestedRoot = text(source.worktree, "phase source worktree");

@@ -14,5 +14,5 @@
     "source_removed": {"type": "boolean"}
   },
   "x-owner-validator": "scripts/phase-evidence.ts",
-  "x-compatibility": "Versioned extension of bounded v4 worker results, not a replacement receipt identity. Submit and finish results bind their matching start; finish permits same-attempt checkpoint ancestors. Checkpoints use parent-event and do not consume final delivery. Parent completion binds result source/status and separately retains confirmed worker shutdown. Historical unmarked parent finish records retain their existing semantics."
+  "x-compatibility": "Versioned extension of bounded v4 worker results, not a replacement receipt identity. All five dispatched phases bind their matching start and authorized operation when recorded; implementation maps to start. Finish permits same-attempt checkpoint ancestors. Checkpoints use parent-event and do not consume final delivery. Parent completion binds result source/status and separately retains confirmed worker shutdown. Historical unmarked phase records retain their existing semantics."
 }

@@ -141,6 +141,11 @@ test("phase writer publishes authoritative YAML and a verifiable result in one o
   const duplicate = await run(writer, ["--repository", f.repository, "--input", input], { RESULT_DELIVERY_CONTEXT: context.file });
   expect(duplicate.code).not.toBe(0);
   expect(await readFile(event, "utf8")).toBe(source);
+  await writeFile(input, JSON.stringify({ ...f.receipt, receipt_id: "second-final-result" }));
+  const second = await run(writer, ["--repository", f.repository, "--input", input], { RESULT_DELIVERY_CONTEXT: context.file });
+  expect(second.code).not.toBe(0);
+  expect(second.stderr).toContain("assigned final result already exists");
+  expect(await Bun.file(join(f.workflow.path, "events/second-final-result.yaml")).exists()).toBe(false);
 }, 120_000);
 
 test("phase writer accepts a shared store alias without following event-directory symlinks", async () => {

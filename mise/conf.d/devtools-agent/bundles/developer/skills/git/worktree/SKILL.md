@@ -36,7 +36,7 @@ status, and output references.
 
 Goal execution uses the separate coordinator journal contract in `references/receipts.md`. Goal preparation inspects this journal without creating or resetting it. The goal playbook supplies instructions to the current guided-goal interview and coordinates phases only after activation and scoped approval.
 
-`start`, `review`, and `fix` MUST use independent agent sessions. A review or fix MUST run in a fresh agent session in the existing worktree workspace. It MUST NOT send instructions to, resume, or reuse an earlier implementation, review, or fixer session. The `muxer-subagents` skill owns how that fresh session is opened.
+`start`, `review`, `fix`, `submit`, and `finish` MUST use distinct fresh authorized workers. Read [Phase dispatch](references/dispatch.md) before each mutating phase. The dispatcher retains coordination, independent result validation, acknowledgement, and resource closure. An assigned worker executes its authorized phase without recursive dispatch. Depth alone grants no phase authority. Use the verified muxer launcher with the resolved policy; never resume or reuse an earlier phase session. Finish executes from the surviving context checkout, separately from source identity.
 
 Review the exact source commit recorded in the review handoff. A verdict is valid only for that commit. Any later source commit or tree change invalidates either SUCCESS or FAILURE until a new review completes. Dirty source may be preserved for authorized start/fix takeover, never accepted for review or a new merge.
 
@@ -85,7 +85,7 @@ Run the `muxer-subagents` skill’s `scripts/router.ts` script with the `contrac
 
 Take `muxer`, `agent`, contracts, session context and transport capabilities from the output. Before a new formal child launch, pass `--result-schema worktree-receipt/v4`. Retain the delivery context and assigned target. Validate the delivered receipt against its authoritative event before acknowledgement. Retained live v1 handoffs keep v1. A transport envelope does not authorize a phase or prove completion. If `needsOperatorInput` is true, ask the user.
 
-`submit`, `tasks`, and goal preparation do not launch an agent. Skip launch setup for them. Goal preparation may resolve/read contracts for read-only liveness inspection. Authorized goal execution applies launch setup through each mutating phase playbook.
+`tasks`, goal preparation, and goal coordination stay in the caller and do not launch their own coordinator agent. Apply launch setup to each of the five mutating phase attempts. Goal preparation may resolve/read contracts for read-only liveness inspection. Authorized goal execution applies launch setup through each mutating phase playbook.
 
 # Route
 

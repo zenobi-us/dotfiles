@@ -6,7 +6,7 @@ import { createHash } from "node:crypto";
 import { mkdir, realpath } from "node:fs/promises";
 import { dirname, isAbsolute, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
-import { deliverResult, loadDeliveryContext, publishImmutableFile } from "../../../../../agent-core/skills/result-delivery/scripts/delivery.ts";
+import { deliverResult, loadDeliveryContext, publishImmutableFile, readDeliveredResult } from "../../../../../agent-core/skills/result-delivery/scripts/delivery.ts";
 import { validateReceiptContract } from "./receipt-contract";
 import { receiptParentIssues } from "./receipt-diagnostics";
 import { verifyIntegration } from "./integration";
@@ -196,6 +196,10 @@ const app = new Crust("write-worktree-result").meta({ description: "Write one im
     });
     if (evidenceIssues.length) throw new Error(evidenceIssues.map(issue => `[${issue.code}] ${issue.ref}: ${issue.message}`).join("\n"));
     if (parent && isSquashRecoveryApproval(parent)) await validateSquashParent(flags.repository, parent);
+    if (context?.mode === "artifact-reference" && await Bun.file(context.target!.path).exists()) {
+      await readDeliveredResult(context);
+      throw new Error("The assigned final result already exists. Reconcile it; do not publish another phase result.");
+    }
     publicationAttempted = true;
     receiptWritten = await publishImmutableFile(storageDestination, serialized);
     if (!receiptWritten) throw new Error("The receipt already exists. Inspect it; do not repeat the phase. Use delivery recovery to resend an existing result.");

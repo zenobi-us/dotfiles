@@ -2,6 +2,8 @@
 
 Integrate reviewed work onto the current base, publish it and close its ticket. Recover an interrupted finish without repeating verified operations.
 
+Read [Phase dispatch](../dispatch.md) first. The dispatcher preserves approval and integration policy, prepares the start and exact removal authorization, and launches a fresh finish worker from the surviving context checkout. Keep source identity separate from execution cwd. The authorized worker performs only remaining finish operations and checkpoints, then publishes one typed result. The parent validates actual effects, closes the worker, confirms shutdown, and acknowledges. Direct integration does not require submit.
+
 ## Inspect and recover first
 
 Read `references/receipts.md` and `references/concurrency.md`. Resolve the canonical ticket, absolute installed `WORKTREE_SKILL_ROOT`, tracker backend and workflow store. Follow `ALIGNMENT-ROOT.md`. From the repository or surviving base checkout run:
@@ -18,7 +20,7 @@ Use the shared recovery decision. Observe active owners and reservations. Obtain
 - For new integration, require an independent `SUCCESS` review covering the exact clean source commit/tree, with a validated parent completion and source-bound artifact.
 - Use the ticket, commit, Worktrunk and applicable review skills. Resolve shared-context paths independently for workflow and evidence.
 - Apply the concurrency contract across all initiatives. Confirm direct prerequisites and assess base changes against affected contracts. Independent base advancement does not invalidate the source review.
-- Confirm phase-owned resource shutdown through muxer-subagents. Preserve unknown and unrelated processes. Do not require other initiatives' agents to stop.
+- Confirm prior phase-owned resource shutdown through muxer-subagents. The finish worker runs in the surviving context checkout; it does not have to stop itself before authorized source cleanup. Its dispatcher verifies final worker shutdown after result delivery. Preserve unknown, unrelated, and other initiatives' processes.
 - Preserve unrelated source and tracker changes. A dirty shared base that cannot be safely integrated requires isolation or operator direction, not a discard or stash.
 
 ## Reconcile before acting
@@ -27,7 +29,7 @@ Use the shared recovery decision. Observe active owners and reservations. Obtain
 2. Verify prior integration using its recorded method, frozen inputs, expected tree and actual parents. V1 retains its single-parent squash contract. V2 uses the selected integration method.
 3. If current evidence verifies a terminal `FINISHED` receipt, return that result without further mutation.
 4. If integration already exists, preserve its mapping and resume at validation, publication, tracker completion or cleanup. Never create another merge merely because the source workspace was removed or the remote tip advanced.
-5. Append a v4 attempt linked to prior receipts. Use `scripts/write-result.ts --parent-event` for parent records. Preserve every prior event.
+5. Prepare a v4 attempt linked to prior receipts. The dispatcher uses `dispatch.ts launch` once. The worker verifies its assigned authorization and records only independently verified remaining operations. Use `scripts/write-result.ts --parent-event` for checkpoints; only the final result consumes delivery. Preserve every prior event.
 
 ## Execute only the remaining operations
 
@@ -37,7 +39,7 @@ Use the shared recovery decision. Observe active owners and reservations. Obtain
 4. **Handle advancement.** A changed source requires review of the changed source. An advanced base requires a new candidate, compatibility assessment and integration checks, not automatic full source re-review. A rejected non-force push requires publication reconciliation. Preserve prior attempts and independently verify each boundary. Product-code conflict resolution requires a reviewed resolved source candidate as specified in the concurrency contract.
 5. **Complete the ticket.** Verify source review, candidate-bound checks and remote publication. Use the ticket skill for only the missing completion/publication operations. If already completed, verify its evidence. Append `ticket_completed` after backend publication succeeds. Remote advancement during a tracker push is a tracker-publication problem, not permission to repeat product integration.
 6. **Clean up.** Recheck publication and tracker completion. Use muxer-subagents to verify phase-owned resources have stopped. Close only recorded source/candidate workspaces, not another initiative's workspace or a reused workspace. Use `cleanup-merged` for each recorded branch with `--min-age=0s`; verified integration and completed publication authorize those named branches only. Keep dirty, busy or refused resources. Record cleanup pending separately from accepted implementation. Append `worktree_removed` only after all required source and candidate resources are verified absent.
-7. **Finalize.** Append `FINISHED` with all terminal fields and complete integration evidence. Regenerate projections. On failure append `FINISH_FAILED`, last verified checkpoint, failed operation, actual observations and preserved resource identities. Unknown outcomes use null. Failed cleanup does not reopen reviewed and published acceptance.
+7. **Finalize.** Publish exactly one worker phase-result with `FINISHED`, all terminal fields, and complete integration evidence through `write-result.ts` without `--parent-event`. Regenerate projections. On failure publish `FINISH_FAILED` or `blocked`, the last verified checkpoint, failed operation, actual observations, and preserved resource identities. Unknown outcomes use null. Failed cleanup does not reopen reviewed and published acceptance. The dispatcher completes the shared independent validation and resource closure procedure before parent completion and acknowledgement.
 
 ## Bound integration evidence before receipt publication
 

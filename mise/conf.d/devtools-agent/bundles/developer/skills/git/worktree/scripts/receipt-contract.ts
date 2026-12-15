@@ -7,7 +7,7 @@ export function validateReceiptContract(fields: Record<string, unknown>): void {
   if (!strictReceipt(fields)) return;
   if (fields.delegation_contract != null && fields.delegation_contract !== "worktree-delegated-phase/v1") throw new Error("Unsupported delegated phase contract");
   if (fields.delegation_contract === "worktree-delegated-phase/v1") {
-    if (fields.schemaVersion !== "worktree-receipt/v4" || fields.event !== "phase-result" || !["submit", "finish"].includes(String(fields.phase))) throw new Error("Delegated phase contract requires a v4 submit or finish result");
+    if (fields.schemaVersion !== "worktree-receipt/v4" || fields.event !== "phase-result" || !["implementation", "review", "fix", "submit", "finish"].includes(String(fields.phase))) throw new Error("Delegated phase contract requires a v4 worker result");
     for (const key of ["run_id", "operation_id", "launch_policy_ref", "worker_model_ref"]) {
       if (typeof fields[key] !== "string" || !String(fields[key]).trim()) throw new Error(`Delegated phase contract requires non-empty ${key}`);
     }

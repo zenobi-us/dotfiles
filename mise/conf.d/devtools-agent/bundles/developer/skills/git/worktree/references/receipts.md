@@ -571,11 +571,13 @@ Retained full-v1 child publication checks the observed source branch as well as 
 Generated publication uses the same linked-checkout rule as inspection. A retained repository workflow root may equal the receipt repository or source workspace when both roots resolve to the same real Git common directory. Store and workflow reference must still match the resolved workflow. A matching origin or source commit is not enough. Keep retained parent bytes unchanged and record the current resolved workflow root in the new receipt.
 
 
-## Delegated submit and finish
+## Delegated phases
+
+Read [Phase dispatch](dispatch.md) for the shared five-phase execution boundary. A new dispatch start binds `authorized_operation_id` to the fresh worker's assigned operation. Worker results retain `worktree-delegated-phase/v1`, launch policy and observed model metadata. Implementation maps to the start phase. Existing unmarked historical records keep their semantics and bytes. Parent completion for every newly delegated phase requires independent confirmed worker shutdown. Depth does not authorize phase execution.
 
 New submit and finish workers use the versioned `worktree-delegated-phase/v1` extension inside bounded v4 receipts. Historical parent finish records keep their existing semantics.
 
-Before the phase start and worker launch, run the installed `scripts/capture-policy.ts` with `--repository`, `--id`, `--receipt`, `--phase`, `--agent` and `--selection`. The selection file uses the muxer launch contract. The command probes the actual caller, resolves the project policy and writes one immutable `worktree-launch-policy/v1` snapshot. Retain its returned artifact metadata in the start's inputs and set `launch_policy_ref`. Keep full effective instructions in this artifact, not the bounded receipt. Pass the same selection to the verified launcher.
+For new dispatches, use `dispatch.ts launch`. It resolves policy once, retains one immutable `worktree-launch-policy/v1` snapshot, writes the phase start, and launches the worker with that selection. It records `launch_policy_ref` and complete artifact metadata. Keep full effective instructions in the snapshot, not the bounded receipt. The standalone `capture-policy.ts` command supports retained manual launch procedures only; do not combine it with `dispatch.ts launch`.
 
 After launch, retain the exact released `muxer-model-check/v1` bytes as a workflow snapshot. Set the result's `worker_model_ref` and include its hash, byte count and media type in inputs. This observed worker remains separate from the requested selector and caller. The result session records the assigned run and operation IDs. The writer checks the worker's session, agent and selected provider/model.
 

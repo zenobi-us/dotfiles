@@ -52,7 +52,7 @@ export function phaseStart(receipt: Fields, ancestors: Fields[]): Fields | undef
   for (const parent of ancestors) {
     const errors = receiptParentIssues(child, parent).filter(issue => issue.severity === "error");
     if (errors.length) throw new Error(errors.map(issue => issue.message).join("\n"));
-    if (parent.phase !== receipt.phase || parent.attempt !== receipt.attempt) return undefined;
+    if (parent.phase !== (receipt.phase === "implementation" ? "start" : receipt.phase) || parent.attempt !== receipt.attempt) return undefined;
     if (parent.event === "phase-start") return parent;
     if (parent.event !== "phase-checkpoint") return undefined;
     child = parent;
@@ -65,10 +65,11 @@ function sameArtifact(receipt: Fields, start: Fields, key: string): boolean {
   return receipt[key] === start[key] && Boolean(left && right && ["sha256", "bytes", "media_type"].every(field => left[field] === right[field]));
 }
 function delegatedResult(receipt: Fields, ancestors: Fields[]): boolean {
-  if (receipt.schemaVersion !== "worktree-receipt/v4" || receipt.event !== "phase-result" || !["submit", "finish"].includes(String(receipt.phase))) return false;
+  if (receipt.schemaVersion !== "worktree-receipt/v4" || receipt.event !== "phase-result" || !["implementation", "review", "fix", "submit", "finish"].includes(String(receipt.phase))) return false;
   const start = phaseStart(receipt, ancestors);
-  const delegated = receipt.delegation_contract != null || receipt.run_id != null || receipt.operation_id != null
-    || Boolean(start?.launch_policy_ref && start.session_id !== receipt.session_id);
+  const delegated = receipt.delegation_contract != null || Boolean(start?.authorized_operation_id)
+    || ["submit", "finish"].includes(String(receipt.phase)) && (receipt.run_id != null || receipt.operation_id != null
+      || Boolean(start?.launch_policy_ref && start.session_id !== receipt.session_id));
   if (delegated) {
     if (receipt.delegation_contract !== "worktree-delegated-phase/v1") throw new Error("Delegated publication requires its declared phase contract");
     validateReceiptContract(receipt);
@@ -100,6 +101,7 @@ export async function validatePhaseEvidence(receipt: Fields, ancestors: Fields[]
     const start = phaseStart(receipt, ancestors);
     if (!start || !start.launch_policy_ref || !sameArtifact(receipt, start, "launch_policy_ref")) throw new Error("Delegated publication requires its matching phase-start launch policy");
     const policy = await readPhaseArtifact(receipt, "launch_policy_ref", workflow);
+    if (start.authorized_operation_id != null && receipt.operation_id !== start.authorized_operation_id) throw new Error("Worker result belongs to a different authorized operation");
     const check = await readPhaseArtifact(receipt, "worker_model_ref", workflow);
     validateModelCheck(check, String(receipt.run_id), "released");
     const state = record(check.state), expected = record(policy.expected_model), observed = record(state.observed);
@@ -107,13 +109,14 @@ export async function validatePhaseEvidence(receipt: Fields, ancestors: Fields[]
     if (Date.parse(String(policy.captured_at)) > workerState.capturedAt) throw new Error("Launch policy capture must precede the worker observation");
     if (check.status !== "accepted"
       || state.session !== receipt.session_id || state.agent !== receipt.agent
+      || policy.worker_version != null && state.version !== policy.worker_version
       || state.session === record(policy.caller).session || observed.model !== expected.model || observed.provider !== expected.provider) throw new Error("Worker model evidence does not match the selected launch and actual child session");
     for (const checkpoint of ancestors.slice(0, ancestors.indexOf(start))) {
       if (checkpoint.run_id !== receipt.run_id || checkpoint.operation_id !== receipt.operation_id || checkpoint.session_id !== receipt.session_id) throw new Error("Finish checkpoint belongs to a different worker");
     }
     if (receipt.phase === "finish") await authorizeRemovedFinish(receipt, repository, workflow, ancestors, exec, history);
   }
-  if (receipt.event === "phase-complete" && ["submit", "finish"].includes(String(receipt.phase)) && ancestors[0] && delegatedResult(ancestors[0], ancestors.slice(1))) {
+  if (receipt.event === "phase-complete" && ancestors[0] && delegatedResult(ancestors[0], ancestors.slice(1))) {
     const shutdown = await readPhaseArtifact(receipt, "worker_shutdown_ref", workflow);
     validateRecord(shutdown, "muxer-resources", String(ancestors[0].run_id));
     if (shutdown.schemaVersion !== "muxer-resources/v2" || shutdown.runId !== ancestors[0].run_id || shutdown.shutdown !== "confirmed"
@@ -200,6 +203,13 @@ function laterRemovalRecorded(receipt: Fields, history: ReadonlyMap<unknown, Fie
   return false;
 }
 
-export function artifactMetadata(ref: string, bytes: Uint8Array) {
+export interface ArtifactMetadata {
+  kind: string;
+  ref: string;
+  sha256: string;
+  bytes: number;
+  media_type: string;
+}
+export function artifactMetadata(ref: string, bytes: Uint8Array): ArtifactMetadata {
   return { kind: "snapshot", ref, sha256: createHash("sha256").update(bytes).digest("hex"), bytes: bytes.byteLength, media_type: "application/json" };
 }

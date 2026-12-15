@@ -15,6 +15,8 @@ For repository-backed workflow records, select one surviving context checkout wi
 
 ## Before dispatch
 
+Use [Phase dispatch](dispatch.md) for all five mutating phases. The caller owns coordination and goal reservations. A reservation authorizes no model fallback, approval bypass, or recursive worker dispatch. Finish runs from the surviving context checkout. Its live worker is not a process inside the removable source; the caller verifies its final shutdown after typed delivery.
+
 Inspect active tickets, workspaces and reservations across all initiatives through `scripts/coordination.ts`. Its path is relative to the installed worktree skill directory. Invoke the absolute script from the target repository. Missing planned scope or an unavailable adapter is unknown, not proof of compatibility.
 
 File overlap is a risk, not a blocker by itself. Explicit canonical ticket prerequisites, incompatible contract changes and contested exclusive resources can block the affected operation. Record the reason, owner, evidence and required coordination. Keep resource contention in workflow reservations, not in `blocked_by` unless there is a real implementation prerequisite. Recheck the assessment before review and integration.

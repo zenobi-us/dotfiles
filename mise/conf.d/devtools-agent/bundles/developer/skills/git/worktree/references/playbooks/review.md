@@ -2,6 +2,8 @@
 
 Review a worktree in a fresh agent session.
 
+Read [Phase dispatch](../dispatch.md) first. The dispatcher freezes the target and prepares the start and handoff. The authorized worker reviews that target and publishes its review artifact and single typed result. It skips dispatcher launch, acknowledgement, tracker mutation, and closure.
+
 The reviewer MUST use a new pane or tab. It MUST NOT reuse the implementation or fixer session.
 
 ## Inspect and recover first
@@ -53,7 +55,7 @@ Reject the request when any of these conditions is true:
    Repeat `--scope` for the actual reviewed files or directories. Apply [Concurrent work streams](../concurrency.md) and the CLI interpretation in [Cross-initiative coordination](start.md#cross-initiative-coordination). Include the assessment and authoritative input references in the review handoff.
    Inspect the proposed ticket's owners, ownership, source observations, and receipt references, including linked-checkout owners without goal reservations. Reconcile liveness and uncertain ownership before a new review dispatch; empty reservations do not establish an unowned workspace.
 4. Freeze the review target to the current source commit and tree. Resolve the current base branch to its exact commit SHA as `review_base_commit`. Record these identities in the review handoff; later base movement does not change the frozen source.
-5. Create a new review phase-start receipt with a new attempt ID. Never overwrite an earlier receipt.
+5. Prepare a new review phase-start context and outcome with a new attempt ID. The shared dispatch command publishes it once before launch. Never overwrite an earlier receipt.
 6. Write a temporary review handoff containing:
    - ticket `ref` and backend;
    - source and base branches;
@@ -70,7 +72,7 @@ Reject the request when any of these conditions is true:
    - relevant ADRs and validation commands;
    - exact review artifact path;
    - review receipt path.
-7. Use the muxer spawn router in the existing worktree workspace with the review handoff and `--result-schema worktree-receipt/v4`. It opens the fresh session. Retain its delivery context and assigned result target. Do not send input to the previous session.
+7. Use `dispatch.ts launch` with the prepared start, standard review handoff, exact live caller identity, and verified worker version. The shared boundary binds phase policy to the actual fresh reviewer. Retain its delivery context and assigned result target. Do not send input to the previous session.
 8. Require the reviewer to write its phase-result with `"$WORKTREE_SKILL_ROOT/scripts/write-result.ts" --repository <absolute-designated-context-checkout> --phase-context <phase-context.json> --input <outcome.json>`, following `references/receipts.md`. This writes authoritative YAML and delivers the parent result in one operation. Resolve publication through the supplied context checkout, not the review source cwd; keep all publication writes outside the frozen source. Do not launch the agent a second time.
    Its v4 review result MUST record `review_base_commit`, `changed_scope`, `affected_contracts`, and `integration_checks` under those exact names. Require explicit changed paths; an empty `changed_scope` is appropriate only for a metadata-only source review. Require at least one real integration check with a non-empty executable/argument array. Keep source commit/tree exact and include the affected producer/consumer contracts in the review artifact.
 9. Wait through the muxer contract. Read the assigned transport result through result-delivery. Validate the authoritative receipt and artifact independently before acknowledgement. Do not extract JSON from pane output.
@@ -81,9 +83,8 @@ Reject the request when any of these conditions is true:
 13. Use `SUCCESS` when no blocking findings remain. Use `FAILURE` when any blocking finding remains.
 14. Ask the ticket skill to append the verdict, reviewed commit, timestamp, and
     review artifact link to the ticket. Do not copy the review body.
-15. Close the review pane or session. Do not close the worktree workspace.
-16. Create a phase-complete receipt that links to the phase-result receipt.
-    Regenerate the manifest and projections without dropping earlier reviews.
+15. Follow the shared parent closure procedure. Close only the review pane and confirm owned resource shutdown. Keep the worktree workspace.
+16. Use `dispatch.ts accept` to validate again, retain shutdown evidence, publish the result-bound completion, and acknowledge. Regenerate the manifest and projections without dropping earlier reviews.
 
 Require compact finding metadata in the v4 receipt and full findings only in the immutable review artifact. Record its SHA-256, byte count and media type in `outputs`. Follow the bounded-content rules in `references/receipts.md`; do not duplicate the artifact body.
 

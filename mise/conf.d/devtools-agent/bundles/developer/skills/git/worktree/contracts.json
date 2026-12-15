@@ -1,6 +1,7 @@
 {
   "schemaVersion": "skill-contract-manifest/v1",
   "produces": [
+    "muxer-spawn/v2",
     "worktree-launch-policy/v1",
     "worktree-finish-authorization/v1",
     "worktree-delegated-phase/v1",
@@ -21,6 +22,9 @@
     "worktree-squash-recovery-plan/v1"
   ],
   "accepts": [
+    "agent-model-state/v1",
+    "muxer-selection/v1",
+    "muxer-run/v2",
     "worktree-launch-policy/v1",
     "worktree-finish-authorization/v1",
     "worktree-delegated-phase/v1",
@@ -53,6 +57,10 @@
     "worktree-squash-recovery-approval/v1"
   ],
   "contracts": {
+    "agent-model-state/v1": "file:../../../../agent-core/skills/muxer-subagents/references/contracts/agent-model-state-v1.json",
+    "muxer-selection/v1": "file:../../../../agent-core/skills/muxer-subagents/references/contracts/muxer-selection-v1.json",
+    "muxer-run/v2": "file:../../../../agent-core/skills/muxer-subagents/references/contracts/muxer-run-v2.json",
+    "muxer-spawn/v2": "file:../../../../agent-core/skills/muxer-subagents/references/contracts/cli-v2.json",
     "worktree-launch-policy/v1": "file:references/contracts/launch-policy-v1.json",
     "worktree-finish-authorization/v1": "file:references/contracts/finish-authorization-v1.json",
     "worktree-delegated-phase/v1": "file:references/contracts/delegated-phase-v1.json",

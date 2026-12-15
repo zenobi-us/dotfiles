@@ -15,6 +15,19 @@ export interface WorktreeConfig {
   phases?: Partial<Record<PolicyPhase, PhasePolicy>>;
   aliases?: Record<string, Record<string, NativeSelection>>;
 }
+export interface ResolvedPhasePolicy {
+  phase: PolicyPhase;
+  agent: string;
+  provenance: "phase" | "defaults" | "caller";
+  requested: Selection;
+  selection: NativeSelection | null;
+  runtime_identity_required: boolean;
+  instructions: string;
+}
+export interface PolicyInspection {
+  config: { ref: string; root: string; path: string; store: "repository" | "shared"; present: boolean; sha256: string | null };
+  phases: ResolvedPhasePolicy[];
+}
 
 function table(value: unknown, at: string): Record<string, unknown> {
   if (!value || typeof value !== "object" || Array.isArray(value) || Object.getPrototypeOf(value) !== Object.prototype) throw new Error(`${at} must be a table.`);
@@ -68,7 +81,7 @@ export function parsePolicy(text: string): WorktreeConfig {
   return config as unknown as WorktreeConfig;
 }
 
-export function resolvePhasePolicy(config: WorktreeConfig, phase: PolicyPhase, agent: string, caller?: NativeSelection) {
+export function resolvePhasePolicy(config: WorktreeConfig, phase: PolicyPhase, agent: string, caller?: NativeSelection): ResolvedPhasePolicy {
   if (!POLICY_PHASES.includes(phase)) throw new Error(`Unknown policy phase: ${phase}`);
   nonempty(agent, "agent");
   const override = config.phases?.[phase];
@@ -89,7 +102,7 @@ export function appendPolicyInstructions(handoff: string, instructions: string):
   return instructions ? `${handoff}\n\n${instructions}` : handoff;
 }
 
-export async function inspectPolicy(repository: string, agent: string, exec: Exec, caller?: NativeSelection) {
+export async function inspectPolicy(repository: string, agent: string, exec: Exec, caller?: NativeSelection): Promise<PolicyInspection> {
   const context = await resolveSharedContext(exec, repository);
   if (!context || context.error) throw new Error(context?.error ?? "Policy inspection requires a repository with a canonical origin.");
   const location = await readContextResolution(await resolveContextRecord(context, { kind: "worktree-config" }));

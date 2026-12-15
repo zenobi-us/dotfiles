@@ -2,6 +2,8 @@
 
 Create an isolated Worktrunk worktree and start an implementation agent.
 
+Read [Phase dispatch](../dispatch.md) first. The dispatcher prepares and launches once through `dispatch.ts launch`. An authorized worker executes implementation, checks, source commits, artifacts, and its single typed result; it skips dispatcher setup, launch, acknowledgement, and closure.
+
 This playbook receives `muxer`, `agent`, `muxerContract`, and `agentContract` from the `worktree` skill, which resolves them with the `muxer-subagents` skill. It does not detect either.
 
 ## Inspect and recover first
@@ -68,7 +70,7 @@ Record the assessed scope as optional `scope_paths` in the new phase-start recei
 
 ## Process
 
-1. Resolve and validate the ticket. Run its preflight and claim operation.
+1. Resolve and validate the ticket. Before an initial claim or worktree creation, bind the caller-owned preparation with `dispatch.ts prepare-start` as described in [Phase dispatch](../dispatch.md). Pin the planned source to the selected base commit and tree. Retain the returned artifact metadata and `initial_preparation_ref` in the start outcome. Then run the ticket preflight and claim operation. Existing-source recovery keeps its scoped approval gate.
    Before making a tracker write, inspect the Git status of the repository
    containing the resolved tracker store. Classify existing changes by their
    resolved shared-context paths and ownership; do not assume that unrelated
@@ -82,8 +84,8 @@ Record the assessed scope as optional `scope_paths` in the new phase-start recei
    safely classified or isolated, stop and report the paths and ask for
    direction. Never silently discard, stash, or commit unrelated changes.
 2. Read the relevant context, ADRs, and agent instructions.
-3. For `begin`, resolve the base branch and create the source branch with Worktrunk. For authorized `takeover`, verify repository, recorded source branch/commit and base identity, liveness, reservations, and ownership. Reuse the existing worktree and preserve partial source, including dirty work. If the worktree was removed but the surviving source branch is uniquely identified and verified, use Worktrunk to recreate a checkout of that existing branch after those same checks. Never reset source, create a replacement branch, overwrite an occupied path, or infer branch identity from a name alone. If identity cannot be established, stop for targeted recovery instructions. Reconcile an existing valid result without launching another implementer. A missing/unusable result requires a fresh implementation session and new attempt, not a fabricated completion.
-4. Create the workflow root and fixed internal directories only for an authorized new workflow write. For recovery, preserve existing storage and append a new `start` phase-start receipt linked to prior attempt and consumed inputs. Regenerate projections from events without resetting history.
+3. For initial `begin`, create the source branch with Worktrunk at the base commit pinned by `prepare-start`. Keep that source clean through launch. For authorized `takeover`, verify repository, recorded source branch/commit and base identity, liveness, reservations, and ownership. Reuse the existing worktree and preserve partial source, including dirty work. If the worktree was removed but the surviving source branch is uniquely identified and verified, use Worktrunk to recreate a checkout of that existing branch after those same checks. Never reset source, create a replacement branch, overwrite an occupied path, or infer branch identity from a name alone. If identity cannot be established, stop for targeted recovery instructions. Reconcile an existing valid result without launching another implementer. A missing/unusable result requires a fresh implementation session and new attempt, not a fabricated completion.
+4. Prepare a new `start` phase-start context and outcome. Link recovery to the prior attempt and consumed inputs. Preserve existing history. The shared dispatch command captures policy and publishes this start once before verified launch; do not write it separately.
 5. Write a temporary implementation handoff. Include the ticket `ref` and
    backend, branch, worktree, base branch, designated context checkout path,
    context route table, workflow store and reference, relevant files,
@@ -97,12 +99,12 @@ Record the assessed scope as optional `scope_paths` in the new phase-start recei
      `projections/implementation-log.md`, and
      `projections/latest-status.yaml`.
    - Preserve failed or blocked outcomes in the result. Do not paste the full receipt or a completion marker into final chat.
-6. Use the `muxer-subagents` spawn router with the worktree, handoff file, explicit muxer and agent, and `--result-schema worktree-receipt/v4`. Retain its delivery context and assigned target. The router opens and launches the fresh session; do not launch it again.
+6. Use `dispatch.ts launch` from [Phase dispatch](../dispatch.md) with the prepared context, outcome, standard handoff, exact live caller identity, explicit muxer/agent, and verified worker version. It binds policy and invokes the verified muxer launcher. Retain its delivery context and assigned target. Do not launch it again.
 7. Do not open another implementation session for this worktree while one is active.
 8. Wait for completion using the muxer contract. Read the assigned result through result-delivery, then validate the authoritative result and artifacts independently. Acknowledge the transport after domain checks. Do not scrape final pane text for JSON or a completion marker.
 9. If the result is blocked, validation fails, or no usable result exists, append an accurate failed/blocked phase-complete receipt and keep the worktree and partial source. A later start recovers this attempt through a fresh session after the recovery gates.
-10. If the agent succeeds, verify the implementation phase-result receipt, draft snapshot, and projections. Record their paths in a phase-complete receipt.
-11. Close the implementation pane. Keep the worktree and workspace available for review.
+10. Verify the implementation result, draft snapshot, and projections independently.
+11. Follow the shared parent closure procedure: stop owned services, close only the implementation pane, confirm shutdown, then publish phase completion and acknowledge through `dispatch.ts accept`. Keep the worktree and workspace available for review.
 
 ## Receipt requirements
 

@@ -2,7 +2,7 @@
 
 Submit the reviewed work for the resolved ticket as a pull request.
 
-Submit publishes reviewed source and opens or reconciles its pull request. It does not launch a child agent. Use the muxer contract for read-only liveness/ownership inspection when needed; do not skip recovery checks merely because no new session is launched.
+Submit publishes reviewed source and opens or reconciles its pull request through a fresh authorized worker. Read [Phase dispatch](../dispatch.md) first. The dispatcher inspects recovery, freezes reviewed source, prepares the start and standard handoff, and calls `dispatch.ts launch`. The worker executes only submission and its single typed result. The dispatcher validates, closes owned resources, publishes completion, and acknowledges through the shared boundary.
 
 ## Ticket resolution
 
@@ -52,12 +52,12 @@ Ask the user for the missing ticket before continuing. Exit if the review artifa
 
 1. Run the shared-context CLI from the source repository. Record its route table
    and resolve the workflow root with `shared-context resolve workflow --id <ticket-id>`.
-2. Resolve the current worktree from `git` and `wt` state. Submit runs in the current worktree and does not ask a muxer where it is.
+2. Resolve the source worktree from recorded Git and Worktrunk state. The dispatcher launches a fresh submit worker there. Keep publication in the designated surviving context checkout; execution cwd does not select workflow authority.
 3. Use Worktrunk to verify the source branch and worktree state.
 4. Require the source worktree to be clean and still match the reviewed commit and tree. Do not commit unreviewed source during submit. If intended source changes remain, preserve them and return to implementation/fix and fresh review; never push them under a stale verdict.
 5. Run the smallest validation command recorded by the successful review.
 6. Look for a manual test report for the resolved ticket. See "Manual test reports" below.
-7. Append a `submit` phase-start receipt before pushing the source branch.
+7. The dispatcher prepares the `submit` phase-start and calls `dispatch.ts launch` before publication. The authorized worker verifies that assigned start through `dispatch.ts worker`; it does not create another start or launch.
 8. Observe the named remote branch before retrying a push. If the exact reviewed commit is already published, record the observation and skip push; otherwise use a safe non-force source-branch push and verify its outcome. Stop on uncertain identity or divergence.
 9. Query existing pull requests for the exact repository, source branch and base before creation, including after an interrupted attempt. Reuse the matching PR and reconcile its URL/head; ambiguous matches require human input. Create only when observed absence is established, using the pull request creation skill if available, otherwise `gh pr create`. A prior failed/missing receipt does not prove that push or PR creation failed.
 10. Add these items to the pull request body:
@@ -67,7 +67,7 @@ Ask the user for the missing ticket before continuing. Exit if the review artifa
    - a link to every manual test report found in step 6, per "Manual test reports" below,
    - validation output,
    - a concise summary of changes.
-11. Append a `submit` phase-result receipt with the pull request URL and pushed commit. Append a phase-complete receipt after the result is read. Leave the source worktree open. Do not remove it after submitting the pull request.
+11. The worker publishes one typed `submit` phase-result through `write-result.ts`, with the PR URL, pushed commit, checks, and retained launch/model metadata. The dispatcher independently validates remote and PR identity, closes the worker, confirms resource shutdown, and uses `dispatch.ts accept` for completion and acknowledgement. Leave the source worktree open.
 
 # Manual test reports
 
