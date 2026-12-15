@@ -40,4 +40,17 @@ Changed files:
 - mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/receipts.md
 - mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/SKILL.md
 
-No implementation questions remain. Independent worktree review and parent acknowledgement/shutdown remain pending.
+No implementation questions remain. Independent review and parent acknowledgement/shutdown completed; verdict FAILURE.
+
+
+## Review history
+
+- review-result-0006: FAILURE for a7adcdb6e936390d78f74570046c35e50137d184. Standards: 2 blocking findings. Spec: 4 blocking findings; one issue appears in both axes.
+- Artifact: workflows/worktree-phase-delegation-05-sessions/artifacts/reviews/review-review-result-0006.md
+- Start: workflows/worktree-phase-delegation-05-sessions/events/review-start-0005.yaml
+- Result: workflows/worktree-phase-delegation-05-sessions/events/review-result-0006.yaml
+- Completion: workflows/worktree-phase-delegation-05-sessions/events/review-complete-0007.yaml
+- Parent validation: 83 tests passed; zero failures; 474 assertions.
+- Resolved findings: none. Remaining finding IDs: STD-01, STD-02, SPEC-01, SPEC-02, SPEC-03, SPEC-04. Full findings remain only in the review artifact.
+- Merge status: not merged; not pushed; ticket remains claimed.
+- Next action: fresh fix worker after shared inspection.
