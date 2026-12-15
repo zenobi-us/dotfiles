@@ -2,6 +2,7 @@
 export type Agent = { name: string, status: string }
 export type Pane = {
     id: number, name: string, agent: Agent?, focused: boolean, cwd: string,
+    kind: PaneKind?,
     sessionId: number, session: string, tabId: number, tab: string, breadcrumb: string?,
 }
 export type Checkout = { root: string, common: string, remote: string?, branch: string?, main: boolean?, locked: boolean?, status: string?, error: string? }
@@ -130,6 +131,7 @@ local function build(input: Input): { Repo }
         end
         table.insert(item.panes, {
             id = pane.pane, name = pane.title, agent = agent, focused = input.focused == pane.pane, cwd = pane.cwd or "",
+            kind = if sourceAgent and (pane.kind == nil or pane.kind == "terminal") then "agent" else pane.kind,
             sessionId = if session then session.id else 0, session = if session then session.name else "Parked panes",
             tabId = if tab then tab.id else 0, tab = if tab then tab.name or tab.title else "Parked",
         })

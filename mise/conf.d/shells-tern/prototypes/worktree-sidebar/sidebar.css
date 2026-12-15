@@ -14,6 +14,10 @@
 .wt-sidebar .wt-row:hover { background: var(--l1); }
 .wt-sidebar .wt-name { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 .wt-sidebar .wt-select { flex: 1; min-width: 0; justify-content: flex-start; padding: 2px 4px; height: auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: left; font: inherit; color: inherit; border: 0; border-radius: 0; box-shadow: none; background: transparent; cursor: pointer; }
+.wt-sidebar .wt-select { display: inline-flex; align-items: center; gap: 8px; }
+.wt-sidebar .wt-pane-icon { flex: none; width: 14px; height: 14px; color: var(--t3); }
+.wt-sidebar .wt-pane-icon .sf-icon, .wt-sidebar .wt-pane-icon .ico { width: 14px; height: 14px; }
+.wt-sidebar .wt-pane-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .wt-sidebar .wt-select[aria-pressed='true'] { color: var(--accent); }
 .wt-sidebar .wt-panes { padding-left: 24px; }
 .wt-sidebar .wt-pane { display: flex; align-items: center; gap: 8px; min-height: 28px; }

@@ -44,17 +44,43 @@ local function button(key: string, icon: string, title: string, action: string, 
     }, { ui.node("icon", { name = icon }) })
 end
 
+local paneTypes: { [string]: { label: string, icon: string } } = {
+    terminal = { label = "Terminal", icon = "terminal" },
+    agent = { label = "Agent", icon = "brain" },
+    plugin = { label = "Plugin", icon = "puzzle" },
+    browser = { label = "Browser", icon = "globe" },
+    file = { label = "File", icon = "file" },
+    git = { label = "Git", icon = "branch" },
+    database = { label = "Database", icon = "database" },
+    notebook = { label = "Notebook", icon = "note" },
+    board = { label = "Board", icon = "kanban" },
+    canvas = { label = "Canvas", icon = "canvas" },
+    procs = { label = "Processes", icon = "activity" },
+    screen = { label = "Screen", icon = "monitor" },
+    profile = { label = "Profile", icon = "gauge" },
+    carly = { label = "Carly", icon = "message" },
+    workplane = { label = "Workplane", icon = "layers" },
+}
+local unknownType = { label = "Unknown", icon = "help" }
+
 
 local function paneRows(worktree: Worktree): { Node }
     local rows: { Node } = {}
     for _, pane in worktree.panes do
         local agent = pane.agent
         local label = if pane.name ~= "" then pane.name else (if agent then agent.name else "Pane " .. pane.id)
+        local paneType = paneTypes[pane.kind or ""] or unknownType
+        local description = paneType.label .. ": " .. label
         local menu = worktreeActions:menu(worktree, pane)
         local head: { Node } = {
-            ui.el("button", { key = "focus", class = "wt-select", text = label,
-                title = label, aria = "Focus " .. label,
-                attrs = { ["aria-pressed"] = pane.focused }, actions = { click = "pane=" .. pane.id, menu = menu, hold = menu } }),
+            ui.el("button", { key = "focus", class = "wt-select",
+                title = description, aria = "Focus " .. description,
+                attrs = { ["aria-pressed"] = pane.focused }, actions = { click = "pane=" .. pane.id, menu = menu, hold = menu } }, {
+                    ui.el("span", { key = "kind", class = "wt-pane-icon" }, {
+                        ui.node("icon", { name = paneType.icon }),
+                    }),
+                    ui.el("span", { key = "label", class = "wt-pane-label", text = label }),
+                }),
         }
         if agent and (agent.status == "Working" or agent.status == "Needs input") then
             table.insert(head, text(agent.status, "wt-status " .. (if agent.status == "Needs input" then "attention" else "working")))
@@ -72,7 +98,7 @@ end
 local function worktreeView(worktree: Worktree): Node
     local status = worktree.status
     local head: { Node } = {
-        button("fold", if folded[worktree.key] then "chev-r" else "chev-d", "Toggle " .. worktree.branch, "fold=" .. worktree.key),
+        button("fold", if folded[worktree.key] then "chev-r" else "chev-up", "Toggle " .. worktree.branch, "fold=" .. worktree.key),
         ui.el("span", { class = "wt-name", text = worktree.branch, title = worktree.hostName .. " · " .. worktree.path }),
     }
     if status and status ~= "Clean" then
@@ -104,7 +130,7 @@ local function sidebarView(): Node
             for _, worktree in repo.worktrees do table.insert(worktrees, worktreeView(worktree)) end
         end
         local head: { Node } = {
-            button("fold", if folded[repo.key] then "chev-r" else "chev-d", "Toggle " .. repo.name, "fold=" .. repo.key),
+            button("fold", if folded[repo.key] then "chev-r" else "chev-up", "Toggle " .. repo.name, "fold=" .. repo.key),
             ui.el("span", { class = "wt-name", text = repo.label, title = repo.name }),
         }
         for _, host in repo.hosts do
@@ -123,7 +149,7 @@ local function sidebarView(): Node
             button("pin", "pin", "Keep controls visible", "pin", pinned),
             button("refresh", "refresh", "Refresh worktree data", "refresh"),
             button("collapse", "chev-r", "Collapse all groups", "collapse"),
-            button("expand", "chev-d", "Expand all groups", "expand"),
+            button("expand", "chev", "Expand all groups", "expand"),
             button("hide", "sidebar", "Hide worktree sidebar", "hide"),
         }),
         ui.el("nav", { key = "repos", class = "wt-repos", aria = "Git remotes, worktrees, and panes" }, body),

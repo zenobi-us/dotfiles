@@ -29,10 +29,10 @@ local b: model.Checkout = { root = "/repo.feature", common = "/repo/.git", remot
 local clone: model.Checkout = { root = "/clone", common = "/clone/.git", remote = "https://github.com/Owner/repo.git", branch = "Detached HEAD" }
 local input: model.Input = {
     panes = {
-        { pane = 1, title = "Implementation", cwd = "/repo/src", tab = 11 },
+        { pane = 1, title = "Implementation", kind = "terminal", cwd = "/repo/src", tab = 11 },
         { pane = 2, title = "Review", cwd = "/repo.feature", tab = 11 },
         { pane = 3, title = "Independent session", cwd = "/repo", tab = 22 },
-        { pane = 4, title = "Detached checkout", cwd = "/clone/deep/path", tab = 22 },
+        { pane = 4, title = "Detached checkout", kind = "browser", cwd = "/clone/deep/path", tab = 22 },
         { pane = 99, title = "Sidebar", cwd = "/repo", tab = 11 },
     },
     tabs = { { id = 11, session = 1, title = "Mixed", position = 1 }, { id = 22, session = 2, title = "Review", position = 1 } },
@@ -57,6 +57,9 @@ assert(main.panes[2].sessionId == 2 and main.panes[2].tabId == 22, "Flattening m
 assert(not main.panes[1].breadcrumb and not main.panes[2].breadcrumb, "Unique pane names must not repeat session and tab names")
 assert(feature.panes[1].id == 2 and feature.panes[1].focused and model.activity(feature.panes) == "1 needs input")
 assert(detached.branch == "Detached HEAD" and #detached.panes == 1, "A pane in a detached checkout subdirectory must appear")
+assert(main.panes[1].kind == "agent", "Recognised agents in terminal panes must use the agent type")
+assert(main.panes[2].kind == nil, "Missing kinds must remain unknown, not become terminals")
+assert(detached.panes[1].kind == "browser", "Native block kinds must survive checkout grouping")
 assert(main.hint and feature.hint, "Same branch names must retain checkout context")
 input.panes[3].title = "Implementation"
 local duplicated = model.build(input)[1].worktrees[2].panes

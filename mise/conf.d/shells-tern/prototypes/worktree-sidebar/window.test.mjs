@@ -361,11 +361,49 @@ assert(#byClass(view, "wt-pane-item") == 2 and #byClass(view, "wt-session") == 0
 assert(not table.find(displayed, "GIT REMOTE / WORKTREE / SESSION"), "Hierarchy caption still occupies a row")
 assert(#byClass(view, "wt-details") == 0, "Focusing a pane must not expand a metadata block")
 assert(#byClass(view, "wt-activity") == 0, "Expanded worktrees repeat activity aggregates")
+local icons = byClass(view, "wt-pane-icon")
+assert(#icons == 2 and icons[1].c[1].p.name == "brain" and icons[2].c[1].p.name == "brain",
+    "Recognised agents need stable type icons, independent of their activity")
+local savedAgents = agents
+agents = {}
+for _, sample in {
+    { "terminal", "terminal", "Terminal" }, { "browser", "globe", "Browser" },
+    { "file", "file", "File" }, { "git", "branch", "Git" },
+    { "database", "database", "Database" }, { "notebook", "note", "Notebook" },
+    { "plugin", "puzzle", "Plugin" }, { "canvas", "canvas", "Canvas" },
+    { "board", "kanban", "Board" }, { "procs", "activity", "Processes" },
+    { "screen", "monitor", "Screen" }, { "profile", "gauge", "Profile" },
+    { "carly", "message", "Carly" }, { "workplane", "layers", "Workplane" },
+    { "agent", "brain", "Agent" }, { false, "help", "Unknown" },
+} do
+    panes[1].kind = sample[1] or nil
+    action("pane", "1")
+    local item
+    for _, candidate in byClass(canvases[100].view, "wt-pane-item") do
+        if byClass(candidate, "wt-select")[1].p.actions.click == "pane=1" then item = candidate; break end
+    end
+    assert(item, "The pane must retain its navigation identity across type changes")
+    assert(byClass(item, "wt-pane-icon")[1].c[1].p.name == sample[2],
+        "Wrong type icon for " .. sample[3] .. ": " .. byClass(item, "wt-pane-icon")[1].c[1].p.name)
+    assert(byClass(item, "wt-select")[1].p.aria == "Focus " .. sample[3] .. ": Shell",
+        "The focus target must announce its pane type without changing the title")
+end
+panes[1].kind, agents = "terminal", savedAgents
+action("pane", "1")
+local function disclosure(key)
+    for _, tool in byClass(canvases[100].view, "wt-tool") do
+        if tool.p.actions.click == "fold=" .. key then return tool.c[1].p.name end
+    end
+    error("Missing disclosure for " .. key)
+end
+assert(disclosure("0:/repo") == "chev-up", "Expanded worktrees must show the upward chevron")
 action("fold", "0:/repo")
 view = canvases[100].view
 assert(#byClass(view, "wt-pane-item") == 1 and texts(byClass(view, "wt-activity")[1], {})[1] == "1 needs input",
     "Collapsed worktrees must replace pane rows with activity counts")
+assert(disclosure("0:/repo") == "chev-r", "Collapsed worktrees must keep the rightward chevron")
 action("fold", "0:/repo")
+assert(disclosure("0:/repo") == "chev-up", "Reopening a worktree must restore the upward chevron")
 agents = { { pane = 1, state = "idle" }, { pane = 2, state = "working" } }
 for _, callback in handlers.agent_state do callback({ pane = 1, new = "idle" }, cx) end
 tick(2)
