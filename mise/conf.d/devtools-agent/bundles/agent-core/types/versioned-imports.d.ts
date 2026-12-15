@@ -42,3 +42,11 @@ declare module "turndown-plugin-gfm" {
   export const strikethrough: (service: unknown) => void;
   export const taskListItems: (service: unknown) => void;
 }
+
+declare module "yaml@2.8.1" {
+  export * from "yaml";
+}
+
+declare module "mdast-util-from-markdown@2.0.2" {
+  export * from "mdast-util-from-markdown";
+}
