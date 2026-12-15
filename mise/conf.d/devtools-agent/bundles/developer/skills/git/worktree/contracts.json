@@ -1,6 +1,9 @@
 {
   "schemaVersion": "skill-contract-manifest/v1",
   "produces": [
+    "worktree-launch-policy/v1",
+    "worktree-finish-authorization/v1",
+    "worktree-delegated-phase/v1",
     "worktree-receipt/v4",
     "worktree-receipt/v3",
     "worktree-receipt/v1",
@@ -18,6 +21,11 @@
     "worktree-squash-recovery-plan/v1"
   ],
   "accepts": [
+    "worktree-launch-policy/v1",
+    "worktree-finish-authorization/v1",
+    "worktree-delegated-phase/v1",
+    "muxer-model-check/v1",
+    "muxer-resources/v2",
     "worktree-config/v1",
     "worktree-receipt/v4",
     "worktree-receipt/v3",
@@ -45,6 +53,11 @@
     "worktree-squash-recovery-approval/v1"
   ],
   "contracts": {
+    "worktree-launch-policy/v1": "file:references/contracts/launch-policy-v1.json",
+    "worktree-finish-authorization/v1": "file:references/contracts/finish-authorization-v1.json",
+    "worktree-delegated-phase/v1": "file:references/contracts/delegated-phase-v1.json",
+    "muxer-model-check/v1": "file:../../../../agent-core/skills/muxer-subagents/references/contracts/muxer-model-check-v1.json",
+    "muxer-resources/v2": "file:../../../../agent-core/skills/muxer-subagents/references/contracts/muxer-resources-v2.json",
     "worktree-config/v1": "file:references/contracts/config-v1.json",
     "worktree-receipt/v1": "file:references/contracts/receipt-v1.json",
     "worktree-receipt/v2": "file:references/contracts/receipt-v2.json",

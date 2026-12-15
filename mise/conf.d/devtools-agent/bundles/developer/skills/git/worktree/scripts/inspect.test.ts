@@ -15,6 +15,7 @@ import type { TicketWorkflow } from "./model";
 import { prepareIntegration } from "./integration";
 import { captureSquashMapping, squashPlanHash } from "./squash-recovery";
 import type { SquashRecoveryPlan } from "./squash-recovery";
+import { artifactMetadata } from "./phase-evidence";
 
 const directories: string[] = [];
 afterEach(async () => { await Promise.all(directories.splice(0).map(path => rm(path, { recursive: true, force: true }))); });
@@ -1094,3 +1095,180 @@ test("history loading validates squash proofs before retiring paths and preserve
   expect((await loadTicketWorkflow(context, ticket, inventory)).inspection?.historyValid).toBe(false);
   expect(await readFile(join(repository, historicalRef), "utf8")).toBe(historicalBytes);
 }, 60_000);
+
+test.each(["submit", "finish"])("observes an active %s worker outside the source cwd by run identity", async phase => {
+  const { context, ticket } = await fixture();
+  const commit = await run("git", ["-C", context.repositoryRoot, "rev-parse", "HEAD"]);
+  const tree = await run("git", ["-C", context.repositoryRoot, "rev-parse", "HEAD^{tree}"]);
+  const receipt = { id: "worker", ref: "workflows/T-1/events/worker.yaml", workflowId: ticket.id, phase, status: "started", sourceCommit: commit, sourceTree: tree, sourceBranch: "feature/T-1", baseBranch: "main", workspacePath: join(context.repositoryRoot, "removed-source"), createdAt: new Date().toISOString(), sessionId: "worker-session", outputs: [], body: "",
+    fields: { phase, event: "phase-checkpoint", attempt: 1, run_id: "worker-run", operation_id: "operation", agent: "omp", integration_via: "pull-request", pull_request_state: "open" } };
+  const workflow: TicketWorkflow = { ticketId: ticket.id, receipts: [receipt] };
+  const calls: string[][] = [];
+  const observe: Exec = async (command, args, cwd) => {
+    calls.push([command, ...args]);
+    if (command === "wt") return { code: 0, stdout: "[]" };
+    if (command.endsWith("/muxer-subagents/scripts/router.ts")) return { code: 0, stdout: JSON.stringify({ manifest: { runId: "worker-run", operationId: "operation", agent: "omp", cwd: context.repositoryRoot }, signal: { state: "running" },
+      modelChecks: [{ state: { session: "worker-session" } }] }) };
+    if (command === "gh") return { code: 0, stdout: "[]" };
+    if (args.includes("ls-remote")) return { code: 0, stdout: "" };
+    return exec(command, args, cwd);
+  };
+  const inspection = await inspectWorkflow(context, ticket, workflow, observe);
+  expect(inspection.worker).toMatchObject({ runId: "worker-run", sessionId: "worker-session", state: "active" });
+  expect(inspection.ownership).toBe("active");
+  expect(recoveryDecision(ticket, { tickets: [ticket] }, { ...workflow, inspection }).mode).toBe("observe");
+  expect(calls.some(call => call.includes("push") || call.includes("merge") || call.includes("create"))).toBe(false);
+  if (phase === "finish") expect(inspection.finishState).toBe("pending_pr");
+}, 60_000);
+
+test.each(["submit", "finish"])("history rejects missing or changed delegated %s evidence without rewriting receipts", async phase => {
+  const { context, ticket } = await fixture();
+  const root = context.repositoryRoot;
+  const commit = await run("git", ["-C", root, "rev-parse", "HEAD"]);
+  const tree = await run("git", ["-C", root, "rev-parse", "HEAD^{tree}"]);
+  const workflowRef = "workflows/T-1";
+  const runId = "00000000-0000-4000-8000-000000000001";
+  const artifact = async (name: string, value: unknown) => {
+    const ref = `${workflowRef}/artifacts/snapshots/${name}.json`;
+    const bytes = Buffer.from(JSON.stringify(value));
+    await put(join(root, ref), bytes.toString());
+    return artifactMetadata(ref, bytes);
+  };
+  const policy = await artifact("policy", {
+    schemaVersion: "worktree-launch-policy/v1", workflow_id: ticket.id, phase, phase_start: "phase-start",
+    captured_at: "2026-10-01T00:00:00Z",
+    config: { ref: "docs/agents/worktree.toml", present: false, sha256: null },
+    caller: { agent: "omp", version: "19.4.9", session: "parent", instance: "parent-instance" },
+    requested_selector: "inherit", selected_agent: "omp", native_target: { model: "selected" },
+    expected_model: { model: "selected", provider: "fixture" }, instructions: "",
+  });
+  const model = await artifact("model", {
+    schemaVersion: "muxer-model-check/v1", runId, stage: "released", status: "accepted",
+    state: { schemaVersion: "agent-model-state/v1", agent: "omp", version: "19.4.9", session: "worker", instance: "worker-instance",
+      revision: 1, capturedAt: Date.parse("2026-10-01T00:00:01Z"), channel: "live-extension", observed: { model: "selected", provider: "fixture" } },
+  });
+  const shutdown = await artifact("shutdown", {
+    schemaVersion: "muxer-resources/v2", runId, observedAt: new Date().toISOString(), shutdown: "confirmed",
+    processes: [{ pid: 123, bootId: "00000000-0000-4000-8000-000000000002", startTicks: "42", command: "fixture", state: "stopped" }],
+  });
+  const common = {
+    schemaVersion: "worktree-receipt/v4", workflow_id: ticket.id, attempt: 1, repository: root, worktree: root, workspace_path: root,
+    source_branch: "main", base_branch: "main", source_commit: commit, source_tree: tree, muxer: "tern", agent: "omp", pane_id: "pane", session_id: "parent",
+    ticket: { id: ticket.id, ref: ticket.ref, backend: ticket.backend }, ticket_ref: ticket.ref, workflow: { store: "repository", root, ref: workflowRef },
+    inputs: [], outputs: [],
+  };
+  const entries: Record<string, unknown>[] = [
+    { ...common, receipt_id: "start", phase: "start", event: "phase-start", status: "started", parent_receipt: null, created_at: "2026-10-01T00:00:00Z" },
+    { ...common, receipt_id: "phase-start", phase, event: "phase-start", status: "started", parent_receipt: "start", created_at: "2026-10-01T00:00:01Z",
+      launch_policy_ref: policy.ref, inputs: [policy] },
+    { ...common, receipt_id: "result", phase, event: "phase-result", status: "blocked", parent_receipt: "phase-start", created_at: "2026-10-01T00:00:02Z",
+      session_id: "worker", run_id: runId, operation_id: "operation", delegation_contract: "worktree-delegated-phase/v1",
+      launch_policy_ref: policy.ref, worker_model_ref: model.ref, inputs: [policy, model] },
+    { ...common, receipt_id: "complete", phase, event: "phase-complete", status: "blocked", parent_receipt: "result", created_at: "2026-10-01T00:00:03Z",
+      worker_shutdown_ref: shutdown.ref, inputs: [shutdown] },
+  ];
+  const paths = entries.map(entry => join(root, workflowRef, "events", `${entry.receipt_id}.json`));
+  const originals = entries.map(entry => JSON.stringify(entry));
+  for (let i = 0; i < entries.length; i++) await put(paths[i], originals[i]);
+  const observe: Exec = async (command, args, cwd) => {
+    if (command === "wt") return { code: 0, stdout: "[]" };
+    if (command.endsWith("/muxer-subagents/scripts/router.ts")) return { code: 1, stdout: "No live fixture worker" };
+    if (command === "gh" || args.includes("ls-remote")) return { code: 0, stdout: command === "gh" ? "[]" : "" };
+    return exec(command, args, cwd);
+  };
+  const valid = await loadTicketWorkflow(context, ticket, observe);
+  expect(valid.error).toBeUndefined();
+  expect(valid.inspection?.historyValid).toBe(true);
+  const required = ["run_id", "operation_id", "launch_policy_ref", "worker_model_ref"];
+  const mutations: [number, Record<string, unknown>][] = [[1, { launch_policy_ref: undefined }], [3, { worker_shutdown_ref: undefined }]];
+  for (let mask = 1; mask < 1 << required.length; mask++) {
+    mutations.push([2, Object.fromEntries(required.filter((_, index) => mask & (1 << index)).map(key => [key, undefined]))]);
+  }
+  for (const key of required) for (const value of ["", " "]) mutations.push([2, { [key]: value }]);
+  mutations.push([2, Object.fromEntries(["delegation_contract", ...required].map(key => [key, undefined]))]);
+  for (const [index, patch] of mutations) {
+    const invalid = { ...entries[index], ...patch };
+    const bytes = JSON.stringify(invalid);
+    await put(paths[index], bytes);
+    const history = await loadTicketWorkflow(context, ticket, observe);
+    expect(history.inspection?.historyValid).toBe(false);
+    expect(history.diagnostics).toContainEqual(expect.objectContaining({ code: "invalid_phase_evidence", severity: "error" }));
+    expect(recoveryDecision(ticket, { tickets: [ticket] }, history).mode).toBe("blocked");
+    expect(await readFile(paths[index], "utf8")).toBe(bytes);
+    await put(paths[index], originals[index]);
+  }
+  for (const metadata of [policy, model, shutdown]) {
+    const path = join(root, metadata.ref);
+    const original = await readFile(path, "utf8");
+    for (const changed of [undefined, original + " "]) {
+      if (changed === undefined) await rm(path);
+      else await put(path, changed);
+      const history = await loadTicketWorkflow(context, ticket, observe);
+      expect(history.inspection?.historyValid).toBe(false);
+      expect(recoveryDecision(ticket, { tickets: [ticket] }, history).mode).toBe("blocked");
+      for (let i = 0; i < paths.length; i++) expect(await readFile(paths[i], "utf8")).toBe(originals[i]);
+    }
+    await put(path, original);
+  }
+  expect((await loadTicketWorkflow(context, ticket, observe)).inspection?.historyValid).toBe(true);
+}, 30_000);
+
+test.each(["submit", "finish"])("stopped prior %s worker cannot clear a different active workspace owner", async phase => {
+  const { context, ticket } = await fixture();
+  const commit = await run("git", ["-C", context.repositoryRoot, "rev-parse", "HEAD"]);
+  const tree = await run("git", ["-C", context.repositoryRoot, "rev-parse", "HEAD^{tree}"]);
+  const receipt = {
+    id: "prior-result", ref: "workflows/T-1/events/prior-result.yaml", workflowId: ticket.id, phase, status: "completed",
+    sourceCommit: commit, sourceTree: tree, sourceBranch: "main", baseBranch: "main", workspacePath: context.repositoryRoot,
+    createdAt: new Date().toISOString(), sessionId: "prior-worker", outputs: [], body: "",
+    fields: { phase, event: "phase-result", attempt: 1, run_id: "prior-run", operation_id: "prior-operation", agent: "omp" },
+  };
+  const workflow: TicketWorkflow = { ticketId: ticket.id, receipts: [receipt] };
+  const mutations: string[][] = [];
+  const observe: Exec = async (command, args, cwd) => {
+    if (args.some(arg => ["push", "merge", "create", "remove"].includes(arg))) mutations.push([command, ...args]);
+    if (command === "wt") return { code: 0, stdout: JSON.stringify([{ branch: "main", path: context.repositoryRoot, marker: "working", session_id: "different-owner" }]) };
+    if (command.endsWith("/muxer-subagents/scripts/router.ts")) return { code: 0, stdout: JSON.stringify({
+      manifest: { runId: "prior-run", operationId: "prior-operation", agent: "omp", cwd: context.repositoryRoot },
+      signal: { state: "completed" }, resources: { shutdown: "confirmed" }, modelChecks: [{ state: { session: "prior-worker" } }],
+    }) };
+    if (command === "gh" || args.includes("ls-remote")) return { code: 0, stdout: command === "gh" ? "[]" : "" };
+    return exec(command, args, cwd);
+  };
+  const inspection = await inspectWorkflow(context, ticket, workflow, observe);
+  expect(inspection.worker).toMatchObject({ runId: "prior-run", sessionId: "prior-worker", state: "inactive" });
+  expect(inspection.ownership).toBe("active");
+  expect(recoveryDecision(ticket, { tickets: [ticket] }, { ...workflow, inspection }).mode).toBe("observe");
+  expect(mutations).toEqual([]);
+});
+
+test.each([1, 2, 3])("retained v%i phase evidence keeps its historical bytes and recovery semantics", async version => {
+  const { context, ticket } = await fixture();
+  const root = context.repositoryRoot;
+  const [commit, tree] = (await run("git", ["-C", root, "rev-parse", "HEAD", "HEAD^{tree}"])).split("\n");
+  const common = {
+    ...(version === 3 ? { schemaVersion: "worktree-receipt/v3" } : { schema: `worktree-receipt/v${version}` }),
+    workflow_id: ticket.id, attempt: 1, repository: root, worktree: root, workspace_path: root,
+    source_commit: commit, source_tree: tree, source_branch: "main", base_branch: "main", muxer: "tern", agent: "omp", pane_id: "pane", session_id: "parent",
+    ticket: { id: ticket.id, ref: ticket.ref, backend: ticket.backend }, ticket_ref: ticket.ref,
+    workflow: { root, store: "repository", ref: "workflows/T-1" }, inputs: [], outputs: [],
+  };
+  const entries = [
+    { ...common, receipt_id: "start", parent_receipt: null, phase: "start", event: "phase-start", status: "started", created_at: "2026-10-01T00:00:00Z" },
+    { ...common, receipt_id: "submit-start", parent_receipt: "start", phase: "submit", event: "phase-start", status: "started", created_at: "2026-10-01T00:00:01Z" },
+    { ...common, receipt_id: "submit-result", parent_receipt: "submit-start", phase: "submit", event: "phase-result", status: "blocked", created_at: "2026-10-01T00:00:02Z" },
+  ];
+  const paths = entries.map(entry => join(root, "workflows/T-1/events", entry.receipt_id + ".json"));
+  const bytes = entries.map(entry => JSON.stringify(entry, null, 2) + "\n");
+  for (let i = 0; i < paths.length; i++) await put(paths[i], bytes[i]);
+  const observe: Exec = async (command, args, cwd) => {
+    if (command === "wt") return { code: 0, stdout: "[]" };
+    if (command === "gh" || args.includes("ls-remote")) return { code: 0, stdout: command === "gh" ? "[]" : "" };
+    return exec(command, args, cwd);
+  };
+  const workflow = await loadTicketWorkflow(context, ticket, observe);
+  expect(workflow.error).toBeUndefined();
+  expect(workflow.inspection?.historyValid).toBe(true);
+  expect(recoveryDecision(ticket, { tickets: [ticket] }, workflow)).toMatchObject({ action: "submit", mode: "reconcile" });
+  expect(await Promise.all(paths.map(path => readFile(path, "utf8")))).toEqual(bytes);
+});

@@ -7,7 +7,13 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { inspectReceiptDiagnostics } from "./receipt-diagnostics";
+import { generateReceipt } from "./phase-context";
+import { loadTicketWorkflow } from "./workflow";
+import { recoveryDecision } from "./recovery";
+import type { SharedAgentContext, Exec } from "../../../../../agent-core/skills/shared-context/scripts/shared-context/lib";
+import type { TicketRecord } from "../../../../../matt-pocock/skills/reading-and-writing-tickets/scripts/model";
 
+import { LiveRuntime } from "../../../../../agent-core/skills/muxer-subagents/scripts/runtime/live";
 const root = fileURLToPath(new URL("../../../../../", import.meta.url));
 const records = join(root, "matt-pocock/skills/reading-and-writing-tickets/scripts/records.ts");
 const delivery = join(root, "agent-core/skills/result-delivery/scripts/router.ts");
@@ -29,7 +35,7 @@ async function publishPhase(receipt: Record<string, unknown>, input: string, rep
   const context = {
     ...(schemaVersion ? { schemaVersion: "worktree-phase-context/v2" } : { schema: "worktree-phase-context/v1" }), receipt_schema: schemaVersion ?? schema, receipt_id, workflow_id, event, phase, attempt, parent_receipt, ticket,
     source: { worktree, branch: source_branch, base_branch, commit: source_commit, tree: source_tree },
-    session: { muxer, agent, pane_id, session_id, run_id: "integration-run", operation_id: env.RESULT_DELIVERY_CONTEXT ? JSON.parse(await readFile(env.RESULT_DELIVERY_CONTEXT, "utf8")).operationId : undefined },
+    session: { muxer, agent, pane_id, session_id, ...(!parent ? { run_id: "integration-run" } : {}), operation_id: !parent && env.RESULT_DELIVERY_CONTEXT ? JSON.parse(await readFile(env.RESULT_DELIVERY_CONTEXT, "utf8")).operationId : undefined },
   };
   await writeFile(input + ".phase.json", JSON.stringify(context));
   await writeFile(input, JSON.stringify(outcome));
@@ -394,8 +400,8 @@ test("phase writer records the current time when the result omits created_at", a
 }, 120_000);
 
 test.each([
-  { name: "a start phase", change: { phase: "start" }, message: "implementation, review or fix" },
-  { name: "a finish phase", change: { phase: "finish" }, message: "implementation, review or fix" },
+  { name: "a start phase", change: { phase: "start" }, message: "supported worker phase" },
+  { name: "an unassigned finish phase", change: { phase: "finish" }, message: "assigned worker run" },
   { name: "a created_at one hour ahead", change: { created_at: new Date(Date.now() + 3_600_000).toISOString() }, message: "created_at" },
   { name: "a created_at one hour behind", change: { created_at: new Date(Date.now() - 3_600_000).toISOString() }, message: "created_at" },
   { name: "a created_at that is not a timestamp", change: { created_at: "today" }, message: "created_at" },
@@ -1173,4 +1179,413 @@ test("v4 review stores full findings only in its checksum-bound review artifact"
   const inspected = await run(inspector, ["tracker/tickets/TASK-1.md", "--json"], {}, f.repository);
   expect(inspected.code).toBe(0);
   expect(JSON.parse(inspected.stdout).workflow.inspection.historyValid).toBe(true);
+}, 120_000);
+
+async function delegatedArtifacts(f: { workflow: { path: string; ref: string }; phase: Record<string, unknown> & { source: { worktree: string; branch: string; base_branch: string }; session: { run_id: string } }; receipt: Record<string, unknown> }, phase: "submit" | "finish") {
+  const snapshots = join(f.workflow.path, "artifacts/snapshots");
+  await mkdir(snapshots, { recursive: true });
+  async function artifact(name: string, value: unknown) {
+    const bytes = JSON.stringify(value);
+    const path = join(snapshots, name + ".json");
+    await writeFile(path, bytes);
+    return { kind: "snapshot", ref: `${f.workflow.ref}/artifacts/snapshots/${name}.json`, sha256: createHash("sha256").update(bytes).digest("hex"), bytes: Buffer.byteLength(bytes), media_type: "application/json" };
+  }
+  const policy = await artifact("launch-" + phase, {
+    schemaVersion: "worktree-launch-policy/v1", workflow_id: "TASK-1", phase, phase_start: phase + "-start", captured_at: new Date().toISOString(),
+    config: { ref: "docs/agents/worktree.toml", present: false, sha256: null },
+    caller: { agent: "omp", version: "19.4.9", session: "caller-session", instance: "caller-instance" },
+    requested_selector: "inherit", selected_agent: "omp", native_target: { model: "selected" },
+    expected_model: { model: "selected", provider: "fixture" }, instructions: "Keep complete custom instructions.\n".repeat(500),
+  });
+  const worker = await artifact("worker-" + phase, {
+    schemaVersion: "muxer-model-check/v1", runId: f.phase.session.run_id, stage: "released", status: "accepted",
+    state: { schemaVersion: "agent-model-state/v1", agent: "omp", version: "19.4.9", session: "child-session", instance: "fixture-worker", revision: 1, capturedAt: Date.now(), channel: "live-extension", observed: { model: "selected", provider: "fixture" } },
+  });
+  const source = { ...f.phase.source, commit: f.receipt.source_commit, tree: f.receipt.source_tree };
+  const start = { ...f.phase, receipt_id: phase + "-start", parent_receipt: "start-0001", phase, event: "phase-start", source,
+    session: { muxer: "tmux", agent: "omp", pane_id: null, session_id: "caller-session" } };
+  const outcome = { status: "started", launch_policy_ref: policy.ref, inputs: [policy], outputs: [] };
+  return { artifact, policy, worker, source, start, outcome };
+}
+
+test("delegated submit delivers once and requires separate shutdown before parent completion", async () => {
+  const f = await generatedFixture();
+  const runId = "00000000-0000-4000-8000-000000000001";
+  f.phase.session.run_id = runId;
+  await writeFile(f.delivery.file, JSON.stringify({ ...JSON.parse(await readFile(f.delivery.file, "utf8")), runId }));
+  const a = await delegatedArtifacts(f, "submit");
+  const started = await f.publish(a.start, a.outcome, true);
+  expect(started.stderr).toBe("");
+  expect(started.code).toBe(0);
+  const result = { ...f.phase, receipt_id: "submit-result", parent_receipt: "submit-start", phase: "submit", source: a.source };
+  const outcome = { ...a.outcome, status: "completed", worker_model_ref: a.worker.ref, inputs: [a.policy, a.worker] };
+  const tampered = join(f.workflow.path, "artifacts/snapshots/launch-submit.json");
+  const original = await readFile(tampered);
+  await writeFile(tampered, Buffer.concat([original, Buffer.from(" ")]));
+  expect((await f.publish(result, outcome)).code).not.toBe(0);
+  expect(await Bun.file(f.delivery.target).exists()).toBe(false);
+  await writeFile(tampered, original);
+  const published = await f.publish(result, outcome);
+  expect(published.stderr).toBe("");
+  expect(published.code).toBe(0);
+  const delivered = await readFile(f.delivery.target);
+  const completion = { ...a.start, receipt_id: "submit-complete", parent_receipt: "submit-result", event: "phase-complete" };
+  expect((await f.publish(completion, outcome, true)).code).not.toBe(0);
+  const processIdentity = { pid: 123, bootId: "00000000-0000-4000-8000-000000000002", startTicks: "42", command: "fixture" };
+  const pending = await a.artifact("worker-pending", { schemaVersion: "muxer-resources/v2", runId, observedAt: new Date().toISOString(), shutdown: "pending", processes: [{ ...processIdentity, state: "running" }] });
+  expect((await f.publish(completion, { ...outcome, worker_shutdown_ref: pending.ref, inputs: [...outcome.inputs, pending] }, true)).code).not.toBe(0);
+  const malformed = await a.artifact("worker-malformed", { schemaVersion: "muxer-resources/v2", runId, observedAt: new Date().toISOString(), shutdown: "confirmed", processes: [{ state: "stopped" }] });
+  expect((await f.publish(completion, { ...outcome, worker_shutdown_ref: malformed.ref, inputs: [...outcome.inputs, malformed] }, true)).code).not.toBe(0);
+  const stopped = await a.artifact("worker-stopped", { schemaVersion: "muxer-resources/v2", runId, observedAt: new Date().toISOString(), shutdown: "confirmed", processes: [{ ...processIdentity, state: "stopped" }] });
+  const complete = await f.publish(completion, { ...outcome, worker_shutdown_ref: stopped.ref, inputs: [...outcome.inputs, stopped] }, true);
+  expect(complete.stderr).toBe("");
+  expect(complete.code).toBe(0);
+  expect(await readFile(f.delivery.target)).toEqual(delivered);
+  const resultPath = join(f.workflow.path, "events/submit-result.yaml");
+  const resultBytes = await readFile(resultPath, "utf8");
+  const saved = Bun.YAML.parse(resultBytes) as Record<string, unknown>;
+  const next = { ...a.start, receipt_id: "submit-next", parent_receipt: "submit-complete" };
+  for (const key of ["launch_policy_ref", "worker_model_ref"]) {
+    const invalid = { ...saved };
+    delete invalid[key];
+    await writeFile(resultPath, Bun.YAML.stringify(invalid));
+    const rejected = await f.publish(next, { status: "started", inputs: [], outputs: [] }, true);
+    expect(rejected.code).not.toBe(0);
+    expect(rejected.stderr).toContain("invalid_phase_evidence");
+    expect(await Bun.file(join(f.workflow.path, "events/submit-next.yaml")).exists()).toBe(false);
+    expect(await readFile(f.delivery.target)).toEqual(delivered);
+    await writeFile(resultPath, resultBytes);
+  }
+}, 120_000);
+
+test.each(["submit", "finish"] as const)("declared delegated %s required fields cannot bypass parent publication or shutdown", async phase => {
+  const f = await generatedFixture();
+  const a = await delegatedArtifacts(f, phase);
+  expect((await f.publish(a.start, a.outcome, true)).code).toBe(0);
+  const result = { ...f.phase, receipt_id: phase + "-result", parent_receipt: phase + "-start", phase, source: a.source };
+  const outcome = { status: "blocked", launch_policy_ref: a.policy.ref, worker_model_ref: a.worker.ref, inputs: [a.policy, a.worker], outputs: [] };
+  expect((await f.publish(result, outcome)).code).toBe(0);
+  const resultPath = join(f.workflow.path, "events", phase + "-result.yaml");
+  const original = await readFile(resultPath, "utf8");
+  const saved = Bun.YAML.parse(original) as Record<string, unknown>;
+  const delivered = await readFile(f.delivery.target);
+  const completion = { ...a.start, receipt_id: phase + "-complete", parent_receipt: phase + "-result", event: "phase-complete" };
+  const completionPath = join(f.workflow.path, "events", phase + "-complete.yaml");
+  const required = ["run_id", "operation_id", "launch_policy_ref", "worker_model_ref"];
+  const mutations: Record<string, unknown>[] = [];
+  for (let mask = 1; mask < 1 << required.length; mask++) {
+    mutations.push(Object.fromEntries(required.filter((_, index) => mask & (1 << index)).map(key => [key, undefined])));
+  }
+  for (const key of required) for (const value of ["", " "]) mutations.push({ [key]: value });
+  mutations.push(Object.fromEntries(["delegation_contract", ...required].map(key => [key, undefined])));
+  for (const patch of mutations) {
+    const bytes = Bun.YAML.stringify(JSON.parse(JSON.stringify({ ...saved, ...patch })));
+    await writeFile(resultPath, bytes);
+    const rejected = await f.publish(completion, { status: "blocked", inputs: [], outputs: [] }, true);
+    expect(rejected.code).not.toBe(0);
+    expect(await Bun.file(completionPath).exists()).toBe(false);
+    expect(await readFile(resultPath, "utf8")).toBe(bytes);
+    expect(await readFile(f.delivery.target)).toEqual(delivered);
+  }
+  await writeFile(resultPath, original);
+  const noShutdown = await f.publish(completion, { status: "blocked", inputs: [], outputs: [] }, true);
+  expect(noShutdown.code).not.toBe(0);
+  expect(noShutdown.stderr).toContain("worker_shutdown_ref");
+  expect(await Bun.file(completionPath).exists()).toBe(false);
+}, 120_000);
+
+test("finish checkpoints retain final capacity and authorize exact removed-source child delivery", async () => {
+  const f = await generatedFixture();
+  const runId = "00000000-0000-4000-8000-000000000001";
+  f.phase.session.run_id = runId;
+  await writeFile(f.delivery.file, JSON.stringify({ ...JSON.parse(await readFile(f.delivery.file, "utf8")), runId }));
+  const a = await delegatedArtifacts(f, "finish");
+  const common = execFileSync("git", ["-C", f.repository, "rev-parse", "--path-format=absolute", "--git-common-dir"], { encoding: "utf8" }).trim();
+  const authorization = await a.artifact("finish-authorization", { schemaVersion: "worktree-finish-authorization/v1", workflow_id: "TASK-1", phase_start: "finish-start", source: a.source,
+    repository_common_dir: common, allow_source_removal: true, authorization: "Fixture operator authorizes delivery after verified source cleanup." });
+  const startOutcome = { ...a.outcome, finish_authorization_ref: authorization.ref, inputs: [a.policy, authorization] };
+  expect((await f.publish(a.start, startOutcome, true)).code).toBe(0);
+  const merged = execFileSync("git", ["-C", f.repository, "-c", "user.name=Fixture", "-c", "user.email=fixture@example.invalid", "commit-tree", String(f.receipt.source_tree), "-p", String(f.receipt.source_commit), "-m", "Fixture integration"], { encoding: "utf8" }).trim();
+  const integration = { reviewed_source_commit: f.receipt.source_commit, reviewed_source_tree: f.receipt.source_tree,
+    review_receipt: "review-result", base_before: f.receipt.source_commit, expected_merge_tree: f.receipt.source_tree,
+    integration_method: "squash", remote: "origin", remote_ref: "refs/heads/main", merged_commit: merged, merged_tree: f.receipt.source_tree, merged_parents: [f.receipt.source_commit],
+    candidate_workspace: join(f.directory, "candidate"), candidate_branch: "candidate/TASK-1", pushed: true, ticket_completed: true,
+    validation_results: [{ argv: ["true"], cwd: f.repository, exit_code: 0, source_commit: merged, source_tree: f.receipt.source_tree }] };
+  const checkpoint = { ...f.phase, receipt_id: "finish-checkpoint", parent_receipt: "finish-start", phase: "finish", event: "phase-checkpoint", source: a.source };
+  const checkpointOutcome = { ...startOutcome, ...integration, status: "FINISHING", checkpoint: "pushed", next_step: "cleanup" };
+  expect((await f.publish(checkpoint, checkpointOutcome, true)).code).toBe(0);
+  expect(await Bun.file(f.delivery.target).exists()).toBe(false);
+  const removed = await run("wt", ["--config", join(f.directory, "wt.toml"), "-C", f.repository, "remove", "feature/TASK-1", "--no-delete-branch", "--no-hooks", "--foreground"]);
+  expect(removed.code).toBe(0);
+  const result = { ...checkpoint, receipt_id: "finish-result", event: "phase-result", parent_receipt: "finish-checkpoint" };
+  const outcome = { ...startOutcome, ...integration, status: "FINISHED", worktree_removed: true, workspace_closed: true, worker_model_ref: a.worker.ref, inputs: [a.policy, authorization, a.worker] };
+  const rejected = await f.publish(result, outcome);
+  expect(rejected.code).not.toBe(0);
+  expect(rejected.stderr).toContain("worktree_removed checkpoint");
+  expect(await Bun.file(f.delivery.target).exists()).toBe(false);
+  const unboundPhase = join(f.directory, "unbound-finish.phase.json");
+  const unboundOutcome = join(f.directory, "unbound-finish.json");
+  const unbound = async (context: Record<string, unknown>, value: Record<string, unknown>) => {
+    await writeFile(unboundPhase, JSON.stringify(context));
+    await writeFile(unboundOutcome, JSON.stringify(value));
+    return run(writer, ["--repository", f.repository, "--phase-context", unboundPhase, "--input", unboundOutcome], {}, f.directory);
+  };
+  const unassigned = await unbound(result, outcome);
+  expect(unassigned.code).not.toBe(0);
+  expect(unassigned.stderr).toContain("assigned result handoff");
+  expect(await Bun.file(join(f.workflow.path, "events/finish-result.yaml")).exists()).toBe(false);
+  const removedCheckpoint = { ...checkpoint, receipt_id: "finish-removed", parent_receipt: "finish-checkpoint" };
+  const recorded = await f.publish(removedCheckpoint, { ...checkpointOutcome, checkpoint: "worktree_removed", worktree_removed: true }, true);
+  expect(recorded.stderr).toBe("");
+  expect(recorded.code).toBe(0);
+  expect(await Bun.file(f.delivery.target).exists()).toBe(false);
+  const final = { ...result, parent_receipt: "finish-removed" };
+  expect((await f.publish(final, { ...outcome, finish_authorization_ref: undefined })).code).not.toBe(0);
+  const wrongRepository = await a.artifact("foreign-authorization", { schemaVersion: "worktree-finish-authorization/v1", workflow_id: "TASK-1", phase_start: "finish-start", source: a.source, repository_common_dir: "/different/.git", allow_source_removal: true, authorization: "Wrong repository" });
+  expect((await f.publish(final, { ...outcome, finish_authorization_ref: wrongRepository.ref, inputs: [a.policy, wrongRepository, a.worker] })).code).not.toBe(0);
+  for (const value of [outcome, { ...outcome, finish_authorization_ref: undefined }, { ...outcome, finish_authorization_ref: wrongRepository.ref }]) {
+    const rejected = await unbound(final, value);
+    expect(rejected.code).not.toBe(0);
+    expect(rejected.stderr).toContain("assigned result handoff");
+    expect(await Bun.file(join(f.workflow.path, "events/finish-result.yaml")).exists()).toBe(false);
+    expect(await Bun.file(f.delivery.target).exists()).toBe(false);
+  }
+  const startReceipt = Bun.YAML.parse(await readFile(join(f.workflow.path, "events/finish-start.yaml"), "utf8")) as Record<string, unknown>;
+  const checkpointReceipt = Bun.YAML.parse(await readFile(join(f.workflow.path, "events/finish-removed.yaml"), "utf8")) as Record<string, unknown>;
+  const pushedReceipt = Bun.YAML.parse(await readFile(join(f.workflow.path, "events/finish-checkpoint.yaml"), "utf8")) as Record<string, unknown>;
+  const ancestors = [checkpointReceipt, pushedReceipt, startReceipt];
+  const execute = async (command: string, args: string[]) => {
+    const result = await run(command, args);
+    return { code: result.code, stdout: result.stdout };
+  };
+  await expect(generateReceipt(final, outcome, f.repository, f.workflow, checkpointReceipt, execute, undefined, ancestors)).rejects.toThrow("assigned result handoff");
+  const handoff = { runId: f.phase.session.run_id, operationId: f.phase.session.operation_id };
+  for (const patch of [
+    { repository_common_dir: "/foreign/.git" },
+    { phase_start: "different-start" },
+    { workflow_id: "different-workflow" },
+    { source: { ...a.source, branch: "different-branch" } },
+    { allow_source_removal: false },
+  ]) {
+    const changed = await a.artifact("mismatched-authorization", {
+      schemaVersion: "worktree-finish-authorization/v1", workflow_id: "TASK-1", phase_start: "finish-start",
+      source: a.source, repository_common_dir: common, allow_source_removal: true, authorization: "Fixture authorization", ...patch,
+    });
+    const changedStart = { ...startReceipt, finish_authorization_ref: changed.ref, inputs: [a.policy, changed] };
+    await expect(generateReceipt(final, { ...outcome, finish_authorization_ref: changed.ref, inputs: [a.policy, changed, a.worker] },
+      f.repository, f.workflow, checkpointReceipt, execute, handoff, [checkpointReceipt, pushedReceipt, changedStart])).rejects.toThrow("authorization");
+  }
+  const parentFinish = { ...final, session: { muxer: "tmux", agent: "omp", pane_id: null, session_id: "caller-session" } };
+  const retainedParent = await generateReceipt(parentFinish, { ...integration, status: "FINISHED", worktree_removed: true, workspace_closed: true }, f.repository, f.workflow, checkpointReceipt, execute, undefined, ancestors);
+  expect(retainedParent).toMatchObject({ source_removed: true, source_commit: f.receipt.source_commit, source_tree: f.receipt.source_tree });
+  const invalidObjects = { ...parentFinish, source: { ...a.source, tree: "0".repeat(40) } };
+  const invalidParent = { ...checkpointReceipt, source_tree: "0".repeat(40), reviewed_source_tree: "0".repeat(40) };
+  await expect(generateReceipt(invalidObjects, { status: "FINISHED" }, f.repository, f.workflow, invalidParent, execute)).rejects.toThrow("frozen identity");
+  const published = await f.publish(final, outcome);
+  expect(published.stderr).toBe("");
+  expect(published.code).toBe(0);
+  const delivered = JSON.parse(await readFile(f.delivery.target, "utf8")).result;
+  expect(delivered).toMatchObject({ status: "FINISHED", worktree: f.source, source_removed: true, run_id: runId, source_commit: f.receipt.source_commit, source_tree: f.receipt.source_tree, delegation_contract: "worktree-delegated-phase/v1" });
+  const prior = await readFile(join(f.workflow.path, "events/finish-result.yaml"));
+  expect((await f.publish(final, outcome)).code).not.toBe(0);
+  expect(await readFile(join(f.workflow.path, "events/finish-result.yaml"))).toEqual(prior);
+  const resultPath = join(f.workflow.path, "events/finish-result.yaml");
+  const removedPath = join(f.workflow.path, "events/finish-removed.yaml");
+  const startPath = join(f.workflow.path, "events/finish-start.yaml");
+  const originals = new Map(await Promise.all([resultPath, removedPath, startPath, join(f.workflow.path, "events/finish-checkpoint.yaml"), join(f.workflow.path, "events/start-0001.yaml")].map(async path => [path, await readFile(path, "utf8")] as const)));
+  const saved = Bun.YAML.parse(originals.get(resultPath)!) as Record<string, unknown>;
+  const stopped = await a.artifact("finish-stopped", {
+    schemaVersion: "muxer-resources/v2", runId: f.phase.session.run_id, observedAt: new Date().toISOString(), shutdown: "confirmed",
+    processes: [{ pid: 123, bootId: "00000000-0000-4000-8000-000000000002", startTicks: "42", command: "fixture", state: "stopped" }],
+  });
+  const completion = { ...parentFinish, receipt_id: "finish-complete", parent_receipt: "finish-result", event: "phase-complete" };
+  const completeOutcome = { ...integration, status: "FINISHED", worktree_removed: true, workspace_closed: true, worker_shutdown_ref: stopped.ref, inputs: [stopped], outputs: [] };
+  const validHistory = await run(inspector, ["tracker/tickets/TASK-1.md", "--json"], {}, f.repository);
+  expect(validHistory.code).toBe(0);
+  expect(JSON.parse(validHistory.stdout).workflow.inspection.historyValid).toBe(true);
+  const authorizationPath = join(f.repository, authorization.ref);
+  const authorizationBytes = await readFile(authorizationPath, "utf8");
+  const mutations: (() => Promise<void>)[] = [
+    async () => { await writeFile(resultPath, Bun.YAML.stringify({ ...saved, status: "blocked", finish_authorization_ref: undefined })); },
+    async () => { await rm(authorizationPath); },
+    async () => { await writeFile(authorizationPath, authorizationBytes + " "); },
+    async () => { await writeFile(resultPath, Bun.YAML.stringify({ ...saved, status: "blocked", parent_receipt: "finish-start" })); },
+    async () => { await writeFile(removedPath, Bun.YAML.stringify({ ...checkpointReceipt, run_id: "another-worker" })); },
+    async () => { await writeFile(removedPath, Bun.YAML.stringify({ ...checkpointReceipt, worktree_removed: false })); },
+    async () => { await writeFile(removedPath, Bun.YAML.stringify({ ...checkpointReceipt, pushed: false })); },
+    async () => { await writeFile(removedPath, Bun.YAML.stringify({ ...checkpointReceipt, ticket_completed: false })); },
+  ];
+  for (const patch of [
+    { repository_common_dir: "/foreign/.git" },
+    { phase_start: "different-start" },
+    { workflow_id: "different-workflow" },
+    { source: { ...a.source, worktree: join(f.directory, "wrong-source") } },
+    { source: { ...a.source, commit: "0".repeat(40) } },
+    { source: { ...a.source, tree: "0".repeat(40) } },
+  ]) {
+    mutations.push(async () => {
+      const changed = await a.artifact("history-authorization", { ...JSON.parse(authorizationBytes), ...patch });
+      await writeFile(startPath, Bun.YAML.stringify({ ...startReceipt, finish_authorization_ref: changed.ref, inputs: [a.policy, changed] }));
+      await writeFile(resultPath, Bun.YAML.stringify({ ...saved, finish_authorization_ref: changed.ref, inputs: [a.policy, changed, a.worker] }));
+    });
+  }
+  for (const key of ["commit", "tree"] as const) {
+    mutations.push(async () => {
+      const changed = await a.artifact("unavailable-source-authorization", { ...JSON.parse(authorizationBytes), source: { ...a.source, [key]: "0".repeat(40) } });
+      for (const [path, bytes] of originals) {
+        const value = { ...Bun.YAML.parse(bytes), ["source_" + key]: "0".repeat(40), ["reviewed_source_" + key]: "0".repeat(40) };
+        if (path === startPath || path === resultPath) {
+          value.finish_authorization_ref = changed.ref;
+          value.inputs = path === startPath ? [a.policy, changed] : [a.policy, changed, a.worker];
+        }
+        await writeFile(path, Bun.YAML.stringify(value));
+      }
+    });
+  }
+  for (const mutate of mutations) {
+    await mutate();
+    const bytes = new Map(await Promise.all([...originals.keys()].map(async path => [path, await readFile(path, "utf8")] as const)));
+    const history = await run(inspector, ["tracker/tickets/TASK-1.md", "--json"], {}, f.repository);
+    expect(history.code).toBe(0);
+    const observed = JSON.parse(history.stdout);
+    expect(observed.workflow.inspection.historyValid).toBe(false);
+    expect(observed.workflow.diagnostics).toContainEqual(expect.objectContaining({ code: "invalid_phase_evidence", severity: "error" }));
+    expect(observed.decision.mode).toBe("blocked");
+    const rejected = await f.publish(completion, completeOutcome, true);
+    expect(rejected.code).not.toBe(0);
+    expect(await Bun.file(join(f.workflow.path, "events/finish-complete.yaml")).exists()).toBe(false);
+    for (const [path, value] of bytes) expect(await readFile(path, "utf8")).toBe(value);
+    expect(JSON.parse(await readFile(f.delivery.target, "utf8")).result).toEqual(delivered);
+    for (const [path, value] of originals) await writeFile(path, value);
+    await writeFile(authorizationPath, authorizationBytes);
+  }
+  const complete = await f.publish(completion, completeOutcome, true);
+  expect(complete.stderr).toBe("");
+  expect(complete.code).toBe(0);
+  const completedHistory = await run(inspector, ["tracker/tickets/TASK-1.md", "--json"], {}, f.repository);
+  expect(completedHistory.code).toBe(0);
+  expect(JSON.parse(completedHistory.stdout).workflow.inspection.historyValid).toBe(true);
+}, 120_000);
+
+test("policy capture keeps full instructions and live caller identity in an immutable artifact", async () => {
+  const f = await generatedFixture();
+  const runtime = new LiveRuntime("omp", "19.4.9");
+  const observed = { provider: "fixture", model: "selected" };
+  await runtime.refresh({ session: () => "policy-caller", model: () => observed, resolve: () => observed });
+  try {
+    const instructions = "Keep this complete instruction.\n".repeat(200);
+    await writeFile(join(f.repository, "docs/agents/worktree.toml"), `schemaVersion = "worktree-config/v1"\n[defaults]\ninstructions = ${JSON.stringify(instructions)}\n`);
+    const selection = join(f.directory, "selection.json");
+    await writeFile(selection, JSON.stringify({ requested: "inherit", source: "caller", caller: runtime.owner(), native: observed, expected: observed, workerVersion: "19.4.9" }));
+    const script = fileURLToPath(new URL("./capture-policy.ts", import.meta.url));
+    const argv = ["--repository", f.repository, "--id", "TASK-1", "--receipt", "submit-start", "--phase", "submit", "--agent", "omp", "--selection", selection];
+    const captured = await run(script, argv);
+    expect(captured.stderr).toBe("");
+    expect(captured.code).toBe(0);
+    const metadata = JSON.parse(captured.stdout);
+    const path = join(f.repository, metadata.ref);
+    const bytes = await readFile(path);
+    const policy = JSON.parse(bytes.toString());
+    expect(policy).toMatchObject({ schemaVersion: "worktree-launch-policy/v1", caller: runtime.owner(), requested_selector: "inherit", selected_agent: "omp", native_target: observed, instructions });
+    expect(metadata.sha256).toBe(createHash("sha256").update(bytes).digest("hex"));
+    expect(metadata.bytes).toBe(bytes.byteLength);
+    expect((await run(script, argv)).code).not.toBe(0);
+    expect(await readFile(path)).toEqual(bytes);
+  } finally { await runtime.close(); }
+}, 120_000);
+
+test.each(["policy", "check", "state", "authorization", "capture"] as const)("owning %s validation blocks actual history and next publication", async target => {
+  const f = await generatedFixture();
+  const runId = "00000000-0000-4000-8000-000000000001";
+  f.phase.session.run_id = runId;
+  await writeFile(f.delivery.file, JSON.stringify({ ...JSON.parse(await readFile(f.delivery.file, "utf8")), runId }));
+  const a = await delegatedArtifacts(f, "submit");
+  const authorization = await a.artifact("authorization", {
+    schemaVersion: "worktree-finish-authorization/v1", workflow_id: "TASK-1", phase_start: "submit-start",
+    source: a.source, repository_common_dir: execFileSync("git", ["-C", f.repository, "rev-parse", "--path-format=absolute", "--git-common-dir"], { encoding: "utf8" }).trim(),
+    allow_source_removal: true, authorization: "Explicit fixture approval",
+  });
+  const started = await f.publish(a.start, { ...a.outcome, finish_authorization_ref: authorization.ref, inputs: [a.policy, authorization] }, true);
+  expect(started.stderr).toBe("");
+  expect(started.code).toBe(0);
+  const phase = { ...f.phase, receipt_id: "submit-result", parent_receipt: "submit-start", phase: "submit", source: a.source };
+  const outcome = { status: "blocked", launch_policy_ref: a.policy.ref, worker_model_ref: a.worker.ref, finish_authorization_ref: authorization.ref, inputs: [a.policy, a.worker, authorization], outputs: [] };
+  const published = await f.publish(phase, outcome);
+  expect(published.stderr).toBe("");
+  expect(published.code).toBe(0);
+  const deliveryBytes = await readFile(f.delivery.target);
+  const eventPaths = ["start-0001", "submit-start", "submit-result"].map(id => join(f.workflow.path, "events", id + ".yaml"));
+  const eventBytes = await Promise.all(eventPaths.map(path => readFile(path, "utf8")));
+  const start = Bun.YAML.parse(eventBytes[1]);
+  const result = Bun.YAML.parse(eventBytes[2]);
+  const originals = {
+    policy: JSON.parse(await readFile(join(f.repository, a.policy.ref), "utf8")),
+    check: JSON.parse(await readFile(join(f.repository, a.worker.ref), "utf8")),
+    authorization: JSON.parse(await readFile(join(f.repository, authorization.ref), "utf8")),
+  };
+  const ticket: TicketRecord = { id: "TASK-1", title: "Validate receipt", ref: "tracker/tickets/TASK-1.md", backend: "local-markdown", status: "claimed", blockedBy: [], body: "" };
+  const context: SharedAgentContext = {
+    repositoryRoot: f.repository, origin: "https://github.com/example/fixture.git", canonicalOrigin: "github.com/example/fixture", slug: "fixture",
+    root: f.repository, sharedRoot: f.repository, candidateSharedRoot: join(f.directory, "shared"), alignmentRoot: f.repository, storage: "repository", mode: "repository",
+    layout: { tracker: "tracker", tickets: "tracker/tickets", initiatives: "tracker/initiatives", sources: "sources" },
+    routes: { alignment: { adapter: "markdown", store: "repository" }, tickets: { adapter: "local-markdown", store: "repository" }, initiatives: { adapter: "markdown", store: "repository" }, workflows: { adapter: "files", store: "repository" }, evidence: { adapter: "files", inherits: "workflows" }, sources: { adapter: "files", inherits: "alignment" } },
+  };
+  const observe: Exec = async (command, args, cwd) => {
+    expect(args.some(arg => ["push", "merge", "create", "remove"].includes(arg))).toBe(false);
+    if (command === "wt") return { code: 0, stdout: "[]" };
+    if (command.endsWith("/muxer-subagents/scripts/router.ts")) return { code: 1, stdout: "No live fixture worker" };
+    if (command === "gh" || args.includes("ls-remote")) return { code: 0, stdout: command === "gh" ? "[]" : "" };
+    const child = Bun.spawnSync([command, ...args], { cwd, stdout: "pipe", stderr: "pipe" });
+    return { code: child.exitCode, stdout: new TextDecoder().decode(child.exitCode ? child.stderr : child.stdout) };
+  };
+  const control = await loadTicketWorkflow(context, ticket, observe);
+  expect(control.error).toBeUndefined();
+  expect(control.inspection?.historyValid).toBe(true);
+  expect(recoveryDecision(ticket, { tickets: [ticket] }, control)).toMatchObject({ action: "submit", mode: "reconcile" });
+  const next = { ...a.start, receipt_id: "next-fix", phase: "fix", parent_receipt: "submit-result" };
+  const mutations: [string, (value: typeof originals) => void][] = target === "capture" ? [
+    ["missing capture", value => { delete value.policy.captured_at; }],
+    ["malformed capture", value => { value.policy.captured_at = "not-a-timestamp"; }],
+    ["invalid calendar date", value => { value.policy.captured_at = "2026-02-30T00:00:00Z"; }],
+    ["after phase start", value => { value.policy.captured_at = new Date(Date.parse(start.created_at) + 1).toISOString(); }],
+    ["after result", value => { value.policy.captured_at = "2099-01-01T00:00:00Z"; }],
+    ["after worker boundary", value => { value.check.state.capturedAt = Date.parse(value.policy.captured_at) - 1; }],
+  ] : [
+    ["mixed identity", value => { (target === "state" ? value.check.state : value[target]).schema = "unexpected/v999"; }],
+    ["unknown identity", value => { (target === "state" ? value.check.state : value[target]).schemaVersion = "unexpected/v999"; }],
+    ["missing identity", value => { delete (target === "state" ? value.check.state : value[target]).schemaVersion; }],
+    ["invalid owning content", value => {
+      if (target === "policy") delete value.policy.instructions;
+      else if (target === "check") delete value.check.state;
+      else if (target === "state") value.check.state.channel = "unknown-channel";
+      else delete value.authorization.authorization;
+    }],
+  ];
+  for (const [name, mutate] of mutations) {
+    const value = structuredClone(originals);
+    mutate(value);
+    const policy = await a.artifact("changed-policy", value.policy);
+    const worker = await a.artifact("changed-worker", value.check);
+    const approval = await a.artifact("changed-authorization", value.authorization);
+    const changedStart = Bun.YAML.stringify({ ...start, launch_policy_ref: policy.ref, finish_authorization_ref: approval.ref, inputs: [policy, approval] });
+    const changedResult = Bun.YAML.stringify({ ...result, launch_policy_ref: policy.ref, worker_model_ref: worker.ref, finish_authorization_ref: approval.ref, inputs: [policy, worker, approval] });
+    await writeFile(eventPaths[1], changedStart);
+    await writeFile(eventPaths[2], changedResult);
+    const history = await loadTicketWorkflow(context, ticket, observe);
+    expect(history.inspection?.historyValid, name).toBe(false);
+    expect(history.diagnostics, name).toContainEqual(expect.objectContaining({ code: "invalid_phase_evidence", severity: "error" }));
+    expect(recoveryDecision(ticket, { tickets: [ticket] }, history).mode, name).toBe("blocked");
+    const rejected = await f.publish(next, { status: "started", inputs: [], outputs: [] }, true);
+    expect(rejected.code, name).not.toBe(0);
+    expect(rejected.stderr, name).toContain("invalid_phase_evidence");
+    expect(await Bun.file(join(f.workflow.path, "events/next-fix.yaml")).exists()).toBe(false);
+    expect(await Promise.all(eventPaths.map(path => readFile(path, "utf8")))).toEqual([eventBytes[0], changedStart, changedResult]);
+    expect(await readFile(f.delivery.target)).toEqual(deliveryBytes);
+  }
+  for (let i = 0; i < eventPaths.length; i++) await writeFile(eventPaths[i], eventBytes[i]);
+  expect((await loadTicketWorkflow(context, ticket, observe)).inspection?.historyValid).toBe(true);
+  const continued = await f.publish(next, { status: "started", inputs: [], outputs: [] }, true);
+  expect(continued.stderr).toBe("");
+  expect(continued.code).toBe(0);
+  expect(await Promise.all(eventPaths.map(path => readFile(path, "utf8")))).toEqual(eventBytes);
 }, 120_000);

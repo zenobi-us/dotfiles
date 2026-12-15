@@ -90,3 +90,19 @@ test("squash markers cannot authorize ordinary approvals, roots, or review sourc
     source_candidate: { worktree: review.worktree, branch: review.source_branch, base_branch: review.base_branch, commit: review.source_commit, tree: review.source_tree },
   })).toEqual(expect.arrayContaining([expect.objectContaining({ code: "invalid_source_transition" })]));
 });
+
+test.each(["submit", "finish"])("delegated %s preserves matching start, result and completion", phase => {
+  const result = { ...child, schema: undefined, schemaVersion: "worktree-receipt/v4", phase, run_id: "worker-run" };
+  const start = { ...result, receipt_id: result.parent_receipt, event: "phase-start", status: "started" };
+  expect(receiptParentIssues(result, start)).toEqual([]);
+  expect(receiptParentIssues(result, { ...start, phase: "review" }).some(issue => issue.code === "result_parent_not_start")).toBe(true);
+  const completion = { ...result, event: "phase-complete", receipt_id: "complete", parent_receipt: result.receipt_id };
+  expect(receiptParentIssues(completion, result)).toEqual([]);
+  expect(receiptParentIssues({ ...completion, source_tree: "c".repeat(40) }, result).some(issue => issue.code === "completion_source_mismatch")).toBe(true);
+  expect(receiptParentIssues({ ...completion, status: "blocked" }, result).some(issue => issue.code === "completion_status_mismatch")).toBe(true);
+  if (phase === "finish") {
+    const checkpoint = { ...start, event: "phase-checkpoint", status: "FINISHING" };
+    expect(receiptParentIssues(result, checkpoint)).toEqual([]);
+    expect(receiptParentIssues(result, { ...checkpoint, attempt: 2 }).some(issue => issue.code === "result_parent_not_start")).toBe(true);
+  }
+});

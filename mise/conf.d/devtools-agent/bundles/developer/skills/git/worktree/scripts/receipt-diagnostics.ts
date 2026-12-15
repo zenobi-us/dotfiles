@@ -18,7 +18,7 @@ export function receiptParentIssues(receipt: Fields, parent?: Fields): ReceiptIs
   const squashContinuation = parent && approvedSquashContinuation(receipt, parent);
   if ((Object.hasOwn(receipt, "squash_continuation") || parent && isSquashRecoveryApproval(parent)) && !squashContinuation) issues.push({ code: "invalid_squash_continuation", severity: "error", message: "Squash recovery requires its explicit approval marker on an exact fresh v4 start." });
   if (receipt.parent_receipt == null) {
-    if (strict && ((receipt.event === "phase-result" && receipt.phase !== "finish") || (receipt.event === "phase-complete" && receipt.status === "completed"))) issues.push({ code: "missing_parent", severity: "error", message: "A child result or successful phase completion requires its parent receipt." });
+    if (strict && ((receipt.event === "phase-result" && (receipt.phase !== "finish" || receipt.run_id != null)) || (receipt.event === "phase-complete" && ["completed", "FINISHED"].includes(String(receipt.status))))) issues.push({ code: "missing_parent", severity: "error", message: "A child result or successful phase completion requires its parent receipt." });
     return issues;
   }
   if (!parent || parent.receipt_id !== receipt.parent_receipt || parent.workflow_id !== receipt.workflow_id) {
@@ -28,20 +28,25 @@ export function receiptParentIssues(receipt: Fields, parent?: Fields): ReceiptIs
   if (receipt.receipt_id === parent.receipt_id) issues.push({ code: "self_parent", severity: "error", message: "A receipt cannot name itself as its parent." });
   if (Date.parse(String(parent.created_at)) > Date.parse(String(receipt.created_at))) issues.push({ code: "parent_after_child", severity: "error", message: "The receipt timestamp precedes its parent timestamp." });
   if (strict && receipt.ticket_ref !== parent.ticket_ref) issues.push({ code: "parent_ticket_mismatch", severity: "error", message: "The parent event identifies a different ticket." });
+  if (strict && ["phase-result", "phase-complete", "phase-checkpoint"].includes(String(receipt.event)) && receipt.attempt != null && parent.attempt != null && receipt.attempt !== parent.attempt) issues.push({ code: "parent_attempt_mismatch", severity: "error", message: "A phase result, checkpoint or completion must retain its attempt." });
   if ((receipt.source_transition != null || strict && sourceIdentityChanged(receipt, parent))
     && !approvedSourceTransition(receipt, parent) && !squashContinuation
     && !(isSquashRecoveryApproval(receipt) && receipt.source_transition == null && receipt.squash_continuation == null)) issues.push({ code: "invalid_source_transition", severity: "error", message: "A source transition requires an exact approved candidate and a fresh review start, or a validated squash recovery and fresh start." });
-  if (strict && receipt.event === "phase-result" && ["implementation", "review", "fix"].includes(String(receipt.phase))) {
+  const delegatedPublication = receipt.schemaVersion === "worktree-receipt/v4" && ["submit", "finish"].includes(String(receipt.phase)) && typeof receipt.run_id === "string";
+  if (strict && receipt.event === "phase-result" && (["implementation", "review", "fix"].includes(String(receipt.phase)) || delegatedPublication)) {
     const phase = receipt.phase === "implementation" ? "start" : receipt.phase;
-    if (parent.event !== "phase-start" || parent.phase !== phase) issues.push({ code: "result_parent_not_start", severity: "error", message: "A child result must name its matching phase-start receipt as parent." });
+    const checkpoint = delegatedPublication && receipt.phase === "finish" && parent.event === "phase-checkpoint" && parent.phase === "finish" && parent.attempt === receipt.attempt;
+    if (!(parent.event === "phase-start" && parent.phase === phase) && !checkpoint) issues.push({ code: "result_parent_not_start", severity: "error", message: "A child result must name its matching phase-start or finish checkpoint as parent." });
   }
-  const completion = receipt.event === "phase-complete" && ["start", "implementation", "review", "fix"].includes(String(receipt.phase));
+  if (delegatedPublication && receipt.phase === "finish" && receipt.event === "phase-checkpoint"
+    && (parent.phase !== "finish" || parent.attempt !== receipt.attempt || !["phase-start", "phase-checkpoint"].includes(String(parent.event)))) issues.push({ code: "checkpoint_parent_mismatch", severity: "error", message: "A finish checkpoint must continue the same finish attempt." });
+  const completion = receipt.event === "phase-complete" && (["start", "implementation", "review", "fix"].includes(String(receipt.phase)) || receipt.schemaVersion === "worktree-receipt/v4" && ["submit", "finish"].includes(String(receipt.phase)) && (typeof parent.run_id === "string" || parent.launch_policy_ref != null));
   if (!completion) return issues;
   const phase = receipt.phase === "start" ? "implementation" : receipt.phase;
   const result = parent.event === "phase-result" && parent.phase === phase;
   // Failed launches can close an attempt without a child result. They cannot claim success.
   if (!result) {
-    if (receipt.status === "completed") issues.push({ code: "completion_parent_not_result", severity: strict ? "error" : "warning", message: "A successful phase completion must name its matching child result as parent; legacy reconciliation requires separate evidence." });
+    if (["completed", "FINISHED"].includes(String(receipt.status))) issues.push({ code: "completion_parent_not_result", severity: strict ? "error" : "warning", message: "A successful phase completion must name its matching child result as parent; legacy reconciliation requires separate evidence." });
     return issues;
   }
   if (["source_commit", "source_tree", "source_branch"].some(key => receipt[key] !== parent[key])) issues.push({ code: "completion_source_mismatch", severity: strict ? "error" : "warning", message: "The phase completion source commit, tree or branch differs from its child result." });

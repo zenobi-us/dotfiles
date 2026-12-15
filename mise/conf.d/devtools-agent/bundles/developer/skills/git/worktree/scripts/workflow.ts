@@ -22,6 +22,7 @@ import { validateReceiptArtifacts } from "./receipt-size";
 import { provePathCorrection, repairFingerprint } from "./path-repair";
 import type { PathCorrection } from "./path-repair";
 import { isSquashRecoveryApproval, validateSquashRecovery } from "./squash-recovery";
+import { inspectPhaseEvidence } from "./phase-evidence";
 
 type Fields = Record<string, unknown>;
 type Document = ParsedDocument;
@@ -301,6 +302,7 @@ async function loadWorkflowHistory(context: SharedAgentContext, ticket: TicketRe
   });
   result.receipts = chronologicalReceipts(result.receipts).reverse();
   const diagnostics = await inspectReceiptDiagnostics(envelopes, options ? undefined : context.repositoryRoot, options ? undefined : exec);
+  if (!options) diagnostics.push(...await inspectPhaseEvidence(envelopes, { ...record }, context.repositoryRoot, exec));
   for (const event of result.events!) {
    if (event.error) diagnostics.push({ ref: event.ref, code: event.error.startsWith("[historical_root_unavailable]") ? "historical_root_unavailable" : validationCodes.get(event.ref) ?? "invalid_receipt", severity: "error", message: event.error });
    const issues = diagnostics.filter(issue => issue.ref === event.ref && issue.severity === "error");

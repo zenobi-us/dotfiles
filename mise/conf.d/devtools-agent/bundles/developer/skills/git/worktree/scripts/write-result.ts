@@ -19,6 +19,7 @@ import { validateReceiptArtifacts, validateReceiptSize } from "./receipt-size";
 import { acquirePublicationLock } from "./publication-lock";
 import { isSquashRecoveryApproval } from "./squash-recovery";
 import { repairFingerprint } from "./path-repair";
+import { inspectPhaseEvidence } from "./phase-evidence";
 
 const sharedContextCli = fileURLToPath(new URL("../../../../../agent-core/skills/shared-context/scripts/shared-context/cli.ts", import.meta.url));
 const app = new Crust("write-worktree-result").meta({ description: "Write one immutable worktree phase-result receipt and deliver the same object to its caller." }).flags({
@@ -84,10 +85,25 @@ const app = new Crust("write-worktree-result").meta({ description: "Write one im
       parent = object(effective.fields);
     }
     if (parent && isSquashRecoveryApproval(parent)) await validateSquashParent(flags.repository, parent);
+    const ancestors: Record<string, unknown>[] = [];
+    let ancestor = parent;
+    const seen = new Set<unknown>();
+    while (ancestor) {
+      if (seen.has(ancestor.receipt_id)) throw new Error("Phase parent graph contains a cycle");
+      seen.add(ancestor.receipt_id);
+      ancestors.push(ancestor);
+      const id = ancestor.parent_receipt;
+      if (id == null) break;
+      if (typeof id !== "string" || !/^[A-Za-z0-9][A-Za-z0-9._-]*$/.test(id)) throw new Error("Invalid ancestor receipt ID");
+      const yaml = Bun.file(join(String(target.path), "events", id + ".yaml"));
+      const json = Bun.file(join(String(target.path), "events", id + ".json"));
+      ancestor = await yaml.exists() ? object(Bun.YAML.parse(await yaml.text())) : await json.exists() ? object(await json.json()) : undefined;
+      if (!ancestor) throw new Error("Phase ancestor is missing");
+    }
     receipt = phaseContext ? await generateReceipt(phaseContext, input, flags.repository, target, parent, async (command, args) => {
       const result = Bun.spawnSync([command, ...args], { stdout: "pipe", stderr: "pipe" });
       return { code: result.exitCode, stdout: new TextDecoder().decode(result.stdout) };
-    }, context?.mode === "artifact-reference" ? { runId: context.runId, operationId: context.operationId } : undefined) : input;
+    }, context?.mode === "artifact-reference" ? { runId: context.runId, operationId: context.operationId } : undefined, ancestors) : input;
     receipt.created_at ??= new Date().toISOString();
     validateReceipt(receipt, Boolean(flags["parent-event"]));
     if (context?.mode === "artifact-reference" && context.target?.schema !== receiptIdentity(receipt)) throw new Error("Receipt schema must match the assigned result handoff");
@@ -99,7 +115,7 @@ const app = new Crust("write-worktree-result").meta({ description: "Write one im
     if (!isAbsolute(String(target.path)) || target.store !== workflow.store || target.root !== workflow.root || target.ref !== workflow.ref) throw new Error("The receipt workflow does not match the resolved store, root and reference");
     await mkdir(join(String(target.path), "events"), { recursive: true });
     releasePublicationLock = await acquirePublicationLock(join(String(target.path), "events"));
-    const repositories = await Promise.all([flags.repository, String(receipt.repository), ...(!flags["parent-event"] ? [String(receipt.worktree)] : [])].map(gitCommonDirectory));
+    const repositories = await Promise.all([flags.repository, String(receipt.repository), ...(!flags["parent-event"] && receipt.source_removed !== true ? [String(receipt.worktree)] : [])].map(gitCommonDirectory));
     if (repositories.some((directory) => directory !== repositories[0])) throw new Error("The caller, receipt and worktree must belong to the same Git repository");
     if (strictReceipt(receipt) && target.store === "repository") {
       const sourceRoot = phaseContext ? String(receipt.worktree) : await realpath(String(receipt.worktree)).catch(error => {
@@ -174,6 +190,11 @@ const app = new Crust("write-worktree-result").meta({ description: "Write one im
     await mkdir(dirname(destination), { recursive: true });
     // Store roots can use system aliases such as /home; workflow descendants still require no-follow traversal.
     const storageDestination = join(await realpath(String(target.root)), relative(String(target.root), destination));
+    const evidenceIssues = await inspectPhaseEvidence([receipt, ...ancestors].map(fields => ({ ref: String(fields.receipt_id), fields })), target, flags.repository, async (command, args) => {
+      const result = Bun.spawnSync([command, ...args], { stdout: "pipe", stderr: "pipe" });
+      return { code: result.exitCode, stdout: new TextDecoder().decode(result.stdout) };
+    });
+    if (evidenceIssues.length) throw new Error(evidenceIssues.map(issue => `[${issue.code}] ${issue.ref}: ${issue.message}`).join("\n"));
     if (parent && isSquashRecoveryApproval(parent)) await validateSquashParent(flags.repository, parent);
     publicationAttempted = true;
     receiptWritten = await publishImmutableFile(storageDestination, serialized);
@@ -232,7 +253,8 @@ const createdAtTolerance = 10 * 60_000;
 function validateReceipt(receipt: Record<string, unknown>, parent: boolean): void {
   validateEnvelope(receipt);
   if (!parent && receipt.event !== "phase-result") throw new Error("Expected a child phase-result");
-  if (!parent && !["implementation", "review", "fix"].includes(String(receipt.phase))) throw new Error("A child phase-result phase must be implementation, review or fix; the parent records start and finish");
+  if (!parent && !["implementation", "review", "fix", "submit", "finish"].includes(String(receipt.phase))) throw new Error("A child phase-result requires a supported worker phase");
+  if (!parent && ["submit", "finish"].includes(String(receipt.phase)) && (!receipt.run_id || !receipt.operation_id)) throw new Error("Delegated submit and finish require an assigned worker run");
   const createdAt = Date.parse(String(receipt.created_at));
   if (Number.isNaN(createdAt) || Math.abs(createdAt - Date.now()) > createdAtTolerance) throw new Error("created_at must be the current UTC time; omit it and the writer records the time");
   if (parent && !["phase-start", "phase-complete", "phase-checkpoint", "operator-approval", "operator-decision-required", "phase-result"].includes(String(receipt.event))) throw new Error("Unsupported parent event");
@@ -249,7 +271,7 @@ function validateReceipt(receipt: Record<string, unknown>, parent: boolean): voi
   if (!parent) {
     for (const key of ["parent_receipt", "session_id"]) if (typeof receipt[key] !== "string" || !String(receipt[key]).trim()) throw new Error("The child result requires " + key);
   }
-  if (!parent && !["completed", "failed", "blocked"].includes(String(receipt.status))) throw new Error("The child result status must be completed, failed or blocked");
+  if (!parent && !(receipt.phase === "finish" ? ["FINISHED", "FINISH_FAILED", "blocked"] : ["completed", "failed", "blocked"]).includes(String(receipt.status))) throw new Error("The child result status does not match its phase");
   if ((!parent || receipt.pane_id !== null) && typeof receipt.pane_id !== "string" && typeof receipt.pane_id !== "number") throw new Error("The result must identify its pane");
   if (parent && (typeof receipt.session_id !== "string" || !receipt.session_id.trim() || !Object.hasOwn(receipt, "parent_receipt"))) throw new Error("Parent events require session_id and parent_receipt (null for the first event)");
   if (!parent && receipt.phase === "review" && (receipt.status === "completed" || receipt.verdict !== undefined) && !["SUCCESS", "FAILURE"].includes(String(receipt.verdict))) throw new Error("A completed review requires a SUCCESS or FAILURE verdict; an explicit verdict must also be valid");

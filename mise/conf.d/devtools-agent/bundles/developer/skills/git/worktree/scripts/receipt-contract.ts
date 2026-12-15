@@ -5,6 +5,13 @@ import { validateReceiptSize } from "./receipt-size";
 export function validateReceiptContract(fields: Record<string, unknown>): void {
   validateReceiptSize(fields);
   if (!strictReceipt(fields)) return;
+  if (fields.delegation_contract != null && fields.delegation_contract !== "worktree-delegated-phase/v1") throw new Error("Unsupported delegated phase contract");
+  if (fields.delegation_contract === "worktree-delegated-phase/v1") {
+    if (fields.schemaVersion !== "worktree-receipt/v4" || fields.event !== "phase-result" || !["submit", "finish"].includes(String(fields.phase))) throw new Error("Delegated phase contract requires a v4 submit or finish result");
+    for (const key of ["run_id", "operation_id", "launch_policy_ref", "worker_model_ref"]) {
+      if (typeof fields[key] !== "string" || !String(fields[key]).trim()) throw new Error(`Delegated phase contract requires non-empty ${key}`);
+    }
+  }
   if (!["start", "implementation", "review", "fix", "submit", "finish"].includes(String(fields.phase))) throw new Error("V2 receipts require a canonical phase name.");
   if (fields.phase === "review" && fields.event === "phase-complete" && fields.verdict != null) throw new Error("A parent review completion cannot supply its own verdict.");
   if (fields.phase === "review" && fields.status === "completed" && fields.event !== "phase-complete") {

@@ -39,6 +39,22 @@ export async function inspectWorkflow(context: SharedAgentContext, ticket: Ticke
   const token = new RegExp(`(?:^|[/_.-])${workflowId.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?:$|[/_.-])`, "i");
   const candidates = inspection.worktrees.filter(row => latest ? row.path === latest.workspacePath || row.branch === latest.sourceBranch : row.branch && token.test(row.branch));
   if (candidates.some(row => row.marker && /🤖|💬|(?:^|\W)(?:working|waiting|active)(?:$|\W)/i.test(row.marker))) inspection.ownership = "active";
+  const worker = currentReceipts.find(receipt => receipt.fields.run_id != null && receiptPhase(receipt) === receiptPhase(latest!) && receipt.fields.attempt === latest?.fields.attempt);
+  if (worker) {
+    const observation: NonNullable<WorkflowInspection["worker"]> = { runId: String(worker.fields.run_id), sessionId: worker.sessionId, state: "unknown" };
+    inspection.worker = observation;
+    try {
+      const router = fileURLToPath(new URL("../../../../../agent-core/skills/muxer-subagents/scripts/router.ts", import.meta.url));
+      const evidence = record(JSON.parse(await run(exec, router, ["read", observation.runId])));
+      const manifest = record(evidence.manifest), signal = record(evidence.signal), resources = record(evidence.resources ?? {});
+      if (manifest.runId !== observation.runId || manifest.operationId !== worker.fields.operation_id || manifest.agent !== worker.fields.agent) throw new Error("Worker run identity differs from its receipt");
+      const checks = Array.isArray(evidence.modelChecks) ? evidence.modelChecks.map(record) : [];
+      if (checks.some(check => record(check.state ?? {}).session != null && record(check.state).session !== worker.sessionId)) throw new Error("Worker session differs from retained model evidence");
+      if (["starting", "running", "blocked"].includes(String(signal.state)) || resources.shutdown === "pending") observation.state = "active";
+      else if (resources.shutdown === "confirmed" && ["completed", "failed", "cancelled"].includes(String(signal.state))) observation.state = "inactive";
+      if (inspection.ownership !== "active") inspection.ownership = observation.state;
+    } catch (error) { observation.error = message(error); }
+  }
   const sourcePath = latest?.workspacePath ?? (candidates.length === 1 ? candidates[0]!.path : undefined);
   if (sourcePath) {
     inspection.source.path = sourcePath;
@@ -154,6 +170,12 @@ async function inspectFinish(context: SharedAgentContext, ticket: TicketRecord, 
     current = current.parentReceipt ? byId.get(current.parentReceipt) : undefined;
   }
   const field = (key: string): unknown => chain.find(receipt => receipt.fields[key] != null)?.fields[key];
+    inspection.finishState = "integration_uncertain";
+    if (field("integration_via") === "pull-request" && field("pull_request_state") === "open" && field("merged_commit") == null) {
+      inspection.finishState = "pending_pr";
+      inspection.finishError = "Pull request is pending. Observe its actual merge state; do not create or merge another PR.";
+      return;
+    }
   try {
     const ids = ["merged_commit", "base_before", "expected_merge_tree", "reviewed_source_commit", "reviewed_source_tree"] as const;
     const mapping: Record<string, string> = {};
@@ -183,6 +205,7 @@ async function inspectFinish(context: SharedAgentContext, ticket: TicketRecord, 
     }
     if (field("integration_via") !== "pull-request") await run(exec, "git", ["-C", context.repositoryRoot, "merge-base", "--is-ancestor", mapping.merged_commit!, finish.baseBranch]);
     inspection.finishIntegrated = true;
+    inspection.finishState = "integrated";
     const remote = field("remote");
     const remoteRef = field("remote_ref");
     if (typeof remote !== "string" || !remote || remote.startsWith("-") || typeof remoteRef !== "string" || !remoteRef.startsWith("refs/heads/")) throw new Error("Finish mapping has no exact remote branch to inspect.");
@@ -191,6 +214,7 @@ async function inspectFinish(context: SharedAgentContext, ticket: TicketRecord, 
     const object = await exec("git", ["-C", context.repositoryRoot, "cat-file", "-e", `${observed}^{commit}`]);
     if (object.code !== 0) throw new Error(`Remote verification unavailable: observed ${observed} is not available locally. Fetch ${remote} ${remoteRef}, then inspect again; do not repeat integration.`);
     await run(exec, "git", ["-C", context.repositoryRoot, "merge-base", "--is-ancestor", mapping.merged_commit!, observed]);
+    inspection.finishState = "published";
     const workspace = inspection.source;
     const removed = workspace.state === "missing" && !inspection.inventoryError && !inspection.worktrees.some(row => row.path === finish.workspacePath);
     let candidatesRemoved = true;
@@ -209,6 +233,8 @@ async function inspectFinish(context: SharedAgentContext, ticket: TicketRecord, 
       }
     }
     inspection.finishVerified = finish.status === "FINISHED" && finish.fields.pushed === true && finish.fields.ticket_completed === true && finish.fields.worktree_removed === true && finish.fields.workspace_closed === true && removed && candidatesRemoved && ["completed", "done", "closed", "resolved", "complete"].includes(ticket.status.trim().toLowerCase());
+    if (field("ticket_completed") === true && (!removed || !candidatesRemoved)) inspection.finishState = "cleanup_pending";
+    if (inspection.finishVerified) inspection.finishState = "finished";
   } catch (error) {
     inspection.finishError = message(error);
   }

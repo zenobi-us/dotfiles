@@ -356,7 +356,7 @@ Launch the child through the muxer spawn router with --result-schema worktree-re
 
 The child prepares outcome and evidence as one JSON object, plus the validated phase context below. Resolve WORKTREE_SKILL_ROOT to this installed skill directory. From the source repository, invoke its absolute scripts/write-result.ts entrypoint with --repository, --phase-context and --input pointing to the context and outcome JSON files. Its mise shebang selects Bun. The command resolves the workflow through shared-context, checks the envelope and current source identities, writes an immutable YAML event and delivers the same object to the parent. It does not approve the phase, claim a ticket, merge, commit or push. Existing phase preconditions still apply.
 
-Without `--parent-event`, the writer accepts only child phase-result events with phase `implementation`, `review` or `fix`. With `--parent-event`, it writes parent lifecycle and finish records without consuming the child handoff. Omit `created_at`; the writer records the current UTC time. It rejects a `created_at` more than 10 minutes from the current time. Existing events are never overwritten. If publication succeeded but transport failed, preserve recovery JSON and recover delivery; do not repeat implementation, review or fix.
+Without `--parent-event`, the writer accepts child phase-result events for `implementation`, `review`, `fix`, `submit` and `finish`. Delegated submit and finish use the contract below. With `--parent-event`, it writes lifecycle records and finish checkpoints without consuming the child handoff. Omit `created_at`; the writer records the current UTC time. It rejects a `created_at` more than 10 minutes from the current time. Existing events are never overwritten. If publication succeeded but transport failed, preserve recovery JSON and recover delivery; do not repeat implementation, review or fix.
 
 After the muxer reports completion, the parent reads the assigned result target through result-delivery. Validate its schema, run, operation and hash. Independently verify the authoritative YAML event, parent chain, source commit/tree, artifacts, validation, ownership and required publication. Acknowledge only after those checks. A blocked signal is not terminal completion. No pane marker is required.
 
@@ -569,3 +569,22 @@ Retained full-v1 child publication checks the observed source branch as well as 
 ## Retained workflow-root continuation
 
 Generated publication uses the same linked-checkout rule as inspection. A retained repository workflow root may equal the receipt repository or source workspace when both roots resolve to the same real Git common directory. Store and workflow reference must still match the resolved workflow. A matching origin or source commit is not enough. Keep retained parent bytes unchanged and record the current resolved workflow root in the new receipt.
+
+
+## Delegated submit and finish
+
+New submit and finish workers use the versioned `worktree-delegated-phase/v1` extension inside bounded v4 receipts. Historical parent finish records keep their existing semantics.
+
+Before the phase start and worker launch, run the installed `scripts/capture-policy.ts` with `--repository`, `--id`, `--receipt`, `--phase`, `--agent` and `--selection`. The selection file uses the muxer launch contract. The command probes the actual caller, resolves the project policy and writes one immutable `worktree-launch-policy/v1` snapshot. Retain its returned artifact metadata in the start's inputs and set `launch_policy_ref`. Keep full effective instructions in this artifact, not the bounded receipt. Pass the same selection to the verified launcher.
+
+After launch, retain the exact released `muxer-model-check/v1` bytes as a workflow snapshot. Set the result's `worker_model_ref` and include its hash, byte count and media type in inputs. This observed worker remains separate from the requested selector and caller. The result session records the assigned run and operation IDs. The writer checks the worker's session, agent and selected provider/model.
+
+Finish checkpoints use `--parent-event` from the worker and retain its run, operation and session IDs. They link to the finish start or previous checkpoint. Only the final phase-result omits this flag and fills the assigned result slot. Final status is `FINISHED`, `FINISH_FAILED` or `blocked`. An open PR remains pending; it cannot claim publication or cleanup.
+
+Before source removal, retain an explicit `worktree-finish-authorization/v1` artifact. Bind its `finish_authorization_ref` and complete metadata in the finish start. Record workflow ID, phase-start ID, exact source worktree/branch/base/commit/tree, real Git common directory, `allow_source_removal: true`, and the operator's authorization. This artifact authorizes delivery, not cleanup. Preserve busy-process and ownership checks.
+
+After verified publication, ticket completion and source removal, append a `worktree_removed` checkpoint with those verified flags. A removed-source final result must consume the same authorization bytes and same-worker checkpoint chain. The writer verifies frozen Git objects through the surviving publication checkout and checks physical repository identity. Other phases still require their source checkout.
+
+After final delivery, the parent verifies worker shutdown independently of source and candidate cleanup. Retain a `muxer-resources/v2` snapshot under `worker_shutdown_ref` in the parent completion. It must name the result's run and confirm stopped owned processes. A result, pane closure or source removal is not shutdown proof.
+
+Inspection reads the recorded worker run even when its execution cwd differs from the removed source. Valid child results select reconciliation before another phase. Preserve pending PRs, partial publication, cleanup pending and uncertain integration evidence; inspect actual remote effects before any retry.

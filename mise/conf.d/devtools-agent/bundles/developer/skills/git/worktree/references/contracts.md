@@ -53,3 +53,8 @@ At publication boundaries, `context-resolution.ts` accepts tagged v1 output or o
 ## Phase policy configuration
 
 Worktree accepts `worktree-config/v1` in TOML. Its structural definition is `contracts/config-v1.json`; `scripts/policy.ts` owns parsing and semantic validation. Read [Phase policy](configuration.md) for selection precedence, aliases, instructions, errors, and read-only inspection. No unversioned configuration or automatic upgrade is supported. A native selector is not an observed runtime identity.
+
+
+## Delegated publication extension
+
+`worktree-delegated-phase/v1` extends bounded v4 submit and finish results. Its definition is `contracts/delegated-phase-v1.json`. It does not relabel historical receipts or alter their bytes. `worktree-launch-policy/v1` and `worktree-finish-authorization/v1` are immutable workflow artifacts. Their definitions live beside the receipt definitions. `phase-evidence.ts` validates artifact hashes, lifecycle bindings, removed-source authorization and separate worker shutdown evidence. Observed model and shutdown records retain the muxer owner definitions. See [Delegated submit and finish](receipts.md#delegated-submit-and-finish) for publication steps.

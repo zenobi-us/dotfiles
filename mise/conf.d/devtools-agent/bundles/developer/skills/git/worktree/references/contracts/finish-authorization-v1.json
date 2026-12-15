@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "worktree-finish-authorization/v1",
+  "type": "object",
+  "required": ["schemaVersion", "workflow_id", "phase_start", "source", "repository_common_dir", "allow_source_removal", "authorization"],
+  "properties": {
+    "schemaVersion": {"const": "worktree-finish-authorization/v1"},
+    "workflow_id": {"type": "string", "minLength": 1},
+    "phase_start": {"type": "string", "minLength": 1},
+    "source": {"type": "object", "required": ["worktree", "branch", "base_branch", "commit", "tree"]},
+    "repository_common_dir": {"type": "string", "minLength": 1},
+    "allow_source_removal": {"const": true},
+    "authorization": {"type": "string", "minLength": 1}
+  },
+  "not": {"required": ["schema"]},
+  "additionalProperties": false,
+  "x-owner-validator": "scripts/phase-evidence.ts",
+  "x-compatibility": "Immutable explicit authorization. The finish start binds its exact bytes before source removal. Child delivery also requires a same-worker checkpoint chain, verified frozen Git objects, the same physical Git common directory, and durable publication/completion/removal evidence. It does not authorize cleanup or waive busy-process guards."
+}

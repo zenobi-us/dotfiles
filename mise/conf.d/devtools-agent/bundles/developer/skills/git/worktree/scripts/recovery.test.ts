@@ -352,3 +352,14 @@ test("squash recovery preserves blocker, ownership, availability, and clean-sour
   state.inspection!.historyValid = false;
   expect(recoveryDecision(ticket, snapshot, state)).toMatchObject({ mode: "blocked", label: "Repair workflow history" });
 });
+
+test.each(["submit", "finish"])("a delivered %s result reconciles without another mutation", phase => {
+  const state = workflow([receipt(phase, { status: phase === "finish" ? "FINISHED" : "completed", fields: { event: "phase-result" } })], {
+    finishVerified: phase === "finish", submission: { verified: true, merged: true },
+  });
+  expect(recoveryDecision(ticket, snapshot, state)).toMatchObject({ action: phase, mode: "reconcile" });
+  expect(recoveryDecision(ticket, snapshot, state).reason).toContain("Do not repeat push, PR creation or merge");
+  state.inspection!.ownership = "active";
+  state.inspection!.finishVerified = false;
+  expect(recoveryDecision(ticket, snapshot, state).mode).toBe("observe");
+});

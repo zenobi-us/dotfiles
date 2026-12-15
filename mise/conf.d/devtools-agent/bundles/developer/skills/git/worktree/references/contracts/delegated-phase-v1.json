@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "worktree-delegated-phase/v1",
+  "type": "object",
+  "required": ["schemaVersion", "delegation_contract", "run_id", "operation_id", "launch_policy_ref", "worker_model_ref"],
+  "properties": {
+    "schemaVersion": {"const": "worktree-receipt/v4"},
+    "delegation_contract": {"const": "worktree-delegated-phase/v1"},
+    "run_id": {"type": "string", "minLength": 1},
+    "operation_id": {"type": "string", "minLength": 1},
+    "launch_policy_ref": {"type": "string", "minLength": 1},
+    "worker_model_ref": {"type": "string", "minLength": 1},
+    "finish_authorization_ref": {"type": "string", "minLength": 1},
+    "source_removed": {"type": "boolean"}
+  },
+  "x-owner-validator": "scripts/phase-evidence.ts",
+  "x-compatibility": "Versioned extension of bounded v4 worker results, not a replacement receipt identity. Submit and finish results bind their matching start; finish permits same-attempt checkpoint ancestors. Checkpoints use parent-event and do not consume final delivery. Parent completion binds result source/status and separately retains confirmed worker shutdown. Historical unmarked parent finish records retain their existing semantics."
+}

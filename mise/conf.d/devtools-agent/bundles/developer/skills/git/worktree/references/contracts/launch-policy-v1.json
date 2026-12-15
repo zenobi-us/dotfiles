@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "worktree-launch-policy/v1",
+  "type": "object",
+  "required": ["schemaVersion", "workflow_id", "phase", "phase_start", "captured_at", "config", "caller", "requested_selector", "selected_agent", "native_target", "expected_model", "instructions"],
+  "properties": {
+    "schemaVersion": {"const": "worktree-launch-policy/v1"},
+    "workflow_id": {"type": "string", "minLength": 1},
+    "phase": {"enum": ["start", "review", "fix", "submit", "finish"]},
+    "phase_start": {"type": "string", "minLength": 1},
+    "captured_at": {"type": "string", "format": "date-time"},
+    "config": {"type": "object", "required": ["ref", "present", "sha256"], "properties": {"ref": {"type": "string"}, "present": {"type": "boolean"}, "sha256": {"type": ["string", "null"]}}},
+    "caller": {"type": "object", "required": ["agent", "version", "session", "instance"]},
+    "selected_agent": {"type": "string", "minLength": 1},
+    "native_target": {"type": "object", "required": ["model"]},
+    "expected_model": {"type": "object", "required": ["model", "provider"]},
+    "instructions": {"type": "string"}
+  },
+  "not": {"required": ["schema"]},
+  "x-owner-validator": "scripts/phase-evidence.ts",
+  "x-compatibility": "Immutable artifact. Retain complete effective instructions and actual caller activation. Observed worker identity belongs to a separate muxer-model-check/v1 artifact. Receipts retain only checksum-bound metadata. Do not convert historical receipts or snapshots."
+}

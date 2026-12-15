@@ -5,6 +5,14 @@ import { runSignalPath, writeRunSignal } from "../signals.ts";
 import { publishFile, readRecord } from "../records.ts";
 import { probeRuntime, type LiveRuntime, type ProbeResult } from "./live.ts";
 import { assertBound, capabilities, nonempty, sameModel, verifyWorker, type Agent, type ModelIdentity, type ModelState, type NativeSelection, type SessionIdentity } from "./model-state.ts";
+import { Ajv } from "../../../../schema-validator.ts";
+import checkDefinition from "../../references/contracts/muxer-model-check-v1.json";
+import stateDefinition from "../../references/contracts/agent-model-state-v1.json";
+
+const { $schema: _stateDialect, ...stateSchema } = stateDefinition;
+const modelAjv = new Ajv({ allErrors: true, ownProperties: true, strict: false });
+modelAjv.addSchema(stateSchema, "agent-model-state-v1.json");
+const validModelCheck = modelAjv.compile<ModelCheck>(checkDefinition);
 
 export interface LaunchSelection {
   requested: string | NativeSelection;
@@ -96,13 +104,14 @@ export async function readCheck(runId: string, stage: ModelCheck["stage"]): Prom
   let value: unknown;
   try { value = await readRecord(selectionPath(runId, stage)); }
   catch (error) { if ((error as NodeJS.ErrnoException).code === "ENOENT") return undefined; throw error; }
-  const record = value as ModelCheck;
-  if (!record || record.schemaVersion !== "muxer-model-check/v1" || record.runId !== runId || record.stage !== stage ||
-    !["accepted", "recovery_required"].includes(record.status) || Object.keys(record).some(key => !["schemaVersion", "runId", "stage", "status", "state", "reason"].includes(key))) throw new Error("Invalid model check record");
+  validateModelCheck(value, runId, stage);
+  return value;
+}
+export function validateModelCheck(value: unknown, runId: string, stage: ModelCheck["stage"]): asserts value is ModelCheck {
+  if (!validModelCheck(value)) throw new Error(`Invalid model check record: ${modelAjv.errorsText(validModelCheck.errors)}`);
+  const record = value;
+  if (record.runId !== runId || record.stage !== stage) throw new Error("Model check does not match its run and stage");
   if (record.state) assertBound(record.state, record.state, record.state.capturedAt);
-  if (record.status === "accepted" && !record.state) throw new Error("Accepted check requires worker evidence");
-  if (record.status === "recovery_required") nonempty(record.reason, "recovery reason");
-  return record;
 }
 async function waitCheck(runId: string, stage: ModelCheck["stage"], timeoutMs: number): Promise<ModelCheck> {
   const directory = dirname(selectionPath(runId));

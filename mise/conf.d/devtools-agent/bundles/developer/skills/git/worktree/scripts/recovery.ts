@@ -26,6 +26,8 @@ export interface WorkflowInspection {
   finishVerified?: boolean;
   finishError?: string;
   submission?: { remoteCommit?: string; pullRequests?: string[]; verified?: boolean; merged?: boolean; error?: string };
+  worker?: { runId: string; sessionId?: string; state: "active" | "inactive" | "unknown"; error?: string };
+  finishState?: "pending_pr" | "integration_uncertain" | "integrated" | "published" | "cleanup_pending" | "finished";
 }
 interface Ticket {
   id: string; ref: string; status: string; blockedBy: string[]; documentType?: string;
@@ -56,10 +58,11 @@ export function recoveryDecision(ticket: Ticket, snapshot: { tickets: Ticket[] }
   if (ticket.documentType && !["ticket", "issue", "task", "bug", "fix", "feature", "enhancement", "chore"].includes(ticket.documentType.trim().toLowerCase())) return decision(undefined, "blocked", "Not executable", "This record is not an executable ticket.");
   if (workflow.ticketId !== ticket.id) return decision(undefined, "blocked", "Reload ticket workflow", "The workflow belongs to a different ticket. Reload its canonical history before choosing an action.");
   if (inspection?.historyValid === false || (!inspection && workflow.error)) return decision(undefined, "blocked", "Repair workflow history", inspection?.historyError ?? workflow.error ?? "Receipt history is invalid. Preserve the receipts and repair their identity or parent graph.");
-  if (inspection?.finishVerified) return decision(undefined, "complete", "Finished", "Verified finish history records integration, publication, and ticket completion.");
+  if (inspection?.finishVerified && latest?.event !== "phase-result") return decision(undefined, "complete", "Finished", "Verified finish history records integration, publication, and ticket completion.");
   if (inspection?.finishError?.startsWith("Remote verification unavailable:")) return decision(undefined, "blocked", "Fetch remote verification objects", inspection.finishError);
   if (inspection?.ownership === "active") return decision(undefined, "observe", "Observe active owner", "An agent may still own this workspace. Observe that session; do not restart or terminate it.");
   const unknownOwner = inspection?.ownership !== "inactive";
+  if (latest?.event === "phase-result" && ["submit", "finish"].includes(latest.phase)) return decision(actionFor(latest.phase), "reconcile", `Reconcile ${latest.phase} result`, "Validate the existing worker result and actual remote effects, then append parent completion after worker shutdown. Do not repeat push, PR creation or merge.", unknownOwner);
   const finishedTracker = completed(ticket);
   if (latest?.phase === "finish" || finishedTracker && !squashApproval) return decision("finish", "reconcile", "Reconcile finish", inspection?.finishIntegrated ? "Integration is recorded. Reconcile publication, ticket completion, and cleanup without repeating the merge." : inspection?.finishError ?? "Inspect the finish mapping, integration, publication, and cleanup before any merge. Tracker state alone does not prove finish.", true);
   if (latest?.phase === "submit") {
