@@ -1,0 +1,48 @@
+{
+  "schemaVersion": "worktree-launch-policy/v1",
+  "workflow_id": "worktree-phase-delegation-05-sessions",
+  "phase": "fix",
+  "phase_start": "fix-start-0008",
+  "captured_at": "2026-12-15T22:07:08.047Z",
+  "config": {
+    "ref": "docs/agents/worktree.toml",
+    "root": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/docs/agents/worktree.toml",
+    "store": "repository",
+    "present": false,
+    "sha256": null
+  },
+  "caller": {
+    "agent": "omp",
+    "version": "19.4.9",
+    "session": "01a27bbc-e6d4-7358-b100-30698833169f",
+    "instance": "2554c98b-c2da-488a-a7c8-b234dd76ef78"
+  },
+  "caller_state": {
+    "agent": "omp",
+    "version": "19.4.9",
+    "session": "01a27bbc-e6d4-7358-b100-30698833169f",
+    "instance": "2554c98b-c2da-488a-a7c8-b234dd76ef78",
+    "schemaVersion": "agent-model-state/v1",
+    "observed": {
+      "provider": "openai-codex",
+      "model": "gpt-6.1-sol"
+    },
+    "revision": 1,
+    "capturedAt": 1797372428021,
+    "channel": "live-extension"
+  },
+  "requested_selector": "inherit",
+  "selection_source": "caller",
+  "selected_agent": "omp",
+  "native_target": {
+    "provider": "openai-codex",
+    "model": "gpt-6.1-sol"
+  },
+  "expected_model": {
+    "provider": "openai-codex",
+    "model": "gpt-6.1-sol"
+  },
+  "worker_version": "19.4.9",
+  "instructions": ""
+}
