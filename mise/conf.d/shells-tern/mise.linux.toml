@@ -1,4 +1,3 @@
+# systemd user sessions read environment.d, so GUI launches see TERN_CONFIG_DIR.
 [dotfiles]
-"~/.config/tern/settings.json" = { source = "./settings.json", mode = "symlink" }
-"~/.config/tern/plugins/worktree-sidebar-demo.path" = { source = "./worktree-sidebar.path.tera", mode = "template" }
-"~/.config/tern/plugins/context-explorer-prototype.path" = { source = "./context-explorer.path.tera", mode = "template" }
+"~/.config/environment.d/50-tern.conf" = { source = "./environment.d.conf.tera", mode = "template" }

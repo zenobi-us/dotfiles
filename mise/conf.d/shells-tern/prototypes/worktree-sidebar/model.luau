@@ -16,6 +16,13 @@ export type Input = {
     owned: { [number]: boolean }, focused: number?,
 }
 
+-- A Windows client reports some remote POSIX cwds with backslashes (\home\me).
+-- Rewrites those to forward slashes. Leaves drive paths (C:\) and UNC paths (\\server) alone.
+local function normalize(path: string): string
+    if string.match(path, "^\\[^\\]") then return (string.gsub(path, "\\", "/")) end
+    return path
+end
+
 local function location(host: number, path: string): string
     return tostring(host) .. ":" .. path
 end
@@ -100,9 +107,10 @@ local function build(input: Input): { Repo }
         local session = if tab then sessions[tab.session] else nil
         local host = if session then session.host else paneHosts[pane.pane]
         if not host then continue end
-        local directory = input.directories[location(host, pane.cwd or "")]
+        local cwd = normalize(pane.cwd or "")
+        local directory = input.directories[location(host, cwd)]
         local checkout = if directory then directory.checkout else nil
-        local path = if checkout then checkout.root else pane.cwd or ""
+        local path = if checkout then checkout.root else cwd
         local remote = if checkout and checkout.remote then remoteKey(checkout.remote) else nil
         local repoKey = if remote then "remote:" .. remote
             elseif checkout then "local:" .. location(host, checkout.common)
@@ -130,7 +138,7 @@ local function build(input: Input): { Repo }
                 status = states[sourceAgent.state] or "Unknown" }
         end
         table.insert(item.panes, {
-            id = pane.pane, name = pane.title, agent = agent, focused = input.focused == pane.pane, cwd = pane.cwd or "",
+            id = pane.pane, name = pane.title, agent = agent, focused = input.focused == pane.pane, cwd = cwd,
             kind = if sourceAgent and (pane.kind == nil or pane.kind == "terminal") then "agent" else pane.kind,
             sessionId = if session then session.id else 0, session = if session then session.name else "Parked panes",
             tabId = if tab then tab.id else 0, tab = if tab then tab.name or tab.title else "Parked",
@@ -173,4 +181,4 @@ local function build(input: Input): { Repo }
     return repos
 end
 
-return { activity = activity, remoteKey = remoteKey, location = location, checkout = checkout, build = build }
+return { activity = activity, remoteKey = remoteKey, location = location, normalize = normalize, checkout = checkout, build = build }

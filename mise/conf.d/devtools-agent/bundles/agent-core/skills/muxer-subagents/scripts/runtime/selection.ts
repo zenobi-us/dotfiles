@@ -64,13 +64,17 @@ export function parseSelection(value: unknown): LaunchSelection {
   nonempty(record.workerVersion, "worker version");
   return record as unknown as LaunchSelection;
 }
-export async function preflightSelection(value: unknown, agent: Agent): Promise<{ selection: LaunchSelection; callerState: ModelState }> {
+// `lifecycle` lists the agents that the launch policy opted in to lifecycle
+// verification. Any other caller or worker needs a live probe.
+export interface PreflightOptions { lifecycle?: readonly Agent[] }
+export async function preflightSelection(value: unknown, agent: Agent, options: PreflightOptions = {}): Promise<{ selection: LaunchSelection; callerState: ModelState }> {
   const selection = parseSelection(value);
-  if (!capabilities(agent, selection.workerVersion).liveRefresh) throw new Error(`Verified launch is unsupported for ${agent}: no synchronous worker guard`);
+  const worker = capabilities(agent, selection.workerVersion);
+  if (!worker.liveRefresh && !(options.lifecycle?.includes(agent) && worker.lifecycleProbe)) throw new Error(`Verified launch is unsupported for ${agent}: no synchronous worker guard`);
   const inherited = selection.source === "caller" || selection.requested === "inherit";
   if (inherited && selection.caller.agent !== agent) throw new Error("Cross-agent inheritance is unsupported");
   const sameAgent = selection.caller.agent === agent;
-  const caller = await probeRuntime({ owner: selection.caller, ...(sameAgent ? { selection: selection.native } : {}) });
+  const caller = await probeRuntime({ owner: selection.caller, ...(sameAgent ? { selection: selection.native } : {}), lifecycle: options.lifecycle?.includes(selection.caller.agent) });
   if (sameAgent) {
     if (!caller.resolved || !sameModel(caller.resolved, selection.expected)) throw new Error("Native selector does not resolve to the expected identity");
   } else if (!sameModel({ model: selection.native.model, provider: selection.native.provider ?? null }, selection.expected)) {
@@ -113,7 +117,7 @@ export function validateModelCheck(value: unknown, runId: string, stage: ModelCh
   if (record.runId !== runId || record.stage !== stage) throw new Error("Model check does not match its run and stage");
   if (record.state) assertBound(record.state, record.state, record.state.capturedAt);
 }
-async function waitCheck(runId: string, stage: ModelCheck["stage"], timeoutMs: number): Promise<ModelCheck> {
+export async function waitCheck(runId: string, stage: ModelCheck["stage"], timeoutMs: number): Promise<ModelCheck> {
   const directory = dirname(selectionPath(runId));
   const deadline = Date.now() + timeoutMs;
   for (;;) {
@@ -132,7 +136,9 @@ export async function releaseWorker(record: SelectionRecord, timeoutMs = 15000):
   const startup = await waitCheck(record.runId, "startup", timeoutMs);
   if (startup.status !== "accepted" || !startup.state) throw new Error(startup.reason ?? "Worker startup rejected");
   if (startup.state.agent !== record.agent || startup.state.version !== record.selection.workerVersion) throw new Error("Unexpected worker host");
-  const worker = await probeRuntime({ owner: startup.state, selection: record.selection.native, expectedRevision: startup.state.revision });
+  // A selection record for an agent without a live probe exists only after a
+  // lifecycle opt-in passed preflight.
+  const worker = await probeRuntime({ owner: startup.state, selection: record.selection.native, expectedRevision: startup.state.revision, lifecycle: !capabilities(record.agent, record.selection.workerVersion).liveRefresh });
   verifyWorker(record.selection.caller, worker.state, startup.state, record.selection.expected);
   if (!worker.resolved || !sameModel(worker.resolved, record.selection.expected)) throw new Error("Worker native selector mismatch");
   const release: ModelCheck = { schemaVersion: "muxer-model-check/v1", runId: record.runId, stage: "released", status: "accepted", state: worker.state };

@@ -1,0 +1,90 @@
+{
+  "theme_light": "dark-github",
+  "copy_on_select": true,
+  "middle_paste": "on",
+  "bell_ripple": true,
+  "link_click": "Command",
+  "link_target": "Browser",
+  "remote_localhost": "this_machine",
+  "tab_slide": false,
+  "font_size": 9,
+  "ui_font_size": 8,
+  "font_family": "Ioskeley Mono Term",
+  "font_family_bold": "Ioskeley Mono Term",
+  "font_family_italic": "Ioskeley Mono Term",
+  "font_family_bold_italic": "Ioskeley Mono Term",
+  "ui_font": "JetBrainsMono Nerd Font",
+  "code_font": "Ioskeley Mono Term",
+  "agent_command": "tern acp claude",
+  "tabs": "Vertical",
+  "tabs_autohide": true,
+  "tabs_resizable": true,
+  "tabs_width": 519,
+  "global_tab_numbers": true,
+  "widgets": [
+    {
+      "id": "worktree-sidebar-demo/toggle"
+    },
+    {
+      "id": "cwd"
+    },
+    {
+      "id": "git"
+    },
+    {
+      "id": "status"
+    },
+    {
+      "id": "spacer"
+    },
+    {
+      "id": "load"
+    },
+    {
+      "id": "network"
+    },
+    {
+      "id": "agents"
+    },
+    {
+      "id": "clock"
+    },
+    {
+      "id": "context-explorer-prototype/repository"
+    }
+  ],
+  "widget_look": "divided",
+  "material": "Solid",
+  "plugins_disabled": [
+    "claude-workflows"
+  ],
+  "surface_fold_thinking": true,
+  "surface_chat": "Console",
+  "chat_width": "Full",
+  "prompt_style": "starship",
+  "prompt_parts": {
+    "shape": "pill",
+    "spaced": false
+  },
+  "park_pile": 0.11575464904308319,
+  "snap_text": true,
+  "file_tree": {
+    "width": 308
+  },
+  "git": {
+    "sign_commits_by_default": true,
+    "sign_tags_by_default": true,
+    "gitflow": {
+      "develop": "main"
+    }
+  },
+  "agents": {
+    "keep_tui": [
+      "claude"
+    ],
+    "show_claude_thinking": false,
+    "own_tools": [
+      "claude"
+    ]
+  }
+}

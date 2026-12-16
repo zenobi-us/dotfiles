@@ -3,6 +3,7 @@
 import { createServer, createConnection, type Server } from "node:net";
 import { chmodSync, mkdirSync, rmSync } from "node:fs";
 import { ModelSession, identity, nonempty, publish, removeState, statePath, stateRoot, assertBound, capabilities, type Agent, type ModelState, type NativeSelection, type SessionIdentity, type ModelIdentity } from "./model-state.ts";
+import { probeLifecycle } from "./lifecycle.ts";
 
 export interface LiveContext {
   session(): string;
@@ -11,7 +12,9 @@ export interface LiveContext {
   changes?(): Iterable<ModelIdentity>;
 }
 export interface ProbeResult { state: ModelState; requested?: NativeSelection; resolved?: ModelIdentity }
-export interface ProbeRequest { owner: SessionIdentity; selection?: NativeSelection; expectedRevision?: number }
+// `lifecycle` lets an agent without a live probe answer from its lifecycle hook
+// record. Only a launch policy that opted in to lifecycle verification sets it.
+export interface ProbeRequest { owner: SessionIdentity; selection?: NativeSelection; expectedRevision?: number; lifecycle?: boolean }
 
 export class LiveRuntime {
   private context?: LiveContext;
@@ -92,7 +95,11 @@ export class LiveRuntime {
 }
 
 export async function probeRuntime(request: ProbeRequest, root = stateRoot()): Promise<ProbeResult> {
-  if (!capabilities(request.owner.agent, request.owner.version).liveRefresh) throw new Error(`Live refresh is unsupported for ${request.owner.agent}`);
+  const supported = capabilities(request.owner.agent, request.owner.version);
+  if (!supported.liveRefresh) {
+    if (request.lifecycle && supported.lifecycleProbe) return probeLifecycle(request, root);
+    throw new Error(`Live refresh is unsupported for ${request.owner.agent}`);
+  }
   const socket = statePath(request.owner, root).replace(/\.json$/, ".sock");
   const { promise, resolve, reject } = Promise.withResolvers<ProbeResult>();
   const client = createConnection(socket);

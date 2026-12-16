@@ -8,16 +8,16 @@ import { resolveContextRecord, resolveSharedContext } from "../../../../../agent
 import { publishImmutableFile } from "../../../../../agent-core/skills/result-delivery/scripts/delivery";
 import { preflightSelection, type LaunchSelection } from "../../../../../agent-core/skills/muxer-subagents/scripts/runtime/selection";
 import type { Agent, ModelState } from "../../../../../agent-core/skills/muxer-subagents/scripts/runtime/model-state";
-import { inspectPolicy, POLICY_PHASES, type PolicyPhase, type PolicyInspection } from "./policy";
+import { inspectPolicy, POLICY_PHASES, type PolicyPhase, type PolicyInspection, type ModelVerification } from "./policy";
 import { artifactMetadata, type ArtifactMetadata } from "./phase-evidence";
 
-export async function retainLaunchPolicy(workflow: { path: string; ref: string }, id: string, receipt: string, phase: PolicyPhase, agent: string, policy: PolicyInspection, selection: LaunchSelection, callerState: ModelState): Promise<ArtifactMetadata> {
+export async function retainLaunchPolicy(workflow: { path: string; ref: string }, id: string, receipt: string, phase: PolicyPhase, agent: string, policy: PolicyInspection, selection: LaunchSelection, callerState: ModelState, verification?: { caller: ModelVerification; worker: ModelVerification }): Promise<ArtifactMetadata> {
   const selected = policy.phases.find(row => row.phase === phase)!;
   const name = `launch-policy-${receipt}.json`;
   const bytes = Buffer.from(JSON.stringify({ schemaVersion: "worktree-launch-policy/v1", workflow_id: id, phase, phase_start: receipt, captured_at: new Date().toISOString(),
     config: policy.config, caller: selection.caller, caller_state: callerState, requested_selector: selection.requested,
     selection_source: selection.source, selected_agent: agent, native_target: selection.native,
-    expected_model: selection.expected, worker_version: selection.workerVersion, instructions: selected.instructions }, null, 2) + "\n");
+    expected_model: selection.expected, worker_version: selection.workerVersion, ...(verification ? { model_verification: verification } : {}), instructions: selected.instructions }, null, 2) + "\n");
   await mkdir(join(workflow.path, "artifacts/snapshots"), { recursive: true });
   const directory = join(await realpath(workflow.path), "artifacts/snapshots");
   if (!await publishImmutableFile(join(directory, name), bytes.toString("utf8"))) throw new Error("Launch-policy snapshot already exists");

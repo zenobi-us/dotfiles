@@ -5,7 +5,8 @@ local launcher = require("./launcher-model")
 type Worktree = model.Worktree
 type Pane = model.Pane
 type Checkout = model.Checkout
-export type Hooks = { get: (string) -> Worktree?, all: () -> { Worktree }, changed: (boolean) -> () }
+-- `remote` runs Git on remote hosts through their Git agents; without it only local worktrees get Git actions.
+export type Hooks = { get: (string) -> Worktree?, all: () -> { Worktree }, changed: (boolean) -> (), remote: operations.Remote? }
 type Request = { kind: string, source: Worktree, paneId: number?, choices: { Checkout }, sessions: { ManagedSession }, notice: string?, busy: boolean,
     launcher: number?, token: string?, branches: { launcher.Branch }?, base: string?, returnPane: number?, opened: Checkout?, loading: boolean? }
 export type Controller = {
@@ -17,26 +18,28 @@ export type Controller = {
     link: (self: Controller, link: LinkRequest, cx: WindowCx) -> RouteDecision?,
 }
 
-local function menu(_self: Controller, source: Worktree, pane: Pane?): { any }
+local function menu(self: Controller, source: Worktree, pane: Pane?): { any }
     local prefix = if pane then "worktree-pane-" else "worktree-"
     local target = if pane then tostring(pane.id) else source.key
     local items: { any } = { { id = prefix .. "move=" .. target, label = "Move to session…" } }
-    local reason = if not source.localHost then "Git operations are unavailable on this host"
-        elseif not source.common then "Git metadata is unavailable" else nil
+    local gitReady = self.ops:available(source)
+    local reason = if not source.common then "Git metadata is unavailable"
+        elseif not gitReady then (if source.localHost then "Git operations are unavailable on this host" else "Waiting for this host's Git agent")
+        else nil
     table.insert(items, { id = prefix .. "open=" .. target, label = "Open worktree…", disabled = reason })
     table.insert(items, { id = prefix .. "create=" .. target, label = "Create worktree…", disabled = reason })
     table.insert(items, "-")
     table.insert(items, { id = prefix .. "close=" .. target, label = "Close…", danger = true })
-    local disabled = not source.localHost or source.main ~= false or not source.common or source.status ~= "Clean"
+    local disabled = not gitReady or source.main ~= false or not source.common or source.status ~= "Clean"
     table.insert(items, { id = "worktree-remove=" .. source.key, label = "Remove worktree…", danger = not disabled, disabled = disabled })
     return items
 end
-local function repositoryMenu(_self: Controller, repo: model.Repo, folded: boolean): { any }
+local function repositoryMenu(self: Controller, repo: model.Repo, folded: boolean): { any }
     local items: { any } = { { id = "fold=" .. repo.key, label = if folded then "Expand" else "Collapse" } }
     local sources: { Worktree } = {}
     local included: { [string]: boolean } = {}
     for _, item in repo.worktrees do
-        if not item.localHost or not item.common then continue end
+        if not item.common or not self.ops:available(item) then continue end
         local key = model.location(item.host, item.common)
         if not included[key] then included[key] = true; table.insert(sources, item) end
     end
@@ -104,7 +107,7 @@ local function checkPanes(source: Worktree, cx: WindowCx, idle: boolean): string
     for _, pane in source.panes do
         expected[pane.id] = true
         local info = cx.session:pane(pane.id)
-        if not info or (info.cwd or "") ~= pane.cwd or (info.tab or 0) ~= pane.tabId then return "Pane locations changed. Cancel and review the worktree again." end
+        if not info or model.normalize(info.cwd or "") ~= pane.cwd or (info.tab or 0) ~= pane.tabId then return "Pane locations changed. Cancel and review the worktree again." end
         if sessions[pane.sessionId] and sessions[pane.sessionId].locked then return "Unlock the affected session first." end
         if idle then
             local agent = agents[pane.id]
@@ -117,7 +120,7 @@ local function checkPanes(source: Worktree, cx: WindowCx, idle: boolean): string
     end
     if idle then
         for _, pane in cx.session:panes() do
-            local path = pane.cwd or ""
+            local path = model.normalize(pane.cwd or "")
             local inside = path == source.path or string.sub(path, 1, #source.path + 1) == source.path .. "/"
             if inside and not expected[pane.pane] and not cx.canvas:get(pane.pane) then return "New panes appeared in this worktree. Cancel and review it again." end
         end
@@ -150,7 +153,7 @@ local function paint(self: Controller, request: Request, cx: WindowCx)
     cx.session:event(request.launcher, { ev = "action", id = "main", act = "configure", value = self.api.json.encode({
         source = request.source.hostName .. " · " .. request.source.path,
         checkouts = self.api.json.array(request.choices), branches = self.api.json.array(request.branches or {}),
-        busy = request.busy, loading = request.loading, retry = request.opened ~= nil, notice = request.notice, existingOnly = request.kind == "open", base = request.base,
+        busy = request.busy, loading = request.loading, browse = request.source.localHost, retry = request.opened ~= nil, notice = request.notice, existingOnly = request.kind == "open", base = request.base,
     }) })
 end
 
@@ -236,12 +239,15 @@ local function launch(self: Controller, request: Request, cx: WindowCx)
             return
         end
         request.choices = snapshot.items
-        fresh.git:branches(request.source.path):next(function(branches, branchError, latest)
+        local function loaded(branches: { launcher.Branch }?, branchError: string?, latest: WindowCx?)
             if self.request ~= request then return end
             request.busy, request.loading, request.notice = false, false, branchError
             request.branches = branches or {}
             if latest then paint(self, request, latest) end
-        end)
+        end
+        -- The git block engine reads only this machine, so remote checkouts list branches through their agent.
+        if request.source.localHost then fresh.git:branches(request.source.path):next(loaded)
+        else self.ops:branches(request.source, loaded) end
     end)
 end
 
@@ -272,6 +278,9 @@ local function link(self: Controller, value: LinkRequest, cx: WindowCx): RouteDe
                 if item then request.base = item.revision end
                 paint(self, request, fresh)
             end)
+        elseif act == "browse" and not request.source.localHost then
+            request.notice = "The Git block opens only checkouts on this machine"
+            paint(self, request, cx)
         elseif act == "browse" then
             cx.git:open(request.source.path, { how = "beside" }):next(function(_pane, err, fresh)
                 if self.request ~= request or not fresh then return end
@@ -347,9 +356,9 @@ local function handle(self: Controller, ev: CanvasAction, cx: WindowCx): boolean
         if self.request and self.request.busy then cx:toast("info", "A worktree action is already running"); return true end
         if self.request and self.request.launcher then dismiss(self, self.request, cx) end
         if kind == "open" or kind == "create" then
-            if not source.localHost or not source.common then return true end
+            if not source.common or not self.ops:available(source) then return true end
         elseif kind == "remove" then
-            if source.main ~= false or not source.localHost then return true end
+            if source.main ~= false or not self.ops:available(source) then return true end
         end
         local request: Request = { kind = kind, source = source, paneId = paneId, choices = {}, sessions = {}, busy = false }
         self.request = request
@@ -371,5 +380,5 @@ local function handle(self: Controller, ev: CanvasAction, cx: WindowCx): boolean
 end
 
 return { new = function(api: typeof(tern), hooks: Hooks): Controller
-    return { api = api, hooks = hooks, ops = operations.new(api), menu = menu, repositoryMenu = repositoryMenu, view = view, handle = handle, link = link }
+    return { api = api, hooks = hooks, ops = operations.new(api, hooks.remote), menu = menu, repositoryMenu = repositoryMenu, view = view, handle = handle, link = link }
 end }

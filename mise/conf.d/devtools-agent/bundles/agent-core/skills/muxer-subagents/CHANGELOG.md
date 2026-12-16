@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-16
+
+- Add lifecycle verification for Claude. A launch that opts in for an agent accepts the model that its lifecycle hooks last reported, instead of a live probe.
+- Record the Claude provider from its routing variables. A custom base URL leaves it unknown.
+- Let a verified Claude worker write its startup check at `SessionStart` and receive the released handoff at `UserPromptSubmit`.
+- Ignore hook events that carry no model, instead of clearing the lifecycle record.
+
 ## 2026-12-14
 
 - Add typed verified model launches with a live caller preflight, a fresh-worker handshake, and withheld phase instructions.

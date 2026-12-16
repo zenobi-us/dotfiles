@@ -45,6 +45,13 @@ model = "small"
 model = "inherit"
 ```
 
+To accept an agent that reports its model only through lifecycle hooks, such as Claude Code, add:
+
+```toml
+[verification]
+claude = "lifecycle"
+```
+
 ## Selection and instructions
 
 The five exact phases are `start`, `review`, `fix`, `submit`, and `finish`. Phase model selection takes precedence over defaults. Absent selections inherit the active caller model. Explicit `inherit` bypasses a configured default. Native tables require `model` and accept optional `provider`. Values pass through unchanged.
@@ -52,6 +59,12 @@ The five exact phases are `start`, `review`, `fix`, `submit`, and `finish`. Phas
 Strings select a declared worktree alias or reserved `inherit`. Alias entries map agent names to native tables. Resolution performs one lookup. It rejects unknown aliases, alias chains, reserved-name collisions, and missing selected-agent mappings. It does not substitute another agent mapping. Agent names are opaque keys; runtime support belongs to launch adapters.
 
 `appendPolicyInstructions` retains the standard handoff and appends default instructions, then phase instructions, separated by blank lines. An absent or empty phase instruction adds nothing. It does not erase defaults or change authorization.
+
+## Model verification
+
+`verification` maps an agent name to `live` or `lifecycle`. An absent agent uses `live`. `live` requires a probe that the host answers and a guard at every tool call: OMP and Pi provide both. `lifecycle` accepts the model that the host last reported to its lifecycle hooks. It applies only to an agent without a live probe, so it never weakens OMP or Pi.
+
+The opt-in covers the caller and the worker separately. A Claude dispatcher with an OMP worker needs `claude = "lifecycle"` for the caller probe. With lifecycle verification, a model change during a phase reaches the record only through a hook, and nothing blocks the next tool call. The launch-policy snapshot records the verification that each launch passed in `model_verification`.
 
 ## Errors and compatibility
 

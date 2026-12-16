@@ -27,6 +27,12 @@
         "propertyNames": { "pattern": "\\S" },
         "additionalProperties": { "$ref": "#/$defs/native" }
       }
+    },
+    "verification": {
+      "type": "object",
+      "description": "Model verification for each agent: live (a probe that the host answers, and a guard at every tool call) or lifecycle (the model that the host last reported to its lifecycle hooks). An absent agent uses live.",
+      "propertyNames": { "pattern": "\\S" },
+      "additionalProperties": { "enum": ["live", "lifecycle"] }
     }
   },
   "$defs": {
@@ -45,5 +51,5 @@
       }
     }
   },
-  "x-compatibility": "Worktree owns TOML parsing and semantic validation in scripts/policy.ts. Strings must be inherit or a declared alias. Alias targets are native tables, never alias chains. There is no retained unversioned policy or automatic conversion."
+  "x-compatibility": "Worktree owns TOML parsing and semantic validation in scripts/policy.ts. Strings must be inherit or a declared alias. Alias targets are native tables, never alias chains. There is no retained unversioned policy or automatic conversion. The optional verification table is additive: a file without it keeps its meaning."
 }

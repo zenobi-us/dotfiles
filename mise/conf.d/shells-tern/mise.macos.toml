@@ -1,4 +1,6 @@
-[dotfiles]
-"~/Library/Application Support/Tern/settings.json" = { source = "./settings.json", mode = "symlink" }
-"~/Library/Application Support/Tern/plugins/worktree-sidebar-demo.path" = { source = "./worktree-sidebar.path.tera", mode = "template" }
-"~/Library/Application Support/Tern/plugins/context-explorer-prototype.path" = { source = "./context-explorer.path.tera", mode = "template" }
+# Apps started from Finder or the Dock get launchd's environment, not the shell's.
+# This agent sets TERN_CONFIG_DIR there at every login.
+[bootstrap.macos.launchd.agents.tern-config-dir]
+program = "/bin/launchctl"
+args = ["setenv", "TERN_CONFIG_DIR", "{{ vars.tern_root }}/config"]
+run_at_load = true

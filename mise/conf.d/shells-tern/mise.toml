@@ -1,5 +1,16 @@
 [vars]
+tern_root = "{{ config_source | canonicalize | dirname }}"
 tern_plugin_root = "{{ config_source | canonicalize | dirname }}/prototypes"
+
+# Tern replaces symlinks with plain files, so it reads ./config in place.
+# This covers shells; the OS manifests set it for GUI launches.
+[env]
+TERN_CONFIG_DIR = "{{ vars.tern_root }}/config"
 
 [bootstrap.hooks.post-tools]
 run = "mise install bun@1.4.4 github:harehare/mq-db@0.4.2"
+
+# Link the custom plugins into ./config/plugins.
+[bootstrap.hooks.post-dotfiles]
+run = "sh '{{ vars.tern_root }}/unix-setup.sh' '{{ vars.tern_root }}/config' '{{ vars.tern_plugin_root }}'"
+run_windows = "powershell.exe -NoProfile -ExecutionPolicy Bypass -File '{{ vars.tern_root }}/windows-setup.ps1' -ConfigDir '{{ vars.tern_root }}/config' -PluginRoot '{{ vars.tern_plugin_root }}'"

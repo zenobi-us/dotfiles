@@ -11,9 +11,9 @@ import { readRun } from "../../../../../agent-core/skills/muxer-subagents/script
 import { observeResources } from "../../../../../agent-core/skills/muxer-subagents/scripts/resources";
 import { probeRuntime } from "../../../../../agent-core/skills/muxer-subagents/scripts/runtime/live";
 import { preflightSelection, readCheck, readSelection, selectionPath, type LaunchSelection } from "../../../../../agent-core/skills/muxer-subagents/scripts/runtime/selection";
-import { verifyWorker, type SessionIdentity } from "../../../../../agent-core/skills/muxer-subagents/scripts/runtime/model-state";
+import { capabilities, verifyWorker, type Agent, type SessionIdentity } from "../../../../../agent-core/skills/muxer-subagents/scripts/runtime/model-state";
 import { artifactMetadata, readPhaseArtifact, validatePhaseEvidence } from "./phase-evidence";
-import { inspectPolicy, POLICY_PHASES, type PolicyPhase } from "./policy";
+import { inspectPolicy, modelVerification, POLICY_PHASES, type ModelVerification, type PolicyInspection, type PolicyPhase } from "./policy";
 import { inspectTicket } from "./inspect";
 import { generateReceipt } from "./phase-context";
 import { validateReceiptContract } from "./receipt-contract";
@@ -88,6 +88,12 @@ const launchServices: LaunchServices = { inspect: inspectTicket, probe: probeRun
 type PreparationOptions = Pick<LaunchOptions, "repository" | "context" | "caller">;
 type PreparationServices = Pick<LaunchServices, "inspect" | "probe" | "target">;
 
+// Lifecycle verification applies only to an opted-in agent without a live probe.
+// Every other agent keeps live verification, whatever the policy says.
+export function effectiveVerification(policy: Pick<PolicyInspection, "verification">, agent: Agent, version: string): ModelVerification {
+  return modelVerification(policy, agent) === "lifecycle" && !capabilities(agent, version).liveRefresh ? "lifecycle" : "live";
+}
+
 export async function prepareStart(options: PreparationOptions, services: PreparationServices = launchServices): Promise<Fields> {
   if (sessionMetadata().role === "child") throw new Error("Only the dispatcher prepares an initial start");
   const { repository, context, caller } = options;
@@ -99,7 +105,9 @@ export async function prepareStart(options: PreparationOptions, services: Prepar
   const inspection = await services.inspect(text(ticket.ref), execute, repository);
   if (inspection.decision.action !== "start" || inspection.decision.mode !== "begin" || inspection.decision.requiredApproval
     || inspection.workflow.receipts.length || inspection.workflow.inspection?.source.state !== "missing") throw new Error("Initial preparation requires an unstarted ticket without existing source");
-  await services.probe({ owner: caller });
+  // Preparation captures no policy: it checks only that the caller identity is
+  // current. Launch rechecks the caller under the policy verification opt-in.
+  await services.probe({ owner: caller, lifecycle: true });
   const occupied = await lstat(text(source.worktree)).then(() => true, error => {
     if (error.code === "ENOENT") return false;
     throw error;
@@ -162,22 +170,28 @@ export async function launchPhase(options: LaunchOptions, services = launchServi
   if (["observe", "blocked", "complete"].includes(decision.mode) || decision.mode === "reconcile" && !resumeEffects
     || ![decision.action, ...(decision.alternatives ?? [])].includes(phase)) throw new Error(`Inspect before dispatch: ${decision.mode}: ${decision.reason}`);
   if (decision.requiredApproval && !initialStart && !options.outcome.recovery_authorization) throw new Error("Dispatch requires recorded scoped recovery approval");
-  const caller = await services.probe({ owner: options.caller });
-  const policy = await services.policy(repository, options.agent, execute, { model: caller.state.observed.model, ...(caller.state.observed.provider ? { provider: caller.state.observed.provider } : {}) });
-  const selected = policy.phases.find(row => row.phase === phase)!;
+  // Resolve policy once. Its verification opt-in decides how to probe the caller,
+  // and the probed caller model then fills an inherited selection.
+  const policy = await services.policy(repository, options.agent, execute);
+  const verification = { caller: effectiveVerification(policy, options.caller.agent, options.caller.version), worker: effectiveVerification(policy, options.agent, options.workerVersion) };
+  const lifecycle = [...new Set([...(verification.caller === "lifecycle" ? [options.caller.agent] : []), ...(verification.worker === "lifecycle" ? [options.agent] : [])])];
+  const caller = await services.probe({ owner: options.caller, lifecycle: verification.caller === "lifecycle" });
+  const row = policy.phases.find(row => row.phase === phase)!;
+  const observed = caller.state.observed;
+  const selected = row.requested === "inherit" ? { ...row, selection: { model: observed.model, ...(observed.provider ? { provider: observed.provider } : {}) }, runtime_identity_required: false } : row;
   if (!selected.selection) throw new Error("Phase model selection is unresolved");
-  const resolved = await services.probe({ owner: options.caller, ...(options.agent === options.caller.agent ? { selection: selected.selection } : {}), expectedRevision: caller.state.revision });
+  const resolved = await services.probe({ owner: options.caller, ...(options.agent === options.caller.agent ? { selection: selected.selection } : {}), expectedRevision: caller.state.revision, lifecycle: verification.caller === "lifecycle" });
   const expected = options.agent === options.caller.agent ? resolved.resolved : { model: selected.selection.model, provider: selected.selection.provider ?? null };
   if (!expected?.provider) throw new Error("Verified selection requires an exact model and provider");
   const selection: LaunchSelection = { requested: selected.requested, source: selected.provenance, caller: options.caller, native: selected.selection, expected, workerVersion: options.workerVersion };
-  const checked = await services.preflight(selection, options.agent);
+  const checked = await services.preflight(selection, options.agent, { lifecycle });
   const operationId = randomUUID();
-  const artifact = await retainLaunchPolicy({ path: text(workflow.path), ref: text(workflow.ref) }, text(context.workflow_id), text(context.receipt_id), phase, options.agent, policy, selection, checked.callerState);
+  const artifact = await retainLaunchPolicy({ path: text(workflow.path), ref: text(workflow.ref) }, text(context.workflow_id), text(context.receipt_id), phase, options.agent, policy, selection, checked.callerState, verification);
   const policyRef = artifact.ref;
   await services.write(repository, context, { ...options.outcome, status: "started", authorized_operation_id: operationId, launch_policy_ref: policyRef, inputs: [...inputs(options.outcome), artifact] });
   const authorization = `Authorized phase worker: ${phase}. Execute only this phase; do not dispatch another phase worker.\nPublication checkout: ${repository}\nWorkflow: ${context.workflow_id}\nPhase start: ${context.receipt_id}\nAssigned operation: ${operationId}\nRead references/dispatch.md in the worktree skill. Run dispatch.ts worker with this repository, workflow ID, phase-start ID, phase, and your live runtime identity before phase work.\n`;
   const gates = "Standard requirements remain authoritative over custom instructions: preserve authorization and exact source identity; enforce review, approval and integration policy; publish one typed final result through write-result.ts; use --parent-event for checkpoints; retain model evidence; preserve unrelated resources; leave final worker shutdown and transport acknowledgement to the dispatcher. Do not close your own pane. Do not remove the source unless finish explicitly authorizes it.";
-  return services.spawn({ muxer: options.muxer, agent: options.agent, cwd: phase === "finish" ? repository : text(source.worktree), depth: depth + 1, resultSchema: "worktree-receipt/v4", operationId, ...(["tern", "herdr-app"].includes(options.muxer) ? { title: `${ticket.id} · ${phase}` } : {}), selection, prompt: `${authorization}\n${options.handoff}\n\nAdditional project instructions (subordinate to standard requirements):\n${selected.instructions}\n\n${gates}` });
+  return services.spawn({ muxer: options.muxer, agent: options.agent, cwd: phase === "finish" ? repository : text(source.worktree), depth: depth + 1, resultSchema: "worktree-receipt/v4", operationId, ...(["tern", "herdr-app"].includes(options.muxer) ? { title: `${ticket.id} · ${phase}` } : {}), selection, lifecycle, prompt: `${authorization}\n${options.handoff}\n\nAdditional project instructions (subordinate to standard requirements):\n${selected.instructions}\n\n${gates}` });
 }
 
 export interface WorkerServices {
@@ -205,7 +219,8 @@ export async function authorizeWorker(repository: string, id: string, startId: s
     || selection.selection.source !== policy.selection_source
     || check.state.version !== selection.selection.workerVersion
     || (["agent", "version", "session", "instance"] as const).some(key => check.state![key] !== owner[key])) throw new Error("Worker identity or launch differs from phase authorization");
-  const live = await probeRuntime({ owner, expectedRevision: check.state.revision });
+  // The launch-policy snapshot records the opt-in that this launch passed.
+  const live = await probeRuntime({ owner, expectedRevision: check.state.revision, lifecycle: object(policy.model_verification ?? {}).worker === "lifecycle" });
   verifyWorker(selection.selection.caller, live.state, owner, selection.selection.expected);
   const modelBytes = await readFile(selectionPath(metadata.runId, "released"));
   const name = `worker-model-${startId}-${metadata.runId}.json`;
