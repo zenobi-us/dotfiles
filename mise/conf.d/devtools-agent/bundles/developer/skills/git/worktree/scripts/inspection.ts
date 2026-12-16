@@ -12,6 +12,8 @@ import { receiptEvent, receiptPhase } from "./recovery";
 import { verifyIntegration } from "./integration";
 import { strictReceipt } from "./contract-identity";
 import { isSquashRecoveryApproval } from "./squash-recovery";
+import { readPhaseArtifact } from "./phase-evidence";
+import { validateRecord } from "../../../../../agent-core/skills/muxer-subagents/scripts/records";
 
 export async function inspectWorkflow(context: SharedAgentContext, ticket: TicketRecord, workflow: TicketWorkflow, exec: Exec): Promise<WorkflowInspection> {
   const inspection: WorkflowInspection = {
@@ -54,6 +56,25 @@ export async function inspectWorkflow(context: SharedAgentContext, ticket: Ticke
       else if (resources.shutdown === "confirmed" && ["completed", "failed", "cancelled"].includes(String(signal.state))) observation.state = "inactive";
       if (inspection.ownership !== "active") inspection.ownership = observation.state;
     } catch (error) { observation.error = message(error); }
+  }
+  if (!worker && latest?.fields.result_missing === true && latest.fields.worker_shutdown_ref) {
+    try {
+      const target = await resolveContextRecord(context, { kind: "workflow", id: workflowId });
+      const shutdown = await readPhaseArtifact(latest.fields, "worker_shutdown_ref", target);
+      validateRecord(shutdown, "muxer-resources", String(shutdown.runId));
+      const start = currentReceipts.find(receipt => receiptEvent(receipt) === "phase-start" && receiptPhase(receipt) === receiptPhase(latest) && receipt.fields.attempt === latest.fields.attempt);
+      if (!start?.fields.authorized_operation_id) throw new Error("Missing-result closure has no authorized phase start");
+      const router = fileURLToPath(new URL("../../../../../agent-core/skills/muxer-subagents/scripts/router.ts", import.meta.url));
+      const evidence = record(JSON.parse(await run(exec, router, ["read", String(shutdown.runId)])));
+      const manifest = record(evidence.manifest), signal = record(evidence.signal), resources = record(evidence.resources);
+      if (manifest.runId !== shutdown.runId || manifest.operationId !== start.fields.authorized_operation_id || manifest.agent !== start.fields.agent) throw new Error("Shutdown run differs from its authorized phase start");
+      const state = resources.shutdown === "pending" || ["starting", "running", "blocked"].includes(String(signal.state)) ? "active"
+        : resources.shutdown === "confirmed" && ["completed", "failed", "cancelled"].includes(String(signal.state)) ? "inactive" : "unknown";
+      inspection.worker = { runId: String(shutdown.runId), state };
+      if (inspection.ownership !== "active") inspection.ownership = state;
+    } catch (error) {
+      inspection.worker = { runId: "", state: "unknown", error: message(error) };
+    }
   }
   const sourcePath = latest?.workspacePath ?? (candidates.length === 1 ? candidates[0]!.path : undefined);
   if (sourcePath) {
@@ -185,7 +206,9 @@ async function inspectFinish(context: SharedAgentContext, ticket: TicketRecord, 
       mapping[key] = value;
     }
     const reviewRef = field("review_receipt");
-    const review = workflow.receipts.find(receipt => receipt.id === reviewRef || receipt.ref === reviewRef);
+    const referencedReview = workflow.receipts.find(receipt => receipt.id === reviewRef || receipt.ref === reviewRef);
+    const review = referencedReview && receiptEvent(referencedReview) === "phase-complete" && referencedReview.status === "completed" && referencedReview.fields.result_missing !== true
+      ? byId.get(referencedReview.parentReceipt ?? "") : referencedReview;
     if (!review || receiptPhase(review) !== "review" || review.status !== "completed" || review.fields.result_missing === true || review.verdict !== "SUCCESS" || review.sourceCommit !== mapping.reviewed_source_commit || review.sourceTree !== mapping.reviewed_source_tree || review.sourceCommit !== finish.sourceCommit || review.sourceTree !== finish.sourceTree || !inspection.artifacts.some(artifact => artifact.receiptId === review.id && artifact.state === "readable" && artifact.matchesSource)) throw new Error("Finish mapping has no usable successful review for its exact source.");
     if (receiptEvent(review) === "phase-result" && !chain.some(receipt => receiptPhase(receipt) === "review" && receiptEvent(receipt) === "phase-complete" && receipt.parentReceipt === review.id && receipt.status === "completed")) throw new Error("The successful review child has no validated parent completion in the finish chain.");
     const parents = (await run(exec, "git", ["-C", context.repositoryRoot, "show", "-s", "--format=%P", mapping.merged_commit!])).trim().split(/\s+/);
