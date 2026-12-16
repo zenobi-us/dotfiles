@@ -101,3 +101,8 @@ The old FAILURE verdict remains historical against source 15278697b6be673c6b3e29
 ## Independent review accepted
 
 [review-0019](../events/review-0019.yaml) produced [review-result-72b26fc5-cbc8-4bea-a8fd-90fdf97fac9d](../events/review-result-72b26fc5-cbc8-4bea-a8fd-90fdf97fac9d.yaml). [review-complete-0020](../events/review-complete-0020.yaml) accepts the current-source SUCCESS and confirmed worker shutdown. Both axes have no findings. [Full review](../artifacts/reviews/review-review-0019.md). The reviewer passed 228 scoped tests and typecheck; the dispatcher passed 130 scoped tests. All checksum-bound artifacts matched. No source changes or integration occurred.
+
+
+## Finish dispatcher closure
+
+[finish-complete-0022](../events/finish-complete-0022.yaml) accepts the blocked finish result, not integration. The dispatcher verified all 14 checksum-bound artifacts, unchanged source, and the preserved window.luau hash. Finish-worker shutdown is confirmed and delivery acknowledged. Integration preparation reported four content conflicts and observed divergent master histories. No integration candidate, product push, ticket completion, or source cleanup occurred. The current SUCCESS review remains source-bound; recovery requires an independently reviewed resolved candidate and publication reconciliation.

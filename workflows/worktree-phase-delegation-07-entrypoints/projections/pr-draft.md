@@ -97,3 +97,8 @@ No finding remains open in this fix. Obtain a new independent review of the exac
 ## Current independent review
 
 [review-complete-0020](../events/review-complete-0020.yaml) accepts [SUCCESS](../artifacts/reviews/review-review-0019.md) for source `2ce38ec4924bd3d130212d78b3182dfbd656cae5`, tree `611572442865413ff2c6f68295f7d25ac4e55297`. Standards: no findings. Spec: no findings. The reviewer passed 228 scoped tests and agent-core typecheck. The dispatcher independently passed 130 scoped tests, verified all 19 checksum-bound result artifacts, acknowledged delivery, and confirmed worker shutdown. Prior native evidence was checked, not rerun. Source remains unchanged; no merge, push, ticket completion, or source removal occurred.
+
+
+## Finish dispatcher closure
+
+[finish-complete-0022](../events/finish-complete-0022.yaml) records blocked integration preparation, validated evidence and confirmed worker shutdown. The reviewed source remains unchanged and preserved. No integration, push, ticket completion, or source removal occurred. Resolve product conflicts in an independently reviewed candidate and reconcile divergent master histories before retrying finish.
