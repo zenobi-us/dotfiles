@@ -1,4 +1,5 @@
 local actions = require("./worktree-actions")
+local launcher = require("./launcher-model")
 local function fixture(main)
     local state = { closed = {}, moved = {}, created = {}, focused = nil, prompt = nil, removal = nil, getChanges = 0 }
     local source = { key = "0:/repo.feature", path = "/repo.feature", branch = "feature", common = "0:/repo/.git", main = main,
@@ -11,9 +12,24 @@ local function fixture(main)
         [2] = { pane = 2, cwd = "/repo.feature/src", tab = 11, kind = "terminal" },
     }
     local sessions = { { id = 1, name = "Dev", host = 0 }, { id = 2, name = "Review", host = 0 }, { id = 3, name = "Remote", host = 1 } }
-    local api = { ui = {}, plugin = { id = "worktree-sidebar-demo" } }
+    local encoded, serial = {}, 0
+    local api = { ui = {}, plugin = { id = "worktree-sidebar-demo" }, now = function() return 1 end, json = {
+        array = function(value) return value end,
+        encode = function(value) serial += 1; local key = tostring(serial); encoded[key] = value; return key end,
+        decode = function(value) return encoded[value] end,
+    } }
     function api.ui.el(tag, props, children) return { k = "el", p = props, c = children } end
-    local cx = { session = {}, sessions = {}, agents = {}, layout = {}, canvas = {}, hosts = {} }
+    local cx = { session = {}, sessions = {}, agents = {}, layout = {}, canvas = {}, hosts = {}, git = {} }
+    function cx.session:focused() return 1 end
+    function cx.session:event(_pane, ev) state.configuration = api.json.decode(ev.value) end
+    function cx.session:surface(id, _options)
+        return if infos[id] and id == 90 then { surface = { role = "plugin.worktree-sidebar-demo.launcher" } } else nil
+    end
+    function cx:new_block(_kind, _args, _how) infos[90] = { pane = 90 }; return 90 end
+    function cx.layout:float(_pane, _over, _corner, _options) return true end
+    function cx.git:branches(_path) return { next = function(_self, fn) fn({ { name = "main" }, { name = "unopened" }, { name = "origin/remote", remote = "origin" } }, nil, cx) end } end
+    function cx.git:open(path, _options) state.browsed = path; return { next = function(_self, fn) fn(91, nil, cx) end } end
+    function cx:pick(spec) state.pickSpec = spec; return { next = function(_self, fn) state.pick = fn end } end
     function cx.session:pane(id) return infos[id] end
     function cx.session:panes() local result = {}; for _, info in infos do table.insert(result, info) end; return result end
     function cx.session:read(id) return { dirty = infos[id].dirty } end
@@ -33,7 +49,7 @@ local function fixture(main)
     end
     function cx.layout:name_tab(id, name) state.tabName = name end
     function cx:toast(level, text, detail) state.toast = { level = level, text = text, detail = detail } end
-    function cx:prompt(spec) state.promptSpec = spec; return { next = function(_self, fn) state.prompt = fn end } end
+    function cx:prompt(_spec) error("Launcher must not use a branch prompt") end
     local all = { source }
     local controller = actions.new(api, {
         get = function(key) return if key == source.key then source else nil end,
@@ -45,9 +61,15 @@ local function fixture(main)
             done({ source = { main = true }, items = { { root = source.path, branch = "main" }, { root = "/repo.other", branch = "other" } } }, nil, cx)
         end,
         open = function(_self, _source, path, done) done({ root = path, branch = "other" }, nil, cx) end,
-        create = function(_self, _source, name, done) state.branch = name; done({ root = "/custom/new", branch = name }, nil, cx) end,
+        create = function(_self, _source, name, done, base) state.branch, state.base = name, base; done({ root = "/custom/new", branch = name }, nil, cx) end,
+        checkout = function(_self, _source, name, done) state.checkout = name; done({ root = "/custom/existing", branch = name }, nil, cx) end,
         remove = function(_self, _source, done, guard) state.removal = { done = done, guard = guard } end,
     }
+    function state.link(act, data, pane)
+        local request = controller.request
+        return controller:link({ pane = pane or request.launcher, url = "worktree-launcher://" .. request.token .. "/" .. act .. "/" .. launcher.encode(api.json.encode(data or {})) }, cx)
+    end
+    function state.choose(query, selected) return state.link("choose", { query = query, selected = selected or 1, base = controller.request.base }) end
     local function event(act, value) return controller:handle({ act = act, value = value }, cx) end
     return controller, source, cx, state, event, infos, sessions, all
 end
@@ -62,7 +84,7 @@ assert(menu["Move to session…"] and menu["Open worktree…"] and menu["Create 
 assert(menu["Remove worktree…"].disabled == true and menu["Remove worktree…"].danger == false, "Blocked removal must be grey, disabled, and have no reason tooltip")
 source.main = false
 menu = labels(controller:menu(source))
-assert(not menu["Open worktree…"] and not menu["Create worktree…"] and menu["Remove worktree…"].disabled == false and menu["Remove worktree…"].danger == true)
+assert(menu["Open worktree…"] and menu["Create worktree…"] and menu["Remove worktree…"].disabled == false and menu["Remove worktree…"].danger == true)
 source.status = "Dirty"
 assert(labels(controller:menu(source))["Remove worktree…"].disabled == true and labels(controller:menu(source))["Remove worktree…"].danger == false)
 source.status = "Clean"
@@ -130,20 +152,20 @@ event("worktree-confirm")
 assert(not state.removal and string.find(controller.request.notice, "New panes", 1, true), "New worktree panes must not be silently removed")
 controller, source, cx, state, event, infos, sessions, all = fixture(true)
 event("worktree-open", source.key)
-assert(#controller.request.choices == 1 and controller.request.choices[1].root == "/repo.other")
-event("worktree-open-path", "/not-offered")
-assert(#state.created == 0, "Open must reject stale or invented choices")
-event("worktree-open-path", "/repo.other")
+assert(#controller.request.choices == 2 and controller.request.choices[2].root == "/repo.other")
+state.choose("does-not-exist")
+assert(#state.created == 0, "Open must reject missing choices")
+state.choose("other")
 assert(#state.created == 1 and state.created[1].cwd == "/repo.other" and state.host == 0, "Opening a checkout must create a real session on its host")
 event("worktree-create", source.key)
-state.prompt(nil, nil, cx)
-assert(not state.branch and not controller.request, "Cancelling branch entry must not create a checkout")
+state.link("cancel")
+assert(not state.branch and not controller.request, "Cancelling the launcher must not create a checkout")
 event("worktree-create", source.key)
-state.prompt("feature/new", nil, cx)
+state.choose("feature/new")
 assert(state.branch == "feature/new" and state.created[#state.created].cwd == "/custom/new")
 table.insert(all, { host = 0, path = "/repo.other", panes = { { id = 50, sessionId = 2 } } })
 event("worktree-open", source.key)
-event("worktree-open-path", "/repo.other")
+state.choose("other")
 assert(state.focused == 50 and state.session == 2 and #state.created == 2, "Already-open checkouts must be focused rather than duplicated")
 controller, source, cx, state, event, infos = fixture(false)
 local paneMenu = labels(controller:menu(source, source.panes[2]))
@@ -159,10 +181,10 @@ event("worktree-move-to", "2")
 assert(#state.moved == 1 and state.moved[1].id == 2, "A pane context menu must move only that pane")
 controller, source, cx, state, event = fixture(false)
 event("worktree-pane-open", "2")
-event("worktree-open-path", "/repo.other")
+state.choose("other")
 assert(#state.created == 1, "Session context menus must open linked worktrees")
 event("worktree-pane-create", "2")
-state.prompt("feature/child", nil, cx)
+state.choose("feature/child")
 assert(state.branch == "feature/child", "Session context menus must create worktrees")
 event("worktree-pane-close", "999")
 assert(state.toast.text == "Pane is no longer available")
@@ -171,10 +193,10 @@ local remote = { key = "remote", worktrees = { source } }
 local remoteMenu = labels(controller:repositoryMenu(remote, false))
 assert(remoteMenu.Collapse and remoteMenu["Open worktree…"] and remoteMenu["Create worktree…"])
 event("worktree-repo-open", source.key)
-event("worktree-open-path", "/repo.other")
+state.choose("other")
 assert(#state.created == 1, "Remote context menus must open a checkout even when its main worktree has no panes")
 event("worktree-repo-create", source.key)
-state.prompt("feature/remote", nil, cx)
+state.choose("feature/remote")
 assert(state.branch == "feature/remote")
 local same = table.clone(source)
 same.key, same.path = "0:/repo.other", "/repo.other"
@@ -186,4 +208,48 @@ for _, item in controller:repositoryMenu(remote, true) do
     if type(item) == "table" and string.sub(item.id, 1, 19) == "worktree-repo-open=" then opens += 1 end
 end
 assert(opens == 2 and labels(controller:repositoryMenu(remote, true)).Expand, "Remote menus must distinguish clones without repeating each linked worktree")
+controller, source, cx, state, event = fixture(false)
+event("worktree-create", source.key)
+state.choose("unopened")
+assert(state.checkout == "unopened" and not state.branch and state.created[1].cwd == "/custom/existing", "Existing branches need a checkout, not branch creation")
+event("worktree-create", source.key)
+state.choose("remote")
+assert(state.checkout == "origin/remote" and not state.branch, "Remote branches must retain their remote identity")
+event("worktree-repo-create", source.key)
+state.link("base")
+state.pick({ revision = "main" }, nil, cx)
+state.choose("fix/new")
+assert(state.base == "main", "Creation must use the base selected in Tern's native picker")
+event("worktree-create", source.key)
+state.choose("forged", 1)
+assert(state.branch == "forged")
+event("worktree-create", source.key)
+state.link("browse")
+assert(state.browsed == source.path and not controller.request, "Browse must open the native Git block and close the launcher")
+event("worktree-create", source.key)
+local oldBranch = state.branch
+state.link("choose", { query = "other-name", selected = 1 }, 999)
+assert(state.branch == oldBranch, "Links outside the owned launcher must not create worktrees")
+controller, source, cx, state, event = fixture(false)
+event("worktree-create", source.key)
+local createSession = cx.sessions.create
+function cx.sessions:create(_spec) error("session refused") end
+state.choose("fix/retry")
+assert(controller.request.opened and controller.request.notice:find("Checkout exists", 1, true), "Session failure must preserve the checkout")
+local createdBranch = state.branch
+controller.ops.create = function() error("A session retry must not create the checkout again") end
+cx.sessions.create = createSession
+state.choose("fix/retry")
+assert(not controller.request and state.branch == createdBranch and state.created[1].cwd == "/custom/new")
+controller, source, cx, state, event, infos = fixture(false)
+local listed
+controller.ops.list = function(_self, _source, callback) listed = callback end
+event("worktree-create", source.key)
+state.link("cancel")
+assert(not controller.request and not infos[90] and not state.branch, "Loading cancellation must close the launcher without a mutation")
+listed(nil, "late error", cx)
+assert(not controller.request, "Cancelled discovery must not restore an old launcher")
+infos[90] = { pane = 90 }
+controller:link({ pane = 90, url = "worktree-launcher://old/ready/7b7d" }, cx)
+assert(not infos[90] and infos[1], "A reloaded launcher must close its stale block, not the user's terminal")
 print("Passed context menu visibility, grouped moves, close confirmation/cancellation, locks, changed panes, safe removal, native buffers, failures, open/create, and session reuse")

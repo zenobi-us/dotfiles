@@ -9,7 +9,8 @@ export type Operations = {
     api: typeof(tern), busy: { [string]: boolean },
     list: (self: Operations, source: Worktree, done: ListDone) -> (),
     open: (self: Operations, source: Worktree, path: string, done: Done) -> (),
-    create: (self: Operations, source: Worktree, branch: string, done: Done) -> (),
+    create: (self: Operations, source: Worktree, branch: string, done: Done, base: string?) -> (),
+    checkout: (self: Operations, source: Worktree, branch: string, done: Done, localName: string?) -> (),
     remove: (self: Operations, source: Worktree, done: Done, guard: (WindowCx?) -> string?) -> (),
 }
 
@@ -86,7 +87,7 @@ local function open(self: Operations, source: Worktree, path: string, done: Done
     end)
 end
 
-local function create(self: Operations, source: Worktree, branch: string, done: Done)
+local function create(self: Operations, source: Worktree, branch: string, done: Done, base: string?)
     branch = trim(branch)
     if branch == "" then done(nil, "Enter a branch name", nil); return end
     if string.sub(branch, 1, 1) == "-" then done(nil, "Branch names cannot start with '-'", nil); return end
@@ -97,7 +98,7 @@ local function create(self: Operations, source: Worktree, branch: string, done: 
         run(self, { "git", "check-ref-format", "--branch", branch }, snapshot.source.root, false, function(validated, fresh)
             if validated.status ~= 0 then finish(nil, failure(validated), fresh); return end
             if trim(validated.stdout) ~= branch then finish(nil, "Enter a literal branch name", fresh); return end
-            run(self, { "wt", "switch", "--create", "--base=@", "--no-cd", "--format=json", branch }, snapshot.source.root, true, function(result, latest)
+            run(self, { "wt", "switch", "--create", "--base=" .. (base or "@"), "--no-cd", "--format=json", branch }, snapshot.source.root, true, function(result, latest)
                 if result.status ~= 0 then finish(nil, failure(result) .. "\nA checkout may already exist; use Open worktree to inspect it.", latest); return end
                 self:list(source, function(updated, listError, current)
                     if not updated then finish(nil, listError, current); return end
@@ -106,6 +107,27 @@ local function create(self: Operations, source: Worktree, branch: string, done: 
                     end
                     finish(nil, "Worktrunk completed but the new checkout was not listed", current)
                 end)
+            end)
+        end)
+    end)
+end
+
+local function checkout(self: Operations, source: Worktree, branch: string, done: Done, localName: string?)
+    local finish = begin(self, source, done)
+    if not finish then return end
+    self:list(source, function(snapshot, err, cx)
+        if not snapshot then finish(nil, err, cx); return end
+        for _, item in snapshot.items do
+            if item.branch == (localName or branch) then finish(item, nil, cx); return end
+        end
+        run(self, { "wt", "switch", "--no-cd", "--format=json", branch }, snapshot.source.root, true, function(result, fresh)
+            if result.status ~= 0 then finish(nil, failure(result), fresh); return end
+            self:list(source, function(updated, listError, current)
+                if not updated then finish(nil, listError, current); return end
+                for _, item in updated.items do
+                    if item.branch == (localName or branch) then finish(item, nil, current); return end
+                end
+                finish(nil, "Worktrunk completed but the checkout was not listed. Use Open worktree to inspect it.", current)
             end)
         end)
     end)
@@ -134,5 +156,5 @@ local function remove(self: Operations, source: Worktree, done: Done, guard: (Wi
 end
 
 return { new = function(api: typeof(tern)): Operations
-    return { api = api, busy = {}, list = list, open = open, create = create, remove = remove }
+    return { api = api, busy = {}, list = list, open = open, create = create, checkout = checkout, remove = remove }
 end }

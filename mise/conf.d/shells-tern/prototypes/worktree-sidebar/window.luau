@@ -286,6 +286,8 @@ local function refreshData(cx: WindowCx, owned: { [number]: boolean })
     nextDataAt = tern.now() + 1000
     local panes = cx.session:panes()
     local ignored = table.clone(owned)
+    local request = worktreeActions.request
+    if request and request.launcher then ignored[request.launcher] = true end
     for _, pane in panes do
         if not isContent(cx, pane.pane, owned) then ignored[pane.pane] = true end
     end
@@ -461,6 +463,8 @@ local function toggle(cx: WindowCx)
     end
     tern.chrome.refresh()
 end
+
+tern.route.link(function(link, cx) return worktreeActions:link(link, cx) end)
 
 tern.on("canvas_action", function(ev, cx)
     if ev.owner ~= tern.plugin.id then return false end

@@ -1,29 +1,30 @@
 --!strict
 local model = require("./model")
 local operations = require("./worktree-ops")
+local launcher = require("./launcher-model")
 type Worktree = model.Worktree
 type Pane = model.Pane
 type Checkout = model.Checkout
 export type Hooks = { get: (string) -> Worktree?, all: () -> { Worktree }, changed: (boolean) -> () }
-type Request = { kind: string, source: Worktree, paneId: number?, choices: { Checkout }, sessions: { ManagedSession }, notice: string?, busy: boolean }
+type Request = { kind: string, source: Worktree, paneId: number?, choices: { Checkout }, sessions: { ManagedSession }, notice: string?, busy: boolean,
+    launcher: number?, token: string?, branches: { launcher.Branch }?, base: string?, returnPane: number?, opened: Checkout?, loading: boolean? }
 export type Controller = {
     api: typeof(tern), hooks: Hooks, ops: operations.Operations, request: Request?,
     menu: (self: Controller, source: Worktree, pane: Pane?) -> { any },
     repositoryMenu: (self: Controller, source: model.Repo, folded: boolean) -> { any },
     view: (self: Controller, source: Worktree) -> Node?,
     handle: (self: Controller, ev: CanvasAction, cx: WindowCx) -> boolean,
+    link: (self: Controller, link: LinkRequest, cx: WindowCx) -> RouteDecision?,
 }
 
 local function menu(_self: Controller, source: Worktree, pane: Pane?): { any }
     local prefix = if pane then "worktree-pane-" else "worktree-"
     local target = if pane then tostring(pane.id) else source.key
     local items: { any } = { { id = prefix .. "move=" .. target, label = "Move to session…" } }
-    if source.main == true or pane then
-        local reason = if not source.localHost then "Git operations are unavailable on this host"
-            elseif not source.common then "Git metadata is unavailable" else nil
-        table.insert(items, { id = prefix .. "open=" .. target, label = "Open worktree…", disabled = reason })
-        table.insert(items, { id = prefix .. "create=" .. target, label = "Create worktree…", disabled = reason })
-    end
+    local reason = if not source.localHost then "Git operations are unavailable on this host"
+        elseif not source.common then "Git metadata is unavailable" else nil
+    table.insert(items, { id = prefix .. "open=" .. target, label = "Open worktree…", disabled = reason })
+    table.insert(items, { id = prefix .. "create=" .. target, label = "Create worktree…", disabled = reason })
     table.insert(items, "-")
     table.insert(items, { id = prefix .. "close=" .. target, label = "Close…", danger = true })
     local disabled = not source.localHost or source.main ~= false or not source.common or source.status ~= "Clean"
@@ -63,7 +64,7 @@ end
 
 local function view(self: Controller, source: Worktree): Node?
     local request = self.request
-    if not request or request.source.key ~= source.key then return nil end
+    if not request or request.launcher or request.source.key ~= source.key then return nil end
     local ui = self.api.ui
     local children: { Node } = {}
     local function line(value: string)
@@ -76,11 +77,8 @@ local function view(self: Controller, source: Worktree): Node?
     if request.kind == "move" then
         line("Move " .. #request.source.panes .. " panes to session")
         for _, session in request.sessions do button("session-" .. session.id, session.name .. " · " .. session.id, "worktree-move-to=" .. session.id) end
-    elseif request.kind == "open" then
-        line(if request.busy then "Loading worktrees…" else "Open worktree")
-        for _, item in request.choices do button(item.root, (item.branch or item.root) .. " · " .. item.root, "worktree-open-path=" .. item.root) end
-    elseif request.kind == "create" then
-        line(if request.busy then "Creating worktree…" else "Enter a branch name in the prompt")
+    elseif request.kind == "open" or request.kind == "create" then
+        line("Opening worktree launcher…")
     elseif request.kind == "close" or request.kind == "remove" then
         line(if request.kind == "close" then "Close " .. #request.source.panes .. " panes?" else "Remove " .. source.branch .. "?")
         line(source.path)
@@ -146,15 +144,42 @@ local function opened(self: Controller, source: Worktree, checkout: Checkout, cx
     cx.sessions:create({ name = checkout.branch or "Worktree", cwd = checkout.root })
 end
 
+
+local function paint(self: Controller, request: Request, cx: WindowCx)
+    if not request.launcher or not cx.session:pane(request.launcher) then return end
+    cx.session:event(request.launcher, { ev = "action", id = "main", act = "configure", value = self.api.json.encode({
+        source = request.source.hostName .. " · " .. request.source.path,
+        checkouts = self.api.json.array(request.choices), branches = self.api.json.array(request.branches or {}),
+        busy = request.busy, loading = request.loading, retry = request.opened ~= nil, notice = request.notice, existingOnly = request.kind == "open", base = request.base,
+    }) })
+end
+
+local function dismiss(self: Controller, request: Request, cx: WindowCx)
+    self.request = nil
+    if request.launcher and cx.session:pane(request.launcher) then cx.layout:close(request.launcher) end
+    if request.returnPane and cx.session:pane(request.returnPane) then cx.layout:focus(request.returnPane) end
+end
 local function result(self: Controller, request: Request, checkout: Checkout?, err: string?, cx: WindowCx?)
     self.hooks.changed(true)
     if err then
         if self.request == request then request.busy, request.notice = false, err end
+        if cx then paint(self, request, cx) end
         if cx then cx:toast("error", "Worktree action failed", err) end
         return
     end
+    if checkout and cx then
+        local ok, failure = pcall(function(): boolean
+            opened(self, request.source, checkout, cx)
+            return true
+        end)
+        if not ok then
+            request.busy, request.opened, request.notice = false, checkout, "Checkout exists. Retry opening its session: " .. tostring(failure)
+            paint(self, request, cx)
+            return
+        end
+    end
     self.request = nil
-    if checkout and cx then opened(self, request.source, checkout, cx) end
+    if request.launcher and cx and cx.session:pane(request.launcher) then cx.layout:close(request.launcher) end
 end
 
 local function move(self: Controller, request: Request, destination: number, cx: WindowCx)
@@ -190,6 +215,86 @@ local function move(self: Controller, request: Request, destination: number, cx:
     self.request = nil
 end
 
+
+local sequence = 0
+local function launch(self: Controller, request: Request, cx: WindowCx)
+    request.returnPane = cx.session:focused()
+    sequence += 1
+    local token = tostring(sequence) .. "-" .. tostring(self.api.now())
+    request.token = token
+    request.busy, request.loading = true, true
+    local pane = cx:new_block(self.api.plugin.id .. ".launcher", { token }, "beside")
+    if not pane then request.busy, request.notice = false, "The worktree launcher block is unavailable"; return end
+    request.launcher = pane
+    if request.returnPane then cx.layout:float(pane, request.returnPane, "tr", { focus = true, size = { 90, 30 } }) end
+    cx.layout:focus(pane)
+    self.ops:list(request.source, function(snapshot, err, fresh)
+        if self.request ~= request then return end
+        if not snapshot or not fresh then
+            request.busy, request.loading, request.notice = false, false, err or "Window context is no longer available"
+            if fresh then paint(self, request, fresh) end
+            return
+        end
+        request.choices = snapshot.items
+        fresh.git:branches(request.source.path):next(function(branches, branchError, latest)
+            if self.request ~= request then return end
+            request.busy, request.loading, request.notice = false, false, branchError
+            request.branches = branches or {}
+            if latest then paint(self, request, latest) end
+        end)
+    end)
+end
+
+local function link(self: Controller, value: LinkRequest, cx: WindowCx): RouteDecision?
+    local token, act, payload = string.match(value.url, "^worktree%-launcher://([^/]+)/([^/]+)/(%x*)$")
+    if not token then return nil end
+    local request = self.request
+    if not request or request.token ~= token or request.launcher ~= value.pane then
+        if act == "ready" and value.pane and (not request or request.launcher ~= value.pane) then
+            local surface = cx.session:surface(value.pane, { nodes = 1 })
+            if type(surface) == "table" and surface.surface.role == "plugin." .. self.api.plugin.id .. ".launcher" then cx.layout:close(value.pane) end
+        end
+        return { handled = true }
+    end
+    if act == "ready" then paint(self, request, cx)
+    elseif act == "cancel" and request.loading then dismiss(self, request, cx)
+    elseif not request.busy then
+        if act == "cancel" then dismiss(self, request, cx)
+        elseif act == "base" then
+            local items: { PickItem } = {
+                { label = "Current checkout HEAD", detail = request.source.path, revision = "@" },
+                { label = "Repository default branch", revision = "^" },
+            }
+            local branches: { launcher.Branch } = request.branches or {}
+            for _, branch in branches do table.insert(items, { label = branch.name, revision = branch.name }) end
+            cx:pick({ items = items, placeholder = "Choose base branch", icon = "branch" }):next(function(item, _err, fresh)
+                if self.request ~= request or not fresh then return end
+                if item then request.base = item.revision end
+                paint(self, request, fresh)
+            end)
+        elseif act == "browse" then
+            cx.git:open(request.source.path, { how = "beside" }):next(function(_pane, err, fresh)
+                if self.request ~= request or not fresh then return end
+                if err then request.notice = err; paint(self, request, fresh)
+                else dismiss(self, request, fresh); if _pane then fresh.layout:focus(_pane) end end
+            end)
+        elseif act == "choose" and payload then
+            local data = self.api.json.decode(launcher.decode(payload))
+            local choice = launcher.choices(request.choices, request.branches or {}, data.query, request.kind == "open")[data.selected]
+            if not choice and not request.opened then return { handled = true } end
+            request.busy, request.notice = true, nil
+            paint(self, request, cx)
+            local function done(checkout: Checkout?, err: string?, fresh: WindowCx?)
+                result(self, request, checkout, err, fresh)
+            end
+            if request.opened then done(request.opened, nil, cx)
+            elseif choice and choice.kind == "open" and choice.path then self.ops:open(request.source, choice.path, done)
+            elseif choice and choice.kind == "checkout" then self.ops:checkout(request.source, choice.name, done, choice.localName)
+            elseif choice then self.ops:create(request.source, choice.name, done, request.base) end
+        end
+    end
+    return { handled = true }
+end
 local function handle(self: Controller, ev: CanvasAction, cx: WindowCx): boolean
     if string.sub(ev.act, 1, 9) ~= "worktree-" then return false end
     if ev.act == "worktree-cancel" then
@@ -197,16 +302,6 @@ local function handle(self: Controller, ev: CanvasAction, cx: WindowCx): boolean
     elseif ev.act == "worktree-move-to" and ev.value then
         local request, destination = self.request, tonumber(ev.value)
         if request and request.kind == "move" and destination then move(self, request, destination, cx) end
-    elseif ev.act == "worktree-open-path" and ev.value then
-        local request = self.request
-        if request and request.kind == "open" and not request.busy then
-            local offered = false
-            for _, item in request.choices do if item.root == ev.value then offered = true; break end end
-            if offered then
-                request.busy = true
-                self.ops:open(request.source, ev.value, function(checkout, err, fresh) result(self, request, checkout, err, fresh) end)
-            end
-        end
     elseif ev.act == "worktree-confirm" then
         local request = self.request
         if request and not request.busy and (request.kind == "close" or request.kind == "remove") then
@@ -250,8 +345,9 @@ local function handle(self: Controller, ev: CanvasAction, cx: WindowCx): boolean
         else source = self.hooks.get(ev.value) end
         if not source then cx:toast("error", if fromPane then "Pane is no longer available" else "Worktree is no longer available"); return true end
         if self.request and self.request.busy then cx:toast("info", "A worktree action is already running"); return true end
+        if self.request and self.request.launcher then dismiss(self, self.request, cx) end
         if kind == "open" or kind == "create" then
-            if not fromPane and not fromRepo and source.main ~= true then return true end
+            if not source.localHost or not source.common then return true end
         elseif kind == "remove" then
             if source.main ~= false or not source.localHost then return true end
         end
@@ -265,27 +361,9 @@ local function handle(self: Controller, ev: CanvasAction, cx: WindowCx): boolean
                 if needed then table.insert(request.sessions, session) end
             end
             if #request.sessions == 0 then request.notice = "No other session on this host" end
-        elseif kind == "open" then
-            request.busy = true
-            self.ops:list(source, function(snapshot, err, _fresh)
-                if self.request ~= request then return end
-                request.busy, request.notice = false, err
-                if snapshot then
-                    for _, item in snapshot.items do if item.root ~= source.path then table.insert(request.choices, item) end end
-                    if #request.choices == 0 then request.notice = "No other worktrees" end
-                end
-                self.hooks.changed(false)
-            end)
-        elseif kind == "create" then
-            cx:prompt({ placeholder = "New worktree branch name", icon = "branch", action = "create worktree" }):next(function(branch, _err, fresh)
-                if self.request ~= request or not fresh then return end
-                if branch == nil then self.request = nil
-                else
-                    request.busy = true
-                    self.ops:create(source, branch, function(checkout, err, latest) result(self, request, checkout, err, latest) end)
-                end
-                self.hooks.changed(false)
-            end)
+        elseif kind == "open" or kind == "create" then
+            request.base = if fromRepo then "^" else "@"
+            launch(self, request, cx)
         end
     else return false end
     self.hooks.changed(false)
@@ -293,5 +371,5 @@ local function handle(self: Controller, ev: CanvasAction, cx: WindowCx): boolean
 end
 
 return { new = function(api: typeof(tern), hooks: Hooks): Controller
-    return { api = api, hooks = hooks, ops = operations.new(api), menu = menu, repositoryMenu = repositoryMenu, view = view, handle = handle }
+    return { api = api, hooks = hooks, ops = operations.new(api), menu = menu, repositoryMenu = repositoryMenu, view = view, handle = handle, link = link }
 end }

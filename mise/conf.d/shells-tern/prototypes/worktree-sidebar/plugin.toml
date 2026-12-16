@@ -5,4 +5,11 @@ version = "0.5.4"
 description = "Live worktree navigation and context actions, grouped by Git remote and host."
 icon = "branch"
 window = "window.luau"
+host = "launcher.luau"
 styles = ["sidebar.css"]
+
+[[blocks]]
+id = "launcher"
+title = "Worktree launcher"
+icon = "tree"
+palette = false

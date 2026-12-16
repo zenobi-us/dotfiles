@@ -137,6 +137,7 @@ local tern = {
     json = { encode = encode, decode = function(text) assert(responses[text], "Invalid JSON"); return responses[text] end },
     process = { run = function(argv, options, callback) table.insert(processes, { argv = argv, options = options, callback = callback }) end },
     chrome = { refresh = function() end, widget = function() end },
+    route = { link = function(_callback) end },
     timer = function(_delay, callback) table.insert(timers, callback) end,
     now = function() clock += 0.01; return clock end,
     command = function(spec) commands[spec.id] = spec.run end,
@@ -281,7 +282,7 @@ print("Passed publication delay, metadata loss, repaint, reload, hide/show, stal
 test("sidebar mounting does not leak empty panes when publication is delayed or metadata is lost", () => {
     const temporary = mkdtempSync(join(tmpdir(), "worktree-sidebar-regression-"));
     try {
-        for (const name of ["model.luau", "rail-tree.luau", "replicas.luau", "git-data.luau", "worktree-ops.luau", "worktree-actions.luau"]) {
+        for (const name of ["model.luau", "rail-tree.luau", "replicas.luau", "git-data.luau", "worktree-ops.luau", "worktree-actions.luau", "launcher-model.luau"]) {
             writeFileSync(join(temporary, name), readFileSync(join(directory, name), "utf8"));
         }
         const source = readFileSync(join(directory, "window.luau"), "utf8");
@@ -298,7 +299,7 @@ test("sidebar mounting does not leak empty panes when publication is delayed or 
 test("live sidebar groups remotes, follows focus, and offers only same-host session moves", () => {
     const temporary = mkdtempSync(join(tmpdir(), "worktree-sidebar-live-"));
     try {
-        for (const name of ["model.luau", "rail-tree.luau", "replicas.luau", "git-data.luau", "worktree-ops.luau", "worktree-actions.luau"]) {
+        for (const name of ["model.luau", "rail-tree.luau", "replicas.luau", "git-data.luau", "worktree-ops.luau", "worktree-actions.luau", "launcher-model.luau"]) {
             writeFileSync(join(temporary, name), readFileSync(join(directory, name), "utf8"));
         }
         const source = readFileSync(join(directory, "window.luau"), "utf8");
@@ -435,14 +436,14 @@ local function menus(node)
     if node.p and node.p.class == "wt-row" and node.p.actions and node.p.actions.menu then
         local entries = {}
         for _, item in node.p.actions.menu do if type(item) == "table" and item.label then entries[item.label] = item end end
-        if entries["Open worktree…"] then mainMenu = entries else linkedMenu = entries end
+        if entries["Remove worktree…"].disabled then mainMenu = entries else linkedMenu = entries end
     end
     for _, child in node.c or {} do menus(child) end
 end
 menus(view)
 assert(mainMenu["Create worktree…"] and mainMenu["Remove worktree…"].disabled)
-assert(linkedMenu["Move to session…"] and linkedMenu["Close…"] and not linkedMenu["Open worktree…"] and not linkedMenu["Remove worktree…"].disabled,
-    "Context menus must gate main-only operations using worktree metadata")
+assert(linkedMenu["Move to session…"] and linkedMenu["Close…"] and linkedMenu["Open worktree…"] and not linkedMenu["Remove worktree…"].disabled,
+    "Linked worktrees must offer repository actions without enabling main checkout removal")
 local repoHeads, paneItems = byClass(view, "wt-repo-head"), byClass(view, "wt-pane-item")
 assert(repoHeads[1].p.actions.menu and #repoHeads[1].p.actions.menu > 1, "Remote headers must have repository context menus")
 for _, pane in paneItems do
