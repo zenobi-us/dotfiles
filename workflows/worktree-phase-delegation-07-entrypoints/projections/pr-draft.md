@@ -108,3 +108,8 @@ An authenticated supported coordinator can establish native acceptance through t
 Alternatively, explicit scope approval can permit the OMP explorer migration.
 The current review FAILURE remains authoritative. This blocked fix does not authorize integration or fresh review.
 
+
+
+## Dispatcher acceptance
+
+[fix-complete-0015](../events/fix-complete-0015.yaml) accepts this blocked result. Delivery acknowledged; owned worker shutdown confirmed. The dispatcher independently passed all 73 scoped consumer tests. Findings STD-1 and S1 remain unresolved. Source unchanged and preserved. No integration or remote publication occurred.

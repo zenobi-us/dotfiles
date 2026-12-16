@@ -69,3 +69,8 @@ The [acceptance record](workflows/worktree-phase-delegation-07-entrypoints/artif
 The [consumer log](workflows/worktree-phase-delegation-07-entrypoints/artifacts/evidence/fix-0014-7734d999/consumer-checks.log) and [native protocol record](workflows/worktree-phase-delegation-07-entrypoints/artifacts/evidence/fix-0014-7734d999/pi-bun-session-native.json) retain the observations.
 
 The parent owns validation, acknowledgement, worker shutdown, and any new recovery authorization.
+
+
+## Dispatcher acceptance
+
+[fix-complete-0015](../events/fix-complete-0015.yaml) accepts the blocked result and records confirmed worker shutdown. Delivery acknowledged. The dispatcher independently passed the same six consumer files: 73 tests, zero failures, 288 assertions. Source unchanged. STD-1 and S1 remain unresolved; native acceptance needs a configured Pi model or explicit approval for the OMP UI migration. No merge, push, ticket completion, or source removal occurred.
