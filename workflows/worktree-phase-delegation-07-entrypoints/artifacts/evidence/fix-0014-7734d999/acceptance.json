@@ -1,0 +1,89 @@
+{
+  "source_commit": "15278697b6be673c6b3e292e1ca6fcf87162f904",
+  "source_tree": "1a0f2681628b6dcf0bd7b35348d405a2f42ab0b0",
+  "native_explorer": {
+    "host": "Pi 0.83.0",
+    "runtime": "Bun 1.4.4",
+    "entrypoint": "/shared-context",
+    "observed": "Tracker modal opened through the actual native host and extension.",
+    "model_warning": "No models available. Use /login to log into a provider via OAuth or API key.",
+    "snapshot_ref": "workflows/worktree-phase-delegation-07-entrypoints/artifacts/evidence/fix-0014-7734d999/pi-bun-explorer-snapshot.txt"
+  },
+  "cases": [
+    {
+      "case": "start",
+      "status": "blocked",
+      "reason": "Native Pi host has no available configured model. No policy-bound confirmation or verified worker launch observed."
+    },
+    {
+      "case": "review",
+      "status": "blocked",
+      "reason": "Native Pi host has no available configured model. No policy-bound confirmation or verified worker launch observed."
+    },
+    {
+      "case": "fix",
+      "status": "blocked",
+      "reason": "Native Pi host has no available configured model. No policy-bound confirmation or verified worker launch observed."
+    },
+    {
+      "case": "submit",
+      "status": "blocked",
+      "reason": "Native Pi host has no available configured model. No policy-bound confirmation or verified worker launch observed."
+    },
+    {
+      "case": "finish",
+      "status": "blocked",
+      "reason": "Native Pi host has no available configured model. No policy-bound confirmation or verified worker launch observed."
+    },
+    {
+      "case": "policy change between confirmation and launch",
+      "status": "blocked",
+      "reason": "Native Pi host has no available configured model. No policy-bound confirmation or verified worker launch observed."
+    },
+    {
+      "case": "initiating model preservation",
+      "status": "blocked",
+      "reason": "Native Pi host has no available configured model. No policy-bound confirmation or verified worker launch observed."
+    },
+    {
+      "case": "fresh worker model selection",
+      "status": "blocked",
+      "reason": "Native Pi host has no available configured model. No policy-bound confirmation or verified worker launch observed."
+    }
+  ],
+  "consumer_checks": {
+    "passed": 73,
+    "failed": 0,
+    "assertions": 288,
+    "files": 6,
+    "exit_code": 0,
+    "duration_seconds": 10.58,
+    "native_acceptance": false
+  },
+  "host_scope": {
+    "omp": "Retained loader rejects @earendil-works/pi-tui. A supported OMP adaptation affects index.ts, explorer.ts, modal.ts, onboarding.ts, terminal-text.ts and project filter Input behavior. No migration was attempted.",
+    "node_pi": "Retained Node-hosted Pi failure occurs at shared-context/contracts.ts:10 Bun.TOML.parse; worktree/policy.ts:51 also uses Bun.TOML.parse. No parser shim was added.",
+    "bun_pi": "Direct Bun execution of the installed Pi dist/cli.js opens the explorer. No source patch is necessary for this observation.",
+    "authentication": "No credentials were inspected, copied, changed or provisioned.",
+    "termscope_exec": "Timed out after 15 seconds without a snapshot. Session protocol produced a real snapshot and closed with exit_code 0."
+  },
+  "findings": {
+    "resolved": [],
+    "unresolved": [
+      "STD-1",
+      "S1"
+    ],
+    "severity": "high",
+    "adr": "NO ADR"
+  },
+  "boundaries": {
+    "source_changed": false,
+    "new_phase_workers_dispatched": false,
+    "real_ticket_mutations": false,
+    "merged": false,
+    "pushed": false,
+    "native_success_claimed": false,
+    "owned_native_host_closed": true,
+    "parent_owns_worker_shutdown": true
+  }
+}

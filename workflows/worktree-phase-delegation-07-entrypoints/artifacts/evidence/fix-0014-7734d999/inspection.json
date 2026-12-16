@@ -1,0 +1,305 @@
+{
+  "schemaVersion": "worktree-inspection/v1",
+  "ticket": {
+    "id": "worktree-phase-delegation-07-entrypoints",
+    "title": "Apply delegation policy through explorer, goal, and review entrypoints",
+    "documentType": "enhancement",
+    "fields": {
+      "blocked_by": [
+        "worktree-phase-delegation-05-sessions"
+      ],
+      "id": "worktree-phase-delegation-07-entrypoints",
+      "parent": "worktree-phase-delegation",
+      "schemaVersion": "tracker-ticket/v2",
+      "sequence": 7,
+      "title": "Apply delegation policy through explorer, goal, and review entrypoints",
+      "triage": "ready-for-agent",
+      "type": "enhancement",
+      "work_status": "unclaimed"
+    },
+    "ref": "tracker/tickets/worktree-phase-delegation-07-entrypoints.md",
+    "backend": "local-markdown",
+    "status": "unclaimed",
+    "blockedBy": [
+      "worktree-phase-delegation-05-sessions"
+    ],
+    "body": "## What to build\n\nUse the same phase policy through explorer actions, goal execution, and nested reviewers. Keep explorer chats as coordination entrypoints and apply model selection to the actual phase worker. Preserve independent worktree review.\n\n## Acceptance criteria\n\n- Explorer start/review/fix/submit/finish actions reach the policy-controlled fresh worker path. Creating a host chat alone does not count as the worker launch.\n- Prepared launch confirmation includes effective policy identity. If the policy, routes, or relevant selection changes before dispatch, require fresh confirmation.\n- Preserve canonical ticket selection and existing action preconditions. Do not trust stale explorer snapshots or source-branch policy copies.\n- Goal dispatch reaches the same worker procedures and retains reservation/accounting and approval behavior. Entry sessions do not silently replace the initiating caller's active model with a startup default.\n- Nested Standards and Spec reviewers receive the selected review model through an explicit supported delegation path. They cannot bypass model enforcement through a separate default-based mechanism.\n- Keep one source-bound worktree review artifact and phase verdict. Implementation-local automatic review does not satisfy or replace the independent review phase.\n- Preserve session depth and concurrency limits. Report unsupported nested delegation explicitly rather than silently changing models.\n- Add focused explorer confirmation, action, goal dispatch, and nested reviewer checks. Update essential entrypoint instructions.\n- Do not add automatic setup scaffolding. A missing policy file already has defined defaults.\n\n## Proposed file changes\n\nPaths are relative to mise/conf.d/devtools-agent/bundles/.\n\n- agent-core/extensions/pi-shared-context/actions.ts and index.ts: coordinator entry sessions and policy-controlled worker delivery.\n- Related explorer action/event tests.\n- developer/skills/git/worktree/scripts/session-preparation.ts and action/preparation tests: policy-bound confirmation.\n- matt-pocock/skills/code-review/SKILL.md: explicit nested model inheritance and shared launch behavior.\n- matt-pocock/skills/implement/SKILL.md: separate implementation-local review from phase review.\n- Relevant goal handoff checks where required by observed callers.\n\n## Verification\n\nExercise each explorer phase action, policy edits between confirmation and launch, goal-originated dispatch, and both nested review axes. Assert the actual worker model, standard handoff requirements, independent review evidence, and preserved limits.\n\n## Comments"
+  },
+  "workflow": {
+    "ticketId": "worktree-phase-delegation-07-entrypoints",
+    "receipts": [],
+    "events": [],
+    "inspection": {
+      "historyValid": true,
+      "source": {
+        "state": "available",
+        "path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-07-entrypoints",
+        "branch": "worktree-phase-delegation-07-entrypoints",
+        "commit": "15278697b6be673c6b3e292e1ca6fcf87162f904",
+        "tree": "1a0f2681628b6dcf0bd7b35348d405a2f42ab0b0",
+        "dirty": false,
+        "candidates": 1
+      },
+      "ownership": "unknown",
+      "worktrees": [
+        {
+          "path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-07-entrypoints",
+          "branch": "worktree-phase-delegation-07-entrypoints"
+        },
+        {
+          "path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+          "branch": "master"
+        },
+        {
+          "path": "/tmp/roguelite-pages-publish"
+        }
+      ],
+      "commits": [
+        {
+          "commit": "7e6e13a45e1c50e1847558b3b0b55cc1464ccb21",
+          "paths": [
+            "workflows/worktree-phase-delegation-07-entrypoints/artifacts/snapshots/coordination-fix-recovery-0014.json",
+            "workflows/worktree-phase-delegation-07-entrypoints/artifacts/snapshots/launch-policy-fix-recovery-0014.json",
+            "workflows/worktree-phase-delegation-07-entrypoints/artifacts/snapshots/worker-blocked-fix-0011.txt",
+            "workflows/worktree-phase-delegation-07-entrypoints/artifacts/snapshots/worker-shutdown-fix-blocked-0012.json",
+            "workflows/worktree-phase-delegation-07-entrypoints/events/fix-blocked-0012.yaml",
+            "workflows/worktree-phase-delegation-07-entrypoints/events/fix-recovery-0014.yaml",
+            "workflows/worktree-phase-delegation-07-entrypoints/events/recovery-approved-0013.yaml"
+          ],
+          "kind": "tracker-evidence-only",
+          "relatedBy": "message-and-diff"
+        },
+        {
+          "commit": "63d7570cd2ecd7490f649a12e762ced392454ce9",
+          "paths": [
+            "workflows/worktree-phase-delegation-07-entrypoints/artifacts/snapshots/coordination-fix-0011.json",
+            "workflows/worktree-phase-delegation-07-entrypoints/artifacts/snapshots/launch-policy-fix-0011.json",
+            "workflows/worktree-phase-delegation-07-entrypoints/events/fix-0011.yaml"
+          ],
+          "kind": "tracker-evidence-only",
+          "relatedBy": "message-and-diff"
+        },
+        {
+          "commit": "dd8362dcc6195436f3b2f554eefdfd637b31a72f",
+          "paths": [
+            "tracker/tickets/worktree-phase-delegation-07-entrypoints.md"
+          ],
+          "kind": "tracker-evidence-only",
+          "relatedBy": "ticket-path"
+        },
+        {
+          "commit": "9ce4511f68749eff31589fa5423eaeb51e701fb0",
+          "paths": [
+            "workflows/worktree-phase-delegation-07-entrypoints/artifacts/evidence/review-0008/consumer-checks.log",
+            "workflows/worktree-phase-delegation-07-entrypoints/artifacts/evidence/review-0008/spec-launch.json",
+            "workflows/worktree-phase-delegation-07-entrypoints/artifacts/evidence/review-0008/spec-shutdown.json",
+            "workflows/worktree-phase-delegation-07-entrypoints/artifacts/evidence/review-0008/standards-launch.json",
+            "workflows/worktree-phase-delegation-07-entrypoints/artifacts/evidence/review-0008/standards-shutdown.json",
+            "workflows/worktree-phase-delegation-07-entrypoints/artifacts/reviews/review-review-0008.md",
+            "workflows/worktree-phase-delegation-07-entrypoints/artifacts/snapshots/worker-model-review-0008-3bfb7166-42f5-4002-905d-b49a2e796f92.json",
+            "workflows/worktree-phase-delegation-07-entrypoints/artifacts/snapshots/worker-shutdown-review-complete-0009.json",
+            "workflows/worktree-phase-delegation-07-entrypoints/artifacts/snapshots/worker-shutdown-review-complete-0010.json",
+            "workflows/worktree-phase-delegation-07-entrypoints/events/review-complete-0010.yaml",
+            "workflows/worktree-phase-delegation-07-entrypoints/events/review-result-3bfb7166-42f5-4002-905d-b49a2e796f92.yaml",
+            "workflows/worktree-phase-delegation-07-entrypoints/manifest.yaml",
+            "workflows/worktree-phase-delegation-07-entrypoints/projections/implementation-log.md",
+            "workflows/worktree-phase-delegation-07-entrypoints/projections/latest-status.yaml",
+            "workflows/worktree-phase-delegation-07-entrypoints/projections/pr-draft.md"
+          ],
+          "kind": "tracker-evidence-only",
+          "relatedBy": "message-and-diff"
+        },
+        {
+          "commit": "16a9c49aecebdbd1810c72d4abf92af7d34079c7",
+          "paths": [
+            "workflows/worktree-phase-delegation-07-entrypoints/artifacts/snapshots/launch-policy-review-0008.json",
+            "workflows/worktree-phase-delegation-07-entrypoints/artifacts/snapshots/worker-failed-review-0006.json",
+            "workflows/worktree-phase-delegation-07-entrypoints/artifacts/snapshots/worker-shutdown-review-0006.json",
+            "workflows/worktree-phase-delegation-07-entrypoints/events/review-0008.yaml",
+            "workflows/worktree-phase-delegation-07-entrypoints/events/review-blocked-0007.yaml"
+          ],
+          "kind": "tracker-evidence-only",
+          "relatedBy": "message-and-diff"
+        },
+        {
+          "commit": "cdd77e6566cc6d315d946d6625b568326e7f2946",
+          "paths": [
+            "workflows/worktree-phase-delegation-07-entrypoints/artifacts/snapshots/coordination-review-0006.json",
+            "workflows/worktree-phase-delegation-07-entrypoints/artifacts/snapshots/launch-policy-review-0006.json",
+            "workflows/worktree-phase-delegation-07-entrypoints/events/review-0006.yaml"
+          ],
+          "kind": "tracker-evidence-only",
+          "relatedBy": "message-and-diff"
+        },
+        {
+          "commit": "8feaa44d46fa88d591a4c91d4817af7173ebdb28",
+          "paths": [
+            "workflows/worktree-phase-delegation-07-entrypoints/artifacts/evidence/af754123-77c8-4e16-8953-af37022c6db2/consumer-checks.log",
+            "workflows/worktree-phase-delegation-07-entrypoints/artifacts/evidence/af754123-77c8-4e16-8953-af37022c6db2/draft-creation-recovery.json",
+            "workflows/worktree-phase-delegation-07-entrypoints/artifacts/evidence/af754123-77c8-4e16-8953-af37022c6db2/implementation-local-reviews.json",
+            "workflows/worktree-phase-delegation-07-entrypoints/artifacts/evidence/af754123-77c8-4e16-8953-af37022c6db2/local-797d-followup-spec-released.json",
+            "workflows/worktree-phase-delegation-07-entrypoints/artifacts/evidence/af754123-77c8-4e16-8953-af37022c6db2/local-797d-followup-spec-selection.json",
+            "workflows/worktree-phase-delegation-07-entrypoints/artifacts/evidence/af754123-77c8-4e16-8953-af37022c6db2/local-797d-followup-spec-shutdown.json",
+            "workflows/worktree-phase-delegation-07-entrypoints/artifacts/evidence/af754123-77c8-4e16-8953-af37022c6db2/local-797d-followup-standards-released.json",
+            "workflows/worktree-phase-delegation-07-entrypoints/artifacts/evidence/af754123-77c8-4e16-8953-af37022c6db2/local-797d-followup-standards-selection.json",
+            "workflows/worktree-phase-delegation-07-entrypoints/artifacts/evidence/af754123-77c8-4e16-8953-af37022c6db2/local-797d-followup-standards-shutdown.json",
+            "workflows/worktree-phase-delegation-07-entrypoints/artifacts/evidence/af754123-77c8-4e16-8953-af37022c6db2/local-797d-spec-released.json",
+            "workflows/worktree-phase-delegation-07-entrypoints/artifacts/evidence/af754123-77c8-4e16-8953-af37022c6db2/local-797d-spec-selection.json",
+            "workflows/worktree-phase-delegation-07-entrypoints/artifacts/evidence/af754123-77c8-4e16-8953-af37022c6db2/local-797d-spec-shutdown.json",
+            "workflows/worktree-phase-delegation-07-entrypoints/artifacts/evidence/af754123-77c8-4e16-8953-af37022c6db2/local-797d-standards-released.json",
+            "workflows/worktree-phase-delegation-07-entrypoints/artifacts/evidence/af754123-77c8-4e16-8953-af37022c6db2/local-797d-standards-selection.json",
+            "workflows/worktree-phase-delegation-07-entrypoints/artifacts/evidence/af754123-77c8-4e16-8953-af37022c6db2/local-797d-standards-shutdown.json",
+            "workflows/worktree-phase-delegation-07-entrypoints/artifacts/evidence/af754123-77c8-4e16-8953-af37022c6db2/native-selected-launch.log",
+            "workflows/worktree-phase-delegation-07-entrypoints/artifacts/evidence/af754123-77c8-4e16-8953-af37022c6db2/omp-terminal-surface.log",
+            "workflows/worktree-phase-delegation-07-entrypoints/artifacts/evidence/af754123-77c8-4e16-8953-af37022c6db2/omp-ui-loader.log",
+            "workflows/worktree-phase-delegation-07-entrypoints/artifacts/evidence/af754123-77c8-4e16-8953-af37022c6db2/pi-terminal-surface.log",
+            "workflows/worktree-phase-delegation-07-entrypoints/artifacts/evidence/af754123-77c8-4e16-8953-af37022c6db2/resolved-check-diagnostics.log",
+            "workflows/worktree-phase-delegation-07-entrypoints/artifacts/evidence/af754123-77c8-4e16-8953-af37022c6db2/result-writer-preflight.json",
+            "workflows/worktree-phase-delegation-07-entrypoints/artifacts/evidence/af754123-77c8-4e16-8953-af37022c6db2/review-contracts.log",
+            "workflows/worktree-phase-delegation-07-entrypoints/artifacts/evidence/af754123-77c8-4e16-8953-af37022c6db2/verification-limits.json",
+            "workflows/worktree-phase-delegation-07-entrypoints/artifacts/evidence/af754123-77c8-4e16-8953-af37022c6db2/worktree-contracts.log",
+            "workflows/worktree-phase-delegation-07-entrypoints/artifacts/snapshots/pr-draft-start-result-af754123-77c8-4e16-8953-af37022c6db2-validated.md",
+            "workflows/worktree-phase-delegation-07-entrypoints/artifacts/snapshots/pr-draft-start-result-af754123-77c8-4e16-8953-af37022c6db2.md",
+            "workflows/worktree-phase-delegation-07-entrypoints/artifacts/snapshots/worker-model-start-recovery-0004-af754123-77c8-4e16-8953-af37022c6db2.json",
+            "workflows/worktree-phase-delegation-07-entrypoints/artifacts/snapshots/worker-shutdown-start-complete-0005.json",
+            "workflows/worktree-phase-delegation-07-entrypoints/events/start-complete-0005.yaml",
+            "workflows/worktree-phase-delegation-07-entrypoints/events/start-result-af754123-77c8-4e16-8953-af37022c6db2.yaml",
+            "workflows/worktree-phase-delegation-07-entrypoints/manifest.yaml",
+            "workflows/worktree-phase-delegation-07-entrypoints/projections/implementation-log.md",
+            "workflows/worktree-phase-delegation-07-entrypoints/projections/latest-status.yaml",
+            "workflows/worktree-phase-delegation-07-entrypoints/projections/pr-draft.md"
+          ],
+          "kind": "tracker-evidence-only",
+          "relatedBy": "message-and-diff"
+        },
+        {
+          "commit": "15278697b6be673c6b3e292e1ca6fcf87162f904",
+          "paths": [
+            "mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json",
+            "mise/conf.d/devtools-agent/bundles/agent-core/.claude-plugin/plugin.json",
+            "mise/conf.d/devtools-agent/bundles/agent-core/extensions/model-runtime/omp.ts",
+            "mise/conf.d/devtools-agent/bundles/agent-core/extensions/model-runtime/pi.ts",
+            "mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/actions.test.ts",
+            "mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/actions.ts",
+            "mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/index.ts",
+            "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/adapter-fixture.ts",
+            "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/extension-probe.ts",
+            "mise/conf.d/devtools-agent/bundles/developer/.claude-plugin/plugin.json",
+            "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/dispatch.md",
+            "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/playbooks/goal.md",
+            "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/dispatch.ts",
+            "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/entrypoint-checks.fixture.ts",
+            "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/entrypoint-policy.ts",
+            "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/phase-dispatch.fixture.ts",
+            "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/phase-dispatch.ts",
+            "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/session-actions.test.ts",
+            "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/session-actions.ts",
+            "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/session-preparation.ts",
+            "mise/conf.d/devtools-agent/bundles/matt-pocock/.claude-plugin/plugin.json",
+            "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/code-review/SKILL.md",
+            "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/code-review/scripts/prepare-review.ts",
+            "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/implement/SKILL.md"
+          ],
+          "kind": "source",
+          "relatedBy": "message-and-diff"
+        },
+        {
+          "commit": "90747229e5e5b87449870e41bd00ddd70def1ee6",
+          "paths": [
+            "workflows/worktree-phase-delegation-07-entrypoints/artifacts/snapshots/coordination-start-recovery-0004.json",
+            "workflows/worktree-phase-delegation-07-entrypoints/artifacts/snapshots/launch-policy-start-recovery-0004.json",
+            "workflows/worktree-phase-delegation-07-entrypoints/events/recovery-approved-0003.yaml",
+            "workflows/worktree-phase-delegation-07-entrypoints/events/start-recovery-0004.yaml"
+          ],
+          "kind": "tracker-evidence-only",
+          "relatedBy": "message-and-diff"
+        },
+        {
+          "commit": "7382231b9caac22d1680b20eeb0730787f3de9ab",
+          "paths": [
+            "workflows/worktree-phase-delegation-07-entrypoints/artifacts/snapshots/worker-blocked-start-0001.txt",
+            "workflows/worktree-phase-delegation-07-entrypoints/artifacts/snapshots/worker-shutdown-start-blocked-0002.json",
+            "workflows/worktree-phase-delegation-07-entrypoints/events/start-blocked-0002.yaml"
+          ],
+          "kind": "tracker-evidence-only",
+          "relatedBy": "message-and-diff"
+        },
+        {
+          "commit": "f0e07a7ed4a43ef64262f5112c940b30dc0f5d37",
+          "paths": [
+            "workflows/worktree-phase-delegation-07-entrypoints/artifacts/snapshots/coordination-start-0001.json",
+            "workflows/worktree-phase-delegation-07-entrypoints/artifacts/snapshots/launch-policy-start-0001.json",
+            "workflows/worktree-phase-delegation-07-entrypoints/events/start-0001.yaml"
+          ],
+          "kind": "tracker-evidence-only",
+          "relatedBy": "message-and-diff"
+        },
+        {
+          "commit": "ac1859b8b49c11366dc7cc2ac897dfb053fc6db5",
+          "paths": [
+            "tracker/tickets/worktree-phase-delegation-07-entrypoints.md",
+            "workflows/worktree-phase-delegation-07-entrypoints/artifacts/snapshots/start-preparation-start-0001.json"
+          ],
+          "kind": "tracker-evidence-only",
+          "relatedBy": "ticket-path"
+        },
+        {
+          "commit": "deefdc2fc1aedaab1509cc4718ce9d24e24eaa3a",
+          "paths": [
+            "docs/research/worktree-delegation-config-impact.md",
+            "tracker/initiatives/worktree-phase-delegation/index.md",
+            "tracker/tickets/worktree-phase-delegation-01-resolution.md",
+            "tracker/tickets/worktree-phase-delegation-02-policy.md",
+            "tracker/tickets/worktree-phase-delegation-03-runtime.md",
+            "tracker/tickets/worktree-phase-delegation-04-launch.md",
+            "tracker/tickets/worktree-phase-delegation-05-sessions.md",
+            "tracker/tickets/worktree-phase-delegation-06-recovery.md",
+            "tracker/tickets/worktree-phase-delegation-07-entrypoints.md",
+            "tracker/tickets/worktree-phase-delegation-08-documentation.md"
+          ],
+          "kind": "tracker-evidence-only",
+          "relatedBy": "ticket-path"
+        }
+      ],
+      "artifacts": []
+    },
+    "diagnostics": [],
+    "recordedAttempts": {
+      "review": 0,
+      "fix": 0
+    },
+    "sourceCommit": "15278697b6be673c6b3e292e1ca6fcf87162f904",
+    "sourceTree": "1a0f2681628b6dcf0bd7b35348d405a2f42ab0b0"
+  },
+  "decision": {
+    "action": "start",
+    "mode": "takeover",
+    "label": "Inspect existing work",
+    "reason": "A source workspace exists without validated implementation receipts. Inspect and preserve its changes before continuing.",
+    "requiredApproval": true,
+    "inputs": [
+      "tracker/tickets/worktree-phase-delegation-07-entrypoints.md"
+    ]
+  },
+  "blockers": [
+    {
+      "code": "unknown_ownership",
+      "receiptRefs": [],
+      "evidence": {
+        "ownership": "unknown",
+        "workspace": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-07-entrypoints"
+      },
+      "missingEvidence": [
+        "Verified session liveness, reservations, and scoped ownership or takeover approval before mutation."
+      ],
+      "requiredApproval": true,
+      "recoveryActions": [
+        {
+          "action": "start",
+          "mode": "takeover",
+          "requiredApproval": true
+        }
+      ]
+    }
+  ]
+}

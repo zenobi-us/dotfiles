@@ -52,3 +52,20 @@ Independent phase review completed with FAILURE.
 [review-0006](../events/review-0006.yaml) ended without a result; [review-blocked-0007](../events/review-blocked-0007.yaml) records authorization failure and shutdown. Fresh [review-0008](../events/review-0008.yaml) produced [FAILURE](../events/review-result-3bfb7166-42f5-4002-905d-b49a2e796f92.yaml), accepted by [review-complete-0010](../events/review-complete-0010.yaml).
 
 Both axes identify a native explorer acceptance gap. Full findings: [review](../artifacts/reviews/review-review-0008.md). Dispatcher and worker each passed the 73 scoped consumer tests. Source unchanged; worker shutdown confirmed. No fix or integration authorized.
+
+## fix-result-7734d999-fd33-4681-974d-4624c19b1fcd
+
+The fix phase is blocked. No product files changed. The source commit and tree remain unchanged.
+
+Pi 0.83.0 under Bun opened the real tracker modal through `/shared-context`.
+The native host reported no available models. No model-bound confirmation or verified worker launch succeeded.
+All five phase actions, policy-change reconfirmation, and actual worker selection remain unproved.
+
+The scoped consumer command passed 73 tests across six files, with zero failures and 288 assertions.
+STD-1 and S1 remain unresolved. The independent review verdict remains FAILURE.
+
+The [immutable fix draft](workflows/worktree-phase-delegation-07-entrypoints/artifacts/snapshots/pr-draft-fix-result-7734d999-fd33-4681-974d-4624c19b1fcd.md) records the scope blocker and review/recovery history.
+The [acceptance record](workflows/worktree-phase-delegation-07-entrypoints/artifacts/evidence/fix-0014-7734d999/acceptance.json) records each blocked case and publication boundaries.
+The [consumer log](workflows/worktree-phase-delegation-07-entrypoints/artifacts/evidence/fix-0014-7734d999/consumer-checks.log) and [native protocol record](workflows/worktree-phase-delegation-07-entrypoints/artifacts/evidence/fix-0014-7734d999/pi-bun-session-native.json) retain the observations.
+
+The parent owns validation, acknowledgement, worker shutdown, and any new recovery authorization.

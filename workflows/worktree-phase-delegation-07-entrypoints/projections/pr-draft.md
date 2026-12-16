@@ -1,84 +1,110 @@
 ---
-receipt_id: start-result-af754123-77c8-4e16-8953-af37022c6db2
+receipt_id: fix-result-7734d999-fd33-4681-974d-4624c19b1fcd
 schemaVersion: worktree-pr-draft/v1
 source_commit: 15278697b6be673c6b3e292e1ca6fcf87162f904
 source_tree: 1a0f2681628b6dcf0bd7b35348d405a2f42ab0b0
+title: Entrypoint fix acceptance boundary
 type: Reference
 workflow_id: worktree-phase-delegation-07-entrypoints
 ---
 
 # Apply phase policy through explorer, goal, and review
 
-## Ticket
+## Current result
 
-[worktree-phase-delegation-07-entrypoints](tracker/tickets/worktree-phase-delegation-07-entrypoints.md). Parent: [worktree-phase-delegation](tracker/initiatives/worktree-phase-delegation/index.md).
+The fix phase is blocked. Findings STD-1 and S1 remain unresolved. Both findings have high severity and NO ADR.
 
-## Problem
+## Ticket and source
 
-Explorer confirmation did not identify effective phase policy. Host entry sessions could replace the initiating model. Nested reviewers lacked an explicit verified model path.
+Ticket: [worktree-phase-delegation-07-entrypoints](tracker/tickets/worktree-phase-delegation-07-entrypoints.md).
+Initiative: [worktree-phase-delegation](tracker/initiatives/worktree-phase-delegation/index.md).
+Branch: worktree-phase-delegation-07-entrypoints. Base: master.
+Source commit: 15278697b6be673c6b3e292e1ca6fcf87162f904.
+Source tree: 1a0f2681628b6dcf0bd7b35348d405a2f42ab0b0.
 
-## Implementation
+The source remains unchanged. This attempt changed no product files.
 
-Explorer phase actions retain the initiating coordinator and dispatch fresh policy-controlled workers. Confirmation binds canonical main-checkout records, routes, policy bytes, and live caller selection. Nested reviewers use explicit verified review selection; goal accounting and independent review boundaries remain intact.
+## Problem and implementation
 
-Source commit: 15278697b6be673c6b3e292e1ca6fcf87162f904. Source tree: 1a0f2681628b6dcf0bd7b35348d405a2f42ab0b0. Branch: worktree-phase-delegation-07-entrypoints. Base branch: master.
+Explorer actions must reach fresh policy-controlled workers without changing the initiating model.
+The existing implementation binds confirmation to canonical policy, routes, caller activation, and model selection.
+It also preserves independent review and goal accounting.
+The [source-bound implementation draft](workflows/worktree-phase-delegation-07-entrypoints/artifacts/snapshots/pr-draft-start-result-af754123-77c8-4e16-8953-af37022c6db2-validated.md) contains the implementation file list.
 
-## Changed files
+## Native observation
 
-- mise/conf.d/devtools-agent/bundles/agent-core/extensions/model-runtime/omp.ts
-- mise/conf.d/devtools-agent/bundles/agent-core/extensions/model-runtime/pi.ts
-- mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/actions.test.ts
-- mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/actions.ts
-- mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/index.ts
-- mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/adapter-fixture.ts
-- mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/extension-probe.ts
-- mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/dispatch.md
-- mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/playbooks/goal.md
-- mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/dispatch.ts
-- mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/entrypoint-checks.fixture.ts
-- mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/entrypoint-policy.ts
-- mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/phase-dispatch.fixture.ts
-- mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/phase-dispatch.ts
-- mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/session-actions.test.ts
-- mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/session-actions.ts
-- mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/session-preparation.ts
-- mise/conf.d/devtools-agent/bundles/matt-pocock/skills/code-review/scripts/prepare-review.ts
-- mise/conf.d/devtools-agent/bundles/matt-pocock/skills/code-review/SKILL.md
-- mise/conf.d/devtools-agent/bundles/matt-pocock/skills/implement/SKILL.md
+Pi 0.83.0 opens the real tracker modal through `/shared-context` under Bun 1.4.4.
+The successful invocation runs the installed Pi `dist/cli.js` directly with Bun.
+It loads the source explorer and model-runtime extensions explicitly.
+The [native protocol record](workflows/worktree-phase-delegation-07-entrypoints/artifacts/evidence/fix-0014-7734d999/pi-bun-session-native.json) contains the exact command and terminal responses.
+The [terminal snapshot](workflows/worktree-phase-delegation-07-entrypoints/artifacts/evidence/fix-0014-7734d999/pi-bun-explorer-snapshot.txt) shows the tracker modal.
+
+Pi also reports `No models available. Use /login to log into a provider via OAuth or API key.`
+This observation does not establish model-bound confirmation, coordinator prompt delivery, or verified worker selection.
+The session closed through termscope with exit code 0.
+
+## Remaining findings and scope blocker
+
+STD-1 and S1 require native acceptance for start, review, fix, submit, and finish.
+They also require policy-change rejection, initiating-model preservation, and actual fresh-worker model evidence.
+None of those native acceptance cases passed in this attempt.
+The [acceptance record](workflows/worktree-phase-delegation-07-entrypoints/artifacts/evidence/fix-0014-7734d999/acceptance.json) records each blocked case separately.
+
+The retained OMP loader rejects `@earendil-works/pi-tui` before explorer creation.
+Supported OMP integration requires changes across `index.ts`, `explorer.ts`, `modal.ts`, `onboarding.ts`, and `terminal-text.ts`.
+That work also includes the project-filter `Input` component and native keyboard behavior.
+This attempt did not perform that broader UI migration.
+
+The retained Node-hosted Pi failure reaches `Bun.TOML.parse` in shared-context configuration.
+Worktree policy parsing also uses `Bun.TOML.parse`.
+Direct Bun execution avoids that observed prerequisite without a source patch.
+Full acceptance still needs a supported model-backed coordinator session.
+This attempt did not inspect, copy, change, or provision credentials.
 
 ## Validation
 
-73 focused consumer checks and one native OMP/Tern selected-launch check passed. Worktree and code-review contract validators passed. Logs: [consumer checks](workflows/worktree-phase-delegation-07-entrypoints/artifacts/evidence/af754123-77c8-4e16-8953-af37022c6db2/consumer-checks.log), [native selected launch](workflows/worktree-phase-delegation-07-entrypoints/artifacts/evidence/af754123-77c8-4e16-8953-af37022c6db2/native-selected-launch.log), [worktree contracts](workflows/worktree-phase-delegation-07-entrypoints/artifacts/evidence/af754123-77c8-4e16-8953-af37022c6db2/worktree-contracts.log), [review contracts](workflows/worktree-phase-delegation-07-entrypoints/artifacts/evidence/af754123-77c8-4e16-8953-af37022c6db2/review-contracts.log).
+| Check | Result |
+|---|---|
+| Six scoped consumer test files | 73 passed, 0 failed, 288 assertions |
+| Actual Pi explorer through `/shared-context` | Tracker modal observed |
+| All five native phase actions | Blocked before model-bound confirmation and worker launch |
+| Native policy-change reconfirmation | Not reached |
+| Initiating and actual worker model preservation | Not established |
+| Own released runtime probe | openai-codex/gpt-6.1-sol, revision 1, exact released activation |
+| LSP definition request | Failed because no valid TypeScript installation was available |
 
-Coverage includes all five explorer actions, policy edits during confirmation, stale route/model bindings, caller selection roundtrips, divergent source/main policy and ticket copies, goal run/reservation handoffs, both nested review axes, depth refusal, released activation enforcement, and one source-bound independent review artifact in the consumer fixture.
+The [consumer log](workflows/worktree-phase-delegation-07-entrypoints/artifacts/evidence/fix-0014-7734d999/consumer-checks.log) records the scoped test run.
+Fixture success is not native explorer acceptance.
+The first termscope exec attempt timed out after 15 seconds without a snapshot.
+The subsequent session-protocol observation produced the native snapshot.
 
-## Review history
+## Review and recovery history
 
-Implementation-local Standards and Spec review used four fresh verified OMP workers across two rounds. Final reviewers selected openai-codex/gpt-6.1-sol and reported no findings. [Reports and model/shutdown evidence](workflows/worktree-phase-delegation-07-entrypoints/artifacts/evidence/af754123-77c8-4e16-8953-af37022c6db2/implementation-local-reviews.json). These are not an independent worktree review phase or verdict. Latest independent reviewer verdict: FAILURE. [Review](../artifacts/reviews/review-review-0008.md); [result](../events/review-result-3bfb7166-42f5-4002-905d-b49a2e796f92.yaml); [completion](../events/review-complete-0010.yaml).
+The [independent review](workflows/worktree-phase-delegation-07-entrypoints/artifacts/reviews/review-review-0008.md) returned FAILURE on the unchanged source.
+Review result: review-result-3bfb7166-42f5-4002-905d-b49a2e796f92.
+Parent review completion: review-complete-0010.
+The earlier local reviews remain implementation-local evidence, not an independent phase verdict.
 
-## Resolved findings
+This attempt consumes fix-blocked-0012 and recovery-approved-0013 through fix-recovery-0014.
+The exact released worker activation passed an independent live probe before worker authorization.
+Run: 7734d999-fd33-4681-974d-4624c19b1fcd.
+Operation: a12b7b9c-0032-49bc-a0d8-03bba385634d.
+Result: [fix-result-7734d999-fd33-4681-974d-4624c19b1fcd](workflows/worktree-phase-delegation-07-entrypoints/events/fix-result-7734d999-fd33-4681-974d-4624c19b1fcd.yaml).
 
-The first local Spec review found source-checkout policy selection. Preparation now resolves canonical ticket, workflow, routes, and policy through Worktrunk's surviving main checkout and verifies its real Git common directory. The divergent-checkout consumer check covers the fix.
+The [canonical inspection](workflows/worktree-phase-delegation-07-entrypoints/artifacts/evidence/fix-0014-7734d999/publication-inspection.json) uses the surviving publication checkout.
+The separate source-local inspection found no local receipt history and did not authorize any action.
 
-## Remaining findings
+## Publication and resource boundaries
 
-Native explorer acceptance remains unproved. Both independent axes require a supported host run through all five phase actions, policy-change rejection, and verified worker selection. No source regression was demonstrated. No fix or integration is authorized.
+No ticket state changed. No phase worker was recursively dispatched.
+No merge, push, submit, ticket completion, or source removal occurred.
+No native acceptance success is claimed.
+The [resource observation](workflows/worktree-phase-delegation-07-entrypoints/artifacts/evidence/fix-0014-7734d999/resources-owned-native-closed.json) preserves process ownership evidence.
+The parent still owns result validation, acknowledgement, worker shutdown, and recovery decisions.
 
-## Open questions and verification limits
+## Next decision
 
-- OMP 19.4.9 rejects the existing explorer's @earendil-works/pi-tui import before UI creation. The exact host-loader error is retained; this ticket does not migrate the explorer to the reactive OMP TUI API.
-- Pi 0.83.0 under Node reaches the existing shared-context contract reader and fails because Bun is not defined. The terminal snapshot also reports no available provider models. A separate Bun-hosted Pi observation timed out after 20 seconds. No successful live explorer confirmation is claimed.
-- The TypeScript language server could not locate a valid TypeScript installation. No LSP or typecheck success is claimed. Runtime and consumer checks passed.
+An authenticated supported coordinator can establish native acceptance through the existing Bun-hosted Pi surface.
+Alternatively, explicit scope approval can permit the OMP explorer migration.
+The current review FAILURE remains authoritative. This blocked fix does not authorize integration or fresh review.
 
-## Merge status
-
-Not submitted, merged, or pushed. The ticket remains claimed and incomplete. No source cleanup ran. The dispatcher owns acceptance, shutdown, and the next independent review.
-
-## Receipt history and references
-
-- [start-0001](workflows/worktree-phase-delegation-07-entrypoints/events/start-0001.yaml): phase-start, start, started.
-- [start-blocked-0002](workflows/worktree-phase-delegation-07-entrypoints/events/start-blocked-0002.yaml): phase-complete, start, blocked.
-- [recovery-approved-0003](workflows/worktree-phase-delegation-07-entrypoints/events/recovery-approved-0003.yaml): operator-approval, start, approved.
-- [start-recovery-0004](workflows/worktree-phase-delegation-07-entrypoints/events/start-recovery-0004.yaml): phase-start, start, started.
-- [Implementation result](workflows/worktree-phase-delegation-07-entrypoints/events/start-result-af754123-77c8-4e16-8953-af37022c6db2.yaml).
-- [Immutable PR draft](workflows/worktree-phase-delegation-07-entrypoints/artifacts/snapshots/pr-draft-start-result-af754123-77c8-4e16-8953-af37022c6db2-validated.md).
