@@ -1,0 +1,177 @@
+{
+  "source_commit": "15278697b6be673c6b3e292e1ca6fcf87162f904",
+  "source_tree": "1a0f2681628b6dcf0bd7b35348d405a2f42ab0b0",
+  "local_only": true,
+  "independent_phase_verdict": null,
+  "resolved_finding": "Canonical preparation now resolves through the verified Worktrunk main checkout, not a source-branch policy copy.",
+  "reviews": [
+    {
+      "round": "797d",
+      "axis": "Standards",
+      "report": {
+        "axis": "Standards",
+        "findings": [],
+        "schemaVersion": "implementation-local-review/v1",
+        "summary": "No actionable Standards findings. Reviewed all tracked modifications against acadd3a2633e70abf15bc1240c23efb8850f058c and all four new files. Checked repository instructions, domain documents, phase-dispatch boundaries, review contracts, runtime identity handling, and maintainability. Static review only; the caller-reported 73 focused tests and one native OMP/Tern selected-launch test were not rerun. This report is implementation-local evidence, not an independent worktree review verdict."
+      },
+      "reference": {
+        "schemaVersion": "result-delivery/v2",
+        "kind": "reference",
+        "runId": "94dfb701-6ae7-4161-a3c8-ba649adf8a0d",
+        "operationId": "94dfb701-6ae7-4161-a3c8-ba649adf8a0d",
+        "sha256": "d48fd9de7ae34b608d807534df51c37d9a0c2e7946f621ab87ce18fad74d2222",
+        "ref": "file:///var/home/zenobius/.local/state/result-delivery/runs/94dfb701-6ae7-4161-a3c8-ba649adf8a0d/result.json",
+        "resultSchema": "implementation-local-review/v1"
+      },
+      "release": {
+        "kind": "evidence",
+        "ref": "workflows/worktree-phase-delegation-07-entrypoints/artifacts/evidence/af754123-77c8-4e16-8953-af37022c6db2/local-797d-standards-released.json",
+        "sha256": "b6a147052250490bc6ea5d03255bcdf1305f8a65ef8df88cd7ce0c592bf00288",
+        "bytes": 436,
+        "media_type": "application/json"
+      },
+      "selection": {
+        "kind": "evidence",
+        "ref": "workflows/worktree-phase-delegation-07-entrypoints/artifacts/evidence/af754123-77c8-4e16-8953-af37022c6db2/local-797d-standards-selection.json",
+        "sha256": "ca215de56ccf7886d65829a2eb82856b5a5f037f90b4644b14fc266ca9cda5cf",
+        "bytes": 757,
+        "media_type": "application/json"
+      },
+      "shutdown": {
+        "kind": "evidence",
+        "ref": "workflows/worktree-phase-delegation-07-entrypoints/artifacts/evidence/af754123-77c8-4e16-8953-af37022c6db2/local-797d-standards-shutdown.json",
+        "sha256": "12a950db94eb7817b3c9d8c6fae9350f8bec73be8aeea419345b1404542bc57b",
+        "bytes": 830,
+        "media_type": "application/json"
+      }
+    },
+    {
+      "round": "797d",
+      "axis": "Spec",
+      "report": {
+        "axis": "Spec",
+        "findings": [
+          {
+            "file": "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/entrypoint-policy.ts",
+            "fix": "Resolve the designated surviving context checkout before preparing phase confirmations and canonical action inputs. Bind confirmation and launch to that same checkout while retaining the initiating caller identity/model. Cover an explorer opened in a linked source checkout with divergent source/base policy.",
+            "line": 31,
+            "problem": "The criterion says: Do not trust stale explorer snapshots or source-branch policy copies. preparePhaseConfirmation reads policy from context.repositoryRoot and phaseConfirmation binds that exact checkout (line 21). The explorer retains its current checkout (index.ts lines 457–473), and shared-context resolves repository-backed alignment to that checkout. Thus an explorer opened in a source worktree confirms the source-branch policy. Dispatching correctly from the designated surviving/base checkout then always fails deep equality at line 39, even with identical policy bytes, because repository/config paths differ. Reopening that same explorer cannot repair the confirmation; dispatching from source instead trusts the prohibited policy copy.",
+            "severity": "high"
+          }
+        ],
+        "schemaVersion": "implementation-local-review/v1",
+        "summary": "One actionable Spec finding: source-checkout explorer confirmation conflicts with canonical dispatch. Other inspected paths preserve fresh workers, selected nested models, depth refusal, goal identity propagation, and independent phase review instructions. Static review only; no suites rerun. This caller-owned report is not an independent worktree review verdict."
+      },
+      "reference": {
+        "schemaVersion": "result-delivery/v2",
+        "kind": "reference",
+        "runId": "2f3ff36c-61cf-4db9-8ff6-629017d96521",
+        "operationId": "2f3ff36c-61cf-4db9-8ff6-629017d96521",
+        "sha256": "aff174d6411fa4ae262c6ca1784a2d139496160f895e952203635626c9c7edd9",
+        "ref": "file:///var/home/zenobius/.local/state/result-delivery/runs/2f3ff36c-61cf-4db9-8ff6-629017d96521/result.json",
+        "resultSchema": "implementation-local-review/v1"
+      },
+      "release": {
+        "kind": "evidence",
+        "ref": "workflows/worktree-phase-delegation-07-entrypoints/artifacts/evidence/af754123-77c8-4e16-8953-af37022c6db2/local-797d-spec-released.json",
+        "sha256": "8845979e484e1148cb9f7c52ea8191b52eb111d37a6b07f9943a77646e716429",
+        "bytes": 436,
+        "media_type": "application/json"
+      },
+      "selection": {
+        "kind": "evidence",
+        "ref": "workflows/worktree-phase-delegation-07-entrypoints/artifacts/evidence/af754123-77c8-4e16-8953-af37022c6db2/local-797d-spec-selection.json",
+        "sha256": "7ed8250efaf003a25d92e8d5f02972dee9e64e4418ab564c6898b83503766bde",
+        "bytes": 757,
+        "media_type": "application/json"
+      },
+      "shutdown": {
+        "kind": "evidence",
+        "ref": "workflows/worktree-phase-delegation-07-entrypoints/artifacts/evidence/af754123-77c8-4e16-8953-af37022c6db2/local-797d-spec-shutdown.json",
+        "sha256": "3e6f6d83475f05acef009c7343ca2a75b876fc71fa71834ecec0157994deddb8",
+        "bytes": 830,
+        "media_type": "application/json"
+      }
+    },
+    {
+      "round": "797d-followup",
+      "axis": "Standards",
+      "report": {
+        "axis": "Standards",
+        "findings": [],
+        "schemaVersion": "implementation-local-review/v1",
+        "summary": "No actionable standards, maintainability, or security findings in the final local modifications against acadd3a2633e70abf15bc1240c23efb8850f058c, including all four new files. Canonical explorer preparation uses Worktrunk main-checkout discovery and compares real Git common directories. Confirmation binds canonical routes, policy bytes, phase selection, and caller activation/revision before dispatch. Reviewed the divergent-source fixture and nested review selection. No source changes or test reruns. Caller reports 73 focused checks and one native OMP/Tern selected launch check passing after final edits. LSP references were unavailable because the server could not locate TypeScript; consumer inspection used source search instead. This is implementation-local Standards evidence, not an independent worktree review verdict."
+      },
+      "reference": {
+        "schemaVersion": "result-delivery/v2",
+        "kind": "reference",
+        "runId": "ccf38357-6d7d-48c3-a97f-02006c8b556f",
+        "operationId": "ccf38357-6d7d-48c3-a97f-02006c8b556f",
+        "sha256": "d8f6a626a769f98ffe102d1058804652c99645fb5db2f1c294c870fb8636f889",
+        "ref": "file:///var/home/zenobius/.local/state/result-delivery/runs/ccf38357-6d7d-48c3-a97f-02006c8b556f/result.json",
+        "resultSchema": "implementation-local-review/v1"
+      },
+      "release": {
+        "kind": "evidence",
+        "ref": "workflows/worktree-phase-delegation-07-entrypoints/artifacts/evidence/af754123-77c8-4e16-8953-af37022c6db2/local-797d-followup-standards-released.json",
+        "sha256": "ea7a44c36801e7a56c83db578fb32415b5fc1f6f3e694317ab16ab661498908f",
+        "bytes": 436,
+        "media_type": "application/json"
+      },
+      "selection": {
+        "kind": "evidence",
+        "ref": "workflows/worktree-phase-delegation-07-entrypoints/artifacts/evidence/af754123-77c8-4e16-8953-af37022c6db2/local-797d-followup-standards-selection.json",
+        "sha256": "bf96e86ec946249756a361a7669297d2752d800b6cae70677778b5702f2b4ecf",
+        "bytes": 757,
+        "media_type": "application/json"
+      },
+      "shutdown": {
+        "kind": "evidence",
+        "ref": "workflows/worktree-phase-delegation-07-entrypoints/artifacts/evidence/af754123-77c8-4e16-8953-af37022c6db2/local-797d-followup-standards-shutdown.json",
+        "sha256": "572d6e95945205fbe6a95c214613532a4fd4e1c2780a370b4b1a68dbf7858627",
+        "bytes": 830,
+        "media_type": "application/json"
+      }
+    },
+    {
+      "round": "797d-followup",
+      "axis": "Spec",
+      "report": {
+        "axis": "Spec",
+        "findings": [],
+        "schemaVersion": "implementation-local-review/v1",
+        "summary": "No actionable Spec findings. Reviewed all local changes against acadd3a2633e70abf15bc1240c23efb8850f058c, all four named new files, the complete canonical ticket, and its initiative. The final explorer preparation resolves tickets, action state, routes, and policy through the Worktrunk main checkout and verifies real Git common identity. Confirmation binds policy bytes, effective phase selection, routes, caller activation, and model revision. All five actions retain the coordinator and require fresh authorized phase workers. Goal instructions preserve approval, reservation identities, and accounting. Both review axes use explicit verified selection; depth and capacity remain constrained. Local review stays separate from the source-bound independent phase verdict. Focused fixtures cover these consumers. No setup scaffolding was added. Tests were not rerun, as instructed; the caller reports 73 focused tests and one native OMP/Tern launch check passing. LSP navigation was unavailable because workspace TypeScript is missing. This report is implementation-local, not an independent worktree review verdict."
+      },
+      "reference": {
+        "schemaVersion": "result-delivery/v2",
+        "kind": "reference",
+        "runId": "8cedc73a-b1b3-430e-9f3b-120d40ae5d81",
+        "operationId": "8cedc73a-b1b3-430e-9f3b-120d40ae5d81",
+        "sha256": "3c0599e9cadd13d197fa5e91f38708b3627bb4012d0c4f98548a71624e387a92",
+        "ref": "file:///var/home/zenobius/.local/state/result-delivery/runs/8cedc73a-b1b3-430e-9f3b-120d40ae5d81/result.json",
+        "resultSchema": "implementation-local-review/v1"
+      },
+      "release": {
+        "kind": "evidence",
+        "ref": "workflows/worktree-phase-delegation-07-entrypoints/artifacts/evidence/af754123-77c8-4e16-8953-af37022c6db2/local-797d-followup-spec-released.json",
+        "sha256": "861aa5dae472a18cf7692236a4b89d07e852905872d58e9a52a81bf53dbe9be3",
+        "bytes": 436,
+        "media_type": "application/json"
+      },
+      "selection": {
+        "kind": "evidence",
+        "ref": "workflows/worktree-phase-delegation-07-entrypoints/artifacts/evidence/af754123-77c8-4e16-8953-af37022c6db2/local-797d-followup-spec-selection.json",
+        "sha256": "1f28e4cecb3e559af04ee12aba64b51d9126b15043f9e23f442bffccfb3ba998",
+        "bytes": 757,
+        "media_type": "application/json"
+      },
+      "shutdown": {
+        "kind": "evidence",
+        "ref": "workflows/worktree-phase-delegation-07-entrypoints/artifacts/evidence/af754123-77c8-4e16-8953-af37022c6db2/local-797d-followup-spec-shutdown.json",
+        "sha256": "c6d0874749677deda4549e74ba5c0d25a57053517e30acd812ab6a4f567122c8",
+        "bytes": 830,
+        "media_type": "application/json"
+      }
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "muxer-resources/v2",
+  "runId": "ccf38357-6d7d-48c3-a97f-02006c8b556f",
+  "observedAt": "2026-12-16T02:13:38.655Z",
+  "processes": [
+    {
+      "pid": 4164068,
+      "bootId": "d7aea178-e01e-43fc-8aa3-d8792083de79",
+      "startTicks": "45605968",
+      "command": "bun",
+      "parentPid": 5407,
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-07-entrypoints",
+      "state": "stopped"
+    },
+    {
+      "pid": 4164357,
+      "bootId": "d7aea178-e01e-43fc-8aa3-d8792083de79",
+      "startTicks": "45606027",
+      "command": "omp",
+      "parentPid": 4164068,
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-07-entrypoints",
+      "state": "stopped"
+    }
+  ],
+  "shutdown": "confirmed"
+}

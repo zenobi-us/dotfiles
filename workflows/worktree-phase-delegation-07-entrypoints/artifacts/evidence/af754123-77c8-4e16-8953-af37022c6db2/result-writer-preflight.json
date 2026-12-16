@@ -1,0 +1,5 @@
+{
+  "status": "rejected-before-publication",
+  "error": "Outcome must not supply receipt identity: source_dirty",
+  "correction": "Removed source_dirty from the outcome. The owning writer observes source identity and dirtiness. No result event or delivery target existed after rejection."
+}

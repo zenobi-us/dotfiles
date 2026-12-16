@@ -1,0 +1,15 @@
+{
+  "source_commit": "15278697b6be673c6b3e292e1ca6fcf87162f904",
+  "source_tree": "1a0f2681628b6dcf0bd7b35348d405a2f42ab0b0",
+  "limitations": [
+    "OMP 19.4.9 rejects the existing explorer's @earendil-works/pi-tui import before UI creation. The exact host-loader error is retained; this ticket does not migrate the explorer to the reactive OMP TUI API.",
+    "Pi 0.83.0 under Node reaches the existing shared-context contract reader and fails because Bun is not defined. The terminal snapshot also reports no available provider models. A separate Bun-hosted Pi observation timed out after 20 seconds. No successful live explorer confirmation is claimed.",
+    "The TypeScript language server could not locate a valid TypeScript installation. No LSP or typecheck success is claimed. Runtime and consumer checks passed."
+  ],
+  "ui_bun_attempt": {
+    "outcome": "timeout",
+    "timeout_seconds": 20,
+    "mutated_source": false
+  },
+  "independent_review": "Pending a fresh worktree review phase; local reviewers do not authorize integration."
+}

@@ -1,0 +1,74 @@
+=== TERMSCOPE ===
+cols=120 rows=40 cursor=36:0 screen=primary title="π - worktree-phase-delegation-07-entrypoints"
+
+=== TEXT ===
+[001] 
+[002]  Error: Failed to load theme "system": Theme not found: system
+[003]  Fell back to dark theme.
+[004]  Extension
+[005]  "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-07-entrypoints/mise/conf.
+[006]  d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/index.ts" error: Bun is not defined
+[007]    at readConfiguration
+[008]  (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-07-entrypoints/mise/conf.
+[009]  d/devtools-agent/bundles/agent-core/skills/shared-context/scripts/shared-context/contracts.ts:10:15)
+[010]    at parseRouteManifest
+[011]  (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-07-entrypoints/mise/conf.
+[012]  d/devtools-agent/bundles/agent-core/skills/shared-context/scripts/shared-context/lib.ts:163:48)
+[013]    at loadRoutes
+[014]  (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-07-entrypoints/mise/conf.
+[015]  d/devtools-agent/bundles/agent-core/skills/shared-context/scripts/shared-context/lib.ts:225:15)
+[016]    at async resolveProjectRoutes
+[017]  (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-07-entrypoints/mise/conf.
+[018]  d/devtools-agent/bundles/agent-core/skills/shared-context/scripts/shared-context/lib.ts:360:35)
+[019]    at async refreshContext
+[020]  (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-07-entrypoints/mise/conf.
+[021]  d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/index.ts:672:21)
+[022]    at async
+[023]  /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-07-entrypoints/mise/conf.d
+[024]  /devtools-agent/bundles/agent-core/extensions/pi-shared-context/index.ts:695:5
+[025]    at async ExtensionRunner.emit
+[026]  (file:///var/home/zenobius/.local/share/mise/installs/npm-earendil-works-pi-coding-agent/0.83.0/node_modules/.mise/@ea
+[027]  rendil-works+pi-coding-agent@0.83.0/node_modules/@earendil-works/pi-coding-agent/dist/core/extensions/runner.js:585:43
+[028]  )
+[029]    at async AgentSession.bindExtensions
+[030]  (file:///var/home/zenobius/.local/share/mise/installs/npm-earendil-works-pi-coding-agent/0.83.0/node_modules/.mise/@ea
+[031]  rendil-works+pi-coding-agent@0.83.0/node_modules/@earendil-works/pi-coding-agent/dist/core/agent-session.js:1761:9)
+[032]    at async InteractiveMode.bindCurrentSessionExtensions
+[033]  (file:///var/home/zenobius/.local/share/mise/installs/npm-earendil-works-pi-coding-agent/0.83.0/node_modules/.mise/@ea
+[034]  rendil-works+pi-coding-agent@0.83.0/node_modules/@earendil-works/pi-coding-agent/dist/modes/interactive/interactive-mo
+[035]  de.js:1218:9)
+[036]    at async InteractiveMode.rebindCurrentSession
+[037]  (file:///var/home/zenobius/.local/share/mise/installs/npm-earendil-works-pi-coding-agent/0.83.0/node_modules/.mise/@ea
+[038]  rendil-works+pi-coding-agent@0.83.0/node_modules/@earendil-works/pi-coding-agent/dist/modes/interactive/interactive-mo
+[039]  de.js:1322:9)
+[040]    at async InteractiveMode.init
+[041]  (file:///var/home/zenobius/.local/share/mise/installs/npm-earendil-works-pi-coding-agent/0.83.0/node_modules/.mise/@ea
+[042]  rendil-works+pi-coding-agent@0.83.0/node_modules/@earendil-works/pi-coding-agent/dist/modes/interactive/interactive-mo
+[043]  de.js:549:9)
+[044]    at async InteractiveMode.run
+[045]  (file:///var/home/zenobius/.local/share/mise/installs/npm-earendil-works-pi-coding-agent/0.83.0/node_modules/.mise/@ea
+[046]  rendil-works+pi-coding-agent@0.83.0/node_modules/@earendil-works/pi-coding-agent/dist/modes/interactive/interactive-mo
+[047]  de.js:583:9)
+[048]    at async main
+[049]  (file:///var/home/zenobius/.local/share/mise/installs/npm-earendil-works-pi-coding-agent/0.83.0/node_modules/.mise/@ea
+[050]  rendil-works+pi-coding-agent@0.83.0/node_modules/@earendil-works/pi-coding-agent/dist/main.js:729:9)
+[051] 
+[052]  Warning: No models available. Use /login to log into a provider via OAuth or API key. See:
+[053] 
+[054]  /var/home/zenobius/.local/share/mise/installs/npm-earendil-works-pi-coding-agent/0.83.0/node_modules/.mise/@earendil-w
+[055]  orks+pi-coding-agent@0.83.0/node_modules/@earendil-works/pi-coding-agent/docs/providers.md
+[056] 
+[057]  /var/home/zenobius/.local/share/mise/installs/npm-earendil-works-pi-coding-agent/0.83.0/node_modules/.mise/@earendil-w
+[058]  orks+pi-coding-agent@0.83.0/node_modules/@earendil-works/pi-coding-agent/docs/models.md
+[059] 
+[060] ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+[061]  Update Available
+[062]  New version 1.10.0 is available. Run pi update
+[063]  Changelog: https://pi.dev/changelog
+[064] ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+[065] 
+[066] ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+[067] 
+[068] ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+[069] /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-07-entrypoints (worktree-...
+[070] 0.0%/0 (auto)                                                                                                    unknown

@@ -1,0 +1,166 @@
+
+FILE /tmp/entrypoints-consumer-checks-797d.log
+bun test v1.4.4 (38afee6c8)
+
+mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/phase-dispatch.test.ts:
+2 | import { join } from "node:path";
+3 | 
+4 | test("five phase entrypoints enforce policy, authorization, typed handoff and closure", async () => {
+5 |   const child = Bun.spawn([process.execPath, "--install=fallback", join(import.meta.dir, "phase-dispatch.fixture.ts")], { stdout: "pipe", stderr: "pipe", env: { ...process.env, RESULT_DELIVERY_CONTEXT: undefined, MUXER_SUBAGENT_ROLE: undefined, MUXER_SUBAGENT_RUN_ID: undefined, MUXER_SUBAGENT_PARENT_RUN_ID: undefined } });
+6 |   const [stdout, stderr, code] = await Promise.all([new Response(child.stdout).text(), new Response(child.stderr).text(), child.exited]);
+7 |   expect(code, stdout + stderr).toBe(0);
+                                    ^
+error: start-blocked: policy captured once, start written once, worker launched once, authorization, typed result, validation, acknowledgement, closure passed
+review-blocked: policy captured once, start written once, worker launched once, authorization, typed result, validation, acknowledgement, closure passed
+fix-blocked: policy captured once, start written once, worker launched once, authorization, typed result, validation, acknowledgement, closure passed
+submit-blocked: policy captured once, start written once, worker launched once, authorization, typed result, validation, acknowledgement, closure passed
+finish-blocked: policy captured once, start written once, worker launched once, authorization, typed result, validation, acknowledgement, closure passed
+start-failed: policy captured once, start written once, worker launched once, authorization, typed result, validation, acknowledgement, closure passed
+fix-failed: policy captured once, start written once, worker launched once, authorization, typed result, validation, acknowledgement, closure passed
+start-completed: policy captured once, start written once, worker launched once, authorization, typed result, validation, acknowledgement, closure passed
+AssertionError: The input did not match the regular expression /differs from its authoritative/. Input:
+
+'Error: Authoritative workflow history is invalid'
+
+ generatedMessage: true,
+   expected: /differs from its authoritative/,
+   operator: "rejects",
+       diff: "simple",
+       code: "ERR_ASSERTION"
+
+      at expectedException (node:assert:327:33)
+      at expectsError (node:assert:395:20)
+      at assert.rejects (node:assert:434:17)
+
+233 | export async function validateHandoff(repository: string, context: DeliveryContext, services = handoffServices): Promise<{ result: Fields; reference: Fields }> {
+234 |   const delivered = await readDeliveredResult(context);
+235 |   const result = delivered.result;
+236 |   if (result.run_id !== context.runId || result.operation_id !== context.operationId || result.event !== "phase-result") throw new Error("Result differs from assigned worker operation");
+237 |   const inspection = await services.inspect(String(result.ticket_ref), execute, repository);
+238 |   if (inspection.workflow.inspection?.historyValid !== true) throw new Error("Authoritative workflow history is invalid");
+                                                                             ^
+error: Authoritative workflow history is invalid
+      at validateHandoff (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-07-entrypoints/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/phase-dispatch.ts:238:72)
+      at async waitForActual (node:assert:359:24)
+      at async assert.rejects (node:assert:434:77)
+
+Bun v1.4.4 (Linux x64)
+
+
+Expected: 0
+Received: 1
+
+      at <anonymous> (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-07-entrypoints/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/phase-dispatch.test.ts:7:33)
+(fail) five phase entrypoints enforce policy, authorization, typed handoff and closure [7531.59ms]
+
+ 58 pass
+ 1 fail
+ 188 expect() calls
+Ran 59 tests across 5 files. [8.40s]
+
+FILE /tmp/entrypoints-phase-diagnostic-797d.log
+bun test v1.4.4 (38afee6c8)
+
+mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/phase-dispatch.test.ts:
+2 | import { join } from "node:path";
+3 | 
+4 | test("five phase entrypoints enforce policy, authorization, typed handoff and closure", async () => {
+5 |   const child = Bun.spawn([process.execPath, "--install=fallback", join(import.meta.dir, "phase-dispatch.fixture.ts")], { stdout: "pipe", stderr: "pipe", env: { ...process.env, RESULT_DELIVERY_CONTEXT: undefined, MUXER_SUBAGENT_ROLE: undefined, MUXER_SUBAGENT_RUN_ID: undefined, MUXER_SUBAGENT_PARENT_RUN_ID: undefined } });
+6 |   const [stdout, stderr, code] = await Promise.all([new Response(child.stdout).text(), new Response(child.stderr).text(), child.exited]);
+7 |   expect(code, stdout + stderr).toBe(0);
+                                    ^
+error: start-blocked: policy captured once, start written once, worker launched once, authorization, typed result, validation, acknowledgement, closure passed
+review-blocked: policy captured once, start written once, worker launched once, authorization, typed result, validation, acknowledgement, closure passed
+fix-blocked: policy captured once, start written once, worker launched once, authorization, typed result, validation, acknowledgement, closure passed
+submit-blocked: policy captured once, start written once, worker launched once, authorization, typed result, validation, acknowledgement, closure passed
+finish-blocked: policy captured once, start written once, worker launched once, authorization, typed result, validation, acknowledgement, closure passed
+start-failed: policy captured once, start written once, worker launched once, authorization, typed result, validation, acknowledgement, closure passed
+fix-failed: policy captured once, start written once, worker launched once, authorization, typed result, validation, acknowledgement, closure passed
+start-completed: policy captured once, start written once, worker launched once, authorization, typed result, validation, acknowledgement, closure passed
+202 |       await assert.rejects(authorizeWorker(source, ticket.id, String(context.receipt_id), phase, worker.owner(), { target: async () => workflow }), /model selection changed/);
+203 |     }
+204 |     delete process.env.RESULT_DELIVERY_CONTEXT; delete process.env.MUXER_SUBAGENT_ROLE; delete process.env.MUXER_SUBAGENT_RUN_ID;
+205 |     const resources: ResourceObservation = { schemaVersion: "muxer-resources/v2", runId: launched.runId, observedAt: new Date().toISOString(), shutdown: "pending", processes: [{ pid: 12345, bootId: randomUUID(), startTicks: "42", command: "fixture worker", state: "running" }] };
+206 |     const handoff: HandoffServices = { inspect, target: async () => workflow, resources: async () => resources, write: async (_repository, context, outcome) => persist(context, outcome) };
+207 |     assert.deepEqual(await inspectPhaseEvidence(events.map(fields => ({ ref: String(fields.receipt_id), fields })), workflow, source, execute), []);
+                 ^
+AssertionError: Expected values to be strictly deep-equal:
++ actual - expected
+
++ [
++   {
++     code: 'invalid_phase_evidence',
++     message: 'A completed review requires compact findings or findings_ref; use [] when no findings remain.',
++     ref: 'review-result-c0fc423c-93a1-4d43-a8f4-62c9dddbf550',
++     severity: 'error'
++   }
++ ]
+- []
+
+ generatedMessage: true,
+     actual: [
+  [Object ...]
+],
+   expected: [],
+   operator: "deepStrictEqual",
+       diff: "simple",
+       code: "ERR_ASSERTION"
+
+      at /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-07-entrypoints/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/phase-dispatch.fixture.ts:207:12
+
+Bun v1.4.4 (Linux x64)
+
+
+Expected: 0
+Received: 1
+
+      at <anonymous> (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-07-entrypoints/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/phase-dispatch.test.ts:7:33)
+(fail) five phase entrypoints enforce policy, authorization, typed handoff and closure [7571.41ms]
+
+ 0 pass
+ 1 fail
+ 1 expect() calls
+Ran 1 test across 1 file. [7.63s]
+
+FILE /tmp/entrypoints-consumer-final2-797d.log
+bun test v1.4.4 (38afee6c8)
+
+mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/phase-dispatch.test.ts:
+2 | import { join } from "node:path";
+3 | 
+4 | test("five phase entrypoints enforce policy, authorization, typed handoff and closure", async () => {
+5 |   const child = Bun.spawn([process.execPath, "--install=fallback", join(import.meta.dir, "phase-dispatch.fixture.ts")], { stdout: "pipe", stderr: "pipe", env: { ...process.env, RESULT_DELIVERY_CONTEXT: undefined, MUXER_SUBAGENT_ROLE: undefined, MUXER_SUBAGENT_RUN_ID: undefined, MUXER_SUBAGENT_PARENT_RUN_ID: undefined } });
+6 |   const [stdout, stderr, code] = await Promise.all([new Response(child.stdout).text(), new Response(child.stderr).text(), child.exited]);
+7 |   expect(code, stdout + stderr).toBe(0);
+                                    ^
+error: start-blocked: policy captured once, start written once, worker launched once, authorization, typed result, validation, acknowledgement, closure passed
+review-blocked: policy captured once, start written once, worker launched once, authorization, typed result, validation, acknowledgement, closure passed
+fix-blocked: policy captured once, start written once, worker launched once, authorization, typed result, validation, acknowledgement, closure passed
+submit-blocked: policy captured once, start written once, worker launched once, authorization, typed result, validation, acknowledgement, closure passed
+finish-blocked: policy captured once, start written once, worker launched once, authorization, typed result, validation, acknowledgement, closure passed
+start-failed: policy captured once, start written once, worker launched once, authorization, typed result, validation, acknowledgement, closure passed
+fix-failed: policy captured once, start written once, worker launched once, authorization, typed result, validation, acknowledgement, closure passed
+start-completed: policy captured once, start written once, worker launched once, authorization, typed result, validation, acknowledgement, closure passed
+241 |   const observed = inspection.workflow.inspection.source;
+242 |   const partial = ["implementation", "fix"].includes(String(result.phase)) && ["failed", "blocked"].includes(String(result.status));
+243 |   if (result.source_removed !== true && (!observed || observed.state !== "available" || observed.dirty && !partial
+244 |     || observed.commit !== result.source_commit || observed.tree !== result.source_tree || observed.branch !== result.source_branch)) throw new Error("Current source differs from the delivered result");
+245 |   if (result.phase === "review" && result.status === "completed"
+246 |     && !inspection.workflow.inspection.artifacts.some(artifact => artifact.receiptId === result.receipt_id && artifact.state === "readable" && artifact.matchesSource === true)) throw new Error("Review artifact is missing or does not match the frozen source");
+                                                                                                                                                                                                 ^
+error: Review artifact is missing or does not match the frozen source
+      at validateHandoff (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-07-entrypoints/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/phase-dispatch.ts:246:188)
+
+Bun v1.4.4 (Linux x64)
+
+
+Expected: 0
+Received: 1
+
+      at <anonymous> (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-07-entrypoints/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/phase-dispatch.test.ts:7:33)
+(fail) five phase entrypoints enforce policy, authorization, typed handoff and closure [8672.30ms]
+
+ 72 pass
+ 1 fail
+ 287 expect() calls
+Ran 73 tests across 6 files. [9.85s]
