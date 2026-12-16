@@ -1,0 +1,5 @@
+# statusline.sh and clip-bridge are Bash and WSL tools, so this file does not link them.
+[dotfiles]
+"~/.claude/settings.json/dotfiles" = { source = "./settings.json", merge = true }
+"~/.claude/themes/" = { source = "./themes", mode = "symlink-each" }
+"~/.claude/output-styles/" = { source = "./output-styles", mode = "symlink-each" }
