@@ -79,7 +79,7 @@ Use the current context's exact caller identity. Resolve `expected` through its 
 
 Before allocation, the router probes the caller again and checks the expected native identity. Inheritance requires the same agent and caller model. Cross-agent explicit selection requires exact provider/model IDs. Pi requires exact IDs. OMP resolves native aliases through `ctx.models.resolve`.
 
-Verified workers currently require OMP 19.4.9 or Pi 0.83.0. Claude, Codex, and Zot fail before run or pane creation: their inspected channels cannot enforce synchronous work-boundary verification. Their native adapters retain supported model arguments, but this does not authorize verified work. Unknown host versions also fail. Omitting `selection` retains the generic session-only launch API; it does not inherit or verify a model. Phase callers must supply a selection.
+Live verified workers currently require OMP 19.4.9 or Pi 0.83.0. Claude can run a verified launch only under lifecycle verification, described below. Codex and Zot fail before run or pane creation: their inspected channels cannot enforce synchronous work-boundary verification. Their native adapters retain supported model arguments, but this does not authorize verified work. Unknown host versions also fail. Omitting `selection` retains the generic session-only launch API; it does not inherit or verify a model. Phase callers must supply a selection.
 
 The selected launch passes only a bootstrap prompt to the agent. The extension reports its own fresh activation and blocks phase handoff until the parent probes that activation and releases it. A missing or broken extension never receives phase instructions. Startup mismatch retains both identities and requires recovery; it does not retry or substitute a model.
 
@@ -95,3 +95,19 @@ mise exec -- bun install --filter @zenobis/agent-bundle-agent-core --frozen-lock
 ```
 
 Workers use the bundle-owned Ajv entry point. Do not add version-qualified package aliases or global dependency links to repair a launch. Selection and handshake records become visible only after their complete bytes are ready. A competing producer cannot replace an existing stage. Malformed retained records remain errors.
+
+## Lifecycle verification
+
+Claude reports its model only through lifecycle hooks: `SessionStart`, `PostModelSwitch` and `SessionEnd`. It has no live probe. A launch can accept that evidence only when the caller opts in for each agent: pass `lifecycle: ["claude"]` to `spawnAgent` or `preflightSelection`. The worktree skill sets it from the `[verification]` table of `worktree.toml`.
+
+With the opt-in, a probe reads the record that the hook last published (`scripts/runtime/lifecycle.ts`). The record must exist for that exact activation; `SessionEnd` and a restart remove it. It resolves only the active model, because no native registry is available.
+
+The hook takes the provider from Claude's own routing variables: `CLAUDE_CODE_USE_BEDROCK`, `CLAUDE_CODE_USE_VERTEX`, `CLAUDE_CODE_USE_FOUNDRY`, or `anthropic` without them. A custom `ANTHROPIC_BASE_URL` leaves the provider unknown, so verification fails explicitly.
+
+A verified Claude worker uses the same records as OMP and Pi:
+
+1. `SessionStart` writes the `startup` check after it compares the worker model with the selection.
+2. The parent releases the worker after a lifecycle probe.
+3. `UserPromptSubmit` waits for the release and checks that the model revision is unchanged. It then moves `phase.txt` to `phase-released.md` and names that file in the prompt context. A failure blocks the prompt and records a `failed` run signal.
+
+Limits: a model change reaches the record only when Claude runs a hook. Nothing stops a tool call after a mid-phase change; the next probe with an expected revision fails instead. The installed Claude plugin must include these hooks.

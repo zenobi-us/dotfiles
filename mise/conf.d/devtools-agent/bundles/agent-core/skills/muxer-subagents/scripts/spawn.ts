@@ -33,6 +33,9 @@ export interface SpawnOptions {
   operationId?: string;
   title?: string;
   selection?: LaunchSelection;
+  // Agents that the launch policy opted in to lifecycle verification. See
+  // runtime/lifecycle.ts.
+  lifecycle?: readonly SpawnAgent[];
 }
 
 export interface SpawnResult {
@@ -68,7 +71,7 @@ export async function spawnAgent(options: SpawnOptions): Promise<SpawnResult> {
     if (muxer.id !== "herdr-app" && muxer.id !== "tern") throw new Error(`${muxer.id} does not support custom titles.`);
   }
   if (!Number.isSafeInteger(options.depth) || options.depth < 1 || options.depth > 2) throw new Error("Invalid child depth");
-  const selected = options.selection === undefined ? undefined : await preflightSelection(options.selection, agent.id);
+  const selected = options.selection === undefined ? undefined : await preflightSelection(options.selection, agent.id, { lifecycle: options.lifecycle });
   const parentRunId = sessionMetadata().runId;
   const run = await createRun(options.muxer, options.agent, {
     cwd: resolve(options.cwd), operationId: options.operationId, parentRunId,

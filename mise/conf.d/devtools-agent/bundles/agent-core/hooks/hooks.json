@@ -37,6 +37,17 @@
           }
         ]
       }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bun \"${CLAUDE_PLUGIN_ROOT}/skills/muxer-subagents/scripts/runtime/claude-hook.ts\"",
+            "timeout": 60
+          }
+        ]
+      }
     ]
   }
 }

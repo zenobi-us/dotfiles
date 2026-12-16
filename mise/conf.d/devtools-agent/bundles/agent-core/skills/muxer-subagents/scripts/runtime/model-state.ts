@@ -22,6 +22,9 @@ export interface Capabilities {
   nativeAliasResolution: boolean;
   workerObservation: boolean;
   liveRefresh: boolean;
+  // Short-lived lifecycle hooks publish the last observed model. A probe can
+  // read it only when the launch policy opts in to lifecycle verification.
+  lifecycleProbe: boolean;
   scope: string;
 }
 // Oldest verified host version per agent. Newer versions pass: hosts update
@@ -49,6 +52,7 @@ export function capabilities(agent: Agent, version: string): Capabilities {
     nativeAliasResolution: agent === "omp",
     workerObservation: agent !== "codex",
     liveRefresh: agent === "omp" || agent === "pi",
+    lifecycleProbe: agent === "claude",
     scope: agent === "codex" ? "capture unsupported: no owned app-server runtime producer or activation handoff" : agent === "zot" ? "before_agent_start interception; not hello_ack defaults" : agent === "claude" ? "SessionStart and PostModelSwitch lifecycle; not synchronous tool-boundary capture" : "live extension context",
   };
 }

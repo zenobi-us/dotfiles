@@ -2,9 +2,23 @@
 // lifecycle/connection, never from saved settings, transcripts or parent env.
 import { identity, ModelSession, nonempty, capabilities, type ModelState, type SessionIdentity } from "./model-state.ts";
 
+// Claude Code selects its provider only from these routing variables in its own
+// process environment. A hook inherits that environment from the host, so it
+// reads the host's routing, not a parent's. A custom base URL can front any
+// backend, so it stays unknown rather than defaulting to Anthropic.
+export function claudeProvider(environment: Record<string, string | undefined>): string | null {
+  const enabled = (name: string): boolean => Boolean(environment[name]) && !["0", "false"].includes(environment[name]!.toLowerCase());
+  const routes = [["CLAUDE_CODE_USE_BEDROCK", "bedrock"], ["CLAUDE_CODE_USE_VERTEX", "vertex"], ["CLAUDE_CODE_USE_FOUNDRY", "foundry"]].filter(([name]) => enabled(name!));
+  if (routes.length > 1) return null;
+  if (routes.length === 1) return routes[0]![1]!;
+  const base = environment.ANTHROPIC_BASE_URL?.trim().replace(/\/+$/, "");
+  return !base || base === "https://api.anthropic.com" ? "anthropic" : null;
+}
+
 export class ClaudeChannel {
   private session?: ModelSession;
-  constructor(readonly version: string, owner?: SessionIdentity, initial?: ModelState) {
+  // `provider` comes from claudeProvider() at the hook boundary. Null means unknown.
+  constructor(readonly version: string, owner?: SessionIdentity, initial?: ModelState, readonly provider: string | null = null) {
     capabilities("claude", version);
     if (owner) {
       if (owner.agent !== "claude" || owner.version !== version) throw new Error("Mismatched Claude activation");
@@ -22,9 +36,9 @@ export class ClaudeChannel {
     if (!this.session || this.session.owner.session !== sessionId) throw new Error("Mismatched or missing Claude lifecycle activation");
     if (input.hook_event_name === "SessionEnd") { this.session.close(); return undefined; }
     const model = input.hook_event_name === "SessionStart" ? input.model : input.hook_event_name === "PostModelSwitch" ? input.to_model : undefined;
-    // Claude does not expose a provider on this channel. Null is not Anthropic:
-    // a session may use Bedrock, Vertex, or an API-compatible endpoint.
-    return this.session.observe({ model: nonempty(model, "Claude lifecycle model"), provider: null });
+    // The hook payload has no provider. Null is not Anthropic: a session may use
+    // Bedrock, Vertex, or an API-compatible endpoint (see claudeProvider).
+    return this.session.observe({ model: nonempty(model, "Claude lifecycle model"), provider: this.provider });
   }
 }
 
