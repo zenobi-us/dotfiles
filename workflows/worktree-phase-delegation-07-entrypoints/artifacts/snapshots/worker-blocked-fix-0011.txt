@@ -1,0 +1,189 @@
+omp
+v19.4.9
+Spaghetti code? Try complaining with /omfg
+Update available · New version 19.7.0 is available. Run omp update
+·
+04:50 PM
+@/tmp/muxer-subagents-hoiMuV/prompt.md
+Read /tmp/muxer-subagents-hoiMuV/prompt.md · 1 line
+# Phase dispatch
+
+Use this boundary for `start`, `review`, `fix`, `submit`, and `finish`. Resolve `WORKTREE_SKILL_ROOT` to the installed worktree skill directory. Run its absolute scripts from the designated surviving context checkout. The dispatcher retains coordination. Each authorized worker executes one phase.
+
+## Dispatcher
+
+1. Read the selected phase playbook. Resolve the canonical ticket and context routes. Inspect recovery, ownership, reservations, blockers, source, review, and required approvals. Perform the playbook's preparation before launch. A launch command is not approval to claim, integrate, push, complete a ticket, or remove resources.
+2. For an active worker, observe its recorded run through muxer-subagents. For an existing valid result, validate and reconcile it without launch. For an interrupted submit or finish without a usable result, inspect actual Git, remote, PR, tracker, and cleanup effects. Record scoped `recovery_authorization` and non-empty `recovery_remaining_operations` before a fresh worker may execute only those operations. Preserve unknown effects and live owners.
+3. Keep `tasks`, goal preparation, and goal coordination in this caller. Before each goal-owned mutating attempt, persist its reservation and consume its dispatch allowance. A fix also consumes its fix allowance. Pass `goal_run_id` and `goal_dispatch_ref` in the phase context. A failed launch still consumes that reservation. Preserve prior token accounting and outstanding reservations across recovery. A worker cannot reserve or launch the next phase.
+4. Resolve and read the muxer and agent contracts. Capture the exact live caller identity from runtime context, not environment defaults. Prepare a `worktree-phase-context/v2` phase-start context and an outcome file. Use a new safe receipt ID and attempt. Retain approval, coordination, reservation, source, and recovery evidence. Do not publish the phase start separately: `dispatch.ts launch` writes it once.
+5. Prepare the standard phase handoff as a text file. Include the canonical ticket/backend, source worktree/branch/base and frozen commit/tree where required, designated context checkout and routes, consumed receipts, requirements, checks, phase-specific artifacts, and result requirements. For finish, retain the exact removal authorization and its metadata in the start outcome before launch. Run:
+
+```sh
+"$WORKTREE_SKILL_ROOT/scripts/dispatch.ts" launch \
+  --repository <absolute-surviving-context-checkout> \
+  --phase-context <start-context.json> --input <start-outcome.json> \
+  --handoff <standard-handoff.txt> --caller '<live-runtime-identity-json>' \
+  --muxer <resolved-muxer> --agent <selected-agent> --worker-version <verified-version>
+```
+
+`launch` inspects again, probes the caller, resolves policy once from the designated context, and retains one immutable launch-policy snapshot. It binds a unique `authorized_operation_id` to the durable start, then invokes the verified muxer launcher with the same effective selection and instructions. Defaults precede phase instructions. Standard requirements retain priority over both. There is no unverified launch or model fallback.
+
+Every launch allocates a new run and process/session. `start`, `review`, `fix`, and `submit` use the source worktree. `finish` uses the surviving context checkout. Source identity remains the recorded source, not execution cwd. Save the returned `muxer-spawn/v2` context, result target, run, operation, and selection evidence. If launch fails after allocation, inspect its retained run before retrying. Never send another phase into that pane.
+
+## Initial start preparation
+
+For an initial `start/begin` with no prior receipts or source, prepare the phase-start context before claiming the ticket or creating its worktree. Set `parent_receipt: null`. Supply the planned absolute source path, new branch, base branch, and selected base commit/tree. Bind this preparation to the live caller:
+
+```sh
+"$WORKTREE_SKILL_ROOT/scripts/dispatch.ts" prepare-start \
+  --repository <absolute-surviving-context-checkout> \
+  --phase-context <start-context.json> --caller '<live-runtime-identity-json>'
+```
+
+Retain the returned checksum-bound snapshot in the start outcome inputs and set `initial_preparation_ref` to its ref. Then claim the ticket and create the new source at the pinned base with Worktrunk. Use the same context and caller for `launch`. The launch recheck accepts only this caller-owned, clean, unchanged preparation. It does not require takeover approval for the new claim/worktree. Unknown pre-existing source, changed caller/source, active ownership, and missing preparation keep the normal recovery gates. Preparation captures no policy and starts no worker.
+
+## Authorized worker
+
+A child role, run identity, or depth value alone does not authorize work. The released handoff names one phase start and operation. Before phase work, run:
+
+```sh
+"$WORKTREE_SKILL_ROOT/scripts/dispatch.ts" worker \
+  --repository <absolute-surviving-context-checkout> --id <workflow-id> \
+  --start <phase-start-id> --phase <start|review|fix|submit|finish> \
+  --runtime '<this-worker-live-runtime-identity-json>' \
+  --phase-context <new-result-context.json> --input <new-outcome.json>
+```
+
+This command verifies the assigned typed delivery context, operation, phase start, source, released worker activation, live revision, selection, and launch-policy bytes. It probes the released activation and expected revision before validating the live model. The retained release bytes remain unchanged even after their live-evidence freshness interval. It retains the exact released model record as a checksum-bound workflow snapshot. It writes the authorized result context and initial outcome with exclusive writes. Keep their identity and artifact metadata. `start` produces an `implementation` result. Execute only the worker operations in the selected playbook; skip its dispatcher preparation, launch, wait, acknowledgement, and closure steps.
+
+A worker never calls `launch`, starts another phase worker, changes goal accounting, acknowledges its own result, or closes its own pane. If authorization fails, preserve state and report blocked to the caller. Custom instructions cannot change these boundaries.
+
+Run the phase's checks and retain full logs in immutable artifacts. Update the outcome to truthful `completed`, `failed`, or `blocked`; finish uses `FINISHED`, `FINISH_FAILED`, or `blocked`. Keep v4 content bounded. Use the owning `write-result.ts` with the result context and outcome exactly once, without `--parent-event`. It publishes the authoritative result and fills the assigned transport target in one operation. Checkpoints use `--parent-event` and never consume that target. If publication succeeds but delivery fails, recover delivery of those exact bytes; do not repeat work.
+
+Finish must keep its execution cwd outside the removable source. Use only the explicit removal authorization and same-worker checkpoint chain. Preserve the reviewed source identity and verify its retained Git objects through the surviving checkout after removal. Worker process shutdown is the parent's later operation, not a source-cleanup precondition that requires the finish worker to stop itself.
+
+## Parent validation and closure
+
+1. Wait through the muxer contract. A blocked signal is not terminal completion. Read its retained evidence. Validate the assigned transport before closure:
+
+```sh
+"$WORKTREE_SKILL_ROOT/scripts/dispatch.ts" validate \
+  --repository <absolute-surviving-context-checkout> \
+  --delivery-context <saved-assigned-context.json>
+```
+
+2. Independently check the authoritative receipt, exact source and parent chain, artifact hashes, review findings, checks, approvals, and actual publication boundaries. Run the smallest consumer-visible check required by the phase. A valid transport, process exit, source removal, or pane closure does not prove domain success.
+3. Observe owned resources while the worker is present. Stop owned services through their normal tools, close only its recorded pane through the muxer contract, and observe resources again. Preserve the source workspace except for authorized finish cleanup. Never stop an unrelated or unknown process. Unconfirmed shutdown blocks completion and the next launch; retain acceptance separately.
+4. Prepare a parent phase-complete context bound to the exact result source, attempt, status, goal reservation, and parent receipt. Include phase-specific terminal finish evidence when applicable. Run:
+
+```sh
+"$WORKTREE_SKILL_ROOT/scripts/dispatch.ts" accept \
+  --repository <absolute-surviving-context-checkout> \
+  --delivery-context <saved-assigned-context.json> \
+  --phase-context <completion-context.json> --input <completion-outcome.json>
+```
+
+`accept` validates again, observes confirmed process shutdown, retains an immutable shutdown snapshot, writes the parent completion, and acknowledges the result hash. A blocked or failed domain result can be validly acknowledged; it remains blocked or failed. Failed or blocked implementation/fix closure preserves dirty partial files and records `source_dirty: true`. The branch, commit, tree, artifacts, and worker shutdown must still match. Successful results and frozen phases require clean source. If the result is missing or unusable, preserve the run and source and append an accurate failed/blocked parent closure with `result_missing: true`. Never invent a child result or acknowledge invalid content.
+
+After completion, regenerate owned views and inspect the next action. A current SUCCESS can go directly to finish under direct integration policy. Submit remains an optional publication route, not a new prerequisite. Reconciliation appends missing parent evidence without a new child or reservation. A genuinely new mutating attempt requires a new reservation, start, run, operation, and worker session.
+
+## Contract ownership
+
+| Boundary | Owner and definition | Validation and compatibility |
+| --- | --- | --- |
+| Phase authorization and parent/child events | worktree phase-context/v2 and receipt/v4 | Existing context, receipt, source, parent, artifact, and evidence validators; preserve historical bytes |
+| Launch policy and selected instructions | worktree launch-policy/v1 | phase-evidence.ts; immutable snapshot from designated context |
+| Verified selection, worker activation, run, shutdown | muxer-subagents contracts | Owning parsers and live probes; no copied schema or model fallback |
+| Typed final result and acknowledgement | result-delivery/v2 | Owning read/hash/ack; one assigned final slot |
+| Goal reservations and accounting | worktree-goal/v2 | Existing caller journal and coordinator gates; no worker-owned scheduler |
+
+The CLI reuses these contracts. Text handoffs are instructions, not a second durable authority. Temporary context/outcome file pairs are inputs to the existing writer, not another result format. No historical record conversion is required.
+resolved ~/.omp/agent/bundles/developer/skills/git/worktree/references/dispatch.md
+16:50 · in 2.6K · out 32 · cache 23K · ttft 2.0s
+ · 
+Worker identity or launch differs from phase authorization
+exit 1
+16:50 · in 3.7K · out 210 · cache 24K · ttft 1.7s
+ · 
+Thought for 9s
+**Reading result-delivery guidance**
+---
+description: Delivers validated skill results through explicit caller handoffs, machine JSON or short human summaries. Use for operation output, child result artifacts, acknowledgements and interrupted delivery. Keeps domain receipts separate from transport and presentation.
+name: result-delivery
+---
+
+# Result delivery
+
+Produce the domain result once. Deliver it through the caller's contract. Show human sessions a short outcome, not a JSON dump.
+
+## Common workflow
+
+1. Let the owning skill validate its domain result. Keep its schema, references, checks and publication fields unchanged.
+2. Resolve this installed skill directory as RESULT_DELIVERY_SKILL_ROOT. Script paths are relative to this directory, not the target repository. Invoke the absolute scripts/router.ts entrypoint from the caller's working directory. The mise shebang selects Bun. First-run dependency resolution can require network access.
+3. At the selected result boundary, load the explicit context file or RESULT_DELIVERY_CONTEXT. Without a contract, use human presentation. An explicit child role without a context is an error, not permission to choose human output. A muxer name, depth, agent executable or TTY is not an audience decision.
+4. Select one reference from the table. Keep a required parent artifact handoff even when a human presentation flag is present. Read the recovery reference if delivery fails.
+5. Bind only the selected final operation. Intermediate checks must not fill the parent's final-result target. The ticket records CLI uses --deliver or an explicit --delivery-context to select that boundary. Use the operation CLI or import scripts/delivery.ts at the operation boundary. Do not add a second child reporting call merely to copy the result. The emit command is also available for prepared results and explicit delivery recovery.
+6. Read references/contracts.md for accepted versions, authoritative definitions and immutable-history rules. New transport output uses only schemaVersion: result-delivery/v2.
+7. Keep transport status separate from domain outcome, phase receipts and process completion. Never repeat a completed mutation to repair delivery.
+
+## Reference router
+
+| Condition | Read | Output |
+|---|---|---|
+| Human session without a required handoff | references/human-session.md | Short outcome and canonical references |
+| Child with an artifact contract | references/delegated-agent.md | Immutable result and a small reference |
+| Explicit machine JSON | references/machine-client.md | One JSON document on stdout |
+| Missing, conflicting or interrupted handoff | references/delivery-recovery.md | Retained state and a precise delivery error |
+
+## Ownership
+
+The domain skill owns result validation and authoritative receipts. The caller owns the expected schema, operation identity and approved result target. Muxer-subagents owns run identity and completion signals. This skill owns transport validation, immutable envelope storage, acknowledgements and presentation. It does not claim tickets, approve actions, commit, push or publish.
+
+Artifact I/O currently requires Linux with /proc/self/fd and existing target parent directories. It rejects symlink paths. Human and JSON presentation do not require that artifact backend. Do not claim a native structured-result transport that the harness has not implemented.
+
+## Common mistakes
+
+- **Raw JSON for humans:** Use the human reference. Keep the canonical result available to its actual consumer.
+- **Exit zero means success:** Validate domain checks, source identity and publication separately.
+- **Lost notification means rerun:** Recover the existing result and acknowledge it after validation.
+- **Temporary signal owns lifetime:** Keep result targets outside muxer signal cleanup. Acknowledgement does not delete authoritative records.
+- **Parent cannot read the target:** Stop delivery. Do not substitute an inaccessible child-local path.
+- **Completed review means success:** Show the review verdict and blocking findings. A completed review can have verdict FAILURE.
+
+Read references/validation.md when changing the route or checking the observed baseline, pressure cases and regression coverage.
+
+resolved ~/.omp/agent/bundles/agent-core/skills/result-delivery/SKILL.md
+16:51 · in 239 · out 159 · cache 28K · ttft 1.8s
+ · 
+Thought for 6s
+**Awaiting precise error details**
+# Recover result delivery
+
+Read this reference after a missing, conflicting or interrupted delivery.
+
+1. Identify the run, operation and caller-approved target. Keep existing domain records and process signals. Do not reset their identities or overwrite the result.
+2. Inspect the owning operation's actual state. A missing result is not proof that a mutation did not occur. A terminal process signal is not proof that it succeeded.
+3. Read the existing result with its original context. Verify schema, identity and hash. If a domain result was written but delivery failed, use the retained recovery JSON and the original context. Do not rerun the domain mutation.
+4. Repeat delivery only for the same identity and payload. Matching duplicates are harmless. A changed payload or target identity is a conflict, not a force-overwrite case.
+5. Resume a blocked child through its muxer. Continue waiting after the reported signal sequence. Do not start a duplicate child while the prior owner can still be active.
+6. If access or ownership is unknown, stop and state the missing prerequisite. Do not invent a public URL, copy private data across access boundaries or use Git publication as notification.
+7. Acknowledge only after the parent verifies the operation and its required publication. Acknowledgement never deletes an authoritative receipt.
+
+If the operation succeeded but delivery failed, report both facts. If canonical state remains uncertain, report that uncertainty. A pretty summary must not hide a failed check or pending publication.
+
+
+## Historical handoffs
+
+Use the original context file. The reader accepts explicit v1 and v2 transport identities. To verify a retained reference, run scripts/router.ts read --context /absolute/context.json --reference /absolute/reference.json. The reader compares the reference identity and hash with the assigned envelope before it returns the domain result.
+
+New output uses schemaVersion: result-delivery/v2. Matching re-delivery and acknowledgement compare historical v1 records in memory. They leave stored context, envelope, reference and acknowledgement bytes unchanged. Never relabel an immutable record or add both identity fields. Unknown versions, absent identities and unsupported field/version combinations fail. No automatic or bulk conversion path is declared.
+resolved ~/.omp/agent/bundles/agent-core/skills/result-delivery/references/delivery-recovery.md
+16:51 · in 2.3K · out 80 · cache 28K · ttft 2.9s
+ · 
+Blocked launch: `dispatch.ts worker` rejected authorization: `Worker identity or launch differs from phase authorization`.
+
+No phase work performed. No authorized result context created; cannot publish `worktree-receipt/v4`. Dispatcher must reconcile authorization.
+·
+31.8s · 9.9K tok · $0.04 this turn
+16:51 · in 556 · out 52 · cache 30K · ttft 1.3s
+ ·
