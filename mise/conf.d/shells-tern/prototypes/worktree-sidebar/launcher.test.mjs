@@ -11,7 +11,8 @@ test("launcher searches branches, confirms creation, preserves prefixes, and can
     const temporary = mkdtempSync(join(tmpdir(), "worktree-launcher-"));
     try {
         writeFileSync(join(temporary, "launcher-model.luau"), readFileSync(join(directory, "launcher-model.luau"), "utf8"));
-        const source = readFileSync(join(directory, "launcher.luau"), "utf8");
+        // The module's final `return {}` would end the script early, so the test drops it.
+        const source = readFileSync(join(directory, "launcher.luau"), "utf8").replace(/\n[^\n]*\nreturn \{\}\s*$/, "\n");
         writeFileSync(join(temporary, "model.luau"), readFileSync(join(directory, "model.luau"), "utf8"));
         const script = `
 local model = require("./launcher-model")

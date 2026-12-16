@@ -5,6 +5,7 @@ local model = require("./model")
 local tree = require("./rail-tree")
 local replicaModel = require("./replicas")
 local gitData = require("./git-data")
+local gitAgentsModule = require("./git-agents")
 local worktreeController = require("./worktree-actions")
 type Worktree = model.Worktree
 
@@ -12,6 +13,9 @@ local repos: { model.Repo } = {}
 local folded: { [string]: boolean } = {}
 local pinned = false
 local gitCache = gitData.new(tern)
+local gitAgents = gitAgentsModule.new(tern)
+-- Set by refresh actions: the next scan request asks remote agents to skip their cache.
+local forceRemote = false
 local nextDataAt = 0
 local dataSignature = ""
 local revision = 0
@@ -26,7 +30,7 @@ local worktreeActions = worktreeController.new(tern, {
         return items
     end,
     changed = function(git: boolean)
-        if git then gitCache:invalidate() end
+        if git then gitCache:invalidate(); forceRemote = true end
         nextDataAt = 0
         revision += 1
     end,
@@ -291,7 +295,10 @@ local function refreshData(cx: WindowCx, owned: { [number]: boolean })
     for _, pane in panes do
         if not isContent(cx, pane.pane, owned) then ignored[pane.pane] = true end
     end
+    for pane in gitAgents:panes(cx) do ignored[pane] = true end
     local directories = gitCache:refresh(cx, ignored)
+    gitAgents:sync(cx, gitCache.wanted, forceRemote)
+    forceRemote = false
     local snapshot = model.build({
         panes = panes, tabs = cx.session:tabs(), sessions = cx.sessions:list(), hosts = cx.hosts:list(),
         agents = cx.agents:list(), directories = directories,
@@ -464,7 +471,15 @@ local function toggle(cx: WindowCx)
     tern.chrome.refresh()
 end
 
-tern.route.link(function(link, cx) return worktreeActions:link(link, cx) end)
+tern.route.link(function(link, cx)
+    local received = gitAgents:link(link, gitCache)
+    if received then
+        nextDataAt = 0
+        if enabled then schedule() end
+        return received
+    end
+    return worktreeActions:link(link, cx)
+end)
 
 tern.on("canvas_action", function(ev, cx)
     if ev.owner ~= tern.plugin.id then return false end
@@ -506,6 +521,7 @@ tern.on("canvas_action", function(ev, cx)
         nextDataAt = 0
     elseif ev.act == "refresh" then
         gitCache:invalidate()
+        forceRemote = true
         nextDataAt = 0
     else return false end
     revision += 1
@@ -552,6 +568,7 @@ for _, event in { "pane_created", "cwd", "title", "agent_state", "agent_finished
 end
 tern.on("command_finished", function(_ev, _cx)
     gitCache:invalidate()
+    forceRemote = true
     nextDataAt = 0
     if enabled then schedule() end
 end)

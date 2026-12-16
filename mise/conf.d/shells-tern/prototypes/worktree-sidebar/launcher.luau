@@ -89,3 +89,6 @@ tern.block.define("launcher", {
         end
     end,
 })
+
+-- host.luau requires this module, and Luau's require needs exactly one return value.
+return {}

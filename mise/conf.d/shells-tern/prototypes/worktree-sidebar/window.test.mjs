@@ -282,7 +282,7 @@ print("Passed publication delay, metadata loss, repaint, reload, hide/show, stal
 test("sidebar mounting does not leak empty panes when publication is delayed or metadata is lost", () => {
     const temporary = mkdtempSync(join(tmpdir(), "worktree-sidebar-regression-"));
     try {
-        for (const name of ["model.luau", "rail-tree.luau", "replicas.luau", "git-data.luau", "worktree-ops.luau", "worktree-actions.luau", "launcher-model.luau"]) {
+        for (const name of ["model.luau", "rail-tree.luau", "replicas.luau", "git-data.luau", "git-agents.luau", "worktree-ops.luau", "worktree-actions.luau", "launcher-model.luau"]) {
             writeFileSync(join(temporary, name), readFileSync(join(directory, name), "utf8"));
         }
         const source = readFileSync(join(directory, "window.luau"), "utf8");
@@ -299,7 +299,7 @@ test("sidebar mounting does not leak empty panes when publication is delayed or 
 test("live sidebar groups remotes, follows focus, and offers only same-host session moves", () => {
     const temporary = mkdtempSync(join(tmpdir(), "worktree-sidebar-live-"));
     try {
-        for (const name of ["model.luau", "rail-tree.luau", "replicas.luau", "git-data.luau", "worktree-ops.luau", "worktree-actions.luau", "launcher-model.luau"]) {
+        for (const name of ["model.luau", "rail-tree.luau", "replicas.luau", "git-data.luau", "git-agents.luau", "worktree-ops.luau", "worktree-actions.luau", "launcher-model.luau"]) {
             writeFileSync(join(temporary, name), readFileSync(join(directory, name), "utf8"));
         }
         const source = readFileSync(join(directory, "window.luau"), "utf8");
