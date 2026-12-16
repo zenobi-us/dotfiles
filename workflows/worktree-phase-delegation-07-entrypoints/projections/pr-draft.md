@@ -54,7 +54,7 @@ Coverage includes all five explorer actions, policy edits during confirmation, s
 
 ## Review history
 
-Implementation-local Standards and Spec review used four fresh verified OMP workers across two rounds. Final reviewers selected openai-codex/gpt-6.1-sol and reported no findings. [Reports and model/shutdown evidence](workflows/worktree-phase-delegation-07-entrypoints/artifacts/evidence/af754123-77c8-4e16-8953-af37022c6db2/implementation-local-reviews.json). These are not an independent worktree review phase or verdict. Latest independent reviewer verdict: none.
+Implementation-local Standards and Spec review used four fresh verified OMP workers across two rounds. Final reviewers selected openai-codex/gpt-6.1-sol and reported no findings. [Reports and model/shutdown evidence](workflows/worktree-phase-delegation-07-entrypoints/artifacts/evidence/af754123-77c8-4e16-8953-af37022c6db2/implementation-local-reviews.json). These are not an independent worktree review phase or verdict. Latest independent reviewer verdict: FAILURE. [Review](../artifacts/reviews/review-review-0008.md); [result](../events/review-result-3bfb7166-42f5-4002-905d-b49a2e796f92.yaml); [completion](../events/review-complete-0010.yaml).
 
 ## Resolved findings
 
@@ -62,7 +62,7 @@ The first local Spec review found source-checkout policy selection. Preparation 
 
 ## Remaining findings
 
-No final local-review findings. Independent worktree review remains pending.
+Native explorer acceptance remains unproved. Both independent axes require a supported host run through all five phase actions, policy-change rejection, and verified worker selection. No source regression was demonstrated. No fix or integration is authorized.
 
 ## Open questions and verification limits
 

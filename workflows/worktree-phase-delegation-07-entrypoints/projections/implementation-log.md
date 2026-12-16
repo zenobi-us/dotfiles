@@ -44,4 +44,11 @@ Source: 15278697b6be673c6b3e292e1ca6fcf87162f904, tree 1a0f2681628b6dcf0bd7b3534
 - Pi 0.83.0 under Node reaches the existing shared-context contract reader and fails because Bun is not defined. The terminal snapshot also reports no available provider models. A separate Bun-hosted Pi observation timed out after 20 seconds. No successful live explorer confirmation is claimed.
 - The TypeScript language server could not locate a valid TypeScript installation. No LSP or typecheck success is claimed. Runtime and consumer checks passed.
 
-Independent phase review remains pending.
+Independent phase review completed with FAILURE.
+
+
+## Independent review
+
+[review-0006](../events/review-0006.yaml) ended without a result; [review-blocked-0007](../events/review-blocked-0007.yaml) records authorization failure and shutdown. Fresh [review-0008](../events/review-0008.yaml) produced [FAILURE](../events/review-result-3bfb7166-42f5-4002-905d-b49a2e796f92.yaml), accepted by [review-complete-0010](../events/review-complete-0010.yaml).
+
+Both axes identify a native explorer acceptance gap. Full findings: [review](../artifacts/reviews/review-review-0008.md). Dispatcher and worker each passed the 73 scoped consumer tests. Source unchanged; worker shutdown confirmed. No fix or integration authorized.
