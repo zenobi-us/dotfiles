@@ -43,7 +43,7 @@ tern.block.define("launcher", {
                 ui.text(if state.confirm and selected then "Create " .. selected.name .. " from " .. state.base .. "?" else "Base: " .. state.base),
                 ui.row({
                     ui.button("Change base", { actions = { click = "base" }, disabled = state.config.busy or state.config.existingOnly }),
-                    ui.button("Browse in Git block", { actions = { click = "browse" }, disabled = state.config.busy }),
+                    ui.button("Browse in Git block", { actions = { click = "browse" }, disabled = state.config.busy or state.config.browse == false }),
                     ui.button("Cancel", { actions = { click = "cancel" }, disabled = state.config.busy and not state.config.loading }),
                     ui.button(if state.config.retry then "Retry opening session" elseif state.confirm then "Create worktree and session" elseif selected and selected.kind == "create" then "Review creation" else "Open selected", { actions = { click = "accept" }, disabled = state.config.busy or (selected == nil and not state.config.retry) }),
                 }),

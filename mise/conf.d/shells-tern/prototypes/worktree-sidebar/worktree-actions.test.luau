@@ -57,6 +57,8 @@ local function fixture(main)
         changed = function(git) if git then state.getChanges += 1 end end,
     })
     controller.ops = {
+        available = function(_self, item) return item.localHost or state.remoteReady == true end,
+        branches = function(_self, _source, done) state.remoteBranches = true; done({ { name = "main" }, { name = "origin/remote", remote = "origin" } }, nil, cx) end,
         list = function(_self, _source, done)
             done({ source = { main = true }, items = { { root = source.path, branch = "main" }, { root = "/repo.other", branch = "other" } } }, nil, cx)
         end,
@@ -253,3 +255,32 @@ infos[90] = { pane = 90 }
 controller:link({ pane = 90, url = "worktree-launcher://old/ready/7b7d" }, cx)
 assert(not infos[90] and infos[1], "A reloaded launcher must close its stale block, not the user's terminal")
 print("Passed context menu visibility, grouped moves, close confirmation/cancellation, locks, changed panes, safe removal, native buffers, failures, open/create, and session reuse")
+
+-- Remote hosts: Git actions wait for the host's Git agent, then work like local ones.
+controller, source, cx, state, event, infos = fixture(false)
+source.localHost, source.host, source.hostName = false, 1, "wsl-docker"
+menu = labels(controller:menu(source))
+assert(menu["Open worktree…"].disabled == "Waiting for this host's Git agent" and menu["Create worktree…"].disabled, "Remote Git actions must wait for an agent")
+assert(menu["Remove worktree…"].disabled == true, "Remote removal must wait for an agent")
+assert(not labels(controller:repositoryMenu({ key = "remote", worktrees = { source } }, false))["Open worktree…"])
+event("worktree-create", source.key)
+assert(not controller.request, "A remote action without an agent must not start")
+state.remoteReady = true
+menu = labels(controller:menu(source))
+assert(not menu["Open worktree…"].disabled and menu["Remove worktree…"].disabled == false, "An agent must enable remote Git actions")
+function cx.git:branches(_path) error("The git block engine must not read remote checkouts") end
+event("worktree-create", source.key)
+assert(state.remoteBranches and controller.request.branches[2].name == "origin/remote", "Remote branches must come from the agent")
+assert(state.configuration.browse == false, "The launcher must disable Git block browsing for remote checkouts")
+state.link("browse")
+assert(not state.browsed and string.find(controller.request.notice, "this machine", 1, true), "Browse must refuse remote checkouts")
+state.choose("feature/wsl")
+assert(state.branch == "feature/wsl" and state.host == 1, "A remote checkout must open a session on its own host")
+controller, source, cx, state, event, infos = fixture(false)
+source.localHost, source.host, state.remoteReady = false, 1, true
+infos[1].cwd, infos[2].cwd = "\\repo.feature", "\\repo.feature\\src"
+source.path, source.panes[1].cwd, source.panes[2].cwd = "/repo.feature", "/repo.feature", "/repo.feature/src"
+event("worktree-remove", source.key)
+event("worktree-confirm")
+assert(state.removal, "Backslash cwds from a Windows client must match their normalized remote paths")
+print("Passed remote agent gating, remote branches, remote browse refusal, remote sessions, and backslash pane paths")

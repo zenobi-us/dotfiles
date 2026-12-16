@@ -134,3 +134,43 @@ listing()
 reply(1, "", "branch missing")
 assert(results[#results].error == "branch missing" and next(ops.busy) == nil)
 print("Passed open/create/remove, custom paths, main/dirty/locked guards, raced changes, busy panes, approvals, stale identities, single-flight, and remote-host cases")
+
+-- Remote hosts: commands go through the host's Git agent, never this machine's processes.
+local sent, ready = {}, false
+local remoteOps = operations.new(api, {
+    available = function(host) return ready and host == 1 end,
+    run = function(host, argv, cwd, timeout, callback) table.insert(sent, { host = host, argv = argv, cwd = cwd, timeout = timeout, callback = callback }) end,
+})
+local wsl = { key = "1:/home/me/repo.feature", path = "/home/me/repo.feature", common = "1:/home/me/repo/.git", localHost = false, host = 1 }
+assert(not remoteOps:available(wsl), "A remote host without a Git agent must not offer Git actions")
+remoteOps:open(wsl, "/home/me/repo", done)
+assert(#sent == 0 and #pending == 0 and results[#results].error, "Without an agent remote actions must fail without running anything")
+ready = true
+assert(remoteOps:available(wsl) and remoteOps:available(source), "Agents make remote hosts available; local hosts stay available")
+local function answer(status, stdout, stderr)
+    local command = table.remove(sent, 1)
+    assert(command, "No pending remote command")
+    command.callback({ status = status, stdout = stdout or "", stderr = stderr or "", timed_out = false }, {})
+    return command
+end
+values.wsl = { schema = 2, items = {
+    { branch = "main", worktree = { path = "/home/me/repo", main = true, changes = {} } },
+    { branch = "feature", worktree = { path = "/home/me/repo.feature", main = false, changes = {} } },
+} }
+remoteOps:remove(wsl, done, function() return nil end)
+command = answer(0, "/home/me/repo/.git\n")
+assert(command.host == 1 and command.cwd == "/home/me/repo.feature" and command.timeout == 4000)
+answer(0, "wsl")
+answer(0, "")
+command = answer(0)
+assert(command.argv[1] == "wt" and command.argv[2] == "remove" and command.cwd == "/home/me/repo" and command.timeout == 120000,
+    "Remote removal must run Worktrunk on the host from the main checkout with the mutation timeout")
+assert(#pending == 0 and results[#results].checkout.root == "/home/me/repo.feature", "Remote removal must never run local processes")
+remoteOps:branches(wsl, function(items, err) results[#results + 1] = { branches = items, error = err } end)
+command = answer(0, "refs/heads/main\nrefs/heads/feat/x\nrefs/remotes/origin/HEAD\nrefs/remotes/origin/main\nrefs/remotes/upstream/fix/y\n")
+assert(command.argv[2] == "for-each-ref" and command.cwd == wsl.path)
+local listed = results[#results].branches
+assert(#listed == 4 and listed[1].name == "main" and listed[2].name == "feat/x" and not listed[2].remote, "Local branches must keep slashes")
+assert(listed[3].name == "origin/main" and listed[3].remote == "origin" and listed[4].name == "upstream/fix/y" and listed[4].remote == "upstream",
+    "Remote-tracking branches must skip HEAD and name their remote")
+print("Passed remote-agent routing, missing agents, remote removal, and remote branch listing")

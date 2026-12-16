@@ -112,3 +112,47 @@ assert(#events == 3, "A forced refresh must resend the scan")
 assert(#links == sentLinks + 1, "A forced scan must resend the current answer at once")
 assert(#pending == 2, "A forced scan must rediscover the directory and its repository")
 print("Passed agent open and park, scan request, host-side Git, wt lookup, window-targeted answers, resend throttling, and unchanged-answer suppression")
+
+-- Worktree commands: the window sends `run` to the agent, which runs it on its host and answers by link.
+function cx.session:pane(id) return if id == 20 then { pane = 20 } else nil end
+local answers = {}
+function blockCx:open(url, opts)
+    table.insert(links, { url = url, window = opts and opts.window })
+    assert(agents:link({ url = url, pane = 20 }, cache, cx), "Run answers must be handled")
+end
+local function flushWith(context)
+    local due = timers
+    timers = {}
+    for _, fn in due do fn(context) end
+end
+local function run(argv, timeout)
+    agents:run(1, argv, "/home/me/repo", timeout or 4000, function(result, fresh) table.insert(answers, { result = result, cx = fresh }) end)
+    flushWith(cx)
+end
+assert(agents:available(1) and not agents:available(2), "Only hosts with an agent can run commands")
+pending = {}
+run({ "wt", "--config-set", "list.json-schema=2", "list", "--format=json" })
+local process = table.remove(pending, 1)
+assert(process and process.argv[1] == "/h/.local/share/mise/shims/wt" and process.argv[4] == "list", "The agent must run wt from its own PATH lookup")
+assert(process.options.cwd == "/home/me/repo" and process.options.timeout_ms == 4000)
+process.callback({ status = 0, stdout = "listed", stderr = "", timed_out = false })
+assert(#answers == 1 and answers[1].result.stdout == "listed" and answers[1].cx == cx, "The answer must reach the caller with the window context")
+assert(links[#links].window == "w1", "The answer must go to the window that asked")
+for _, argv in { { "sh", "-c", "id" }, { "git", "-c", "core.sshCommand=x", "fetch" }, { "git", "push" }, { "wt", "--config-set", "post-create=x", "list" }, { "wt", "step" } } do
+    run(argv)
+    assert(#pending == 0, "The agent must refuse " .. table.concat(argv, " "))
+    assert(answers[#answers].result.status == -1 and string.find(answers[#answers].result.stderr, "refused", 1, true))
+end
+run({ "wt", "remove", "--foreground", "--", "/home/me/repo.x" }, 120000)
+process = table.remove(pending, 1)
+assert(process and process.options.timeout_ms == 120000, "Mutations keep their long timeout on the host")
+local before = #answers
+clock += 120000 + 15000
+flushWith(cx)
+assert(#answers == before + 1 and answers[#answers].result.timed_out, "A command the agent never answers must fail after its deadline")
+process.callback({ status = 0, stdout = "late", stderr = "", timed_out = false })
+assert(#answers == before + 1, "A late answer must not finish the command twice")
+agents.byHost[1] = nil
+run({ "git", "status" })
+assert(#pending == 0 and string.find(answers[#answers].result.stderr, "not running", 1, true), "Without an agent the command must fail at once")
+print("Passed agent command routing, wt lookup, refused commands, deadlines, late answers, and missing agents")

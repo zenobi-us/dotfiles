@@ -34,6 +34,12 @@ local worktreeActions = worktreeController.new(tern, {
         nextDataAt = 0
         revision += 1
     end,
+    remote = {
+        available = function(host: number): boolean return gitAgents:available(host) end,
+        run = function(host: number, argv: { string }, cwd: string, timeout: number, done: (ProcessResult, WindowCx?) -> ())
+            gitAgents:run(host, argv, cwd, timeout, done)
+        end,
+    },
 })
 
 local function text(value: string, class: string): Node
@@ -472,7 +478,7 @@ local function toggle(cx: WindowCx)
 end
 
 tern.route.link(function(link, cx)
-    local received = gitAgents:link(link, gitCache)
+    local received = gitAgents:link(link, gitCache, cx)
     if received then
         nextDataAt = 0
         if enabled then schedule() end

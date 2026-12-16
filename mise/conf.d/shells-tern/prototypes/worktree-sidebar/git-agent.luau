@@ -4,6 +4,8 @@
 -- sends it `scan` actions with `cx.session:event`. The agent runs Git and Worktrunk on its own host
 -- and sends each directory back as a `worktree-git://` link, which the window's `tern.route.link`
 -- takes. See docs: reference/api-host#uievent and #effect-cx, guides/routing#link-requests.
+-- The `run` action runs one worktree command for worktree-ops.luau and answers with a
+-- `worktree-run://` link. It accepts only the Git and Worktrunk commands that module sends.
 local gitData = require("./git-data")
 local model = require("./model")
 local codec = require("./launcher-model")
@@ -11,11 +13,30 @@ local codec = require("./launcher-model")
 type Request = { cx: BlockCx, host: number, window: string?, paths: { string }, sent: { [string]: string } }
 type State = { requests: number }
 
+-- Git subcommands worktree-ops.luau runs.
+local GIT_COMMANDS = { ["rev-parse"] = true, ["check-ref-format"] = true, status = true, ["for-each-ref"] = true }
+-- Worktrunk subcommands worktree-ops.luau runs.
+local WT_COMMANDS = { list = true, switch = true, remove = true }
+
+-- True when argv is a command worktree-ops.luau sends. Refuses Git options before the subcommand
+-- (such as `-c`), and Worktrunk config overrides other than the `list.*` ones it uses.
+local function allowed(argv: { string }): boolean
+    for _, value in argv do if type(value) ~= "string" then return false end end
+    if argv[1] == "git" then return GIT_COMMANDS[argv[2] or ""] == true end
+    if argv[1] ~= "wt" then return false end
+    local at = 2
+    while argv[at] == "--config-set" do
+        if string.sub(argv[at + 1] or "", 1, 5) ~= "list." then return false end
+        at += 2
+    end
+    return WT_COMMANDS[argv[at] or ""] == true
+end
+
 -- Defines the git-agent block. `api` is the host half's `tern` module.
 local function install(api: typeof(tern))
     local ui = api.ui
     -- The daemon does not read shell profiles, so its PATH can lack mise shims.
-    local function programs(): { [string]: string }
+    local function findPrograms(): { [string]: string }
         local found: { [string]: string } = {}
         local home = api.getenv("HOME")
         if not home then return found end
@@ -67,7 +88,8 @@ local function install(api: typeof(tern))
         end)
     end
 
-    cache = gitData.new(api, { programs = programs(), changed = schedule })
+    local programs = findPrograms()
+    cache = gitData.new(api, { programs = programs, changed = schedule })
 
     api.block.define("git-agent", {
         init = function(_cx: BlockCx, _args: { string }, _saved: any): State
@@ -81,7 +103,31 @@ local function install(api: typeof(tern))
             }) }
         end,
         event = function(state: State, ev: UiEvent, cx: BlockCx)
-            if ev.ev ~= "action" or ev.act ~= "scan" or type(ev.value) ~= "string" then return end
+            if ev.ev ~= "action" or type(ev.value) ~= "string" then return end
+            if ev.act == "run" then
+                local ok, data = pcall(api.json.decode, ev.value)
+                if not ok or type(data) ~= "table" or type(data.id) ~= "string" or not string.match(data.id, "^[%w%-]+$") then return end
+                local window = if type(data.window) == "string" then data.window else ev.window
+                local function reply(result: ProcessResult)
+                    local body = api.json.encode({ status = result.status, stdout = result.stdout, stderr = result.stderr, timed_out = result.timed_out })
+                    cx:open("worktree-run://" .. data.id .. "/" .. codec.encode(body), { window = window })
+                end
+                local argv = data.argv
+                if type(argv) ~= "table" or type(data.cwd) ~= "string" or not allowed(argv) then
+                    reply({ status = -1, stdout = "", stderr = "The Git agent refused this command", timed_out = false })
+                    return
+                end
+                argv = table.clone(argv)
+                argv[1] = programs[argv[1]] or argv[1]
+                local timeout = if type(data.timeout) == "number" then math.clamp(data.timeout, 1000, 120000) else 4000
+                state.requests += 1
+                local started, err = pcall(function()
+                    api.process.run(argv, { cwd = data.cwd, timeout_ms = timeout, env = { LC_ALL = "C", GIT_OPTIONAL_LOCKS = "0" } }, reply)
+                end)
+                if not started then reply({ status = -1, stdout = "", stderr = tostring(err), timed_out = false }) end
+                return
+            end
+            if ev.act ~= "scan" then return end
             local ok, data = pcall(api.json.decode, ev.value)
             if not ok or type(data) ~= "table" or type(data.host) ~= "number" or type(data.paths) ~= "table" then return end
             local window = if type(data.window) == "string" then data.window else ev.window
