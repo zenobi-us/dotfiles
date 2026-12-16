@@ -1,0 +1,81 @@
+{
+  "source_commit": "a5afef010f5116d1dea3fc02b0aaa9a7198c3f6e",
+  "source_tree": "b9ac53e3fc0b51e1b9ea7d802c18e2ed9ac34296",
+  "host": "OMP 19.4.9",
+  "surface": "Actual /shared-context extension through an owned termscope PTY",
+  "native_ui": true,
+  "mock_ui": false,
+  "phase_confirmations": [
+    {"phase":"start","status":"observed","snapshot":"logs/native-start-confirmation.txt"},
+    {"phase":"review","status":"observed","snapshot":"logs/native-review-confirmation.txt"},
+    {"phase":"fix","status":"observed","snapshot":"logs/native-fix-confirmation.txt"},
+    {"phase":"submit","status":"observed","snapshot":"logs/native-submit-confirmation.txt"},
+    {"phase":"finish","status":"observed","snapshot":"logs/native-finish-confirmation.txt"}
+  ],
+  "confirmation_boundary": "All final phase confirmations were cancelled. The stale-policy case accepted the stale confirmation only to observe a fresh confirmation, then cancelled it. No UI coordinator prompt or phase worker was launched by this fix worker.",
+  "policy_change": {
+    "status":"observed",
+    "before":"logs/native-policy-before.txt",
+    "reconfirmed":"logs/native-policy-reconfirmed.txt",
+    "warning":"Action inputs changed. Inspect the updated handoff and confirm again.",
+    "original_sha256":"dec24a6e05d1e9620ce2c34b5982bab09174dba0afd880c35f386012b7b7a332",
+    "changed_sha256":"9f1ad029e88124cf49e229d382b6ac905526d7a2fda83421fed6b4557dabc196"
+  },
+  "initiating_model": {
+    "provider":"openai-codex",
+    "model":"gpt-6.1-sol",
+    "session":"01a28085-ef1e-7189-b260-6d35495eb59d",
+    "instance":"f5d5d1ff-584d-48d8-8aab-8033e748f0cc",
+    "revision":1,
+    "authenticated_request":"A genuine provider-backed assistant response returned NATIVE_MODEL_READY before the final native cases.",
+    "independent_final_probe":"logs/native-initiating-model-final-probe.json",
+    "runtime_root":"/home/zenobius/.local/state/agent-model-runtime"
+  },
+  "keyboard_cases": [
+    {"case":"canonical ticket navigation and action shortcuts","status":"observed"},
+    {"case":"Escape cancels phase confirmation","status":"observed"},
+    {"case":"empty project filter results","status":"observed","snapshot":"logs/native-filter-empty-final.txt"},
+    {"case":"Ctrl+U clears the project filter","status":"observed"},
+    {"case":"Backspace removes one complete emoji grapheme","status":"observed","snapshot":"logs/native-filter-grapheme-final.txt"},
+    {"case":"subsequence project filtering and 80x24 resize","status":"observed","snapshot":"logs/native-filter-narrow-final.txt"},
+    {"case":"Files and tracker keyboard switching","status":"observed","snapshot":"logs/native-files-final.txt"},
+    {"case":"report modal and Escape","status":"observed","snapshot":"logs/native-report-final.txt"},
+    {"case":"onboarding Tab navigation and Escape return to editor","status":"observed","snapshots":["logs/native-onboarding-final.txt","logs/native-onboarding-cancel-final.txt"]}
+  ],
+  "checks": {
+    "scoped_tests":{"passed":161,"failed":0,"assertions":2204,"files":15,"log":"logs/verified-consumers.log"},
+    "typecheck":{"command":"mise exec -- bun run typecheck","exit_code":0,"log":"logs/verified-typecheck.log"}
+  },
+  "synthetic_preconditions": {
+    "original_repository":"/tmp/shared-context-omp-0017-UBnYXb",
+    "original_baseline_commit":"9d442e6df2d40cfe280071125529ab9abf4938ba",
+    "purpose":"Historical implementation/review records only made native actions eligible. They are explicitly synthetic, not evidence of executed implementation, independent review, publication or completion.",
+    "separate_parent_repository":"/tmp/shared-context-parent-cases-0017-tnzuAK",
+    "separate_parent_baseline_commit":"752ae0bd5a2bef5c71bcac73ebaf841c0f25c785",
+    "separate_parent_baseline_tree":"a6b3ee250b2e18db5e0383b958295a1182c14521",
+    "separate_parent_cases":["acceptance-start","acceptance-review","acceptance-fix","acceptance-submit","acceptance-finish"],
+    "case_preparation":"synthetic-case-preparation.ts",
+    "invalid_setup_attempts":"Preserved under logs/invalid-*-fixture-preconditions. They are diagnostic setup failures, not successful acceptance cases."
+  },
+  "worker_acceptance": {
+    "status":"pending_parent_owned_native_acceptance",
+    "fix_worker_dispatched_workers":false,
+    "reason":"The authorized fix worker cannot dispatch another phase worker. Its owned test host retained depth 2. The parent dispatcher owns a separate root-level native host and actual fresh-worker acceptance.",
+    "findings_pending":["STD-1","S1"]
+  },
+  "resources": {
+    "owned_termscope_sessions":"All closed through the termscope protocol; each termscope process exited 0. Its deliberately closed OMP child reports -1.",
+    "observer":"logs/resources-after-all-owned-native-closed.json",
+    "observer_scope":"The phase worker and managed tool kernels remain live for parent-owned shutdown. The observer records stopped registered native host identities; onboarding closure is retained in the PTY protocol.",
+    "parent_owns_fix_worker_shutdown":true
+  },
+  "limitations": [
+    "Terminal-buffer evidence, not a pixel image or native Tern mouse audit.",
+    "No actual coordinator prompt delivery or fresh-worker launch by this worker; parent evidence remains required.",
+    "No real independent review, merge, push, PR submission, ticket completion or source removal was performed.",
+    "The native process omitted XDG_RUNTIME_DIR. Default-root probe attempts failed before the successful explicit-root final probe.",
+    "The full protocol retains initial loader failures and navigation/setup timing failures. Those failures are not passed cases."
+  ],
+  "full_protocol":"native-protocol.json",
+  "checksum_manifest":"files.json"
+}

@@ -1,0 +1,115 @@
+{
+  "schemaVersion": "worktree-inspection/v1",
+  "ticket": {
+    "id": "acceptance-start",
+    "title": "Native start worker acceptance",
+    "documentType": "enhancement",
+    "fields": {
+      "blocked_by": [],
+      "id": "acceptance-start",
+      "schemaVersion": "tracker-ticket/v2",
+      "title": "Native start worker acceptance",
+      "type": "enhancement",
+      "work_status": "unclaimed"
+    },
+    "ref": "tracker/tickets/acceptance-start.md",
+    "backend": "local-markdown",
+    "status": "unclaimed",
+    "blockedBy": [],
+    "body": "## What to build\n\nExercise native explorer confirmation, real coordinator prompt delivery and policy-controlled fresh worker startup. Synthetic history supplies action eligibility only.\n\n## Acceptance criteria\n\nRetain initiating model and distinct verified worker model evidence. Stop after authorized startup and publish a truthful blocked outcome. No product, publication, ticket completion or source removal.\n\n## Comments"
+  },
+  "workflow": {
+    "ticketId": "acceptance-start",
+    "receipts": [],
+    "events": [],
+    "inspection": {
+      "historyValid": true,
+      "source": {
+        "state": "missing",
+        "candidates": 0
+      },
+      "ownership": "unknown",
+      "worktrees": [
+        {
+          "path": "/tmp/shared-context-parent-cases-0017-tnzuAK",
+          "branch": "master"
+        }
+      ],
+      "commits": [
+        {
+          "commit": "752ae0bd5a2bef5c71bcac73ebaf841c0f25c785",
+          "paths": [
+            ".context-routes.toml",
+            "AGENTS.md",
+            "CONTEXT-MAP.md",
+            "docs/agents/issue-tracker.md",
+            "docs/agents/worktree.toml",
+            "mq.lock",
+            "tracker/tickets/acceptance-finish.md",
+            "tracker/tickets/acceptance-fix.md",
+            "tracker/tickets/acceptance-review.md",
+            "tracker/tickets/acceptance-start.md",
+            "tracker/tickets/acceptance-submit.md"
+          ],
+          "kind": "source",
+          "relatedBy": "ticket-path"
+        }
+      ],
+      "artifacts": []
+    },
+    "diagnostics": [],
+    "recordedAttempts": {
+      "review": 0,
+      "fix": 0
+    }
+  },
+  "decision": {
+    "action": "start",
+    "mode": "takeover",
+    "label": "Inspect existing work",
+    "reason": "Source commits exist without validated implementation receipts. Inspect those changes and resolve ownership before continuing.",
+    "requiredApproval": true,
+    "inputs": [
+      "tracker/tickets/acceptance-start.md"
+    ]
+  },
+  "blockers": [
+    {
+      "code": "source_unavailable",
+      "receiptRefs": [],
+      "evidence": {
+        "state": "missing",
+        "candidates": 0
+      },
+      "missingEvidence": [
+        "Available source worktree with verified branch, commit, tree, and uncommitted changes."
+      ],
+      "requiredApproval": true,
+      "recoveryActions": [
+        {
+          "action": "start",
+          "mode": "takeover",
+          "requiredApproval": true
+        }
+      ]
+    },
+    {
+      "code": "unknown_ownership",
+      "receiptRefs": [],
+      "evidence": {
+        "ownership": "unknown"
+      },
+      "missingEvidence": [
+        "Verified session liveness, reservations, and scoped ownership or takeover approval before mutation."
+      ],
+      "requiredApproval": true,
+      "recoveryActions": [
+        {
+          "action": "start",
+          "mode": "takeover",
+          "requiredApproval": true
+        }
+      ]
+    }
+  ]
+}

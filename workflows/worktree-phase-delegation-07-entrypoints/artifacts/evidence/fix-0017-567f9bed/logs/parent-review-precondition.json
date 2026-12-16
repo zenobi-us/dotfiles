@@ -1,0 +1,395 @@
+{
+  "schemaVersion": "worktree-inspection/v1",
+  "ticket": {
+    "id": "acceptance-review",
+    "title": "Native review worker acceptance",
+    "documentType": "enhancement",
+    "fields": {
+      "blocked_by": [],
+      "id": "acceptance-review",
+      "schemaVersion": "tracker-ticket/v2",
+      "title": "Native review worker acceptance",
+      "type": "enhancement",
+      "work_status": "unclaimed"
+    },
+    "ref": "tracker/tickets/acceptance-review.md",
+    "backend": "local-markdown",
+    "status": "unclaimed",
+    "blockedBy": [],
+    "body": "## What to build\n\nExercise native explorer confirmation, real coordinator prompt delivery and policy-controlled fresh worker startup. Synthetic history supplies action eligibility only.\n\n## Acceptance criteria\n\nRetain initiating model and distinct verified worker model evidence. Stop after authorized startup and publish a truthful blocked outcome. No product, publication, ticket completion or source removal.\n\n## Comments"
+  },
+  "workflow": {
+    "ticketId": "acceptance-review",
+    "receipts": [
+      {
+        "id": "fixture-implemented",
+        "ref": "workflows/acceptance-review/events/fixture-implemented.yaml",
+        "workflowId": "acceptance-review",
+        "phase": "start",
+        "status": "completed",
+        "parentReceipt": "fixture-implementation",
+        "sourceCommit": "752ae0bd5a2bef5c71bcac73ebaf841c0f25c785",
+        "sourceTree": "a6b3ee250b2e18db5e0383b958295a1182c14521",
+        "createdAt": "2026-12-16T20:32:49.162Z",
+        "workspacePath": "/tmp/shared-context-parent-cases-0017-tnzuAK",
+        "sourceBranch": "master",
+        "baseBranch": "master",
+        "sessionId": "synthetic-precondition-not-worker-evidence",
+        "outputs": [],
+        "fields": {
+          "status": "completed",
+          "acceptance_fixture": true,
+          "inputs": [],
+          "outputs": [],
+          "schemaVersion": "worktree-receipt/v4",
+          "receipt_id": "fixture-implemented",
+          "event": "phase-complete",
+          "phase": "start",
+          "attempt": 1,
+          "parent_receipt": "fixture-implementation",
+          "repository": "/tmp/shared-context-parent-cases-0017-tnzuAK",
+          "worktree": "/tmp/shared-context-parent-cases-0017-tnzuAK",
+          "workspace_path": "/tmp/shared-context-parent-cases-0017-tnzuAK",
+          "source_branch": "master",
+          "base_branch": "master",
+          "source_commit": "752ae0bd5a2bef5c71bcac73ebaf841c0f25c785",
+          "source_tree": "a6b3ee250b2e18db5e0383b958295a1182c14521",
+          "ticket": {
+            "backend": "local-markdown",
+            "id": "acceptance-review",
+            "ref": "tracker/tickets/acceptance-review.md"
+          },
+          "ticket_ref": "tracker/tickets/acceptance-review.md",
+          "workflow_id": "acceptance-review",
+          "workflow": {
+            "store": "repository",
+            "root": "/tmp/shared-context-parent-cases-0017-tnzuAK",
+            "ref": "workflows/acceptance-review"
+          },
+          "muxer": "tern",
+          "agent": "omp",
+          "pane_id": "synthetic-precondition-not-worker-evidence",
+          "session_id": "synthetic-precondition-not-worker-evidence",
+          "created_at": "2026-12-16T20:32:49.162Z"
+        },
+        "body": ""
+      },
+      {
+        "id": "fixture-implementation",
+        "ref": "workflows/acceptance-review/events/fixture-implementation.yaml",
+        "workflowId": "acceptance-review",
+        "phase": "implementation",
+        "status": "completed",
+        "parentReceipt": "fixture-start",
+        "sourceCommit": "752ae0bd5a2bef5c71bcac73ebaf841c0f25c785",
+        "sourceTree": "a6b3ee250b2e18db5e0383b958295a1182c14521",
+        "createdAt": "2026-12-16T20:32:49.148Z",
+        "workspacePath": "/tmp/shared-context-parent-cases-0017-tnzuAK",
+        "sourceBranch": "master",
+        "baseBranch": "master",
+        "sessionId": "synthetic-precondition-not-worker-evidence",
+        "outputs": [],
+        "fields": {
+          "status": "completed",
+          "acceptance_fixture": true,
+          "inputs": [],
+          "outputs": [],
+          "schemaVersion": "worktree-receipt/v4",
+          "receipt_id": "fixture-implementation",
+          "event": "phase-result",
+          "phase": "implementation",
+          "attempt": 1,
+          "parent_receipt": "fixture-start",
+          "repository": "/tmp/shared-context-parent-cases-0017-tnzuAK",
+          "worktree": "/tmp/shared-context-parent-cases-0017-tnzuAK",
+          "workspace_path": "/tmp/shared-context-parent-cases-0017-tnzuAK",
+          "source_branch": "master",
+          "base_branch": "master",
+          "source_commit": "752ae0bd5a2bef5c71bcac73ebaf841c0f25c785",
+          "source_tree": "a6b3ee250b2e18db5e0383b958295a1182c14521",
+          "ticket": {
+            "backend": "local-markdown",
+            "id": "acceptance-review",
+            "ref": "tracker/tickets/acceptance-review.md"
+          },
+          "ticket_ref": "tracker/tickets/acceptance-review.md",
+          "workflow_id": "acceptance-review",
+          "workflow": {
+            "store": "repository",
+            "root": "/tmp/shared-context-parent-cases-0017-tnzuAK",
+            "ref": "workflows/acceptance-review"
+          },
+          "muxer": "tern",
+          "agent": "omp",
+          "pane_id": "synthetic-precondition-not-worker-evidence",
+          "session_id": "synthetic-precondition-not-worker-evidence",
+          "created_at": "2026-12-16T20:32:49.148Z"
+        },
+        "body": ""
+      },
+      {
+        "id": "fixture-start",
+        "ref": "workflows/acceptance-review/events/fixture-start.yaml",
+        "workflowId": "acceptance-review",
+        "phase": "start",
+        "status": "started",
+        "sourceCommit": "752ae0bd5a2bef5c71bcac73ebaf841c0f25c785",
+        "sourceTree": "a6b3ee250b2e18db5e0383b958295a1182c14521",
+        "createdAt": "2026-12-16T20:32:49.137Z",
+        "workspacePath": "/tmp/shared-context-parent-cases-0017-tnzuAK",
+        "sourceBranch": "master",
+        "baseBranch": "master",
+        "sessionId": "synthetic-precondition-not-worker-evidence",
+        "outputs": [],
+        "fields": {
+          "status": "started",
+          "acceptance_fixture": true,
+          "inputs": [],
+          "outputs": [],
+          "schemaVersion": "worktree-receipt/v4",
+          "receipt_id": "fixture-start",
+          "event": "phase-start",
+          "phase": "start",
+          "attempt": 1,
+          "parent_receipt": null,
+          "repository": "/tmp/shared-context-parent-cases-0017-tnzuAK",
+          "worktree": "/tmp/shared-context-parent-cases-0017-tnzuAK",
+          "workspace_path": "/tmp/shared-context-parent-cases-0017-tnzuAK",
+          "source_branch": "master",
+          "base_branch": "master",
+          "source_commit": "752ae0bd5a2bef5c71bcac73ebaf841c0f25c785",
+          "source_tree": "a6b3ee250b2e18db5e0383b958295a1182c14521",
+          "ticket": {
+            "backend": "local-markdown",
+            "id": "acceptance-review",
+            "ref": "tracker/tickets/acceptance-review.md"
+          },
+          "ticket_ref": "tracker/tickets/acceptance-review.md",
+          "workflow_id": "acceptance-review",
+          "workflow": {
+            "store": "repository",
+            "root": "/tmp/shared-context-parent-cases-0017-tnzuAK",
+            "ref": "workflows/acceptance-review"
+          },
+          "muxer": "tern",
+          "agent": "omp",
+          "pane_id": "synthetic-precondition-not-worker-evidence",
+          "session_id": "synthetic-precondition-not-worker-evidence",
+          "created_at": "2026-12-16T20:32:49.137Z"
+        },
+        "body": ""
+      }
+    ],
+    "events": [
+      {
+        "id": "workflows/acceptance-review/events/fixture-implemented.yaml",
+        "ref": "workflows/acceptance-review/events/fixture-implemented.yaml",
+        "fields": {
+          "status": "completed",
+          "acceptance_fixture": true,
+          "inputs": [],
+          "outputs": [],
+          "schemaVersion": "worktree-receipt/v4",
+          "receipt_id": "fixture-implemented",
+          "event": "phase-complete",
+          "phase": "start",
+          "attempt": 1,
+          "parent_receipt": "fixture-implementation",
+          "repository": "/tmp/shared-context-parent-cases-0017-tnzuAK",
+          "worktree": "/tmp/shared-context-parent-cases-0017-tnzuAK",
+          "workspace_path": "/tmp/shared-context-parent-cases-0017-tnzuAK",
+          "source_branch": "master",
+          "base_branch": "master",
+          "source_commit": "752ae0bd5a2bef5c71bcac73ebaf841c0f25c785",
+          "source_tree": "a6b3ee250b2e18db5e0383b958295a1182c14521",
+          "ticket": {
+            "backend": "local-markdown",
+            "id": "acceptance-review",
+            "ref": "tracker/tickets/acceptance-review.md"
+          },
+          "ticket_ref": "tracker/tickets/acceptance-review.md",
+          "workflow_id": "acceptance-review",
+          "workflow": {
+            "store": "repository",
+            "root": "/tmp/shared-context-parent-cases-0017-tnzuAK",
+            "ref": "workflows/acceptance-review"
+          },
+          "muxer": "tern",
+          "agent": "omp",
+          "pane_id": "synthetic-precondition-not-worker-evidence",
+          "session_id": "synthetic-precondition-not-worker-evidence",
+          "created_at": "2026-12-16T20:32:49.162Z"
+        },
+        "body": ""
+      },
+      {
+        "id": "workflows/acceptance-review/events/fixture-implementation.yaml",
+        "ref": "workflows/acceptance-review/events/fixture-implementation.yaml",
+        "fields": {
+          "status": "completed",
+          "acceptance_fixture": true,
+          "inputs": [],
+          "outputs": [],
+          "schemaVersion": "worktree-receipt/v4",
+          "receipt_id": "fixture-implementation",
+          "event": "phase-result",
+          "phase": "implementation",
+          "attempt": 1,
+          "parent_receipt": "fixture-start",
+          "repository": "/tmp/shared-context-parent-cases-0017-tnzuAK",
+          "worktree": "/tmp/shared-context-parent-cases-0017-tnzuAK",
+          "workspace_path": "/tmp/shared-context-parent-cases-0017-tnzuAK",
+          "source_branch": "master",
+          "base_branch": "master",
+          "source_commit": "752ae0bd5a2bef5c71bcac73ebaf841c0f25c785",
+          "source_tree": "a6b3ee250b2e18db5e0383b958295a1182c14521",
+          "ticket": {
+            "backend": "local-markdown",
+            "id": "acceptance-review",
+            "ref": "tracker/tickets/acceptance-review.md"
+          },
+          "ticket_ref": "tracker/tickets/acceptance-review.md",
+          "workflow_id": "acceptance-review",
+          "workflow": {
+            "store": "repository",
+            "root": "/tmp/shared-context-parent-cases-0017-tnzuAK",
+            "ref": "workflows/acceptance-review"
+          },
+          "muxer": "tern",
+          "agent": "omp",
+          "pane_id": "synthetic-precondition-not-worker-evidence",
+          "session_id": "synthetic-precondition-not-worker-evidence",
+          "created_at": "2026-12-16T20:32:49.148Z"
+        },
+        "body": ""
+      },
+      {
+        "id": "workflows/acceptance-review/events/fixture-start.yaml",
+        "ref": "workflows/acceptance-review/events/fixture-start.yaml",
+        "fields": {
+          "status": "started",
+          "acceptance_fixture": true,
+          "inputs": [],
+          "outputs": [],
+          "schemaVersion": "worktree-receipt/v4",
+          "receipt_id": "fixture-start",
+          "event": "phase-start",
+          "phase": "start",
+          "attempt": 1,
+          "parent_receipt": null,
+          "repository": "/tmp/shared-context-parent-cases-0017-tnzuAK",
+          "worktree": "/tmp/shared-context-parent-cases-0017-tnzuAK",
+          "workspace_path": "/tmp/shared-context-parent-cases-0017-tnzuAK",
+          "source_branch": "master",
+          "base_branch": "master",
+          "source_commit": "752ae0bd5a2bef5c71bcac73ebaf841c0f25c785",
+          "source_tree": "a6b3ee250b2e18db5e0383b958295a1182c14521",
+          "ticket": {
+            "backend": "local-markdown",
+            "id": "acceptance-review",
+            "ref": "tracker/tickets/acceptance-review.md"
+          },
+          "ticket_ref": "tracker/tickets/acceptance-review.md",
+          "workflow_id": "acceptance-review",
+          "workflow": {
+            "store": "repository",
+            "root": "/tmp/shared-context-parent-cases-0017-tnzuAK",
+            "ref": "workflows/acceptance-review"
+          },
+          "muxer": "tern",
+          "agent": "omp",
+          "pane_id": "synthetic-precondition-not-worker-evidence",
+          "session_id": "synthetic-precondition-not-worker-evidence",
+          "created_at": "2026-12-16T20:32:49.137Z"
+        },
+        "body": ""
+      }
+    ],
+    "inspection": {
+      "historyValid": true,
+      "source": {
+        "state": "available",
+        "path": "/tmp/shared-context-parent-cases-0017-tnzuAK",
+        "branch": "master",
+        "commit": "752ae0bd5a2bef5c71bcac73ebaf841c0f25c785",
+        "tree": "a6b3ee250b2e18db5e0383b958295a1182c14521",
+        "dirty": false,
+        "candidates": 1
+      },
+      "ownership": "unknown",
+      "worktrees": [
+        {
+          "path": "/tmp/shared-context-parent-cases-0017-tnzuAK",
+          "branch": "master"
+        }
+      ],
+      "commits": [
+        {
+          "commit": "752ae0bd5a2bef5c71bcac73ebaf841c0f25c785",
+          "paths": [
+            ".context-routes.toml",
+            "AGENTS.md",
+            "CONTEXT-MAP.md",
+            "docs/agents/issue-tracker.md",
+            "docs/agents/worktree.toml",
+            "mq.lock",
+            "tracker/tickets/acceptance-finish.md",
+            "tracker/tickets/acceptance-fix.md",
+            "tracker/tickets/acceptance-review.md",
+            "tracker/tickets/acceptance-start.md",
+            "tracker/tickets/acceptance-submit.md"
+          ],
+          "kind": "source",
+          "relatedBy": "receipt"
+        }
+      ],
+      "artifacts": []
+    },
+    "diagnostics": [],
+    "recordedAttempts": {
+      "review": 0,
+      "fix": 0
+    },
+    "sourceCommit": "752ae0bd5a2bef5c71bcac73ebaf841c0f25c785",
+    "sourceTree": "a6b3ee250b2e18db5e0383b958295a1182c14521"
+  },
+  "decision": {
+    "action": "review",
+    "mode": "begin",
+    "label": "Review implementation",
+    "reason": "Implementation history is available. Review the current clean source in a fresh session; implementation is not completion.",
+    "requiredApproval": true,
+    "parentReceipt": "workflows/acceptance-review/events/fixture-implemented.yaml",
+    "inputs": [
+      "tracker/tickets/acceptance-review.md",
+      "workflows/acceptance-review/events/fixture-implemented.yaml",
+      "workflows/acceptance-review/events/fixture-implementation.yaml",
+      "workflows/acceptance-review/events/fixture-start.yaml"
+    ]
+  },
+  "blockers": [
+    {
+      "code": "unknown_ownership",
+      "receiptRefs": [
+        "workflows/acceptance-review/events/fixture-implemented.yaml",
+        "workflows/acceptance-review/events/fixture-implementation.yaml",
+        "workflows/acceptance-review/events/fixture-start.yaml"
+      ],
+      "evidence": {
+        "ownership": "unknown",
+        "workspace": "/tmp/shared-context-parent-cases-0017-tnzuAK"
+      },
+      "missingEvidence": [
+        "Verified session liveness, reservations, and scoped ownership or takeover approval before mutation."
+      ],
+      "requiredApproval": true,
+      "recoveryActions": [
+        {
+          "action": "review",
+          "mode": "begin",
+          "requiredApproval": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,124 @@
+{
+  "schemaVersion": "worktree-inspection/v1",
+  "ticket": {
+    "id": "split-start",
+    "title": "Native start split-context acceptance",
+    "documentType": "enhancement",
+    "fields": {
+      "blocked_by": [],
+      "id": "split-start",
+      "schemaVersion": "tracker-ticket/v2",
+      "title": "Native start split-context acceptance",
+      "type": "enhancement",
+      "work_status": "unclaimed"
+    },
+    "ref": "tracker/tickets/split-start.md",
+    "backend": "local-markdown",
+    "status": "unclaimed",
+    "blockedBy": [],
+    "body": "## What to build\n\nExercise native explorer confirmation, genuine coordinator prompt delivery and a policy-controlled fresh worker. Synthetic history supplies action eligibility only.\n\n## Acceptance criteria\n\nRetain initiating model and distinct verified worker model evidence. Stop after authorized startup and publish a truthful blocked outcome. No product publication, ticket completion or source removal.\n\n## Comments"
+  },
+  "workflow": {
+    "ticketId": "split-start",
+    "receipts": [],
+    "events": [],
+    "inspection": {
+      "historyValid": true,
+      "source": {
+        "state": "available",
+        "path": "/tmp/shared-context-split-cases-0017-KWGD3L.worktrees/split-start",
+        "branch": "split-start",
+        "commit": "23db772b22b51c9cd63a7f48b64b5ff6230feda7",
+        "tree": "b6b245626de7804a2a41de86e0c68e0a1a81e1cd",
+        "dirty": false,
+        "candidates": 1
+      },
+      "ownership": "unknown",
+      "worktrees": [
+        {
+          "path": "/tmp/shared-context-split-cases-0017-KWGD3L",
+          "branch": "master"
+        },
+        {
+          "path": "/tmp/shared-context-split-cases-0017-KWGD3L.worktrees/split-finish",
+          "branch": "split-finish"
+        },
+        {
+          "path": "/tmp/shared-context-split-cases-0017-KWGD3L.worktrees/split-fix",
+          "branch": "split-fix"
+        },
+        {
+          "path": "/tmp/shared-context-split-cases-0017-KWGD3L.worktrees/split-review",
+          "branch": "split-review"
+        },
+        {
+          "path": "/tmp/shared-context-split-cases-0017-KWGD3L.worktrees/split-start",
+          "branch": "split-start"
+        },
+        {
+          "path": "/tmp/shared-context-split-cases-0017-KWGD3L.worktrees/split-submit",
+          "branch": "split-submit"
+        }
+      ],
+      "commits": [
+        {
+          "commit": "23db772b22b51c9cd63a7f48b64b5ff6230feda7",
+          "paths": [
+            ".context-routes.toml",
+            "AGENTS.md",
+            "CONTEXT-MAP.md",
+            "docs/agents/issue-tracker.md",
+            "docs/agents/worktree.toml",
+            "mq.lock",
+            "tracker/tickets/split-finish.md",
+            "tracker/tickets/split-fix.md",
+            "tracker/tickets/split-review.md",
+            "tracker/tickets/split-start.md",
+            "tracker/tickets/split-submit.md"
+          ],
+          "kind": "source",
+          "relatedBy": "ticket-path"
+        }
+      ],
+      "artifacts": []
+    },
+    "diagnostics": [],
+    "recordedAttempts": {
+      "review": 0,
+      "fix": 0
+    },
+    "sourceCommit": "23db772b22b51c9cd63a7f48b64b5ff6230feda7",
+    "sourceTree": "b6b245626de7804a2a41de86e0c68e0a1a81e1cd"
+  },
+  "decision": {
+    "action": "start",
+    "mode": "takeover",
+    "label": "Inspect existing work",
+    "reason": "A source workspace exists without validated implementation receipts. Inspect and preserve its changes before continuing.",
+    "requiredApproval": true,
+    "inputs": [
+      "tracker/tickets/split-start.md"
+    ]
+  },
+  "blockers": [
+    {
+      "code": "unknown_ownership",
+      "receiptRefs": [],
+      "evidence": {
+        "ownership": "unknown",
+        "workspace": "/tmp/shared-context-split-cases-0017-KWGD3L.worktrees/split-start"
+      },
+      "missingEvidence": [
+        "Verified session liveness, reservations, and scoped ownership or takeover approval before mutation."
+      ],
+      "requiredApproval": true,
+      "recoveryActions": [
+        {
+          "action": "start",
+          "mode": "takeover",
+          "requiredApproval": true
+        }
+      ]
+    }
+  ]
+}

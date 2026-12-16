@@ -1,0 +1,49 @@
+{
+  "argv": [
+    "/var/home/zenobius/.local/share/mise/installs/github-can1357-oh-my-pi/19.4.9/omp",
+    "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-07-entrypoints/mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/probe.ts"
+  ],
+  "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-07-entrypoints",
+  "source_commit": "2ce38ec4924bd3d130212d78b3182dfbd656cae5",
+  "source_tree": "611572442865413ff2c6f68295f7d25ac4e55297",
+  "runtime_root": "/home/zenobius/.local/state/agent-model-runtime",
+  "request": {
+    "owner": {
+      "agent": "omp",
+      "version": "19.7.0",
+      "session": "01a280b0-cb51-71fd-a0e5-e916577f3aee",
+      "instance": "5fc531d9-3969-4381-9117-1b8fabfbd6e9"
+    },
+    "expectedRevision": 1,
+    "selection": {
+      "provider": "openai-codex",
+      "model": "gpt-6.1-sol"
+    }
+  },
+  "stdout": {
+    "state": {
+      "agent": "omp",
+      "version": "19.7.0",
+      "session": "01a280b0-cb51-71fd-a0e5-e916577f3aee",
+      "instance": "5fc531d9-3969-4381-9117-1b8fabfbd6e9",
+      "schemaVersion": "agent-model-state/v1",
+      "observed": {
+        "provider": "openai-codex",
+        "model": "gpt-6.1-sol"
+      },
+      "revision": 1,
+      "capturedAt": 1797456599102,
+      "channel": "live-extension"
+    },
+    "requested": {
+      "provider": "openai-codex",
+      "model": "gpt-6.1-sol"
+    },
+    "resolved": {
+      "provider": "openai-codex",
+      "model": "gpt-6.1-sol"
+    }
+  },
+  "stderr": "Working...\n",
+  "exit_code": 0
+}

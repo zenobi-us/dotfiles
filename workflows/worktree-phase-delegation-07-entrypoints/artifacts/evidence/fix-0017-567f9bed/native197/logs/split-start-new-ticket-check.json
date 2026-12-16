@@ -1,0 +1,37 @@
+{
+  "backend": "local-markdown",
+  "changes": null,
+  "coverage": "Resolved tracker collections; normal Markdown graph and explorer discovery",
+  "graph": "```worktree-task-dep\n# worktree-task-dep/v1\n# roots: split-start-new\nsplit-start-new | enhancement | Native fresh-start split-context acceptance | NOT STARTED\n```",
+  "graphScope": "standalone ticket dependency graph; markdownGraph found no initiative membership",
+  "id": "split-start-new",
+  "initiatives": [],
+  "kind": "ticket",
+  "legacy": false,
+  "normalTrackerDiscovery": {
+    "initiatives": 0,
+    "tickets": 6
+  },
+  "ok": true,
+  "operation": "check",
+  "publication": null,
+  "recordSchema": "tracker-ticket/v2",
+  "ref": "tracker/tickets/split-start-new.md",
+  "rendered": "```worktree-task-dep\n# worktree-task-dep/v1\n# roots: split-start-new\nsplit-start-new | enhancement | Native fresh-start split-context acceptance | NOT STARTED\n```",
+  "schemaVersion": "tracker-result/v2",
+  "tickets": [
+    {
+      "blocked_by": [],
+      "id": "split-start-new",
+      "ref": "tracker/tickets/split-start-new.md",
+      "state": "unclaimed",
+      "title": "Native fresh-start split-context acceptance"
+    }
+  ],
+  "validation": {
+    "details": [
+      "Validated the selected record through the normal graph and tracker explorer readers."
+    ],
+    "status": "passed"
+  }
+}

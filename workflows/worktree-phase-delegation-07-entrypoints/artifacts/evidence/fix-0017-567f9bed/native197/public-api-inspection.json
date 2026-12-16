@@ -1,0 +1,46 @@
+{
+  "version": "19.7.0",
+  "registry": "https://registry.npmjs.org/@oh-my-pi/pi-coding-agent/19.7.0",
+  "archive": "https://registry.npmjs.org/@oh-my-pi/pi-coding-agent/-/pi-coding-agent-19.7.0.tgz",
+  "bytes": 22275108,
+  "registry_integrity": "sha512-51HYmodIXoG8zUrlrkLPoAsKpjXtU7JcZYrv3Xb3ctEMisWU2RRW4LiZOteIHG6n8bRWk1yPpsXx7xBW6lXbdw==",
+  "integrity_matched": true,
+  "inspected_public_interfaces": [
+    {
+      "file": "src/index.ts",
+      "facts": [
+        "Settings/settings public exports distinguish loaded OMP from supported Pi."
+      ]
+    },
+    {
+      "file": "src/extensibility/extensions/types.ts",
+      "facts": [
+        "ctx.models.current()/resolve() and the live model getter remain public.",
+        "session_switch, session_clear, before_agent_start, tool_call and before_subagent_spawn callbacks remain available."
+      ]
+    },
+    {
+      "file": "src/extensibility/extensions/render-types.ts",
+      "facts": [
+        "Rows render/handleInput/dispose and UI size() remain supported."
+      ]
+    },
+    {
+      "file": "src/session/session-manager.ts",
+      "facts": [
+        "getEntries() returns a snapshot; model_change retains role and resolvedModelIsFallback."
+      ]
+    },
+    {
+      "file": "src/extensibility/shared-events.ts",
+      "facts": [
+        "ToolCallEventResult.block refuses execution synchronously."
+      ]
+    }
+  ],
+  "allowed_verified_omp_versions": [
+    "19.4.9",
+    "19.7.0"
+  ],
+  "limits": "Published API inspection is not native launch proof. Separate real native protocols, independent live probes and parent worker records establish that proof."
+}

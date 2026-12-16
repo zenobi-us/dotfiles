@@ -1,0 +1,22 @@
+bun test v1.4.4 (38afee6c8)
+
+mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/host.test.ts:
+3 | 
+4 | test("navigation decodes legacy and Kitty keys without accepting key releases", () => {
+5 |   for (const [raw, chord] of [["\x1b[A", "up"], ["\x1b[Z", "shift+tab"], ["\r", "enter"], ["\x1b", "escape"], ["\x1b[5~", "pageUp"], ["\x1b[6~", "pageDown"], ["\x1b[13u", "return"]]) {
+6 |     expect(matchesKey(raw!, chord!)).toBe(true);
+7 |   }
+8 |   expect(matchesKey("\x1b[97;1:3u", "a")).toBe(false);
+                                              ^
+error: expect(received).toBe(expected)
+
+Expected: false
+Received: true
+
+      at <anonymous> (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-07-entrypoints/mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/host.test.ts:8:43)
+(fail) navigation decodes legacy and Kitty keys without accepting key releases [0.23ms]
+
+ 19 pass
+ 1 fail
+ 119 expect() calls
+Ran 20 tests across 2 files. [15.64s]

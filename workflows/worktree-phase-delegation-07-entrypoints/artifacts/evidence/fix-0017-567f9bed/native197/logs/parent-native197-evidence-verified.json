@@ -1,0 +1,84 @@
+{
+  "source_commit": "2ce38ec4924bd3d130212d78b3182dfbd656cae5",
+  "source_tree": "611572442865413ff2c6f68295f7d25ac4e55297",
+  "parent_evidence_publication_commit": "b42e1381899906ca67ab52ffb8d187e0ca3888de",
+  "verified_artifacts": 143,
+  "verified_cases": [
+    {
+      "action": "review",
+      "run_id": "ef69c15f-65f6-4006-af60-ec8acca5813e",
+      "worker_session": "01a280b9-e2d1-7084-b3be-dda5c96c2c0f",
+      "worker_instance": "eb7cbf8b-3fa5-4576-bd68-c119bb648ec1",
+      "worker_version": "19.7.0",
+      "model": {
+        "provider": "openai-codex",
+        "model": "gpt-6.1-sol"
+      },
+      "status": "real verified startup and typed blocked test outcome",
+      "shutdown": "confirmed",
+      "evidence_ref": "workflows/worktree-phase-delegation-07-entrypoints/artifacts/evidence/migration-parent-0017/cases/review/muxer-evidence.json",
+      "typed_validation_ref": "workflows/worktree-phase-delegation-07-entrypoints/artifacts/evidence/migration-parent-0017/cases/review/accept-review-validated.json"
+    },
+    {
+      "action": "start-new",
+      "run_id": "3187aa1f-f2c1-4c3b-af78-619051c664ef",
+      "worker_session": "01a280bb-d67a-7026-98ec-4e91ce0a65b2",
+      "worker_instance": "2e78345b-23e0-4700-9a29-b4e9014ac260",
+      "worker_version": "19.7.0",
+      "model": {
+        "provider": "openai-codex",
+        "model": "gpt-6.1-sol"
+      },
+      "status": "real verified startup and typed blocked test outcome",
+      "shutdown": "confirmed",
+      "evidence_ref": "workflows/worktree-phase-delegation-07-entrypoints/artifacts/evidence/migration-parent-0017/cases/start-new/muxer-evidence.json",
+      "typed_validation_ref": "workflows/worktree-phase-delegation-07-entrypoints/artifacts/evidence/migration-parent-0017/cases/start-new/accept-start-new-validated.json"
+    },
+    {
+      "action": "fix",
+      "run_id": "d84e67b3-f736-46ee-9069-4ccab07f5525",
+      "worker_session": "01a280bd-1a82-75bd-aac6-0a98acd54823",
+      "worker_instance": "ea62fb2f-17d7-4833-ada3-be3a8d4a40f7",
+      "worker_version": "19.7.0",
+      "model": {
+        "provider": "openai-codex",
+        "model": "gpt-6.1-sol"
+      },
+      "status": "real verified startup and typed blocked test outcome",
+      "shutdown": "confirmed",
+      "evidence_ref": "workflows/worktree-phase-delegation-07-entrypoints/artifacts/evidence/migration-parent-0017/cases/fix/muxer-evidence.json",
+      "typed_validation_ref": "workflows/worktree-phase-delegation-07-entrypoints/artifacts/evidence/migration-parent-0017/cases/fix/accept-fix-validated.json"
+    },
+    {
+      "action": "submit",
+      "run_id": "8007a8e7-60c2-4900-9d56-983cb1eb7e1f",
+      "worker_session": "01a280be-7767-7564-983c-d1b1cfd69905",
+      "worker_instance": "9c6a56d8-52c3-4623-a55a-0439b1bdaf6b",
+      "worker_version": "19.7.0",
+      "model": {
+        "provider": "openai-codex",
+        "model": "gpt-6.1-sol"
+      },
+      "status": "real verified startup and typed blocked test outcome",
+      "shutdown": "confirmed",
+      "evidence_ref": "workflows/worktree-phase-delegation-07-entrypoints/artifacts/evidence/migration-parent-0017/cases/submit/muxer-evidence.json",
+      "typed_validation_ref": "workflows/worktree-phase-delegation-07-entrypoints/artifacts/evidence/migration-parent-0017/cases/submit/accept-submit-validated.json"
+    },
+    {
+      "action": "finish",
+      "run_id": "bee17a85-83be-4bcd-9ebe-c6e71c8f5a27",
+      "worker_session": "01a280be-fe50-7407-99a4-0cfafbd59fc4",
+      "worker_instance": "fd6896ec-c21f-482a-b013-8ba2c8f39ac8",
+      "worker_version": "19.7.0",
+      "model": {
+        "provider": "openai-codex",
+        "model": "gpt-6.1-sol"
+      },
+      "status": "real verified startup and typed blocked test outcome",
+      "shutdown": "confirmed",
+      "evidence_ref": "workflows/worktree-phase-delegation-07-entrypoints/artifacts/evidence/migration-parent-0017/cases/finish/muxer-evidence.json",
+      "typed_validation_ref": "workflows/worktree-phase-delegation-07-entrypoints/artifacts/evidence/migration-parent-0017/cases/finish/accept-finish-validated.json"
+    }
+  ],
+  "scope": "Independent checksum and raw model/transport/shutdown record verification. Native execution belongs to the parent; blocked test outcomes are not product phase success."
+}

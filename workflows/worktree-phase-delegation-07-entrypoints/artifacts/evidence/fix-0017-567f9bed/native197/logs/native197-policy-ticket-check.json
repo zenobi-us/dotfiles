@@ -1,0 +1,37 @@
+{
+  "backend": "local-markdown",
+  "changes": null,
+  "coverage": "Resolved tracker collections; normal Markdown graph and explorer discovery",
+  "graph": "```worktree-task-dep\n# worktree-task-dep/v1\n# roots: native-keyboard-policy\nnative-keyboard-policy | enhancement | Native dialog policy reconfirmation | NOT STARTED\n```",
+  "graphScope": "standalone ticket dependency graph; markdownGraph found no initiative membership",
+  "id": "native-keyboard-policy",
+  "initiatives": [],
+  "kind": "ticket",
+  "legacy": false,
+  "normalTrackerDiscovery": {
+    "initiatives": 0,
+    "tickets": 2
+  },
+  "ok": true,
+  "operation": "check",
+  "publication": null,
+  "recordSchema": "tracker-ticket/v2",
+  "ref": "tracker/tickets/native-keyboard-policy.md",
+  "rendered": "```worktree-task-dep\n# worktree-task-dep/v1\n# roots: native-keyboard-policy\nnative-keyboard-policy | enhancement | Native dialog policy reconfirmation | NOT STARTED\n```",
+  "schemaVersion": "tracker-result/v2",
+  "tickets": [
+    {
+      "blocked_by": [],
+      "id": "native-keyboard-policy",
+      "ref": "tracker/tickets/native-keyboard-policy.md",
+      "state": "unclaimed",
+      "title": "Native dialog policy reconfirmation"
+    }
+  ],
+  "validation": {
+    "details": [
+      "Validated the selected record through the normal graph and tracker explorer readers."
+    ],
+    "status": "passed"
+  }
+}

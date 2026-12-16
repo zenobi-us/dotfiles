@@ -1,0 +1,42 @@
+{
+  "source_commit": "2ce38ec4924bd3d130212d78b3182dfbd656cae5",
+  "applications": [
+    {
+      "pid": 3682586,
+      "bootId": "d7aea178-e01e-43fc-8aa3-d8792083de79",
+      "startTicks": "52443308",
+      "command": "termscope",
+      "parentPid": 3313392,
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-07-entrypoints",
+      "state": "stopped"
+    },
+    {
+      "pid": 3682587,
+      "bootId": "d7aea178-e01e-43fc-8aa3-d8792083de79",
+      "startTicks": "52443308",
+      "command": "omp",
+      "parentPid": 3682586,
+      "cwd": "/tmp/shared-context-omp-0017-UBnYXb",
+      "state": "stopped"
+    },
+    {
+      "pid": 3827662,
+      "bootId": "d7aea178-e01e-43fc-8aa3-d8792083de79",
+      "startTicks": "52582394",
+      "command": "termscope",
+      "parentPid": 3313392,
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-07-entrypoints",
+      "state": "stopped"
+    },
+    {
+      "pid": 3827663,
+      "bootId": "d7aea178-e01e-43fc-8aa3-d8792083de79",
+      "startTicks": "52582394",
+      "command": "omp",
+      "parentPid": 3827662,
+      "cwd": "/tmp/shared-context-omp-onboarding-0017-8BVz5P",
+      "state": "stopped"
+    }
+  ],
+  "phase_worker": "Still running for authorized result publication; parent owns final worker shutdown."
+}

@@ -1,0 +1,211 @@
+{
+  "source_commit": "2ce38ec4924bd3d130212d78b3182dfbd656cae5",
+  "source_tree": "611572442865413ff2c6f68295f7d25ac4e55297",
+  "source_commits": [
+    "a5afef010f5116d1dea3fc02b0aaa9a7198c3f6e",
+    "efb564cd1c7ce1afc804984a8251a683630e222d",
+    "2ce38ec4924bd3d130212d78b3182dfbd656cae5"
+  ],
+  "status": "passed",
+  "resolved_finding_ids": [
+    "STD-1",
+    "S1"
+  ],
+  "unresolved_finding_ids": [],
+  "supersedes_completion_claims_in": "workflows/worktree-phase-delegation-07-entrypoints/artifacts/evidence/fix-0017-567f9bed/native-surface-acceptance.json",
+  "native_host_version": "19.7.0",
+  "own_native_owner": {
+    "agent": "omp",
+    "version": "19.7.0",
+    "session": "01a280b0-cb51-71fd-a0e5-e916577f3aee",
+    "instance": "5fc531d9-3969-4381-9117-1b8fabfbd6e9"
+  },
+  "own_initial_model": {
+    "provider": "openai-codex",
+    "model": "gpt-6.1-sol"
+  },
+  "own_final_revision": 1,
+  "own_native_observations": [
+    "Genuine provider-backed NATIVE_MODEL_READY_FINAL_197 response, separate from user input.",
+    "Real /shared-context source and finish confirmation with actual native caller/model.",
+    "Canonical policy edit while confirmation was open required a fresh dialog with new SHA; fresh dialog was cancelled.",
+    "Escape navigation, native page controls, subsequence project filter, Ctrl+U, complete emoji grapheme deletion.",
+    "80x24 resizing and Tracker/Files keyboard activation.",
+    "Report dialog and Escape return to editor.",
+    "Unconfigured onboarding Tab focus and Escape, with all three setup files absent before and after.",
+    "Independent live source probe preserved actual owner, provider/model and revision.",
+    "Both owned application hosts and drivers are stopped."
+  ],
+  "dialog_policy_case": {
+    "ticket": "native-keyboard-policy",
+    "source_checkout": "/tmp/shared-context-omp-0017-UBnYXb.worktrees/native-keyboard-policy",
+    "fixture_source_commit": "106fad7f5e356017b86c099990d3db7fdc4eb9a4",
+    "old_policy_sha256": "dec24a6e05d1e9620ce2c34b5982bab09174dba0afd880c35f386012b7b7a332",
+    "fresh_policy_sha256": "d026a823bdcc43e21ad3c9569c1198a48cc5aa18ab28812b1425abc74669283c",
+    "fresh_confirmation_cancelled": true,
+    "phase_workers_dispatched_by_this_host": 0
+  },
+  "parent_actual_launches": {
+    "publication_commit": "b42e1381899906ca67ab52ffb8d187e0ca3888de",
+    "manifest_ref": "workflows/worktree-phase-delegation-07-entrypoints/artifacts/evidence/migration-parent-0017/files-v2.json",
+    "summary_ref": "workflows/worktree-phase-delegation-07-entrypoints/artifacts/evidence/migration-parent-0017/parent-native197-acceptance.json",
+    "late_policy_same_ticket_ref": "workflows/worktree-phase-delegation-07-entrypoints/artifacts/evidence/migration-parent-0017/late-policy/late-policy-same-ticket.json",
+    "verified_artifacts": 143,
+    "cases": [
+      {
+        "action": "review",
+        "run_id": "ef69c15f-65f6-4006-af60-ec8acca5813e",
+        "worker_session": "01a280b9-e2d1-7084-b3be-dda5c96c2c0f",
+        "worker_instance": "eb7cbf8b-3fa5-4576-bd68-c119bb648ec1",
+        "worker_version": "19.7.0",
+        "model": {
+          "provider": "openai-codex",
+          "model": "gpt-6.1-sol"
+        },
+        "status": "real verified startup and typed blocked test outcome",
+        "shutdown": "confirmed",
+        "evidence_ref": "workflows/worktree-phase-delegation-07-entrypoints/artifacts/evidence/migration-parent-0017/cases/review/muxer-evidence.json",
+        "typed_validation_ref": "workflows/worktree-phase-delegation-07-entrypoints/artifacts/evidence/migration-parent-0017/cases/review/accept-review-validated.json"
+      },
+      {
+        "action": "start-new",
+        "run_id": "3187aa1f-f2c1-4c3b-af78-619051c664ef",
+        "worker_session": "01a280bb-d67a-7026-98ec-4e91ce0a65b2",
+        "worker_instance": "2e78345b-23e0-4700-9a29-b4e9014ac260",
+        "worker_version": "19.7.0",
+        "model": {
+          "provider": "openai-codex",
+          "model": "gpt-6.1-sol"
+        },
+        "status": "real verified startup and typed blocked test outcome",
+        "shutdown": "confirmed",
+        "evidence_ref": "workflows/worktree-phase-delegation-07-entrypoints/artifacts/evidence/migration-parent-0017/cases/start-new/muxer-evidence.json",
+        "typed_validation_ref": "workflows/worktree-phase-delegation-07-entrypoints/artifacts/evidence/migration-parent-0017/cases/start-new/accept-start-new-validated.json"
+      },
+      {
+        "action": "fix",
+        "run_id": "d84e67b3-f736-46ee-9069-4ccab07f5525",
+        "worker_session": "01a280bd-1a82-75bd-aac6-0a98acd54823",
+        "worker_instance": "ea62fb2f-17d7-4833-ada3-be3a8d4a40f7",
+        "worker_version": "19.7.0",
+        "model": {
+          "provider": "openai-codex",
+          "model": "gpt-6.1-sol"
+        },
+        "status": "real verified startup and typed blocked test outcome",
+        "shutdown": "confirmed",
+        "evidence_ref": "workflows/worktree-phase-delegation-07-entrypoints/artifacts/evidence/migration-parent-0017/cases/fix/muxer-evidence.json",
+        "typed_validation_ref": "workflows/worktree-phase-delegation-07-entrypoints/artifacts/evidence/migration-parent-0017/cases/fix/accept-fix-validated.json"
+      },
+      {
+        "action": "submit",
+        "run_id": "8007a8e7-60c2-4900-9d56-983cb1eb7e1f",
+        "worker_session": "01a280be-7767-7564-983c-d1b1cfd69905",
+        "worker_instance": "9c6a56d8-52c3-4623-a55a-0439b1bdaf6b",
+        "worker_version": "19.7.0",
+        "model": {
+          "provider": "openai-codex",
+          "model": "gpt-6.1-sol"
+        },
+        "status": "real verified startup and typed blocked test outcome",
+        "shutdown": "confirmed",
+        "evidence_ref": "workflows/worktree-phase-delegation-07-entrypoints/artifacts/evidence/migration-parent-0017/cases/submit/muxer-evidence.json",
+        "typed_validation_ref": "workflows/worktree-phase-delegation-07-entrypoints/artifacts/evidence/migration-parent-0017/cases/submit/accept-submit-validated.json"
+      },
+      {
+        "action": "finish",
+        "run_id": "bee17a85-83be-4bcd-9ebe-c6e71c8f5a27",
+        "worker_session": "01a280be-fe50-7407-99a4-0cfafbd59fc4",
+        "worker_instance": "fd6896ec-c21f-482a-b013-8ba2c8f39ac8",
+        "worker_version": "19.7.0",
+        "model": {
+          "provider": "openai-codex",
+          "model": "gpt-6.1-sol"
+        },
+        "status": "real verified startup and typed blocked test outcome",
+        "shutdown": "confirmed",
+        "evidence_ref": "workflows/worktree-phase-delegation-07-entrypoints/artifacts/evidence/migration-parent-0017/cases/finish/muxer-evidence.json",
+        "typed_validation_ref": "workflows/worktree-phase-delegation-07-entrypoints/artifacts/evidence/migration-parent-0017/cases/finish/accept-finish-validated.json"
+      }
+    ]
+  },
+  "verification": {
+    "consumers": {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "test",
+        "mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/host.test.ts",
+        "mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/actions.test.ts",
+        "mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/modal.test.ts",
+        "mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/onboarding.test.ts",
+        "mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/projects.test.ts",
+        "mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/explorer.test.ts",
+        "mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/events.test.ts",
+        "mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/queues-modal.test.ts",
+        "mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/live.test.ts",
+        "mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/explorer-features.test.ts",
+        "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/session-actions.test.ts",
+        "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/session-preparation.test.ts",
+        "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/phase-dispatch.test.ts",
+        "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/policy.test.ts",
+        "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/runtime.test.ts",
+        "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/selection-launch.test.ts",
+        "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/selection-publication.test.ts",
+        "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/spawn.test.ts",
+        "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/launch.test.ts"
+      ],
+      "passed": 254,
+      "failed": 0,
+      "assertions": 2744,
+      "files": 19,
+      "ref": "workflows/worktree-phase-delegation-07-entrypoints/artifacts/evidence/fix-0017-567f9bed/native197/logs/native197-verified-consumers.log"
+    },
+    "typecheck": {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "run",
+        "typecheck"
+      ],
+      "exit_code": 0,
+      "ref": "workflows/worktree-phase-delegation-07-entrypoints/artifacts/evidence/fix-0017-567f9bed/native197/logs/native197-verified-typecheck.log"
+    },
+    "contracts": "Runtime manifest and three model artifact contracts resolved; OKF reference validation passed.",
+    "source_clean_gate": {
+      "operation": "Read-only owning generateReceipt validation; no publication or delivery.",
+      "source_commit": "2ce38ec4924bd3d130212d78b3182dfbd656cae5",
+      "source_tree": "611572442865413ff2c6f68295f7d25ac4e55297",
+      "clean_source_gate": "passed"
+    },
+    "original_fixer_runtime": {
+      "owner": {
+        "agent": "omp",
+        "version": "19.4.9",
+        "session": "01a2806c-8a77-7519-9d75-66a9b751c184",
+        "instance": "0d699d2e-191e-4ed9-ad98-4422cad144dc"
+      },
+      "model": {
+        "provider": "openai-codex",
+        "model": "gpt-6.1-sol"
+      },
+      "revision": 1,
+      "metadata_preserved": true
+    }
+  },
+  "limits": [
+    "Each parent worker produced a truthful blocked test outcome before product/publication work. These are verified entrypoint/startup cases, not successful product phase completion.",
+    "Synthetic historical records supply action eligibility only; they are not executed implementation or review evidence.",
+    "Native coordinator test observers retained genuine UI prompts and blocked autonomous tools. The root dispatcher performed the bound real launches. No UI controls or workflow states were fabricated.",
+    "Terminal buffer/cell evidence is not a native Tern mouse or pixel audit.",
+    "Earlier failed loader attempts, fixture setup errors, invalid key notation and timeouts remain retained. The same-checkout policy case correctly blocked dirty source; the separate-source case passed fresh confirmation.",
+    "The TypeScript language server remained unavailable; no LSP success is claimed.",
+    "The exact process creating the generated Mise cache was not retained. All 61 symlinks and the empty marker were preserved outside source; no authored source or configuration contents were removed."
+  ],
+  "next_required_action": "Fresh independent review of this source; retain the old FAILURE verdict against its original source.",
+  "evidence_manifest_ref": "workflows/worktree-phase-delegation-07-entrypoints/artifacts/evidence/fix-0017-567f9bed/native197-files.json"
+}

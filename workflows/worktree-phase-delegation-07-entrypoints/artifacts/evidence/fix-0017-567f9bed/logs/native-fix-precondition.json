@@ -1,0 +1,762 @@
+{
+  "schemaVersion": "worktree-inspection/v1",
+  "ticket": {
+    "id": "native-start",
+    "title": "Native start acceptance",
+    "documentType": "enhancement",
+    "fields": {
+      "blocked_by": [],
+      "id": "native-start",
+      "schemaVersion": "tracker-ticket/v2",
+      "title": "Native start acceptance",
+      "type": "enhancement",
+      "work_status": "unclaimed"
+    },
+    "ref": "tracker/tickets/native-start.md",
+    "backend": "local-markdown",
+    "status": "unclaimed",
+    "blockedBy": [],
+    "body": "## What to build\n\nVerify the actual native explorer confirmation and policy-controlled worker startup. Do not merge, push, complete a production ticket, or remove this checkout.\n\n## Acceptance criteria\n\nRetain the initiating model and a distinct verified worker activation.\n\n## Comments"
+  },
+  "workflow": {
+    "ticketId": "native-start",
+    "receipts": [
+      {
+        "id": "fixture-review-failure-complete",
+        "ref": "workflows/native-start/events/fixture-review-failure-complete.yaml",
+        "workflowId": "native-start",
+        "phase": "review",
+        "status": "completed",
+        "parentReceipt": "fixture-review-failure-result",
+        "sourceCommit": "9d442e6df2d40cfe280071125529ab9abf4938ba",
+        "sourceTree": "a2f373f73529a5fcc4b5a8364473765d26c3abc7",
+        "createdAt": "2026-12-16T20:19:22.544Z",
+        "workspacePath": "/tmp/shared-context-omp-0017-UBnYXb",
+        "sourceBranch": "master",
+        "baseBranch": "master",
+        "sessionId": "synthetic-precondition-not-worker-evidence",
+        "outputs": [],
+        "fields": {
+          "status": "completed",
+          "acceptance_fixture": true,
+          "inputs": [],
+          "outputs": [],
+          "schemaVersion": "worktree-receipt/v4",
+          "receipt_id": "fixture-review-failure-complete",
+          "event": "phase-complete",
+          "phase": "review",
+          "attempt": 1,
+          "parent_receipt": "fixture-review-failure-result",
+          "repository": "/tmp/shared-context-omp-0017-UBnYXb",
+          "worktree": "/tmp/shared-context-omp-0017-UBnYXb",
+          "workspace_path": "/tmp/shared-context-omp-0017-UBnYXb",
+          "source_branch": "master",
+          "base_branch": "master",
+          "source_commit": "9d442e6df2d40cfe280071125529ab9abf4938ba",
+          "source_tree": "a2f373f73529a5fcc4b5a8364473765d26c3abc7",
+          "ticket": {
+            "backend": "local-markdown",
+            "id": "native-start",
+            "ref": "tracker/tickets/native-start.md"
+          },
+          "ticket_ref": "tracker/tickets/native-start.md",
+          "workflow_id": "native-start",
+          "workflow": {
+            "store": "repository",
+            "root": "/tmp/shared-context-omp-0017-UBnYXb",
+            "ref": "workflows/native-start"
+          },
+          "muxer": "tern",
+          "agent": "omp",
+          "pane_id": "synthetic-precondition-not-worker-evidence",
+          "session_id": "synthetic-precondition-not-worker-evidence",
+          "created_at": "2026-12-16T20:19:22.544Z"
+        },
+        "body": ""
+      },
+      {
+        "id": "fixture-review-failure-result",
+        "ref": "workflows/native-start/events/fixture-review-failure-result.yaml",
+        "workflowId": "native-start",
+        "phase": "review",
+        "status": "completed",
+        "parentReceipt": "fixture-review-failure-start",
+        "sourceCommit": "9d442e6df2d40cfe280071125529ab9abf4938ba",
+        "sourceTree": "a2f373f73529a5fcc4b5a8364473765d26c3abc7",
+        "createdAt": "2026-12-16T20:19:22.531Z",
+        "workspacePath": "/tmp/shared-context-omp-0017-UBnYXb",
+        "sourceBranch": "master",
+        "baseBranch": "master",
+        "sessionId": "synthetic-precondition-not-worker-evidence",
+        "verdict": "FAILURE",
+        "outputs": [
+          "workflows/native-start/artifacts/reviews/fixture-failure.md"
+        ],
+        "fields": {
+          "status": "completed",
+          "verdict": "FAILURE",
+          "review_base_commit": "9d442e6df2d40cfe280071125529ab9abf4938ba",
+          "changed_scope": [],
+          "affected_contracts": [
+            "synthetic-ui-precondition-only"
+          ],
+          "integration_checks": [
+            {
+              "argv": [
+                "git",
+                "diff",
+                "--check"
+              ]
+            }
+          ],
+          "findings": [
+            {
+              "id": "FIXTURE",
+              "severity": "high",
+              "file": "synthetic-precondition",
+              "line": 1,
+              "ref": "workflows/native-start/artifacts/reviews/fixture-failure.md"
+            }
+          ],
+          "outputs": [
+            {
+              "kind": "review",
+              "ref": "workflows/native-start/artifacts/reviews/fixture-failure.md",
+              "sha256": "d3fc59b5b493a54676c66353d8321f4be38b9d012b53e404d53807b97a1b3fa1",
+              "bytes": 189,
+              "media_type": "text/markdown"
+            }
+          ],
+          "acceptance_fixture": true,
+          "inputs": [],
+          "schemaVersion": "worktree-receipt/v4",
+          "receipt_id": "fixture-review-failure-result",
+          "event": "phase-result",
+          "phase": "review",
+          "attempt": 1,
+          "parent_receipt": "fixture-review-failure-start",
+          "repository": "/tmp/shared-context-omp-0017-UBnYXb",
+          "worktree": "/tmp/shared-context-omp-0017-UBnYXb",
+          "workspace_path": "/tmp/shared-context-omp-0017-UBnYXb",
+          "source_branch": "master",
+          "base_branch": "master",
+          "source_commit": "9d442e6df2d40cfe280071125529ab9abf4938ba",
+          "source_tree": "a2f373f73529a5fcc4b5a8364473765d26c3abc7",
+          "ticket": {
+            "backend": "local-markdown",
+            "id": "native-start",
+            "ref": "tracker/tickets/native-start.md"
+          },
+          "ticket_ref": "tracker/tickets/native-start.md",
+          "workflow_id": "native-start",
+          "workflow": {
+            "store": "repository",
+            "root": "/tmp/shared-context-omp-0017-UBnYXb",
+            "ref": "workflows/native-start"
+          },
+          "muxer": "tern",
+          "agent": "omp",
+          "pane_id": "synthetic-precondition-not-worker-evidence",
+          "session_id": "synthetic-precondition-not-worker-evidence",
+          "created_at": "2026-12-16T20:19:22.531Z"
+        },
+        "body": ""
+      },
+      {
+        "id": "fixture-review-failure-start",
+        "ref": "workflows/native-start/events/fixture-review-failure-start.yaml",
+        "workflowId": "native-start",
+        "phase": "review",
+        "status": "started",
+        "parentReceipt": "fixture-implemented",
+        "sourceCommit": "9d442e6df2d40cfe280071125529ab9abf4938ba",
+        "sourceTree": "a2f373f73529a5fcc4b5a8364473765d26c3abc7",
+        "createdAt": "2026-12-16T20:19:22.518Z",
+        "workspacePath": "/tmp/shared-context-omp-0017-UBnYXb",
+        "sourceBranch": "master",
+        "baseBranch": "master",
+        "sessionId": "synthetic-precondition-not-worker-evidence",
+        "outputs": [],
+        "fields": {
+          "status": "started",
+          "acceptance_fixture": true,
+          "inputs": [],
+          "outputs": [],
+          "schemaVersion": "worktree-receipt/v4",
+          "receipt_id": "fixture-review-failure-start",
+          "event": "phase-start",
+          "phase": "review",
+          "attempt": 1,
+          "parent_receipt": "fixture-implemented",
+          "repository": "/tmp/shared-context-omp-0017-UBnYXb",
+          "worktree": "/tmp/shared-context-omp-0017-UBnYXb",
+          "workspace_path": "/tmp/shared-context-omp-0017-UBnYXb",
+          "source_branch": "master",
+          "base_branch": "master",
+          "source_commit": "9d442e6df2d40cfe280071125529ab9abf4938ba",
+          "source_tree": "a2f373f73529a5fcc4b5a8364473765d26c3abc7",
+          "ticket": {
+            "backend": "local-markdown",
+            "id": "native-start",
+            "ref": "tracker/tickets/native-start.md"
+          },
+          "ticket_ref": "tracker/tickets/native-start.md",
+          "workflow_id": "native-start",
+          "workflow": {
+            "store": "repository",
+            "root": "/tmp/shared-context-omp-0017-UBnYXb",
+            "ref": "workflows/native-start"
+          },
+          "muxer": "tern",
+          "agent": "omp",
+          "pane_id": "synthetic-precondition-not-worker-evidence",
+          "session_id": "synthetic-precondition-not-worker-evidence",
+          "created_at": "2026-12-16T20:19:22.518Z"
+        },
+        "body": ""
+      },
+      {
+        "id": "fixture-implemented",
+        "ref": "workflows/native-start/events/fixture-implemented.yaml",
+        "workflowId": "native-start",
+        "phase": "start",
+        "status": "completed",
+        "parentReceipt": "fixture-implementation",
+        "sourceCommit": "9d442e6df2d40cfe280071125529ab9abf4938ba",
+        "sourceTree": "a2f373f73529a5fcc4b5a8364473765d26c3abc7",
+        "createdAt": "2026-12-16T20:19:22.126Z",
+        "workspacePath": "/tmp/shared-context-omp-0017-UBnYXb",
+        "sourceBranch": "master",
+        "baseBranch": "master",
+        "sessionId": "synthetic-precondition-not-worker-evidence",
+        "outputs": [],
+        "fields": {
+          "status": "completed",
+          "acceptance_fixture": true,
+          "inputs": [],
+          "outputs": [],
+          "schemaVersion": "worktree-receipt/v4",
+          "receipt_id": "fixture-implemented",
+          "event": "phase-complete",
+          "phase": "start",
+          "attempt": 1,
+          "parent_receipt": "fixture-implementation",
+          "repository": "/tmp/shared-context-omp-0017-UBnYXb",
+          "worktree": "/tmp/shared-context-omp-0017-UBnYXb",
+          "workspace_path": "/tmp/shared-context-omp-0017-UBnYXb",
+          "source_branch": "master",
+          "base_branch": "master",
+          "source_commit": "9d442e6df2d40cfe280071125529ab9abf4938ba",
+          "source_tree": "a2f373f73529a5fcc4b5a8364473765d26c3abc7",
+          "ticket": {
+            "backend": "local-markdown",
+            "id": "native-start",
+            "ref": "tracker/tickets/native-start.md"
+          },
+          "ticket_ref": "tracker/tickets/native-start.md",
+          "workflow_id": "native-start",
+          "workflow": {
+            "store": "repository",
+            "root": "/tmp/shared-context-omp-0017-UBnYXb",
+            "ref": "workflows/native-start"
+          },
+          "muxer": "tern",
+          "agent": "omp",
+          "pane_id": "synthetic-precondition-not-worker-evidence",
+          "session_id": "synthetic-precondition-not-worker-evidence",
+          "created_at": "2026-12-16T20:19:22.126Z"
+        },
+        "body": ""
+      },
+      {
+        "id": "fixture-implementation",
+        "ref": "workflows/native-start/events/fixture-implementation.yaml",
+        "workflowId": "native-start",
+        "phase": "implementation",
+        "status": "completed",
+        "parentReceipt": "fixture-start",
+        "sourceCommit": "9d442e6df2d40cfe280071125529ab9abf4938ba",
+        "sourceTree": "a2f373f73529a5fcc4b5a8364473765d26c3abc7",
+        "createdAt": "2026-12-16T20:19:22.113Z",
+        "workspacePath": "/tmp/shared-context-omp-0017-UBnYXb",
+        "sourceBranch": "master",
+        "baseBranch": "master",
+        "sessionId": "synthetic-precondition-not-worker-evidence",
+        "outputs": [],
+        "fields": {
+          "status": "completed",
+          "acceptance_fixture": true,
+          "inputs": [],
+          "outputs": [],
+          "schemaVersion": "worktree-receipt/v4",
+          "receipt_id": "fixture-implementation",
+          "event": "phase-result",
+          "phase": "implementation",
+          "attempt": 1,
+          "parent_receipt": "fixture-start",
+          "repository": "/tmp/shared-context-omp-0017-UBnYXb",
+          "worktree": "/tmp/shared-context-omp-0017-UBnYXb",
+          "workspace_path": "/tmp/shared-context-omp-0017-UBnYXb",
+          "source_branch": "master",
+          "base_branch": "master",
+          "source_commit": "9d442e6df2d40cfe280071125529ab9abf4938ba",
+          "source_tree": "a2f373f73529a5fcc4b5a8364473765d26c3abc7",
+          "ticket": {
+            "backend": "local-markdown",
+            "id": "native-start",
+            "ref": "tracker/tickets/native-start.md"
+          },
+          "ticket_ref": "tracker/tickets/native-start.md",
+          "workflow_id": "native-start",
+          "workflow": {
+            "store": "repository",
+            "root": "/tmp/shared-context-omp-0017-UBnYXb",
+            "ref": "workflows/native-start"
+          },
+          "muxer": "tern",
+          "agent": "omp",
+          "pane_id": "synthetic-precondition-not-worker-evidence",
+          "session_id": "synthetic-precondition-not-worker-evidence",
+          "created_at": "2026-12-16T20:19:22.113Z"
+        },
+        "body": ""
+      },
+      {
+        "id": "fixture-start",
+        "ref": "workflows/native-start/events/fixture-start.yaml",
+        "workflowId": "native-start",
+        "phase": "start",
+        "status": "started",
+        "sourceCommit": "9d442e6df2d40cfe280071125529ab9abf4938ba",
+        "sourceTree": "a2f373f73529a5fcc4b5a8364473765d26c3abc7",
+        "createdAt": "2026-12-16T20:19:22.102Z",
+        "workspacePath": "/tmp/shared-context-omp-0017-UBnYXb",
+        "sourceBranch": "master",
+        "baseBranch": "master",
+        "sessionId": "synthetic-precondition-not-worker-evidence",
+        "outputs": [],
+        "fields": {
+          "status": "started",
+          "acceptance_fixture": true,
+          "inputs": [],
+          "outputs": [],
+          "schemaVersion": "worktree-receipt/v4",
+          "receipt_id": "fixture-start",
+          "event": "phase-start",
+          "phase": "start",
+          "attempt": 1,
+          "parent_receipt": null,
+          "repository": "/tmp/shared-context-omp-0017-UBnYXb",
+          "worktree": "/tmp/shared-context-omp-0017-UBnYXb",
+          "workspace_path": "/tmp/shared-context-omp-0017-UBnYXb",
+          "source_branch": "master",
+          "base_branch": "master",
+          "source_commit": "9d442e6df2d40cfe280071125529ab9abf4938ba",
+          "source_tree": "a2f373f73529a5fcc4b5a8364473765d26c3abc7",
+          "ticket": {
+            "backend": "local-markdown",
+            "id": "native-start",
+            "ref": "tracker/tickets/native-start.md"
+          },
+          "ticket_ref": "tracker/tickets/native-start.md",
+          "workflow_id": "native-start",
+          "workflow": {
+            "store": "repository",
+            "root": "/tmp/shared-context-omp-0017-UBnYXb",
+            "ref": "workflows/native-start"
+          },
+          "muxer": "tern",
+          "agent": "omp",
+          "pane_id": "synthetic-precondition-not-worker-evidence",
+          "session_id": "synthetic-precondition-not-worker-evidence",
+          "created_at": "2026-12-16T20:19:22.102Z"
+        },
+        "body": ""
+      }
+    ],
+    "events": [
+      {
+        "id": "workflows/native-start/events/fixture-review-failure-complete.yaml",
+        "ref": "workflows/native-start/events/fixture-review-failure-complete.yaml",
+        "fields": {
+          "status": "completed",
+          "acceptance_fixture": true,
+          "inputs": [],
+          "outputs": [],
+          "schemaVersion": "worktree-receipt/v4",
+          "receipt_id": "fixture-review-failure-complete",
+          "event": "phase-complete",
+          "phase": "review",
+          "attempt": 1,
+          "parent_receipt": "fixture-review-failure-result",
+          "repository": "/tmp/shared-context-omp-0017-UBnYXb",
+          "worktree": "/tmp/shared-context-omp-0017-UBnYXb",
+          "workspace_path": "/tmp/shared-context-omp-0017-UBnYXb",
+          "source_branch": "master",
+          "base_branch": "master",
+          "source_commit": "9d442e6df2d40cfe280071125529ab9abf4938ba",
+          "source_tree": "a2f373f73529a5fcc4b5a8364473765d26c3abc7",
+          "ticket": {
+            "backend": "local-markdown",
+            "id": "native-start",
+            "ref": "tracker/tickets/native-start.md"
+          },
+          "ticket_ref": "tracker/tickets/native-start.md",
+          "workflow_id": "native-start",
+          "workflow": {
+            "store": "repository",
+            "root": "/tmp/shared-context-omp-0017-UBnYXb",
+            "ref": "workflows/native-start"
+          },
+          "muxer": "tern",
+          "agent": "omp",
+          "pane_id": "synthetic-precondition-not-worker-evidence",
+          "session_id": "synthetic-precondition-not-worker-evidence",
+          "created_at": "2026-12-16T20:19:22.544Z"
+        },
+        "body": ""
+      },
+      {
+        "id": "workflows/native-start/events/fixture-review-failure-result.yaml",
+        "ref": "workflows/native-start/events/fixture-review-failure-result.yaml",
+        "fields": {
+          "status": "completed",
+          "verdict": "FAILURE",
+          "review_base_commit": "9d442e6df2d40cfe280071125529ab9abf4938ba",
+          "changed_scope": [],
+          "affected_contracts": [
+            "synthetic-ui-precondition-only"
+          ],
+          "integration_checks": [
+            {
+              "argv": [
+                "git",
+                "diff",
+                "--check"
+              ]
+            }
+          ],
+          "findings": [
+            {
+              "id": "FIXTURE",
+              "severity": "high",
+              "file": "synthetic-precondition",
+              "line": 1,
+              "ref": "workflows/native-start/artifacts/reviews/fixture-failure.md"
+            }
+          ],
+          "outputs": [
+            {
+              "kind": "review",
+              "ref": "workflows/native-start/artifacts/reviews/fixture-failure.md",
+              "sha256": "d3fc59b5b493a54676c66353d8321f4be38b9d012b53e404d53807b97a1b3fa1",
+              "bytes": 189,
+              "media_type": "text/markdown"
+            }
+          ],
+          "acceptance_fixture": true,
+          "inputs": [],
+          "schemaVersion": "worktree-receipt/v4",
+          "receipt_id": "fixture-review-failure-result",
+          "event": "phase-result",
+          "phase": "review",
+          "attempt": 1,
+          "parent_receipt": "fixture-review-failure-start",
+          "repository": "/tmp/shared-context-omp-0017-UBnYXb",
+          "worktree": "/tmp/shared-context-omp-0017-UBnYXb",
+          "workspace_path": "/tmp/shared-context-omp-0017-UBnYXb",
+          "source_branch": "master",
+          "base_branch": "master",
+          "source_commit": "9d442e6df2d40cfe280071125529ab9abf4938ba",
+          "source_tree": "a2f373f73529a5fcc4b5a8364473765d26c3abc7",
+          "ticket": {
+            "backend": "local-markdown",
+            "id": "native-start",
+            "ref": "tracker/tickets/native-start.md"
+          },
+          "ticket_ref": "tracker/tickets/native-start.md",
+          "workflow_id": "native-start",
+          "workflow": {
+            "store": "repository",
+            "root": "/tmp/shared-context-omp-0017-UBnYXb",
+            "ref": "workflows/native-start"
+          },
+          "muxer": "tern",
+          "agent": "omp",
+          "pane_id": "synthetic-precondition-not-worker-evidence",
+          "session_id": "synthetic-precondition-not-worker-evidence",
+          "created_at": "2026-12-16T20:19:22.531Z"
+        },
+        "body": ""
+      },
+      {
+        "id": "workflows/native-start/events/fixture-review-failure-start.yaml",
+        "ref": "workflows/native-start/events/fixture-review-failure-start.yaml",
+        "fields": {
+          "status": "started",
+          "acceptance_fixture": true,
+          "inputs": [],
+          "outputs": [],
+          "schemaVersion": "worktree-receipt/v4",
+          "receipt_id": "fixture-review-failure-start",
+          "event": "phase-start",
+          "phase": "review",
+          "attempt": 1,
+          "parent_receipt": "fixture-implemented",
+          "repository": "/tmp/shared-context-omp-0017-UBnYXb",
+          "worktree": "/tmp/shared-context-omp-0017-UBnYXb",
+          "workspace_path": "/tmp/shared-context-omp-0017-UBnYXb",
+          "source_branch": "master",
+          "base_branch": "master",
+          "source_commit": "9d442e6df2d40cfe280071125529ab9abf4938ba",
+          "source_tree": "a2f373f73529a5fcc4b5a8364473765d26c3abc7",
+          "ticket": {
+            "backend": "local-markdown",
+            "id": "native-start",
+            "ref": "tracker/tickets/native-start.md"
+          },
+          "ticket_ref": "tracker/tickets/native-start.md",
+          "workflow_id": "native-start",
+          "workflow": {
+            "store": "repository",
+            "root": "/tmp/shared-context-omp-0017-UBnYXb",
+            "ref": "workflows/native-start"
+          },
+          "muxer": "tern",
+          "agent": "omp",
+          "pane_id": "synthetic-precondition-not-worker-evidence",
+          "session_id": "synthetic-precondition-not-worker-evidence",
+          "created_at": "2026-12-16T20:19:22.518Z"
+        },
+        "body": ""
+      },
+      {
+        "id": "workflows/native-start/events/fixture-implemented.yaml",
+        "ref": "workflows/native-start/events/fixture-implemented.yaml",
+        "fields": {
+          "status": "completed",
+          "acceptance_fixture": true,
+          "inputs": [],
+          "outputs": [],
+          "schemaVersion": "worktree-receipt/v4",
+          "receipt_id": "fixture-implemented",
+          "event": "phase-complete",
+          "phase": "start",
+          "attempt": 1,
+          "parent_receipt": "fixture-implementation",
+          "repository": "/tmp/shared-context-omp-0017-UBnYXb",
+          "worktree": "/tmp/shared-context-omp-0017-UBnYXb",
+          "workspace_path": "/tmp/shared-context-omp-0017-UBnYXb",
+          "source_branch": "master",
+          "base_branch": "master",
+          "source_commit": "9d442e6df2d40cfe280071125529ab9abf4938ba",
+          "source_tree": "a2f373f73529a5fcc4b5a8364473765d26c3abc7",
+          "ticket": {
+            "backend": "local-markdown",
+            "id": "native-start",
+            "ref": "tracker/tickets/native-start.md"
+          },
+          "ticket_ref": "tracker/tickets/native-start.md",
+          "workflow_id": "native-start",
+          "workflow": {
+            "store": "repository",
+            "root": "/tmp/shared-context-omp-0017-UBnYXb",
+            "ref": "workflows/native-start"
+          },
+          "muxer": "tern",
+          "agent": "omp",
+          "pane_id": "synthetic-precondition-not-worker-evidence",
+          "session_id": "synthetic-precondition-not-worker-evidence",
+          "created_at": "2026-12-16T20:19:22.126Z"
+        },
+        "body": ""
+      },
+      {
+        "id": "workflows/native-start/events/fixture-implementation.yaml",
+        "ref": "workflows/native-start/events/fixture-implementation.yaml",
+        "fields": {
+          "status": "completed",
+          "acceptance_fixture": true,
+          "inputs": [],
+          "outputs": [],
+          "schemaVersion": "worktree-receipt/v4",
+          "receipt_id": "fixture-implementation",
+          "event": "phase-result",
+          "phase": "implementation",
+          "attempt": 1,
+          "parent_receipt": "fixture-start",
+          "repository": "/tmp/shared-context-omp-0017-UBnYXb",
+          "worktree": "/tmp/shared-context-omp-0017-UBnYXb",
+          "workspace_path": "/tmp/shared-context-omp-0017-UBnYXb",
+          "source_branch": "master",
+          "base_branch": "master",
+          "source_commit": "9d442e6df2d40cfe280071125529ab9abf4938ba",
+          "source_tree": "a2f373f73529a5fcc4b5a8364473765d26c3abc7",
+          "ticket": {
+            "backend": "local-markdown",
+            "id": "native-start",
+            "ref": "tracker/tickets/native-start.md"
+          },
+          "ticket_ref": "tracker/tickets/native-start.md",
+          "workflow_id": "native-start",
+          "workflow": {
+            "store": "repository",
+            "root": "/tmp/shared-context-omp-0017-UBnYXb",
+            "ref": "workflows/native-start"
+          },
+          "muxer": "tern",
+          "agent": "omp",
+          "pane_id": "synthetic-precondition-not-worker-evidence",
+          "session_id": "synthetic-precondition-not-worker-evidence",
+          "created_at": "2026-12-16T20:19:22.113Z"
+        },
+        "body": ""
+      },
+      {
+        "id": "workflows/native-start/events/fixture-start.yaml",
+        "ref": "workflows/native-start/events/fixture-start.yaml",
+        "fields": {
+          "status": "started",
+          "acceptance_fixture": true,
+          "inputs": [],
+          "outputs": [],
+          "schemaVersion": "worktree-receipt/v4",
+          "receipt_id": "fixture-start",
+          "event": "phase-start",
+          "phase": "start",
+          "attempt": 1,
+          "parent_receipt": null,
+          "repository": "/tmp/shared-context-omp-0017-UBnYXb",
+          "worktree": "/tmp/shared-context-omp-0017-UBnYXb",
+          "workspace_path": "/tmp/shared-context-omp-0017-UBnYXb",
+          "source_branch": "master",
+          "base_branch": "master",
+          "source_commit": "9d442e6df2d40cfe280071125529ab9abf4938ba",
+          "source_tree": "a2f373f73529a5fcc4b5a8364473765d26c3abc7",
+          "ticket": {
+            "backend": "local-markdown",
+            "id": "native-start",
+            "ref": "tracker/tickets/native-start.md"
+          },
+          "ticket_ref": "tracker/tickets/native-start.md",
+          "workflow_id": "native-start",
+          "workflow": {
+            "store": "repository",
+            "root": "/tmp/shared-context-omp-0017-UBnYXb",
+            "ref": "workflows/native-start"
+          },
+          "muxer": "tern",
+          "agent": "omp",
+          "pane_id": "synthetic-precondition-not-worker-evidence",
+          "session_id": "synthetic-precondition-not-worker-evidence",
+          "created_at": "2026-12-16T20:19:22.102Z"
+        },
+        "body": ""
+      }
+    ],
+    "inspection": {
+      "historyValid": true,
+      "source": {
+        "state": "available",
+        "path": "/tmp/shared-context-omp-0017-UBnYXb",
+        "branch": "master",
+        "commit": "9d442e6df2d40cfe280071125529ab9abf4938ba",
+        "tree": "a2f373f73529a5fcc4b5a8364473765d26c3abc7",
+        "dirty": false,
+        "candidates": 1
+      },
+      "ownership": "unknown",
+      "worktrees": [
+        {
+          "path": "/tmp/shared-context-omp-0017-UBnYXb",
+          "branch": "master"
+        }
+      ],
+      "commits": [
+        {
+          "commit": "9d442e6df2d40cfe280071125529ab9abf4938ba",
+          "paths": [
+            "docs/agents/worktree.toml"
+          ],
+          "kind": "source",
+          "relatedBy": "receipt"
+        },
+        {
+          "commit": "760ee6324013f911bb652538985dbac8e55c971c",
+          "paths": [
+            ".context-routes.toml",
+            "AGENTS.md",
+            "CONTEXT-MAP.md",
+            "docs/agents/issue-tracker.md",
+            "docs/agents/worktree.toml",
+            "tracker/tickets/native-start.md"
+          ],
+          "kind": "source",
+          "relatedBy": "ticket-path"
+        }
+      ],
+      "artifacts": [
+        {
+          "receiptId": "fixture-review-failure-result",
+          "ref": "workflows/native-start/artifacts/reviews/fixture-failure.md",
+          "state": "readable",
+          "matchesSource": true,
+          "contentHash": "d3fc59b5b493a54676c66353d8321f4be38b9d012b53e404d53807b97a1b3fa1"
+        }
+      ]
+    },
+    "diagnostics": [],
+    "recordedAttempts": {
+      "review": 3,
+      "fix": 0
+    },
+    "sourceCommit": "9d442e6df2d40cfe280071125529ab9abf4938ba",
+    "sourceTree": "a2f373f73529a5fcc4b5a8364473765d26c3abc7"
+  },
+  "decision": {
+    "action": "fix",
+    "mode": "begin",
+    "label": "Fix review findings",
+    "reason": "The failed review has usable findings for the current source. Start a fresh fixer with those exact inputs.",
+    "requiredApproval": true,
+    "parentReceipt": "workflows/native-start/events/fixture-review-failure-complete.yaml",
+    "inputs": [
+      "tracker/tickets/native-start.md",
+      "workflows/native-start/events/fixture-review-failure-complete.yaml",
+      "workflows/native-start/events/fixture-review-failure-result.yaml",
+      "workflows/native-start/artifacts/reviews/fixture-failure.md",
+      "workflows/native-start/events/fixture-review-failure-start.yaml",
+      "workflows/native-start/events/fixture-implemented.yaml",
+      "workflows/native-start/events/fixture-implementation.yaml",
+      "workflows/native-start/events/fixture-start.yaml"
+    ]
+  },
+  "blockers": [
+    {
+      "code": "unknown_ownership",
+      "receiptRefs": [
+        "workflows/native-start/events/fixture-review-failure-complete.yaml",
+        "workflows/native-start/events/fixture-review-failure-result.yaml",
+        "workflows/native-start/events/fixture-review-failure-start.yaml",
+        "workflows/native-start/events/fixture-implemented.yaml",
+        "workflows/native-start/events/fixture-implementation.yaml",
+        "workflows/native-start/events/fixture-start.yaml"
+      ],
+      "evidence": {
+        "ownership": "unknown",
+        "workspace": "/tmp/shared-context-omp-0017-UBnYXb"
+      },
+      "missingEvidence": [
+        "Verified session liveness, reservations, and scoped ownership or takeover approval before mutation."
+      ],
+      "requiredApproval": true,
+      "recoveryActions": [
+        {
+          "action": "fix",
+          "mode": "begin",
+          "requiredApproval": true
+        }
+      ]
+    }
+  ]
+}

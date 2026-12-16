@@ -1,0 +1,202 @@
+bun test v1.4.4 (38afee6c8)
+
+mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/queues-modal.test.ts:
+195 |         expect(view).not.toContain("hostile");
+196 |         pages.push(view);
+197 |         await f.key("\x1b[6~");
+198 |       }
+199 |       const content = pages.join("\n");
+200 |       expect(content).toContain("tracker/tickets/A.md");
+                            ^
+error: expect(received).toContain(expected)
+
+Expected to contain: "tracker/tickets/A.md"
+Received: "╭──────────────────────────────────────╮\n│ Projects · Repo > example            │\n│  [1 Tracker]     2 Files    Tab focu…│\n Initiatives  >  Queues \n> Ticket queues · ready               \n>[enhancement]  ID: A                 \n Work A 界 👩‍💻 END                     \n State: open                          \n Next: Start                          \n Recorded: No validated activity      \nLast validated 20:01:57 UTC · tracker/t…\nc path record · C mode · Esc back · Ent…\n╭──────────────────────────────────────╮\n│ Projects · Repo > example            │\n│  [1 Tracker]     2 Files    Tab focu…│\n Initiatives  >  Queues \n> Ticket queues · ready               \n>[enhancement]  ID: A                 \n Work A 界 👩‍💻 END                     \n State: open                          \n Next: Start                          \n Recorded: No validated activity      \nLast validated 20:01:57 UTC · tracker/t…\nc path record · C mode · Esc back · Ent…\n╭──────────────────────────────────────╮\n│ Projects · Repo > example            │\n│  [1 Tracker]     2 Files    Tab focu…│\n Initiatives  >  Queues \n> Ticket queues · ready               \n>[enhancement]  ID: A                 \n Work A 界 👩‍💻 END                     \n State: open                          \n Next: Start                          \n Recorded: No validated activity      \nLast validated 20:01:57 UTC · tracker/t…\nc path record · C mode · Esc back · Ent…\n╭──────────────────────────────────────╮\n│ Projects · Repo > example            │\n│  [1 Tracker]     2 Files    Tab focu…│\n Initiatives  >  Queues \n> Ticket queues · ready               \n>[enhancement]  ID: A                 \n Work A 界 👩‍💻 END                     \n State: open                          \n Next: Start                          \n Recorded: No validated activity      \nLast validated 20:01:57 UTC · tracker/t…\nc path record · C mode · Esc back · Ent…\n╭──────────────────────────────────────╮\n│ Projects · Repo > example            │\n│  [1 Tracker]     2 Files    Tab focu…│\n Initiatives  >  Queues \n> Ticket queues · ready               \n>[enhancement]  ID: A                 \n Work A 界 👩‍💻 END                     \n State: open                          \n Next: Start                          \n Recorded: No validated activity      \nLast validated 20:01:57 UTC · tracker/t…\nc path record · C mode · Esc back · Ent…"
+
+      at <anonymous> (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-07-entrypoints/mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/queues-modal.test.ts:200:23)
+(fail) queue fields reflow in monochrome with Unicode and terminal-control sanitization [11.12ms]
+
+mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/live.test.ts:
+256 |   const view = () => modal.render(100).join("\n");
+257 |   await modal.handleInput("\r");
+258 |   await modal.handleInput("\r");
+259 |   await modal.handleInput("d");
+260 |   for (let index = 0; index < 8; index++) { await modal.handleInput("\x1b[6~"); view(); }
+261 |   expect(view()).toContain("Recorded paragraph 79");
+                       ^
+error: expect(received).toContain(expected)
+
+Expected to contain: "Recorded paragraph 79"
+Received: "╭──────────────────────────────────────────────────────────────────────────────────────────────────╮\n│ Projects · Repo > context-live-LziSPt                                                            │\n│  [1 Tracker]     2 Files    Tab focus · Space/Enter activate                                     │\n│ Initiatives  >  Ungrouped  >  R  >  Description                                                  │\n│> Live research · Description                                                                     │\n│                                                                                                  │\n│  Recorded paragraph 0                                                                            │\n│  Recorded paragraph 1                                                                            │\n│  Recorded paragraph 2                                                                            │\n│  Recorded paragraph 3                                                                            │\n│  Recorded paragraph 4                                                                            │\n│  Recorded paragraph 5                                                                            │\n│  Recorded paragraph 6                                                                            │\n│  Recorded paragraph 7                                                                            │\n│  Recorded paragraph 8                                                                            │\n│  Recorded paragraph 9                                                                            │\n│  Recorded paragraph 10                                                                           │\n│  Recorded paragraph 11                                                                           │\n│  Recorded paragraph 12                                                                           │\n│  Recorded paragraph 13                                                                           │\n│                                                                                                  │\n│ [Return]  [PgUp] [PgDn]                                                                          │\n│↑↓ scroll · PgUp/Dn page · Esc return                                                             │"
+
+      at <anonymous> (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-07-entrypoints/mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/live.test.ts:261:18)
+(fail) a live description reader follows canonical body updates and returns safely after record removal [71.47ms]
+
+mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/projects.test.ts:
+117 |   const f = await fixture();
+118 |   f.setList(async () => [{ ...f.entry(f.b), name: "Query Board 12" }]);
+119 |   await f.modal.showProjects();
+120 |   await f.modal.handleInput("\x1b[B");
+121 |   for (const key of "qybd12") await f.modal.handleInput(key);
+122 |   expect(f.view()).toContain("Projects (1/2)");
+                         ^
+error: expect(received).toContain(expected)
+
+Expected to contain: "Projects (1/2)"
+Received: "╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮\n│ Projects · Repo > repo                                                                                               │\n│   1 Tracker      2 Files    Tab focus · Space/Enter activate                                                         │\n│ Projects (0/2) · ↑↓ select · Enter open · Esc close                                                                  │\n│ Filter: qybd12                                                                                                       │\n│ No projects match. Edit the filter or use Ctrl+U to clear.                                                           │\n╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯"
+
+      at <anonymous> (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-07-entrypoints/mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/projects.test.ts:122:20)
+(fail) Projects filters names and identities by subsequence and opens the filtered action target [527.83ms]
+327 |   await until(() => f.view().includes("alpha long description"));
+328 |   await f.modal.handleInput("\r");
+329 |   await f.modal.handleInput("d");
+330 |   await f.modal.handleInput("\x1b[6~");
+331 |   const reading = f.view();
+332 |   expect(f.view()).not.toContain("Alpha description line 0");
+                             ^
+error: expect(received).not.toContain(expected)
+
+Expected to not contain: "Alpha description line 0"
+Received: "╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮\n│ Projects · Repo > repo                                                                                               │\n│  [1 Tracker]     2 Files    Tab focus · Space/Enter activate                                                         │\n│ Initiatives  >  Queues  >  item  >  Description                                                                      │\n│> alpha long description · Description                                                                                │\n│                                                                                                                      │\n│  Alpha description line 0                                                                                            │\n│  Alpha description line 1                                                                                            │\n│  Alpha description line 2                                                                                            │\n│  Alpha description line 3                                                                                            │\n│  Alpha description line 4                                                                                            │\n│  Alpha description line 5                                                                                            │\n│  Alpha description line 6                                                                                            │\n│  Alpha description line 7                                                                                            │\n│  Alpha description line 8                                                                                            │\n│  Alpha description line 9                                                                                            │\n│  Alpha description line 10                                                                                           │\n│  Alpha description line 11                                                                                           │\n│  Alpha description line 12                                                                                           │\n│  Alpha description line 13                                                                                           │\n│  Alpha description line 14                                                                                           │\n│  Alpha description line 15                                                                                           │\n│  Alpha description line 16                                                                                           │\n│  Alpha description line 17                                                                                           │\n│  Alpha description line 18                                                                                           │\n│  Alpha description line 19                                                                                           │\n│  Alpha description line 20                                                                                           │\n│  Alpha description line 21                                                                                           │\n│  Alpha description line 22                                                                                           │\n│  Alpha description line 23                                                                                           │\n│                                                                                                                      │\n│ [Return]  [PgUp] [PgDn]                                                                                              │\n│↑↓ scroll · PgUp/Dn page · Esc return                                                                                 │"
+
+      at <anonymous> (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-07-entrypoints/mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/projects.test.ts:332:24)
+(fail) returning to a project restores its ticket reader and scroll position [759.19ms]
+
+mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/modal.test.ts:
+188 |     const origin = f.view();
+189 |     await f.modal.handleInput(" ");
+190 |     expect(f.view()).toContain("Reader initiative · Description");
+191 |     expect(f.view()).toContain("Initiative paragraph 0");
+192 |     for (let index = 0; index < 30; index++) { await f.modal.handleInput("\x1b[6~"); f.view(); }
+193 |     expect(f.view()).toContain("Initiative paragraph 89");
+                           ^
+error: expect(received).toContain(expected)
+
+Expected to contain: "Initiative paragraph 89"
+Received: "╭──────────────────────────────────────────────────────────────────────────────────────────────────╮\n│ Projects · Repo > example                                                                        │\n│  [1 Tracker]     2 Files    Tab focus · Space/Enter activate                                     │\n│ Initiatives  >  Reader initiative  >  Description                                                │\n│> Reader initiative · Description                                                                 │\n│                                                                                                  │\n│  Initiative paragraph 0: 界 é 👩‍💻 longlonglonglonglonglonglonglonglonglonglonglong                │\n│  Initiative paragraph 1: 界 é 👩‍💻 longlonglonglonglonglonglonglonglonglonglonglong                │\n│  Initiative paragraph 2: 界 é 👩‍💻 longlonglonglonglonglonglonglonglonglonglonglong                │\n│  Initiative paragraph 3: 界 é 👩‍💻 longlonglonglonglonglonglonglonglonglonglonglong                │\n│  Initiative paragraph 4: 界 é 👩‍💻 longlonglonglonglonglonglonglonglonglonglonglong                │\n│  Initiative paragraph 5: 界 é 👩‍💻 longlonglonglonglonglonglonglonglonglonglonglong                │\n│  Initiative paragraph 6: 界 é 👩‍💻 longlonglonglonglonglonglonglonglonglonglonglong                │\n│  Initiative paragraph 7: 界 é 👩‍💻 longlonglonglonglonglonglonglonglonglonglonglong                │\n│  Initiative paragraph 8: 界 é 👩‍💻 longlonglonglonglonglonglonglonglonglonglonglong                │\n│  Initiative paragraph 9: 界 é 👩‍💻 longlonglonglonglonglonglonglonglonglonglonglong                │\n│  Initiative paragraph 10: 界 é 👩‍💻 longlonglonglonglonglonglonglonglonglonglonglong               │\n│  Initiative paragraph 11: 界 é 👩‍💻 longlonglonglonglonglonglonglonglonglonglonglong               │\n│  Initiative paragraph 12: 界 é 👩‍💻 longlonglonglonglonglonglonglonglonglonglonglong               │\n│  Initiative paragraph 13: 界 é 👩‍💻 longlonglonglonglonglonglonglonglonglonglonglong               │\n│                                                                                                  │\n│ [Return]  [PgUp] [PgDn]                                                                          │\n│↑↓ scroll · PgUp/Dn page · Esc return                                                             │"
+
+      at <anonymous> (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-07-entrypoints/mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/modal.test.ts:193:22)
+(fail) initiative descriptions open by focus and mouse, scroll fully, and return to the same child and viewport [19.61ms]
+263 |         previous = current;
+264 |       }
+265 |       const lines = f.lines(width);
+266 |       expect(lines.length).toBe(height! + 3);
+267 |       expect(lines.every(line => visibleWidth(line) <= width!)).toBe(true);
+268 |       expect(lines.join("\n")).toContain("END 界");
+                                     ^
+error: expect(received).toContain(expected)
+
+Expected to contain: "END 界"
+Received: "╭──────────────────────────────────────╮\n│ Projects · Repo > example            │\n│  [1 Tracker]     2 Files    Tab focu…│\n│ Init…  >  Read…  >  R  >  Desc…      │\n│> Reader research · Description       │\n│  Research paragraph 0: 界 é 👩‍💻       │\n│ [Return]  [PgUp] [PgDn]              │\n│↑↓ scroll · PgUp/Dn page · Esc return │"
+
+      at <anonymous> (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-07-entrypoints/mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/modal.test.ts:268:32)
+(fail) reader reflow, terminal sanitization, live shrinking, empty bodies, unreadable refresh, and removal stay recoverable [12.20ms]
+301 |     expect(f.view()).toContain(">[1 Tracker]<");
+302 |     f.click("Full description");
+303 |     const start = f.view();
+304 |     expect(start).toContain("> Reader initiative");
+305 |     await f.modal.handleInput("\x1b[6~");
+306 |     expect(f.view()).not.toBe(start);
+                               ^
+error: expect(received).not.toBe(expected)
+
+Expected: not "╭──────────────────────────────────────────────────────────────────────────────────────────────────╮\n│ Projects · Repo > example                                                                        │\n│  [1 Tracker]     2 Files    Tab focus · Space/Enter activate                                     │\n│ Initiatives  >  Reader initiative  >  Description                                                │\n│> Reader initiative · Description                                                                 │\n│                                                                                                  │\n│  Initiative paragraph 0: 界 é 👩‍💻 longlonglonglonglonglonglonglonglonglonglonglong                │\n│  Initiative paragraph 1: 界 é 👩‍💻 longlonglonglonglonglonglonglonglonglonglonglong                │\n│  Initiative paragraph 2: 界 é 👩‍💻 longlonglonglonglonglonglonglonglonglonglonglong                │\n│  Initiative paragraph 3: 界 é 👩‍💻 longlonglonglonglonglonglonglonglonglonglonglong                │\n│  Initiative paragraph 4: 界 é 👩‍💻 longlonglonglonglonglonglonglonglonglonglonglong                │\n│  Initiative paragraph 5: 界 é 👩‍💻 longlonglonglonglonglonglonglonglonglonglonglong                │\n│  Initiative paragraph 6: 界 é 👩‍💻 longlonglonglonglonglonglonglonglonglonglonglong                │\n│  Initiative paragraph 7: 界 é 👩‍💻 longlonglonglonglonglonglonglonglonglonglonglong                │\n│  Initiative paragraph 8: 界 é 👩‍💻 longlonglonglonglonglonglonglonglonglonglonglong                │\n│  Initiative paragraph 9: 界 é 👩‍💻 longlonglonglonglonglonglonglonglonglonglonglong                │\n│  Initiative paragraph 10: 界 é 👩‍💻 longlonglonglonglonglonglonglonglonglonglonglong               │\n│  Initiative paragraph 11: 界 é 👩‍💻 longlonglonglonglonglonglonglonglonglonglonglong               │\n│  Initiative paragraph 12: 界 é 👩‍💻 longlonglonglonglonglonglonglonglonglonglonglong               │\n│  Initiative paragraph 13: 界 é 👩‍💻 longlonglonglonglonglonglonglonglonglonglonglong               │\n│                                                                                                  │\n│ [Return]  [PgUp] [PgDn]                                                                          │\n│↑↓ scroll · PgUp/Dn page · Esc return                                                             │"
+
+      at <anonymous> (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-07-entrypoints/mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/modal.test.ts:306:26)
+(fail) clicking a description transfers keyboard focus from workspace controls into its reader [1.99ms]
+
+mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/explorer-features.test.ts:
+107 |   const reopened = explorer(loader, { navigation: saved.navigation });
+108 |   const reopenedRendered = reopened.rendered();
+109 |   reopened.view();
+110 |   await reopenedRendered;
+111 |   expect(reopened.view()).toContain("Detail / >DAG<");
+112 |   expect(saved.navigation.offsets.some(([id, offset]) => id === "dag:plan" && offset > 0)).toBe(true);
+                                                                                                 ^
+error: expect(received).toBe(expected)
+
+Expected: true
+Received: false
+
+      at <anonymous> (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-07-entrypoints/mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/explorer-features.test.ts:112:92)
+(fail) initiative tabs preserve child selection, per-initiative tab and DAG paging across recreation [2.15ms]
+360 |   const loading = second.component.load();
+361 |   try {
+362 |     second.component.handleInput("\r");
+363 |     second.component.handleInput("d");
+364 |     second.component.handleInput("\x1b[6~");
+365 |     expect(second.view()).not.toContain("Description paragraph 0");
+                                    ^
+error: expect(received).not.toContain(expected)
+
+Expected to not contain: "Description paragraph 0"
+Received: "│ Initiatives  >  Plan  >  Description                                                             │\n│> Plan · Description                                                                              │\n│                                                                                                  │\n│  Description paragraph 0                                                                         │\n│  Description paragraph 1                                                                         │\n│  Description paragraph 2                                                                         │\n│  Description paragraph 3                                                                         │\n│  Description paragraph 4                                                                         │\n│  Description paragraph 5                                                                         │\n│  Description paragraph 6                                                                         │\n│  Description paragraph 7                                                                         │\n│  Description paragraph 8                                                                         │\n│  Description paragraph 9                                                                         │\n│  Description paragraph 10                                                                        │\n│  Description paragraph 11                                                                        │\n│  Description paragraph 12                                                                        │\n│  Description paragraph 13                                                                        │\n│                                                                                                  │\n│ [Return]  [PgUp] [PgDn]                                                                          │\n│Cached description · unverified · checking                                                        │"
+
+      at <anonymous> (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-07-entrypoints/mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/explorer-features.test.ts:365:31)
+(fail) cached description warnings remain visible after scrolling while validation is pending [1.04ms]
+
+mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/explorer.test.ts:
+117 |     await f.modal.handleInput("\x1b[B");
+118 |     await f.modal.handleInput("\r");
+119 |     const firstPage = f.view(40);
+120 |     for (let page = 0; page < 4; page++) await f.modal.handleInput("\x1b[6~");
+121 |     const savedPage = f.view(40);
+122 |     expect(savedPage).not.toBe(firstPage);
+                                ^
+error: expect(received).not.toBe(expected)
+
+Expected: not "╭──────────────────────────────────────╮\n│ Projects · Repo > project            │\n│  [1 Tracker]     2 Files    Tab focu…│\n Initiat…  >  Graph c…  >  T-3 \n [d] Full description \n> Ticket / dependencies / receipts    \n T-3 Receipts                         \n                                      \n Summary: Receipt detail              \n                                      \nLast validated 20:02:18 UTC · tracker/t…\nc path record · C mode · Esc back · Ent…"
+
+      at <anonymous> (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-07-entrypoints/mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/explorer.test.ts:122:27)
+(fail) compact Events returns restore the paged overview through Esc and keyboard or mouse ancestors [1.10ms]
+303 |   data = { ...data, initiatives: data.initiatives.map(item => item.group ? item : { ...item, title: "Expanded preceding initiative title ".repeat(12) }) };
+304 |   await f.component.load();
+305 |   expect(f.view(40).split("\n").some(line => line.includes("Ungrouped") && line.includes(">"))).toBe(true);
+306 |   await f.modal.handleInput("\x1b[5~");
+307 |   const page = f.view(40);
+308 |   expect(page).not.toContain(">Ungrouped");
+                         ^
+error: expect(received).not.toContain(expected)
+
+Expected to not contain: ">Ungrouped"
+Received: "╭──────────────────────────────────────╮\n│ Projects · Repo > project            │\n│  [1 Tracker]     2 Files    Tab focu…│\n Initiatives \n> Initiatives · title / phase / Items \n>Ungrouped                            \n Phase: unavailable                   \n Items: 1                             \n Collection                           \n Progress: completed                  \nLast validated 20:02:18 UTC · tracker/t…\nC mode · Esc back · Enter open · Tab fo…"
+
+      at <anonymous> (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-07-entrypoints/mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/explorer.test.ts:308:20)
+(fail) layout changes reveal the selected identity while unchanged renders retain deliberate paging [1.10ms]
+
+mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/host.test.ts:
+1 | import { expect, test } from "bun:test";
+2 | import { ProjectFilter, matchesKey, viewport } from "./host";
+3 | 
+4 | test("navigation decodes legacy and Kitty keys without accepting key releases", () => {
+5 |   for (const [raw, chord] of [["\x1b[A", "up"], ["\x1b[Z", "shift+tab"], ["\r", "enter"], ["\x1b", "escape"], ["\x1b[5~", "pageUp"], ["\x1b[6~", "pageDown"], ["\x1b[13u", "return"]]) {
+6 |     expect(matchesKey(raw!, chord!)).toBe(true);
+                                         ^
+error: expect(received).toBe(expected)
+
+Expected: true
+Received: false
+
+      at <anonymous> (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-07-entrypoints/mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/host.test.ts:6:38)
+(fail) navigation decodes legacy and Kitty keys without accepting key releases [0.12ms]
+
+mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/events.test.ts:
+137 |         accumulated += current + "\n";
+138 |         if (current === previous) break;
+139 |         previous = current;
+140 |         await f.modal.handleInput("\x1b[6~");
+141 |       }
+142 |       expect(accumulated).toContain("INVALID");
+                                ^
+error: expect(received).toContain(expected)
+
+Expected to contain: "INVALID"
+Received: "╭──────────────────────────────────────╮\n│ Projects · Repo > project            │\n│  [1 Tracker]     2 Files    Tab focu…│\n In…  >  Ev…  >  T  >  Ev…  >  re… \n [d] Full description \n> Event detail · outcome / body / exa…\n Execution: completed                 \n                                      \nLast validated 20:02:18 UTC · Invalid r…\nc path record · C mode · Esc back · Ent…\n╭──────────────────────────────────────╮\n│ Projects · Repo > project            │\n│  [1 Tracker]     2 Files    Tab focu…│\n In…  >  Ev…  >  T  >  Ev…  >  re… \n [d] Full description \n> Event detail · outcome / body / exa…\n Execution: completed                 \n                                      \nLast validated 20:02:18 UTC · Invalid r…\nc path record · C mode · Esc back · Ent…\n"
+
+      at <anonymous> (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-07-entrypoints/mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/events.test.ts:142:27)
+(fail) event evidence reflows without terminal controls, keeps invalid raw fields, and distinguishes source freshness [1.32ms]
+
+ 80 pass
+ 13 fail
+ 1742 expect() calls
+Ran 93 tests across 10 files. [20.91s]

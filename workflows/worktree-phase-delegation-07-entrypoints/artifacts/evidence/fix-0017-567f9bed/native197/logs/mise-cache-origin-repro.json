@@ -1,0 +1,41 @@
+{
+  "root": "/tmp/fix-0017-mise-cache-origin-ae716ltt",
+  "argv": [
+    "termscope",
+    "session",
+    "--cols",
+    "140",
+    "--rows",
+    "44",
+    "--",
+    "bash",
+    "-c",
+    "\"$@\"; status=$?; printf \"\\nOMP_EXIT=%s\\n\" \"$status\"; read -r hold",
+    "cache-origin",
+    "true"
+  ],
+  "ready": {
+    "id": 1,
+    "result": {
+      "found": true,
+      "row": 1,
+      "col": 0
+    }
+  },
+  "snapshot": {
+    "id": 2,
+    "result": {
+      "format": "text",
+      "content": "=== TERMSCOPE ===\ncols=140 rows=44 cursor=2:0 screen=primary title=\"\"\n\n=== TEXT ===\n[001] \n[002] OMP_EXIT=0\n"
+    }
+  },
+  "closed": {
+    "id": 3,
+    "result": {
+      "exit_code": -1
+    }
+  },
+  "driver_exit": 0,
+  "generated_relative_cache": false,
+  "captured_at": 1797456604.0295122
+}

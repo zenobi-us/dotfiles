@@ -1,0 +1,118 @@
+bun test v1.4.4 (38afee6c8)
+
+mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/selection-launch.test.ts:
+147 |     }
+148 |     // A muxer can fail after opening a pane. Keep identities and prompts until
+149 |     // the caller confirms closure instead of losing a possibly live child.
+150 |     await writeRunSignal(run.runId, "failed", "launcher", { detail: "Launch did not confirm a target; resource cleanup is pending." });
+151 |     await observeResources(run.runId);
+152 |     throw new Error(`Child launch failed; retained run ${run.runId}: ${error instanceof Error ? error.message : String(error)}`);
+                    ^
+error: Child launch failed; retained run c12d6cdc-5e8a-40ec-b5ff-589852efb45e: connect ENOENT /home/zenobius/.local/state/agent-model-runtime/3c2a96c768c53df3d5b2370502a55a77.sock
+      at spawnAgent (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-07-entrypoints/mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/spawn.ts:152:15)
+      at async <anonymous> (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-07-entrypoints/mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/selection-launch.test.ts:119:28)
+(fail) verified herdr launch preserves absent caller runtime namespace over the daemon [173.98ms]
+147 |     }
+148 |     // A muxer can fail after opening a pane. Keep identities and prompts until
+149 |     // the caller confirms closure instead of losing a possibly live child.
+150 |     await writeRunSignal(run.runId, "failed", "launcher", { detail: "Launch did not confirm a target; resource cleanup is pending." });
+151 |     await observeResources(run.runId);
+152 |     throw new Error(`Child launch failed; retained run ${run.runId}: ${error instanceof Error ? error.message : String(error)}`);
+                    ^
+error: Child launch failed; retained run d03a7fa7-939c-4b33-8eb9-5746114a4953: connect ENOENT /home/zenobius/.local/state/agent-model-runtime/6790e3cdcb8b6323bc7debef9c064ec3.sock
+      at spawnAgent (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-07-entrypoints/mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/spawn.ts:152:15)
+      at async <anonymous> (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-07-entrypoints/mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/selection-launch.test.ts:119:28)
+(fail) verified herdr launch preserves empty caller runtime namespace over the daemon [174.22ms]
+147 |     }
+148 |     // A muxer can fail after opening a pane. Keep identities and prompts until
+149 |     // the caller confirms closure instead of losing a possibly live child.
+150 |     await writeRunSignal(run.runId, "failed", "launcher", { detail: "Launch did not confirm a target; resource cleanup is pending." });
+151 |     await observeResources(run.runId);
+152 |     throw new Error(`Child launch failed; retained run ${run.runId}: ${error instanceof Error ? error.message : String(error)}`);
+                    ^
+error: Child launch failed; retained run 7a87c339-2972-4dbf-a618-1ebdb4e2b09a: connect ENOENT /home/zenobius/.local/state/agent-model-runtime/2c5488ad4489ada712948a4c5d2d237c.sock
+      at spawnAgent (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-07-entrypoints/mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/spawn.ts:152:15)
+      at async <anonymous> (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-07-entrypoints/mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/selection-launch.test.ts:119:28)
+(fail) verified herdr-app launch preserves absent caller runtime namespace over the daemon [172.95ms]
+147 |     }
+148 |     // A muxer can fail after opening a pane. Keep identities and prompts until
+149 |     // the caller confirms closure instead of losing a possibly live child.
+150 |     await writeRunSignal(run.runId, "failed", "launcher", { detail: "Launch did not confirm a target; resource cleanup is pending." });
+151 |     await observeResources(run.runId);
+152 |     throw new Error(`Child launch failed; retained run ${run.runId}: ${error instanceof Error ? error.message : String(error)}`);
+                    ^
+error: Child launch failed; retained run 8e976706-d0b3-4131-8aa7-ad18ad8d3b89: connect ENOENT /home/zenobius/.local/state/agent-model-runtime/55e8cea26a0869e64d3b3bebb4771aa4.sock
+      at spawnAgent (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-07-entrypoints/mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/spawn.ts:152:15)
+      at async <anonymous> (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-07-entrypoints/mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/selection-launch.test.ts:119:28)
+(fail) verified herdr-app launch preserves empty caller runtime namespace over the daemon [176.69ms]
+147 |     }
+148 |     // A muxer can fail after opening a pane. Keep identities and prompts until
+149 |     // the caller confirms closure instead of losing a possibly live child.
+150 |     await writeRunSignal(run.runId, "failed", "launcher", { detail: "Launch did not confirm a target; resource cleanup is pending." });
+151 |     await observeResources(run.runId);
+152 |     throw new Error(`Child launch failed; retained run ${run.runId}: ${error instanceof Error ? error.message : String(error)}`);
+                    ^
+error: Child launch failed; retained run c2bb909c-9fc8-4002-a959-3e923705a219: connect ENOENT /home/zenobius/.local/state/agent-model-runtime/d510e4d0b5d952a41e07e31ea5497616.sock
+      at spawnAgent (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-07-entrypoints/mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/spawn.ts:152:15)
+      at async <anonymous> (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-07-entrypoints/mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/selection-launch.test.ts:119:28)
+(fail) verified tern launch preserves absent caller runtime namespace over the daemon [321.48ms]
+147 |     }
+148 |     // A muxer can fail after opening a pane. Keep identities and prompts until
+149 |     // the caller confirms closure instead of losing a possibly live child.
+150 |     await writeRunSignal(run.runId, "failed", "launcher", { detail: "Launch did not confirm a target; resource cleanup is pending." });
+151 |     await observeResources(run.runId);
+152 |     throw new Error(`Child launch failed; retained run ${run.runId}: ${error instanceof Error ? error.message : String(error)}`);
+                    ^
+error: Child launch failed; retained run 93368a68-3385-4ab5-84f4-c7a633e153ba: connect ENOENT /home/zenobius/.local/state/agent-model-runtime/89bc323179c29fa7cc4f478c236eb2fd.sock
+      at spawnAgent (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-07-entrypoints/mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/spawn.ts:152:15)
+      at async <anonymous> (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-07-entrypoints/mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/selection-launch.test.ts:119:28)
+(fail) verified tern launch preserves empty caller runtime namespace over the daemon [313.71ms]
+147 |     }
+148 |     // A muxer can fail after opening a pane. Keep identities and prompts until
+149 |     // the caller confirms closure instead of losing a possibly live child.
+150 |     await writeRunSignal(run.runId, "failed", "launcher", { detail: "Launch did not confirm a target; resource cleanup is pending." });
+151 |     await observeResources(run.runId);
+152 |     throw new Error(`Child launch failed; retained run ${run.runId}: ${error instanceof Error ? error.message : String(error)}`);
+                    ^
+error: Child launch failed; retained run 57c4fc75-48bf-4b21-b10e-ae6613cd7261: connect ENOENT /home/zenobius/.local/state/agent-model-runtime/ef50b0999bb8e59b38ff4490987496c2.sock
+      at spawnAgent (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-07-entrypoints/mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/spawn.ts:152:15)
+      at async <anonymous> (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-07-entrypoints/mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/selection-launch.test.ts:119:28)
+(fail) verified tmux launch preserves absent caller runtime namespace over the daemon [293.49ms]
+147 |     }
+148 |     // A muxer can fail after opening a pane. Keep identities and prompts until
+149 |     // the caller confirms closure instead of losing a possibly live child.
+150 |     await writeRunSignal(run.runId, "failed", "launcher", { detail: "Launch did not confirm a target; resource cleanup is pending." });
+151 |     await observeResources(run.runId);
+152 |     throw new Error(`Child launch failed; retained run ${run.runId}: ${error instanceof Error ? error.message : String(error)}`);
+                    ^
+error: Child launch failed; retained run 6f5284df-f9d0-413c-8ddd-88dd1dc2c284: connect ENOENT /home/zenobius/.local/state/agent-model-runtime/cce68f677c2285b10633ef3ae87a2067.sock
+      at spawnAgent (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-07-entrypoints/mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/spawn.ts:152:15)
+      at async <anonymous> (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-07-entrypoints/mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/selection-launch.test.ts:119:28)
+(fail) verified tmux launch preserves empty caller runtime namespace over the daemon [301.26ms]
+147 |     }
+148 |     // A muxer can fail after opening a pane. Keep identities and prompts until
+149 |     // the caller confirms closure instead of losing a possibly live child.
+150 |     await writeRunSignal(run.runId, "failed", "launcher", { detail: "Launch did not confirm a target; resource cleanup is pending." });
+151 |     await observeResources(run.runId);
+152 |     throw new Error(`Child launch failed; retained run ${run.runId}: ${error instanceof Error ? error.message : String(error)}`);
+                    ^
+error: Child launch failed; retained run 455d05df-b5fa-4135-869c-6b54643957a8: connect ENOENT /home/zenobius/.local/state/agent-model-runtime/711749d17d0276df24cd0ced58688a2b.sock
+      at spawnAgent (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-07-entrypoints/mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/spawn.ts:152:15)
+      at async <anonymous> (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-07-entrypoints/mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/selection-launch.test.ts:119:28)
+(fail) verified zellij launch preserves absent caller runtime namespace over the daemon [303.14ms]
+147 |     }
+148 |     // A muxer can fail after opening a pane. Keep identities and prompts until
+149 |     // the caller confirms closure instead of losing a possibly live child.
+150 |     await writeRunSignal(run.runId, "failed", "launcher", { detail: "Launch did not confirm a target; resource cleanup is pending." });
+151 |     await observeResources(run.runId);
+152 |     throw new Error(`Child launch failed; retained run ${run.runId}: ${error instanceof Error ? error.message : String(error)}`);
+                    ^
+error: Child launch failed; retained run dd0bd9f5-658c-4655-b784-029826794e38: connect ENOENT /home/zenobius/.local/state/agent-model-runtime/9619a16fc76d391b7881b7c34e0561bf.sock
+      at spawnAgent (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-07-entrypoints/mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/spawn.ts:152:15)
+      at async <anonymous> (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-07-entrypoints/mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/selection-launch.test.ts:119:28)
+(fail) verified zellij launch preserves empty caller runtime namespace over the daemon [308.87ms]
+
+ 236 pass
+ 10 fail
+ 2616 expect() calls
+Ran 246 tests across 19 files. [46.49s]
