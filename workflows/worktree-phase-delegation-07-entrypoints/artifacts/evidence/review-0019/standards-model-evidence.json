@@ -1,0 +1,108 @@
+{
+  "manifest": {
+    "schemaVersion": "muxer-run/v2",
+    "runId": "c000dba7-93bc-4a3c-bc83-6a4fa5352d5a",
+    "muxer": "tern",
+    "agent": "omp",
+    "target": "7095285972994",
+    "createdAt": "2026-12-16T22:16:42.923Z",
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-07-entrypoints",
+    "operationId": "c000dba7-93bc-4a3c-bc83-6a4fa5352d5a",
+    "parentRunId": "72b26fc5-cbc8-4bea-a8fd-90fdf97fac9d"
+  },
+  "selection": {
+    "schemaVersion": "muxer-selection/v1",
+    "runId": "c000dba7-93bc-4a3c-bc83-6a4fa5352d5a",
+    "agent": "omp",
+    "selection": {
+      "requested": "inherit",
+      "source": "caller",
+      "caller": {
+        "agent": "omp",
+        "version": "19.7.0",
+        "session": "01a280eb-9d0e-77f4-8526-6b37ff20b019",
+        "instance": "15c37b9d-c995-4b75-a76e-39735f32a03d"
+      },
+      "native": {
+        "model": "gpt-6.1-sol",
+        "provider": "openai-codex"
+      },
+      "expected": {
+        "provider": "openai-codex",
+        "model": "gpt-6.1-sol"
+      },
+      "workerVersion": "19.7.0"
+    },
+    "callerState": {
+      "agent": "omp",
+      "version": "19.7.0",
+      "session": "01a280eb-9d0e-77f4-8526-6b37ff20b019",
+      "instance": "15c37b9d-c995-4b75-a76e-39735f32a03d",
+      "schemaVersion": "agent-model-state/v1",
+      "observed": {
+        "provider": "openai-codex",
+        "model": "gpt-6.1-sol"
+      },
+      "revision": 1,
+      "capturedAt": 1797459402908,
+      "channel": "live-extension"
+    }
+  },
+  "modelChecks": [
+    {
+      "schemaVersion": "muxer-model-check/v1",
+      "runId": "c000dba7-93bc-4a3c-bc83-6a4fa5352d5a",
+      "stage": "startup",
+      "status": "accepted",
+      "state": {
+        "agent": "omp",
+        "version": "19.7.0",
+        "session": "01a280ed-e535-7005-870d-a747b106667a",
+        "instance": "6789c762-60ca-41cf-b4f7-dfada3969ac9",
+        "schemaVersion": "agent-model-state/v1",
+        "observed": {
+          "provider": "openai-codex",
+          "model": "gpt-6.1-sol"
+        },
+        "revision": 1,
+        "capturedAt": 1797459405176,
+        "channel": "live-extension"
+      }
+    },
+    {
+      "schemaVersion": "muxer-model-check/v1",
+      "runId": "c000dba7-93bc-4a3c-bc83-6a4fa5352d5a",
+      "stage": "released",
+      "status": "accepted",
+      "state": {
+        "agent": "omp",
+        "version": "19.7.0",
+        "session": "01a280ed-e535-7005-870d-a747b106667a",
+        "instance": "6789c762-60ca-41cf-b4f7-dfada3969ac9",
+        "schemaVersion": "agent-model-state/v1",
+        "observed": {
+          "provider": "openai-codex",
+          "model": "gpt-6.1-sol"
+        },
+        "revision": 1,
+        "capturedAt": 1797459405202,
+        "channel": "live-extension"
+      }
+    }
+  ],
+  "resultReference": {
+    "schemaVersion": "result-delivery/v2",
+    "runId": "c000dba7-93bc-4a3c-bc83-6a4fa5352d5a",
+    "operationId": "c000dba7-93bc-4a3c-bc83-6a4fa5352d5a",
+    "sha256": "91933d28706866d9a0748dc3e51c70ad9f2a5f9c593f750ea2fd70017a3b540b"
+  },
+  "completion": {
+    "schemaVersion": "muxer-completion/v2",
+    "runId": "c000dba7-93bc-4a3c-bc83-6a4fa5352d5a",
+    "sequence": 2,
+    "state": "completed",
+    "source": "agent",
+    "timestamp": "2026-12-16T22:18:01.997Z",
+    "detail": "Agent turn ended after typed result delivery. Domain outcome and process shutdown require separate validation."
+  }
+}
