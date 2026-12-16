@@ -1,0 +1,85 @@
+22ce4b303ca4f4d596c7aa26c09889cb9cce2658
+5e78e1f5a5a08bed99b3e2052f705a52b71d7415
+dc1891e972f5b5544dfae4ecadca6d9c70b7e4c0 bf087eae7b2396370924f7710e8894915f368d68 55434074614d622fce9494191c1c9e0d013e49e8 feat(worktree): add lifecycle verification opt-in to phase policy
+20	9
+< 22ce4b30 docs: worktree-phase-delegation-07-entrypoints verdict
+< b9763d52 docs: worktree-phase-delegation-07-entrypoints review
+< 21cd4de1 chore: worktree-phase-delegation-07-entrypoints accept migration
+< f83301b7 docs: publish completed native migration fix receipt
+< 74421af0 chore: worktree-phase-delegation-07-entrypoints worker evidence
+< 289e7034 docs: record native entrypoint migration acceptance
+< b42e1381 test: worktree-phase-delegation-07-entrypoints native acceptance
+> dc1891e9 feat(worktree): add lifecycle verification opt-in to phase policy
+> 55434074 feat(muxer-subagents): accept lifecycle-verified claude launches
+< c5f5d9b8 chore: worktree-phase-delegation-07-entrypoints migration dispatch
+< 3d10b583 chore: worktree-phase-delegation-07-entrypoints blocked fix
+< 96962742 docs: worktree-phase-delegation-07-entrypoints blocked evidence
+< 7e6e13a4 chore: worktree-phase-delegation-07-entrypoints fix recovery
+< 39ea985d fix(worktree): reconcile the-hollow-road-12-combat evidence
+< 0533f73e fix(runtime): share activation for the-hollow-road-12-combat
+< 63d7570c chore: worktree-phase-delegation-07-entrypoints fix dispatch
+< dd8362dc chore(tracker): review worktree-phase-delegation-07-entrypoints
+< 9ce4511f chore(worktree): record worktree-phase-delegation-07-entrypoints review
+< 16a9c49a chore(worktree): retry worktree-phase-delegation-07-entrypoints
+< cdd77e65 chore(worktree): review worktree-phase-delegation-07-entrypoints
+> 3ff6ab50 feat(tern): run worktree actions on remote hosts through Git agents
+> b973edc7 fix: tern settings
+> 8bea90ba fix(tern): read config from the repo through TERN_CONFIG_DIR
+> c7f031f0 feat(tern): load worktree Git data from remote host agents
+< 8feaa44d chore: accept worktree-phase-delegation-07-entrypoints
+> 414108f6 feat(tern): link the whole Tern config folder
+> 8530098b feat(claude): deploy settings, themes and output styles on Windows
+> 05f9d0c7 feat(claude): disable session feedback survey
+< 90747229 chore: recover worktree-phase-delegation-07-entrypoints
+mise/conf.d/devtools-agent/bundles/agent-core/hooks/hooks.json
+mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/CHANGELOG.md
+mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/references/agents/claude.md
+mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/references/model-runtime.md
+mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/channels.ts
+mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/claude-hook.ts
+mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/lifecycle.test.ts
+mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/lifecycle.ts
+mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/live.ts
+mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/model-state.ts
+mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/selection.ts
+mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/spawn.ts
+mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/CHANGELOG.md
+mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/configuration.md
+mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/contracts/config-v1.json
+mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/contracts/launch-policy-v1.json
+mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/dispatch.md
+mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/capture-policy.ts
+mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/phase-dispatch.fixture.ts
+mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/phase-dispatch.ts
+mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/policy.test.ts
+mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/policy.ts
+mise/conf.d/devtools-claude/mise.windows.toml
+mise/conf.d/devtools-claude/settings.json
+mise/conf.d/shells-tern/config/.gitignore
+mise/conf.d/shells-tern/config/settings.json
+mise/conf.d/shells-tern/context-explorer.path.tera
+mise/conf.d/shells-tern/environment.d.conf.tera
+mise/conf.d/shells-tern/mise.linux.toml
+mise/conf.d/shells-tern/mise.macos.toml
+mise/conf.d/shells-tern/mise.toml
+mise/conf.d/shells-tern/mise.windows.toml
+mise/conf.d/shells-tern/prototypes/worktree-sidebar/git-agent.luau
+mise/conf.d/shells-tern/prototypes/worktree-sidebar/git-agent.test.luau
+mise/conf.d/shells-tern/prototypes/worktree-sidebar/git-agents.luau
+mise/conf.d/shells-tern/prototypes/worktree-sidebar/git-data.luau
+mise/conf.d/shells-tern/prototypes/worktree-sidebar/git-data.test.luau
+mise/conf.d/shells-tern/prototypes/worktree-sidebar/host.luau
+mise/conf.d/shells-tern/prototypes/worktree-sidebar/launcher.luau
+mise/conf.d/shells-tern/prototypes/worktree-sidebar/launcher.test.mjs
+mise/conf.d/shells-tern/prototypes/worktree-sidebar/model.luau
+mise/conf.d/shells-tern/prototypes/worktree-sidebar/plugin.toml
+mise/conf.d/shells-tern/prototypes/worktree-sidebar/window.luau
+mise/conf.d/shells-tern/prototypes/worktree-sidebar/window.test.mjs
+mise/conf.d/shells-tern/prototypes/worktree-sidebar/worktree-actions.luau
+mise/conf.d/shells-tern/prototypes/worktree-sidebar/worktree-actions.test.luau
+mise/conf.d/shells-tern/prototypes/worktree-sidebar/worktree-ops.luau
+mise/conf.d/shells-tern/prototypes/worktree-sidebar/worktree-ops.test.luau
+mise/conf.d/shells-tern/settings.json
+mise/conf.d/shells-tern/unix-setup.sh
+mise/conf.d/shells-tern/windows-setup.ps1
+mise/conf.d/shells-tern/worktree-sidebar.path.tera
