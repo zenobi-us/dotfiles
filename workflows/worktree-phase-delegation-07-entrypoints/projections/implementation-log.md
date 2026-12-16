@@ -91,3 +91,8 @@ The [current-source draft](workflows/worktree-phase-delegation-07-entrypoints/ar
 Evidence publications: fixer 289e703401a20e77fa075b1d6267941832e08ccb; parent b42e1381899906ca67ab52ffb8d187e0ca3888de. The [typed fix result](workflows/worktree-phase-delegation-07-entrypoints/events/fix-result-567f9bed-b27f-4e31-8451-c5fc29c87fc5.yaml) consumes review-complete-0010, review-result-3bfb7166-42f5-4002-905d-b49a2e796f92, fix-complete-0015, and migration-approved-0016.
 
 The old FAILURE verdict remains historical against source 15278697b6be673c6b3e292e1ca6fcf87162f904. Fresh independent review of the changed source is required. No production ticket completion, merge, push, or source removal occurred. All test application hosts and acceptance workers closed; the parent owns this fix worker's final validation and shutdown.
+
+
+## Accepted migration
+
+[fix-complete-0018](../events/fix-complete-0018.yaml) accepts the completed fix on source 2ce38ec4924bd3d130212d78b3182dfbd656cae5. STD-1 and S1 are resolved. The dispatcher independently passed all 254 scoped tests and agent-core typecheck, verified all five genuine native worker launches and both policy timing edges, acknowledged the result, and confirmed worker shutdown. Synthetic eligibility and deliberately blocked acceptance workers do not establish product lifecycle completion. Fresh independent review remains required; no merge or push occurred.

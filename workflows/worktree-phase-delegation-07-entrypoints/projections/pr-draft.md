@@ -87,3 +87,8 @@ Produced fix result: [fix-result-567f9bed-b27f-4e31-8451-c5fc29c87fc5](workflows
 No production ticket state changed. This worker did not recursively dispatch phase workers, merge, push, submit a product, complete a ticket, or remove source checkouts. Parent acceptance workers performed no product or publication operations.
 
 No finding remains open in this fix. Obtain a new independent review of the exact current source before submit or finish. The parent owns final result validation, acknowledgement, and fix-worker shutdown.
+
+
+## Dispatcher acceptance
+
+[fix-complete-0018](../events/fix-complete-0018.yaml) records completed domain validation, delivery acknowledgement, and confirmed worker shutdown. The dispatcher independently passed 254 scoped tests and typecheck. All five real native worker launches and both policy timing edges passed in isolated acceptance contexts. Source remains preserved for fresh independent review. No merge, push, or ticket completion occurred.
