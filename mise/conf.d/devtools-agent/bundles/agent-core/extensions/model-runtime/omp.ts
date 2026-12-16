@@ -5,7 +5,15 @@ import { type ModelState } from "../../skills/muxer-subagents/scripts/runtime/mo
 import { ompContext } from "../../skills/muxer-subagents/scripts/runtime/omp-context.ts";
 import type { LiveContext } from "../../skills/muxer-subagents/scripts/runtime/live.ts";
 
-export function installOmpRuntime(pi: ExtensionAPI): { capture(ctx: ExtensionContext): Promise<ModelState> } {
+interface OmpRuntime {
+  runtime: LiveRuntime;
+  capture(ctx: ExtensionContext): Promise<ModelState>;
+}
+const runtimeKey = Symbol.for("agent-core.omp-runtime");
+const host = globalThis as typeof globalThis & { [runtimeKey]?: OmpRuntime };
+
+export function installOmpRuntime(pi: ExtensionAPI): OmpRuntime {
+  if (host[runtimeKey]) return host[runtimeKey];
   const runtime = new LiveRuntime("omp", VERSION);
   runtime.onChange(state => pi.events.emit("agent_model_selection_changed", state));
   let context: LiveContext | undefined;
@@ -24,5 +32,5 @@ export function installOmpRuntime(pi: ExtensionAPI): { capture(ctx: ExtensionCon
   pi.on("tool_call", async (_event, ctx) => { await capture(ctx); });
   pi.on("before_subagent_spawn", async (_event, ctx) => { await capture(ctx); });
   pi.on("session_shutdown", async () => { await runtime.close(); });
-  return { capture };
+  return host[runtimeKey] = { runtime, capture };
 }

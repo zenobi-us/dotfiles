@@ -8,7 +8,7 @@ const agent = process.env.FIXTURE_AGENT ?? "omp";
 mock.module("@oh-my-pi/pi-coding-agent", () => ({ VERSION: "19.4.9" }));
 mock.module("@earendil-works/pi-coding-agent", () => ({ VERSION: "0.83.0" }));
 const handlers = new Map<string, Array<(event: unknown, ctx: unknown) => Promise<unknown>>>();
-const api = { on(name: string, handler: (event: unknown, ctx: unknown) => Promise<unknown>) { handlers.set(name, [...(handlers.get(name) ?? []), handler]); } };
+const api = { events: { emit() {} }, on(name: string, handler: (event: unknown, ctx: unknown) => Promise<unknown>) { handlers.set(name, [...(handlers.get(name) ?? []), handler]); } };
 const argv = process.argv.slice(2);
 let model = { provider: argv[argv.indexOf("--provider") + 1], id: argv[argv.indexOf("--model") + 1] };
 if (model.id === "@native") model = { provider: "provider's id", id: "model with 'quotes'" };
@@ -27,6 +27,9 @@ const ctx = {
   modelRegistry: { find: () => model },
 };
 // Native package mocks must exist before these runtime-selected host modules load.
+const hostRuntime = agent === "omp" && process.env.FIXTURE_HOST_RUNTIME === "1"
+  ? (await import("../../../../extensions/model-runtime/omp.ts")).installOmpRuntime(api as never)
+  : undefined;
 const { default: install } = await import(agent === "omp" ? "./worker-omp.ts" : "./worker-pi.ts");
 install(api as never);
 async function emit(name: string): Promise<unknown[]> {
@@ -45,6 +48,7 @@ async function tool(): Promise<unknown[]> {
 }
 publishFixture(prefix + ".argv", JSON.stringify({ argv, cwd: process.cwd(), pid: process.pid, bootstrap: await readFile(argv.at(-1)!.slice(1), "utf8") }));
 await emit("session_start");
+if (hostRuntime) publishFixture(prefix + ".host", JSON.stringify(await hostRuntime.capture(ctx as never)));
 try {
   const started = await emit("before_agent_start");
   publishFixture(prefix + ".handoff", JSON.stringify(started));

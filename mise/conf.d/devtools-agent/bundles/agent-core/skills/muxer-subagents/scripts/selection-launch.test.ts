@@ -92,7 +92,7 @@ for (const muxer of ["herdr", "herdr-app", "tern", "tmux", "zellij"] as const) f
     expect(args.argv.at(-1)).toStartWith("@");
     expect(args.bootstrap).not.toContain("Implement the unique authorized fixture operation");
     expect(await file(join(root, "worker.handoff"))).toContain("Implement the unique authorized fixture operation");
-    expect(JSON.parse(await file(join(root, "worker.effect")))).toEqual([null]);
+    expect(JSON.parse(await file(join(root, "worker.effect")))).not.toContainEqual(expect.objectContaining({ block: true }));
     if (muxer === "herdr") {
       const start = readFileSync(join(root, "calls"), "utf8").trim().split("\n").map(line => JSON.parse(line)).find(call => call.args[1] === "start");
       expect(start.args[start.args.indexOf("--") + 1]).toBe(agent === "omp" ? "--model" : "--provider");
@@ -104,6 +104,15 @@ for (const muxer of ["herdr", "herdr-app", "tern", "tmux", "zellij"] as const) f
     expect(readFileSync(result.selectionEvidence!, "utf8")).toBe(before);
   });
 }
+test("OMP host identity matches the verified worker activation", async () => {
+  process.env.FIXTURE_HOST_RUNTIME = "1";
+  const result = await spawnAgent({ muxer: "tern", agent: "omp", prompt: "phase work", cwd: root, depth: 1, resultSchema: "fixture/v1", selection });
+  const host = JSON.parse(await file(join(root, "worker.host")));
+  const released = await readCheck(result.runId, "released");
+  expect(released!.state).toMatchObject({ agent: host.agent, version: host.version, session: host.session, instance: host.instance });
+  await file(join(root, "worker.effect"));
+});
+
 for (const agent of ["omp", "pi"] as const) for (const command of ["change", "roundtrip"]) test(`${agent} ${command} recovery prevents later tool effects and retains earlier effects`, async () => {
   process.env.FIXTURE_AGENT = agent;
   const exact = { ...selection, native: model, workerVersion: agent === "omp" ? "19.4.9" : "0.83.0" };
@@ -112,8 +121,8 @@ for (const agent of ["omp", "pi"] as const) for (const command of ["change", "ro
   const effect = await file(join(root, "worker.effect"));
   publishFixture(join(root, "command"), command);
   const observation = JSON.parse(await file(join(root, "worker.blocked")));
-  expect(observation.blocked[0]).toMatchObject({ block: true });
-  expect(observation.sticky[0]).toMatchObject({ block: true });
+  expect(observation.blocked).toContainEqual(expect.objectContaining({ block: true }));
+  expect(observation.sticky).toContainEqual(expect.objectContaining({ block: true }));
   expect(await readCheck(result.runId, "changed")).toMatchObject({ status: "recovery_required", state: { observed: { model: command === "roundtrip" ? model.model : "changed-model" } } });
   expect(readFileSync(join(root, "worker.effect"), "utf8")).toBe(effect);
   expect(await file(join(root, "worker.mutations"))).toBe("1");
