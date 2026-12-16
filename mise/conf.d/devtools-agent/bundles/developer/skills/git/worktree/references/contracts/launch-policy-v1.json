@@ -14,6 +14,7 @@
     "selected_agent": {"type": "string", "minLength": 1},
     "native_target": {"type": "object", "required": ["model"]},
     "expected_model": {"type": "object", "required": ["model", "provider"]},
+    "model_verification": {"type": "object", "required": ["caller", "worker"], "properties": {"caller": {"enum": ["live", "lifecycle"]}, "worker": {"enum": ["live", "lifecycle"]}}, "description": "Verification that this launch passed. Absent in snapshots written before lifecycle verification; read absent as live."},
     "instructions": {"type": "string"}
   },
   "not": {"required": ["schema"]},

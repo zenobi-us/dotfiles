@@ -14,7 +14,13 @@ export interface WorktreeConfig {
   defaults?: PhasePolicy;
   phases?: Partial<Record<PolicyPhase, PhasePolicy>>;
   aliases?: Record<string, Record<string, NativeSelection>>;
+  verification?: Record<string, ModelVerification>;
 }
+// `live` needs a probe that the host answers and a guard at every tool call.
+// `lifecycle` accepts the model that the host last reported to its lifecycle
+// hooks. It is an explicit opt-in for each agent; the default is `live`.
+export const MODEL_VERIFICATIONS = ["live", "lifecycle"] as const;
+export type ModelVerification = typeof MODEL_VERIFICATIONS[number];
 export interface ResolvedPhasePolicy {
   phase: PolicyPhase;
   agent: string;
@@ -27,6 +33,11 @@ export interface ResolvedPhasePolicy {
 export interface PolicyInspection {
   config: { ref: string; root: string; path: string; store: "repository" | "shared"; present: boolean; sha256: string | null };
   phases: ResolvedPhasePolicy[];
+  verification: Record<string, ModelVerification>;
+}
+
+export function modelVerification(config: Pick<WorktreeConfig, "verification">, agent: string): ModelVerification {
+  return config.verification?.[agent] ?? "live";
 }
 
 function table(value: unknown, at: string): Record<string, unknown> {
@@ -49,9 +60,15 @@ function native(value: unknown, at: string): NativeSelection {
 
 export function parsePolicy(text: string): WorktreeConfig {
   const config = table(Bun.TOML.parse(text), "config");
-  keys(config, ["schemaVersion", "defaults", "phases", "aliases"], "config");
+  keys(config, ["schemaVersion", "defaults", "phases", "aliases", "verification"], "config");
   if (config.schemaVersion !== "worktree-config/v1") throw new Error("Unsupported worktree configuration version.");
   const aliases = config.aliases === undefined ? {} : table(config.aliases, "aliases");
+  if (config.verification !== undefined) {
+    for (const [agent, level] of Object.entries(table(config.verification, "verification"))) {
+      nonempty(agent, "agent name");
+      if (!MODEL_VERIFICATIONS.includes(level as ModelVerification)) throw new Error(`verification.${agent} must be live or lifecycle.`);
+    }
+  }
   for (const [name, value] of Object.entries(aliases)) {
     if (name === "inherit") throw new Error("The alias name inherit is reserved.");
     nonempty(name, "alias name");
@@ -113,5 +130,6 @@ export async function inspectPolicy(repository: string, agent: string, exec: Exe
   return {
     config: { ref: location.ref, root: location.root, path: location.path, store: location.store, present: bytes !== undefined, sha256: bytes === undefined ? null : createHash("sha256").update(bytes).digest("hex") },
     phases: POLICY_PHASES.map(phase => resolvePhasePolicy(config, phase, agent, caller)),
+    verification: { ...config.verification },
   };
 }

@@ -18,7 +18,7 @@ Use this boundary for `start`, `review`, `fix`, `submit`, and `finish`. Resolve 
   --muxer <resolved-muxer> --agent <selected-agent> --worker-version <verified-version>
 ```
 
-`launch` inspects again, probes the caller, resolves policy once from the designated context, and retains one immutable launch-policy snapshot. It binds a unique `authorized_operation_id` to the durable start, then invokes the verified muxer launcher with the same effective selection and instructions. Defaults precede phase instructions. Standard requirements retain priority over both. There is no unverified launch or model fallback.
+`launch` inspects again, resolves policy once from the designated context, probes the caller under the policy verification opt-in, and retains one immutable launch-policy snapshot. It binds a unique `authorized_operation_id` to the durable start, then invokes the verified muxer launcher with the same effective selection and instructions. Defaults precede phase instructions. Standard requirements retain priority over both. There is no unverified launch or model fallback. Lifecycle verification is a weaker, recorded check that applies only to an agent that the policy opts in, as described in [Phase policy](configuration.md#model-verification).
 
 Every launch allocates a new run and process/session. `start`, `review`, `fix`, and `submit` use the source worktree. `finish` uses the surviving context checkout. Source identity remains the recorded source, not execution cwd. Save the returned `muxer-spawn/v2` context, result target, run, operation, and selection evidence. If launch fails after allocation, inspect its retained run before retrying. Never send another phase into that pane.
 

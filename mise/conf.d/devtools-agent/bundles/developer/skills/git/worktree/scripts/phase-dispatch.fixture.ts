@@ -68,7 +68,7 @@ try {
   }
   const services: LaunchServices = {
     inspect, probe: probeRuntime, preflight: preflightSelection, target: async () => workflow,
-    policy: async (_repository, agent, _execute, model) => { policyReads++; return { config: { ref: "docs/agents/worktree.toml", root: directory, path: join(directory, "worktree.toml"), store: "repository", present: true, sha256: "a".repeat(64) }, phases: POLICY_PHASES.map(phase => resolvePhasePolicy(policy, phase, agent, model)) }; },
+    policy: async (_repository, agent, _execute, model) => { policyReads++; return { config: { ref: "docs/agents/worktree.toml", root: directory, path: join(directory, "worktree.toml"), store: "repository", present: true, sha256: "a".repeat(64) }, phases: POLICY_PHASES.map(phase => resolvePhasePolicy(policy, phase, agent, model)), verification: {} }; },
     write: async (_repository, context, outcome) => {
       const start: Fields = { ...common, ...context, ...outcome, ticket: canonicalTicket, schemaVersion: "worktree-receipt/v4", receipt_id: context.receipt_id, phase: context.phase, event: "phase-start", parent_receipt: context.parent_receipt, source_commit: commit, source_tree: tree, source_branch: "feature", created_at: new Date().toISOString() };
       delete start.source; delete start.session; delete start.receipt_schema;

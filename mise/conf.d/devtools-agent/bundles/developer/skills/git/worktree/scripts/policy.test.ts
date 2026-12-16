@@ -4,7 +4,8 @@ import { mkdir, mkdtemp, readdir, rm, symlink, writeFile } from "node:fs/promise
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import type { Exec } from "../../../../../agent-core/skills/shared-context/scripts/shared-context/lib";
-import { appendPolicyInstructions, inspectPolicy, parsePolicy, POLICY_PHASES, resolvePhasePolicy } from "./policy";
+import { appendPolicyInstructions, inspectPolicy, modelVerification, parsePolicy, POLICY_PHASES, resolvePhasePolicy } from "./policy";
+import { effectiveVerification } from "./phase-dispatch";
 
 const version = 'schemaVersion = "worktree-config/v1"\n';
 const roots: string[] = [];
@@ -111,4 +112,18 @@ test("real CLI reads designated policy from a divergent caller without launch ef
   for (const args of [[], ["--repository", repository, "--agent", "omp", "--caller-provider", "orphan"], ["--repository", repository, "--agent", "omp", "--unknown", "value"]]) {
     expect((await exec(process.execPath, [script, ...args], caller)).code).toBe(1);
   }
+});
+
+test("verification opts agents in to lifecycle evidence; absent agents stay live", () => {
+  const config = parsePolicy(version + '[verification]\nclaude = "lifecycle"\nomp = "live"\n');
+  expect(modelVerification(config, "claude")).toBe("lifecycle");
+  expect(modelVerification(config, "omp")).toBe("live");
+  expect(modelVerification(config, "pi")).toBe("live");
+  expect(modelVerification(parsePolicy(version), "claude")).toBe("live");
+  expect(() => parsePolicy(version + '[verification]\nclaude = "trust"\n')).toThrow("live or lifecycle");
+  expect(() => parsePolicy(version + 'verification = "lifecycle"\n')).toThrow("table");
+  // Lifecycle never weakens an agent that has a live probe.
+  expect(effectiveVerification({ verification: { claude: "lifecycle", omp: "lifecycle" } }, "claude", "2.1.346")).toBe("lifecycle");
+  expect(effectiveVerification({ verification: { claude: "lifecycle", omp: "lifecycle" } }, "omp", "19.4.9")).toBe("live");
+  expect(effectiveVerification({ verification: {} }, "claude", "2.1.346")).toBe("live");
 });

@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-16
+
+- Add the optional `[verification]` table to `worktree-config/v1`. `lifecycle` lets an agent without a live probe, such as Claude Code, act as dispatcher or phase worker.
+- Resolve phase policy once per launch and fill an inherited selection from the probed caller model.
+- Record `model_verification` for the caller and worker in each launch-policy snapshot. Worker authorization probes under the recorded verification.
+
 ## 2026-11-29
 
 - Produce bounded v4 receipt metadata through v2 phase contexts. Reject events or JSON results above 64 KiB, strings above 2 KiB and aggregate narrative above 8 KiB before publication or delivery.
