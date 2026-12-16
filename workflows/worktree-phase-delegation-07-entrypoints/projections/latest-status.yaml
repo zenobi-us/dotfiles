@@ -2,26 +2,10 @@
   schemaVersion: worktree-latest-status/v2,
   workflow_id: worktree-phase-delegation-07-entrypoints,
   ticket: tracker/tickets/worktree-phase-delegation-07-entrypoints.md,
-  state: BLOCKED,
-  latest_receipt: fix-complete-0015,
-  latest_source_commit: 15278697b6be673c6b3e292e1ca6fcf87162f904,
-  latest_source_tree: 1a0f2681628b6dcf0bd7b35348d405a2f42ab0b0,
+  state: FIXED,
+  latest_receipt: fix-result-567f9bed-b27f-4e31-8451-c5fc29c87fc5,
+  latest_source_commit: 2ce38ec4924bd3d130212d78b3182dfbd656cae5,
+  latest_source_tree: 611572442865413ff2c6f68295f7d25ac4e55297,
   latest_review_verdict: FAILURE,
-  open_findings:
-    [
-      {
-          id: STD-1,
-          severity: high,
-          file: mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/index.ts,
-          line: 549,
-          ref: workflows/worktree-phase-delegation-07-entrypoints/artifacts/reviews/review-review-0008.md
-        },
-      {
-          id: S1,
-          severity: high,
-          file: mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/index.ts,
-          line: 549,
-          ref: workflows/worktree-phase-delegation-07-entrypoints/artifacts/reviews/review-review-0008.md
-        }
-    ]
+  open_findings: []
 }
