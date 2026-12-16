@@ -1,0 +1,81 @@
+{
+  "status": "blocked",
+  "acceptance_fixture": true,
+  "failure_reason": "Isolated native acceptance boundary: fresh worker authorization and live selected-model proof succeeded; product/publication operations prohibited.",
+  "inputs": [
+    {
+      "kind": "receipt",
+      "ref": "fix-result-d84e67b3-f736-46ee-9069-4ccab07f5525"
+    },
+    {
+      "kind": "ticket",
+      "ref": "tracker/tickets/split-fix.md"
+    },
+    {
+      "kind": "receipt",
+      "ref": "fixture-review-failure-complete"
+    },
+    {
+      "bytes": 1690,
+      "kind": "snapshot",
+      "media_type": "application/json",
+      "ref": "workflows/split-fix/artifacts/snapshots/launch-policy-native-fix-001.json",
+      "sha256": "4861ec462334b9159fe07abb50c88c69ee9b5fd7c4685dff3f0cdc858ab9369c"
+    },
+    {
+      "bytes": 436,
+      "kind": "snapshot",
+      "media_type": "application/json",
+      "ref": "workflows/split-fix/artifacts/snapshots/worker-model-native-fix-001-d84e67b3-f736-46ee-9069-4ccab07f5525.json",
+      "sha256": "60e6cfd88ee0e4228f418e7885045e303830ac8edbb834e25f82f348343ef695"
+    },
+    {
+      "kind": "snapshot",
+      "ref": "workflows/split-fix/artifacts/snapshots/worker-shutdown-native-fix-complete-002.json",
+      "sha256": "055abd2ef118b4653adc704061bf209b14d56cf8dccde410229cc43a94729bac",
+      "bytes": 588,
+      "media_type": "application/json"
+    }
+  ],
+  "outputs": [
+    {
+      "kind": "receipt",
+      "ref": "native-fix-complete-002"
+    }
+  ],
+  "validation_results": [],
+  "worktree_preserved": true,
+  "workspace_preserved": true,
+  "worker_shutdown_ref": "workflows/split-fix/artifacts/snapshots/worker-shutdown-native-fix-complete-002.json",
+  "schemaVersion": "worktree-receipt/v4",
+  "receipt_id": "native-fix-complete-002",
+  "event": "phase-complete",
+  "phase": "fix",
+  "attempt": 1,
+  "parent_receipt": "fix-result-d84e67b3-f736-46ee-9069-4ccab07f5525",
+  "repository": "/tmp/shared-context-split-cases-0017-KWGD3L",
+  "worktree": "/tmp/shared-context-split-cases-0017-KWGD3L.worktrees/split-fix",
+  "workspace_path": "/tmp/shared-context-split-cases-0017-KWGD3L.worktrees/split-fix",
+  "source_branch": "split-fix",
+  "base_branch": "master",
+  "source_commit": "23db772b22b51c9cd63a7f48b64b5ff6230feda7",
+  "source_tree": "b6b245626de7804a2a41de86e0c68e0a1a81e1cd",
+  "ticket": {
+    "backend": "local-markdown",
+    "id": "split-fix",
+    "ref": "tracker/tickets/split-fix.md"
+  },
+  "ticket_ref": "tracker/tickets/split-fix.md",
+  "workflow_id": "split-fix",
+  "workflow": {
+    "store": "repository",
+    "root": "/tmp/shared-context-split-cases-0017-KWGD3L",
+    "ref": "workflows/split-fix"
+  },
+  "muxer": "tern",
+  "agent": "omp",
+  "pane_id": "2667174703297",
+  "session_id": "01a280b3-e403-7366-abde-881f74955cc7",
+  "source_dirty": false,
+  "created_at": "2026-12-16T21:25:04.727Z"
+}

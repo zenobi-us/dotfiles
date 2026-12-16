@@ -1,0 +1,783 @@
+{
+  "schemaVersion": "worktree-inspection/v1",
+  "ticket": {
+    "id": "split-fix",
+    "title": "Native fix split-context acceptance",
+    "documentType": "enhancement",
+    "fields": {
+      "blocked_by": [],
+      "id": "split-fix",
+      "schemaVersion": "tracker-ticket/v2",
+      "title": "Native fix split-context acceptance",
+      "type": "enhancement",
+      "work_status": "unclaimed"
+    },
+    "ref": "tracker/tickets/split-fix.md",
+    "backend": "local-markdown",
+    "status": "unclaimed",
+    "blockedBy": [],
+    "body": "## What to build\n\nExercise native explorer confirmation, genuine coordinator prompt delivery and a policy-controlled fresh worker. Synthetic history supplies action eligibility only.\n\n## Acceptance criteria\n\nRetain initiating model and distinct verified worker model evidence. Stop after authorized startup and publish a truthful blocked outcome. No product publication, ticket completion or source removal.\n\n## Comments"
+  },
+  "workflow": {
+    "ticketId": "split-fix",
+    "receipts": [
+      {
+        "id": "fixture-review-failure-complete",
+        "ref": "workflows/split-fix/events/fixture-review-failure-complete.yaml",
+        "workflowId": "split-fix",
+        "phase": "review",
+        "status": "completed",
+        "parentReceipt": "fixture-review-failure-result",
+        "sourceCommit": "23db772b22b51c9cd63a7f48b64b5ff6230feda7",
+        "sourceTree": "b6b245626de7804a2a41de86e0c68e0a1a81e1cd",
+        "createdAt": "2026-12-16T20:39:51.748Z",
+        "workspacePath": "/tmp/shared-context-split-cases-0017-KWGD3L.worktrees/split-fix",
+        "sourceBranch": "split-fix",
+        "baseBranch": "master",
+        "sessionId": "synthetic-precondition-not-worker-evidence",
+        "outputs": [],
+        "fields": {
+          "status": "completed",
+          "acceptance_fixture": true,
+          "inputs": [],
+          "outputs": [],
+          "schemaVersion": "worktree-receipt/v4",
+          "receipt_id": "fixture-review-failure-complete",
+          "event": "phase-complete",
+          "phase": "review",
+          "attempt": 1,
+          "parent_receipt": "fixture-review-failure-result",
+          "repository": "/tmp/shared-context-split-cases-0017-KWGD3L",
+          "worktree": "/tmp/shared-context-split-cases-0017-KWGD3L.worktrees/split-fix",
+          "workspace_path": "/tmp/shared-context-split-cases-0017-KWGD3L.worktrees/split-fix",
+          "source_branch": "split-fix",
+          "base_branch": "master",
+          "source_commit": "23db772b22b51c9cd63a7f48b64b5ff6230feda7",
+          "source_tree": "b6b245626de7804a2a41de86e0c68e0a1a81e1cd",
+          "ticket": {
+            "backend": "local-markdown",
+            "id": "split-fix",
+            "ref": "tracker/tickets/split-fix.md"
+          },
+          "ticket_ref": "tracker/tickets/split-fix.md",
+          "workflow_id": "split-fix",
+          "workflow": {
+            "store": "repository",
+            "root": "/tmp/shared-context-split-cases-0017-KWGD3L",
+            "ref": "workflows/split-fix"
+          },
+          "muxer": "tern",
+          "agent": "omp",
+          "pane_id": "synthetic-precondition-not-worker-evidence",
+          "session_id": "synthetic-precondition-not-worker-evidence",
+          "created_at": "2026-12-16T20:39:51.748Z"
+        },
+        "body": ""
+      },
+      {
+        "id": "fixture-review-failure-result",
+        "ref": "workflows/split-fix/events/fixture-review-failure-result.yaml",
+        "workflowId": "split-fix",
+        "phase": "review",
+        "status": "completed",
+        "parentReceipt": "fixture-review-failure-start",
+        "sourceCommit": "23db772b22b51c9cd63a7f48b64b5ff6230feda7",
+        "sourceTree": "b6b245626de7804a2a41de86e0c68e0a1a81e1cd",
+        "createdAt": "2026-12-16T20:39:51.735Z",
+        "workspacePath": "/tmp/shared-context-split-cases-0017-KWGD3L.worktrees/split-fix",
+        "sourceBranch": "split-fix",
+        "baseBranch": "master",
+        "sessionId": "synthetic-precondition-not-worker-evidence",
+        "verdict": "FAILURE",
+        "outputs": [
+          "workflows/split-fix/artifacts/reviews/fixture-failure.md"
+        ],
+        "fields": {
+          "status": "completed",
+          "verdict": "FAILURE",
+          "review_base_commit": "23db772b22b51c9cd63a7f48b64b5ff6230feda7",
+          "changed_scope": [],
+          "affected_contracts": [
+            "synthetic-ui-precondition-only"
+          ],
+          "integration_checks": [
+            {
+              "argv": [
+                "git",
+                "diff",
+                "--check"
+              ]
+            }
+          ],
+          "findings": [
+            {
+              "id": "FIXTURE",
+              "severity": "high",
+              "file": "synthetic-precondition",
+              "line": 1,
+              "ref": "workflows/split-fix/artifacts/reviews/fixture-failure.md"
+            }
+          ],
+          "outputs": [
+            {
+              "kind": "review",
+              "ref": "workflows/split-fix/artifacts/reviews/fixture-failure.md",
+              "sha256": "81647a2f37c574041dbf65993e9986f629e6336b395f2ad6422ae21d15ff8452",
+              "bytes": 189,
+              "media_type": "text/markdown"
+            }
+          ],
+          "acceptance_fixture": true,
+          "inputs": [],
+          "schemaVersion": "worktree-receipt/v4",
+          "receipt_id": "fixture-review-failure-result",
+          "event": "phase-result",
+          "phase": "review",
+          "attempt": 1,
+          "parent_receipt": "fixture-review-failure-start",
+          "repository": "/tmp/shared-context-split-cases-0017-KWGD3L",
+          "worktree": "/tmp/shared-context-split-cases-0017-KWGD3L.worktrees/split-fix",
+          "workspace_path": "/tmp/shared-context-split-cases-0017-KWGD3L.worktrees/split-fix",
+          "source_branch": "split-fix",
+          "base_branch": "master",
+          "source_commit": "23db772b22b51c9cd63a7f48b64b5ff6230feda7",
+          "source_tree": "b6b245626de7804a2a41de86e0c68e0a1a81e1cd",
+          "ticket": {
+            "backend": "local-markdown",
+            "id": "split-fix",
+            "ref": "tracker/tickets/split-fix.md"
+          },
+          "ticket_ref": "tracker/tickets/split-fix.md",
+          "workflow_id": "split-fix",
+          "workflow": {
+            "store": "repository",
+            "root": "/tmp/shared-context-split-cases-0017-KWGD3L",
+            "ref": "workflows/split-fix"
+          },
+          "muxer": "tern",
+          "agent": "omp",
+          "pane_id": "synthetic-precondition-not-worker-evidence",
+          "session_id": "synthetic-precondition-not-worker-evidence",
+          "created_at": "2026-12-16T20:39:51.735Z"
+        },
+        "body": ""
+      },
+      {
+        "id": "fixture-review-failure-start",
+        "ref": "workflows/split-fix/events/fixture-review-failure-start.yaml",
+        "workflowId": "split-fix",
+        "phase": "review",
+        "status": "started",
+        "parentReceipt": "fixture-implemented",
+        "sourceCommit": "23db772b22b51c9cd63a7f48b64b5ff6230feda7",
+        "sourceTree": "b6b245626de7804a2a41de86e0c68e0a1a81e1cd",
+        "createdAt": "2026-12-16T20:39:51.721Z",
+        "workspacePath": "/tmp/shared-context-split-cases-0017-KWGD3L.worktrees/split-fix",
+        "sourceBranch": "split-fix",
+        "baseBranch": "master",
+        "sessionId": "synthetic-precondition-not-worker-evidence",
+        "outputs": [],
+        "fields": {
+          "status": "started",
+          "acceptance_fixture": true,
+          "inputs": [],
+          "outputs": [],
+          "schemaVersion": "worktree-receipt/v4",
+          "receipt_id": "fixture-review-failure-start",
+          "event": "phase-start",
+          "phase": "review",
+          "attempt": 1,
+          "parent_receipt": "fixture-implemented",
+          "repository": "/tmp/shared-context-split-cases-0017-KWGD3L",
+          "worktree": "/tmp/shared-context-split-cases-0017-KWGD3L.worktrees/split-fix",
+          "workspace_path": "/tmp/shared-context-split-cases-0017-KWGD3L.worktrees/split-fix",
+          "source_branch": "split-fix",
+          "base_branch": "master",
+          "source_commit": "23db772b22b51c9cd63a7f48b64b5ff6230feda7",
+          "source_tree": "b6b245626de7804a2a41de86e0c68e0a1a81e1cd",
+          "ticket": {
+            "backend": "local-markdown",
+            "id": "split-fix",
+            "ref": "tracker/tickets/split-fix.md"
+          },
+          "ticket_ref": "tracker/tickets/split-fix.md",
+          "workflow_id": "split-fix",
+          "workflow": {
+            "store": "repository",
+            "root": "/tmp/shared-context-split-cases-0017-KWGD3L",
+            "ref": "workflows/split-fix"
+          },
+          "muxer": "tern",
+          "agent": "omp",
+          "pane_id": "synthetic-precondition-not-worker-evidence",
+          "session_id": "synthetic-precondition-not-worker-evidence",
+          "created_at": "2026-12-16T20:39:51.721Z"
+        },
+        "body": ""
+      },
+      {
+        "id": "fixture-implemented",
+        "ref": "workflows/split-fix/events/fixture-implemented.yaml",
+        "workflowId": "split-fix",
+        "phase": "start",
+        "status": "completed",
+        "parentReceipt": "fixture-implementation",
+        "sourceCommit": "23db772b22b51c9cd63a7f48b64b5ff6230feda7",
+        "sourceTree": "b6b245626de7804a2a41de86e0c68e0a1a81e1cd",
+        "createdAt": "2026-12-16T20:39:51.306Z",
+        "workspacePath": "/tmp/shared-context-split-cases-0017-KWGD3L.worktrees/split-fix",
+        "sourceBranch": "split-fix",
+        "baseBranch": "master",
+        "sessionId": "synthetic-precondition-not-worker-evidence",
+        "outputs": [],
+        "fields": {
+          "status": "completed",
+          "acceptance_fixture": true,
+          "inputs": [],
+          "outputs": [],
+          "schemaVersion": "worktree-receipt/v4",
+          "receipt_id": "fixture-implemented",
+          "event": "phase-complete",
+          "phase": "start",
+          "attempt": 1,
+          "parent_receipt": "fixture-implementation",
+          "repository": "/tmp/shared-context-split-cases-0017-KWGD3L",
+          "worktree": "/tmp/shared-context-split-cases-0017-KWGD3L.worktrees/split-fix",
+          "workspace_path": "/tmp/shared-context-split-cases-0017-KWGD3L.worktrees/split-fix",
+          "source_branch": "split-fix",
+          "base_branch": "master",
+          "source_commit": "23db772b22b51c9cd63a7f48b64b5ff6230feda7",
+          "source_tree": "b6b245626de7804a2a41de86e0c68e0a1a81e1cd",
+          "ticket": {
+            "backend": "local-markdown",
+            "id": "split-fix",
+            "ref": "tracker/tickets/split-fix.md"
+          },
+          "ticket_ref": "tracker/tickets/split-fix.md",
+          "workflow_id": "split-fix",
+          "workflow": {
+            "store": "repository",
+            "root": "/tmp/shared-context-split-cases-0017-KWGD3L",
+            "ref": "workflows/split-fix"
+          },
+          "muxer": "tern",
+          "agent": "omp",
+          "pane_id": "synthetic-precondition-not-worker-evidence",
+          "session_id": "synthetic-precondition-not-worker-evidence",
+          "created_at": "2026-12-16T20:39:51.306Z"
+        },
+        "body": ""
+      },
+      {
+        "id": "fixture-implementation",
+        "ref": "workflows/split-fix/events/fixture-implementation.yaml",
+        "workflowId": "split-fix",
+        "phase": "implementation",
+        "status": "completed",
+        "parentReceipt": "fixture-start",
+        "sourceCommit": "23db772b22b51c9cd63a7f48b64b5ff6230feda7",
+        "sourceTree": "b6b245626de7804a2a41de86e0c68e0a1a81e1cd",
+        "createdAt": "2026-12-16T20:39:51.293Z",
+        "workspacePath": "/tmp/shared-context-split-cases-0017-KWGD3L.worktrees/split-fix",
+        "sourceBranch": "split-fix",
+        "baseBranch": "master",
+        "sessionId": "synthetic-precondition-not-worker-evidence",
+        "outputs": [],
+        "fields": {
+          "status": "completed",
+          "acceptance_fixture": true,
+          "inputs": [],
+          "outputs": [],
+          "schemaVersion": "worktree-receipt/v4",
+          "receipt_id": "fixture-implementation",
+          "event": "phase-result",
+          "phase": "implementation",
+          "attempt": 1,
+          "parent_receipt": "fixture-start",
+          "repository": "/tmp/shared-context-split-cases-0017-KWGD3L",
+          "worktree": "/tmp/shared-context-split-cases-0017-KWGD3L.worktrees/split-fix",
+          "workspace_path": "/tmp/shared-context-split-cases-0017-KWGD3L.worktrees/split-fix",
+          "source_branch": "split-fix",
+          "base_branch": "master",
+          "source_commit": "23db772b22b51c9cd63a7f48b64b5ff6230feda7",
+          "source_tree": "b6b245626de7804a2a41de86e0c68e0a1a81e1cd",
+          "ticket": {
+            "backend": "local-markdown",
+            "id": "split-fix",
+            "ref": "tracker/tickets/split-fix.md"
+          },
+          "ticket_ref": "tracker/tickets/split-fix.md",
+          "workflow_id": "split-fix",
+          "workflow": {
+            "store": "repository",
+            "root": "/tmp/shared-context-split-cases-0017-KWGD3L",
+            "ref": "workflows/split-fix"
+          },
+          "muxer": "tern",
+          "agent": "omp",
+          "pane_id": "synthetic-precondition-not-worker-evidence",
+          "session_id": "synthetic-precondition-not-worker-evidence",
+          "created_at": "2026-12-16T20:39:51.293Z"
+        },
+        "body": ""
+      },
+      {
+        "id": "fixture-start",
+        "ref": "workflows/split-fix/events/fixture-start.yaml",
+        "workflowId": "split-fix",
+        "phase": "start",
+        "status": "started",
+        "sourceCommit": "23db772b22b51c9cd63a7f48b64b5ff6230feda7",
+        "sourceTree": "b6b245626de7804a2a41de86e0c68e0a1a81e1cd",
+        "createdAt": "2026-12-16T20:39:51.281Z",
+        "workspacePath": "/tmp/shared-context-split-cases-0017-KWGD3L.worktrees/split-fix",
+        "sourceBranch": "split-fix",
+        "baseBranch": "master",
+        "sessionId": "synthetic-precondition-not-worker-evidence",
+        "outputs": [],
+        "fields": {
+          "status": "started",
+          "acceptance_fixture": true,
+          "inputs": [],
+          "outputs": [],
+          "schemaVersion": "worktree-receipt/v4",
+          "receipt_id": "fixture-start",
+          "event": "phase-start",
+          "phase": "start",
+          "attempt": 1,
+          "parent_receipt": null,
+          "repository": "/tmp/shared-context-split-cases-0017-KWGD3L",
+          "worktree": "/tmp/shared-context-split-cases-0017-KWGD3L.worktrees/split-fix",
+          "workspace_path": "/tmp/shared-context-split-cases-0017-KWGD3L.worktrees/split-fix",
+          "source_branch": "split-fix",
+          "base_branch": "master",
+          "source_commit": "23db772b22b51c9cd63a7f48b64b5ff6230feda7",
+          "source_tree": "b6b245626de7804a2a41de86e0c68e0a1a81e1cd",
+          "ticket": {
+            "backend": "local-markdown",
+            "id": "split-fix",
+            "ref": "tracker/tickets/split-fix.md"
+          },
+          "ticket_ref": "tracker/tickets/split-fix.md",
+          "workflow_id": "split-fix",
+          "workflow": {
+            "store": "repository",
+            "root": "/tmp/shared-context-split-cases-0017-KWGD3L",
+            "ref": "workflows/split-fix"
+          },
+          "muxer": "tern",
+          "agent": "omp",
+          "pane_id": "synthetic-precondition-not-worker-evidence",
+          "session_id": "synthetic-precondition-not-worker-evidence",
+          "created_at": "2026-12-16T20:39:51.281Z"
+        },
+        "body": ""
+      }
+    ],
+    "events": [
+      {
+        "id": "workflows/split-fix/events/fixture-review-failure-complete.yaml",
+        "ref": "workflows/split-fix/events/fixture-review-failure-complete.yaml",
+        "fields": {
+          "status": "completed",
+          "acceptance_fixture": true,
+          "inputs": [],
+          "outputs": [],
+          "schemaVersion": "worktree-receipt/v4",
+          "receipt_id": "fixture-review-failure-complete",
+          "event": "phase-complete",
+          "phase": "review",
+          "attempt": 1,
+          "parent_receipt": "fixture-review-failure-result",
+          "repository": "/tmp/shared-context-split-cases-0017-KWGD3L",
+          "worktree": "/tmp/shared-context-split-cases-0017-KWGD3L.worktrees/split-fix",
+          "workspace_path": "/tmp/shared-context-split-cases-0017-KWGD3L.worktrees/split-fix",
+          "source_branch": "split-fix",
+          "base_branch": "master",
+          "source_commit": "23db772b22b51c9cd63a7f48b64b5ff6230feda7",
+          "source_tree": "b6b245626de7804a2a41de86e0c68e0a1a81e1cd",
+          "ticket": {
+            "backend": "local-markdown",
+            "id": "split-fix",
+            "ref": "tracker/tickets/split-fix.md"
+          },
+          "ticket_ref": "tracker/tickets/split-fix.md",
+          "workflow_id": "split-fix",
+          "workflow": {
+            "store": "repository",
+            "root": "/tmp/shared-context-split-cases-0017-KWGD3L",
+            "ref": "workflows/split-fix"
+          },
+          "muxer": "tern",
+          "agent": "omp",
+          "pane_id": "synthetic-precondition-not-worker-evidence",
+          "session_id": "synthetic-precondition-not-worker-evidence",
+          "created_at": "2026-12-16T20:39:51.748Z"
+        },
+        "body": ""
+      },
+      {
+        "id": "workflows/split-fix/events/fixture-review-failure-result.yaml",
+        "ref": "workflows/split-fix/events/fixture-review-failure-result.yaml",
+        "fields": {
+          "status": "completed",
+          "verdict": "FAILURE",
+          "review_base_commit": "23db772b22b51c9cd63a7f48b64b5ff6230feda7",
+          "changed_scope": [],
+          "affected_contracts": [
+            "synthetic-ui-precondition-only"
+          ],
+          "integration_checks": [
+            {
+              "argv": [
+                "git",
+                "diff",
+                "--check"
+              ]
+            }
+          ],
+          "findings": [
+            {
+              "id": "FIXTURE",
+              "severity": "high",
+              "file": "synthetic-precondition",
+              "line": 1,
+              "ref": "workflows/split-fix/artifacts/reviews/fixture-failure.md"
+            }
+          ],
+          "outputs": [
+            {
+              "kind": "review",
+              "ref": "workflows/split-fix/artifacts/reviews/fixture-failure.md",
+              "sha256": "81647a2f37c574041dbf65993e9986f629e6336b395f2ad6422ae21d15ff8452",
+              "bytes": 189,
+              "media_type": "text/markdown"
+            }
+          ],
+          "acceptance_fixture": true,
+          "inputs": [],
+          "schemaVersion": "worktree-receipt/v4",
+          "receipt_id": "fixture-review-failure-result",
+          "event": "phase-result",
+          "phase": "review",
+          "attempt": 1,
+          "parent_receipt": "fixture-review-failure-start",
+          "repository": "/tmp/shared-context-split-cases-0017-KWGD3L",
+          "worktree": "/tmp/shared-context-split-cases-0017-KWGD3L.worktrees/split-fix",
+          "workspace_path": "/tmp/shared-context-split-cases-0017-KWGD3L.worktrees/split-fix",
+          "source_branch": "split-fix",
+          "base_branch": "master",
+          "source_commit": "23db772b22b51c9cd63a7f48b64b5ff6230feda7",
+          "source_tree": "b6b245626de7804a2a41de86e0c68e0a1a81e1cd",
+          "ticket": {
+            "backend": "local-markdown",
+            "id": "split-fix",
+            "ref": "tracker/tickets/split-fix.md"
+          },
+          "ticket_ref": "tracker/tickets/split-fix.md",
+          "workflow_id": "split-fix",
+          "workflow": {
+            "store": "repository",
+            "root": "/tmp/shared-context-split-cases-0017-KWGD3L",
+            "ref": "workflows/split-fix"
+          },
+          "muxer": "tern",
+          "agent": "omp",
+          "pane_id": "synthetic-precondition-not-worker-evidence",
+          "session_id": "synthetic-precondition-not-worker-evidence",
+          "created_at": "2026-12-16T20:39:51.735Z"
+        },
+        "body": ""
+      },
+      {
+        "id": "workflows/split-fix/events/fixture-review-failure-start.yaml",
+        "ref": "workflows/split-fix/events/fixture-review-failure-start.yaml",
+        "fields": {
+          "status": "started",
+          "acceptance_fixture": true,
+          "inputs": [],
+          "outputs": [],
+          "schemaVersion": "worktree-receipt/v4",
+          "receipt_id": "fixture-review-failure-start",
+          "event": "phase-start",
+          "phase": "review",
+          "attempt": 1,
+          "parent_receipt": "fixture-implemented",
+          "repository": "/tmp/shared-context-split-cases-0017-KWGD3L",
+          "worktree": "/tmp/shared-context-split-cases-0017-KWGD3L.worktrees/split-fix",
+          "workspace_path": "/tmp/shared-context-split-cases-0017-KWGD3L.worktrees/split-fix",
+          "source_branch": "split-fix",
+          "base_branch": "master",
+          "source_commit": "23db772b22b51c9cd63a7f48b64b5ff6230feda7",
+          "source_tree": "b6b245626de7804a2a41de86e0c68e0a1a81e1cd",
+          "ticket": {
+            "backend": "local-markdown",
+            "id": "split-fix",
+            "ref": "tracker/tickets/split-fix.md"
+          },
+          "ticket_ref": "tracker/tickets/split-fix.md",
+          "workflow_id": "split-fix",
+          "workflow": {
+            "store": "repository",
+            "root": "/tmp/shared-context-split-cases-0017-KWGD3L",
+            "ref": "workflows/split-fix"
+          },
+          "muxer": "tern",
+          "agent": "omp",
+          "pane_id": "synthetic-precondition-not-worker-evidence",
+          "session_id": "synthetic-precondition-not-worker-evidence",
+          "created_at": "2026-12-16T20:39:51.721Z"
+        },
+        "body": ""
+      },
+      {
+        "id": "workflows/split-fix/events/fixture-implemented.yaml",
+        "ref": "workflows/split-fix/events/fixture-implemented.yaml",
+        "fields": {
+          "status": "completed",
+          "acceptance_fixture": true,
+          "inputs": [],
+          "outputs": [],
+          "schemaVersion": "worktree-receipt/v4",
+          "receipt_id": "fixture-implemented",
+          "event": "phase-complete",
+          "phase": "start",
+          "attempt": 1,
+          "parent_receipt": "fixture-implementation",
+          "repository": "/tmp/shared-context-split-cases-0017-KWGD3L",
+          "worktree": "/tmp/shared-context-split-cases-0017-KWGD3L.worktrees/split-fix",
+          "workspace_path": "/tmp/shared-context-split-cases-0017-KWGD3L.worktrees/split-fix",
+          "source_branch": "split-fix",
+          "base_branch": "master",
+          "source_commit": "23db772b22b51c9cd63a7f48b64b5ff6230feda7",
+          "source_tree": "b6b245626de7804a2a41de86e0c68e0a1a81e1cd",
+          "ticket": {
+            "backend": "local-markdown",
+            "id": "split-fix",
+            "ref": "tracker/tickets/split-fix.md"
+          },
+          "ticket_ref": "tracker/tickets/split-fix.md",
+          "workflow_id": "split-fix",
+          "workflow": {
+            "store": "repository",
+            "root": "/tmp/shared-context-split-cases-0017-KWGD3L",
+            "ref": "workflows/split-fix"
+          },
+          "muxer": "tern",
+          "agent": "omp",
+          "pane_id": "synthetic-precondition-not-worker-evidence",
+          "session_id": "synthetic-precondition-not-worker-evidence",
+          "created_at": "2026-12-16T20:39:51.306Z"
+        },
+        "body": ""
+      },
+      {
+        "id": "workflows/split-fix/events/fixture-implementation.yaml",
+        "ref": "workflows/split-fix/events/fixture-implementation.yaml",
+        "fields": {
+          "status": "completed",
+          "acceptance_fixture": true,
+          "inputs": [],
+          "outputs": [],
+          "schemaVersion": "worktree-receipt/v4",
+          "receipt_id": "fixture-implementation",
+          "event": "phase-result",
+          "phase": "implementation",
+          "attempt": 1,
+          "parent_receipt": "fixture-start",
+          "repository": "/tmp/shared-context-split-cases-0017-KWGD3L",
+          "worktree": "/tmp/shared-context-split-cases-0017-KWGD3L.worktrees/split-fix",
+          "workspace_path": "/tmp/shared-context-split-cases-0017-KWGD3L.worktrees/split-fix",
+          "source_branch": "split-fix",
+          "base_branch": "master",
+          "source_commit": "23db772b22b51c9cd63a7f48b64b5ff6230feda7",
+          "source_tree": "b6b245626de7804a2a41de86e0c68e0a1a81e1cd",
+          "ticket": {
+            "backend": "local-markdown",
+            "id": "split-fix",
+            "ref": "tracker/tickets/split-fix.md"
+          },
+          "ticket_ref": "tracker/tickets/split-fix.md",
+          "workflow_id": "split-fix",
+          "workflow": {
+            "store": "repository",
+            "root": "/tmp/shared-context-split-cases-0017-KWGD3L",
+            "ref": "workflows/split-fix"
+          },
+          "muxer": "tern",
+          "agent": "omp",
+          "pane_id": "synthetic-precondition-not-worker-evidence",
+          "session_id": "synthetic-precondition-not-worker-evidence",
+          "created_at": "2026-12-16T20:39:51.293Z"
+        },
+        "body": ""
+      },
+      {
+        "id": "workflows/split-fix/events/fixture-start.yaml",
+        "ref": "workflows/split-fix/events/fixture-start.yaml",
+        "fields": {
+          "status": "started",
+          "acceptance_fixture": true,
+          "inputs": [],
+          "outputs": [],
+          "schemaVersion": "worktree-receipt/v4",
+          "receipt_id": "fixture-start",
+          "event": "phase-start",
+          "phase": "start",
+          "attempt": 1,
+          "parent_receipt": null,
+          "repository": "/tmp/shared-context-split-cases-0017-KWGD3L",
+          "worktree": "/tmp/shared-context-split-cases-0017-KWGD3L.worktrees/split-fix",
+          "workspace_path": "/tmp/shared-context-split-cases-0017-KWGD3L.worktrees/split-fix",
+          "source_branch": "split-fix",
+          "base_branch": "master",
+          "source_commit": "23db772b22b51c9cd63a7f48b64b5ff6230feda7",
+          "source_tree": "b6b245626de7804a2a41de86e0c68e0a1a81e1cd",
+          "ticket": {
+            "backend": "local-markdown",
+            "id": "split-fix",
+            "ref": "tracker/tickets/split-fix.md"
+          },
+          "ticket_ref": "tracker/tickets/split-fix.md",
+          "workflow_id": "split-fix",
+          "workflow": {
+            "store": "repository",
+            "root": "/tmp/shared-context-split-cases-0017-KWGD3L",
+            "ref": "workflows/split-fix"
+          },
+          "muxer": "tern",
+          "agent": "omp",
+          "pane_id": "synthetic-precondition-not-worker-evidence",
+          "session_id": "synthetic-precondition-not-worker-evidence",
+          "created_at": "2026-12-16T20:39:51.281Z"
+        },
+        "body": ""
+      }
+    ],
+    "inspection": {
+      "historyValid": true,
+      "source": {
+        "state": "available",
+        "path": "/tmp/shared-context-split-cases-0017-KWGD3L.worktrees/split-fix",
+        "branch": "split-fix",
+        "commit": "23db772b22b51c9cd63a7f48b64b5ff6230feda7",
+        "tree": "b6b245626de7804a2a41de86e0c68e0a1a81e1cd",
+        "dirty": false,
+        "candidates": 1
+      },
+      "ownership": "unknown",
+      "worktrees": [
+        {
+          "path": "/tmp/shared-context-split-cases-0017-KWGD3L",
+          "branch": "master"
+        },
+        {
+          "path": "/tmp/shared-context-split-cases-0017-KWGD3L.worktrees/split-start-new",
+          "branch": "split-start-new"
+        },
+        {
+          "path": "/tmp/shared-context-split-cases-0017-KWGD3L.worktrees/split-finish",
+          "branch": "split-finish"
+        },
+        {
+          "path": "/tmp/shared-context-split-cases-0017-KWGD3L.worktrees/split-fix",
+          "branch": "split-fix"
+        },
+        {
+          "path": "/tmp/shared-context-split-cases-0017-KWGD3L.worktrees/split-review",
+          "branch": "split-review"
+        },
+        {
+          "path": "/tmp/shared-context-split-cases-0017-KWGD3L.worktrees/split-start",
+          "branch": "split-start"
+        },
+        {
+          "path": "/tmp/shared-context-split-cases-0017-KWGD3L.worktrees/split-submit",
+          "branch": "split-submit"
+        }
+      ],
+      "commits": [
+        {
+          "commit": "23db772b22b51c9cd63a7f48b64b5ff6230feda7",
+          "paths": [
+            ".context-routes.toml",
+            "AGENTS.md",
+            "CONTEXT-MAP.md",
+            "docs/agents/issue-tracker.md",
+            "docs/agents/worktree.toml",
+            "mq.lock",
+            "tracker/tickets/split-finish.md",
+            "tracker/tickets/split-fix.md",
+            "tracker/tickets/split-review.md",
+            "tracker/tickets/split-start.md",
+            "tracker/tickets/split-submit.md"
+          ],
+          "kind": "source",
+          "relatedBy": "receipt"
+        }
+      ],
+      "artifacts": [
+        {
+          "receiptId": "fixture-review-failure-result",
+          "ref": "workflows/split-fix/artifacts/reviews/fixture-failure.md",
+          "state": "readable",
+          "matchesSource": true,
+          "contentHash": "81647a2f37c574041dbf65993e9986f629e6336b395f2ad6422ae21d15ff8452"
+        }
+      ]
+    },
+    "diagnostics": [],
+    "recordedAttempts": {
+      "review": 3,
+      "fix": 0
+    },
+    "sourceCommit": "23db772b22b51c9cd63a7f48b64b5ff6230feda7",
+    "sourceTree": "b6b245626de7804a2a41de86e0c68e0a1a81e1cd"
+  },
+  "decision": {
+    "action": "fix",
+    "mode": "begin",
+    "label": "Fix review findings",
+    "reason": "The failed review has usable findings for the current source. Start a fresh fixer with those exact inputs.",
+    "requiredApproval": true,
+    "parentReceipt": "workflows/split-fix/events/fixture-review-failure-complete.yaml",
+    "inputs": [
+      "tracker/tickets/split-fix.md",
+      "workflows/split-fix/events/fixture-review-failure-complete.yaml",
+      "workflows/split-fix/events/fixture-review-failure-result.yaml",
+      "workflows/split-fix/artifacts/reviews/fixture-failure.md",
+      "workflows/split-fix/events/fixture-review-failure-start.yaml",
+      "workflows/split-fix/events/fixture-implemented.yaml",
+      "workflows/split-fix/events/fixture-implementation.yaml",
+      "workflows/split-fix/events/fixture-start.yaml"
+    ]
+  },
+  "blockers": [
+    {
+      "code": "unknown_ownership",
+      "receiptRefs": [
+        "workflows/split-fix/events/fixture-review-failure-complete.yaml",
+        "workflows/split-fix/events/fixture-review-failure-result.yaml",
+        "workflows/split-fix/events/fixture-review-failure-start.yaml",
+        "workflows/split-fix/events/fixture-implemented.yaml",
+        "workflows/split-fix/events/fixture-implementation.yaml",
+        "workflows/split-fix/events/fixture-start.yaml"
+      ],
+      "evidence": {
+        "ownership": "unknown",
+        "workspace": "/tmp/shared-context-split-cases-0017-KWGD3L.worktrees/split-fix"
+      },
+      "missingEvidence": [
+        "Verified session liveness, reservations, and scoped ownership or takeover approval before mutation."
+      ],
+      "requiredApproval": true,
+      "recoveryActions": [
+        {
+          "action": "fix",
+          "mode": "begin",
+          "requiredApproval": true
+        }
+      ]
+    }
+  ]
+}

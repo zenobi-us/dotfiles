@@ -1,0 +1,124 @@
+{
+  "source_commit": "2ce38ec4924bd3d130212d78b3182dfbd656cae5",
+  "source_tree": "611572442865413ff2c6f68295f7d25ac4e55297",
+  "native_host": {
+    "version": "19.7.0",
+    "owner": {
+      "agent": "omp",
+      "version": "19.7.0",
+      "session": "01a280b3-e403-7366-abde-881f74955cc7",
+      "instance": "cb512563-f26a-49df-95e9-420c0c13be49"
+    },
+    "model": {
+      "provider": "openai-codex",
+      "model": "gpt-6.1-sol"
+    },
+    "final_revision": 1,
+    "closed": true
+  },
+  "cases": {
+    "review": {
+      "phase": "review",
+      "runId": "ef69c15f-65f6-4006-af60-ec8acca5813e",
+      "operationId": "01946c5c-4fb6-4dba-bbc8-ecd6301c0fc5",
+      "workerSession": "01a280b9-e2d1-7084-b3be-dda5c96c2c0f",
+      "workerModel": {
+        "provider": "openai-codex",
+        "model": "gpt-6.1-sol"
+      },
+      "workerVersion": "19.7.0",
+      "realWorkerAuthorized": true,
+      "domainStatus": "blocked",
+      "blockedBy": "Deliberate no-product/no-publication acceptance boundary",
+      "shutdown": "confirmed",
+      "completion": "native-review-complete-002",
+      "source_commit": "23db772b22b51c9cd63a7f48b64b5ff6230feda7",
+      "source_tree": "b6b245626de7804a2a41de86e0c68e0a1a81e1cd"
+    },
+    "start-new": {
+      "phase": "start",
+      "runId": "3187aa1f-f2c1-4c3b-af78-619051c664ef",
+      "operationId": "2ec6b4ec-307d-427a-9d07-176cea8428bc",
+      "workerSession": "01a280bb-d67a-7026-98ec-4e91ce0a65b2",
+      "workerModel": {
+        "provider": "openai-codex",
+        "model": "gpt-6.1-sol"
+      },
+      "workerVersion": "19.7.0",
+      "realWorkerAuthorized": true,
+      "domainStatus": "blocked",
+      "blockedBy": "Deliberate no-product/no-publication acceptance boundary",
+      "shutdown": "confirmed",
+      "completion": "native-start-new-complete-002",
+      "source_commit": "35ab1be4fbe495ecb901b02da7f240b06af74ad1",
+      "source_tree": "2693c723d2a2e28d6bcfa692538a9880aa978239"
+    },
+    "fix": {
+      "phase": "fix",
+      "runId": "d84e67b3-f736-46ee-9069-4ccab07f5525",
+      "operationId": "e129ff09-29e7-4991-b95d-af07cbf8a611",
+      "workerSession": "01a280bd-1a82-75bd-aac6-0a98acd54823",
+      "workerModel": {
+        "provider": "openai-codex",
+        "model": "gpt-6.1-sol"
+      },
+      "workerVersion": "19.7.0",
+      "realWorkerAuthorized": true,
+      "domainStatus": "blocked",
+      "blockedBy": "Deliberate no-product/no-publication acceptance boundary",
+      "shutdown": "confirmed",
+      "completion": "native-fix-complete-002",
+      "source_commit": "23db772b22b51c9cd63a7f48b64b5ff6230feda7",
+      "source_tree": "b6b245626de7804a2a41de86e0c68e0a1a81e1cd"
+    },
+    "submit": {
+      "phase": "submit",
+      "runId": "8007a8e7-60c2-4900-9d56-983cb1eb7e1f",
+      "operationId": "eb5fcc81-78b1-4961-9dee-77d57a0ceb54",
+      "workerSession": "01a280be-7767-7564-983c-d1b1cfd69905",
+      "workerModel": {
+        "provider": "openai-codex",
+        "model": "gpt-6.1-sol"
+      },
+      "workerVersion": "19.7.0",
+      "realWorkerAuthorized": true,
+      "domainStatus": "blocked",
+      "blockedBy": "Deliberate no-product/no-publication acceptance boundary",
+      "shutdown": "confirmed",
+      "completion": "native-submit-complete-002",
+      "source_commit": "23db772b22b51c9cd63a7f48b64b5ff6230feda7",
+      "source_tree": "b6b245626de7804a2a41de86e0c68e0a1a81e1cd"
+    },
+    "finish": {
+      "phase": "finish",
+      "runId": "bee17a85-83be-4bcd-9ebe-c6e71c8f5a27",
+      "operationId": "bb9daa78-24c0-437d-98f1-51742dc28f7f",
+      "workerSession": "01a280be-fe50-7407-99a4-0cfafbd59fc4",
+      "workerModel": {
+        "provider": "openai-codex",
+        "model": "gpt-6.1-sol"
+      },
+      "workerVersion": "19.7.0",
+      "realWorkerAuthorized": true,
+      "domainStatus": "blocked",
+      "blockedBy": "Deliberate no-product/no-publication acceptance boundary",
+      "shutdown": "confirmed",
+      "completion": "native-finish-complete-002",
+      "source_commit": "23db772b22b51c9cd63a7f48b64b5ff6230feda7",
+      "source_tree": "b6b245626de7804a2a41de86e0c68e0a1a81e1cd"
+    }
+  },
+  "late_policy_case": {
+    "status": "passed",
+    "genuine_ui_prompt_delivered": true,
+    "canonical_policy_changed_after_yes": true,
+    "dispatch_exit": 1,
+    "rejection": "Explorer policy, routes or model selection changed. Reopen the explorer and confirm again.",
+    "phase_start_absent_before_fresh_confirmation": true,
+    "fresh_native_confirmation_obtained": true
+  },
+  "scope": "Native UI -> genuine coordinator prompt -> unchanged confirmation -> actual policy-controlled launch -> independently live-verified fresh worker and typed result. Each isolated worker was deliberately blocked before any product/publication operation. Synthetic historical eligibility is not evidence of real review or lifecycle completion.",
+  "harness": "Native coordinator before_agent_start observer retains prompt unchanged and supplies no-tools policy; tool_call refuses autonomous tools. Parent dispatcher alone executes captured request. No controls or app workflow state were fabricated.",
+  "model_preservation": "Same native initiating session/provider/model/revision retained through all five actions; each worker used distinct session, same provider/model, actual19.7 runtime; all deliveries acknowledged and owned shutdown confirmed.",
+  "production_lifecycle_mutations": false
+}

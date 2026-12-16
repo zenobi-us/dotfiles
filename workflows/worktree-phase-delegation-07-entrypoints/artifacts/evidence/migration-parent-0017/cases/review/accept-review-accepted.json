@@ -1,0 +1,80 @@
+{
+  "status": "blocked",
+  "acceptance_fixture": true,
+  "failure_reason": "Isolated native acceptance boundary: fresh worker authorization and live selected-model proof succeeded; product/publication operations prohibited.",
+  "inputs": [
+    {
+      "kind": "receipt",
+      "ref": "review-result-ef69c15f-65f6-4006-af60-ec8acca5813e"
+    },
+    {
+      "kind": "ticket",
+      "ref": "tracker/tickets/split-review.md"
+    },
+    {
+      "kind": "receipt",
+      "ref": "fixture-implemented"
+    },
+    {
+      "bytes": 1699,
+      "kind": "snapshot",
+      "media_type": "application/json",
+      "ref": "workflows/split-review/artifacts/snapshots/launch-policy-native-review-001.json",
+      "sha256": "c0bb26e368c5d202cc657663d4ae2a7f6690128fc10c61db7def979737e2c4ef"
+    },
+    {
+      "bytes": 436,
+      "kind": "snapshot",
+      "media_type": "application/json",
+      "ref": "workflows/split-review/artifacts/snapshots/worker-model-native-review-001-ef69c15f-65f6-4006-af60-ec8acca5813e.json",
+      "sha256": "be15ab3d8e769d5e981b513ee600e993468cc71379817f90d4d1e77e6b1528cc"
+    },
+    {
+      "kind": "snapshot",
+      "ref": "workflows/split-review/artifacts/snapshots/worker-shutdown-native-review-complete-002.json",
+      "sha256": "a7e56619ad5146c4459a1f271654246bb3dd2ef12c47896590e2a12952b2ec29",
+      "bytes": 594,
+      "media_type": "application/json"
+    }
+  ],
+  "outputs": [
+    {
+      "kind": "receipt",
+      "ref": "native-review-complete-002"
+    }
+  ],
+  "validation_results": [],
+  "worktree_preserved": true,
+  "workspace_preserved": true,
+  "worker_shutdown_ref": "workflows/split-review/artifacts/snapshots/worker-shutdown-native-review-complete-002.json",
+  "schemaVersion": "worktree-receipt/v4",
+  "receipt_id": "native-review-complete-002",
+  "event": "phase-complete",
+  "phase": "review",
+  "attempt": 1,
+  "parent_receipt": "review-result-ef69c15f-65f6-4006-af60-ec8acca5813e",
+  "repository": "/tmp/shared-context-split-cases-0017-KWGD3L",
+  "worktree": "/tmp/shared-context-split-cases-0017-KWGD3L.worktrees/split-review",
+  "workspace_path": "/tmp/shared-context-split-cases-0017-KWGD3L.worktrees/split-review",
+  "source_branch": "split-review",
+  "base_branch": "master",
+  "source_commit": "23db772b22b51c9cd63a7f48b64b5ff6230feda7",
+  "source_tree": "b6b245626de7804a2a41de86e0c68e0a1a81e1cd",
+  "ticket": {
+    "backend": "local-markdown",
+    "id": "split-review",
+    "ref": "tracker/tickets/split-review.md"
+  },
+  "ticket_ref": "tracker/tickets/split-review.md",
+  "workflow_id": "split-review",
+  "workflow": {
+    "store": "repository",
+    "root": "/tmp/shared-context-split-cases-0017-KWGD3L",
+    "ref": "workflows/split-review"
+  },
+  "muxer": "tern",
+  "agent": "omp",
+  "pane_id": "2667174703297",
+  "session_id": "01a280b3-e403-7366-abde-881f74955cc7",
+  "created_at": "2026-12-16T21:24:09.823Z"
+}

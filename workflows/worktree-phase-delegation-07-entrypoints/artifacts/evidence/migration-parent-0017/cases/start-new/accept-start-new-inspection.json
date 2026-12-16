@@ -1,0 +1,118 @@
+{
+  "schemaVersion": "worktree-inspection/v1",
+  "ticket": {
+    "id": "split-start-new",
+    "title": "Native fresh-start split-context acceptance",
+    "documentType": "enhancement",
+    "fields": {
+      "blocked_by": [],
+      "id": "split-start-new",
+      "schemaVersion": "tracker-ticket/v2",
+      "title": "Native fresh-start split-context acceptance",
+      "type": "enhancement",
+      "work_status": "unclaimed"
+    },
+    "ref": "tracker/tickets/split-start-new.md",
+    "backend": "local-markdown",
+    "status": "unclaimed",
+    "blockedBy": [],
+    "body": "## What to build\n\nExercise genuine native explorer confirmation and coordinator prompt delivery. Launch one policy-controlled fresh worker from the separate source checkout. This case has no prior workflow history.\n\n## Acceptance criteria\n\nRetain the initiating model and a distinct verified worker model. Stop at the authorized startup boundary and publish a truthful blocked outcome. Do not publish a product, complete a production ticket, or remove a source checkout.\n\n## Comments"
+  },
+  "workflow": {
+    "ticketId": "split-start-new",
+    "receipts": [],
+    "events": [],
+    "inspection": {
+      "historyValid": true,
+      "source": {
+        "state": "available",
+        "path": "/tmp/shared-context-split-cases-0017-KWGD3L.worktrees/split-start-new",
+        "branch": "split-start-new",
+        "commit": "35ab1be4fbe495ecb901b02da7f240b06af74ad1",
+        "tree": "2693c723d2a2e28d6bcfa692538a9880aa978239",
+        "dirty": false,
+        "candidates": 1
+      },
+      "ownership": "unknown",
+      "worktrees": [
+        {
+          "path": "/tmp/shared-context-split-cases-0017-KWGD3L",
+          "branch": "master"
+        },
+        {
+          "path": "/tmp/shared-context-split-cases-0017-KWGD3L.worktrees/split-start-new",
+          "branch": "split-start-new"
+        },
+        {
+          "path": "/tmp/shared-context-split-cases-0017-KWGD3L.worktrees/split-finish",
+          "branch": "split-finish"
+        },
+        {
+          "path": "/tmp/shared-context-split-cases-0017-KWGD3L.worktrees/split-fix",
+          "branch": "split-fix"
+        },
+        {
+          "path": "/tmp/shared-context-split-cases-0017-KWGD3L.worktrees/split-review",
+          "branch": "split-review"
+        },
+        {
+          "path": "/tmp/shared-context-split-cases-0017-KWGD3L.worktrees/split-start",
+          "branch": "split-start"
+        },
+        {
+          "path": "/tmp/shared-context-split-cases-0017-KWGD3L.worktrees/split-submit",
+          "branch": "split-submit"
+        }
+      ],
+      "commits": [
+        {
+          "commit": "35ab1be4fbe495ecb901b02da7f240b06af74ad1",
+          "paths": [
+            "tracker/tickets/split-start-new.md"
+          ],
+          "kind": "tracker-evidence-only",
+          "relatedBy": "ticket-path"
+        }
+      ],
+      "artifacts": []
+    },
+    "diagnostics": [],
+    "recordedAttempts": {
+      "review": 0,
+      "fix": 0
+    },
+    "sourceCommit": "35ab1be4fbe495ecb901b02da7f240b06af74ad1",
+    "sourceTree": "2693c723d2a2e28d6bcfa692538a9880aa978239"
+  },
+  "decision": {
+    "action": "start",
+    "mode": "takeover",
+    "label": "Inspect existing work",
+    "reason": "A source workspace exists without validated implementation receipts. Inspect and preserve its changes before continuing.",
+    "requiredApproval": true,
+    "inputs": [
+      "tracker/tickets/split-start-new.md"
+    ]
+  },
+  "blockers": [
+    {
+      "code": "unknown_ownership",
+      "receiptRefs": [],
+      "evidence": {
+        "ownership": "unknown",
+        "workspace": "/tmp/shared-context-split-cases-0017-KWGD3L.worktrees/split-start-new"
+      },
+      "missingEvidence": [
+        "Verified session liveness, reservations, and scoped ownership or takeover approval before mutation."
+      ],
+      "requiredApproval": true,
+      "recoveryActions": [
+        {
+          "action": "start",
+          "mode": "takeover",
+          "requiredApproval": true
+        }
+      ]
+    }
+  ]
+}

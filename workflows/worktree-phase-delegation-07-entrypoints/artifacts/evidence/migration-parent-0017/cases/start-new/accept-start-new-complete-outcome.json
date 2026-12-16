@@ -1,0 +1,38 @@
+{
+  "status": "blocked",
+  "acceptance_fixture": true,
+  "failure_reason": "Isolated native acceptance boundary: fresh worker authorization and live selected-model proof succeeded; product/publication operations prohibited.",
+  "inputs": [
+    {
+      "kind": "receipt",
+      "ref": "start-result-3187aa1f-f2c1-4c3b-af78-619051c664ef"
+    },
+    {
+      "kind": "ticket",
+      "ref": "tracker/tickets/split-start-new.md"
+    },
+    {
+      "bytes": 1704,
+      "kind": "snapshot",
+      "media_type": "application/json",
+      "ref": "workflows/split-start-new/artifacts/snapshots/launch-policy-native-start-new-001.json",
+      "sha256": "6933313a4c0a095ffe53d4e20e171d246d3cf4f8dc224c3c31a623e2925bc5e6"
+    },
+    {
+      "bytes": 436,
+      "kind": "snapshot",
+      "media_type": "application/json",
+      "ref": "workflows/split-start-new/artifacts/snapshots/worker-model-native-start-new-001-3187aa1f-f2c1-4c3b-af78-619051c664ef.json",
+      "sha256": "880619367fc914ea37cf158243ac7981dbd506514c66fb5ae78c56122ad1a33a"
+    }
+  ],
+  "outputs": [
+    {
+      "kind": "receipt",
+      "ref": "native-start-new-complete-002"
+    }
+  ],
+  "validation_results": [],
+  "worktree_preserved": true,
+  "workspace_preserved": true
+}

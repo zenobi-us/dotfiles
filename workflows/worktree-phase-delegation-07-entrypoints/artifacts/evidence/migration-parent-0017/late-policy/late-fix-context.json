@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "worktree-phase-context/v2",
+  "receipt_schema": "worktree-receipt/v4",
+  "receipt_id": "native-fix-timing-003",
+  "workflow_id": "split-fix",
+  "event": "phase-start",
+  "phase": "fix",
+  "attempt": 2,
+  "parent_receipt": "native-fix-complete-002",
+  "ticket": {
+    "backend": "local-markdown",
+    "id": "split-fix",
+    "ref": "tracker/tickets/split-fix.md"
+  },
+  "source": {
+    "worktree": "/tmp/shared-context-split-cases-0017-KWGD3L.worktrees/split-fix",
+    "branch": "split-fix",
+    "base_branch": "master",
+    "commit": "23db772b22b51c9cd63a7f48b64b5ff6230feda7",
+    "tree": "b6b245626de7804a2a41de86e0c68e0a1a81e1cd"
+  },
+  "session": {
+    "muxer": "tern",
+    "agent": "omp",
+    "pane_id": "2667174703297",
+    "session_id": "01a280c2-fca5-7473-b9bc-85a27fbbb8cd"
+  }
+}

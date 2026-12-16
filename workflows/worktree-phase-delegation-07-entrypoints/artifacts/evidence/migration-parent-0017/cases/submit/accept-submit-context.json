@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "worktree-phase-context/v2",
+  "receipt_schema": "worktree-receipt/v4",
+  "receipt_id": "native-submit-001",
+  "workflow_id": "split-submit",
+  "event": "phase-start",
+  "phase": "submit",
+  "attempt": 1,
+  "parent_receipt": "fixture-review-success-complete",
+  "ticket": {
+    "backend": "local-markdown",
+    "id": "split-submit",
+    "ref": "tracker/tickets/split-submit.md"
+  },
+  "source": {
+    "worktree": "/tmp/shared-context-split-cases-0017-KWGD3L.worktrees/split-submit",
+    "branch": "split-submit",
+    "base_branch": "master",
+    "commit": "23db772b22b51c9cd63a7f48b64b5ff6230feda7",
+    "tree": "b6b245626de7804a2a41de86e0c68e0a1a81e1cd"
+  },
+  "session": {
+    "muxer": "tern",
+    "agent": "omp",
+    "pane_id": "2667174703297",
+    "session_id": "01a280b3-e403-7366-abde-881f74955cc7"
+  }
+}

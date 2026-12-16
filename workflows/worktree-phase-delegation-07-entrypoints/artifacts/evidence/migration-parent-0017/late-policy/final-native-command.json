@@ -1,0 +1,49 @@
+{
+  "argv": [
+    "termscope",
+    "session",
+    "--cols",
+    "150",
+    "--rows",
+    "46",
+    "--",
+    "omp",
+    "--cwd",
+    "/tmp/shared-context-split-cases-0017-KWGD3L",
+    "--model",
+    "openai-codex/gpt-6.1-sol",
+    "--no-extensions",
+    "--trusted-extension",
+    "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-07-entrypoints/mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/index.ts",
+    "--trusted-extension",
+    "/tmp/entrypoints-fix-01a27d63/parent-native-runtime.ts",
+    "--no-skills",
+    "--skill",
+    "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-07-entrypoints/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree",
+    "--no-rules",
+    "--no-context-files",
+    "--no-title",
+    "--no-lsp",
+    "--no-prewalk",
+    "--motion",
+    "none"
+  ],
+  "pid": 3807140,
+  "source_commit": "2ce38ec4924bd3d130212d78b3182dfbd656cae5",
+  "native_owner": {
+    "agent": "omp",
+    "version": "19.7.0",
+    "session": "01a280c2-fca5-7473-b9bc-85a27fbbb8cd",
+    "instance": "91955768-12b0-4425-bfa9-8f5a421b6231",
+    "schemaVersion": "agent-model-state/v1",
+    "observed": {
+      "provider": "openai-codex",
+      "model": "gpt-6.1-sol"
+    },
+    "revision": 1,
+    "capturedAt": 1797456592201,
+    "channel": "live-extension"
+  },
+  "closed": true,
+  "harness": "Supported native tool_call refusal only prevents autonomous coordinator tools. Genuine UI-generated prompts and confirmation objects stay unmodified; this parent invokes actual verified dispatcher."
+}

@@ -1,0 +1,70 @@
+{
+  "repository": "/tmp/shared-context-split-cases-0017-KWGD3L",
+  "routes": {
+    "alignmentRoot": "/tmp/shared-context-split-cases-0017-KWGD3L",
+    "routes": {
+      "alignment": {
+        "adapter": "markdown",
+        "store": "repository"
+      },
+      "tickets": {
+        "adapter": "local-markdown",
+        "store": "repository"
+      },
+      "initiatives": {
+        "adapter": "markdown",
+        "store": "repository"
+      },
+      "workflows": {
+        "adapter": "files",
+        "store": "repository"
+      },
+      "evidence": {
+        "adapter": "files",
+        "inherits": "workflows"
+      },
+      "sources": {
+        "adapter": "files",
+        "inherits": "alignment"
+      }
+    },
+    "layout": {
+      "tracker": "tracker",
+      "sources": "sources",
+      "tickets": "tracker/tickets",
+      "initiatives": "tracker/initiatives"
+    },
+    "candidateSharedRoot": "/home/zenobius/Notes/SharedAgentContext/example-invalid-explorer-split-cases-0017--4ebaa3d6"
+  },
+  "config": {
+    "ref": "docs/agents/worktree.toml",
+    "root": "/tmp/shared-context-split-cases-0017-KWGD3L",
+    "path": "/tmp/shared-context-split-cases-0017-KWGD3L/docs/agents/worktree.toml",
+    "store": "repository",
+    "present": true,
+    "sha256": "238e0849b8341797c401be779147c393a1fd5233f2420851d418375db8aa5828"
+  },
+  "policy": {
+    "phase": "fix",
+    "agent": "omp",
+    "provenance": "defaults",
+    "requested": "inherit",
+    "selection": {
+      "model": "gpt-6.1-sol",
+      "provider": "openai-codex"
+    },
+    "runtime_identity_required": false,
+    "instructions": "Native acceptance only. Execute authorized worker startup and live model verification, then publish a truthful blocked test outcome. Do not change product source, merge, push, complete tickets or remove checkouts. Late-policy revision: require a fresh native confirmation before dispatch."
+  },
+  "caller": {
+    "agent": "omp",
+    "version": "19.7.0",
+    "session": "01a280b3-e403-7366-abde-881f74955cc7",
+    "instance": "cb512563-f26a-49df-95e9-420c0c13be49"
+  },
+  "revision": 1,
+  "model": {
+    "provider": "openai-codex",
+    "model": "gpt-6.1-sol"
+  }
+}

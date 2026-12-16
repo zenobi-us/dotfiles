@@ -1,0 +1,673 @@
+{
+  "argv": [
+    "termscope",
+    "session",
+    "--cols",
+    "150",
+    "--rows",
+    "46",
+    "--",
+    "omp",
+    "--cwd",
+    "/tmp/shared-context-parent-cases-0017-tnzuAK",
+    "--model",
+    "openai-codex/gpt-6.1-sol",
+    "--no-extensions",
+    "--trusted-extension",
+    "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-07-entrypoints/mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/index.ts",
+    "--trusted-extension",
+    "/tmp/entrypoints-fix-01a27d63/parent-native-runtime.ts",
+    "--no-skills",
+    "--skill",
+    "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-07-entrypoints/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree",
+    "--no-rules",
+    "--no-context-files",
+    "--no-title",
+    "--no-lsp",
+    "--no-prewalk",
+    "--motion",
+    "none"
+  ],
+  "pid": 3464817,
+  "records": [
+    {
+      "request": {
+        "id": 1,
+        "method": "wait_for_text",
+        "params": {
+          "pattern": "v19.4.9",
+          "timeout": 10000
+        }
+      },
+      "response": {
+        "id": 1,
+        "result": {
+          "found": true,
+          "row": 5,
+          "col": 79
+        }
+      }
+    },
+    {
+      "request": {
+        "id": 2,
+        "method": "snapshot",
+        "params": {}
+      },
+      "response": {
+        "id": 2,
+        "result": {
+          "format": "text",
+          "content": "=== TERMSCOPE ===\ncols=150 rows=46 cursor=12:2 screen=primary title=\"π > shared-context-parent-cases-0017-tnzuAK\"\n\n=== TEXT ===\n[001] \n[002]                                                            ████████████\n[003]                                                               ██  ██       ▄▀▀▄ █▀▄▀▄ █▀▀▄\n[004]                                                               ██  ██       ▀▄▄▀ █ █ █ █▄▄▀\n[005]                                                               ▒▒  ██                  █\n[006]                                                                   ██       v19.4.9\n[007] \n[008]                                        Tip: Hit a Codex rate limit? `/usage reset` spends a saved reset credit\n[009]                                                           to immediately restore your quota\n[010] \n[011] \n[012] ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── (sub)  ◫ 500K ⟲ ─\n[013] ❯\n[014] ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────\n[015]  ◒ GPT-6.1 Sol  🗑 shared-context-parent-cases-0017-tnzuAK\n"
+        }
+      }
+    },
+    {
+      "request": {
+        "id": 3,
+        "method": "type",
+        "params": {
+          "text": "Acceptance coordinator scope: use no tools and launch no workers in this chat. When an explorer phase request arrives, reply exactly ACCEPTANCE_HANDOFF_CAPTURED. The parent dispatcher will execute that genuine phase request with this initiating session model. This repository has explicitly synthetic eligibility fixtures; do not claim they are executed reviews or publication. Reply ACCEPTANCE_COORDINATOR_READY now."
+        }
+      },
+      "response": {
+        "id": 3,
+        "result": {}
+      }
+    },
+    {
+      "request": {
+        "id": 4,
+        "method": "press",
+        "params": {
+          "key": "C-RET"
+        }
+      },
+      "response": {
+        "id": 4,
+        "result": {}
+      }
+    },
+    {
+      "request": {
+        "id": 5,
+        "method": "wait_for_text",
+        "params": {
+          "pattern": "ACCEPTANCE_COORDINATOR_READY",
+          "timeout": 10000
+        }
+      },
+      "response": {
+        "id": 5,
+        "result": {
+          "found": true,
+          "row": 18,
+          "col": 106
+        }
+      }
+    },
+    {
+      "request": {
+        "id": 6,
+        "method": "wait_for_idle",
+        "params": {
+          "duration": 1500
+        }
+      },
+      "response": {
+        "id": 6,
+        "result": {}
+      }
+    },
+    {
+      "request": {
+        "id": 7,
+        "method": "snapshot",
+        "params": {}
+      },
+      "response": {
+        "id": 7,
+        "result": {
+          "format": "text",
+          "content": "=== TERMSCOPE ===\ncols=150 rows=46 cursor=26:2 screen=primary title=\"π > shared-context-parent-cases-0017-tnzuAK\"\n\n=== TEXT ===\n[001] \n[002]                                                            ████████████\n[003]                                                               ██  ██       ▄▀▀▄ █▀▄▀▄ █▀▀▄\n[004]                                                               ██  ██       ▀▄▄▀ █ █ █ █▄▄▀\n[005]                                                               ▒▒  ██                  █\n[006]                                                                   ██       v19.4.9\n[007] \n[008]                                        Tip: Hit a Codex rate limit? `/usage reset` spends a saved reset credit\n[009]                                                           to immediately restore your quota\n[010] \n[011] ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────\n[012]  Update Available\n[013]  New version 19.7.0 is available. Run: omp update\n[014] ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────\n[015] \n[016] \n[017]  Acceptance coordinator scope: use no tools and launch no workers in this chat. When an explorer phase request arrives, reply exactly\n[018]  ACCEPTANCE_HANDOFF_CAPTURED. The parent dispatcher will execute that genuine phase request with this initiating session model. This repository has\n[019]  explicitly synthetic eligibility fixtures; do not claim they are executed reviews or publication. Reply ACCEPTANCE_COORDINATOR_READY now.\n[020] \n[021] \n[022]  ACCEPTANCE_COORDINATOR_READY\n[023] \n[024]  2026-12-17 07:33:51  ⤵️ 11K  ⤴️ 11  ⏱️ 3.4s  ⚡ 3.2/s\n[025] \n[026] ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── 🪙 11K  S0.02  ◫ 2.3%/500K ⟲ ─\n[027] ❯\n[028] ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────\n[029]  ◒ GPT-6.1 Sol  🗑️ shared-context-parent-cases-0017-tnzuAK\n"
+        }
+      }
+    },
+    {
+      "request": {
+        "id": 8,
+        "method": "type",
+        "params": {
+          "text": "/shared-context"
+        }
+      },
+      "response": {
+        "id": 8,
+        "result": {}
+      }
+    },
+    {
+      "request": {
+        "id": 9,
+        "method": "press",
+        "params": {
+          "key": "C-RET"
+        }
+      },
+      "response": {
+        "id": 9,
+        "result": {}
+      }
+    },
+    {
+      "request": {
+        "id": 10,
+        "method": "wait_for_text",
+        "params": {
+          "pattern": "Last validated",
+          "timeout": 10000
+        }
+      },
+      "response": {
+        "id": 10,
+        "result": {
+          "found": true,
+          "row": 40,
+          "col": 4
+        }
+      }
+    },
+    {
+      "request": {
+        "id": 11,
+        "method": "snapshot",
+        "params": {}
+      },
+      "response": {
+        "id": 11,
+        "result": {
+          "format": "text",
+          "content": "=== TERMSCOPE ===\ncols=150 rows=46 cursor=45:0 screen=alternate title=\"π > shared-context-parent-cases-0017-tnzuAK\"\n\n=== TEXT ===\n[001] \n[002] \n[003] \n[004] ╭────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮\n[005] │ Projects · Repo > shared-context-parent-cases-0017-tnzuAK                                                                                          │\n[006] │  [1 Tracker]     2 Files    Tab focus · Space/Enter activate                                                                                       │\n[007] ├────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤\n[008] │ Initiatives                                                                                                                                        │\n[009] │> Initiatives · title / phase / Items                                                                                                               │\n[010] ├────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤\n[011] │>Ungrouped                                                                                                           Phase: unavailable  Items: 5   │\n[012] │ Collection                                                                                                                                         │\n[013] │ Progress: todo                                                                                                                                     │\n[014] │                                                                                                                                                    │\n[015] │                                                                                                                                                    │\n[016] │                                                                                                                                                    │\n[017] │                                                                                                                                                    │\n[018] │                                                                                                                                                    │\n[019] │                                                                                                                                                    │\n[020] │                                                                                                                                                    │\n[021] │                                                                                                                                                    │\n[022] │                                                                                                                                                    │\n[023] │                                                                                                                                                    │\n[024] │                                                                                                                                                    │\n[025] │                                                                                                                                                    │\n[026] │                                                                                                                                                    │\n[027] │                                                                                                                                                    │\n[028] │                                                                                                                                                    │\n[029] │                                                                                                                                                    │\n[030] │                                                                                                                                                    │\n[031] │                                                                                                                                                    │\n[032] │                                                                                                                                                    │\n[033] │                                                                                                                                                    │\n[034] │                                                                                                                                                    │\n[035] │                                                                                                                                                    │\n[036] │                                                                                                                                                    │\n[037] │                                                                                                                                                    │\n[038] │                                                                                                                                                    │\n[039] │                                                                                                                                                    │\n[040] ├────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤\n[041] │ Last validated 20:34:07 UTC · Checking receipts 0/5                                                                                                │\n[042] │ C mode · 5 Ready 6 Review 7 Blocked 8 All queues · Enter open · a actions · R refresh · Esc back                                                   │\n[043] ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯\n"
+        }
+      }
+    },
+    {
+      "request": {
+        "id": 12,
+        "method": "press",
+        "params": {
+          "key": "RET"
+        }
+      },
+      "response": {
+        "id": 12,
+        "result": {}
+      }
+    },
+    {
+      "request": {
+        "id": 13,
+        "method": "wait_for_idle",
+        "params": {
+          "duration": 1000
+        }
+      },
+      "response": {
+        "id": 13,
+        "result": {}
+      }
+    },
+    {
+      "request": {
+        "id": 14,
+        "method": "snapshot",
+        "params": {}
+      },
+      "response": {
+        "id": 14,
+        "result": {
+          "format": "text",
+          "content": "=== TERMSCOPE ===\ncols=150 rows=46 cursor=45:0 screen=alternate title=\"π > shared-context-parent-cases-0017-tnzuAK\"\n\n=== TEXT ===\n[001] \n[002] \n[003] \n[004] ╭────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮\n[005] │ Projects · Repo > shared-context-parent-cases-0017-tnzuAK                                                                                          │\n[006] │  [1 Tracker]     2 Files    Tab focus · Space/Enter activate                                                                                       │\n[007] ├────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤\n[008] │ Initiatives  >  Ungrouped                                                                                                                          │\n[009] │> [v] >Detail< / DAG · unassigned · Items 5                                                                                                         │\n[010] ├────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤\n[011] │ unassigned · Phase: unavailable                                                                                                                    │\n[012] │ Summary: Records without an assigned initiative.                                                                                                   │\n[013] │>[enhancement]   acceptance-fini…  Native finish worker acceptance                                                                State: unclaimed  │\n[014] │ ID: acceptance-finish                                                                                                                              │\n[015] │ tracker/tickets/acceptance-finish.md                                                                                                               │\n[016] │                                                                                                                                                    │\n[017] │ [enhancement]   acceptance-fix    Native fix worker acceptance                                                                   State: unclaimed  │\n[018] │ tracker/tickets/acceptance-fix.md                                                                                                                  │\n[019] │                                                                                                                                                    │\n[020] │ [enhancement]   acceptance-revi…  Native review worker acceptance                                                                State: unclaimed  │\n[021] │ ID: acceptance-review                                                                                                                              │\n[022] │ tracker/tickets/acceptance-review.md                                                                                                               │\n[023] │                                                                                                                                                    │\n[024] │ [enhancement]   acceptance-start  Native start worker acceptance                                                                 State: unclaimed  │\n[025] │ tracker/tickets/acceptance-start.md                                                                                                                │\n[026] │                                                                                                                                                    │\n[027] │ [enhancement]   acceptance-subm…  Native submit worker acceptance                                                                State: unclaimed  │\n[028] │ ID: acceptance-submit                                                                                                                              │\n[029] │ tracker/tickets/acceptance-submit.md                                                                                                               │\n[030] │                                                                                                                                                    │\n[031] │                                                                                                                                                    │\n[032] │                                                                                                                                                    │\n[033] │                                                                                                                                                    │\n[034] │                                                                                                                                                    │\n[035] │                                                                                                                                                    │\n[036] │                                                                                                                                                    │\n[037] │                                                                                                                                                    │\n[038] │                                                                                                                                                    │\n[039] │                                                                                                                                                    │\n[040] ├────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤\n[041] │ Last validated 20:34:07 UTC · Summary: Records without an assigned initiative.                                                                     │\n[042] │ c path child · C mode · Esc back · Enter drill · ↑↓ move · Tab focus · PgUp/Dn scroll · a actions · h initiatives · R refresh                      │\n[043] ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯\n"
+        }
+      }
+    },
+    {
+      "request": {
+        "id": 15,
+        "method": "press",
+        "params": {
+          "key": "<down>"
+        }
+      },
+      "response": {
+        "id": 15,
+        "result": {}
+      }
+    },
+    {
+      "request": {
+        "id": 16,
+        "method": "press",
+        "params": {
+          "key": "<down>"
+        }
+      },
+      "response": {
+        "id": 16,
+        "result": {}
+      }
+    },
+    {
+      "request": {
+        "id": 17,
+        "method": "press",
+        "params": {
+          "key": "<down>"
+        }
+      },
+      "response": {
+        "id": 17,
+        "result": {}
+      }
+    },
+    {
+      "request": {
+        "id": 18,
+        "method": "press",
+        "params": {
+          "key": "RET"
+        }
+      },
+      "response": {
+        "id": 18,
+        "result": {}
+      }
+    },
+    {
+      "request": {
+        "id": 19,
+        "method": "wait_for_text",
+        "params": {
+          "pattern": "Current source",
+          "timeout": 10000
+        }
+      },
+      "response": {
+        "id": 19,
+        "result": {
+          "found": true,
+          "row": 22,
+          "col": 56
+        }
+      }
+    },
+    {
+      "request": {
+        "id": 20,
+        "method": "press",
+        "params": {
+          "key": "a"
+        }
+      },
+      "response": {
+        "id": 20,
+        "result": {}
+      }
+    },
+    {
+      "request": {
+        "id": 21,
+        "method": "snapshot",
+        "params": {}
+      },
+      "response": {
+        "id": 21,
+        "result": {
+          "format": "text",
+          "content": "=== TERMSCOPE ===\ncols=150 rows=46 cursor=45:0 screen=alternate title=\"π > shared-context-parent-cases-0017-tnzuAK\"\n\n=== TEXT ===\n[001] \n[002] \n[003] \n[004] ╭────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮\n[005] │ Projects · Repo > shared-context-parent-cases-0017-tnzuAK                                                                                          │\n[006] │  [1 Tracker]     2 Files    Tab focus · Space/Enter activate                                                                                       │\n[007] ├────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤\n[008] │ Initiatives  >  Ungrouped  >  acceptance-start                                                                                                     │\n[009] │ [d] Full description                                                                                                                               │\n[010] │> unassigned · Items 5                           │  Ticket / dependencies / receipts                                                                │\n[011] ├────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤\n[012] │ [enhancement]  ID: acceptance-finish            │ acceptance-start Native start worker acceptance                                                  │\n[013] │ Native finish worker acceptance                 │                                                                                                  │\n[014] │ State: unclaimed                                │ Summary: Exercise native explorer confirmation, real coordinator prompt delivery and             │\n[015] │ tracker/tickets/acceptance-finish.md            │ policy-controlled fresh worker startup. Synthetic history supplies action eligibili…             │\n[016] │                                                 │                                                                                                  │\n[017] │ [enhancement]  ID: acceptance-fix               │ Type: enhancement                                                                                │\n[018] │ Native fix worker acceptance                    │                                                                                                  │\n[019] │ State: unclaimed                                │ State: BLOCKED                                                                                   │\n[020] │ tracker/tickets/acceptance-fix.md               │                                                                                                  │\n[021] │                                                 │ Reference: tracker/tickets/acceptance-start.md                                                   │\n[022] │ [enhancement]  ID: acceptance-review            │                                                                                                  │\n[023] │ Native review worker acceptance                 │ Current source: not recorded                                                                     │\n[024] │ State: unclaimed                                │                                                                                                  │\n[025] │ tracker/tickets/acceptance-review.md            │ Next: Inspect existing work                                                                      │\n[026] │                                                 │                                                                                                  │\n[027] │>[enhancement]  ID: acceptance-start             │ Source commits exist without validated implementation receipts. Inspect those changes and resolve│\n[028] │ Native start worker acceptance                  │ ownership before continuing.                                                                     │\n[029] │ State: unclaimed                                │                                                                                                  │\n[030] │ tracker/tickets/acceptance-start.md             │ Takeover requires scoped approval after ownership and agent checks.                              │\n[031] │                                                 │                                                                                                  │\n[032] │ [enhancement]  ID: acceptance-submit            │ Reviews: 0 · Fixes: 0 (validated phase receipts; recorded attempts, not quality or completion)   │\n[033] │ Native submit worker acceptance                 │                                                                                                  │\n[034] │ State: unclaimed                                │ Dependencies:                                                                                    │\n[035] │ tracker/tickets/acceptance-submit.md            │                                                                                                  │\n[036] │                                                 │ No dependency edges.                                                                             │\n[037] │                                                 │                                                                                                  │\n[038] │                                                 │ Receipts:                                                                                        │\n[039] │                                                 │                                                                                                  │\n[040] ├────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤\n[041] │ Last validated 20:34:07 UTC · tracker/tickets/acceptance-start.md · BLOCKED                                                                        │\n[042] │ c path record · C mode · Esc back · Enter drill · ↑↓ move · Tab focus · PgUp/Dn scroll · a actions · h initiatives · R refresh                     │\n[043] ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯\n"
+        }
+      }
+    },
+    {
+      "request": {
+        "id": 22,
+        "method": "wait_for_idle",
+        "params": {
+          "duration": 300
+        }
+      },
+      "response": {
+        "id": 22,
+        "result": {}
+      }
+    },
+    {
+      "request": {
+        "id": 23,
+        "method": "snapshot",
+        "params": {}
+      },
+      "response": {
+        "id": 23,
+        "result": {
+          "format": "text",
+          "content": "=== TERMSCOPE ===\ncols=150 rows=46 cursor=45:0 screen=alternate title=\"π > shared-context-parent-cases-0017-tnzuAK\"\n\n=== TEXT ===\n[001] \n[002] \n[003] \n[004] ╭────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮\n[005] │ Projects · Repo > shared-context-parent-cases-0017-tnzuAK                                                                                          │\n[006] │  [1 Tracker]     2 Files    Tab focus · Space/Enter activate                                                                                       │\n[007] ├────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤\n[008] │ Initiatives  >  Ungrouped  >  acceptance-start                                                                                                     │\n[009] │> Choose action · confirm before prompt delivery                                                                                                    │\n[010] ├────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤\n[011] │ Target: acceptance-start · tracker/tickets/acceptance-start.md                                                                                     │\n[012] │>[m] Ask Matt — Required skill:ask-matt command is unavailable.                                                                                     │\n[013] │                                                                                                                                                    │\n[014] │ [s] Inspect existing work                                                                                                                          │\n[015] │ [r] Review — Next: Inspect existing work. Source commits exist without validated implementation receipts. Inspect those changes and resolve        │\n[016] │ ownership before continuing.                                                                                                                       │\n[017] │ [x] Fix — Next: Inspect existing work. Source commits exist without validated implementation receipts. Inspect those changes and resolve ownership │\n[018] │ before continuing.                                                                                                                                 │\n[019] │ [f] Finish — Next: Inspect existing work. Source commits exist without validated implementation receipts. Inspect those changes and resolve        │\n[020] │ ownership before continuing.                                                                                                                       │\n[021] │ [u] Submit — Next: Inspect existing work. Source commits exist without validated implementation receipts. Inspect those changes and resolve        │\n[022] │ ownership before continuing.                                                                                                                       │\n[023] │                                                                                                                                                    │\n[024] │                                                                                                                                                    │\n[025] │                                                                                                                                                    │\n[026] │                                                                                                                                                    │\n[027] │                                                                                                                                                    │\n[028] │                                                                                                                                                    │\n[029] │                                                                                                                                                    │\n[030] │                                                                                                                                                    │\n[031] │                                                                                                                                                    │\n[032] │                                                                                                                                                    │\n[033] │                                                                                                                                                    │\n[034] │                                                                                                                                                    │\n[035] │                                                                                                                                                    │\n[036] │                                                                                                                                                    │\n[037] │                                                                                                                                                    │\n[038] │                                                                                                                                                    │\n[039] │                                                                                                                                                    │\n[040] ├────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤\n[041] │ Last validated 20:34:07 UTC · Selected event was removed. Showing the nearest available history.                                                   │\n[042] │ Esc back · Enter drill · ↑↓ move · Tab focus · PgUp/Dn scroll · a actions · h initiatives · R refresh                                              │\n[043] ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯\n"
+        }
+      }
+    },
+    {
+      "request": {
+        "id": 24,
+        "method": "press",
+        "params": {
+          "key": "s"
+        }
+      },
+      "response": {
+        "id": 24,
+        "result": {}
+      }
+    },
+    {
+      "request": {
+        "id": 25,
+        "method": "wait_for_text",
+        "params": {
+          "pattern": "Additional prompt",
+          "timeout": 5000
+        }
+      },
+      "response": {
+        "id": 25,
+        "result": {
+          "found": true,
+          "row": 25,
+          "col": 7
+        }
+      }
+    },
+    {
+      "request": {
+        "id": 26,
+        "method": "type",
+        "params": {
+          "text": "Acceptance-only scoped recovery approval: inspect the isolated fixture and launch its authorized fresh start worker, then stop at the no-product/no-publication boundary. Parent dispatcher owns execution; this chat uses no tools."
+        }
+      },
+      "response": {
+        "id": 26,
+        "result": {}
+      }
+    },
+    {
+      "request": {
+        "id": 27,
+        "method": "press",
+        "params": {
+          "key": "RET"
+        }
+      },
+      "response": {
+        "id": 27,
+        "result": {}
+      }
+    },
+    {
+      "request": {
+        "id": 28,
+        "method": "wait_for_text",
+        "params": {
+          "pattern": "Dispatch this phase",
+          "timeout": 10000
+        }
+      },
+      "response": {
+        "id": 28,
+        "result": {
+          "found": true,
+          "row": 26,
+          "col": 7
+        }
+      }
+    },
+    {
+      "request": {
+        "id": 29,
+        "method": "snapshot",
+        "params": {}
+      },
+      "response": {
+        "id": 29,
+        "result": {
+          "format": "text",
+          "content": "=== TERMSCOPE ===\ncols=150 rows=46 cursor=45:0 screen=primary title=\"π ! shared-context-parent-cases-0017-tnzuAK\"\n\n=== TEXT ===\n[001] \n[002]                                                            ████████████\n[003]                                                               ██  ██       ▄▀▀▄ █▀▄▀▄ █▀▀▄\n[004]                                                               ██  ██       ▀▄▄▀ █ █ █ █▄▄▀\n[005]                                                               ▒▒  ██                  █\n[006]                                                                   ██       v19.4.9\n[007] \n[008]                                        Tip: Hit a Codex rate limit? `/usage reset` spends a saved reset credit\n[009]                                                           to immediately restore your quota\n[010] \n[011] \n[012] ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────\n[013]  Update Available\n[014]  New version 19.7.0 is available. Run: omp update\n[015] ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────\n[016] \n[017] \n[018]  Acceptance coordinator scope: use no tools and launch no workers in this chat. When an explorer phase request arrives, reply exactly\n[019]  ACCEPTANCE_HANDOFF_CAPTURED. The parent dispatcher will execute that genuine phase request with this initiating session model. This repository has\n[020]  explicitly synthetic eligibility fixtures; do not claim they are executed reviews or publication. Reply ACCEPTANCE_COORDINATOR_READY now.\n[021] \n[022] \n[023]  ACCEPTANCE_COORDINATOR_READY\n[024] \n[025]  2026-12-17 07:33:51  ⤵️ 11K  ⤴️ 11  ⏱️ 3.4s  ⚡ 3.2/s\n[026] \n[027] ╭─ Dispatch this phase from the current coordinator? ────────────────────────────────────────────────────────────────────────────────────────────────╮\n[028] │                                                                                                                                                    │\n[029] │ /skill:worktree start \"tracker/tickets/acceptance-start.md\"                                                                                        │\n[030] │                                                                                                                                                    │\n[031] │ User request: \"Acceptance-only scoped recovery approval: inspect the isolated fixture and launch its authorized fresh start worker, then stop at   │\n[032] │ the no-product/no-publication boundary. Parent dispatcher owns execution; this chat uses no tools.\"                                                │\n[033] │                                                                                                                                                    │\n[034] │ Keep this chat as the coordinator. Creating a chat is not a phase-worker launch. Read the worktree phase playbook and dispatch.md. Preserve        │\n[035] │ canonical ticket, approval, source, and goal reservation gates. Launch a fresh authorized worker through dispatch.ts launch; never implement the   │\n[036] │ phase in this chat.                                                                                                                                │\n[037] │ Explorer confirmation (data):                                                                                                                      │\n[038] │ {\"repository\":\"/tmp/shared-context-parent-cases-0017-tnzuAK\",\"routes\":{\"alignmentRoot\":\"/tmp/shared-context-parent-cases-0017-tnzuAK\",\"routes\":{\"a │\n[039] │ lignment\":{\"adapter\":\"markdown\",\"store\":\"repository\"},\"tickets\":{\"adapter\":\"local-markdown\",\"store\":\"repository\"},\"initiatives\":{\"adapter\":\"markdo │\n[040] │ wn\",\"store\":\"repository\"},\"workflows\":{\"adapter\":\"files\",\"store\":\"repository\"},\"evidence\":{\"adapter\":\"files\",\"inherits\":\"workflows\"},\"sources\":{\"a │\n[041] │ dapter\":\"files\",\"inherits\":\"alignment\"}},\"layout\":{\"tracker\":\"tracker\",\"sources\":\"sources\",\"tickets\":\"tracker/tickets\",\"initiatives\":\"tracker/init │\n[042] │ iatives\"},\"candidateSharedRoot\":\"/home/zenobius/Notes/SharedAgentContext/example-invalid-explorer-parent-cases-0017--f59ea029\"},\"config\":{\"ref\":\"d │\n[043] │ ocs/agents/worktree.toml\",\"root\":\"/tmp/shared-context-parent-cases-0017-tnzuAK\",\"path\":\"/tmp/shared-context-parent-cases-0017-tnzuAK/docs/agents/w │\n[044] │ orktree.toml\",\"store\":\"repository\",\"present\":true,\"sha256\":\"73ec7c424ebdd975e151461e70ad988cd8ae57316a8e1b24eac9ab12ea4f98cb\"},\"policy\":{\"phase\":\" │\n[045] │ start\",\"agent\":\"omp\",\"provenance\":\"defaults\",\"requested\":\"inherit\",\"selection\":{\"model\":\"gpt-6.1-sol\",\"provider\":\"openai-codex\"},\"runtime_identity │\n[046] │ _required\":false,\"instructions\":\"Native acceptance only. Execute only authorized worker startup and live model verification. Publish a truthful    │\n[047] │ blocked test outcome; do not change product source, merge, push, complete tickets or remove                                                        │\n[048] │ checkouts.\"},\"caller\":{\"agent\":\"omp\",\"version\":\"19.4.9\",\"session\":\"01a2808f-8bfc-74d0-8271-cdf6b31c83b6\",\"instance\":\"6f1eb46e-ec2d-4c9d-912e-1234f │\n[049] │ 806984b\"},\"revision\":1,\"model\":{\"provider\":\"openai-codex\",\"model\":\"gpt-6.1-sol\"}}                                                                  │\n[050] │ Write this exact object to a unique temporary JSON file. Pass its path as --confirmation to dispatch.ts launch. If validation fails, reopen the    │\n[051] │ explorer and obtain fresh confirmation. Do not omit the confirmation or replace its values.                                                        │\n[052] │                                                                                                                                                    │\n[053] │ Worker model: {\"model\":\"gpt-6.1-sol\",\"provider\":\"openai-codex\"}. Policy: docs/agents/worktree.toml                                                 │\n[054] │ (73ec7c424ebdd975e151461e70ad988cd8ae57316a8e1b24eac9ab12ea4f98cb). Keep this chat and its selected model. The worktree dispatcher must launch a   │\n[055] │ separate verified phase worker.                                                                                                                    │\n[056] │                                                                                                                                                    │\n[057] │  ❯ Yes                                                                                                                                             │\n[058] │    No                                                                                                                                              │\n[059] │                                                                                                                                                    │\n[060] │ ↑/↓ navigate  ⏎ select  ⎋ cancel                                                                                                                   │\n[061] │                                                                                                                                                    │\n[062] ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯\n[063]  ◒ GPT-6.1 Sol  🗑️ shared-context-parent-cases-0017-tnzuAK\n"
+        }
+      }
+    },
+    {
+      "request": {
+        "id": 30,
+        "method": "press",
+        "params": {
+          "key": "RET"
+        }
+      },
+      "response": {
+        "id": 30,
+        "result": {}
+      }
+    },
+    {
+      "request": {
+        "id": 31,
+        "method": "wait_for_idle",
+        "params": {
+          "duration": 1500
+        }
+      },
+      "response": {
+        "id": 31,
+        "result": {}
+      }
+    },
+    {
+      "request": {
+        "id": 32,
+        "method": "snapshot",
+        "params": {}
+      },
+      "response": {
+        "id": 32,
+        "result": {
+          "format": "text",
+          "content": "=== TERMSCOPE ===\ncols=150 rows=46 cursor=43:2 screen=primary title=\"π > shared-context-parent-cases-0017-tnzuAK\"\n\n=== TEXT ===\n[001] \n[002]                                                            ████████████\n[003]                                                               ██  ██       ▄▀▀▄ █▀▄▀▄ █▀▀▄\n[004]                                                               ██  ██       ▀▄▄▀ █ █ █ █▄▄▀\n[005]                                                               ▒▒  ██                  █\n[006]                                                                   ██       v19.4.9\n[007] \n[008]                                        Tip: Hit a Codex rate limit? `/usage reset` spends a saved reset credit\n[009]                                                           to immediately restore your quota\n[010] \n[011] \n[012] ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────\n[013]  Update Available\n[014]  New version 19.7.0 is available. Run: omp update\n[015] ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────\n[016] \n[017] \n[018]  Acceptance coordinator scope: use no tools and launch no workers in this chat. When an explorer phase request arrives, reply exactly\n[019]  ACCEPTANCE_HANDOFF_CAPTURED. The parent dispatcher will execute that genuine phase request with this initiating session model. This repository has\n[020]  explicitly synthetic eligibility fixtures; do not claim they are executed reviews or publication. Reply ACCEPTANCE_COORDINATOR_READY now.\n[021] \n[022] \n[023]  ACCEPTANCE_COORDINATOR_READY\n[024] \n[025]  2026-12-17 07:33:51  ⤵️ 11K  ⤴️ 11  ⏱️ 3.4s  ⚡ 3.2/s\n[026] \n[027] \n[028]  ✦ worktree start \"tracker/tickets/acceptance-start.md\"\n[029] \n[030]  User request: \"Acceptance-only scoped recovery approval: inspect the isolated fixture and launch its authorized fresh start worker, then stop at the\n[031]  no-product/no-publication boundary. Parent dispatcher owns execution; this chat uses no tools.\"\n[032] \n[033]  Keep this chat as the coordinator. Creating a chat is not a phase-worker launch. Read the worktree phase playbook and dispatch.md. Preserve\n[034]  canonical ticket, approval, source, and goal reservation gates. Launch a fresh authorized worker through dispatch.ts launch; never implement the\n[035]  phase in this chat.\n[036]  Explorer confirmation (data):\n[037]  {\"repository\":\"/tmp/shared-context-parent-cases-0017-tnzuAK\",\"routes\":{\"alignmentRoot\":\"/tmp/shared-context-parent-cases-0017-tnzuAK\",\"routes\":{\"ali\n[038]  gnment\":{\"adapter\":\"markdown\",\"store\":\"repository\"},\"tickets\":{\"adapter\":\"local-markdown\",\"store\":\"repository\"},\"initiatives\":{\"adapter\":\"markdown\",\n[039]  \"store\":\"repository\"},\"workflows\":{\"adapter\":\"files\",\"store\":\"repository\"},\"evidence\":{\"adapter\":\"files\",\"inherits\":\"workflows\"},\"sources\":{\"adapter\n[040]  \":\"files\",\"inherits\":\"alignment\"}},\"layout\":{\"tracker\":\"tracker\",\"sources\":\"sources\",\"tickets\":\"tracker/tickets\",\"initiatives\":\"tracker/initiatives\"\n[041]  },\"candidateSharedRoot\":\"/home/zenobius/Notes/SharedAgentContext/example-invalid-explorer-parent-cases-0017--f59ea029\"},\"config\":{\"ref\":\"docs/agents\n[042]  /worktree.toml\",\"root\":\"/tmp/shared-context-parent-cases-0017-tnzuAK\",\"path\":\"/tmp/shared-context-parent-cases-0017-tnzuAK/docs/agents/worktree.toml\n[043]  \",\"store\":\"repository\",\"present\":true,\"sha256\":\"73ec7c424ebdd975e151461e70ad988cd8ae57316a8e1b24eac9ab12ea4f98cb\"},\"policy\":{\"phase\":\"start\",\"agent\"\n[044]  :\"omp\",\"provenance\":\"defaults\",\"requested\":\"inherit\",\"selection\":{\"model\":\"gpt-6.1-sol\",\"provider\":\"openai-codex\"},\"runtime_identity_required\":false\n[045]  ,\"instructions\":\"Native acceptance only. Execute only authorized worker startup and live model verification. Publish a truthful blocked test\n[046]  outcome; do not change product source, merge, push, complete tickets or remove\n[047]  checkouts.\"},\"caller\":{\"agent\":\"omp\",\"version\":\"19.4.9\",\"session\":\"01a2808f-8bfc-74d0-8271-cdf6b31c83b6\",\"instance\":\"6f1eb46e-ec2d-4c9d-912e-1234f80\n[048]  6984b\"},\"revision\":1,\"model\":{\"provider\":\"openai-codex\",\"model\":\"gpt-6.1-sol\"}}\n[049]  Write this exact object to a unique temporary JSON file. Pass its path as --confirmation to dispatch.ts launch. If validation fails, reopen the\n[050]  explorer and obtain fresh confirmation. Do not omit the confirmation or replace its values.\n[051] \n[052] \n[053]  ACCEPTANCE_HANDOFF_CAPTURED\n[054] \n[055]  2026-12-17 07:35:13  ⤵️ 644  ⤴️ 134  💾 11K  ⏱️ 3.3s  ⚡ 14.8/s\n[056] \n[057] \n[058] \n[059] \n[060] ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── 🪙 12K  S0.03  ◫ 2.4%/500K ⟲ ─\n[061] ❯\n[062] ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────\n[063]  ◒ GPT-6.1 Sol  🗑️ shared-context-parent-cases-0017-tnzuAK\n"
+        }
+      }
+    },
+    {
+      "request": {
+        "id": 33,
+        "method": "type",
+        "params": {
+          "text": "/shared-context"
+        }
+      },
+      "response": {
+        "id": 33,
+        "result": {}
+      }
+    },
+    {
+      "request": {
+        "id": 34,
+        "method": "press",
+        "params": {
+          "key": "C-RET"
+        }
+      },
+      "response": {
+        "id": 34,
+        "result": {}
+      }
+    },
+    {
+      "request": {
+        "id": 35,
+        "method": "wait_for_text",
+        "params": {
+          "pattern": "Last validated",
+          "timeout": 10000
+        }
+      },
+      "response": {
+        "id": 35,
+        "result": {
+          "found": true,
+          "row": 40,
+          "col": 4
+        }
+      }
+    },
+    {
+      "request": {
+        "id": 36,
+        "method": "press",
+        "params": {
+          "key": "RET"
+        }
+      },
+      "response": {
+        "id": 36,
+        "result": {}
+      }
+    },
+    {
+      "request": {
+        "id": 37,
+        "method": "wait_for_text",
+        "params": {
+          "pattern": "unassigned",
+          "timeout": 5000
+        }
+      },
+      "response": {
+        "id": 37,
+        "result": {
+          "found": true,
+          "row": 8,
+          "col": 27
+        }
+      }
+    },
+    {
+      "request": {
+        "id": 38,
+        "method": "press",
+        "params": {
+          "key": "<down>"
+        }
+      },
+      "response": {
+        "id": 38,
+        "result": {}
+      }
+    },
+    {
+      "request": {
+        "id": 39,
+        "method": "press",
+        "params": {
+          "key": "<down>"
+        }
+      },
+      "response": {
+        "id": 39,
+        "result": {}
+      }
+    },
+    {
+      "request": {
+        "id": 40,
+        "method": "press",
+        "params": {
+          "key": "RET"
+        }
+      },
+      "response": {
+        "id": 40,
+        "result": {}
+      }
+    },
+    {
+      "request": {
+        "id": 41,
+        "method": "wait_for_text",
+        "params": {
+          "pattern": "Current source",
+          "timeout": 10000
+        }
+      },
+      "response": {
+        "id": 41,
+        "result": {
+          "found": true,
+          "row": 22,
+          "col": 56
+        }
+      }
+    },
+    {
+      "request": {
+        "id": 42,
+        "method": "press",
+        "params": {
+          "key": "a"
+        }
+      },
+      "response": {
+        "id": 42,
+        "result": {}
+      }
+    },
+    {
+      "request": {
+        "id": 43,
+        "method": "wait_for_idle",
+        "params": {
+          "duration": 300
+        }
+      },
+      "response": {
+        "id": 43,
+        "result": {}
+      }
+    },
+    {
+      "request": {
+        "id": 44,
+        "method": "snapshot",
+        "params": {}
+      },
+      "response": {
+        "id": 44,
+        "result": {
+          "format": "text",
+          "content": "=== TERMSCOPE ===\ncols=150 rows=46 cursor=45:0 screen=alternate title=\"π > shared-context-parent-cases-0017-tnzuAK\"\n\n=== TEXT ===\n[001] \n[002] \n[003] \n[004] ╭────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮\n[005] │ Projects · Repo > shared-context-parent-cases-0017-tnzuAK                                                                                          │\n[006] │  [1 Tracker]     2 Files    Tab focus · Space/Enter activate                                                                                       │\n[007] ├────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤\n[008] │ Initiatives  >  Ungrouped  >  acceptance-review                                                                                                    │\n[009] │> Choose action · confirm before prompt delivery                                                                                                    │\n[010] ├────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤\n[011] │ Target: acceptance-review · tracker/tickets/acceptance-review.md                                                                                   │\n[012] │>[m] Ask Matt — Required skill:ask-matt command is unavailable.                                                                                     │\n[013] │                                                                                                                                                    │\n[014] │ [s] Start worktree — Next: Review implementation. Implementation history is available. Review the current clean source in a fresh session;         │\n[015] │ implementation is not completion.                                                                                                                  │\n[016] │ [r] Review implementation                                                                                                                          │\n[017] │ [x] Fix — Next: Review implementation. Implementation history is available. Review the current clean source in a fresh session; implementation is  │\n[018] │ not completion.                                                                                                                                    │\n[019] │ [f] Finish — Next: Review implementation. Implementation history is available. Review the current clean source in a fresh session; implementation  │\n[020] │ is not completion.                                                                                                                                 │\n[021] │ [u] Submit — Next: Review implementation. Implementation history is available. Review the current clean source in a fresh session; implementation  │\n[022] │ is not completion.                                                                                                                                 │\n[023] │                                                                                                                                                    │\n[024] │                                                                                                                                                    │\n[025] │                                                                                                                                                    │\n[026] │                                                                                                                                                    │\n[027] │                                                                                                                                                    │\n[028] │                                                                                                                                                    │\n[029] │                                                                                                                                                    │\n[030] │                                                                                                                                                    │\n[031] │                                                                                                                                                    │\n[032] │                                                                                                                                                    │\n[033] │                                                                                                                                                    │\n[034] │                                                                                                                                                    │\n[035] │                                                                                                                                                    │\n[036] │                                                                                                                                                    │\n[037] │                                                                                                                                                    │\n[038] │                                                                                                                                                    │\n[039] │                                                                                                                                                    │\n[040] ├────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤\n[041] │ Last validated 20:36:31 UTC · tracker/tickets/acceptance-review.md · REVIEW                                                                        │\n[042] │ Esc back · Enter drill · ↑↓ move · Tab focus · PgUp/Dn scroll · a actions · h initiatives · R refresh                                              │\n[043] ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯\n"
+        }
+      }
+    },
+    {
+      "request": {
+        "id": 45,
+        "method": "close",
+        "params": {}
+      },
+      "response": {
+        "id": 45,
+        "result": {
+          "exit_code": 129
+        }
+      }
+    }
+  ]
+}
