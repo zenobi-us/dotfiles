@@ -1,0 +1,86 @@
+[
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "install",
+      "--filter",
+      "@zenobis/agent-bundle-agent-core",
+      "--filter",
+      "@zenobis/agent-bundle-developer",
+      "--filter",
+      "@zenobis/agent-bundle-matt-pocock",
+      "--frozen-lockfile",
+      "--ignore-scripts"
+    ]
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "-e",
+      "import { mkdirSync, realpathSync, symlinkSync, readFileSync, existsSync } from 'node:fs'; import { resolve } from 'node:path'; for (const [name,version] of [['core','0.0.19'],['plugins','0.1.2']]) { const target=realpathSync('mise/conf.d/devtools-agent/bundles/agent-core/node_modules/@crustjs/'+name); const manifest=JSON.parse(readFileSync(target+'/package.json','utf8')); if(manifest.version!==version) throw new Error('Unexpected frozen dependency '+manifest.name+' '+manifest.version); mkdirSync('node_modules/@crustjs',{recursive:true}); const alias=resolve('node_modules/@crustjs/'+name+'@^'+version); if(!existsSync(alias)) symlinkSync(target,alias); console.log(manifest.name+'@'+manifest.version+' -> '+alias); }"
+    ]
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "test",
+      "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/session-actions.test.ts",
+      "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/session-preparation.test.ts",
+      "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/phase-dispatch.test.ts",
+      "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/policy.test.ts",
+      "mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/actions.test.ts",
+      "mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/host.test.ts",
+      "mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/explorer.test.ts",
+      "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/runtime.test.ts",
+      "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/selection-launch.test.ts",
+      "mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/modal.test.ts",
+      "mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/onboarding.test.ts",
+      "mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/queues-modal.test.ts",
+      "mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/explorer-features.test.ts",
+      "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/lifecycle.test.ts"
+    ]
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "test",
+      "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/selection-publication.test.ts",
+      "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/spawn.test.ts",
+      "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/launch.test.ts"
+    ]
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "run",
+      "--cwd",
+      "mise/conf.d/devtools-agent/bundles/agent-core",
+      "typecheck"
+    ]
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "test",
+      "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/tern.test.ts"
+    ]
+  }
+]

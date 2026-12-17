@@ -1,0 +1,21 @@
+{
+  "argv": [
+    "mise",
+    "exec",
+    "--",
+    "bun",
+    "install",
+    "--filter",
+    "@zenobis/agent-bundle-agent-core",
+    "--filter",
+    "@zenobis/agent-bundle-developer",
+    "--filter",
+    "@zenobis/agent-bundle-matt-pocock",
+    "--frozen-lockfile",
+    "--ignore-scripts"
+  ],
+  "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-d88e13da-14d1-47a8-b83a-a4eb05414ba1",
+  "exit_code": 0,
+  "stdout": "bun install v1.4.4 (38afee6c8)\n\n+ typescript@5.9.3\n\n292 packages installed [1207.00ms]\n",
+  "stderr": ""
+}

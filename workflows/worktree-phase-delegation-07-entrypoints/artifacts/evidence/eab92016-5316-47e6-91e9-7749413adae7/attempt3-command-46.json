@@ -1,0 +1,20 @@
+{
+  "argv": [
+    "wt",
+    "-C",
+    "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-d88e13da-14d1-47a8-b83a-a4eb05414ba1",
+    "--config-set",
+    "merge.ff=true",
+    "merge",
+    "master",
+    "--no-commit",
+    "--no-rebase",
+    "--no-remove",
+    "--no-hooks",
+    "--format=json"
+  ],
+  "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+  "exit_code": 0,
+  "stdout": "{\n  \"branch\": \"integration/d88e13da-14d1-47a8-b83a-a4eb05414ba1\",\n  \"committed\": false,\n  \"rebased\": false,\n  \"removed\": false,\n  \"squashed\": false,\n  \"target\": \"master\"\n}\n",
+  "stderr": "◎ Merging 1 commit to master @ e3851430 (no commit/squash/rebase needed)\n  * e3851430 feat: finish worktree-phase-delegation-07-entrypoints\n   bun.lock                                           |   1 +\n   .../bundles/.claude-plugin/marketplace.json        |   4 +-\n   .../bundles/agent-core/.claude-plugin/plugin.json  |   2 +-\n   .../agent-core/extensions/model-runtime/omp.ts     |   9 +-\n   .../agent-core/extensions/model-runtime/pi.ts      |  13 ++-\n   .../extensions/pi-shared-context/actions.test.ts   |  10 +-\n   .../extensions/pi-shared-context/actions.ts        |  18 ++-\n   .../extensions/pi-shared-context/explorer.test.ts  |  10 +-\n   .../extensions/pi-shared-context/explorer.ts       |   5 +-\n   .../extensions/pi-shared-context/host.test.ts      |  54 +++++++++\n   .../extensions/pi-shared-context/host.ts           | 121 +++++++++++++++++++++\n   .../extensions/pi-shared-context/index.ts          |  27 ++---\n   .../extensions/pi-shared-context/modal.ts          |   6 +-\n   .../extensions/pi-shared-context/onboarding.ts     |   2 +-\n   .../pi-shared-context/queues-modal.test.ts         |   2 +-\n   .../extensions/pi-shared-context/terminal-text.ts  |   2 +-\n   .../devtools-agent/bundles/agent-core/package.json |   1 +\n   .../muxer-subagents/references/model-runtime.md    |  16 ++-\n   .../scripts/runtime/adapter-fixture.ts             |  24 +++-\n   .../scripts/runtime/extension-probe.ts             |  32 ++++++\n   .../muxer-subagents/scripts/runtime/model-state.ts |   6 +-\n   .../muxer-subagents/scripts/runtime/omp-context.ts |   2 +-\n   .../scripts/runtime/runtime.test.ts                |  13 ++-\n   .../scripts/runtime/worker-fixture.ts              |  12 +-\n   .../scripts/selection-launch.test.ts               |  50 +++++++--\n   .../skills/muxer-subagents/scripts/spawn.ts        |   3 +-\n   .../skills/git/worktree/references/dispatch.md     |   2 +\n   .../git/worktree/references/playbooks/goal.md      |   4 +-\n   .../skills/git/worktree/scripts/dispatch.ts        |   3 +-\n   .../worktree/scripts/entrypoint-checks.fixture.ts  | 121 +++++++++++++++++++++\n   .../git/worktree/scripts/entrypoint-policy.ts      |  63 +++++++++++\n   .../git/worktree/scripts/phase-dispatch.fixture.ts |  64 +++++++++--\n   .../skills/git/worktree/scripts/phase-dispatch.ts  |   9 +-\n   .../git/worktree/scripts/session-actions.test.ts   |   7 +-\n   .../skills/git/worktree/scripts/session-actions.ts |   8 +-\n   .../git/worktree/scripts/session-preparation.ts    |  19 +++-\n   .../bundles/matt-pocock/.claude-plugin/plugin.json |   2 +-\n   .../matt-pocock/skills/code-review/SKILL.md        |  17 ++-\n   .../skills/code-review/scripts/prepare-review.ts   |  57 ++++++++++\n   .../bundles/matt-pocock/skills/implement/SKILL.md  |   6 +-\n   40 files changed, 722 insertions(+), 105 deletions(-)\n✓ Merged to master (1 commit, 40 files, +722, -105)\n○ Worktree preserved (--no-remove)\n"
+}

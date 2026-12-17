@@ -1,0 +1,112 @@
+{
+  "scope": [
+    {
+      "role": "current_reviewed_source",
+      "branch": "resolve/worktree-phase-delegation-07-entrypoints",
+      "worktree": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolve-worktree-phase-delegation-07-entrypoints",
+      "commit": "cb2d8334511f4f63cd536da864db7e1c18c9155c",
+      "workspace_absent": true,
+      "removed": true,
+      "refusal": null
+    },
+    {
+      "role": "preserved_original_source",
+      "branch": "worktree-phase-delegation-07-entrypoints",
+      "worktree": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-07-entrypoints",
+      "commit": "2ce38ec4924bd3d130212d78b3182dfbd656cae5",
+      "workspace_absent": false,
+      "removed": false,
+      "refusal": "not a Worktrunk prune candidate: unmerged, dirty, or younger than the age guard"
+    },
+    {
+      "role": "master_reconciliation",
+      "branch": "reconcile/worktree-phase-delegation-07-entrypoints-master",
+      "worktree": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/reconcile-worktree-phase-delegation-07-entrypoints-master",
+      "commit": "0478028a7df249e285c8d40dd9fd630585ba4ed6",
+      "workspace_absent": true,
+      "removed": true,
+      "refusal": null
+    },
+    {
+      "role": "failed_integration_candidate",
+      "branch": "integration/8cfc22ad-8635-4a5d-8387-67e0adad95cf",
+      "worktree": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-8cfc22ad-8635-4a5d-8387-67e0adad95cf",
+      "commit": "db5bfb12a4465859aa5d17b4d10d1db1dfb8bf85",
+      "workspace_absent": true,
+      "removed": true,
+      "refusal": null
+    },
+    {
+      "role": "failed_integration_candidate",
+      "branch": "integration/8d7f1e29-a2bd-4520-bb43-4ad86dd3098a",
+      "worktree": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-8d7f1e29-a2bd-4520-bb43-4ad86dd3098a",
+      "commit": "ab7612ee8496980a957197d9f9631051dec185a9",
+      "workspace_absent": true,
+      "removed": true,
+      "refusal": null
+    },
+    {
+      "role": "published_integration_candidate",
+      "branch": "integration/d88e13da-14d1-47a8-b83a-a4eb05414ba1",
+      "worktree": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-d88e13da-14d1-47a8-b83a-a4eb05414ba1",
+      "commit": "e3851430fc280f9f0cc9b46251c3ad6778f8fc98",
+      "workspace_absent": true,
+      "removed": true,
+      "refusal": null
+    }
+  ],
+  "source_objects": {
+    "commit": "cb2d8334511f4f63cd536da864db7e1c18c9155c",
+    "tree": "9ef6ba7705f3befa9796550775423cc832de3ed0",
+    "ref": "refs/worktree-reviews/cb2d8334511f4f63cd536da864db7e1c18c9155c",
+    "git_common_dir": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/.git",
+    "verified_through_surviving_checkout": true
+  },
+  "owned_language_servers": [
+    {
+      "pid": 231745,
+      "bootId": "d7aea178-e01e-43fc-8aa3-d8792083de79",
+      "startTicks": "54344793",
+      "command": "node",
+      "parentPid": 16634,
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "state": "stopped"
+    },
+    {
+      "pid": 231759,
+      "bootId": "d7aea178-e01e-43fc-8aa3-d8792083de79",
+      "startTicks": "54344801",
+      "command": "node",
+      "parentPid": 231745,
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "state": "stopped"
+    },
+    {
+      "pid": 231760,
+      "bootId": "d7aea178-e01e-43fc-8aa3-d8792083de79",
+      "startTicks": "54344801",
+      "command": "node",
+      "parentPid": 231745,
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "state": "stopped"
+    },
+    {
+      "pid": 231778,
+      "bootId": "d7aea178-e01e-43fc-8aa3-d8792083de79",
+      "startTicks": "54344822",
+      "command": "node",
+      "parentPid": 231760,
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "state": "stopped"
+    }
+  ],
+  "worker_shutdown": "pending dispatcher closure after result delivery",
+  "source_and_candidates_absent": true,
+  "additional_cleanup_pending": [
+    {
+      "branch": "worktree-phase-delegation-07-entrypoints",
+      "path": null,
+      "reason": "not a Worktrunk prune candidate: unmerged, dirty, or younger than the age guard"
+    }
+  ]
+}

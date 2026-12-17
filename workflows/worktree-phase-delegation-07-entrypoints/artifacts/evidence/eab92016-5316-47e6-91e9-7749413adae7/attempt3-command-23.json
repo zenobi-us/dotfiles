@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "mise",
+    "exec",
+    "--",
+    "bun",
+    "-e",
+    "import { mkdirSync, realpathSync, symlinkSync, readFileSync, existsSync } from 'node:fs'; import { resolve } from 'node:path'; for (const [name,version] of [['core','0.0.19'],['plugins','0.1.2']]) { const target=realpathSync('mise/conf.d/devtools-agent/bundles/agent-core/node_modules/@crustjs/'+name); const manifest=JSON.parse(readFileSync(target+'/package.json','utf8')); if(manifest.version!==version) throw new Error('Unexpected frozen dependency '+manifest.name+' '+manifest.version); mkdirSync('node_modules/@crustjs',{recursive:true}); const alias=resolve('node_modules/@crustjs/'+name+'@^'+version); if(!existsSync(alias)) symlinkSync(target,alias); console.log(manifest.name+'@'+manifest.version+' -> '+alias); }"
+  ],
+  "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-d88e13da-14d1-47a8-b83a-a4eb05414ba1",
+  "exit_code": 0,
+  "stdout": "@crustjs/core@0.0.19 -> /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-d88e13da-14d1-47a8-b83a-a4eb05414ba1/node_modules/@crustjs/core@^0.0.19\n@crustjs/plugins@0.1.2 -> /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-d88e13da-14d1-47a8-b83a-a4eb05414ba1/node_modules/@crustjs/plugins@^0.1.2\n",
+  "stderr": ""
+}

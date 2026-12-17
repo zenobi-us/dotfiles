@@ -1,0 +1,28 @@
+{
+  "argv": [
+    "mise",
+    "exec",
+    "--",
+    "bun",
+    "--install=fallback",
+    "test",
+    "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/session-actions.test.ts",
+    "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/session-preparation.test.ts",
+    "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/phase-dispatch.test.ts",
+    "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/policy.test.ts",
+    "mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/actions.test.ts",
+    "mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/host.test.ts",
+    "mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/explorer.test.ts",
+    "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/runtime.test.ts",
+    "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/selection-launch.test.ts",
+    "mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/modal.test.ts",
+    "mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/onboarding.test.ts",
+    "mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/queues-modal.test.ts",
+    "mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/explorer-features.test.ts",
+    "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/lifecycle.test.ts"
+  ],
+  "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-8d7f1e29-a2bd-4520-bb43-4ad86dd3098a",
+  "exit_code": 1,
+  "stdout": "bun test v1.4.4 (38afee6c8)\n",
+  "stderr": "\nmise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/queues-modal.test.ts:\n\n# Unhandled error between tests\n-------------------------------\nerror: Cannot find package 'ajv@^8.17.1' from '/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-8d7f1e29-a2bd-4520-bb43-4ad86dd3098a/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/idea-schema.ts'\n-------------------------------\n\n\nmise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/modal.test.ts:\n\n# Unhandled error between tests\n-------------------------------\n-------------------------------\n\n\nmise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/explorer-features.test.ts:\n\n# Unhandled error between tests\n-------------------------------\n-------------------------------\n\n\nmise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/explorer.test.ts:\n\n# Unhandled error between tests\n-------------------------------\n-------------------------------\n\n\nmise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/policy.test.ts:\n\n# Unhandled error between tests\n-------------------------------\nerror: Cannot find module '@crustjs/core@^0.0.19' from '/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-8d7f1e29-a2bd-4520-bb43-4ad86dd3098a/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/capture-policy.ts'\n-------------------------------\n\n\nmise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/session-preparation.test.ts:\n\n# Unhandled error between tests\n-------------------------------\n-------------------------------\n\n\n 90 pass\n 6 fail\n 6 errors\n 660 expect() calls\nRan 96 tests across 14 files. [19.85s]\n"
+}

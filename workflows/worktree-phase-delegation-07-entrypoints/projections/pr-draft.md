@@ -112,3 +112,12 @@ No open review finding remains.
 A later finish operation requires current integration checks and safe publication and cleanup.
 The unrelated window.luau edit remains unchanged.
 
+
+
+## Finish attempt0031
+
+Product integrated by squash as e3851430fc280f9f0cc9b46251c3ad6778f8fc98 from exact reviewed source cb2d8334511f4f63cd536da864db7e1c18c9155c. Candidate-bound checks passed:181 producer/consumer tests,56 launcher tests,19 Tern tests, agent-core typecheck and normal pre-merge hooks. Product and canonical completed ticket published to origin/master; tracker commit5921310601fcbda7ddd497e7828e29f3685fd1ec.
+
+Cleanup removed the resolved source, reconciliation workspace and all three integration candidates. Worktrunk refused the preserved original branch worktree-phase-delegation-07-entrypoints as not a prune candidate. It remains intact at2ce38ec4924bd3d130212d78b3182dfbd656cae5. Acceptance remains published; overall finish is FINISH_FAILED with cleanup pending. No guard bypass.
+
+Authoritative result: [finish-result-eab92016-5316-47e6-91e9-7749413adae7](../events/finish-result-eab92016-5316-47e6-91e9-7749413adae7.yaml). Checks and cleanup evidence: [run manifest](../artifacts/evidence/eab92016-5316-47e6-91e9-7749413adae7/files-manifest.json). Historical reviews and findings above remain source-bound and unchanged.

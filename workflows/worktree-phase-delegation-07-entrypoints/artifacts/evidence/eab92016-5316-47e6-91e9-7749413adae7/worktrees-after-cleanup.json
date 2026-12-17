@@ -1,0 +1,143 @@
+{
+  "schema": 2,
+  "repo": {
+    "default_branch": "master",
+    "forge": {
+      "url": "https://github.com/zenobi-us/dotfiles",
+      "provider": "github",
+      "host": "github.com",
+      "owner": "zenobi-us",
+      "name": "dotfiles",
+      "remote": "origin"
+    }
+  },
+  "collected": {
+    "ci": false,
+    "summary": false
+  },
+  "items": [
+    {
+      "branch": "master",
+      "head": {
+        "sha": "5921310601fcbda7ddd497e7828e29f3685fd1ec",
+        "short_sha": "59213106",
+        "subject": "chore: complete worktree-phase-delegation-07-entrypoints",
+        "committed_at": "2026-12-17T02:31:27Z"
+      },
+      "worktree": {
+        "path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+        "main": true,
+        "current": true,
+        "previous": true,
+        "detached": false,
+        "branch_mismatch": false,
+        "duplicate_branch": false,
+        "changes": {
+          "staged": false,
+          "modified": true,
+          "untracked": true,
+          "renamed": false,
+          "deleted": false,
+          "conflicted": false,
+          "diff": {
+            "added": 37052,
+            "deleted": 25
+          }
+        }
+      },
+      "upstream": {
+        "remote": "origin",
+        "branch": "master",
+        "ahead": 0,
+        "behind": 0
+      },
+      "display": {
+        "state": "is_main",
+        "symbols": "!?^|",
+        "statusline": "master  \u001b[36m!\u001b[39m\u001b[36m?\u001b[39m\u001b[2m^\u001b[22m\u001b[2m|\u001b[22m  @\u001b[32m+37052\u001b[0m \u001b[31m-25\u001b[0m"
+      }
+    },
+    {
+      "branch": "worktree-phase-delegation-07-entrypoints",
+      "head": {
+        "sha": "2ce38ec4924bd3d130212d78b3182dfbd656cae5",
+        "short_sha": "2ce38ec4",
+        "subject": "fix: identify native UI capabilities across inspected OMP releases",
+        "committed_at": "2026-12-16T21:08:47Z"
+      },
+      "worktree": {
+        "path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-07-entrypoints",
+        "main": false,
+        "current": false,
+        "previous": false,
+        "detached": false,
+        "branch_mismatch": false,
+        "duplicate_branch": false,
+        "changes": {
+          "staged": false,
+          "modified": false,
+          "untracked": false,
+          "renamed": false,
+          "deleted": false,
+          "conflicted": false,
+          "diff": {
+            "added": 0,
+            "deleted": 0
+          }
+        }
+      },
+      "default_branch": {
+        "ahead": 4,
+        "behind": 44,
+        "diff": {
+          "added": 704,
+          "deleted": 100
+        },
+        "orphan": false,
+        "merge_conflicts": true
+      },
+      "display": {
+        "state": "would_conflict",
+        "symbols": "✗",
+        "statusline": "worktree-phase-delegation-07-entrypoints  \u001b[33m✗\u001b[39m  \u001b[32m↑4\u001b[0m \u001b[2m\u001b[31m↓44\u001b[0m  ^\u001b[32m+704\u001b[0m \u001b[31m-100\u001b[0m"
+      }
+    },
+    {
+      "branch": null,
+      "head": {
+        "sha": "c5d0efdd05b9f948abd658731b1e2eb87562eb8c",
+        "short_sha": "c5d0efdd",
+        "subject": null,
+        "committed_at": null
+      },
+      "worktree": {
+        "path": "/tmp/roguelite-pages-publish",
+        "main": false,
+        "current": false,
+        "previous": false,
+        "detached": true,
+        "prunable": {
+          "reason": "gitdir file points to non-existent location"
+        },
+        "branch_mismatch": false,
+        "duplicate_branch": false,
+        "operation": null,
+        "changes": null
+      },
+      "default_branch": {
+        "ahead": null,
+        "behind": null,
+        "diff": null,
+        "orphan": null,
+        "integration": null,
+        "merge_conflicts": null
+      },
+      "upstream": null,
+      "marker": null,
+      "display": {
+        "symbols": "⊟",
+        "statusline": "c5d0efdd  \u001b[33m⊟\u001b[39m"
+      }
+    }
+  ]
+}
