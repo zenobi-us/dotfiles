@@ -1,0 +1,45 @@
++ git rev-parse HEAD 'HEAD^{tree}'
+2843723f71d0eb39b4b24c164e2e385c92717e4d
+07c732d67a59678f07a9b88af66baaa6ec6a85a8
++ source_tern=/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-08-documentation/mise/conf.d/shells-tern
+++ mktemp -d /tmp/worktree-fix-0019.SvUFYDpq/tern-failure.XXXXXXXX
++ tern_root=/tmp/worktree-fix-0019.SvUFYDpq/tern-failure.Jb2N4ABY
++ trap 'rm -rf -- "$tern_root"' EXIT
++ mkdir -p /tmp/worktree-fix-0019.SvUFYDpq/tern-failure.Jb2N4ABY/config /tmp/worktree-fix-0019.SvUFYDpq/tern-failure.Jb2N4ABY/runtime /tmp/worktree-fix-0019.SvUFYDpq/tern-failure.Jb2N4ABY/bad/context-explorer
++ chmod 700 /tmp/worktree-fix-0019.SvUFYDpq/tern-failure.Jb2N4ABY/runtime
++ export TERN_CONFIG_DIR=/tmp/worktree-fix-0019.SvUFYDpq/tern-failure.Jb2N4ABY/config TERN_DAEMON_SOCKET=/tmp/worktree-fix-0019.SvUFYDpq/tern-failure.Jb2N4ABY/runtime/no-daemon.sock XDG_RUNTIME_DIR=/tmp/worktree-fix-0019.SvUFYDpq/tern-failure.Jb2N4ABY/runtime
++ tern --version
+tern 0.9.60 (ce4a63c)
++ tern plugin link /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-08-documentation/mise/conf.d/shells-tern/prototypes/context-explorer
+linked context-explorer-prototype 0.0.0 → /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-08-documentation/mise/conf.d/shells-tern/prototypes/context-explorer
+no daemon running; changes apply at next start
++ link=/tmp/worktree-fix-0019.SvUFYDpq/tern-failure.Jb2N4ABY/config/plugins/context-explorer-prototype.path
++ previous_target=/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-08-documentation/mise/conf.d/shells-tern/prototypes/context-explorer
++ test /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-08-documentation/mise/conf.d/shells-tern/prototypes/context-explorer = /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-08-documentation/mise/conf.d/shells-tern/prototypes/context-explorer
++ TERN_CONFIG_DIR=/tmp/worktree-fix-0019.SvUFYDpq/tern-failure.Jb2N4ABY/config
++ tern plugin list
++ tee /tmp/worktree-fix-0019.SvUFYDpq/tern-failure.Jb2N4ABY/original.list
+context-explorer-prototype 0.0.0 Context Explorer Prototype — 1 blocks, 0 lenses, window  ready
++ grep -q '^context-explorer-prototype .*ready$' /tmp/worktree-fix-0019.SvUFYDpq/tern-failure.Jb2N4ABY/original.list
++ printf 'id = "context-explorer-prototype"\n[malformed\n'
++ replacement_exit=0
++ sh /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-08-documentation/mise/conf.d/shells-tern/unix-setup.sh /tmp/worktree-fix-0019.SvUFYDpq/tern-failure.Jb2N4ABY/config /tmp/worktree-fix-0019.SvUFYDpq/tern-failure.Jb2N4ABY/bad
+tern plugin: /tmp/worktree-fix-0019.SvUFYDpq/tern-failure.Jb2N4ABY/bad/context-explorer is not a plugin: unclosed table, expected `]`
++ replacement_exit=1
++ test 1 -ne 0
++ test '!' -e /tmp/worktree-fix-0019.SvUFYDpq/tern-failure.Jb2N4ABY/config/plugins/context-explorer-prototype.path
++ TERN_CONFIG_DIR=/tmp/worktree-fix-0019.SvUFYDpq/tern-failure.Jb2N4ABY/config
++ tern plugin link /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-08-documentation/mise/conf.d/shells-tern/prototypes/context-explorer
+linked context-explorer-prototype 0.0.0 → /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-08-documentation/mise/conf.d/shells-tern/prototypes/context-explorer
+no daemon running; changes apply at next start
++ TERN_CONFIG_DIR=/tmp/worktree-fix-0019.SvUFYDpq/tern-failure.Jb2N4ABY/config
++ tern plugin list
++ tee /tmp/worktree-fix-0019.SvUFYDpq/tern-failure.Jb2N4ABY/restored.list
+context-explorer-prototype 0.0.0 Context Explorer Prototype — 1 blocks, 0 lenses, window  ready
++ cmp /tmp/worktree-fix-0019.SvUFYDpq/tern-failure.Jb2N4ABY/original.list /tmp/worktree-fix-0019.SvUFYDpq/tern-failure.Jb2N4ABY/restored.list
++ test /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-08-documentation/mise/conf.d/shells-tern/prototypes/context-explorer = /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-08-documentation/mise/conf.d/shells-tern/prototypes/context-explorer
++ test '!' -S /tmp/worktree-fix-0019.SvUFYDpq/tern-failure.Jb2N4ABY/runtime/no-daemon.sock
++ printf 'replacement_exit: %s\nrestoration: passed\n' 1
+replacement_exit: 1
+restoration: passed
+++ rm -rf -- /tmp/worktree-fix-0019.SvUFYDpq/tern-failure.Jb2N4ABY

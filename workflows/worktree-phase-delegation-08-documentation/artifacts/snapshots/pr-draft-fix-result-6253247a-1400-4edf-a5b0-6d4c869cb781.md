@@ -1,0 +1,50 @@
+---
+schemaVersion: worktree-pr-draft/v1
+workflow_id: worktree-phase-delegation-08-documentation
+receipt_id: fix-result-6253247a-1400-4edf-a5b0-6d4c869cb781
+source_commit: 2843723f71d0eb39b4b24c164e2e385c92717e4d
+source_tree: 07c732d67a59678f07a9b88af66baaa6ec6a85a8
+---
+
+# Document and verify phase delegation configuration
+
+Purpose: Record the blocking review fixes and verification. Reader: the dispatcher and the next reviewer. Date: 2026-12-18.
+
+## Problem
+
+The Tern setup script removes the old link before it tries a replacement. The guide omitted recovery. The phase policy did not distinguish Claude Code lifecycle evidence from the live probes that code review requires.
+
+## Fix and changed files
+
+- **STD-1:** `mise/conf.d/shells-tern/docs/tern-setup/HOWTO.md` tells readers to record the previous target, restore the link if replacement fails, and check the restored plugin.
+- **SPEC-1:** `mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/configuration.md` names the OMP and Pi live-probe requirement. It tells Claude Code dispatchers to select an OMP or Pi review worker and use exact provider and model IDs instead of `inherit`.
+
+## Validation
+
+- [Patch whitespace check](../evidence/fix-result-6253247a-1400-4edf-a5b0-6d4c869cb781/diff-check.log) passed for the exact fix commit.
+- [Tern rollback](../evidence/fix-result-6253247a-1400-4edf-a5b0-6d4c869cb781/tern-recovery.log) passed on Linux with Tern 0.9.60. The malformed replacement exited 1 and removed the old link. Linking the saved target restored the same ready plugin listing. No daemon ran.
+- [Claude guard](../evidence/fix-result-6253247a-1400-4edf-a5b0-6d4c869cb781/claude-review-guard-verified.log) exited 1 with `Live refresh is unsupported for claude`. It created no selection file.
+- [Website build](../evidence/fix-result-6253247a-1400-4edf-a5b0-6d4c869cb781/website-build.log) passed typecheck, static build, prerender, and guide export.
+- [Chromium checks](../evidence/fix-result-6253247a-1400-4edf-a5b0-6d4c869cb781/browser-checks.json) passed at 1280 and 390 CSS pixels. The Tern recovery text, local navigation, and worktree policy source link rendered without page overflow. The narrow check used Enter to return to the Tern capability.
+- **Rendered Tern guide:** [desktop](../evidence/fix-result-6253247a-1400-4edf-a5b0-6d4c869cb781/tern-guide-1280.png) · [narrow](../evidence/fix-result-6253247a-1400-4edf-a5b0-6d4c869cb781/tern-guide-390.png).
+- **Rendered policy source link:** [desktop](../evidence/fix-result-6253247a-1400-4edf-a5b0-6d4c869cb781/worktree-reference-link-1280.png) · [narrow](../evidence/fix-result-6253247a-1400-4edf-a5b0-6d4c869cb781/worktree-reference-link-390.png).
+
+## Review and integration status
+
+The [first independent failure](../reviews/review-review-result-1393cdb4-6af3-409b-a6ac-fd88df892dbb.md) raised F-1. The [first fix](pr-draft-fix-result-9f1bfeeb-9918-4724-9783-571c438cd4f1.md) resolved F-1. The [latest independent failure](../reviews/review-review-result-54fbb41c-afa8-492d-ba53-d7513aee06ee.md) raised STD-1 and SPEC-1 against the prior commit. This fix addresses both blocking findings. It does not establish a new review verdict.
+
+Non-blocking findings STD-2, STD-3, STD-4, STD-5, and SPEC-2 remain unchanged for review. The dispatcher owns acceptance and fresh independent review. No push or integration ran.
+
+## Coverage limits
+
+The site links to the canonical policy reference on GitHub. It does not render that reference body. This phase checked the local source target and the rendered link, not GitHub or hosted Pages. The Claude check used a synthetic runtime identity. It did not launch a live Claude or Pi session, a review worker, or a provider request. The Tern check covered one failed Linux replacement without a daemon. It did not cover GUI, macOS, or Windows.
+
+## Supporting records
+
+- [Canonical ticket](../../../../tracker/tickets/worktree-phase-delegation-08-documentation.md)
+- [Implementation result](../../events/start-result-b96d1abd-5339-4bd1-b5db-aae08d161e4e.yaml)
+- [Implementation and fix history](../../projections/implementation-log.md)
+- [Consumed review result](../../events/review-result-54fbb41c-afa8-492d-ba53-d7513aee06ee.yaml)
+- [Consumed review completion](../../events/review-complete-0018.yaml)
+- [Fix authorization](../../events/fix-0019.yaml)
+- [Fix result](../../events/fix-result-6253247a-1400-4edf-a5b0-6d4c869cb781.yaml)

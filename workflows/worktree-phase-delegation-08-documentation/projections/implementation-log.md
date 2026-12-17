@@ -64,3 +64,17 @@ Commit `435407540699cf8f9b3d924793c875b4e3733244` removes extra blank lines at t
 - [Fix result](../events/fix-result-9f1bfeeb-9918-4724-9783-571c438cd4f1.yaml)
 - [Fix completion](../events/fix-complete-0016.yaml)
 
+
+## Fix: fix-result-6253247a-1400-4edf-a5b0-6d4c869cb781
+
+Commit `2843723f71d0eb39b4b24c164e2e385c92717e4d` addresses STD-1 (Tern link recovery) and SPEC-1 (live review probes). The previous failure is historical. No new review verdict or integration exists.
+
+- [Changed files, validation, and coverage limits](../artifacts/snapshots/pr-draft-fix-result-6253247a-1400-4edf-a5b0-6d4c869cb781.md)
+- [Fix result](../events/fix-result-6253247a-1400-4edf-a5b0-6d4c869cb781.yaml)
+- [Consumed review and remaining observations](../artifacts/reviews/review-review-result-54fbb41c-afa8-492d-ba53-d7513aee06ee.md)
+
+**Open findings for review:** STD-2, STD-3, STD-4, STD-5, and SPEC-2 are non-blocking and unchanged.
+
+## Dispatcher acceptance
+
+[Fix attempt 2 is blocked](../events/fix-blocked-0020.yaml). The dispatcher did not accept the child result. The recorded Claude rejection used a nonzero validation exit code, and the browser assertion artifact is empty. The source commit and child result remain available for fresh review. No merge or push occurred.
