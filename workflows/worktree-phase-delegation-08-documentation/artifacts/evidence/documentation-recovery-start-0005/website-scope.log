@@ -1,0 +1,89 @@
+[
+  {
+    "name": "website:build",
+    "description": "Typecheck and build the static website into docs/website/dist/client",
+    "usage": "",
+    "run": [],
+    "depends": [
+      "website:install"
+    ]
+  },
+  {
+    "name": "website:check",
+    "description": "Typecheck, lint, format check, rule tests and react-doctor for the website",
+    "usage": "",
+    "run": [],
+    "depends": [
+      "website:install"
+    ]
+  },
+  {
+    "name": "website:dev",
+    "description": "Run the website dev server at http://localhost:4173/dotfiles/",
+    "usage": "",
+    "run": [],
+    "depends": [
+      "website:install"
+    ]
+  },
+  {
+    "name": "website:doctor",
+    "description": "Scan the website with react-doctor",
+    "usage": "",
+    "run": [],
+    "depends": [
+      "website:install"
+    ]
+  },
+  {
+    "name": "website:format",
+    "description": "Format the website with oxfmt",
+    "usage": "",
+    "run": [],
+    "depends": [
+      "website:install"
+    ]
+  },
+  {
+    "name": "website:install",
+    "description": "Install website dependencies from bun.lock",
+    "usage": "",
+    "run": [],
+    "depends": []
+  },
+  {
+    "name": "website:lint",
+    "description": "Lint the website with oxlint, including the no-props-destructuring rule",
+    "usage": "",
+    "run": [],
+    "depends": [
+      "website:install"
+    ]
+  }
+]
+docs: worktree-phase-delegation-08-documentation guides
+README.md
+docs/website/content/bundles/developer/04-worktree-workflow.md
+docs/website/content/bundles/developer/skills/worktree/source-note.md
+mise/conf.d/devtools-agent/README.md
+mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json
+mise/conf.d/devtools-agent/bundles/agent-core/.claude-plugin/plugin.json
+mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/references/model-runtime.md
+mise/conf.d/devtools-agent/bundles/agent-core/skills/shared-context/SKILL.md
+mise/conf.d/devtools-agent/bundles/agent-core/skills/shared-context/references/storage.md
+mise/conf.d/devtools-agent/bundles/developer/.claude-plugin/plugin.json
+mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/SKILL.md
+mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/how-to-configure-phases.md
+mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/configuration.md
+mise/conf.d/devtools-agent/docs.json
+
+Website discovery entrypoints:
+docs/website/content-collections.ts:8:import { miseDocuments, miseModules } from "./src/lib/module-collections";
+docs/website/vite.config.ts:35:for (const module of moduleFiles(join(import.meta.dirname, "../../mise/conf.d"))) {
+docs/website/src/lib/module-collections.ts:12:const modules = moduleFiles(resolve(import.meta.dirname, "../../../../mise/conf.d"));
+docs/website/src/lib/module-files.ts:45:export function moduleFiles(directory: string): ModuleSummary[] {
+
+Shared Git directory comparison:
+same common directory
+
+Conclusion: No supported scoped site build or live preview bypasses module discovery. The build task typechecks through content-collections; Vite independently enumerates the same complete inventory before serving or prerendering routes. A route/port flag does not scope discovery. No build, dev server, overlay, new checkout, or browser launched in this attempt.

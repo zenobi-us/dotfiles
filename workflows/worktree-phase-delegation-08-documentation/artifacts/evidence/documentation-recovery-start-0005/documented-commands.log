@@ -1,0 +1,133 @@
++ /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-08-documentation/mise/conf.d/devtools-agent/bundles/agent-core/skills/shared-context/scripts/shared-context/cli.ts resolve worktree-config --json
++ tee /tmp/worktree-start-recovery.P1qxrVJW/actual-policy-route.json
+{
+  "schemaVersion": "shared-context-resolution/v1",
+  "kind": "worktree-config",
+  "adapter": "markdown",
+  "store": "repository",
+  "root": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+  "path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/docs/agents/worktree.toml",
+  "ref": "docs/agents/worktree.toml",
+  "publication": "repository"
+}
++ /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-08-documentation/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/inspect-policy.ts --repository /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles --agent omp
++ tee /tmp/worktree-start-recovery.P1qxrVJW/actual-policy-inspect.json
+{
+  "config": {
+    "ref": "docs/agents/worktree.toml",
+    "root": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/docs/agents/worktree.toml",
+    "store": "repository",
+    "present": false,
+    "sha256": null
+  },
+  "phases": [
+    {
+      "phase": "start",
+      "agent": "omp",
+      "provenance": "caller",
+      "requested": "inherit",
+      "selection": null,
+      "runtime_identity_required": true,
+      "instructions": ""
+    },
+    {
+      "phase": "review",
+      "agent": "omp",
+      "provenance": "caller",
+      "requested": "inherit",
+      "selection": null,
+      "runtime_identity_required": true,
+      "instructions": ""
+    },
+    {
+      "phase": "fix",
+      "agent": "omp",
+      "provenance": "caller",
+      "requested": "inherit",
+      "selection": null,
+      "runtime_identity_required": true,
+      "instructions": ""
+    },
+    {
+      "phase": "submit",
+      "agent": "omp",
+      "provenance": "caller",
+      "requested": "inherit",
+      "selection": null,
+      "runtime_identity_required": true,
+      "instructions": ""
+    },
+    {
+      "phase": "finish",
+      "agent": "omp",
+      "provenance": "caller",
+      "requested": "inherit",
+      "selection": null,
+      "runtime_identity_required": true,
+      "instructions": ""
+    }
+  ],
+  "verification": {}
+}
++ /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-08-documentation/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/router.ts inspect-policy --repository /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles --agent omp
++ tee /tmp/worktree-start-recovery.P1qxrVJW/actual-policy-router.json
+{
+  "config": {
+    "ref": "docs/agents/worktree.toml",
+    "root": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/docs/agents/worktree.toml",
+    "store": "repository",
+    "present": false,
+    "sha256": null
+  },
+  "phases": [
+    {
+      "phase": "start",
+      "agent": "omp",
+      "provenance": "caller",
+      "requested": "inherit",
+      "selection": null,
+      "runtime_identity_required": true,
+      "instructions": ""
+    },
+    {
+      "phase": "review",
+      "agent": "omp",
+      "provenance": "caller",
+      "requested": "inherit",
+      "selection": null,
+      "runtime_identity_required": true,
+      "instructions": ""
+    },
+    {
+      "phase": "fix",
+      "agent": "omp",
+      "provenance": "caller",
+      "requested": "inherit",
+      "selection": null,
+      "runtime_identity_required": true,
+      "instructions": ""
+    },
+    {
+      "phase": "submit",
+      "agent": "omp",
+      "provenance": "caller",
+      "requested": "inherit",
+      "selection": null,
+      "runtime_identity_required": true,
+      "instructions": ""
+    },
+    {
+      "phase": "finish",
+      "agent": "omp",
+      "provenance": "caller",
+      "requested": "inherit",
+      "selection": null,
+      "runtime_identity_required": true,
+      "instructions": ""
+    }
+  ],
+  "verification": {}
+}
++ set +x

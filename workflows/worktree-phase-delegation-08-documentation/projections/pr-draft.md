@@ -1,76 +1,59 @@
 ---
 schemaVersion: worktree-pr-draft/v1
 workflow_id: worktree-phase-delegation-08-documentation
-receipt_id: start-result-7c63c637-4891-4eb1-914f-0f51a6ec7f9c
+receipt_id: start-result-070b0f2d-46e7-4e9c-a941-b4fca62afcc4
 source_commit: 642d9403d8241022dc39c1c2853db7647dfe90f3
 source_tree: ca8abf7866709d256670982d03cbfb0a6fc48359
 ---
 
-# Document phase delegation configuration
+# Worktree phase delegation documentation
 
-## Ticket and problem
+## Overview
 
-[Canonical ticket](../../../tracker/tickets/worktree-phase-delegation-08-documentation.md).
-Maintainers need one policy procedure that matches the delivered five-phase behavior and adapter limits.
+Start recovery, attempt 2, for [the canonical ticket](../../../tracker/tickets/worktree-phase-delegation-08-documentation.md). The documentation is preserved. Acceptance stays blocked because the existing website workflow cannot build the affected pages with the current module inventory.
 
-## Implementation summary
+## Implementation
 
-The canonical policy reference now covers storage, selection, approvals, live-model evidence, and interrupted publication recovery.
-The adjacent how-to guide uses the existing website route. Module, bundle, skill, and README links make it reachable.
-Shared-context and muxer guides link their respective owners. No product behavior or contract definition changed.
+The preserved commit documents policy storage, the five phases, active model selection, verified workers, and publication recovery. Its how-to uses the existing module, bundle, and skill navigation. Attempt 2 changed no source files.
 
 ## Changed files
 
-- **Source:** `docs/website/content/bundles/developer/04-worktree-workflow.md`.
-- **Source:** `docs/website/content/bundles/developer/skills/worktree/source-note.md`.
-- **Source:** `mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/references/model-runtime.md`.
-- **Source:** `mise/conf.d/devtools-agent/bundles/agent-core/skills/shared-context/references/storage.md`.
-- **Source:** `mise/conf.d/devtools-agent/bundles/agent-core/skills/shared-context/SKILL.md`.
-- **Source:** `mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/how-to-configure-phases.md`.
-- **Source:** `mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/configuration.md`.
-- **Source:** `mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/SKILL.md`.
-- **Source:** `mise/conf.d/devtools-agent/docs.json`.
-- **Source:** `mise/conf.d/devtools-agent/README.md`.
-- **Source:** `README.md`.
+These are the files in the preserved source commit, including prior bundle-version metadata:
 
-## Validation results
+- `README.md`
+- `docs/website/content/bundles/developer/04-worktree-workflow.md`
+- `docs/website/content/bundles/developer/skills/worktree/source-note.md`
+- `mise/conf.d/devtools-agent/README.md`
+- `mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json`
+- `mise/conf.d/devtools-agent/bundles/agent-core/.claude-plugin/plugin.json`
+- `mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/references/model-runtime.md`
+- `mise/conf.d/devtools-agent/bundles/agent-core/skills/shared-context/SKILL.md`
+- `mise/conf.d/devtools-agent/bundles/agent-core/skills/shared-context/references/storage.md`
+- `mise/conf.d/devtools-agent/bundles/developer/.claude-plugin/plugin.json`
+- `mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/SKILL.md`
+- `mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/how-to-configure-phases.md`
+- `mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/configuration.md`
+- `mise/conf.d/devtools-agent/docs.json`
 
-- **Policy owner:** 38 tests passed.
-- **Storage owner:** 15 selected policy tests passed. The cases include mixed stores, initialization, migration, conflicts, and symlink rejection.
-- **Examples and links:** Both TOML blocks passed the delivered parser. All five phase selections and 48 local links/fragments passed.
-- **Read-only commands:** The shared-context resolver and both policy inspection entrypoints passed from the designated context checkout.
-- **Actual rendering:** Module, bundle, skill, and guide navigation passed in Chromium at desktop and narrow widths. Keyboard back navigation passed.
-- **Build limit:** The full build failed on the unrelated absent `mise/conf.d/shells-tern/docs.json`. The isolated preview excluded only that module.
-- **Content limit:** The existing capturing-ideas how-to lacks title frontmatter. Production static build success remains unverified.
-- **Runtime limit:** Examples passed syntax and policy checks, not provider-access checks. No destructive demonstration or extra phase launch occurred.
+## Validation
 
-## Review history
+- **Read-only commands:** [Resolver and both policy inspection entrypoints](../artifacts/evidence/documentation-recovery-start-0005/documented-commands.log) passed. The two inspection reports matched and both resolved five phases.
+- **Examples and links:** [Both TOML blocks, five policy selections, 20 introduced local links, and three introduced website links](../artifacts/evidence/documentation-recovery-start-0005/examples-and-links.log) passed. The previous broader check covered 48 local links and fragments.
+- **Owner tests:** [38 policy tests](../artifacts/evidence/documentation-recovery-start-0005/policy-tests.log) and [15 selected storage tests](../artifacts/evidence/documentation-recovery-start-0005/storage-tests.log) passed.
+- **Retained browser evidence:** [The prior Chromium checks](../artifacts/evidence/documentation-start-0001/browser-checks.json) covered the module, bundle, skill, and guide at 1280 and 390 pixels. They exercised module-to-bundle-to-guide, guide-to-skill by keyboard, and the return link. The prior isolated development preview excluded the unrelated shells-tern module. This was not a production build. Attempt 2 checked the evidence hashes and inspected the retained narrow captures; it did not launch a new browser.
+- **Build blocked:** [The earlier unmodified build](../artifacts/evidence/documentation-start-0001/website-build.log) failed because shells-tern/docs.json is missing. [Workflow inspection](../artifacts/evidence/documentation-recovery-start-0005/website-scope.log) found no supported scoped build or preview without changing module discovery. The failed build was not rerun.
 
-No independent review ran in this implementation phase. No reviewer verdict exists.
-No findings were resolved or accepted through this phase.
+## Review and publication
 
-## Open questions and remaining findings
+No independent review ran. No reviewer verdict or review findings exist. No source commit, merge, push, tracker change, or new service occurred in attempt 2.
 
-The pre-existing website inventory and content issues need their own owner. They remain unchanged.
-No implementation design question remains open. Runtime and verification limits remain explicit in the guides.
-
-## Merge status
-
-The source is committed on `worktree-phase-delegation-08-documentation`.
-No merge, push, ticket completion, or review launch occurred.
-The parent owns result acceptance and worker shutdown.
+The affected site still needs a production build and browser check once the out-of-scope module manifest issue is resolved. The earlier preview also reported missing title frontmatter in an unrelated capturing-ideas guide. Policy checks do not prove provider access or invisible provider routing. Unsupported adapter boundaries remain documented in the owner reference.
 
 ## Supporting records
 
-- **Authorization:** [Phase start](../events/start-0001.yaml).
-- **Result:** [Implementation result](../events/start-result-7c63c637-4891-4eb1-914f-0f51a6ec7f9c.yaml).
-- **Launch policy:** [Immutable selection policy](../artifacts/snapshots/launch-policy-start-0001.json).
-- **Worker evidence:** [Released model observation](../artifacts/snapshots/worker-model-start-0001-7c63c637-4891-4eb1-914f-0f51a6ec7f9c.json).
-- **Verification:** [Complete summary](../artifacts/evidence/documentation-start-0001/verification-summary.json).
-- **Browser checks:** [Measured layout and navigation](../artifacts/evidence/documentation-start-0001/browser-checks.json).
-- **Build log:** [Unmodified build failure](../artifacts/evidence/documentation-start-0001/website-build.log).
-- **Policy checks:** [38 passing tests](../artifacts/evidence/documentation-start-0001/policy-owner-tests-complete.log).
-- **Storage checks:** [15 passing tests](../artifacts/evidence/documentation-start-0001/policy-storage-owner-tests.log).
-- **Example checks:** [Parser and link output](../artifacts/evidence/documentation-start-0001/documentation-checks-after-final-edit.log).
-- **Commands:** [Final read-only command output](../artifacts/evidence/documentation-start-0001/documented-commands-after-final-edit.log).
+- [Authorized start](../events/start-0005.yaml) and [current blocked result](../events/start-result-070b0f2d-46e7-4e9c-a941-b4fca62afcc4.yaml).
+- [Prior result](../events/start-result-7c63c637-4891-4eb1-914f-0f51a6ec7f9c.yaml) and [acceptance blocker](../events/start-acceptance-blocked-0003.yaml).
+- [Retained evidence index](../artifacts/snapshots/evidence-index-start-result-7c63c637-4891-4eb1-914f-0f51a6ec7f9c.json) and [hash verification](../artifacts/evidence/documentation-recovery-start-0005/prior-evidence-check.log).
+- [Launch policy](../artifacts/snapshots/launch-policy-start-0005.json) and [released worker model](../artifacts/snapshots/worker-model-start-0005-070b0f2d-46e7-4e9c-a941-b4fca62afcc4.json).
+
 
