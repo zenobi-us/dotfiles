@@ -1,0 +1,91 @@
+{
+  "source": {
+    "commit": "642d9403d8241022dc39c1c2853db7647dfe90f3",
+    "tree": "ca8abf7866709d256670982d03cbfb0a6fc48359"
+  },
+  "changedFiles": [
+    "docs/website/content/bundles/developer/04-worktree-workflow.md",
+    "docs/website/content/bundles/developer/skills/worktree/source-note.md",
+    "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/references/model-runtime.md",
+    "mise/conf.d/devtools-agent/bundles/agent-core/skills/shared-context/references/storage.md",
+    "mise/conf.d/devtools-agent/bundles/agent-core/skills/shared-context/SKILL.md",
+    "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/how-to-configure-phases.md",
+    "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/configuration.md",
+    "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/SKILL.md",
+    "mise/conf.d/devtools-agent/docs.json",
+    "mise/conf.d/devtools-agent/README.md",
+    "README.md"
+  ],
+  "checks": {
+    "policy": {
+      "passed": 38,
+      "failed": 0
+    },
+    "storage": {
+      "passed": 15,
+      "failed": 0,
+      "filteredOut": 23
+    },
+    "configurationExamples": 2,
+    "localLinksAndFragments": 48,
+    "markdownFiles": 10,
+    "commands": [
+      "shared-context resolve worktree-config --json",
+      "inspect-policy.ts --repository <designated-context> --agent omp",
+      "router.ts inspect-policy --repository <designated-context> --agent omp"
+    ],
+    "rendering": {
+      "engine": "managed Chromium",
+      "widths": [
+        1280,
+        390
+      ],
+      "surfaces": [
+        "module",
+        "developer bundle",
+        "worktree skill/maps",
+        "worktree how-to"
+      ],
+      "navigation": [
+        "module → developer bundle → adjacent guide",
+        "guide → skill with keyboard Enter",
+        "skill → guide"
+      ],
+      "documentOverflow": 0,
+      "brokenImages": 0
+    }
+  },
+  "limits": [
+    "The unmodified full website:build attempt fails because mise/conf.d/shells-tern/docs.json is absent. No product code or unrelated module was repaired.",
+    "The actual website preview used an isolated ovnfs checkout and excluded only that unrelated module. The existing capturing-ideas how-to lacks title frontmatter and produced a separate content warning.",
+    "Static production build success is not established. Actual affected routes rendered through the existing development workflow.",
+    "Parsing model IDs does not prove every account can access them. No provider-backed model request, phase dispatch, destructive storage migration, submit, finish, merge, or push was executed for demonstration.",
+    "Browser retained console/error windows contain no errors; earlier dropped console entries do not establish an all-session clean console."
+  ],
+  "unsupported": [
+    "Codex verified caller/worker capture",
+    "Zot synchronous verified work-boundary enforcement",
+    "Claude synchronous pre-tool enforcement",
+    "Invisible provider routing/fallback proof",
+    "Unversioned or automatic model-policy upgrades",
+    "Default-model fallback when verified launch or nested review is unsupported"
+  ],
+  "resources": {
+    "service": {
+      "name": "documentation-phase-preview",
+      "pid": 704183,
+      "state": "exited"
+    },
+    "browserTab": "closed",
+    "previewCheckout": "documentation-phase-preview removed",
+    "throwawayScript": "removed",
+    "workerPane": "retained for dispatcher closure"
+  },
+  "publication": {
+    "sourceCommitted": true,
+    "integration": false,
+    "push": false,
+    "ticketCompleted": false,
+    "reviewStarted": false
+  }
+}

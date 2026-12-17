@@ -1,0 +1,81 @@
+{
+  "configurationExamples": 2,
+  "phaseSelections": [
+    {
+      "phase": "start",
+      "agent": "omp",
+      "provenance": "phase",
+      "requested": {
+        "model": "gpt-6.1-sol",
+        "provider": "openai-codex"
+      },
+      "selection": {
+        "model": "gpt-6.1-sol",
+        "provider": "openai-codex"
+      },
+      "runtime_identity_required": false,
+      "instructions": "Use the canonical ticket.\nPreserve unrelated changes.\n\nRun focused checks."
+    },
+    {
+      "phase": "review",
+      "agent": "omp",
+      "provenance": "phase",
+      "requested": "inherit",
+      "selection": {
+        "model": "fixture-active-caller",
+        "provider": "fixture-provider"
+      },
+      "runtime_identity_required": false,
+      "instructions": "Use the canonical ticket.\nPreserve unrelated changes.\n\nInspect the exact source commit."
+    },
+    {
+      "phase": "fix",
+      "agent": "omp",
+      "provenance": "defaults",
+      "requested": "steady",
+      "selection": {
+        "model": "gpt-6.1-sol",
+        "provider": "openai-codex"
+      },
+      "runtime_identity_required": false,
+      "instructions": "Use the canonical ticket.\nPreserve unrelated changes."
+    },
+    {
+      "phase": "submit",
+      "agent": "omp",
+      "provenance": "phase",
+      "requested": "steady",
+      "selection": {
+        "model": "gpt-6.1-sol",
+        "provider": "openai-codex"
+      },
+      "runtime_identity_required": false,
+      "instructions": "Use the canonical ticket.\nPreserve unrelated changes."
+    },
+    {
+      "phase": "finish",
+      "agent": "omp",
+      "provenance": "phase",
+      "requested": "inherit",
+      "selection": {
+        "model": "fixture-active-caller",
+        "provider": "fixture-provider"
+      },
+      "runtime_identity_required": false,
+      "instructions": "Use the canonical ticket.\nPreserve unrelated changes."
+    }
+  ],
+  "optionalLifecycle": "accepted",
+  "invalidPolicies": "rejected",
+  "missingAgentMapping": "rejected"
+}
+{
+  "markdownFiles": 10,
+  "localLinksAndFragments": 48,
+  "websiteLinks": [
+    "/bundles/developer/skill/worktree/",
+    "/bundles/developer/skill/worktree/how-to/",
+    "/modules/devtools-agent/"
+  ],
+  "moduleManifest": "existing bundle destination and sources valid"
+}
