@@ -7,7 +7,7 @@ export type Pane = {
 }
 export type Checkout = { root: string, common: string, remote: string?, branch: string?, main: boolean?, locked: boolean?, status: string?, error: string? }
 export type Directory = { checkout: Checkout?, error: string?, loading: boolean? }
-export type Worktree = { key: string, path: string, branch: string, hint: string?, status: string?, main: boolean?, common: string?, localHost: boolean, host: number, hostName: string, panes: { Pane } }
+export type Worktree = { key: string, path: string, branch: string, hint: string?, status: string?, activity: string?, main: boolean?, common: string?, localHost: boolean, host: number, hostName: string, panes: { Pane } }
 export type SessionHost = { id: number, name: string }
 export type Repo = { key: string, name: string, label: string, hosts: { SessionHost }, worktrees: { Worktree } }
 export type Input = {
@@ -163,6 +163,7 @@ local function build(input: Input): { Repo }
         for _, item in repo.worktrees do branches[item.branch] = (branches[item.branch] or 0) + 1 end
         table.sort(repo.worktrees, function(a: Worktree, b: Worktree) return a.key < b.key end)
         for _, item in repo.worktrees do
+            item.activity = activity(item.panes)
             if branches[item.branch] > 1 then item.hint = item.hostName .. " · " .. item.path end
             local names: { [string]: number } = {}
             for _, pane in item.panes do names[pane.name] = (names[pane.name] or 0) + 1 end

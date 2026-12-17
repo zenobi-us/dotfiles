@@ -11,9 +11,11 @@ test("launcher searches branches, confirms creation, preserves prefixes, and can
     const temporary = mkdtempSync(join(tmpdir(), "worktree-launcher-"));
     try {
         writeFileSync(join(temporary, "launcher-model.luau"), readFileSync(join(directory, "launcher-model.luau"), "utf8"));
+        writeFileSync(join(temporary, "host-messages.luau"), readFileSync(join(directory, "host-messages.luau"), "utf8"));
         // The module's final `return {}` would end the script early, so the test drops it.
         const source = readFileSync(join(directory, "launcher.luau"), "utf8").replace(/\n[^\n]*\nreturn \{\}\s*$/, "\n");
         writeFileSync(join(temporary, "model.luau"), readFileSync(join(directory, "model.luau"), "utf8"));
+        const nativeSource = readFileSync(join(directory, "block.luau"), "utf8");
         const script = `
 local model = require("./launcher-model")
 local checkouts = { { root = "/repo", branch = "main" }, { root = "/repo.feature", branch = "feature/auth" } }
@@ -37,12 +39,16 @@ local definition, sent
 local config = { checkouts = checkouts, branches = branches, busy = false, base = "main" }
 local tern = { block = { define = function(_id, def) definition = def end }, ui = {}, json = {
     encode = function(value) sent = value; return "payload" end,
-    decode = function(_value) return config end,
+    decode = function(_value) return { act = "configure", data = config } end,
+    array = function(value) return value end,
 } }
 local cx = { open = function(_self, value) sent.url = value end }
 ${source}
 local state = definition.init(cx, { "request" }, nil)
-definition.event(state, { ev = "action", act = "configure", value = "config" }, cx)
+definition.key(state, { name = "paste", text = "~worktree:configure-frame" }, cx)
+assert(state.config.busy, "An incomplete configuration frame must not change the launcher")
+definition.key(state, { name = "enter" }, cx)
+assert(state.config == config and state.base == "main", "A complete host frame must configure the native launcher")
 local function key(name, text) definition.key(state, { name = name, text = text, ctrl = false, alt = false, meta = false, shift = false }, cx) end
 key("paste", "fix/new")
 sent = nil
@@ -66,6 +72,51 @@ sent = nil
 key("enter")
 assert(sent == nil, "Working state must not submit twice")
 print("Passed branch search, exact and remote matches, prefixes, existing-only mode, confirmation, keyboard base selection, cancellation, and double-submit guards")
+local nativeProgram = (function()
+${nativeSource}
+end)()
+config.busy = false
+local nodes = {}
+local ui = {}
+function ui.el(id, parent, tag) nodes[id] = { parent = parent, tag = tag, attrs = {} } end
+function ui.text(id, value) nodes[id].text = value end
+function ui.classes(id, value) nodes[id].class = value end
+function ui.field(id, value) nodes[id].value = value end
+function ui.attr(id, key, value) nodes[id].attrs[key] = value end
+function ui.unset(id, key) nodes[id].attrs[key] = nil end
+function ui.bind(_id, _name) end
+function ui.shortcut(_id, _chord, _action) end
+function ui.focus(id) assert(id == "search") end
+function ui.scroll_into_view(id) assert(nodes[id]) end
+function ui.remove(id) nodes[id] = nil end
+function ui.send(_id, ev, value) definition.event(state, { ev = ev, value = value }, cx) end
+nativeProgram.mount(ui, definition.model(state))
+nativeProgram.event(ui, { key = "search", ev = "input", value = "fix/native" })
+nativeProgram.update(ui, definition.model(state))
+assert(state.query == "fix/native" and nodes.search.value == "fix/native" and nodes.choice1name.text == "Create fix/native",
+    "Native input must update host-owned search and its choices")
+sent = nil
+nativeProgram.event(ui, { key = "launcher", ev = "shortcut", value = "accept" })
+assert(state.confirm and sent == nil, "Native Enter must review creation before sending a command")
+nativeProgram.update(ui, definition.model(state))
+assert(nodes.accept.text == "Create worktree and session")
+nativeProgram.event(ui, { key = "launcher", ev = "shortcut", value = "cancel" })
+assert(not state.confirm and sent == nil, "Escape must leave native confirmation without a mutation")
+nativeProgram.event(ui, { key = "choice1", ev = "click", value = "" })
+assert(state.confirm and sent == nil, "A new-branch row press must also require review")
+nativeProgram.event(ui, { key = "accept", ev = "click", value = "" })
+assert(sent.query == "fix/native" and string.find(sent.url, "/choose/", 1, true), "Native confirmation must preserve the selected branch")
+nativeProgram.event(ui, { key = "base", ev = "click", value = "" })
+assert(string.find(sent.url, "/base/", 1, true), "The native base control must reach the window")
+config.busy, config.loading = true, true
+nativeProgram.update(ui, definition.model(state))
+assert(nodes.accept.attrs.disabled and not nodes.cancel.attrs.disabled, "Loading must block submission but allow cancellation")
+nativeProgram.event(ui, { key = "cancel", ev = "click", value = "" })
+assert(string.find(sent.url, "/cancel/", 1, true))
+nodes = {}
+nativeProgram.mount(ui, { kind = "worker", requests = 7 })
+assert(string.find(nodes.requests.text, "Requests: 7", 1, true), "The parked worker must expose its real request count")
+print("Passed native launcher search, selection, review, confirmation, base selection, loading cancellation and worker status")
 `;
         const path = join(temporary, "main.luau");
         writeFileSync(path, script);

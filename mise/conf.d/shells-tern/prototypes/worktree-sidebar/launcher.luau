@@ -1,8 +1,8 @@
 --!strict
 local model = require("./launcher-model")
-local ui = tern.ui
+local messages = require("./host-messages")
 
-type State = { token: string, query: string, selected: number, config: any, confirm: boolean, base: string }
+type State = { token: string, query: string, selected: number, config: any, confirm: boolean, base: string, inbox: { string } }
 local function send(state: State, cx: BlockCx, act: string, value: any?)
     cx:open("worktree-launcher://" .. state.token .. "/" .. act .. "/" .. model.encode(tern.json.encode(value or {})))
 end
@@ -19,39 +19,25 @@ end
 
 tern.block.define("launcher", {
     init = function(cx: BlockCx, args: { string }, _saved: any): State
-        local state: State = { token = args[1] or "", query = "", selected = 1, config = { busy = true }, confirm = false, base = "@" }
+        local state: State = { token = args[1] or "", query = "", selected = 1, config = { busy = true }, confirm = false, base = "@", inbox = {} }
         send(state, cx, "ready")
         return state
     end,
     title = function() return "Worktree launcher" end,
-    view = function(state: State)
-        local items: { Node } = {}
-        local choices = rows(state)
-        local selected = choices[state.selected]
-        for i = 1, math.min(#choices, 100) do
-            local choice = choices[i]
-            table.insert(items, ui.node("item", { key = tostring(i), label = (if choice.kind == "create" then "Create " else "") .. choice.name,
-                detail = choice.detail, icon = if choice.kind == "open" then "tree" else "branch", actions = { click = "choose=" .. i } }))
-        end
-        return { main = ui.col({
-            ui.node("el", { key = "body", tag = "div", class = "wt-launcher" }, {
-                ui.text(state.config.source or "Loading repository…"),
-                ui.node("input", { key = "search", text = state.query,
-                    placeholder = "Search worktrees or branches", aria = "Search worktrees or branches" }),
-                ui.node("list", { key = "results", selected = "main.body.results." .. state.selected, empty = "No matching worktrees" }, items),
-                ui.text(if state.config.busy then "Loading or working…" else state.config.notice or ""),
-                ui.text(if state.confirm and selected then "Create " .. selected.name .. " from " .. state.base .. "?" else "Base: " .. state.base),
-                ui.row({
-                    ui.button("Change base", { actions = { click = "base" }, disabled = state.config.busy or state.config.existingOnly }),
-                    ui.button("Browse in Git block", { actions = { click = "browse" }, disabled = state.config.busy or state.config.browse == false }),
-                    ui.button("Cancel", { actions = { click = "cancel" }, disabled = state.config.busy and not state.config.loading }),
-                    ui.button(if state.config.retry then "Retry opening session" elseif state.confirm then "Create worktree and session" elseif selected and selected.kind == "create" then "Review creation" else "Open selected", { actions = { click = "accept" }, disabled = state.config.busy or (selected == nil and not state.config.retry) }),
-                }),
-                ui.text("↑ ↓ Select · Enter Open / Confirm · Tab Base · Ctrl+G Git · Esc Cancel"),
-            }),
-        }) }
+    model = function(state: State)
+        return { kind = "launcher", query = state.query, selected = state.selected, config = state.config,
+            confirm = state.confirm, base = state.base, choices = tern.json.array(rows(state)) }
     end,
     key = function(state: State, key: Key, cx: BlockCx): boolean
+        local message, consumed = messages.receive(tern, state.inbox, key)
+        if consumed then
+            if message and message.act == "configure" then
+                state.config = message.data
+                if state.config.base then state.base = state.config.base end
+                return true
+            end
+            return false
+        end
         if state.config.busy then
             if key.name == "escape" and state.config.loading then send(state, cx, "cancel"); return true end
             return false
@@ -77,15 +63,23 @@ tern.block.define("launcher", {
     end,
     event = function(state: State, ev: UiEvent, cx: BlockCx)
         if ev.ev ~= "action" then return end
-        if ev.act == "configure" and ev.value then
-            state.config = tern.json.decode(ev.value)
-            if state.config.base then state.base = state.config.base end
-        elseif ev.act == "cancel" and state.config.loading then send(state, cx, "cancel")
+        local act, value = ev.act, ev.value
+        if not act and type(value) == "string" then
+            local name, argument = string.match(value, "^([^=]+)=(.*)$")
+            act, value = name or value, argument
+        end
+        if act == "cancel" and state.config.loading then send(state, cx, "cancel")
         elseif not state.config.busy then
-            if ev.act == "cancel" or ev.act == "browse" then send(state, cx, ev.act)
-            elseif ev.act == "base" then send(state, cx, "base"); state.confirm = false
-            elseif ev.act == "accept" then activate(state, cx)
-            elseif ev.act == "choose" and ev.value then state.selected = tonumber(ev.value) or 1; state.confirm = false; activate(state, cx) end
+            if act == "cancel" then
+                if state.confirm then state.confirm = false else send(state, cx, "cancel") end
+            elseif act == "browse" then send(state, cx, "browse")
+            elseif act == "base" then send(state, cx, "base"); state.confirm = false
+            elseif act == "accept" then activate(state, cx)
+            elseif act == "query" and type(value) == "string" then
+                state.query = string.gsub(value, "[%c]", ""); state.selected, state.confirm = 1, false
+            elseif act == "prev" then state.selected = math.max(1, state.selected - 1); state.confirm = false
+            elseif act == "next" then state.selected = math.max(1, math.min(#rows(state), 100, state.selected + 1)); state.confirm = false
+            elseif act == "choose" and value then state.selected = tonumber(value) or 1; state.confirm = false; activate(state, cx) end
         end
     end,
 })

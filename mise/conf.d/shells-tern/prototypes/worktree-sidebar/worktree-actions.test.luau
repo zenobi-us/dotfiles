@@ -21,13 +21,16 @@ local function fixture(main)
     function api.ui.el(tag, props, children) return { k = "el", p = props, c = children } end
     local cx = { session = {}, sessions = {}, agents = {}, layout = {}, canvas = {}, hosts = {}, git = {} }
     function cx.session:focused() return 1 end
-    function cx.session:event(_pane, ev) state.configuration = api.json.decode(ev.value) end
+    function cx:run(_pane, text)
+        local encoded = string.match(text, "^~worktree:(.*)\r$")
+        state.configuration = api.json.decode(encoded).data
+    end
     function cx.session:surface(id, _options)
         return if infos[id] and id == 90 then { surface = { role = "plugin.worktree-sidebar-demo.launcher" } } else nil
     end
-    function cx:new_block(_kind, _args, _how) infos[90] = { pane = 90 }; return 90 end
+    function cx:new_block(kind, _args, _how) infos[90] = { pane = 90, block = kind }; return 90 end
     function cx.layout:float(_pane, _over, _corner, _options) return true end
-    function cx.git:branches(_path) return { next = function(_self, fn) fn({ { name = "main" }, { name = "unopened" }, { name = "origin/remote", remote = "origin" } }, nil, cx) end } end
+    function cx.git:branches(_path) error("Branch discovery must always use the host worker") end
     function cx.git:open(path, _options) state.browsed = path; return { next = function(_self, fn) fn(91, nil, cx) end } end
     function cx:pick(spec) state.pickSpec = spec; return { next = function(_self, fn) state.pick = fn end } end
     function cx.session:pane(id) return infos[id] end
@@ -55,10 +58,14 @@ local function fixture(main)
         get = function(key) return if key == source.key then source else nil end,
         all = function() return all end,
         changed = function(git) if git then state.getChanges += 1 end end,
+        workers = {
+            available = function() return true end,
+            run = function() error("The fixture replaces operations before running commands") end,
+        },
     })
     controller.ops = {
         available = function(_self, item) return item.localHost or state.remoteReady == true end,
-        branches = function(_self, _source, done) state.remoteBranches = true; done({ { name = "main" }, { name = "origin/remote", remote = "origin" } }, nil, cx) end,
+        branches = function(_self, _source, done) state.workerBranches = true; done({ { name = "main" }, { name = "unopened" }, { name = "origin/remote", remote = "origin" } }, nil, cx) end,
         list = function(_self, _source, done)
             done({ source = { main = true }, items = { { root = source.path, branch = "main" }, { root = "/repo.other", branch = "other" } } }, nil, cx)
         end,
@@ -230,8 +237,8 @@ state.link("browse")
 assert(state.browsed == source.path and not controller.request, "Browse must open the native Git block and close the launcher")
 event("worktree-create", source.key)
 local oldBranch = state.branch
-state.link("choose", { query = "other-name", selected = 1 }, 999)
-assert(state.branch == oldBranch, "Links outside the owned launcher must not create worktrees")
+controller:link({ pane = 999, url = "worktree-launcher://wrong-token/choose/" .. launcher.encode(controller.api.json.encode({ query = "other-name", selected = 1 })) }, cx)
+assert(state.branch == oldBranch, "Links without the active launcher token must not create worktrees")
 controller, source, cx, state, event = fixture(false)
 event("worktree-create", source.key)
 local createSession = cx.sessions.create
@@ -270,7 +277,7 @@ menu = labels(controller:menu(source))
 assert(not menu["Open worktree…"].disabled and menu["Remove worktree…"].disabled == false, "An agent must enable remote Git actions")
 function cx.git:branches(_path) error("The git block engine must not read remote checkouts") end
 event("worktree-create", source.key)
-assert(state.remoteBranches and controller.request.branches[2].name == "origin/remote", "Remote branches must come from the agent")
+assert(state.workerBranches and controller.request.branches[3].name == "origin/remote", "All branches must come from the worker")
 assert(state.configuration.browse == false, "The launcher must disable Git block browsing for remote checkouts")
 state.link("browse")
 assert(not state.browsed and string.find(controller.request.notice, "this machine", 1, true), "Browse must refuse remote checkouts")

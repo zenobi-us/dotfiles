@@ -1,7 +1,7 @@
 --!strict
--- Host half: the Git agent block. A window half cannot run Git on a remote host, because its
--- processes start on the client machine. The window parks one agent block on each remote host and
--- sends it `scan` actions with `cx.session:event`. The agent runs Git and Worktrunk on its own host
+-- Host half: the Git agent block. The window never runs Git itself, even for local checkouts.
+-- The window parks one agent block on each host and
+-- sends framed requests through host-messages.luau. The agent runs Git and Worktrunk on its own host
 -- and sends each directory back as a `worktree-git://` link, which the window's `tern.route.link`
 -- takes. See docs: reference/api-host#uievent and #effect-cx, guides/routing#link-requests.
 -- The `run` action runs one worktree command for worktree-ops.luau and answers with a
@@ -9,9 +9,10 @@
 local gitData = require("./git-data")
 local model = require("./model")
 local codec = require("./launcher-model")
+local messages = require("./host-messages")
 -- One request per window key: the latest scan that window asked for, and what it was sent.
-type Request = { cx: BlockCx, host: number, window: string?, paths: { string }, sent: { [string]: string } }
-type State = { requests: number }
+type Request = { cx: BlockCx, host: number, window: string?, channel: string, paths: { string }, sent: { [string]: string } }
+type State = { requests: number, inbox: { string } }
 
 -- Git subcommands worktree-ops.luau runs.
 local GIT_COMMANDS = { ["rev-parse"] = true, ["check-ref-format"] = true, status = true, ["for-each-ref"] = true }
@@ -34,7 +35,6 @@ end
 
 -- Defines the git-agent block. `api` is the host half's `tern` module.
 local function install(api: typeof(tern))
-    local ui = api.ui
     -- The daemon does not read shell profiles, so its PATH can lack mise shims.
     local function findPrograms(): { [string]: string }
         local found: { [string]: string } = {}
@@ -69,7 +69,7 @@ local function install(api: typeof(tern))
                 local key = model.location(request.host, path)
                 local directory = directories[key]
                 if not directory then continue end
-                local body = api.json.encode({ key = key, directory = directory })
+                local body = api.json.encode({ key = key, directory = directory, channel = request.channel })
                 if request.sent[key] ~= body then
                     request.sent[key] = body
                     request.cx:open("worktree-git://" .. request.host .. "/" .. codec.encode(body), { window = request.window })
@@ -91,25 +91,22 @@ local function install(api: typeof(tern))
     local programs = findPrograms()
     cache = gitData.new(api, { programs = programs, changed = schedule })
 
-    api.block.define("git-agent", {
+    local definition = {
         init = function(_cx: BlockCx, _args: { string }, _saved: any): State
-            return { requests = 0 }
+            return { requests = 0, inbox = {} }
         end,
         title = function() return "Worktree Git agent" end,
-        view = function(state: State)
-            return { main = ui.col({
-                ui.text("Worktree Git agent"),
-                ui.text("Runs Git for the worktree sidebar on this host. Requests: " .. state.requests),
-            }) }
+        model = function(state: State)
+            return { kind = "worker", requests = state.requests }
         end,
         event = function(state: State, ev: UiEvent, cx: BlockCx)
             if ev.ev ~= "action" or type(ev.value) ~= "string" then return end
             if ev.act == "run" then
                 local ok, data = pcall(api.json.decode, ev.value)
-                if not ok or type(data) ~= "table" or type(data.id) ~= "string" or not string.match(data.id, "^[%w%-]+$") then return end
+                if not ok or type(data) ~= "table" or type(data.id) ~= "string" or type(data.channel) ~= "string" or not string.match(data.id, "^[%w%-]+$") then return end
                 local window = if type(data.window) == "string" then data.window else ev.window
                 local function reply(result: ProcessResult)
-                    local body = api.json.encode({ status = result.status, stdout = result.stdout, stderr = result.stderr, timed_out = result.timed_out })
+                    local body = api.json.encode({ status = result.status, stdout = result.stdout, stderr = result.stderr, timed_out = result.timed_out, channel = data.channel })
                     cx:open("worktree-run://" .. data.id .. "/" .. codec.encode(body), { window = window })
                 end
                 local argv = data.argv
@@ -117,7 +114,6 @@ local function install(api: typeof(tern))
                     reply({ status = -1, stdout = "", stderr = "The Git agent refused this command", timed_out = false })
                     return
                 end
-                argv = table.clone(argv)
                 argv[1] = programs[argv[1]] or argv[1]
                 local timeout = if type(data.timeout) == "number" then math.clamp(data.timeout, 1000, 120000) else 4000
                 state.requests += 1
@@ -129,12 +125,12 @@ local function install(api: typeof(tern))
             end
             if ev.act ~= "scan" then return end
             local ok, data = pcall(api.json.decode, ev.value)
-            if not ok or type(data) ~= "table" or type(data.host) ~= "number" or type(data.paths) ~= "table" then return end
+            if not ok or type(data) ~= "table" or type(data.host) ~= "number" or type(data.paths) ~= "table" or type(data.channel) ~= "string" then return end
             local window = if type(data.window) == "string" then data.window else ev.window
             local slot = window or "any"
             local existing = requests[slot]
-            local request: Request = if existing and existing.host == data.host then existing
-                else { cx = cx, host = data.host, window = window, paths = {}, sent = {} }
+            local request: Request = if existing and existing.host == data.host and existing.channel == data.channel then existing
+                else { cx = cx, host = data.host, window = window, channel = data.channel, paths = {}, sent = {} }
             requests[slot] = request
             request.cx, request.paths = cx, {}
             for _, path in data.paths do
@@ -144,7 +140,14 @@ local function install(api: typeof(tern))
             state.requests += 1
             publish(data.force == true)
         end,
-    })
+    }
+    definition.key = function(state: State, key: Key, cx: BlockCx): boolean
+        local message = messages.receive(api, state.inbox, key)
+        if not message then return false end
+        definition.event(state, { ev = "action", act = message.act, value = api.json.encode(message.data) }, cx)
+        return true
+    end
+    api.block.define("git-agent", definition)
 end
 
 return { install = install }

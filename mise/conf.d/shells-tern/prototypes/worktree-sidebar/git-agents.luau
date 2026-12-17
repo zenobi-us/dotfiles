@@ -1,8 +1,8 @@
 --!strict
--- Window half: keeps one parked Git agent block (git-agent.luau) on each remote host, asks it to scan
--- the remote panes' directories, and stores its `worktree-git://` answers in the Git cache.
+-- The window routes discovery and commands through one parked Git worker on each host.
 local codec = require("./launcher-model")
-local gitData = require("./git-data")
+local model = require("./model")
+local messages = require("./host-messages")
 
 type Sent = { signature: string, at: number }
 type RunDone = (ProcessResult, WindowCx?) -> ()
@@ -15,9 +15,12 @@ export type Agents = {
     sent: { [number]: Sent },
     retryAt: { [number]: number },
     runs: { [string]: Run }, serial: number,
+    directories: { [string]: model.Directory },
+    wanted: { [number]: { [string]: boolean } },
+    channels: { [number]: string },
     panes: (self: Agents, cx: WindowCx) -> { [number]: boolean },
-    sync: (self: Agents, cx: WindowCx, wanted: { [number]: { string } }, force: boolean?) -> (),
-    link: (self: Agents, link: LinkRequest, cache: gitData.Cache, cx: WindowCx?) -> RouteDecision?,
+    refresh: (self: Agents, cx: WindowCx, owned: { [number]: boolean }, force: boolean?) -> { [string]: model.Directory },
+    link: (self: Agents, link: LinkRequest, cx: WindowCx?) -> RouteDecision?,
     -- True when this host has a Git agent that can run commands.
     available: (self: Agents, host: number) -> boolean,
     -- Runs a worktree command on the host through its agent. `done` gets a fresh window context.
@@ -59,13 +62,46 @@ local function open(self: Agents, cx: WindowCx, host: ManagedHost)
     self.byHost[host.id] = pane
 end
 
-local function sync(self: Agents, cx: WindowCx, wanted: { [number]: { string } }, force: boolean?)
+local function channel(self: Agents, host: number): string
+    local value = self.channels[host]
+    if not value then
+        value = tostring(self.api.now()) .. "-" .. tostring(math.random(1, 2147483647)) .. "-" .. tostring(host)
+        self.channels[host] = value
+    end
+    return value
+end
+
+local function refresh(self: Agents, cx: WindowCx, owned: { [number]: boolean }, force: boolean?): { [string]: model.Directory }
+    local paneHosts: { [number]: number } = {}
+    for _, host in cx.hosts:list() do for _, pane in host.panes do paneHosts[pane] = host.id end end
+    local wanted: { [number]: { string } } = {}
+    local keys: { [number]: { [string]: boolean } } = {}
+    local directories: { [string]: model.Directory } = {}
+    for _, pane in cx.session:panes() do
+        if owned[pane.pane] then continue end
+        local host = paneHosts[pane.pane]
+        if not host then continue end
+        local path = model.normalize(pane.cwd or "")
+        local key = model.location(host, path)
+        if path == "" then directories[key] = { error = "Directory unavailable" }; continue end
+        local hostKeys = keys[host] or {}
+        keys[host] = hostKeys
+        if hostKeys[key] then continue end
+        hostKeys[key] = true
+        local paths = wanted[host] or {}
+        wanted[host] = paths
+        table.insert(paths, path)
+        directories[key] = self.directories[key] or { error = "Waiting for Git data from this host" }
+    end
+    for key in self.directories do if not directories[key] then self.directories[key] = nil end end
+    self.wanted = keys
     local hosts: { [number]: ManagedHost } = {}
     for _, host in cx.hosts:list() do hosts[host.id] = host end
     local now = self.api.now()
     for id, paths in wanted do
         local host = hosts[id]
-        if not host or host.kind ~= "remote" or host.state ~= "connected" then continue end
+        table.sort(paths)
+        if not host or host.state ~= "connected" then continue end
         if not self.byHost[id] and host.current then open(self, cx, host) end
         local agent = self.byHost[id]
         if not agent then continue end
@@ -73,10 +109,12 @@ local function sync(self: Agents, cx: WindowCx, wanted: { [number]: { string } }
         local last = self.sent[id]
         if not force and last and last.signature == signature and now - last.at < RESEND_MS then continue end
         self.sent[id] = { signature = signature, at = now }
-        cx.session:event(agent, { ev = "action", id = "main", act = "scan", value = self.api.json.encode({
-            host = id, window = cx:window_key(), paths = self.api.json.array(paths), force = force == true,
-        }) })
+        messages.send(self.api, cx, agent, self.kind, "scan", {
+            host = id, window = cx:window_key(), channel = channel(self, id), paths = self.api.json.array(paths), force = force == true,
+        })
     end
+    for id in self.sent do if not wanted[id] then self.sent[id] = nil end end
+    return directories
 end
 
 local function failed(message: string): ProcessResult
@@ -107,12 +145,12 @@ local function run(self: Agents, host: number, argv: { string }, cwd: string, ti
         if not cx then done(failed("Window context is no longer available"), nil); return end
         if not agent or not cx.session:pane(agent) then done(failed("The Git agent on this host is not running"), cx); return end
         self.serial += 1
-        local id = tostring(self.serial) .. "-" .. tostring(self.api.now())
+        local id = tostring(self.serial)
         self.runs[id] = { host = host, done = done, deadline = self.api.now() + timeout + ANSWER_MS }
         local ok, err = pcall(function()
-            cx.session:event(agent, { ev = "action", id = "main", act = "run", value = self.api.json.encode({
-                id = id, argv = self.api.json.array(argv), cwd = cwd, timeout = timeout, window = cx:window_key(),
-            }) })
+            messages.send(self.api, cx, agent, self.kind, "run", {
+                id = id, argv = self.api.json.array(argv), cwd = cwd, timeout = timeout, window = cx:window_key(), channel = channel(self, host),
+            })
         end)
         if not ok then
             self.runs[id] = nil
@@ -123,16 +161,15 @@ local function run(self: Agents, host: number, argv: { string }, cwd: string, ti
     end)
 end
 
-local function link(self: Agents, value: LinkRequest, cache: gitData.Cache, cx: WindowCx?): RouteDecision?
+local function link(self: Agents, value: LinkRequest, cx: WindowCx?): RouteDecision?
     local id, answer = string.match(value.url, "^worktree%-run://([%w%-]+)/(%x*)$")
     if id and answer then
         local pending = self.runs[id]
         if not pending then return { handled = true } end
-        local agent = self.byHost[pending.host]
-        if agent and value.pane and value.pane ~= agent then return { handled = true } end
-        self.runs[id] = nil
         local ok, data = pcall(self.api.json.decode, codec.decode(answer))
-        if not ok or type(data) ~= "table" or type(data.status) ~= "number" then
+        if not ok or type(data) ~= "table" or data.channel ~= self.channels[pending.host] then return { handled = true } end
+        self.runs[id] = nil
+        if type(data.status) ~= "number" then
             pending.done(failed("Invalid answer from the Git agent"), cx)
         else
             pending.done({ status = data.status, stdout = tostring(data.stdout or ""), stderr = tostring(data.stderr or ""), timed_out = data.timed_out == true }, cx)
@@ -141,9 +178,13 @@ local function link(self: Agents, value: LinkRequest, cache: gitData.Cache, cx: 
     end
     local host, payload = string.match(value.url, "^worktree%-git://(%d+)/(%x*)$")
     if not host or not payload then return nil end
+    local hostId = tonumber(host) :: number
+    -- Host effects report the focused pane, not the worker. Correlate replies with the window's host channel.
     local ok, data = pcall(self.api.json.decode, codec.decode(payload))
-    if ok and type(data) == "table" and type(data.key) == "string" and type(data.directory) == "table" then
-        cache:receive(tonumber(host) :: number, data.key, data.directory)
+    local wanted = self.wanted[hostId]
+    if ok and type(data) == "table" and data.channel == self.channels[hostId] and self.channels[hostId]
+        and type(data.key) == "string" and type(data.directory) == "table" and wanted and wanted[data.key] then
+        self.directories[data.key] = data.directory
     end
     return { handled = true }
 end
@@ -151,6 +192,7 @@ end
 return { new = function(api: typeof(tern)): Agents
     return {
         api = api, kind = api.plugin.id .. ".git-agent", byHost = {}, sent = {}, retryAt = {}, runs = {}, serial = 0,
-        panes = panes, sync = sync, link = link, available = available, run = run,
+        directories = {}, wanted = {}, channels = {},
+        panes = panes, refresh = refresh, link = link, available = available, run = run,
     }
 end }

@@ -1,4 +1,5 @@
 --!strict
+-- Host-only Git discovery cache. Window code obtains these snapshots through git-agents.luau.
 local model = require("./model")
 type Checkout = model.Checkout
 type Directory = model.Directory
@@ -15,14 +16,8 @@ export type Options = {
 }
 export type Cache = {
     directories: { [string]: Entry }, repositories: { [string]: Repository },
-    -- Directories reported by each remote host's Git agent, by host and then by location key.
-    remote: { [number]: { [string]: Directory } },
-    -- Paths each remote host must scan for this window, from the last refresh.
-    wanted: { [number]: { string } },
     api: typeof(tern), options: Options,
     scan: (self: Cache, targets: { Target }, force: boolean?) -> ({ [string]: Directory }, { [string]: Checkout }),
-    refresh: (self: Cache, cx: WindowCx, owned: { [number]: boolean }, force: boolean?) -> ({ [string]: Directory }, { [string]: Checkout }),
-    receive: (self: Cache, host: number, key: string, directory: Directory) -> (),
     invalidate: (self: Cache) -> (),
 }
 
@@ -168,58 +163,6 @@ local function scan(self: Cache, targets: { Target }, force: boolean?): ({ [stri
     return directories, checkouts
 end
 
--- Window half: scans local panes here, and takes remote panes from what their host's Git agent sent.
--- Records the remote paths in `wanted` so the window can ask each agent for them.
-local function refresh(self: Cache, cx: WindowCx, owned: { [number]: boolean }, force: boolean?): ({ [string]: Directory }, { [string]: Checkout })
-    local localPanes: { [number]: boolean } = {}
-    local paneHosts: { [number]: number } = {}
-    for _, host in cx.hosts:list() do
-        for _, pane in host.panes do
-            paneHosts[pane] = host.id
-            if host.kind == "local" and self.api.runtime.os ~= "ios" then localPanes[pane] = true end
-        end
-    end
-    local targets: { Target } = {}
-    local remoteKeys: { [string]: { host: number, path: string } } = {}
-    for _, pane in cx.session:panes() do
-        if owned[pane.pane] then continue end
-        local host = paneHosts[pane.pane]
-        if not host then continue end
-        local path = model.normalize(pane.cwd or "")
-        local key = model.location(host, path)
-        if localPanes[pane.pane] then
-            table.insert(targets, { host = host, path = path, key = key })
-        elseif path ~= "" then
-            remoteKeys[key] = { host = host, path = path }
-        end
-    end
-    local directories, checkouts = scan(self, targets, force)
-    local wanted: { [number]: { string } } = {}
-    local kept: { [number]: { [string]: Directory } } = {}
-    for key, target in remoteKeys do
-        local list = wanted[target.host] or {}
-        wanted[target.host] = list
-        table.insert(list, target.path)
-        local received = self.remote[target.host]
-        local directory = if received then received[key] else nil
-        directories[key] = directory or { error = "Waiting for Git data from this host" }
-        if directory then
-            local hostKept = kept[target.host] or {}
-            kept[target.host] = hostKept
-            hostKept[key] = directory
-        end
-    end
-    for _, list in wanted do table.sort(list) end
-    self.wanted, self.remote = wanted, kept
-    return directories, checkouts
-end
-
-local function receive(self: Cache, host: number, key: string, directory: Directory)
-    local received = self.remote[host] or {}
-    self.remote[host] = received
-    received[key] = directory
-end
-
 local function invalidate(self: Cache)
     for _, entry in self.directories do entry.updated = -math.huge end
     for _, repo in self.repositories do repo.updated = -math.huge end
@@ -227,7 +170,7 @@ end
 
 return { new = function(api: typeof(tern), options: Options?): Cache
     return {
-        api = api, options = options or {}, directories = {}, repositories = {}, remote = {}, wanted = {},
-        scan = scan, refresh = refresh, receive = receive, invalidate = invalidate,
+        api = api, options = options or {}, directories = {}, repositories = {},
+        scan = scan, invalidate = invalidate,
     }
 end }

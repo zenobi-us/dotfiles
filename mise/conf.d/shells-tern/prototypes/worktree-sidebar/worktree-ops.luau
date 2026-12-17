@@ -6,14 +6,14 @@ export type Snapshot = { items: { Checkout }, source: Checkout, main: Checkout }
 type ListDone = (Snapshot?, string?, WindowCx?) -> ()
 type Done = (Checkout?, string?, WindowCx?) -> ()
 export type Branch = { name: string, remote: string? }
--- Runs Git and Worktrunk on a remote host through that host's Git agent block (git-agents.luau).
-export type Remote = {
+-- All commands run through the worker on the host that owns the checkout.
+export type Workers = {
     available: (host: number) -> boolean,
     run: (host: number, argv: { string }, cwd: string, timeout: number, done: (ProcessResult, WindowCx?) -> ()) -> (),
 }
 export type Operations = {
-    api: typeof(tern), busy: { [string]: boolean }, remote: Remote?,
-    -- True when Git can run for this worktree: on this machine, or through its host's Git agent.
+    api: typeof(tern), busy: { [string]: boolean }, workers: Workers,
+    -- True when this worktree's host has a worker.
     available: (self: Operations, source: Worktree) -> boolean,
     branches: (self: Operations, source: Worktree, done: (({ Branch })?, string?, WindowCx?) -> ()) -> (),
     list: (self: Operations, source: Worktree, done: ListDone) -> (),
@@ -28,23 +28,13 @@ local function trim(value: string): string
 end
 
 local function available(self: Operations, source: Worktree): boolean
-    if source.localHost then return true end
-    local remote = self.remote
-    return remote ~= nil and remote.available(source.host)
+    return self.workers.available(source.host)
 end
 
 local function run(self: Operations, source: Worktree, argv: { string }, cwd: string, mutation: boolean, done: (ProcessResult, WindowCx?) -> ())
     local timeout = if mutation then 120000 else 4000
-    local remote = self.remote
     local ok, err = pcall(function()
-        if source.localHost then
-            self.api.process.run(argv, { cwd = cwd, timeout_ms = timeout,
-                env = { LC_ALL = "C", GIT_OPTIONAL_LOCKS = "0" } }, done)
-        elseif remote then
-            remote.run(source.host, argv, cwd, timeout, done)
-        else
-            error("Git operations are unavailable on this host")
-        end
+        self.workers.run(source.host, argv, cwd, timeout, done)
     end)
     if not ok then done({ status = -1, stdout = "", stderr = tostring(err), timed_out = false }, nil) end
 end
@@ -178,8 +168,7 @@ local function remove(self: Operations, source: Worktree, done: Done, guard: (Wi
     end)
 end
 
--- Lists local and remote-tracking branches. The launcher uses `cx.git:branches` for local checkouts,
--- because the git block engine reads only this machine; remote checkouts use this instead.
+-- Lists branches on the owning host, including its remote-tracking refs.
 local function branches(self: Operations, source: Worktree, done: (({ Branch })?, string?, WindowCx?) -> ())
     if not available(self, source) then done(nil, "Git operations are unavailable on this host", nil); return end
     run(self, source, { "git", "for-each-ref", "--format=%(refname)", "refs/heads", "refs/remotes" }, source.path, false, function(result, cx)
@@ -198,7 +187,7 @@ local function branches(self: Operations, source: Worktree, done: (({ Branch })?
     end)
 end
 
-return { new = function(api: typeof(tern), remote: Remote?): Operations
-    return { api = api, busy = {}, remote = remote, available = available, branches = branches,
+return { new = function(api: typeof(tern), workers: Workers): Operations
+    return { api = api, busy = {}, workers = workers, available = available, branches = branches,
         list = list, open = open, create = create, checkout = checkout, remove = remove }
 end }

@@ -1,11 +1,19 @@
 schema = 1
 id = "worktree-sidebar-demo"
 name = "Worktree Sidebar"
-version = "0.6.0"
+version = "0.7.0"
 description = "Live worktree navigation and context actions, grouped by Git remote and host."
 icon = "branch"
 window = "window.luau"
 host = "host.luau"
+styles = ["sidebar.css"]
+
+[ui.sidebar]
+entry = "sidebar.luau"
+styles = ["sidebar.css"]
+
+[ui.main]
+entry = "block.luau"
 styles = ["sidebar.css"]
 
 [[blocks]]

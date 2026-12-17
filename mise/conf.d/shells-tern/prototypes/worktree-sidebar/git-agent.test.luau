@@ -1,5 +1,6 @@
 -- Round trip: the window's git-agents asks the host's git-agent block to scan a remote path,
 -- the block runs Git on its own host and answers with worktree-git:// links into the window cache.
+for _, hostKind in { "local", "remote" } do
 local stored = {}
 -- Canonical text for a value, so equal values encode to equal ids, as real JSON text would.
 local function canonical(value)
@@ -12,7 +13,7 @@ local function canonical(value)
     return "{" .. table.concat(parts, ",") .. "}"
 end
 local pending, timers = {}, {}
-local clock = 0
+local clock = 1.25
 local definition
 local tern = {
     plugin = { id = "p" },
@@ -25,18 +26,16 @@ local tern = {
     json = {
         encode = function(value) local id = canonical(value); stored[id] = value; return id end,
         decode = function(text) assert(stored[text], "bad JSON " .. text); return stored[text] end,
-        array = function(value) return value end,
+        array = function(value) return setmetatable(value, { __metatable = "json-array" }) end,
     },
     ui = { col = function(children) return children end, text = function(value) return value end },
     block = { define = function(id, def) assert(id == "git-agent"); definition = def end },
 }
 
 require("./git-agent").install(tern)
-local gitData = require("./git-data")
 local agentsModule = require("./git-agents")
 assert(definition, "The host half must define the git-agent block")
 
-local cache = gitData.new(tern)
 local agents = agentsModule.new(tern)
 local panes = { { pane = 10, cwd = "\\home\\me\\repo" } }
 local hostPanes = { 10 }
@@ -45,16 +44,23 @@ local state = definition.init({}, {}, nil)
 local blockCx = {}
 function blockCx:open(url, opts)
     table.insert(links, { url = url, window = opts and opts.window })
-    assert(agents:link({ url = url }, cache), "Agent links must be handled")
+    assert(agents:link({ url = url, pane = 999 }), "Channel-correlated replies must not depend on the focused pane")
 end
 local cx = { hosts = {}, session = {}, layout = {} }
 function cx.hosts:list()
-    return { { id = 1, kind = "remote", state = "connected", current = true, panes = hostPanes } }
+    return { { id = 1, kind = hostKind, state = "connected", current = true, panes = hostPanes } }
 end
 function cx.session:panes() return panes end
-function cx.session:event(pane, ev)
+function cx.session:pane(id)
+    for _, pane in panes do if pane.pane == id then return pane end end
+    return nil
+end
+function cx:run(pane, text)
     table.insert(events, pane)
-    definition.event(state, ev, blockCx)
+    for i = 1, #text do
+        local char = string.sub(text, i, i)
+        definition.key(state, { name = if char == "\r" then "enter" else char, text = if char == "\r" then nil else char }, blockCx)
+    end
 end
 function cx.layout:park(pane) table.insert(parked, pane) end
 function cx:new_block(kind, _args, _how, opts)
@@ -78,8 +84,7 @@ local function flush()
 end
 local function sync(force)
     local owned = agents:panes(cx)
-    local directories = cache:refresh(cx, owned)
-    agents:sync(cx, cache.wanted, force)
+    local directories = agents:refresh(cx, owned, force)
     return directories, owned
 end
 
@@ -114,11 +119,11 @@ assert(#pending == 2, "A forced scan must rediscover the directory and its repos
 print("Passed agent open and park, scan request, host-side Git, wt lookup, window-targeted answers, resend throttling, and unchanged-answer suppression")
 
 -- Worktree commands: the window sends `run` to the agent, which runs it on its host and answers by link.
-function cx.session:pane(id) return if id == 20 then { pane = 20 } else nil end
+function cx.session:pane(id) return if id == 20 then { pane = 20, block = "p.git-agent" } else nil end
 local answers = {}
 function blockCx:open(url, opts)
     table.insert(links, { url = url, window = opts and opts.window })
-    assert(agents:link({ url = url, pane = 20 }, cache, cx), "Run answers must be handled")
+    assert(agents:link({ url = url, pane = 999 }, cx), "Run answers must be correlated by their channel")
 end
 local function flushWith(context)
     local due = timers
@@ -155,4 +160,5 @@ assert(#answers == before + 1, "A late answer must not finish the command twice"
 agents.byHost[1] = nil
 run({ "git", "status" })
 assert(#pending == 0 and string.find(answers[#answers].result.stderr, "not running", 1, true), "Without an agent the command must fail at once")
-print("Passed agent command routing, wt lookup, refused commands, deadlines, late answers, and missing agents")
+print("Passed " .. hostKind .. " host worker routing, wt lookup, refused commands, deadlines, late answers, and missing agents")
+end
