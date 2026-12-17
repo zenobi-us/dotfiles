@@ -60,3 +60,12 @@ No independent review or integration was attempted in this phase. The prior buil
 - [Capture guide, desktop](../artifacts/evidence/phase-start-0011/capture-an-idea-1280.png) · [narrow](../artifacts/evidence/phase-start-0011/capture-an-idea-390.png)
 - [Tern guide, desktop](../artifacts/evidence/phase-start-0011/tern-guide-1280.png) · [narrow](../artifacts/evidence/phase-start-0011/tern-guide-390.png)
 - [Phase guide, desktop](../artifacts/evidence/phase-start-0011/phase-guide-1280.png) · [narrow](../artifacts/evidence/phase-start-0011/phase-guide-390.png)
+
+## Independent review: review-complete-0014
+
+- Commit: `1cfa1a9af621b3fb9958afddb0e7f5c43f9c9859`
+- Verdict: **FAILURE**. F-1 is open: the diff check reports added blank lines at EOF in ten Markdown files. No findings are resolved yet.
+- Checks: diff check exited 2; 38 policy tests and 6 documentation tests passed.
+- Records: [Review artifact](../artifacts/reviews/review-review-result-1393cdb4-6af3-409b-a6ac-fd88df892dbb.md), [review result](../events/review-result-1393cdb4-6af3-409b-a6ac-fd88df892dbb.yaml), [phase completion](../events/review-complete-0014.yaml).
+- Merge status: not integrated.
+
