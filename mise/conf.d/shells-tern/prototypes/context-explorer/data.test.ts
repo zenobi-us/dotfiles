@@ -9,7 +9,7 @@ type Message = {
   slug?: string;
   database?: string;
   context?: SharedAgentContext;
-  records?: { key: string; id: string; kind: string; title: string; status: string; members: string[]; blockedBy: { id: string; key?: string; issue?: string }[]; blocks: { id: string; key?: string; issue?: string }[] }[];
+  records?: { key: string; id: string; kind: string; title: string; status: string; parent?: string; sequence?: number; relationships: { kind: string; name: string; ref?: string }[]; members: string[]; blockedBy: { id: string; key?: string; issue?: string }[]; blocks: { id: string; key?: string; issue?: string }[] }[];
   preview?: { key: string; text: string; cwd: string };
 };
 const backend = resolve(import.meta.dir, "data.ts");
@@ -65,15 +65,15 @@ test("SQL records stay synchronized across edits, deletion, concurrent readers a
     ...Array.from({ length: 12 }, (_, index) => `Paragraph ${index}: ${"Complete source remains available. ".repeat(12)}`),
     "## End of document\n\nContent after the old paragraph and character limits.",
   ].join("\n\n") + "\n";
-  const ideaText = "---\ntype: idea\nid: idea-a\ntitle: Portable context\nstatus: open\n---\n" + ideaBody;
+  const ideaText = "---\ntype: idea\nid: idea-a\ntitle: Portable context\nstatus: open\nrelationships:\n  - kind: initiative\n    name: Context navigation\n    ref: tracker/initiatives/navigation/index.md\n  - kind: ticket\n    name: An unresolved ticket\n---\n" + ideaBody;
   const idea = await write("ideas/owner's idea.md", ideaText);
   const initiative = await write("tracker/initiatives/navigation/index.md", "---\nschemaVersion: tracker-initiative/v2\nid: navigation\ntitle: Context navigation\n---\n\n# Context navigation\n");
   const foundation = await write("tracker/initiatives/foundation/index.md", "---\nschemaVersion: tracker-initiative/v2\nid: foundation\ntitle: Foundation\n---\n");
   const bootstrap = await write("tracker/tickets/bootstrap.md", "---\nschemaVersion: tracker-ticket/v2\nid: bootstrap\ntitle: Prepare foundation\nwork_status: completed\nblocked_by: []\nparent: foundation\n---\n");
-  const task = await write("tracker/tickets/move.md", "---\nschemaVersion: tracker-ticket/v2\nid: move\ntitle: Move context\nwork_status: unclaimed\nblocked_by: [bootstrap]\nparent: navigation\n---\n\n# Move context\n");
+  const task = await write("tracker/tickets/move.md", "---\nschemaVersion: tracker-ticket/v2\nid: move\ntitle: Move context\nwork_status: unclaimed\nblocked_by: [bootstrap]\nparent: navigation\nsequence: 2\n---\n\n# Move context\n");
   const ship = await write("tracker/tickets/ship.md", "---\nschemaVersion: tracker-ticket/v2\nid: ship\ntitle: Ship context\nwork_status: unclaimed\nblocked_by: [move]\nparent: foundation\n---\n");
   const researchBody = "\n# Index research\n\nA complete research document.\n";
-  const research = await write("notes/lookup.markdown", "---\ntype: research\nid: lookup\ntitle: Index research\n---\n" + researchBody);
+  const research = await write("notes/lookup.markdown", "---\ntype: research\nid: lookup\ntitle: Index research\ntriage: ready\nsequence: 2\n---\n" + researchBody);
   const adrText = "# Keep a disposable cache\n\n---\n\nA body rule is not front matter.\n\n```text\n---\n```\n";
   const adr = await write("docs/adr/0001-cache.md", adrText);
   const overview = await write("docs/adr/index.md", "# Architecture decisions\n");
@@ -115,6 +115,14 @@ test("SQL records stay synchronized across edits, deletion, concurrent readers a
     expect(initial.context!.routeSource).toContain(".context-routes.toml");
     expect(initial.records!.find(record => record.id === "navigation")!.members).toEqual([task]);
     expect(initial.records!.find(record => record.id === "move")!.status).toBe("unclaimed");
+    expect(initial.records!.find(record => record.id === "move")).toMatchObject({ parent: "navigation", sequence: 2, relationships: [] });
+    expect(initial.records!.find(record => record.id === "idea-a")!.relationships).toEqual([
+      { kind: "initiative", name: "Context navigation", ref: "tracker/initiatives/navigation/index.md" },
+      { kind: "ticket", name: "An unresolved ticket" },
+    ]);
+    expect(initial.records!.find(record => record.id === "ship")!.sequence).toBeUndefined();
+    expect(initial.records!.find(record => record.id === "lookup")).toMatchObject({ status: "", relationships: [] });
+    expect(initial.records!.find(record => record.id === "lookup")!.sequence).toBeUndefined();
     expect(initial.records!.find(record => record.id === "move")!.blockedBy).toEqual([{ id: "bootstrap", key: bootstrap }]);
     expect(initial.records!.find(record => record.id === "move")!.blocks).toEqual([{ id: "ship", key: ship }]);
     expect(initial.records!.find(record => record.id === "bootstrap")!.blockedBy).toEqual([]);
@@ -143,10 +151,15 @@ test("SQL records stay synchronized across edits, deletion, concurrent readers a
     await write("tracker/tickets/move.md", "---\nschemaVersion: tracker-ticket/v2\nid: move\ntitle: Context moved\nwork_status: completed\nblocked_by: []\nparent: navigation\n---\n");
     const updated = await next(message => message.records?.some(record => record.id === "move" && record.title === "Context moved") === true);
     expect(updated.records!.find(record => record.id === "move")!.status).toBe("completed");
+    expect(updated.records!.find(record => record.id === "move")!.sequence).toBeUndefined();
     expect(updated.records!.find(record => record.id === "bootstrap")!.blocks).toEqual([]);
     expect(updated.records!.find(record => record.id === "move")!.blockedBy).toEqual([]);
-    const added = await write("new-folder/nested/second.md", "---\ntype: idea\nid: second\ntitle: A newly created idea\n---\n");
-    await next(message => message.records?.some(record => record.id === "second") === true);
+    const added = await write("new-folder/nested/second.md", "---\ntype: idea\nid: second\ntitle: A newly created idea\nrelationships:\n  - kind: ticket\n    name: Ship context\n    ref: tracker/tickets/ship.md\n---\n");
+    const withSecond = await next(message => message.records?.some(record => record.id === "second") === true);
+    expect(withSecond.records!.find(record => record.id === "second")!.relationships).toEqual([
+      { kind: "ticket", name: "Ship context", ref: "tracker/tickets/ship.md" },
+    ]);
+    expect(withSecond.records!.find(record => record.id === "idea-a")!.relationships).toEqual(initial.records!.find(record => record.id === "idea-a")!.relationships);
     await unlink(added);
     const removed = await next(message => message.records?.length === 8);
     expect(removed.records!.some(record => record.id === "second")).toBe(false);

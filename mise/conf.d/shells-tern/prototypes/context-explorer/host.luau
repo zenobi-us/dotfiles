@@ -41,15 +41,26 @@ end
 local function rows(state: State): { Row }
 	local result: { Row } = {}
 	local query = filter.parse(state.query)
-	local filtered = query.restricted or query.matcher ~= ""
+	local filtered = query.restricted or #query.clauses > 0 or query.matcher ~= ""
+	local parents: { [string]: string }? = nil
+	if query.parent then
+		parents = {}
+		for _, record in state.records do
+			if record.members and #record.members > 0 then
+				local text = record.id .. " " .. record.title
+				for _, member in record.members do parents[member] = text end
+			end
+		end
+	end
 	local function add(record: Record, key: string, depth: number)
 		table.insert(result, { id = key, title = record.title, depth = depth, icon = icons[record.kind], kind = record.kind, record = record, branch = not filtered and record.members ~= nil and #record.members > 0 })
 	end
 	for _, group in groups do
 		local found: { Record } = {}
 		for _, record in state.records do
-			local match = filter.matches(record.kind, record.id .. " " .. record.title .. " " .. record.status .. " " .. record.store .. " " .. record.path, query)
-			if record.kind == group.kind and match then table.insert(found, record) end
+			if record.kind == group.kind and filter.matches(record, query, if parents then parents[record.key] else nil) then
+				table.insert(found, record)
+			end
 		end
 		if #found > 0 then
 			table.insert(result, { id = group.id, title = group.title .. "  (" .. #found .. ")", depth = 0, icon = group.icon, kind = group.kind, branch = true })
@@ -294,14 +305,20 @@ local explorer: BlockDef<State> = {
 			}),
 		})
 		local decor: { { [string]: any } } = {}
+		local previous = 0
 		for _, prefix in query.prefixes do
-			table.insert(decor, { from = prefix.from, to = prefix.to, s = "code accent" })
+			local first = utf16Length(string.sub(state.query, 1, prefix.from))
+			local last = utf16Length(string.sub(state.query, 1, prefix.to))
+			if previous < first then
+				table.insert(decor, { from = previous, to = first, s = "code" })
+			end
+			table.insert(decor, { from = first, to = last, s = "code accent" })
+			previous = last
 		end
-		local lastPrefix = query.prefixes[#query.prefixes]
-		if lastPrefix then
+		if #query.prefixes > 0 then
 			local finish = utf16Length(state.query)
-			if lastPrefix.to < finish then
-				table.insert(decor, { from = lastPrefix.to, to = finish, s = "code" })
+			if previous < finish then
+				table.insert(decor, { from = previous, to = finish, s = "code" })
 			end
 		end
 		local focusOps: { { any } } = { { "focus", if state.searching and not state.metadataOpen then "main.filter" else tern.json.null } }
@@ -386,8 +403,8 @@ local explorer: BlockDef<State> = {
 				role = "context.filter", decor = decor,
 				text = state.query,
 				cursor = utf16Length(string.sub(state.query, 1, state.cursor)),
-				placeholder = "Filter records…  idea: task:matcher",
-				aria = "Filter records by type and fuzzy text",
+				placeholder = "Filter records…  task: status:unclaimed parent:matcher",
+				aria = "Filter records by type, status, parent, dependencies, ID, title, relationships, or sequence",
 				icon = "search", variant = "field", clear = true,
 				keys = { "/" },
 			}),

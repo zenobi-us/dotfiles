@@ -8,7 +8,8 @@ type Root = { path: string; store: string };
 type Catalog = { slug: string; database: string; context: SharedAgentContext; roots: Root[]; paths: string[]; directories: string[]; tickets?: string; initiatives: string; adrs: string; warnings: string[] };
 type DocumentRow = { path: string; title: string | null; properties: string };
 type Relation = { id: string; key?: string; issue?: "missing" | "ambiguous" };
-type RecordRow = { key: string; id: string; kind: string; title: string; status: string; store: string; path: string; parent?: string; members: string[]; blockedBy: Relation[]; blocks: Relation[] };
+type Relationship = { kind: string; name: string; ref?: string };
+type RecordRow = { key: string; id: string; kind: string; title: string; status: string; store: string; path: string; parent?: string; sequence?: number; members: string[]; blockedBy: Relation[]; blocks: Relation[]; relationships: Relationship[] };
 type Snapshot = { database: string; slug: string; context: SharedAgentContext; records: RecordRow[]; warnings: string[] };
 const activeChildren = new Set<{ kill(): void }>();
 
@@ -135,6 +136,7 @@ async function indexAndRead(source: Catalog): Promise<Snapshot> {
     ${source.tickets ? `OR ${prefix(source.tickets)}` : ""}
     ORDER BY path`) as DocumentRow[];
   const records: RecordRow[] = [];
+  const relatedIdeas: RecordRow[] = [];
   for (const doc of docs) {
     if (!doc.path) continue;
     const path = resolve(doc.path);
@@ -158,11 +160,30 @@ async function indexAndRead(source: Catalog): Promise<Snapshot> {
     const row: RecordRow = {
       key: path, id: String(meta.id || file.replace(/\.md$/i, "")), kind,
       title: String(meta.title || doc.title || file.replace(/\.md$/i, "")),
-      status: String(meta.work_status || meta.status || meta.triage || ""), store: root.store, path,
-      parent: typeof meta.parent === "string" ? meta.parent : undefined, members: [],
-      blockedBy: blockedBy === undefined ? [] : Array.from(new Set(blockedBy as string[]), id => ({ id })), blocks: []
+      status: String((kind === "TASK" ? meta.work_status : undefined) || meta.status || ""), store: root.store, path,
+      parent: typeof meta.parent === "string" ? meta.parent : undefined,
+      sequence: kind === "TASK" && typeof meta.sequence === "number" && Number.isInteger(meta.sequence) && meta.sequence > 0 ? meta.sequence : undefined,
+      members: [],
+      blockedBy: blockedBy === undefined ? [] : Array.from(new Set(blockedBy as string[]), id => ({ id })), blocks: [], relationships: []
     };
     records.push(row);
+    if (kind === "IDEA" && Array.isArray(meta.relationships) && meta.relationships.length > 0) relatedIdeas.push(row);
+  }
+  if (relatedIdeas.length > 0) {
+    const values = JSON.parse(await run([
+      "mq", "--allow-http-import", "--lockfile", `${source.database}.mq.lock`, "-I", "json", "-F", "json",
+      'import "github.com/harehare/okf.mq" | let input = . | {"records": map(input["sources"], fn(source): {"relationships": okf::okf_parse(source)["frontmatter"]["relationships"]};)}',
+    ], undefined, JSON.stringify({ sources: await Promise.all(relatedIdeas.map(record => Bun.file(record.path).text())) }))) as { records: { relationships?: unknown }[] };
+    for (const [index, record] of relatedIdeas.entries()) {
+      const relationships = values.records[index]?.relationships;
+      if (!Array.isArray(relationships)) continue;
+      record.relationships = relationships.flatMap((entry: unknown): Relationship[] => {
+        if (!entry || typeof entry !== "object") return [];
+        const relationship = entry as Record<string, unknown>;
+        if ((relationship.kind !== "initiative" && relationship.kind !== "ticket") || typeof relationship.name !== "string") return [];
+        return [{ kind: relationship.kind, name: relationship.name, ...(typeof relationship.ref === "string" ? { ref: relationship.ref } : {}) }];
+      });
+    }
   }
   const initiatives = new Map<string, RecordRow[]>();
   for (const record of records) if (record.kind === "INIT") {

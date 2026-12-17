@@ -1,6 +1,7 @@
 --!strict
 export type Relation = { id: string, key: string?, issue: string? }
-export type Record = { key: string, id: string, kind: string, title: string, status: string, store: string, path: string, preview: string?, previewCwd: string?, members: { string }, blockedBy: { Relation }, blocks: { Relation } }
+export type Relationship = { kind: string, name: string, ref: string? }
+export type Record = { key: string, id: string, kind: string, title: string, status: string, store: string, path: string, parent: string?, sequence: number?, relationships: { Relationship }, preview: string?, previewCwd: string?, members: { string }, blockedBy: { Relation }, blocks: { Relation } }
 export type Route = { adapter: string, store: string?, inherits: string? }
 export type Context = { slug: string, origin: string, mode: string, storage: string, routeSource: string?, repositoryRoot: string, alignmentRoot: string, sharedRoot: string, routes: { [string]: Route }, layout: { [string]: string }?, source: string?, instructions: string? }
 export type Snapshot = { database: string, slug: string, context: Context, records: { Record }, warnings: { string } }
