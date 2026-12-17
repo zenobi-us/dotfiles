@@ -1,0 +1,37 @@
+1cfa1a9af621b3fb9958afddb0e7f5c43f9c9859
+31ef5d97f0540d14908df277c41300d5d5833a2a
++ mkdir -p /tmp/tmp.Fvz3lPF3bu/tern.F1Wck8/mise/conf.d/shells-tern/config /tmp/tmp.Fvz3lPF3bu/tern.F1Wck8/runtime
++ chmod 700 /tmp/tmp.Fvz3lPF3bu/tern.F1Wck8/runtime
++ ln -s /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-08-documentation/mise/conf.d/shells-tern/unix-setup.sh /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-08-documentation/mise/conf.d/shells-tern/prototypes /tmp/tmp.Fvz3lPF3bu/tern.F1Wck8/mise/conf.d/shells-tern/
++ cd /tmp/tmp.Fvz3lPF3bu/tern.F1Wck8
++ export TERN_DAEMON_SOCKET=/tmp/tmp.Fvz3lPF3bu/tern.F1Wck8/runtime/no-daemon.sock XDG_RUNTIME_DIR=/tmp/tmp.Fvz3lPF3bu/tern.F1Wck8/runtime
++ tern --version
+tern 0.9.58 (c20453c)
++ tern_root=/tmp/tmp.Fvz3lPF3bu/tern.F1Wck8/mise/conf.d/shells-tern
++ sh /tmp/tmp.Fvz3lPF3bu/tern.F1Wck8/mise/conf.d/shells-tern/unix-setup.sh /tmp/tmp.Fvz3lPF3bu/tern.F1Wck8/mise/conf.d/shells-tern/config /tmp/tmp.Fvz3lPF3bu/tern.F1Wck8/mise/conf.d/shells-tern/prototypes
+linked context-explorer-prototype 0.0.0 → /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-08-documentation/mise/conf.d/shells-tern/prototypes/context-explorer
+no daemon running; changes apply at next start
+linked worktree-sidebar-demo 0.7.0 → /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-08-documentation/mise/conf.d/shells-tern/prototypes/worktree-sidebar
+no daemon running; changes apply at next start
++ TERN_CONFIG_DIR=/tmp/tmp.Fvz3lPF3bu/tern.F1Wck8/mise/conf.d/shells-tern/config
++ tern plugin list
++ for plugin in worktree-sidebar-demo context-explorer-prototype
++ test -s /tmp/tmp.Fvz3lPF3bu/tern.F1Wck8/mise/conf.d/shells-tern/config/plugins/worktree-sidebar-demo.path
++ grep -F worktree-sidebar-demo /tmp/tmp.Fvz3lPF3bu/tern.F1Wck8/plugin-list.txt
+worktree-sidebar-demo 0.7.0 Worktree Sidebar — 2 blocks, 0 lenses, window  ready
++ for plugin in worktree-sidebar-demo context-explorer-prototype
++ test -s /tmp/tmp.Fvz3lPF3bu/tern.F1Wck8/mise/conf.d/shells-tern/config/plugins/context-explorer-prototype.path
++ grep -F context-explorer-prototype /tmp/tmp.Fvz3lPF3bu/tern.F1Wck8/plugin-list.txt
+context-explorer-prototype 0.0.0 Context Explorer Prototype — 1 blocks, 0 lenses, window  ready
+++ sha256sum /tmp/tmp.Fvz3lPF3bu/tern.F1Wck8/mise/conf.d/shells-tern/config/plugins/context-explorer-prototype.path /tmp/tmp.Fvz3lPF3bu/tern.F1Wck8/mise/conf.d/shells-tern/config/plugins/worktree-sidebar-demo.path
++ first=$'4e744fc2f53f06a73b72ad801db5e48b7a030528aa456c40feea6573eb28512a  /tmp/tmp.Fvz3lPF3bu/tern.F1Wck8/mise/conf.d/shells-tern/config/plugins/context-explorer-prototype.path\n8103f99a61afdd83c2bfe8d2bf10f13c300a1bcfc91012a8fe631ad0b5484ff6  /tmp/tmp.Fvz3lPF3bu/tern.F1Wck8/mise/conf.d/shells-tern/config/plugins/worktree-sidebar-demo.path'
++ sh /tmp/tmp.Fvz3lPF3bu/tern.F1Wck8/mise/conf.d/shells-tern/unix-setup.sh /tmp/tmp.Fvz3lPF3bu/tern.F1Wck8/mise/conf.d/shells-tern/config /tmp/tmp.Fvz3lPF3bu/tern.F1Wck8/mise/conf.d/shells-tern/prototypes
+linked context-explorer-prototype 0.0.0 → /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-08-documentation/mise/conf.d/shells-tern/prototypes/context-explorer
+no daemon running; changes apply at next start
+linked worktree-sidebar-demo 0.7.0 → /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-08-documentation/mise/conf.d/shells-tern/prototypes/worktree-sidebar
+no daemon running; changes apply at next start
+++ sha256sum /tmp/tmp.Fvz3lPF3bu/tern.F1Wck8/mise/conf.d/shells-tern/config/plugins/context-explorer-prototype.path /tmp/tmp.Fvz3lPF3bu/tern.F1Wck8/mise/conf.d/shells-tern/config/plugins/worktree-sidebar-demo.path
++ test $'4e744fc2f53f06a73b72ad801db5e48b7a030528aa456c40feea6573eb28512a  /tmp/tmp.Fvz3lPF3bu/tern.F1Wck8/mise/conf.d/shells-tern/config/plugins/context-explorer-prototype.path\n8103f99a61afdd83c2bfe8d2bf10f13c300a1bcfc91012a8fe631ad0b5484ff6  /tmp/tmp.Fvz3lPF3bu/tern.F1Wck8/mise/conf.d/shells-tern/config/plugins/worktree-sidebar-demo.path' = $'4e744fc2f53f06a73b72ad801db5e48b7a030528aa456c40feea6573eb28512a  /tmp/tmp.Fvz3lPF3bu/tern.F1Wck8/mise/conf.d/shells-tern/config/plugins/context-explorer-prototype.path\n8103f99a61afdd83c2bfe8d2bf10f13c300a1bcfc91012a8fe631ad0b5484ff6  /tmp/tmp.Fvz3lPF3bu/tern.F1Wck8/mise/conf.d/shells-tern/config/plugins/worktree-sidebar-demo.path'
++ test '!' -e /tmp/tmp.Fvz3lPF3bu/tern.F1Wck8/runtime/no-daemon.sock
++ printf 'Verified both links, repeated setup, no daemon.\n'
+Verified both links, repeated setup, no daemon.

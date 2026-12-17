@@ -46,3 +46,12 @@
 - **Browser gate:** [Live preview](../artifacts/evidence/start-0008/browser-checks.json) rendered affected pages at desktop and narrow widths. Generated navigation passed. Both inline Tern cross-links doubled the base and returned 404.
 
 **Open questions:** Authorize the website renderer and unrelated guide fixes before repeating production acceptance. See [verification limits](../artifacts/evidence/start-0008/limits.txt).
+
+
+## start-result-b96d1abd-5339-4bd1-b5db-aae08d161e4e
+
+- **Result:** [Implementation receipt](../events/start-result-b96d1abd-5339-4bd1-b5db-aae08d161e4e.yaml) — completed.
+- **Source:** `1cfa1a9af621b3fb9958afddb0e7f5c43f9c9859`, tree `31ef5d97f0540d14908df277c41300d5d5833a2a`.
+- **Files and checks:** [Immutable draft](../artifacts/snapshots/pr-draft-start-result-b96d1abd-5339-4bd1-b5db-aae08d161e4e.md).
+- **Prior attempt:** [Blocked implementation result](../events/start-result-f22fa324-6084-44d1-acf6-e07207c979a8.yaml).
+- **Open questions:** None for this phase.
