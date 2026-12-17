@@ -121,3 +121,8 @@ Product integrated by squash as e3851430fc280f9f0cc9b46251c3ad6778f8fc98 from ex
 Cleanup removed the resolved source, reconciliation workspace and all three integration candidates. Worktrunk refused the preserved original branch worktree-phase-delegation-07-entrypoints as not a prune candidate. It remains intact at2ce38ec4924bd3d130212d78b3182dfbd656cae5. Acceptance remains published; overall finish is FINISH_FAILED with cleanup pending. No guard bypass.
 
 Authoritative result: [finish-result-eab92016-5316-47e6-91e9-7749413adae7](../events/finish-result-eab92016-5316-47e6-91e9-7749413adae7.yaml). Checks and cleanup evidence: [run manifest](../artifacts/evidence/eab92016-5316-47e6-91e9-7749413adae7/files-manifest.json). Historical reviews and findings above remain source-bound and unchanged.
+
+
+## Final dispatcher acceptance
+
+[finish-complete-0032](../events/finish-complete-0032.yaml) records squash integration `e3851430fc280f9f0cc9b46251c3ad6778f8fc98`, verified non-force publication, completed ticket, and confirmed worker shutdown. All 256 scoped tests and typecheck passed on the actual integration. The resolved source and all integration candidates are removed. Only the preserved original checkout remains after Worktrunk refused normal pruning. Product acceptance remains complete. Cleanup remains pending.

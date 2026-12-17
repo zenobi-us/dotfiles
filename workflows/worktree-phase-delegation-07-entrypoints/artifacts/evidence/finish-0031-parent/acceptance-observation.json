@@ -1,0 +1,88 @@
+{
+  "observed_at": "2026-12-17T02:40:04.213Z",
+  "integration": {
+    "commit": "e3851430fc280f9f0cc9b46251c3ad6778f8fc98",
+    "tree": "1c0d13a89d54d3eca25851219230f35249cde07d",
+    "parents": [
+      "fe7d4cd5eaa6fac0b722aab489c856a4e84a5f75"
+    ],
+    "method": "squash",
+    "owning_verifier": {
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/developer/skills/git/worktree/scripts/integration.ts",
+        "verify",
+        "--input",
+        "workflows/worktree-phase-delegation-07-entrypoints/artifacts/snapshots/integration-plan-finish-0031.json",
+        "--commit",
+        "e3851430fc280f9f0cc9b46251c3ad6778f8fc98"
+      ],
+      "exit_code": 0,
+      "result": "valid:true"
+    },
+    "reachable_from_remote": "f1e45f47ee07437a5566781eba4460f3e593b99d",
+    "retained_reviewed_source_ref": "refs/worktree-reviews/cb2d8334511f4f63cd536da864db7e1c18c9155c"
+  },
+  "tracker": {
+    "canonical_ref": "tracker/tickets/worktree-phase-delegation-07-entrypoints.md",
+    "local_schema_check": "passed",
+    "remote_work_status": "completed"
+  },
+  "artifacts_verified": 56,
+  "candidate_checks": {
+    "test_count": 256,
+    "typecheck": "passed",
+    "source_commit": "e3851430fc280f9f0cc9b46251c3ad6778f8fc98",
+    "source_tree": "1c0d13a89d54d3eca25851219230f35249cde07d",
+    "all_source_bound_exit_codes_zero": true
+  },
+  "cleanup": [
+    {
+      "branch": "resolve/worktree-phase-delegation-07-entrypoints",
+      "removed": true,
+      "listed": false,
+      "path_exists": false
+    },
+    {
+      "branch": "worktree-phase-delegation-07-entrypoints",
+      "removed": false,
+      "listed": true,
+      "path_exists": true
+    },
+    {
+      "branch": "reconcile/worktree-phase-delegation-07-entrypoints-master",
+      "removed": true,
+      "listed": false,
+      "path_exists": false
+    },
+    {
+      "branch": "integration/8cfc22ad-8635-4a5d-8387-67e0adad95cf",
+      "removed": true,
+      "listed": false,
+      "path_exists": false
+    },
+    {
+      "branch": "integration/8d7f1e29-a2bd-4520-bb43-4ad86dd3098a",
+      "removed": true,
+      "listed": false,
+      "path_exists": false
+    },
+    {
+      "branch": "integration/d88e13da-14d1-47a8-b83a-a4eb05414ba1",
+      "removed": true,
+      "listed": false,
+      "path_exists": false
+    }
+  ],
+  "pending": [
+    {
+      "branch": "worktree-phase-delegation-07-entrypoints",
+      "commit": "2ce38ec4924bd3d130212d78b3182dfbd656cae5",
+      "path": null,
+      "reason": "not a Worktrunk prune candidate: unmerged, dirty, or younger than the age guard",
+      "worktree": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-07-entrypoints"
+    }
+  ],
+  "window_edit_sha256": "d7df2bc8e2bb425ccef4216088cae99f295509c143fcba03da1c35b7f38daacf",
+  "window_edit_hash_check": "passed",
+  "worker_shutdown": "confirmed"
+}

@@ -117,3 +117,12 @@ Candidate `cb2d8334511f4f63cd536da864db7e1c18c9155c`, tree `9ef6ba7705f3befa9796
 [Review acceptance](../events/review-resolved-complete-0030.yaml) accepts the fresh [SUCCESS review](../artifacts/reviews/review-review-resolved-0029.md). Standards has no findings. Spec has no findings. The independent reviewer passed 237 scoped tests and typecheck. All 27 result artifact hashes matched. [Resource addendum](../artifacts/evidence/review-resolved-0029-parent/resource-release-addendum.json) records automatic language-server release. All worker resources stopped. No process signal was necessary.
 
 The resolved source remains separate from master. The ticket remains claimed. The original source, resolved candidate, and master reconciliation checkouts remain available. The unrelated window.luau edit remains unchanged. A later finish operation must integrate the reviewed candidate and complete publication and cleanup.
+
+
+## Final finish dispatcher acceptance
+
+[finish-complete-0032](../events/finish-complete-0032.yaml) accepts published implementation and completed tracker state, with cleanup pending. Squash commit `e3851430fc280f9f0cc9b46251c3ad6778f8fc98`, tree `1c0d13a89d54d3eca25851219230f35249cde07d`, retains base parent `fe7d4cd5eaa6fac0b722aab489c856a4e84a5f75`. All 256 scoped tests, agent-core typecheck, and normal pre-merge hooks passed on that actual integration commit.
+
+The dispatcher independently checked the integration mapping, remote reachability, published completed ticket, all 56 artifact hashes, and the retained source ref. The resolved source, reconciliation checkout, and all three integration candidates are absent. Worktrunk refused the preserved original branch `worktree-phase-delegation-07-entrypoints` at `2ce38ec4924bd3d130212d78b3182dfbd656cae5`. Its checkout remains intact. No guard was bypassed.
+
+The dispatcher confirmed finish-worker shutdown and acknowledged delivery. [Parent evidence](../artifacts/evidence/finish-0031-parent/acceptance-observation.json) records the observations. Remaining work concerns only the preserved original resource disposition. Do not repeat integration, product publication, or ticket completion.
