@@ -126,3 +126,10 @@ The resolved source remains separate from master. The ticket remains claimed. Th
 The dispatcher independently checked the integration mapping, remote reachability, published completed ticket, all 56 artifact hashes, and the retained source ref. The resolved source, reconciliation checkout, and all three integration candidates are absent. Worktrunk refused the preserved original branch `worktree-phase-delegation-07-entrypoints` at `2ce38ec4924bd3d130212d78b3182dfbd656cae5`. Its checkout remains intact. No guard was bypassed.
 
 The dispatcher confirmed finish-worker shutdown and acknowledged delivery. [Parent evidence](../artifacts/evidence/finish-0031-parent/acceptance-observation.json) records the observations. Remaining work concerns only the preserved original resource disposition. Do not repeat integration, product publication, or ticket completion.
+
+
+## Original checkout removed; receipt publication blocked
+
+The operator requested original checkout removal. Worktrunk removed `/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-07-entrypoints` with `--no-delete-branch`. The branch `worktree-phase-delegation-07-entrypoints` remains at `2ce38ec4924bd3d130212d78b3182dfbd656cae5`. The dispatcher independently checked path absence, registration absence, and branch retention.
+
+The owning writer rejected older original-source finish receipts after removal. No new checkpoint, final result, or parent completion was published. No immutable receipt changed, and no typed-result acknowledgement occurred. [Removal and publication evidence](../artifacts/evidence/original-cleanup-0034-parent/operation-and-publication-observation.json) records the exact operation and blocker. Worker shutdown is confirmed. Existing product integration and completed tracker state remain unchanged.

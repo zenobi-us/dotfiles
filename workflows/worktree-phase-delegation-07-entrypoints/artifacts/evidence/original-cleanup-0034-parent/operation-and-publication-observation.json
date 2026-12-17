@@ -1,0 +1,50 @@
+{
+  "observed_at": "2026-12-17T03:03:35.847Z",
+  "target": {
+    "path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-07-entrypoints",
+    "branch": "worktree-phase-delegation-07-entrypoints",
+    "expected_commit": "2ce38ec4924bd3d130212d78b3182dfbd656cae5"
+  },
+  "operation": "Explicit original checkout removal with branch retention",
+  "command": {
+    "argv": [
+      "wt",
+      "-C",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "remove",
+      "--no-delete-branch",
+      "--foreground",
+      "--format=json",
+      "worktree-phase-delegation-07-entrypoints"
+    ],
+    "exit_code": 0,
+    "branch_outcome": "not_attempted"
+  },
+  "independent_observations": {
+    "path_absent": true,
+    "worktree_registration_absent": true,
+    "branch_retained_at": "2ce38ec4924bd3d130212d78b3182dfbd656cae5",
+    "worker_shutdown": "confirmed"
+  },
+  "writer_failure": {
+    "error_code": "invalid_phase_evidence",
+    "historical_receipts": [
+      "finish-result-2c892c24-5f35-4424-b746-8fa2ba16c9ae",
+      "finish-result-7596f061-7993-4b45-ae02-802857c16f5a"
+    ],
+    "reason": "The owning laterRemovalRecorded validator requires exact original-source envelope identity. The approved cleanup retained the required current reviewed-source envelope and removed a separately recorded retired original checkout. Older source-bound finish results now reject publication.",
+    "source_edits_authorized": false,
+    "new_checkpoint_written": false,
+    "typed_result_written": false,
+    "transport_acknowledged": false,
+    "parent_phase_complete_written": false
+  },
+  "workflow_effects": {
+    "existing_product_integration": "e3851430fc280f9f0cc9b46251c3ad6778f8fc98",
+    "product_and_tracker_previously_published": true,
+    "immutable_receipts_unchanged": true,
+    "worktree_mutation_not_repeated": true
+  },
+  "evidence_commit": "7730f243607e820afdacc7ae0b1a5f19b15703f5",
+  "source_evidence_ref": "workflows/worktree-phase-delegation-07-entrypoints/artifacts/evidence/95653a23-97bf-41f9-a2e7-1e37c6be0dfc/original-checkout-remove-command.json"
+}

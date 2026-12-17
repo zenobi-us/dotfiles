@@ -126,3 +126,8 @@ Authoritative result: [finish-result-eab92016-5316-47e6-91e9-7749413adae7](../ev
 ## Final dispatcher acceptance
 
 [finish-complete-0032](../events/finish-complete-0032.yaml) records squash integration `e3851430fc280f9f0cc9b46251c3ad6778f8fc98`, verified non-force publication, completed ticket, and confirmed worker shutdown. All 256 scoped tests and typecheck passed on the actual integration. The resolved source and all integration candidates are removed. Only the preserved original checkout remains after Worktrunk refused normal pruning. Product acceptance remains complete. Cleanup remains pending.
+
+
+## Original checkout removal
+
+The original checkout is absent. Its branch and commits remain intact. [Verified operation evidence](../artifacts/evidence/original-cleanup-0034-parent/operation-and-publication-observation.json) records removal and worker shutdown. Workflow receipt publication remains blocked by the owning historical-source validator. No final receipt was fabricated, and the earlier published implementation and completed ticket remain accepted.

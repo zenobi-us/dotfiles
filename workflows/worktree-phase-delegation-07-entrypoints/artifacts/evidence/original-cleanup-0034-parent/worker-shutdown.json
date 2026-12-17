@@ -1,0 +1,35 @@
+{
+  "schemaVersion": "muxer-resources/v2",
+  "runId": "95653a23-97bf-41f9-a2e7-1e37c6be0dfc",
+  "observedAt": "2026-12-17T03:01:59.212Z",
+  "processes": [
+    {
+      "pid": 343645,
+      "bootId": "d7aea178-e01e-43fc-8aa3-d8792083de79",
+      "startTicks": "54500712",
+      "command": "bun",
+      "parentPid": 5407,
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "state": "stopped"
+    },
+    {
+      "pid": 344364,
+      "bootId": "d7aea178-e01e-43fc-8aa3-d8792083de79",
+      "startTicks": "54500812",
+      "command": "omp",
+      "parentPid": 343645,
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "state": "stopped"
+    },
+    {
+      "pid": 362177,
+      "bootId": "d7aea178-e01e-43fc-8aa3-d8792083de79",
+      "startTicks": "54515614",
+      "command": "omp",
+      "parentPid": 344364,
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "state": "stopped"
+    }
+  ],
+  "shutdown": "confirmed"
+}
