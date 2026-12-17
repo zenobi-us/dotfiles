@@ -19,9 +19,11 @@ Implement the work described by the user in the spec or tickets.
 
 Use /tdd where possible, at pre-agreed seams.
 
-Run typechecking regularly, single test files regularly, and the full test suite once at the end.
+After the final edit, run the scoped checks for the changed behavior and its callers. Preserve each acceptance case. Do not run the whole repository suite when focused checks cover the change.
 
-Once done, use /code-review to review the committed, staged, and unstaged changes. The review MUST include the worktree when the implementation is not committed yet.
+Once done, use `code-review` for implementation-local review of committed, staged, and unstaged changes. Include the worktree when implementation is not committed. Pass `--local` to its verified reviewer preparation command and use the designated context checkout. Both axes must use the resolved review model. If nested selected-model delegation is unsupported, preserve the source and report the exact blocker.
+
+Implementation-local review does not create an independent worktree review verdict. Keep its evidence in the implementation artifacts. After implementation completes, a fresh authorized review worker must inspect the exact committed source. That phase writes one source-bound review artifact and one phase verdict. Only that independent review can authorize fix or integration.
 
 Before implementation, use the `reading-and-writing-tickets` skill to resolve the ticket, read its requirements and blockers, claim it, and run any configured local tracker preflight.
 

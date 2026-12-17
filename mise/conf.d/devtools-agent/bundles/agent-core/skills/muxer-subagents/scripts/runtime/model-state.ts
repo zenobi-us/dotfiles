@@ -27,9 +27,8 @@ export interface Capabilities {
   lifecycleProbe: boolean;
   scope: string;
 }
-// Oldest verified host version per agent. Newer versions pass: hosts update
-// themselves, and an exact pin breaks the SessionStart hook on each update.
-const minimumVersions: Record<Agent, string> = { omp: "19.4.9", pi: "0.83.0", claude: "2.1.294", codex: "0.72.0", zot: "0.4.20" };
+// OMP uses inspected exact releases. Other hosts retain their verified version floor.
+const minimumVersions: Record<Exclude<Agent, "omp">, string> = { pi: "0.83.0", claude: "2.1.294", codex: "0.72.0", zot: "0.4.20" };
 
 function versionCore(version: string): number[] | undefined {
   const match = /^(\d+)\.(\d+)\.(\d+)(?:-[0-9A-Za-z.-]+)?$/.exec(version);
@@ -37,6 +36,7 @@ function versionCore(version: string): number[] | undefined {
 }
 
 function isVerifiedVersion(agent: Agent, version: string): boolean {
+  if (agent === "omp") return version === "19.4.9" || version === "19.7.0";
   const actual = versionCore(version);
   const minimum = versionCore(minimumVersions[agent])!;
   if (!actual) return false;

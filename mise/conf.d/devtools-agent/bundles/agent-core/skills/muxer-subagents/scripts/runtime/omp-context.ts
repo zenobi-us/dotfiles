@@ -1,4 +1,4 @@
-// OMP 19.4.9 has no model-select hook. Its public session journal retains
+// The inspected OMP versions have no model-select hook. Their public journal retains
 // explicit selections, including roundtrips between tool boundaries.
 import type { ExtensionContext } from "@oh-my-pi/pi-coding-agent";
 import type { LiveContext } from "./live.ts";

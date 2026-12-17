@@ -4,7 +4,9 @@ import { dirname } from "node:path";
 import { resolveSharedContext } from "../../../../../agent-core/skills/shared-context/scripts/shared-context/lib";
 import { loadExplorerAdrs, loadExplorerSnapshot, loadTicketWorkflow } from "./workflow";
 import type { Exec, SharedAgentContext } from "../../../../../agent-core/skills/shared-context/scripts/shared-context/lib";
-import type { SessionRequest } from "./session-actions";
+import { isWorktreeAction, type SessionRequest } from "./session-actions";
+import { preparePhaseConfirmation, resolveCoordinatorContext } from "./entrypoint-policy";
+import type { ModelState } from "../../../../../agent-core/skills/muxer-subagents/scripts/runtime/model-state";
 import type { TrackerSnapshot } from "../../../../../matt-pocock/skills/reading-and-writing-tickets/scripts/model";
 
 export interface PreparedSessionRequest {
@@ -13,9 +15,10 @@ export interface PreparedSessionRequest {
 }
 
 /** Re-read routes, record content, blockers and (only for transitions) live workflow observations. */
-export async function prepareSessionRequest(context: SharedAgentContext, exec: Exec, request: SessionRequest): Promise<PreparedSessionRequest> {
-  const current = await resolveSharedContext(exec, context.repositoryRoot, context.candidateSharedRoot ? dirname(context.candidateSharedRoot) : undefined);
-  if (!current || current.error) throw new Error(current?.error ?? "The selected project context is unavailable.");
+export async function prepareSessionRequest(context: SharedAgentContext, exec: Exec, request: SessionRequest, capture?: () => Promise<ModelState>): Promise<PreparedSessionRequest> {
+  const project = await resolveSharedContext(exec, context.repositoryRoot, context.candidateSharedRoot ? dirname(context.candidateSharedRoot) : undefined);
+  if (!project || project.error) throw new Error(project?.error ?? "The selected project context is unavailable.");
+  const current = isWorktreeAction(request.action) ? await resolveCoordinatorContext(project, exec) : project;
   if (current.slug !== context.slug || current.canonicalOrigin !== context.canonicalOrigin) throw new Error("The selected project identity changed. Reload the explorer.");
   if (current.checkoutAvailable === false) throw new Error("No usable checkout. Open this project from a checkout to run actions.");
   let refreshed: SessionRequest;
@@ -49,7 +52,12 @@ export async function prepareSessionRequest(context: SharedAgentContext, exec: E
       refreshed = { ...request, target: { kind: "initiative", initiative }, snapshot, workflow: undefined };
     }
   }
-  const verifiedContext = await resolveSharedContext(exec, context.repositoryRoot, context.candidateSharedRoot ? dirname(context.candidateSharedRoot) : undefined);
+  if (isWorktreeAction(refreshed.action)) {
+    if (!capture) throw new Error("Phase actions require live caller model capture");
+    refreshed.confirmation = await preparePhaseConfirmation(current, exec, refreshed.action, await capture());
+  }
+  const observedContext = await resolveSharedContext(exec, context.repositoryRoot, context.candidateSharedRoot ? dirname(context.candidateSharedRoot) : undefined);
+  const verifiedContext = observedContext && isWorktreeAction(refreshed.action) ? await resolveCoordinatorContext(observedContext, exec) : observedContext;
   const key = sessionRequestKey(current, refreshed);
   if (!verifiedContext || verifiedContext.error || sessionRequestKey(verifiedContext, refreshed) !== key) throw new Error("Project routes changed while preparing the action. Reload the explorer.");
   return { request: refreshed, key };
@@ -68,6 +76,7 @@ export function sessionRequestKey(context: SharedAgentContext, request: SessionR
     },
     action: request.action, prompt: request.prompt, target: request.target,
     backend: request.snapshot.backend, tickets: inputs,
+    confirmation: request.confirmation,
     workflow: ["start", "review", "fix", "finish", "submit"].includes(request.action) ? request.workflow : undefined,
   }))).digest("hex");
 }

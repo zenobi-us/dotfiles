@@ -78,10 +78,10 @@ describe("fresh-session boundaries", () => {
           deliver(text);
         },
       } as unknown as ExtensionAPI;
-      expect(await launchExplorerSession(pi, ctx, request("start"))).toBe(true);
+      expect(await launchExplorerSession(pi, ctx, request("ask-matt"))).toBe(true);
       expect(messages).toEqual([{
         session: "new",
-        text: expect.stringContaining('/skill:worktree start'),
+        text: expect.stringContaining('/skill:ask-matt'),
       }]);
       expect(messages[0].text).toContain(ticket.ref);
       expect(messages[0].text).toContain("Assess the remaining design questions.");
@@ -99,11 +99,11 @@ describe("fresh-session boundaries", () => {
       getCommands: () => commands,
       sendUserMessage: () => { throw cause; },
     } as unknown as ExtensionAPI;
-    await expect(launchExplorerSession(pi, ctx, request("start"))).rejects.toMatchObject({
+    await expect(launchExplorerSession(pi, ctx, request("ask-matt"))).rejects.toMatchObject({
       cause,
     });
     ctx.newSession = async () => { throw cause; };
-    await expect(launchExplorerSession(pi, ctx, request("start"))).rejects.toMatchObject({
+    await expect(launchExplorerSession(pi, ctx, request("ask-matt"))).rejects.toMatchObject({
       cause,
     });
   });
@@ -118,7 +118,7 @@ describe("fresh-session boundaries", () => {
       getCommands: () => commands,
       sendUserMessage: () => { throw new Error("Cancellation must not submit a prompt."); },
     } as unknown as ExtensionAPI;
-    expect(await launchExplorerSession(pi, ctx, request("start"))).toBe(false);
+    expect(await launchExplorerSession(pi, ctx, request("ask-matt"))).toBe(false);
     expect(editor).toBe("unsent user draft");
   });
 });

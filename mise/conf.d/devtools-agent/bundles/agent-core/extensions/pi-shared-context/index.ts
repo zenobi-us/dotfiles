@@ -2,14 +2,15 @@ import { promises as fs, type Dirent } from "node:fs";
 import path from "node:path";
 import type { ExtensionAPI, ExtensionCommandContext } from "@earendil-works/pi-coding-agent";
 import type { Theme } from "@earendil-works/pi-coding-agent";
-import { matchesKey, truncateToWidth, visibleWidth, wrapTextWithAnsi, type AutocompleteItem } from "@earendil-works/pi-tui";
+import { matchesKey, truncateToWidth, visibleWidth, wrapTextWithAnsi, viewport, overlayOptions, type AutocompleteItem } from "./host";
 import { buildSharedContextReport, initializeContextForCwd } from "../../skills/shared-context/scripts/shared-context/api";
 import { listSharedContexts, renderSharedContext, resolveSharedContext, resolveStoredContext } from "../../skills/shared-context/scripts/shared-context/lib";
 import { GraphExplorer } from "./explorer";
 import type { ExplorerNavigation, ExplorerResult } from "./explorer";
-import { actionChoices, buildSessionPrompt } from "../../../developer/skills/git/worktree/scripts/session-actions";
+import { actionChoices, buildSessionPrompt, isWorktreeAction } from "../../../developer/skills/git/worktree/scripts/session-actions";
 import { launchExplorerSession } from "./actions";
 import { confirmSessionRequest, prepareSessionRequest } from "../../../developer/skills/git/worktree/scripts/session-preparation";
+import { requestRuntimeProbe } from "../../skills/muxer-subagents/scripts/runtime/extension-probe";
 import type { Exec, SharedAgentContext } from "../../skills/shared-context/scripts/shared-context/lib";
 import type { SessionRequest } from "../../../developer/skills/git/worktree/scripts/session-actions";
 import { safeTerminalText } from "./terminal-text";
@@ -457,7 +458,7 @@ export async function openGraphContext(pi: ExtensionAPI, ctx: ExtensionCommandCo
   const sharedContextBase = context.candidateSharedRoot ? path.dirname(context.candidateSharedRoot) : undefined;
   while (true) {
     const result = await ctx.ui.custom<ExplorerResult>((tui, theme, _keybindings, done) => {
-      const height = () => Math.max(5, Math.floor(tui.terminal.rows * 0.9) - 3);
+      const height = () => Math.max(5, Math.floor(viewport(tui).rows * 0.9) - 3);
       let modal: SharedContextModal;
       const currentContext = context;
       const current: ProjectEntry = {
@@ -529,14 +530,14 @@ export async function openGraphContext(pi: ExtensionAPI, ctx: ExtensionCommandCo
         invalidate: () => { },
         dispose: () => modal.dispose(),
       };
-    }, { overlay: true, overlayOptions: { anchor: "center", width: "95%", maxHeight: "95%" } });
+    }, overlayOptions("95%", "95%"));
     if (!result) return;
     navigation = result.navigation;
     if (result.kind === "files") continue;
     let request: SessionRequest = result.request;
     const prompt = await ctx.ui.input(
       request.action === "ask-matt" ? "Ask Matt: what should this chat help with?" : "Additional prompt (optional)",
-      "The next chat will receive the selected record and durable receipt references.",
+      isWorktreeAction(request.action) ? "The current chat will coordinate a separate policy-controlled phase worker." : "The next chat will receive the selected record and durable receipt references.",
     );
     if (prompt === undefined) continue;
     if (request.action === "ask-matt" && !prompt.trim()) {
@@ -546,14 +547,14 @@ export async function openGraphContext(pi: ExtensionAPI, ctx: ExtensionCommandCo
     request = { ...request, prompt: prompt.trim() };
     try {
       const confirmed = await confirmSessionRequest(
-        () => prepareSessionRequest(context, exec, request),
+        () => prepareSessionRequest(context, exec, request, () => requestRuntimeProbe(pi.events, ctx.sessionManager.getSessionId())),
         async prepared => {
           const current = prepared.request;
           const choice = actionChoices(current.target, current.snapshot, current.workflow, pi.getCommands()).find(choice => choice.action === current.action);
           if (!choice || choice.disabledReason) throw new Error(choice?.disabledReason ?? "The selected action is no longer available.");
           return ctx.ui.confirm(
-            "Send this prompt in a fresh chat?",
-            safeTerminalText(`${buildSessionPrompt(current)}\n\nConfirm to open a NEW chat and send this prompt immediately. Saved sessions remain available in /resume.`, true),
+            isWorktreeAction(current.action) ? "Dispatch this phase from the current coordinator?" : "Send this prompt in a fresh chat?",
+            safeTerminalText(`${buildSessionPrompt(current)}\n\n${isWorktreeAction(current.action) ? `Worker model: ${JSON.stringify(current.confirmation?.policy.selection)}. Policy: ${current.confirmation?.config.ref} (${current.confirmation?.config.sha256 ?? "absent; inherit"}). Keep this chat and its selected model. The worktree dispatcher must launch a separate verified phase worker.` : "Confirm to open a NEW chat and send this prompt immediately. Saved sessions remain available in /resume."}`, true),
           );
         },
         () => ctx.waitForIdle(),
@@ -628,12 +629,12 @@ export default function sharedContextBrowser(pi: ExtensionAPI): void {
       const readiness = await readContextReadiness(context);
       if (!readiness.routesConfigured || !readiness.storesReady) {
         const initialContext = context;
-        const overlayOptions = { anchor: "center", width: "95%", maxHeight: "95%", fullscreen: true, mouseTracking: true } as const;
+        const options = overlayOptions("95%", "95%", true);
         const ready = await ctx.ui.custom<boolean>((tui, theme, _keybindings, done) => {
           return new ContextOnboarding({
             context: initialContext, readiness, theme,
-            height: () => Math.max(1, Math.floor(tui.terminal.rows * 0.9)),
-            viewport: () => ({ columns: tui.terminal.columns, rows: tui.terminal.rows }),
+            height: () => Math.max(1, Math.floor(viewport(tui).rows * 0.9)),
+            viewport: () => viewport(tui),
             requestRender: () => tui.requestRender(),
             done,
             run: async (action, store) => {
@@ -652,7 +653,7 @@ export default function sharedContextBrowser(pi: ExtensionAPI): void {
               }
             },
           });
-        }, { overlay: true, overlayOptions });
+        }, options);
         if (!ready) return;
       }
       await openGraphContext(pi, ctx, context, run, tab);
@@ -752,7 +753,7 @@ export default function sharedContextBrowser(pi: ExtensionAPI): void {
           await ctx.ui.custom<void>((_tui, theme, _keybindings, done) => {
             const modal = new ReportModal(report, theme, done);
             return { render: (width: number) => modal.render(width), handleInput: (data: string) => modal.handleInput(data), invalidate: () => { } };
-          }, { overlay: true, overlayOptions: { anchor: "center", width: "80%", maxHeight: "80%" } });
+          }, overlayOptions("80%", "80%"));
           return;
         }
         if (subcommand === "init") {

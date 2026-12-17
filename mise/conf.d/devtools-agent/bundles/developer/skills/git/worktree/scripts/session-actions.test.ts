@@ -91,12 +91,15 @@ describe("worktree recovery actions", () => {
 
 });
 
-test("worktree handoffs contain only the action and canonical reference, regardless of workflow size", () => {
+test("worktree handoffs keep canonical selection and dispatcher requirements, regardless of workflow size", () => {
   const state = workflow([receipt(1, "implementation", { body: "Private workflow data".repeat(15000) })]);
   state.inspection!.worktrees = [{ path: "/worktrees/GH-42", marker: "Large inspection data".repeat(15000) }];
   for (const action of ["start", "review", "fix", "finish", "submit"] as const) {
     const handoff = buildSessionPrompt({ ...request(action, state), prompt: "" });
-    expect(handoff).toBe(`/skill:worktree ${action} ${JSON.stringify(ticket.ref)}`);
+    expect(handoff).toStartWith(`/skill:worktree ${action} ${JSON.stringify(ticket.ref)}`);
+    expect(handoff).toContain("fresh authorized worker through dispatch.ts launch");
+    expect(handoff).not.toContain("Private workflow data");
+    expect(handoff).not.toContain("Large inspection data");
   }
 });
 

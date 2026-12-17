@@ -27,10 +27,7 @@ Before resolving workflow artifacts, follow
 `docs/` and `specs/`, and Git history remain repository-root relative.
 `docs/agents/`, `tracker/`, and `workflows/` use the active alignment root.
 
-The issue tracker should have been provided to you. Run
-`/setup-matt-pocock-skills` if `docs/agents/issue-tracker.md` is missing. Use
-`/reading-and-writing-tickets` for ticket reads, issue-reference resolution,
-tracker paths, and review comments.
+Use `reading-and-writing-tickets` for ticket reads, issue-reference resolution, tracker paths, and review comments. If required tracker configuration is missing, report the missing path. Do not create setup scaffolding.
 
 ## Process
 
@@ -78,7 +75,17 @@ Each smell reads *what it is* → *how to fix*; match it against the diff:
 
 ### 4. Spawn both sub-agents in parallel
 
-Send a single message with two `Agent` tool calls. Use the `general-purpose` subagent for both.
+Use the verified `muxer-subagents` launch path for both axes. Read its model-runtime reference and resolved muxer and agent contracts first.
+
+Before launch, probe the caller's exact live runtime identity. In a released worker, read the accepted release for `sessionMetadata().runId` through `runtime/selection.ts`. Use only its agent, version, session, and instance. Probe that activation at the released revision. A generic runtime tag can name a different activation.
+
+Run this skill's absolute `scripts/prepare-review.ts` with `--repository <designated-context-checkout> --runtime '<exact-live-owner-json>' --output <unique-selection-file>`. For implementation-local review, also pass `--local`. An independent review worker inherits its already verified review model. Local and standalone review resolve review policy from the designated context checkout. Neither uses agent startup defaults.
+
+Pass that selection file explicitly as `--selection-file` to both `muxer-subagents` router launches. Allocate two fresh reviewers, Standards and Spec, with separate caller-approved report targets. Keep each report as prose in the caller's result contract. Never reuse the phase result target for an axis. Verify both released reviewer models before accepting their reports. Generic launch without selection, native default-based subagents, and model fallback are not supported alternatives.
+
+Preserve the five-active-child limit and maximum depth of two. Reserve two available direct-child slots before launching both axes. If depth, capacity, or verified selection is unsupported, report the exact blocker and preserve the source. Do not silently change models or run an axis in the caller.
+
+Wait, validate, acknowledge, observe owned resources, and close each reviewer through the muxer contract. These reviewers do not execute worktree phases or launch another phase worker.
 
 **Standards sub-agent prompt** — include:
 

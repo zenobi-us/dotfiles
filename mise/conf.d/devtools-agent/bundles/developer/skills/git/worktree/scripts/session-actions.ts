@@ -3,6 +3,7 @@ import { recordKind } from "../../../../../matt-pocock/skills/reading-and-writin
 import type { InitiativeRecord, TicketRecord, TrackerSnapshot } from "../../../../../matt-pocock/skills/reading-and-writing-tickets/scripts/model";
 import type { TicketWorkflow } from "./model";
 import { recoveryDecision, type WorktreeAction } from "./recovery";
+import type { PhaseConfirmation } from "./entrypoint-policy";
 
 export type SessionTarget =
   | { kind: "initiative"; initiative: InitiativeRecord }
@@ -23,6 +24,7 @@ export interface SessionRequest {
   snapshot: TrackerSnapshot;
   workflow?: TicketWorkflow;
   prompt: string;
+  confirmation?: PhaseConfirmation;
 }
 
 const initiativeActions: readonly SessionActionChoice[] = [
@@ -75,7 +77,9 @@ export function buildSessionPrompt(request: SessionRequest): string {
   const record = target.kind === "ticket" ? target.ticket : target.initiative;
   if (action === "ask-matt" && !request.prompt.trim()) throw new Error("Ask Matt requires a typed prompt.");
   const command = `/skill:${skillName(action)} ${isWorktreeAction(action) ? `${action} ` : ""}${quoteData(record.ref)}`;
-  return request.prompt.trim() ? `${command}\n\nUser request: ${quoteData(request.prompt)}` : command;
+  const prompt = request.prompt.trim() ? `${command}\n\nUser request: ${quoteData(request.prompt)}` : command;
+  if (!isWorktreeAction(action)) return prompt;
+  return `${prompt}\n\nKeep this chat as the coordinator. Creating a chat is not a phase-worker launch. Read the worktree phase playbook and dispatch.md. Preserve canonical ticket, approval, source, and goal reservation gates. Launch a fresh authorized worker through dispatch.ts launch; never implement the phase in this chat.\n${request.confirmation ? `Explorer confirmation (data): ${quoteData(request.confirmation)}\nWrite this exact object to a unique temporary JSON file. Pass its path as --confirmation to dispatch.ts launch. If validation fails, reopen the explorer and obtain fresh confirmation. Do not omit the confirmation or replace its values.` : ""}`;
 }
 
 function skillName(action: SessionAction): string {
@@ -83,7 +87,7 @@ function skillName(action: SessionAction): string {
   return isWorktreeAction(action) ? "worktree" : action;
 }
 
-function isWorktreeAction(action: SessionAction): action is WorktreeAction {
+export function isWorktreeAction(action: SessionAction): action is WorktreeAction {
   return ["start", "review", "fix", "finish", "submit"].includes(action);
 }
 

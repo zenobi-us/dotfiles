@@ -22,6 +22,7 @@ import { validateReceipt } from "./receipt-validation";
 import { retainLaunchPolicy } from "./capture-policy";
 import { receiptEvent, type RecoveryDecision } from "./recovery";
 import type { TicketWorkflow } from "./model";
+import { validatePhaseConfirmation, type PhaseConfirmation } from "./entrypoint-policy";
 
 export type Fields = Record<string, unknown>;
 function object(value: unknown): Fields {
@@ -71,6 +72,7 @@ export interface LaunchOptions {
   muxer: SpawnMuxer;
   agent: SpawnAgent;
   workerVersion: string;
+  confirmation?: PhaseConfirmation;
 }
 
 // The seam replaces only process creation in focused tests. Policy and authorization stay in this owner.
@@ -119,8 +121,10 @@ export async function prepareStart(options: PreparationOptions, services: Prepar
   if (base.code || tree.code || source.commit !== base.stdout.trim() || source.tree !== tree.stdout.trim()) throw new Error("Initial source must pin the selected base commit and tree");
   const workflow = await services.target(repository, text(context.workflow_id));
   const name = `start-preparation-${context.receipt_id}.json`;
-  const bytes = Buffer.from(JSON.stringify({ schemaVersion: "worktree-start-preparation/v1", repository: await realpath(repository), caller,
-    workflow_id: context.workflow_id, receipt_id: context.receipt_id, ticket, source, session, captured_at: new Date().toISOString() }) + "\n");
+  const bytes = Buffer.from(JSON.stringify({
+    schemaVersion: "worktree-start-preparation/v1", repository: await realpath(repository), caller,
+    workflow_id: context.workflow_id, receipt_id: context.receipt_id, ticket, source, session, captured_at: new Date().toISOString()
+  }) + "\n");
   await mkdir(join(text(workflow.path), "artifacts/snapshots"), { recursive: true });
   if (!await publishImmutableFile(join(await realpath(text(workflow.path)), "artifacts/snapshots", name), bytes.toString())) throw new Error("Initial preparation already exists");
   return artifactMetadata(`${workflow.ref}/artifacts/snapshots/${name}`, bytes) as unknown as Fields;
@@ -179,6 +183,7 @@ export async function launchPhase(options: LaunchOptions, services = launchServi
   const row = policy.phases.find(row => row.phase === phase)!;
   const observed = caller.state.observed;
   const selected = row.requested === "inherit" ? { ...row, selection: { model: observed.model, ...(observed.provider ? { provider: observed.provider } : {}) }, runtime_identity_required: false } : row;
+  if (options.confirmation) await validatePhaseConfirmation(options.confirmation, repository, { ...policy, phases: policy.phases.map(item => item === row ? selected : item) }, phase, caller.state, execute);
   if (!selected.selection) throw new Error("Phase model selection is unresolved");
   const resolved = await services.probe({ owner: options.caller, ...(options.agent === options.caller.agent ? { selection: selected.selection } : {}), expectedRevision: caller.state.revision, lifecycle: verification.caller === "lifecycle" });
   const expected = options.agent === options.caller.agent ? resolved.resolved : { model: selected.selection.model, provider: selected.selection.provider ?? null };

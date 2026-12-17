@@ -1,14 +1,22 @@
 // Subprocess native-API fixture. This is not provider-backed runtime evidence.
 import { mock } from "bun:test";
 import { randomUUID } from "node:crypto";
+import { EventEmitter } from "node:events";
 import { watch } from "node:fs";
 import { publishFixture } from "./fixture-output.ts";
 import { readFile } from "node:fs/promises";
 const agent = process.env.FIXTURE_AGENT ?? "omp";
-mock.module("@oh-my-pi/pi-coding-agent", () => ({ VERSION: "19.4.9" }));
+mock.module("@oh-my-pi/pi-coding-agent", () => ({ VERSION: process.env.FIXTURE_OMP_VERSION ?? "19.4.9" }));
 mock.module("@earendil-works/pi-coding-agent", () => ({ VERSION: "0.83.0" }));
 const handlers = new Map<string, Array<(event: unknown, ctx: unknown) => Promise<unknown>>>();
-const api = { events: { emit() {} }, on(name: string, handler: (event: unknown, ctx: unknown) => Promise<unknown>) { handlers.set(name, [...(handlers.get(name) ?? []), handler]); } };
+const bus = new EventEmitter();
+const api = {
+  events: {
+    emit: (name: string, data: unknown) => { bus.emit(name, data); },
+    on: (name: string, handler: (data: unknown) => void) => { bus.on(name, handler); return () => { bus.off(name, handler); }; },
+  },
+  on(name: string, handler: (event: unknown, ctx: unknown) => Promise<unknown>) { handlers.set(name, [...(handlers.get(name) ?? []), handler]); },
+};
 const argv = process.argv.slice(2);
 let model = { provider: argv[argv.indexOf("--provider") + 1], id: argv[argv.indexOf("--model") + 1] };
 if (model.id === "@native") model = { provider: "provider's id", id: "model with 'quotes'" };

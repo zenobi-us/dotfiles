@@ -1,4 +1,4 @@
-import { stripTerminalSequences } from "@earendil-works/pi-tui";
+import { stripTerminalSequences } from "./host";
 
 // Only trusted theme styling may emit terminal controls.
 export function safeTerminalText(value: string, multiline = false): string {

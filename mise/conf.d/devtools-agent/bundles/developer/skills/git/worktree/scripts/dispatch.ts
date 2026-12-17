@@ -31,9 +31,10 @@ const launchCmd = new Crust("launch").flags({
   muxer: { type: "string", required: true },
   agent: { type: "string", required: true },
   "worker-version": { type: "string", required: true },
+  confirmation: { type: "string" },
 }).run(async ({ flags }) => report(async () => {
   if (!["tern", "herdr-app", "herdr", "tmux", "zellij"].includes(flags.muxer) || !["omp", "pi", "claude", "codex", "zot"].includes(flags.agent)) throw new Error("Unsupported muxer or agent");
-  return launchPhase({ repository: flags.repository, context: await Bun.file(flags["phase-context"]).json(), outcome: await Bun.file(flags.input).json(), handoff: await Bun.file(flags.handoff).text(), caller: runtime(flags.caller), muxer: flags.muxer as SpawnMuxer, agent: flags.agent as SpawnAgent, workerVersion: flags["worker-version"] });
+  return launchPhase({ repository: flags.repository, context: await Bun.file(flags["phase-context"]).json(), outcome: await Bun.file(flags.input).json(), handoff: await Bun.file(flags.handoff).text(), caller: runtime(flags.caller), muxer: flags.muxer as SpawnMuxer, agent: flags.agent as SpawnAgent, workerVersion: flags["worker-version"], ...(flags.confirmation ? { confirmation: await Bun.file(flags.confirmation).json() } : {}) });
 }));
 const workerCmd = new Crust("worker").flags({
   repository: { type: "string", required: true }, id: { type: "string", required: true }, start: { type: "string", required: true }, phase: { type: "string", required: true }, runtime: { type: "string", required: true },

@@ -1,7 +1,7 @@
 import { stat } from "node:fs/promises";
 import path from "node:path";
 import type { Theme } from "@earendil-works/pi-coding-agent";
-import { matchesKey, truncateToWidth, visibleWidth, wrapTextWithAnsi, type TuiMouseEvent, type TuiMouseEventResult } from "@earendil-works/pi-tui";
+import { matchesKey, truncateToWidth, visibleWidth, wrapTextWithAnsi, type TuiMouseEvent, type TuiMouseEventResult } from "./host";
 import type { RecordKind, Store } from "../../skills/shared-context/scripts/shared-context/lib";
 import { ROUTE_MANIFEST_FILE } from "../../skills/shared-context/scripts/shared-context/lib";
 import type { SharedAgentContext } from "../../skills/shared-context/scripts/shared-context/lib";

@@ -171,7 +171,7 @@ test("empty queues have recovery but no action menu and All uses 8", async () =>
     expect(f.view()).toContain("No tickets in review");
     expect(f.view()).toContain("Choose 8");
     await f.key("a");
-    expect(f.view()).not.toContain("Open a fresh chat");
+    expect(f.view()).not.toContain("Target:");
     await f.key("8");
     expect(f.view()).toContain("No tickets recorded");
     expect(f.view()).not.toContain("Loading");

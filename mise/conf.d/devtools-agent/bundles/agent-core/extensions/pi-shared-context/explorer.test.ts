@@ -162,7 +162,7 @@ test("removing an inactive remembered child preserves unrelated queue and home a
       f.view(width);
       await f.modal.handleInput("a");
       const before = f.view(width);
-      expect(before).toContain("Open a fresh chat");
+      expect(before).toContain("Target:");
       data = {
         ...data,
         tickets: data.tickets.filter(ticket => ticket.id !== "T-2"),
@@ -171,7 +171,7 @@ test("removing an inactive remembered child preserves unrelated queue and home a
       await f.component.load();
       expect(f.view(width)).toBe(before);
       await f.modal.handleInput("\x1b");
-      expect(f.view(width)).not.toContain("Open a fresh chat");
+      expect(f.view(width)).not.toContain("Target:");
       await f.modal.handleInput("m");
       const result = f.result();
       if (result?.kind !== "session") throw new Error("Expected surviving action context");
@@ -195,14 +195,14 @@ test("removing the active queue action target closes its menu and selects a surv
   await f.modal.handleInput("8");
   await f.modal.handleInput("\x1b[B");
   await f.modal.handleInput("a");
-  expect(f.view()).toContain("Open a fresh chat");
+  expect(f.view()).toContain("Target:");
   data = {
     ...data,
     tickets: data.tickets.filter(ticket => ticket.id !== "T-2"),
     initiatives: data.initiatives.map(item => ({ ...item, ticketIds: item.ticketIds.filter(id => id !== "T-2") })),
   };
   await f.component.load();
-  expect(f.view()).not.toContain("Open a fresh chat");
+  expect(f.view()).not.toContain("Target:");
   expect(f.view()).toContain("Ticket queues");
   await f.modal.handleInput("m");
   const result = f.result();
@@ -248,7 +248,7 @@ test("membership changes close child readers and actions before selecting a near
       data = { ...data, initiatives: data.initiatives.map(item => ({ ...item, ticketIds: item.group ? [...item.ticketIds, "T-2"] : item.ticketIds.filter(id => id !== "T-2") })) };
       await f.component.load();
       expect(f.view()).toContain("removed from this collection");
-      expect(f.view()).not.toContain("Open a fresh chat");
+      expect(f.view()).not.toContain("Target:");
       if (keepNeighbor) {
         expect(f.view().split("\n").some(line => line.includes("T-3") && line.includes(">"))).toBe(true);
         await f.modal.handleInput("\r");

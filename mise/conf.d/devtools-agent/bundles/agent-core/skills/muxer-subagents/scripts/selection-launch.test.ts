@@ -5,8 +5,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { spawnAgent } from "./spawn.ts";
 import { agents } from "./modules/index.ts";
-import { LiveRuntime } from "./runtime/live.ts";
-import { type LaunchSelection, readCheck, readSelection } from "./runtime/selection.ts";
+import { LiveRuntime, probeRuntime } from "./runtime/live.ts";
+import { type LaunchSelection, readCheck, readSelection, saveCheck } from "./runtime/selection.ts";
 import { readRun, removeRun } from "./signals.ts";
 import { readRunEvidence } from "./evidence.ts";
 import { publishFixture } from "./runtime/fixture-output.ts";
@@ -19,7 +19,7 @@ appendFileSync(root + "/calls", JSON.stringify({ name, args }) + "\\n");
 function launch(argv, environment = {}) {
   // Keep the fixture PATH; login-shell behavior has separate launcher tests.
   if (argv[0] === "sh" && argv[1] === "-lc") argv[1] = "-c";
-  const child = Bun.spawn(argv, { env: { ...process.env, ...environment }, stdout: "ignore", stderr: "ignore", stdin: "ignore" });
+  const child = Bun.spawn(argv, { env: { ...process.env, ...(process.env.FIXTURE_DAEMON_RUNTIME_DIR ? { XDG_RUNTIME_DIR: process.env.FIXTURE_DAEMON_RUNTIME_DIR } : {}), ...environment }, stdout: "ignore", stderr: "ignore", stdin: "ignore" });
   child.unref();
 }
 if (name === "herdr") {
@@ -75,14 +75,15 @@ afterEach(async () => {
   Object.assign(process.env, saved);
   rmSync(root, { recursive: true, force: true });
 });
-for (const muxer of ["herdr", "herdr-app", "tern", "tmux", "zellij"] as const) for (const agent of ["omp", "pi"] as const) {
-  test(`native API fixture observes ${agent} child argv and startup on ${muxer}`, async () => {
+for (const muxer of ["herdr", "herdr-app", "tern", "tmux", "zellij"] as const) for (const [agent, version] of [["omp", "19.4.9"], ["omp", "19.7.0"], ["pi", "0.83.0"]] as const) {
+  test(`native API fixture observes ${agent} ${version} child argv and startup on ${muxer}`, async () => {
     process.env.FIXTURE_AGENT = agent;
-    const chosen = agent === "omp" ? selection : { ...selection, native: model, workerVersion: "0.83.0" };
+    process.env.FIXTURE_OMP_VERSION = version;
+    const chosen = { ...selection, ...(agent === "pi" ? { native: model } : {}), workerVersion: version };
     const result = await spawnAgent({ muxer, agent, prompt: "Implement the unique authorized fixture operation", cwd: root, depth: 1, resultSchema: "fixture/v1", selection: chosen });
     expect((await readSelection(result.runId))?.selection).toEqual(chosen);
     const startup = await readCheck(result.runId, "startup");
-    expect(startup).toMatchObject({ status: "accepted", state: { observed: model, agent } });
+    expect(startup).toMatchObject({ status: "accepted", state: { observed: model, agent, version } });
     expect(startup!.state!.instance).not.toBe(selection.caller.instance);
     expect(await readCheck(result.runId, "released")).toMatchObject({ status: "accepted" });
     const args = JSON.parse(await file(join(root, "worker.argv")));
@@ -102,6 +103,39 @@ for (const muxer of ["herdr", "herdr-app", "tern", "tmux", "zellij"] as const) f
     await removeRun(result.runId);
     expect((await readRunEvidence(result.runId)).selection).toMatchObject({ selection: chosen });
     expect(readFileSync(result.selectionEvidence!, "utf8")).toBe(before);
+  });
+}
+for (const muxer of ["herdr", "herdr-app", "tern", "tmux", "zellij"] as const) for (const namespace of ["absent", "empty"] as const) {
+  test(`verified ${muxer} launch preserves ${namespace} caller runtime namespace over the daemon`, async () => {
+    await caller.close();
+    if (namespace === "absent") delete process.env.XDG_RUNTIME_DIR;
+    else process.env.XDG_RUNTIME_DIR = "";
+    process.env.FIXTURE_DAEMON_RUNTIME_DIR = join(root, "daemon-runtime");
+    caller = new LiveRuntime("omp", "19.4.9");
+    const state = await caller.refresh({ session: () => "home-state-caller", model: () => model, resolve: () => model });
+    const chosen = { ...selection, caller: { agent: state.agent, version: state.version, session: state.session, instance: state.instance } };
+    try {
+      const result = await spawnAgent({ muxer, agent: "omp", prompt: "Authorized cross-namespace operation", cwd: root, depth: 1, resultSchema: "fixture/v1", selection: chosen });
+      const released = await readCheck(result.runId, "released");
+      expect(released).toMatchObject({ status: "accepted", state: { observed: model } });
+      const observed = await probeRuntime({ owner: released!.state! });
+      expect(observed.state.observed).toEqual(model);
+      expect(observed.state.instance).not.toBe(chosen.caller.instance);
+      expect(await file(join(root, "worker.handoff"))).toContain("Authorized cross-namespace operation");
+      expect(await file(join(root, "worker.mutations"))).toBe("1");
+    } finally {
+      if (existsSync(join(root, "worker.argv")) && !existsSync(join(root, "worker.stopped"))) {
+        const [runId] = await readdir(join(root, "state/muxer-subagents/runs"));
+        const released = await readCheck(runId!, "released");
+        if (released?.status === "accepted") {
+          await file(join(root, "worker.effect"));
+          publishFixture(join(root, "command"), "stop");
+        } else if (!released) {
+          await saveCheck({ schemaVersion: "muxer-model-check/v1", runId: runId!, stage: "released", status: "recovery_required", reason: "Fixture cleanup after failed live child verification" });
+        }
+        await file(join(root, "worker.stopped"));
+      }
+    }
   });
 }
 test("OMP host identity matches the verified worker activation", async () => {
@@ -147,7 +181,7 @@ test("startup mismatch retains expected and observed identities without phase ef
 });
 test("malformed, absent runtime, unsupported and cross-agent inherited selections allocate nothing", async () => {
   const opts = { muxer: "tmux" as const, agent: "omp" as const, prompt: "phase", cwd: root, depth: 1, resultSchema: "fixture/v1" };
-  for (const bad of [{ ...selection, unexpected: true }, { ...selection, caller: { ...selection.caller, instance: "missing" } }, { ...selection, expected: { ...model, model: "not-native" } }]) {
+  for (const bad of [{ ...selection, unexpected: true }, { ...selection, workerVersion: "19.6.0" }, { ...selection, caller: { ...selection.caller, instance: "missing" } }, { ...selection, expected: { ...model, model: "not-native" } }]) {
     await expect(spawnAgent({ ...opts, selection: bad as LaunchSelection })).rejects.toThrow();
   }
   for (const [agent, version] of [["claude", "2.1.294"], ["codex", "0.72.0"], ["zot", "0.4.20"]] as const) {

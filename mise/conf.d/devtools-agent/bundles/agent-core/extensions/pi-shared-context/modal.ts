@@ -1,6 +1,6 @@
 import path from "node:path";
 import type { Theme } from "@earendil-works/pi-coding-agent";
-import { Input, fuzzyMatch, matchesKey, stripTerminalSequences, truncateToWidth, visibleWidth, type TuiMouseEvent, type TuiMouseEventResult } from "@earendil-works/pi-tui";
+import { ProjectFilter, matchesProject, matchesKey, stripTerminalSequences, truncateToWidth, visibleWidth, type TuiMouseEvent, type TuiMouseEventResult } from "./host";
 import type { SharedAgentContext } from "../../skills/shared-context/scripts/shared-context/lib";
 import { safeTerminalText } from "./terminal-text";
 
@@ -43,7 +43,7 @@ export class SharedContextModal {
   private projects = false;
   private entries: ProjectEntry[] = [];
   private filteredEntries: ProjectEntry[] = [];
-  private projectFilter = new Input();
+  private projectFilter = new ProjectFilter();
   private projectIndex = 0;
   private projectOffset = 0;
   private message = "";
@@ -110,7 +110,7 @@ export class SharedContextModal {
   private filterProjects(selectedId = this.filteredEntries[this.projectIndex]?.id ?? this.currentId): void {
     const query = this.projectFilter.getValue();
     this.filteredEntries = query
-      ? this.entries.filter(entry => fuzzyMatch(query, entry.name).matches || fuzzyMatch(query, entry.identity).matches)
+      ? this.entries.filter(entry => matchesProject(query, entry.name) || matchesProject(query, entry.identity))
       : this.entries;
     this.projectIndex = Math.max(0, this.filteredEntries.findIndex(entry => entry.id === selectedId));
     this.projectOffset = 0;

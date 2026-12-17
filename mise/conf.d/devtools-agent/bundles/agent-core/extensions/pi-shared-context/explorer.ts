@@ -1,7 +1,6 @@
 import { join } from "node:path";
 import { resolveContextRecord, resolveSharedContext } from "../../skills/shared-context/scripts/shared-context/lib";
-import { copyToClipboard, type Theme } from "@earendil-works/pi-coding-agent";
-import { matchesKey, truncateToWidth, visibleWidth, wrapTextWithAnsi, type TuiMouseEvent, type TuiMouseEventResult } from "@earendil-works/pi-tui";
+import { copyToClipboard, matchesKey, truncateToWidth, visibleWidth, wrapTextWithAnsi, type Theme, type TuiMouseEvent, type TuiMouseEventResult } from "./host";
 import { actionChoices } from "../../../developer/skills/git/worktree/scripts/session-actions";
 import { loadExplorerSnapshot, loadTicketWorkflow, loadExplorerAdrs } from "../../../developer/skills/git/worktree/scripts/workflow";
 import { createInspectionExecutor } from "../../../developer/skills/git/worktree/scripts/inspection-exec";
@@ -1004,7 +1003,7 @@ export class GraphExplorer {
       const target = this.target();
       const record = target?.kind === "ticket" ? target.ticket : target?.initiative;
       return [{
-        id: "actions", title: "Open a fresh chat · commands are staged, not auto-sent", rows: [
+        id: "actions", title: "Choose action · confirm before prompt delivery", rows: [
           { text: record ? `Target: ${record.id} · ${record.ref}` : "No selection", tone: "accent" },
           ...this.choices().map((choice, index) => ({ text: `[${choice.key}] ${choice.label}${choice.disabledReason ? ` — ${choice.disabledReason}` : ""}`, tone: choice.disabledReason ? "warning" as const : "text" as const, selected: index === this.actionIndex })),
         ]

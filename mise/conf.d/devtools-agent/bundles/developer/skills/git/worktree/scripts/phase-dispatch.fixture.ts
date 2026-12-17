@@ -6,8 +6,8 @@ import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { acceptPhase, authorizeWorker, execute, launchPhase, validateHandoff, type Fields, type HandoffServices, type LaunchOptions, type LaunchServices } from "./phase-dispatch";
 import { generateReceipt } from "./phase-context";
-import { inspectPhaseEvidence } from "./phase-evidence";
-import { parsePolicy, POLICY_PHASES, resolvePhasePolicy, type PolicyPhase } from "./policy";
+import { artifactMetadata, inspectPhaseEvidence } from "./phase-evidence";
+import { inspectPolicy, POLICY_PHASES, type PolicyPhase } from "./policy";
 import { recoveryDecision } from "./recovery";
 import { LiveRuntime, probeRuntime } from "../../../../../agent-core/skills/muxer-subagents/scripts/runtime/live";
 import { preflightSelection, releaseWorker, saveCheck, saveSelection, selectionPath } from "../../../../../agent-core/skills/muxer-subagents/scripts/runtime/selection";
@@ -15,6 +15,7 @@ import { createRun, readRun, updateRunTarget } from "../../../../../agent-core/s
 import { deliverResult, parseDeliveryContext } from "../../../../../agent-core/skills/result-delivery/scripts/delivery";
 import type { ResourceObservation } from "../../../../../agent-core/skills/muxer-subagents/scripts/resources";
 import { checkStartPreparation } from "./start-preparation.fixture";
+import { checkExplorerEntry, checkNestedReview } from "./entrypoint-checks.fixture";
 
 // Isolated subprocess: runtime sockets and child-role variables never leak into another test file.
 const directory = await mkdtemp(join(tmpdir(), "phase-dispatch-"));
@@ -37,13 +38,20 @@ try {
   assert.equal(seed.exitCode, 0, new TextDecoder().decode(seed.stderr));
   const commit = new TextDecoder().decode(seed.stdout).trim();
   await git("update-ref", "refs/heads/feature", commit);
-  const commonGit = join(directory, "common.git");
+  const commonGit = join(repository, ".git");
   await rename(join(source, ".git"), commonGit);
   await writeFile(join(source, ".git"), `gitdir: ${commonGit}\n`);
   // Publication is separate from execution for launch tests. Generation uses the actual fixture Git checkout.
+  await git("remote", "add", "origin", `https://github.com/fixture/entrypoints-${randomUUID()}.git`);
+  await mkdir(join(repository, "docs/agents"), { recursive: true });
+  await writeFile(join(repository, "docs/agents/worktree.toml"), 'schemaVersion = "worktree-config/v1"\n[defaults]\nmodel = "small"\ninstructions = "Default instruction."\n[aliases.small]\nomp = {model = "@selected"}\n[phases.review]\nmodel = {model = "review-model", provider = "fixture"}\ninstructions = "Review instruction."\n[phases.finish]\nmodel = "inherit"\n');
+  await writeFile(join(repository, "docs/agents/issue-tracker.md"), "---\nbackend: local-markdown\n---\n");
+  await mkdir(join(repository, "tracker/tickets"), { recursive: true });
+  await writeFile(join(repository, "tracker/tickets/T-1.md"), "---\nschemaVersion: tracker-ticket/v2\nid: T-1\ntitle: Fixture\ntype: enhancement\ntriage: ready-for-agent\nwork_status: claimed\nblocked_by: []\n---\n\nCanonical fixture requirement.\n");
   const workflow = { store: "shared", root: directory, path: join(directory, "workflows/T-1"), ref: "workflows/T-1" };
   await mkdir(join(workflow.path, "events"), { recursive: true });
   await mkdir(join(workflow.path, "artifacts/snapshots"), { recursive: true });
+  await mkdir(join(workflow.path, "artifacts/reviews"), { recursive: true });
   const callerModel = { provider: "fixture", model: "caller-model" };
   await caller.refresh({ session: () => "caller", model: () => callerModel, resolve: selection => ({ provider: selection.provider ?? "fixture", model: selection.model === "@selected" ? "selected-model" : selection.model }) });
   const ticket = { id: "T-1", backend: "local-markdown" as const, ref: "tracker/tickets/T-1.md", title: "Fixture", status: "claimed", blockedBy: [], body: "" };
@@ -53,10 +61,17 @@ try {
   const inspect: LaunchServices["inspect"] = async () => ({
     schemaVersion: "worktree-inspection/v1", ticket, blockers: [],
     decision: { action: phase, mode, label: "Fixture", reason: "Fixture", requiredApproval: false, inputs: [] },
-    workflow: { ticketId: ticket.id, receipts: [...events].reverse().map(fields => ({ id: String(fields.receipt_id), ref: `events/${fields.receipt_id}.yaml`, workflowId: ticket.id, workspacePath: source, sourceBranch: "feature", baseBranch: "main", body: "", phase: String(fields.phase), status: String(fields.status), sourceCommit: commit, sourceTree: tree, createdAt: String(fields.created_at), outputs: [], fields: tamper ? { ...fields, status: "forged" } : fields })), inspection: { historyValid: (await inspectPhaseEvidence(events.map(fields => ({ ref: String(fields.receipt_id), fields })), workflow, source, execute)).length === 0, ownership: "inactive", source: { state: "available", path: source, branch: observedBranch, commit: observedCommit, tree, dirty }, worktrees: [], commits: [], artifacts: [] } },
+    workflow: {
+      ticketId: ticket.id, receipts: [...events].reverse().map(fields => ({ id: String(fields.receipt_id), ref: `events/${fields.receipt_id}.yaml`, workflowId: ticket.id, workspacePath: source, sourceBranch: "feature", baseBranch: "main", body: "", phase: String(fields.phase), status: String(fields.status), sourceCommit: commit, sourceTree: tree, createdAt: String(fields.created_at), outputs: [], fields: tamper ? { ...fields, status: "forged" } : fields })), inspection: {
+        historyValid: (await inspectPhaseEvidence(events.map(fields => ({ ref: String(fields.receipt_id), fields })), workflow, source, execute)).length === 0, ownership: "inactive", source: { state: "available", path: source, branch: observedBranch, commit: observedCommit, tree, dirty }, worktrees: [], commits: [],
+        artifacts: await Promise.all(events.filter(fields => fields.phase === "review" && fields.event === "phase-result" && fields.status === "completed").map(async fields => {
+          const ref = String((fields.outputs as Fields[]).find(row => row.kind === "review")!.ref);
+          return { receiptId: String(fields.receipt_id), ref, state: "readable" as const, matchesSource: (await readFile(join(directory, ref), "utf8")).includes(String(fields.source_commit)) };
+        })),
+      }
+    },
   });
   let policyReads = 0, spawnCalls = 0;
-  const policy = parsePolicy('schemaVersion = "worktree-config/v1"\n[defaults]\nmodel = "small"\ninstructions = "Default instruction."\n[aliases.small]\nomp = {model = "@selected"}\n[phases.review]\ninstructions = "Review instruction."\n[phases.finish]\nmodel = "inherit"\n');
   const canonicalTicket = { id: ticket.id, ref: ticket.ref, backend: ticket.backend };
   const common = { schemaVersion: "worktree-receipt/v4", workflow_id: "T-1", repository: source, worktree: source, workspace_path: source, source_branch: "feature", base_branch: "main", source_commit: commit, source_tree: tree, ticket: canonicalTicket, ticket_ref: ticket.ref, workflow: { store: workflow.store, root: workflow.root, ref: workflow.ref }, muxer: "tern", agent: "omp", pane_id: "parent", session_id: "caller", inputs: [], outputs: [] };
   async function persist(context: Fields, outcome: Fields): Promise<Fields> {
@@ -68,7 +83,7 @@ try {
   }
   const services: LaunchServices = {
     inspect, probe: probeRuntime, preflight: preflightSelection, target: async () => workflow,
-    policy: async (_repository, agent, _execute, model) => { policyReads++; return { config: { ref: "docs/agents/worktree.toml", root: directory, path: join(directory, "worktree.toml"), store: "repository", present: true, sha256: "a".repeat(64) }, phases: POLICY_PHASES.map(phase => resolvePhasePolicy(policy, phase, agent, model)), verification: {} }; },
+    policy: async (repository, agent, execute, model) => { policyReads++; return inspectPolicy(repository, agent, execute, model); },
     write: async (_repository, context, outcome) => {
       const start: Fields = { ...common, ...context, ...outcome, ticket: canonicalTicket, schemaVersion: "worktree-receipt/v4", receipt_id: context.receipt_id, phase: context.phase, event: "phase-start", parent_receipt: context.parent_receipt, source_commit: commit, source_tree: tree, source_branch: "feature", created_at: new Date().toISOString() };
       delete start.source; delete start.session; delete start.receipt_schema;
@@ -82,7 +97,7 @@ try {
       assert.ok(options.prompt.includes("Canonical fixture requirement."));
       assert.ok(options.prompt.includes("Default instruction."));
       assert.ok(options.prompt.endsWith("Do not remove the source unless finish explicitly authorizes it."));
-      assert.equal(options.selection?.native.model, phase === "finish" ? "caller-model" : "@selected");
+      assert.equal(options.selection?.native.model, phase === "finish" ? "caller-model" : phase === "review" ? "review-model" : "@selected");
       assert.ok(phase !== "review" || options.prompt.includes("Default instruction.\n\nReview instruction."));
       const run = await createRun(options.muxer, options.agent, { cwd: options.cwd, operationId: options.operationId });
       await updateRunTarget(run.runId, `pane-${spawnCalls}`);
@@ -92,7 +107,7 @@ try {
       const worker = new LiveRuntime("omp", "19.4.9"); workers.push(worker);
       const model = options.selection!.expected;
       const session = `worker-${randomUUID()}`;
-      const state = await worker.refresh({ session: () => session, model: () => model, resolve: () => model });
+      const state = await worker.refresh({ session: () => session, model: () => model, resolve: selection => ({ provider: selection.provider ?? "fixture", model: selection.model === "@selected" ? "selected-model" : selection.model }) });
       await saveCheck({ schemaVersion: "muxer-model-check/v1", runId: run.runId, stage: "startup", status: "accepted", state });
       await releaseWorker(record);
       const contextFile = join(directory, `${run.runId}.context.json`), target = join(directory, `${run.runId}.result.json`);
@@ -103,7 +118,7 @@ try {
   };
   const runIds = new Set<string>(), sessionIds = new Set<string>();
   let last: Fields | undefined;
-  const cases = [...POLICY_PHASES.map(phase => ({ phase, status: "blocked" })), { phase: "start" as const, status: "failed" }, { phase: "fix" as const, status: "failed" }, { phase: "start" as const, status: "completed" }];
+  const cases = [...POLICY_PHASES.map(phase => ({ phase, status: "blocked" })), { phase: "start" as const, status: "failed" }, { phase: "fix" as const, status: "failed" }, { phase: "start" as const, status: "completed" }, { phase: "review" as const, status: "completed" }];
   for (const [index, scenario] of cases.entries()) {
     phase = scenario.phase;
     const label = `${phase}-${scenario.status}`;
@@ -115,6 +130,18 @@ try {
     mode = "reconcile";
     await assert.rejects(launchPhase(options, services), /Inspect before dispatch/);
     mode = "begin";
+    await checkExplorerEntry(options);
+    const staleConfirmation = { ...options.confirmation!, config: { ...options.confirmation!.config, sha256: "0".repeat(64) } };
+    const beforeRejectedLaunch = spawnCalls;
+    await assert.rejects(launchPhase({ ...options, confirmation: staleConfirmation }, services), /confirm again/);
+    assert.equal(spawnCalls, beforeRejectedLaunch);
+    if (index === 0) {
+      callerModel.model = "changed-model";
+      await assert.rejects(launchPhase(options, services), /confirm again/);
+      callerModel.model = "caller-model";
+      await assert.rejects(launchPhase(options, services), /confirm again/);
+      await checkExplorerEntry(options);
+    }
     const readsBefore = policyReads;
     const launched = await launchPhase(options, services);
     runIds.add(launched.runId);
@@ -138,15 +165,15 @@ try {
       const run = await readRun(launched.runId);
       assert.equal(run.manifest.cwd, repository);
       // Authorization's publication argument must match that execution cwd and Git repository.
-      await rm(repository, { recursive: true });
-      await mkdir(repository);
-      await writeFile(join(repository, ".git"), `gitdir: ${commonGit}\n`);
+      assert.equal((await execute("git", ["-C", repository, "rev-parse", "HEAD"])).stdout.trim(), commit);
     }
     const releasedBytes = await readFile(selectionPath(launched.runId, "released"));
     if (index === 0) await Bun.sleep(5_100);
     const authorized = await authorizeWorker(phase === "finish" ? repository : source, ticket.id, String(context.receipt_id), phase, worker.owner(), { target: async () => workflow });
     const retained = (authorized.outcome as Fields).worker_model_ref as string;
     assert.deepEqual(await readFile(join(directory, retained)), releasedBytes);
+    if (phase === "review") await checkNestedReview(repository, worker);
+    if (phase === "start" && index === 0) await checkNestedReview(repository, worker, true);
     if (phase === "finish") {
       await rename(source, source + "-preserved");
       try {
@@ -161,6 +188,18 @@ try {
     const start = events.find(event => event.receipt_id === context.receipt_id)!;
     outcome.status = scenario.status;
     if (scenario.status === "completed") outcome.validation_results = [{ argv: ["fixture-check"], cwd: source, exit_code: 0, source_commit: commit, source_tree: tree }];
+    if (phase === "review" && scenario.status === "completed") {
+      const body = Buffer.from(`Reviewed commit: ${commit}\n\n## Standards\nNo findings.\n\n## Spec\nNo findings.\n`);
+      const name = `review-${resultContext.receipt_id}.md`;
+      await writeFile(join(workflow.path, "artifacts/reviews", name), body, { flag: "wx" });
+      outcome.outputs = [{ ...artifactMetadata(`${workflow.ref}/artifacts/reviews/${name}`, body), kind: "review", media_type: "text/markdown" }];
+      outcome.verdict = "SUCCESS";
+      outcome.findings = [];
+      outcome.review_base_commit = commit;
+      outcome.changed_scope = [];
+      outcome.affected_contracts = ["worktree-delegated-phase/v1"];
+      outcome.integration_checks = [{ argv: ["fixture-check"] }];
+    }
     if (partial) { await writeFile(join(source, "partial.txt"), label); dirty = true; }
     const result: Fields = { ...await generateReceipt(resultContext, outcome, source, workflow, start, execute, { runId: launched.runId, operationId: launched.operationId }), created_at: new Date().toISOString() };
     await writeFile(join(workflow.path, "events", `${result.receipt_id}.yaml`), Bun.YAML.stringify(result), { flag: "wx" }); events.push(result);
@@ -180,6 +219,7 @@ try {
     delete process.env.RESULT_DELIVERY_CONTEXT; delete process.env.MUXER_SUBAGENT_ROLE; delete process.env.MUXER_SUBAGENT_RUN_ID;
     const resources: ResourceObservation = { schemaVersion: "muxer-resources/v2", runId: launched.runId, observedAt: new Date().toISOString(), shutdown: "pending", processes: [{ pid: 12345, bootId: randomUUID(), startTicks: "42", command: "fixture worker", state: "running" }] };
     const handoff: HandoffServices = { inspect, target: async () => workflow, resources: async () => resources, write: async (_repository, context, outcome) => persist(context, outcome) };
+    assert.deepEqual(await inspectPhaseEvidence(events.map(fields => ({ ref: String(fields.receipt_id), fields })), workflow, source, execute), []);
     tamper = true;
     await assert.rejects(validateHandoff(source, launched.deliveryContext, handoff), /differs from its authoritative/);
     tamper = false;

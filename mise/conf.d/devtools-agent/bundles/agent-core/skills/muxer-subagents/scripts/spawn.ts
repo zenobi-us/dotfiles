@@ -109,7 +109,8 @@ export async function spawnAgent(options: SpawnOptions): Promise<SpawnResult> {
       MUXER_SUBAGENT_RUN_ID: run.runId,
       MUXER_SUBAGENT_ROLE: "child",
       ...(parentRunId ? { MUXER_SUBAGENT_PARENT_RUN_ID: parentRunId } : {}),
-      ...(selected && process.env.XDG_RUNTIME_DIR ? { XDG_RUNTIME_DIR: process.env.XDG_RUNTIME_DIR } : {}),
+      // Empty selects the caller's home-state namespace, not the muxer daemon's runtime directory.
+      ...(selected ? { XDG_RUNTIME_DIR: process.env.XDG_RUNTIME_DIR ?? "" } : {}),
     };
     // Native-state muxers retain the prompt until the reported turn ends.
     // Shell-launch muxers remove it when the process exits.

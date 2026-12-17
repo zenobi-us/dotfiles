@@ -15,16 +15,19 @@ const temp = (): string => mkdtempSync(join(tmpdir(), "amr-"));
 const ownerOf = (state: ModelState) => ({ agent: state.agent, version: state.version, session: state.session, instance: state.instance });
 
 describe("session-bound runtime", () => {
-  test("rejects older or malformed versions, accepts newer, and distinguishes scoped capabilities", () => {
+  test("enforces inspected OMP versions and the existing version floors for other channels", () => {
     for (const [agent, version] of [["omp", "19.4.9"], ["pi", "0.83.0"], ["claude", "2.1.294"], ["codex", "0.72.0"], ["zot", "0.4.20"]] as const) {
       expect(capabilities(agent, version).explicitSelection).toBe(true);
-      expect(capabilities(agent, "999.0.0").explicitSelection).toBe(true);
+      if (agent === "omp") expect(() => capabilities(agent, "999.0.0")).toThrow("Unverified");
+      else expect(capabilities(agent, "999.0.0").explicitSelection).toBe(true);
       expect(() => capabilities(agent, "0.0.1")).toThrow("Unverified");
       expect(() => capabilities(agent, "latest")).toThrow("Unverified");
     }
     expect(capabilities("claude", "2.1.348").explicitSelection).toBe(true);
     expect(() => capabilities("claude", "2.1.293")).toThrow("Unverified");
     expect(capabilities("omp", "19.4.9").nativeAliasResolution).toBe(true);
+    expect(capabilities("omp", "19.7.0").nativeAliasResolution).toBe(true);
+    for (const version of ["19.4.10", "19.6.0", "20.0.0"]) expect(() => capabilities("omp", version)).toThrow("Unverified");
     expect(capabilities("pi", "0.83.0").nativeAliasResolution).toBe(false);
     expect(() => new LiveRuntime("codex", "0.72.0")).toThrow("unsupported");
     expect(() => new LiveRuntime("claude", "2.1.294")).toThrow("unsupported");
@@ -228,11 +231,11 @@ describe("version-scoped native channels", () => {
       expect(frames.at(-1).type).toBe("shutdown_ack");
     } finally { rmSync(root, { recursive: true, force: true }); }
   });
-  test("OMP and Pi use their distinct native extension APIs", async () => {
-    const child = Bun.spawn([process.execPath, join(import.meta.dir, "adapter-fixture.ts")], { stdout: "pipe", stderr: "pipe" });
+  test.each(["19.4.9", "19.7.0"])("OMP %s and Pi use their distinct native extension APIs", async version => {
+    const child = Bun.spawn([process.execPath, join(import.meta.dir, "adapter-fixture.ts"), version], { stdout: "pipe", stderr: "pipe" });
     const stdout = await new Response(child.stdout).text();
     const stderr = await new Response(child.stderr).text();
     expect(await child.exited, stderr).toBe(0);
-    expect(stdout).toContain("OMP 19.4.9 and Pi 0.83.0 adapter fixture passed");
+    expect(stdout).toContain(`OMP ${version} and Pi 0.83.0 adapter fixture passed`);
   });
 });
