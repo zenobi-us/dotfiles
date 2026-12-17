@@ -1,0 +1,43 @@
++ set -x
++ git archive HEAD:mise/conf.d/shells-tern/prototypes/context-explorer
++ tar -x -C /tmp/wtreview-0021.aLf0YF/tern-mixed/updates/01-context
++ printf 'id = "worktree-sidebar-demo"\n[malformed\n'
++ unset TERN_PANE TERN_PANE_SOCKET TERN_WINDOW_KEY
++ export TERN_CONFIG_DIR=/tmp/wtreview-0021.aLf0YF/tern-mixed/config XDG_RUNTIME_DIR=/tmp/wtreview-0021.aLf0YF/tern-mixed/runtime TERN_DAEMON_SOCKET=/tmp/wtreview-0021.aLf0YF/tern-mixed/runtime/no-daemon.sock
++ sh /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-08-documentation/mise/conf.d/shells-tern/unix-setup.sh /tmp/wtreview-0021.aLf0YF/tern-mixed/config /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-08-documentation/mise/conf.d/shells-tern/prototypes
+linked context-explorer-prototype 0.0.0 → /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-08-documentation/mise/conf.d/shells-tern/prototypes/context-explorer
+no daemon running; changes apply at next start
+linked worktree-sidebar-demo 0.7.0 → /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-08-documentation/mise/conf.d/shells-tern/prototypes/worktree-sidebar
+no daemon running; changes apply at next start
++ first=/tmp/wtreview-0021.aLf0YF/tern-mixed/config/plugins/context-explorer-prototype.path
++ second=/tmp/wtreview-0021.aLf0YF/tern-mixed/config/plugins/worktree-sidebar-demo.path
++ old_first=/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-08-documentation/mise/conf.d/shells-tern/prototypes/context-explorer
++ old_second=/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-08-documentation/mise/conf.d/shells-tern/prototypes/worktree-sidebar
++ code=0
++ sh /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-08-documentation/mise/conf.d/shells-tern/unix-setup.sh /tmp/wtreview-0021.aLf0YF/tern-mixed/config /tmp/wtreview-0021.aLf0YF/tern-mixed/updates
+linked context-explorer-prototype 0.0.0 → /tmp/wtreview-0021.aLf0YF/tern-mixed/updates/01-context
+no daemon running; changes apply at next start
+tern plugin: /tmp/wtreview-0021.aLf0YF/tern-mixed/updates/02-sidebar is not a plugin: unclosed table, expected `]`
++ code=1
++ test 1 -eq 1
++ test '!' -e /tmp/wtreview-0021.aLf0YF/tern-mixed/config/plugins/worktree-sidebar-demo.path
++ test /tmp/wtreview-0021.aLf0YF/tern-mixed/updates/01-context = /tmp/wtreview-0021.aLf0YF/tern-mixed/updates/01-context
++ test /tmp/wtreview-0021.aLf0YF/tern-mixed/updates/01-context '!=' /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-08-documentation/mise/conf.d/shells-tern/prototypes/context-explorer
++ tern plugin link /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-08-documentation/mise/conf.d/shells-tern/prototypes/worktree-sidebar
+linked worktree-sidebar-demo 0.7.0 → /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-08-documentation/mise/conf.d/shells-tern/prototypes/worktree-sidebar
+no daemon running; changes apply at next start
++ tern plugin list
++ tee /tmp/wtreview-0021.aLf0YF/tern-mixed/list-after-documented-recovery
+context-explorer-prototype 0.0.0 Context Explorer Prototype — 1 blocks, 0 lenses, window  ready
+worktree-sidebar-demo 0.7.0 Worktree Sidebar — 2 blocks, 0 lenses, window  ready
++ grep -q '^worktree-sidebar-demo .*ready' /tmp/wtreview-0021.aLf0YF/tern-mixed/list-after-documented-recovery
++ grep -q '^context-explorer-prototype .*ready' /tmp/wtreview-0021.aLf0YF/tern-mixed/list-after-documented-recovery
++ test /tmp/wtreview-0021.aLf0YF/tern-mixed/updates/01-context = /tmp/wtreview-0021.aLf0YF/tern-mixed/updates/01-context
++ test /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-08-documentation/mise/conf.d/shells-tern/prototypes/worktree-sidebar = /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-08-documentation/mise/conf.d/shells-tern/prototypes/worktree-sidebar
++ tern plugin link /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-08-documentation/mise/conf.d/shells-tern/prototypes/context-explorer
+linked context-explorer-prototype 0.0.0 → /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-08-documentation/mise/conf.d/shells-tern/prototypes/context-explorer
+no daemon running; changes apply at next start
++ test /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-08-documentation/mise/conf.d/shells-tern/prototypes/context-explorer = /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-08-documentation/mise/conf.d/shells-tern/prototypes/context-explorer
++ test '!' -e /tmp/wtreview-0021.aLf0YF/tern-mixed/runtime/no-daemon.sock
++ printf 'Both plugin IDs appear ready after the documented single-link recovery, but the first target still differs until separately restored.\n'
+Both plugin IDs appear ready after the documented single-link recovery, but the first target still differs until separately restored.

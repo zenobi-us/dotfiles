@@ -78,3 +78,14 @@ Commit `2843723f71d0eb39b4b24c164e2e385c92717e4d` addresses STD-1 (Tern link rec
 ## Dispatcher acceptance
 
 [Fix attempt 2 is blocked](../events/fix-blocked-0020.yaml). The dispatcher did not accept the child result. The recorded Claude rejection used a nonzero validation exit code, and the browser assertion artifact is empty. The source commit and child result remain available for fresh review. No merge or push occurred.
+
+
+## Independent review attempt 3
+
+**Verdict: FAILURE** for `2843723f71d0eb39b4b24c164e2e385c92717e4d`. The Tern guide does not cover rollback after a partial replacement (STD-001). The policy reference omits the explorer’s same-agent restriction (SPEC-01).
+
+- [Review artifact](../artifacts/reviews/review-review-result-16233e2e-500a-43eb-86b3-c172822237c5.md): findings, required changes, checks, and coverage limits.
+- [Review result](../events/review-result-16233e2e-500a-43eb-86b3-c172822237c5.yaml) and [dispatcher completion](../events/review-complete-0022.yaml).
+- Independent dispatcher check: 44 policy and website documentation tests passed. The frozen diff passed the whitespace check.
+- Integration: not started. The failed review blocks finishing this commit.
+

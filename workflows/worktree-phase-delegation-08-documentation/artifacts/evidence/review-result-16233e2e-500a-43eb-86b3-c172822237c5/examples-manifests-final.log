@@ -1,0 +1,129 @@
+omp [
+  {
+    phase: "start",
+    agent: "omp",
+    provenance: "phase",
+    requested: {
+      model: "gpt-6.1-sol",
+      provider: "openai-codex",
+    },
+    selection: {
+      model: "gpt-6.1-sol",
+      provider: "openai-codex",
+    },
+    runtime_identity_required: false,
+    instructions: "Use the canonical ticket.\nPreserve unrelated changes.\n\nRun focused checks.",
+  },
+  {
+    phase: "review",
+    agent: "omp",
+    provenance: "phase",
+    requested: "inherit",
+    selection: {
+      model: "caller-model",
+      provider: "caller-provider",
+    },
+    runtime_identity_required: false,
+    instructions: "Use the canonical ticket.\nPreserve unrelated changes.\n\nInspect the exact source commit.",
+  },
+  {
+    phase: "fix",
+    agent: "omp",
+    provenance: "defaults",
+    requested: "steady",
+    selection: {
+      model: "gpt-6.1-sol",
+      provider: "openai-codex",
+    },
+    runtime_identity_required: false,
+    instructions: "Use the canonical ticket.\nPreserve unrelated changes.",
+  }, {
+    phase: "submit",
+    agent: "omp",
+    provenance: "phase",
+    requested: "steady",
+    selection: {
+      model: "gpt-6.1-sol",
+      provider: "openai-codex",
+    },
+    runtime_identity_required: false,
+    instructions: "Use the canonical ticket.\nPreserve unrelated changes.",
+  }, {
+    phase: "finish",
+    agent: "omp",
+    provenance: "phase",
+    requested: "inherit",
+    selection: {
+      model: "caller-model",
+      provider: "caller-provider",
+    },
+    runtime_identity_required: false,
+    instructions: "Use the canonical ticket.\nPreserve unrelated changes.",
+  }
+]
+pi [
+  {
+    phase: "start",
+    agent: "pi",
+    provenance: "phase",
+    requested: {
+      model: "gpt-6.1-sol",
+      provider: "openai-codex",
+    },
+    selection: {
+      model: "gpt-6.1-sol",
+      provider: "openai-codex",
+    },
+    runtime_identity_required: false,
+    instructions: "Use the canonical ticket.\nPreserve unrelated changes.\n\nRun focused checks.",
+  },
+  {
+    phase: "review",
+    agent: "pi",
+    provenance: "phase",
+    requested: "inherit",
+    selection: {
+      model: "caller-model",
+      provider: "caller-provider",
+    },
+    runtime_identity_required: false,
+    instructions: "Use the canonical ticket.\nPreserve unrelated changes.\n\nInspect the exact source commit.",
+  },
+  {
+    phase: "fix",
+    agent: "pi",
+    provenance: "defaults",
+    requested: "steady",
+    selection: {
+      model: "gpt-6.1-sol",
+      provider: "openai-codex",
+    },
+    runtime_identity_required: false,
+    instructions: "Use the canonical ticket.\nPreserve unrelated changes.",
+  }, {
+    phase: "submit",
+    agent: "pi",
+    provenance: "phase",
+    requested: "steady",
+    selection: {
+      model: "gpt-6.1-sol",
+      provider: "openai-codex",
+    },
+    runtime_identity_required: false,
+    instructions: "Use the canonical ticket.\nPreserve unrelated changes.",
+  }, {
+    phase: "finish",
+    agent: "pi",
+    provenance: "phase",
+    requested: "inherit",
+    selection: {
+      model: "caller-model",
+      provider: "caller-provider",
+    },
+    runtime_identity_required: false,
+    instructions: "Use the canonical ticket.\nPreserve unrelated changes.",
+  }
+]
+agent-core: 0.1.68 -> 0.1.69, marketplace and plugin agree
+developer: 0.2.118 -> 0.2.120, marketplace and plugin agree
+matt-pocock: 0.1.42 -> 0.1.43, marketplace and plugin agree

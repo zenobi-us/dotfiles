@@ -1,0 +1,429 @@
+---- browser-open.log ----
+/var/home/zenobius/.local/share/mise/installs/npm-playwright-cli/0.1.22/node_modules/.mise/playwright-core@1.64.0-alpha-1790635538000/node_modules/playwright-core/lib/tools/cli-client/session.js:172
+    const rejectWithPid = (reject, message) => reject(Object.assign(new Error(`Daemon pid=${child.pid}: ${message}`), { daemonPid: child.pid }));
+                                                                    ^
+
+Error: Daemon pid=2190014: Daemon process exited with code 1
+[PlaywrightError: Chromium distribution 'chrome' is not found at /opt/google/chrome/chrome
+Run "npx playwright install chrome"] {
+  log: []
+}
+
+    at rejectWithPid (/var/home/zenobius/.local/share/mise/installs/npm-playwright-cli/0.1.22/node_modules/.mise/playwright-core@1.64.0-alpha-1790635538000/node_modules/playwright-core/lib/tools/cli-client/session.js:172:69)
+    at ChildProcess.<anonymous> (/var/home/zenobius/.local/share/mise/installs/npm-playwright-cli/0.1.22/node_modules/.mise/playwright-core@1.64.0-alpha-1790635538000/node_modules/playwright-core/lib/tools/cli-client/session.js:182:11)
+    at ChildProcess.emit (node:events:519:28)
+    at maybeClose (node:internal/child_process:1101:16)
+    at ChildProcess._handle.onexit (node:internal/child_process:304:5) {
+  daemonPid: 2190014
+}
+
+Node.js v22.23.5
+
+---- browser-close.log ----
+Browser 'worktree-review-0021-16233e2e' is not open.
+Browser close exit: 0
+Owned preview exit: 143
+Preview probe after stop: 7
+
+---- chromium-availability.log ----
+/var/home/zenobius/.local/share/mise/installs/npm-playwright-cli/0.1.22/node_modules/.mise/playwright-core@1.64.0-alpha-1790635538000/node_modules/playwright-core/lib/tools/cli-client/session.js:172
+    const rejectWithPid = (reject, message) => reject(Object.assign(new Error(`Daemon pid=${child.pid}: ${message}`), { daemonPid: child.pid }));
+                                                                    ^
+
+Error: Daemon pid=2193632: Daemon process exited with code 1
+Error: Browser "chrome-for-testing" is not installed; expected executable at /home/zenobius/.cache/ms-playwright/chromium-1247/chrome-linux64/chrome. Run `playwright-cli install-browser chrome-for-testing` to install
+    at throwIfExecutableMissing (/var/home/zenobius/.local/share/mise/installs/npm-playwright-cli/0.1.22/node_modules/.mise/playwright-core@1.64.0-alpha-1790635538000/node_modules/playwright-core/lib/coreBundle.js:75542:9)
+    at /var/home/zenobius/.local/share/mise/installs/npm-playwright-cli/0.1.22/node_modules/.mise/playwright-core@1.64.0-alpha-1790635538000/node_modules/playwright-core/lib/coreBundle.js:75406:5
+    at async createIsolatedBrowser (/var/home/zenobius/.local/share/mise/installs/npm-playwright-cli/0.1.22/node_modules/.mise/playwright-core@1.64.0-alpha-1790635538000/node_modules/playwright-core/lib/coreBundle.js:75400:19)
+    at async createBrowser (/var/home/zenobius/.local/share/mise/installs/npm-playwright-cli/0.1.22/node_modules/.mise/playwright-core@1.64.0-alpha-1790635538000/node_modules/playwright-core/lib/coreBundle.js:75364:15)
+    at async createBrowserWithInfo (/var/home/zenobius/.local/share/mise/installs/npm-playwright-cli/0.1.22/node_modules/.mise/playwright-core@1.64.0-alpha-1790635538000/node_modules/playwright-core/lib/coreBundle.js:75346:16)
+    at async _Command.<anonymous> (/var/home/zenobius/.local/share/mise/installs/npm-playwright-cli/0.1.22/node_modules/.mise/playwright-core@1.64.0-alpha-1790635538000/node_modules/playwright-core/lib/coreBundle.js:76379:76)
+    at async _Command.parseAsync (/var/home/zenobius/.local/share/mise/installs/npm-playwright-cli/0.1.22/node_modules/.mise/playwright-core@1.64.0-alpha-1790635538000/node_modules/playwright-core/lib/utilsBundle.js:54135:5)
+
+    at rejectWithPid (/var/home/zenobius/.local/share/mise/installs/npm-playwright-cli/0.1.22/node_modules/.mise/playwright-core@1.64.0-alpha-1790635538000/node_modules/playwright-core/lib/tools/cli-client/session.js:172:69)
+    at ChildProcess.<anonymous> (/var/home/zenobius/.local/share/mise/installs/npm-playwright-cli/0.1.22/node_modules/.mise/playwright-core@1.64.0-alpha-1790635538000/node_modules/playwright-core/lib/tools/cli-client/session.js:182:11)
+    at ChildProcess.emit (node:events:519:28)
+    at maybeClose (node:internal/child_process:1101:16)
+    at ChildProcess._handle.onexit (node:internal/child_process:304:5) {
+  daemonPid: 2193632
+}
+
+Node.js v22.23.5
+Browser 'worktree-review-0021-availability' is not open.
+
+---- browser-managed-failure.json ----
+{
+  "source_commit": "2843723f71d0eb39b4b24c164e2e385c92717e4d",
+  "source_tree": "07c732d67a59678f07a9b88af66baaa6ec6a85a8",
+  "origin": "http://127.0.0.1:45211",
+  "results": [
+    {
+      "width": 1280,
+      "steps": [
+        {
+          "href": "/dotfiles/modules/shells-tern/",
+          "keyboard": false
+        },
+        {
+          "href": "/dotfiles/modules/shells-tern/items/tern-setup/",
+          "keyboard": false
+        },
+        {
+          "href": "/dotfiles/modules/shells-tern/items/tern-setup/how-to/",
+          "keyboard": false
+        },
+        {
+          "href": "/dotfiles/modules/shells-tern/items/tern-setup/",
+          "keyboard": false
+        },
+        {
+          "href": "/dotfiles/bundles/developer/",
+          "keyboard": false
+        },
+        {
+          "href": "/dotfiles/bundles/developer/skill/worktree/how-to/",
+          "keyboard": false
+        }
+      ],
+      "tern": {
+        "heading": "Tern configuration and plugin links: how-to",
+        "width": 1280,
+        "scrollWidth": 1280,
+        "headingFits": true,
+        "brokenImages": [],
+        "headings": [
+          "H1: Tern configuration and plugin links: how-to",
+          "H2: Source and context",
+          "H2: Workstation",
+          "H2: Design system",
+          "H2: Source"
+        ]
+      },
+      "bundle": {
+        "heading": "developer",
+        "width": 1280,
+        "scrollWidth": 1280,
+        "headingFits": true,
+        "brokenImages": [],
+        "headings": [
+          "H1: developer",
+          "H2: Explanation",
+          "H3: What developer is for",
+          "H3: Worktree workflow",
+          "H2: Configure the five phases",
+          "H2: Keep coordination separate from phase work",
+          "H2: Read evidence within its limits",
+          "H2: Tutorial",
+          "H3: Make your first commit with the commit skill",
+          "H2: How-to guides",
+          "H3: Reload developer after a change",
+          "H2: Reference",
+          "H3: Harness support",
+          "H3: Install paths",
+          "H3: Skills (132)",
+          "H3: Agents (22)",
+          "H3: Hooks (1)",
+          "H2: Workstation",
+          "H2: Design system",
+          "H2: Source"
+        ]
+      },
+      "phase": {
+        "heading": "Configure and inspect worktree phases",
+        "width": 1280,
+        "scrollWidth": 1280,
+        "headingFits": true,
+        "brokenImages": [],
+        "headings": [
+          "H1: Configure and inspect worktree phases",
+          "H2: Prerequisites",
+          "H2: Procedure",
+          "H2: Use and approval",
+          "H2: Verify and recover",
+          "H2: Workstation",
+          "H2: Design system",
+          "H2: Source"
+        ]
+      },
+      "idea": {
+        "heading": "Capture an idea",
+        "width": 1280,
+        "scrollWidth": 1280,
+        "headingFits": true,
+        "brokenImages": [],
+        "headings": [
+          "H1: Capture an idea",
+          "H1: Capture an idea",
+          "H2: Workstation",
+          "H2: Design system",
+          "H2: Source"
+        ]
+      },
+      "policyHref": "https://github.com/zenobi-us/dotfiles/blob/master/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/configuration.md#configuration-example",
+      "rollbackTextPresent": true
+    },
+    {
+      "width": 390,
+      "steps": [
+        {
+          "href": "/dotfiles/modules/shells-tern/",
+          "keyboard": false
+        },
+        {
+          "href": "/dotfiles/modules/shells-tern/items/tern-setup/",
+          "keyboard": false
+        },
+        {
+          "href": "/dotfiles/modules/shells-tern/items/tern-setup/how-to/",
+          "keyboard": false
+        },
+        {
+          "href": "/dotfiles/modules/shells-tern/items/tern-setup/",
+          "keyboard": true
+        },
+        {
+          "href": "/dotfiles/bundles/developer/",
+          "keyboard": false
+        },
+        {
+          "href": "/dotfiles/bundles/developer/skill/worktree/how-to/",
+          "keyboard": false
+        }
+      ],
+      "tern": {
+        "heading": "Tern configuration and plugin links: how-to",
+        "width": 390,
+        "scrollWidth": 390,
+        "headingFits": true,
+        "brokenImages": [],
+        "headings": [
+          "H1: Tern configuration and plugin links: how-to",
+          "H2: Source and context",
+          "H2: Workstation",
+          "H2: Design system",
+          "H2: Source"
+        ]
+      },
+      "bundle": {
+        "heading": "developer",
+        "width": 390,
+        "scrollWidth": 390,
+        "headingFits": true,
+        "brokenImages": [],
+        "headings": [
+          "H1: developer",
+          "H2: Explanation",
+          "H3: What developer is for",
+          "H3: Worktree workflow",
+          "H2: Configure the five phases",
+          "H2: Keep coordination separate from phase work",
+          "H2: Read evidence within its limits",
+          "H2: Tutorial",
+          "H3: Make your first commit with the commit skill",
+          "H2: How-to guides",
+          "H3: Reload developer after a change",
+          "H2: Reference",
+          "H3: Harness support",
+          "H3: Install paths",
+          "H3: Skills (132)",
+          "H3: Agents (22)",
+          "H3: Hooks (1)",
+          "H2: Workstation",
+          "H2: Design system",
+          "H2: Source"
+        ]
+      },
+      "phase": {
+        "heading": "Configure and inspect worktree phases",
+        "width": 390,
+        "scrollWidth": 390,
+        "headingFits": true,
+        "brokenImages": [],
+        "headings": [
+          "H1: Configure and inspect worktree phases",
+          "H2: Prerequisites",
+          "H2: Procedure",
+          "H2: Use and approval",
+          "H2: Verify and recover",
+          "H2: Workstation",
+          "H2: Design system",
+          "H2: Source"
+        ]
+      },
+      "idea": {
+        "heading": "Capture an idea",
+        "width": 390,
+        "scrollWidth": 390,
+        "headingFits": true,
+        "brokenImages": [],
+        "headings": [
+          "H1: Capture an idea",
+          "H1: Capture an idea",
+          "H2: Workstation",
+          "H2: Design system",
+          "H2: Source"
+        ]
+      },
+      "policyHref": "https://github.com/zenobi-us/dotfiles/blob/master/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/configuration.md#configuration-example",
+      "rollbackTextPresent": true
+    }
+  ],
+  "cleanup": {
+    "browserClosed": true,
+    "previewClosed": true
+  },
+  "failure": "TypeError: requests.entries?.filter is not a function. (In 'requests.entries?.filter(x=>x.url?.startsWith(origin)&&(x.status??0)>=400)', 'requests.entries?.filter' is undefined)"
+}
+
+---- examples-manifests.log ----
+omp [
+  {
+    phase: "start",
+    agent: "omp",
+    provenance: "phase",
+    requested: {
+      model: "gpt-6.1-sol",
+      provider: "openai-codex",
+    },
+    selection: {
+      model: "gpt-6.1-sol",
+      provider: "openai-codex",
+    },
+    runtime_identity_required: false,
+    instructions: "Use the canonical ticket.\nPreserve unrelated changes.\n\nRun focused checks.",
+  },
+  {
+    phase: "review",
+    agent: "omp",
+    provenance: "phase",
+    requested: "inherit",
+    selection: {
+      model: "caller-model",
+      provider: "caller-provider",
+    },
+    runtime_identity_required: false,
+    instructions: "Use the canonical ticket.\nPreserve unrelated changes.\n\nInspect the exact source commit.",
+  },
+  {
+    phase: "fix",
+    agent: "omp",
+    provenance: "defaults",
+    requested: "steady",
+    selection: {
+      model: "gpt-6.1-sol",
+      provider: "openai-codex",
+    },
+    runtime_identity_required: false,
+    instructions: "Use the canonical ticket.\nPreserve unrelated changes.",
+  }, {
+    phase: "submit",
+    agent: "omp",
+    provenance: "phase",
+    requested: "steady",
+    selection: {
+      model: "gpt-6.1-sol",
+      provider: "openai-codex",
+    },
+    runtime_identity_required: false,
+    instructions: "Use the canonical ticket.\nPreserve unrelated changes.",
+  }, {
+    phase: "finish",
+    agent: "omp",
+    provenance: "phase",
+    requested: "inherit",
+    selection: {
+      model: "caller-model",
+      provider: "caller-provider",
+    },
+    runtime_identity_required: false,
+    instructions: "Use the canonical ticket.\nPreserve unrelated changes.",
+  }
+]
+pi [
+  {
+    phase: "start",
+    agent: "pi",
+    provenance: "phase",
+    requested: {
+      model: "gpt-6.1-sol",
+      provider: "openai-codex",
+    },
+    selection: {
+      model: "gpt-6.1-sol",
+      provider: "openai-codex",
+    },
+    runtime_identity_required: false,
+    instructions: "Use the canonical ticket.\nPreserve unrelated changes.\n\nRun focused checks.",
+  },
+  {
+    phase: "review",
+    agent: "pi",
+    provenance: "phase",
+    requested: "inherit",
+    selection: {
+      model: "caller-model",
+      provider: "caller-provider",
+    },
+    runtime_identity_required: false,
+    instructions: "Use the canonical ticket.\nPreserve unrelated changes.\n\nInspect the exact source commit.",
+  },
+  {
+    phase: "fix",
+    agent: "pi",
+    provenance: "defaults",
+    requested: "steady",
+    selection: {
+      model: "gpt-6.1-sol",
+      provider: "openai-codex",
+    },
+    runtime_identity_required: false,
+    instructions: "Use the canonical ticket.\nPreserve unrelated changes.",
+  }, {
+    phase: "submit",
+    agent: "pi",
+    provenance: "phase",
+    requested: "steady",
+    selection: {
+      model: "gpt-6.1-sol",
+      provider: "openai-codex",
+    },
+    runtime_identity_required: false,
+    instructions: "Use the canonical ticket.\nPreserve unrelated changes.",
+  }, {
+    phase: "finish",
+    agent: "pi",
+    provenance: "phase",
+    requested: "inherit",
+    selection: {
+      model: "caller-model",
+      provider: "caller-provider",
+    },
+    runtime_identity_required: false,
+    instructions: "Use the canonical ticket.\nPreserve unrelated changes.",
+  }
+]
+agent-core: 0.1.68 -> 0.1.69, marketplace and plugin agree
+ 8 | const caller={model:"caller-model",provider:"caller-provider"};
+ 9 | for(const agent of ["omp","pi"]){const rows=POLICY_PHASES.map(phase=>resolvePhasePolicy(config,phase,agent,caller));assert.deepEqual(rows.map(row=>row.provenance),["phase","phase","defaults","phase","phase"]);assert.deepEqual(rows.map(row=>row.selection?.model),["gpt-6.1-sol","caller-model","gpt-6.1-sol","gpt-6.1-sol","caller-model"]);assert.match(rows[0].instructions,/Use the canonical ticket\.\nPreserve unrelated changes\.\n\nRun focused checks\./);assert.equal(rows[2].instructions,"Use the canonical ticket.\nPreserve unrelated changes.");console.log(agent,rows);}
+10 | const bundle="mise/conf.d/devtools-agent/bundles/";
+11 | const get=(rev,path)=>{const x=Bun.spawnSync(["git","show",`${rev}:${bundle}${path}`]);assert.equal(x.exitCode,0);return JSON.parse(x.stdout.toString());};
+12 | const market=rev=>get(rev,".claude-plugin/marketplace.json").plugins;
+13 | for(const name of ["agent-core","developer","matt-pocock"]){const old=get(process.env.BASE,`${name}/.claude-plugin/plugin.json`),now=get(process.env.SOURCE,`${name}/.claude-plugin/plugin.json`);assert.equal(now.version,market(process.env.SOURCE).find(p=>p.name===name).version);const n=old.version.split(".").map(Number);n[2]++;assert.equal(now.version,n.join("."));console.log(`${name}: ${old.version} -> ${now.version}, marketplace and plugin agree`);}
+                                                                                                                                                                                                                                                                                                                                                    ^
+AssertionError: Expected values to be strictly equal:
++ actual - expected
+
++ '0.2.120'
+- '0.2.119'
+        ^
+
+ generatedMessage: true,
+     actual: "0.2.120",
+   expected: "0.2.119",
+   operator: "strictEqual",
+       diff: "simple",
+       code: "ERR_ASSERTION"
+
+      at /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-08-documentation/[eval]:13:336
+
+Bun v1.4.4 (Linux x64)

@@ -1,0 +1,284 @@
+[
+  {
+    "axis": "Standards",
+    "findings": 6,
+    "run": {
+      "schemaVersion": "muxer-run/v2",
+      "runId": "9a0ddd50-8362-4b69-9866-7f3625b25b1f",
+      "muxer": "tern",
+      "agent": "omp",
+      "target": "8435315769346",
+      "createdAt": "2026-12-17T23:26:39.471Z",
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-08-documentation",
+      "operationId": "9a0ddd50-8362-4b69-9866-7f3625b25b1f",
+      "parentRunId": "16233e2e-500a-43eb-86b3-c172822237c5"
+    },
+    "selection": {
+      "schemaVersion": "muxer-selection/v1",
+      "runId": "9a0ddd50-8362-4b69-9866-7f3625b25b1f",
+      "agent": "omp",
+      "selection": {
+        "requested": "inherit",
+        "source": "caller",
+        "caller": {
+          "agent": "omp",
+          "version": "19.7.0",
+          "session": "01a28651-965f-70c6-a502-bac558b46c17",
+          "instance": "5cbc81cb-e34c-4535-91f4-e4d5da1c431f"
+        },
+        "native": {
+          "model": "gpt-6.2-sol",
+          "provider": "openai-codex"
+        },
+        "expected": {
+          "provider": "openai-codex",
+          "model": "gpt-6.2-sol"
+        },
+        "workerVersion": "19.7.0"
+      },
+      "callerState": {
+        "agent": "omp",
+        "version": "19.7.0",
+        "session": "01a28651-965f-70c6-a502-bac558b46c17",
+        "instance": "5cbc81cb-e34c-4535-91f4-e4d5da1c431f",
+        "schemaVersion": "agent-model-state/v1",
+        "observed": {
+          "provider": "openai-codex",
+          "model": "gpt-6.2-sol"
+        },
+        "revision": 1,
+        "capturedAt": 1797549999459,
+        "channel": "live-extension"
+      }
+    },
+    "released": {
+      "schemaVersion": "muxer-model-check/v1",
+      "runId": "9a0ddd50-8362-4b69-9866-7f3625b25b1f",
+      "stage": "released",
+      "status": "accepted",
+      "state": {
+        "agent": "omp",
+        "version": "19.7.0",
+        "session": "01a28654-4a0c-722d-82e3-5462af13cc75",
+        "instance": "29586434-2fc9-46e5-a9da-621ab30bc46e",
+        "schemaVersion": "agent-model-state/v1",
+        "observed": {
+          "provider": "openai-codex",
+          "model": "gpt-6.2-sol"
+        },
+        "revision": 1,
+        "capturedAt": 1797550001833,
+        "channel": "live-extension"
+      }
+    },
+    "completion": {
+      "schemaVersion": "muxer-completion/v2",
+      "runId": "9a0ddd50-8362-4b69-9866-7f3625b25b1f",
+      "sequence": 2,
+      "state": "completed",
+      "source": "agent",
+      "timestamp": "2026-12-17T23:29:51.431Z",
+      "detail": "Agent turn ended after typed result delivery. Domain outcome and process shutdown require separate validation."
+    },
+    "acknowledgement": {
+      "schemaVersion": "result-delivery/v2",
+      "kind": "acknowledgement",
+      "runId": "9a0ddd50-8362-4b69-9866-7f3625b25b1f",
+      "operationId": "9a0ddd50-8362-4b69-9866-7f3625b25b1f",
+      "sha256": "58b7cc8afabb9099cc66c061f07bec7f965b76aebbf003ba7b6bfdf97a8984cf",
+      "ref": "file:///tmp/wtreview-0021.aLf0YF/Standards.result.json",
+      "resultSchema": "code-review-axis/v1"
+    },
+    "before": {
+      "schemaVersion": "muxer-resources/v2",
+      "runId": "9a0ddd50-8362-4b69-9866-7f3625b25b1f",
+      "observedAt": "2026-12-17T23:30:40.665Z",
+      "processes": [
+        {
+          "pid": 2175553,
+          "bootId": "d7aea178-e01e-43fc-8aa3-d8792083de79",
+          "startTicks": "61903377",
+          "command": "bun",
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-08-documentation",
+          "state": "running"
+        },
+        {
+          "pid": 2175856,
+          "bootId": "d7aea178-e01e-43fc-8aa3-d8792083de79",
+          "startTicks": "61903432",
+          "command": "omp",
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-08-documentation",
+          "state": "running"
+        }
+      ],
+      "shutdown": "pending"
+    },
+    "shutdown": {
+      "schemaVersion": "muxer-resources/v2",
+      "runId": "9a0ddd50-8362-4b69-9866-7f3625b25b1f",
+      "observedAt": "2026-12-17T23:31:45.162Z",
+      "processes": [
+        {
+          "pid": 2175553,
+          "bootId": "d7aea178-e01e-43fc-8aa3-d8792083de79",
+          "startTicks": "61903377",
+          "command": "bun",
+          "parentPid": 5407,
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-08-documentation",
+          "state": "stopped"
+        },
+        {
+          "pid": 2175856,
+          "bootId": "d7aea178-e01e-43fc-8aa3-d8792083de79",
+          "startTicks": "61903432",
+          "command": "omp",
+          "parentPid": 2175553,
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-08-documentation",
+          "state": "stopped"
+        }
+      ],
+      "shutdown": "confirmed"
+    }
+  },
+  {
+    "axis": "Spec",
+    "findings": 3,
+    "run": {
+      "schemaVersion": "muxer-run/v2",
+      "runId": "64616c7c-5a9c-4fdf-8d53-6cc56d8d0a09",
+      "muxer": "tern",
+      "agent": "omp",
+      "target": "8431020802050",
+      "createdAt": "2026-12-17T23:26:39.488Z",
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-08-documentation",
+      "operationId": "64616c7c-5a9c-4fdf-8d53-6cc56d8d0a09",
+      "parentRunId": "16233e2e-500a-43eb-86b3-c172822237c5"
+    },
+    "selection": {
+      "schemaVersion": "muxer-selection/v1",
+      "runId": "64616c7c-5a9c-4fdf-8d53-6cc56d8d0a09",
+      "agent": "omp",
+      "selection": {
+        "requested": "inherit",
+        "source": "caller",
+        "caller": {
+          "agent": "omp",
+          "version": "19.7.0",
+          "session": "01a28651-965f-70c6-a502-bac558b46c17",
+          "instance": "5cbc81cb-e34c-4535-91f4-e4d5da1c431f"
+        },
+        "native": {
+          "model": "gpt-6.2-sol",
+          "provider": "openai-codex"
+        },
+        "expected": {
+          "provider": "openai-codex",
+          "model": "gpt-6.2-sol"
+        },
+        "workerVersion": "19.7.0"
+      },
+      "callerState": {
+        "agent": "omp",
+        "version": "19.7.0",
+        "session": "01a28651-965f-70c6-a502-bac558b46c17",
+        "instance": "5cbc81cb-e34c-4535-91f4-e4d5da1c431f",
+        "schemaVersion": "agent-model-state/v1",
+        "observed": {
+          "provider": "openai-codex",
+          "model": "gpt-6.2-sol"
+        },
+        "revision": 1,
+        "capturedAt": 1797549999481,
+        "channel": "live-extension"
+      }
+    },
+    "released": {
+      "schemaVersion": "muxer-model-check/v1",
+      "runId": "64616c7c-5a9c-4fdf-8d53-6cc56d8d0a09",
+      "stage": "released",
+      "status": "accepted",
+      "state": {
+        "agent": "omp",
+        "version": "19.7.0",
+        "session": "01a28654-4a0c-7521-a78e-72a1bb2ca3e4",
+        "instance": "747683e0-3ab2-4eea-b640-6d9356dda3c6",
+        "schemaVersion": "agent-model-state/v1",
+        "observed": {
+          "provider": "openai-codex",
+          "model": "gpt-6.2-sol"
+        },
+        "revision": 1,
+        "capturedAt": 1797550001799,
+        "channel": "live-extension"
+      }
+    },
+    "completion": {
+      "schemaVersion": "muxer-completion/v2",
+      "runId": "64616c7c-5a9c-4fdf-8d53-6cc56d8d0a09",
+      "sequence": 2,
+      "state": "completed",
+      "source": "agent",
+      "timestamp": "2026-12-17T23:29:11.596Z",
+      "detail": "Agent turn ended after typed result delivery. Domain outcome and process shutdown require separate validation."
+    },
+    "acknowledgement": {
+      "schemaVersion": "result-delivery/v2",
+      "kind": "acknowledgement",
+      "runId": "64616c7c-5a9c-4fdf-8d53-6cc56d8d0a09",
+      "operationId": "64616c7c-5a9c-4fdf-8d53-6cc56d8d0a09",
+      "sha256": "105c5190d1ac62916435576b12e3462232009ca3d49936dac1d8de8bca6218fc",
+      "ref": "file:///tmp/wtreview-0021.aLf0YF/Spec.result.json",
+      "resultSchema": "code-review-axis/v1"
+    },
+    "before": {
+      "schemaVersion": "muxer-resources/v2",
+      "runId": "64616c7c-5a9c-4fdf-8d53-6cc56d8d0a09",
+      "observedAt": "2026-12-17T23:31:46.536Z",
+      "processes": [
+        {
+          "pid": 2175552,
+          "bootId": "d7aea178-e01e-43fc-8aa3-d8792083de79",
+          "startTicks": "61903377",
+          "command": "bun",
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-08-documentation",
+          "state": "running"
+        },
+        {
+          "pid": 2175857,
+          "bootId": "d7aea178-e01e-43fc-8aa3-d8792083de79",
+          "startTicks": "61903433",
+          "command": "omp",
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-08-documentation",
+          "state": "running"
+        }
+      ],
+      "shutdown": "pending"
+    },
+    "shutdown": {
+      "schemaVersion": "muxer-resources/v2",
+      "runId": "64616c7c-5a9c-4fdf-8d53-6cc56d8d0a09",
+      "observedAt": "2026-12-17T23:31:47.397Z",
+      "processes": [
+        {
+          "pid": 2175552,
+          "bootId": "d7aea178-e01e-43fc-8aa3-d8792083de79",
+          "startTicks": "61903377",
+          "command": "bun",
+          "parentPid": 5407,
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-08-documentation",
+          "state": "stopped"
+        },
+        {
+          "pid": 2175857,
+          "bootId": "d7aea178-e01e-43fc-8aa3-d8792083de79",
+          "startTicks": "61903433",
+          "command": "omp",
+          "parentPid": 2175552,
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-08-documentation",
+          "state": "stopped"
+        }
+      ],
+      "shutdown": "confirmed"
+    }
+  }
+]

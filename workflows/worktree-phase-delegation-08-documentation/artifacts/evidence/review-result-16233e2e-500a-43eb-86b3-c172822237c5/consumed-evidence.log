@@ -1,0 +1,135 @@
++ set -x
++ jq -r '.outputs[]|select(.sha256)|[.sha256,.bytes,.ref]|@tsv' /tmp/wtreview-0021.aLf0YF/start-result-b96d1abd-5339-4bd1-b5db-aae08d161e4e.json
++ IFS=$'\t'
++ read -r sha bytes ref
+++ wc -c
++ test 252862 -eq 252862
++ printf '%s  %s\n' 8cb772858c6aeff155b4fa70caffb9253084ee793e3b18be0f4b58f5017501ab workflows/worktree-phase-delegation-08-documentation/artifacts/evidence/phase-start-0011/website-build.log
++ sha256sum -c
+workflows/worktree-phase-delegation-08-documentation/artifacts/evidence/phase-start-0011/website-build.log: OK
++ IFS=$'\t'
++ read -r sha bytes ref
+++ wc -c
++ test 2474 -eq 2474
++ printf '%s  %s\n' 7cd7735647e330d9ba173cfa019e4285a945c2c73b167d7e621876f2a648657b workflows/worktree-phase-delegation-08-documentation/artifacts/evidence/phase-start-0011/browser-checks.json
++ sha256sum -c
+workflows/worktree-phase-delegation-08-documentation/artifacts/evidence/phase-start-0011/browser-checks.json: OK
++ IFS=$'\t'
++ read -r sha bytes ref
+++ wc -c
++ test 6188 -eq 6188
++ printf '%s  %s\n' 9d5becdf6ff454084ac8748a15cfc546678628127e491e0d6c6ff7ccfee9ae6c workflows/worktree-phase-delegation-08-documentation/artifacts/evidence/phase-start-0011/examples-and-links.log
++ sha256sum -c
+workflows/worktree-phase-delegation-08-documentation/artifacts/evidence/phase-start-0011/examples-and-links.log: OK
++ IFS=$'\t'
++ read -r sha bytes ref
+++ wc -c
++ test 2718 -eq 2718
++ printf '%s  %s\n' 53efcae7f7b027624721ca7ed231baa88944ca992729c8b9d88beb2a8456693d workflows/worktree-phase-delegation-08-documentation/artifacts/evidence/phase-start-0011/documented-commands.log
++ sha256sum -c
+workflows/worktree-phase-delegation-08-documentation/artifacts/evidence/phase-start-0011/documented-commands.log: OK
++ IFS=$'\t'
++ read -r sha bytes ref
+++ wc -c
++ test 671 -eq 671
++ printf '%s  %s\n' a5410db45ece7a7222ec7be2b5aab2ed505c1d2de307f0ed567b12d10c85e796 workflows/worktree-phase-delegation-08-documentation/artifacts/evidence/phase-start-0011/policy-and-storage-tests.log
++ sha256sum -c
+workflows/worktree-phase-delegation-08-documentation/artifacts/evidence/phase-start-0011/policy-and-storage-tests.log: OK
++ IFS=$'\t'
++ read -r sha bytes ref
+++ wc -c
++ test 256 -eq 256
++ printf '%s  %s\n' e194d34bab755a155dbe571c16dbbf9d8e7559210ea606318194e6b692b43c53 workflows/worktree-phase-delegation-08-documentation/artifacts/evidence/phase-start-0011/markdown-tests.log
++ sha256sum -c
+workflows/worktree-phase-delegation-08-documentation/artifacts/evidence/phase-start-0011/markdown-tests.log: OK
++ IFS=$'\t'
++ read -r sha bytes ref
+++ wc -c
++ test 4726 -eq 4726
++ printf '%s  %s\n' db9d63757c76d5319d772d154442920f066931f47e9b1adc3c2305fd8b87902d workflows/worktree-phase-delegation-08-documentation/artifacts/evidence/phase-start-0011/tern-commands.log
++ sha256sum -c
+workflows/worktree-phase-delegation-08-documentation/artifacts/evidence/phase-start-0011/tern-commands.log: OK
++ IFS=$'\t'
++ read -r sha bytes ref
+++ wc -c
++ test 4031 -eq 4031
++ printf '%s  %s\n' 762edbd51bd0d9c85aa431986d4ee9cbf18fec51c597e23aacf05efb61d5fc35 workflows/worktree-phase-delegation-08-documentation/artifacts/evidence/phase-start-0011/browser.js
++ sha256sum -c
+workflows/worktree-phase-delegation-08-documentation/artifacts/evidence/phase-start-0011/browser.js: OK
++ IFS=$'\t'
++ read -r sha bytes ref
+++ wc -c
++ test 389 -eq 389
++ printf '%s  %s\n' 34b52929a268255c510417a86c93fd904ace9262948a63912836f7e3d84335f0 workflows/worktree-phase-delegation-08-documentation/artifacts/evidence/phase-start-0011/github-relative-links-verified.log
++ sha256sum -c
+workflows/worktree-phase-delegation-08-documentation/artifacts/evidence/phase-start-0011/github-relative-links-verified.log: OK
++ IFS=$'\t'
++ read -r sha bytes ref
+++ wc -c
++ test 84 -eq 84
++ printf '%s  %s\n' 91575334552fe5213dd30bd9999e13fef0af8ab0cea842a045cd351a444ab3af workflows/worktree-phase-delegation-08-documentation/artifacts/evidence/phase-start-0011/visual-browser-closed.log
++ sha256sum -c
+workflows/worktree-phase-delegation-08-documentation/artifacts/evidence/phase-start-0011/visual-browser-closed.log: OK
++ IFS=$'\t'
++ read -r sha bytes ref
+++ wc -c
++ test 252 -eq 252
++ printf '%s  %s\n' 289db6b235529caf5d1684a5eb8ad6a874ea8f72cada73667c906c26c76641d5 workflows/worktree-phase-delegation-08-documentation/artifacts/evidence/phase-start-0011/preview-closed.log
++ sha256sum -c
+workflows/worktree-phase-delegation-08-documentation/artifacts/evidence/phase-start-0011/preview-closed.log: OK
++ IFS=$'\t'
++ read -r sha bytes ref
+++ wc -c
++ test 137036 -eq 137036
++ printf '%s  %s\n' 9d81978e75d4caf7e6f283975ed5529ffb95217f8837779f6fb039dbb098b722 workflows/worktree-phase-delegation-08-documentation/artifacts/evidence/phase-start-0011/tern-guide-1280.png
++ sha256sum -c
+workflows/worktree-phase-delegation-08-documentation/artifacts/evidence/phase-start-0011/tern-guide-1280.png: OK
++ IFS=$'\t'
++ read -r sha bytes ref
+++ wc -c
++ test 81968 -eq 81968
++ printf '%s  %s\n' 213e22828de857a0079b6367aaab9fd0b627bb25546fa28d3f6a0f52e827c7b9 workflows/worktree-phase-delegation-08-documentation/artifacts/evidence/phase-start-0011/capture-an-idea-1280.png
++ sha256sum -c
+workflows/worktree-phase-delegation-08-documentation/artifacts/evidence/phase-start-0011/capture-an-idea-1280.png: OK
++ IFS=$'\t'
++ read -r sha bytes ref
+++ wc -c
++ test 270437 -eq 270437
++ printf '%s  %s\n' 4801ab06542550b382fe2f6942483199d62ad6f0302ef6ad60869bf41ea86331 workflows/worktree-phase-delegation-08-documentation/artifacts/evidence/phase-start-0011/phase-guide-1280.png
++ sha256sum -c
+workflows/worktree-phase-delegation-08-documentation/artifacts/evidence/phase-start-0011/phase-guide-1280.png: OK
++ IFS=$'\t'
++ read -r sha bytes ref
+++ wc -c
++ test 127357 -eq 127357
++ printf '%s  %s\n' ab6776c35694523df775caad4d78099a409b4a2871000baa2290403126fb90a8 workflows/worktree-phase-delegation-08-documentation/artifacts/evidence/phase-start-0011/tern-guide-390.png
++ sha256sum -c
+workflows/worktree-phase-delegation-08-documentation/artifacts/evidence/phase-start-0011/tern-guide-390.png: OK
++ IFS=$'\t'
++ read -r sha bytes ref
+++ wc -c
++ test 75563 -eq 75563
++ printf '%s  %s\n' 66392f9f3ed678070436dc6527879695518ea9649ffd0ad3664d5118062da1b8 workflows/worktree-phase-delegation-08-documentation/artifacts/evidence/phase-start-0011/capture-an-idea-390.png
++ sha256sum -c
+workflows/worktree-phase-delegation-08-documentation/artifacts/evidence/phase-start-0011/capture-an-idea-390.png: OK
++ IFS=$'\t'
++ read -r sha bytes ref
+++ wc -c
++ test 240967 -eq 240967
++ printf '%s  %s\n' 4c79118414112cb681e2d88a23a407d6c255e90daf38c35b25074e770c741f68 workflows/worktree-phase-delegation-08-documentation/artifacts/evidence/phase-start-0011/phase-guide-390.png
++ sha256sum -c
+workflows/worktree-phase-delegation-08-documentation/artifacts/evidence/phase-start-0011/phase-guide-390.png: OK
++ IFS=$'\t'
++ read -r sha bytes ref
+++ wc -c
++ test 4587 -eq 4587
++ printf '%s  %s\n' d4559608c58db866ec19d8e417cdad9577dccd11fb1395bd8e4e84c3410c8736 workflows/worktree-phase-delegation-08-documentation/artifacts/snapshots/pr-draft-start-result-b96d1abd-5339-4bd1-b5db-aae08d161e4e.md
++ sha256sum -c
+workflows/worktree-phase-delegation-08-documentation/artifacts/snapshots/pr-draft-start-result-b96d1abd-5339-4bd1-b5db-aae08d161e4e.md: OK
++ IFS=$'\t'
++ read -r sha bytes ref
+++ jq -r '.validation_results[]|select(.exit_code!=0)|.exit_code' /tmp/wtreview-0021.aLf0YF/fix-result-6253247a-1400-4edf-a5b0-6d4c869cb781.json
++ bad=1
++ test 1 = 1
+++ wc -c
++ test 0 -eq 0

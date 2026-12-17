@@ -1,0 +1,33 @@
+e22a628eb4ad015e24f729446337f2ff14e7e50b
+2843723f71d0eb39b4b24c164e2e385c92717e4d
+07c732d67a59678f07a9b88af66baaa6ec6a85a8
+worktree-phase-delegation-08-documentation
+/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/.git
+/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/.git
+2843723f71d0eb39b4b24c164e2e385c92717e4d docs(worktree-phase-delegation-08-documentation): clarify recovery and review
+435407540699cf8f9b3d924793c875b4e3733244 style(worktree-phase-delegation-08-documentation): trim EOF blank lines
+1cfa1a9af621b3fb9958afddb0e7f5c43f9c9859 fix(website): restore guide navigation (tracker/tickets/worktree-phase-delegation-08-documentation.md)
+b8fdc9ea37f0971a8e21b8246e691ae0d0cd86bd docs(tern): restore module discovery (tracker/tickets/worktree-phase-delegation-08-documentation.md)
+642d9403d8241022dc39c1c2853db7647dfe90f3 docs: worktree-phase-delegation-08-documentation guides
+ README.md                                          |  13 ++
+ .../bundles/developer/04-worktree-workflow.md      |  31 +++-
+ .../developer/skills/worktree/source-note.md       |   2 +-
+ docs/website/src/lib/module-collections.ts         |   3 +-
+ mise/conf.d/devtools-agent/README.md               |   1 +
+ .../bundles/.claude-plugin/marketplace.json        |   6 +-
+ .../bundles/agent-core/.claude-plugin/plugin.json  |   2 +-
+ .../muxer-subagents/references/model-runtime.md    |  13 +-
+ .../agent-core/skills/shared-context/SKILL.md      |   1 +
+ .../skills/shared-context/references/storage.md    |   5 +
+ .../bundles/developer/.claude-plugin/plugin.json   |   2 +-
+ .../bundles/developer/skills/git/worktree/SKILL.md |   1 +
+ .../skills/git/worktree/how-to-configure-phases.md |  62 ++++++++
+ .../git/worktree/references/configuration.md       | 162 ++++++++++++++++++---
+ .../bundles/matt-pocock/.claude-plugin/plugin.json |   2 +-
+ .../capturing-ideas/how-to-capture-an-idea.md      |   4 +
+ mise/conf.d/devtools-agent/docs.json               |  12 ++
+ mise/conf.d/shells-tern/README.md                  |   9 ++
+ mise/conf.d/shells-tern/docs.json                  |  25 ++++
+ mise/conf.d/shells-tern/docs/tern-setup/HOWTO.md   |  38 +++++
+ mise/conf.d/shells-tern/docs/tern-setup/README.md  |  13 ++
+ 21 files changed, 375 insertions(+), 32 deletions(-)
