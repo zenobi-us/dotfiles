@@ -47,3 +47,7 @@ Run each documented command and parse each configuration example with the delive
 
 
 - 2026-12-17T22:29:51.130Z — Review **FAILURE** for commit `435407540699cf8f9b3d924793c875b4e3733244`, tree `dcbdbc496b678443c7308171e06047513d088384`. [Review artifact](../../workflows/worktree-phase-delegation-08-documentation/artifacts/reviews/review-review-result-54fbb41c-afa8-492d-ba53-d7513aee06ee.md).
+
+
+- 2026-12-17T23:37:56.449Z — Review **FAILURE** for commit `2843723f71d0eb39b4b24c164e2e385c92717e4d`, tree `07c732d67a59678f07a9b88af66baaa6ec6a85a8`. [Review artifact](../../workflows/worktree-phase-delegation-08-documentation/artifacts/reviews/review-review-result-16233e2e-500a-43eb-86b3-c172822237c5.md).
+
