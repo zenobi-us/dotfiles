@@ -8,7 +8,7 @@ sequence: 7
 title: Apply delegation policy through explorer, goal, and review entrypoints
 triage: ready-for-agent
 type: enhancement
-work_status: "claimed"
+work_status: "completed"
 ---
 
 ## What to build
