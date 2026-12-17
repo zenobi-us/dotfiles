@@ -1,0 +1,16 @@
+{
+  "argv": [
+    "wt",
+    "-C",
+    "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "remove",
+    "--no-delete-branch",
+    "--foreground",
+    "--format=json",
+    "worktree-phase-delegation-07-entrypoints"
+  ],
+  "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+  "exit_code": 0,
+  "stdout": "[\n  {\n    \"branch\": \"worktree-phase-delegation-07-entrypoints\",\n    \"branch_checked_out_at\": null,\n    \"branch_outcome\": \"not_attempted\",\n    \"kind\": \"worktree\",\n    \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-07-entrypoints\"\n  }\n]\n",
+  "stderr": "◎ Running pre-remove user:server @ /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-07-entrypoints\n  lsof -ti :12820 -sTCP:LISTEN | xargs kill 2>/dev/null || true\n◎ Removing worktree-phase-delegation-07-entrypoints worktree...\n✓ Removed worktree-phase-delegation-07-entrypoints worktree (63,219 files · 1.0 GiB)\n"
+}

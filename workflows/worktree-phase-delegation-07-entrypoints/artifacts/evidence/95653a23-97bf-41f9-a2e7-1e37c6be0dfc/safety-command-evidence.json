@@ -1,0 +1,69 @@
+[
+  {
+    "argv": [
+      "git",
+      "status",
+      "--porcelain=v1",
+      "--untracked-files=all"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-07-entrypoints",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "wt",
+      "-C",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-07-entrypoints",
+      "hook",
+      "pre-remove",
+      "--dry-run"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "exit_code": 0,
+    "stdout": "○ pre-remove user:server would run:\n  lsof -ti :12820 -sTCP:LISTEN | xargs kill 2>/dev/null || true\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "wt",
+      "-C",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "hook",
+      "pre-remove",
+      "--dry-run",
+      "--branch=worktree-phase-delegation-07-entrypoints"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "exit_code": 0,
+    "stdout": "○ pre-remove user:server would run:\n  lsof -ti :12820 -sTCP:LISTEN | xargs kill 2>/dev/null || true\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "wt",
+      "-C",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-07-entrypoints",
+      "hook",
+      "post-remove",
+      "--dry-run"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "▲ No post-remove hooks configured\n"
+  },
+  {
+    "argv": [
+      "lsof",
+      "-nP",
+      "-iTCP:12820",
+      "-sTCP:LISTEN"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": ""
+  }
+]

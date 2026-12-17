@@ -1,0 +1,18 @@
+{
+  "observed_at": "2026-12-17T02:58:13.270Z",
+  "phase_start": "finish-cleanup-0034",
+  "checkpoint_attempt": "finish-original-worktree-removed-0034",
+  "publication_attempted": false,
+  "receipt_written": false,
+  "result_delivered": false,
+  "error_code": "invalid_phase_evidence",
+  "historical_receipts": [
+    "finish-result-2c892c24-5f35-4424-b746-8fa2ba16c9ae",
+    "finish-result-7596f061-7993-4b45-ae02-802857c16f5a"
+  ],
+  "failure_reason": "Owning writer rejects earlier FINISH_FAILED results after their original checkout is removed. Its laterRemovalRecorded requires exact original source identity, while the authorized current reviewed source is a different already-removed resolve checkout. Current checkpoint retains required current source identity; no immutable old receipts changed.",
+  "actual_cleanup": "Original checkout removed successfully; original branch retained at 2ce38ec4924bd3d130212d78b3182dfbd656cae5",
+  "accepted_product_integration": "e3851430fc280f9f0cc9b46251c3ad6778f8fc98",
+  "accepted_product_and_tracker_publication": true,
+  "required_action": "Dispatcher must authorize an owning-validator correction or an append-only owner-supported history reconciliation. No source recreation, historical-byte rewrite or writer bypass performed."
+}

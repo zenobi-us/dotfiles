@@ -1,0 +1,195 @@
+{
+  "observed_at": "2026-12-17T02:55:22.075Z",
+  "integration_verify_ref": "workflows/worktree-phase-delegation-07-entrypoints/artifacts/evidence/95653a23-97bf-41f9-a2e7-1e37c6be0dfc/integration-verify.json",
+  "retained_artifacts_verified": 62,
+  "retained_validation_results": [
+    {
+      "argv": [
+        "wt",
+        "-C",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-d88e13da-14d1-47a8-b83a-a4eb05414ba1",
+        "hook",
+        "pre-merge",
+        "--var",
+        "target=master",
+        "--var",
+        "target_worktree_path=/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-d88e13da-14d1-47a8-b83a-a4eb05414ba1",
+      "exit_code": 0,
+      "ref": "workflows/worktree-phase-delegation-07-entrypoints/artifacts/evidence/eab92016-5316-47e6-91e9-7749413adae7/integration-check-0.log",
+      "source_commit": "e3851430fc280f9f0cc9b46251c3ad6778f8fc98",
+      "source_tree": "1c0d13a89d54d3eca25851219230f35249cde07d"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "install",
+        "--filter",
+        "@zenobis/agent-bundle-agent-core",
+        "--filter",
+        "@zenobis/agent-bundle-developer",
+        "--filter",
+        "@zenobis/agent-bundle-matt-pocock",
+        "--frozen-lockfile",
+        "--ignore-scripts"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-d88e13da-14d1-47a8-b83a-a4eb05414ba1",
+      "exit_code": 0,
+      "ref": "workflows/worktree-phase-delegation-07-entrypoints/artifacts/evidence/eab92016-5316-47e6-91e9-7749413adae7/integration-check-1.log",
+      "source_commit": "e3851430fc280f9f0cc9b46251c3ad6778f8fc98",
+      "source_tree": "1c0d13a89d54d3eca25851219230f35249cde07d"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "-e",
+        "import { mkdirSync, realpathSync, symlinkSync, readFileSync, existsSync } from 'node:fs'; import { resolve } from 'node:path'; for (const [name,version] of [['core','0.0.19'],['plugins','0.1.2']]) { const target=realpathSync('mise/conf.d/devtools-agent/bundles/agent-core/node_modules/@crustjs/'+name); const manifest=JSON.parse(readFileSync(target+'/package.json','utf8')); if(manifest.version!==version) throw new Error('Unexpected frozen dependency '+manifest.name+' '+manifest.version); mkdirSync('node_modules/@crustjs',{recursive:true}); const alias=resolve('node_modules/@crustjs/'+name+'@^'+version); if(!existsSync(alias)) symlinkSync(target,alias); console.log(manifest.name+'@'+manifest.version+' -> '+alias); }"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-d88e13da-14d1-47a8-b83a-a4eb05414ba1",
+      "exit_code": 0,
+      "ref": "workflows/worktree-phase-delegation-07-entrypoints/artifacts/evidence/eab92016-5316-47e6-91e9-7749413adae7/integration-check-2.log",
+      "source_commit": "e3851430fc280f9f0cc9b46251c3ad6778f8fc98",
+      "source_tree": "1c0d13a89d54d3eca25851219230f35249cde07d"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "test",
+        "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/session-actions.test.ts",
+        "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/session-preparation.test.ts",
+        "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/phase-dispatch.test.ts",
+        "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/policy.test.ts",
+        "mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/actions.test.ts",
+        "mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/host.test.ts",
+        "mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/explorer.test.ts",
+        "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/runtime.test.ts",
+        "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/selection-launch.test.ts",
+        "mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/modal.test.ts",
+        "mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/onboarding.test.ts",
+        "mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/queues-modal.test.ts",
+        "mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/explorer-features.test.ts",
+        "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/lifecycle.test.ts"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-d88e13da-14d1-47a8-b83a-a4eb05414ba1",
+      "exit_code": 0,
+      "ref": "workflows/worktree-phase-delegation-07-entrypoints/artifacts/evidence/eab92016-5316-47e6-91e9-7749413adae7/integration-check-3.log",
+      "source_commit": "e3851430fc280f9f0cc9b46251c3ad6778f8fc98",
+      "source_tree": "1c0d13a89d54d3eca25851219230f35249cde07d"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "test",
+        "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/selection-publication.test.ts",
+        "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/spawn.test.ts",
+        "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/launch.test.ts"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-d88e13da-14d1-47a8-b83a-a4eb05414ba1",
+      "exit_code": 0,
+      "ref": "workflows/worktree-phase-delegation-07-entrypoints/artifacts/evidence/eab92016-5316-47e6-91e9-7749413adae7/integration-check-4.log",
+      "source_commit": "e3851430fc280f9f0cc9b46251c3ad6778f8fc98",
+      "source_tree": "1c0d13a89d54d3eca25851219230f35249cde07d"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "run",
+        "--cwd",
+        "mise/conf.d/devtools-agent/bundles/agent-core",
+        "typecheck"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-d88e13da-14d1-47a8-b83a-a4eb05414ba1",
+      "exit_code": 0,
+      "ref": "workflows/worktree-phase-delegation-07-entrypoints/artifacts/evidence/eab92016-5316-47e6-91e9-7749413adae7/integration-check-5.log",
+      "source_commit": "e3851430fc280f9f0cc9b46251c3ad6778f8fc98",
+      "source_tree": "1c0d13a89d54d3eca25851219230f35249cde07d"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "test",
+        "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/tern.test.ts"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-d88e13da-14d1-47a8-b83a-a4eb05414ba1",
+      "exit_code": 0,
+      "ref": "workflows/worktree-phase-delegation-07-entrypoints/artifacts/evidence/eab92016-5316-47e6-91e9-7749413adae7/integration-check-6.log",
+      "source_commit": "e3851430fc280f9f0cc9b46251c3ad6778f8fc98",
+      "source_tree": "1c0d13a89d54d3eca25851219230f35249cde07d"
+    }
+  ],
+  "validation_disposition": "Existing integration-bound acceptance; no checks rerun.",
+  "published_ticket_state": "completed",
+  "local_ticket_state": "completed",
+  "remote_observed_commit": "f64695c958dee143363e53a0ce8b946d9f999e1f",
+  "integration_reachable": true,
+  "tracker_commit_reachable": true,
+  "retained_source_ref": "refs/worktree-reviews/cb2d8334511f4f63cd536da864db7e1c18c9155c",
+  "retained_source_commit": "cb2d8334511f4f63cd536da864db7e1c18c9155c",
+  "retained_source_tree": "9ef6ba7705f3befa9796550775423cc832de3ed0",
+  "previous_cleanup": [
+    {
+      "branch": "resolve/worktree-phase-delegation-07-entrypoints",
+      "commit": "cb2d8334511f4f63cd536da864db7e1c18c9155c",
+      "role": "current_reviewed_source",
+      "worktree": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolve-worktree-phase-delegation-07-entrypoints",
+      "path_absent": true,
+      "branch_absent": true,
+      "object_retained": true
+    },
+    {
+      "branch": "reconcile/worktree-phase-delegation-07-entrypoints-master",
+      "commit": "0478028a7df249e285c8d40dd9fd630585ba4ed6",
+      "role": "master_reconciliation",
+      "worktree": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/reconcile-worktree-phase-delegation-07-entrypoints-master",
+      "path_absent": true,
+      "branch_absent": true,
+      "object_retained": true
+    },
+    {
+      "branch": "integration/8cfc22ad-8635-4a5d-8387-67e0adad95cf",
+      "commit": "db5bfb12a4465859aa5d17b4d10d1db1dfb8bf85",
+      "role": "failed_integration_candidate",
+      "worktree": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-8cfc22ad-8635-4a5d-8387-67e0adad95cf",
+      "path_absent": true,
+      "branch_absent": true,
+      "object_retained": true
+    },
+    {
+      "branch": "integration/8d7f1e29-a2bd-4520-bb43-4ad86dd3098a",
+      "commit": "ab7612ee8496980a957197d9f9631051dec185a9",
+      "role": "failed_integration_candidate",
+      "worktree": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-8d7f1e29-a2bd-4520-bb43-4ad86dd3098a",
+      "path_absent": true,
+      "branch_absent": true,
+      "object_retained": true
+    },
+    {
+      "branch": "integration/d88e13da-14d1-47a8-b83a-a4eb05414ba1",
+      "commit": "e3851430fc280f9f0cc9b46251c3ad6778f8fc98",
+      "role": "published_integration_candidate",
+      "worktree": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-d88e13da-14d1-47a8-b83a-a4eb05414ba1",
+      "path_absent": true,
+      "branch_absent": true,
+      "object_retained": true
+    }
+  ]
+}
