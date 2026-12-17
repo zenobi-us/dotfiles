@@ -1,0 +1,22 @@
+cwd=/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-08-documentation
+b8fdc9ea37f0971a8e21b8246e691ae0d0cd86bd
+7bb3f0c3c92351520932d83ae2c5fa540b8bd823
+argv=[mise, run, website:build]
+[website:install] $ /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-08-documentation/mise/tasks/website/install
+bun install v1.4.4 (38afee6c8)
+
+Checked 537 installs across 688 packages (no changes) [259.00ms]
+[website:build] $ /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-08-documentation/mise/tasks/website/build
+$ bun run content && tsc --noEmit
+$ content-collections build
+build started ...
+
+Validation failed on ../../mise/conf.d/devtools-agent/bundles/matt-pocock/skills/capturing-ideas/how-to-capture-an-idea.md:
+- title: Invalid input: expected string, received undefined
+
+... finished build of 20 collections and 761 documents in 5091ms
+Failed to build collections, exiting...
+error: script "content" exited with code 1
+error: script "typecheck" exited with code 1
+Finished in 6.31s
+[website:build] ERROR task failed

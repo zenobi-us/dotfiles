@@ -35,3 +35,14 @@
 **Open question:** The affected site needs a production build and browser check after the out-of-scope missing module manifest is resolved.
 
 
+
+## start-result-f22fa324-6084-44d1-acf6-e07207c979a8
+
+- **Result:** [Implementation receipt](../events/start-result-f22fa324-6084-44d1-acf6-e07207c979a8.yaml) — blocked on website checks outside approved scope.
+- **Source:** `b8fdc9ea37f0971a8e21b8246e691ae0d0cd86bd`, tree `7bb3f0c3c92351520932d83ae2c5fa540b8bd823`.
+- **Files and summary:** [Immutable draft](../artifacts/snapshots/pr-draft-start-result-f22fa324-6084-44d1-acf6-e07207c979a8.md). Four Tern documentation files only.
+- **Passed:** [Commands](../artifacts/evidence/start-0008/documented-commands.log), [examples and source links](../artifacts/evidence/start-0008/examples-and-links.log), and [policy and storage tests](../artifacts/evidence/start-0008/policy-and-storage-tests.log).
+- **Build gate:** [Required website build](../artifacts/evidence/start-0008/website-build.log) failed on missing title frontmatter in the unrelated capturing-ideas guide.
+- **Browser gate:** [Live preview](../artifacts/evidence/start-0008/browser-checks.json) rendered affected pages at desktop and narrow widths. Generated navigation passed. Both inline Tern cross-links doubled the base and returned 404.
+
+**Open questions:** Authorize the website renderer and unrelated guide fixes before repeating production acceptance. See [verification limits](../artifacts/evidence/start-0008/limits.txt).

@@ -1,0 +1,22 @@
+b8fdc9ea37f0971a8e21b8246e691ae0d0cd86bd
+7bb3f0c3c92351520932d83ae2c5fa540b8bd823
++ mise exec -- bun test mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/policy.test.ts
+bun test v1.4.4 (38afee6c8)
+
+ 38 pass
+ 0 fail
+ 85 expect() calls
+Ran 38 tests across 1 file. [659.00ms]
++ a=0
++ mise exec -- bun test mise/conf.d/devtools-agent/bundles/agent-core/skills/shared-context/scripts/shared-context/test/layout.test.ts --test-name-pattern policy
+bun test v1.4.4 (38afee6c8)
+
+ 15 pass
+ 23 filtered out
+ 0 fail
+ 54 expect() calls
+Ran 15 tests across 1 file. [389.00ms]
++ b=0
++ printf '%s\n' 0
++ printf '%s\n' 0
++ ((  a==0 && b==0  ))

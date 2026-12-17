@@ -1,0 +1,116 @@
++ printf 'source commit and tree\n'
+source commit and tree
++ git rev-parse HEAD 'HEAD^{tree}'
+b8fdc9ea37f0971a8e21b8246e691ae0d0cd86bd
+7bb3f0c3c92351520932d83ae2c5fa540b8bd823
++ cd /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles
++ export CONTEXT_CHECKOUT=/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles WORKTREE_SKILL_ROOT=/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-08-documentation/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree SHARED_CONTEXT_SKILL_ROOT=/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-08-documentation/mise/conf.d/devtools-agent/bundles/agent-core/skills/shared-context
++ /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-08-documentation/mise/conf.d/devtools-agent/bundles/agent-core/skills/shared-context/scripts/shared-context/cli.ts resolve worktree-config --json
++ /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-08-documentation/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/inspect-policy.ts --repository /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles --agent omp
++ /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-08-documentation/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/router.ts inspect-policy --repository /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles --agent omp
++ cmp /tmp/tmp.v1egBCLZ5v/policy-direct.json /tmp/tmp.v1egBCLZ5v/policy-router.json
++ jq -e --slurpfile r /tmp/tmp.v1egBCLZ5v/policy-route.json '.config.path == $r[0].path and .config.store == $r[0].store and ([.phases[].phase] == ["start","review","fix","submit","finish"])' /tmp/tmp.v1egBCLZ5v/policy-direct.json
+true
++ jq '{path,ref,store}' /tmp/tmp.v1egBCLZ5v/policy-route.json
+{
+  "path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/docs/agents/worktree.toml",
+  "ref": "docs/agents/worktree.toml",
+  "store": "repository"
+}
++ jq '{config,phases}' /tmp/tmp.v1egBCLZ5v/policy-direct.json
+{
+  "config": {
+    "ref": "docs/agents/worktree.toml",
+    "root": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/docs/agents/worktree.toml",
+    "store": "repository",
+    "present": false,
+    "sha256": null
+  },
+  "phases": [
+    {
+      "phase": "start",
+      "agent": "omp",
+      "provenance": "caller",
+      "requested": "inherit",
+      "selection": null,
+      "runtime_identity_required": true,
+      "instructions": ""
+    },
+    {
+      "phase": "review",
+      "agent": "omp",
+      "provenance": "caller",
+      "requested": "inherit",
+      "selection": null,
+      "runtime_identity_required": true,
+      "instructions": ""
+    },
+    {
+      "phase": "fix",
+      "agent": "omp",
+      "provenance": "caller",
+      "requested": "inherit",
+      "selection": null,
+      "runtime_identity_required": true,
+      "instructions": ""
+    },
+    {
+      "phase": "submit",
+      "agent": "omp",
+      "provenance": "caller",
+      "requested": "inherit",
+      "selection": null,
+      "runtime_identity_required": true,
+      "instructions": ""
+    },
+    {
+      "phase": "finish",
+      "agent": "omp",
+      "provenance": "caller",
+      "requested": "inherit",
+      "selection": null,
+      "runtime_identity_required": true,
+      "instructions": ""
+    }
+  ]
+}
+++ mktemp -d /tmp/tmp.v1egBCLZ5v/tern-fixture.XXXXXX
++ fixture=/tmp/tmp.v1egBCLZ5v/tern-fixture.Y1FuH0
++ real_tern=/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-08-documentation/mise/conf.d/shells-tern
++ mkdir -p /tmp/tmp.v1egBCLZ5v/tern-fixture.Y1FuH0/mise/conf.d/shells-tern/config /tmp/tmp.v1egBCLZ5v/tern-fixture.Y1FuH0/runtime
++ chmod 700 /tmp/tmp.v1egBCLZ5v/tern-fixture.Y1FuH0/runtime
++ ln -s /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-08-documentation/mise/conf.d/shells-tern/unix-setup.sh /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-08-documentation/mise/conf.d/shells-tern/prototypes /tmp/tmp.v1egBCLZ5v/tern-fixture.Y1FuH0/mise/conf.d/shells-tern/
++ cd /tmp/tmp.v1egBCLZ5v/tern-fixture.Y1FuH0
++ export TERN_DAEMON_SOCKET=/tmp/tmp.v1egBCLZ5v/tern-fixture.Y1FuH0/runtime/no-daemon.sock XDG_RUNTIME_DIR=/tmp/tmp.v1egBCLZ5v/tern-fixture.Y1FuH0/runtime
++ tern --version
+tern 0.9.58 (c20453c)
++ tern_root=/tmp/tmp.v1egBCLZ5v/tern-fixture.Y1FuH0/mise/conf.d/shells-tern
++ sh /tmp/tmp.v1egBCLZ5v/tern-fixture.Y1FuH0/mise/conf.d/shells-tern/unix-setup.sh /tmp/tmp.v1egBCLZ5v/tern-fixture.Y1FuH0/mise/conf.d/shells-tern/config /tmp/tmp.v1egBCLZ5v/tern-fixture.Y1FuH0/mise/conf.d/shells-tern/prototypes
+linked context-explorer-prototype 0.0.0 → /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-08-documentation/mise/conf.d/shells-tern/prototypes/context-explorer
+no daemon running; changes apply at next start
+linked worktree-sidebar-demo 0.7.0 → /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-08-documentation/mise/conf.d/shells-tern/prototypes/worktree-sidebar
+no daemon running; changes apply at next start
++ TERN_CONFIG_DIR=/tmp/tmp.v1egBCLZ5v/tern-fixture.Y1FuH0/mise/conf.d/shells-tern/config
++ tern plugin list
++ tee /tmp/tmp.v1egBCLZ5v/tern-plugin-list.txt
+context-explorer-prototype 0.0.0 Context Explorer Prototype — 1 blocks, 0 lenses, window  ready
+worktree-sidebar-demo 0.7.0 Worktree Sidebar — 2 blocks, 0 lenses, window  ready
++ for plugin in worktree-sidebar-demo context-explorer-prototype
++ test -s /tmp/tmp.v1egBCLZ5v/tern-fixture.Y1FuH0/mise/conf.d/shells-tern/config/plugins/worktree-sidebar-demo.path
++ grep -F worktree-sidebar-demo /tmp/tmp.v1egBCLZ5v/tern-plugin-list.txt
+worktree-sidebar-demo 0.7.0 Worktree Sidebar — 2 blocks, 0 lenses, window  ready
++ for plugin in worktree-sidebar-demo context-explorer-prototype
++ test -s /tmp/tmp.v1egBCLZ5v/tern-fixture.Y1FuH0/mise/conf.d/shells-tern/config/plugins/context-explorer-prototype.path
++ grep -F context-explorer-prototype /tmp/tmp.v1egBCLZ5v/tern-plugin-list.txt
+context-explorer-prototype 0.0.0 Context Explorer Prototype — 1 blocks, 0 lenses, window  ready
+++ sha256sum /tmp/tmp.v1egBCLZ5v/tern-fixture.Y1FuH0/mise/conf.d/shells-tern/config/plugins/context-explorer-prototype.path /tmp/tmp.v1egBCLZ5v/tern-fixture.Y1FuH0/mise/conf.d/shells-tern/config/plugins/worktree-sidebar-demo.path
++ first=$'4e744fc2f53f06a73b72ad801db5e48b7a030528aa456c40feea6573eb28512a  /tmp/tmp.v1egBCLZ5v/tern-fixture.Y1FuH0/mise/conf.d/shells-tern/config/plugins/context-explorer-prototype.path\n8103f99a61afdd83c2bfe8d2bf10f13c300a1bcfc91012a8fe631ad0b5484ff6  /tmp/tmp.v1egBCLZ5v/tern-fixture.Y1FuH0/mise/conf.d/shells-tern/config/plugins/worktree-sidebar-demo.path'
++ sh /tmp/tmp.v1egBCLZ5v/tern-fixture.Y1FuH0/mise/conf.d/shells-tern/unix-setup.sh /tmp/tmp.v1egBCLZ5v/tern-fixture.Y1FuH0/mise/conf.d/shells-tern/config /tmp/tmp.v1egBCLZ5v/tern-fixture.Y1FuH0/mise/conf.d/shells-tern/prototypes
+linked context-explorer-prototype 0.0.0 → /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-08-documentation/mise/conf.d/shells-tern/prototypes/context-explorer
+no daemon running; changes apply at next start
+linked worktree-sidebar-demo 0.7.0 → /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-08-documentation/mise/conf.d/shells-tern/prototypes/worktree-sidebar
+no daemon running; changes apply at next start
+++ sha256sum /tmp/tmp.v1egBCLZ5v/tern-fixture.Y1FuH0/mise/conf.d/shells-tern/config/plugins/context-explorer-prototype.path /tmp/tmp.v1egBCLZ5v/tern-fixture.Y1FuH0/mise/conf.d/shells-tern/config/plugins/worktree-sidebar-demo.path
++ test $'4e744fc2f53f06a73b72ad801db5e48b7a030528aa456c40feea6573eb28512a  /tmp/tmp.v1egBCLZ5v/tern-fixture.Y1FuH0/mise/conf.d/shells-tern/config/plugins/context-explorer-prototype.path\n8103f99a61afdd83c2bfe8d2bf10f13c300a1bcfc91012a8fe631ad0b5484ff6  /tmp/tmp.v1egBCLZ5v/tern-fixture.Y1FuH0/mise/conf.d/shells-tern/config/plugins/worktree-sidebar-demo.path' = $'4e744fc2f53f06a73b72ad801db5e48b7a030528aa456c40feea6573eb28512a  /tmp/tmp.v1egBCLZ5v/tern-fixture.Y1FuH0/mise/conf.d/shells-tern/config/plugins/context-explorer-prototype.path\n8103f99a61afdd83c2bfe8d2bf10f13c300a1bcfc91012a8fe631ad0b5484ff6  /tmp/tmp.v1egBCLZ5v/tern-fixture.Y1FuH0/mise/conf.d/shells-tern/config/plugins/worktree-sidebar-demo.path'
++ test '!' -e /tmp/tmp.v1egBCLZ5v/tern-fixture.Y1FuH0/runtime/no-daemon.sock

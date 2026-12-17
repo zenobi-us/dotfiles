@@ -1,59 +1,43 @@
 ---
 schemaVersion: worktree-pr-draft/v1
 workflow_id: worktree-phase-delegation-08-documentation
-receipt_id: start-result-070b0f2d-46e7-4e9c-a941-b4fca62afcc4
-source_commit: 642d9403d8241022dc39c1c2853db7647dfe90f3
-source_tree: ca8abf7866709d256670982d03cbfb0a6fc48359
+receipt_id: start-result-f22fa324-6084-44d1-acf6-e07207c979a8
+source_commit: b8fdc9ea37f0971a8e21b8246e691ae0d0cd86bd
+source_tree: 7bb3f0c3c92351520932d83ae2c5fa540b8bd823
 ---
 
 # Worktree phase delegation documentation
 
-## Overview
+## Problem
 
-Start recovery, attempt 2, for [the canonical ticket](../../../tracker/tickets/worktree-phase-delegation-08-documentation.md). The documentation is preserved. Acceptance stays blocked because the existing website workflow cannot build the affected pages with the current module inventory.
+[The ticket](../../../tracker/tickets/worktree-phase-delegation-08-documentation.md) requires documentation of the five delegated phases and verification on the published website path. The prior attempt could not build the site because module discovery required a Tern manifest and authored pages.
 
 ## Implementation
 
-The preserved commit documents policy storage, the five phases, active model selection, verified workers, and publication recovery. Its how-to uses the existing module, bundle, and skill navigation. Attempt 2 changed no source files.
+Attempt 3 keeps the prior phase documentation unchanged and restores Tern module discovery. One capability documents how Dotfiles points Tern at its configuration and links the local prototypes. The worktree is unchanged apart from the documentation commit.
 
-## Changed files
+## Changed files in attempt 3
 
-These are the files in the preserved source commit, including prior bundle-version metadata:
+- `mise/conf.d/shells-tern/docs.json`
+- `mise/conf.d/shells-tern/README.md`
+- `mise/conf.d/shells-tern/docs/tern-setup/README.md`
+- `mise/conf.d/shells-tern/docs/tern-setup/HOWTO.md`
 
-- `README.md`
-- `docs/website/content/bundles/developer/04-worktree-workflow.md`
-- `docs/website/content/bundles/developer/skills/worktree/source-note.md`
-- `mise/conf.d/devtools-agent/README.md`
-- `mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json`
-- `mise/conf.d/devtools-agent/bundles/agent-core/.claude-plugin/plugin.json`
-- `mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/references/model-runtime.md`
-- `mise/conf.d/devtools-agent/bundles/agent-core/skills/shared-context/SKILL.md`
-- `mise/conf.d/devtools-agent/bundles/agent-core/skills/shared-context/references/storage.md`
-- `mise/conf.d/devtools-agent/bundles/developer/.claude-plugin/plugin.json`
-- `mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/SKILL.md`
-- `mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/how-to-configure-phases.md`
-- `mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/configuration.md`
-- `mise/conf.d/devtools-agent/docs.json`
+The [previous draft](../artifacts/snapshots/pr-draft-start-result-070b0f2d-46e7-4e9c-a941-b4fca62afcc4.md) lists the preserved phase-delegation documentation files. Earlier evidence is history, not proof for this commit.
 
 ## Validation
 
-- **Read-only commands:** [Resolver and both policy inspection entrypoints](../artifacts/evidence/documentation-recovery-start-0005/documented-commands.log) passed. The two inspection reports matched and both resolved five phases.
-- **Examples and links:** [Both TOML blocks, five policy selections, 20 introduced local links, and three introduced website links](../artifacts/evidence/documentation-recovery-start-0005/examples-and-links.log) passed. The previous broader check covered 48 local links and fragments.
-- **Owner tests:** [38 policy tests](../artifacts/evidence/documentation-recovery-start-0005/policy-tests.log) and [15 selected storage tests](../artifacts/evidence/documentation-recovery-start-0005/storage-tests.log) passed.
-- **Retained browser evidence:** [The prior Chromium checks](../artifacts/evidence/documentation-start-0001/browser-checks.json) covered the module, bundle, skill, and guide at 1280 and 390 pixels. They exercised module-to-bundle-to-guide, guide-to-skill by keyboard, and the return link. The prior isolated development preview excluded the unrelated shells-tern module. This was not a production build. Attempt 2 checked the evidence hashes and inspected the retained narrow captures; it did not launch a new browser.
-- **Build blocked:** [The earlier unmodified build](../artifacts/evidence/documentation-start-0001/website-build.log) failed because shells-tern/docs.json is missing. [Workflow inspection](../artifacts/evidence/documentation-recovery-start-0005/website-scope.log) found no supported scoped build or preview without changing module discovery. The failed build was not rerun.
+- **Commands and examples:** [Read-only policy commands and isolated Tern plugin linking](../artifacts/evidence/start-0008/documented-commands.log) passed. [Canonical Tern repeat](../artifacts/evidence/start-0008/tern-idempotence.log) made no link changes. [Both TOML examples, 35 changed-document source links, module discovery, and phase routes](../artifacts/evidence/start-0008/examples-and-links.log) passed.
+- **Owner tests:** [38 policy and 15 selected storage tests](../artifacts/evidence/start-0008/policy-and-storage-tests.log) passed.
+- **Build:** [Unmodified website build](../artifacts/evidence/start-0008/website-build.log) reached content validation, then failed because the unrelated capturing-ideas guide lacks a title. No static output was verified.
+- **Browser:** [Actual development routes at 390 and 1280 CSS pixels](../artifacts/evidence/start-0008/browser-checks.json) rendered and generated navigation passed. The existing renderer doubles the site base on both inline Tern capability/guide cross-links. [Tern narrow capture](../artifacts/evidence/start-0008/tern-guide-390.png) and [phase guide narrow capture](../artifacts/evidence/start-0008/phase-guide-390.png) show the layout. The [verification limits](../artifacts/evidence/start-0008/limits.txt) distinguish source, live preview, and missing production checks.
 
 ## Review and publication
 
-No independent review ran. No reviewer verdict or review findings exist. No source commit, merge, push, tracker change, or new service occurred in attempt 2.
-
-The affected site still needs a production build and browser check once the out-of-scope module manifest issue is resolved. The earlier preview also reported missing title frontmatter in an unrelated capturing-ideas guide. Policy checks do not prove provider access or invisible provider routing. Unsupported adapter boundaries remain documented in the owner reference.
+No independent review ran. No verdict or resolved review findings exist. No merge, push, or tracker-state change occurred. The build and rendered cross-links remain blocked outside the approved source paths.
 
 ## Supporting records
 
-- [Authorized start](../events/start-0005.yaml) and [current blocked result](../events/start-result-070b0f2d-46e7-4e9c-a941-b4fca62afcc4.yaml).
-- [Prior result](../events/start-result-7c63c637-4891-4eb1-914f-0f51a6ec7f9c.yaml) and [acceptance blocker](../events/start-acceptance-blocked-0003.yaml).
-- [Retained evidence index](../artifacts/snapshots/evidence-index-start-result-7c63c637-4891-4eb1-914f-0f51a6ec7f9c.json) and [hash verification](../artifacts/evidence/documentation-recovery-start-0005/prior-evidence-check.log).
-- [Launch policy](../artifacts/snapshots/launch-policy-start-0005.json) and [released worker model](../artifacts/snapshots/worker-model-start-0005-070b0f2d-46e7-4e9c-a941-b4fca62afcc4.json).
-
-
+- [Authorized start](../events/start-0008.yaml), [takeover approval](../events/start-takeover-approved-0007.yaml), and [attempt 3 result](../events/start-result-f22fa324-6084-44d1-acf6-e07207c979a8.yaml).
+- [Attempt 2 result](../events/start-result-070b0f2d-46e7-4e9c-a941-b4fca62afcc4.yaml) and [attempt 1 result](../events/start-result-7c63c637-4891-4eb1-914f-0f51a6ec7f9c.yaml).
+- [Launch policy](../artifacts/snapshots/launch-policy-start-0008.json) and [released model](../artifacts/snapshots/worker-model-start-0008-f22fa324-6084-44d1-acf6-e07207c979a8.json).
