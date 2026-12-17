@@ -1,0 +1,312 @@
+commit cb2d8334511f4f63cd536da864db7e1c18c9155c
+Merge: 2ce38ec4 0478028a
+Author:     Zeno Jiricek <airtonix@users.noreply.github.com>
+AuthorDate: Thu Dec 17 10:14:38 2026 +1100
+Commit:     Zeno Jiricek <airtonix@users.noreply.github.com>
+CommitDate: Thu Dec 17 10:14:38 2026 +1100
+
+    merge: resolve worktree-phase-delegation-07-entrypoints candidate
+
+diff --cc mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json
+index 72719a20,7f057366..8d3222c5
+--- a/mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json
++++ b/mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json
+@@@ -8,7 -8,7 +8,7 @@@
+        "name": "agent-core",
+        "source": "./agent-core",
+        "description": "Superpowers, skill management, and shell environment for pi",
+-       "version": "0.1.67"
+ -      "version": "0.1.65"
+++      "version": "0.1.68"
+      },
+      {
+        "name": "creator",
+diff --cc mise/conf.d/devtools-agent/bundles/agent-core/.claude-plugin/plugin.json
+index bd2b7822,380ebcd4..27423505
+--- a/mise/conf.d/devtools-agent/bundles/agent-core/.claude-plugin/plugin.json
++++ b/mise/conf.d/devtools-agent/bundles/agent-core/.claude-plugin/plugin.json
+@@@ -1,7 -1,7 +1,7 @@@
+  {
+    "name": "agent-core",
+    "description": "Superpowers, skill management, and shell environment for pi",
+-   "version": "0.1.67",
+ -  "version": "0.1.65",
+++  "version": "0.1.68",
+    "commands": "./prompts/",
+    "skills": [
+      "./skills/documents/",
+diff --cc mise/conf.d/devtools-agent/bundles/agent-core/extensions/model-runtime/omp.ts
+index 1aba7eb5,03a771cc..e3e126ba
+--- a/mise/conf.d/devtools-agent/bundles/agent-core/extensions/model-runtime/omp.ts
++++ b/mise/conf.d/devtools-agent/bundles/agent-core/extensions/model-runtime/omp.ts
+@@@ -4,9 -4,16 +4,17 @@@ import { LiveRuntime } from "../../skil
+  import { type ModelState } from "../../skills/muxer-subagents/scripts/runtime/model-state.ts";
+  import { ompContext } from "../../skills/muxer-subagents/scripts/runtime/omp-context.ts";
+  import type { LiveContext } from "../../skills/muxer-subagents/scripts/runtime/live.ts";
+ +import { serveRuntimeProbe } from "../../skills/muxer-subagents/scripts/runtime/extension-probe";
+  
+- export function installOmpRuntime(pi: ExtensionAPI): { capture(ctx: ExtensionContext): Promise<ModelState> } {
++ interface OmpRuntime {
++   runtime: LiveRuntime;
++   capture(ctx: ExtensionContext): Promise<ModelState>;
++ }
++ const runtimeKey = Symbol.for("agent-core.omp-runtime");
++ const host = globalThis as typeof globalThis & { [runtimeKey]?: OmpRuntime };
++ 
++ export function installOmpRuntime(pi: ExtensionAPI): OmpRuntime {
++   if (host[runtimeKey]) return host[runtimeKey];
+    const runtime = new LiveRuntime("omp", VERSION);
+    runtime.onChange(state => pi.events.emit("agent_model_selection_changed", state));
+    let context: LiveContext | undefined;
+@@@ -30,6 -31,6 +38,6 @@@
+    pi.on("session_clear", async (_event, ctx) => { await capture(ctx); });
+    pi.on("tool_call", async (_event, ctx) => { await capture(ctx); });
+    pi.on("before_subagent_spawn", async (_event, ctx) => { await capture(ctx); });
+ -  pi.on("session_shutdown", async () => { await runtime.close(); });
+ +  pi.on("session_shutdown", async () => { latest = undefined; await runtime.close(); });
+-   return { capture };
++   return host[runtimeKey] = { runtime, capture };
+  }
+diff --cc mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/references/model-runtime.md
+index 98144996,f94b97ab..74c0d0b7
+--- a/mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/references/model-runtime.md
++++ b/mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/references/model-runtime.md
+@@@ -14,9 -14,8 +14,9 @@@ Rows describe inspected version and cha
+  | Host | Version | Explicit selection | Caller capture | Native aliases | Worker observation | Fresh delegation probe |
+  | --- | --- | --- | --- | --- | --- | --- |
+  | OMP | 19.4.9 | Yes | Live extension | `ctx.models.resolve` | Own extension activation | Yes |
+ +| OMP | 19.7.0 | Yes | Live extension | `ctx.models.resolve` | Own extension activation | Yes |
+  | Pi | 0.83.0 | Yes | Live extension | Unsupported; exact provider/id only | Own extension activation | Yes |
+--| Claude Code | 2.1.294 | `--model` | SessionStart/PostModelSwitch | Unsupported without session-bound resolver | Own lifecycle activation; provider unavailable | Unsupported |
+++| Claude Code | 2.1.294 | `--model` | SessionStart/PostModelSwitch | Unsupported without session-bound resolver | Own lifecycle activation; routed provider under opt-in | Lifecycle opt-in only |
+  | Codex | 0.72.0 | app-server model/modelProvider | Unsupported; no owned runtime producer | Unsupported | Unsupported; no activation handoff | Unsupported |
+  | Zot | 0.4.20 (0ef02f0), protocol 1 | `--provider`/`--model` | before_agent_start interception | Unsupported | Own subprocess/session activation | Unsupported at arbitrary tool boundaries |
+  
+@@@ -28,7 -27,7 +28,7 @@@ The extension publishes its actual agen
+  
+  A Unix socket answers from the live host context. The probe cannot discover a caller from cwd, saved settings or inherited environment. Two activations use different state paths and sockets, even in one directory. Session switches remove the prior activation. Shutdown closes the socket and removes state. Abrupt exits may leave files; they cannot answer a live probe.
+  
+--Workers publish their own state. Use `verifyWorker(caller, workerState, expectedWorker, selected)` to reject parent identity, session mismatch and model mismatch. The launch owner must establish `expectedWorker` from the fresh worker handshake, not from caller metadata. A missing provider fails exact provider verification. Claude therefore cannot prove an exact provider/model launch through these hooks.
+++Workers publish their own state. Use `verifyWorker(caller, workerState, expectedWorker, selected)` to reject parent identity, session mismatch and model mismatch. The launch owner must establish `expectedWorker` from the fresh worker handshake, not from caller metadata. A missing provider fails exact provider verification. Claude requires the lifecycle opt-in and a known routed provider, as described below.
+  
+  `ModelSession.onChange` reports selection revisions. `ModelSession.guard` rejects a changed revision. OMP and Pi emit `agent_model_selection_changed` on their event bus. OMP has no Pi `model_select` event. It consumes new explicit `model_change` entries through the public `ctx.sessionManager.getEntries()` journal before each live capture or probe. This preserves A→B→A changes between boundaries. It excludes fallback and prewalk entries, then samples the current model. The public journal snapshot requires a shallow array copy per capture; journal replay processes only new entries. Pi consumes its real `model_select` event. Pi re-emits `session_start` when sessions change; it has no OMP `session_switch` event.
+  
+@@@ -36,13 -35,13 +36,13 @@@ The launch gate below uses these primit
+  
+  ## Lifecycle channels and limits
+  
+--Claude hooks consume `SessionStart.model`, `PostModelSwitch.to_model` and `SessionEnd.session_id`. They keep the requested alias outside the observed model. Claude does not expose a provider here. PostModelSwitch runs asynchronously and cannot prove a synchronous pre-tool selection. Subagent events share the parent session_id; these adapters reject them as worker evidence. Install the owned hooks through `hooks/hooks.json`. The hook checks `claude --version`, not user settings.
+++Claude hooks consume `SessionStart.model`, `PostModelSwitch.to_model` and `SessionEnd.session_id`. They keep the requested alias outside the observed model. Claude does not expose a provider in these payloads; the lifecycle opt-in uses its own routing variables. PostModelSwitch runs asynchronously and cannot prove a synchronous pre-tool selection. Subagent events share the parent session_id; these adapters reject them as worker evidence. Install the owned hooks through `hooks/hooks.json`. The hook checks `claude --version`, not user settings.
+  
+  Load Zot with `zot --ext <agent-core>/extensions/model-runtime/zot`. The subprocess checks hello_ack protocol/version, but ignores its unbound startup model. It observes only model-bearing before_agent_start interceptions and invalidates state on session boundaries. Zot reruns this interception after a model change. It does not expose a live synchronous model query between interceptions. Host interception failures can preserve the original prompt; they are not launch enforcement. Ticket 04 must fail when no verified probe exists.
+  
+  Codex capture and worker observation are unsupported. The inspected app-server protocol exposes model/modelProvider in thread responses, but this bundle has no owned connection or activation handoff. Protocol fields alone do not prove the caller or worker identity. The runtime rejects Codex observations, including retained state from the former parser. The probe reports unsupported capture before it opens a socket. Explicit native selectors remain separate from capture. Generic native launch forwarding remains outside this ticket.
+  
+--Lifecycle state expires after five seconds for consumers. Retaining a revision baseline across lifecycle hooks does not refresh its model. No adapter treats startup defaults or a global last-used model as current evidence.
+++Lifecycle state expires after five seconds for ordinary consumers. The explicit lifecycle opt-in reads the activation's latest hook record until session end. Retaining a revision baseline across lifecycle hooks does not refresh its model. No adapter treats startup defaults or a global last-used model as current evidence.
+  
+  ## Ownership and retained readers
+  
+@@@ -81,9 -79,7 +81,9 @@@ Use the current context's exact caller 
+  
+  Before allocation, the router probes the caller again and checks the expected native identity. Inheritance requires the same agent and caller model. Cross-agent explicit selection requires exact provider/model IDs. Pi requires exact IDs. OMP resolves native aliases through `ctx.models.resolve`.
+  
+- Verified OMP workers require 19.4.9 or 19.7.0. Verified Pi workers retain the existing minimum-version guard. Claude, Codex, and Zot fail before run or pane creation: their inspected channels cannot enforce synchronous work-boundary verification. Their native adapters retain supported model arguments, but this does not authorize verified work. Unknown host versions also fail. Omitting `selection` retains the generic session-only launch API; it does not inherit or verify a model. Phase callers must supply a selection.
+ -Live verified workers currently require OMP 19.4.9 or Pi 0.83.0. Claude can run a verified launch only under lifecycle verification, described below. Codex and Zot fail before run or pane creation: their inspected channels cannot enforce synchronous work-boundary verification. Their native adapters retain supported model arguments, but this does not authorize verified work. Unknown host versions also fail. Omitting `selection` retains the generic session-only launch API; it does not inherit or verify a model. Phase callers must supply a selection.
+++Verified OMP workers require 19.4.9 or 19.7.0. Verified Pi workers retain the existing minimum-version guard. Claude can run a verified launch only under lifecycle verification, described below. Codex and Zot fail before run or pane creation: their inspected channels cannot enforce synchronous work-boundary verification. Their native adapters retain supported model arguments, but this does not authorize verified work. Unknown host versions also fail. Omitting `selection` retains the generic session-only launch API; it does not inherit or verify a model. Phase callers must supply a selection.
+ +
+ +Selected launches preserve the caller's `XDG_RUNTIME_DIR`, including an empty value. This prevents a muxer daemon from choosing another live runtime namespace.
+  
+  The selected launch passes only a bootstrap prompt to the agent. The extension reports its own fresh activation and blocks phase handoff until the parent probes that activation and releases it. A missing or broken extension never receives phase instructions. Startup mismatch retains both identities and requires recovery; it does not retry or substitute a model.
+  
+diff --cc mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/model-state.ts
+index 066867a8,05b7a4c2..f63927d4
+--- a/mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/model-state.ts
++++ b/mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/model-state.ts
+@@@ -22,10 -22,14 +22,13 @@@ export interface Capabilities 
+    nativeAliasResolution: boolean;
+    workerObservation: boolean;
+    liveRefresh: boolean;
++   // Short-lived lifecycle hooks publish the last observed model. A probe can
++   // read it only when the launch policy opts in to lifecycle verification.
++   lifecycleProbe: boolean;
+    scope: string;
+  }
+ -// Oldest verified host version per agent. Newer versions pass: hosts update
+ -// themselves, and an exact pin breaks the SessionStart hook on each update.
+ -const minimumVersions: Record<Agent, string> = { omp: "19.4.9", pi: "0.83.0", claude: "2.1.294", codex: "0.72.0", zot: "0.4.20" };
+ +// OMP uses inspected exact releases. Other hosts retain their verified version floor.
+ +const minimumVersions: Record<Exclude<Agent, "omp">, string> = { pi: "0.83.0", claude: "2.1.294", codex: "0.72.0", zot: "0.4.20" };
+  
+  function versionCore(version: string): number[] | undefined {
+    const match = /^(\d+)\.(\d+)\.(\d+)(?:-[0-9A-Za-z.-]+)?$/.exec(version);
+diff --cc mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/worker-fixture.ts
+index 1dd4431b,c3794135..05a024f0
+--- a/mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/worker-fixture.ts
++++ b/mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/worker-fixture.ts
+@@@ -1,14 -1,14 +1,22 @@@
+  // Subprocess native-API fixture. This is not provider-backed runtime evidence.
+  import { mock } from "bun:test";
+  import { randomUUID } from "node:crypto";
+++import { EventEmitter } from "node:events";
+  import { watch } from "node:fs";
+  import { publishFixture } from "./fixture-output.ts";
+  import { readFile } from "node:fs/promises";
+  const agent = process.env.FIXTURE_AGENT ?? "omp";
+ -mock.module("@oh-my-pi/pi-coding-agent", () => ({ VERSION: "19.4.9" }));
+ +mock.module("@oh-my-pi/pi-coding-agent", () => ({ VERSION: process.env.FIXTURE_OMP_VERSION ?? "19.4.9" }));
+  mock.module("@earendil-works/pi-coding-agent", () => ({ VERSION: "0.83.0" }));
+  const handlers = new Map<string, Array<(event: unknown, ctx: unknown) => Promise<unknown>>>();
+- const api = { on(name: string, handler: (event: unknown, ctx: unknown) => Promise<unknown>) { handlers.set(name, [...(handlers.get(name) ?? []), handler]); } };
+ -const api = { events: { emit() {} }, on(name: string, handler: (event: unknown, ctx: unknown) => Promise<unknown>) { handlers.set(name, [...(handlers.get(name) ?? []), handler]); } };
+++const bus = new EventEmitter();
+++const api = {
+++  events: {
+++    emit: (name: string, data: unknown) => { bus.emit(name, data); },
+++    on: (name: string, handler: (data: unknown) => void) => { bus.on(name, handler); return () => { bus.off(name, handler); }; },
+++  },
+++  on(name: string, handler: (event: unknown, ctx: unknown) => Promise<unknown>) { handlers.set(name, [...(handlers.get(name) ?? []), handler]); },
+++};
+  const argv = process.argv.slice(2);
+  let model = { provider: argv[argv.indexOf("--provider") + 1], id: argv[argv.indexOf("--model") + 1] };
+  if (model.id === "@native") model = { provider: "provider's id", id: "model with 'quotes'" };
+diff --cc mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/selection-launch.test.ts
+index 17b60009,09ea4b41..e9be4ebb
+--- a/mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/selection-launch.test.ts
++++ b/mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/selection-launch.test.ts
+@@@ -105,39 -104,15 +105,48 @@@ for (const muxer of ["herdr", "herdr-ap
+      expect(readFileSync(result.selectionEvidence!, "utf8")).toBe(before);
+    });
+  }
+ +for (const muxer of ["herdr", "herdr-app", "tern", "tmux", "zellij"] as const) for (const namespace of ["absent", "empty"] as const) {
+ +  test(`verified ${muxer} launch preserves ${namespace} caller runtime namespace over the daemon`, async () => {
+ +    await caller.close();
+ +    if (namespace === "absent") delete process.env.XDG_RUNTIME_DIR;
+ +    else process.env.XDG_RUNTIME_DIR = "";
+ +    process.env.FIXTURE_DAEMON_RUNTIME_DIR = join(root, "daemon-runtime");
+ +    caller = new LiveRuntime("omp", "19.4.9");
+ +    const state = await caller.refresh({ session: () => "home-state-caller", model: () => model, resolve: () => model });
+ +    const chosen = { ...selection, caller: { agent: state.agent, version: state.version, session: state.session, instance: state.instance } };
+ +    try {
+ +      const result = await spawnAgent({ muxer, agent: "omp", prompt: "Authorized cross-namespace operation", cwd: root, depth: 1, resultSchema: "fixture/v1", selection: chosen });
+ +      const released = await readCheck(result.runId, "released");
+ +      expect(released).toMatchObject({ status: "accepted", state: { observed: model } });
+ +      const observed = await probeRuntime({ owner: released!.state! });
+ +      expect(observed.state.observed).toEqual(model);
+ +      expect(observed.state.instance).not.toBe(chosen.caller.instance);
+ +      expect(await file(join(root, "worker.handoff"))).toContain("Authorized cross-namespace operation");
+ +      expect(await file(join(root, "worker.mutations"))).toBe("1");
+ +    } finally {
+ +      if (existsSync(join(root, "worker.argv")) && !existsSync(join(root, "worker.stopped"))) {
+ +        const [runId] = await readdir(join(root, "state/muxer-subagents/runs"));
+ +        const released = await readCheck(runId!, "released");
+ +        if (released?.status === "accepted") {
+ +          await file(join(root, "worker.effect"));
+ +          publishFixture(join(root, "command"), "stop");
+ +        } else if (!released) {
+ +          await saveCheck({ schemaVersion: "muxer-model-check/v1", runId: runId!, stage: "released", status: "recovery_required", reason: "Fixture cleanup after failed live child verification" });
+ +        }
+ +        await file(join(root, "worker.stopped"));
+ +      }
+ +    }
+ +  });
+ +}
++ test("OMP host identity matches the verified worker activation", async () => {
++   process.env.FIXTURE_HOST_RUNTIME = "1";
++   const result = await spawnAgent({ muxer: "tern", agent: "omp", prompt: "phase work", cwd: root, depth: 1, resultSchema: "fixture/v1", selection });
++   const host = JSON.parse(await file(join(root, "worker.host")));
++   const released = await readCheck(result.runId, "released");
++   expect(released!.state).toMatchObject({ agent: host.agent, version: host.version, session: host.session, instance: host.instance });
++   await file(join(root, "worker.effect"));
++ });
++ 
+  for (const agent of ["omp", "pi"] as const) for (const command of ["change", "roundtrip"]) test(`${agent} ${command} recovery prevents later tool effects and retains earlier effects`, async () => {
+    process.env.FIXTURE_AGENT = agent;
+    const exact = { ...selection, native: model, workerVersion: agent === "omp" ? "19.4.9" : "0.83.0" };
+diff --cc mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/dispatch.md
+index 38732b43,0137c83a..e8aa95a9
+--- a/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/dispatch.md
++++ b/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/dispatch.md
+@@@ -18,10 -18,8 +18,10 @@@ Use this boundary for `start`, `review`
+    --muxer <resolved-muxer> --agent <selected-agent> --worker-version <verified-version>
+  ```
+  
+- `launch` inspects again, probes the caller, resolves policy once from the designated context, and retains one immutable launch-policy snapshot. It binds a unique `authorized_operation_id` to the durable start, then invokes the verified muxer launcher with the same effective selection and instructions. Defaults precede phase instructions. Standard requirements retain priority over both. There is no unverified launch or model fallback.
++ `launch` inspects again, resolves policy once from the designated context, probes the caller under the policy verification opt-in, and retains one immutable launch-policy snapshot. It binds a unique `authorized_operation_id` to the durable start, then invokes the verified muxer launcher with the same effective selection and instructions. Defaults precede phase instructions. Standard requirements retain priority over both. There is no unverified launch or model fallback. Lifecycle verification is a weaker, recorded check that applies only to an agent that the policy opts in, as described in [Phase policy](configuration.md#model-verification).
+  
+ +For an explorer action, read canonical tickets, workflow state, routes, and policy from the surviving main checkout identified by Worktrunk. Verify its real Git common directory against the initiating checkout. A source-checkout explorer must not use source-branch tracker or policy copies. If this context is unavailable or ambiguous, block preparation. Keep the initiating chat as coordinator. Preserve its active model and exact runtime identity. Write the confirmed policy object to a unique temporary JSON file. Pass it as `--confirmation <file>` to `dispatch.ts launch`. The launch checks current canonical routes, policy bytes, phase selection, caller activation, and selection revision before writing a start or creating a worker. A mismatch requires fresh explorer confirmation; do not omit or rewrite the confirmed object. Host-chat creation alone does not launch a phase worker.
+ +
+  Every launch allocates a new run and process/session. `start`, `review`, `fix`, and `submit` use the source worktree. `finish` uses the surviving context checkout. Source identity remains the recorded source, not execution cwd. Save the returned `muxer-spawn/v2` context, result target, run, operation, and selection evidence. If launch fails after allocation, inspect its retained run before retrying. Never send another phase into that pane.
+  
+  ## Initial start preparation
+diff --cc mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/phase-dispatch.fixture.ts
+index 3c349d89,f91ad8fb..1f13e3f7
+--- a/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/phase-dispatch.fixture.ts
++++ b/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/phase-dispatch.fixture.ts
+@@@ -61,14 -53,10 +61,17 @@@ try 
+    const inspect: LaunchServices["inspect"] = async () => ({
+      schemaVersion: "worktree-inspection/v1", ticket, blockers: [],
+      decision: { action: phase, mode, label: "Fixture", reason: "Fixture", requiredApproval: false, inputs: [] },
+-     workflow: { ticketId: ticket.id, receipts: [...events].reverse().map(fields => ({ id: String(fields.receipt_id), ref: `events/${fields.receipt_id}.yaml`, workflowId: ticket.id, workspacePath: source, sourceBranch: "feature", baseBranch: "main", body: "", phase: String(fields.phase), status: String(fields.status), sourceCommit: commit, sourceTree: tree, createdAt: String(fields.created_at), outputs: [], fields: tamper ? { ...fields, status: "forged" } : fields })), inspection: { historyValid: (await inspectPhaseEvidence(events.map(fields => ({ ref: String(fields.receipt_id), fields })), workflow, source, execute)).length === 0, ownership: "inactive", source: { state: "available", path: source, branch: observedBranch, commit: observedCommit, tree, dirty }, worktrees: [], commits: [],
+-       artifacts: await Promise.all(events.filter(fields => fields.phase === "review" && fields.event === "phase-result" && fields.status === "completed").map(async fields => {
+-         const ref = String((fields.outputs as Fields[]).find(row => row.kind === "review")!.ref);
+-         return { receiptId: String(fields.receipt_id), ref, state: "readable" as const, matchesSource: (await readFile(join(directory, ref), "utf8")).includes(String(fields.source_commit)) };
+-       })),
+-     } },
+ -    workflow: { ticketId: ticket.id, receipts: [...events].reverse().map(fields => ({ id: String(fields.receipt_id), ref: `events/${fields.receipt_id}.yaml`, workflowId: ticket.id, workspacePath: source, sourceBranch: "feature", baseBranch: "main", body: "", phase: String(fields.phase), status: String(fields.status), sourceCommit: commit, sourceTree: tree, createdAt: String(fields.created_at), outputs: [], fields: tamper ? { ...fields, status: "forged" } : fields })), inspection: { historyValid: (await inspectPhaseEvidence(events.map(fields => ({ ref: String(fields.receipt_id), fields })), workflow, source, execute)).length === 0, ownership: "inactive", source: { state: "available", path: source, branch: observedBranch, commit: observedCommit, tree, dirty }, worktrees: [], commits: [], artifacts: [] } },
+++    workflow: {
+++      ticketId: ticket.id, receipts: [...events].reverse().map(fields => ({ id: String(fields.receipt_id), ref: `events/${fields.receipt_id}.yaml`, workflowId: ticket.id, workspacePath: source, sourceBranch: "feature", baseBranch: "main", body: "", phase: String(fields.phase), status: String(fields.status), sourceCommit: commit, sourceTree: tree, createdAt: String(fields.created_at), outputs: [], fields: tamper ? { ...fields, status: "forged" } : fields })), inspection: {
+++        historyValid: (await inspectPhaseEvidence(events.map(fields => ({ ref: String(fields.receipt_id), fields })), workflow, source, execute)).length === 0, ownership: "inactive", source: { state: "available", path: source, branch: observedBranch, commit: observedCommit, tree, dirty }, worktrees: [], commits: [],
+++        artifacts: await Promise.all(events.filter(fields => fields.phase === "review" && fields.event === "phase-result" && fields.status === "completed").map(async fields => {
+++          const ref = String((fields.outputs as Fields[]).find(row => row.kind === "review")!.ref);
+++          return { receiptId: String(fields.receipt_id), ref, state: "readable" as const, matchesSource: (await readFile(join(directory, ref), "utf8")).includes(String(fields.source_commit)) };
+++        })),
+++      }
+++    },
+    });
+    let policyReads = 0, spawnCalls = 0;
+ -  const policy = parsePolicy('schemaVersion = "worktree-config/v1"\n[defaults]\nmodel = "small"\ninstructions = "Default instruction."\n[aliases.small]\nomp = {model = "@selected"}\n[phases.review]\ninstructions = "Review instruction."\n[phases.finish]\nmodel = "inherit"\n');
+    const canonicalTicket = { id: ticket.id, ref: ticket.ref, backend: ticket.backend };
+    const common = { schemaVersion: "worktree-receipt/v4", workflow_id: "T-1", repository: source, worktree: source, workspace_path: source, source_branch: "feature", base_branch: "main", source_commit: commit, source_tree: tree, ticket: canonicalTicket, ticket_ref: ticket.ref, workflow: { store: workflow.store, root: workflow.root, ref: workflow.ref }, muxer: "tern", agent: "omp", pane_id: "parent", session_id: "caller", inputs: [], outputs: [] };
+    async function persist(context: Fields, outcome: Fields): Promise<Fields> {
+diff --cc mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/phase-dispatch.ts
+index 88b3e7e6,129470ae..c720423b
+--- a/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/phase-dispatch.ts
++++ b/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/phase-dispatch.ts
+@@@ -113,8 -119,8 +121,10 @@@ export async function prepareStart(opti
+    if (base.code || tree.code || source.commit !== base.stdout.trim() || source.tree !== tree.stdout.trim()) throw new Error("Initial source must pin the selected base commit and tree");
+    const workflow = await services.target(repository, text(context.workflow_id));
+    const name = `start-preparation-${context.receipt_id}.json`;
+--  const bytes = Buffer.from(JSON.stringify({ schemaVersion: "worktree-start-preparation/v1", repository: await realpath(repository), caller,
+--    workflow_id: context.workflow_id, receipt_id: context.receipt_id, ticket, source, session, captured_at: new Date().toISOString() }) + "\n");
+++  const bytes = Buffer.from(JSON.stringify({
+++    schemaVersion: "worktree-start-preparation/v1", repository: await realpath(repository), caller,
+++    workflow_id: context.workflow_id, receipt_id: context.receipt_id, ticket, source, session, captured_at: new Date().toISOString()
+++  }) + "\n");
+    await mkdir(join(text(workflow.path), "artifacts/snapshots"), { recursive: true });
+    if (!await publishImmutableFile(join(await realpath(text(workflow.path)), "artifacts/snapshots", name), bytes.toString())) throw new Error("Initial preparation already exists");
+    return artifactMetadata(`${workflow.ref}/artifacts/snapshots/${name}`, bytes) as unknown as Fields;
+@@@ -164,12 -170,17 +174,18 @@@ export async function launchPhase(optio
+    if (["observe", "blocked", "complete"].includes(decision.mode) || decision.mode === "reconcile" && !resumeEffects
+      || ![decision.action, ...(decision.alternatives ?? [])].includes(phase)) throw new Error(`Inspect before dispatch: ${decision.mode}: ${decision.reason}`);
+    if (decision.requiredApproval && !initialStart && !options.outcome.recovery_authorization) throw new Error("Dispatch requires recorded scoped recovery approval");
+-   const caller = await services.probe({ owner: options.caller });
+-   const policy = await services.policy(repository, options.agent, execute, { model: caller.state.observed.model, ...(caller.state.observed.provider ? { provider: caller.state.observed.provider } : {}) });
+-   const selected = policy.phases.find(row => row.phase === phase)!;
+-   if (options.confirmation) await validatePhaseConfirmation(options.confirmation, repository, policy, phase, caller.state, execute);
++   // Resolve policy once. Its verification opt-in decides how to probe the caller,
++   // and the probed caller model then fills an inherited selection.
++   const policy = await services.policy(repository, options.agent, execute);
++   const verification = { caller: effectiveVerification(policy, options.caller.agent, options.caller.version), worker: effectiveVerification(policy, options.agent, options.workerVersion) };
++   const lifecycle = [...new Set([...(verification.caller === "lifecycle" ? [options.caller.agent] : []), ...(verification.worker === "lifecycle" ? [options.agent] : [])])];
++   const caller = await services.probe({ owner: options.caller, lifecycle: verification.caller === "lifecycle" });
++   const row = policy.phases.find(row => row.phase === phase)!;
++   const observed = caller.state.observed;
++   const selected = row.requested === "inherit" ? { ...row, selection: { model: observed.model, ...(observed.provider ? { provider: observed.provider } : {}) }, runtime_identity_required: false } : row;
+++  if (options.confirmation) await validatePhaseConfirmation(options.confirmation, repository, { ...policy, phases: policy.phases.map(item => item === row ? selected : item) }, phase, caller.state, execute);
+    if (!selected.selection) throw new Error("Phase model selection is unresolved");
+-   const resolved = await services.probe({ owner: options.caller, ...(options.agent === options.caller.agent ? { selection: selected.selection } : {}), expectedRevision: caller.state.revision });
++   const resolved = await services.probe({ owner: options.caller, ...(options.agent === options.caller.agent ? { selection: selected.selection } : {}), expectedRevision: caller.state.revision, lifecycle: verification.caller === "lifecycle" });
+    const expected = options.agent === options.caller.agent ? resolved.resolved : { model: selected.selection.model, provider: selected.selection.provider ?? null };
+    if (!expected?.provider) throw new Error("Verified selection requires an exact model and provider");
+    const selection: LaunchSelection = { requested: selected.requested, source: selected.provenance, caller: options.caller, native: selected.selection, expected, workerVersion: options.workerVersion };

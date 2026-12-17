@@ -1,0 +1,80 @@
+{
+  "scope": [
+    "reconcile_master",
+    "prepare_resolved_source_candidate"
+  ],
+  "original_preserved": true,
+  "review_required": true,
+  "master_resolution": "Local/remote master merged textually clean, preserving both parents. Worktrunk merge refused its upstream-divergence preflight; documented wt step push performed the ancestry-only local fast-forward and carried the disjoint unstaged user edit unchanged. No remote push occurred.",
+  "conflicts": [
+    {
+      "paths": [
+        "bundles/.claude-plugin/marketplace.json",
+        "bundles/agent-core/.claude-plugin/plugin.json",
+        "bundles/developer/.claude-plugin/plugin.json"
+      ],
+      "intent": "Keep higher existing agent-core 0.1.67 and developer 0.2.118 versions. Keep marketplace and bundle manifests consistent."
+    },
+    {
+      "paths": [
+        "extensions/model-runtime/omp.ts"
+      ],
+      "intent": "Keep shared host/worker activation and runtime return value. Keep source event-bus probe, latest context, journal capture and shutdown clearing. Prevent activation mismatch without losing explorer runtime capture."
+    },
+    {
+      "paths": [
+        "skills/muxer-subagents/scripts/selection-launch.test.ts",
+        "skills/muxer-subagents/scripts/runtime/worker-fixture.ts"
+      ],
+      "intent": "Keep absent/empty runtime namespace cases across five muxers and host activation equality. Supply the event-bus interface for the combined runtime probe. Keep multi-handler block-array assertions."
+    },
+    {
+      "paths": [
+        "skills/muxer-subagents/references/model-runtime.md"
+      ],
+      "intent": "Combine exact inspected OMP versions, empty runtime namespace and explicit Claude lifecycle opt-in. Document routed provider and stale hook limits; lifecycle is not a synchronous live guard."
+    },
+    {
+      "paths": [
+        "skills/git/worktree/scripts/phase-dispatch.fixture.ts"
+      ],
+      "intent": "Keep real policy loading and caller confirmation scenarios, not the old synthetic fixture. The real resolver also supplies the remote verification table."
+    },
+    {
+      "paths": [
+        "skills/git/worktree/scripts/phase-dispatch.ts"
+      ],
+      "intent": "Resolve policy once before choosing the opt-in probe. Fill inheritance from the fresh caller. Compare the resolved selected row against explorer confirmation before launch. Preserve confirmation freshness, exact model/provider/revision and retained verification snapshot."
+    }
+  ],
+  "preserved_automatic_merges": [
+    "Exact inspected OMP versions plus Claude lifecycleProbe capability",
+    "Empty XDG_RUNTIME_DIR forwarding plus lifecycle preflight options",
+    "Source confirmation handoff plus remote lifecycle policy",
+    "All remote Tern Git-agent/config and Claude deployment changes"
+  ],
+  "affected_contracts": [
+    "agent-model-state/v1",
+    "muxer-selection/v1",
+    "muxer-model-check/v1",
+    "worktree-config/v1",
+    "worktree-launch-policy/v1",
+    "worktree-phase-context/v2",
+    "worktree-receipt/v4",
+    "worktree-delegated-phase/v1",
+    "PhaseConfirmation",
+    "native OMP runtime probe and UI host adapter"
+  ],
+  "validation_scope": "Candidate: 181 producer/consumer tests, 56 launcher/publication tests and agent-core manifest typecheck pass. Includes lifecycle, exact versions, confirmation freshness and absent/empty runtime namespaces. Master: 136 runtime/policy/dispatch/launcher tests and typecheck pass before fast-forward.",
+  "coordination": "Approved checksum-bound recovery-0024 snapshot has no target blockers or reservations. A live read-only coordination invocation exceeded 30 seconds before output; no result was invented. Recovery-05 overlap was assessed at policy/dispatch interfaces and covered by scoped tests. Exact source/base identities were rechecked.",
+  "commit_mechanics": "The commit namespace refuses commits during an actual merge. Worktrunk step commit retained MERGE_HEAD and made both merge commits. Git update-index marked the eight resolved candidate index entries before the documented owner commit; no git add, direct git commit, reset, stash or published rebase was used.",
+  "preserved_boundaries": {
+    "ticket_completed": false,
+    "source_integrated": false,
+    "source_removed": false,
+    "candidates_removed": false,
+    "force_push": false,
+    "published_history_rewritten": false,
+    "next_phase_launched": false
+  }
+}

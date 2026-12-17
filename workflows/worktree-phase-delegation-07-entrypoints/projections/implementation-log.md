@@ -106,3 +106,14 @@ The old FAILURE verdict remains historical against source 15278697b6be673c6b3e29
 ## Finish dispatcher closure
 
 [finish-complete-0022](../events/finish-complete-0022.yaml) accepts the blocked finish result, not integration. The dispatcher verified all 14 checksum-bound artifacts, unchanged source, and the preserved window.luau hash. Finish-worker shutdown is confirmed and delivery acknowledged. Integration preparation reported four content conflicts and observed divergent master histories. No integration candidate, product push, ticket completion, or source cleanup occurred. The current SUCCESS review remains source-bound; recovery requires an independently reviewed resolved candidate and publication reconciliation.
+
+
+## Approved master reconciliation and resolved candidate
+
+[Recovery approval](../events/recovery-approved-0023.yaml) authorizes conflict resolution, master reconciliation, and fresh candidate review. [Recovery acceptance](../events/finish-recovery-complete-0026.yaml) records completed preparation and confirmed worker shutdown. Master commit `0478028a7df249e285c8d40dd9fd630585ba4ed6` retains both local and remote parents. The original source remains unchanged.
+
+Candidate `cb2d8334511f4f63cd536da864db7e1c18c9155c`, tree `9ef6ba7705f3befa9796550775423cc832de3ed0`, retains original-source and reconciled-master ancestry. Its branch is `resolve/worktree-phase-delegation-07-entrypoints`. The recovery worker passed 237 scoped tests and typecheck. The dispatcher independently passed 96 runtime, policy, selection, and lifecycle checks. [Resolution assessment](../artifacts/evidence/finish-recovery-0025/resolution-intent-assessment.json) records the combined intents.
+
+[Review acceptance](../events/review-resolved-complete-0030.yaml) accepts the fresh [SUCCESS review](../artifacts/reviews/review-review-resolved-0029.md). Standards has no findings. Spec has no findings. The independent reviewer passed 237 scoped tests and typecheck. All 27 result artifact hashes matched. [Resource addendum](../artifacts/evidence/review-resolved-0029-parent/resource-release-addendum.json) records automatic language-server release. All worker resources stopped. No process signal was necessary.
+
+The resolved source remains separate from master. The ticket remains claimed. The original source, resolved candidate, and master reconciliation checkouts remain available. The unrelated window.luau edit remains unchanged. A later finish operation must integrate the reviewed candidate and complete publication and cleanup.

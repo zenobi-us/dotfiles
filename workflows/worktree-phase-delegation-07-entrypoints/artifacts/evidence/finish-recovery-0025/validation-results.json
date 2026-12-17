@@ -1,0 +1,112 @@
+{
+  "candidate": [
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "test",
+        "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/session-actions.test.ts",
+        "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/session-preparation.test.ts",
+        "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/phase-dispatch.test.ts",
+        "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/policy.test.ts",
+        "mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/actions.test.ts",
+        "mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/host.test.ts",
+        "mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/explorer.test.ts",
+        "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/runtime.test.ts",
+        "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/selection-launch.test.ts",
+        "mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/modal.test.ts",
+        "mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/onboarding.test.ts",
+        "mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/queues-modal.test.ts",
+        "mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/explorer-features.test.ts",
+        "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/lifecycle.test.ts"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolve-worktree-phase-delegation-07-entrypoints",
+      "exit_code": 0,
+      "source_commit": "cb2d8334511f4f63cd536da864db7e1c18c9155c",
+      "source_tree": "9ef6ba7705f3befa9796550775423cc832de3ed0",
+      "summary": "181 pass; 0 fail; lifecycle, namespaces, confirmation and native runtime consumers covered.",
+      "ref": "workflows/worktree-phase-delegation-07-entrypoints/artifacts/evidence/finish-recovery-0025/candidate-producer-consumers.log"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "test",
+        "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/selection-publication.test.ts",
+        "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/spawn.test.ts",
+        "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/launch.test.ts"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolve-worktree-phase-delegation-07-entrypoints",
+      "exit_code": 0,
+      "source_commit": "cb2d8334511f4f63cd536da864db7e1c18c9155c",
+      "source_tree": "9ef6ba7705f3befa9796550775423cc832de3ed0",
+      "summary": "56 pass; 0 fail.",
+      "ref": "workflows/worktree-phase-delegation-07-entrypoints/artifacts/evidence/finish-recovery-0025/candidate-launcher-consumers.log"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "run",
+        "--cwd",
+        "mise/conf.d/devtools-agent/bundles/agent-core",
+        "typecheck"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolve-worktree-phase-delegation-07-entrypoints",
+      "exit_code": 0,
+      "source_commit": "cb2d8334511f4f63cd536da864db7e1c18c9155c",
+      "source_tree": "9ef6ba7705f3befa9796550775423cc832de3ed0",
+      "summary": "Agent-core manifest typecheck passed.",
+      "ref": "workflows/worktree-phase-delegation-07-entrypoints/artifacts/evidence/finish-recovery-0025/candidate-typecheck.log"
+    }
+  ],
+  "master": [
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "test",
+        "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/lifecycle.test.ts",
+        "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/runtime.test.ts",
+        "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/selection-launch.test.ts",
+        "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/selection-publication.test.ts",
+        "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/spawn.test.ts",
+        "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/launch.test.ts",
+        "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/policy.test.ts",
+        "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/phase-dispatch.test.ts"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/reconcile-worktree-phase-delegation-07-entrypoints-master",
+      "exit_code": 0,
+      "source_commit": "0478028a7df249e285c8d40dd9fd630585ba4ed6",
+      "source_tree": "a28a6fef4f45060eb9a84506b8f8e47843f6cfa8",
+      "summary": "136 pass; 0 fail.",
+      "ref": "workflows/worktree-phase-delegation-07-entrypoints/artifacts/evidence/finish-recovery-0025/master-consumers.log"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "run",
+        "--cwd",
+        "mise/conf.d/devtools-agent/bundles/agent-core",
+        "typecheck"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/reconcile-worktree-phase-delegation-07-entrypoints-master",
+      "exit_code": 0,
+      "source_commit": "0478028a7df249e285c8d40dd9fd630585ba4ed6",
+      "source_tree": "a28a6fef4f45060eb9a84506b8f8e47843f6cfa8",
+      "summary": "Agent-core manifest typecheck passed.",
+      "ref": "workflows/worktree-phase-delegation-07-entrypoints/artifacts/evidence/finish-recovery-0025/master-typecheck.log"
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+[
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "test",
+      "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/session-actions.test.ts",
+      "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/session-preparation.test.ts",
+      "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/phase-dispatch.test.ts",
+      "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/policy.test.ts",
+      "mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/actions.test.ts",
+      "mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/host.test.ts",
+      "mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/explorer.test.ts",
+      "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/runtime.test.ts",
+      "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/selection-launch.test.ts",
+      "mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/modal.test.ts",
+      "mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/onboarding.test.ts",
+      "mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/queues-modal.test.ts",
+      "mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/explorer-features.test.ts",
+      "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/lifecycle.test.ts"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolve-worktree-phase-delegation-07-entrypoints",
+    "exit_code": 0,
+    "source_commit": "cb2d8334511f4f63cd536da864db7e1c18c9155c",
+    "source_tree": "9ef6ba7705f3befa9796550775423cc832de3ed0",
+    "ref": "workflows/worktree-phase-delegation-07-entrypoints/artifacts/evidence/review-resolved-0029/producer-consumers.log",
+    "elapsed_ms": 23695
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "test",
+      "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/selection-publication.test.ts",
+      "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/spawn.test.ts",
+      "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/launch.test.ts"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolve-worktree-phase-delegation-07-entrypoints",
+    "exit_code": 0,
+    "source_commit": "cb2d8334511f4f63cd536da864db7e1c18c9155c",
+    "source_tree": "9ef6ba7705f3befa9796550775423cc832de3ed0",
+    "ref": "workflows/worktree-phase-delegation-07-entrypoints/artifacts/evidence/review-resolved-0029/launcher-consumers.log",
+    "elapsed_ms": 11910
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "run",
+      "--cwd",
+      "mise/conf.d/devtools-agent/bundles/agent-core",
+      "typecheck"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolve-worktree-phase-delegation-07-entrypoints",
+    "exit_code": 0,
+    "source_commit": "cb2d8334511f4f63cd536da864db7e1c18c9155c",
+    "source_tree": "9ef6ba7705f3befa9796550775423cc832de3ed0",
+    "ref": "workflows/worktree-phase-delegation-07-entrypoints/artifacts/evidence/review-resolved-0029/typecheck.log",
+    "elapsed_ms": 7682
+  }
+]

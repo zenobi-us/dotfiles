@@ -1,0 +1,160 @@
+{
+  "observed_at": "2026-12-17T00:35:08.068Z",
+  "source_commit": "cb2d8334511f4f63cd536da864db7e1c18c9155c",
+  "review_base_commit": "0478028a7df249e285c8d40dd9fd630585ba4ed6",
+  "native": [
+    {
+      "manifest": "workflows/worktree-phase-delegation-07-entrypoints/artifacts/evidence/fix-0017-567f9bed/native197-files.json",
+      "sha256": "62d011ac17dc4cd28385bf2dde8ec9443cdfad0a81da0e0c9b03609df9a7e1f4",
+      "bytes": 16263,
+      "files": 60,
+      "failures": []
+    },
+    {
+      "manifest": "workflows/worktree-phase-delegation-07-entrypoints/artifacts/evidence/migration-parent-0017/files-v2.json",
+      "sha256": "988814ada8b7e41b44e6c402b4094f527fc0769a58419fe254cc3135baa874a8",
+      "bytes": 23514,
+      "files": 143,
+      "failures": []
+    }
+  ],
+  "ui_files_unchanged_from_original": true,
+  "proof": [
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD",
+        "HEAD^{tree}"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolve-worktree-phase-delegation-07-entrypoints",
+      "exit_code": 0,
+      "stdout": "cb2d8334511f4f63cd536da864db7e1c18c9155c\n9ef6ba7705f3befa9796550775423cc832de3ed0\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "status",
+        "--porcelain"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolve-worktree-phase-delegation-07-entrypoints",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "-s",
+        "--format=%P",
+        "cb2d8334511f4f63cd536da864db7e1c18c9155c"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolve-worktree-phase-delegation-07-entrypoints",
+      "exit_code": 0,
+      "stdout": "2ce38ec4924bd3d130212d78b3182dfbd656cae5 0478028a7df249e285c8d40dd9fd630585ba4ed6\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "-s",
+        "--format=%P",
+        "0478028a7df249e285c8d40dd9fd630585ba4ed6"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "exit_code": 0,
+      "stdout": "eebfa72509e9a6e908f22ecb01eb5c9ac3b7d715 dc1891e972f5b5544dfae4ecadca6d9c70b7e4c0\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "merge-base",
+        "--is-ancestor",
+        "2ce38ec4924bd3d130212d78b3182dfbd656cae5",
+        "cb2d8334511f4f63cd536da864db7e1c18c9155c"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolve-worktree-phase-delegation-07-entrypoints",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "merge-base",
+        "--is-ancestor",
+        "0478028a7df249e285c8d40dd9fd630585ba4ed6",
+        "cb2d8334511f4f63cd536da864db7e1c18c9155c"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolve-worktree-phase-delegation-07-entrypoints",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--exit-code",
+        "2ce38ec4924bd3d130212d78b3182dfbd656cae5",
+        "cb2d8334511f4f63cd536da864db7e1c18c9155c",
+        "--",
+        "mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolve-worktree-phase-delegation-07-entrypoints",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "--path-format=absolute",
+        "--git-common-dir"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolve-worktree-phase-delegation-07-entrypoints",
+      "exit_code": 0,
+      "stdout": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/.git\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "--path-format=absolute",
+        "--git-common-dir"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "exit_code": 0,
+      "stdout": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/.git\n",
+      "stderr": ""
+    }
+  ],
+  "versions": [
+    {
+      "name": "agent-core",
+      "manifest": "0.1.68",
+      "marketplace": "0.1.68",
+      "equal": true
+    },
+    {
+      "name": "developer",
+      "manifest": "0.2.118",
+      "marketplace": "0.2.118",
+      "equal": true
+    },
+    {
+      "name": "matt-pocock",
+      "manifest": "0.1.42",
+      "marketplace": "0.1.42",
+      "equal": true
+    }
+  ],
+  "failures": [],
+  "new_native_ui_run": false
+}

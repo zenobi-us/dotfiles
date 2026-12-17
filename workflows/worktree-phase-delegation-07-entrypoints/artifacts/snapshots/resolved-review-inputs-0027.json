@@ -1,0 +1,131 @@
+{
+  "source_candidate": {
+    "base_branch": "master",
+    "branch": "resolve/worktree-phase-delegation-07-entrypoints",
+    "commit": "cb2d8334511f4f63cd536da864db7e1c18c9155c",
+    "tree": "9ef6ba7705f3befa9796550775423cc832de3ed0",
+    "worktree": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolve-worktree-phase-delegation-07-entrypoints"
+  },
+  "original_source": {
+    "worktree": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-07-entrypoints",
+    "branch": "worktree-phase-delegation-07-entrypoints",
+    "base_branch": "master",
+    "commit": "2ce38ec4924bd3d130212d78b3182dfbd656cae5",
+    "tree": "611572442865413ff2c6f68295f7d25ac4e55297"
+  },
+  "review_base_commit": "0478028a7df249e285c8d40dd9fd630585ba4ed6",
+  "changed_scope": [
+    "bun.lock",
+    "mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json",
+    "mise/conf.d/devtools-agent/bundles/agent-core/.claude-plugin/plugin.json",
+    "mise/conf.d/devtools-agent/bundles/agent-core/extensions/model-runtime/omp.ts",
+    "mise/conf.d/devtools-agent/bundles/agent-core/extensions/model-runtime/pi.ts",
+    "mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/actions.test.ts",
+    "mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/actions.ts",
+    "mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/explorer.test.ts",
+    "mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/explorer.ts",
+    "mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/host.test.ts",
+    "mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/host.ts",
+    "mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/index.ts",
+    "mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/modal.ts",
+    "mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/onboarding.ts",
+    "mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/queues-modal.test.ts",
+    "mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/terminal-text.ts",
+    "mise/conf.d/devtools-agent/bundles/agent-core/package.json",
+    "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/references/model-runtime.md",
+    "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/adapter-fixture.ts",
+    "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/extension-probe.ts",
+    "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/model-state.ts",
+    "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/omp-context.ts",
+    "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/runtime.test.ts",
+    "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/worker-fixture.ts",
+    "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/selection-launch.test.ts",
+    "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/spawn.ts",
+    "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/dispatch.md",
+    "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/playbooks/goal.md",
+    "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/dispatch.ts",
+    "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/entrypoint-checks.fixture.ts",
+    "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/entrypoint-policy.ts",
+    "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/phase-dispatch.fixture.ts",
+    "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/phase-dispatch.ts",
+    "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/session-actions.test.ts",
+    "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/session-actions.ts",
+    "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/session-preparation.ts",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/.claude-plugin/plugin.json",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/code-review/SKILL.md",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/code-review/scripts/prepare-review.ts",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/implement/SKILL.md"
+  ],
+  "affected_contracts": [
+    "PhaseConfirmation and canonical explorer policy freshness",
+    "agent-model-state/v1 activation binding and runtime namespace",
+    "muxer-selection/v1 strict-live default and opt-in Claude lifecycle verification",
+    "worktree-config/v1, worktree-launch-policy/v1 and phase authorization",
+    "goal accounting, independent nested review, native OMP host adapter"
+  ],
+  "integration_checks": [
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "test",
+        "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/session-actions.test.ts",
+        "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/session-preparation.test.ts",
+        "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/phase-dispatch.test.ts",
+        "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/policy.test.ts",
+        "mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/actions.test.ts",
+        "mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/host.test.ts",
+        "mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/explorer.test.ts",
+        "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/runtime.test.ts",
+        "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/selection-launch.test.ts",
+        "mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/modal.test.ts",
+        "mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/onboarding.test.ts",
+        "mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/queues-modal.test.ts",
+        "mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/explorer-features.test.ts",
+        "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/lifecycle.test.ts"
+      ]
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "test",
+        "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/selection-publication.test.ts",
+        "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/spawn.test.ts",
+        "mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/launch.test.ts"
+      ]
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "run",
+        "--cwd",
+        "mise/conf.d/devtools-agent/bundles/agent-core",
+        "typecheck"
+      ]
+    }
+  ],
+  "resolution_intent_ref": "workflows/worktree-phase-delegation-07-entrypoints/artifacts/evidence/finish-recovery-0025/resolution-intent-assessment.json",
+  "master_reconciliation": {
+    "applied_via": "wt step push master --format json",
+    "before": "eebfa72509e9a6e908f22ecb01eb5c9ac3b7d715",
+    "branch": "reconcile/worktree-phase-delegation-07-entrypoints-master",
+    "commit": "0478028a7df249e285c8d40dd9fd630585ba4ed6",
+    "parents": [
+      "eebfa72509e9a6e908f22ecb01eb5c9ac3b7d715",
+      "dc1891e972f5b5544dfae4ecadca6d9c70b7e4c0"
+    ],
+    "remote_pushed": false,
+    "remote_tip": "dc1891e972f5b5544dfae4ecadca6d9c70b7e4c0",
+    "tree": "a28a6fef4f45060eb9a84506b8f8e47843f6cfa8",
+    "worktree": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/reconcile-worktree-phase-delegation-07-entrypoints-master"
+  },
+  "user_authorization": "User explicitly approved: approved, resolve the conflicts and reconcile master, then review the resolved candidate. Scope: preserve original reviewed source; reconcile local/remote master without force push or discarding changes; prepare a resolved candidate retaining original source ancestry; obtain fresh independent review of exact resolved candidate. No automatic ticket completion, cleanup or final source integration before that review."
+}

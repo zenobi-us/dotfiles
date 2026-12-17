@@ -1,0 +1,116 @@
+{
+  "manifest": {
+    "schemaVersion": "muxer-run/v2",
+    "runId": "1e8ebc65-a926-4c0a-a31f-50b7d4234ae3",
+    "muxer": "tern",
+    "agent": "omp",
+    "target": "7237019893762",
+    "createdAt": "2026-12-17T00:31:58.291Z",
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolve-worktree-phase-delegation-07-entrypoints",
+    "operationId": "1e8ebc65-a926-4c0a-a31f-50b7d4234ae3",
+    "parentRunId": "5229be90-5a13-4b61-bedf-171708adcd23"
+  },
+  "selection": {
+    "schemaVersion": "muxer-selection/v1",
+    "runId": "1e8ebc65-a926-4c0a-a31f-50b7d4234ae3",
+    "agent": "omp",
+    "selection": {
+      "requested": "inherit",
+      "source": "caller",
+      "caller": {
+        "agent": "omp",
+        "version": "19.7.0",
+        "session": "01a28167-a65b-7028-b5f3-067cd6fd48da",
+        "instance": "ed03acdf-6146-453b-93f5-e726ab50b806"
+      },
+      "native": {
+        "model": "gpt-6.1-sol",
+        "provider": "openai-codex"
+      },
+      "expected": {
+        "provider": "openai-codex",
+        "model": "gpt-6.1-sol"
+      },
+      "workerVersion": "19.7.0"
+    },
+    "callerState": {
+      "agent": "omp",
+      "version": "19.7.0",
+      "session": "01a28167-a65b-7028-b5f3-067cd6fd48da",
+      "instance": "ed03acdf-6146-453b-93f5-e726ab50b806",
+      "schemaVersion": "agent-model-state/v1",
+      "observed": {
+        "provider": "openai-codex",
+        "model": "gpt-6.1-sol"
+      },
+      "revision": 1,
+      "capturedAt": 1797467518286,
+      "channel": "live-extension"
+    }
+  },
+  "modelChecks": [
+    {
+      "schemaVersion": "muxer-model-check/v1",
+      "runId": "1e8ebc65-a926-4c0a-a31f-50b7d4234ae3",
+      "stage": "startup",
+      "status": "accepted",
+      "state": {
+        "agent": "omp",
+        "version": "19.7.0",
+        "session": "01a28169-b9f2-7654-9e69-2947829d90bf",
+        "instance": "cd9e46b2-20f5-439b-bfe7-25877b57aa36",
+        "schemaVersion": "agent-model-state/v1",
+        "observed": {
+          "provider": "openai-codex",
+          "model": "gpt-6.1-sol"
+        },
+        "revision": 1,
+        "capturedAt": 1797467520625,
+        "channel": "live-extension"
+      }
+    },
+    {
+      "schemaVersion": "muxer-model-check/v1",
+      "runId": "1e8ebc65-a926-4c0a-a31f-50b7d4234ae3",
+      "stage": "released",
+      "status": "accepted",
+      "state": {
+        "agent": "omp",
+        "version": "19.7.0",
+        "session": "01a28169-b9f2-7654-9e69-2947829d90bf",
+        "instance": "cd9e46b2-20f5-439b-bfe7-25877b57aa36",
+        "schemaVersion": "agent-model-state/v1",
+        "observed": {
+          "provider": "openai-codex",
+          "model": "gpt-6.1-sol"
+        },
+        "revision": 1,
+        "capturedAt": 1797467520630,
+        "channel": "live-extension"
+      }
+    }
+  ],
+  "live": {
+    "agent": "omp",
+    "version": "19.7.0",
+    "session": "01a28169-b9f2-7654-9e69-2947829d90bf",
+    "instance": "cd9e46b2-20f5-439b-bfe7-25877b57aa36",
+    "schemaVersion": "agent-model-state/v1",
+    "observed": {
+      "provider": "openai-codex",
+      "model": "gpt-6.1-sol"
+    },
+    "revision": 1,
+    "capturedAt": 1797467769026,
+    "channel": "live-extension"
+  },
+  "delivery_reference": {
+    "schemaVersion": "result-delivery/v2",
+    "kind": "reference",
+    "runId": "1e8ebc65-a926-4c0a-a31f-50b7d4234ae3",
+    "operationId": "1e8ebc65-a926-4c0a-a31f-50b7d4234ae3",
+    "sha256": "c5b877210eb8954a0e5bb5da095bf3540d906941e3f45572b125d1927742f27e",
+    "ref": "file:///var/home/zenobius/.local/state/result-delivery/runs/1e8ebc65-a926-4c0a-a31f-50b7d4234ae3/result.json",
+    "resultSchema": "review-axis-prose/v1"
+  }
+}

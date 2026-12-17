@@ -1,0 +1,73 @@
+◎ Pushing 10 commits to master @ 0478028a
+  * 0478028a merge: reconcile worktree-phase-delegation-07-entrypoints master
+  * dc1891e9 feat(worktree): add lifecycle verification opt-in to phase policy
+  * 55434074 feat(muxer-subagents): accept lifecycle-verified claude launches
+  * 3ff6ab50 feat(tern): run worktree actions on remote hosts through Git agents
+  * b973edc7 fix: tern settings
+  * 8bea90ba fix(tern): read config from the repo through TERN_CONFIG_DIR
+  * c7f031f0 feat(tern): load worktree Git data from remote host agents
+  * 414108f6 feat(tern): link the whole Tern config folder
+  * 8530098b feat(claude): deploy settings, themes and output styles on Windows
+  * 05f9d0c7 feat(claude): disable session feedback survey
+   .../bundles/.claude-plugin/marketplace.json        |   4 +-
+   .../bundles/agent-core/.claude-plugin/plugin.json  |   2 +-
+   .../bundles/agent-core/hooks/hooks.json            |  11 ++
+   .../agent-core/skills/muxer-subagents/CHANGELOG.md |   7 +
+   .../muxer-subagents/references/agents/claude.md    |   2 +-
+   .../muxer-subagents/references/model-runtime.md    |  18 ++-
+   .../muxer-subagents/scripts/runtime/channels.ts    |  22 ++-
+   .../muxer-subagents/scripts/runtime/claude-hook.ts |  99 +++++++++++--
+   .../scripts/runtime/lifecycle.test.ts              | 116 +++++++++++++++
+   .../muxer-subagents/scripts/runtime/lifecycle.ts   |  27 ++++
+   .../skills/muxer-subagents/scripts/runtime/live.ts |  11 +-
+   .../muxer-subagents/scripts/runtime/model-state.ts |   4 +
+   .../muxer-subagents/scripts/runtime/selection.ts   |  16 ++-
+   .../skills/muxer-subagents/scripts/spawn.ts        |   5 +-
+   .../bundles/developer/.claude-plugin/plugin.json   |   2 +-
+   .../developer/skills/git/worktree/CHANGELOG.md     |   6 +
+   .../git/worktree/references/configuration.md       |  13 ++
+   .../worktree/references/contracts/config-v1.json   |   8 +-
+   .../references/contracts/launch-policy-v1.json     |   1 +
+   .../skills/git/worktree/references/dispatch.md     |   2 +-
+   .../skills/git/worktree/scripts/capture-policy.ts  |   6 +-
+   .../git/worktree/scripts/phase-dispatch.fixture.ts |   2 +-
+   .../skills/git/worktree/scripts/phase-dispatch.ts  |  37 +++--
+   .../skills/git/worktree/scripts/policy.test.ts     |  17 ++-
+   .../skills/git/worktree/scripts/policy.ts          |  20 ++-
+   mise/conf.d/devtools-claude/mise.windows.toml      |   5 +
+   mise/conf.d/devtools-claude/settings.json          |   3 +
+   mise/conf.d/shells-tern/config/.gitignore          |   4 +
+   mise/conf.d/shells-tern/config/settings.json       |  90 ++++++++++++
+   mise/conf.d/shells-tern/context-explorer.path.tera |   1 -
+   mise/conf.d/shells-tern/environment.d.conf.tera    |   1 +
+   mise/conf.d/shells-tern/mise.linux.toml            |   5 +-
+   mise/conf.d/shells-tern/mise.macos.toml            |  10 +-
+   mise/conf.d/shells-tern/mise.toml                  |  11 ++
+   mise/conf.d/shells-tern/mise.windows.toml          |   4 -
+   .../prototypes/worktree-sidebar/git-agent.luau     | 150 +++++++++++++++++++
+   .../worktree-sidebar/git-agent.test.luau           | 158 +++++++++++++++++++++
+   .../prototypes/worktree-sidebar/git-agents.luau    | 156 ++++++++++++++++++++
+   .../prototypes/worktree-sidebar/git-data.luau      | 115 ++++++++++++---
+   .../prototypes/worktree-sidebar/git-data.test.luau |  29 +++-
+   .../prototypes/worktree-sidebar/host.luau          |   4 +
+   .../prototypes/worktree-sidebar/launcher.luau      |   5 +-
+   .../prototypes/worktree-sidebar/launcher.test.mjs  |   3 +-
+   .../prototypes/worktree-sidebar/model.luau         |  16 ++-
+   .../prototypes/worktree-sidebar/plugin.toml        |  10 +-
+   .../prototypes/worktree-sidebar/window.luau        |  27 +++-
+   .../prototypes/worktree-sidebar/window.test.mjs    |   4 +-
+   .../worktree-sidebar/worktree-actions.luau         |  39 +++--
+   .../worktree-sidebar/worktree-actions.test.luau    |  31 ++++
+   .../prototypes/worktree-sidebar/worktree-ops.luau  |  74 ++++++++--
+   .../worktree-sidebar/worktree-ops.test.luau        |  40 ++++++
+   mise/conf.d/shells-tern/settings.json              |  10 --
+   mise/conf.d/shells-tern/unix-setup.sh              |  34 +++++
+   mise/conf.d/shells-tern/windows-setup.ps1          |  45 ++++++
+   mise/conf.d/shells-tern/worktree-sidebar.path.tera |   1 -
+   55 files changed, 1401 insertions(+), 142 deletions(-)
+✓ Pushed to master (10 commits, 55 files, +1401, -142)
+{
+  "commits": 10,
+  "outcome": "fast_forwarded",
+  "target": "master"
+}

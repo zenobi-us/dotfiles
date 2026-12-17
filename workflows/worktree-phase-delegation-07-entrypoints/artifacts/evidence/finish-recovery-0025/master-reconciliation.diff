@@ -1,0 +1,2515 @@
+diff --git a/mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json b/mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json
+index bbbfc434..7f057366 100644
+--- a/mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json
++++ b/mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json
+@@ -8,7 +8,7 @@
+       "name": "agent-core",
+       "source": "./agent-core",
+       "description": "Superpowers, skill management, and shell environment for pi",
+-      "version": "0.1.64"
++      "version": "0.1.65"
+     },
+     {
+       "name": "creator",
+@@ -20,7 +20,7 @@
+       "name": "developer",
+       "source": "./developer",
+       "description": "Code writing, git workflow, testing, and language/quality experts",
+-      "version": "0.2.117"
++      "version": "0.2.118"
+     },
+     {
+       "name": "matt-pocock",
+diff --git a/mise/conf.d/devtools-agent/bundles/agent-core/.claude-plugin/plugin.json b/mise/conf.d/devtools-agent/bundles/agent-core/.claude-plugin/plugin.json
+index 931bc5d8..380ebcd4 100644
+--- a/mise/conf.d/devtools-agent/bundles/agent-core/.claude-plugin/plugin.json
++++ b/mise/conf.d/devtools-agent/bundles/agent-core/.claude-plugin/plugin.json
+@@ -1,7 +1,7 @@
+ {
+   "name": "agent-core",
+   "description": "Superpowers, skill management, and shell environment for pi",
+-  "version": "0.1.64",
++  "version": "0.1.65",
+   "commands": "./prompts/",
+   "skills": [
+     "./skills/documents/",
+diff --git a/mise/conf.d/devtools-agent/bundles/agent-core/hooks/hooks.json b/mise/conf.d/devtools-agent/bundles/agent-core/hooks/hooks.json
+index bcdfaa52..99980fdf 100644
+--- a/mise/conf.d/devtools-agent/bundles/agent-core/hooks/hooks.json
++++ b/mise/conf.d/devtools-agent/bundles/agent-core/hooks/hooks.json
+@@ -37,6 +37,17 @@
+           }
+         ]
+       }
++    ],
++    "UserPromptSubmit": [
++      {
++        "hooks": [
++          {
++            "type": "command",
++            "command": "bun \"${CLAUDE_PLUGIN_ROOT}/skills/muxer-subagents/scripts/runtime/claude-hook.ts\"",
++            "timeout": 60
++          }
++        ]
++      }
+     ]
+   }
+ }
+diff --git a/mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/CHANGELOG.md b/mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/CHANGELOG.md
+index 95349951..5210ed83 100644
+--- a/mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/CHANGELOG.md
++++ b/mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/CHANGELOG.md
+@@ -1,5 +1,12 @@
+ # Changelog
+ 
++## 2026-12-16
++
++- Add lifecycle verification for Claude. A launch that opts in for an agent accepts the model that its lifecycle hooks last reported, instead of a live probe.
++- Record the Claude provider from its routing variables. A custom base URL leaves it unknown.
++- Let a verified Claude worker write its startup check at `SessionStart` and receive the released handoff at `UserPromptSubmit`.
++- Ignore hook events that carry no model, instead of clearing the lifecycle record.
++
+ ## 2026-12-14
+ 
+ - Add typed verified model launches with a live caller preflight, a fresh-worker handshake, and withheld phase instructions.
+diff --git a/mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/references/agents/claude.md b/mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/references/agents/claude.md
+index 33df4203..b01bcdc9 100644
+--- a/mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/references/agents/claude.md
++++ b/mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/references/agents/claude.md
+@@ -27,4 +27,4 @@ CLAUDECODE= claude -p --no-session-persistence --model=haiku --tools='' --disabl
+ 
+ ## Selected models
+ 
+-The native adapter forwards `--model <selector>`. A provider argument is unsupported. Verified launch is unsupported because the lifecycle hook lacks a synchronous work-boundary guard and exact provider evidence. Read [Session model runtime](../model-runtime.md#verified-launch) before using the typed selection API. Native arguments alone do not verify a session.
+\ No newline at end of file
++The native adapter forwards `--model <selector>`. A provider argument is unsupported. A live verified launch is unsupported because the lifecycle hook lacks a synchronous work-boundary guard. A launch that opts in to lifecycle verification accepts Claude as caller and worker; see [Lifecycle verification](../model-runtime.md#lifecycle-verification). Read [Session model runtime](../model-runtime.md#verified-launch) before using the typed selection API. Native arguments alone do not verify a session.
+\ No newline at end of file
+diff --git a/mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/references/model-runtime.md b/mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/references/model-runtime.md
+index 62beec4e..f94b97ab 100644
+--- a/mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/references/model-runtime.md
++++ b/mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/references/model-runtime.md
+@@ -79,7 +79,7 @@ Use the current context's exact caller identity. Resolve `expected` through its
+ 
+ Before allocation, the router probes the caller again and checks the expected native identity. Inheritance requires the same agent and caller model. Cross-agent explicit selection requires exact provider/model IDs. Pi requires exact IDs. OMP resolves native aliases through `ctx.models.resolve`.
+ 
+-Verified workers currently require OMP 19.4.9 or Pi 0.83.0. Claude, Codex, and Zot fail before run or pane creation: their inspected channels cannot enforce synchronous work-boundary verification. Their native adapters retain supported model arguments, but this does not authorize verified work. Unknown host versions also fail. Omitting `selection` retains the generic session-only launch API; it does not inherit or verify a model. Phase callers must supply a selection.
++Live verified workers currently require OMP 19.4.9 or Pi 0.83.0. Claude can run a verified launch only under lifecycle verification, described below. Codex and Zot fail before run or pane creation: their inspected channels cannot enforce synchronous work-boundary verification. Their native adapters retain supported model arguments, but this does not authorize verified work. Unknown host versions also fail. Omitting `selection` retains the generic session-only launch API; it does not inherit or verify a model. Phase callers must supply a selection.
+ 
+ The selected launch passes only a bootstrap prompt to the agent. The extension reports its own fresh activation and blocks phase handoff until the parent probes that activation and releases it. A missing or broken extension never receives phase instructions. Startup mismatch retains both identities and requires recovery; it does not retry or substitute a model.
+ 
+@@ -95,3 +95,19 @@ mise exec -- bun install --filter @zenobis/agent-bundle-agent-core --frozen-lock
+ ```
+ 
+ Workers use the bundle-owned Ajv entry point. Do not add version-qualified package aliases or global dependency links to repair a launch. Selection and handshake records become visible only after their complete bytes are ready. A competing producer cannot replace an existing stage. Malformed retained records remain errors.
++
++## Lifecycle verification
++
++Claude reports its model only through lifecycle hooks: `SessionStart`, `PostModelSwitch` and `SessionEnd`. It has no live probe. A launch can accept that evidence only when the caller opts in for each agent: pass `lifecycle: ["claude"]` to `spawnAgent` or `preflightSelection`. The worktree skill sets it from the `[verification]` table of `worktree.toml`.
++
++With the opt-in, a probe reads the record that the hook last published (`scripts/runtime/lifecycle.ts`). The record must exist for that exact activation; `SessionEnd` and a restart remove it. It resolves only the active model, because no native registry is available.
++
++The hook takes the provider from Claude's own routing variables: `CLAUDE_CODE_USE_BEDROCK`, `CLAUDE_CODE_USE_VERTEX`, `CLAUDE_CODE_USE_FOUNDRY`, or `anthropic` without them. A custom `ANTHROPIC_BASE_URL` leaves the provider unknown, so verification fails explicitly.
++
++A verified Claude worker uses the same records as OMP and Pi:
++
++1. `SessionStart` writes the `startup` check after it compares the worker model with the selection.
++2. The parent releases the worker after a lifecycle probe.
++3. `UserPromptSubmit` waits for the release and checks that the model revision is unchanged. It then moves `phase.txt` to `phase-released.md` and names that file in the prompt context. A failure blocks the prompt and records a `failed` run signal.
++
++Limits: a model change reaches the record only when Claude runs a hook. Nothing stops a tool call after a mid-phase change; the next probe with an expected revision fails instead. The installed Claude plugin must include these hooks.
+diff --git a/mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/channels.ts b/mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/channels.ts
+index 9e90b21c..eb712967 100644
+--- a/mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/channels.ts
++++ b/mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/channels.ts
+@@ -2,9 +2,23 @@
+ // lifecycle/connection, never from saved settings, transcripts or parent env.
+ import { identity, ModelSession, nonempty, capabilities, type ModelState, type SessionIdentity } from "./model-state.ts";
+ 
++// Claude Code selects its provider only from these routing variables in its own
++// process environment. A hook inherits that environment from the host, so it
++// reads the host's routing, not a parent's. A custom base URL can front any
++// backend, so it stays unknown rather than defaulting to Anthropic.
++export function claudeProvider(environment: Record<string, string | undefined>): string | null {
++  const enabled = (name: string): boolean => Boolean(environment[name]) && !["0", "false"].includes(environment[name]!.toLowerCase());
++  const routes = [["CLAUDE_CODE_USE_BEDROCK", "bedrock"], ["CLAUDE_CODE_USE_VERTEX", "vertex"], ["CLAUDE_CODE_USE_FOUNDRY", "foundry"]].filter(([name]) => enabled(name!));
++  if (routes.length > 1) return null;
++  if (routes.length === 1) return routes[0]![1]!;
++  const base = environment.ANTHROPIC_BASE_URL?.trim().replace(/\/+$/, "");
++  return !base || base === "https://api.anthropic.com" ? "anthropic" : null;
++}
++
+ export class ClaudeChannel {
+   private session?: ModelSession;
+-  constructor(readonly version: string, owner?: SessionIdentity, initial?: ModelState) {
++  // `provider` comes from claudeProvider() at the hook boundary. Null means unknown.
++  constructor(readonly version: string, owner?: SessionIdentity, initial?: ModelState, readonly provider: string | null = null) {
+     capabilities("claude", version);
+     if (owner) {
+       if (owner.agent !== "claude" || owner.version !== version) throw new Error("Mismatched Claude activation");
+@@ -22,9 +36,9 @@ export class ClaudeChannel {
+     if (!this.session || this.session.owner.session !== sessionId) throw new Error("Mismatched or missing Claude lifecycle activation");
+     if (input.hook_event_name === "SessionEnd") { this.session.close(); return undefined; }
+     const model = input.hook_event_name === "SessionStart" ? input.model : input.hook_event_name === "PostModelSwitch" ? input.to_model : undefined;
+-    // Claude does not expose a provider on this channel. Null is not Anthropic:
+-    // a session may use Bedrock, Vertex, or an API-compatible endpoint.
+-    return this.session.observe({ model: nonempty(model, "Claude lifecycle model"), provider: null });
++    // The hook payload has no provider. Null is not Anthropic: a session may use
++    // Bedrock, Vertex, or an API-compatible endpoint (see claudeProvider).
++    return this.session.observe({ model: nonempty(model, "Claude lifecycle model"), provider: this.provider });
+   }
+ }
+ 
+diff --git a/mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/claude-hook.ts b/mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/claude-hook.ts
+index 5f9d2f40..8a85ad80 100755
+--- a/mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/claude-hook.ts
++++ b/mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/claude-hook.ts
+@@ -1,18 +1,37 @@
+ #!/usr/bin/env -S mise exec -- bun
+ // Claude invokes this command with lifecycle JSON on stdin. Only a SessionStart
+ // creates an activation; inherited environment never selects the record.
++//
++// In a verified worker launch (MUXER_SUBAGENT_RUN_ID with a selection record),
++// SessionStart also writes the worker startup check, and UserPromptSubmit
++// releases the phase handoff after the parent accepts that startup.
+ import { execFileSync } from "node:child_process";
+ import { createHash } from "node:crypto";
+-import { mkdirSync, readFileSync, writeFileSync, renameSync, rmSync } from "node:fs";
+-import { join } from "node:path";
+-import { ClaudeChannel } from "./channels.ts";
+-import { assertBound, nonempty, publish, readState, removeState, stateRoot, type SessionIdentity } from "./model-state.ts";
++import { existsSync, mkdirSync, readFileSync, writeFileSync, renameSync, rmSync } from "node:fs";
++import { dirname, join } from "node:path";
++import { ClaudeChannel, claudeProvider } from "./channels.ts";
++import { assertBound, nonempty, publish, readState, removeState, stateRoot, verifyWorker, type ModelState, type SessionIdentity } from "./model-state.ts";
++// selection.ts and signals.ts load schema validators (about 0.25 s). Only worker
++// sessions need them, so the worker functions import them on demand.
++const workerModules = async () => ({ ...await import("./selection.ts"), ...await import("../signals.ts") });
+ 
+-export function handleClaudeHook(input: Record<string, unknown>, version: string, root = stateRoot()): object {
+-  if (input.agent_id) return {}; // Child tool events cannot overwrite a main worker.
++const LIFECYCLE_EVENTS = new Set(["SessionStart", "PostModelSwitch", "SessionEnd"]);
++
++export function ownerIndexPath(sessionId: string, root = stateRoot()): string {
++  const key = createHash("sha256").update(sessionId).digest("hex").slice(0, 32);
++  return join(root, `claude-${key}.owner.json`);
++}
++
++export function handleClaudeHook(input: Record<string, unknown>, version: string, root = stateRoot(), provider: string | null = null): object {
++  return recordClaudeLifecycle(input, version, root, provider).output;
++}
++
++export function recordClaudeLifecycle(input: Record<string, unknown>, version: string, root = stateRoot(), provider: string | null = null): { output: object; state?: ModelState } {
++  if (input.agent_id) return { output: {} }; // Child tool events cannot overwrite a main worker.
++  // Other events carry no model. Passing one to the channel would clear the record.
++  if (!LIFECYCLE_EVENTS.has(String(input.hook_event_name))) return { output: {} };
+   const id = nonempty(input.session_id, "Claude session_id");
+-  const key = createHash("sha256").update(id).digest("hex").slice(0, 32);
+-  const index = join(root, `claude-${key}.owner.json`);
++  const index = ownerIndexPath(id, root);
+   let owner: SessionIdentity | undefined;
+   let previous;
+   if (input.hook_event_name !== "SessionStart") {
+@@ -27,11 +46,11 @@ export function handleClaudeHook(input: Record<string, unknown>, version: string
+     } catch (error) { if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error; }
+   }
+   try {
+-    const state = new ClaudeChannel(version, owner, previous).receive(input);
++    const state = new ClaudeChannel(version, owner, previous, provider).receive(input);
+     if (!state) {
+       if (owner) removeState(owner, root);
+       rmSync(index, { force: true });
+-      return {};
++      return { output: {} };
+     }
+     publish(state, root);
+     mkdirSync(root, { recursive: true, mode: 0o700 });
+@@ -39,16 +58,70 @@ export function handleClaudeHook(input: Record<string, unknown>, version: string
+     const temporary = `${index}.${process.pid}.tmp`;
+     writeFileSync(temporary, JSON.stringify(nextOwner), { flag: "wx", mode: 0o600 });
+     renameSync(temporary, index);
+-    return { hookSpecificOutput: { hookEventName: input.hook_event_name, additionalContext: `Runtime model lifecycle identity: ${JSON.stringify(nextOwner)}. Live tool-boundary model refresh is unsupported; do not treat lifecycle state as a delegation probe.` } };
++    return { state, output: { hookSpecificOutput: { hookEventName: input.hook_event_name, additionalContext: `Runtime model lifecycle identity: ${JSON.stringify(nextOwner)}. Use it as your --caller or --runtime identity. Claude reports model changes through lifecycle hooks after they happen, so only a launch policy with lifecycle verification accepts this identity.` } } };
+   } catch (error) {
+     if (owner) removeState(owner, root);
+     rmSync(index, { force: true });
+     throw error;
+   }
+ }
++
++/** Write the startup check of a verified Claude worker. Returns false outside a verified launch. */
++export async function claudeWorkerStartup(state: ModelState, runId: string): Promise<boolean> {
++  const { readCheck, readSelection, saveCheck } = await workerModules();
++  const record = await readSelection(runId);
++  if (!record) return false;
++  try {
++    if (record.agent !== "claude" || state.version !== record.selection.workerVersion) throw new Error("Unexpected worker host");
++    verifyWorker(record.selection.caller, state, state, record.selection.expected);
++    await saveCheck({ schemaVersion: "muxer-model-check/v1", runId, stage: "startup", status: "accepted", state });
++  } catch (error) {
++    if (!await readCheck(runId, "startup")) await saveCheck({ schemaVersion: "muxer-model-check/v1", runId, stage: "startup", status: "recovery_required", state, reason: String(error) });
++    throw error;
++  }
++  return true;
++}
++
++/**
++ * Release the phase handoff once, after the parent accepted this activation.
++ * The handoff can exceed the hook context limit, so the hook moves it to a
++ * released path and names that path.
++ */
++export async function claudeWorkerHandoff(input: Record<string, unknown>, runId: string, root = stateRoot(), timeoutMs = 20000): Promise<object> {
++  if (input.agent_id) return {};
++  const { readSelection, selectionPath, waitCheck, writeRunSignal } = await workerModules();
++  const record = await readSelection(runId);
++  if (!record) return {};
++  const directory = dirname(selectionPath(runId));
++  const pending = join(directory, "phase.txt");
++  if (!existsSync(pending)) return {};
++  try {
++    const owner = JSON.parse(readFileSync(ownerIndexPath(nonempty(input.session_id, "Claude session_id"), root), "utf8")) as SessionIdentity;
++    const release = await waitCheck(runId, "released", timeoutMs);
++    if (release.status !== "accepted" || !release.state || release.state.instance !== owner.instance || release.state.session !== owner.session) throw new Error("Worker release rejected");
++    const current = readState(owner, root, undefined, Infinity);
++    if (current.revision !== release.state.revision) throw new Error("Session model selection changed");
++    const delivered = join(directory, "phase-released.md");
++    renameSync(pending, delivered);
++    return { hookSpecificOutput: { hookEventName: "UserPromptSubmit", additionalContext: `The verified phase handoff for run ${runId} is released. Read all of ${delivered} before any other work, then follow it. It replaces the waiting instruction in this prompt.` } };
++  } catch (error) {
++    const detail = `Recovery required; preserve actual effects: ${String(error)}`;
++    await writeRunSignal(runId, "failed", "agent", { detail });
++    return { decision: "block", reason: detail };
++  }
++}
++
+ if (import.meta.main) {
+   try {
+-    const version = execFileSync("claude", ["--version"], { encoding: "utf8" }).trim().split(" ")[0]!;
+-    console.log(JSON.stringify(handleClaudeHook(await Bun.stdin.json(), version)));
++    const input = await Bun.stdin.json() as Record<string, unknown>;
++    const runId = process.env.MUXER_SUBAGENT_ROLE === "child" ? process.env.MUXER_SUBAGENT_RUN_ID : undefined;
++    if (input.hook_event_name === "UserPromptSubmit") {
++      console.log(JSON.stringify(runId ? await claudeWorkerHandoff(input, runId) : {}));
++    } else {
++      const version = execFileSync("claude", ["--version"], { encoding: "utf8" }).trim().split(" ")[0]!;
++      const { output, state } = recordClaudeLifecycle(input, version, stateRoot(), claudeProvider(process.env));
++      if (runId && state && input.hook_event_name === "SessionStart") await claudeWorkerStartup(state, runId);
++      console.log(JSON.stringify(output));
++    }
+   } catch (error) { console.error(String(error)); process.exitCode = 1; }
+ }
+diff --git a/mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/lifecycle.test.ts b/mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/lifecycle.test.ts
+new file mode 100644
+index 00000000..402c0107
+--- /dev/null
++++ b/mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/lifecycle.test.ts
+@@ -0,0 +1,116 @@
++// Lifecycle verification for agents that report their model only through hooks:
++// the opt-in gate, the probe answers, and the Claude worker startup, release and
++// handoff, without a muxer or a live Claude process.
++import { afterEach, beforeEach, expect, test } from "bun:test";
++import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
++import { tmpdir } from "node:os";
++import { dirname, join } from "node:path";
++import { claudeProvider } from "./channels.ts";
++import { claudeWorkerHandoff, claudeWorkerStartup, recordClaudeLifecycle } from "./claude-hook.ts";
++import { probeRuntime } from "./live.ts";
++import { capabilities, stateRoot, type ModelState, type SessionIdentity } from "./model-state.ts";
++import { preflightSelection, readCheck, releaseWorker, saveSelection, selectionPath, type LaunchSelection, type SelectionRecord } from "./selection.ts";
++import { createRun, readRun } from "../signals.ts";
++
++const version = "2.1.346";
++const model = "claude-opus-5-5";
++let root: string;
++const saved = { state: process.env.XDG_STATE_HOME, runtime: process.env.XDG_RUNTIME_DIR };
++beforeEach(() => {
++  root = mkdtempSync(join(tmpdir(), "lifecycle-"));
++  process.env.XDG_STATE_HOME = join(root, "state");
++  process.env.XDG_RUNTIME_DIR = join(root, "runtime");
++});
++afterEach(() => {
++  process.env.XDG_STATE_HOME = saved.state; process.env.XDG_RUNTIME_DIR = saved.runtime;
++  rmSync(root, { recursive: true, force: true });
++});
++const ownerOf = (state: ModelState): SessionIdentity => ({ agent: state.agent, version: state.version, session: state.session, instance: state.instance });
++function start(session: string, observed = model, provider: string | null = "anthropic"): ModelState {
++  return recordClaudeLifecycle({ hook_event_name: "SessionStart", session_id: session, model: observed }, version, stateRoot(), provider).state!;
++}
++
++test("Claude provider comes from its own routing variables and stays unknown for a custom endpoint", () => {
++  expect(claudeProvider({})).toBe("anthropic");
++  expect(claudeProvider({ ANTHROPIC_BASE_URL: "https://api.anthropic.com/" })).toBe("anthropic");
++  expect(claudeProvider({ CLAUDE_CODE_USE_BEDROCK: "1" })).toBe("bedrock");
++  expect(claudeProvider({ CLAUDE_CODE_USE_VERTEX: "true" })).toBe("vertex");
++  expect(claudeProvider({ CLAUDE_CODE_USE_BEDROCK: "0" })).toBe("anthropic");
++  expect(claudeProvider({ CLAUDE_CODE_USE_BEDROCK: "1", CLAUDE_CODE_USE_VERTEX: "1" })).toBeNull();
++  expect(claudeProvider({ ANTHROPIC_BASE_URL: "https://gateway.example" })).toBeNull();
++});
++
++test("a lifecycle probe needs the opt-in and answers only from the current hook record", async () => {
++  expect(capabilities("claude", version)).toMatchObject({ liveRefresh: false, lifecycleProbe: true });
++  expect(capabilities("omp", "19.4.9").lifecycleProbe).toBe(false);
++  const state = start("caller");
++  const owner = ownerOf(state);
++  await expect(probeRuntime({ owner })).rejects.toThrow("Live refresh is unsupported for claude");
++  const probed = await probeRuntime({ owner, lifecycle: true, selection: { model } });
++  expect(probed.resolved).toEqual({ model, provider: "anthropic" });
++  expect(probed.state.revision).toBe(1);
++  expect(probed.state.capturedAt).toBeGreaterThanOrEqual(state.capturedAt);
++  await expect(probeRuntime({ owner, lifecycle: true, selection: { model: "opus" } })).rejects.toThrow("resolves only the active claude model");
++  await expect(probeRuntime({ owner, lifecycle: true, selection: { model, provider: "bedrock" } })).rejects.toThrow("resolves only");
++  recordClaudeLifecycle({ hook_event_name: "PostModelSwitch", session_id: "caller", to_model: "claude-sonnet-5-5" }, version, stateRoot(), "anthropic");
++  await expect(probeRuntime({ owner, lifecycle: true, expectedRevision: 1 })).rejects.toThrow("selection changed");
++  recordClaudeLifecycle({ hook_event_name: "SessionEnd", session_id: "caller" }, version, stateRoot(), "anthropic");
++  await expect(probeRuntime({ owner, lifecycle: true })).rejects.toThrow("session ended");
++});
++
++test("events without a model leave the lifecycle record intact", async () => {
++  const owner = ownerOf(start("caller"));
++  for (const event of ["UserPromptSubmit", "PreToolUse", "Stop"]) expect(recordClaudeLifecycle({ hook_event_name: event, session_id: "caller" }, version).output).toEqual({});
++  expect((await probeRuntime({ owner, lifecycle: true })).state.observed.model).toBe(model);
++});
++
++async function launch(workerModel = model): Promise<{ record: SelectionRecord; worker: ModelState }> {
++  const caller = ownerOf(start("caller"));
++  const selection: LaunchSelection = { requested: "inherit", source: "caller", caller, native: { model }, expected: { model, provider: "anthropic" }, workerVersion: version };
++  await expect(preflightSelection(selection, "claude")).rejects.toThrow("Verified launch is unsupported for claude");
++  await expect(preflightSelection(selection, "claude", { lifecycle: ["omp"] })).rejects.toThrow("Verified launch is unsupported for claude");
++  const checked = await preflightSelection(selection, "claude", { lifecycle: ["claude"] });
++  const run = await createRun("tern", "claude", { cwd: root });
++  const record = { schemaVersion: "muxer-selection/v1" as const, runId: run.runId, agent: "claude" as const, ...checked };
++  await saveSelection(record);
++  writeFileSync(join(dirname(selectionPath(run.runId)), "phase.txt"), "Phase handoff.\n", { mode: 0o600 });
++  return { record, worker: start("worker", workerModel) };
++}
++
++test("a Claude worker writes startup, waits for release and receives the handoff once", async () => {
++  const { record, worker } = await launch();
++  expect(await claudeWorkerStartup(worker, record.runId)).toBe(true);
++  expect(await readCheck(record.runId, "startup")).toMatchObject({ status: "accepted", state: { session: "worker" } });
++  const pending = claudeWorkerHandoff({ hook_event_name: "UserPromptSubmit", session_id: "worker" }, record.runId);
++  await releaseWorker(record);
++  const output = await pending as { hookSpecificOutput: { additionalContext: string } };
++  const delivered = join(dirname(selectionPath(record.runId)), "phase-released.md");
++  expect(output.hookSpecificOutput.additionalContext).toContain(delivered);
++  expect(readFileSync(delivered, "utf8")).toBe("Phase handoff.\n");
++  expect(await claudeWorkerHandoff({ hook_event_name: "UserPromptSubmit", session_id: "worker" }, record.runId)).toEqual({});
++});
++
++test("a Claude worker on another model records recovery and never releases", async () => {
++  const { record, worker } = await launch("claude-haiku-4-5");
++  await expect(claudeWorkerStartup(worker, record.runId)).rejects.toThrow("mismatch");
++  expect(await readCheck(record.runId, "startup")).toMatchObject({ status: "recovery_required" });
++  await expect(releaseWorker(record, 500)).rejects.toThrow();
++});
++
++test("a model switch between release and handoff blocks the prompt and fails the run", async () => {
++  const { record, worker } = await launch();
++  await claudeWorkerStartup(worker, record.runId);
++  await releaseWorker(record);
++  recordClaudeLifecycle({ hook_event_name: "PostModelSwitch", session_id: "worker", to_model: "claude-haiku-4-5" }, version, stateRoot(), "anthropic");
++  const output = await claudeWorkerHandoff({ hook_event_name: "UserPromptSubmit", session_id: "worker" }, record.runId) as { decision: string; reason: string };
++  expect(output.decision).toBe("block");
++  expect(output.reason).toContain("selection changed");
++  expect(existsSync(join(dirname(selectionPath(record.runId)), "phase.txt"))).toBe(true);
++  expect((await readRun(record.runId)).signal.state).toBe("failed");
++});
++
++test("outside a verified launch the worker hooks do nothing", async () => {
++  const run = await createRun("tern", "claude", { cwd: root });
++  expect(await claudeWorkerStartup(start("plain"), run.runId)).toBe(false);
++  expect(await claudeWorkerHandoff({ hook_event_name: "UserPromptSubmit", session_id: "plain" }, run.runId)).toEqual({});
++});
+diff --git a/mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/lifecycle.ts b/mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/lifecycle.ts
+new file mode 100644
+index 00000000..5029b224
+--- /dev/null
++++ b/mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/lifecycle.ts
+@@ -0,0 +1,27 @@
++// Answers a probe from the state that a host lifecycle hook last published.
++// Use it only when the launch policy opted in to lifecycle verification: the
++// host is not asked again, so a model change that the host never reported to
++// its hook stays invisible until the next hook event.
++import { capabilities, readState, sameModel, stateRoot, type ModelState } from "./model-state.ts";
++import type { ProbeRequest, ProbeResult } from "./live.ts";
++
++export function probeLifecycle(request: ProbeRequest, root = stateRoot(), now = Date.now()): ProbeResult {
++  const { owner } = request;
++  if (!capabilities(owner.agent, owner.version).lifecycleProbe) throw new Error(`Lifecycle probe is unsupported for ${owner.agent}`);
++  let recorded: ModelState;
++  try { recorded = readState(owner, root, now, Infinity); }
++  catch (error) {
++    if ((error as NodeJS.ErrnoException).code === "ENOENT") throw new Error(`No lifecycle evidence for this ${owner.agent} activation: the session ended, or its lifecycle hook is not installed`);
++    throw error;
++  }
++  if (request.expectedRevision !== undefined && request.expectedRevision !== recorded.revision) throw new Error("Session model selection changed");
++  // The hook removes the record at SessionEnd and on a restart, so a readable
++  // record names the activation's latest reported model as of this probe.
++  const state: ModelState = { ...recorded, observed: { ...recorded.observed }, capturedAt: now };
++  if (!request.selection) return { state };
++  const requested = { ...request.selection };
++  const candidate = { model: requested.model, provider: requested.provider ?? state.observed.provider };
++  // Without a native registry, only the active model resolves.
++  if (!sameModel(candidate, state.observed)) throw new Error(`Lifecycle evidence resolves only the active ${owner.agent} model`);
++  return { state, requested, resolved: { ...state.observed } };
++}
+diff --git a/mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/live.ts b/mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/live.ts
+index be223dbd..57bd3887 100644
+--- a/mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/live.ts
++++ b/mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/live.ts
+@@ -3,6 +3,7 @@
+ import { createServer, createConnection, type Server } from "node:net";
+ import { chmodSync, mkdirSync, rmSync } from "node:fs";
+ import { ModelSession, identity, nonempty, publish, removeState, statePath, stateRoot, assertBound, capabilities, type Agent, type ModelState, type NativeSelection, type SessionIdentity, type ModelIdentity } from "./model-state.ts";
++import { probeLifecycle } from "./lifecycle.ts";
+ 
+ export interface LiveContext {
+   session(): string;
+@@ -11,7 +12,9 @@ export interface LiveContext {
+   changes?(): Iterable<ModelIdentity>;
+ }
+ export interface ProbeResult { state: ModelState; requested?: NativeSelection; resolved?: ModelIdentity }
+-export interface ProbeRequest { owner: SessionIdentity; selection?: NativeSelection; expectedRevision?: number }
++// `lifecycle` lets an agent without a live probe answer from its lifecycle hook
++// record. Only a launch policy that opted in to lifecycle verification sets it.
++export interface ProbeRequest { owner: SessionIdentity; selection?: NativeSelection; expectedRevision?: number; lifecycle?: boolean }
+ 
+ export class LiveRuntime {
+   private context?: LiveContext;
+@@ -92,7 +95,11 @@ export class LiveRuntime {
+ }
+ 
+ export async function probeRuntime(request: ProbeRequest, root = stateRoot()): Promise<ProbeResult> {
+-  if (!capabilities(request.owner.agent, request.owner.version).liveRefresh) throw new Error(`Live refresh is unsupported for ${request.owner.agent}`);
++  const supported = capabilities(request.owner.agent, request.owner.version);
++  if (!supported.liveRefresh) {
++    if (request.lifecycle && supported.lifecycleProbe) return probeLifecycle(request, root);
++    throw new Error(`Live refresh is unsupported for ${request.owner.agent}`);
++  }
+   const socket = statePath(request.owner, root).replace(/\.json$/, ".sock");
+   const { promise, resolve, reject } = Promise.withResolvers<ProbeResult>();
+   const client = createConnection(socket);
+diff --git a/mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/model-state.ts b/mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/model-state.ts
+index 58404b46..05b7a4c2 100644
+--- a/mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/model-state.ts
++++ b/mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/model-state.ts
+@@ -22,6 +22,9 @@ export interface Capabilities {
+   nativeAliasResolution: boolean;
+   workerObservation: boolean;
+   liveRefresh: boolean;
++  // Short-lived lifecycle hooks publish the last observed model. A probe can
++  // read it only when the launch policy opts in to lifecycle verification.
++  lifecycleProbe: boolean;
+   scope: string;
+ }
+ // Oldest verified host version per agent. Newer versions pass: hosts update
+@@ -49,6 +52,7 @@ export function capabilities(agent: Agent, version: string): Capabilities {
+     nativeAliasResolution: agent === "omp",
+     workerObservation: agent !== "codex",
+     liveRefresh: agent === "omp" || agent === "pi",
++    lifecycleProbe: agent === "claude",
+     scope: agent === "codex" ? "capture unsupported: no owned app-server runtime producer or activation handoff" : agent === "zot" ? "before_agent_start interception; not hello_ack defaults" : agent === "claude" ? "SessionStart and PostModelSwitch lifecycle; not synchronous tool-boundary capture" : "live extension context",
+   };
+ }
+diff --git a/mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/selection.ts b/mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/selection.ts
+index 922b7e54..cbed1b83 100644
+--- a/mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/selection.ts
++++ b/mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/selection.ts
+@@ -64,13 +64,17 @@ export function parseSelection(value: unknown): LaunchSelection {
+   nonempty(record.workerVersion, "worker version");
+   return record as unknown as LaunchSelection;
+ }
+-export async function preflightSelection(value: unknown, agent: Agent): Promise<{ selection: LaunchSelection; callerState: ModelState }> {
++// `lifecycle` lists the agents that the launch policy opted in to lifecycle
++// verification. Any other caller or worker needs a live probe.
++export interface PreflightOptions { lifecycle?: readonly Agent[] }
++export async function preflightSelection(value: unknown, agent: Agent, options: PreflightOptions = {}): Promise<{ selection: LaunchSelection; callerState: ModelState }> {
+   const selection = parseSelection(value);
+-  if (!capabilities(agent, selection.workerVersion).liveRefresh) throw new Error(`Verified launch is unsupported for ${agent}: no synchronous worker guard`);
++  const worker = capabilities(agent, selection.workerVersion);
++  if (!worker.liveRefresh && !(options.lifecycle?.includes(agent) && worker.lifecycleProbe)) throw new Error(`Verified launch is unsupported for ${agent}: no synchronous worker guard`);
+   const inherited = selection.source === "caller" || selection.requested === "inherit";
+   if (inherited && selection.caller.agent !== agent) throw new Error("Cross-agent inheritance is unsupported");
+   const sameAgent = selection.caller.agent === agent;
+-  const caller = await probeRuntime({ owner: selection.caller, ...(sameAgent ? { selection: selection.native } : {}) });
++  const caller = await probeRuntime({ owner: selection.caller, ...(sameAgent ? { selection: selection.native } : {}), lifecycle: options.lifecycle?.includes(selection.caller.agent) });
+   if (sameAgent) {
+     if (!caller.resolved || !sameModel(caller.resolved, selection.expected)) throw new Error("Native selector does not resolve to the expected identity");
+   } else if (!sameModel({ model: selection.native.model, provider: selection.native.provider ?? null }, selection.expected)) {
+@@ -113,7 +117,7 @@ export function validateModelCheck(value: unknown, runId: string, stage: ModelCh
+   if (record.runId !== runId || record.stage !== stage) throw new Error("Model check does not match its run and stage");
+   if (record.state) assertBound(record.state, record.state, record.state.capturedAt);
+ }
+-async function waitCheck(runId: string, stage: ModelCheck["stage"], timeoutMs: number): Promise<ModelCheck> {
++export async function waitCheck(runId: string, stage: ModelCheck["stage"], timeoutMs: number): Promise<ModelCheck> {
+   const directory = dirname(selectionPath(runId));
+   const deadline = Date.now() + timeoutMs;
+   for (;;) {
+@@ -132,7 +136,9 @@ export async function releaseWorker(record: SelectionRecord, timeoutMs = 15000):
+   const startup = await waitCheck(record.runId, "startup", timeoutMs);
+   if (startup.status !== "accepted" || !startup.state) throw new Error(startup.reason ?? "Worker startup rejected");
+   if (startup.state.agent !== record.agent || startup.state.version !== record.selection.workerVersion) throw new Error("Unexpected worker host");
+-  const worker = await probeRuntime({ owner: startup.state, selection: record.selection.native, expectedRevision: startup.state.revision });
++  // A selection record for an agent without a live probe exists only after a
++  // lifecycle opt-in passed preflight.
++  const worker = await probeRuntime({ owner: startup.state, selection: record.selection.native, expectedRevision: startup.state.revision, lifecycle: !capabilities(record.agent, record.selection.workerVersion).liveRefresh });
+   verifyWorker(record.selection.caller, worker.state, startup.state, record.selection.expected);
+   if (!worker.resolved || !sameModel(worker.resolved, record.selection.expected)) throw new Error("Worker native selector mismatch");
+   const release: ModelCheck = { schemaVersion: "muxer-model-check/v1", runId: record.runId, stage: "released", status: "accepted", state: worker.state };
+diff --git a/mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/spawn.ts b/mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/spawn.ts
+index 8ae9036c..17ac1017 100644
+--- a/mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/spawn.ts
++++ b/mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/spawn.ts
+@@ -33,6 +33,9 @@ export interface SpawnOptions {
+   operationId?: string;
+   title?: string;
+   selection?: LaunchSelection;
++  // Agents that the launch policy opted in to lifecycle verification. See
++  // runtime/lifecycle.ts.
++  lifecycle?: readonly SpawnAgent[];
+ }
+ 
+ export interface SpawnResult {
+@@ -68,7 +71,7 @@ export async function spawnAgent(options: SpawnOptions): Promise<SpawnResult> {
+     if (muxer.id !== "herdr-app" && muxer.id !== "tern") throw new Error(`${muxer.id} does not support custom titles.`);
+   }
+   if (!Number.isSafeInteger(options.depth) || options.depth < 1 || options.depth > 2) throw new Error("Invalid child depth");
+-  const selected = options.selection === undefined ? undefined : await preflightSelection(options.selection, agent.id);
++  const selected = options.selection === undefined ? undefined : await preflightSelection(options.selection, agent.id, { lifecycle: options.lifecycle });
+   const parentRunId = sessionMetadata().runId;
+   const run = await createRun(options.muxer, options.agent, {
+     cwd: resolve(options.cwd), operationId: options.operationId, parentRunId,
+diff --git a/mise/conf.d/devtools-agent/bundles/developer/.claude-plugin/plugin.json b/mise/conf.d/devtools-agent/bundles/developer/.claude-plugin/plugin.json
+index bfb77ede..86901ac0 100644
+--- a/mise/conf.d/devtools-agent/bundles/developer/.claude-plugin/plugin.json
++++ b/mise/conf.d/devtools-agent/bundles/developer/.claude-plugin/plugin.json
+@@ -1,7 +1,7 @@
+ {
+   "name": "developer",
+   "description": "Code writing, git workflow, testing, and language/quality experts",
+-  "version": "0.2.117",
++  "version": "0.2.118",
+   "skills": [
+     "./skills/atlassian/",
+     "./skills/better-auth/",
+diff --git a/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/CHANGELOG.md b/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/CHANGELOG.md
+index 3d728d6a..b98e99d5 100644
+--- a/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/CHANGELOG.md
++++ b/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/CHANGELOG.md
+@@ -1,5 +1,11 @@
+ # Changelog
+ 
++## 2026-12-16
++
++- Add the optional `[verification]` table to `worktree-config/v1`. `lifecycle` lets an agent without a live probe, such as Claude Code, act as dispatcher or phase worker.
++- Resolve phase policy once per launch and fill an inherited selection from the probed caller model.
++- Record `model_verification` for the caller and worker in each launch-policy snapshot. Worker authorization probes under the recorded verification.
++
+ ## 2026-11-29
+ 
+ - Produce bounded v4 receipt metadata through v2 phase contexts. Reject events or JSON results above 64 KiB, strings above 2 KiB and aggregate narrative above 8 KiB before publication or delivery.
+diff --git a/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/configuration.md b/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/configuration.md
+index 31681704..02b8c8c9 100644
+--- a/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/configuration.md
++++ b/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/configuration.md
+@@ -45,6 +45,13 @@ model = "small"
+ model = "inherit"
+ ```
+ 
++To accept an agent that reports its model only through lifecycle hooks, such as Claude Code, add:
++
++```toml
++[verification]
++claude = "lifecycle"
++```
++
+ ## Selection and instructions
+ 
+ The five exact phases are `start`, `review`, `fix`, `submit`, and `finish`. Phase model selection takes precedence over defaults. Absent selections inherit the active caller model. Explicit `inherit` bypasses a configured default. Native tables require `model` and accept optional `provider`. Values pass through unchanged.
+@@ -53,6 +60,12 @@ Strings select a declared worktree alias or reserved `inherit`. Alias entries ma
+ 
+ `appendPolicyInstructions` retains the standard handoff and appends default instructions, then phase instructions, separated by blank lines. An absent or empty phase instruction adds nothing. It does not erase defaults or change authorization.
+ 
++## Model verification
++
++`verification` maps an agent name to `live` or `lifecycle`. An absent agent uses `live`. `live` requires a probe that the host answers and a guard at every tool call: OMP and Pi provide both. `lifecycle` accepts the model that the host last reported to its lifecycle hooks. It applies only to an agent without a live probe, so it never weakens OMP or Pi.
++
++The opt-in covers the caller and the worker separately. A Claude dispatcher with an OMP worker needs `claude = "lifecycle"` for the caller probe. With lifecycle verification, a model change during a phase reaches the record only through a hook, and nothing blocks the next tool call. The launch-policy snapshot records the verification that each launch passed in `model_verification`.
++
+ ## Errors and compatibility
+ 
+ Only an absent file selects empty policy. Unreadable files, invalid TOML, unknown keys or phases, unsupported or absent versions, and invalid types fail explicitly. Empty files are invalid. The parser validates all configured phases, including unselected phases. No unversioned policy or automatic policy upgrade is supported.
+diff --git a/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/contracts/config-v1.json b/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/contracts/config-v1.json
+index 08c45d7d..ca771e6f 100644
+--- a/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/contracts/config-v1.json
++++ b/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/contracts/config-v1.json
+@@ -27,6 +27,12 @@
+         "propertyNames": { "pattern": "\\S" },
+         "additionalProperties": { "$ref": "#/$defs/native" }
+       }
++    },
++    "verification": {
++      "type": "object",
++      "description": "Model verification for each agent: live (a probe that the host answers, and a guard at every tool call) or lifecycle (the model that the host last reported to its lifecycle hooks). An absent agent uses live.",
++      "propertyNames": { "pattern": "\\S" },
++      "additionalProperties": { "enum": ["live", "lifecycle"] }
+     }
+   },
+   "$defs": {
+@@ -45,5 +51,5 @@
+       }
+     }
+   },
+-  "x-compatibility": "Worktree owns TOML parsing and semantic validation in scripts/policy.ts. Strings must be inherit or a declared alias. Alias targets are native tables, never alias chains. There is no retained unversioned policy or automatic conversion."
++  "x-compatibility": "Worktree owns TOML parsing and semantic validation in scripts/policy.ts. Strings must be inherit or a declared alias. Alias targets are native tables, never alias chains. There is no retained unversioned policy or automatic conversion. The optional verification table is additive: a file without it keeps its meaning."
+ }
+diff --git a/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/contracts/launch-policy-v1.json b/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/contracts/launch-policy-v1.json
+index a439a389..49d55bf9 100644
+--- a/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/contracts/launch-policy-v1.json
++++ b/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/contracts/launch-policy-v1.json
+@@ -14,6 +14,7 @@
+     "selected_agent": {"type": "string", "minLength": 1},
+     "native_target": {"type": "object", "required": ["model"]},
+     "expected_model": {"type": "object", "required": ["model", "provider"]},
++    "model_verification": {"type": "object", "required": ["caller", "worker"], "properties": {"caller": {"enum": ["live", "lifecycle"]}, "worker": {"enum": ["live", "lifecycle"]}}, "description": "Verification that this launch passed. Absent in snapshots written before lifecycle verification; read absent as live."},
+     "instructions": {"type": "string"}
+   },
+   "not": {"required": ["schema"]},
+diff --git a/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/dispatch.md b/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/dispatch.md
+index 9f29c47f..0137c83a 100644
+--- a/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/dispatch.md
++++ b/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/dispatch.md
+@@ -18,7 +18,7 @@ Use this boundary for `start`, `review`, `fix`, `submit`, and `finish`. Resolve
+   --muxer <resolved-muxer> --agent <selected-agent> --worker-version <verified-version>
+ ```
+ 
+-`launch` inspects again, probes the caller, resolves policy once from the designated context, and retains one immutable launch-policy snapshot. It binds a unique `authorized_operation_id` to the durable start, then invokes the verified muxer launcher with the same effective selection and instructions. Defaults precede phase instructions. Standard requirements retain priority over both. There is no unverified launch or model fallback.
++`launch` inspects again, resolves policy once from the designated context, probes the caller under the policy verification opt-in, and retains one immutable launch-policy snapshot. It binds a unique `authorized_operation_id` to the durable start, then invokes the verified muxer launcher with the same effective selection and instructions. Defaults precede phase instructions. Standard requirements retain priority over both. There is no unverified launch or model fallback. Lifecycle verification is a weaker, recorded check that applies only to an agent that the policy opts in, as described in [Phase policy](configuration.md#model-verification).
+ 
+ Every launch allocates a new run and process/session. `start`, `review`, `fix`, and `submit` use the source worktree. `finish` uses the surviving context checkout. Source identity remains the recorded source, not execution cwd. Save the returned `muxer-spawn/v2` context, result target, run, operation, and selection evidence. If launch fails after allocation, inspect its retained run before retrying. Never send another phase into that pane.
+ 
+diff --git a/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/capture-policy.ts b/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/capture-policy.ts
+index 8caddd57..848a1326 100755
+--- a/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/capture-policy.ts
++++ b/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/capture-policy.ts
+@@ -8,16 +8,16 @@ import { resolveContextRecord, resolveSharedContext } from "../../../../../agent
+ import { publishImmutableFile } from "../../../../../agent-core/skills/result-delivery/scripts/delivery";
+ import { preflightSelection, type LaunchSelection } from "../../../../../agent-core/skills/muxer-subagents/scripts/runtime/selection";
+ import type { Agent, ModelState } from "../../../../../agent-core/skills/muxer-subagents/scripts/runtime/model-state";
+-import { inspectPolicy, POLICY_PHASES, type PolicyPhase, type PolicyInspection } from "./policy";
++import { inspectPolicy, POLICY_PHASES, type PolicyPhase, type PolicyInspection, type ModelVerification } from "./policy";
+ import { artifactMetadata, type ArtifactMetadata } from "./phase-evidence";
+ 
+-export async function retainLaunchPolicy(workflow: { path: string; ref: string }, id: string, receipt: string, phase: PolicyPhase, agent: string, policy: PolicyInspection, selection: LaunchSelection, callerState: ModelState): Promise<ArtifactMetadata> {
++export async function retainLaunchPolicy(workflow: { path: string; ref: string }, id: string, receipt: string, phase: PolicyPhase, agent: string, policy: PolicyInspection, selection: LaunchSelection, callerState: ModelState, verification?: { caller: ModelVerification; worker: ModelVerification }): Promise<ArtifactMetadata> {
+   const selected = policy.phases.find(row => row.phase === phase)!;
+   const name = `launch-policy-${receipt}.json`;
+   const bytes = Buffer.from(JSON.stringify({ schemaVersion: "worktree-launch-policy/v1", workflow_id: id, phase, phase_start: receipt, captured_at: new Date().toISOString(),
+     config: policy.config, caller: selection.caller, caller_state: callerState, requested_selector: selection.requested,
+     selection_source: selection.source, selected_agent: agent, native_target: selection.native,
+-    expected_model: selection.expected, worker_version: selection.workerVersion, instructions: selected.instructions }, null, 2) + "\n");
++    expected_model: selection.expected, worker_version: selection.workerVersion, ...(verification ? { model_verification: verification } : {}), instructions: selected.instructions }, null, 2) + "\n");
+   await mkdir(join(workflow.path, "artifacts/snapshots"), { recursive: true });
+   const directory = join(await realpath(workflow.path), "artifacts/snapshots");
+   if (!await publishImmutableFile(join(directory, name), bytes.toString("utf8"))) throw new Error("Launch-policy snapshot already exists");
+diff --git a/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/phase-dispatch.fixture.ts b/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/phase-dispatch.fixture.ts
+index dbf641ce..f91ad8fb 100644
+--- a/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/phase-dispatch.fixture.ts
++++ b/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/phase-dispatch.fixture.ts
+@@ -68,7 +68,7 @@ try {
+   }
+   const services: LaunchServices = {
+     inspect, probe: probeRuntime, preflight: preflightSelection, target: async () => workflow,
+-    policy: async (_repository, agent, _execute, model) => { policyReads++; return { config: { ref: "docs/agents/worktree.toml", root: directory, path: join(directory, "worktree.toml"), store: "repository", present: true, sha256: "a".repeat(64) }, phases: POLICY_PHASES.map(phase => resolvePhasePolicy(policy, phase, agent, model)) }; },
++    policy: async (_repository, agent, _execute, model) => { policyReads++; return { config: { ref: "docs/agents/worktree.toml", root: directory, path: join(directory, "worktree.toml"), store: "repository", present: true, sha256: "a".repeat(64) }, phases: POLICY_PHASES.map(phase => resolvePhasePolicy(policy, phase, agent, model)), verification: {} }; },
+     write: async (_repository, context, outcome) => {
+       const start: Fields = { ...common, ...context, ...outcome, ticket: canonicalTicket, schemaVersion: "worktree-receipt/v4", receipt_id: context.receipt_id, phase: context.phase, event: "phase-start", parent_receipt: context.parent_receipt, source_commit: commit, source_tree: tree, source_branch: "feature", created_at: new Date().toISOString() };
+       delete start.source; delete start.session; delete start.receipt_schema;
+diff --git a/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/phase-dispatch.ts b/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/phase-dispatch.ts
+index c445425c..129470ae 100644
+--- a/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/phase-dispatch.ts
++++ b/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/phase-dispatch.ts
+@@ -11,9 +11,9 @@ import { readRun } from "../../../../../agent-core/skills/muxer-subagents/script
+ import { observeResources } from "../../../../../agent-core/skills/muxer-subagents/scripts/resources";
+ import { probeRuntime } from "../../../../../agent-core/skills/muxer-subagents/scripts/runtime/live";
+ import { preflightSelection, readCheck, readSelection, selectionPath, type LaunchSelection } from "../../../../../agent-core/skills/muxer-subagents/scripts/runtime/selection";
+-import { verifyWorker, type SessionIdentity } from "../../../../../agent-core/skills/muxer-subagents/scripts/runtime/model-state";
++import { capabilities, verifyWorker, type Agent, type SessionIdentity } from "../../../../../agent-core/skills/muxer-subagents/scripts/runtime/model-state";
+ import { artifactMetadata, readPhaseArtifact, validatePhaseEvidence } from "./phase-evidence";
+-import { inspectPolicy, POLICY_PHASES, type PolicyPhase } from "./policy";
++import { inspectPolicy, modelVerification, POLICY_PHASES, type ModelVerification, type PolicyInspection, type PolicyPhase } from "./policy";
+ import { inspectTicket } from "./inspect";
+ import { generateReceipt } from "./phase-context";
+ import { validateReceiptContract } from "./receipt-contract";
+@@ -88,6 +88,12 @@ const launchServices: LaunchServices = { inspect: inspectTicket, probe: probeRun
+ type PreparationOptions = Pick<LaunchOptions, "repository" | "context" | "caller">;
+ type PreparationServices = Pick<LaunchServices, "inspect" | "probe" | "target">;
+ 
++// Lifecycle verification applies only to an opted-in agent without a live probe.
++// Every other agent keeps live verification, whatever the policy says.
++export function effectiveVerification(policy: Pick<PolicyInspection, "verification">, agent: Agent, version: string): ModelVerification {
++  return modelVerification(policy, agent) === "lifecycle" && !capabilities(agent, version).liveRefresh ? "lifecycle" : "live";
++}
++
+ export async function prepareStart(options: PreparationOptions, services: PreparationServices = launchServices): Promise<Fields> {
+   if (sessionMetadata().role === "child") throw new Error("Only the dispatcher prepares an initial start");
+   const { repository, context, caller } = options;
+@@ -99,7 +105,9 @@ export async function prepareStart(options: PreparationOptions, services: Prepar
+   const inspection = await services.inspect(text(ticket.ref), execute, repository);
+   if (inspection.decision.action !== "start" || inspection.decision.mode !== "begin" || inspection.decision.requiredApproval
+     || inspection.workflow.receipts.length || inspection.workflow.inspection?.source.state !== "missing") throw new Error("Initial preparation requires an unstarted ticket without existing source");
+-  await services.probe({ owner: caller });
++  // Preparation captures no policy: it checks only that the caller identity is
++  // current. Launch rechecks the caller under the policy verification opt-in.
++  await services.probe({ owner: caller, lifecycle: true });
+   const occupied = await lstat(text(source.worktree)).then(() => true, error => {
+     if (error.code === "ENOENT") return false;
+     throw error;
+@@ -162,22 +170,28 @@ export async function launchPhase(options: LaunchOptions, services = launchServi
+   if (["observe", "blocked", "complete"].includes(decision.mode) || decision.mode === "reconcile" && !resumeEffects
+     || ![decision.action, ...(decision.alternatives ?? [])].includes(phase)) throw new Error(`Inspect before dispatch: ${decision.mode}: ${decision.reason}`);
+   if (decision.requiredApproval && !initialStart && !options.outcome.recovery_authorization) throw new Error("Dispatch requires recorded scoped recovery approval");
+-  const caller = await services.probe({ owner: options.caller });
+-  const policy = await services.policy(repository, options.agent, execute, { model: caller.state.observed.model, ...(caller.state.observed.provider ? { provider: caller.state.observed.provider } : {}) });
+-  const selected = policy.phases.find(row => row.phase === phase)!;
++  // Resolve policy once. Its verification opt-in decides how to probe the caller,
++  // and the probed caller model then fills an inherited selection.
++  const policy = await services.policy(repository, options.agent, execute);
++  const verification = { caller: effectiveVerification(policy, options.caller.agent, options.caller.version), worker: effectiveVerification(policy, options.agent, options.workerVersion) };
++  const lifecycle = [...new Set([...(verification.caller === "lifecycle" ? [options.caller.agent] : []), ...(verification.worker === "lifecycle" ? [options.agent] : [])])];
++  const caller = await services.probe({ owner: options.caller, lifecycle: verification.caller === "lifecycle" });
++  const row = policy.phases.find(row => row.phase === phase)!;
++  const observed = caller.state.observed;
++  const selected = row.requested === "inherit" ? { ...row, selection: { model: observed.model, ...(observed.provider ? { provider: observed.provider } : {}) }, runtime_identity_required: false } : row;
+   if (!selected.selection) throw new Error("Phase model selection is unresolved");
+-  const resolved = await services.probe({ owner: options.caller, ...(options.agent === options.caller.agent ? { selection: selected.selection } : {}), expectedRevision: caller.state.revision });
++  const resolved = await services.probe({ owner: options.caller, ...(options.agent === options.caller.agent ? { selection: selected.selection } : {}), expectedRevision: caller.state.revision, lifecycle: verification.caller === "lifecycle" });
+   const expected = options.agent === options.caller.agent ? resolved.resolved : { model: selected.selection.model, provider: selected.selection.provider ?? null };
+   if (!expected?.provider) throw new Error("Verified selection requires an exact model and provider");
+   const selection: LaunchSelection = { requested: selected.requested, source: selected.provenance, caller: options.caller, native: selected.selection, expected, workerVersion: options.workerVersion };
+-  const checked = await services.preflight(selection, options.agent);
++  const checked = await services.preflight(selection, options.agent, { lifecycle });
+   const operationId = randomUUID();
+-  const artifact = await retainLaunchPolicy({ path: text(workflow.path), ref: text(workflow.ref) }, text(context.workflow_id), text(context.receipt_id), phase, options.agent, policy, selection, checked.callerState);
++  const artifact = await retainLaunchPolicy({ path: text(workflow.path), ref: text(workflow.ref) }, text(context.workflow_id), text(context.receipt_id), phase, options.agent, policy, selection, checked.callerState, verification);
+   const policyRef = artifact.ref;
+   await services.write(repository, context, { ...options.outcome, status: "started", authorized_operation_id: operationId, launch_policy_ref: policyRef, inputs: [...inputs(options.outcome), artifact] });
+   const authorization = `Authorized phase worker: ${phase}. Execute only this phase; do not dispatch another phase worker.\nPublication checkout: ${repository}\nWorkflow: ${context.workflow_id}\nPhase start: ${context.receipt_id}\nAssigned operation: ${operationId}\nRead references/dispatch.md in the worktree skill. Run dispatch.ts worker with this repository, workflow ID, phase-start ID, phase, and your live runtime identity before phase work.\n`;
+   const gates = "Standard requirements remain authoritative over custom instructions: preserve authorization and exact source identity; enforce review, approval and integration policy; publish one typed final result through write-result.ts; use --parent-event for checkpoints; retain model evidence; preserve unrelated resources; leave final worker shutdown and transport acknowledgement to the dispatcher. Do not close your own pane. Do not remove the source unless finish explicitly authorizes it.";
+-  return services.spawn({ muxer: options.muxer, agent: options.agent, cwd: phase === "finish" ? repository : text(source.worktree), depth: depth + 1, resultSchema: "worktree-receipt/v4", operationId, ...(["tern", "herdr-app"].includes(options.muxer) ? { title: `${ticket.id} · ${phase}` } : {}), selection, prompt: `${authorization}\n${options.handoff}\n\nAdditional project instructions (subordinate to standard requirements):\n${selected.instructions}\n\n${gates}` });
++  return services.spawn({ muxer: options.muxer, agent: options.agent, cwd: phase === "finish" ? repository : text(source.worktree), depth: depth + 1, resultSchema: "worktree-receipt/v4", operationId, ...(["tern", "herdr-app"].includes(options.muxer) ? { title: `${ticket.id} · ${phase}` } : {}), selection, lifecycle, prompt: `${authorization}\n${options.handoff}\n\nAdditional project instructions (subordinate to standard requirements):\n${selected.instructions}\n\n${gates}` });
+ }
+ 
+ export interface WorkerServices {
+@@ -205,7 +219,8 @@ export async function authorizeWorker(repository: string, id: string, startId: s
+     || selection.selection.source !== policy.selection_source
+     || check.state.version !== selection.selection.workerVersion
+     || (["agent", "version", "session", "instance"] as const).some(key => check.state![key] !== owner[key])) throw new Error("Worker identity or launch differs from phase authorization");
+-  const live = await probeRuntime({ owner, expectedRevision: check.state.revision });
++  // The launch-policy snapshot records the opt-in that this launch passed.
++  const live = await probeRuntime({ owner, expectedRevision: check.state.revision, lifecycle: object(policy.model_verification ?? {}).worker === "lifecycle" });
+   verifyWorker(selection.selection.caller, live.state, owner, selection.selection.expected);
+   const modelBytes = await readFile(selectionPath(metadata.runId, "released"));
+   const name = `worker-model-${startId}-${metadata.runId}.json`;
+diff --git a/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/policy.test.ts b/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/policy.test.ts
+index 4d34ddaf..64be6372 100644
+--- a/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/policy.test.ts
++++ b/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/policy.test.ts
+@@ -4,7 +4,8 @@ import { mkdir, mkdtemp, readdir, rm, symlink, writeFile } from "node:fs/promise
+ import { tmpdir } from "node:os";
+ import { join, resolve } from "node:path";
+ import type { Exec } from "../../../../../agent-core/skills/shared-context/scripts/shared-context/lib";
+-import { appendPolicyInstructions, inspectPolicy, parsePolicy, POLICY_PHASES, resolvePhasePolicy } from "./policy";
++import { appendPolicyInstructions, inspectPolicy, modelVerification, parsePolicy, POLICY_PHASES, resolvePhasePolicy } from "./policy";
++import { effectiveVerification } from "./phase-dispatch";
+ 
+ const version = 'schemaVersion = "worktree-config/v1"\n';
+ const roots: string[] = [];
+@@ -112,3 +113,17 @@ test("real CLI reads designated policy from a divergent caller without launch ef
+     expect((await exec(process.execPath, [script, ...args], caller)).code).toBe(1);
+   }
+ });
++
++test("verification opts agents in to lifecycle evidence; absent agents stay live", () => {
++  const config = parsePolicy(version + '[verification]\nclaude = "lifecycle"\nomp = "live"\n');
++  expect(modelVerification(config, "claude")).toBe("lifecycle");
++  expect(modelVerification(config, "omp")).toBe("live");
++  expect(modelVerification(config, "pi")).toBe("live");
++  expect(modelVerification(parsePolicy(version), "claude")).toBe("live");
++  expect(() => parsePolicy(version + '[verification]\nclaude = "trust"\n')).toThrow("live or lifecycle");
++  expect(() => parsePolicy(version + 'verification = "lifecycle"\n')).toThrow("table");
++  // Lifecycle never weakens an agent that has a live probe.
++  expect(effectiveVerification({ verification: { claude: "lifecycle", omp: "lifecycle" } }, "claude", "2.1.346")).toBe("lifecycle");
++  expect(effectiveVerification({ verification: { claude: "lifecycle", omp: "lifecycle" } }, "omp", "19.4.9")).toBe("live");
++  expect(effectiveVerification({ verification: {} }, "claude", "2.1.346")).toBe("live");
++});
+diff --git a/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/policy.ts b/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/policy.ts
+index 25d2be7d..e825c89d 100644
+--- a/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/policy.ts
++++ b/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/policy.ts
+@@ -14,7 +14,13 @@ export interface WorktreeConfig {
+   defaults?: PhasePolicy;
+   phases?: Partial<Record<PolicyPhase, PhasePolicy>>;
+   aliases?: Record<string, Record<string, NativeSelection>>;
++  verification?: Record<string, ModelVerification>;
+ }
++// `live` needs a probe that the host answers and a guard at every tool call.
++// `lifecycle` accepts the model that the host last reported to its lifecycle
++// hooks. It is an explicit opt-in for each agent; the default is `live`.
++export const MODEL_VERIFICATIONS = ["live", "lifecycle"] as const;
++export type ModelVerification = typeof MODEL_VERIFICATIONS[number];
+ export interface ResolvedPhasePolicy {
+   phase: PolicyPhase;
+   agent: string;
+@@ -27,6 +33,11 @@ export interface ResolvedPhasePolicy {
+ export interface PolicyInspection {
+   config: { ref: string; root: string; path: string; store: "repository" | "shared"; present: boolean; sha256: string | null };
+   phases: ResolvedPhasePolicy[];
++  verification: Record<string, ModelVerification>;
++}
++
++export function modelVerification(config: Pick<WorktreeConfig, "verification">, agent: string): ModelVerification {
++  return config.verification?.[agent] ?? "live";
+ }
+ 
+ function table(value: unknown, at: string): Record<string, unknown> {
+@@ -49,9 +60,15 @@ function native(value: unknown, at: string): NativeSelection {
+ 
+ export function parsePolicy(text: string): WorktreeConfig {
+   const config = table(Bun.TOML.parse(text), "config");
+-  keys(config, ["schemaVersion", "defaults", "phases", "aliases"], "config");
++  keys(config, ["schemaVersion", "defaults", "phases", "aliases", "verification"], "config");
+   if (config.schemaVersion !== "worktree-config/v1") throw new Error("Unsupported worktree configuration version.");
+   const aliases = config.aliases === undefined ? {} : table(config.aliases, "aliases");
++  if (config.verification !== undefined) {
++    for (const [agent, level] of Object.entries(table(config.verification, "verification"))) {
++      nonempty(agent, "agent name");
++      if (!MODEL_VERIFICATIONS.includes(level as ModelVerification)) throw new Error(`verification.${agent} must be live or lifecycle.`);
++    }
++  }
+   for (const [name, value] of Object.entries(aliases)) {
+     if (name === "inherit") throw new Error("The alias name inherit is reserved.");
+     nonempty(name, "alias name");
+@@ -113,5 +130,6 @@ export async function inspectPolicy(repository: string, agent: string, exec: Exe
+   return {
+     config: { ref: location.ref, root: location.root, path: location.path, store: location.store, present: bytes !== undefined, sha256: bytes === undefined ? null : createHash("sha256").update(bytes).digest("hex") },
+     phases: POLICY_PHASES.map(phase => resolvePhasePolicy(config, phase, agent, caller)),
++    verification: { ...config.verification },
+   };
+ }
+diff --git a/mise/conf.d/devtools-claude/mise.windows.toml b/mise/conf.d/devtools-claude/mise.windows.toml
+new file mode 100644
+index 00000000..a106bced
+--- /dev/null
++++ b/mise/conf.d/devtools-claude/mise.windows.toml
+@@ -0,0 +1,5 @@
++# statusline.sh and clip-bridge are Bash and WSL tools, so this file does not link them.
++[dotfiles]
++"~/.claude/settings.json/dotfiles" = { source = "./settings.json", merge = true }
++"~/.claude/themes/" = { source = "./themes", mode = "symlink-each" }
++"~/.claude/output-styles/" = { source = "./output-styles", mode = "symlink-each" }
+diff --git a/mise/conf.d/devtools-claude/settings.json b/mise/conf.d/devtools-claude/settings.json
+index 36db896c..efd4962b 100644
+--- a/mise/conf.d/devtools-claude/settings.json
++++ b/mise/conf.d/devtools-claude/settings.json
+@@ -1,6 +1,9 @@
+ {
+   "$schema": "https://json.schemastore.org/claude-code-settings.json",
+   "includeCoAuthoredBy": false,
++  "env": {
++    "CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY": "1"
++  },
+   "permissions": {
+     "defaultMode": "bypassPermissions"
+   },
+diff --git a/mise/conf.d/shells-tern/config/.gitignore b/mise/conf.d/shells-tern/config/.gitignore
+new file mode 100644
+index 00000000..304d887d
+--- /dev/null
++++ b/mise/conf.d/shells-tern/config/.gitignore
+@@ -0,0 +1,4 @@
++# Tern writes machine state here; track only shared settings.
++*
++!.gitignore
++!settings.json
+diff --git a/mise/conf.d/shells-tern/config/settings.json b/mise/conf.d/shells-tern/config/settings.json
+new file mode 100644
+index 00000000..00b80078
+--- /dev/null
++++ b/mise/conf.d/shells-tern/config/settings.json
+@@ -0,0 +1,90 @@
++{
++  "theme_light": "dark-github",
++  "copy_on_select": true,
++  "middle_paste": "on",
++  "bell_ripple": true,
++  "link_click": "Command",
++  "link_target": "Browser",
++  "remote_localhost": "this_machine",
++  "tab_slide": false,
++  "font_size": 9,
++  "ui_font_size": 8,
++  "font_family": "Ioskeley Mono Term",
++  "font_family_bold": "Ioskeley Mono Term",
++  "font_family_italic": "Ioskeley Mono Term",
++  "font_family_bold_italic": "Ioskeley Mono Term",
++  "ui_font": "JetBrainsMono Nerd Font",
++  "code_font": "Ioskeley Mono Term",
++  "agent_command": "tern acp claude",
++  "tabs": "Vertical",
++  "tabs_autohide": true,
++  "tabs_resizable": true,
++  "tabs_width": 519,
++  "global_tab_numbers": true,
++  "widgets": [
++    {
++      "id": "worktree-sidebar-demo/toggle"
++    },
++    {
++      "id": "cwd"
++    },
++    {
++      "id": "git"
++    },
++    {
++      "id": "status"
++    },
++    {
++      "id": "spacer"
++    },
++    {
++      "id": "load"
++    },
++    {
++      "id": "network"
++    },
++    {
++      "id": "agents"
++    },
++    {
++      "id": "clock"
++    },
++    {
++      "id": "context-explorer-prototype/repository"
++    }
++  ],
++  "widget_look": "divided",
++  "material": "Solid",
++  "plugins_disabled": [
++    "claude-workflows"
++  ],
++  "surface_fold_thinking": true,
++  "surface_chat": "Console",
++  "chat_width": "Full",
++  "prompt_style": "starship",
++  "prompt_parts": {
++    "shape": "pill",
++    "spaced": false
++  },
++  "park_pile": 0.11575464904308319,
++  "snap_text": true,
++  "file_tree": {
++    "width": 308
++  },
++  "git": {
++    "sign_commits_by_default": true,
++    "sign_tags_by_default": true,
++    "gitflow": {
++      "develop": "main"
++    }
++  },
++  "agents": {
++    "keep_tui": [
++      "claude"
++    ],
++    "show_claude_thinking": false,
++    "own_tools": [
++      "claude"
++    ]
++  }
++}
+\ No newline at end of file
+diff --git a/mise/conf.d/shells-tern/context-explorer.path.tera b/mise/conf.d/shells-tern/context-explorer.path.tera
+deleted file mode 100644
+index 301cd476..00000000
+--- a/mise/conf.d/shells-tern/context-explorer.path.tera
++++ /dev/null
+@@ -1 +0,0 @@
+-{{ vars.tern_plugin_root }}/context-explorer
+diff --git a/mise/conf.d/shells-tern/environment.d.conf.tera b/mise/conf.d/shells-tern/environment.d.conf.tera
+new file mode 100644
+index 00000000..79e1b116
+--- /dev/null
++++ b/mise/conf.d/shells-tern/environment.d.conf.tera
+@@ -0,0 +1 @@
++TERN_CONFIG_DIR={{ vars.tern_root }}/config
+diff --git a/mise/conf.d/shells-tern/mise.linux.toml b/mise/conf.d/shells-tern/mise.linux.toml
+index 48f871a9..0ece88b9 100644
+--- a/mise/conf.d/shells-tern/mise.linux.toml
++++ b/mise/conf.d/shells-tern/mise.linux.toml
+@@ -1,4 +1,3 @@
++# systemd user sessions read environment.d, so GUI launches see TERN_CONFIG_DIR.
+ [dotfiles]
+-"~/.config/tern/settings.json" = { source = "./settings.json", mode = "symlink" }
+-"~/.config/tern/plugins/worktree-sidebar-demo.path" = { source = "./worktree-sidebar.path.tera", mode = "template" }
+-"~/.config/tern/plugins/context-explorer-prototype.path" = { source = "./context-explorer.path.tera", mode = "template" }
++"~/.config/environment.d/50-tern.conf" = { source = "./environment.d.conf.tera", mode = "template" }
+diff --git a/mise/conf.d/shells-tern/mise.macos.toml b/mise/conf.d/shells-tern/mise.macos.toml
+index 336b152b..ac81e471 100644
+--- a/mise/conf.d/shells-tern/mise.macos.toml
++++ b/mise/conf.d/shells-tern/mise.macos.toml
+@@ -1,4 +1,6 @@
+-[dotfiles]
+-"~/Library/Application Support/Tern/settings.json" = { source = "./settings.json", mode = "symlink" }
+-"~/Library/Application Support/Tern/plugins/worktree-sidebar-demo.path" = { source = "./worktree-sidebar.path.tera", mode = "template" }
+-"~/Library/Application Support/Tern/plugins/context-explorer-prototype.path" = { source = "./context-explorer.path.tera", mode = "template" }
++# Apps started from Finder or the Dock get launchd's environment, not the shell's.
++# This agent sets TERN_CONFIG_DIR there at every login.
++[bootstrap.macos.launchd.agents.tern-config-dir]
++program = "/bin/launchctl"
++args = ["setenv", "TERN_CONFIG_DIR", "{{ vars.tern_root }}/config"]
++run_at_load = true
+diff --git a/mise/conf.d/shells-tern/mise.toml b/mise/conf.d/shells-tern/mise.toml
+index 81e1b803..6ef4572d 100644
+--- a/mise/conf.d/shells-tern/mise.toml
++++ b/mise/conf.d/shells-tern/mise.toml
+@@ -1,5 +1,16 @@
+ [vars]
++tern_root = "{{ config_source | canonicalize | dirname }}"
+ tern_plugin_root = "{{ config_source | canonicalize | dirname }}/prototypes"
+ 
++# Tern replaces symlinks with plain files, so it reads ./config in place.
++# This covers shells; the OS manifests set it for GUI launches.
++[env]
++TERN_CONFIG_DIR = "{{ vars.tern_root }}/config"
++
+ [bootstrap.hooks.post-tools]
+ run = "mise install bun@1.4.4 github:harehare/mq-db@0.4.2"
++
++# Link the custom plugins into ./config/plugins.
++[bootstrap.hooks.post-dotfiles]
++run = "sh '{{ vars.tern_root }}/unix-setup.sh' '{{ vars.tern_root }}/config' '{{ vars.tern_plugin_root }}'"
++run_windows = "powershell.exe -NoProfile -ExecutionPolicy Bypass -File '{{ vars.tern_root }}/windows-setup.ps1' -ConfigDir '{{ vars.tern_root }}/config' -PluginRoot '{{ vars.tern_plugin_root }}'"
+diff --git a/mise/conf.d/shells-tern/mise.windows.toml b/mise/conf.d/shells-tern/mise.windows.toml
+deleted file mode 100644
+index da701c83..00000000
+--- a/mise/conf.d/shells-tern/mise.windows.toml
++++ /dev/null
+@@ -1,4 +0,0 @@
+-[dotfiles]
+-"~/AppData/Roaming/Tern/settings.json" = { source = "./settings.json", mode = "symlink" }
+-"~/AppData/Roaming/Tern/plugins/worktree-sidebar-demo.path" = { source = "./worktree-sidebar.path.tera", mode = "template" }
+-"~/AppData/Roaming/Tern/plugins/context-explorer-prototype.path" = { source = "./context-explorer.path.tera", mode = "template" }
+diff --git a/mise/conf.d/shells-tern/prototypes/worktree-sidebar/git-agent.luau b/mise/conf.d/shells-tern/prototypes/worktree-sidebar/git-agent.luau
+new file mode 100644
+index 00000000..15502781
+--- /dev/null
++++ b/mise/conf.d/shells-tern/prototypes/worktree-sidebar/git-agent.luau
+@@ -0,0 +1,150 @@
++--!strict
++-- Host half: the Git agent block. A window half cannot run Git on a remote host, because its
++-- processes start on the client machine. The window parks one agent block on each remote host and
++-- sends it `scan` actions with `cx.session:event`. The agent runs Git and Worktrunk on its own host
++-- and sends each directory back as a `worktree-git://` link, which the window's `tern.route.link`
++-- takes. See docs: reference/api-host#uievent and #effect-cx, guides/routing#link-requests.
++-- The `run` action runs one worktree command for worktree-ops.luau and answers with a
++-- `worktree-run://` link. It accepts only the Git and Worktrunk commands that module sends.
++local gitData = require("./git-data")
++local model = require("./model")
++local codec = require("./launcher-model")
++-- One request per window key: the latest scan that window asked for, and what it was sent.
++type Request = { cx: BlockCx, host: number, window: string?, paths: { string }, sent: { [string]: string } }
++type State = { requests: number }
++
++-- Git subcommands worktree-ops.luau runs.
++local GIT_COMMANDS = { ["rev-parse"] = true, ["check-ref-format"] = true, status = true, ["for-each-ref"] = true }
++-- Worktrunk subcommands worktree-ops.luau runs.
++local WT_COMMANDS = { list = true, switch = true, remove = true }
++
++-- True when argv is a command worktree-ops.luau sends. Refuses Git options before the subcommand
++-- (such as `-c`), and Worktrunk config overrides other than the `list.*` ones it uses.
++local function allowed(argv: { string }): boolean
++    for _, value in argv do if type(value) ~= "string" then return false end end
++    if argv[1] == "git" then return GIT_COMMANDS[argv[2] or ""] == true end
++    if argv[1] ~= "wt" then return false end
++    local at = 2
++    while argv[at] == "--config-set" do
++        if string.sub(argv[at + 1] or "", 1, 5) ~= "list." then return false end
++        at += 2
++    end
++    return WT_COMMANDS[argv[at] or ""] == true
++end
++
++-- Defines the git-agent block. `api` is the host half's `tern` module.
++local function install(api: typeof(tern))
++    local ui = api.ui
++    -- The daemon does not read shell profiles, so its PATH can lack mise shims.
++    local function findPrograms(): { [string]: string }
++        local found: { [string]: string } = {}
++        local home = api.getenv("HOME")
++        if not home then return found end
++        for _, name in { "wt", "git" } do
++            for _, directory in { home .. "/.local/share/mise/shims", home .. "/.local/bin", home .. "/.cargo/bin" } do
++                local path = directory .. "/" .. name
++                if api.fs.exists(path) then found[name] = path; break end
++            end
++        end
++        return found
++    end
++
++
++    local requests: { [string]: Request } = {}
++    local publishing = false
++    local cache: gitData.Cache
++
++    -- Scans the paths of every window together, because the cache forgets paths a scan leaves out.
++    -- Then sends each window the directories it asked for that changed since its last send.
++    local function publish(force: boolean?)
++        local list: { gitData.Target } = {}
++        for _, request in requests do
++            for _, path in request.paths do
++                table.insert(list, { host = request.host, path = path, key = model.location(request.host, path) })
++            end
++        end
++        local directories = cache:scan(list, force)
++        for _, request in requests do
++            for _, path in request.paths do
++                local key = model.location(request.host, path)
++                local directory = directories[key]
++                if not directory then continue end
++                local body = api.json.encode({ key = key, directory = directory })
++                if request.sent[key] ~= body then
++                    request.sent[key] = body
++                    request.cx:open("worktree-git://" .. request.host .. "/" .. codec.encode(body), { window = request.window })
++                end
++            end
++        end
++    end
++
++    -- Several Git answers often arrive together, so one short timer sends them as one batch.
++    local function schedule()
++        if publishing then return end
++        publishing = true
++        api.timer(50, function()
++            publishing = false
++            publish()
++        end)
++    end
++
++    local programs = findPrograms()
++    cache = gitData.new(api, { programs = programs, changed = schedule })
++
++    api.block.define("git-agent", {
++        init = function(_cx: BlockCx, _args: { string }, _saved: any): State
++            return { requests = 0 }
++        end,
++        title = function() return "Worktree Git agent" end,
++        view = function(state: State)
++            return { main = ui.col({
++                ui.text("Worktree Git agent"),
++                ui.text("Runs Git for the worktree sidebar on this host. Requests: " .. state.requests),
++            }) }
++        end,
++        event = function(state: State, ev: UiEvent, cx: BlockCx)
++            if ev.ev ~= "action" or type(ev.value) ~= "string" then return end
++            if ev.act == "run" then
++                local ok, data = pcall(api.json.decode, ev.value)
++                if not ok or type(data) ~= "table" or type(data.id) ~= "string" or not string.match(data.id, "^[%w%-]+$") then return end
++                local window = if type(data.window) == "string" then data.window else ev.window
++                local function reply(result: ProcessResult)
++                    local body = api.json.encode({ status = result.status, stdout = result.stdout, stderr = result.stderr, timed_out = result.timed_out })
++                    cx:open("worktree-run://" .. data.id .. "/" .. codec.encode(body), { window = window })
++                end
++                local argv = data.argv
++                if type(argv) ~= "table" or type(data.cwd) ~= "string" or not allowed(argv) then
++                    reply({ status = -1, stdout = "", stderr = "The Git agent refused this command", timed_out = false })
++                    return
++                end
++                argv = table.clone(argv)
++                argv[1] = programs[argv[1]] or argv[1]
++                local timeout = if type(data.timeout) == "number" then math.clamp(data.timeout, 1000, 120000) else 4000
++                state.requests += 1
++                local started, err = pcall(function()
++                    api.process.run(argv, { cwd = data.cwd, timeout_ms = timeout, env = { LC_ALL = "C", GIT_OPTIONAL_LOCKS = "0" } }, reply)
++                end)
++                if not started then reply({ status = -1, stdout = "", stderr = tostring(err), timed_out = false }) end
++                return
++            end
++            if ev.act ~= "scan" then return end
++            local ok, data = pcall(api.json.decode, ev.value)
++            if not ok or type(data) ~= "table" or type(data.host) ~= "number" or type(data.paths) ~= "table" then return end
++            local window = if type(data.window) == "string" then data.window else ev.window
++            local slot = window or "any"
++            local existing = requests[slot]
++            local request: Request = if existing and existing.host == data.host then existing
++                else { cx = cx, host = data.host, window = window, paths = {}, sent = {} }
++            requests[slot] = request
++            request.cx, request.paths = cx, {}
++            for _, path in data.paths do
++                if type(path) == "string" then table.insert(request.paths, path) end
++            end
++            if data.force then request.sent = {} end
++            state.requests += 1
++            publish(data.force == true)
++        end,
++    })
++end
++
++return { install = install }
+diff --git a/mise/conf.d/shells-tern/prototypes/worktree-sidebar/git-agent.test.luau b/mise/conf.d/shells-tern/prototypes/worktree-sidebar/git-agent.test.luau
+new file mode 100644
+index 00000000..c88ac660
+--- /dev/null
++++ b/mise/conf.d/shells-tern/prototypes/worktree-sidebar/git-agent.test.luau
+@@ -0,0 +1,158 @@
++-- Round trip: the window's git-agents asks the host's git-agent block to scan a remote path,
++-- the block runs Git on its own host and answers with worktree-git:// links into the window cache.
++local stored = {}
++-- Canonical text for a value, so equal values encode to equal ids, as real JSON text would.
++local function canonical(value)
++    if type(value) ~= "table" then return tostring(value) end
++    local keys = {}
++    for key in value do table.insert(keys, tostring(key)) end
++    table.sort(keys)
++    local parts = {}
++    for _, key in keys do table.insert(parts, key .. "=" .. canonical(value[key] or value[tonumber(key)])) end
++    return "{" .. table.concat(parts, ",") .. "}"
++end
++local pending, timers = {}, {}
++local clock = 0
++local definition
++local tern = {
++    plugin = { id = "p" },
++    runtime = { os = "windows" },
++    now = function() return clock end,
++    getenv = function(name) return if name == "HOME" then "/h" else nil end,
++    fs = { exists = function(path) return path == "/h/.local/share/mise/shims/wt" end },
++    timer = function(_ms, fn) table.insert(timers, fn) end,
++    process = { run = function(argv, options, callback) table.insert(pending, { argv = argv, options = options, callback = callback }) end },
++    json = {
++        encode = function(value) local id = canonical(value); stored[id] = value; return id end,
++        decode = function(text) assert(stored[text], "bad JSON " .. text); return stored[text] end,
++        array = function(value) return value end,
++    },
++    ui = { col = function(children) return children end, text = function(value) return value end },
++    block = { define = function(id, def) assert(id == "git-agent"); definition = def end },
++}
++
++require("./git-agent").install(tern)
++local gitData = require("./git-data")
++local agentsModule = require("./git-agents")
++assert(definition, "The host half must define the git-agent block")
++
++local cache = gitData.new(tern)
++local agents = agentsModule.new(tern)
++local panes = { { pane = 10, cwd = "\\home\\me\\repo" } }
++local hostPanes = { 10 }
++local opened, parked, events, links = {}, {}, {}, {}
++local state = definition.init({}, {}, nil)
++local blockCx = {}
++function blockCx:open(url, opts)
++    table.insert(links, { url = url, window = opts and opts.window })
++    assert(agents:link({ url = url }, cache), "Agent links must be handled")
++end
++local cx = { hosts = {}, session = {}, layout = {} }
++function cx.hosts:list()
++    return { { id = 1, kind = "remote", state = "connected", current = true, panes = hostPanes } }
++end
++function cx.session:panes() return panes end
++function cx.session:event(pane, ev)
++    table.insert(events, pane)
++    definition.event(state, ev, blockCx)
++end
++function cx.layout:park(pane) table.insert(parked, pane) end
++function cx:new_block(kind, _args, _how, opts)
++    assert(kind == "p.git-agent" and opts.focus == false, "The agent must open without focus")
++    table.insert(opened, kind)
++    table.insert(panes, { pane = 20, cwd = "", block = kind })
++    table.insert(hostPanes, 20)
++    return 20
++end
++function cx:window_key() return "w1" end
++local function reply(status, stdout)
++    local process = table.remove(pending, 1)
++    assert(process, "No pending process")
++    process.callback({ status = status, stdout = stdout, stderr = "", timed_out = false })
++    return process
++end
++local function flush()
++    local due = timers
++    timers = {}
++    for _, fn in due do fn() end
++end
++local function sync(force)
++    local owned = agents:panes(cx)
++    local directories = cache:refresh(cx, owned)
++    agents:sync(cx, cache.wanted, force)
++    return directories, owned
++end
++
++local directories = sync()
++assert(directories["1:/home/me/repo"].error == "Waiting for Git data from this host")
++assert(#opened == 1 and parked[1] == 20, "A remote host without an agent must get one parked agent block")
++assert(#events == 1 and events[1] == 20, "The window must send the scan to the agent")
++local discovery = reply(0, "/home/me/repo\n/home/me/repo/.git\n")
++assert(discovery.options.cwd == "/home/me/repo" and discovery.argv[1] == "git", "The agent must run Git at the normalized path")
++flush()
++assert(#links >= 1 and links[#links].window == "w1", "Answers must go to the window that asked")
++reply(0, "git@github.com:Owner/repo.git\n")
++stored.list = { schema = 2, items = { { branch = "main", worktree = { path = "/home/me/repo", main = true, changes = {} } } } }
++local wt = reply(0, "list")
++assert(wt.argv[1] == "/h/.local/share/mise/shims/wt", "The agent must find wt outside the daemon PATH")
++flush()
++local owned
++directories, owned = sync()
++assert(owned[20], "The agent pane must stay out of the sidebar")
++local checkout = directories["1:/home/me/repo"].checkout
++assert(checkout and checkout.branch == "main" and checkout.remote == "git@github.com:Owner/repo.git", "Remote Git data must reach the sidebar")
++assert(#opened == 1 and #events == 1, "Unchanged paths must not open agents or resend within the resend window")
++local sentLinks = #links
++clock += 6000
++sync()
++assert(#events == 2, "The window must repeat the scan after the resend window")
++assert(#links == sentLinks and #pending == 0, "Cached, unchanged answers must not be sent or rescanned again")
++sync(true)
++assert(#events == 3, "A forced refresh must resend the scan")
++assert(#links == sentLinks + 1, "A forced scan must resend the current answer at once")
++assert(#pending == 2, "A forced scan must rediscover the directory and its repository")
++print("Passed agent open and park, scan request, host-side Git, wt lookup, window-targeted answers, resend throttling, and unchanged-answer suppression")
++
++-- Worktree commands: the window sends `run` to the agent, which runs it on its host and answers by link.
++function cx.session:pane(id) return if id == 20 then { pane = 20 } else nil end
++local answers = {}
++function blockCx:open(url, opts)
++    table.insert(links, { url = url, window = opts and opts.window })
++    assert(agents:link({ url = url, pane = 20 }, cache, cx), "Run answers must be handled")
++end
++local function flushWith(context)
++    local due = timers
++    timers = {}
++    for _, fn in due do fn(context) end
++end
++local function run(argv, timeout)
++    agents:run(1, argv, "/home/me/repo", timeout or 4000, function(result, fresh) table.insert(answers, { result = result, cx = fresh }) end)
++    flushWith(cx)
++end
++assert(agents:available(1) and not agents:available(2), "Only hosts with an agent can run commands")
++pending = {}
++run({ "wt", "--config-set", "list.json-schema=2", "list", "--format=json" })
++local process = table.remove(pending, 1)
++assert(process and process.argv[1] == "/h/.local/share/mise/shims/wt" and process.argv[4] == "list", "The agent must run wt from its own PATH lookup")
++assert(process.options.cwd == "/home/me/repo" and process.options.timeout_ms == 4000)
++process.callback({ status = 0, stdout = "listed", stderr = "", timed_out = false })
++assert(#answers == 1 and answers[1].result.stdout == "listed" and answers[1].cx == cx, "The answer must reach the caller with the window context")
++assert(links[#links].window == "w1", "The answer must go to the window that asked")
++for _, argv in { { "sh", "-c", "id" }, { "git", "-c", "core.sshCommand=x", "fetch" }, { "git", "push" }, { "wt", "--config-set", "post-create=x", "list" }, { "wt", "step" } } do
++    run(argv)
++    assert(#pending == 0, "The agent must refuse " .. table.concat(argv, " "))
++    assert(answers[#answers].result.status == -1 and string.find(answers[#answers].result.stderr, "refused", 1, true))
++end
++run({ "wt", "remove", "--foreground", "--", "/home/me/repo.x" }, 120000)
++process = table.remove(pending, 1)
++assert(process and process.options.timeout_ms == 120000, "Mutations keep their long timeout on the host")
++local before = #answers
++clock += 120000 + 15000
++flushWith(cx)
++assert(#answers == before + 1 and answers[#answers].result.timed_out, "A command the agent never answers must fail after its deadline")
++process.callback({ status = 0, stdout = "late", stderr = "", timed_out = false })
++assert(#answers == before + 1, "A late answer must not finish the command twice")
++agents.byHost[1] = nil
++run({ "git", "status" })
++assert(#pending == 0 and string.find(answers[#answers].result.stderr, "not running", 1, true), "Without an agent the command must fail at once")
++print("Passed agent command routing, wt lookup, refused commands, deadlines, late answers, and missing agents")
+diff --git a/mise/conf.d/shells-tern/prototypes/worktree-sidebar/git-agents.luau b/mise/conf.d/shells-tern/prototypes/worktree-sidebar/git-agents.luau
+new file mode 100644
+index 00000000..fba9f71d
+--- /dev/null
++++ b/mise/conf.d/shells-tern/prototypes/worktree-sidebar/git-agents.luau
+@@ -0,0 +1,156 @@
++--!strict
++-- Window half: keeps one parked Git agent block (git-agent.luau) on each remote host, asks it to scan
++-- the remote panes' directories, and stores its `worktree-git://` answers in the Git cache.
++local codec = require("./launcher-model")
++local gitData = require("./git-data")
++
++type Sent = { signature: string, at: number }
++type RunDone = (ProcessResult, WindowCx?) -> ()
++-- A command sent to an agent and not answered yet. `deadline` fails it if the agent never answers.
++type Run = { host: number, done: RunDone, deadline: number }
++export type Agents = {
++    api: typeof(tern), kind: string,
++    -- Agent pane of each host id, from the last `panes` call.
++    byHost: { [number]: number },
++    sent: { [number]: Sent },
++    retryAt: { [number]: number },
++    runs: { [string]: Run }, serial: number,
++    panes: (self: Agents, cx: WindowCx) -> { [number]: boolean },
++    sync: (self: Agents, cx: WindowCx, wanted: { [number]: { string } }, force: boolean?) -> (),
++    link: (self: Agents, link: LinkRequest, cache: gitData.Cache, cx: WindowCx?) -> RouteDecision?,
++    -- True when this host has a Git agent that can run commands.
++    available: (self: Agents, host: number) -> boolean,
++    -- Runs a worktree command on the host through its agent. `done` gets a fresh window context.
++    run: (self: Agents, host: number, argv: { string }, cwd: string, timeout: number, done: RunDone) -> (),
++}
++
++-- Seconds between repeated scan requests for an unchanged path list. The agent caches for 10 s.
++local RESEND_MS = 5000
++-- Wait before opening an agent block on a host again, so a failing host does not open blocks in a loop.
++local RETRY_MS = 30000
++-- Extra wait past a command's own timeout for the agent's answer to arrive.
++local ANSWER_MS = 15000
++
++-- Finds the agent block of each host and returns all agent panes, so the sidebar can leave them out.
++local function panes(self: Agents, cx: WindowCx): { [number]: boolean }
++    local paneHosts: { [number]: number } = {}
++    for _, host in cx.hosts:list() do
++        for _, pane in host.panes do paneHosts[pane] = host.id end
++    end
++    local found: { [number]: boolean } = {}
++    self.byHost = {}
++    for _, pane in cx.session:panes() do
++        if pane.block ~= self.kind then continue end
++        found[pane.pane] = true
++        local host = paneHosts[pane.pane]
++        if host and not self.byHost[host] then self.byHost[host] = pane.pane end
++    end
++    return found
++end
++
++-- `cx:new_block` opens on the window's current host only, so an agent starts when its host is current.
++local function open(self: Agents, cx: WindowCx, host: ManagedHost)
++    local now = self.api.now()
++    if (self.retryAt[host.id] or 0) > now then return end
++    self.retryAt[host.id] = now + RETRY_MS
++    local pane = cx:new_block(self.kind, {}, "beside", { focus = false })
++    if not pane then return end
++    cx.layout:park(pane)
++    self.byHost[host.id] = pane
++end
++
++local function sync(self: Agents, cx: WindowCx, wanted: { [number]: { string } }, force: boolean?)
++    local hosts: { [number]: ManagedHost } = {}
++    for _, host in cx.hosts:list() do hosts[host.id] = host end
++    local now = self.api.now()
++    for id, paths in wanted do
++        local host = hosts[id]
++        if not host or host.kind ~= "remote" or host.state ~= "connected" then continue end
++        if not self.byHost[id] and host.current then open(self, cx, host) end
++        local agent = self.byHost[id]
++        if not agent then continue end
++        local signature = table.concat(paths, "\n")
++        local last = self.sent[id]
++        if not force and last and last.signature == signature and now - last.at < RESEND_MS then continue end
++        self.sent[id] = { signature = signature, at = now }
++        cx.session:event(agent, { ev = "action", id = "main", act = "scan", value = self.api.json.encode({
++            host = id, window = cx:window_key(), paths = self.api.json.array(paths), force = force == true,
++        }) })
++    end
++end
++
++local function failed(message: string): ProcessResult
++    return { status = -1, stdout = "", stderr = message, timed_out = false }
++end
++
++local function available(self: Agents, host: number): boolean
++    return self.byHost[host] ~= nil
++end
++
++-- Fails a command whose agent did not answer in time. Checks the clock, so an early timer does nothing.
++local function expire(self: Agents, id: string, cx: WindowCx?)
++    local pending = self.runs[id]
++    if not pending then return end
++    local remaining = pending.deadline - self.api.now()
++    if remaining > 0 then
++        self.api.timer(remaining, function(fresh) expire(self, id, fresh) end)
++        return
++    end
++    self.runs[id] = nil
++    pending.done({ status = -1, stdout = "", stderr = "The Git agent on this host did not answer", timed_out = true }, cx)
++end
++
++-- A window `cx` is valid only during its call, so the command goes out from a timer, which gets a fresh one.
++local function run(self: Agents, host: number, argv: { string }, cwd: string, timeout: number, done: RunDone)
++    self.api.timer(0, function(cx)
++        local agent = self.byHost[host]
++        if not cx then done(failed("Window context is no longer available"), nil); return end
++        if not agent or not cx.session:pane(agent) then done(failed("The Git agent on this host is not running"), cx); return end
++        self.serial += 1
++        local id = tostring(self.serial) .. "-" .. tostring(self.api.now())
++        self.runs[id] = { host = host, done = done, deadline = self.api.now() + timeout + ANSWER_MS }
++        local ok, err = pcall(function()
++            cx.session:event(agent, { ev = "action", id = "main", act = "run", value = self.api.json.encode({
++                id = id, argv = self.api.json.array(argv), cwd = cwd, timeout = timeout, window = cx:window_key(),
++            }) })
++        end)
++        if not ok then
++            self.runs[id] = nil
++            done(failed("Could not reach the Git agent: " .. tostring(err)), cx)
++            return
++        end
++        self.api.timer(timeout + ANSWER_MS, function(fresh) expire(self, id, fresh) end)
++    end)
++end
++
++local function link(self: Agents, value: LinkRequest, cache: gitData.Cache, cx: WindowCx?): RouteDecision?
++    local id, answer = string.match(value.url, "^worktree%-run://([%w%-]+)/(%x*)$")
++    if id and answer then
++        local pending = self.runs[id]
++        if not pending then return { handled = true } end
++        local agent = self.byHost[pending.host]
++        if agent and value.pane and value.pane ~= agent then return { handled = true } end
++        self.runs[id] = nil
++        local ok, data = pcall(self.api.json.decode, codec.decode(answer))
++        if not ok or type(data) ~= "table" or type(data.status) ~= "number" then
++            pending.done(failed("Invalid answer from the Git agent"), cx)
++        else
++            pending.done({ status = data.status, stdout = tostring(data.stdout or ""), stderr = tostring(data.stderr or ""), timed_out = data.timed_out == true }, cx)
++        end
++        return { handled = true }
++    end
++    local host, payload = string.match(value.url, "^worktree%-git://(%d+)/(%x*)$")
++    if not host or not payload then return nil end
++    local ok, data = pcall(self.api.json.decode, codec.decode(payload))
++    if ok and type(data) == "table" and type(data.key) == "string" and type(data.directory) == "table" then
++        cache:receive(tonumber(host) :: number, data.key, data.directory)
++    end
++    return { handled = true }
++end
++
++return { new = function(api: typeof(tern)): Agents
++    return {
++        api = api, kind = api.plugin.id .. ".git-agent", byHost = {}, sent = {}, retryAt = {}, runs = {}, serial = 0,
++        panes = panes, sync = sync, link = link, available = available, run = run,
++    }
++end }
+diff --git a/mise/conf.d/shells-tern/prototypes/worktree-sidebar/git-data.luau b/mise/conf.d/shells-tern/prototypes/worktree-sidebar/git-data.luau
+index 0223df68..83fed4ba 100644
+--- a/mise/conf.d/shells-tern/prototypes/worktree-sidebar/git-data.luau
++++ b/mise/conf.d/shells-tern/prototypes/worktree-sidebar/git-data.luau
+@@ -5,10 +5,24 @@ type Directory = model.Directory
+ 
+ type Repository = { host: number, root: string, remote: string?, checkouts: { Checkout }, error: string?, updated: number, loading: boolean }
+ type Entry = { directory: Directory, repository: string?, updated: number, loading: boolean }
++-- A directory on one host to discover. `key` is `model.location(host, path)`.
++export type Target = { host: number, path: string, key: string }
++export type Options = {
++    -- Replaces a program name before it runs, e.g. `wt` with its absolute path when the daemon PATH lacks it.
++    programs: { [string]: string }?,
++    -- Runs after a Git or Worktrunk answer changes the cache.
++    changed: (() -> ())?,
++}
+ export type Cache = {
+     directories: { [string]: Entry }, repositories: { [string]: Repository },
+-    api: typeof(tern),
++    -- Directories reported by each remote host's Git agent, by host and then by location key.
++    remote: { [number]: { [string]: Directory } },
++    -- Paths each remote host must scan for this window, from the last refresh.
++    wanted: { [number]: { string } },
++    api: typeof(tern), options: Options,
++    scan: (self: Cache, targets: { Target }, force: boolean?) -> ({ [string]: Directory }, { [string]: Checkout }),
+     refresh: (self: Cache, cx: WindowCx, owned: { [number]: boolean }, force: boolean?) -> ({ [string]: Directory }, { [string]: Checkout }),
++    receive: (self: Cache, host: number, key: string, directory: Directory) -> (),
+     invalidate: (self: Cache) -> (),
+ }
+ 
+@@ -16,7 +30,18 @@ local function trim(text: string): string
+     return (string.gsub(text, "%s+$", ""))
+ end
+ 
++local function changed(self: Cache)
++    local callback = self.options.changed
++    if callback then callback() end
++end
++
+ local function run(self: Cache, argv: { string }, cwd: string, done: (ProcessResult) -> ())
++    local programs = self.options.programs
++    local program = if programs then programs[argv[1]] else nil
++    if program then
++        argv = table.clone(argv)
++        argv[1] = program
++    end
+     local ok, err = pcall(function()
+         self.api.process.run(argv, { cwd = cwd, timeout_ms = 4000, env = { LC_ALL = "C", GIT_OPTIONAL_LOCKS = "0" } }, function(result) done(result) end)
+     end)
+@@ -26,6 +51,7 @@ end
+ local function finishRepository(self: Cache, key: string, repo: Repository, error: string?)
+     if self.repositories[key] ~= repo then return end
+     repo.loading, repo.updated, repo.error = false, self.api.now(), error
++    changed(self)
+ end
+ 
+ local function refreshRepository(self: Cache, key: string, repo: Repository)
+@@ -72,10 +98,11 @@ local function discover(self: Cache, host: number, path: string, key: string, en
+             else
+                 entry.directory.error = "Git unavailable: " .. trim(result.stderr)
+             end
++            changed(self)
+             return
+         end
+         local root, common = string.match(result.stdout, "^([^\r\n]+)\r?\n([^\r\n]+)")
+-        if not root or not common then entry.directory.error = "Invalid Git checkout response"; return end
++        if not root or not common then entry.directory.error = "Invalid Git checkout response"; changed(self); return end
+         local repoKey = model.location(host, common)
+         entry.repository = repoKey
+         local repo: Repository = self.repositories[repoKey] or {
+@@ -86,34 +113,21 @@ local function discover(self: Cache, host: number, path: string, key: string, en
+         end
+         entry.directory = { checkout = { root = root, common = repoKey, remote = repo.remote, branch = "Branch unavailable" }, loading = repo.loading }
+         if not repo.loading and self.api.now() - repo.updated >= 10000 then refreshRepository(self, repoKey, repo) end
++        changed(self)
+     end)
+ end
+ 
+-local function refresh(self: Cache, cx: WindowCx, owned: { [number]: boolean }, force: boolean?): ({ [string]: Directory }, { [string]: Checkout })
+-    local localPanes: { [number]: boolean } = {}
+-    local paneHosts: { [number]: number } = {}
+-    for _, host in cx.hosts:list() do
+-        for _, pane in host.panes do
+-            paneHosts[pane] = host.id
+-            if host.kind == "local" and self.api.runtime.os ~= "ios" then localPanes[pane] = true end
+-        end
+-    end
++-- Discovers each target on this machine and returns what is known now. Answers arrive later through `changed`.
++-- Forgets cached directories and repositories that no target uses any more.
++local function scan(self: Cache, targets: { Target }, force: boolean?): ({ [string]: Directory }, { [string]: Checkout })
+     local used: { [string]: boolean } = {}
+     local activeRepositories: { [string]: boolean } = {}
+     local directories: { [string]: Directory } = {}
+     local checkouts: { [string]: Checkout } = {}
+-    for _, pane in cx.session:panes() do
+-        if owned[pane.pane] then continue end
+-        local host = paneHosts[pane.pane]
+-        if not host then continue end
+-        local path = pane.cwd or ""
+-        local key = model.location(host, path)
++    for _, target in targets do
++        local host, path, key = target.host, target.path, target.key
+         if used[key] then continue end
+         used[key] = true
+-        if not localPanes[pane.pane] then
+-            directories[key] = { error = "Git data unavailable on this host" }
+-            continue
+-        end
+         if path == "" then directories[key] = { error = "Directory unavailable" }; continue end
+         local entry: Entry = self.directories[key] or {
+             directory = { loading = true }, updated = -math.huge, loading = false,
+@@ -154,11 +168,66 @@ local function refresh(self: Cache, cx: WindowCx, owned: { [number]: boolean },
+     return directories, checkouts
+ end
+ 
++-- Window half: scans local panes here, and takes remote panes from what their host's Git agent sent.
++-- Records the remote paths in `wanted` so the window can ask each agent for them.
++local function refresh(self: Cache, cx: WindowCx, owned: { [number]: boolean }, force: boolean?): ({ [string]: Directory }, { [string]: Checkout })
++    local localPanes: { [number]: boolean } = {}
++    local paneHosts: { [number]: number } = {}
++    for _, host in cx.hosts:list() do
++        for _, pane in host.panes do
++            paneHosts[pane] = host.id
++            if host.kind == "local" and self.api.runtime.os ~= "ios" then localPanes[pane] = true end
++        end
++    end
++    local targets: { Target } = {}
++    local remoteKeys: { [string]: { host: number, path: string } } = {}
++    for _, pane in cx.session:panes() do
++        if owned[pane.pane] then continue end
++        local host = paneHosts[pane.pane]
++        if not host then continue end
++        local path = model.normalize(pane.cwd or "")
++        local key = model.location(host, path)
++        if localPanes[pane.pane] then
++            table.insert(targets, { host = host, path = path, key = key })
++        elseif path ~= "" then
++            remoteKeys[key] = { host = host, path = path }
++        end
++    end
++    local directories, checkouts = scan(self, targets, force)
++    local wanted: { [number]: { string } } = {}
++    local kept: { [number]: { [string]: Directory } } = {}
++    for key, target in remoteKeys do
++        local list = wanted[target.host] or {}
++        wanted[target.host] = list
++        table.insert(list, target.path)
++        local received = self.remote[target.host]
++        local directory = if received then received[key] else nil
++        directories[key] = directory or { error = "Waiting for Git data from this host" }
++        if directory then
++            local hostKept = kept[target.host] or {}
++            kept[target.host] = hostKept
++            hostKept[key] = directory
++        end
++    end
++    for _, list in wanted do table.sort(list) end
++    self.wanted, self.remote = wanted, kept
++    return directories, checkouts
++end
++
++local function receive(self: Cache, host: number, key: string, directory: Directory)
++    local received = self.remote[host] or {}
++    self.remote[host] = received
++    received[key] = directory
++end
++
+ local function invalidate(self: Cache)
+     for _, entry in self.directories do entry.updated = -math.huge end
+     for _, repo in self.repositories do repo.updated = -math.huge end
+ end
+ 
+-return { new = function(api: typeof(tern)): Cache
+-    return { api = api, directories = {}, repositories = {}, refresh = refresh, invalidate = invalidate }
++return { new = function(api: typeof(tern), options: Options?): Cache
++    return {
++        api = api, options = options or {}, directories = {}, repositories = {}, remote = {}, wanted = {},
++        scan = scan, refresh = refresh, receive = receive, invalidate = invalidate,
++    }
+ end }
+diff --git a/mise/conf.d/shells-tern/prototypes/worktree-sidebar/git-data.test.luau b/mise/conf.d/shells-tern/prototypes/worktree-sidebar/git-data.test.luau
+index d214a0ba..c62d1216 100644
+--- a/mise/conf.d/shells-tern/prototypes/worktree-sidebar/git-data.test.luau
++++ b/mise/conf.d/shells-tern/prototypes/worktree-sidebar/git-data.test.luau
+@@ -9,10 +9,10 @@ local api = {
+         table.insert(pending, { argv = argv, options = options, callback = callback })
+     end },
+ }
+-local panes = { { pane = 1, cwd = "/repo/sub dir" }, { pane = 2, cwd = "/repo/sub dir" }, { pane = 3, cwd = "/remote" } }
++local panes = { { pane = 1, cwd = "/repo/sub dir" }, { pane = 2, cwd = "/repo/sub dir" }, { pane = 3, cwd = "/remote" }, { pane = 4, cwd = "\\home\\me\\notes" } }
+ local cx = { hosts = {}, session = {} }
+ function cx.hosts:list()
+-    return { { id = 0, kind = "local", panes = { 1, 2 } }, { id = 1, kind = "remote", panes = { 3 } } }
++    return { { id = 0, kind = "local", panes = { 1, 2 } }, { id = 1, kind = "remote", panes = { 3, 4 } } }
+ end
+ function cx.session:panes() return panes end
+ local function reply(status, stdout, stderr)
+@@ -24,7 +24,14 @@ end
+ local cache = data.new(api)
+ local directories = cache:refresh(cx, {})
+ assert(#pending == 1, "Same directory launches duplicate Git discovery, or a remote path runs locally")
+-assert(directories["1:/remote"].error == "Git data unavailable on this host")
++assert(directories["1:/remote"].error == "Waiting for Git data from this host")
++assert(cache.wanted[1] and #cache.wanted[1] == 2 and cache.wanted[1][1] == "/home/me/notes" and cache.wanted[1][2] == "/remote",
++    "Remote paths must be requested from the host agent, with backslash cwds normalized")
++cache:receive(1, "1:/remote", { checkout = { root = "/remote", common = "1:/remote/.git", branch = "main" } })
++directories = cache:refresh(cx, {})
++assert(directories["1:/remote"].checkout.branch == "main", "Agent answers must replace the waiting state")
++assert(directories["1:/home/me/notes"].error == "Waiting for Git data from this host")
++assert(#pending == 1, "Remote paths must never run Git on the window machine")
+ cache:refresh(cx, {})
+ assert(#pending == 1, "Refresh overlaps in-flight discovery")
+ local discovery = reply(0, "/repo\n/repo/.git\n")
+@@ -78,4 +85,18 @@ cache:refresh(cx, {})
+ reply(128, "", "fatal: not a git repository (or any of the parent directories): .git")
+ directories = cache:refresh(cx, {})
+ assert(not directories["0:/plain"].checkout and not directories["0:/plain"].error, "Non-Git directories must not become a failed repository")
+-print("Passed single-flight, spaces, remote-host isolation, detached HEAD, conflicts, timeout, no remote, invalid output, late responses, and non-Git directory cases")
++-- Host agent: program overrides and change notices.
++local notices = 0
++local agentCache = data.new(api, { programs = { wt = "/shims/wt" }, changed = function() notices += 1 end })
++pending = {}
++agentCache:scan({ { host = 1, path = "/remote", key = "1:/remote" } })
++reply(0, "/remote\n/remote/.git\n")
++assert(notices == 1, "Discovery must notify the agent")
++local remoteCall = reply(0, "git@github.com:Owner/repo.git\n")
++values.remoteGood = { schema = 2, items = { { branch = "main", worktree = { path = "/remote", main = true, changes = {} } } } }
++local wtCall = reply(0, "remoteGood")
++assert(remoteCall.argv[1] == "git" and wtCall.argv[1] == "/shims/wt", "Program overrides must replace only the named program")
++assert(notices == 2, "Repository answers must notify the agent")
++local scanned = agentCache:scan({ { host = 1, path = "/remote", key = "1:/remote" } })
++assert(scanned["1:/remote"].checkout.branch == "main" and scanned["1:/remote"].checkout.status == "Clean")
++print("Passed single-flight, spaces, remote-host isolation, detached HEAD, conflicts, timeout, no remote, invalid output, late responses, non-Git directory, remote agent, backslash cwd, and program override cases")
+diff --git a/mise/conf.d/shells-tern/prototypes/worktree-sidebar/host.luau b/mise/conf.d/shells-tern/prototypes/worktree-sidebar/host.luau
+new file mode 100644
+index 00000000..47846cba
+--- /dev/null
++++ b/mise/conf.d/shells-tern/prototypes/worktree-sidebar/host.luau
+@@ -0,0 +1,4 @@
++--!strict
++-- Host half entry: runs in the session daemon of every host that installs this plugin.
++require("./launcher")
++require("./git-agent").install(tern)
+diff --git a/mise/conf.d/shells-tern/prototypes/worktree-sidebar/launcher.luau b/mise/conf.d/shells-tern/prototypes/worktree-sidebar/launcher.luau
+index 3167f8b3..0fe8d934 100644
+--- a/mise/conf.d/shells-tern/prototypes/worktree-sidebar/launcher.luau
++++ b/mise/conf.d/shells-tern/prototypes/worktree-sidebar/launcher.luau
+@@ -43,7 +43,7 @@ tern.block.define("launcher", {
+                 ui.text(if state.confirm and selected then "Create " .. selected.name .. " from " .. state.base .. "?" else "Base: " .. state.base),
+                 ui.row({
+                     ui.button("Change base", { actions = { click = "base" }, disabled = state.config.busy or state.config.existingOnly }),
+-                    ui.button("Browse in Git block", { actions = { click = "browse" }, disabled = state.config.busy }),
++                    ui.button("Browse in Git block", { actions = { click = "browse" }, disabled = state.config.busy or state.config.browse == false }),
+                     ui.button("Cancel", { actions = { click = "cancel" }, disabled = state.config.busy and not state.config.loading }),
+                     ui.button(if state.config.retry then "Retry opening session" elseif state.confirm then "Create worktree and session" elseif selected and selected.kind == "create" then "Review creation" else "Open selected", { actions = { click = "accept" }, disabled = state.config.busy or (selected == nil and not state.config.retry) }),
+                 }),
+@@ -89,3 +89,6 @@ tern.block.define("launcher", {
+         end
+     end,
+ })
++
++-- host.luau requires this module, and Luau's require needs exactly one return value.
++return {}
+diff --git a/mise/conf.d/shells-tern/prototypes/worktree-sidebar/launcher.test.mjs b/mise/conf.d/shells-tern/prototypes/worktree-sidebar/launcher.test.mjs
+index 7e40ebdd..733ed8c2 100644
+--- a/mise/conf.d/shells-tern/prototypes/worktree-sidebar/launcher.test.mjs
++++ b/mise/conf.d/shells-tern/prototypes/worktree-sidebar/launcher.test.mjs
+@@ -11,7 +11,8 @@ test("launcher searches branches, confirms creation, preserves prefixes, and can
+     const temporary = mkdtempSync(join(tmpdir(), "worktree-launcher-"));
+     try {
+         writeFileSync(join(temporary, "launcher-model.luau"), readFileSync(join(directory, "launcher-model.luau"), "utf8"));
+-        const source = readFileSync(join(directory, "launcher.luau"), "utf8");
++        // The module's final `return {}` would end the script early, so the test drops it.
++        const source = readFileSync(join(directory, "launcher.luau"), "utf8").replace(/\n[^\n]*\nreturn \{\}\s*$/, "\n");
+         writeFileSync(join(temporary, "model.luau"), readFileSync(join(directory, "model.luau"), "utf8"));
+         const script = `
+ local model = require("./launcher-model")
+diff --git a/mise/conf.d/shells-tern/prototypes/worktree-sidebar/model.luau b/mise/conf.d/shells-tern/prototypes/worktree-sidebar/model.luau
+index 8b6f800e..f78b80b0 100644
+--- a/mise/conf.d/shells-tern/prototypes/worktree-sidebar/model.luau
++++ b/mise/conf.d/shells-tern/prototypes/worktree-sidebar/model.luau
+@@ -16,6 +16,13 @@ export type Input = {
+     owned: { [number]: boolean }, focused: number?,
+ }
+ 
++-- A Windows client reports some remote POSIX cwds with backslashes (\home\me).
++-- Rewrites those to forward slashes. Leaves drive paths (C:\) and UNC paths (\\server) alone.
++local function normalize(path: string): string
++    if string.match(path, "^\\[^\\]") then return (string.gsub(path, "\\", "/")) end
++    return path
++end
++
+ local function location(host: number, path: string): string
+     return tostring(host) .. ":" .. path
+ end
+@@ -100,9 +107,10 @@ local function build(input: Input): { Repo }
+         local session = if tab then sessions[tab.session] else nil
+         local host = if session then session.host else paneHosts[pane.pane]
+         if not host then continue end
+-        local directory = input.directories[location(host, pane.cwd or "")]
++        local cwd = normalize(pane.cwd or "")
++        local directory = input.directories[location(host, cwd)]
+         local checkout = if directory then directory.checkout else nil
+-        local path = if checkout then checkout.root else pane.cwd or ""
++        local path = if checkout then checkout.root else cwd
+         local remote = if checkout and checkout.remote then remoteKey(checkout.remote) else nil
+         local repoKey = if remote then "remote:" .. remote
+             elseif checkout then "local:" .. location(host, checkout.common)
+@@ -130,7 +138,7 @@ local function build(input: Input): { Repo }
+                 status = states[sourceAgent.state] or "Unknown" }
+         end
+         table.insert(item.panes, {
+-            id = pane.pane, name = pane.title, agent = agent, focused = input.focused == pane.pane, cwd = pane.cwd or "",
++            id = pane.pane, name = pane.title, agent = agent, focused = input.focused == pane.pane, cwd = cwd,
+             kind = if sourceAgent and (pane.kind == nil or pane.kind == "terminal") then "agent" else pane.kind,
+             sessionId = if session then session.id else 0, session = if session then session.name else "Parked panes",
+             tabId = if tab then tab.id else 0, tab = if tab then tab.name or tab.title else "Parked",
+@@ -173,4 +181,4 @@ local function build(input: Input): { Repo }
+     return repos
+ end
+ 
+-return { activity = activity, remoteKey = remoteKey, location = location, checkout = checkout, build = build }
++return { activity = activity, remoteKey = remoteKey, location = location, normalize = normalize, checkout = checkout, build = build }
+diff --git a/mise/conf.d/shells-tern/prototypes/worktree-sidebar/plugin.toml b/mise/conf.d/shells-tern/prototypes/worktree-sidebar/plugin.toml
+index 8a7b2a58..9f61f4d1 100644
+--- a/mise/conf.d/shells-tern/prototypes/worktree-sidebar/plugin.toml
++++ b/mise/conf.d/shells-tern/prototypes/worktree-sidebar/plugin.toml
+@@ -1,11 +1,11 @@
+ schema = 1
+ id = "worktree-sidebar-demo"
+ name = "Worktree Sidebar"
+-version = "0.5.4"
++version = "0.6.0"
+ description = "Live worktree navigation and context actions, grouped by Git remote and host."
+ icon = "branch"
+ window = "window.luau"
+-host = "launcher.luau"
++host = "host.luau"
+ styles = ["sidebar.css"]
+ 
+ [[blocks]]
+@@ -13,3 +13,9 @@ id = "launcher"
+ title = "Worktree launcher"
+ icon = "tree"
+ palette = false
++
++[[blocks]]
++id = "git-agent"
++title = "Worktree Git agent"
++icon = "branch"
++palette = false
+diff --git a/mise/conf.d/shells-tern/prototypes/worktree-sidebar/window.luau b/mise/conf.d/shells-tern/prototypes/worktree-sidebar/window.luau
+index 541bbe88..ba4a60d3 100644
+--- a/mise/conf.d/shells-tern/prototypes/worktree-sidebar/window.luau
++++ b/mise/conf.d/shells-tern/prototypes/worktree-sidebar/window.luau
+@@ -5,6 +5,7 @@ local model = require("./model")
+ local tree = require("./rail-tree")
+ local replicaModel = require("./replicas")
+ local gitData = require("./git-data")
++local gitAgentsModule = require("./git-agents")
+ local worktreeController = require("./worktree-actions")
+ type Worktree = model.Worktree
+ 
+@@ -12,6 +13,9 @@ local repos: { model.Repo } = {}
+ local folded: { [string]: boolean } = {}
+ local pinned = false
+ local gitCache = gitData.new(tern)
++local gitAgents = gitAgentsModule.new(tern)
++-- Set by refresh actions: the next scan request asks remote agents to skip their cache.
++local forceRemote = false
+ local nextDataAt = 0
+ local dataSignature = ""
+ local revision = 0
+@@ -26,10 +30,16 @@ local worktreeActions = worktreeController.new(tern, {
+         return items
+     end,
+     changed = function(git: boolean)
+-        if git then gitCache:invalidate() end
++        if git then gitCache:invalidate(); forceRemote = true end
+         nextDataAt = 0
+         revision += 1
+     end,
++    remote = {
++        available = function(host: number): boolean return gitAgents:available(host) end,
++        run = function(host: number, argv: { string }, cwd: string, timeout: number, done: (ProcessResult, WindowCx?) -> ())
++            gitAgents:run(host, argv, cwd, timeout, done)
++        end,
++    },
+ })
+ 
+ local function text(value: string, class: string): Node
+@@ -291,7 +301,10 @@ local function refreshData(cx: WindowCx, owned: { [number]: boolean })
+     for _, pane in panes do
+         if not isContent(cx, pane.pane, owned) then ignored[pane.pane] = true end
+     end
++    for pane in gitAgents:panes(cx) do ignored[pane] = true end
+     local directories = gitCache:refresh(cx, ignored)
++    gitAgents:sync(cx, gitCache.wanted, forceRemote)
++    forceRemote = false
+     local snapshot = model.build({
+         panes = panes, tabs = cx.session:tabs(), sessions = cx.sessions:list(), hosts = cx.hosts:list(),
+         agents = cx.agents:list(), directories = directories,
+@@ -464,7 +477,15 @@ local function toggle(cx: WindowCx)
+     tern.chrome.refresh()
+ end
+ 
+-tern.route.link(function(link, cx) return worktreeActions:link(link, cx) end)
++tern.route.link(function(link, cx)
++    local received = gitAgents:link(link, gitCache, cx)
++    if received then
++        nextDataAt = 0
++        if enabled then schedule() end
++        return received
++    end
++    return worktreeActions:link(link, cx)
++end)
+ 
+ tern.on("canvas_action", function(ev, cx)
+     if ev.owner ~= tern.plugin.id then return false end
+@@ -506,6 +527,7 @@ tern.on("canvas_action", function(ev, cx)
+         nextDataAt = 0
+     elseif ev.act == "refresh" then
+         gitCache:invalidate()
++        forceRemote = true
+         nextDataAt = 0
+     else return false end
+     revision += 1
+@@ -552,6 +574,7 @@ for _, event in { "pane_created", "cwd", "title", "agent_state", "agent_finished
+ end
+ tern.on("command_finished", function(_ev, _cx)
+     gitCache:invalidate()
++    forceRemote = true
+     nextDataAt = 0
+     if enabled then schedule() end
+ end)
+diff --git a/mise/conf.d/shells-tern/prototypes/worktree-sidebar/window.test.mjs b/mise/conf.d/shells-tern/prototypes/worktree-sidebar/window.test.mjs
+index 743a53ed..6a20894c 100644
+--- a/mise/conf.d/shells-tern/prototypes/worktree-sidebar/window.test.mjs
++++ b/mise/conf.d/shells-tern/prototypes/worktree-sidebar/window.test.mjs
+@@ -282,7 +282,7 @@ print("Passed publication delay, metadata loss, repaint, reload, hide/show, stal
+ test("sidebar mounting does not leak empty panes when publication is delayed or metadata is lost", () => {
+     const temporary = mkdtempSync(join(tmpdir(), "worktree-sidebar-regression-"));
+     try {
+-        for (const name of ["model.luau", "rail-tree.luau", "replicas.luau", "git-data.luau", "worktree-ops.luau", "worktree-actions.luau", "launcher-model.luau"]) {
++        for (const name of ["model.luau", "rail-tree.luau", "replicas.luau", "git-data.luau", "git-agents.luau", "worktree-ops.luau", "worktree-actions.luau", "launcher-model.luau"]) {
+             writeFileSync(join(temporary, name), readFileSync(join(directory, name), "utf8"));
+         }
+         const source = readFileSync(join(directory, "window.luau"), "utf8");
+@@ -299,7 +299,7 @@ test("sidebar mounting does not leak empty panes when publication is delayed or
+ test("live sidebar groups remotes, follows focus, and offers only same-host session moves", () => {
+     const temporary = mkdtempSync(join(tmpdir(), "worktree-sidebar-live-"));
+     try {
+-        for (const name of ["model.luau", "rail-tree.luau", "replicas.luau", "git-data.luau", "worktree-ops.luau", "worktree-actions.luau", "launcher-model.luau"]) {
++        for (const name of ["model.luau", "rail-tree.luau", "replicas.luau", "git-data.luau", "git-agents.luau", "worktree-ops.luau", "worktree-actions.luau", "launcher-model.luau"]) {
+             writeFileSync(join(temporary, name), readFileSync(join(directory, name), "utf8"));
+         }
+         const source = readFileSync(join(directory, "window.luau"), "utf8");
+diff --git a/mise/conf.d/shells-tern/prototypes/worktree-sidebar/worktree-actions.luau b/mise/conf.d/shells-tern/prototypes/worktree-sidebar/worktree-actions.luau
+index 581c70e9..bebdb34f 100644
+--- a/mise/conf.d/shells-tern/prototypes/worktree-sidebar/worktree-actions.luau
++++ b/mise/conf.d/shells-tern/prototypes/worktree-sidebar/worktree-actions.luau
+@@ -5,7 +5,8 @@ local launcher = require("./launcher-model")
+ type Worktree = model.Worktree
+ type Pane = model.Pane
+ type Checkout = model.Checkout
+-export type Hooks = { get: (string) -> Worktree?, all: () -> { Worktree }, changed: (boolean) -> () }
++-- `remote` runs Git on remote hosts through their Git agents; without it only local worktrees get Git actions.
++export type Hooks = { get: (string) -> Worktree?, all: () -> { Worktree }, changed: (boolean) -> (), remote: operations.Remote? }
+ type Request = { kind: string, source: Worktree, paneId: number?, choices: { Checkout }, sessions: { ManagedSession }, notice: string?, busy: boolean,
+     launcher: number?, token: string?, branches: { launcher.Branch }?, base: string?, returnPane: number?, opened: Checkout?, loading: boolean? }
+ export type Controller = {
+@@ -17,26 +18,28 @@ export type Controller = {
+     link: (self: Controller, link: LinkRequest, cx: WindowCx) -> RouteDecision?,
+ }
+ 
+-local function menu(_self: Controller, source: Worktree, pane: Pane?): { any }
++local function menu(self: Controller, source: Worktree, pane: Pane?): { any }
+     local prefix = if pane then "worktree-pane-" else "worktree-"
+     local target = if pane then tostring(pane.id) else source.key
+     local items: { any } = { { id = prefix .. "move=" .. target, label = "Move to session…" } }
+-    local reason = if not source.localHost then "Git operations are unavailable on this host"
+-        elseif not source.common then "Git metadata is unavailable" else nil
++    local gitReady = self.ops:available(source)
++    local reason = if not source.common then "Git metadata is unavailable"
++        elseif not gitReady then (if source.localHost then "Git operations are unavailable on this host" else "Waiting for this host's Git agent")
++        else nil
+     table.insert(items, { id = prefix .. "open=" .. target, label = "Open worktree…", disabled = reason })
+     table.insert(items, { id = prefix .. "create=" .. target, label = "Create worktree…", disabled = reason })
+     table.insert(items, "-")
+     table.insert(items, { id = prefix .. "close=" .. target, label = "Close…", danger = true })
+-    local disabled = not source.localHost or source.main ~= false or not source.common or source.status ~= "Clean"
++    local disabled = not gitReady or source.main ~= false or not source.common or source.status ~= "Clean"
+     table.insert(items, { id = "worktree-remove=" .. source.key, label = "Remove worktree…", danger = not disabled, disabled = disabled })
+     return items
+ end
+-local function repositoryMenu(_self: Controller, repo: model.Repo, folded: boolean): { any }
++local function repositoryMenu(self: Controller, repo: model.Repo, folded: boolean): { any }
+     local items: { any } = { { id = "fold=" .. repo.key, label = if folded then "Expand" else "Collapse" } }
+     local sources: { Worktree } = {}
+     local included: { [string]: boolean } = {}
+     for _, item in repo.worktrees do
+-        if not item.localHost or not item.common then continue end
++        if not item.common or not self.ops:available(item) then continue end
+         local key = model.location(item.host, item.common)
+         if not included[key] then included[key] = true; table.insert(sources, item) end
+     end
+@@ -104,7 +107,7 @@ local function checkPanes(source: Worktree, cx: WindowCx, idle: boolean): string
+     for _, pane in source.panes do
+         expected[pane.id] = true
+         local info = cx.session:pane(pane.id)
+-        if not info or (info.cwd or "") ~= pane.cwd or (info.tab or 0) ~= pane.tabId then return "Pane locations changed. Cancel and review the worktree again." end
++        if not info or model.normalize(info.cwd or "") ~= pane.cwd or (info.tab or 0) ~= pane.tabId then return "Pane locations changed. Cancel and review the worktree again." end
+         if sessions[pane.sessionId] and sessions[pane.sessionId].locked then return "Unlock the affected session first." end
+         if idle then
+             local agent = agents[pane.id]
+@@ -117,7 +120,7 @@ local function checkPanes(source: Worktree, cx: WindowCx, idle: boolean): string
+     end
+     if idle then
+         for _, pane in cx.session:panes() do
+-            local path = pane.cwd or ""
++            local path = model.normalize(pane.cwd or "")
+             local inside = path == source.path or string.sub(path, 1, #source.path + 1) == source.path .. "/"
+             if inside and not expected[pane.pane] and not cx.canvas:get(pane.pane) then return "New panes appeared in this worktree. Cancel and review it again." end
+         end
+@@ -150,7 +153,7 @@ local function paint(self: Controller, request: Request, cx: WindowCx)
+     cx.session:event(request.launcher, { ev = "action", id = "main", act = "configure", value = self.api.json.encode({
+         source = request.source.hostName .. " · " .. request.source.path,
+         checkouts = self.api.json.array(request.choices), branches = self.api.json.array(request.branches or {}),
+-        busy = request.busy, loading = request.loading, retry = request.opened ~= nil, notice = request.notice, existingOnly = request.kind == "open", base = request.base,
++        busy = request.busy, loading = request.loading, browse = request.source.localHost, retry = request.opened ~= nil, notice = request.notice, existingOnly = request.kind == "open", base = request.base,
+     }) })
+ end
+ 
+@@ -236,12 +239,15 @@ local function launch(self: Controller, request: Request, cx: WindowCx)
+             return
+         end
+         request.choices = snapshot.items
+-        fresh.git:branches(request.source.path):next(function(branches, branchError, latest)
++        local function loaded(branches: { launcher.Branch }?, branchError: string?, latest: WindowCx?)
+             if self.request ~= request then return end
+             request.busy, request.loading, request.notice = false, false, branchError
+             request.branches = branches or {}
+             if latest then paint(self, request, latest) end
+-        end)
++        end
++        -- The git block engine reads only this machine, so remote checkouts list branches through their agent.
++        if request.source.localHost then fresh.git:branches(request.source.path):next(loaded)
++        else self.ops:branches(request.source, loaded) end
+     end)
+ end
+ 
+@@ -272,6 +278,9 @@ local function link(self: Controller, value: LinkRequest, cx: WindowCx): RouteDe
+                 if item then request.base = item.revision end
+                 paint(self, request, fresh)
+             end)
++        elseif act == "browse" and not request.source.localHost then
++            request.notice = "The Git block opens only checkouts on this machine"
++            paint(self, request, cx)
+         elseif act == "browse" then
+             cx.git:open(request.source.path, { how = "beside" }):next(function(_pane, err, fresh)
+                 if self.request ~= request or not fresh then return end
+@@ -347,9 +356,9 @@ local function handle(self: Controller, ev: CanvasAction, cx: WindowCx): boolean
+         if self.request and self.request.busy then cx:toast("info", "A worktree action is already running"); return true end
+         if self.request and self.request.launcher then dismiss(self, self.request, cx) end
+         if kind == "open" or kind == "create" then
+-            if not source.localHost or not source.common then return true end
++            if not source.common or not self.ops:available(source) then return true end
+         elseif kind == "remove" then
+-            if source.main ~= false or not source.localHost then return true end
++            if source.main ~= false or not self.ops:available(source) then return true end
+         end
+         local request: Request = { kind = kind, source = source, paneId = paneId, choices = {}, sessions = {}, busy = false }
+         self.request = request
+@@ -371,5 +380,5 @@ local function handle(self: Controller, ev: CanvasAction, cx: WindowCx): boolean
+ end
+ 
+ return { new = function(api: typeof(tern), hooks: Hooks): Controller
+-    return { api = api, hooks = hooks, ops = operations.new(api), menu = menu, repositoryMenu = repositoryMenu, view = view, handle = handle, link = link }
++    return { api = api, hooks = hooks, ops = operations.new(api, hooks.remote), menu = menu, repositoryMenu = repositoryMenu, view = view, handle = handle, link = link }
+ end }
+diff --git a/mise/conf.d/shells-tern/prototypes/worktree-sidebar/worktree-actions.test.luau b/mise/conf.d/shells-tern/prototypes/worktree-sidebar/worktree-actions.test.luau
+index 67c5d3ea..20079b15 100644
+--- a/mise/conf.d/shells-tern/prototypes/worktree-sidebar/worktree-actions.test.luau
++++ b/mise/conf.d/shells-tern/prototypes/worktree-sidebar/worktree-actions.test.luau
+@@ -57,6 +57,8 @@ local function fixture(main)
+         changed = function(git) if git then state.getChanges += 1 end end,
+     })
+     controller.ops = {
++        available = function(_self, item) return item.localHost or state.remoteReady == true end,
++        branches = function(_self, _source, done) state.remoteBranches = true; done({ { name = "main" }, { name = "origin/remote", remote = "origin" } }, nil, cx) end,
+         list = function(_self, _source, done)
+             done({ source = { main = true }, items = { { root = source.path, branch = "main" }, { root = "/repo.other", branch = "other" } } }, nil, cx)
+         end,
+@@ -253,3 +255,32 @@ infos[90] = { pane = 90 }
+ controller:link({ pane = 90, url = "worktree-launcher://old/ready/7b7d" }, cx)
+ assert(not infos[90] and infos[1], "A reloaded launcher must close its stale block, not the user's terminal")
+ print("Passed context menu visibility, grouped moves, close confirmation/cancellation, locks, changed panes, safe removal, native buffers, failures, open/create, and session reuse")
++
++-- Remote hosts: Git actions wait for the host's Git agent, then work like local ones.
++controller, source, cx, state, event, infos = fixture(false)
++source.localHost, source.host, source.hostName = false, 1, "wsl-docker"
++menu = labels(controller:menu(source))
++assert(menu["Open worktree…"].disabled == "Waiting for this host's Git agent" and menu["Create worktree…"].disabled, "Remote Git actions must wait for an agent")
++assert(menu["Remove worktree…"].disabled == true, "Remote removal must wait for an agent")
++assert(not labels(controller:repositoryMenu({ key = "remote", worktrees = { source } }, false))["Open worktree…"])
++event("worktree-create", source.key)
++assert(not controller.request, "A remote action without an agent must not start")
++state.remoteReady = true
++menu = labels(controller:menu(source))
++assert(not menu["Open worktree…"].disabled and menu["Remove worktree…"].disabled == false, "An agent must enable remote Git actions")
++function cx.git:branches(_path) error("The git block engine must not read remote checkouts") end
++event("worktree-create", source.key)
++assert(state.remoteBranches and controller.request.branches[2].name == "origin/remote", "Remote branches must come from the agent")
++assert(state.configuration.browse == false, "The launcher must disable Git block browsing for remote checkouts")
++state.link("browse")
++assert(not state.browsed and string.find(controller.request.notice, "this machine", 1, true), "Browse must refuse remote checkouts")
++state.choose("feature/wsl")
++assert(state.branch == "feature/wsl" and state.host == 1, "A remote checkout must open a session on its own host")
++controller, source, cx, state, event, infos = fixture(false)
++source.localHost, source.host, state.remoteReady = false, 1, true
++infos[1].cwd, infos[2].cwd = "\\repo.feature", "\\repo.feature\\src"
++source.path, source.panes[1].cwd, source.panes[2].cwd = "/repo.feature", "/repo.feature", "/repo.feature/src"
++event("worktree-remove", source.key)
++event("worktree-confirm")
++assert(state.removal, "Backslash cwds from a Windows client must match their normalized remote paths")
++print("Passed remote agent gating, remote branches, remote browse refusal, remote sessions, and backslash pane paths")
+diff --git a/mise/conf.d/shells-tern/prototypes/worktree-sidebar/worktree-ops.luau b/mise/conf.d/shells-tern/prototypes/worktree-sidebar/worktree-ops.luau
+index 39656f25..2addb1c8 100644
+--- a/mise/conf.d/shells-tern/prototypes/worktree-sidebar/worktree-ops.luau
++++ b/mise/conf.d/shells-tern/prototypes/worktree-sidebar/worktree-ops.luau
+@@ -5,8 +5,17 @@ type Checkout = model.Checkout
+ export type Snapshot = { items: { Checkout }, source: Checkout, main: Checkout }
+ type ListDone = (Snapshot?, string?, WindowCx?) -> ()
+ type Done = (Checkout?, string?, WindowCx?) -> ()
++export type Branch = { name: string, remote: string? }
++-- Runs Git and Worktrunk on a remote host through that host's Git agent block (git-agents.luau).
++export type Remote = {
++    available: (host: number) -> boolean,
++    run: (host: number, argv: { string }, cwd: string, timeout: number, done: (ProcessResult, WindowCx?) -> ()) -> (),
++}
+ export type Operations = {
+-    api: typeof(tern), busy: { [string]: boolean },
++    api: typeof(tern), busy: { [string]: boolean }, remote: Remote?,
++    -- True when Git can run for this worktree: on this machine, or through its host's Git agent.
++    available: (self: Operations, source: Worktree) -> boolean,
++    branches: (self: Operations, source: Worktree, done: (({ Branch })?, string?, WindowCx?) -> ()) -> (),
+     list: (self: Operations, source: Worktree, done: ListDone) -> (),
+     open: (self: Operations, source: Worktree, path: string, done: Done) -> (),
+     create: (self: Operations, source: Worktree, branch: string, done: Done, base: string?) -> (),
+@@ -18,10 +27,24 @@ local function trim(value: string): string
+     return (string.gsub(value, "%s+$", ""))
+ end
+ 
+-local function run(self: Operations, argv: { string }, cwd: string, mutation: boolean, done: (ProcessResult, WindowCx?) -> ())
++local function available(self: Operations, source: Worktree): boolean
++    if source.localHost then return true end
++    local remote = self.remote
++    return remote ~= nil and remote.available(source.host)
++end
++
++local function run(self: Operations, source: Worktree, argv: { string }, cwd: string, mutation: boolean, done: (ProcessResult, WindowCx?) -> ())
++    local timeout = if mutation then 120000 else 4000
++    local remote = self.remote
+     local ok, err = pcall(function()
+-        self.api.process.run(argv, { cwd = cwd, timeout_ms = if mutation then 120000 else 4000,
+-            env = { LC_ALL = "C", GIT_OPTIONAL_LOCKS = "0" } }, done)
++        if source.localHost then
++            self.api.process.run(argv, { cwd = cwd, timeout_ms = timeout,
++                env = { LC_ALL = "C", GIT_OPTIONAL_LOCKS = "0" } }, done)
++        elseif remote then
++            remote.run(source.host, argv, cwd, timeout, done)
++        else
++            error("Git operations are unavailable on this host")
++        end
+     end)
+     if not ok then done({ status = -1, stdout = "", stderr = tostring(err), timed_out = false }, nil) end
+ end
+@@ -32,13 +55,13 @@ local function failure(result: ProcessResult): string
+ end
+ 
+ local function list(self: Operations, source: Worktree, done: ListDone)
+-    if not source.localHost or not source.common then done(nil, "Git operations are unavailable on this host or directory", nil); return end
+-    run(self, { "git", "rev-parse", "--path-format=absolute", "--git-common-dir" }, source.path, false, function(identity, cx)
++    if not source.common or not available(self, source) then done(nil, "Git operations are unavailable on this host or directory", nil); return end
++    run(self, source, { "git", "rev-parse", "--path-format=absolute", "--git-common-dir" }, source.path, false, function(identity, cx)
+         if identity.status ~= 0 then done(nil, failure(identity), cx); return end
+         if model.location(source.host, trim(identity.stdout)) ~= source.common then
+             done(nil, "The repository at this path changed. Refresh the sidebar.", cx); return
+         end
+-        run(self, { "wt", "--config-set", "list.json-schema=2", "--config-set", "list.full=false", "list", "--format=json" }, source.path, false, function(result, fresh)
++        run(self, source, { "wt", "--config-set", "list.json-schema=2", "--config-set", "list.full=false", "list", "--format=json" }, source.path, false, function(result, fresh)
+             if result.status ~= 0 then done(nil, failure(result), fresh); return end
+             local ok, response = pcall(self.api.json.decode, result.stdout)
+             if not ok or type(response) ~= "table" or response.schema ~= 2 or type(response.items) ~= "table" then
+@@ -80,7 +103,7 @@ local function open(self: Operations, source: Worktree, path: string, done: Done
+         for _, item in snapshot.items do if item.root == path then target = item; break end end
+         if not target then finish(nil, "The selected worktree is no longer available", cx); return end
+         local selected = target
+-        run(self, { "wt", "switch", "--no-cd", "--format=json", selected.root }, snapshot.source.root, true, function(result, fresh)
++        run(self, source, { "wt", "switch", "--no-cd", "--format=json", selected.root }, snapshot.source.root, true, function(result, fresh)
+             if result.status ~= 0 then finish(nil, failure(result), fresh); return end
+             finish(selected, nil, fresh)
+         end)
+@@ -95,10 +118,10 @@ local function create(self: Operations, source: Worktree, branch: string, done:
+     if not finish then return end
+     self:list(source, function(snapshot, err, cx)
+         if not snapshot then finish(nil, err, cx); return end
+-        run(self, { "git", "check-ref-format", "--branch", branch }, snapshot.source.root, false, function(validated, fresh)
++        run(self, source, { "git", "check-ref-format", "--branch", branch }, snapshot.source.root, false, function(validated, fresh)
+             if validated.status ~= 0 then finish(nil, failure(validated), fresh); return end
+             if trim(validated.stdout) ~= branch then finish(nil, "Enter a literal branch name", fresh); return end
+-            run(self, { "wt", "switch", "--create", "--base=" .. (base or "@"), "--no-cd", "--format=json", branch }, snapshot.source.root, true, function(result, latest)
++            run(self, source, { "wt", "switch", "--create", "--base=" .. (base or "@"), "--no-cd", "--format=json", branch }, snapshot.source.root, true, function(result, latest)
+                 if result.status ~= 0 then finish(nil, failure(result) .. "\nA checkout may already exist; use Open worktree to inspect it.", latest); return end
+                 self:list(source, function(updated, listError, current)
+                     if not updated then finish(nil, listError, current); return end
+@@ -120,7 +143,7 @@ local function checkout(self: Operations, source: Worktree, branch: string, done
+         for _, item in snapshot.items do
+             if item.branch == (localName or branch) then finish(item, nil, cx); return end
+         end
+-        run(self, { "wt", "switch", "--no-cd", "--format=json", branch }, snapshot.source.root, true, function(result, fresh)
++        run(self, source, { "wt", "switch", "--no-cd", "--format=json", branch }, snapshot.source.root, true, function(result, fresh)
+             if result.status ~= 0 then finish(nil, failure(result), fresh); return end
+             self:list(source, function(updated, listError, current)
+                 if not updated then finish(nil, listError, current); return end
+@@ -142,12 +165,12 @@ local function remove(self: Operations, source: Worktree, done: Done, guard: (Wi
+         if target.main ~= false then finish(nil, "The main worktree cannot be removed", cx); return end
+         if target.locked then finish(nil, "Unlock this worktree before removing it", cx); return end
+         if target.status ~= "Clean" then finish(nil, "Save, commit, or move worktree changes before removing it", cx); return end
+-        run(self, { "git", "status", "--porcelain=v1", "-z", "--untracked-files=all" }, target.root, false, function(status, fresh)
++        run(self, source, { "git", "status", "--porcelain=v1", "-z", "--untracked-files=all" }, target.root, false, function(status, fresh)
+             if status.status ~= 0 then finish(nil, failure(status), fresh); return end
+             if status.stdout ~= "" then finish(nil, "The worktree has uncommitted or untracked changes", fresh); return end
+             local blocked = guard(fresh)
+             if blocked then finish(nil, blocked, fresh); return end
+-            run(self, { "wt", "remove", "--foreground", "--no-delete-branch", "--format=json", "--", target.root }, snapshot.main.root, true, function(result, latest)
++            run(self, source, { "wt", "remove", "--foreground", "--no-delete-branch", "--format=json", "--", target.root }, snapshot.main.root, true, function(result, latest)
+                 if result.status ~= 0 then finish(nil, failure(result), latest); return end
+                 finish(target, nil, latest)
+             end)
+@@ -155,6 +178,27 @@ local function remove(self: Operations, source: Worktree, done: Done, guard: (Wi
+     end)
+ end
+ 
+-return { new = function(api: typeof(tern)): Operations
+-    return { api = api, busy = {}, list = list, open = open, create = create, checkout = checkout, remove = remove }
++-- Lists local and remote-tracking branches. The launcher uses `cx.git:branches` for local checkouts,
++-- because the git block engine reads only this machine; remote checkouts use this instead.
++local function branches(self: Operations, source: Worktree, done: (({ Branch })?, string?, WindowCx?) -> ())
++    if not available(self, source) then done(nil, "Git operations are unavailable on this host", nil); return end
++    run(self, source, { "git", "for-each-ref", "--format=%(refname)", "refs/heads", "refs/remotes" }, source.path, false, function(result, cx)
++        if result.status ~= 0 then done(nil, failure(result), cx); return end
++        local items: { Branch } = {}
++        for line in string.gmatch(result.stdout, "[^\r\n]+") do
++            local name = string.match(line, "^refs/heads/(.+)$")
++            if name then
++                table.insert(items, { name = name })
++            else
++                local remote, branch = string.match(line, "^refs/remotes/([^/]+)/(.+)$")
++                if remote and branch and branch ~= "HEAD" then table.insert(items, { name = remote .. "/" .. branch, remote = remote }) end
++            end
++        end
++        done(items, nil, cx)
++    end)
++end
++
++return { new = function(api: typeof(tern), remote: Remote?): Operations
++    return { api = api, busy = {}, remote = remote, available = available, branches = branches,
++        list = list, open = open, create = create, checkout = checkout, remove = remove }
+ end }
+diff --git a/mise/conf.d/shells-tern/prototypes/worktree-sidebar/worktree-ops.test.luau b/mise/conf.d/shells-tern/prototypes/worktree-sidebar/worktree-ops.test.luau
+index 93dee0c9..633806c3 100644
+--- a/mise/conf.d/shells-tern/prototypes/worktree-sidebar/worktree-ops.test.luau
++++ b/mise/conf.d/shells-tern/prototypes/worktree-sidebar/worktree-ops.test.luau
+@@ -134,3 +134,43 @@ listing()
+ reply(1, "", "branch missing")
+ assert(results[#results].error == "branch missing" and next(ops.busy) == nil)
+ print("Passed open/create/remove, custom paths, main/dirty/locked guards, raced changes, busy panes, approvals, stale identities, single-flight, and remote-host cases")
++
++-- Remote hosts: commands go through the host's Git agent, never this machine's processes.
++local sent, ready = {}, false
++local remoteOps = operations.new(api, {
++    available = function(host) return ready and host == 1 end,
++    run = function(host, argv, cwd, timeout, callback) table.insert(sent, { host = host, argv = argv, cwd = cwd, timeout = timeout, callback = callback }) end,
++})
++local wsl = { key = "1:/home/me/repo.feature", path = "/home/me/repo.feature", common = "1:/home/me/repo/.git", localHost = false, host = 1 }
++assert(not remoteOps:available(wsl), "A remote host without a Git agent must not offer Git actions")
++remoteOps:open(wsl, "/home/me/repo", done)
++assert(#sent == 0 and #pending == 0 and results[#results].error, "Without an agent remote actions must fail without running anything")
++ready = true
++assert(remoteOps:available(wsl) and remoteOps:available(source), "Agents make remote hosts available; local hosts stay available")
++local function answer(status, stdout, stderr)
++    local command = table.remove(sent, 1)
++    assert(command, "No pending remote command")
++    command.callback({ status = status, stdout = stdout or "", stderr = stderr or "", timed_out = false }, {})
++    return command
++end
++values.wsl = { schema = 2, items = {
++    { branch = "main", worktree = { path = "/home/me/repo", main = true, changes = {} } },
++    { branch = "feature", worktree = { path = "/home/me/repo.feature", main = false, changes = {} } },
++} }
++remoteOps:remove(wsl, done, function() return nil end)
++command = answer(0, "/home/me/repo/.git\n")
++assert(command.host == 1 and command.cwd == "/home/me/repo.feature" and command.timeout == 4000)
++answer(0, "wsl")
++answer(0, "")
++command = answer(0)
++assert(command.argv[1] == "wt" and command.argv[2] == "remove" and command.cwd == "/home/me/repo" and command.timeout == 120000,
++    "Remote removal must run Worktrunk on the host from the main checkout with the mutation timeout")
++assert(#pending == 0 and results[#results].checkout.root == "/home/me/repo.feature", "Remote removal must never run local processes")
++remoteOps:branches(wsl, function(items, err) results[#results + 1] = { branches = items, error = err } end)
++command = answer(0, "refs/heads/main\nrefs/heads/feat/x\nrefs/remotes/origin/HEAD\nrefs/remotes/origin/main\nrefs/remotes/upstream/fix/y\n")
++assert(command.argv[2] == "for-each-ref" and command.cwd == wsl.path)
++local listed = results[#results].branches
++assert(#listed == 4 and listed[1].name == "main" and listed[2].name == "feat/x" and not listed[2].remote, "Local branches must keep slashes")
++assert(listed[3].name == "origin/main" and listed[3].remote == "origin" and listed[4].name == "upstream/fix/y" and listed[4].remote == "upstream",
++    "Remote-tracking branches must skip HEAD and name their remote")
++print("Passed remote-agent routing, missing agents, remote removal, and remote branch listing")
+diff --git a/mise/conf.d/shells-tern/settings.json b/mise/conf.d/shells-tern/settings.json
+deleted file mode 100644
+index bb4259b1..00000000
+--- a/mise/conf.d/shells-tern/settings.json
++++ /dev/null
+@@ -1,10 +0,0 @@
+-{
+-  "copy_on_select": true,
+-  "middle_paste": "on",
+-  "surface_fold_thinking": true,
+-  "git": {
+-    "gitflow": {
+-      "develop": "main"
+-    }
+-  }
+-}
+diff --git a/mise/conf.d/shells-tern/unix-setup.sh b/mise/conf.d/shells-tern/unix-setup.sh
+new file mode 100644
+index 00000000..404639e1
+--- /dev/null
++++ b/mise/conf.d/shells-tern/unix-setup.sh
+@@ -0,0 +1,34 @@
++#!/bin/sh
++# Link the custom Tern plugins into the repo config folder.
++# Tern replaces symlinks with plain files, so it reads the repo folder
++# through TERN_CONFIG_DIR instead of a linked folder. The OS manifests set
++# the variable for the login session; this script sets it for itself.
++# The mise post-dotfiles hook runs this on every bootstrap: keep it safe to repeat.
++set -eu
++
++config_dir=$1
++plugin_root=$2
++export TERN_CONFIG_DIR="$config_dir"
++
++if ! command -v tern >/dev/null 2>&1; then
++	printf '%s\n' 'tern: tern not found; skipped plugin links' >&2
++	exit 0
++fi
++
++for manifest in "$plugin_root"/*/plugin.toml; do
++	[ -f "$manifest" ] || continue
++	dir=$(dirname "$manifest")
++	id=$(sed -n 's/^id[[:space:]]*=[[:space:]]*"\([^"]*\)".*/\1/p' "$manifest" | head -n 1)
++	link="$config_dir/plugins/$id.path"
++
++	if [ -f "$link" ] && [ "$(cat "$link")" = "$dir" ]; then
++		continue
++	fi
++	rm -f "$link"
++
++	tern plugin link "$dir"
++	if [ ! -f "$link" ]; then
++		printf 'tern: linking %s failed\n' "$id" >&2
++		exit 1
++	fi
++done
+diff --git a/mise/conf.d/shells-tern/windows-setup.ps1 b/mise/conf.d/shells-tern/windows-setup.ps1
+new file mode 100644
+index 00000000..2123b91f
+--- /dev/null
++++ b/mise/conf.d/shells-tern/windows-setup.ps1
+@@ -0,0 +1,45 @@
++# Point Tern at the repo config folder and link the custom plugins.
++# Tern replaces symlinks with plain files, so it reads the repo folder
++# through TERN_CONFIG_DIR instead of a linked folder.
++# The mise post-dotfiles hook runs this on every bootstrap: keep it safe to repeat.
++param(
++	[Parameter(Mandatory)][string]$ConfigDir,
++	[Parameter(Mandatory)][string]$PluginRoot
++)
++
++$ErrorActionPreference = 'Stop'
++
++$ConfigDir = [IO.Path]::GetFullPath($ConfigDir)
++$PluginRoot = [IO.Path]::GetFullPath($PluginRoot)
++
++if ([Environment]::GetEnvironmentVariable('TERN_CONFIG_DIR', 'User') -ne $ConfigDir) {
++	[Environment]::SetEnvironmentVariable('TERN_CONFIG_DIR', $ConfigDir, 'User')
++	Write-Host "tern: set TERN_CONFIG_DIR to $ConfigDir (restart Tern to use it)"
++}
++$env:TERN_CONFIG_DIR = $ConfigDir
++
++# tern.com is the console launcher. PowerShell does not wait for tern.exe,
++# the GUI build, so its exit code and output arrive too late to check.
++$tern = Get-Command tern.com -ErrorAction SilentlyContinue
++if (-not $tern) {
++	Write-Warning 'tern: tern.com not found; skipped plugin links'
++	return
++}
++
++$pluginDir = Join-Path $ConfigDir 'plugins'
++foreach ($plugin in Get-ChildItem -Directory $PluginRoot) {
++	$manifest = Join-Path $plugin.FullName 'plugin.toml'
++	if (-not (Test-Path $manifest)) { continue }
++
++	$id = (Select-String -Path $manifest -Pattern '^id\s*=\s*"([^"]+)"' |
++		Select-Object -First 1).Matches.Groups[1].Value
++	$link = Join-Path $pluginDir "$id.path"
++	if ((Test-Path $link) -and
++		([IO.Path]::GetFullPath((Get-Content -Raw $link).Trim()) -eq $plugin.FullName)) {
++		continue
++	}
++	if (Test-Path $link) { Remove-Item $link }
++
++	& $tern.Source plugin link $plugin.FullName
++	if ($LASTEXITCODE -ne 0 -or -not (Test-Path $link)) { throw "tern: linking $id failed" }
++}
+diff --git a/mise/conf.d/shells-tern/worktree-sidebar.path.tera b/mise/conf.d/shells-tern/worktree-sidebar.path.tera
+deleted file mode 100644
+index fe8f6a7e..00000000
+--- a/mise/conf.d/shells-tern/worktree-sidebar.path.tera
++++ /dev/null
+@@ -1 +0,0 @@
+-{{ vars.tern_plugin_root }}/worktree-sidebar

@@ -1,0 +1,1723 @@
+diff --git a/bun.lock b/bun.lock
+index 9edf6e1f..b1b249ad 100644
+--- a/bun.lock
++++ b/bun.lock
+@@ -26,6 +26,7 @@
+       },
+       "devDependencies": {
+         "@oh-my-pi/pi-coding-agent": "19.4.9",
++        "@oh-my-pi/pi-tui": "19.4.9",
+         "@types/bun": "latest",
+         "@types/turndown": "^5.0.6",
+         "mdast-util-from-markdown": "2.0.2",
+diff --git a/mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json b/mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json
+index 7f057366..8d3222c5 100644
+--- a/mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json
++++ b/mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json
+@@ -8,7 +8,7 @@
+       "name": "agent-core",
+       "source": "./agent-core",
+       "description": "Superpowers, skill management, and shell environment for pi",
+-      "version": "0.1.65"
++      "version": "0.1.68"
+     },
+     {
+       "name": "creator",
+@@ -26,7 +26,7 @@
+       "name": "matt-pocock",
+       "source": "./matt-pocock",
+       "description": "Matt Pocock engineering workflow skills",
+-      "version": "0.1.41"
++      "version": "0.1.42"
+     },
+     {
+       "name": "platform",
+diff --git a/mise/conf.d/devtools-agent/bundles/agent-core/.claude-plugin/plugin.json b/mise/conf.d/devtools-agent/bundles/agent-core/.claude-plugin/plugin.json
+index 380ebcd4..27423505 100644
+--- a/mise/conf.d/devtools-agent/bundles/agent-core/.claude-plugin/plugin.json
++++ b/mise/conf.d/devtools-agent/bundles/agent-core/.claude-plugin/plugin.json
+@@ -1,7 +1,7 @@
+ {
+   "name": "agent-core",
+   "description": "Superpowers, skill management, and shell environment for pi",
+-  "version": "0.1.65",
++  "version": "0.1.68",
+   "commands": "./prompts/",
+   "skills": [
+     "./skills/documents/",
+diff --git a/mise/conf.d/devtools-agent/bundles/agent-core/extensions/model-runtime/omp.ts b/mise/conf.d/devtools-agent/bundles/agent-core/extensions/model-runtime/omp.ts
+index 03a771cc..e3e126ba 100644
+--- a/mise/conf.d/devtools-agent/bundles/agent-core/extensions/model-runtime/omp.ts
++++ b/mise/conf.d/devtools-agent/bundles/agent-core/extensions/model-runtime/omp.ts
+@@ -4,6 +4,7 @@ import { LiveRuntime } from "../../skills/muxer-subagents/scripts/runtime/live.t
+ import { type ModelState } from "../../skills/muxer-subagents/scripts/runtime/model-state.ts";
+ import { ompContext } from "../../skills/muxer-subagents/scripts/runtime/omp-context.ts";
+ import type { LiveContext } from "../../skills/muxer-subagents/scripts/runtime/live.ts";
++import { serveRuntimeProbe } from "../../skills/muxer-subagents/scripts/runtime/extension-probe";
+ 
+ interface OmpRuntime {
+   runtime: LiveRuntime;
+@@ -18,7 +19,9 @@ export function installOmpRuntime(pi: ExtensionAPI): OmpRuntime {
+   runtime.onChange(state => pi.events.emit("agent_model_selection_changed", state));
+   let context: LiveContext | undefined;
+   let session: string | undefined;
++  let latest: ExtensionContext | undefined;
+   const capture = (ctx: ExtensionContext): Promise<ModelState> => {
++    latest = ctx;
+     const currentSession = ctx.sessionManager.getSessionId();
+     if (!context || currentSession !== session) {
+       context = ompContext(ctx);
+@@ -26,11 +29,15 @@ export function installOmpRuntime(pi: ExtensionAPI): OmpRuntime {
+     }
+     return runtime.refresh(context);
+   };
++  serveRuntimeProbe(pi.events, () => {
++    if (!latest) throw new Error("No active OMP runtime context");
++    return capture(latest);
++  });
+   pi.on("session_start", async (_event, ctx) => { await capture(ctx); });
+   pi.on("session_switch", async (_event, ctx) => { await capture(ctx); });
+   pi.on("session_clear", async (_event, ctx) => { await capture(ctx); });
+   pi.on("tool_call", async (_event, ctx) => { await capture(ctx); });
+   pi.on("before_subagent_spawn", async (_event, ctx) => { await capture(ctx); });
+-  pi.on("session_shutdown", async () => { await runtime.close(); });
++  pi.on("session_shutdown", async () => { latest = undefined; await runtime.close(); });
+   return host[runtimeKey] = { runtime, capture };
+ }
+diff --git a/mise/conf.d/devtools-agent/bundles/agent-core/extensions/model-runtime/pi.ts b/mise/conf.d/devtools-agent/bundles/agent-core/extensions/model-runtime/pi.ts
+index bde05898..7282761e 100644
+--- a/mise/conf.d/devtools-agent/bundles/agent-core/extensions/model-runtime/pi.ts
++++ b/mise/conf.d/devtools-agent/bundles/agent-core/extensions/model-runtime/pi.ts
+@@ -3,11 +3,15 @@
+ import { VERSION, type ExtensionAPI, type ExtensionContext } from "@earendil-works/pi-coding-agent";
+ import { LiveRuntime } from "../../skills/muxer-subagents/scripts/runtime/live.ts";
+ import { nonempty, type ModelState } from "../../skills/muxer-subagents/scripts/runtime/model-state.ts";
++import { serveRuntimeProbe } from "../../skills/muxer-subagents/scripts/runtime/extension-probe";
+ 
+ export default function modelRuntime(pi: ExtensionAPI): void {
+   const runtime = new LiveRuntime("pi", VERSION);
+   runtime.onChange(state => pi.events.emit("agent_model_selection_changed", state));
+-  const capture = (ctx: ExtensionContext): Promise<ModelState> => runtime.refresh({
++  let latest: ExtensionContext | undefined;
++  const capture = (ctx: ExtensionContext): Promise<ModelState> => {
++    latest = ctx;
++    return runtime.refresh({
+     session: () => ctx.sessionManager.getSessionId(),
+     model: () => ({ provider: nonempty(ctx.model?.provider, "provider"), model: nonempty(ctx.model?.id, "model") }),
+     resolve: selection => {
+@@ -16,6 +20,11 @@ export default function modelRuntime(pi: ExtensionAPI): void {
+       if (!model) throw new Error(`Unresolved Pi model: ${selection.provider}/${selection.model}`);
+       return { provider: model.provider, model: model.id };
+     },
++    });
++  };
++  serveRuntimeProbe(pi.events, () => {
++    if (!latest) throw new Error("No active Pi runtime context");
++    return capture(latest);
+   });
+   pi.on("session_start", async (_event, ctx) => { await capture(ctx); });
+   pi.on("model_select", async (_event, ctx) => { await capture(ctx); });
+@@ -24,5 +33,5 @@ export default function modelRuntime(pi: ExtensionAPI): void {
+     const state = await capture(ctx);
+     return { message: { customType: "agent-model-runtime", content: `Runtime model probe identity: ${JSON.stringify({ agent: state.agent, version: state.version, session: state.session, instance: state.instance })}`, display: false } };
+   });
+-  pi.on("session_shutdown", async () => { await runtime.close(); });
++  pi.on("session_shutdown", async () => { latest = undefined; await runtime.close(); });
+ }
+diff --git a/mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/actions.test.ts b/mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/actions.test.ts
+index fe4a0ebb..b1cdfeda 100644
+--- a/mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/actions.test.ts
++++ b/mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/actions.test.ts
+@@ -78,10 +78,10 @@ describe("fresh-session boundaries", () => {
+           deliver(text);
+         },
+       } as unknown as ExtensionAPI;
+-      expect(await launchExplorerSession(pi, ctx, request("start"))).toBe(true);
++      expect(await launchExplorerSession(pi, ctx, request("ask-matt"))).toBe(true);
+       expect(messages).toEqual([{
+         session: "new",
+-        text: expect.stringContaining('/skill:worktree start'),
++        text: expect.stringContaining('/skill:ask-matt'),
+       }]);
+       expect(messages[0].text).toContain(ticket.ref);
+       expect(messages[0].text).toContain("Assess the remaining design questions.");
+@@ -99,11 +99,11 @@ describe("fresh-session boundaries", () => {
+       getCommands: () => commands,
+       sendUserMessage: () => { throw cause; },
+     } as unknown as ExtensionAPI;
+-    await expect(launchExplorerSession(pi, ctx, request("start"))).rejects.toMatchObject({
++    await expect(launchExplorerSession(pi, ctx, request("ask-matt"))).rejects.toMatchObject({
+       cause,
+     });
+     ctx.newSession = async () => { throw cause; };
+-    await expect(launchExplorerSession(pi, ctx, request("start"))).rejects.toMatchObject({
++    await expect(launchExplorerSession(pi, ctx, request("ask-matt"))).rejects.toMatchObject({
+       cause,
+     });
+   });
+@@ -118,7 +118,7 @@ describe("fresh-session boundaries", () => {
+       getCommands: () => commands,
+       sendUserMessage: () => { throw new Error("Cancellation must not submit a prompt."); },
+     } as unknown as ExtensionAPI;
+-    expect(await launchExplorerSession(pi, ctx, request("start"))).toBe(false);
++    expect(await launchExplorerSession(pi, ctx, request("ask-matt"))).toBe(false);
+     expect(editor).toBe("unsent user draft");
+   });
+ });
+diff --git a/mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/actions.ts b/mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/actions.ts
+index 4e58eb35..1747bdfb 100644
+--- a/mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/actions.ts
++++ b/mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/actions.ts
+@@ -1,12 +1,26 @@
+ // Pi/OMP session delivery stays separate from shared action policy.
+ import type { ExtensionAPI, ExtensionCommandContext } from "@earendil-works/pi-coding-agent";
+-import { actionChoices, buildSessionPrompt, type SessionRequest } from "../../../developer/skills/git/worktree/scripts/session-actions";
++import { actionChoices, buildSessionPrompt, isWorktreeAction, type SessionRequest } from "../../../developer/skills/git/worktree/scripts/session-actions";
++import { requestRuntimeProbe } from "../../skills/muxer-subagents/scripts/runtime/extension-probe";
++import { inspectPolicy } from "../../../developer/skills/git/worktree/scripts/policy";
++import { validatePhaseConfirmation } from "../../../developer/skills/git/worktree/scripts/entrypoint-policy";
+ 
+-/** The caller waits for idle, then revalidates the confirmed inputs before opening the session. */
++/** Revalidate phase policy in the coordinator; only planning actions replace the chat. */
+ export async function launchExplorerSession(pi: ExtensionAPI, ctx: ExtensionCommandContext, request: SessionRequest): Promise<boolean> {
+   const choice = actionChoices(request.target, request.snapshot, request.workflow, pi.getCommands()).find(item => item.action === request.action);
+   if (!choice) throw new Error("This action is not available for the selected target.");
+   if (choice.disabledReason) throw new Error(choice.disabledReason);
++  if (isWorktreeAction(request.action)) {
++    if (!request.confirmation) throw new Error("Phase actions require policy-bound confirmation");
++    const state = await requestRuntimeProbe(pi.events, ctx.sessionManager.getSessionId());
++    const exec = (command: string, args: string[], cwd?: string) => pi.exec(command, args, { cwd });
++    const policy = await inspectPolicy(request.confirmation.repository, state.agent, exec, {
++      model: state.observed.model, ...(state.observed.provider ? { provider: state.observed.provider } : {}),
++    });
++    await validatePhaseConfirmation(request.confirmation, request.confirmation.repository, policy, request.action, state, exec);
++    pi.sendUserMessage(buildSessionPrompt(request));
++    return true;
++  }
+   const message = buildSessionPrompt(request);
+   const parentSession = ctx.sessionManager.getSessionFile();
+   let opened = false;
+diff --git a/mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/explorer.test.ts b/mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/explorer.test.ts
+index 177c30e0..8accbe34 100644
+--- a/mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/explorer.test.ts
++++ b/mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/explorer.test.ts
+@@ -162,7 +162,7 @@ test("removing an inactive remembered child preserves unrelated queue and home a
+       f.view(width);
+       await f.modal.handleInput("a");
+       const before = f.view(width);
+-      expect(before).toContain("Open a fresh chat");
++      expect(before).toContain("Target:");
+       data = {
+         ...data,
+         tickets: data.tickets.filter(ticket => ticket.id !== "T-2"),
+@@ -171,7 +171,7 @@ test("removing an inactive remembered child preserves unrelated queue and home a
+       await f.component.load();
+       expect(f.view(width)).toBe(before);
+       await f.modal.handleInput("\x1b");
+-      expect(f.view(width)).not.toContain("Open a fresh chat");
++      expect(f.view(width)).not.toContain("Target:");
+       await f.modal.handleInput("m");
+       const result = f.result();
+       if (result?.kind !== "session") throw new Error("Expected surviving action context");
+@@ -195,14 +195,14 @@ test("removing the active queue action target closes its menu and selects a surv
+   await f.modal.handleInput("8");
+   await f.modal.handleInput("\x1b[B");
+   await f.modal.handleInput("a");
+-  expect(f.view()).toContain("Open a fresh chat");
++  expect(f.view()).toContain("Target:");
+   data = {
+     ...data,
+     tickets: data.tickets.filter(ticket => ticket.id !== "T-2"),
+     initiatives: data.initiatives.map(item => ({ ...item, ticketIds: item.ticketIds.filter(id => id !== "T-2") })),
+   };
+   await f.component.load();
+-  expect(f.view()).not.toContain("Open a fresh chat");
++  expect(f.view()).not.toContain("Target:");
+   expect(f.view()).toContain("Ticket queues");
+   await f.modal.handleInput("m");
+   const result = f.result();
+@@ -248,7 +248,7 @@ test("membership changes close child readers and actions before selecting a near
+       data = { ...data, initiatives: data.initiatives.map(item => ({ ...item, ticketIds: item.group ? [...item.ticketIds, "T-2"] : item.ticketIds.filter(id => id !== "T-2") })) };
+       await f.component.load();
+       expect(f.view()).toContain("removed from this collection");
+-      expect(f.view()).not.toContain("Open a fresh chat");
++      expect(f.view()).not.toContain("Target:");
+       if (keepNeighbor) {
+         expect(f.view().split("\n").some(line => line.includes("T-3") && line.includes(">"))).toBe(true);
+         await f.modal.handleInput("\r");
+diff --git a/mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/explorer.ts b/mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/explorer.ts
+index 13f41596..9142adbb 100644
+--- a/mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/explorer.ts
++++ b/mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/explorer.ts
+@@ -1,7 +1,6 @@
+ import { join } from "node:path";
+ import { resolveContextRecord, resolveSharedContext } from "../../skills/shared-context/scripts/shared-context/lib";
+-import { copyToClipboard, type Theme } from "@earendil-works/pi-coding-agent";
+-import { matchesKey, truncateToWidth, visibleWidth, wrapTextWithAnsi, type TuiMouseEvent, type TuiMouseEventResult } from "@earendil-works/pi-tui";
++import { copyToClipboard, matchesKey, truncateToWidth, visibleWidth, wrapTextWithAnsi, type Theme, type TuiMouseEvent, type TuiMouseEventResult } from "./host";
+ import { actionChoices } from "../../../developer/skills/git/worktree/scripts/session-actions";
+ import { loadExplorerSnapshot, loadTicketWorkflow, loadExplorerAdrs } from "../../../developer/skills/git/worktree/scripts/workflow";
+ import { createInspectionExecutor } from "../../../developer/skills/git/worktree/scripts/inspection-exec";
+@@ -1004,7 +1003,7 @@ export class GraphExplorer {
+       const target = this.target();
+       const record = target?.kind === "ticket" ? target.ticket : target?.initiative;
+       return [{
+-        id: "actions", title: "Open a fresh chat · commands are staged, not auto-sent", rows: [
++        id: "actions", title: "Choose action · confirm before prompt delivery", rows: [
+           { text: record ? `Target: ${record.id} · ${record.ref}` : "No selection", tone: "accent" },
+           ...this.choices().map((choice, index) => ({ text: `[${choice.key}] ${choice.label}${choice.disabledReason ? ` — ${choice.disabledReason}` : ""}`, tone: choice.disabledReason ? "warning" as const : "text" as const, selected: index === this.actionIndex })),
+         ]
+diff --git a/mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/host.test.ts b/mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/host.test.ts
+new file mode 100644
+index 00000000..de5203bf
+--- /dev/null
++++ b/mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/host.test.ts
+@@ -0,0 +1,54 @@
++import { expect, test } from "bun:test";
++import { ProjectFilter, matchesKey, viewport } from "./host";
++
++test("navigation decodes legacy and Kitty keys without accepting key releases", () => {
++  for (const [raw, chord] of [["\x1b[A", "up"], ["\x1b[Z", "shift+tab"], ["\r", "enter"], ["\x1b", "escape"], ["\x1b[5~", "pageUp"], ["\x1b[6~", "pageDown"], ["\x1b[13u", "return"]]) {
++    expect(matchesKey(raw!, chord!)).toBe(true);
++  }
++  expect(matchesKey("\x1b[97;1:3u", "a")).toBe(false);
++  expect(matchesKey("\x1b[97;1:1u", "a")).toBe(true);
++  expect(matchesKey("\x1b[B", "up")).toBe(false);
++});
++
++test("project filtering edits at the cursor and clears with Ctrl+U", () => {
++  const input = new ProjectFilter();
++  for (const text of ["a", "b", "c"]) input.handleInput(text);
++  input.handleInput("\x1b[D");
++  input.handleInput("\x7f");
++  input.handleInput("X");
++  expect(input.getValue()).toBe("aXc");
++  input.handleInput("\x05");
++  input.handleInput("\x15");
++  expect(input.getValue()).toBe("");
++  input.handleInput("\x1b[200~project 界\x1b[201~");
++  expect(input.getValue()).toBe("project 界");
++  input.setValue("");
++  expect(input.getValue()).toBe("");
++});
++
++test("native and Pi viewports follow live resizing", () => {
++  const dimensions = { columns: 120, rows: 40 };
++  expect(viewport({ size: () => dimensions })).toBe(dimensions);
++  dimensions.rows = 24;
++  expect(viewport({ size: () => dimensions }).rows).toBe(24);
++  expect(viewport({ terminal: dimensions })).toBe(dimensions);
++});
++
++for (const version of ["19.4.9", "19.7.0"]) {
++  test(`native ${version} public capabilities select native UI without Pi-only imports`, async () => {
++    const script = `
++      import { mock } from "bun:test";
++      mock.module("@earendil-works/pi-coding-agent", () => ({ VERSION: ${JSON.stringify(version)}, settings: {} }));
++      mock.module("@earendil-works/pi-tui", () => ({ Input: class { constructor() { throw new Error("Native host loaded Pi-only UI"); } } }));
++      const { ProjectFilter, visibleWidth, matchesKey } = await import(${JSON.stringify(new URL("./host.ts", import.meta.url).href)});
++      const filter = new ProjectFilter();
++      filter.setValue("a👩‍💻");
++      filter.handleInput("\\x7f");
++      console.log(JSON.stringify({ value: filter.getValue(), columns: visibleWidth("界"), paged: matchesKey("\\x1b[5~", "pageUp") }));
++    `;
++    const child = Bun.spawn([process.execPath, "--eval", script], { stdout: "pipe", stderr: "pipe" });
++    const [stdout, stderr, status] = await Promise.all([new Response(child.stdout).text(), new Response(child.stderr).text(), child.exited]);
++    expect(status, stderr).toBe(0);
++    expect(JSON.parse(stdout)).toEqual({ value: "a", columns: 2, paged: true });
++  });
++}
+diff --git a/mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/host.ts b/mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/host.ts
+new file mode 100644
+index 00000000..ae928a63
+--- /dev/null
++++ b/mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/host.ts
+@@ -0,0 +1,121 @@
++import * as codingAgent from "@earendil-works/pi-coding-agent";
++export type { Theme } from "@earendil-works/pi-coding-agent";
++export interface TuiMouseEvent {
++  type: "press" | "click" | "release" | "move" | "drag" | "wheel";
++  button: "left" | "middle" | "right" | "none";
++  x: number;
++  y: number;
++}
++export interface TuiMouseEventResult { handled: boolean; focus?: boolean }
++export interface AutocompleteItem { value: string; label: string; description?: string }
++
++interface PiTui {
++  visibleWidth(text: string): number;
++  stripTerminalSequences(text: string): string;
++  wrapTextWithAnsi(text: string, width: number): string[];
++  truncateToWidth(text: string, width: number, ellipsis?: string, pad?: boolean): string;
++  matchesKey(data: string, chord: string): boolean;
++  isKeyRelease(data: string): boolean;
++  Input: new () => { getValue(): string; setValue(value: string): void; handleInput(data: string): void };
++}
++
++// OMP resolves the legacy coding-agent root to its own public API.
++// Its public settings singleton distinguishes it from Pi's SettingsManager.
++export const isOmp = "settings" in codingAgent;
++// OMP rejects legacy TUI imports; Pi does not provide the OMP UI modules.
++// Load only the selected host's implementation, never both.
++// A computed specifier keeps OMP's eager dependency rewriter out of Pi-only code.
++const legacyTuiSpecifier = "@earendil-works/" + "pi-tui";
++const legacy: PiTui | undefined = isOmp ? undefined : await import(legacyTuiSpecifier);
++const width = isOmp ? await import("@oh-my-pi/pi-tui/text/width") : undefined;
++const ansi = isOmp ? await import("@oh-my-pi/pi-tui/text/ansi") : undefined;
++const keys = isOmp ? await import("@oh-my-pi/pi-tui/driver/input/keys") : undefined;
++
++export const visibleWidth = width?.visibleWidth ?? legacy!.visibleWidth;
++export const stripTerminalSequences = ansi?.stripEscapes ?? legacy!.stripTerminalSequences;
++export const wrapTextWithAnsi = width?.wrap ?? legacy!.wrapTextWithAnsi;
++export function matchesProject(query: string, text: string): boolean {
++  const value = text.toLowerCase();
++  let offset = 0;
++  for (const character of query.toLowerCase()) {
++    const found = value.indexOf(character, offset);
++    if (found < 0) return false;
++    offset = found + character.length;
++  }
++  return true;
++}
++
++export function truncateToWidth(text: string, columns: number, ellipsis = "…", pad = false): string {
++  return width ? width.truncate(text, columns, ellipsis, pad) : legacy!.truncateToWidth(text, columns, ellipsis, pad);
++}
++
++export function matchesKey(data: string, chord: string): boolean {
++  if (!keys) return !legacy!.isKeyRelease(data) && legacy!.matchesKey(data, chord);
++  const key = keys.decodeKey(data, { kitty: true, backspaceIsCtrl: false });
++  const expected = chord === "return" ? "enter" : chord;
++  return key?.kind !== "release" && (key?.id === expected || (data === expected && expected.length === 1));
++}
++
++export class ProjectFilter {
++  private readonly legacy = legacy ? new legacy.Input() : undefined;
++  private value = "";
++  private cursor = 0;
++  private readonly graphemes = isOmp ? new Intl.Segmenter(undefined, { granularity: "grapheme" }) : undefined;
++
++  getValue(): string { return this.legacy ? this.legacy.getValue() : this.value; }
++  setValue(value: string): void {
++    if (this.legacy) this.legacy.setValue(value);
++    else { this.value = value; this.cursor = value.length; }
++  }
++  handleInput(data: string): void {
++    if (this.legacy) { if (!legacy!.isKeyRelease(data)) this.legacy.handleInput(data); return; }
++    const key = keys!.decodeKey(data, { kitty: true, backspaceIsCtrl: false });
++    if (key?.kind === "release") return;
++    let before = this.cursor, after = this.cursor;
++    if (key && (key.id === "left" || key.id === "ctrl+b" || key.id === "backspace" || key.id === "right" || key.id === "ctrl+f" || key.id === "delete")) {
++      for (const { index, segment } of this.graphemes!.segment(this.value)) {
++        if (index < this.cursor) before = index;
++        if (index >= this.cursor) { after = index + segment.length; break; }
++      }
++    }
++    switch (key?.id) {
++      case "left": case "ctrl+b": this.cursor = before; return;
++      case "right": case "ctrl+f": this.cursor = after; return;
++      case "home": case "ctrl+a": this.cursor = 0; return;
++      case "end": case "ctrl+e": this.cursor = this.value.length; return;
++      case "backspace": this.value = this.value.slice(0, before) + this.value.slice(this.cursor); this.cursor = before; return;
++      case "delete": this.value = this.value.slice(0, this.cursor) + this.value.slice(after); return;
++      case "ctrl+u": this.value = this.value.slice(this.cursor); this.cursor = 0; return;
++      case "ctrl+k": this.value = this.value.slice(0, this.cursor); return;
++      case "ctrl+w": {
++        const prefix = this.value.slice(0, this.cursor).replace(/\S+\s*$/, "");
++        this.value = prefix + this.value.slice(this.cursor); this.cursor = prefix.length; return;
++      }
++    }
++    const text = data.startsWith("\x1b[200~") && data.endsWith("\x1b[201~")
++      ? data.slice(6, -6).replace(/[\r\n]+/g, " ")
++      : key?.text;
++    if (!text || /[\x00-\x1f\x7f-\x9f]/.test(text)) return;
++    this.value = this.value.slice(0, this.cursor) + text + this.value.slice(this.cursor);
++    this.cursor += text.length;
++  }
++}
++
++export function viewport(ui: { size?: () => { columns: number; rows: number }; terminal?: { columns: number; rows: number } }): { columns: number; rows: number } {
++  if (ui.size) return ui.size();
++  if (ui.terminal) return ui.terminal;
++  throw new Error("The interactive host does not expose its viewport.");
++}
++
++export function overlayOptions(width: string, maxHeight: string, fullscreen = false): object {
++  return isOmp
++    ? { overlay: true, fullscreen: true, mouse: "click" }
++    : { overlay: true, overlayOptions: { anchor: "center", width, maxHeight, ...(fullscreen ? { fullscreen: true, mouseTracking: true } : {}) } };
++}
++
++export async function copyToClipboard(text: string): Promise<void> {
++  const clipboard = isOmp
++    ? await import("@oh-my-pi/pi-coding-agent/utils/clipboard")
++    : await import("@earendil-works/pi-coding-agent");
++  await clipboard.copyToClipboard(text);
++}
+diff --git a/mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/index.ts b/mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/index.ts
+index 8094ba37..5f16fafa 100644
+--- a/mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/index.ts
++++ b/mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/index.ts
+@@ -2,14 +2,15 @@ import { promises as fs, type Dirent } from "node:fs";
+ import path from "node:path";
+ import type { ExtensionAPI, ExtensionCommandContext } from "@earendil-works/pi-coding-agent";
+ import type { Theme } from "@earendil-works/pi-coding-agent";
+-import { matchesKey, truncateToWidth, visibleWidth, wrapTextWithAnsi, type AutocompleteItem } from "@earendil-works/pi-tui";
++import { matchesKey, truncateToWidth, visibleWidth, wrapTextWithAnsi, viewport, overlayOptions, type AutocompleteItem } from "./host";
+ import { buildSharedContextReport, initializeContextForCwd } from "../../skills/shared-context/scripts/shared-context/api";
+ import { listSharedContexts, renderSharedContext, resolveSharedContext, resolveStoredContext } from "../../skills/shared-context/scripts/shared-context/lib";
+ import { GraphExplorer } from "./explorer";
+ import type { ExplorerNavigation, ExplorerResult } from "./explorer";
+-import { actionChoices, buildSessionPrompt } from "../../../developer/skills/git/worktree/scripts/session-actions";
++import { actionChoices, buildSessionPrompt, isWorktreeAction } from "../../../developer/skills/git/worktree/scripts/session-actions";
+ import { launchExplorerSession } from "./actions";
+ import { confirmSessionRequest, prepareSessionRequest } from "../../../developer/skills/git/worktree/scripts/session-preparation";
++import { requestRuntimeProbe } from "../../skills/muxer-subagents/scripts/runtime/extension-probe";
+ import type { Exec, SharedAgentContext } from "../../skills/shared-context/scripts/shared-context/lib";
+ import type { SessionRequest } from "../../../developer/skills/git/worktree/scripts/session-actions";
+ import { safeTerminalText } from "./terminal-text";
+@@ -457,7 +458,7 @@ export async function openGraphContext(pi: ExtensionAPI, ctx: ExtensionCommandCo
+   const sharedContextBase = context.candidateSharedRoot ? path.dirname(context.candidateSharedRoot) : undefined;
+   while (true) {
+     const result = await ctx.ui.custom<ExplorerResult>((tui, theme, _keybindings, done) => {
+-      const height = () => Math.max(5, Math.floor(tui.terminal.rows * 0.9) - 3);
++      const height = () => Math.max(5, Math.floor(viewport(tui).rows * 0.9) - 3);
+       let modal: SharedContextModal;
+       const currentContext = context;
+       const current: ProjectEntry = {
+@@ -529,14 +530,14 @@ export async function openGraphContext(pi: ExtensionAPI, ctx: ExtensionCommandCo
+         invalidate: () => { },
+         dispose: () => modal.dispose(),
+       };
+-    }, { overlay: true, overlayOptions: { anchor: "center", width: "95%", maxHeight: "95%" } });
++    }, overlayOptions("95%", "95%"));
+     if (!result) return;
+     navigation = result.navigation;
+     if (result.kind === "files") continue;
+     let request: SessionRequest = result.request;
+     const prompt = await ctx.ui.input(
+       request.action === "ask-matt" ? "Ask Matt: what should this chat help with?" : "Additional prompt (optional)",
+-      "The next chat will receive the selected record and durable receipt references.",
++      isWorktreeAction(request.action) ? "The current chat will coordinate a separate policy-controlled phase worker." : "The next chat will receive the selected record and durable receipt references.",
+     );
+     if (prompt === undefined) continue;
+     if (request.action === "ask-matt" && !prompt.trim()) {
+@@ -546,14 +547,14 @@ export async function openGraphContext(pi: ExtensionAPI, ctx: ExtensionCommandCo
+     request = { ...request, prompt: prompt.trim() };
+     try {
+       const confirmed = await confirmSessionRequest(
+-        () => prepareSessionRequest(context, exec, request),
++        () => prepareSessionRequest(context, exec, request, () => requestRuntimeProbe(pi.events, ctx.sessionManager.getSessionId())),
+         async prepared => {
+           const current = prepared.request;
+           const choice = actionChoices(current.target, current.snapshot, current.workflow, pi.getCommands()).find(choice => choice.action === current.action);
+           if (!choice || choice.disabledReason) throw new Error(choice?.disabledReason ?? "The selected action is no longer available.");
+           return ctx.ui.confirm(
+-            "Send this prompt in a fresh chat?",
+-            safeTerminalText(`${buildSessionPrompt(current)}\n\nConfirm to open a NEW chat and send this prompt immediately. Saved sessions remain available in /resume.`, true),
++            isWorktreeAction(current.action) ? "Dispatch this phase from the current coordinator?" : "Send this prompt in a fresh chat?",
++            safeTerminalText(`${buildSessionPrompt(current)}\n\n${isWorktreeAction(current.action) ? `Worker model: ${JSON.stringify(current.confirmation?.policy.selection)}. Policy: ${current.confirmation?.config.ref} (${current.confirmation?.config.sha256 ?? "absent; inherit"}). Keep this chat and its selected model. The worktree dispatcher must launch a separate verified phase worker.` : "Confirm to open a NEW chat and send this prompt immediately. Saved sessions remain available in /resume."}`, true),
+           );
+         },
+         () => ctx.waitForIdle(),
+@@ -628,12 +629,12 @@ export default function sharedContextBrowser(pi: ExtensionAPI): void {
+       const readiness = await readContextReadiness(context);
+       if (!readiness.routesConfigured || !readiness.storesReady) {
+         const initialContext = context;
+-        const overlayOptions = { anchor: "center", width: "95%", maxHeight: "95%", fullscreen: true, mouseTracking: true } as const;
++        const options = overlayOptions("95%", "95%", true);
+         const ready = await ctx.ui.custom<boolean>((tui, theme, _keybindings, done) => {
+           return new ContextOnboarding({
+             context: initialContext, readiness, theme,
+-            height: () => Math.max(1, Math.floor(tui.terminal.rows * 0.9)),
+-            viewport: () => ({ columns: tui.terminal.columns, rows: tui.terminal.rows }),
++            height: () => Math.max(1, Math.floor(viewport(tui).rows * 0.9)),
++            viewport: () => viewport(tui),
+             requestRender: () => tui.requestRender(),
+             done,
+             run: async (action, store) => {
+@@ -652,7 +653,7 @@ export default function sharedContextBrowser(pi: ExtensionAPI): void {
+               }
+             },
+           });
+-        }, { overlay: true, overlayOptions });
++        }, options);
+         if (!ready) return;
+       }
+       await openGraphContext(pi, ctx, context, run, tab);
+@@ -752,7 +753,7 @@ export default function sharedContextBrowser(pi: ExtensionAPI): void {
+           await ctx.ui.custom<void>((_tui, theme, _keybindings, done) => {
+             const modal = new ReportModal(report, theme, done);
+             return { render: (width: number) => modal.render(width), handleInput: (data: string) => modal.handleInput(data), invalidate: () => { } };
+-          }, { overlay: true, overlayOptions: { anchor: "center", width: "80%", maxHeight: "80%" } });
++          }, overlayOptions("80%", "80%"));
+           return;
+         }
+         if (subcommand === "init") {
+diff --git a/mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/modal.ts b/mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/modal.ts
+index 48faec3d..8aedfddd 100644
+--- a/mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/modal.ts
++++ b/mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/modal.ts
+@@ -1,6 +1,6 @@
+ import path from "node:path";
+ import type { Theme } from "@earendil-works/pi-coding-agent";
+-import { Input, fuzzyMatch, matchesKey, stripTerminalSequences, truncateToWidth, visibleWidth, type TuiMouseEvent, type TuiMouseEventResult } from "@earendil-works/pi-tui";
++import { ProjectFilter, matchesProject, matchesKey, stripTerminalSequences, truncateToWidth, visibleWidth, type TuiMouseEvent, type TuiMouseEventResult } from "./host";
+ import type { SharedAgentContext } from "../../skills/shared-context/scripts/shared-context/lib";
+ import { safeTerminalText } from "./terminal-text";
+ 
+@@ -43,7 +43,7 @@ export class SharedContextModal {
+   private projects = false;
+   private entries: ProjectEntry[] = [];
+   private filteredEntries: ProjectEntry[] = [];
+-  private projectFilter = new Input();
++  private projectFilter = new ProjectFilter();
+   private projectIndex = 0;
+   private projectOffset = 0;
+   private message = "";
+@@ -110,7 +110,7 @@ export class SharedContextModal {
+   private filterProjects(selectedId = this.filteredEntries[this.projectIndex]?.id ?? this.currentId): void {
+     const query = this.projectFilter.getValue();
+     this.filteredEntries = query
+-      ? this.entries.filter(entry => fuzzyMatch(query, entry.name).matches || fuzzyMatch(query, entry.identity).matches)
++      ? this.entries.filter(entry => matchesProject(query, entry.name) || matchesProject(query, entry.identity))
+       : this.entries;
+     this.projectIndex = Math.max(0, this.filteredEntries.findIndex(entry => entry.id === selectedId));
+     this.projectOffset = 0;
+diff --git a/mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/onboarding.ts b/mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/onboarding.ts
+index 08e51eba..b993e7ae 100644
+--- a/mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/onboarding.ts
++++ b/mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/onboarding.ts
+@@ -1,7 +1,7 @@
+ import { stat } from "node:fs/promises";
+ import path from "node:path";
+ import type { Theme } from "@earendil-works/pi-coding-agent";
+-import { matchesKey, truncateToWidth, visibleWidth, wrapTextWithAnsi, type TuiMouseEvent, type TuiMouseEventResult } from "@earendil-works/pi-tui";
++import { matchesKey, truncateToWidth, visibleWidth, wrapTextWithAnsi, type TuiMouseEvent, type TuiMouseEventResult } from "./host";
+ import type { RecordKind, Store } from "../../skills/shared-context/scripts/shared-context/lib";
+ import { ROUTE_MANIFEST_FILE } from "../../skills/shared-context/scripts/shared-context/lib";
+ import type { SharedAgentContext } from "../../skills/shared-context/scripts/shared-context/lib";
+diff --git a/mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/queues-modal.test.ts b/mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/queues-modal.test.ts
+index 296a9232..70f7175f 100644
+--- a/mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/queues-modal.test.ts
++++ b/mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/queues-modal.test.ts
+@@ -171,7 +171,7 @@ test("empty queues have recovery but no action menu and All uses 8", async () =>
+     expect(f.view()).toContain("No tickets in review");
+     expect(f.view()).toContain("Choose 8");
+     await f.key("a");
+-    expect(f.view()).not.toContain("Open a fresh chat");
++    expect(f.view()).not.toContain("Target:");
+     await f.key("8");
+     expect(f.view()).toContain("No tickets recorded");
+     expect(f.view()).not.toContain("Loading");
+diff --git a/mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/terminal-text.ts b/mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/terminal-text.ts
+index d4d96226..47cfed15 100644
+--- a/mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/terminal-text.ts
++++ b/mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context/terminal-text.ts
+@@ -1,4 +1,4 @@
+-import { stripTerminalSequences } from "@earendil-works/pi-tui";
++import { stripTerminalSequences } from "./host";
+ 
+ // Only trusted theme styling may emit terminal controls.
+ export function safeTerminalText(value: string, multiline = false): string {
+diff --git a/mise/conf.d/devtools-agent/bundles/agent-core/package.json b/mise/conf.d/devtools-agent/bundles/agent-core/package.json
+index db53f1b9..c486b840 100644
+--- a/mise/conf.d/devtools-agent/bundles/agent-core/package.json
++++ b/mise/conf.d/devtools-agent/bundles/agent-core/package.json
+@@ -34,6 +34,7 @@
+   },
+   "devDependencies": {
+     "@oh-my-pi/pi-coding-agent": "19.4.9",
++    "@oh-my-pi/pi-tui": "19.4.9",
+     "@types/bun": "latest",
+     "@types/turndown": "^5.0.6",
+     "mdast-util-from-markdown": "2.0.2",
+diff --git a/mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/references/model-runtime.md b/mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/references/model-runtime.md
+index f94b97ab..74c0d0b7 100644
+--- a/mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/references/model-runtime.md
++++ b/mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/references/model-runtime.md
+@@ -9,13 +9,14 @@ Use `scripts/runtime/live.ts` for live probes. Use `model-state.ts` for identity
+ 
+ ## Verified capabilities
+ 
+-Each row applies only to its exact version and channel. Other versions fail explicitly. A lifecycle observation is not a live delegation probe.
++Rows describe inspected version and channel pairs. OMP permits only the listed exact versions. Other adapters retain their existing minimum-version guards. A lifecycle observation is not a live delegation probe.
+ 
+ | Host | Version | Explicit selection | Caller capture | Native aliases | Worker observation | Fresh delegation probe |
+ | --- | --- | --- | --- | --- | --- | --- |
+ | OMP | 19.4.9 | Yes | Live extension | `ctx.models.resolve` | Own extension activation | Yes |
++| OMP | 19.7.0 | Yes | Live extension | `ctx.models.resolve` | Own extension activation | Yes |
+ | Pi | 0.83.0 | Yes | Live extension | Unsupported; exact provider/id only | Own extension activation | Yes |
+-| Claude Code | 2.1.294 | `--model` | SessionStart/PostModelSwitch | Unsupported without session-bound resolver | Own lifecycle activation; provider unavailable | Unsupported |
++| Claude Code | 2.1.294 | `--model` | SessionStart/PostModelSwitch | Unsupported without session-bound resolver | Own lifecycle activation; routed provider under opt-in | Lifecycle opt-in only |
+ | Codex | 0.72.0 | app-server model/modelProvider | Unsupported; no owned runtime producer | Unsupported | Unsupported; no activation handoff | Unsupported |
+ | Zot | 0.4.20 (0ef02f0), protocol 1 | `--provider`/`--model` | before_agent_start interception | Unsupported | Own subprocess/session activation | Unsupported at arbitrary tool boundaries |
+ 
+@@ -27,7 +28,7 @@ The extension publishes its actual agent, version, session and random activation
+ 
+ A Unix socket answers from the live host context. The probe cannot discover a caller from cwd, saved settings or inherited environment. Two activations use different state paths and sockets, even in one directory. Session switches remove the prior activation. Shutdown closes the socket and removes state. Abrupt exits may leave files; they cannot answer a live probe.
+ 
+-Workers publish their own state. Use `verifyWorker(caller, workerState, expectedWorker, selected)` to reject parent identity, session mismatch and model mismatch. The launch owner must establish `expectedWorker` from the fresh worker handshake, not from caller metadata. A missing provider fails exact provider verification. Claude therefore cannot prove an exact provider/model launch through these hooks.
++Workers publish their own state. Use `verifyWorker(caller, workerState, expectedWorker, selected)` to reject parent identity, session mismatch and model mismatch. The launch owner must establish `expectedWorker` from the fresh worker handshake, not from caller metadata. A missing provider fails exact provider verification. Claude requires the lifecycle opt-in and a known routed provider, as described below.
+ 
+ `ModelSession.onChange` reports selection revisions. `ModelSession.guard` rejects a changed revision. OMP and Pi emit `agent_model_selection_changed` on their event bus. OMP has no Pi `model_select` event. It consumes new explicit `model_change` entries through the public `ctx.sessionManager.getEntries()` journal before each live capture or probe. This preserves A→B→A changes between boundaries. It excludes fallback and prewalk entries, then samples the current model. The public journal snapshot requires a shallow array copy per capture; journal replay processes only new entries. Pi consumes its real `model_select` event. Pi re-emits `session_start` when sessions change; it has no OMP `session_switch` event.
+ 
+@@ -35,13 +36,13 @@ The launch gate below uses these primitives at startup and work boundaries. It p
+ 
+ ## Lifecycle channels and limits
+ 
+-Claude hooks consume `SessionStart.model`, `PostModelSwitch.to_model` and `SessionEnd.session_id`. They keep the requested alias outside the observed model. Claude does not expose a provider here. PostModelSwitch runs asynchronously and cannot prove a synchronous pre-tool selection. Subagent events share the parent session_id; these adapters reject them as worker evidence. Install the owned hooks through `hooks/hooks.json`. The hook checks `claude --version`, not user settings.
++Claude hooks consume `SessionStart.model`, `PostModelSwitch.to_model` and `SessionEnd.session_id`. They keep the requested alias outside the observed model. Claude does not expose a provider in these payloads; the lifecycle opt-in uses its own routing variables. PostModelSwitch runs asynchronously and cannot prove a synchronous pre-tool selection. Subagent events share the parent session_id; these adapters reject them as worker evidence. Install the owned hooks through `hooks/hooks.json`. The hook checks `claude --version`, not user settings.
+ 
+ Load Zot with `zot --ext <agent-core>/extensions/model-runtime/zot`. The subprocess checks hello_ack protocol/version, but ignores its unbound startup model. It observes only model-bearing before_agent_start interceptions and invalidates state on session boundaries. Zot reruns this interception after a model change. It does not expose a live synchronous model query between interceptions. Host interception failures can preserve the original prompt; they are not launch enforcement. Ticket 04 must fail when no verified probe exists.
+ 
+ Codex capture and worker observation are unsupported. The inspected app-server protocol exposes model/modelProvider in thread responses, but this bundle has no owned connection or activation handoff. Protocol fields alone do not prove the caller or worker identity. The runtime rejects Codex observations, including retained state from the former parser. The probe reports unsupported capture before it opens a socket. Explicit native selectors remain separate from capture. Generic native launch forwarding remains outside this ticket.
+ 
+-Lifecycle state expires after five seconds for consumers. Retaining a revision baseline across lifecycle hooks does not refresh its model. No adapter treats startup defaults or a global last-used model as current evidence.
++Lifecycle state expires after five seconds for ordinary consumers. The explicit lifecycle opt-in reads the activation's latest hook record until session end. Retaining a revision baseline across lifecycle hooks does not refresh its model. No adapter treats startup defaults or a global last-used model as current evidence.
+ 
+ ## Ownership and retained readers
+ 
+@@ -50,6 +51,7 @@ Muxer-subagents owns `agent-model-state/v1`, declared in `contracts.json`. The d
+ ## Primary sources
+ 
+ - **OMP 19.4.9:** [extension context, model facade and lifecycle declarations](https://github.com/can1357/oh-my-pi/blob/v19.4.9/packages/coding-agent/src/extensibility/extensions/types.ts), [live context getter](https://github.com/can1357/oh-my-pi/blob/v19.4.9/packages/coding-agent/src/extensibility/extensions/runner.ts).
++- **OMP 19.7.0:** [published package](https://www.npmjs.com/package/@oh-my-pi/pi-coding-agent/v/19.7.0), [public extension and model interfaces](https://github.com/can1357/oh-my-pi/blob/v19.7.0/packages/coding-agent/src/extensibility/extensions/types.ts), [rows and viewport interfaces](https://github.com/can1357/oh-my-pi/blob/v19.7.0/packages/coding-agent/src/extensibility/extensions/render-types.ts), [session journal](https://github.com/can1357/oh-my-pi/blob/v19.7.0/packages/coding-agent/src/session/session-manager.ts).
+ - **Pi 0.83.0:** [published package](https://www.npmjs.com/package/@earendil-works/pi-coding-agent/v/0.83.0). The inspected distribution exposes `dist/core/extensions/types.d.ts`, `runner.js`, `agent-session.js`, `model-registry.d.ts` and `session-manager.d.ts`.
+ - **Claude 2.1.294:** [release changelog](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#21294), [SessionStart and PostModelSwitch payloads](https://code.claude.com/docs/en/hooks), [model selection](https://code.claude.com/docs/en/model-config). The changelog introduces PreModelSwitch and PostModelSwitch in this exact installed version.
+ - **Codex rust-v0.72.0:** [app-server protocol](https://github.com/openai/codex/blob/rust-v0.72.0/codex-rs/app-server/README.md), [versioned response structures](https://github.com/openai/codex/blob/rust-v0.72.0/codex-rs/app-server-protocol/src/protocol/v2.rs). ThreadStartResponse and ThreadResumeResponse report model/model_provider; TurnStartResponse does not.
+@@ -79,7 +81,9 @@ Use the current context's exact caller identity. Resolve `expected` through its
+ 
+ Before allocation, the router probes the caller again and checks the expected native identity. Inheritance requires the same agent and caller model. Cross-agent explicit selection requires exact provider/model IDs. Pi requires exact IDs. OMP resolves native aliases through `ctx.models.resolve`.
+ 
+-Live verified workers currently require OMP 19.4.9 or Pi 0.83.0. Claude can run a verified launch only under lifecycle verification, described below. Codex and Zot fail before run or pane creation: their inspected channels cannot enforce synchronous work-boundary verification. Their native adapters retain supported model arguments, but this does not authorize verified work. Unknown host versions also fail. Omitting `selection` retains the generic session-only launch API; it does not inherit or verify a model. Phase callers must supply a selection.
++Verified OMP workers require 19.4.9 or 19.7.0. Verified Pi workers retain the existing minimum-version guard. Claude can run a verified launch only under lifecycle verification, described below. Codex and Zot fail before run or pane creation: their inspected channels cannot enforce synchronous work-boundary verification. Their native adapters retain supported model arguments, but this does not authorize verified work. Unknown host versions also fail. Omitting `selection` retains the generic session-only launch API; it does not inherit or verify a model. Phase callers must supply a selection.
++
++Selected launches preserve the caller's `XDG_RUNTIME_DIR`, including an empty value. This prevents a muxer daemon from choosing another live runtime namespace.
+ 
+ The selected launch passes only a bootstrap prompt to the agent. The extension reports its own fresh activation and blocks phase handoff until the parent probes that activation and releases it. A missing or broken extension never receives phase instructions. Startup mismatch retains both identities and requires recovery; it does not retry or substitute a model.
+ 
+diff --git a/mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/adapter-fixture.ts b/mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/adapter-fixture.ts
+index 232a17b4..3a30c02a 100644
+--- a/mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/adapter-fixture.ts
++++ b/mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/adapter-fixture.ts
+@@ -1,5 +1,5 @@
+ // Runs in a separate process so native package mocks cannot leak into any
+-// unrelated tests. Shapes follow OMP v19.4.9 and Pi v0.83.0 declarations.
++// unrelated tests. Shapes follow inspected OMP releases and Pi v0.83.0.
+ import { mock } from "bun:test";
+ import { strict as assert } from "node:assert";
+ import { mkdtempSync, rmSync } from "node:fs";
+@@ -7,9 +7,12 @@ import { tmpdir } from "node:os";
+ import { join } from "node:path";
+ import { probeRuntime } from "./live.ts";
+ import type { ModelState } from "./model-state.ts";
++import { EventEmitter } from "node:events";
++import { requestRuntimeProbe } from "./extension-probe";
+ const root = mkdtempSync(join(tmpdir(), "amr-adapter-"));
+ process.env.XDG_RUNTIME_DIR = root;
+-mock.module("@oh-my-pi/pi-coding-agent", () => ({ VERSION: "19.4.9" }));
++const ompVersion = process.argv[2] ?? "19.4.9";
++mock.module("@oh-my-pi/pi-coding-agent", () => ({ VERSION: ompVersion }));
+ mock.module("@earendil-works/pi-coding-agent", () => ({ VERSION: "0.83.0" }));
+ const { installOmpRuntime } = await import("../../../../extensions/model-runtime/omp.ts");
+ // Static imports would evaluate native VERSION before the host mocks exist.
+@@ -17,8 +20,12 @@ const { default: installPiRuntime } = await import("../../../../extensions/model
+ for (const agent of ["omp", "pi"] as const) {
+   const handlers = new Map<string, Array<(event: unknown, ctx: unknown) => unknown>>();
+   const changes: ModelState[] = [];
++  const bus = new EventEmitter();
+   const api = {
+-    events: { emit: (_name: string, state: ModelState) => changes.push(state) },
++    events: {
++      emit: (name: string, data: unknown) => { if (name === "agent_model_selection_changed") changes.push(data as ModelState); bus.emit(name, data); },
++      on: (name: string, handler: (data: unknown) => void) => { bus.on(name, handler); return () => { bus.off(name, handler); }; },
++    },
+     on: (name: string, handler: (event: unknown, ctx: unknown) => unknown) => {
+       handlers.set(name, [...(handlers.get(name) ?? []), handler]);
+     },
+@@ -26,7 +33,7 @@ for (const agent of ["omp", "pi"] as const) {
+   // The runtime packages are supplied by their hosts, not this test process.
+   if (agent === "omp") installOmpRuntime(api as never); else installPiRuntime(api as never);
+   let model = { provider: "openai", id: "gpt-5.1-codex" }, session = `${agent}-first`;
+-  const entries: Array<{ type: "model_change"; model: string; role: string }> = [];
++  const entries: Array<{ type: "model_change"; model: string; role: string; resolvedModelIsFallback?: boolean }> = [];
+   const ctx = {
+     get model() { return model; },
+     sessionManager: { getSessionId: () => session, getEntries: () => entries.slice() },
+@@ -45,6 +52,10 @@ for (const agent of ["omp", "pi"] as const) {
+   try {
+     await emit("session_start");
+     const first = changes.at(-1)!;
++    const captured = await requestRuntimeProbe(api.events, session);
++    assert.equal(first.version, agent === "omp" ? ompVersion : "0.83.0");
++    assert.equal(captured.instance, first.instance);
++    assert.deepEqual(captured.observed, first.observed);
+     model = { provider: "anthropic", id: "claude-sonnet-4-5" };
+     if (agent === "pi") await emit("model_select");
+     else await emit("tool_call");
+@@ -64,6 +75,7 @@ for (const agent of ["omp", "pi"] as const) {
+       entries.push({ type: "model_change", model: "anthropic/claude-sonnet-4-5", role: "temporary" });
+       entries.push({ type: "model_change", model: "openai/gpt-5.1-codex", role: "fallback" });
+       entries.push({ type: "model_change", model: "openai/gpt-5.1-codex", role: "prewalk" });
++      entries.push({ type: "model_change", model: "openai/gpt-5.1-codex", role: "default", resolvedModelIsFallback: true });
+       assert.equal((await probeRuntime({ owner: first })).state.revision, roundtrip.state.revision);
+     } else {
+       assert.equal(handlers.has("session_switch"), false);
+@@ -72,6 +84,8 @@ for (const agent of ["omp", "pi"] as const) {
+     session = `${agent}-second`;
+     await emit(agent === "omp" ? "session_switch" : "session_start");
+     const second = changes.at(-1)!;
++    await assert.rejects(requestRuntimeProbe(api.events, `${agent}-first`), /session changed/);
++    assert.equal((await requestRuntimeProbe(api.events, session)).instance, second.instance);
+     assert.notEqual(second.instance, first.instance);
+     await assert.rejects(probeRuntime({ owner: first }));
+     await emit("before_agent_start");
+@@ -79,4 +93,4 @@ for (const agent of ["omp", "pi"] as const) {
+   } finally { await emit("session_shutdown"); }
+ }
+ rmSync(root, { recursive: true, force: true });
+-console.log("OMP 19.4.9 and Pi 0.83.0 adapter fixture passed");
++console.log(`OMP ${ompVersion} and Pi 0.83.0 adapter fixture passed`);
+diff --git a/mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/extension-probe.ts b/mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/extension-probe.ts
+new file mode 100644
+index 00000000..4140ef1d
+--- /dev/null
++++ b/mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/extension-probe.ts
+@@ -0,0 +1,32 @@
++import type { ModelState } from "./model-state";
++
++interface ProbeRequest {
++  session: string;
++  resolve(state: ModelState): void;
++  reject(error: unknown): void;
++}
++interface EventBus {
++  emit(event: string, data: unknown): void;
++  on(event: string, handler: (data: unknown) => void): () => void;
++}
++
++export function serveRuntimeProbe(events: EventBus, capture: () => Promise<ModelState>): void {
++  events.on("agent_model_runtime_probe", data => {
++    const request = data as ProbeRequest;
++    void capture().then(state => {
++      if (state.session !== request.session) throw new Error("Runtime probe session changed");
++      request.resolve(state);
++    }).catch(request.reject);
++  });
++}
++
++export function requestRuntimeProbe(events: Pick<EventBus, "emit">, session: string): Promise<ModelState> {
++  const { promise, resolve, reject } = Promise.withResolvers<ModelState>();
++  const timer = setTimeout(() => reject(new Error("Live model capture is unavailable for this entrypoint")), 2000);
++  events.emit("agent_model_runtime_probe", {
++    session,
++    resolve: (state: ModelState) => { clearTimeout(timer); resolve(state); },
++    reject: (error: unknown) => { clearTimeout(timer); reject(error); },
++  } satisfies ProbeRequest);
++  return promise;
++}
+diff --git a/mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/model-state.ts b/mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/model-state.ts
+index 05b7a4c2..f63927d4 100644
+--- a/mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/model-state.ts
++++ b/mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/model-state.ts
+@@ -27,9 +27,8 @@ export interface Capabilities {
+   lifecycleProbe: boolean;
+   scope: string;
+ }
+-// Oldest verified host version per agent. Newer versions pass: hosts update
+-// themselves, and an exact pin breaks the SessionStart hook on each update.
+-const minimumVersions: Record<Agent, string> = { omp: "19.4.9", pi: "0.83.0", claude: "2.1.294", codex: "0.72.0", zot: "0.4.20" };
++// OMP uses inspected exact releases. Other hosts retain their verified version floor.
++const minimumVersions: Record<Exclude<Agent, "omp">, string> = { pi: "0.83.0", claude: "2.1.294", codex: "0.72.0", zot: "0.4.20" };
+ 
+ function versionCore(version: string): number[] | undefined {
+   const match = /^(\d+)\.(\d+)\.(\d+)(?:-[0-9A-Za-z.-]+)?$/.exec(version);
+@@ -37,6 +36,7 @@ function versionCore(version: string): number[] | undefined {
+ }
+ 
+ function isVerifiedVersion(agent: Agent, version: string): boolean {
++  if (agent === "omp") return version === "19.4.9" || version === "19.7.0";
+   const actual = versionCore(version);
+   const minimum = versionCore(minimumVersions[agent])!;
+   if (!actual) return false;
+diff --git a/mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/omp-context.ts b/mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/omp-context.ts
+index 1600916c..fdf79924 100644
+--- a/mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/omp-context.ts
++++ b/mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/omp-context.ts
+@@ -1,4 +1,4 @@
+-// OMP 19.4.9 has no model-select hook. Its public session journal retains
++// The inspected OMP versions have no model-select hook. Their public journal retains
+ // explicit selections, including roundtrips between tool boundaries.
+ import type { ExtensionContext } from "@oh-my-pi/pi-coding-agent";
+ import type { LiveContext } from "./live.ts";
+diff --git a/mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/runtime.test.ts b/mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/runtime.test.ts
+index 85b71306..21a24fcb 100644
+--- a/mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/runtime.test.ts
++++ b/mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/runtime.test.ts
+@@ -15,16 +15,19 @@ const temp = (): string => mkdtempSync(join(tmpdir(), "amr-"));
+ const ownerOf = (state: ModelState) => ({ agent: state.agent, version: state.version, session: state.session, instance: state.instance });
+ 
+ describe("session-bound runtime", () => {
+-  test("rejects older or malformed versions, accepts newer, and distinguishes scoped capabilities", () => {
++  test("enforces inspected OMP versions and the existing version floors for other channels", () => {
+     for (const [agent, version] of [["omp", "19.4.9"], ["pi", "0.83.0"], ["claude", "2.1.294"], ["codex", "0.72.0"], ["zot", "0.4.20"]] as const) {
+       expect(capabilities(agent, version).explicitSelection).toBe(true);
+-      expect(capabilities(agent, "999.0.0").explicitSelection).toBe(true);
++      if (agent === "omp") expect(() => capabilities(agent, "999.0.0")).toThrow("Unverified");
++      else expect(capabilities(agent, "999.0.0").explicitSelection).toBe(true);
+       expect(() => capabilities(agent, "0.0.1")).toThrow("Unverified");
+       expect(() => capabilities(agent, "latest")).toThrow("Unverified");
+     }
+     expect(capabilities("claude", "2.1.348").explicitSelection).toBe(true);
+     expect(() => capabilities("claude", "2.1.293")).toThrow("Unverified");
+     expect(capabilities("omp", "19.4.9").nativeAliasResolution).toBe(true);
++    expect(capabilities("omp", "19.7.0").nativeAliasResolution).toBe(true);
++    for (const version of ["19.4.10", "19.6.0", "20.0.0"]) expect(() => capabilities("omp", version)).toThrow("Unverified");
+     expect(capabilities("pi", "0.83.0").nativeAliasResolution).toBe(false);
+     expect(() => new LiveRuntime("codex", "0.72.0")).toThrow("unsupported");
+     expect(() => new LiveRuntime("claude", "2.1.294")).toThrow("unsupported");
+@@ -228,11 +231,11 @@ describe("version-scoped native channels", () => {
+       expect(frames.at(-1).type).toBe("shutdown_ack");
+     } finally { rmSync(root, { recursive: true, force: true }); }
+   });
+-  test("OMP and Pi use their distinct native extension APIs", async () => {
+-    const child = Bun.spawn([process.execPath, join(import.meta.dir, "adapter-fixture.ts")], { stdout: "pipe", stderr: "pipe" });
++  test.each(["19.4.9", "19.7.0"])("OMP %s and Pi use their distinct native extension APIs", async version => {
++    const child = Bun.spawn([process.execPath, join(import.meta.dir, "adapter-fixture.ts"), version], { stdout: "pipe", stderr: "pipe" });
+     const stdout = await new Response(child.stdout).text();
+     const stderr = await new Response(child.stderr).text();
+     expect(await child.exited, stderr).toBe(0);
+-    expect(stdout).toContain("OMP 19.4.9 and Pi 0.83.0 adapter fixture passed");
++    expect(stdout).toContain(`OMP ${version} and Pi 0.83.0 adapter fixture passed`);
+   });
+ });
+diff --git a/mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/worker-fixture.ts b/mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/worker-fixture.ts
+index c3794135..05a024f0 100644
+--- a/mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/worker-fixture.ts
++++ b/mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/runtime/worker-fixture.ts
+@@ -1,14 +1,22 @@
+ // Subprocess native-API fixture. This is not provider-backed runtime evidence.
+ import { mock } from "bun:test";
+ import { randomUUID } from "node:crypto";
++import { EventEmitter } from "node:events";
+ import { watch } from "node:fs";
+ import { publishFixture } from "./fixture-output.ts";
+ import { readFile } from "node:fs/promises";
+ const agent = process.env.FIXTURE_AGENT ?? "omp";
+-mock.module("@oh-my-pi/pi-coding-agent", () => ({ VERSION: "19.4.9" }));
++mock.module("@oh-my-pi/pi-coding-agent", () => ({ VERSION: process.env.FIXTURE_OMP_VERSION ?? "19.4.9" }));
+ mock.module("@earendil-works/pi-coding-agent", () => ({ VERSION: "0.83.0" }));
+ const handlers = new Map<string, Array<(event: unknown, ctx: unknown) => Promise<unknown>>>();
+-const api = { events: { emit() {} }, on(name: string, handler: (event: unknown, ctx: unknown) => Promise<unknown>) { handlers.set(name, [...(handlers.get(name) ?? []), handler]); } };
++const bus = new EventEmitter();
++const api = {
++  events: {
++    emit: (name: string, data: unknown) => { bus.emit(name, data); },
++    on: (name: string, handler: (data: unknown) => void) => { bus.on(name, handler); return () => { bus.off(name, handler); }; },
++  },
++  on(name: string, handler: (event: unknown, ctx: unknown) => Promise<unknown>) { handlers.set(name, [...(handlers.get(name) ?? []), handler]); },
++};
+ const argv = process.argv.slice(2);
+ let model = { provider: argv[argv.indexOf("--provider") + 1], id: argv[argv.indexOf("--model") + 1] };
+ if (model.id === "@native") model = { provider: "provider's id", id: "model with 'quotes'" };
+diff --git a/mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/selection-launch.test.ts b/mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/selection-launch.test.ts
+index 09ea4b41..e9be4ebb 100644
+--- a/mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/selection-launch.test.ts
++++ b/mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/selection-launch.test.ts
+@@ -5,8 +5,8 @@ import { tmpdir } from "node:os";
+ import { join } from "node:path";
+ import { spawnAgent } from "./spawn.ts";
+ import { agents } from "./modules/index.ts";
+-import { LiveRuntime } from "./runtime/live.ts";
+-import { type LaunchSelection, readCheck, readSelection } from "./runtime/selection.ts";
++import { LiveRuntime, probeRuntime } from "./runtime/live.ts";
++import { type LaunchSelection, readCheck, readSelection, saveCheck } from "./runtime/selection.ts";
+ import { readRun, removeRun } from "./signals.ts";
+ import { readRunEvidence } from "./evidence.ts";
+ import { publishFixture } from "./runtime/fixture-output.ts";
+@@ -19,7 +19,7 @@ appendFileSync(root + "/calls", JSON.stringify({ name, args }) + "\\n");
+ function launch(argv, environment = {}) {
+   // Keep the fixture PATH; login-shell behavior has separate launcher tests.
+   if (argv[0] === "sh" && argv[1] === "-lc") argv[1] = "-c";
+-  const child = Bun.spawn(argv, { env: { ...process.env, ...environment }, stdout: "ignore", stderr: "ignore", stdin: "ignore" });
++  const child = Bun.spawn(argv, { env: { ...process.env, ...(process.env.FIXTURE_DAEMON_RUNTIME_DIR ? { XDG_RUNTIME_DIR: process.env.FIXTURE_DAEMON_RUNTIME_DIR } : {}), ...environment }, stdout: "ignore", stderr: "ignore", stdin: "ignore" });
+   child.unref();
+ }
+ if (name === "herdr") {
+@@ -75,14 +75,15 @@ afterEach(async () => {
+   Object.assign(process.env, saved);
+   rmSync(root, { recursive: true, force: true });
+ });
+-for (const muxer of ["herdr", "herdr-app", "tern", "tmux", "zellij"] as const) for (const agent of ["omp", "pi"] as const) {
+-  test(`native API fixture observes ${agent} child argv and startup on ${muxer}`, async () => {
++for (const muxer of ["herdr", "herdr-app", "tern", "tmux", "zellij"] as const) for (const [agent, version] of [["omp", "19.4.9"], ["omp", "19.7.0"], ["pi", "0.83.0"]] as const) {
++  test(`native API fixture observes ${agent} ${version} child argv and startup on ${muxer}`, async () => {
+     process.env.FIXTURE_AGENT = agent;
+-    const chosen = agent === "omp" ? selection : { ...selection, native: model, workerVersion: "0.83.0" };
++    process.env.FIXTURE_OMP_VERSION = version;
++    const chosen = { ...selection, ...(agent === "pi" ? { native: model } : {}), workerVersion: version };
+     const result = await spawnAgent({ muxer, agent, prompt: "Implement the unique authorized fixture operation", cwd: root, depth: 1, resultSchema: "fixture/v1", selection: chosen });
+     expect((await readSelection(result.runId))?.selection).toEqual(chosen);
+     const startup = await readCheck(result.runId, "startup");
+-    expect(startup).toMatchObject({ status: "accepted", state: { observed: model, agent } });
++    expect(startup).toMatchObject({ status: "accepted", state: { observed: model, agent, version } });
+     expect(startup!.state!.instance).not.toBe(selection.caller.instance);
+     expect(await readCheck(result.runId, "released")).toMatchObject({ status: "accepted" });
+     const args = JSON.parse(await file(join(root, "worker.argv")));
+@@ -104,6 +105,39 @@ for (const muxer of ["herdr", "herdr-app", "tern", "tmux", "zellij"] as const) f
+     expect(readFileSync(result.selectionEvidence!, "utf8")).toBe(before);
+   });
+ }
++for (const muxer of ["herdr", "herdr-app", "tern", "tmux", "zellij"] as const) for (const namespace of ["absent", "empty"] as const) {
++  test(`verified ${muxer} launch preserves ${namespace} caller runtime namespace over the daemon`, async () => {
++    await caller.close();
++    if (namespace === "absent") delete process.env.XDG_RUNTIME_DIR;
++    else process.env.XDG_RUNTIME_DIR = "";
++    process.env.FIXTURE_DAEMON_RUNTIME_DIR = join(root, "daemon-runtime");
++    caller = new LiveRuntime("omp", "19.4.9");
++    const state = await caller.refresh({ session: () => "home-state-caller", model: () => model, resolve: () => model });
++    const chosen = { ...selection, caller: { agent: state.agent, version: state.version, session: state.session, instance: state.instance } };
++    try {
++      const result = await spawnAgent({ muxer, agent: "omp", prompt: "Authorized cross-namespace operation", cwd: root, depth: 1, resultSchema: "fixture/v1", selection: chosen });
++      const released = await readCheck(result.runId, "released");
++      expect(released).toMatchObject({ status: "accepted", state: { observed: model } });
++      const observed = await probeRuntime({ owner: released!.state! });
++      expect(observed.state.observed).toEqual(model);
++      expect(observed.state.instance).not.toBe(chosen.caller.instance);
++      expect(await file(join(root, "worker.handoff"))).toContain("Authorized cross-namespace operation");
++      expect(await file(join(root, "worker.mutations"))).toBe("1");
++    } finally {
++      if (existsSync(join(root, "worker.argv")) && !existsSync(join(root, "worker.stopped"))) {
++        const [runId] = await readdir(join(root, "state/muxer-subagents/runs"));
++        const released = await readCheck(runId!, "released");
++        if (released?.status === "accepted") {
++          await file(join(root, "worker.effect"));
++          publishFixture(join(root, "command"), "stop");
++        } else if (!released) {
++          await saveCheck({ schemaVersion: "muxer-model-check/v1", runId: runId!, stage: "released", status: "recovery_required", reason: "Fixture cleanup after failed live child verification" });
++        }
++        await file(join(root, "worker.stopped"));
++      }
++    }
++  });
++}
+ test("OMP host identity matches the verified worker activation", async () => {
+   process.env.FIXTURE_HOST_RUNTIME = "1";
+   const result = await spawnAgent({ muxer: "tern", agent: "omp", prompt: "phase work", cwd: root, depth: 1, resultSchema: "fixture/v1", selection });
+@@ -147,7 +181,7 @@ test("startup mismatch retains expected and observed identities without phase ef
+ });
+ test("malformed, absent runtime, unsupported and cross-agent inherited selections allocate nothing", async () => {
+   const opts = { muxer: "tmux" as const, agent: "omp" as const, prompt: "phase", cwd: root, depth: 1, resultSchema: "fixture/v1" };
+-  for (const bad of [{ ...selection, unexpected: true }, { ...selection, caller: { ...selection.caller, instance: "missing" } }, { ...selection, expected: { ...model, model: "not-native" } }]) {
++  for (const bad of [{ ...selection, unexpected: true }, { ...selection, workerVersion: "19.6.0" }, { ...selection, caller: { ...selection.caller, instance: "missing" } }, { ...selection, expected: { ...model, model: "not-native" } }]) {
+     await expect(spawnAgent({ ...opts, selection: bad as LaunchSelection })).rejects.toThrow();
+   }
+   for (const [agent, version] of [["claude", "2.1.294"], ["codex", "0.72.0"], ["zot", "0.4.20"]] as const) {
+diff --git a/mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/spawn.ts b/mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/spawn.ts
+index 17ac1017..cc513e8b 100644
+--- a/mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/spawn.ts
++++ b/mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/spawn.ts
+@@ -109,7 +109,8 @@ export async function spawnAgent(options: SpawnOptions): Promise<SpawnResult> {
+       MUXER_SUBAGENT_RUN_ID: run.runId,
+       MUXER_SUBAGENT_ROLE: "child",
+       ...(parentRunId ? { MUXER_SUBAGENT_PARENT_RUN_ID: parentRunId } : {}),
+-      ...(selected && process.env.XDG_RUNTIME_DIR ? { XDG_RUNTIME_DIR: process.env.XDG_RUNTIME_DIR } : {}),
++      // Empty selects the caller's home-state namespace, not the muxer daemon's runtime directory.
++      ...(selected ? { XDG_RUNTIME_DIR: process.env.XDG_RUNTIME_DIR ?? "" } : {}),
+     };
+     // Native-state muxers retain the prompt until the reported turn ends.
+     // Shell-launch muxers remove it when the process exits.
+diff --git a/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/dispatch.md b/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/dispatch.md
+index 0137c83a..e8aa95a9 100644
+--- a/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/dispatch.md
++++ b/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/dispatch.md
+@@ -20,6 +20,8 @@ Use this boundary for `start`, `review`, `fix`, `submit`, and `finish`. Resolve
+ 
+ `launch` inspects again, resolves policy once from the designated context, probes the caller under the policy verification opt-in, and retains one immutable launch-policy snapshot. It binds a unique `authorized_operation_id` to the durable start, then invokes the verified muxer launcher with the same effective selection and instructions. Defaults precede phase instructions. Standard requirements retain priority over both. There is no unverified launch or model fallback. Lifecycle verification is a weaker, recorded check that applies only to an agent that the policy opts in, as described in [Phase policy](configuration.md#model-verification).
+ 
++For an explorer action, read canonical tickets, workflow state, routes, and policy from the surviving main checkout identified by Worktrunk. Verify its real Git common directory against the initiating checkout. A source-checkout explorer must not use source-branch tracker or policy copies. If this context is unavailable or ambiguous, block preparation. Keep the initiating chat as coordinator. Preserve its active model and exact runtime identity. Write the confirmed policy object to a unique temporary JSON file. Pass it as `--confirmation <file>` to `dispatch.ts launch`. The launch checks current canonical routes, policy bytes, phase selection, caller activation, and selection revision before writing a start or creating a worker. A mismatch requires fresh explorer confirmation; do not omit or rewrite the confirmed object. Host-chat creation alone does not launch a phase worker.
++
+ Every launch allocates a new run and process/session. `start`, `review`, `fix`, and `submit` use the source worktree. `finish` uses the surviving context checkout. Source identity remains the recorded source, not execution cwd. Save the returned `muxer-spawn/v2` context, result target, run, operation, and selection evidence. If launch fails after allocation, inspect its retained run before retrying. Never send another phase into that pane.
+ 
+ ## Initial start preparation
+diff --git a/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/playbooks/goal.md b/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/playbooks/goal.md
+index 86ba787d..1e61a5d4 100644
+--- a/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/playbooks/goal.md
++++ b/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/playbooks/goal.md
+@@ -1,6 +1,6 @@
+ # Playbook: goal
+ 
+-Resolve an initiative or explicit ticket collection into a scoped OMP goal. Supply the interview and execution instructions directly. Keep this session as coordinator.
++Resolve an initiative or explicit ticket collection into a scoped OMP goal. Supply the interview and execution instructions directly. Keep this session as coordinator. Keep the initiating caller's active model; do not open a replacement entry session with a startup default. Probe the live caller immediately before every phase dispatch. Resolve phase policy in the designated context checkout, not the source worktree.
+ 
+ ## Invocation and boundary
+ 
+@@ -67,7 +67,7 @@ Use the resolved per-ticket commands, working directories, manual checks, and ev
+ 
+ After goal activation and approval, initialize or resume the durable coordinator journal under `references/receipts.md`. Re-resolve physical paths after worktree changes. Use the ticket skill for tracker operations, Worktrunk for worktrees, and `muxer-subagents` for independent sessions.
+ 
+-Execute one ticket at a time within this run through the installed phase playbooks and [Phase dispatch](../dispatch.md). Start, review, fix, submit, and finish each receive a distinct fresh authorized worker. Keep tasks, preparation, scheduling, reservations, and token accounting in this caller. Count the actual mutating attempts, including failed launches. Direct finish does not require submit. Other initiatives may run concurrently; do not impose a global initiative lock. Follow [Goal recovery and scheduling](../goal-recovery.md). Before every dispatch, rerun cross-initiative coordination and reconcile active sessions, reservations, ownership, readiness, shared interfaces/resources, and direct blockers. Recover approved existing workflows before new starts. Start only ready, unclaimed tickets with completed direct blockers. Observe active agents instead of launching duplicates.
++Execute one ticket at a time within this run through the installed phase playbooks and [Phase dispatch](../dispatch.md). Start, review, fix, submit, and finish each receive a distinct fresh authorized worker. Keep tasks, preparation, scheduling, reservations, and token accounting in this caller. Count the actual mutating attempts, including failed launches. Pass the journal run ID as `goal_run_id` and the consumed reservation reference as `goal_dispatch_ref` in each phase-start context. Retain those identities in the worker result and parent completion. Policy confirmation does not grant a new reservation, reset accounting, or replace approval. Direct finish does not require submit. Other initiatives may run concurrently; do not impose a global initiative lock. Follow [Goal recovery and scheduling](../goal-recovery.md). Before every dispatch, rerun cross-initiative coordination and reconcile active sessions, reservations, ownership, readiness, shared interfaces/resources, and direct blockers. Recover approved existing workflows before new starts. Start only ready, unclaimed tickets with completed direct blockers. Observe active agents instead of launching duplicates.
+ 
+ Inspect the proposed ticket's owners, ownership, source observations, and receipt references before every dispatch, even without a goal reservation. Observe a live linked-checkout owner and reconcile uncertain ownership through the muxer contract. Keep unverified reconciliation observations distinct from fully validated completion; never release a dispatch from envelope validity alone.
+ 
+diff --git a/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/dispatch.ts b/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/dispatch.ts
+index 7ea545df..a62fdc9f 100755
+--- a/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/dispatch.ts
++++ b/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/dispatch.ts
+@@ -31,9 +31,10 @@ const launchCmd = new Crust("launch").flags({
+   muxer: { type: "string", required: true },
+   agent: { type: "string", required: true },
+   "worker-version": { type: "string", required: true },
++  confirmation: { type: "string" },
+ }).run(async ({ flags }) => report(async () => {
+   if (!["tern", "herdr-app", "herdr", "tmux", "zellij"].includes(flags.muxer) || !["omp", "pi", "claude", "codex", "zot"].includes(flags.agent)) throw new Error("Unsupported muxer or agent");
+-  return launchPhase({ repository: flags.repository, context: await Bun.file(flags["phase-context"]).json(), outcome: await Bun.file(flags.input).json(), handoff: await Bun.file(flags.handoff).text(), caller: runtime(flags.caller), muxer: flags.muxer as SpawnMuxer, agent: flags.agent as SpawnAgent, workerVersion: flags["worker-version"] });
++  return launchPhase({ repository: flags.repository, context: await Bun.file(flags["phase-context"]).json(), outcome: await Bun.file(flags.input).json(), handoff: await Bun.file(flags.handoff).text(), caller: runtime(flags.caller), muxer: flags.muxer as SpawnMuxer, agent: flags.agent as SpawnAgent, workerVersion: flags["worker-version"], ...(flags.confirmation ? { confirmation: await Bun.file(flags.confirmation).json() } : {}) });
+ }));
+ const workerCmd = new Crust("worker").flags({
+   repository: { type: "string", required: true }, id: { type: "string", required: true }, start: { type: "string", required: true }, phase: { type: "string", required: true }, runtime: { type: "string", required: true },
+diff --git a/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/entrypoint-checks.fixture.ts b/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/entrypoint-checks.fixture.ts
+new file mode 100644
+index 00000000..d9a7d837
+--- /dev/null
++++ b/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/entrypoint-checks.fixture.ts
+@@ -0,0 +1,121 @@
++import assert from "node:assert/strict";
++import { EventEmitter } from "node:events";
++import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
++import { join } from "node:path";
++import type { ExtensionAPI, ExtensionCommandContext } from "@earendil-works/pi-coding-agent";
++import { launchExplorerSession } from "../../../../../agent-core/extensions/pi-shared-context/actions";
++import { serveRuntimeProbe } from "../../../../../agent-core/skills/muxer-subagents/scripts/runtime/extension-probe";
++import { LiveRuntime, probeRuntime } from "../../../../../agent-core/skills/muxer-subagents/scripts/runtime/live";
++import { createRun } from "../../../../../agent-core/skills/muxer-subagents/scripts/signals";
++import { preflightSelection, releaseWorker, saveCheck, saveSelection } from "../../../../../agent-core/skills/muxer-subagents/scripts/runtime/selection";
++import { resolveSharedContext } from "../../../../../agent-core/skills/shared-context/scripts/shared-context/lib";
++import { prepareReview } from "../../../../../matt-pocock/skills/code-review/scripts/prepare-review";
++import { execute, type LaunchOptions } from "./phase-dispatch";
++import { preparePhaseConfirmation } from "./entrypoint-policy";
++import { confirmSessionRequest, prepareSessionRequest, sessionRequestKey } from "./session-preparation";
++import type { SessionRequest } from "./session-actions";
++import type { PolicyPhase } from "./policy";
++import type { TicketWorkflow, WorkflowReceipt } from "./model";
++
++export async function checkExplorerEntry(options: LaunchOptions): Promise<void> {
++  const phase = options.context.phase as PolicyPhase;
++  const state = (await probeRuntime({ owner: options.caller })).state;
++  const sourceRecord = options.context.source;
++  assert.ok(sourceRecord && typeof sourceRecord === "object" && "worktree" in sourceRecord);
++  const source = String(sourceRecord.worktree);
++  await mkdir(join(source, "docs/agents"), { recursive: true });
++  await mkdir(join(source, "tracker/tickets"), { recursive: true });
++  await writeFile(join(source, "docs/agents/worktree.toml"), 'schemaVersion = "worktree-config/v1"\n[defaults]\nmodel = {model = "stale-source-model", provider = "fixture"}\n');
++  const canonicalTicket = await readFile(join(options.repository, "tracker/tickets/T-1.md"), "utf8");
++  await writeFile(join(source, "tracker/tickets/T-1.md"), canonicalTicket.replace("Canonical fixture requirement.", "Stale source requirement."));
++  const context = await resolveSharedContext(execute, source);
++  assert.ok(context && !context.error);
++  const ticket = { id: "T-1", ref: "tracker/tickets/T-1.md", title: "Fixture", backend: "local-markdown", status: "claimed", blockedBy: [], body: "Canonical fixture requirement." };
++  const receipt = (id: string, kind: string, verdict?: string): WorkflowReceipt => ({
++    id, ref: `events/${id}.yaml`, workflowId: ticket.id, phase: kind, status: "completed", createdAt: new Date().toISOString(),
++    sourceCommit: "commit", sourceTree: "tree", outputs: [], fields: {}, body: "", ...(verdict ? { verdict } : {}),
++  });
++  const receipts = phase === "start" ? [] : [receipt("implemented", "implementation")];
++  if (["fix", "submit", "finish"].includes(phase)) receipts.push(receipt("independent-review", "review", phase === "fix" ? "FAILURE" : "SUCCESS"));
++  const workflow: TicketWorkflow = {
++    ticketId: ticket.id, receipts, sourceCommit: "commit", sourceTree: "tree",
++    inspection: { historyValid: true, ownership: "inactive", source: { state: "available", dirty: false }, worktrees: [], commits: [],
++      artifacts: receipts.filter(row => row.verdict).map(row => ({ receiptId: row.id, ref: "artifacts/reviews/independent.md", state: "readable", matchesSource: true })) },
++  };
++  const prepare = async () => {
++    const confirmation = await preparePhaseConfirmation(context, execute, phase, state);
++    assert.equal(confirmation.repository, options.repository);
++    assert.equal(confirmation.config.root, options.repository);
++    assert.notEqual(confirmation.policy.selection?.model, "stale-source-model");
++    const request: SessionRequest = { action: phase, target: { kind: "ticket", ticket }, snapshot: { tickets: [ticket], initiatives: [], backend: "local-markdown" }, workflow, prompt: "", confirmation };
++    return { request, key: sessionRequestKey(context, request) };
++  };
++  if (phase === "start") {
++    const stale = { ...ticket, body: "Stale source requirement." };
++    const refreshed = await prepareSessionRequest(context, execute, {
++      action: "start", target: { kind: "ticket", ticket: stale }, snapshot: { tickets: [stale], initiatives: [], backend: "local-markdown" }, prompt: "",
++    }, async () => (await probeRuntime({ owner: options.caller })).state);
++    assert.ok(refreshed.request.target.kind === "ticket" && refreshed.request.target.ticket.body.includes("Canonical fixture requirement."));
++    assert.equal(refreshed.request.confirmation?.repository, options.repository);
++    const path = join(options.repository, "docs/agents/worktree.toml");
++    const original = await readFile(path, "utf8");
++    let confirmations = 0, invalidations = 0;
++    const result = await confirmSessionRequest(prepare, async () => {
++      confirmations++;
++      if (confirmations === 1) await writeFile(path, original.replace("Default instruction.", "Changed instruction."));
++      return confirmations === 1;
++    }, async () => {}, () => { invalidations++; });
++    assert.equal(result, undefined);
++    assert.equal(confirmations, 2); assert.equal(invalidations, 1);
++    await writeFile(path, original);
++  }
++  const { request } = await prepare();
++  const events = new EventEmitter();
++  serveRuntimeProbe({ emit: (name, value) => { events.emit(name, value); }, on: (name, handler) => { events.on(name, handler); return () => { events.off(name, handler); }; } }, async () => (await probeRuntime({ owner: options.caller })).state);
++  const messages: string[] = [];
++  const pi = { events, exec: (command: string, args: string[], extra: { cwd?: string }) => execute(command, args, extra.cwd),
++    getCommands: () => [{ name: "skill:worktree" }], sendUserMessage: (text: string) => { messages.push(text); },
++  } as unknown as ExtensionAPI;
++  const ctx = { sessionManager: { getSessionId: () => options.caller.session }, newSession: () => { throw new Error("A phase action must preserve the initiating coordinator and model"); } } as unknown as ExtensionCommandContext;
++  await assert.rejects(launchExplorerSession(pi, ctx, { ...request, confirmation: undefined }), /policy-bound confirmation/);
++  await assert.rejects(launchExplorerSession(pi, ctx, { ...request, confirmation: { ...request.confirmation!, routes: { changed: true } } }), /confirm again/);
++  assert.equal(messages.length, 0);
++  assert.equal(await launchExplorerSession(pi, ctx, request), true);
++  assert.equal(messages.length, 1);
++  assert.ok(messages[0]!.startsWith(`/skill:worktree ${phase} "${ticket.ref}"`));
++  assert.ok(messages[0]!.includes("--confirmation"));
++  assert.equal((await probeRuntime({ owner: options.caller })).state.observed.model, "caller-model");
++  options.confirmation = JSON.parse(JSON.stringify(request.confirmation));
++  options.handoff += `\n${messages[0]}`;
++  await rm(join(source, "docs"), { recursive: true });
++  await rm(join(source, "tracker"), { recursive: true });
++}
++
++export async function checkNestedReview(repository: string, worker: LiveRuntime, local = false): Promise<void> {
++  const previousDepth = process.env.MUXER_SUBAGENT_DEPTH;
++  process.env.MUXER_SUBAGENT_DEPTH = "1";
++  const selected = await prepareReview(repository, worker.owner(), local, execute);
++  assert.equal(selected.expected.model, "review-model");
++  const sessions = new Set<string>();
++  for (const axis of ["Standards", "Spec"]) {
++    const run = await createRun("tern", "omp", { cwd: repository });
++    const checked = await preflightSelection(selected, "omp");
++    const record = { schemaVersion: "muxer-selection/v1" as const, runId: run.runId, agent: "omp" as const, ...checked };
++    await saveSelection(record);
++    const reviewer = new LiveRuntime("omp", "19.4.9");
++    try {
++      const state = await reviewer.refresh({ session: () => `review-${axis}`, model: () => selected.expected, resolve: () => selected.expected });
++      await saveCheck({ schemaVersion: "muxer-model-check/v1", runId: run.runId, stage: "startup", status: "accepted", state });
++      const released = await releaseWorker(record);
++      assert.equal(released.state!.observed.model, "review-model");
++      assert.notEqual(released.state!.session, worker.owner().session);
++      sessions.add(released.state!.session);
++    } finally { await reviewer.close(); }
++  }
++  assert.equal(sessions.size, 2);
++  process.env.MUXER_SUBAGENT_DEPTH = "2";
++  await assert.rejects(prepareReview(repository, worker.owner(), false, execute), /unsupported at this session depth/);
++  process.env.MUXER_SUBAGENT_DEPTH = "1";
++  await assert.rejects(prepareReview(repository, { ...worker.owner(), instance: "unreleased-activation" }, false, execute), /exact released worker activation/);
++  if (previousDepth === undefined) delete process.env.MUXER_SUBAGENT_DEPTH; else process.env.MUXER_SUBAGENT_DEPTH = previousDepth;
++}
+diff --git a/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/entrypoint-policy.ts b/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/entrypoint-policy.ts
+new file mode 100644
+index 00000000..1e51c1d6
+--- /dev/null
++++ b/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/entrypoint-policy.ts
+@@ -0,0 +1,63 @@
++import { isDeepStrictEqual } from "node:util";
++import { realpath } from "node:fs/promises";
++import { isAbsolute } from "node:path";
++import type { Exec, SharedAgentContext } from "../../../../../agent-core/skills/shared-context/scripts/shared-context/lib";
++import { resolveSharedContext } from "../../../../../agent-core/skills/shared-context/scripts/shared-context/lib";
++import { probeRuntime } from "../../../../../agent-core/skills/muxer-subagents/scripts/runtime/live";
++import type { ModelState, SessionIdentity } from "../../../../../agent-core/skills/muxer-subagents/scripts/runtime/model-state";
++import { inspectPolicy, type PolicyInspection, type PolicyPhase, type ResolvedPhasePolicy } from "./policy";
++
++export interface PhaseConfirmation {
++  repository: string;
++  routes: unknown;
++  config: PolicyInspection["config"];
++  policy: ResolvedPhasePolicy;
++  caller: SessionIdentity;
++  revision: number;
++  model: ModelState["observed"];
++}
++
++export function phaseConfirmation(context: SharedAgentContext, policy: PolicyInspection, phase: PolicyPhase, state: ModelState): PhaseConfirmation {
++  const { agent, version, session, instance } = state;
++  return {
++    repository: context.repositoryRoot,
++    routes: { alignmentRoot: context.alignmentRoot, routes: context.routes, layout: context.layout ?? null, candidateSharedRoot: context.candidateSharedRoot ?? null },
++    config: policy.config,
++    policy: policy.phases.find(row => row.phase === phase)!,
++    caller: { agent, version, session, instance }, revision: state.revision, model: state.observed,
++  };
++}
++export async function resolveCoordinatorContext(context: SharedAgentContext, exec: Exec): Promise<SharedAgentContext> {
++  const inventory = await exec("wt", ["-C", context.repositoryRoot, "--config-set", "list.full=false", "--config-set", "list.summary=false", "list", "--format=json", "--branches"], context.repositoryRoot);
++  if (inventory.code) throw new Error("Cannot resolve the surviving context checkout: " + inventory.stdout);
++  const value = JSON.parse(inventory.stdout);
++  if (value?.schema !== 2 || !Array.isArray(value.items)) throw new Error("Unsupported Worktrunk context inventory");
++  const candidates = value.items.filter((row: { worktree?: { main?: boolean; path?: string } }) => row.worktree?.main === true);
++  const repository = candidates.length === 1 ? candidates[0].worktree.path : undefined;
++  if (typeof repository !== "string" || !isAbsolute(repository)) throw new Error("No unique surviving main context checkout. Open the designated context checkout explicitly.");
++  const current = await resolveSharedContext(exec, repository);
++  if (!current || current.error || current.slug !== context.slug || current.canonicalOrigin !== context.canonicalOrigin) throw new Error("The surviving context checkout has a different project identity");
++  const common = await Promise.all([context.repositoryRoot, current.repositoryRoot].map(async path => {
++    const result = await exec("git", ["-C", path, "rev-parse", "--path-format=absolute", "--git-common-dir"], path);
++    if (result.code) throw new Error("Cannot verify context checkout Git identity: " + result.stdout);
++    return realpath(result.stdout.trim());
++  }));
++  if (common[0] !== common[1]) throw new Error("Context checkout belongs to a different Git repository");
++  return current;
++}
++
++export async function preparePhaseConfirmation(context: SharedAgentContext, exec: Exec, phase: PolicyPhase, state: ModelState): Promise<PhaseConfirmation> {
++  context = await resolveCoordinatorContext(context, exec);
++  const live = await probeRuntime({ owner: state, expectedRevision: state.revision });
++  const policy = await inspectPolicy(context.repositoryRoot, state.agent, exec, {
++    model: live.state.observed.model, ...(live.state.observed.provider ? { provider: live.state.observed.provider } : {}),
++  });
++  return phaseConfirmation(context, policy, phase, live.state);
++}
++
++export async function validatePhaseConfirmation(confirmed: PhaseConfirmation, repository: string, policy: PolicyInspection, phase: PolicyPhase, state: ModelState, exec: Exec): Promise<void> {
++  const context = await resolveSharedContext(exec, repository);
++  if (!context || context.error || !isDeepStrictEqual(confirmed, phaseConfirmation(context, policy, phase, state))) {
++    throw new Error("Explorer policy, routes or model selection changed. Reopen the explorer and confirm again.");
++  }
++}
+diff --git a/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/phase-dispatch.fixture.ts b/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/phase-dispatch.fixture.ts
+index f91ad8fb..1f13e3f7 100644
+--- a/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/phase-dispatch.fixture.ts
++++ b/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/phase-dispatch.fixture.ts
+@@ -6,8 +6,8 @@ import { join } from "node:path";
+ import { pathToFileURL } from "node:url";
+ import { acceptPhase, authorizeWorker, execute, launchPhase, validateHandoff, type Fields, type HandoffServices, type LaunchOptions, type LaunchServices } from "./phase-dispatch";
+ import { generateReceipt } from "./phase-context";
+-import { inspectPhaseEvidence } from "./phase-evidence";
+-import { parsePolicy, POLICY_PHASES, resolvePhasePolicy, type PolicyPhase } from "./policy";
++import { artifactMetadata, inspectPhaseEvidence } from "./phase-evidence";
++import { inspectPolicy, POLICY_PHASES, type PolicyPhase } from "./policy";
+ import { recoveryDecision } from "./recovery";
+ import { LiveRuntime, probeRuntime } from "../../../../../agent-core/skills/muxer-subagents/scripts/runtime/live";
+ import { preflightSelection, releaseWorker, saveCheck, saveSelection, selectionPath } from "../../../../../agent-core/skills/muxer-subagents/scripts/runtime/selection";
+@@ -15,6 +15,7 @@ import { createRun, readRun, updateRunTarget } from "../../../../../agent-core/s
+ import { deliverResult, parseDeliveryContext } from "../../../../../agent-core/skills/result-delivery/scripts/delivery";
+ import type { ResourceObservation } from "../../../../../agent-core/skills/muxer-subagents/scripts/resources";
+ import { checkStartPreparation } from "./start-preparation.fixture";
++import { checkExplorerEntry, checkNestedReview } from "./entrypoint-checks.fixture";
+ 
+ // Isolated subprocess: runtime sockets and child-role variables never leak into another test file.
+ const directory = await mkdtemp(join(tmpdir(), "phase-dispatch-"));
+@@ -37,13 +38,20 @@ try {
+   assert.equal(seed.exitCode, 0, new TextDecoder().decode(seed.stderr));
+   const commit = new TextDecoder().decode(seed.stdout).trim();
+   await git("update-ref", "refs/heads/feature", commit);
+-  const commonGit = join(directory, "common.git");
++  const commonGit = join(repository, ".git");
+   await rename(join(source, ".git"), commonGit);
+   await writeFile(join(source, ".git"), `gitdir: ${commonGit}\n`);
+   // Publication is separate from execution for launch tests. Generation uses the actual fixture Git checkout.
++  await git("remote", "add", "origin", `https://github.com/fixture/entrypoints-${randomUUID()}.git`);
++  await mkdir(join(repository, "docs/agents"), { recursive: true });
++  await writeFile(join(repository, "docs/agents/worktree.toml"), 'schemaVersion = "worktree-config/v1"\n[defaults]\nmodel = "small"\ninstructions = "Default instruction."\n[aliases.small]\nomp = {model = "@selected"}\n[phases.review]\nmodel = {model = "review-model", provider = "fixture"}\ninstructions = "Review instruction."\n[phases.finish]\nmodel = "inherit"\n');
++  await writeFile(join(repository, "docs/agents/issue-tracker.md"), "---\nbackend: local-markdown\n---\n");
++  await mkdir(join(repository, "tracker/tickets"), { recursive: true });
++  await writeFile(join(repository, "tracker/tickets/T-1.md"), "---\nschemaVersion: tracker-ticket/v2\nid: T-1\ntitle: Fixture\ntype: enhancement\ntriage: ready-for-agent\nwork_status: claimed\nblocked_by: []\n---\n\nCanonical fixture requirement.\n");
+   const workflow = { store: "shared", root: directory, path: join(directory, "workflows/T-1"), ref: "workflows/T-1" };
+   await mkdir(join(workflow.path, "events"), { recursive: true });
+   await mkdir(join(workflow.path, "artifacts/snapshots"), { recursive: true });
++  await mkdir(join(workflow.path, "artifacts/reviews"), { recursive: true });
+   const callerModel = { provider: "fixture", model: "caller-model" };
+   await caller.refresh({ session: () => "caller", model: () => callerModel, resolve: selection => ({ provider: selection.provider ?? "fixture", model: selection.model === "@selected" ? "selected-model" : selection.model }) });
+   const ticket = { id: "T-1", backend: "local-markdown" as const, ref: "tracker/tickets/T-1.md", title: "Fixture", status: "claimed", blockedBy: [], body: "" };
+@@ -53,10 +61,17 @@ try {
+   const inspect: LaunchServices["inspect"] = async () => ({
+     schemaVersion: "worktree-inspection/v1", ticket, blockers: [],
+     decision: { action: phase, mode, label: "Fixture", reason: "Fixture", requiredApproval: false, inputs: [] },
+-    workflow: { ticketId: ticket.id, receipts: [...events].reverse().map(fields => ({ id: String(fields.receipt_id), ref: `events/${fields.receipt_id}.yaml`, workflowId: ticket.id, workspacePath: source, sourceBranch: "feature", baseBranch: "main", body: "", phase: String(fields.phase), status: String(fields.status), sourceCommit: commit, sourceTree: tree, createdAt: String(fields.created_at), outputs: [], fields: tamper ? { ...fields, status: "forged" } : fields })), inspection: { historyValid: (await inspectPhaseEvidence(events.map(fields => ({ ref: String(fields.receipt_id), fields })), workflow, source, execute)).length === 0, ownership: "inactive", source: { state: "available", path: source, branch: observedBranch, commit: observedCommit, tree, dirty }, worktrees: [], commits: [], artifacts: [] } },
++    workflow: {
++      ticketId: ticket.id, receipts: [...events].reverse().map(fields => ({ id: String(fields.receipt_id), ref: `events/${fields.receipt_id}.yaml`, workflowId: ticket.id, workspacePath: source, sourceBranch: "feature", baseBranch: "main", body: "", phase: String(fields.phase), status: String(fields.status), sourceCommit: commit, sourceTree: tree, createdAt: String(fields.created_at), outputs: [], fields: tamper ? { ...fields, status: "forged" } : fields })), inspection: {
++        historyValid: (await inspectPhaseEvidence(events.map(fields => ({ ref: String(fields.receipt_id), fields })), workflow, source, execute)).length === 0, ownership: "inactive", source: { state: "available", path: source, branch: observedBranch, commit: observedCommit, tree, dirty }, worktrees: [], commits: [],
++        artifacts: await Promise.all(events.filter(fields => fields.phase === "review" && fields.event === "phase-result" && fields.status === "completed").map(async fields => {
++          const ref = String((fields.outputs as Fields[]).find(row => row.kind === "review")!.ref);
++          return { receiptId: String(fields.receipt_id), ref, state: "readable" as const, matchesSource: (await readFile(join(directory, ref), "utf8")).includes(String(fields.source_commit)) };
++        })),
++      }
++    },
+   });
+   let policyReads = 0, spawnCalls = 0;
+-  const policy = parsePolicy('schemaVersion = "worktree-config/v1"\n[defaults]\nmodel = "small"\ninstructions = "Default instruction."\n[aliases.small]\nomp = {model = "@selected"}\n[phases.review]\ninstructions = "Review instruction."\n[phases.finish]\nmodel = "inherit"\n');
+   const canonicalTicket = { id: ticket.id, ref: ticket.ref, backend: ticket.backend };
+   const common = { schemaVersion: "worktree-receipt/v4", workflow_id: "T-1", repository: source, worktree: source, workspace_path: source, source_branch: "feature", base_branch: "main", source_commit: commit, source_tree: tree, ticket: canonicalTicket, ticket_ref: ticket.ref, workflow: { store: workflow.store, root: workflow.root, ref: workflow.ref }, muxer: "tern", agent: "omp", pane_id: "parent", session_id: "caller", inputs: [], outputs: [] };
+   async function persist(context: Fields, outcome: Fields): Promise<Fields> {
+@@ -68,7 +83,7 @@ try {
+   }
+   const services: LaunchServices = {
+     inspect, probe: probeRuntime, preflight: preflightSelection, target: async () => workflow,
+-    policy: async (_repository, agent, _execute, model) => { policyReads++; return { config: { ref: "docs/agents/worktree.toml", root: directory, path: join(directory, "worktree.toml"), store: "repository", present: true, sha256: "a".repeat(64) }, phases: POLICY_PHASES.map(phase => resolvePhasePolicy(policy, phase, agent, model)), verification: {} }; },
++    policy: async (repository, agent, execute, model) => { policyReads++; return inspectPolicy(repository, agent, execute, model); },
+     write: async (_repository, context, outcome) => {
+       const start: Fields = { ...common, ...context, ...outcome, ticket: canonicalTicket, schemaVersion: "worktree-receipt/v4", receipt_id: context.receipt_id, phase: context.phase, event: "phase-start", parent_receipt: context.parent_receipt, source_commit: commit, source_tree: tree, source_branch: "feature", created_at: new Date().toISOString() };
+       delete start.source; delete start.session; delete start.receipt_schema;
+@@ -82,7 +97,7 @@ try {
+       assert.ok(options.prompt.includes("Canonical fixture requirement."));
+       assert.ok(options.prompt.includes("Default instruction."));
+       assert.ok(options.prompt.endsWith("Do not remove the source unless finish explicitly authorizes it."));
+-      assert.equal(options.selection?.native.model, phase === "finish" ? "caller-model" : "@selected");
++      assert.equal(options.selection?.native.model, phase === "finish" ? "caller-model" : phase === "review" ? "review-model" : "@selected");
+       assert.ok(phase !== "review" || options.prompt.includes("Default instruction.\n\nReview instruction."));
+       const run = await createRun(options.muxer, options.agent, { cwd: options.cwd, operationId: options.operationId });
+       await updateRunTarget(run.runId, `pane-${spawnCalls}`);
+@@ -92,7 +107,7 @@ try {
+       const worker = new LiveRuntime("omp", "19.4.9"); workers.push(worker);
+       const model = options.selection!.expected;
+       const session = `worker-${randomUUID()}`;
+-      const state = await worker.refresh({ session: () => session, model: () => model, resolve: () => model });
++      const state = await worker.refresh({ session: () => session, model: () => model, resolve: selection => ({ provider: selection.provider ?? "fixture", model: selection.model === "@selected" ? "selected-model" : selection.model }) });
+       await saveCheck({ schemaVersion: "muxer-model-check/v1", runId: run.runId, stage: "startup", status: "accepted", state });
+       await releaseWorker(record);
+       const contextFile = join(directory, `${run.runId}.context.json`), target = join(directory, `${run.runId}.result.json`);
+@@ -103,7 +118,7 @@ try {
+   };
+   const runIds = new Set<string>(), sessionIds = new Set<string>();
+   let last: Fields | undefined;
+-  const cases = [...POLICY_PHASES.map(phase => ({ phase, status: "blocked" })), { phase: "start" as const, status: "failed" }, { phase: "fix" as const, status: "failed" }, { phase: "start" as const, status: "completed" }];
++  const cases = [...POLICY_PHASES.map(phase => ({ phase, status: "blocked" })), { phase: "start" as const, status: "failed" }, { phase: "fix" as const, status: "failed" }, { phase: "start" as const, status: "completed" }, { phase: "review" as const, status: "completed" }];
+   for (const [index, scenario] of cases.entries()) {
+     phase = scenario.phase;
+     const label = `${phase}-${scenario.status}`;
+@@ -115,6 +130,18 @@ try {
+     mode = "reconcile";
+     await assert.rejects(launchPhase(options, services), /Inspect before dispatch/);
+     mode = "begin";
++    await checkExplorerEntry(options);
++    const staleConfirmation = { ...options.confirmation!, config: { ...options.confirmation!.config, sha256: "0".repeat(64) } };
++    const beforeRejectedLaunch = spawnCalls;
++    await assert.rejects(launchPhase({ ...options, confirmation: staleConfirmation }, services), /confirm again/);
++    assert.equal(spawnCalls, beforeRejectedLaunch);
++    if (index === 0) {
++      callerModel.model = "changed-model";
++      await assert.rejects(launchPhase(options, services), /confirm again/);
++      callerModel.model = "caller-model";
++      await assert.rejects(launchPhase(options, services), /confirm again/);
++      await checkExplorerEntry(options);
++    }
+     const readsBefore = policyReads;
+     const launched = await launchPhase(options, services);
+     runIds.add(launched.runId);
+@@ -138,15 +165,15 @@ try {
+       const run = await readRun(launched.runId);
+       assert.equal(run.manifest.cwd, repository);
+       // Authorization's publication argument must match that execution cwd and Git repository.
+-      await rm(repository, { recursive: true });
+-      await mkdir(repository);
+-      await writeFile(join(repository, ".git"), `gitdir: ${commonGit}\n`);
++      assert.equal((await execute("git", ["-C", repository, "rev-parse", "HEAD"])).stdout.trim(), commit);
+     }
+     const releasedBytes = await readFile(selectionPath(launched.runId, "released"));
+     if (index === 0) await Bun.sleep(5_100);
+     const authorized = await authorizeWorker(phase === "finish" ? repository : source, ticket.id, String(context.receipt_id), phase, worker.owner(), { target: async () => workflow });
+     const retained = (authorized.outcome as Fields).worker_model_ref as string;
+     assert.deepEqual(await readFile(join(directory, retained)), releasedBytes);
++    if (phase === "review") await checkNestedReview(repository, worker);
++    if (phase === "start" && index === 0) await checkNestedReview(repository, worker, true);
+     if (phase === "finish") {
+       await rename(source, source + "-preserved");
+       try {
+@@ -161,6 +188,18 @@ try {
+     const start = events.find(event => event.receipt_id === context.receipt_id)!;
+     outcome.status = scenario.status;
+     if (scenario.status === "completed") outcome.validation_results = [{ argv: ["fixture-check"], cwd: source, exit_code: 0, source_commit: commit, source_tree: tree }];
++    if (phase === "review" && scenario.status === "completed") {
++      const body = Buffer.from(`Reviewed commit: ${commit}\n\n## Standards\nNo findings.\n\n## Spec\nNo findings.\n`);
++      const name = `review-${resultContext.receipt_id}.md`;
++      await writeFile(join(workflow.path, "artifacts/reviews", name), body, { flag: "wx" });
++      outcome.outputs = [{ ...artifactMetadata(`${workflow.ref}/artifacts/reviews/${name}`, body), kind: "review", media_type: "text/markdown" }];
++      outcome.verdict = "SUCCESS";
++      outcome.findings = [];
++      outcome.review_base_commit = commit;
++      outcome.changed_scope = [];
++      outcome.affected_contracts = ["worktree-delegated-phase/v1"];
++      outcome.integration_checks = [{ argv: ["fixture-check"] }];
++    }
+     if (partial) { await writeFile(join(source, "partial.txt"), label); dirty = true; }
+     const result: Fields = { ...await generateReceipt(resultContext, outcome, source, workflow, start, execute, { runId: launched.runId, operationId: launched.operationId }), created_at: new Date().toISOString() };
+     await writeFile(join(workflow.path, "events", `${result.receipt_id}.yaml`), Bun.YAML.stringify(result), { flag: "wx" }); events.push(result);
+@@ -180,6 +219,7 @@ try {
+     delete process.env.RESULT_DELIVERY_CONTEXT; delete process.env.MUXER_SUBAGENT_ROLE; delete process.env.MUXER_SUBAGENT_RUN_ID;
+     const resources: ResourceObservation = { schemaVersion: "muxer-resources/v2", runId: launched.runId, observedAt: new Date().toISOString(), shutdown: "pending", processes: [{ pid: 12345, bootId: randomUUID(), startTicks: "42", command: "fixture worker", state: "running" }] };
+     const handoff: HandoffServices = { inspect, target: async () => workflow, resources: async () => resources, write: async (_repository, context, outcome) => persist(context, outcome) };
++    assert.deepEqual(await inspectPhaseEvidence(events.map(fields => ({ ref: String(fields.receipt_id), fields })), workflow, source, execute), []);
+     tamper = true;
+     await assert.rejects(validateHandoff(source, launched.deliveryContext, handoff), /differs from its authoritative/);
+     tamper = false;
+diff --git a/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/phase-dispatch.ts b/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/phase-dispatch.ts
+index 129470ae..c720423b 100644
+--- a/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/phase-dispatch.ts
++++ b/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/phase-dispatch.ts
+@@ -22,6 +22,7 @@ import { validateReceipt } from "./receipt-validation";
+ import { retainLaunchPolicy } from "./capture-policy";
+ import { receiptEvent, type RecoveryDecision } from "./recovery";
+ import type { TicketWorkflow } from "./model";
++import { validatePhaseConfirmation, type PhaseConfirmation } from "./entrypoint-policy";
+ 
+ export type Fields = Record<string, unknown>;
+ function object(value: unknown): Fields {
+@@ -71,6 +72,7 @@ export interface LaunchOptions {
+   muxer: SpawnMuxer;
+   agent: SpawnAgent;
+   workerVersion: string;
++  confirmation?: PhaseConfirmation;
+ }
+ 
+ // The seam replaces only process creation in focused tests. Policy and authorization stay in this owner.
+@@ -119,8 +121,10 @@ export async function prepareStart(options: PreparationOptions, services: Prepar
+   if (base.code || tree.code || source.commit !== base.stdout.trim() || source.tree !== tree.stdout.trim()) throw new Error("Initial source must pin the selected base commit and tree");
+   const workflow = await services.target(repository, text(context.workflow_id));
+   const name = `start-preparation-${context.receipt_id}.json`;
+-  const bytes = Buffer.from(JSON.stringify({ schemaVersion: "worktree-start-preparation/v1", repository: await realpath(repository), caller,
+-    workflow_id: context.workflow_id, receipt_id: context.receipt_id, ticket, source, session, captured_at: new Date().toISOString() }) + "\n");
++  const bytes = Buffer.from(JSON.stringify({
++    schemaVersion: "worktree-start-preparation/v1", repository: await realpath(repository), caller,
++    workflow_id: context.workflow_id, receipt_id: context.receipt_id, ticket, source, session, captured_at: new Date().toISOString()
++  }) + "\n");
+   await mkdir(join(text(workflow.path), "artifacts/snapshots"), { recursive: true });
+   if (!await publishImmutableFile(join(await realpath(text(workflow.path)), "artifacts/snapshots", name), bytes.toString())) throw new Error("Initial preparation already exists");
+   return artifactMetadata(`${workflow.ref}/artifacts/snapshots/${name}`, bytes) as unknown as Fields;
+@@ -179,6 +183,7 @@ export async function launchPhase(options: LaunchOptions, services = launchServi
+   const row = policy.phases.find(row => row.phase === phase)!;
+   const observed = caller.state.observed;
+   const selected = row.requested === "inherit" ? { ...row, selection: { model: observed.model, ...(observed.provider ? { provider: observed.provider } : {}) }, runtime_identity_required: false } : row;
++  if (options.confirmation) await validatePhaseConfirmation(options.confirmation, repository, { ...policy, phases: policy.phases.map(item => item === row ? selected : item) }, phase, caller.state, execute);
+   if (!selected.selection) throw new Error("Phase model selection is unresolved");
+   const resolved = await services.probe({ owner: options.caller, ...(options.agent === options.caller.agent ? { selection: selected.selection } : {}), expectedRevision: caller.state.revision, lifecycle: verification.caller === "lifecycle" });
+   const expected = options.agent === options.caller.agent ? resolved.resolved : { model: selected.selection.model, provider: selected.selection.provider ?? null };
+diff --git a/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/session-actions.test.ts b/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/session-actions.test.ts
+index 5a879eeb..80dee00c 100644
+--- a/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/session-actions.test.ts
++++ b/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/session-actions.test.ts
+@@ -91,12 +91,15 @@ describe("worktree recovery actions", () => {
+ 
+ });
+ 
+-test("worktree handoffs contain only the action and canonical reference, regardless of workflow size", () => {
++test("worktree handoffs keep canonical selection and dispatcher requirements, regardless of workflow size", () => {
+   const state = workflow([receipt(1, "implementation", { body: "Private workflow data".repeat(15000) })]);
+   state.inspection!.worktrees = [{ path: "/worktrees/GH-42", marker: "Large inspection data".repeat(15000) }];
+   for (const action of ["start", "review", "fix", "finish", "submit"] as const) {
+     const handoff = buildSessionPrompt({ ...request(action, state), prompt: "" });
+-    expect(handoff).toBe(`/skill:worktree ${action} ${JSON.stringify(ticket.ref)}`);
++    expect(handoff).toStartWith(`/skill:worktree ${action} ${JSON.stringify(ticket.ref)}`);
++    expect(handoff).toContain("fresh authorized worker through dispatch.ts launch");
++    expect(handoff).not.toContain("Private workflow data");
++    expect(handoff).not.toContain("Large inspection data");
+   }
+ });
+ 
+diff --git a/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/session-actions.ts b/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/session-actions.ts
+index 9d2d62d6..70a38315 100644
+--- a/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/session-actions.ts
++++ b/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/session-actions.ts
+@@ -3,6 +3,7 @@ import { recordKind } from "../../../../../matt-pocock/skills/reading-and-writin
+ import type { InitiativeRecord, TicketRecord, TrackerSnapshot } from "../../../../../matt-pocock/skills/reading-and-writing-tickets/scripts/model";
+ import type { TicketWorkflow } from "./model";
+ import { recoveryDecision, type WorktreeAction } from "./recovery";
++import type { PhaseConfirmation } from "./entrypoint-policy";
+ 
+ export type SessionTarget =
+   | { kind: "initiative"; initiative: InitiativeRecord }
+@@ -23,6 +24,7 @@ export interface SessionRequest {
+   snapshot: TrackerSnapshot;
+   workflow?: TicketWorkflow;
+   prompt: string;
++  confirmation?: PhaseConfirmation;
+ }
+ 
+ const initiativeActions: readonly SessionActionChoice[] = [
+@@ -75,7 +77,9 @@ export function buildSessionPrompt(request: SessionRequest): string {
+   const record = target.kind === "ticket" ? target.ticket : target.initiative;
+   if (action === "ask-matt" && !request.prompt.trim()) throw new Error("Ask Matt requires a typed prompt.");
+   const command = `/skill:${skillName(action)} ${isWorktreeAction(action) ? `${action} ` : ""}${quoteData(record.ref)}`;
+-  return request.prompt.trim() ? `${command}\n\nUser request: ${quoteData(request.prompt)}` : command;
++  const prompt = request.prompt.trim() ? `${command}\n\nUser request: ${quoteData(request.prompt)}` : command;
++  if (!isWorktreeAction(action)) return prompt;
++  return `${prompt}\n\nKeep this chat as the coordinator. Creating a chat is not a phase-worker launch. Read the worktree phase playbook and dispatch.md. Preserve canonical ticket, approval, source, and goal reservation gates. Launch a fresh authorized worker through dispatch.ts launch; never implement the phase in this chat.\n${request.confirmation ? `Explorer confirmation (data): ${quoteData(request.confirmation)}\nWrite this exact object to a unique temporary JSON file. Pass its path as --confirmation to dispatch.ts launch. If validation fails, reopen the explorer and obtain fresh confirmation. Do not omit the confirmation or replace its values.` : ""}`;
+ }
+ 
+ function skillName(action: SessionAction): string {
+@@ -83,7 +87,7 @@ function skillName(action: SessionAction): string {
+   return isWorktreeAction(action) ? "worktree" : action;
+ }
+ 
+-function isWorktreeAction(action: SessionAction): action is WorktreeAction {
++export function isWorktreeAction(action: SessionAction): action is WorktreeAction {
+   return ["start", "review", "fix", "finish", "submit"].includes(action);
+ }
+ 
+diff --git a/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/session-preparation.ts b/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/session-preparation.ts
+index ef7326bb..943493fc 100644
+--- a/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/session-preparation.ts
++++ b/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/session-preparation.ts
+@@ -4,7 +4,9 @@ import { dirname } from "node:path";
+ import { resolveSharedContext } from "../../../../../agent-core/skills/shared-context/scripts/shared-context/lib";
+ import { loadExplorerAdrs, loadExplorerSnapshot, loadTicketWorkflow } from "./workflow";
+ import type { Exec, SharedAgentContext } from "../../../../../agent-core/skills/shared-context/scripts/shared-context/lib";
+-import type { SessionRequest } from "./session-actions";
++import { isWorktreeAction, type SessionRequest } from "./session-actions";
++import { preparePhaseConfirmation, resolveCoordinatorContext } from "./entrypoint-policy";
++import type { ModelState } from "../../../../../agent-core/skills/muxer-subagents/scripts/runtime/model-state";
+ import type { TrackerSnapshot } from "../../../../../matt-pocock/skills/reading-and-writing-tickets/scripts/model";
+ 
+ export interface PreparedSessionRequest {
+@@ -13,9 +15,10 @@ export interface PreparedSessionRequest {
+ }
+ 
+ /** Re-read routes, record content, blockers and (only for transitions) live workflow observations. */
+-export async function prepareSessionRequest(context: SharedAgentContext, exec: Exec, request: SessionRequest): Promise<PreparedSessionRequest> {
+-  const current = await resolveSharedContext(exec, context.repositoryRoot, context.candidateSharedRoot ? dirname(context.candidateSharedRoot) : undefined);
+-  if (!current || current.error) throw new Error(current?.error ?? "The selected project context is unavailable.");
++export async function prepareSessionRequest(context: SharedAgentContext, exec: Exec, request: SessionRequest, capture?: () => Promise<ModelState>): Promise<PreparedSessionRequest> {
++  const project = await resolveSharedContext(exec, context.repositoryRoot, context.candidateSharedRoot ? dirname(context.candidateSharedRoot) : undefined);
++  if (!project || project.error) throw new Error(project?.error ?? "The selected project context is unavailable.");
++  const current = isWorktreeAction(request.action) ? await resolveCoordinatorContext(project, exec) : project;
+   if (current.slug !== context.slug || current.canonicalOrigin !== context.canonicalOrigin) throw new Error("The selected project identity changed. Reload the explorer.");
+   if (current.checkoutAvailable === false) throw new Error("No usable checkout. Open this project from a checkout to run actions.");
+   let refreshed: SessionRequest;
+@@ -49,7 +52,12 @@ export async function prepareSessionRequest(context: SharedAgentContext, exec: E
+       refreshed = { ...request, target: { kind: "initiative", initiative }, snapshot, workflow: undefined };
+     }
+   }
+-  const verifiedContext = await resolveSharedContext(exec, context.repositoryRoot, context.candidateSharedRoot ? dirname(context.candidateSharedRoot) : undefined);
++  if (isWorktreeAction(refreshed.action)) {
++    if (!capture) throw new Error("Phase actions require live caller model capture");
++    refreshed.confirmation = await preparePhaseConfirmation(current, exec, refreshed.action, await capture());
++  }
++  const observedContext = await resolveSharedContext(exec, context.repositoryRoot, context.candidateSharedRoot ? dirname(context.candidateSharedRoot) : undefined);
++  const verifiedContext = observedContext && isWorktreeAction(refreshed.action) ? await resolveCoordinatorContext(observedContext, exec) : observedContext;
+   const key = sessionRequestKey(current, refreshed);
+   if (!verifiedContext || verifiedContext.error || sessionRequestKey(verifiedContext, refreshed) !== key) throw new Error("Project routes changed while preparing the action. Reload the explorer.");
+   return { request: refreshed, key };
+@@ -68,6 +76,7 @@ export function sessionRequestKey(context: SharedAgentContext, request: SessionR
+     },
+     action: request.action, prompt: request.prompt, target: request.target,
+     backend: request.snapshot.backend, tickets: inputs,
++    confirmation: request.confirmation,
+     workflow: ["start", "review", "fix", "finish", "submit"].includes(request.action) ? request.workflow : undefined,
+   }))).digest("hex");
+ }
+diff --git a/mise/conf.d/devtools-agent/bundles/matt-pocock/.claude-plugin/plugin.json b/mise/conf.d/devtools-agent/bundles/matt-pocock/.claude-plugin/plugin.json
+index 79f152a5..5671be40 100644
+--- a/mise/conf.d/devtools-agent/bundles/matt-pocock/.claude-plugin/plugin.json
++++ b/mise/conf.d/devtools-agent/bundles/matt-pocock/.claude-plugin/plugin.json
+@@ -1,5 +1,5 @@
+ {
+   "name": "matt-pocock",
+   "description": "Matt Pocock engineering workflow skills",
+-  "version": "0.1.41"
++  "version": "0.1.42"
+ }
+diff --git a/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/code-review/SKILL.md b/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/code-review/SKILL.md
+index bbc1c65d..778cd47d 100644
+--- a/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/code-review/SKILL.md
++++ b/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/code-review/SKILL.md
+@@ -27,10 +27,7 @@ Before resolving workflow artifacts, follow
+ `docs/` and `specs/`, and Git history remain repository-root relative.
+ `docs/agents/`, `tracker/`, and `workflows/` use the active alignment root.
+ 
+-The issue tracker should have been provided to you. Run
+-`/setup-matt-pocock-skills` if `docs/agents/issue-tracker.md` is missing. Use
+-`/reading-and-writing-tickets` for ticket reads, issue-reference resolution,
+-tracker paths, and review comments.
++Use `reading-and-writing-tickets` for ticket reads, issue-reference resolution, tracker paths, and review comments. If required tracker configuration is missing, report the missing path. Do not create setup scaffolding.
+ 
+ ## Process
+ 
+@@ -78,7 +75,17 @@ Each smell reads *what it is* → *how to fix*; match it against the diff:
+ 
+ ### 4. Spawn both sub-agents in parallel
+ 
+-Send a single message with two `Agent` tool calls. Use the `general-purpose` subagent for both.
++Use the verified `muxer-subagents` launch path for both axes. Read its model-runtime reference and resolved muxer and agent contracts first.
++
++Before launch, probe the caller's exact live runtime identity. In a released worker, read the accepted release for `sessionMetadata().runId` through `runtime/selection.ts`. Use only its agent, version, session, and instance. Probe that activation at the released revision. A generic runtime tag can name a different activation.
++
++Run this skill's absolute `scripts/prepare-review.ts` with `--repository <designated-context-checkout> --runtime '<exact-live-owner-json>' --output <unique-selection-file>`. For implementation-local review, also pass `--local`. An independent review worker inherits its already verified review model. Local and standalone review resolve review policy from the designated context checkout. Neither uses agent startup defaults.
++
++Pass that selection file explicitly as `--selection-file` to both `muxer-subagents` router launches. Allocate two fresh reviewers, Standards and Spec, with separate caller-approved report targets. Keep each report as prose in the caller's result contract. Never reuse the phase result target for an axis. Verify both released reviewer models before accepting their reports. Generic launch without selection, native default-based subagents, and model fallback are not supported alternatives.
++
++Preserve the five-active-child limit and maximum depth of two. Reserve two available direct-child slots before launching both axes. If depth, capacity, or verified selection is unsupported, report the exact blocker and preserve the source. Do not silently change models or run an axis in the caller.
++
++Wait, validate, acknowledge, observe owned resources, and close each reviewer through the muxer contract. These reviewers do not execute worktree phases or launch another phase worker.
+ 
+ **Standards sub-agent prompt** — include:
+ 
+diff --git a/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/code-review/scripts/prepare-review.ts b/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/code-review/scripts/prepare-review.ts
+new file mode 100755
+index 00000000..d2141a56
+--- /dev/null
++++ b/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/code-review/scripts/prepare-review.ts
+@@ -0,0 +1,57 @@
++#!/usr/bin/env -S mise x -- bun --install=fallback
++import { writeFile } from "node:fs/promises";
++import { Crust } from "@crustjs/core@^0.0.19";
++import { helpPlugin } from "@crustjs/plugins@^0.1.2";
++import { currentSubagentDepth, sessionMetadata } from "../../../../agent-core/skills/muxer-subagents/scripts/session-context";
++import { probeRuntime } from "../../../../agent-core/skills/muxer-subagents/scripts/runtime/live";
++import { readCheck, preflightSelection, type LaunchSelection } from "../../../../agent-core/skills/muxer-subagents/scripts/runtime/selection";
++import { sameModel, type SessionIdentity } from "../../../../agent-core/skills/muxer-subagents/scripts/runtime/model-state";
++import { inspectPolicy } from "../../../../developer/skills/git/worktree/scripts/policy";
++import type { Exec } from "../../../../agent-core/skills/shared-context/scripts/shared-context/lib";
++
++export async function prepareReview(repository: string, owner: SessionIdentity, local: boolean, exec: Exec): Promise<LaunchSelection> {
++  const depth = currentSubagentDepth();
++  if (depth < 0 || depth >= 2) throw new Error("Nested review is unsupported at this session depth. Preserve the source; do not use default-model reviewers.");
++  const { runId, role } = sessionMetadata();
++  let revision: number | undefined;
++  if (role === "child") {
++    if (!runId) throw new Error("Nested review requires the assigned worker run");
++    const release = await readCheck(runId, "released");
++    if (release?.status !== "accepted" || !release.state || (["agent", "version", "session", "instance"] as const).some(key => release.state![key] !== owner[key])) {
++      throw new Error("Nested review requires the exact released worker activation");
++    }
++    revision = release.state.revision;
++  }
++  const caller = await probeRuntime({ owner, expectedRevision: revision });
++  let selected: LaunchSelection = {
++    requested: "inherit", source: "caller", caller: owner,
++    native: { model: caller.state.observed.model, ...(caller.state.observed.provider ? { provider: caller.state.observed.provider } : {}) },
++    expected: caller.state.observed, workerVersion: owner.version,
++  };
++  if (local || role !== "child") {
++    const policy = await inspectPolicy(repository, owner.agent, exec, selected.native);
++    const review = policy.phases.find(row => row.phase === "review")!;
++    if (!review.selection) throw new Error("Review model is unresolved");
++    const resolved = await probeRuntime({ owner, selection: review.selection, expectedRevision: caller.state.revision });
++    if (!resolved.resolved) throw new Error("Review model has no supported live resolver");
++    selected = { ...selected, requested: review.requested, source: review.provenance, native: review.selection, expected: resolved.resolved };
++  }
++  const checked = await preflightSelection(selected, owner.agent);
++  if (checked.callerState.revision !== caller.state.revision || !sameModel(checked.callerState.observed, caller.state.observed)) throw new Error("Review caller selection changed");
++  return selected;
++}
++
++if (import.meta.main) new Crust("prepare-review").flags({
++  repository: { type: "string", required: true }, runtime: { type: "string", required: true },
++  output: { type: "string", required: true }, local: { type: "boolean", default: false },
++}).run(async ({ flags }) => {
++  try {
++    const exec: Exec = async (command, args, cwd) => {
++      const child = Bun.spawnSync([command, ...args], { cwd, stdout: "pipe", stderr: "pipe" });
++      return { code: child.exitCode, stdout: new TextDecoder().decode(child.stdout) };
++    };
++    const selected = await prepareReview(flags.repository, JSON.parse(flags.runtime), flags.local, exec);
++    await writeFile(flags.output, JSON.stringify(selected, null, 2) + "\n", { flag: "wx" });
++    console.log(flags.output);
++  } catch (error) { console.error(error instanceof Error ? error.message : String(error)); process.exitCode = 1; }
++}).use(helpPlugin()).execute();
+diff --git a/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/implement/SKILL.md b/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/implement/SKILL.md
+index 71688cb1..cdc4c20a 100644
+--- a/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/implement/SKILL.md
++++ b/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/implement/SKILL.md
+@@ -19,9 +19,11 @@ Implement the work described by the user in the spec or tickets.
+ 
+ Use /tdd where possible, at pre-agreed seams.
+ 
+-Run typechecking regularly, single test files regularly, and the full test suite once at the end.
++After the final edit, run the scoped checks for the changed behavior and its callers. Preserve each acceptance case. Do not run the whole repository suite when focused checks cover the change.
+ 
+-Once done, use /code-review to review the committed, staged, and unstaged changes. The review MUST include the worktree when the implementation is not committed yet.
++Once done, use `code-review` for implementation-local review of committed, staged, and unstaged changes. Include the worktree when implementation is not committed. Pass `--local` to its verified reviewer preparation command and use the designated context checkout. Both axes must use the resolved review model. If nested selected-model delegation is unsupported, preserve the source and report the exact blocker.
++
++Implementation-local review does not create an independent worktree review verdict. Keep its evidence in the implementation artifacts. After implementation completes, a fresh authorized review worker must inspect the exact committed source. That phase writes one source-bound review artifact and one phase verdict. Only that independent review can authorize fix or integration.
+ 
+ Before implementation, use the `reading-and-writing-tickets` skill to resolve the ticket, read its requirements and blockers, claim it, and run any configured local tracker preflight.
+ 

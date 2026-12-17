@@ -1,0 +1,135 @@
+{
+  "observed_at": "2026-12-16T23:17:28.136Z",
+  "original": {
+    "worktree": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-07-entrypoints",
+    "branch": "worktree-phase-delegation-07-entrypoints",
+    "base_branch": "master",
+    "commit": "2ce38ec4924bd3d130212d78b3182dfbd656cae5",
+    "tree": "611572442865413ff2c6f68295f7d25ac4e55297"
+  },
+  "master": {
+    "before": "eebfa72509e9a6e908f22ecb01eb5c9ac3b7d715",
+    "remote_tip": "dc1891e972f5b5544dfae4ecadca6d9c70b7e4c0",
+    "commit": "0478028a7df249e285c8d40dd9fd630585ba4ed6",
+    "tree": "a28a6fef4f45060eb9a84506b8f8e47843f6cfa8",
+    "parents": [
+      "eebfa72509e9a6e908f22ecb01eb5c9ac3b7d715",
+      "dc1891e972f5b5544dfae4ecadca6d9c70b7e4c0"
+    ],
+    "branch": "reconcile/worktree-phase-delegation-07-entrypoints-master",
+    "worktree": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/reconcile-worktree-phase-delegation-07-entrypoints-master",
+    "applied_via": "wt step push master --format json",
+    "remote_pushed": false
+  },
+  "source_candidate": {
+    "worktree": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolve-worktree-phase-delegation-07-entrypoints",
+    "branch": "resolve/worktree-phase-delegation-07-entrypoints",
+    "base_branch": "master",
+    "commit": "cb2d8334511f4f63cd536da864db7e1c18c9155c",
+    "tree": "9ef6ba7705f3befa9796550775423cc832de3ed0"
+  },
+  "candidate_parents": [
+    "2ce38ec4924bd3d130212d78b3182dfbd656cae5",
+    "0478028a7df249e285c8d40dd9fd630585ba4ed6"
+  ],
+  "proof": [
+    {
+      "name": "original-clean",
+      "command": "git -C '/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-07-entrypoints' status --porcelain=v1",
+      "exit_code": 0,
+      "observation": ""
+    },
+    {
+      "name": "candidate-clean",
+      "command": "git -C '/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolve-worktree-phase-delegation-07-entrypoints' status --porcelain=v1",
+      "exit_code": 0,
+      "observation": ""
+    },
+    {
+      "name": "master-clean",
+      "command": "git -C '/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/reconcile-worktree-phase-delegation-07-entrypoints-master' status --porcelain=v1",
+      "exit_code": 0,
+      "observation": ""
+    },
+    {
+      "name": "original-identity",
+      "command": "git -C '/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-07-entrypoints' rev-parse HEAD 'HEAD^{tree}'",
+      "exit_code": 0,
+      "observation": "2ce38ec4924bd3d130212d78b3182dfbd656cae5\n611572442865413ff2c6f68295f7d25ac4e55297\n"
+    },
+    {
+      "name": "candidate-identity",
+      "command": "git -C '/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolve-worktree-phase-delegation-07-entrypoints' show -s --format='%H%n%T%n%P' HEAD",
+      "exit_code": 0,
+      "observation": "cb2d8334511f4f63cd536da864db7e1c18c9155c\n9ef6ba7705f3befa9796550775423cc832de3ed0\n2ce38ec4924bd3d130212d78b3182dfbd656cae5 0478028a7df249e285c8d40dd9fd630585ba4ed6\n"
+    },
+    {
+      "name": "reconciled-master-identity",
+      "command": "git rev-parse master 'master^{tree}'",
+      "exit_code": 0,
+      "observation": "0478028a7df249e285c8d40dd9fd630585ba4ed6\na28a6fef4f45060eb9a84506b8f8e47843f6cfa8\n"
+    },
+    {
+      "name": "master-contains-local",
+      "command": "git merge-base --is-ancestor eebfa72509e9a6e908f22ecb01eb5c9ac3b7d715 0478028a7df249e285c8d40dd9fd630585ba4ed6",
+      "exit_code": 0,
+      "observation": ""
+    },
+    {
+      "name": "master-contains-remote",
+      "command": "git merge-base --is-ancestor dc1891e972f5b5544dfae4ecadca6d9c70b7e4c0 0478028a7df249e285c8d40dd9fd630585ba4ed6",
+      "exit_code": 0,
+      "observation": ""
+    },
+    {
+      "name": "candidate-contains-original",
+      "command": "git merge-base --is-ancestor 2ce38ec4924bd3d130212d78b3182dfbd656cae5 cb2d8334511f4f63cd536da864db7e1c18c9155c",
+      "exit_code": 0,
+      "observation": ""
+    },
+    {
+      "name": "candidate-contains-reconciled-master",
+      "command": "git merge-base --is-ancestor 0478028a7df249e285c8d40dd9fd630585ba4ed6 cb2d8334511f4f63cd536da864db7e1c18c9155c",
+      "exit_code": 0,
+      "observation": ""
+    },
+    {
+      "name": "source-not-integrated",
+      "command": "if git merge-base --is-ancestor 2ce38ec4924bd3d130212d78b3182dfbd656cae5 master; then exit 1; else test $? -eq 1; fi",
+      "exit_code": 0,
+      "observation": ""
+    },
+    {
+      "name": "native-ui-unchanged",
+      "command": "git diff --exit-code 2ce38ec4924bd3d130212d78b3182dfbd656cae5 cb2d8334511f4f63cd536da864db7e1c18c9155c -- mise/conf.d/devtools-agent/bundles/agent-core/extensions/pi-shared-context",
+      "exit_code": 0,
+      "observation": ""
+    },
+    {
+      "name": "user-edit-preserved",
+      "command": "sha256sum mise/conf.d/shells-tern/prototypes/context-explorer/window.luau; git diff --cached --name-only -- mise/conf.d/shells-tern/prototypes/context-explorer/window.luau",
+      "exit_code": 0,
+      "observation": "d7df2bc8e2bb425ccef4216088cae99f295509c143fcba03da1c35b7f38daacf  mise/conf.d/shells-tern/prototypes/context-explorer/window.luau\n"
+    },
+    {
+      "name": "remote-tip",
+      "command": "git ls-remote origin refs/heads/master",
+      "exit_code": 0,
+      "observation": "dc1891e972f5b5544dfae4ecadca6d9c70b7e4c0\trefs/heads/master\n"
+    }
+  ],
+  "retained_native_evidence": [
+    {
+      "manifest": "workflows/worktree-phase-delegation-07-entrypoints/artifacts/evidence/fix-0017-567f9bed/native197-files.json",
+      "files": 60,
+      "failures": []
+    },
+    {
+      "manifest": "workflows/worktree-phase-delegation-07-entrypoints/artifacts/evidence/migration-parent-0017/files-v2.json",
+      "files": 143,
+      "failures": []
+    }
+  ],
+  "new_visual_acceptance": false,
+  "native_scope": "UI files match reviewed original exactly. Runtime adapter and worker handshake fixtures cover combined runtime binding. No new provider-backed or visual acceptance is claimed."
+}
