@@ -55,3 +55,12 @@
 - **Files and checks:** [Immutable draft](../artifacts/snapshots/pr-draft-start-result-b96d1abd-5339-4bd1-b5db-aae08d161e4e.md).
 - **Prior attempt:** [Blocked implementation result](../events/start-result-f22fa324-6084-44d1-acf6-e07207c979a8.yaml).
 - **Open questions:** None for this phase.
+
+## Fix: fix-complete-0016
+
+Commit `435407540699cf8f9b3d924793c875b4e3733244` removes extra blank lines at the ends of the ten Markdown files in F-1. The prior verdict applies only to the old commit. The fix awaits review. Nothing has been integrated.
+
+- [Changed files and checks](../artifacts/snapshots/pr-draft-fix-result-9f1bfeeb-9918-4724-9783-571c438cd4f1.md)
+- [Fix result](../events/fix-result-9f1bfeeb-9918-4724-9783-571c438cd4f1.yaml)
+- [Fix completion](../events/fix-complete-0016.yaml)
+

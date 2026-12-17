@@ -69,3 +69,12 @@ No independent review or integration was attempted in this phase. The prior buil
 - Records: [Review artifact](../artifacts/reviews/review-review-result-1393cdb4-6af3-409b-a6ac-fd88df892dbb.md), [review result](../events/review-result-1393cdb4-6af3-409b-a6ac-fd88df892dbb.yaml), [phase completion](../events/review-complete-0014.yaml).
 - Merge status: not integrated.
 
+
+## Fix: fix-complete-0016
+
+Commit `435407540699cf8f9b3d924793c875b4e3733244` removes extra blank lines at the ends of the ten Markdown files in F-1. The prior verdict applies only to the old commit. The fix awaits review. Nothing has been integrated.
+
+- [Changed files and checks](../artifacts/snapshots/pr-draft-fix-result-9f1bfeeb-9918-4724-9783-571c438cd4f1.md)
+- [Fix result](../events/fix-result-9f1bfeeb-9918-4724-9783-571c438cd4f1.yaml)
+- [Fix completion](../events/fix-complete-0016.yaml)
+

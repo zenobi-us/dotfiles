@@ -1,0 +1,39 @@
+cwd: /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-08-documentation
+source_commit: 66411926d19f3205051b7161aa901994b417c4f3
+source_tree: d5f4a2c242812cc83bfbf2c4c0089282ff742d59
+$ git diff --check abacf9dc7de82e8703912c94bfdca1d0bc2ba556...HEAD
+exit_code: 0
+
+cwd: /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-08-documentation
+source_commit: 66411926d19f3205051b7161aa901994b417c4f3
+source_tree: d5f4a2c242812cc83bfbf2c4c0089282ff742d59
+$ git diff --check '66411926d19f3205051b7161aa901994b417c4f3^!'
+exit_code: 0
+
+cwd: /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-08-documentation
+source_commit: 66411926d19f3205051b7161aa901994b417c4f3
+source_tree: d5f4a2c242812cc83bfbf2c4c0089282ff742d59
+$ python3 -c 'import subprocess as s, sys
+before, after, *paths = sys.argv[1:]
+def git(*args):
+    return s.check_output(['"'"'git'"'"', *args])
+def render(data):
+    return s.check_output(['"'"'mise'"'"', '"'"'exec'"'"', '"'"'--'"'"', '"'"'mq'"'"', '"'"'--allow-http-import'"'"', '"'"'--no-lockfile'"'"', '"'"'-I'"'"', '"'"'markdown'"'"', '"'"'-F'"'"', '"'"'html'"'"', '"'"'import "github.com/harehare/okf.mq" | .'"'"'], input=data)
+assert git('"'"'rev-parse'"'"', after + '"'"'^'"'"').decode().strip() == before, '"'"'unexpected parent'"'"'
+records = git('"'"'diff'"'"', '"'"'--raw'"'"', '"'"'--no-renames'"'"', '"'"'-z'"'"', before, after).split(b'"'"'\0'"'"')[:-1]
+assert set(x.decode() for x in records[1::2]) == set(paths), '"'"'unexpected changed paths'"'"'
+for meta, path in zip(records[::2], records[1::2]):
+    old_mode, new_mode, *_, status = meta.split()
+    assert old_mode[1:] == new_mode and status == b'"'"'M'"'"', (path, meta)
+for path in paths:
+    old, new = [git('"'"'show'"'"', rev + '"'"':'"'"' + path) for rev in (before, after)]
+    assert old.endswith(b'"'"'\n\n'"'"') and new == old.rstrip(b'"'"'\n'"'"') + b'"'"'\n'"'"', path
+    assert render(old) == render(new), path
+    print(f'"'"'{path}: removed {len(old) - len(new)} EOF blank line(s); HTML unchanged'"'"')' 1cfa1a9af621b3fb9958afddb0e7f5c43f9c9859 66411926d19f3205051b7161aa901994b417c4f3 README.md docs/website/content/bundles/developer/04-worktree-workflow.md docs/website/content/bundles/developer/skills/worktree/source-note.md mise/conf.d/devtools-agent/README.md mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/references/model-runtime.md mise/conf.d/devtools-agent/bundles/agent-core/skills/shared-context/SKILL.md mise/conf.d/devtools-agent/bundles/agent-core/skills/shared-context/references/storage.md mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/SKILL.md mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/how-to-configure-phases.md mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/configuration.md
+Traceback (most recent call last):
+  File "<string>", line 9, in <module>
+    assert set(x.decode() for x in records[1::2]) == set(paths), 'unexpected changed paths'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: unexpected changed paths
+exit_code: 1
+
