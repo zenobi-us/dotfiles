@@ -12,7 +12,18 @@ The caller supplies an existing absolute directory through `--cwd`. This skill d
 
 The router reads `tern ls --json`. Sessions contain `id`, `name`, `shown` and `tabs`. Tabs contain `id`, `shown` and `blocks`. Blocks expose `id`, `cwd`, `focused`, `exited` and `live`.
 
-Match sessions by canonical block working directories against the requested directory. Do not select the parent session merely because it contains `TERN_PANE`. With one match, create a fresh tab there. With no match, create a session named after the target directory basename. Multiple matches are ambiguous; stop before creation. Names are labels, not placement identifiers.
+Group worktrees by repository. The router reads the repository of the target and of each block from `git rev-parse --git-common-dir`, run in each canonical block directory. Do not use the `git` field from the inventory: Tern does not report it for every block, and it names the worktree, not the repository. The default branch comes from `origin/HEAD`. If that is not set, the router uses `init.defaultBranch`, then `main`, then `master`, and takes the first one that exists as a local branch.
+
+For a target in Git, the router puts a fresh tab in the first session that matches:
+
+1. A session with a block in the same repository, on the default branch.
+2. A session with any block in the same repository.
+
+With no match, the router creates a session named after the repository. For a non-bare repository, that is the basename of its main checkout. When more than one session matches at the same level, the router takes the session named after the repository (case is ignored), then the session with the most blocks in the repository, then the lowest session ID.
+
+For a target outside Git, the router compares canonical block directories with the target directory. With one match, it creates a fresh tab there. With no match, it creates a session named after the target directory basename. If more than one session matches, the router stops before creation.
+
+Do not select the parent session only because it contains `TERN_PANE`.
 
 ## Fresh child launch
 

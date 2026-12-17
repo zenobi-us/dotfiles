@@ -7,7 +7,7 @@ import { readRun } from "./signals.ts";
 import { spawnAgent } from "./spawn.ts";
 import { waitForAgent } from "./wait.ts";
 
-type Session = { id: number | string; shown: boolean; tabs: Array<{ id: number; shown: boolean; blocks: Array<{ id: number; cwd: string; focused: boolean }> }> };
+type Session = { id: number | string; name?: string; shown: boolean; tabs: Array<{ id: number; shown: boolean; blocks: Array<{ id: number; cwd: string; focused: boolean }> }> };
 interface FakeState {
   sessions: Session[];
   calls: string[][];
@@ -77,7 +77,7 @@ describe("Tern fresh-session launch", () => {
   let root: string;
   let cwd: string;
   let stateFile: string;
-  const keys = ["PATH", "TMPDIR", "XDG_STATE_HOME", "TERN_PANE", "TERN_WINDOW_KEY", "FAKE_TERN_STATE", "FAKE_TERN_CAPTURE", "FAKE_TERN_EXIT", "FAKE_TERN_DELIVER", "RESULT_DELIVERY_CONTEXT", "MUXER_SUBAGENT_RUN_ID", "MUXER_SUBAGENT_PARENT_RUN_ID", "MUXER_SUBAGENT_ROLE", "MUXER_SUBAGENT_DEPTH"];
+  const keys = ["PATH", "TMPDIR", "XDG_STATE_HOME", "TERN_PANE", "TERN_WINDOW_KEY", "FAKE_TERN_STATE", "FAKE_TERN_CAPTURE", "FAKE_TERN_EXIT", "FAKE_TERN_DELIVER", "RESULT_DELIVERY_CONTEXT", "MUXER_SUBAGENT_RUN_ID", "MUXER_SUBAGENT_PARENT_RUN_ID", "MUXER_SUBAGENT_ROLE", "MUXER_SUBAGENT_DEPTH", "GIT_CONFIG_GLOBAL", "GIT_CONFIG_NOSYSTEM"];
   let saved: Record<string, string | undefined>;
 
   beforeEach(() => {
@@ -98,6 +98,8 @@ describe("Tern fresh-session launch", () => {
     process.env.FAKE_TERN_STATE = stateFile;
     process.env.FAKE_TERN_CAPTURE = join(root, "agent.json");
     process.env.TERN_PANE = "4294967305";
+    process.env.GIT_CONFIG_GLOBAL = "/dev/null";
+    process.env.GIT_CONFIG_NOSYSTEM = "1";
     configure([]);
   });
 
@@ -119,8 +121,25 @@ describe("Tern fresh-session launch", () => {
     return { id, shown, tabs: [{ id: id + 100, shown, blocks: [{ id: id + 200, cwd: directory, focused: true }] }] };
   }
 
-  function spawn() {
-    return spawnAgent({ muxer: "tern", agent: "omp", prompt: "quoted 'task' $HOME; do not expand", cwd, depth: 1, resultSchema: "tern-result/v1", operationId: "operation-123" });
+  function git(directory: string, ...args: string[]): void {
+    const result = Bun.spawnSync(["git", "-C", directory, "-c", "user.name=test", "-c", "user.email=test@example.invalid", ...args]);
+    if (result.exitCode !== 0) throw new Error(result.stderr.toString());
+  }
+
+  // A repository on main with two feature worktrees: <root>/repo, <root>/repo.worktrees/{a,b}.
+  function repository(): { main: string; a: string; b: string } {
+    const main = join(root, "repo");
+    mkdirSync(main);
+    git(main, "init", "--quiet", "-b", "main");
+    git(main, "commit", "--quiet", "--allow-empty", "-m", "init");
+    const a = join(root, "repo.worktrees", "a"), b = join(root, "repo.worktrees", "b");
+    git(main, "worktree", "add", "--quiet", "-b", "feat/a", a);
+    git(main, "worktree", "add", "--quiet", "-b", "feat/b", b);
+    return { main, a, b };
+  }
+
+  function spawn(target = cwd) {
+    return spawnAgent({ muxer: "tern", agent: "omp", prompt: "quoted 'task' $HOME; do not expand", cwd: target, depth: 1, resultSchema: "tern-result/v1", operationId: "operation-123" });
   }
 
   async function executeWrapper(index = 0): Promise<{ exitCode: number; stderr: string }> {
@@ -158,6 +177,43 @@ describe("Tern fresh-session launch", () => {
     configure([session(10, cwd), session(20, cwd + "/./")]);
     await expect(spawn()).rejects.toThrow("Multiple Tern sessions");
     expect(state().calls).toEqual([["ls", "--json"]]);
+  });
+
+  test("places a worktree in the session that holds the default-branch checkout", async () => {
+    const repo = repository();
+    configure([session(10, root, true), session(20, repo.b), session(30, repo.main)]);
+    await spawn(repo.a);
+    expect(state().calls[1].slice(0, 3)).toEqual(["new", "tab", "30"]);
+  });
+
+  test("falls back to any session in the repository when none holds the default branch", async () => {
+    const repo = repository();
+    configure([session(10, root, true), session(20, repo.b)]);
+    await spawn(repo.a);
+    expect(state().calls[1].slice(0, 3)).toEqual(["new", "tab", "20"]);
+  });
+
+  test("creates a session named after the repository when no session relates to it", async () => {
+    const repo = repository();
+    configure([session(10, root, true)]);
+    await spawn(repo.a);
+    await spawn(repo.b);
+    const creations = state().calls.filter((args) => args[0] === "new");
+    expect(creations[0].slice(0, 3)).toEqual(["new", "session", "repo"]);
+    expect(creations[1].slice(0, 3)).toEqual(["new", "tab", "4294967297"]);
+  });
+
+  test("breaks default-branch ties by repository name, then repository block count, then lowest ID", async () => {
+    const repo = repository();
+    const crowded: Session = { id: 40, shown: false, tabs: [session(40, repo.main).tabs[0], session(41, repo.b).tabs[0]] };
+    const placed = async (sessions: Session[]) => {
+      configure(sessions);
+      await spawn(repo.a);
+      return state().calls[1].slice(0, 3);
+    };
+    expect(await placed([session(30, repo.main, true), crowded, { ...session(50, repo.main), name: "Repo" }])).toEqual(["new", "tab", "50"]);
+    expect(await placed([session(30, repo.main, true), crowded])).toEqual(["new", "tab", "40"]);
+    expect(await placed([session(60, repo.main), session(30, repo.main)])).toEqual(["new", "tab", "30"]);
   });
 
   test("restores the uniquely shown focused block when no parent marker is exported", async () => {

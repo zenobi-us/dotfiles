@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-17
+
+- Group Tern launches by repository. A worktree target now gets a new tab in the session that holds the repository's default-branch checkout. If no session holds it, the tab goes in another session of that repository. If no session relates to the repository, the router creates a session named after the repository. Ties go to the session named after the repository, then the session with the most blocks in it, then the lowest ID. Targets outside Git keep exact-directory placement.
+
 ## 2026-12-16
 
 - Add lifecycle verification for Claude. A launch that opts in for an agent accepts the model that its lifecycle hooks last reported, instead of a live probe.
