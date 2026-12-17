@@ -11,3 +11,6 @@
 - **Questions:** No implementation question remains. Unrelated website inventory and content failures remain unchanged.
 - **Resources:** Preview service stopped. Browser tab closed. Preview checkout and temporary verification script removed. The dispatcher owns worker shutdown.
 
+
+- **Final artifact checks:** The draft frontmatter passes its owner schema. All 27 snapshot and projection links resolve.
+

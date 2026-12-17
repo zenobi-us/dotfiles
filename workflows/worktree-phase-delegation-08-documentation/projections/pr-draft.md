@@ -10,7 +10,7 @@ source_tree: ca8abf7866709d256670982d03cbfb0a6fc48359
 
 ## Ticket and problem
 
-[Canonical ticket](../../../../tracker/tickets/worktree-phase-delegation-08-documentation.md).
+[Canonical ticket](../../../tracker/tickets/worktree-phase-delegation-08-documentation.md).
 Maintainers need one policy procedure that matches the delivered five-phase behavior and adapter limits.
 
 ## Implementation summary
@@ -62,16 +62,15 @@ The parent owns result acceptance and worker shutdown.
 
 ## Supporting records
 
-- **Authorization:** [Phase start](../../events/start-0001.yaml).
-- **Result:** [Implementation result](../../events/start-result-7c63c637-4891-4eb1-914f-0f51a6ec7f9c.yaml).
-- **Launch policy:** [Immutable selection policy](launch-policy-start-0001.json).
-- **Worker evidence:** [Released model observation](worker-model-start-0001-7c63c637-4891-4eb1-914f-0f51a6ec7f9c.json).
-- **Verification:** [Complete summary](../evidence/documentation-start-0001/verification-summary.json).
-- **Browser checks:** [Measured layout and navigation](../evidence/documentation-start-0001/browser-checks.json).
-- **Build log:** [Unmodified build failure](../evidence/documentation-start-0001/website-build.log).
-- **Policy checks:** [38 passing tests](../evidence/documentation-start-0001/policy-owner-tests-complete.log).
-- **Storage checks:** [15 passing tests](../evidence/documentation-start-0001/policy-storage-owner-tests.log).
-- **Example checks:** [Parser and link output](../evidence/documentation-start-0001/documentation-checks-after-final-edit.log).
-- **Commands:** [Final read-only command output](../evidence/documentation-start-0001/documented-commands-after-final-edit.log).
-
+- **Authorization:** [Phase start](../events/start-0001.yaml).
+- **Result:** [Implementation result](../events/start-result-7c63c637-4891-4eb1-914f-0f51a6ec7f9c.yaml).
+- **Launch policy:** [Immutable selection policy](../artifacts/snapshots/launch-policy-start-0001.json).
+- **Worker evidence:** [Released model observation](../artifacts/snapshots/worker-model-start-0001-7c63c637-4891-4eb1-914f-0f51a6ec7f9c.json).
+- **Verification:** [Complete summary](../artifacts/evidence/documentation-start-0001/verification-summary.json).
+- **Browser checks:** [Measured layout and navigation](../artifacts/evidence/documentation-start-0001/browser-checks.json).
+- **Build log:** [Unmodified build failure](../artifacts/evidence/documentation-start-0001/website-build.log).
+- **Policy checks:** [38 passing tests](../artifacts/evidence/documentation-start-0001/policy-owner-tests-complete.log).
+- **Storage checks:** [15 passing tests](../artifacts/evidence/documentation-start-0001/policy-storage-owner-tests.log).
+- **Example checks:** [Parser and link output](../artifacts/evidence/documentation-start-0001/documentation-checks-after-final-edit.log).
+- **Commands:** [Final read-only command output](../artifacts/evidence/documentation-start-0001/documented-commands-after-final-edit.log).
 
