@@ -78,3 +78,12 @@ Commit `435407540699cf8f9b3d924793c875b4e3733244` removes extra blank lines at t
 - [Fix result](../events/fix-result-9f1bfeeb-9918-4724-9783-571c438cd4f1.yaml)
 - [Fix completion](../events/fix-complete-0016.yaml)
 
+
+
+## Independent review: review-complete-0018
+
+- Commit: `435407540699cf8f9b3d924793c875b4e3733244`
+- Verdict: **FAILURE**. F-1 is resolved. STD-1 (Tern link recovery) and SPEC-1 (Claude Code review limit) block integration.
+- Checks: the frozen diff check, 38 policy tests, and 6 documentation tests passed. Prior rendering evidence remains applicable through production compiler equivalence; no repeat browser run.
+- Records: [Review artifact](../artifacts/reviews/review-review-result-54fbb41c-afa8-492d-ba53-d7513aee06ee.md), [review result](../events/review-result-54fbb41c-afa8-492d-ba53-d7513aee06ee.yaml), [phase completion](../events/review-complete-0018.yaml).
+- Merge status: not integrated.

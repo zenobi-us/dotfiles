@@ -1,0 +1,105 @@
+47d13b94002e915aeec6205cd8c6ae81dfebbee4
+34a7f2b51d1fe1b8a7a8e46461c3b8906c6fe7fd
+dcbdbc496b678443c7308171e06047513d088384
+base-only paths: 112
+base-only outside tracker/workflows:
+base-only/source overlap:
+prior fix delta:
+0	1	README.md
+0	2	docs/website/content/bundles/developer/04-worktree-workflow.md
+0	1	docs/website/content/bundles/developer/skills/worktree/source-note.md
+0	1	mise/conf.d/devtools-agent/README.md
+0	2	mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/references/model-runtime.md
+0	1	mise/conf.d/devtools-agent/bundles/agent-core/skills/shared-context/SKILL.md
+0	1	mise/conf.d/devtools-agent/bundles/agent-core/skills/shared-context/references/storage.md
+0	1	mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/SKILL.md
+0	2	mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/how-to-configure-phases.md
+0	1	mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/configuration.md
+{
+  "receipt_id": "start-result-b96d1abd-5339-4bd1-b5db-aae08d161e4e",
+  "status": "completed",
+  "source_commit": "1cfa1a9af621b3fb9958afddb0e7f5c43f9c9859",
+  "source_tree": "31ef5d97f0540d14908df277c41300d5d5833a2a",
+  "findings": null,
+  "resolved_findings": null,
+  "inputs": [
+    {
+      "kind": "receipt",
+      "ref": "workflows/worktree-phase-delegation-08-documentation/events/start-complete-0009.yaml"
+    },
+    {
+      "kind": "receipt",
+      "ref": "workflows/worktree-phase-delegation-08-documentation/events/start-result-f22fa324-6084-44d1-acf6-e07207c979a8.yaml"
+    },
+    {
+      "kind": "receipt",
+      "ref": "workflows/worktree-phase-delegation-08-documentation/events/start-takeover-approved-0010.yaml"
+    },
+    {
+      "kind": "receipt",
+      "ref": "workflows/worktree-phase-delegation-08-documentation/events/start-0011.yaml"
+    }
+  ],
+  "outputs": 18
+}
+{
+  "receipt_id": "fix-complete-0016",
+  "status": "completed",
+  "source_commit": "435407540699cf8f9b3d924793c875b4e3733244",
+  "source_tree": "dcbdbc496b678443c7308171e06047513d088384",
+  "findings": null,
+  "resolved_findings": null,
+  "inputs": [
+    {
+      "kind": "receipt",
+      "ref": "workflows/worktree-phase-delegation-08-documentation/events/fix-result-9f1bfeeb-9918-4724-9783-571c438cd4f1.yaml"
+    }
+  ],
+  "outputs": 0
+}
+{
+  "receipt_id": "fix-result-9f1bfeeb-9918-4724-9783-571c438cd4f1",
+  "status": "completed",
+  "source_commit": "435407540699cf8f9b3d924793c875b4e3733244",
+  "source_tree": "dcbdbc496b678443c7308171e06047513d088384",
+  "findings": null,
+  "resolved_findings": [
+    "F-1"
+  ],
+  "inputs": [
+    {
+      "kind": "receipt",
+      "ref": "workflows/worktree-phase-delegation-08-documentation/events/review-complete-0014.yaml"
+    },
+    {
+      "kind": "receipt",
+      "ref": "workflows/worktree-phase-delegation-08-documentation/events/review-result-1393cdb4-6af3-409b-a6ac-fd88df892dbb.yaml"
+    },
+    {
+      "kind": "receipt",
+      "ref": "workflows/worktree-phase-delegation-08-documentation/events/start-result-b96d1abd-5339-4bd1-b5db-aae08d161e4e.yaml"
+    }
+  ],
+  "outputs": 3
+}
+verified workflows/worktree-phase-delegation-08-documentation/artifacts/evidence/9f1bfeeb-9918-4724-9783-571c438cd4f1/fix-validation-final.log
+verified workflows/worktree-phase-delegation-08-documentation/artifacts/evidence/9f1bfeeb-9918-4724-9783-571c438cd4f1/fix-validation.log
+verified workflows/worktree-phase-delegation-08-documentation/artifacts/evidence/phase-start-0011/browser-checks.json
+verified workflows/worktree-phase-delegation-08-documentation/artifacts/evidence/phase-start-0011/browser.js
+verified workflows/worktree-phase-delegation-08-documentation/artifacts/evidence/phase-start-0011/capture-an-idea-1280.png
+verified workflows/worktree-phase-delegation-08-documentation/artifacts/evidence/phase-start-0011/capture-an-idea-390.png
+verified workflows/worktree-phase-delegation-08-documentation/artifacts/evidence/phase-start-0011/documented-commands.log
+verified workflows/worktree-phase-delegation-08-documentation/artifacts/evidence/phase-start-0011/examples-and-links.log
+verified workflows/worktree-phase-delegation-08-documentation/artifacts/evidence/phase-start-0011/github-relative-links-verified.log
+verified workflows/worktree-phase-delegation-08-documentation/artifacts/evidence/phase-start-0011/markdown-tests.log
+verified workflows/worktree-phase-delegation-08-documentation/artifacts/evidence/phase-start-0011/phase-guide-1280.png
+verified workflows/worktree-phase-delegation-08-documentation/artifacts/evidence/phase-start-0011/phase-guide-390.png
+verified workflows/worktree-phase-delegation-08-documentation/artifacts/evidence/phase-start-0011/policy-and-storage-tests.log
+verified workflows/worktree-phase-delegation-08-documentation/artifacts/evidence/phase-start-0011/preview-closed.log
+verified workflows/worktree-phase-delegation-08-documentation/artifacts/evidence/phase-start-0011/tern-commands.log
+verified workflows/worktree-phase-delegation-08-documentation/artifacts/evidence/phase-start-0011/tern-guide-1280.png
+verified workflows/worktree-phase-delegation-08-documentation/artifacts/evidence/phase-start-0011/tern-guide-390.png
+verified workflows/worktree-phase-delegation-08-documentation/artifacts/evidence/phase-start-0011/visual-browser-closed.log
+verified workflows/worktree-phase-delegation-08-documentation/artifacts/evidence/phase-start-0011/website-build.log
+verified workflows/worktree-phase-delegation-08-documentation/artifacts/snapshots/pr-draft-fix-result-9f1bfeeb-9918-4724-9783-571c438cd4f1.md
+verified workflows/worktree-phase-delegation-08-documentation/artifacts/snapshots/pr-draft-start-result-b96d1abd-5339-4bd1-b5db-aae08d161e4e.md
