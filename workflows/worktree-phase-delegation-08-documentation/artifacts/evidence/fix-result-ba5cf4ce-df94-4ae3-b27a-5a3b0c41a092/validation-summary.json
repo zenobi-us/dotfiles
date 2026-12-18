@@ -1,0 +1,101 @@
+{
+  "source_commit": "24991480ac21b1805df31a50c1475b2340c16176",
+  "source_tree": "3e5a5010cb9f55c8f908256e554deee5134daeb9",
+  "validation": [
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--check",
+        "2843723f71d0eb39b4b24c164e2e385c92717e4d...24991480ac21b1805df31a50c1475b2340c16176"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-08-documentation",
+      "exit_code": 0,
+      "source_commit": "24991480ac21b1805df31a50c1475b2340c16176",
+      "source_tree": "3e5a5010cb9f55c8f908256e554deee5134daeb9",
+      "summary": "The exact attempt patch passed the whitespace check.",
+      "ref": "workflows/worktree-phase-delegation-08-documentation/artifacts/evidence/fix-result-ba5cf4ce-df94-4ae3-b27a-5a3b0c41a092/diff-check.log"
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--check",
+        "e22a628eb4ad015e24f729446337f2ff14e7e50b...24991480ac21b1805df31a50c1475b2340c16176"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-08-documentation",
+      "exit_code": 0,
+      "source_commit": "24991480ac21b1805df31a50c1475b2340c16176",
+      "source_tree": "3e5a5010cb9f55c8f908256e554deee5134daeb9",
+      "summary": "The full patch against the frozen review base passed the whitespace check.",
+      "ref": "workflows/worktree-phase-delegation-08-documentation/artifacts/evidence/fix-result-ba5cf4ce-df94-4ae3-b27a-5a3b0c41a092/diff-check.log"
+    },
+    {
+      "argv": [
+        "bash",
+        "/tmp/worktree-fix-0023.gJ7qztO1/tern-rollback.sh"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-08-documentation",
+      "exit_code": 0,
+      "source_commit": "24991480ac21b1805df31a50c1475b2340c16176",
+      "source_tree": "3e5a5010cb9f55c8f908256e554deee5134daeb9",
+      "summary": "The documented commands restored both recorded targets after a partial failure and removed a link that was initially absent in a second case.",
+      "ref": "workflows/worktree-phase-delegation-08-documentation/artifacts/evidence/fix-result-ba5cf4ce-df94-4ae3-b27a-5a3b0c41a092/tern-rollback.log"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "/tmp/worktree-fix-0023.gJ7qztO1/explorer-confirmation.ts",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-08-documentation",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-08-documentation",
+      "exit_code": 0,
+      "source_commit": "24991480ac21b1805df31a50c1475b2340c16176",
+      "source_tree": "3e5a5010cb9f55c8f908256e554deee5134daeb9",
+      "summary": "The owner accepted the same-agent confirmation and rejected both a different agent and a changed revision. The wrapper asserted both rejections and returned zero.",
+      "ref": "workflows/worktree-phase-delegation-08-documentation/artifacts/evidence/fix-result-ba5cf4ce-df94-4ae3-b27a-5a3b0c41a092/explorer-confirmation.log"
+    },
+    {
+      "argv": [
+        "mise",
+        "run",
+        "website:build"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-08-documentation",
+      "exit_code": 0,
+      "source_commit": "24991480ac21b1805df31a50c1475b2340c16176",
+      "source_tree": "3e5a5010cb9f55c8f908256e554deee5134daeb9",
+      "summary": "Typecheck, static prerender and guide export passed.",
+      "ref": "workflows/worktree-phase-delegation-08-documentation/artifacts/evidence/fix-result-ba5cf4ce-df94-4ae3-b27a-5a3b0c41a092/website-build.log"
+    },
+    {
+      "argv": [
+        "browser.run",
+        "app=chromium",
+        "http://127.0.0.1:33529/dotfiles/modules/"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-08-documentation",
+      "exit_code": 0,
+      "source_commit": "24991480ac21b1805df31a50c1475b2340c16176",
+      "source_tree": "3e5a5010cb9f55c8f908256e554deee5134daeb9",
+      "summary": "The actual Tern guide and worktree navigation passed at 1280 and 390 CSS pixels. Enter followed the narrow back link.",
+      "ref": "workflows/worktree-phase-delegation-08-documentation/artifacts/evidence/fix-result-ba5cf4ce-df94-4ae3-b27a-5a3b0c41a092/browser-assertions.json"
+    }
+  ],
+  "supplement": [
+    "policy-inspection.log",
+    "links.log",
+    "preview-closed.log",
+    "browser-closed.json"
+  ],
+  "limits": [
+    "Frozen whitespace checks cover the attempt delta and the full review diff.",
+    "Tern 0.9.60 on Linux, disposable configuration, no daemon. No GUI, macOS, or Windows execution.",
+    "The explorer check uses the owner confirmation validator with a fixture runtime identity. No phase worker, Claude Code, Pi, or model provider was launched.",
+    "Local Chromium and static preview only. The policy reference is a source link, not a rendered article. No hosted Pages or GitHub navigation."
+  ]
+}

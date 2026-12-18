@@ -1,0 +1,255 @@
++++ dirname -- /tmp/worktree-fix-0023.gJ7qztO1/tern-rollback.sh
+++ cd -- /tmp/worktree-fix-0023.gJ7qztO1
+++ pwd
++ here=/tmp/worktree-fix-0023.gJ7qztO1
++ source_tern=/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-08-documentation/mise/conf.d/shells-tern
++ mapfile -t ids
++ printf '%s\n' context-explorer-prototype worktree-sidebar-demo
++ run_case successful
++ set -euo pipefail
++ case_name=successful
+++ mktemp -d /tmp/worktree-fix-0023.gJ7qztO1/tern-successful.XXXXXX
++ case_dir=/tmp/worktree-fix-0023.gJ7qztO1/tern-successful.ZnkEVw
++ trap 'rm -rf -- "$case_dir"' EXIT
++ cd /tmp/worktree-fix-0023.gJ7qztO1/tern-successful.ZnkEVw
++ tern_root=/tmp/worktree-fix-0023.gJ7qztO1/tern-successful.ZnkEVw/mise/conf.d/shells-tern
++ mkdir -p /tmp/worktree-fix-0023.gJ7qztO1/tern-successful.ZnkEVw/mise/conf.d/shells-tern/config /tmp/worktree-fix-0023.gJ7qztO1/tern-successful.ZnkEVw/mise/conf.d/shells-tern/prototypes /tmp/worktree-fix-0023.gJ7qztO1/tern-successful.ZnkEVw/runtime
++ chmod 700 /tmp/worktree-fix-0023.gJ7qztO1/tern-successful.ZnkEVw/runtime
++ unset TERN_PANE TERN_PANE_SOCKET TERN_WINDOW_KEY
++ export TERN_CONFIG_DIR=/tmp/worktree-fix-0023.gJ7qztO1/tern-successful.ZnkEVw/mise/conf.d/shells-tern/config XDG_RUNTIME_DIR=/tmp/worktree-fix-0023.gJ7qztO1/tern-successful.ZnkEVw/runtime TERN_DAEMON_SOCKET=/tmp/worktree-fix-0023.gJ7qztO1/tern-successful.ZnkEVw/runtime/absent.sock
++ ln -s /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-08-documentation/mise/conf.d/shells-tern/unix-setup.sh /tmp/worktree-fix-0023.gJ7qztO1/tern-successful.ZnkEVw/mise/conf.d/shells-tern/unix-setup.sh
++ cp -a /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-08-documentation/mise/conf.d/shells-tern/prototypes/context-explorer /tmp/worktree-fix-0023.gJ7qztO1/tern-successful.ZnkEVw/mise/conf.d/shells-tern/prototypes/01-context
++ [[ successful == successful ]]
++ cp -a /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-08-documentation/mise/conf.d/shells-tern/prototypes/worktree-sidebar /tmp/worktree-fix-0023.gJ7qztO1/tern-successful.ZnkEVw/mise/conf.d/shells-tern/prototypes/02-sidebar
+++ command_at 0
+++ jq -er '.[0]' /tmp/worktree-fix-0023.gJ7qztO1/tern-commands.json
++ eval 'tern --version'
+++ tern --version
+tern 0.9.60 (ce4a63c)
+++ command_at 1
+++ jq -er '.[1]' /tmp/worktree-fix-0023.gJ7qztO1/tern-commands.json
++ eval $'tern_root="$PWD/mise/conf.d/shells-tern"\nsh "$tern_root/unix-setup.sh" "$tern_root/config" "$tern_root/prototypes"'
+++ tern_root=/tmp/worktree-fix-0023.gJ7qztO1/tern-successful.ZnkEVw/mise/conf.d/shells-tern
+++ sh /tmp/worktree-fix-0023.gJ7qztO1/tern-successful.ZnkEVw/mise/conf.d/shells-tern/unix-setup.sh /tmp/worktree-fix-0023.gJ7qztO1/tern-successful.ZnkEVw/mise/conf.d/shells-tern/config /tmp/worktree-fix-0023.gJ7qztO1/tern-successful.ZnkEVw/mise/conf.d/shells-tern/prototypes
+linked context-explorer-prototype 0.0.0 → /tmp/worktree-fix-0023.gJ7qztO1/tern-successful.ZnkEVw/mise/conf.d/shells-tern/prototypes/01-context
+no daemon running; changes apply at next start
+linked worktree-sidebar-demo 0.7.0 → /tmp/worktree-fix-0023.gJ7qztO1/tern-successful.ZnkEVw/mise/conf.d/shells-tern/prototypes/02-sidebar
+no daemon running; changes apply at next start
+++ command_at 2
+++ jq -er '.[2]' /tmp/worktree-fix-0023.gJ7qztO1/tern-commands.json
++ eval 'TERN_CONFIG_DIR="$tern_root/config" tern plugin list'
+++ TERN_CONFIG_DIR=/tmp/worktree-fix-0023.gJ7qztO1/tern-successful.ZnkEVw/mise/conf.d/shells-tern/config
+++ tern plugin list
+++ command_at 1
+++ jq -er '.[1]' /tmp/worktree-fix-0023.gJ7qztO1/tern-commands.json
++ eval $'tern_root="$PWD/mise/conf.d/shells-tern"\nsh "$tern_root/unix-setup.sh" "$tern_root/config" "$tern_root/prototypes"'
+++ tern_root=/tmp/worktree-fix-0023.gJ7qztO1/tern-successful.ZnkEVw/mise/conf.d/shells-tern
+++ sh /tmp/worktree-fix-0023.gJ7qztO1/tern-successful.ZnkEVw/mise/conf.d/shells-tern/unix-setup.sh /tmp/worktree-fix-0023.gJ7qztO1/tern-successful.ZnkEVw/mise/conf.d/shells-tern/config /tmp/worktree-fix-0023.gJ7qztO1/tern-successful.ZnkEVw/mise/conf.d/shells-tern/prototypes
++ cmp /tmp/worktree-fix-0023.gJ7qztO1/tern-successful.ZnkEVw/before -
+++ command_at 2
+++ jq -er '.[2]' /tmp/worktree-fix-0023.gJ7qztO1/tern-commands.json
++ eval 'TERN_CONFIG_DIR="$tern_root/config" tern plugin list'
+++ TERN_CONFIG_DIR=/tmp/worktree-fix-0023.gJ7qztO1/tern-successful.ZnkEVw/mise/conf.d/shells-tern/config
+++ tern plugin list
++ grep -q '^context-explorer-prototype .*ready' /tmp/worktree-fix-0023.gJ7qztO1/tern-successful.ZnkEVw/before
++ grep -q '^worktree-sidebar-demo .*ready' /tmp/worktree-fix-0023.gJ7qztO1/tern-successful.ZnkEVw/before
++ test '!' -e /tmp/worktree-fix-0023.gJ7qztO1/tern-successful.ZnkEVw/runtime/absent.sock
++ exit 0
+++ rm -rf -- /tmp/worktree-fix-0023.gJ7qztO1/tern-successful.ZnkEVw
++ run_case replaced
++ set -euo pipefail
++ case_name=replaced
+++ mktemp -d /tmp/worktree-fix-0023.gJ7qztO1/tern-replaced.XXXXXX
++ case_dir=/tmp/worktree-fix-0023.gJ7qztO1/tern-replaced.sZA1UG
++ trap 'rm -rf -- "$case_dir"' EXIT
++ cd /tmp/worktree-fix-0023.gJ7qztO1/tern-replaced.sZA1UG
++ tern_root=/tmp/worktree-fix-0023.gJ7qztO1/tern-replaced.sZA1UG/mise/conf.d/shells-tern
++ mkdir -p /tmp/worktree-fix-0023.gJ7qztO1/tern-replaced.sZA1UG/mise/conf.d/shells-tern/config /tmp/worktree-fix-0023.gJ7qztO1/tern-replaced.sZA1UG/mise/conf.d/shells-tern/prototypes /tmp/worktree-fix-0023.gJ7qztO1/tern-replaced.sZA1UG/runtime
++ chmod 700 /tmp/worktree-fix-0023.gJ7qztO1/tern-replaced.sZA1UG/runtime
++ unset TERN_PANE TERN_PANE_SOCKET TERN_WINDOW_KEY
++ export TERN_CONFIG_DIR=/tmp/worktree-fix-0023.gJ7qztO1/tern-replaced.sZA1UG/mise/conf.d/shells-tern/config XDG_RUNTIME_DIR=/tmp/worktree-fix-0023.gJ7qztO1/tern-replaced.sZA1UG/runtime TERN_DAEMON_SOCKET=/tmp/worktree-fix-0023.gJ7qztO1/tern-replaced.sZA1UG/runtime/absent.sock
++ ln -s /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-08-documentation/mise/conf.d/shells-tern/unix-setup.sh /tmp/worktree-fix-0023.gJ7qztO1/tern-replaced.sZA1UG/mise/conf.d/shells-tern/unix-setup.sh
++ cp -a /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-08-documentation/mise/conf.d/shells-tern/prototypes/context-explorer /tmp/worktree-fix-0023.gJ7qztO1/tern-replaced.sZA1UG/mise/conf.d/shells-tern/prototypes/01-context
++ [[ replaced == successful ]]
++ mkdir /tmp/worktree-fix-0023.gJ7qztO1/tern-replaced.sZA1UG/mise/conf.d/shells-tern/prototypes/02-sidebar
++ printf 'id = "worktree-sidebar-demo"\n[malformed\n'
++ [[ replaced == replaced ]]
++ tern plugin link /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-08-documentation/mise/conf.d/shells-tern/prototypes/context-explorer
+linked context-explorer-prototype 0.0.0 → /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-08-documentation/mise/conf.d/shells-tern/prototypes/context-explorer
+no daemon running; changes apply at next start
++ tern plugin link /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-08-documentation/mise/conf.d/shells-tern/prototypes/worktree-sidebar
+linked worktree-sidebar-demo 0.7.0 → /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-08-documentation/mise/conf.d/shells-tern/prototypes/worktree-sidebar
+no daemon running; changes apply at next start
++ declare -A 'before=()'
++ for plugin_id in "${ids[@]}"
++ link=/tmp/worktree-fix-0023.gJ7qztO1/tern-replaced.sZA1UG/mise/conf.d/shells-tern/config/plugins/context-explorer-prototype.path
++ [[ -f /tmp/worktree-fix-0023.gJ7qztO1/tern-replaced.sZA1UG/mise/conf.d/shells-tern/config/plugins/context-explorer-prototype.path ]]
++ before[context-explorer-prototype]=/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-08-documentation/mise/conf.d/shells-tern/prototypes/context-explorer
++ for plugin_id in "${ids[@]}"
++ link=/tmp/worktree-fix-0023.gJ7qztO1/tern-replaced.sZA1UG/mise/conf.d/shells-tern/config/plugins/worktree-sidebar-demo.path
++ [[ -f /tmp/worktree-fix-0023.gJ7qztO1/tern-replaced.sZA1UG/mise/conf.d/shells-tern/config/plugins/worktree-sidebar-demo.path ]]
++ before[worktree-sidebar-demo]=/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-08-documentation/mise/conf.d/shells-tern/prototypes/worktree-sidebar
++ test /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-08-documentation/mise/conf.d/shells-tern/prototypes/worktree-sidebar = /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-08-documentation/mise/conf.d/shells-tern/prototypes/worktree-sidebar
++ [[ replaced == replaced ]]
++ test /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-08-documentation/mise/conf.d/shells-tern/prototypes/context-explorer = /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-08-documentation/mise/conf.d/shells-tern/prototypes/context-explorer
++ status=0
+++ command_at 1
+++ jq -er '.[1]' /tmp/worktree-fix-0023.gJ7qztO1/tern-commands.json
++ bash -ec $'tern_root="$PWD/mise/conf.d/shells-tern"\nsh "$tern_root/unix-setup.sh" "$tern_root/config" "$tern_root/prototypes"'
++ status=1
++ cat /tmp/worktree-fix-0023.gJ7qztO1/tern-replaced.sZA1UG/setup.out
+linked context-explorer-prototype 0.0.0 → /tmp/worktree-fix-0023.gJ7qztO1/tern-replaced.sZA1UG/mise/conf.d/shells-tern/prototypes/01-context
+no daemon running; changes apply at next start
+tern plugin: /tmp/worktree-fix-0023.gJ7qztO1/tern-replaced.sZA1UG/mise/conf.d/shells-tern/prototypes/02-sidebar is not a plugin: unclosed table, expected `]`
++ test 1 -eq 1
++ grep -q 'unclosed table' /tmp/worktree-fix-0023.gJ7qztO1/tern-replaced.sZA1UG/setup.out
++ first=/tmp/worktree-fix-0023.gJ7qztO1/tern-replaced.sZA1UG/mise/conf.d/shells-tern/config/plugins/context-explorer-prototype.path
++ second=/tmp/worktree-fix-0023.gJ7qztO1/tern-replaced.sZA1UG/mise/conf.d/shells-tern/config/plugins/worktree-sidebar-demo.path
++ test /tmp/worktree-fix-0023.gJ7qztO1/tern-replaced.sZA1UG/mise/conf.d/shells-tern/prototypes/01-context = /tmp/worktree-fix-0023.gJ7qztO1/tern-replaced.sZA1UG/mise/conf.d/shells-tern/prototypes/01-context
++ test '!' -e /tmp/worktree-fix-0023.gJ7qztO1/tern-replaced.sZA1UG/mise/conf.d/shells-tern/config/plugins/worktree-sidebar-demo.path
++ for plugin_id in "${ids[@]}"
++ link=/tmp/worktree-fix-0023.gJ7qztO1/tern-replaced.sZA1UG/mise/conf.d/shells-tern/config/plugins/context-explorer-prototype.path
++ [[ -v before[$plugin_id] ]]
++ previous_target=/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-08-documentation/mise/conf.d/shells-tern/prototypes/context-explorer
++ [[ ! -f /tmp/worktree-fix-0023.gJ7qztO1/tern-replaced.sZA1UG/mise/conf.d/shells-tern/config/plugins/context-explorer-prototype.path ]]
++ [[ /tmp/worktree-fix-0023.gJ7qztO1/tern-replaced.sZA1UG/mise/conf.d/shells-tern/prototypes/01-context != \/run\/media\/zenobius\/Store\/Projects\/Mine\/Github\/Dotfiles.worktrees\/worktree-phase-delegation-08-documentation\/mise\/conf.d\/shells-tern\/prototypes\/context-explorer ]]
+++ command_at 3
+++ jq -er '.[3]' /tmp/worktree-fix-0023.gJ7qztO1/tern-commands.json
++ eval 'TERN_CONFIG_DIR="$tern_root/config" tern plugin link "$previous_target"'
+++ TERN_CONFIG_DIR=/tmp/worktree-fix-0023.gJ7qztO1/tern-replaced.sZA1UG/mise/conf.d/shells-tern/config
+++ tern plugin link /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-08-documentation/mise/conf.d/shells-tern/prototypes/context-explorer
+linked context-explorer-prototype 0.0.0 → /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-08-documentation/mise/conf.d/shells-tern/prototypes/context-explorer
+no daemon running; changes apply at next start
++ for plugin_id in "${ids[@]}"
++ link=/tmp/worktree-fix-0023.gJ7qztO1/tern-replaced.sZA1UG/mise/conf.d/shells-tern/config/plugins/worktree-sidebar-demo.path
++ [[ -v before[$plugin_id] ]]
++ previous_target=/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-08-documentation/mise/conf.d/shells-tern/prototypes/worktree-sidebar
++ [[ ! -f /tmp/worktree-fix-0023.gJ7qztO1/tern-replaced.sZA1UG/mise/conf.d/shells-tern/config/plugins/worktree-sidebar-demo.path ]]
+++ command_at 3
+++ jq -er '.[3]' /tmp/worktree-fix-0023.gJ7qztO1/tern-commands.json
++ eval 'TERN_CONFIG_DIR="$tern_root/config" tern plugin link "$previous_target"'
+++ TERN_CONFIG_DIR=/tmp/worktree-fix-0023.gJ7qztO1/tern-replaced.sZA1UG/mise/conf.d/shells-tern/config
+++ tern plugin link /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-08-documentation/mise/conf.d/shells-tern/prototypes/worktree-sidebar
+linked worktree-sidebar-demo 0.7.0 → /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-08-documentation/mise/conf.d/shells-tern/prototypes/worktree-sidebar
+no daemon running; changes apply at next start
++ for plugin_id in "${ids[@]}"
++ link=/tmp/worktree-fix-0023.gJ7qztO1/tern-replaced.sZA1UG/mise/conf.d/shells-tern/config/plugins/context-explorer-prototype.path
++ [[ -v before[$plugin_id] ]]
++ test /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-08-documentation/mise/conf.d/shells-tern/prototypes/context-explorer = /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-08-documentation/mise/conf.d/shells-tern/prototypes/context-explorer
++ printf '%s restored to exact prior target %s\n' context-explorer-prototype /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-08-documentation/mise/conf.d/shells-tern/prototypes/context-explorer
+context-explorer-prototype restored to exact prior target /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-08-documentation/mise/conf.d/shells-tern/prototypes/context-explorer
++ for plugin_id in "${ids[@]}"
++ link=/tmp/worktree-fix-0023.gJ7qztO1/tern-replaced.sZA1UG/mise/conf.d/shells-tern/config/plugins/worktree-sidebar-demo.path
++ [[ -v before[$plugin_id] ]]
++ test /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-08-documentation/mise/conf.d/shells-tern/prototypes/worktree-sidebar = /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-08-documentation/mise/conf.d/shells-tern/prototypes/worktree-sidebar
++ printf '%s restored to exact prior target %s\n' worktree-sidebar-demo /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-08-documentation/mise/conf.d/shells-tern/prototypes/worktree-sidebar
+worktree-sidebar-demo restored to exact prior target /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-08-documentation/mise/conf.d/shells-tern/prototypes/worktree-sidebar
++ tee /tmp/worktree-fix-0023.gJ7qztO1/tern-replaced.sZA1UG/after
+++ command_at 2
+++ jq -er '.[2]' /tmp/worktree-fix-0023.gJ7qztO1/tern-commands.json
++ eval 'TERN_CONFIG_DIR="$tern_root/config" tern plugin list'
+++ TERN_CONFIG_DIR=/tmp/worktree-fix-0023.gJ7qztO1/tern-replaced.sZA1UG/mise/conf.d/shells-tern/config
+++ tern plugin list
+context-explorer-prototype 0.0.0 Context Explorer Prototype — 1 blocks, 0 lenses, window  ready
+worktree-sidebar-demo 0.7.0 Worktree Sidebar — 2 blocks, 0 lenses, window  ready
++ grep -q '^worktree-sidebar-demo .*ready' /tmp/worktree-fix-0023.gJ7qztO1/tern-replaced.sZA1UG/after
++ [[ replaced == replaced ]]
++ grep -q '^context-explorer-prototype .*ready' /tmp/worktree-fix-0023.gJ7qztO1/tern-replaced.sZA1UG/after
++ test '!' -e /tmp/worktree-fix-0023.gJ7qztO1/tern-replaced.sZA1UG/runtime/absent.sock
+++ rm -rf -- /tmp/worktree-fix-0023.gJ7qztO1/tern-replaced.sZA1UG
++ run_case absent
++ set -euo pipefail
++ case_name=absent
+++ mktemp -d /tmp/worktree-fix-0023.gJ7qztO1/tern-absent.XXXXXX
++ case_dir=/tmp/worktree-fix-0023.gJ7qztO1/tern-absent.wf8KtM
++ trap 'rm -rf -- "$case_dir"' EXIT
++ cd /tmp/worktree-fix-0023.gJ7qztO1/tern-absent.wf8KtM
++ tern_root=/tmp/worktree-fix-0023.gJ7qztO1/tern-absent.wf8KtM/mise/conf.d/shells-tern
++ mkdir -p /tmp/worktree-fix-0023.gJ7qztO1/tern-absent.wf8KtM/mise/conf.d/shells-tern/config /tmp/worktree-fix-0023.gJ7qztO1/tern-absent.wf8KtM/mise/conf.d/shells-tern/prototypes /tmp/worktree-fix-0023.gJ7qztO1/tern-absent.wf8KtM/runtime
++ chmod 700 /tmp/worktree-fix-0023.gJ7qztO1/tern-absent.wf8KtM/runtime
++ unset TERN_PANE TERN_PANE_SOCKET TERN_WINDOW_KEY
++ export TERN_CONFIG_DIR=/tmp/worktree-fix-0023.gJ7qztO1/tern-absent.wf8KtM/mise/conf.d/shells-tern/config XDG_RUNTIME_DIR=/tmp/worktree-fix-0023.gJ7qztO1/tern-absent.wf8KtM/runtime TERN_DAEMON_SOCKET=/tmp/worktree-fix-0023.gJ7qztO1/tern-absent.wf8KtM/runtime/absent.sock
++ ln -s /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-08-documentation/mise/conf.d/shells-tern/unix-setup.sh /tmp/worktree-fix-0023.gJ7qztO1/tern-absent.wf8KtM/mise/conf.d/shells-tern/unix-setup.sh
++ cp -a /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-08-documentation/mise/conf.d/shells-tern/prototypes/context-explorer /tmp/worktree-fix-0023.gJ7qztO1/tern-absent.wf8KtM/mise/conf.d/shells-tern/prototypes/01-context
++ [[ absent == successful ]]
++ mkdir /tmp/worktree-fix-0023.gJ7qztO1/tern-absent.wf8KtM/mise/conf.d/shells-tern/prototypes/02-sidebar
++ printf 'id = "worktree-sidebar-demo"\n[malformed\n'
++ [[ absent == replaced ]]
++ tern plugin link /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-08-documentation/mise/conf.d/shells-tern/prototypes/worktree-sidebar
+linked worktree-sidebar-demo 0.7.0 → /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-08-documentation/mise/conf.d/shells-tern/prototypes/worktree-sidebar
+no daemon running; changes apply at next start
++ declare -A 'before=()'
++ for plugin_id in "${ids[@]}"
++ link=/tmp/worktree-fix-0023.gJ7qztO1/tern-absent.wf8KtM/mise/conf.d/shells-tern/config/plugins/context-explorer-prototype.path
++ [[ -f /tmp/worktree-fix-0023.gJ7qztO1/tern-absent.wf8KtM/mise/conf.d/shells-tern/config/plugins/context-explorer-prototype.path ]]
++ for plugin_id in "${ids[@]}"
++ link=/tmp/worktree-fix-0023.gJ7qztO1/tern-absent.wf8KtM/mise/conf.d/shells-tern/config/plugins/worktree-sidebar-demo.path
++ [[ -f /tmp/worktree-fix-0023.gJ7qztO1/tern-absent.wf8KtM/mise/conf.d/shells-tern/config/plugins/worktree-sidebar-demo.path ]]
++ before[worktree-sidebar-demo]=/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-08-documentation/mise/conf.d/shells-tern/prototypes/worktree-sidebar
++ test /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-08-documentation/mise/conf.d/shells-tern/prototypes/worktree-sidebar = /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-08-documentation/mise/conf.d/shells-tern/prototypes/worktree-sidebar
++ [[ absent == replaced ]]
++ test '!' -v 'before[context-explorer-prototype]'
++ status=0
+++ command_at 1
+++ jq -er '.[1]' /tmp/worktree-fix-0023.gJ7qztO1/tern-commands.json
++ bash -ec $'tern_root="$PWD/mise/conf.d/shells-tern"\nsh "$tern_root/unix-setup.sh" "$tern_root/config" "$tern_root/prototypes"'
++ status=1
++ cat /tmp/worktree-fix-0023.gJ7qztO1/tern-absent.wf8KtM/setup.out
+linked context-explorer-prototype 0.0.0 → /tmp/worktree-fix-0023.gJ7qztO1/tern-absent.wf8KtM/mise/conf.d/shells-tern/prototypes/01-context
+no daemon running; changes apply at next start
+tern plugin: /tmp/worktree-fix-0023.gJ7qztO1/tern-absent.wf8KtM/mise/conf.d/shells-tern/prototypes/02-sidebar is not a plugin: unclosed table, expected `]`
++ test 1 -eq 1
++ grep -q 'unclosed table' /tmp/worktree-fix-0023.gJ7qztO1/tern-absent.wf8KtM/setup.out
++ first=/tmp/worktree-fix-0023.gJ7qztO1/tern-absent.wf8KtM/mise/conf.d/shells-tern/config/plugins/context-explorer-prototype.path
++ second=/tmp/worktree-fix-0023.gJ7qztO1/tern-absent.wf8KtM/mise/conf.d/shells-tern/config/plugins/worktree-sidebar-demo.path
++ test /tmp/worktree-fix-0023.gJ7qztO1/tern-absent.wf8KtM/mise/conf.d/shells-tern/prototypes/01-context = /tmp/worktree-fix-0023.gJ7qztO1/tern-absent.wf8KtM/mise/conf.d/shells-tern/prototypes/01-context
++ test '!' -e /tmp/worktree-fix-0023.gJ7qztO1/tern-absent.wf8KtM/mise/conf.d/shells-tern/config/plugins/worktree-sidebar-demo.path
++ for plugin_id in "${ids[@]}"
++ link=/tmp/worktree-fix-0023.gJ7qztO1/tern-absent.wf8KtM/mise/conf.d/shells-tern/config/plugins/context-explorer-prototype.path
++ [[ -v before[$plugin_id] ]]
++ [[ -f /tmp/worktree-fix-0023.gJ7qztO1/tern-absent.wf8KtM/mise/conf.d/shells-tern/config/plugins/context-explorer-prototype.path ]]
+++ command_at 4
+++ jq -er '.[4]' /tmp/worktree-fix-0023.gJ7qztO1/tern-commands.json
++ eval 'TERN_CONFIG_DIR="$tern_root/config" tern plugin unlink "$plugin_id"'
+++ TERN_CONFIG_DIR=/tmp/worktree-fix-0023.gJ7qztO1/tern-absent.wf8KtM/mise/conf.d/shells-tern/config
+++ tern plugin unlink context-explorer-prototype
+unlinked context-explorer-prototype (/tmp/worktree-fix-0023.gJ7qztO1/tern-absent.wf8KtM/mise/conf.d/shells-tern/config/plugins/context-explorer-prototype.path)
+no daemon running; changes apply at next start
++ for plugin_id in "${ids[@]}"
++ link=/tmp/worktree-fix-0023.gJ7qztO1/tern-absent.wf8KtM/mise/conf.d/shells-tern/config/plugins/worktree-sidebar-demo.path
++ [[ -v before[$plugin_id] ]]
++ previous_target=/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-08-documentation/mise/conf.d/shells-tern/prototypes/worktree-sidebar
++ [[ ! -f /tmp/worktree-fix-0023.gJ7qztO1/tern-absent.wf8KtM/mise/conf.d/shells-tern/config/plugins/worktree-sidebar-demo.path ]]
+++ command_at 3
+++ jq -er '.[3]' /tmp/worktree-fix-0023.gJ7qztO1/tern-commands.json
++ eval 'TERN_CONFIG_DIR="$tern_root/config" tern plugin link "$previous_target"'
+++ TERN_CONFIG_DIR=/tmp/worktree-fix-0023.gJ7qztO1/tern-absent.wf8KtM/mise/conf.d/shells-tern/config
+++ tern plugin link /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-08-documentation/mise/conf.d/shells-tern/prototypes/worktree-sidebar
+linked worktree-sidebar-demo 0.7.0 → /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-08-documentation/mise/conf.d/shells-tern/prototypes/worktree-sidebar
+no daemon running; changes apply at next start
++ for plugin_id in "${ids[@]}"
++ link=/tmp/worktree-fix-0023.gJ7qztO1/tern-absent.wf8KtM/mise/conf.d/shells-tern/config/plugins/context-explorer-prototype.path
++ [[ -v before[$plugin_id] ]]
++ test '!' -e /tmp/worktree-fix-0023.gJ7qztO1/tern-absent.wf8KtM/mise/conf.d/shells-tern/config/plugins/context-explorer-prototype.path
++ printf '%s restored to prior absence\n' context-explorer-prototype
+context-explorer-prototype restored to prior absence
++ for plugin_id in "${ids[@]}"
++ link=/tmp/worktree-fix-0023.gJ7qztO1/tern-absent.wf8KtM/mise/conf.d/shells-tern/config/plugins/worktree-sidebar-demo.path
++ [[ -v before[$plugin_id] ]]
++ test /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-08-documentation/mise/conf.d/shells-tern/prototypes/worktree-sidebar = /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-08-documentation/mise/conf.d/shells-tern/prototypes/worktree-sidebar
++ printf '%s restored to exact prior target %s\n' worktree-sidebar-demo /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-08-documentation/mise/conf.d/shells-tern/prototypes/worktree-sidebar
+worktree-sidebar-demo restored to exact prior target /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-08-documentation/mise/conf.d/shells-tern/prototypes/worktree-sidebar
++ tee /tmp/worktree-fix-0023.gJ7qztO1/tern-absent.wf8KtM/after
+++ command_at 2
+++ jq -er '.[2]' /tmp/worktree-fix-0023.gJ7qztO1/tern-commands.json
++ eval 'TERN_CONFIG_DIR="$tern_root/config" tern plugin list'
+++ TERN_CONFIG_DIR=/tmp/worktree-fix-0023.gJ7qztO1/tern-absent.wf8KtM/mise/conf.d/shells-tern/config
+++ tern plugin list
+worktree-sidebar-demo 0.7.0 Worktree Sidebar — 2 blocks, 0 lenses, window  ready
++ grep -q '^worktree-sidebar-demo .*ready' /tmp/worktree-fix-0023.gJ7qztO1/tern-absent.wf8KtM/after
++ [[ absent == replaced ]]
++ grep -q '^context-explorer-prototype ' /tmp/worktree-fix-0023.gJ7qztO1/tern-absent.wf8KtM/after
++ test '!' -e /tmp/worktree-fix-0023.gJ7qztO1/tern-absent.wf8KtM/runtime/absent.sock
+++ rm -rf -- /tmp/worktree-fix-0023.gJ7qztO1/tern-absent.wf8KtM
++ printf 'PASS: Extracted setup, list, link and unlink operations; restored both targets and prior absence in isolated Linux fixtures.\n'
+PASS: Extracted setup, list, link and unlink operations; restored both targets and prior absence in isolated Linux fixtures.

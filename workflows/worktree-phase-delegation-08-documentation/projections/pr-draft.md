@@ -63,3 +63,13 @@ The site links to the canonical policy reference on GitHub. It does not render t
 - Independent dispatcher check: 44 policy and website documentation tests passed. The frozen diff passed the whitespace check.
 - Integration: not started. The failed review blocks finishing this commit.
 
+
+
+## Fix attempt 3
+
+Commit `24991480ac21b1805df31a50c1475b2340c16176` addresses STD-001 (full Tern plugin rollback) and SPEC-01 (same-agent explorer review and explicit cross-agent dispatch). The previous failure applies only to the prior commit. A fresh independent review is required.
+
+- [Current fix draft](../artifacts/snapshots/pr-draft-fix-result-ba5cf4ce-df94-4ae3-b27a-5a3b0c41a092.md): changed files, verification, and scope limits.
+- [Fix result](../events/fix-result-ba5cf4ce-df94-4ae3-b27a-5a3b0c41a092.yaml) and [dispatcher completion](../events/fix-complete-0024.yaml).
+- No integration or push occurred.
+

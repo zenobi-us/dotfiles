@@ -1,0 +1,4 @@
+[
+  "schemaVersion = \"worktree-config/v1\"\n\n[defaults]\nmodel = \"steady\"\ninstructions = \"\"\"Use the canonical ticket.\nPreserve unrelated changes.\"\"\"\n\n[aliases.steady]\nomp = { model = \"gpt-6.1-sol\", provider = \"openai-codex\" }\npi = { model = \"gpt-6.1-sol\", provider = \"openai-codex\" }\n\n[phases.start]\nmodel = { model = \"gpt-6.1-sol\", provider = \"openai-codex\" }\ninstructions = \"Run focused checks.\"\n\n[phases.review]\nmodel = \"inherit\"\ninstructions = \"Inspect the exact source commit.\"\n\n[phases.fix]\ninstructions = \"\"\n\n[phases.submit]\nmodel = \"steady\"\n\n[phases.finish]\nmodel = \"inherit\"",
+  "[verification]\nclaude = \"lifecycle\""
+]
