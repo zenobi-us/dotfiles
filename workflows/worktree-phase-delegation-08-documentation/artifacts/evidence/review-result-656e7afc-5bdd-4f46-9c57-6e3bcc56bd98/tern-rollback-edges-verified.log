@@ -1,0 +1,201 @@
++ set -euo pipefail
++ source_tern=/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-08-documentation/mise/conf.d/shells-tern
+++ dirname /tmp/worktree-review-0025.fxS9LW8M/tern-rollback-edges.sh
++ commands=/tmp/worktree-review-0025.fxS9LW8M/tern-commands.json
+++ jq -er '.[1]' /tmp/worktree-review-0025.fxS9LW8M/tern-commands.json
++ setup=$'tern_root="$PWD/mise/conf.d/shells-tern"\nsh "$tern_root/unix-setup.sh" "$tern_root/config" "$tern_root/prototypes"'
+++ jq -er '.[3]' /tmp/worktree-review-0025.fxS9LW8M/tern-commands.json
++ rollback='TERN_CONFIG_DIR="$tern_root/config" tern plugin link "$previous_target"'
++ for edge in missing changed-id occupied-id
++++ dirname /tmp/worktree-review-0025.fxS9LW8M/tern-rollback-edges.sh
+++ mktemp -d /tmp/worktree-review-0025.fxS9LW8M/edge-missing.XXXXXXXX
++ f=/tmp/worktree-review-0025.fxS9LW8M/edge-missing.XCe2txU4
++ trap 'rm -rf -- "$f"' EXIT
++ cd /tmp/worktree-review-0025.fxS9LW8M/edge-missing.XCe2txU4
++ tern_root=/tmp/worktree-review-0025.fxS9LW8M/edge-missing.XCe2txU4/mise/conf.d/shells-tern
++ mkdir -p /tmp/worktree-review-0025.fxS9LW8M/edge-missing.XCe2txU4/mise/conf.d/shells-tern/config /tmp/worktree-review-0025.fxS9LW8M/edge-missing.XCe2txU4/mise/conf.d/shells-tern/prototypes/02-sidebar /tmp/worktree-review-0025.fxS9LW8M/edge-missing.XCe2txU4/runtime
++ chmod 700 /tmp/worktree-review-0025.fxS9LW8M/edge-missing.XCe2txU4/runtime
++ unset TERN_PANE TERN_PANE_SOCKET TERN_WINDOW_KEY
++ export TERN_CONFIG_DIR=/tmp/worktree-review-0025.fxS9LW8M/edge-missing.XCe2txU4/mise/conf.d/shells-tern/config XDG_RUNTIME_DIR=/tmp/worktree-review-0025.fxS9LW8M/edge-missing.XCe2txU4/runtime TERN_DAEMON_SOCKET=/tmp/worktree-review-0025.fxS9LW8M/edge-missing.XCe2txU4/runtime/absent.sock
++ ln -s /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-08-documentation/mise/conf.d/shells-tern/unix-setup.sh /tmp/worktree-review-0025.fxS9LW8M/edge-missing.XCe2txU4/mise/conf.d/shells-tern/unix-setup.sh
++ cp -a /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-08-documentation/mise/conf.d/shells-tern/prototypes/context-explorer /tmp/worktree-review-0025.fxS9LW8M/edge-missing.XCe2txU4/original
++ cp -a /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-08-documentation/mise/conf.d/shells-tern/prototypes/context-explorer /tmp/worktree-review-0025.fxS9LW8M/edge-missing.XCe2txU4/mise/conf.d/shells-tern/prototypes/01-context
++ printf 'id = "worktree-sidebar-demo"\n[malformed\n'
++ tern plugin link /tmp/worktree-review-0025.fxS9LW8M/edge-missing.XCe2txU4/original
+linked context-explorer-prototype 0.0.0 → /tmp/worktree-review-0025.fxS9LW8M/edge-missing.XCe2txU4/original
+no daemon running; changes apply at next start
++ tern plugin link /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-08-documentation/mise/conf.d/shells-tern/prototypes/worktree-sidebar
+linked worktree-sidebar-demo 0.7.0 → /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-08-documentation/mise/conf.d/shells-tern/prototypes/worktree-sidebar
+no daemon running; changes apply at next start
++ context=/tmp/worktree-review-0025.fxS9LW8M/edge-missing.XCe2txU4/mise/conf.d/shells-tern/config/plugins/context-explorer-prototype.path
++ previous_target=/tmp/worktree-review-0025.fxS9LW8M/edge-missing.XCe2txU4/original
++ [[ /tmp/worktree-review-0025.fxS9LW8M/edge-missing.XCe2txU4/original == \/tmp\/worktree-review-0025.fxS9LW8M\/edge-missing.XCe2txU4\/original ]]
++ [[ missing == missing ]]
++ mv /tmp/worktree-review-0025.fxS9LW8M/edge-missing.XCe2txU4/original /tmp/worktree-review-0025.fxS9LW8M/edge-missing.XCe2txU4/moved
++ setup_exit=0
++ bash -ec $'tern_root="$PWD/mise/conf.d/shells-tern"\nsh "$tern_root/unix-setup.sh" "$tern_root/config" "$tern_root/prototypes"'
+linked context-explorer-prototype 0.0.0 → /tmp/worktree-review-0025.fxS9LW8M/edge-missing.XCe2txU4/mise/conf.d/shells-tern/prototypes/01-context
+no daemon running; changes apply at next start
+tern plugin: /tmp/worktree-review-0025.fxS9LW8M/edge-missing.XCe2txU4/mise/conf.d/shells-tern/prototypes/02-sidebar is not a plugin: unclosed table, expected `]`
++ setup_exit=1
++ [[ 1 == 1 ]]
++ [[ /tmp/worktree-review-0025.fxS9LW8M/edge-missing.XCe2txU4/mise/conf.d/shells-tern/prototypes/01-context == \/tmp\/worktree-review-0025.fxS9LW8M\/edge-missing.XCe2txU4\/mise\/conf.d\/shells-tern\/prototypes\/01-context ]]
++ rollback_exit=0
++ eval 'TERN_CONFIG_DIR="$tern_root/config" tern plugin link "$previous_target"'
+++ TERN_CONFIG_DIR=/tmp/worktree-review-0025.fxS9LW8M/edge-missing.XCe2txU4/mise/conf.d/shells-tern/config
+++ tern plugin link /tmp/worktree-review-0025.fxS9LW8M/edge-missing.XCe2txU4/original
+tern plugin: no directory /tmp/worktree-review-0025.fxS9LW8M/edge-missing.XCe2txU4/original: No such file or directory (os error 2)
++ rollback_exit=1
++ printf 'Edge %s: setup exit %s; documented rollback exit %s\n' missing 1 1
+Edge missing: setup exit 1; documented rollback exit 1
++ [[ /tmp/worktree-review-0025.fxS9LW8M/edge-missing.XCe2txU4/mise/conf.d/shells-tern/prototypes/01-context == \/tmp\/worktree-review-0025.fxS9LW8M\/edge-missing.XCe2txU4\/mise\/conf.d\/shells-tern\/prototypes\/01-context ]]
++ [[ missing == missing ]]
++ [[ 1 == 1 ]]
++ printf 'Reproduced: missing previous target cannot be restored.\n'
+Reproduced: missing previous target cannot be restored.
++ [[ ! -e /tmp/worktree-review-0025.fxS9LW8M/edge-missing.XCe2txU4/runtime/absent.sock ]]
+++ rm -rf -- /tmp/worktree-review-0025.fxS9LW8M/edge-missing.XCe2txU4
++ for edge in missing changed-id occupied-id
++++ dirname /tmp/worktree-review-0025.fxS9LW8M/tern-rollback-edges.sh
+++ mktemp -d /tmp/worktree-review-0025.fxS9LW8M/edge-changed-id.XXXXXXXX
++ f=/tmp/worktree-review-0025.fxS9LW8M/edge-changed-id.dX3CGVKM
++ trap 'rm -rf -- "$f"' EXIT
++ cd /tmp/worktree-review-0025.fxS9LW8M/edge-changed-id.dX3CGVKM
++ tern_root=/tmp/worktree-review-0025.fxS9LW8M/edge-changed-id.dX3CGVKM/mise/conf.d/shells-tern
++ mkdir -p /tmp/worktree-review-0025.fxS9LW8M/edge-changed-id.dX3CGVKM/mise/conf.d/shells-tern/config /tmp/worktree-review-0025.fxS9LW8M/edge-changed-id.dX3CGVKM/mise/conf.d/shells-tern/prototypes/02-sidebar /tmp/worktree-review-0025.fxS9LW8M/edge-changed-id.dX3CGVKM/runtime
++ chmod 700 /tmp/worktree-review-0025.fxS9LW8M/edge-changed-id.dX3CGVKM/runtime
++ unset TERN_PANE TERN_PANE_SOCKET TERN_WINDOW_KEY
++ export TERN_CONFIG_DIR=/tmp/worktree-review-0025.fxS9LW8M/edge-changed-id.dX3CGVKM/mise/conf.d/shells-tern/config XDG_RUNTIME_DIR=/tmp/worktree-review-0025.fxS9LW8M/edge-changed-id.dX3CGVKM/runtime TERN_DAEMON_SOCKET=/tmp/worktree-review-0025.fxS9LW8M/edge-changed-id.dX3CGVKM/runtime/absent.sock
++ ln -s /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-08-documentation/mise/conf.d/shells-tern/unix-setup.sh /tmp/worktree-review-0025.fxS9LW8M/edge-changed-id.dX3CGVKM/mise/conf.d/shells-tern/unix-setup.sh
++ cp -a /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-08-documentation/mise/conf.d/shells-tern/prototypes/context-explorer /tmp/worktree-review-0025.fxS9LW8M/edge-changed-id.dX3CGVKM/original
++ cp -a /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-08-documentation/mise/conf.d/shells-tern/prototypes/context-explorer /tmp/worktree-review-0025.fxS9LW8M/edge-changed-id.dX3CGVKM/mise/conf.d/shells-tern/prototypes/01-context
++ printf 'id = "worktree-sidebar-demo"\n[malformed\n'
++ tern plugin link /tmp/worktree-review-0025.fxS9LW8M/edge-changed-id.dX3CGVKM/original
+linked context-explorer-prototype 0.0.0 → /tmp/worktree-review-0025.fxS9LW8M/edge-changed-id.dX3CGVKM/original
+no daemon running; changes apply at next start
++ tern plugin link /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-08-documentation/mise/conf.d/shells-tern/prototypes/worktree-sidebar
+linked worktree-sidebar-demo 0.7.0 → /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-08-documentation/mise/conf.d/shells-tern/prototypes/worktree-sidebar
+no daemon running; changes apply at next start
++ context=/tmp/worktree-review-0025.fxS9LW8M/edge-changed-id.dX3CGVKM/mise/conf.d/shells-tern/config/plugins/context-explorer-prototype.path
++ previous_target=/tmp/worktree-review-0025.fxS9LW8M/edge-changed-id.dX3CGVKM/original
++ [[ /tmp/worktree-review-0025.fxS9LW8M/edge-changed-id.dX3CGVKM/original == \/tmp\/worktree-review-0025.fxS9LW8M\/edge-changed-id.dX3CGVKM\/original ]]
++ [[ changed-id == missing ]]
++ original_manifest=$'schema = 1\nid = "context-explorer-prototype"\nname = "Context Explorer Prototype"\nversion = "0.0.0"\ndescription = "Browse shared-context Markdown through a live, disposable mq-db SQL index."\nicon = "tree"\nhost = "host.luau"\nwindow = "window.luau"\nstyles = ["prototype.css"]\n\n[[blocks]]\nid = "explorer"\ntitle = "Context Explorer Prototype"\nicon = "tree"'
++ [[ schema = 1
+id = "context-explorer-prototype"
+name = "Context Explorer Prototype"
+version = "0.0.0"
+description = "Browse shared-context Markdown through a live, disposable mq-db SQL index."
+icon = "tree"
+host = "host.luau"
+window = "window.luau"
+styles = ["prototype.css"]
+
+[[blocks]]
+id = "explorer"
+title = "Context Explorer Prototype"
+icon = "tree" == *id = "context-explorer-prototype"* ]]
++ other_id=review-unrelated-plugin
++ unrelated=/tmp/worktree-review-0025.fxS9LW8M/edge-changed-id.dX3CGVKM/mise/conf.d/shells-tern/config/plugins/review-unrelated-plugin.path
++ [[ changed-id == occupied-id ]]
++ printf '%s\n' $'schema = 1\nid = "review-unrelated-plugin"\nname = "Context Explorer Prototype"\nversion = "0.0.0"\ndescription = "Browse shared-context Markdown through a live, disposable mq-db SQL index."\nicon = "tree"\nhost = "host.luau"\nwindow = "window.luau"\nstyles = ["prototype.css"]\n\n[[blocks]]\nid = "explorer"\ntitle = "Context Explorer Prototype"\nicon = "tree"'
++ setup_exit=0
++ bash -ec $'tern_root="$PWD/mise/conf.d/shells-tern"\nsh "$tern_root/unix-setup.sh" "$tern_root/config" "$tern_root/prototypes"'
+linked context-explorer-prototype 0.0.0 → /tmp/worktree-review-0025.fxS9LW8M/edge-changed-id.dX3CGVKM/mise/conf.d/shells-tern/prototypes/01-context
+no daemon running; changes apply at next start
+tern plugin: /tmp/worktree-review-0025.fxS9LW8M/edge-changed-id.dX3CGVKM/mise/conf.d/shells-tern/prototypes/02-sidebar is not a plugin: unclosed table, expected `]`
++ setup_exit=1
++ [[ 1 == 1 ]]
++ [[ /tmp/worktree-review-0025.fxS9LW8M/edge-changed-id.dX3CGVKM/mise/conf.d/shells-tern/prototypes/01-context == \/tmp\/worktree-review-0025.fxS9LW8M\/edge-changed-id.dX3CGVKM\/mise\/conf.d\/shells-tern\/prototypes\/01-context ]]
++ rollback_exit=0
++ eval 'TERN_CONFIG_DIR="$tern_root/config" tern plugin link "$previous_target"'
+++ TERN_CONFIG_DIR=/tmp/worktree-review-0025.fxS9LW8M/edge-changed-id.dX3CGVKM/mise/conf.d/shells-tern/config
+++ tern plugin link /tmp/worktree-review-0025.fxS9LW8M/edge-changed-id.dX3CGVKM/original
+linked review-unrelated-plugin 0.0.0 → /tmp/worktree-review-0025.fxS9LW8M/edge-changed-id.dX3CGVKM/original
+no daemon running; changes apply at next start
++ printf 'Edge %s: setup exit %s; documented rollback exit %s\n' changed-id 1 0
+Edge changed-id: setup exit 1; documented rollback exit 0
++ [[ /tmp/worktree-review-0025.fxS9LW8M/edge-changed-id.dX3CGVKM/mise/conf.d/shells-tern/prototypes/01-context == \/tmp\/worktree-review-0025.fxS9LW8M\/edge-changed-id.dX3CGVKM\/mise\/conf.d\/shells-tern\/prototypes\/01-context ]]
++ [[ changed-id == missing ]]
++ [[ changed-id == changed-id ]]
++ [[ 0 == 0 ]]
++ [[ /tmp/worktree-review-0025.fxS9LW8M/edge-changed-id.dX3CGVKM/original == \/tmp\/worktree-review-0025.fxS9LW8M\/edge-changed-id.dX3CGVKM\/original ]]
++ printf 'Reproduced: rollback created a link for the new ID and left the recorded ID unrestored.\n'
+Reproduced: rollback created a link for the new ID and left the recorded ID unrestored.
++ [[ ! -e /tmp/worktree-review-0025.fxS9LW8M/edge-changed-id.dX3CGVKM/runtime/absent.sock ]]
+++ rm -rf -- /tmp/worktree-review-0025.fxS9LW8M/edge-changed-id.dX3CGVKM
++ for edge in missing changed-id occupied-id
++++ dirname /tmp/worktree-review-0025.fxS9LW8M/tern-rollback-edges.sh
+++ mktemp -d /tmp/worktree-review-0025.fxS9LW8M/edge-occupied-id.XXXXXXXX
++ f=/tmp/worktree-review-0025.fxS9LW8M/edge-occupied-id.37Wgsq4f
++ trap 'rm -rf -- "$f"' EXIT
++ cd /tmp/worktree-review-0025.fxS9LW8M/edge-occupied-id.37Wgsq4f
++ tern_root=/tmp/worktree-review-0025.fxS9LW8M/edge-occupied-id.37Wgsq4f/mise/conf.d/shells-tern
++ mkdir -p /tmp/worktree-review-0025.fxS9LW8M/edge-occupied-id.37Wgsq4f/mise/conf.d/shells-tern/config /tmp/worktree-review-0025.fxS9LW8M/edge-occupied-id.37Wgsq4f/mise/conf.d/shells-tern/prototypes/02-sidebar /tmp/worktree-review-0025.fxS9LW8M/edge-occupied-id.37Wgsq4f/runtime
++ chmod 700 /tmp/worktree-review-0025.fxS9LW8M/edge-occupied-id.37Wgsq4f/runtime
++ unset TERN_PANE TERN_PANE_SOCKET TERN_WINDOW_KEY
++ export TERN_CONFIG_DIR=/tmp/worktree-review-0025.fxS9LW8M/edge-occupied-id.37Wgsq4f/mise/conf.d/shells-tern/config XDG_RUNTIME_DIR=/tmp/worktree-review-0025.fxS9LW8M/edge-occupied-id.37Wgsq4f/runtime TERN_DAEMON_SOCKET=/tmp/worktree-review-0025.fxS9LW8M/edge-occupied-id.37Wgsq4f/runtime/absent.sock
++ ln -s /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-08-documentation/mise/conf.d/shells-tern/unix-setup.sh /tmp/worktree-review-0025.fxS9LW8M/edge-occupied-id.37Wgsq4f/mise/conf.d/shells-tern/unix-setup.sh
++ cp -a /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-08-documentation/mise/conf.d/shells-tern/prototypes/context-explorer /tmp/worktree-review-0025.fxS9LW8M/edge-occupied-id.37Wgsq4f/original
++ cp -a /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-08-documentation/mise/conf.d/shells-tern/prototypes/context-explorer /tmp/worktree-review-0025.fxS9LW8M/edge-occupied-id.37Wgsq4f/mise/conf.d/shells-tern/prototypes/01-context
++ printf 'id = "worktree-sidebar-demo"\n[malformed\n'
++ tern plugin link /tmp/worktree-review-0025.fxS9LW8M/edge-occupied-id.37Wgsq4f/original
+linked context-explorer-prototype 0.0.0 → /tmp/worktree-review-0025.fxS9LW8M/edge-occupied-id.37Wgsq4f/original
+no daemon running; changes apply at next start
++ tern plugin link /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-08-documentation/mise/conf.d/shells-tern/prototypes/worktree-sidebar
+linked worktree-sidebar-demo 0.7.0 → /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-08-documentation/mise/conf.d/shells-tern/prototypes/worktree-sidebar
+no daemon running; changes apply at next start
++ context=/tmp/worktree-review-0025.fxS9LW8M/edge-occupied-id.37Wgsq4f/mise/conf.d/shells-tern/config/plugins/context-explorer-prototype.path
++ previous_target=/tmp/worktree-review-0025.fxS9LW8M/edge-occupied-id.37Wgsq4f/original
++ [[ /tmp/worktree-review-0025.fxS9LW8M/edge-occupied-id.37Wgsq4f/original == \/tmp\/worktree-review-0025.fxS9LW8M\/edge-occupied-id.37Wgsq4f\/original ]]
++ [[ occupied-id == missing ]]
++ original_manifest=$'schema = 1\nid = "context-explorer-prototype"\nname = "Context Explorer Prototype"\nversion = "0.0.0"\ndescription = "Browse shared-context Markdown through a live, disposable mq-db SQL index."\nicon = "tree"\nhost = "host.luau"\nwindow = "window.luau"\nstyles = ["prototype.css"]\n\n[[blocks]]\nid = "explorer"\ntitle = "Context Explorer Prototype"\nicon = "tree"'
++ [[ schema = 1
+id = "context-explorer-prototype"
+name = "Context Explorer Prototype"
+version = "0.0.0"
+description = "Browse shared-context Markdown through a live, disposable mq-db SQL index."
+icon = "tree"
+host = "host.luau"
+window = "window.luau"
+styles = ["prototype.css"]
+
+[[blocks]]
+id = "explorer"
+title = "Context Explorer Prototype"
+icon = "tree" == *id = "context-explorer-prototype"* ]]
++ other_id=review-unrelated-plugin
++ unrelated=/tmp/worktree-review-0025.fxS9LW8M/edge-occupied-id.37Wgsq4f/mise/conf.d/shells-tern/config/plugins/review-unrelated-plugin.path
++ [[ occupied-id == occupied-id ]]
++ cp -a /tmp/worktree-review-0025.fxS9LW8M/edge-occupied-id.37Wgsq4f/original /tmp/worktree-review-0025.fxS9LW8M/edge-occupied-id.37Wgsq4f/unrelated
++ printf '%s\n' $'schema = 1\nid = "review-unrelated-plugin"\nname = "Context Explorer Prototype"\nversion = "0.0.0"\ndescription = "Browse shared-context Markdown through a live, disposable mq-db SQL index."\nicon = "tree"\nhost = "host.luau"\nwindow = "window.luau"\nstyles = ["prototype.css"]\n\n[[blocks]]\nid = "explorer"\ntitle = "Context Explorer Prototype"\nicon = "tree"'
++ tern plugin link /tmp/worktree-review-0025.fxS9LW8M/edge-occupied-id.37Wgsq4f/unrelated
+linked review-unrelated-plugin 0.0.0 → /tmp/worktree-review-0025.fxS9LW8M/edge-occupied-id.37Wgsq4f/unrelated
+no daemon running; changes apply at next start
++ [[ /tmp/worktree-review-0025.fxS9LW8M/edge-occupied-id.37Wgsq4f/unrelated == \/tmp\/worktree-review-0025.fxS9LW8M\/edge-occupied-id.37Wgsq4f\/unrelated ]]
++ printf '%s\n' $'schema = 1\nid = "review-unrelated-plugin"\nname = "Context Explorer Prototype"\nversion = "0.0.0"\ndescription = "Browse shared-context Markdown through a live, disposable mq-db SQL index."\nicon = "tree"\nhost = "host.luau"\nwindow = "window.luau"\nstyles = ["prototype.css"]\n\n[[blocks]]\nid = "explorer"\ntitle = "Context Explorer Prototype"\nicon = "tree"'
++ setup_exit=0
++ bash -ec $'tern_root="$PWD/mise/conf.d/shells-tern"\nsh "$tern_root/unix-setup.sh" "$tern_root/config" "$tern_root/prototypes"'
+linked context-explorer-prototype 0.0.0 → /tmp/worktree-review-0025.fxS9LW8M/edge-occupied-id.37Wgsq4f/mise/conf.d/shells-tern/prototypes/01-context
+no daemon running; changes apply at next start
+tern plugin: /tmp/worktree-review-0025.fxS9LW8M/edge-occupied-id.37Wgsq4f/mise/conf.d/shells-tern/prototypes/02-sidebar is not a plugin: unclosed table, expected `]`
++ setup_exit=1
++ [[ 1 == 1 ]]
++ [[ /tmp/worktree-review-0025.fxS9LW8M/edge-occupied-id.37Wgsq4f/mise/conf.d/shells-tern/prototypes/01-context == \/tmp\/worktree-review-0025.fxS9LW8M\/edge-occupied-id.37Wgsq4f\/mise\/conf.d\/shells-tern\/prototypes\/01-context ]]
++ rollback_exit=0
++ eval 'TERN_CONFIG_DIR="$tern_root/config" tern plugin link "$previous_target"'
+++ TERN_CONFIG_DIR=/tmp/worktree-review-0025.fxS9LW8M/edge-occupied-id.37Wgsq4f/mise/conf.d/shells-tern/config
+++ tern plugin link /tmp/worktree-review-0025.fxS9LW8M/edge-occupied-id.37Wgsq4f/original
+linked review-unrelated-plugin 0.0.0 → /tmp/worktree-review-0025.fxS9LW8M/edge-occupied-id.37Wgsq4f/original
+no daemon running; changes apply at next start
++ printf 'Edge %s: setup exit %s; documented rollback exit %s\n' occupied-id 1 0
+Edge occupied-id: setup exit 1; documented rollback exit 0
++ [[ /tmp/worktree-review-0025.fxS9LW8M/edge-occupied-id.37Wgsq4f/mise/conf.d/shells-tern/prototypes/01-context == \/tmp\/worktree-review-0025.fxS9LW8M\/edge-occupied-id.37Wgsq4f\/mise\/conf.d\/shells-tern\/prototypes\/01-context ]]
++ [[ occupied-id == missing ]]
++ [[ occupied-id == changed-id ]]
++ [[ 0 == 0 ]]
++ [[ /tmp/worktree-review-0025.fxS9LW8M/edge-occupied-id.37Wgsq4f/original == \/tmp\/worktree-review-0025.fxS9LW8M\/edge-occupied-id.37Wgsq4f\/original ]]
++ printf 'Reproduced: rollback redirected the valid unrelated link and left the recorded ID unrestored.\n'
+Reproduced: rollback redirected the valid unrelated link and left the recorded ID unrestored.
++ [[ ! -e /tmp/worktree-review-0025.fxS9LW8M/edge-occupied-id.37Wgsq4f/runtime/absent.sock ]]
+++ rm -rf -- /tmp/worktree-review-0025.fxS9LW8M/edge-occupied-id.37Wgsq4f

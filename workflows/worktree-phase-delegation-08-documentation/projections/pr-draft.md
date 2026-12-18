@@ -73,3 +73,12 @@ Commit `24991480ac21b1805df31a50c1475b2340c16176` addresses STD-001 (full Tern p
 - [Fix result](../events/fix-result-ba5cf4ce-df94-4ae3-b27a-5a3b0c41a092.yaml) and [dispatcher completion](../events/fix-complete-0024.yaml).
 - No integration or push occurred.
 
+
+## Independent review attempt 4
+
+**Verdict: FAILURE** for `24991480ac21b1805df31a50c1475b2340c16176`. STD-001 and SPEC-04 identify one blocker: the rollback can modify an unrelated plugin link and leave the recorded link unrestored.
+
+- [Review artifact](../artifacts/reviews/review-review-result-656e7afc-5bdd-4f46-9c57-6e3bcc56bd98.md), [review result](../events/review-result-656e7afc-5bdd-4f46-9c57-6e3bcc56bd98.yaml), and [dispatcher completion](../events/review-complete-0026.yaml).
+- The dispatcher passed the whitespace check and 44 policy and documentation tests. It reproduced the missing-target, changed-ID, and occupied-ID rollback cases.
+- Integration has not started.
+

@@ -1,0 +1,7 @@
+[
+  "tern --version",
+  "tern_root=\"$PWD/mise/conf.d/shells-tern\"\nsh \"$tern_root/unix-setup.sh\" \"$tern_root/config\" \"$tern_root/prototypes\"",
+  "TERN_CONFIG_DIR=\"$tern_root/config\" tern plugin list",
+  "TERN_CONFIG_DIR=\"$tern_root/config\" tern plugin link \"$previous_target\"",
+  "TERN_CONFIG_DIR=\"$tern_root/config\" tern plugin unlink \"$plugin_id\""
+]
