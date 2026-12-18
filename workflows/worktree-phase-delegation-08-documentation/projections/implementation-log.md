@@ -99,3 +99,13 @@ Commit `24991480ac21b1805df31a50c1475b2340c16176` addresses STD-001 (full Tern p
 - [Fix result](../events/fix-result-ba5cf4ce-df94-4ae3-b27a-5a3b0c41a092.yaml) and [dispatcher completion](../events/fix-complete-0024.yaml).
 - No integration or push occurred.
 
+
+## Fix attempt 4
+
+- Source: `8aa6f8784e53ab236a156c10e02a7c0420556a70` (`2fe7aa43f8278c7b0d2f9665d5f978d2cf529fca`).
+- Changed: `mise/conf.d/shells-tern/docs/tern-setup/HOWTO.md`.
+- Resolved by the fixer: STD-001, SPEC-04. Non-blocking findings remain in the prior review.
+- Verification: rollback fixtures, website build, desktop and narrow navigation. The dispatcher independently verified exact link bytes, absence and isolation for stale targets.
+- [Fix result](../events/fix-result-7bd1a0fc-4b3d-44ea-9b32-8252166dc480.yaml), [draft](../artifacts/snapshots/pr-draft-fix-result-7bd1a0fc-4b3d-44ea-9b32-8252166dc480.md), and [dispatcher completion](../events/fix-complete-0028.yaml).
+- Open question: independent review of the new commit.
+

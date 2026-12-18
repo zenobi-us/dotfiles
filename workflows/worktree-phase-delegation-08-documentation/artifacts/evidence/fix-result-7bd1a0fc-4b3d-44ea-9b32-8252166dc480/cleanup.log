@@ -1,0 +1,39 @@
++ agent-browser close
+✓ Browser closed
++ o2ctl services stop tern-docs-fix-0027-preview
+tern-docs-fix-0027-preview [service] — exited — up 2m3s
++ o2ctl services status tern-docs-fix-0027-preview
+tern-docs-fix-0027-preview [service] — exited — up 2m3s
++ export OVNFS_STATE=/tmp/tern-fix.irhKE53I/ovnfs-state OVNFS_MOUNT=/tmp/tern-fix.irhKE53I/ovnfs-mount
++ ovnfs rm tern-docs-fix-0027
+removed tern-docs-fix-0027
+++ ovnfs status
++ status=$'daemon      v0.13.2\nclient      v0.13.2\npid         913381\nuptime      3m57s\nproto       fuse:0\nmount       /tmp/tern-fix.irhKE53I/ovnfs-mount\nstate       /tmp/tern-fix.irhKE53I/ovnfs-state\nsocket      /tmp/tern-fix.irhKE53I/ovnfs-state/admin.sock\ncheckouts   0\nsnapshots   0\nbases       0\nlayers      0\nmemory      0 B of 67.1 MB\nblob cache  18 B of 16.8 MB\ngo heap     69 MB live, 108.4 MB in use, 125.4 MB held\nfootprint   114.2 MB'
++ printf '%s\n' $'daemon      v0.13.2\nclient      v0.13.2\npid         913381\nuptime      3m57s\nproto       fuse:0\nmount       /tmp/tern-fix.irhKE53I/ovnfs-mount\nstate       /tmp/tern-fix.irhKE53I/ovnfs-state\nsocket      /tmp/tern-fix.irhKE53I/ovnfs-state/admin.sock\ncheckouts   0\nsnapshots   0\nbases       0\nlayers      0\nmemory      0 B of 67.1 MB\nblob cache  18 B of 16.8 MB\ngo heap     69 MB live, 108.4 MB in use, 125.4 MB held\nfootprint   114.2 MB'
+daemon      v0.13.2
+client      v0.13.2
+pid         913381
+uptime      3m57s
+proto       fuse:0
+mount       /tmp/tern-fix.irhKE53I/ovnfs-mount
+state       /tmp/tern-fix.irhKE53I/ovnfs-state
+socket      /tmp/tern-fix.irhKE53I/ovnfs-state/admin.sock
+checkouts   0
+snapshots   0
+bases       0
+layers      0
+memory      0 B of 67.1 MB
+blob cache  18 B of 16.8 MB
+go heap     69 MB live, 108.4 MB in use, 125.4 MB held
+footprint   114.2 MB
++ printf '%s\n' $'daemon      v0.13.2\nclient      v0.13.2\npid         913381\nuptime      3m57s\nproto       fuse:0\nmount       /tmp/tern-fix.irhKE53I/ovnfs-mount\nstate       /tmp/tern-fix.irhKE53I/ovnfs-state\nsocket      /tmp/tern-fix.irhKE53I/ovnfs-state/admin.sock\ncheckouts   0\nsnapshots   0\nbases       0\nlayers      0\nmemory      0 B of 67.1 MB\nblob cache  18 B of 16.8 MB\ngo heap     69 MB live, 108.4 MB in use, 125.4 MB held\nfootprint   114.2 MB'
++ awk '$1 == "pid" { pid = $2 } $1 == "checkouts" { count = $2 } END { exit !(pid == 913381 && count == "0") }'
++ ovnfs stop
+stopped ovnfs
++ ovnfs status
+not running
++ true
++ /home/zenobius/.omp/agent/bundles/agent-core/skills/muxer-subagents/scripts/router.ts resources 7bd1a0fc-4b3d-44ea-9b32-8252166dc480
++ true
++ jq -c '{shutdown, processes: [.processes[]? | {pid, command, live}]}' /tmp/tern-fix.irhKE53I/resources-after-preview.json
+{"shutdown":null,"processes":[]}

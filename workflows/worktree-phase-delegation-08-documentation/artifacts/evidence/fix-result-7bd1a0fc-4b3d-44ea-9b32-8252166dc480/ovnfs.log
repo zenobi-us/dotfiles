@@ -1,0 +1,24 @@
+Before checkout:
+not running
+Creating a checkout of 8aa6f8784e53ab236a156c10e02a7c0420556a70
+started ovnfs (log /tmp/tern-fix.irhKE53I/ovnfs-state/serve.log)
+warning: source is on another volume than the state; stored blobs are byte copies instead of clones, and cache directories start empty in checkouts
+Isolated checkout: /tmp/tern-fix.irhKE53I/ovnfs-mount/tern-docs-fix-0027
+daemon      v0.13.2
+client      v0.13.2
+pid         913381
+uptime      8s
+proto       fuse:0
+mount       /tmp/tern-fix.irhKE53I/ovnfs-mount
+state       /tmp/tern-fix.irhKE53I/ovnfs-state
+socket      /tmp/tern-fix.irhKE53I/ovnfs-state/admin.sock
+checkouts   1
+snapshots   0
+bases       1
+layers      0
+memory      0 B of 67.1 MB
+blob cache  18 B of 16.8 MB
+go heap     31.2 MB live, 67.1 MB in use, 109.9 MB held
+footprint   103.1 MB
+CHECKOUT            SOURCE                                                                                                        SNAPS  CHANGED  TOUCHED           SESSION                               PATH
+tern-docs-fix-0027  /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/worktree-phase-delegation-08-documentation  0      no       2026-12-19T00:52  01a28968-aea5-761b-8739-fc9f86f9fdbe  /tmp/tern-fix.irhKE53I/ovnfs-mount/tern-docs-fix-0027

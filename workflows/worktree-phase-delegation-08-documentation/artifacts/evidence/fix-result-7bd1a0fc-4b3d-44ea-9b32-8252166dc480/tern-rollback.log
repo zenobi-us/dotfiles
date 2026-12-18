@@ -1,0 +1,587 @@
+++ git rev-parse --verify '8aa6f8784e53ab236a156c10e02a7c0420556a70^{commit}'
++ commit=8aa6f8784e53ab236a156c10e02a7c0420556a70
++++ dirname -- /tmp/tern-fix.irhKE53I/tern-rollback.sh
+++ cd -- /tmp/tern-fix.irhKE53I
+++ pwd
++ here=/tmp/tern-fix.irhKE53I
++ root=mise/conf.d/shells-tern
+++ mktemp -d
++ work=/tmp/tmp.7iXmkCWZ2Z
++ trap 'rm -rf -- "$work"' EXIT
++ mkdir /tmp/tmp.7iXmkCWZ2Z/source
++ git archive 8aa6f8784e53ab236a156c10e02a7c0420556a70 mise/conf.d/shells-tern/unix-setup.sh mise/conf.d/shells-tern/prototypes mise/conf.d/shells-tern/docs/tern-setup/HOWTO.md
++ tar -x -C /tmp/tmp.7iXmkCWZ2Z/source
++ source_tern=/tmp/tmp.7iXmkCWZ2Z/source/mise/conf.d/shells-tern
++ mise exec -- mq --no-lockfile --allow-http-import -I markdown -F json -A 'import "github.com/harehare/okf.mq" | ..code | .value' /tmp/tmp.7iXmkCWZ2Z/source/mise/conf.d/shells-tern/docs/tern-setup/HOWTO.md
++ jq 'map(select(type == "string"))'
++ cmp /tmp/tern-fix.irhKE53I/tern-commands.json /tmp/tmp.7iXmkCWZ2Z/authored.json
++ jq -e 'length == 5 and all(.[]; type == "string" and length > 0)' /tmp/tmp.7iXmkCWZ2Z/authored.json
+true
++ mapfile -t commands
++ jq -r '.[] | @base64' /tmp/tmp.7iXmkCWZ2Z/authored.json
++ for i in "${!commands[@]}"
+++ base64 -d
++ commands[0]='tern --version'
++ for i in "${!commands[@]}"
+++ base64 -d
++ commands[1]=$'tern_root="$PWD/mise/conf.d/shells-tern"\nlinks="$tern_root/config/plugins"\nbackup=$(\n  set -eu\n  dir=$(mktemp -d "${TMPDIR:-/tmp}/tern-links.XXXXXXXX")\n  for id in worktree-sidebar-demo context-explorer-prototype; do\n    if [ -f "$links/$id.path" ]; then\n      cp "$links/$id.path" "$dir/"\n    else\n      touch "$dir/$id.absent"\n    fi\n  done\n  printf \'%s\\n\' "$dir"\n)'
++ for i in "${!commands[@]}"
+++ base64 -d
++ commands[2]='sh "$tern_root/unix-setup.sh" "$tern_root/config" "$tern_root/prototypes"'
++ for i in "${!commands[@]}"
+++ base64 -d
++ commands[3]='TERN_CONFIG_DIR="$tern_root/config" tern plugin list'
++ for i in "${!commands[@]}"
+++ base64 -d
++ commands[4]=$'(\n  set -eu\n  : "${backup:?Run the backup step first}"\n  for id in worktree-sidebar-demo context-explorer-prototype; do\n    link="$links/$id.path"\n    if [ -f "$backup/$id.path" ]; then\n      cp "$backup/$id.path" "$link"\n      cmp "$backup/$id.path" "$link"\n    elif [ -f "$backup/$id.absent" ]; then\n      rm -f "$link"\n    else\n      printf \'No backup record for %s\\n\' "$id" >&2\n      exit 1\n    fi\n  done\n)'
++ for case_name in success existing absent missing changed-id occupied-id
++ run_case success
++ case_name=success
++ mkdir '/tmp/tmp.7iXmkCWZ2Z/case success'
++ cd '/tmp/tmp.7iXmkCWZ2Z/case success'
++ config='/tmp/tmp.7iXmkCWZ2Z/case success/mise/conf.d/shells-tern/config'
++ prototypes='/tmp/tmp.7iXmkCWZ2Z/case success/mise/conf.d/shells-tern/prototypes'
++ mkdir -p '/tmp/tmp.7iXmkCWZ2Z/case success/mise/conf.d/shells-tern/config/plugins' '/tmp/tmp.7iXmkCWZ2Z/case success/mise/conf.d/shells-tern/prototypes' '/tmp/tmp.7iXmkCWZ2Z/case success/runtime' '/tmp/tmp.7iXmkCWZ2Z/case success/home' '/tmp/tmp.7iXmkCWZ2Z/case success/tmp' '/tmp/tmp.7iXmkCWZ2Z/case success/before'
++ chmod 700 '/tmp/tmp.7iXmkCWZ2Z/case success/runtime'
++ unset TERN_PANE TERN_PANE_SOCKET TERN_WINDOW_KEY
++ export 'TERN_CONFIG_DIR=/tmp/tmp.7iXmkCWZ2Z/case success/mise/conf.d/shells-tern/config' 'XDG_RUNTIME_DIR=/tmp/tmp.7iXmkCWZ2Z/case success/runtime'
++ export 'TERN_DAEMON_SOCKET=/tmp/tmp.7iXmkCWZ2Z/case success/runtime/absent.sock' 'HOME=/tmp/tmp.7iXmkCWZ2Z/case success/home' 'TMPDIR=/tmp/tmp.7iXmkCWZ2Z/case success/tmp'
++ export 'XDG_CONFIG_HOME=/tmp/tmp.7iXmkCWZ2Z/case success/home/config' 'XDG_DATA_HOME=/tmp/tmp.7iXmkCWZ2Z/case success/home/data'
++ export 'XDG_STATE_HOME=/tmp/tmp.7iXmkCWZ2Z/case success/home/state' 'XDG_CACHE_HOME=/tmp/tmp.7iXmkCWZ2Z/case success/home/cache'
++ cp /tmp/tmp.7iXmkCWZ2Z/source/mise/conf.d/shells-tern/unix-setup.sh '/tmp/tmp.7iXmkCWZ2Z/case success/mise/conf.d/shells-tern/unix-setup.sh'
++ cp -a /tmp/tmp.7iXmkCWZ2Z/source/mise/conf.d/shells-tern/prototypes/context-explorer '/tmp/tmp.7iXmkCWZ2Z/case success/mise/conf.d/shells-tern/prototypes/01-context'
++ sidebar_id=worktree-sidebar-demo
++ context_id=context-explorer-prototype
++ other_id=unrelated-plugin
++ first='/tmp/tmp.7iXmkCWZ2Z/case success/mise/conf.d/shells-tern/config/plugins/context-explorer-prototype.path'
++ second='/tmp/tmp.7iXmkCWZ2Z/case success/mise/conf.d/shells-tern/config/plugins/worktree-sidebar-demo.path'
++ other='/tmp/tmp.7iXmkCWZ2Z/case success/mise/conf.d/shells-tern/config/plugins/unrelated-plugin.path'
++ eval 'tern --version'
+++ tern --version
+tern 0.9.60 (ce4a63c)
++ [[ success == success ]]
++ cp -a /tmp/tmp.7iXmkCWZ2Z/source/mise/conf.d/shells-tern/prototypes/worktree-sidebar '/tmp/tmp.7iXmkCWZ2Z/case success/mise/conf.d/shells-tern/prototypes/02-sidebar'
++ eval $'tern_root="$PWD/mise/conf.d/shells-tern"\nlinks="$tern_root/config/plugins"\nbackup=$(\n  set -eu\n  dir=$(mktemp -d "${TMPDIR:-/tmp}/tern-links.XXXXXXXX")\n  for id in worktree-sidebar-demo context-explorer-prototype; do\n    if [ -f "$links/$id.path" ]; then\n      cp "$links/$id.path" "$dir/"\n    else\n      touch "$dir/$id.absent"\n    fi\n  done\n  printf \'%s\\n\' "$dir"\n)'
+++ tern_root='/tmp/tmp.7iXmkCWZ2Z/case success/mise/conf.d/shells-tern'
+++ links='/tmp/tmp.7iXmkCWZ2Z/case success/mise/conf.d/shells-tern/config/plugins'
++++ set -eu
+++++ mktemp -d '/tmp/tmp.7iXmkCWZ2Z/case success/tmp/tern-links.XXXXXXXX'
++++ dir='/tmp/tmp.7iXmkCWZ2Z/case success/tmp/tern-links.H7hbvnMJ'
++++ for id in worktree-sidebar-demo context-explorer-prototype
++++ '[' -f '/tmp/tmp.7iXmkCWZ2Z/case success/mise/conf.d/shells-tern/config/plugins/worktree-sidebar-demo.path' ']'
++++ touch '/tmp/tmp.7iXmkCWZ2Z/case success/tmp/tern-links.H7hbvnMJ/worktree-sidebar-demo.absent'
++++ for id in worktree-sidebar-demo context-explorer-prototype
++++ '[' -f '/tmp/tmp.7iXmkCWZ2Z/case success/mise/conf.d/shells-tern/config/plugins/context-explorer-prototype.path' ']'
++++ touch '/tmp/tmp.7iXmkCWZ2Z/case success/tmp/tern-links.H7hbvnMJ/context-explorer-prototype.absent'
++++ printf '%s\n' '/tmp/tmp.7iXmkCWZ2Z/case success/tmp/tern-links.H7hbvnMJ'
+++ backup='/tmp/tmp.7iXmkCWZ2Z/case success/tmp/tern-links.H7hbvnMJ'
++ eval 'sh "$tern_root/unix-setup.sh" "$tern_root/config" "$tern_root/prototypes"'
+++ sh '/tmp/tmp.7iXmkCWZ2Z/case success/mise/conf.d/shells-tern/unix-setup.sh' '/tmp/tmp.7iXmkCWZ2Z/case success/mise/conf.d/shells-tern/config' '/tmp/tmp.7iXmkCWZ2Z/case success/mise/conf.d/shells-tern/prototypes'
+linked context-explorer-prototype 0.0.0 → /tmp/tmp.7iXmkCWZ2Z/case success/mise/conf.d/shells-tern/prototypes/01-context
+no daemon running; changes apply at next start
+linked worktree-sidebar-demo 0.7.0 → /tmp/tmp.7iXmkCWZ2Z/case success/mise/conf.d/shells-tern/prototypes/02-sidebar
+no daemon running; changes apply at next start
++ eval 'TERN_CONFIG_DIR="$tern_root/config" tern plugin list'
+++ TERN_CONFIG_DIR='/tmp/tmp.7iXmkCWZ2Z/case success/mise/conf.d/shells-tern/config'
+++ tern plugin list
++ tee '/tmp/tmp.7iXmkCWZ2Z/case success/first-list'
+context-explorer-prototype 0.0.0 Context Explorer Prototype — 1 blocks, 0 lenses, window  ready
+worktree-sidebar-demo 0.7.0 Worktree Sidebar — 2 blocks, 0 lenses, window  ready
++ grep -q '^context-explorer-prototype .*ready' '/tmp/tmp.7iXmkCWZ2Z/case success/first-list'
++ grep -q '^worktree-sidebar-demo .*ready' '/tmp/tmp.7iXmkCWZ2Z/case success/first-list'
++ cp -a '/tmp/tmp.7iXmkCWZ2Z/case success/mise/conf.d/shells-tern/config/plugins/.' '/tmp/tmp.7iXmkCWZ2Z/case success/before/'
++ eval 'sh "$tern_root/unix-setup.sh" "$tern_root/config" "$tern_root/prototypes"'
+++ sh '/tmp/tmp.7iXmkCWZ2Z/case success/mise/conf.d/shells-tern/unix-setup.sh' '/tmp/tmp.7iXmkCWZ2Z/case success/mise/conf.d/shells-tern/config' '/tmp/tmp.7iXmkCWZ2Z/case success/mise/conf.d/shells-tern/prototypes'
++ eval 'TERN_CONFIG_DIR="$tern_root/config" tern plugin list'
+++ TERN_CONFIG_DIR='/tmp/tmp.7iXmkCWZ2Z/case success/mise/conf.d/shells-tern/config'
+++ tern plugin list
++ cmp '/tmp/tmp.7iXmkCWZ2Z/case success/first-list' -
++ diff -r '/tmp/tmp.7iXmkCWZ2Z/case success/before' '/tmp/tmp.7iXmkCWZ2Z/case success/mise/conf.d/shells-tern/config/plugins'
++ [[ ! -e /tmp/tmp.7iXmkCWZ2Z/case success/runtime/absent.sock ]]
++ printf 'PASS: %s\n' success
+PASS: success
++ for case_name in success existing absent missing changed-id occupied-id
++ run_case existing
++ case_name=existing
++ mkdir '/tmp/tmp.7iXmkCWZ2Z/case existing'
++ cd '/tmp/tmp.7iXmkCWZ2Z/case existing'
++ config='/tmp/tmp.7iXmkCWZ2Z/case existing/mise/conf.d/shells-tern/config'
++ prototypes='/tmp/tmp.7iXmkCWZ2Z/case existing/mise/conf.d/shells-tern/prototypes'
++ mkdir -p '/tmp/tmp.7iXmkCWZ2Z/case existing/mise/conf.d/shells-tern/config/plugins' '/tmp/tmp.7iXmkCWZ2Z/case existing/mise/conf.d/shells-tern/prototypes' '/tmp/tmp.7iXmkCWZ2Z/case existing/runtime' '/tmp/tmp.7iXmkCWZ2Z/case existing/home' '/tmp/tmp.7iXmkCWZ2Z/case existing/tmp' '/tmp/tmp.7iXmkCWZ2Z/case existing/before'
++ chmod 700 '/tmp/tmp.7iXmkCWZ2Z/case existing/runtime'
++ unset TERN_PANE TERN_PANE_SOCKET TERN_WINDOW_KEY
++ export 'TERN_CONFIG_DIR=/tmp/tmp.7iXmkCWZ2Z/case existing/mise/conf.d/shells-tern/config' 'XDG_RUNTIME_DIR=/tmp/tmp.7iXmkCWZ2Z/case existing/runtime'
++ export 'TERN_DAEMON_SOCKET=/tmp/tmp.7iXmkCWZ2Z/case existing/runtime/absent.sock' 'HOME=/tmp/tmp.7iXmkCWZ2Z/case existing/home' 'TMPDIR=/tmp/tmp.7iXmkCWZ2Z/case existing/tmp'
++ export 'XDG_CONFIG_HOME=/tmp/tmp.7iXmkCWZ2Z/case existing/home/config' 'XDG_DATA_HOME=/tmp/tmp.7iXmkCWZ2Z/case existing/home/data'
++ export 'XDG_STATE_HOME=/tmp/tmp.7iXmkCWZ2Z/case existing/home/state' 'XDG_CACHE_HOME=/tmp/tmp.7iXmkCWZ2Z/case existing/home/cache'
++ cp /tmp/tmp.7iXmkCWZ2Z/source/mise/conf.d/shells-tern/unix-setup.sh '/tmp/tmp.7iXmkCWZ2Z/case existing/mise/conf.d/shells-tern/unix-setup.sh'
++ cp -a /tmp/tmp.7iXmkCWZ2Z/source/mise/conf.d/shells-tern/prototypes/context-explorer '/tmp/tmp.7iXmkCWZ2Z/case existing/mise/conf.d/shells-tern/prototypes/01-context'
++ sidebar_id=worktree-sidebar-demo
++ context_id=context-explorer-prototype
++ other_id=unrelated-plugin
++ first='/tmp/tmp.7iXmkCWZ2Z/case existing/mise/conf.d/shells-tern/config/plugins/context-explorer-prototype.path'
++ second='/tmp/tmp.7iXmkCWZ2Z/case existing/mise/conf.d/shells-tern/config/plugins/worktree-sidebar-demo.path'
++ other='/tmp/tmp.7iXmkCWZ2Z/case existing/mise/conf.d/shells-tern/config/plugins/unrelated-plugin.path'
++ eval 'tern --version'
+++ tern --version
+tern 0.9.60 (ce4a63c)
++ [[ existing == success ]]
++ mkdir '/tmp/tmp.7iXmkCWZ2Z/case existing/mise/conf.d/shells-tern/prototypes/02-sidebar'
++ printf 'id = "%s"\n[malformed\n' worktree-sidebar-demo
++ cp -a /tmp/tmp.7iXmkCWZ2Z/source/mise/conf.d/shells-tern/prototypes/worktree-sidebar '/tmp/tmp.7iXmkCWZ2Z/case existing/old-sidebar'
++ cp -a /tmp/tmp.7iXmkCWZ2Z/source/mise/conf.d/shells-tern/prototypes/context-explorer '/tmp/tmp.7iXmkCWZ2Z/case existing/old-context'
++ cp -a /tmp/tmp.7iXmkCWZ2Z/source/mise/conf.d/shells-tern/prototypes/context-explorer '/tmp/tmp.7iXmkCWZ2Z/case existing/other'
++ sed -i 's/^id = "context-explorer-prototype"$/id = "unrelated-plugin"/' '/tmp/tmp.7iXmkCWZ2Z/case existing/other/plugin.toml'
++ printf '%s\n\n' '/tmp/tmp.7iXmkCWZ2Z/case existing/old-sidebar'
++ [[ existing != absent ]]
++ printf '%s\n\n' '/tmp/tmp.7iXmkCWZ2Z/case existing/old-context'
++ [[ existing != changed-id ]]
++ printf '%s\n\n' '/tmp/tmp.7iXmkCWZ2Z/case existing/other'
++ printf '%s\n' '/tmp/tmp.7iXmkCWZ2Z/case existing/other'
++ cp -a '/tmp/tmp.7iXmkCWZ2Z/case existing/mise/conf.d/shells-tern/config/plugins/.' '/tmp/tmp.7iXmkCWZ2Z/case existing/before/'
++ eval $'tern_root="$PWD/mise/conf.d/shells-tern"\nlinks="$tern_root/config/plugins"\nbackup=$(\n  set -eu\n  dir=$(mktemp -d "${TMPDIR:-/tmp}/tern-links.XXXXXXXX")\n  for id in worktree-sidebar-demo context-explorer-prototype; do\n    if [ -f "$links/$id.path" ]; then\n      cp "$links/$id.path" "$dir/"\n    else\n      touch "$dir/$id.absent"\n    fi\n  done\n  printf \'%s\\n\' "$dir"\n)'
+++ tern_root='/tmp/tmp.7iXmkCWZ2Z/case existing/mise/conf.d/shells-tern'
+++ links='/tmp/tmp.7iXmkCWZ2Z/case existing/mise/conf.d/shells-tern/config/plugins'
++++ set -eu
+++++ mktemp -d '/tmp/tmp.7iXmkCWZ2Z/case existing/tmp/tern-links.XXXXXXXX'
++++ dir='/tmp/tmp.7iXmkCWZ2Z/case existing/tmp/tern-links.z65acQ4w'
++++ for id in worktree-sidebar-demo context-explorer-prototype
++++ '[' -f '/tmp/tmp.7iXmkCWZ2Z/case existing/mise/conf.d/shells-tern/config/plugins/worktree-sidebar-demo.path' ']'
++++ cp '/tmp/tmp.7iXmkCWZ2Z/case existing/mise/conf.d/shells-tern/config/plugins/worktree-sidebar-demo.path' '/tmp/tmp.7iXmkCWZ2Z/case existing/tmp/tern-links.z65acQ4w/'
++++ for id in worktree-sidebar-demo context-explorer-prototype
++++ '[' -f '/tmp/tmp.7iXmkCWZ2Z/case existing/mise/conf.d/shells-tern/config/plugins/context-explorer-prototype.path' ']'
++++ cp '/tmp/tmp.7iXmkCWZ2Z/case existing/mise/conf.d/shells-tern/config/plugins/context-explorer-prototype.path' '/tmp/tmp.7iXmkCWZ2Z/case existing/tmp/tern-links.z65acQ4w/'
++++ printf '%s\n' '/tmp/tmp.7iXmkCWZ2Z/case existing/tmp/tern-links.z65acQ4w'
+++ backup='/tmp/tmp.7iXmkCWZ2Z/case existing/tmp/tern-links.z65acQ4w'
++ case $case_name in
++ export tern_root
++ status=0
++ sh -ec 'sh "$tern_root/unix-setup.sh" "$tern_root/config" "$tern_root/prototypes"'
++ status=1
++ cat '/tmp/tmp.7iXmkCWZ2Z/case existing/setup.log'
+linked context-explorer-prototype 0.0.0 → /tmp/tmp.7iXmkCWZ2Z/case existing/mise/conf.d/shells-tern/prototypes/01-context
+no daemon running; changes apply at next start
+tern plugin: /tmp/tmp.7iXmkCWZ2Z/case existing/mise/conf.d/shells-tern/prototypes/02-sidebar is not a plugin: unclosed table, expected `]`
++ [[ 1 == 1 ]]
++ [[ /tmp/tmp.7iXmkCWZ2Z/case existing/mise/conf.d/shells-tern/prototypes/01-context == \/tmp\/tmp.7iXmkCWZ2Z\/case existing\/mise\/conf.d\/shells-tern\/prototypes\/01-context ]]
++ [[ ! -e /tmp/tmp.7iXmkCWZ2Z/case existing/mise/conf.d/shells-tern/config/plugins/worktree-sidebar-demo.path ]]
++ grep -q 'unclosed table' '/tmp/tmp.7iXmkCWZ2Z/case existing/setup.log'
++ eval $'(\n  set -eu\n  : "${backup:?Run the backup step first}"\n  for id in worktree-sidebar-demo context-explorer-prototype; do\n    link="$links/$id.path"\n    if [ -f "$backup/$id.path" ]; then\n      cp "$backup/$id.path" "$link"\n      cmp "$backup/$id.path" "$link"\n    elif [ -f "$backup/$id.absent" ]; then\n      rm -f "$link"\n    else\n      printf \'No backup record for %s\\n\' "$id" >&2\n      exit 1\n    fi\n  done\n)'
+++ set -eu
+++ : '/tmp/tmp.7iXmkCWZ2Z/case existing/tmp/tern-links.z65acQ4w'
+++ for id in worktree-sidebar-demo context-explorer-prototype
+++ link='/tmp/tmp.7iXmkCWZ2Z/case existing/mise/conf.d/shells-tern/config/plugins/worktree-sidebar-demo.path'
+++ '[' -f '/tmp/tmp.7iXmkCWZ2Z/case existing/tmp/tern-links.z65acQ4w/worktree-sidebar-demo.path' ']'
+++ cp '/tmp/tmp.7iXmkCWZ2Z/case existing/tmp/tern-links.z65acQ4w/worktree-sidebar-demo.path' '/tmp/tmp.7iXmkCWZ2Z/case existing/mise/conf.d/shells-tern/config/plugins/worktree-sidebar-demo.path'
+++ cmp '/tmp/tmp.7iXmkCWZ2Z/case existing/tmp/tern-links.z65acQ4w/worktree-sidebar-demo.path' '/tmp/tmp.7iXmkCWZ2Z/case existing/mise/conf.d/shells-tern/config/plugins/worktree-sidebar-demo.path'
+++ for id in worktree-sidebar-demo context-explorer-prototype
+++ link='/tmp/tmp.7iXmkCWZ2Z/case existing/mise/conf.d/shells-tern/config/plugins/context-explorer-prototype.path'
+++ '[' -f '/tmp/tmp.7iXmkCWZ2Z/case existing/tmp/tern-links.z65acQ4w/context-explorer-prototype.path' ']'
+++ cp '/tmp/tmp.7iXmkCWZ2Z/case existing/tmp/tern-links.z65acQ4w/context-explorer-prototype.path' '/tmp/tmp.7iXmkCWZ2Z/case existing/mise/conf.d/shells-tern/config/plugins/context-explorer-prototype.path'
+++ cmp '/tmp/tmp.7iXmkCWZ2Z/case existing/tmp/tern-links.z65acQ4w/context-explorer-prototype.path' '/tmp/tmp.7iXmkCWZ2Z/case existing/mise/conf.d/shells-tern/config/plugins/context-explorer-prototype.path'
++ diff -r '/tmp/tmp.7iXmkCWZ2Z/case existing/before' '/tmp/tmp.7iXmkCWZ2Z/case existing/mise/conf.d/shells-tern/config/plugins'
++ cmp '/tmp/tmp.7iXmkCWZ2Z/case existing/before/worktree-sidebar-demo.path' '/tmp/tmp.7iXmkCWZ2Z/case existing/mise/conf.d/shells-tern/config/plugins/worktree-sidebar-demo.path'
++ [[ existing == absent ]]
++ cmp '/tmp/tmp.7iXmkCWZ2Z/case existing/before/context-explorer-prototype.path' '/tmp/tmp.7iXmkCWZ2Z/case existing/mise/conf.d/shells-tern/config/plugins/context-explorer-prototype.path'
++ [[ existing == changed-id ]]
++ cmp '/tmp/tmp.7iXmkCWZ2Z/case existing/before/unrelated-plugin.path' '/tmp/tmp.7iXmkCWZ2Z/case existing/mise/conf.d/shells-tern/config/plugins/unrelated-plugin.path'
++ [[ existing == missing ]]
++ eval 'TERN_CONFIG_DIR="$tern_root/config" tern plugin list'
+++ TERN_CONFIG_DIR='/tmp/tmp.7iXmkCWZ2Z/case existing/mise/conf.d/shells-tern/config'
+++ tern plugin list
+context-explorer-prototype 0.0.0 Context Explorer Prototype — 1 blocks, 0 lenses, window  ready
+unrelated-plugin 0.0.0 Context Explorer Prototype — 1 blocks, 0 lenses, window  ready
+worktree-sidebar-demo 0.7.0 Worktree Sidebar — 2 blocks, 0 lenses, window  ready
+problem /tmp/tmp.7iXmkCWZ2Z/case existing/other: duplicate id unrelated-plugin
++ [[ ! -e /tmp/tmp.7iXmkCWZ2Z/case existing/runtime/absent.sock ]]
++ printf 'PASS: %s\n' existing
+PASS: existing
++ for case_name in success existing absent missing changed-id occupied-id
++ run_case absent
++ case_name=absent
++ mkdir '/tmp/tmp.7iXmkCWZ2Z/case absent'
++ cd '/tmp/tmp.7iXmkCWZ2Z/case absent'
++ config='/tmp/tmp.7iXmkCWZ2Z/case absent/mise/conf.d/shells-tern/config'
++ prototypes='/tmp/tmp.7iXmkCWZ2Z/case absent/mise/conf.d/shells-tern/prototypes'
++ mkdir -p '/tmp/tmp.7iXmkCWZ2Z/case absent/mise/conf.d/shells-tern/config/plugins' '/tmp/tmp.7iXmkCWZ2Z/case absent/mise/conf.d/shells-tern/prototypes' '/tmp/tmp.7iXmkCWZ2Z/case absent/runtime' '/tmp/tmp.7iXmkCWZ2Z/case absent/home' '/tmp/tmp.7iXmkCWZ2Z/case absent/tmp' '/tmp/tmp.7iXmkCWZ2Z/case absent/before'
++ chmod 700 '/tmp/tmp.7iXmkCWZ2Z/case absent/runtime'
++ unset TERN_PANE TERN_PANE_SOCKET TERN_WINDOW_KEY
++ export 'TERN_CONFIG_DIR=/tmp/tmp.7iXmkCWZ2Z/case absent/mise/conf.d/shells-tern/config' 'XDG_RUNTIME_DIR=/tmp/tmp.7iXmkCWZ2Z/case absent/runtime'
++ export 'TERN_DAEMON_SOCKET=/tmp/tmp.7iXmkCWZ2Z/case absent/runtime/absent.sock' 'HOME=/tmp/tmp.7iXmkCWZ2Z/case absent/home' 'TMPDIR=/tmp/tmp.7iXmkCWZ2Z/case absent/tmp'
++ export 'XDG_CONFIG_HOME=/tmp/tmp.7iXmkCWZ2Z/case absent/home/config' 'XDG_DATA_HOME=/tmp/tmp.7iXmkCWZ2Z/case absent/home/data'
++ export 'XDG_STATE_HOME=/tmp/tmp.7iXmkCWZ2Z/case absent/home/state' 'XDG_CACHE_HOME=/tmp/tmp.7iXmkCWZ2Z/case absent/home/cache'
++ cp /tmp/tmp.7iXmkCWZ2Z/source/mise/conf.d/shells-tern/unix-setup.sh '/tmp/tmp.7iXmkCWZ2Z/case absent/mise/conf.d/shells-tern/unix-setup.sh'
++ cp -a /tmp/tmp.7iXmkCWZ2Z/source/mise/conf.d/shells-tern/prototypes/context-explorer '/tmp/tmp.7iXmkCWZ2Z/case absent/mise/conf.d/shells-tern/prototypes/01-context'
++ sidebar_id=worktree-sidebar-demo
++ context_id=context-explorer-prototype
++ other_id=unrelated-plugin
++ first='/tmp/tmp.7iXmkCWZ2Z/case absent/mise/conf.d/shells-tern/config/plugins/context-explorer-prototype.path'
++ second='/tmp/tmp.7iXmkCWZ2Z/case absent/mise/conf.d/shells-tern/config/plugins/worktree-sidebar-demo.path'
++ other='/tmp/tmp.7iXmkCWZ2Z/case absent/mise/conf.d/shells-tern/config/plugins/unrelated-plugin.path'
++ eval 'tern --version'
+++ tern --version
+tern 0.9.60 (ce4a63c)
++ [[ absent == success ]]
++ mkdir '/tmp/tmp.7iXmkCWZ2Z/case absent/mise/conf.d/shells-tern/prototypes/02-sidebar'
++ printf 'id = "%s"\n[malformed\n' worktree-sidebar-demo
++ cp -a /tmp/tmp.7iXmkCWZ2Z/source/mise/conf.d/shells-tern/prototypes/worktree-sidebar '/tmp/tmp.7iXmkCWZ2Z/case absent/old-sidebar'
++ cp -a /tmp/tmp.7iXmkCWZ2Z/source/mise/conf.d/shells-tern/prototypes/context-explorer '/tmp/tmp.7iXmkCWZ2Z/case absent/old-context'
++ cp -a /tmp/tmp.7iXmkCWZ2Z/source/mise/conf.d/shells-tern/prototypes/context-explorer '/tmp/tmp.7iXmkCWZ2Z/case absent/other'
++ sed -i 's/^id = "context-explorer-prototype"$/id = "unrelated-plugin"/' '/tmp/tmp.7iXmkCWZ2Z/case absent/other/plugin.toml'
++ printf '%s\n\n' '/tmp/tmp.7iXmkCWZ2Z/case absent/old-sidebar'
++ [[ absent != absent ]]
++ [[ absent != changed-id ]]
++ printf '%s\n\n' '/tmp/tmp.7iXmkCWZ2Z/case absent/other'
++ printf '%s\n' '/tmp/tmp.7iXmkCWZ2Z/case absent/other'
++ cp -a '/tmp/tmp.7iXmkCWZ2Z/case absent/mise/conf.d/shells-tern/config/plugins/.' '/tmp/tmp.7iXmkCWZ2Z/case absent/before/'
++ eval $'tern_root="$PWD/mise/conf.d/shells-tern"\nlinks="$tern_root/config/plugins"\nbackup=$(\n  set -eu\n  dir=$(mktemp -d "${TMPDIR:-/tmp}/tern-links.XXXXXXXX")\n  for id in worktree-sidebar-demo context-explorer-prototype; do\n    if [ -f "$links/$id.path" ]; then\n      cp "$links/$id.path" "$dir/"\n    else\n      touch "$dir/$id.absent"\n    fi\n  done\n  printf \'%s\\n\' "$dir"\n)'
+++ tern_root='/tmp/tmp.7iXmkCWZ2Z/case absent/mise/conf.d/shells-tern'
+++ links='/tmp/tmp.7iXmkCWZ2Z/case absent/mise/conf.d/shells-tern/config/plugins'
++++ set -eu
+++++ mktemp -d '/tmp/tmp.7iXmkCWZ2Z/case absent/tmp/tern-links.XXXXXXXX'
++++ dir='/tmp/tmp.7iXmkCWZ2Z/case absent/tmp/tern-links.yQe2bWpj'
++++ for id in worktree-sidebar-demo context-explorer-prototype
++++ '[' -f '/tmp/tmp.7iXmkCWZ2Z/case absent/mise/conf.d/shells-tern/config/plugins/worktree-sidebar-demo.path' ']'
++++ cp '/tmp/tmp.7iXmkCWZ2Z/case absent/mise/conf.d/shells-tern/config/plugins/worktree-sidebar-demo.path' '/tmp/tmp.7iXmkCWZ2Z/case absent/tmp/tern-links.yQe2bWpj/'
++++ for id in worktree-sidebar-demo context-explorer-prototype
++++ '[' -f '/tmp/tmp.7iXmkCWZ2Z/case absent/mise/conf.d/shells-tern/config/plugins/context-explorer-prototype.path' ']'
++++ touch '/tmp/tmp.7iXmkCWZ2Z/case absent/tmp/tern-links.yQe2bWpj/context-explorer-prototype.absent'
++++ printf '%s\n' '/tmp/tmp.7iXmkCWZ2Z/case absent/tmp/tern-links.yQe2bWpj'
+++ backup='/tmp/tmp.7iXmkCWZ2Z/case absent/tmp/tern-links.yQe2bWpj'
++ case $case_name in
++ export tern_root
++ status=0
++ sh -ec 'sh "$tern_root/unix-setup.sh" "$tern_root/config" "$tern_root/prototypes"'
++ status=1
++ cat '/tmp/tmp.7iXmkCWZ2Z/case absent/setup.log'
+linked context-explorer-prototype 0.0.0 → /tmp/tmp.7iXmkCWZ2Z/case absent/mise/conf.d/shells-tern/prototypes/01-context
+no daemon running; changes apply at next start
+tern plugin: /tmp/tmp.7iXmkCWZ2Z/case absent/mise/conf.d/shells-tern/prototypes/02-sidebar is not a plugin: unclosed table, expected `]`
++ [[ 1 == 1 ]]
++ [[ /tmp/tmp.7iXmkCWZ2Z/case absent/mise/conf.d/shells-tern/prototypes/01-context == \/tmp\/tmp.7iXmkCWZ2Z\/case absent\/mise\/conf.d\/shells-tern\/prototypes\/01-context ]]
++ [[ ! -e /tmp/tmp.7iXmkCWZ2Z/case absent/mise/conf.d/shells-tern/config/plugins/worktree-sidebar-demo.path ]]
++ grep -q 'unclosed table' '/tmp/tmp.7iXmkCWZ2Z/case absent/setup.log'
++ eval $'(\n  set -eu\n  : "${backup:?Run the backup step first}"\n  for id in worktree-sidebar-demo context-explorer-prototype; do\n    link="$links/$id.path"\n    if [ -f "$backup/$id.path" ]; then\n      cp "$backup/$id.path" "$link"\n      cmp "$backup/$id.path" "$link"\n    elif [ -f "$backup/$id.absent" ]; then\n      rm -f "$link"\n    else\n      printf \'No backup record for %s\\n\' "$id" >&2\n      exit 1\n    fi\n  done\n)'
+++ set -eu
+++ : '/tmp/tmp.7iXmkCWZ2Z/case absent/tmp/tern-links.yQe2bWpj'
+++ for id in worktree-sidebar-demo context-explorer-prototype
+++ link='/tmp/tmp.7iXmkCWZ2Z/case absent/mise/conf.d/shells-tern/config/plugins/worktree-sidebar-demo.path'
+++ '[' -f '/tmp/tmp.7iXmkCWZ2Z/case absent/tmp/tern-links.yQe2bWpj/worktree-sidebar-demo.path' ']'
+++ cp '/tmp/tmp.7iXmkCWZ2Z/case absent/tmp/tern-links.yQe2bWpj/worktree-sidebar-demo.path' '/tmp/tmp.7iXmkCWZ2Z/case absent/mise/conf.d/shells-tern/config/plugins/worktree-sidebar-demo.path'
+++ cmp '/tmp/tmp.7iXmkCWZ2Z/case absent/tmp/tern-links.yQe2bWpj/worktree-sidebar-demo.path' '/tmp/tmp.7iXmkCWZ2Z/case absent/mise/conf.d/shells-tern/config/plugins/worktree-sidebar-demo.path'
+++ for id in worktree-sidebar-demo context-explorer-prototype
+++ link='/tmp/tmp.7iXmkCWZ2Z/case absent/mise/conf.d/shells-tern/config/plugins/context-explorer-prototype.path'
+++ '[' -f '/tmp/tmp.7iXmkCWZ2Z/case absent/tmp/tern-links.yQe2bWpj/context-explorer-prototype.path' ']'
+++ '[' -f '/tmp/tmp.7iXmkCWZ2Z/case absent/tmp/tern-links.yQe2bWpj/context-explorer-prototype.absent' ']'
+++ rm -f '/tmp/tmp.7iXmkCWZ2Z/case absent/mise/conf.d/shells-tern/config/plugins/context-explorer-prototype.path'
++ diff -r '/tmp/tmp.7iXmkCWZ2Z/case absent/before' '/tmp/tmp.7iXmkCWZ2Z/case absent/mise/conf.d/shells-tern/config/plugins'
++ cmp '/tmp/tmp.7iXmkCWZ2Z/case absent/before/worktree-sidebar-demo.path' '/tmp/tmp.7iXmkCWZ2Z/case absent/mise/conf.d/shells-tern/config/plugins/worktree-sidebar-demo.path'
++ [[ absent == absent ]]
++ [[ ! -e /tmp/tmp.7iXmkCWZ2Z/case absent/mise/conf.d/shells-tern/config/plugins/context-explorer-prototype.path ]]
++ [[ absent == changed-id ]]
++ cmp '/tmp/tmp.7iXmkCWZ2Z/case absent/before/unrelated-plugin.path' '/tmp/tmp.7iXmkCWZ2Z/case absent/mise/conf.d/shells-tern/config/plugins/unrelated-plugin.path'
++ [[ absent == missing ]]
++ eval 'TERN_CONFIG_DIR="$tern_root/config" tern plugin list'
+++ TERN_CONFIG_DIR='/tmp/tmp.7iXmkCWZ2Z/case absent/mise/conf.d/shells-tern/config'
+++ tern plugin list
+unrelated-plugin 0.0.0 Context Explorer Prototype — 1 blocks, 0 lenses, window  ready
+worktree-sidebar-demo 0.7.0 Worktree Sidebar — 2 blocks, 0 lenses, window  ready
+problem /tmp/tmp.7iXmkCWZ2Z/case absent/other: duplicate id unrelated-plugin
++ [[ ! -e /tmp/tmp.7iXmkCWZ2Z/case absent/runtime/absent.sock ]]
++ printf 'PASS: %s\n' absent
+PASS: absent
++ for case_name in success existing absent missing changed-id occupied-id
++ run_case missing
++ case_name=missing
++ mkdir '/tmp/tmp.7iXmkCWZ2Z/case missing'
++ cd '/tmp/tmp.7iXmkCWZ2Z/case missing'
++ config='/tmp/tmp.7iXmkCWZ2Z/case missing/mise/conf.d/shells-tern/config'
++ prototypes='/tmp/tmp.7iXmkCWZ2Z/case missing/mise/conf.d/shells-tern/prototypes'
++ mkdir -p '/tmp/tmp.7iXmkCWZ2Z/case missing/mise/conf.d/shells-tern/config/plugins' '/tmp/tmp.7iXmkCWZ2Z/case missing/mise/conf.d/shells-tern/prototypes' '/tmp/tmp.7iXmkCWZ2Z/case missing/runtime' '/tmp/tmp.7iXmkCWZ2Z/case missing/home' '/tmp/tmp.7iXmkCWZ2Z/case missing/tmp' '/tmp/tmp.7iXmkCWZ2Z/case missing/before'
++ chmod 700 '/tmp/tmp.7iXmkCWZ2Z/case missing/runtime'
++ unset TERN_PANE TERN_PANE_SOCKET TERN_WINDOW_KEY
++ export 'TERN_CONFIG_DIR=/tmp/tmp.7iXmkCWZ2Z/case missing/mise/conf.d/shells-tern/config' 'XDG_RUNTIME_DIR=/tmp/tmp.7iXmkCWZ2Z/case missing/runtime'
++ export 'TERN_DAEMON_SOCKET=/tmp/tmp.7iXmkCWZ2Z/case missing/runtime/absent.sock' 'HOME=/tmp/tmp.7iXmkCWZ2Z/case missing/home' 'TMPDIR=/tmp/tmp.7iXmkCWZ2Z/case missing/tmp'
++ export 'XDG_CONFIG_HOME=/tmp/tmp.7iXmkCWZ2Z/case missing/home/config' 'XDG_DATA_HOME=/tmp/tmp.7iXmkCWZ2Z/case missing/home/data'
++ export 'XDG_STATE_HOME=/tmp/tmp.7iXmkCWZ2Z/case missing/home/state' 'XDG_CACHE_HOME=/tmp/tmp.7iXmkCWZ2Z/case missing/home/cache'
++ cp /tmp/tmp.7iXmkCWZ2Z/source/mise/conf.d/shells-tern/unix-setup.sh '/tmp/tmp.7iXmkCWZ2Z/case missing/mise/conf.d/shells-tern/unix-setup.sh'
++ cp -a /tmp/tmp.7iXmkCWZ2Z/source/mise/conf.d/shells-tern/prototypes/context-explorer '/tmp/tmp.7iXmkCWZ2Z/case missing/mise/conf.d/shells-tern/prototypes/01-context'
++ sidebar_id=worktree-sidebar-demo
++ context_id=context-explorer-prototype
++ other_id=unrelated-plugin
++ first='/tmp/tmp.7iXmkCWZ2Z/case missing/mise/conf.d/shells-tern/config/plugins/context-explorer-prototype.path'
++ second='/tmp/tmp.7iXmkCWZ2Z/case missing/mise/conf.d/shells-tern/config/plugins/worktree-sidebar-demo.path'
++ other='/tmp/tmp.7iXmkCWZ2Z/case missing/mise/conf.d/shells-tern/config/plugins/unrelated-plugin.path'
++ eval 'tern --version'
+++ tern --version
+tern 0.9.60 (ce4a63c)
++ [[ missing == success ]]
++ mkdir '/tmp/tmp.7iXmkCWZ2Z/case missing/mise/conf.d/shells-tern/prototypes/02-sidebar'
++ printf 'id = "%s"\n[malformed\n' worktree-sidebar-demo
++ cp -a /tmp/tmp.7iXmkCWZ2Z/source/mise/conf.d/shells-tern/prototypes/worktree-sidebar '/tmp/tmp.7iXmkCWZ2Z/case missing/old-sidebar'
++ cp -a /tmp/tmp.7iXmkCWZ2Z/source/mise/conf.d/shells-tern/prototypes/context-explorer '/tmp/tmp.7iXmkCWZ2Z/case missing/old-context'
++ cp -a /tmp/tmp.7iXmkCWZ2Z/source/mise/conf.d/shells-tern/prototypes/context-explorer '/tmp/tmp.7iXmkCWZ2Z/case missing/other'
++ sed -i 's/^id = "context-explorer-prototype"$/id = "unrelated-plugin"/' '/tmp/tmp.7iXmkCWZ2Z/case missing/other/plugin.toml'
++ printf '%s\n\n' '/tmp/tmp.7iXmkCWZ2Z/case missing/old-sidebar'
++ [[ missing != absent ]]
++ printf '%s\n\n' '/tmp/tmp.7iXmkCWZ2Z/case missing/old-context'
++ [[ missing != changed-id ]]
++ printf '%s\n\n' '/tmp/tmp.7iXmkCWZ2Z/case missing/other'
++ printf '%s\n' '/tmp/tmp.7iXmkCWZ2Z/case missing/other'
++ cp -a '/tmp/tmp.7iXmkCWZ2Z/case missing/mise/conf.d/shells-tern/config/plugins/.' '/tmp/tmp.7iXmkCWZ2Z/case missing/before/'
++ eval $'tern_root="$PWD/mise/conf.d/shells-tern"\nlinks="$tern_root/config/plugins"\nbackup=$(\n  set -eu\n  dir=$(mktemp -d "${TMPDIR:-/tmp}/tern-links.XXXXXXXX")\n  for id in worktree-sidebar-demo context-explorer-prototype; do\n    if [ -f "$links/$id.path" ]; then\n      cp "$links/$id.path" "$dir/"\n    else\n      touch "$dir/$id.absent"\n    fi\n  done\n  printf \'%s\\n\' "$dir"\n)'
+++ tern_root='/tmp/tmp.7iXmkCWZ2Z/case missing/mise/conf.d/shells-tern'
+++ links='/tmp/tmp.7iXmkCWZ2Z/case missing/mise/conf.d/shells-tern/config/plugins'
++++ set -eu
+++++ mktemp -d '/tmp/tmp.7iXmkCWZ2Z/case missing/tmp/tern-links.XXXXXXXX'
++++ dir='/tmp/tmp.7iXmkCWZ2Z/case missing/tmp/tern-links.felXQQ3b'
++++ for id in worktree-sidebar-demo context-explorer-prototype
++++ '[' -f '/tmp/tmp.7iXmkCWZ2Z/case missing/mise/conf.d/shells-tern/config/plugins/worktree-sidebar-demo.path' ']'
++++ cp '/tmp/tmp.7iXmkCWZ2Z/case missing/mise/conf.d/shells-tern/config/plugins/worktree-sidebar-demo.path' '/tmp/tmp.7iXmkCWZ2Z/case missing/tmp/tern-links.felXQQ3b/'
++++ for id in worktree-sidebar-demo context-explorer-prototype
++++ '[' -f '/tmp/tmp.7iXmkCWZ2Z/case missing/mise/conf.d/shells-tern/config/plugins/context-explorer-prototype.path' ']'
++++ cp '/tmp/tmp.7iXmkCWZ2Z/case missing/mise/conf.d/shells-tern/config/plugins/context-explorer-prototype.path' '/tmp/tmp.7iXmkCWZ2Z/case missing/tmp/tern-links.felXQQ3b/'
++++ printf '%s\n' '/tmp/tmp.7iXmkCWZ2Z/case missing/tmp/tern-links.felXQQ3b'
+++ backup='/tmp/tmp.7iXmkCWZ2Z/case missing/tmp/tern-links.felXQQ3b'
++ case $case_name in
++ mv '/tmp/tmp.7iXmkCWZ2Z/case missing/old-context' '/tmp/tmp.7iXmkCWZ2Z/case missing/moved-context'
++ export tern_root
++ status=0
++ sh -ec 'sh "$tern_root/unix-setup.sh" "$tern_root/config" "$tern_root/prototypes"'
++ status=1
++ cat '/tmp/tmp.7iXmkCWZ2Z/case missing/setup.log'
+linked context-explorer-prototype 0.0.0 → /tmp/tmp.7iXmkCWZ2Z/case missing/mise/conf.d/shells-tern/prototypes/01-context
+no daemon running; changes apply at next start
+tern plugin: /tmp/tmp.7iXmkCWZ2Z/case missing/mise/conf.d/shells-tern/prototypes/02-sidebar is not a plugin: unclosed table, expected `]`
++ [[ 1 == 1 ]]
++ [[ /tmp/tmp.7iXmkCWZ2Z/case missing/mise/conf.d/shells-tern/prototypes/01-context == \/tmp\/tmp.7iXmkCWZ2Z\/case missing\/mise\/conf.d\/shells-tern\/prototypes\/01-context ]]
++ [[ ! -e /tmp/tmp.7iXmkCWZ2Z/case missing/mise/conf.d/shells-tern/config/plugins/worktree-sidebar-demo.path ]]
++ grep -q 'unclosed table' '/tmp/tmp.7iXmkCWZ2Z/case missing/setup.log'
++ eval $'(\n  set -eu\n  : "${backup:?Run the backup step first}"\n  for id in worktree-sidebar-demo context-explorer-prototype; do\n    link="$links/$id.path"\n    if [ -f "$backup/$id.path" ]; then\n      cp "$backup/$id.path" "$link"\n      cmp "$backup/$id.path" "$link"\n    elif [ -f "$backup/$id.absent" ]; then\n      rm -f "$link"\n    else\n      printf \'No backup record for %s\\n\' "$id" >&2\n      exit 1\n    fi\n  done\n)'
+++ set -eu
+++ : '/tmp/tmp.7iXmkCWZ2Z/case missing/tmp/tern-links.felXQQ3b'
+++ for id in worktree-sidebar-demo context-explorer-prototype
+++ link='/tmp/tmp.7iXmkCWZ2Z/case missing/mise/conf.d/shells-tern/config/plugins/worktree-sidebar-demo.path'
+++ '[' -f '/tmp/tmp.7iXmkCWZ2Z/case missing/tmp/tern-links.felXQQ3b/worktree-sidebar-demo.path' ']'
+++ cp '/tmp/tmp.7iXmkCWZ2Z/case missing/tmp/tern-links.felXQQ3b/worktree-sidebar-demo.path' '/tmp/tmp.7iXmkCWZ2Z/case missing/mise/conf.d/shells-tern/config/plugins/worktree-sidebar-demo.path'
+++ cmp '/tmp/tmp.7iXmkCWZ2Z/case missing/tmp/tern-links.felXQQ3b/worktree-sidebar-demo.path' '/tmp/tmp.7iXmkCWZ2Z/case missing/mise/conf.d/shells-tern/config/plugins/worktree-sidebar-demo.path'
+++ for id in worktree-sidebar-demo context-explorer-prototype
+++ link='/tmp/tmp.7iXmkCWZ2Z/case missing/mise/conf.d/shells-tern/config/plugins/context-explorer-prototype.path'
+++ '[' -f '/tmp/tmp.7iXmkCWZ2Z/case missing/tmp/tern-links.felXQQ3b/context-explorer-prototype.path' ']'
+++ cp '/tmp/tmp.7iXmkCWZ2Z/case missing/tmp/tern-links.felXQQ3b/context-explorer-prototype.path' '/tmp/tmp.7iXmkCWZ2Z/case missing/mise/conf.d/shells-tern/config/plugins/context-explorer-prototype.path'
+++ cmp '/tmp/tmp.7iXmkCWZ2Z/case missing/tmp/tern-links.felXQQ3b/context-explorer-prototype.path' '/tmp/tmp.7iXmkCWZ2Z/case missing/mise/conf.d/shells-tern/config/plugins/context-explorer-prototype.path'
++ diff -r '/tmp/tmp.7iXmkCWZ2Z/case missing/before' '/tmp/tmp.7iXmkCWZ2Z/case missing/mise/conf.d/shells-tern/config/plugins'
++ cmp '/tmp/tmp.7iXmkCWZ2Z/case missing/before/worktree-sidebar-demo.path' '/tmp/tmp.7iXmkCWZ2Z/case missing/mise/conf.d/shells-tern/config/plugins/worktree-sidebar-demo.path'
++ [[ missing == absent ]]
++ cmp '/tmp/tmp.7iXmkCWZ2Z/case missing/before/context-explorer-prototype.path' '/tmp/tmp.7iXmkCWZ2Z/case missing/mise/conf.d/shells-tern/config/plugins/context-explorer-prototype.path'
++ [[ missing == changed-id ]]
++ cmp '/tmp/tmp.7iXmkCWZ2Z/case missing/before/unrelated-plugin.path' '/tmp/tmp.7iXmkCWZ2Z/case missing/mise/conf.d/shells-tern/config/plugins/unrelated-plugin.path'
++ [[ missing == missing ]]
++ [[ -d /tmp/tmp.7iXmkCWZ2Z/case missing/old-context ]]
++ eval 'TERN_CONFIG_DIR="$tern_root/config" tern plugin list'
+++ TERN_CONFIG_DIR='/tmp/tmp.7iXmkCWZ2Z/case missing/mise/conf.d/shells-tern/config'
+++ tern plugin list
+unrelated-plugin 0.0.0 Context Explorer Prototype — 1 blocks, 0 lenses, window  ready
+worktree-sidebar-demo 0.7.0 Worktree Sidebar — 2 blocks, 0 lenses, window  ready
+problem /tmp/tmp.7iXmkCWZ2Z/case missing/mise/conf.d/shells-tern/config/plugins/context-explorer-prototype.path: link target /tmp/tmp.7iXmkCWZ2Z/case missing/old-context is not a directory
+problem /tmp/tmp.7iXmkCWZ2Z/case missing/other: duplicate id unrelated-plugin
++ [[ ! -e /tmp/tmp.7iXmkCWZ2Z/case missing/runtime/absent.sock ]]
++ printf 'PASS: %s\n' missing
+PASS: missing
++ for case_name in success existing absent missing changed-id occupied-id
++ run_case changed-id
++ case_name=changed-id
++ mkdir '/tmp/tmp.7iXmkCWZ2Z/case changed-id'
++ cd '/tmp/tmp.7iXmkCWZ2Z/case changed-id'
++ config='/tmp/tmp.7iXmkCWZ2Z/case changed-id/mise/conf.d/shells-tern/config'
++ prototypes='/tmp/tmp.7iXmkCWZ2Z/case changed-id/mise/conf.d/shells-tern/prototypes'
++ mkdir -p '/tmp/tmp.7iXmkCWZ2Z/case changed-id/mise/conf.d/shells-tern/config/plugins' '/tmp/tmp.7iXmkCWZ2Z/case changed-id/mise/conf.d/shells-tern/prototypes' '/tmp/tmp.7iXmkCWZ2Z/case changed-id/runtime' '/tmp/tmp.7iXmkCWZ2Z/case changed-id/home' '/tmp/tmp.7iXmkCWZ2Z/case changed-id/tmp' '/tmp/tmp.7iXmkCWZ2Z/case changed-id/before'
++ chmod 700 '/tmp/tmp.7iXmkCWZ2Z/case changed-id/runtime'
++ unset TERN_PANE TERN_PANE_SOCKET TERN_WINDOW_KEY
++ export 'TERN_CONFIG_DIR=/tmp/tmp.7iXmkCWZ2Z/case changed-id/mise/conf.d/shells-tern/config' 'XDG_RUNTIME_DIR=/tmp/tmp.7iXmkCWZ2Z/case changed-id/runtime'
++ export 'TERN_DAEMON_SOCKET=/tmp/tmp.7iXmkCWZ2Z/case changed-id/runtime/absent.sock' 'HOME=/tmp/tmp.7iXmkCWZ2Z/case changed-id/home' 'TMPDIR=/tmp/tmp.7iXmkCWZ2Z/case changed-id/tmp'
++ export 'XDG_CONFIG_HOME=/tmp/tmp.7iXmkCWZ2Z/case changed-id/home/config' 'XDG_DATA_HOME=/tmp/tmp.7iXmkCWZ2Z/case changed-id/home/data'
++ export 'XDG_STATE_HOME=/tmp/tmp.7iXmkCWZ2Z/case changed-id/home/state' 'XDG_CACHE_HOME=/tmp/tmp.7iXmkCWZ2Z/case changed-id/home/cache'
++ cp /tmp/tmp.7iXmkCWZ2Z/source/mise/conf.d/shells-tern/unix-setup.sh '/tmp/tmp.7iXmkCWZ2Z/case changed-id/mise/conf.d/shells-tern/unix-setup.sh'
++ cp -a /tmp/tmp.7iXmkCWZ2Z/source/mise/conf.d/shells-tern/prototypes/context-explorer '/tmp/tmp.7iXmkCWZ2Z/case changed-id/mise/conf.d/shells-tern/prototypes/01-context'
++ sidebar_id=worktree-sidebar-demo
++ context_id=context-explorer-prototype
++ other_id=unrelated-plugin
++ first='/tmp/tmp.7iXmkCWZ2Z/case changed-id/mise/conf.d/shells-tern/config/plugins/context-explorer-prototype.path'
++ second='/tmp/tmp.7iXmkCWZ2Z/case changed-id/mise/conf.d/shells-tern/config/plugins/worktree-sidebar-demo.path'
++ other='/tmp/tmp.7iXmkCWZ2Z/case changed-id/mise/conf.d/shells-tern/config/plugins/unrelated-plugin.path'
++ eval 'tern --version'
+++ tern --version
+tern 0.9.60 (ce4a63c)
++ [[ changed-id == success ]]
++ mkdir '/tmp/tmp.7iXmkCWZ2Z/case changed-id/mise/conf.d/shells-tern/prototypes/02-sidebar'
++ printf 'id = "%s"\n[malformed\n' worktree-sidebar-demo
++ cp -a /tmp/tmp.7iXmkCWZ2Z/source/mise/conf.d/shells-tern/prototypes/worktree-sidebar '/tmp/tmp.7iXmkCWZ2Z/case changed-id/old-sidebar'
++ cp -a /tmp/tmp.7iXmkCWZ2Z/source/mise/conf.d/shells-tern/prototypes/context-explorer '/tmp/tmp.7iXmkCWZ2Z/case changed-id/old-context'
++ cp -a /tmp/tmp.7iXmkCWZ2Z/source/mise/conf.d/shells-tern/prototypes/context-explorer '/tmp/tmp.7iXmkCWZ2Z/case changed-id/other'
++ sed -i 's/^id = "context-explorer-prototype"$/id = "unrelated-plugin"/' '/tmp/tmp.7iXmkCWZ2Z/case changed-id/other/plugin.toml'
++ printf '%s\n\n' '/tmp/tmp.7iXmkCWZ2Z/case changed-id/old-sidebar'
++ [[ changed-id != absent ]]
++ printf '%s\n\n' '/tmp/tmp.7iXmkCWZ2Z/case changed-id/old-context'
++ [[ changed-id != changed-id ]]
++ printf '%s\n' '/tmp/tmp.7iXmkCWZ2Z/case changed-id/other'
++ cp -a '/tmp/tmp.7iXmkCWZ2Z/case changed-id/mise/conf.d/shells-tern/config/plugins/.' '/tmp/tmp.7iXmkCWZ2Z/case changed-id/before/'
++ eval $'tern_root="$PWD/mise/conf.d/shells-tern"\nlinks="$tern_root/config/plugins"\nbackup=$(\n  set -eu\n  dir=$(mktemp -d "${TMPDIR:-/tmp}/tern-links.XXXXXXXX")\n  for id in worktree-sidebar-demo context-explorer-prototype; do\n    if [ -f "$links/$id.path" ]; then\n      cp "$links/$id.path" "$dir/"\n    else\n      touch "$dir/$id.absent"\n    fi\n  done\n  printf \'%s\\n\' "$dir"\n)'
+++ tern_root='/tmp/tmp.7iXmkCWZ2Z/case changed-id/mise/conf.d/shells-tern'
+++ links='/tmp/tmp.7iXmkCWZ2Z/case changed-id/mise/conf.d/shells-tern/config/plugins'
++++ set -eu
+++++ mktemp -d '/tmp/tmp.7iXmkCWZ2Z/case changed-id/tmp/tern-links.XXXXXXXX'
++++ dir='/tmp/tmp.7iXmkCWZ2Z/case changed-id/tmp/tern-links.nMJYRxft'
++++ for id in worktree-sidebar-demo context-explorer-prototype
++++ '[' -f '/tmp/tmp.7iXmkCWZ2Z/case changed-id/mise/conf.d/shells-tern/config/plugins/worktree-sidebar-demo.path' ']'
++++ cp '/tmp/tmp.7iXmkCWZ2Z/case changed-id/mise/conf.d/shells-tern/config/plugins/worktree-sidebar-demo.path' '/tmp/tmp.7iXmkCWZ2Z/case changed-id/tmp/tern-links.nMJYRxft/'
++++ for id in worktree-sidebar-demo context-explorer-prototype
++++ '[' -f '/tmp/tmp.7iXmkCWZ2Z/case changed-id/mise/conf.d/shells-tern/config/plugins/context-explorer-prototype.path' ']'
++++ cp '/tmp/tmp.7iXmkCWZ2Z/case changed-id/mise/conf.d/shells-tern/config/plugins/context-explorer-prototype.path' '/tmp/tmp.7iXmkCWZ2Z/case changed-id/tmp/tern-links.nMJYRxft/'
++++ printf '%s\n' '/tmp/tmp.7iXmkCWZ2Z/case changed-id/tmp/tern-links.nMJYRxft'
+++ backup='/tmp/tmp.7iXmkCWZ2Z/case changed-id/tmp/tern-links.nMJYRxft'
++ case $case_name in
++ sed -i 's/^id = "context-explorer-prototype"$/id = "unrelated-plugin"/' '/tmp/tmp.7iXmkCWZ2Z/case changed-id/old-context/plugin.toml'
++ grep -Fx 'id = "unrelated-plugin"' '/tmp/tmp.7iXmkCWZ2Z/case changed-id/old-context/plugin.toml'
+id = "unrelated-plugin"
++ export tern_root
++ status=0
++ sh -ec 'sh "$tern_root/unix-setup.sh" "$tern_root/config" "$tern_root/prototypes"'
++ status=1
++ cat '/tmp/tmp.7iXmkCWZ2Z/case changed-id/setup.log'
+linked context-explorer-prototype 0.0.0 → /tmp/tmp.7iXmkCWZ2Z/case changed-id/mise/conf.d/shells-tern/prototypes/01-context
+no daemon running; changes apply at next start
+tern plugin: /tmp/tmp.7iXmkCWZ2Z/case changed-id/mise/conf.d/shells-tern/prototypes/02-sidebar is not a plugin: unclosed table, expected `]`
++ [[ 1 == 1 ]]
++ [[ /tmp/tmp.7iXmkCWZ2Z/case changed-id/mise/conf.d/shells-tern/prototypes/01-context == \/tmp\/tmp.7iXmkCWZ2Z\/case changed-id\/mise\/conf.d\/shells-tern\/prototypes\/01-context ]]
++ [[ ! -e /tmp/tmp.7iXmkCWZ2Z/case changed-id/mise/conf.d/shells-tern/config/plugins/worktree-sidebar-demo.path ]]
++ grep -q 'unclosed table' '/tmp/tmp.7iXmkCWZ2Z/case changed-id/setup.log'
++ eval $'(\n  set -eu\n  : "${backup:?Run the backup step first}"\n  for id in worktree-sidebar-demo context-explorer-prototype; do\n    link="$links/$id.path"\n    if [ -f "$backup/$id.path" ]; then\n      cp "$backup/$id.path" "$link"\n      cmp "$backup/$id.path" "$link"\n    elif [ -f "$backup/$id.absent" ]; then\n      rm -f "$link"\n    else\n      printf \'No backup record for %s\\n\' "$id" >&2\n      exit 1\n    fi\n  done\n)'
+++ set -eu
+++ : '/tmp/tmp.7iXmkCWZ2Z/case changed-id/tmp/tern-links.nMJYRxft'
+++ for id in worktree-sidebar-demo context-explorer-prototype
+++ link='/tmp/tmp.7iXmkCWZ2Z/case changed-id/mise/conf.d/shells-tern/config/plugins/worktree-sidebar-demo.path'
+++ '[' -f '/tmp/tmp.7iXmkCWZ2Z/case changed-id/tmp/tern-links.nMJYRxft/worktree-sidebar-demo.path' ']'
+++ cp '/tmp/tmp.7iXmkCWZ2Z/case changed-id/tmp/tern-links.nMJYRxft/worktree-sidebar-demo.path' '/tmp/tmp.7iXmkCWZ2Z/case changed-id/mise/conf.d/shells-tern/config/plugins/worktree-sidebar-demo.path'
+++ cmp '/tmp/tmp.7iXmkCWZ2Z/case changed-id/tmp/tern-links.nMJYRxft/worktree-sidebar-demo.path' '/tmp/tmp.7iXmkCWZ2Z/case changed-id/mise/conf.d/shells-tern/config/plugins/worktree-sidebar-demo.path'
+++ for id in worktree-sidebar-demo context-explorer-prototype
+++ link='/tmp/tmp.7iXmkCWZ2Z/case changed-id/mise/conf.d/shells-tern/config/plugins/context-explorer-prototype.path'
+++ '[' -f '/tmp/tmp.7iXmkCWZ2Z/case changed-id/tmp/tern-links.nMJYRxft/context-explorer-prototype.path' ']'
+++ cp '/tmp/tmp.7iXmkCWZ2Z/case changed-id/tmp/tern-links.nMJYRxft/context-explorer-prototype.path' '/tmp/tmp.7iXmkCWZ2Z/case changed-id/mise/conf.d/shells-tern/config/plugins/context-explorer-prototype.path'
+++ cmp '/tmp/tmp.7iXmkCWZ2Z/case changed-id/tmp/tern-links.nMJYRxft/context-explorer-prototype.path' '/tmp/tmp.7iXmkCWZ2Z/case changed-id/mise/conf.d/shells-tern/config/plugins/context-explorer-prototype.path'
++ diff -r '/tmp/tmp.7iXmkCWZ2Z/case changed-id/before' '/tmp/tmp.7iXmkCWZ2Z/case changed-id/mise/conf.d/shells-tern/config/plugins'
++ cmp '/tmp/tmp.7iXmkCWZ2Z/case changed-id/before/worktree-sidebar-demo.path' '/tmp/tmp.7iXmkCWZ2Z/case changed-id/mise/conf.d/shells-tern/config/plugins/worktree-sidebar-demo.path'
++ [[ changed-id == absent ]]
++ cmp '/tmp/tmp.7iXmkCWZ2Z/case changed-id/before/context-explorer-prototype.path' '/tmp/tmp.7iXmkCWZ2Z/case changed-id/mise/conf.d/shells-tern/config/plugins/context-explorer-prototype.path'
++ [[ changed-id == changed-id ]]
++ [[ ! -e /tmp/tmp.7iXmkCWZ2Z/case changed-id/mise/conf.d/shells-tern/config/plugins/unrelated-plugin.path ]]
++ [[ changed-id == missing ]]
++ eval 'TERN_CONFIG_DIR="$tern_root/config" tern plugin list'
+++ TERN_CONFIG_DIR='/tmp/tmp.7iXmkCWZ2Z/case changed-id/mise/conf.d/shells-tern/config'
+++ tern plugin list
+unrelated-plugin 0.0.0 Context Explorer Prototype — 1 blocks, 0 lenses, window  ready
+worktree-sidebar-demo 0.7.0 Worktree Sidebar — 2 blocks, 0 lenses, window  ready
+problem /tmp/tmp.7iXmkCWZ2Z/case changed-id/old-context: duplicate id unrelated-plugin
++ [[ ! -e /tmp/tmp.7iXmkCWZ2Z/case changed-id/runtime/absent.sock ]]
++ printf 'PASS: %s\n' changed-id
+PASS: changed-id
++ for case_name in success existing absent missing changed-id occupied-id
++ run_case occupied-id
++ case_name=occupied-id
++ mkdir '/tmp/tmp.7iXmkCWZ2Z/case occupied-id'
++ cd '/tmp/tmp.7iXmkCWZ2Z/case occupied-id'
++ config='/tmp/tmp.7iXmkCWZ2Z/case occupied-id/mise/conf.d/shells-tern/config'
++ prototypes='/tmp/tmp.7iXmkCWZ2Z/case occupied-id/mise/conf.d/shells-tern/prototypes'
++ mkdir -p '/tmp/tmp.7iXmkCWZ2Z/case occupied-id/mise/conf.d/shells-tern/config/plugins' '/tmp/tmp.7iXmkCWZ2Z/case occupied-id/mise/conf.d/shells-tern/prototypes' '/tmp/tmp.7iXmkCWZ2Z/case occupied-id/runtime' '/tmp/tmp.7iXmkCWZ2Z/case occupied-id/home' '/tmp/tmp.7iXmkCWZ2Z/case occupied-id/tmp' '/tmp/tmp.7iXmkCWZ2Z/case occupied-id/before'
++ chmod 700 '/tmp/tmp.7iXmkCWZ2Z/case occupied-id/runtime'
++ unset TERN_PANE TERN_PANE_SOCKET TERN_WINDOW_KEY
++ export 'TERN_CONFIG_DIR=/tmp/tmp.7iXmkCWZ2Z/case occupied-id/mise/conf.d/shells-tern/config' 'XDG_RUNTIME_DIR=/tmp/tmp.7iXmkCWZ2Z/case occupied-id/runtime'
++ export 'TERN_DAEMON_SOCKET=/tmp/tmp.7iXmkCWZ2Z/case occupied-id/runtime/absent.sock' 'HOME=/tmp/tmp.7iXmkCWZ2Z/case occupied-id/home' 'TMPDIR=/tmp/tmp.7iXmkCWZ2Z/case occupied-id/tmp'
++ export 'XDG_CONFIG_HOME=/tmp/tmp.7iXmkCWZ2Z/case occupied-id/home/config' 'XDG_DATA_HOME=/tmp/tmp.7iXmkCWZ2Z/case occupied-id/home/data'
++ export 'XDG_STATE_HOME=/tmp/tmp.7iXmkCWZ2Z/case occupied-id/home/state' 'XDG_CACHE_HOME=/tmp/tmp.7iXmkCWZ2Z/case occupied-id/home/cache'
++ cp /tmp/tmp.7iXmkCWZ2Z/source/mise/conf.d/shells-tern/unix-setup.sh '/tmp/tmp.7iXmkCWZ2Z/case occupied-id/mise/conf.d/shells-tern/unix-setup.sh'
++ cp -a /tmp/tmp.7iXmkCWZ2Z/source/mise/conf.d/shells-tern/prototypes/context-explorer '/tmp/tmp.7iXmkCWZ2Z/case occupied-id/mise/conf.d/shells-tern/prototypes/01-context'
++ sidebar_id=worktree-sidebar-demo
++ context_id=context-explorer-prototype
++ other_id=unrelated-plugin
++ first='/tmp/tmp.7iXmkCWZ2Z/case occupied-id/mise/conf.d/shells-tern/config/plugins/context-explorer-prototype.path'
++ second='/tmp/tmp.7iXmkCWZ2Z/case occupied-id/mise/conf.d/shells-tern/config/plugins/worktree-sidebar-demo.path'
++ other='/tmp/tmp.7iXmkCWZ2Z/case occupied-id/mise/conf.d/shells-tern/config/plugins/unrelated-plugin.path'
++ eval 'tern --version'
+++ tern --version
+tern 0.9.60 (ce4a63c)
++ [[ occupied-id == success ]]
++ mkdir '/tmp/tmp.7iXmkCWZ2Z/case occupied-id/mise/conf.d/shells-tern/prototypes/02-sidebar'
++ printf 'id = "%s"\n[malformed\n' worktree-sidebar-demo
++ cp -a /tmp/tmp.7iXmkCWZ2Z/source/mise/conf.d/shells-tern/prototypes/worktree-sidebar '/tmp/tmp.7iXmkCWZ2Z/case occupied-id/old-sidebar'
++ cp -a /tmp/tmp.7iXmkCWZ2Z/source/mise/conf.d/shells-tern/prototypes/context-explorer '/tmp/tmp.7iXmkCWZ2Z/case occupied-id/old-context'
++ cp -a /tmp/tmp.7iXmkCWZ2Z/source/mise/conf.d/shells-tern/prototypes/context-explorer '/tmp/tmp.7iXmkCWZ2Z/case occupied-id/other'
++ sed -i 's/^id = "context-explorer-prototype"$/id = "unrelated-plugin"/' '/tmp/tmp.7iXmkCWZ2Z/case occupied-id/other/plugin.toml'
++ printf '%s\n\n' '/tmp/tmp.7iXmkCWZ2Z/case occupied-id/old-sidebar'
++ [[ occupied-id != absent ]]
++ printf '%s\n\n' '/tmp/tmp.7iXmkCWZ2Z/case occupied-id/old-context'
++ [[ occupied-id != changed-id ]]
++ printf '%s\n\n' '/tmp/tmp.7iXmkCWZ2Z/case occupied-id/other'
++ printf '%s\n' '/tmp/tmp.7iXmkCWZ2Z/case occupied-id/other'
++ cp -a '/tmp/tmp.7iXmkCWZ2Z/case occupied-id/mise/conf.d/shells-tern/config/plugins/.' '/tmp/tmp.7iXmkCWZ2Z/case occupied-id/before/'
++ eval $'tern_root="$PWD/mise/conf.d/shells-tern"\nlinks="$tern_root/config/plugins"\nbackup=$(\n  set -eu\n  dir=$(mktemp -d "${TMPDIR:-/tmp}/tern-links.XXXXXXXX")\n  for id in worktree-sidebar-demo context-explorer-prototype; do\n    if [ -f "$links/$id.path" ]; then\n      cp "$links/$id.path" "$dir/"\n    else\n      touch "$dir/$id.absent"\n    fi\n  done\n  printf \'%s\\n\' "$dir"\n)'
+++ tern_root='/tmp/tmp.7iXmkCWZ2Z/case occupied-id/mise/conf.d/shells-tern'
+++ links='/tmp/tmp.7iXmkCWZ2Z/case occupied-id/mise/conf.d/shells-tern/config/plugins'
++++ set -eu
+++++ mktemp -d '/tmp/tmp.7iXmkCWZ2Z/case occupied-id/tmp/tern-links.XXXXXXXX'
++++ dir='/tmp/tmp.7iXmkCWZ2Z/case occupied-id/tmp/tern-links.OMhVQ2fC'
++++ for id in worktree-sidebar-demo context-explorer-prototype
++++ '[' -f '/tmp/tmp.7iXmkCWZ2Z/case occupied-id/mise/conf.d/shells-tern/config/plugins/worktree-sidebar-demo.path' ']'
++++ cp '/tmp/tmp.7iXmkCWZ2Z/case occupied-id/mise/conf.d/shells-tern/config/plugins/worktree-sidebar-demo.path' '/tmp/tmp.7iXmkCWZ2Z/case occupied-id/tmp/tern-links.OMhVQ2fC/'
++++ for id in worktree-sidebar-demo context-explorer-prototype
++++ '[' -f '/tmp/tmp.7iXmkCWZ2Z/case occupied-id/mise/conf.d/shells-tern/config/plugins/context-explorer-prototype.path' ']'
++++ cp '/tmp/tmp.7iXmkCWZ2Z/case occupied-id/mise/conf.d/shells-tern/config/plugins/context-explorer-prototype.path' '/tmp/tmp.7iXmkCWZ2Z/case occupied-id/tmp/tern-links.OMhVQ2fC/'
++++ printf '%s\n' '/tmp/tmp.7iXmkCWZ2Z/case occupied-id/tmp/tern-links.OMhVQ2fC'
+++ backup='/tmp/tmp.7iXmkCWZ2Z/case occupied-id/tmp/tern-links.OMhVQ2fC'
++ case $case_name in
++ sed -i 's/^id = "context-explorer-prototype"$/id = "unrelated-plugin"/' '/tmp/tmp.7iXmkCWZ2Z/case occupied-id/old-context/plugin.toml'
++ grep -Fx 'id = "unrelated-plugin"' '/tmp/tmp.7iXmkCWZ2Z/case occupied-id/old-context/plugin.toml'
+id = "unrelated-plugin"
++ export tern_root
++ status=0
++ sh -ec 'sh "$tern_root/unix-setup.sh" "$tern_root/config" "$tern_root/prototypes"'
++ status=1
++ cat '/tmp/tmp.7iXmkCWZ2Z/case occupied-id/setup.log'
+linked context-explorer-prototype 0.0.0 → /tmp/tmp.7iXmkCWZ2Z/case occupied-id/mise/conf.d/shells-tern/prototypes/01-context
+no daemon running; changes apply at next start
+tern plugin: /tmp/tmp.7iXmkCWZ2Z/case occupied-id/mise/conf.d/shells-tern/prototypes/02-sidebar is not a plugin: unclosed table, expected `]`
++ [[ 1 == 1 ]]
++ [[ /tmp/tmp.7iXmkCWZ2Z/case occupied-id/mise/conf.d/shells-tern/prototypes/01-context == \/tmp\/tmp.7iXmkCWZ2Z\/case occupied-id\/mise\/conf.d\/shells-tern\/prototypes\/01-context ]]
++ [[ ! -e /tmp/tmp.7iXmkCWZ2Z/case occupied-id/mise/conf.d/shells-tern/config/plugins/worktree-sidebar-demo.path ]]
++ grep -q 'unclosed table' '/tmp/tmp.7iXmkCWZ2Z/case occupied-id/setup.log'
++ eval $'(\n  set -eu\n  : "${backup:?Run the backup step first}"\n  for id in worktree-sidebar-demo context-explorer-prototype; do\n    link="$links/$id.path"\n    if [ -f "$backup/$id.path" ]; then\n      cp "$backup/$id.path" "$link"\n      cmp "$backup/$id.path" "$link"\n    elif [ -f "$backup/$id.absent" ]; then\n      rm -f "$link"\n    else\n      printf \'No backup record for %s\\n\' "$id" >&2\n      exit 1\n    fi\n  done\n)'
+++ set -eu
+++ : '/tmp/tmp.7iXmkCWZ2Z/case occupied-id/tmp/tern-links.OMhVQ2fC'
+++ for id in worktree-sidebar-demo context-explorer-prototype
+++ link='/tmp/tmp.7iXmkCWZ2Z/case occupied-id/mise/conf.d/shells-tern/config/plugins/worktree-sidebar-demo.path'
+++ '[' -f '/tmp/tmp.7iXmkCWZ2Z/case occupied-id/tmp/tern-links.OMhVQ2fC/worktree-sidebar-demo.path' ']'
+++ cp '/tmp/tmp.7iXmkCWZ2Z/case occupied-id/tmp/tern-links.OMhVQ2fC/worktree-sidebar-demo.path' '/tmp/tmp.7iXmkCWZ2Z/case occupied-id/mise/conf.d/shells-tern/config/plugins/worktree-sidebar-demo.path'
+++ cmp '/tmp/tmp.7iXmkCWZ2Z/case occupied-id/tmp/tern-links.OMhVQ2fC/worktree-sidebar-demo.path' '/tmp/tmp.7iXmkCWZ2Z/case occupied-id/mise/conf.d/shells-tern/config/plugins/worktree-sidebar-demo.path'
+++ for id in worktree-sidebar-demo context-explorer-prototype
+++ link='/tmp/tmp.7iXmkCWZ2Z/case occupied-id/mise/conf.d/shells-tern/config/plugins/context-explorer-prototype.path'
+++ '[' -f '/tmp/tmp.7iXmkCWZ2Z/case occupied-id/tmp/tern-links.OMhVQ2fC/context-explorer-prototype.path' ']'
+++ cp '/tmp/tmp.7iXmkCWZ2Z/case occupied-id/tmp/tern-links.OMhVQ2fC/context-explorer-prototype.path' '/tmp/tmp.7iXmkCWZ2Z/case occupied-id/mise/conf.d/shells-tern/config/plugins/context-explorer-prototype.path'
+++ cmp '/tmp/tmp.7iXmkCWZ2Z/case occupied-id/tmp/tern-links.OMhVQ2fC/context-explorer-prototype.path' '/tmp/tmp.7iXmkCWZ2Z/case occupied-id/mise/conf.d/shells-tern/config/plugins/context-explorer-prototype.path'
++ diff -r '/tmp/tmp.7iXmkCWZ2Z/case occupied-id/before' '/tmp/tmp.7iXmkCWZ2Z/case occupied-id/mise/conf.d/shells-tern/config/plugins'
++ cmp '/tmp/tmp.7iXmkCWZ2Z/case occupied-id/before/worktree-sidebar-demo.path' '/tmp/tmp.7iXmkCWZ2Z/case occupied-id/mise/conf.d/shells-tern/config/plugins/worktree-sidebar-demo.path'
++ [[ occupied-id == absent ]]
++ cmp '/tmp/tmp.7iXmkCWZ2Z/case occupied-id/before/context-explorer-prototype.path' '/tmp/tmp.7iXmkCWZ2Z/case occupied-id/mise/conf.d/shells-tern/config/plugins/context-explorer-prototype.path'
++ [[ occupied-id == changed-id ]]
++ cmp '/tmp/tmp.7iXmkCWZ2Z/case occupied-id/before/unrelated-plugin.path' '/tmp/tmp.7iXmkCWZ2Z/case occupied-id/mise/conf.d/shells-tern/config/plugins/unrelated-plugin.path'
++ [[ occupied-id == missing ]]
++ eval 'TERN_CONFIG_DIR="$tern_root/config" tern plugin list'
+++ TERN_CONFIG_DIR='/tmp/tmp.7iXmkCWZ2Z/case occupied-id/mise/conf.d/shells-tern/config'
+++ tern plugin list
+unrelated-plugin 0.0.0 Context Explorer Prototype — 1 blocks, 0 lenses, window  ready
+worktree-sidebar-demo 0.7.0 Worktree Sidebar — 2 blocks, 0 lenses, window  ready
+problem /tmp/tmp.7iXmkCWZ2Z/case occupied-id/old-context: duplicate id unrelated-plugin
+problem /tmp/tmp.7iXmkCWZ2Z/case occupied-id/other: duplicate id unrelated-plugin
++ [[ ! -e /tmp/tmp.7iXmkCWZ2Z/case occupied-id/runtime/absent.sock ]]
++ printf 'PASS: %s\n' occupied-id
+PASS: occupied-id
+++ rm -rf -- /tmp/tmp.7iXmkCWZ2Z

@@ -1,0 +1,19 @@
+++ git rev-parse --verify '8aa6f8784e53ab236a156c10e02a7c0420556a70^{commit}'
++ commit=8aa6f8784e53ab236a156c10e02a7c0420556a70
++++ dirname -- /tmp/tern-fix.irhKE53I/tern-rollback.sh
+++ cd -- /tmp/tern-fix.irhKE53I
+++ pwd
++ here=/tmp/tern-fix.irhKE53I
++ root=mise/conf.d/shells-tern
+++ mktemp -d
++ work=/tmp/tmp.H3gn2EVxoZ
++ trap 'rm -rf -- "$work"' EXIT
++ mkdir /tmp/tmp.H3gn2EVxoZ/source
++ git archive 8aa6f8784e53ab236a156c10e02a7c0420556a70 mise/conf.d/shells-tern/unix-setup.sh mise/conf.d/shells-tern/prototypes mise/conf.d/shells-tern/docs/tern-setup/HOWTO.md
++ tar -x -C /tmp/tmp.H3gn2EVxoZ/source
++ source_tern=/tmp/tmp.H3gn2EVxoZ/source/mise/conf.d/shells-tern
++ mise exec -- mq --no-lockfile --allow-http-import -I markdown -F json -A 'import "github.com/harehare/okf.mq" | pluck(.code("sh").value)' /tmp/tmp.H3gn2EVxoZ/source/mise/conf.d/shells-tern/docs/tern-setup/HOWTO.md
++ cmp /tmp/tern-fix.irhKE53I/tern-commands.json /tmp/tmp.H3gn2EVxoZ/authored.json
++ jq -e 'length == 5 and all(.[]; type == "string" and length > 0)' /tmp/tmp.H3gn2EVxoZ/authored.json
+false
+++ rm -rf -- /tmp/tmp.H3gn2EVxoZ

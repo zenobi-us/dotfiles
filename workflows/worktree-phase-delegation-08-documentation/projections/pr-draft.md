@@ -82,3 +82,12 @@ Commit `24991480ac21b1805df31a50c1475b2340c16176` addresses STD-001 (full Tern p
 - The dispatcher passed the whitespace check and 44 policy and documentation tests. It reproduced the missing-target, changed-ID, and occupied-ID rollback cases.
 - Integration has not started.
 
+
+## Fix attempt 4
+
+Commit `8aa6f8784e53ab236a156c10e02a7c0420556a70` addresses STD-001 and SPEC-04 in the Tern setup guide. Rollback restores the recorded link bytes or absence by ID. It does not relink a changed package.
+
+- [Fix draft](../artifacts/snapshots/pr-draft-fix-result-7bd1a0fc-4b3d-44ea-9b32-8252166dc480.md), [fix result](../events/fix-result-7bd1a0fc-4b3d-44ea-9b32-8252166dc480.yaml), and [dispatcher completion](../events/fix-complete-0028.yaml).
+- The documented rollback cases, website build, and desktop and narrow navigation checks passed.
+- Fresh independent review is required. No integration or push ran.
+

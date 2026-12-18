@@ -1,0 +1,49 @@
+{
+  "brokenImages": [],
+  "codeLayout": [
+    {
+      "fitsViewport": true,
+      "scrollWidth": 912,
+      "whiteSpace": "pre-wrap",
+      "width": 912
+    },
+    {
+      "fitsViewport": true,
+      "scrollWidth": 912,
+      "whiteSpace": "pre-wrap",
+      "width": 912
+    },
+    {
+      "fitsViewport": true,
+      "scrollWidth": 912,
+      "whiteSpace": "pre-wrap",
+      "width": 912
+    },
+    {
+      "fitsViewport": true,
+      "scrollWidth": 912,
+      "whiteSpace": "pre-wrap",
+      "width": 912
+    },
+    {
+      "fitsViewport": true,
+      "scrollWidth": 912,
+      "whiteSpace": "pre-wrap",
+      "width": 912
+    }
+  ],
+  "h1Count": 1,
+  "pageWidth": 1280,
+  "path": "/dotfiles/modules/shells-tern/items/tern-setup/how-to/",
+  "rollbackId": "doc-shells-tern-docs-tern-setup-howto-roll-back-the-whole-setup",
+  "rollbackOrdered": true,
+  "scripts": [
+    "tern --version",
+    "tern_root=\"$PWD/mise/conf.d/shells-tern\"\nlinks=\"$tern_root/config/plugins\"\nbackup=$(\n  set -eu\n  dir=$(mktemp -d \"${TMPDIR:-/tmp}/tern-links.XXXXXXXX\")\n  for id in worktree-sidebar-demo context-explorer-prototype; do\n    if [ -f \"$links/$id.path\" ]; then\n      cp \"$links/$id.path\" \"$dir/\"\n    else\n      touch \"$dir/$id.absent\"\n    fi\n  done\n  printf '%s\\n' \"$dir\"\n)",
+    "sh \"$tern_root/unix-setup.sh\" \"$tern_root/config\" \"$tern_root/prototypes\"",
+    "TERN_CONFIG_DIR=\"$tern_root/config\" tern plugin list",
+    "(\n  set -eu\n  : \"${backup:?Run the backup step first}\"\n  for id in worktree-sidebar-demo context-explorer-prototype; do\n    link=\"$links/$id.path\"\n    if [ -f \"$backup/$id.path\" ]; then\n      cp \"$backup/$id.path\" \"$link\"\n      cmp \"$backup/$id.path\" \"$link\"\n    elif [ -f \"$backup/$id.absent\" ]; then\n      rm -f \"$link\"\n    else\n      printf 'No backup record for %s\\n' \"$id\" >&2\n      exit 1\n    fi\n  done\n)"
+  ],
+  "title": "Tern configuration and plugin links: how-to",
+  "width": 1280
+}

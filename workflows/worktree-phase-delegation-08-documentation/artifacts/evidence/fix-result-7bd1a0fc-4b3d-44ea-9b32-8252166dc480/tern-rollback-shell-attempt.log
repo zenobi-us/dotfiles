@@ -1,0 +1,163 @@
+++ git rev-parse --verify '8aa6f8784e53ab236a156c10e02a7c0420556a70^{commit}'
++ commit=8aa6f8784e53ab236a156c10e02a7c0420556a70
++++ dirname -- /tmp/tern-fix.irhKE53I/tern-rollback.sh
+++ cd -- /tmp/tern-fix.irhKE53I
+++ pwd
++ here=/tmp/tern-fix.irhKE53I
++ root=mise/conf.d/shells-tern
+++ mktemp -d
++ work=/tmp/tmp.VGPr5AFFI8
++ trap 'rm -rf -- "$work"' EXIT
++ mkdir /tmp/tmp.VGPr5AFFI8/source
++ git archive 8aa6f8784e53ab236a156c10e02a7c0420556a70 mise/conf.d/shells-tern/unix-setup.sh mise/conf.d/shells-tern/prototypes mise/conf.d/shells-tern/docs/tern-setup/HOWTO.md
++ tar -x -C /tmp/tmp.VGPr5AFFI8/source
++ source_tern=/tmp/tmp.VGPr5AFFI8/source/mise/conf.d/shells-tern
++ mise exec -- mq --no-lockfile --allow-http-import -I markdown -F json -A 'import "github.com/harehare/okf.mq" | ..code | .value' /tmp/tmp.VGPr5AFFI8/source/mise/conf.d/shells-tern/docs/tern-setup/HOWTO.md
++ jq 'map(select(type == "string"))'
++ cmp /tmp/tern-fix.irhKE53I/tern-commands.json /tmp/tmp.VGPr5AFFI8/authored.json
++ jq -e 'length == 5 and all(.[]; type == "string" and length > 0)' /tmp/tmp.VGPr5AFFI8/authored.json
+true
++ mapfile -t commands
++ jq -r '.[] | @base64' /tmp/tmp.VGPr5AFFI8/authored.json
++ for i in "${!commands[@]}"
+++ base64 -d
++ commands[0]='tern --version'
++ for i in "${!commands[@]}"
+++ base64 -d
++ commands[1]=$'tern_root="$PWD/mise/conf.d/shells-tern"\nlinks="$tern_root/config/plugins"\nbackup=$(\n  set -eu\n  dir=$(mktemp -d "${TMPDIR:-/tmp}/tern-links.XXXXXXXX")\n  for id in worktree-sidebar-demo context-explorer-prototype; do\n    if [ -f "$links/$id.path" ]; then\n      cp "$links/$id.path" "$dir/"\n    else\n      touch "$dir/$id.absent"\n    fi\n  done\n  printf \'%s\\n\' "$dir"\n)'
++ for i in "${!commands[@]}"
+++ base64 -d
++ commands[2]='sh "$tern_root/unix-setup.sh" "$tern_root/config" "$tern_root/prototypes"'
++ for i in "${!commands[@]}"
+++ base64 -d
++ commands[3]='TERN_CONFIG_DIR="$tern_root/config" tern plugin list'
++ for i in "${!commands[@]}"
+++ base64 -d
++ commands[4]=$'(\n  set -eu\n  : "${backup:?Run the backup step first}"\n  for id in worktree-sidebar-demo context-explorer-prototype; do\n    link="$links/$id.path"\n    if [ -f "$backup/$id.path" ]; then\n      cp "$backup/$id.path" "$link"\n      cmp "$backup/$id.path" "$link"\n    elif [ -f "$backup/$id.absent" ]; then\n      rm -f "$link"\n    else\n      printf \'No backup record for %s\\n\' "$id" >&2\n      exit 1\n    fi\n  done\n)'
++ for case_name in success existing absent missing changed-id occupied-id
++ run_case success
++ case_name=success
++ mkdir '/tmp/tmp.VGPr5AFFI8/case success'
++ cd '/tmp/tmp.VGPr5AFFI8/case success'
++ config='/tmp/tmp.VGPr5AFFI8/case success/mise/conf.d/shells-tern/config'
++ prototypes='/tmp/tmp.VGPr5AFFI8/case success/mise/conf.d/shells-tern/prototypes'
++ mkdir -p '/tmp/tmp.VGPr5AFFI8/case success/mise/conf.d/shells-tern/config/plugins' '/tmp/tmp.VGPr5AFFI8/case success/mise/conf.d/shells-tern/prototypes' '/tmp/tmp.VGPr5AFFI8/case success/runtime' '/tmp/tmp.VGPr5AFFI8/case success/home' '/tmp/tmp.VGPr5AFFI8/case success/tmp' '/tmp/tmp.VGPr5AFFI8/case success/before'
++ chmod 700 '/tmp/tmp.VGPr5AFFI8/case success/runtime'
++ unset TERN_PANE TERN_PANE_SOCKET TERN_WINDOW_KEY
++ export 'TERN_CONFIG_DIR=/tmp/tmp.VGPr5AFFI8/case success/mise/conf.d/shells-tern/config' 'XDG_RUNTIME_DIR=/tmp/tmp.VGPr5AFFI8/case success/runtime'
++ export 'TERN_DAEMON_SOCKET=/tmp/tmp.VGPr5AFFI8/case success/runtime/absent.sock' 'HOME=/tmp/tmp.VGPr5AFFI8/case success/home' 'TMPDIR=/tmp/tmp.VGPr5AFFI8/case success/tmp'
++ export 'XDG_CONFIG_HOME=/tmp/tmp.VGPr5AFFI8/case success/home/config' 'XDG_DATA_HOME=/tmp/tmp.VGPr5AFFI8/case success/home/data'
++ export 'XDG_STATE_HOME=/tmp/tmp.VGPr5AFFI8/case success/home/state' 'XDG_CACHE_HOME=/tmp/tmp.VGPr5AFFI8/case success/home/cache'
++ cp /tmp/tmp.VGPr5AFFI8/source/mise/conf.d/shells-tern/unix-setup.sh '/tmp/tmp.VGPr5AFFI8/case success/mise/conf.d/shells-tern/unix-setup.sh'
++ cp -a /tmp/tmp.VGPr5AFFI8/source/mise/conf.d/shells-tern/prototypes/context-explorer '/tmp/tmp.VGPr5AFFI8/case success/mise/conf.d/shells-tern/prototypes/01-context'
++ sidebar_id=worktree-sidebar-demo
++ context_id=context-explorer-prototype
++ other_id=unrelated-plugin
++ first='/tmp/tmp.VGPr5AFFI8/case success/mise/conf.d/shells-tern/config/plugins/context-explorer-prototype.path'
++ second='/tmp/tmp.VGPr5AFFI8/case success/mise/conf.d/shells-tern/config/plugins/worktree-sidebar-demo.path'
++ other='/tmp/tmp.VGPr5AFFI8/case success/mise/conf.d/shells-tern/config/plugins/unrelated-plugin.path'
++ eval 'tern --version'
+++ tern --version
+tern 0.9.60 (ce4a63c)
++ [[ success == success ]]
++ cp -a /tmp/tmp.VGPr5AFFI8/source/mise/conf.d/shells-tern/prototypes/worktree-sidebar '/tmp/tmp.VGPr5AFFI8/case success/mise/conf.d/shells-tern/prototypes/02-sidebar'
++ eval $'tern_root="$PWD/mise/conf.d/shells-tern"\nlinks="$tern_root/config/plugins"\nbackup=$(\n  set -eu\n  dir=$(mktemp -d "${TMPDIR:-/tmp}/tern-links.XXXXXXXX")\n  for id in worktree-sidebar-demo context-explorer-prototype; do\n    if [ -f "$links/$id.path" ]; then\n      cp "$links/$id.path" "$dir/"\n    else\n      touch "$dir/$id.absent"\n    fi\n  done\n  printf \'%s\\n\' "$dir"\n)'
+++ tern_root='/tmp/tmp.VGPr5AFFI8/case success/mise/conf.d/shells-tern'
+++ links='/tmp/tmp.VGPr5AFFI8/case success/mise/conf.d/shells-tern/config/plugins'
++++ set -eu
+++++ mktemp -d '/tmp/tmp.VGPr5AFFI8/case success/tmp/tern-links.XXXXXXXX'
++++ dir='/tmp/tmp.VGPr5AFFI8/case success/tmp/tern-links.8uJwb2Fy'
++++ for id in worktree-sidebar-demo context-explorer-prototype
++++ '[' -f '/tmp/tmp.VGPr5AFFI8/case success/mise/conf.d/shells-tern/config/plugins/worktree-sidebar-demo.path' ']'
++++ touch '/tmp/tmp.VGPr5AFFI8/case success/tmp/tern-links.8uJwb2Fy/worktree-sidebar-demo.absent'
++++ for id in worktree-sidebar-demo context-explorer-prototype
++++ '[' -f '/tmp/tmp.VGPr5AFFI8/case success/mise/conf.d/shells-tern/config/plugins/context-explorer-prototype.path' ']'
++++ touch '/tmp/tmp.VGPr5AFFI8/case success/tmp/tern-links.8uJwb2Fy/context-explorer-prototype.absent'
++++ printf '%s\n' '/tmp/tmp.VGPr5AFFI8/case success/tmp/tern-links.8uJwb2Fy'
+++ backup='/tmp/tmp.VGPr5AFFI8/case success/tmp/tern-links.8uJwb2Fy'
++ eval 'sh "$tern_root/unix-setup.sh" "$tern_root/config" "$tern_root/prototypes"'
+++ sh '/tmp/tmp.VGPr5AFFI8/case success/mise/conf.d/shells-tern/unix-setup.sh' '/tmp/tmp.VGPr5AFFI8/case success/mise/conf.d/shells-tern/config' '/tmp/tmp.VGPr5AFFI8/case success/mise/conf.d/shells-tern/prototypes'
+linked context-explorer-prototype 0.0.0 → /tmp/tmp.VGPr5AFFI8/case success/mise/conf.d/shells-tern/prototypes/01-context
+no daemon running; changes apply at next start
+linked worktree-sidebar-demo 0.7.0 → /tmp/tmp.VGPr5AFFI8/case success/mise/conf.d/shells-tern/prototypes/02-sidebar
+no daemon running; changes apply at next start
++ eval 'TERN_CONFIG_DIR="$tern_root/config" tern plugin list'
+++ TERN_CONFIG_DIR='/tmp/tmp.VGPr5AFFI8/case success/mise/conf.d/shells-tern/config'
+++ tern plugin list
++ tee '/tmp/tmp.VGPr5AFFI8/case success/first-list'
+context-explorer-prototype 0.0.0 Context Explorer Prototype — 1 blocks, 0 lenses, window  ready
+worktree-sidebar-demo 0.7.0 Worktree Sidebar — 2 blocks, 0 lenses, window  ready
++ grep -q '^context-explorer-prototype .*ready' '/tmp/tmp.VGPr5AFFI8/case success/first-list'
++ grep -q '^worktree-sidebar-demo .*ready' '/tmp/tmp.VGPr5AFFI8/case success/first-list'
++ cp -a '/tmp/tmp.VGPr5AFFI8/case success/mise/conf.d/shells-tern/config/plugins/.' '/tmp/tmp.VGPr5AFFI8/case success/before/'
++ eval 'sh "$tern_root/unix-setup.sh" "$tern_root/config" "$tern_root/prototypes"'
+++ sh '/tmp/tmp.VGPr5AFFI8/case success/mise/conf.d/shells-tern/unix-setup.sh' '/tmp/tmp.VGPr5AFFI8/case success/mise/conf.d/shells-tern/config' '/tmp/tmp.VGPr5AFFI8/case success/mise/conf.d/shells-tern/prototypes'
++ eval 'TERN_CONFIG_DIR="$tern_root/config" tern plugin list'
+++ TERN_CONFIG_DIR='/tmp/tmp.VGPr5AFFI8/case success/mise/conf.d/shells-tern/config'
+++ tern plugin list
++ cmp '/tmp/tmp.VGPr5AFFI8/case success/first-list' -
++ diff -r '/tmp/tmp.VGPr5AFFI8/case success/before' '/tmp/tmp.VGPr5AFFI8/case success/mise/conf.d/shells-tern/config/plugins'
++ [[ ! -e /tmp/tmp.VGPr5AFFI8/case success/runtime/absent.sock ]]
++ printf 'PASS: %s\n' success
+PASS: success
++ for case_name in success existing absent missing changed-id occupied-id
++ run_case existing
++ case_name=existing
++ mkdir '/tmp/tmp.VGPr5AFFI8/case existing'
++ cd '/tmp/tmp.VGPr5AFFI8/case existing'
++ config='/tmp/tmp.VGPr5AFFI8/case existing/mise/conf.d/shells-tern/config'
++ prototypes='/tmp/tmp.VGPr5AFFI8/case existing/mise/conf.d/shells-tern/prototypes'
++ mkdir -p '/tmp/tmp.VGPr5AFFI8/case existing/mise/conf.d/shells-tern/config/plugins' '/tmp/tmp.VGPr5AFFI8/case existing/mise/conf.d/shells-tern/prototypes' '/tmp/tmp.VGPr5AFFI8/case existing/runtime' '/tmp/tmp.VGPr5AFFI8/case existing/home' '/tmp/tmp.VGPr5AFFI8/case existing/tmp' '/tmp/tmp.VGPr5AFFI8/case existing/before'
++ chmod 700 '/tmp/tmp.VGPr5AFFI8/case existing/runtime'
++ unset TERN_PANE TERN_PANE_SOCKET TERN_WINDOW_KEY
++ export 'TERN_CONFIG_DIR=/tmp/tmp.VGPr5AFFI8/case existing/mise/conf.d/shells-tern/config' 'XDG_RUNTIME_DIR=/tmp/tmp.VGPr5AFFI8/case existing/runtime'
++ export 'TERN_DAEMON_SOCKET=/tmp/tmp.VGPr5AFFI8/case existing/runtime/absent.sock' 'HOME=/tmp/tmp.VGPr5AFFI8/case existing/home' 'TMPDIR=/tmp/tmp.VGPr5AFFI8/case existing/tmp'
++ export 'XDG_CONFIG_HOME=/tmp/tmp.VGPr5AFFI8/case existing/home/config' 'XDG_DATA_HOME=/tmp/tmp.VGPr5AFFI8/case existing/home/data'
++ export 'XDG_STATE_HOME=/tmp/tmp.VGPr5AFFI8/case existing/home/state' 'XDG_CACHE_HOME=/tmp/tmp.VGPr5AFFI8/case existing/home/cache'
++ cp /tmp/tmp.VGPr5AFFI8/source/mise/conf.d/shells-tern/unix-setup.sh '/tmp/tmp.VGPr5AFFI8/case existing/mise/conf.d/shells-tern/unix-setup.sh'
++ cp -a /tmp/tmp.VGPr5AFFI8/source/mise/conf.d/shells-tern/prototypes/context-explorer '/tmp/tmp.VGPr5AFFI8/case existing/mise/conf.d/shells-tern/prototypes/01-context'
++ sidebar_id=worktree-sidebar-demo
++ context_id=context-explorer-prototype
++ other_id=unrelated-plugin
++ first='/tmp/tmp.VGPr5AFFI8/case existing/mise/conf.d/shells-tern/config/plugins/context-explorer-prototype.path'
++ second='/tmp/tmp.VGPr5AFFI8/case existing/mise/conf.d/shells-tern/config/plugins/worktree-sidebar-demo.path'
++ other='/tmp/tmp.VGPr5AFFI8/case existing/mise/conf.d/shells-tern/config/plugins/unrelated-plugin.path'
++ eval 'tern --version'
+++ tern --version
+tern 0.9.60 (ce4a63c)
++ [[ existing == success ]]
++ mkdir '/tmp/tmp.VGPr5AFFI8/case existing/mise/conf.d/shells-tern/prototypes/02-sidebar'
++ printf 'id = "%s"\n[malformed\n' worktree-sidebar-demo
++ cp -a /tmp/tmp.VGPr5AFFI8/source/mise/conf.d/shells-tern/prototypes/worktree-sidebar '/tmp/tmp.VGPr5AFFI8/case existing/old-sidebar'
++ cp -a /tmp/tmp.VGPr5AFFI8/source/mise/conf.d/shells-tern/prototypes/context-explorer '/tmp/tmp.VGPr5AFFI8/case existing/old-context'
++ cp -a /tmp/tmp.VGPr5AFFI8/source/mise/conf.d/shells-tern/prototypes/context-explorer '/tmp/tmp.VGPr5AFFI8/case existing/other'
++ sed -i 's/^id = "context-explorer-prototype"$/id = "unrelated-plugin"/' '/tmp/tmp.VGPr5AFFI8/case existing/other/plugin.toml'
++ printf '%s\n\n' '/tmp/tmp.VGPr5AFFI8/case existing/old-sidebar'
++ [[ existing != absent ]]
++ printf '%s\n\n' '/tmp/tmp.VGPr5AFFI8/case existing/old-context'
++ [[ existing != changed-id ]]
++ printf '%s\n\n' '/tmp/tmp.VGPr5AFFI8/case existing/other'
++ printf '%s\n' '/tmp/tmp.VGPr5AFFI8/case existing/other'
++ cp -a '/tmp/tmp.VGPr5AFFI8/case existing/mise/conf.d/shells-tern/config/plugins/.' '/tmp/tmp.VGPr5AFFI8/case existing/before/'
++ eval $'tern_root="$PWD/mise/conf.d/shells-tern"\nlinks="$tern_root/config/plugins"\nbackup=$(\n  set -eu\n  dir=$(mktemp -d "${TMPDIR:-/tmp}/tern-links.XXXXXXXX")\n  for id in worktree-sidebar-demo context-explorer-prototype; do\n    if [ -f "$links/$id.path" ]; then\n      cp "$links/$id.path" "$dir/"\n    else\n      touch "$dir/$id.absent"\n    fi\n  done\n  printf \'%s\\n\' "$dir"\n)'
+++ tern_root='/tmp/tmp.VGPr5AFFI8/case existing/mise/conf.d/shells-tern'
+++ links='/tmp/tmp.VGPr5AFFI8/case existing/mise/conf.d/shells-tern/config/plugins'
++++ set -eu
+++++ mktemp -d '/tmp/tmp.VGPr5AFFI8/case existing/tmp/tern-links.XXXXXXXX'
++++ dir='/tmp/tmp.VGPr5AFFI8/case existing/tmp/tern-links.UzlxXW6U'
++++ for id in worktree-sidebar-demo context-explorer-prototype
++++ '[' -f '/tmp/tmp.VGPr5AFFI8/case existing/mise/conf.d/shells-tern/config/plugins/worktree-sidebar-demo.path' ']'
++++ cp '/tmp/tmp.VGPr5AFFI8/case existing/mise/conf.d/shells-tern/config/plugins/worktree-sidebar-demo.path' '/tmp/tmp.VGPr5AFFI8/case existing/tmp/tern-links.UzlxXW6U/'
++++ for id in worktree-sidebar-demo context-explorer-prototype
++++ '[' -f '/tmp/tmp.VGPr5AFFI8/case existing/mise/conf.d/shells-tern/config/plugins/context-explorer-prototype.path' ']'
++++ cp '/tmp/tmp.VGPr5AFFI8/case existing/mise/conf.d/shells-tern/config/plugins/context-explorer-prototype.path' '/tmp/tmp.VGPr5AFFI8/case existing/tmp/tern-links.UzlxXW6U/'
++++ printf '%s\n' '/tmp/tmp.VGPr5AFFI8/case existing/tmp/tern-links.UzlxXW6U'
+++ backup='/tmp/tmp.VGPr5AFFI8/case existing/tmp/tern-links.UzlxXW6U'
++ case $case_name in
++ status=0
++ sh -ec 'sh "$tern_root/unix-setup.sh" "$tern_root/config" "$tern_root/prototypes"'
++ status=127
++ cat '/tmp/tmp.VGPr5AFFI8/case existing/setup.log'
+sh: /unix-setup.sh: No such file or directory
++ [[ 127 == 1 ]]
+++ rm -rf -- /tmp/tmp.VGPr5AFFI8

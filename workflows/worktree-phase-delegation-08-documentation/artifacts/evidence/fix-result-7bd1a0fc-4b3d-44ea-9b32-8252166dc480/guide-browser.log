@@ -1,0 +1,100 @@
++ origin=http://127.0.0.1:39343
++++ dirname -- /tmp/tern-fix.irhKE53I/guide-browser.sh
+++ cd -- /tmp/tern-fix.irhKE53I
+++ pwd
++ here=/tmp/tern-fix.irhKE53I
++ base=/dotfiles/modules
++ module=/dotfiles/modules/shells-tern/
++ capability=/dotfiles/modules/shells-tern/items/tern-setup/
++ guide=/dotfiles/modules/shells-tern/items/tern-setup/how-to/
++ for width in 1280 390
++ agent-browser set viewport 1280 900
+✓ Done
++ agent-browser open http://127.0.0.1:39343/dotfiles/modules/
+✓ Mise modules — dotfiles
+  http://127.0.0.1:39343/dotfiles/modules/
++ agent-browser find first 'main a[href="/dotfiles/modules/shells-tern/"]' click
+✓ Done
++ agent-browser wait --url '**/dotfiles/modules/shells-tern/'
+http://127.0.0.1:39343/dotfiles/modules/shells-tern/
++ agent-browser find first 'main a[href="/dotfiles/modules/shells-tern/items/tern-setup/"]' click
+✓ Done
++ agent-browser wait --url '**/dotfiles/modules/shells-tern/items/tern-setup/'
+http://127.0.0.1:39343/dotfiles/modules/shells-tern/items/tern-setup/
++ agent-browser find first 'main a[href="/dotfiles/modules/shells-tern/items/tern-setup/how-to/"]' click
+✓ Done
++ agent-browser wait --url '**/dotfiles/modules/shells-tern/items/tern-setup/how-to/'
+http://127.0.0.1:39343/dotfiles/modules/shells-tern/items/tern-setup/how-to/
++ agent-browser wait --text 'Roll back the whole setup'
+Roll back the whole setup
++ agent-browser eval --stdin
++ jq -e --arg guide /dotfiles/modules/shells-tern/items/tern-setup/how-to/ --argjson width 1280 --slurpfile fixture /tmp/tern-fix.irhKE53I/tern-commands.json $'\n    .path == $guide and .width == $width and .pageWidth <= .width and .h1Count == 1\n    and .rollbackOrdered and (.brokenImages | length == 0) and .scripts == $fixture[0]\n    and all(.codeLayout[]; .fitsViewport and .scrollWidth <= .width)\n    and (if $width == 390 then all(.codeLayout[]; .whiteSpace == "pre-wrap") else true end)\n  ' /tmp/tern-fix.irhKE53I/layout-1280.json
+true
+++ jq -er .rollbackId /tmp/tern-fix.irhKE53I/layout-1280.json
++ rollback=doc-shells-tern-docs-tern-setup-howto-roll-back-the-whole-setup
++ agent-browser scrollintoview '#doc-shells-tern-docs-tern-setup-howto-roll-back-the-whole-setup'
+✓ Done
++ agent-browser screenshot /tmp/tern-fix.irhKE53I/tern-guide-1280.png
+✓ Screenshot saved to /tmp/tern-fix.irhKE53I/tern-guide-1280.png
++ agent-browser snapshot -i
+++ sed -nE 's/.*link "← Capability overview" \[ref=(e[0-9]+)\].*/@\1/p' /tmp/tern-fix.irhKE53I/guide-snapshot-1280.log
++ return_ref=@e336
++ [[ 1280 == 390 ]]
++ agent-browser click @e336
+✓ Done
++ agent-browser wait --url '**/dotfiles/modules/shells-tern/items/tern-setup/'
+http://127.0.0.1:39343/dotfiles/modules/shells-tern/items/tern-setup/
++ agent-browser get url
+http://127.0.0.1:39343/dotfiles/modules/shells-tern/items/tern-setup/
++ agent-browser errors
++ printf 'PASS: %s CSS pixels\n' 1280
+PASS: 1280 CSS pixels
++ for width in 1280 390
++ agent-browser set viewport 390 900
+✓ Done
++ agent-browser open http://127.0.0.1:39343/dotfiles/modules/
+✓ Mise modules — dotfiles
+  http://127.0.0.1:39343/dotfiles/modules/
++ agent-browser find first 'main a[href="/dotfiles/modules/shells-tern/"]' click
+✓ Done
++ agent-browser wait --url '**/dotfiles/modules/shells-tern/'
+http://127.0.0.1:39343/dotfiles/modules/shells-tern/
++ agent-browser find first 'main a[href="/dotfiles/modules/shells-tern/items/tern-setup/"]' click
+✓ Done
++ agent-browser wait --url '**/dotfiles/modules/shells-tern/items/tern-setup/'
+http://127.0.0.1:39343/dotfiles/modules/shells-tern/items/tern-setup/
++ agent-browser find first 'main a[href="/dotfiles/modules/shells-tern/items/tern-setup/how-to/"]' click
+✓ Done
++ agent-browser wait --url '**/dotfiles/modules/shells-tern/items/tern-setup/how-to/'
+http://127.0.0.1:39343/dotfiles/modules/shells-tern/items/tern-setup/how-to/
++ agent-browser wait --text 'Roll back the whole setup'
+Roll back the whole setup
++ agent-browser eval --stdin
++ jq -e --arg guide /dotfiles/modules/shells-tern/items/tern-setup/how-to/ --argjson width 390 --slurpfile fixture /tmp/tern-fix.irhKE53I/tern-commands.json $'\n    .path == $guide and .width == $width and .pageWidth <= .width and .h1Count == 1\n    and .rollbackOrdered and (.brokenImages | length == 0) and .scripts == $fixture[0]\n    and all(.codeLayout[]; .fitsViewport and .scrollWidth <= .width)\n    and (if $width == 390 then all(.codeLayout[]; .whiteSpace == "pre-wrap") else true end)\n  ' /tmp/tern-fix.irhKE53I/layout-390.json
+true
+++ jq -er .rollbackId /tmp/tern-fix.irhKE53I/layout-390.json
++ rollback=doc-shells-tern-docs-tern-setup-howto-roll-back-the-whole-setup
++ agent-browser scrollintoview '#doc-shells-tern-docs-tern-setup-howto-roll-back-the-whole-setup'
+✓ Done
++ agent-browser screenshot /tmp/tern-fix.irhKE53I/tern-guide-390.png
+✓ Screenshot saved to /tmp/tern-fix.irhKE53I/tern-guide-390.png
++ agent-browser snapshot -i
+++ sed -nE 's/.*link "← Capability overview" \[ref=(e[0-9]+)\].*/@\1/p' /tmp/tern-fix.irhKE53I/guide-snapshot-390.log
++ return_ref=@e387
++ [[ 390 == 390 ]]
++ agent-browser press Tab
+✓ Done
++ agent-browser focus @e387
+✓ Done
++ agent-browser eval '({focus:document.activeElement.textContent.trim(),outline:getComputedStyle(document.activeElement).outlineStyle})'
++ jq -e '.focus == "← Capability overview" and .outline != "none"'
+true
++ agent-browser press Enter
+✓ Done
++ agent-browser wait --url '**/dotfiles/modules/shells-tern/items/tern-setup/'
+http://127.0.0.1:39343/dotfiles/modules/shells-tern/items/tern-setup/
++ agent-browser get url
+http://127.0.0.1:39343/dotfiles/modules/shells-tern/items/tern-setup/
++ agent-browser errors
++ printf 'PASS: %s CSS pixels\n' 390
+PASS: 390 CSS pixels
