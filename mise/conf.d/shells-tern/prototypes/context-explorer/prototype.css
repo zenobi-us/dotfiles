@@ -145,7 +145,7 @@
   box-shadow: none;
   overflow: hidden;
 }
-[data-role='context-explorer.root'] [data-role^='context.drawer.'] > .sf-split-box > .sf-split-pane {
+[data-role='context-explorer.root'] .sf-split[data-role^='context.drawer.'] > .sf-split-box > .sf-split-pane {
   border: none;
   box-shadow: none;
   outline: none;
@@ -164,7 +164,7 @@
   z-index: 3;
   pointer-events: none;
 }
-[data-role='context-explorer.root'] [data-role^='context.drawer.'] > .sf-split-box > .sf-split-handle {
+[data-role='context-explorer.root'] .sf-split[data-role^='context.drawer.'] > .sf-split-box > .sf-split-handle {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -210,10 +210,10 @@
   min-height: 0;
   height: 100%;
   box-sizing: border-box;
-  border: none;
+  border: 1px solid var(--l2);
   box-shadow: none;
   outline: none;
-  background: var(--pop-bg);
+  background: var(--sf-card-bg);
   border-radius: 8px;
   overflow: hidden;
 }
@@ -228,7 +228,7 @@
   max-height: 60%;
   overflow: hidden;
   padding: 20px 16px 12px;
-  background: rgb(from var(--page) r g b / 0.96);
+  background: var(--bg-3);
   border-bottom: 1px solid var(--l2);
   pointer-events: none;
   user-select: none;
@@ -300,7 +300,7 @@
   pointer-events: auto;
   flex: none;
   padding: 0 16px;
-  background: rgb(from var(--page) r g b / 0.96);
+  background: var(--bg-3);
 }
 [data-role='context-explorer.root'] [data-role='context.related-item'] {
   display: flex;
