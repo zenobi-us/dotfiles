@@ -1,0 +1,41 @@
+{
+  "apiVersion": "v2",
+  "command": "user.bulk-lookup",
+  "request": {
+    "site": null,
+    "identifiers": [
+      "account-test-1"
+    ],
+    "inputType": "auto"
+  },
+  "data": {
+    "items": [
+      {
+        "input": "account-test-1",
+        "ok": true,
+        "data": {
+          "username": "Test",
+          "accountId": "account-test-1",
+          "userAri": "ari:cloud:identity::user/account-test-1",
+          "fullName": "Test User",
+          "name": "Test User",
+          "displayName": "Test User",
+          "active": true,
+          "accountStatus": "active"
+        }
+      }
+    ],
+    "summary": {
+      "requested": 1,
+      "succeeded": 1,
+      "failed": 0
+    }
+  },
+  "meta": {
+    "resourceClass": "entity",
+    "sourceMode": "mixed",
+    "resourceType": "user",
+    "backend": "graphstore",
+    "resultCount": 1
+  }
+}

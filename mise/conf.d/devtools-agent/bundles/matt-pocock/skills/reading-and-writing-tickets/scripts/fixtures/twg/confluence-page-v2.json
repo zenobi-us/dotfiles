@@ -1,0 +1,47 @@
+{
+  "apiVersion": "v2",
+  "command": "confluence.content.get",
+  "request": {
+    "urlOrId": "1000000001",
+    "site": "example.atlassian.net",
+    "detail": "full",
+    "contentFormat": "html",
+    "includeMetadata": false,
+    "draft": false
+  },
+  "data": {
+    "id": "1000000001",
+    "type": "page",
+    "title": "Bike shed questionnaire",
+    "status": "current",
+    "spaceId": "1000000002",
+    "snapshotToken": "v:2",
+    "detail": "full",
+    "body": {
+      "format": "html",
+      "value": "<div data-local-id=\"a4423c1d-c2c8-36f7-b250-0069a36bbb84\" data-type=\"panel-info\">\n  <p data-local-id=\"464b9daa-3798-33b2-8b70-0edd5be71129\">This page is a copy of <a href=\"https://context.example.com/q/index.md\">the questionnaire in shared context</a>. You can answer in one of three ways:</p>\n  <ul data-local-id=\"201c9832-abae-39f0-9b85-3fd503928928\">\n    <li data-local-id=\"50fe88a2-6cca-343f-b7f7-da603ea25b2b\">\n      <p data-local-id=\"b04a5246-84ee-3c97-80aa-5545fe6b63e2\">Edit this page and type in the <strong>Your answer to</strong> box under a question.</p>\n    </li>\n    <li data-local-id=\"abd10c84-cac0-3489-a5e5-e234fdae339f\">\n      <p data-local-id=\"98e33ec1-6a4e-38d2-8e60-5bdeed4987c0\">Highlight text in a question and add a comment.</p>\n    </li>\n    <li data-local-id=\"46c4ab50-648e-32d9-b713-9254c8503976\">\n      <p data-local-id=\"39f8f32e-34ab-32f7-aab8-605fd09b831f\">Add a comment at the bottom of the page. Start it with the question number, for example &quot;Q1:&quot;.</p>\n    </li>\n  </ul>\n</div>\n<p data-local-id=\"710894b1-7d34-39c1-ab73-085ccf6da793\"><strong>Purpose:</strong> test the questionnaire publish and sync tasks.</p>\n<h2 data-local-id=\"f2785df4-4abe-38de-984e-c9ffe5aa6898\">Context</h2>\n<p data-local-id=\"2d88cc3a-d68c-3157-8e92-5a1cd8e86c27\">See the <a href=\"https://context.example.com/other/index.md\">sibling page</a> for nothing.</p>\n<h2 data-local-id=\"2d34d44e-4c29-33a0-8ec0-b3eca06730a7\">How to answer</h2>\n<p data-local-id=\"4d66502c-818b-3c42-8c82-359c7635dfa8\">Answer under each question.</p>\n<h2 data-local-id=\"ef4b0a76-ab36-33f2-b5eb-7b4c96a8ce26\">Theme</h2>\n<h3 data-local-id=\"356520df-c791-33b2-9f3e-8449f53316f9\">Q1. Which colour is the bike shed?</h3>\n<p data-local-id=\"c394dfc4-5d4c-3902-8643-35a59b15bcb5\"><strong>Options:</strong></p>\n<ul data-local-id=\"62cdf4ca-a76b-3751-905d-d07728820176\">\n  <li data-local-id=\"c3b74c25-a915-3d0c-89a2-a6c4abae0740\">\n    <p data-local-id=\"225a166d-79b0-35ed-b208-4a1bb167bbfb\"><strong>A:</strong> red</p>\n  </li>\n  <li data-local-id=\"ae1a66f1-98c6-3009-b061-710f60f3dc93\">\n    <p data-local-id=\"fbcf3142-c4fc-37c1-8ece-1151dcb8b793\"><strong>B:</strong> blue</p>\n  </li>\n</ul>\n<div data-local-id=\"4edf8e46-a9ee-38f6-b7af-619921d1b9b8\" data-type=\"panel-note\">\n  <p data-local-id=\"5721f596-e5d2-3e72-a23a-108a96eb9c17\"><strong>Your answer to Q1:</strong> B, blue. The red paint ran out.</p>\n</div>\n<h3 data-local-id=\"e450c4ee-ee03-3e30-8321-125800022095\">Q2. How many wheels does a bike have?</h3>\n<p data-local-id=\"cba2d2c8-4efa-3ed7-a9e5-2f7cdf808604\"><em>Why this matters: </em><em><span class=\"annotation\" data-annotation-id=\"48407bb3-b385-43bb-a02f-6f94743b1770\" data-annotation-type=\"inlineComment\">it decides the shed size</span></em><em>.</em></p>\n<p>Added by an editor: the shed holds 4 bikes.</p>\n<div data-local-id=\"d61a828e-e0a2-3d95-ac11-92a36d71bc73\" data-type=\"panel-note\">\n  <p data-local-id=\"a88db29f-37bf-3f4b-849e-a4327761d578\"><strong>Your answer to Q2:</strong> </p>\n</div>\n<h2 data-local-id=\"5c28783a-e4a8-35c3-b58d-b1bafbe88507\">Anything else?</h2>\n<p data-local-id=\"2973decb-2d30-3936-8bb6-6a56838e9d5c\">Tell us more.</p>\n<div data-local-id=\"26946fad-250b-3731-a6c0-4bbd3c5414b8\" data-type=\"panel-note\">\n  <p data-local-id=\"9d512b04-2832-3e0f-9960-d540b5fb3849\"><strong>Your answer to this question:</strong> </p>\n</div>"
+    },
+    "metadata": {
+      "createdAt": "2026-12-17T06:03:55.563Z",
+      "headerImage": null,
+      "titleEmoji": null,
+      "hasSpaceInstructions": false,
+      "totalViews": 0,
+      "authorId": "account-test-1",
+      "version": {
+        "number": 2,
+        "createdAt": "2026-12-17T06:03:55.563Z",
+        "author": {
+          "accountId": "account-test-1",
+          "displayName": "Test User"
+        },
+        "message": ""
+      }
+    }
+  },
+  "meta": {
+    "resourceClass": "entity",
+    "sourceMode": "native",
+    "resourceType": "confluence.content"
+  }
+}

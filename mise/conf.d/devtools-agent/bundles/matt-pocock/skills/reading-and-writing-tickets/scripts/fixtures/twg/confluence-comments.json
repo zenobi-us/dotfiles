@@ -1,0 +1,92 @@
+{
+  "apiVersion": "v2",
+  "command": "confluence.content.comments.list",
+  "request": {
+    "id": "1000000001",
+    "limit": 100,
+    "bodyFormat": "markdown",
+    "includeReplies": true
+  },
+  "data": {
+    "ok": true,
+    "comments": [
+      {
+        "id": "4771348538",
+        "commentType": "inline",
+        "status": "archived",
+        "parentContentId": "1000000001",
+        "authorAccountId": "account-test-1",
+        "createdAt": "2026-12-17T06:04:50.564Z",
+        "webUrl": "/spaces/~test/pages/1000000001/Bike+shed+questionnaire?focusedCommentId=4771348538",
+        "resolutionStatus": "open",
+        "inlineMarkerRef": "48407bb3-b385-43bb-a02f-6f94743b1770",
+        "inlineOriginalSelection": "it decides the shed size",
+        "version": 1,
+        "replyCount": 0,
+        "repliesIncluded": true,
+        "body": {
+          "format": "markdown",
+          "value": "Two, unless it is a unicycle.\n"
+        },
+        "replies": []
+      },
+      {
+        "id": "4772036667",
+        "commentType": "footer",
+        "status": "archived",
+        "parentContentId": "1000000001",
+        "authorAccountId": "account-test-1",
+        "createdAt": "2026-12-17T06:04:52.239Z",
+        "webUrl": "/spaces/~test/pages/1000000001/Bike+shed+questionnaire?focusedCommentId=4772036667",
+        "resolutionStatus": "open",
+        "version": 1,
+        "replyCount": 1,
+        "repliesIncluded": true,
+        "body": {
+          "format": "markdown",
+          "value": "Q1: blue, please.\n"
+        },
+        "replies": [
+          {
+            "id": "4772003897",
+            "commentType": "footer",
+            "status": "archived",
+            "parentContentId": "1000000001",
+            "parentCommentId": "4772036667",
+            "authorAccountId": "account-test-1",
+            "createdAt": "2026-12-17T06:05:00.258Z",
+            "webUrl": "/spaces/~test/pages/1000000001/Bike+shed+questionnaire?focusedCommentId=4772003897",
+            "version": 1,
+            "body": {
+              "format": "markdown",
+              "value": "Agreed, blue.\n"
+            }
+          }
+        ]
+      },
+      {
+        "id": "4771151967",
+        "commentType": "footer",
+        "status": "archived",
+        "parentContentId": "1000000001",
+        "authorAccountId": "account-test-1",
+        "createdAt": "2026-12-17T06:04:53.699Z",
+        "webUrl": "/spaces/~test/pages/1000000001/Bike+shed+questionnaire?focusedCommentId=4771151967",
+        "resolutionStatus": "open",
+        "version": 1,
+        "replyCount": 0,
+        "repliesIncluded": true,
+        "body": {
+          "format": "markdown",
+          "value": "General note with no question number.\n"
+        },
+        "replies": []
+      }
+    ]
+  },
+  "meta": {
+    "resourceClass": "projection",
+    "sourceMode": "native",
+    "resourceType": "confluence.content.comments.list"
+  }
+}

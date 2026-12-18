@@ -1,6 +1,6 @@
 ---
 name: reading-and-writing-tickets
-description: Set up trackers; read, list, create, update, validate, and migrate initiatives (specs) and tickets; claim, review, complete, and map executable tickets. Owns versioned record schemas, publication, membership, and results.
+description: Set up trackers; read, list, create, update, validate, and migrate initiatives (specs) and tickets; claim, review, complete, and map executable tickets; publish questionnaires to Confluence and sync their answers. Owns versioned record schemas, publication, membership, and results.
 user-invocable: true
 ---
 
@@ -15,7 +15,7 @@ For explicit idea capture, use `capturing-ideas`. For idea create, read, list, c
 ## Subcommand router
 
 1. Select the requested operation and record kind. An initiative holds the complete specification and groups executable tickets. “Spec” and “initiative” name the same record. Publishing a spec creates or updates an initiative, not an executable ticket.
-2. For `setup`, read its playbook directly. Tracker configuration need not exist yet. For all other subcommands, read [Usage and store routing](references/usage.md), then the task and store playbooks it selects.
+2. For `setup`, read its playbook directly. Tracker configuration need not exist yet. For `questionnaire`, read its playbook directly. It needs no ticket store. For all other subcommands, read [Usage and store routing](references/usage.md), then the task and store playbooks it selects.
 3. Execute only the selected playbook. Build and validate the domain result with [Result contract](references/result-contract.md). Use the agent-core `result-delivery` skill to deliver it. Give a human session a short summary and canonical references. Keep required parent handoffs intact.
 
 | Subcommand | Read when | Playbook |
@@ -30,6 +30,7 @@ For explicit idea capture, use `capturing-ideas`. For idea create, read, list, c
 | `claim` | Claim implementation work | [Claim](references/tasks/claim.md) |
 | `review` | Record a review and its artifact reference | [Review](references/tasks/review.md) |
 | `complete` | Complete verified, merged, and published work | [Complete](references/tasks/complete.md) |
+| `questionnaire` | Publish a questionnaire to Confluence (`publish`), copy its answers into `responses.md` (`sync`), or validate its configuration (`check`) | [Questionnaires](references/tasks/questionnaire.md) |
 
 Use `create initiative <id>`, `read initiative <id>`, `update initiative <id>`, or `create ticket <id> --parent <initiative-id>` as skill request forms, not shell commands. For initiative operations and child membership changes, also read [Initiative publication](references/tasks/initiative.md). `claim`, `review`, and `complete` apply only to executable tickets; initiative completion has no defined operation.
 

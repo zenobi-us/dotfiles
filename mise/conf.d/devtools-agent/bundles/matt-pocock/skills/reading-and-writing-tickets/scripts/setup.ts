@@ -7,6 +7,7 @@ import os from "node:os";
 import path from "node:path";
 import { parseArgs } from "node:util";
 import { safeUpgrade, type UpgradeOwner } from "../../../../agent-core/skills/skill-contracts/scripts/upgrades.ts";
+import { parseQuestionnairesSetting, type QuestionnairesSetting } from "./questionnaire-config.ts";
 
 const VERSION = "2.0.0";
 const COPIER_VERSION = "9.15.1";
@@ -26,6 +27,7 @@ type Answers = {
   triage_labels: Record<string, string>;
   domains: string[];
   instruction_file?: "AGENTS.md" | "CLAUDE.md";
+  questionnaires?: QuestionnairesSetting;
 };
 type RecordTarget = { kind: string; adapter: string; store?: string; root?: string; path?: string; ref: string; publication: string };
 type ManagedFile = { path: string; root: string; hash: string; kind: "file" | "region" };
@@ -77,7 +79,7 @@ async function readOptional(file: string): Promise<string | null> {
 
 function parseAnswers(raw: unknown): Answers {
   if (!isObject(raw)) throw new SetupError("Answers must be a YAML mapping.", 2);
-  const fields: Record<string, true> = { schemaVersion: true, schema: true, tracker_backend: true, integration_method: true, integration_via: true, domain_mode: true, triage_enabled: true, triage_labels: true, domains: true, instruction_file: true };
+  const fields: Record<string, true> = { schemaVersion: true, schema: true, tracker_backend: true, integration_method: true, integration_via: true, domain_mode: true, triage_enabled: true, triage_labels: true, domains: true, instruction_file: true, questionnaires: true };
   for (const key of Object.keys(raw)) if (!Object.hasOwn(fields, key)) throw new SetupError(`Unknown answer: ${key}`, 2);
   const historical = !Object.hasOwn(raw, "schemaVersion") && raw.schema === 1;
   if (!historical && (raw.schemaVersion !== "tracker-setup-answers/v2" || Object.hasOwn(raw, "schema"))) throw new SetupError("Answers require schemaVersion: tracker-setup-answers/v2; historical schema: 1 is read-only input.", 2);
@@ -101,7 +103,17 @@ function parseAnswers(raw: unknown): Answers {
   if (domain === "multi" && domains.length === 0) throw new SetupError("Multi-context setup requires domains.", 2);
   if (domain === "single" && domains.length !== 0) throw new SetupError("domains is only valid with domain_mode: multi.", 2);
   if (raw.instruction_file !== undefined && raw.instruction_file !== "AGENTS.md" && raw.instruction_file !== "CLAUDE.md") throw new SetupError("instruction_file must be AGENTS.md or CLAUDE.md.", 2);
-  return { schemaVersion: "tracker-setup-answers/v2", tracker_backend: raw.tracker_backend as Backend, integration_method: raw.integration_method ?? "merge", integration_via: raw.integration_via ?? "direct", domain_mode: domain, triage_enabled: raw.triage_enabled ?? true, triage_labels: labels, domains: [...domains].sort(), ...(raw.instruction_file ? { instruction_file: raw.instruction_file } : {}) };
+  // null is a valid answer: it removes an existing questionnaires block. See plan().
+  const questionnaires = raw.questionnaires === undefined || raw.questionnaires === null ? undefined : questionnairesSetting(raw.questionnaires, "questionnaires");
+  return { schemaVersion: "tracker-setup-answers/v2", tracker_backend: raw.tracker_backend as Backend, integration_method: raw.integration_method ?? "merge", integration_via: raw.integration_via ?? "direct", domain_mode: domain, triage_enabled: raw.triage_enabled ?? true, triage_labels: labels, domains: [...domains].sort(), ...(raw.instruction_file ? { instruction_file: raw.instruction_file } : {}), ...(questionnaires ? { questionnaires } : {}) };
+}
+
+function questionnairesSetting(value: unknown, label: string): QuestionnairesSetting {
+  try {
+    return parseQuestionnairesSetting(value);
+  } catch (error) {
+    throw new SetupError(`${label}: ${error instanceof Error ? error.message : String(error)}`, 2);
+  }
 }
 
 function locateResolver(explicit?: string): string {
@@ -446,6 +458,13 @@ async function plan(opts: Options, answers: Answers, supplied: Record<string, un
     integration_via: Object.hasOwn(supplied, "integration_via") ? answers.integration_via
       : metadata && Object.hasOwn(metadata, "integration-via") ? existingPolicy.integration_via : previous?.answers.integration_via ?? "direct",
   };
+  // Like the integration policy: an answer wins, then the block already in the tracker file, then saved state.
+  // An explicit null answer removes the block.
+  const questionnaires = Object.hasOwn(supplied, "questionnaires") ? answers.questionnaires
+    : metadata && Object.hasOwn(metadata, "questionnaires") ? questionnairesSetting(metadata.questionnaires, "docs/agents/issue-tracker.md questionnaires")
+    : previous?.answers.questionnaires;
+  delete answers.questionnaires;
+  if (questionnaires) answers.questionnaires = questionnaires;
   const result: Result = { schemaVersion: "tracker-setup-result/v1", command: opts.command, target: opts.target, alignmentRoot: ctx.alignment, routes: ctx.routes, changes: [], errors: [], publication: [] };
   const roots = new Map<string, string>();
   const directories = ctx.tickets ? [ctx.tickets, ctx.initiatives] : [];

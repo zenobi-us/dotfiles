@@ -179,7 +179,7 @@ function mirrorSyncedAt(text: string): string | undefined {
   }
 }
 
-function parseFrontmatter(text: string, label: string): Record<string, unknown> {
+export function parseFrontmatter(text: string, label: string): Record<string, unknown> {
   const block = text.match(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/);
   if (!block) throw new Error(`${label} has no YAML frontmatter`);
   const value = Bun.YAML.parse(block[1]!);
