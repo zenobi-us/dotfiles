@@ -1100,15 +1100,21 @@ test.each(["submit", "finish"])("observes an active %s worker outside the source
   const { context, ticket } = await fixture();
   const commit = await run("git", ["-C", context.repositoryRoot, "rev-parse", "HEAD"]);
   const tree = await run("git", ["-C", context.repositoryRoot, "rev-parse", "HEAD^{tree}"]);
-  const receipt = { id: "worker", ref: "workflows/T-1/events/worker.yaml", workflowId: ticket.id, phase, status: "started", sourceCommit: commit, sourceTree: tree, sourceBranch: "feature/T-1", baseBranch: "main", workspacePath: join(context.repositoryRoot, "removed-source"), createdAt: new Date().toISOString(), sessionId: "worker-session", outputs: [], body: "",
-    fields: { phase, event: "phase-checkpoint", attempt: 1, run_id: "worker-run", operation_id: "operation", agent: "omp", integration_via: "pull-request", pull_request_state: "open" } };
+  const receipt = {
+    id: "worker", ref: "workflows/T-1/events/worker.yaml", workflowId: ticket.id, phase, status: "started", sourceCommit: commit, sourceTree: tree, sourceBranch: "feature/T-1", baseBranch: "main", workspacePath: join(context.repositoryRoot, "removed-source"), createdAt: new Date().toISOString(), sessionId: "worker-session", outputs: [], body: "",
+    fields: { phase, event: "phase-checkpoint", attempt: 1, run_id: "worker-run", operation_id: "operation", agent: "omp", integration_via: "pull-request", pull_request_state: "open" }
+  };
   const workflow: TicketWorkflow = { ticketId: ticket.id, receipts: [receipt] };
   const calls: string[][] = [];
   const observe: Exec = async (command, args, cwd) => {
     calls.push([command, ...args]);
     if (command === "wt") return { code: 0, stdout: "[]" };
-    if (command.endsWith("/muxer-subagents/scripts/router.ts")) return { code: 0, stdout: JSON.stringify({ manifest: { runId: "worker-run", operationId: "operation", agent: "omp", cwd: context.repositoryRoot }, signal: { state: "running" },
-      modelChecks: [{ state: { session: "worker-session" } }] }) };
+    if (command.endsWith("/muxer-subagents/scripts/router.ts")) return {
+      code: 0, stdout: JSON.stringify({
+        manifest: { runId: "worker-run", operationId: "operation", agent: "omp", cwd: context.repositoryRoot }, signal: { state: "running" },
+        modelChecks: [{ state: { session: "worker-session" } }]
+      })
+    };
     if (command === "gh") return { code: 0, stdout: "[]" };
     if (args.includes("ls-remote")) return { code: 0, stdout: "" };
     return exec(command, args, cwd);
@@ -1144,8 +1150,10 @@ test.each(["submit", "finish"])("history rejects missing or changed delegated %s
   });
   const model = await artifact("model", {
     schemaVersion: "muxer-model-check/v1", runId, stage: "released", status: "accepted",
-    state: { schemaVersion: "agent-model-state/v1", agent: "omp", version: "19.4.9", session: "worker", instance: "worker-instance",
-      revision: 1, capturedAt: Date.parse("2026-10-01T00:00:01Z"), channel: "live-extension", observed: { model: "selected", provider: "fixture" } },
+    state: {
+      schemaVersion: "agent-model-state/v1", agent: "omp", version: "19.4.9", session: "worker", instance: "worker-instance",
+      revision: 1, capturedAt: Date.parse("2026-10-01T00:00:01Z"), channel: "live-extension", observed: { model: "selected", provider: "fixture" }
+    },
   });
   const shutdown = await artifact("shutdown", {
     schemaVersion: "muxer-resources/v2", runId, observedAt: new Date().toISOString(), shutdown: "confirmed",
@@ -1159,13 +1167,19 @@ test.each(["submit", "finish"])("history rejects missing or changed delegated %s
   };
   const entries: Record<string, unknown>[] = [
     { ...common, receipt_id: "start", phase: "start", event: "phase-start", status: "started", parent_receipt: null, created_at: "2026-10-01T00:00:00Z" },
-    { ...common, receipt_id: "phase-start", phase, event: "phase-start", status: "started", parent_receipt: "start", created_at: "2026-10-01T00:00:01Z",
-      launch_policy_ref: policy.ref, inputs: [policy] },
-    { ...common, receipt_id: "result", phase, event: "phase-result", status: "blocked", parent_receipt: "phase-start", created_at: "2026-10-01T00:00:02Z",
+    {
+      ...common, receipt_id: "phase-start", phase, event: "phase-start", status: "started", parent_receipt: "start", created_at: "2026-10-01T00:00:01Z",
+      launch_policy_ref: policy.ref, inputs: [policy]
+    },
+    {
+      ...common, receipt_id: "result", phase, event: "phase-result", status: "blocked", parent_receipt: "phase-start", created_at: "2026-10-01T00:00:02Z",
       session_id: "worker", run_id: runId, operation_id: "operation", delegation_contract: "worktree-delegated-phase/v1",
-      launch_policy_ref: policy.ref, worker_model_ref: model.ref, inputs: [policy, model] },
-    { ...common, receipt_id: "complete", phase, event: "phase-complete", status: "blocked", parent_receipt: "result", created_at: "2026-10-01T00:00:03Z",
-      worker_shutdown_ref: shutdown.ref, inputs: [shutdown] },
+      launch_policy_ref: policy.ref, worker_model_ref: model.ref, inputs: [policy, model]
+    },
+    {
+      ...common, receipt_id: "complete", phase, event: "phase-complete", status: "blocked", parent_receipt: "result", created_at: "2026-10-01T00:00:03Z",
+      worker_shutdown_ref: shutdown.ref, inputs: [shutdown]
+    },
   ];
   const paths = entries.map(entry => join(root, workflowRef, "events", `${entry.receipt_id}.json`));
   const originals = entries.map(entry => JSON.stringify(entry));
@@ -1228,10 +1242,12 @@ test.each(["submit", "finish"])("stopped prior %s worker cannot clear a differen
   const observe: Exec = async (command, args, cwd) => {
     if (args.some(arg => ["push", "merge", "create", "remove"].includes(arg))) mutations.push([command, ...args]);
     if (command === "wt") return { code: 0, stdout: JSON.stringify([{ branch: "main", path: context.repositoryRoot, marker: "working", session_id: "different-owner" }]) };
-    if (command.endsWith("/muxer-subagents/scripts/router.ts")) return { code: 0, stdout: JSON.stringify({
-      manifest: { runId: "prior-run", operationId: "prior-operation", agent: "omp", cwd: context.repositoryRoot },
-      signal: { state: "completed" }, resources: { shutdown: "confirmed" }, modelChecks: [{ state: { session: "prior-worker" } }],
-    }) };
+    if (command.endsWith("/muxer-subagents/scripts/router.ts")) return {
+      code: 0, stdout: JSON.stringify({
+        manifest: { runId: "prior-run", operationId: "prior-operation", agent: "omp", cwd: context.repositoryRoot },
+        signal: { state: "completed" }, resources: { shutdown: "confirmed" }, modelChecks: [{ state: { session: "prior-worker" } }],
+      })
+    };
     if (command === "gh" || args.includes("ls-remote")) return { code: 0, stdout: command === "gh" ? "[]" : "" };
     return exec(command, args, cwd);
   };

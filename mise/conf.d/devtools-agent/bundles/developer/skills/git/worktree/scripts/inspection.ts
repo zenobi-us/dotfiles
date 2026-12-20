@@ -197,12 +197,12 @@ async function inspectFinish(context: SharedAgentContext, ticket: TicketRecord, 
     current = current.parentReceipt ? byId.get(current.parentReceipt) : undefined;
   }
   const field = (key: string): unknown => chain.find(receipt => receipt.fields[key] != null)?.fields[key];
-    inspection.finishState = "integration_uncertain";
-    if (field("integration_via") === "pull-request" && field("pull_request_state") === "open" && field("merged_commit") == null) {
-      inspection.finishState = "pending_pr";
-      inspection.finishError = "Pull request is pending. Observe its actual merge state; do not create or merge another PR.";
-      return;
-    }
+  inspection.finishState = "integration_uncertain";
+  if (field("integration_via") === "pull-request" && field("pull_request_state") === "open" && field("merged_commit") == null) {
+    inspection.finishState = "pending_pr";
+    inspection.finishError = "Pull request is pending. Observe its actual merge state; do not create or merge another PR.";
+    return;
+  }
   try {
     const ids = ["merged_commit", "base_before", "expected_merge_tree", "reviewed_source_commit", "reviewed_source_tree"] as const;
     const mapping: Record<string, string> = {};
