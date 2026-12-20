@@ -2,61 +2,40 @@
   schemaVersion: worktree-latest-status/v2,
   workflow_id: worktree-phase-delegation-08-documentation,
   ticket: tracker/tickets/worktree-phase-delegation-08-documentation.md,
-  state: FIXED,
-  latest_receipt: fix-complete-0028,
+  state: REVIEWED,
+  latest_receipt: review-complete-0032,
   latest_source_commit: 8aa6f8784e53ab236a156c10e02a7c0420556a70,
   latest_source_tree: 2fe7aa43f8278c7b0d2f9665d5f978d2cf529fca,
-  latest_review_verdict: null,
+  latest_review_verdict: SUCCESS,
   open_findings:
     [
       {
-          id: STD-002,
-          severity: non-blocking,
           file: docs/website/content/bundles/developer/04-worktree-workflow.md,
+          id: STD-002,
           line: 9,
-          ref: workflows/worktree-phase-delegation-08-documentation/artifacts/reviews/review-review-result-656e7afc-5bdd-4f46-9c57-6e3bcc56bd98.md
+          ref: workflows/worktree-phase-delegation-08-documentation/artifacts/reviews/review-review-result-824afd80-8c14-4ccf-8016-fdd52ad54391.md,
+          severity: non-blocking
         },
       {
-          id: STD-003,
-          severity: non-blocking,
           file: mise/conf.d/devtools-agent/bundles/matt-pocock/skills/capturing-ideas/how-to-capture-an-idea.md,
+          id: STD-003,
           line: 5,
-          ref: workflows/worktree-phase-delegation-08-documentation/artifacts/reviews/review-review-result-656e7afc-5bdd-4f46-9c57-6e3bcc56bd98.md
+          ref: workflows/worktree-phase-delegation-08-documentation/artifacts/reviews/review-review-result-824afd80-8c14-4ccf-8016-fdd52ad54391.md,
+          severity: non-blocking
         },
       {
-          id: STD-004,
-          severity: non-blocking,
-          file: mise/conf.d/devtools-agent/bundles/agent-core/skills/shared-context/references/storage.md,
-          line: 105,
-          ref: workflows/worktree-phase-delegation-08-documentation/artifacts/reviews/review-review-result-656e7afc-5bdd-4f46-9c57-6e3bcc56bd98.md
-        },
-      {
-          id: STD-005,
-          severity: non-blocking,
-          file: mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/configuration.md,
-          line: 159,
-          ref: workflows/worktree-phase-delegation-08-documentation/artifacts/reviews/review-review-result-656e7afc-5bdd-4f46-9c57-6e3bcc56bd98.md
-        },
-      {
-          id: STD-006,
-          severity: non-blocking,
           file: mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/how-to-configure-phases.md,
-          line: 31,
-          ref: workflows/worktree-phase-delegation-08-documentation/artifacts/reviews/review-review-result-656e7afc-5bdd-4f46-9c57-6e3bcc56bd98.md
-        },
-      {
           id: SPEC-05,
-          severity: non-blocking,
-          file: mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/how-to-configure-phases.md,
           line: 42,
-          ref: workflows/worktree-phase-delegation-08-documentation/artifacts/reviews/review-review-result-656e7afc-5bdd-4f46-9c57-6e3bcc56bd98.md
+          ref: workflows/worktree-phase-delegation-08-documentation/artifacts/reviews/review-review-result-824afd80-8c14-4ccf-8016-fdd52ad54391.md,
+          severity: non-blocking
         },
       {
-          id: SPEC-03,
-          severity: non-blocking,
           file: mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/configuration.md,
+          id: SPEC-03,
           line: 175,
-          ref: workflows/worktree-phase-delegation-08-documentation/artifacts/reviews/review-review-result-656e7afc-5bdd-4f46-9c57-6e3bcc56bd98.md
+          ref: workflows/worktree-phase-delegation-08-documentation/artifacts/reviews/review-review-result-824afd80-8c14-4ccf-8016-fdd52ad54391.md,
+          severity: non-blocking
         }
     ]
 }

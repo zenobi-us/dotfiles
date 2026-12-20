@@ -1,0 +1,24 @@
++ origin=http://127.0.0.1:39371
++++ dirname -- /tmp/documentation-review-0031/guide-browser.sh
+++ cd -- /tmp/documentation-review-0031
+++ pwd
++ here=/tmp/documentation-review-0031
++ base=/dotfiles/modules
++ module=/dotfiles/modules/shells-tern/
++ capability=/dotfiles/modules/shells-tern/items/tern-setup/
++ guide=/dotfiles/modules/shells-tern/items/tern-setup/how-to/
++ for width in 1280 390
++ agent-browser set viewport 1280 900
++ command agent-browser --session documentation-review-0031 set viewport 1280 900
+[agent-browser] launched browser
+✓ Done
++ agent-browser open http://127.0.0.1:39371/dotfiles/modules/
++ command agent-browser --session documentation-review-0031 open http://127.0.0.1:39371/dotfiles/modules/
+✓ Mise modules — dotfiles
+  http://127.0.0.1:39371/dotfiles/modules
++ agent-browser find first 'main a[href="/dotfiles/modules/shells-tern/"]' click
++ command agent-browser --session documentation-review-0031 find first 'main a[href="/dotfiles/modules/shells-tern/"]' click
+✓ Done
++ agent-browser wait --url '**/dotfiles/modules/shells-tern/'
++ command agent-browser --session documentation-review-0031 wait --url '**/dotfiles/modules/shells-tern/'
+✗ Wait timed out after 25000ms

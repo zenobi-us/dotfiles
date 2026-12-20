@@ -1,0 +1,137 @@
++ origin=http://127.0.0.1:39371
++++ dirname -- /tmp/documentation-review-0031/worktree-browser.sh
+++ cd -- /tmp/documentation-review-0031
+++ pwd
++ here=/tmp/documentation-review-0031
++ for width in 1280 390
++ ab set viewport 1280 900
++ agent-browser --session documentation-review-0031 set viewport 1280 900
++ command agent-browser --session documentation-review-0031 --session documentation-review-0031 set viewport 1280 900
+✓ Done
++ ab open http://127.0.0.1:39371/dotfiles/modules/devtools-agent/
++ agent-browser --session documentation-review-0031 open http://127.0.0.1:39371/dotfiles/modules/devtools-agent/
++ command agent-browser --session documentation-review-0031 --session documentation-review-0031 open http://127.0.0.1:39371/dotfiles/modules/devtools-agent/
+✓ Shared agent tooling — dotfiles
+  http://127.0.0.1:39371/dotfiles/modules/devtools-agent
++ ab find first 'main a[href="/dotfiles/bundles/developer/"]' click
++ agent-browser --session documentation-review-0031 find first 'main a[href="/dotfiles/bundles/developer/"]' click
++ command agent-browser --session documentation-review-0031 --session documentation-review-0031 find first 'main a[href="/dotfiles/bundles/developer/"]' click
+✓ Done
++ ab wait --text 'Worktree workflow'
++ agent-browser --session documentation-review-0031 wait --text 'Worktree workflow'
++ command agent-browser --session documentation-review-0031 --session documentation-review-0031 wait --text 'Worktree workflow'
+Worktree workflow
++ ab eval 'JSON.stringify([...document.querySelectorAll("main h1,main h2,main h3,main h4")].map(h=>({tag:h.tagName,text:h.textContent.trim()})))'
++ agent-browser --session documentation-review-0031 eval 'JSON.stringify([...document.querySelectorAll("main h1,main h2,main h3,main h4")].map(h=>({tag:h.tagName,text:h.textContent.trim()})))'
++ command agent-browser --session documentation-review-0031 --session documentation-review-0031 eval 'JSON.stringify([...document.querySelectorAll("main h1,main h2,main h3,main h4")].map(h=>({tag:h.tagName,text:h.textContent.trim()})))'
++ ab find role link click --name 'worktree: how-to guides →' --exact
++ agent-browser --session documentation-review-0031 find role link click --name 'worktree: how-to guides →' --exact
++ command agent-browser --session documentation-review-0031 --session documentation-review-0031 find role link click --name 'worktree: how-to guides →' --exact
+✓ Done
++ ab wait --text 'Configure and inspect worktree phases'
++ agent-browser --session documentation-review-0031 wait --text 'Configure and inspect worktree phases'
++ command agent-browser --session documentation-review-0031 --session documentation-review-0031 wait --text 'Configure and inspect worktree phases'
+Configure and inspect worktree phases
++ ab eval '({path:location.pathname,width:innerWidth,pageWidth:document.documentElement.scrollWidth,h1:[...document.querySelectorAll("main h1")].map(h=>h.textContent.trim()),brokenImages:[...document.querySelectorAll("main img")].filter(i=>i.complete&&!i.naturalWidth).map(i=>i.src),text:document.querySelector("main").innerText.includes("The explorer confirmation binds canonical policy")})'
++ agent-browser --session documentation-review-0031 eval '({path:location.pathname,width:innerWidth,pageWidth:document.documentElement.scrollWidth,h1:[...document.querySelectorAll("main h1")].map(h=>h.textContent.trim()),brokenImages:[...document.querySelectorAll("main img")].filter(i=>i.complete&&!i.naturalWidth).map(i=>i.src),text:document.querySelector("main").innerText.includes("The explorer confirmation binds canonical policy")})'
++ command agent-browser --session documentation-review-0031 --session documentation-review-0031 eval '({path:location.pathname,width:innerWidth,pageWidth:document.documentElement.scrollWidth,h1:[...document.querySelectorAll("main h1")].map(h=>h.textContent.trim()),brokenImages:[...document.querySelectorAll("main img")].filter(i=>i.complete&&!i.naturalWidth).map(i=>i.src),text:document.querySelector("main").innerText.includes("The explorer confirmation binds canonical policy")})'
++ jq -e --argjson width 1280 '.width==$width and .pageWidth<=.width and (.brokenImages|length)==0 and (.h1|length)==1 and .text' /tmp/documentation-review-0031/worktree-layout-1280.json
+true
++ ab screenshot /tmp/documentation-review-0031/worktree-guide-1280.png
++ agent-browser --session documentation-review-0031 screenshot /tmp/documentation-review-0031/worktree-guide-1280.png
++ command agent-browser --session documentation-review-0031 --session documentation-review-0031 screenshot /tmp/documentation-review-0031/worktree-guide-1280.png
+✓ Screenshot saved to /tmp/documentation-review-0031/worktree-guide-1280.png
++ ab snapshot -i
++ agent-browser --session documentation-review-0031 snapshot -i
++ command agent-browser --session documentation-review-0031 --session documentation-review-0031 snapshot -i
++ ab find role link click --name '← Read the skill' --exact
++ agent-browser --session documentation-review-0031 find role link click --name '← Read the skill' --exact
++ command agent-browser --session documentation-review-0031 --session documentation-review-0031 find role link click --name '← Read the skill' --exact
+✓ Done
++ ab wait --text 'Phase policy inspection'
++ agent-browser --session documentation-review-0031 wait --text 'Phase policy inspection'
++ command agent-browser --session documentation-review-0031 --session documentation-review-0031 wait --text 'Phase policy inspection'
+Phase policy inspection
++ ab find role link click --name developer --exact
++ agent-browser --session documentation-review-0031 find role link click --name developer --exact
++ command agent-browser --session documentation-review-0031 --session documentation-review-0031 find role link click --name developer --exact
+✓ Done
++ ab wait --text 'Worktree workflow'
++ agent-browser --session documentation-review-0031 wait --text 'Worktree workflow'
++ command agent-browser --session documentation-review-0031 --session documentation-review-0031 wait --text 'Worktree workflow'
+Worktree workflow
++ ab errors
++ agent-browser --session documentation-review-0031 errors
++ command agent-browser --session documentation-review-0031 --session documentation-review-0031 errors
++ printf 'PASS: Worktree navigation %s CSS pixels\n' 1280
+PASS: Worktree navigation 1280 CSS pixels
++ for width in 1280 390
++ ab set viewport 390 900
++ agent-browser --session documentation-review-0031 set viewport 390 900
++ command agent-browser --session documentation-review-0031 --session documentation-review-0031 set viewport 390 900
+✓ Done
++ ab open http://127.0.0.1:39371/dotfiles/modules/devtools-agent/
++ agent-browser --session documentation-review-0031 open http://127.0.0.1:39371/dotfiles/modules/devtools-agent/
++ command agent-browser --session documentation-review-0031 --session documentation-review-0031 open http://127.0.0.1:39371/dotfiles/modules/devtools-agent/
+✓ Shared agent tooling — dotfiles
+  http://127.0.0.1:39371/dotfiles/modules/devtools-agent
++ ab find first 'main a[href="/dotfiles/bundles/developer/"]' click
++ agent-browser --session documentation-review-0031 find first 'main a[href="/dotfiles/bundles/developer/"]' click
++ command agent-browser --session documentation-review-0031 --session documentation-review-0031 find first 'main a[href="/dotfiles/bundles/developer/"]' click
+✓ Done
++ ab wait --text 'Worktree workflow'
++ agent-browser --session documentation-review-0031 wait --text 'Worktree workflow'
++ command agent-browser --session documentation-review-0031 --session documentation-review-0031 wait --text 'Worktree workflow'
+Worktree workflow
++ ab eval 'JSON.stringify([...document.querySelectorAll("main h1,main h2,main h3,main h4")].map(h=>({tag:h.tagName,text:h.textContent.trim()})))'
++ agent-browser --session documentation-review-0031 eval 'JSON.stringify([...document.querySelectorAll("main h1,main h2,main h3,main h4")].map(h=>({tag:h.tagName,text:h.textContent.trim()})))'
++ command agent-browser --session documentation-review-0031 --session documentation-review-0031 eval 'JSON.stringify([...document.querySelectorAll("main h1,main h2,main h3,main h4")].map(h=>({tag:h.tagName,text:h.textContent.trim()})))'
++ ab find role link click --name 'worktree: how-to guides →' --exact
++ agent-browser --session documentation-review-0031 find role link click --name 'worktree: how-to guides →' --exact
++ command agent-browser --session documentation-review-0031 --session documentation-review-0031 find role link click --name 'worktree: how-to guides →' --exact
+✓ Done
++ ab wait --text 'Configure and inspect worktree phases'
++ agent-browser --session documentation-review-0031 wait --text 'Configure and inspect worktree phases'
++ command agent-browser --session documentation-review-0031 --session documentation-review-0031 wait --text 'Configure and inspect worktree phases'
+Configure and inspect worktree phases
++ ab eval '({path:location.pathname,width:innerWidth,pageWidth:document.documentElement.scrollWidth,h1:[...document.querySelectorAll("main h1")].map(h=>h.textContent.trim()),brokenImages:[...document.querySelectorAll("main img")].filter(i=>i.complete&&!i.naturalWidth).map(i=>i.src),text:document.querySelector("main").innerText.includes("The explorer confirmation binds canonical policy")})'
++ agent-browser --session documentation-review-0031 eval '({path:location.pathname,width:innerWidth,pageWidth:document.documentElement.scrollWidth,h1:[...document.querySelectorAll("main h1")].map(h=>h.textContent.trim()),brokenImages:[...document.querySelectorAll("main img")].filter(i=>i.complete&&!i.naturalWidth).map(i=>i.src),text:document.querySelector("main").innerText.includes("The explorer confirmation binds canonical policy")})'
++ command agent-browser --session documentation-review-0031 --session documentation-review-0031 eval '({path:location.pathname,width:innerWidth,pageWidth:document.documentElement.scrollWidth,h1:[...document.querySelectorAll("main h1")].map(h=>h.textContent.trim()),brokenImages:[...document.querySelectorAll("main img")].filter(i=>i.complete&&!i.naturalWidth).map(i=>i.src),text:document.querySelector("main").innerText.includes("The explorer confirmation binds canonical policy")})'
++ jq -e --argjson width 390 '.width==$width and .pageWidth<=.width and (.brokenImages|length)==0 and (.h1|length)==1 and .text' /tmp/documentation-review-0031/worktree-layout-390.json
+true
++ ab screenshot /tmp/documentation-review-0031/worktree-guide-390.png
++ agent-browser --session documentation-review-0031 screenshot /tmp/documentation-review-0031/worktree-guide-390.png
++ command agent-browser --session documentation-review-0031 --session documentation-review-0031 screenshot /tmp/documentation-review-0031/worktree-guide-390.png
+✓ Screenshot saved to /tmp/documentation-review-0031/worktree-guide-390.png
++ ab snapshot -i
++ agent-browser --session documentation-review-0031 snapshot -i
++ command agent-browser --session documentation-review-0031 --session documentation-review-0031 snapshot -i
++ ab find role link click --name '← Read the skill' --exact
++ agent-browser --session documentation-review-0031 find role link click --name '← Read the skill' --exact
++ command agent-browser --session documentation-review-0031 --session documentation-review-0031 find role link click --name '← Read the skill' --exact
+✓ Done
++ ab wait --text 'Phase policy inspection'
++ agent-browser --session documentation-review-0031 wait --text 'Phase policy inspection'
++ command agent-browser --session documentation-review-0031 --session documentation-review-0031 wait --text 'Phase policy inspection'
+Phase policy inspection
++ ab find role link click --name developer --exact
++ agent-browser --session documentation-review-0031 find role link click --name developer --exact
++ command agent-browser --session documentation-review-0031 --session documentation-review-0031 find role link click --name developer --exact
+✓ Done
++ ab wait --text 'Worktree workflow'
++ agent-browser --session documentation-review-0031 wait --text 'Worktree workflow'
++ command agent-browser --session documentation-review-0031 --session documentation-review-0031 wait --text 'Worktree workflow'
+Worktree workflow
++ ab errors
++ agent-browser --session documentation-review-0031 errors
++ command agent-browser --session documentation-review-0031 --session documentation-review-0031 errors
++ printf 'PASS: Worktree navigation %s CSS pixels\n' 390
+PASS: Worktree navigation 390 CSS pixels
++ ab open http://127.0.0.1:39371/dotfiles/bundles/matt-pocock/skill/capturing-ideas/how-to/
++ agent-browser --session documentation-review-0031 open http://127.0.0.1:39371/dotfiles/bundles/matt-pocock/skill/capturing-ideas/how-to/
++ command agent-browser --session documentation-review-0031 --session documentation-review-0031 open http://127.0.0.1:39371/dotfiles/bundles/matt-pocock/skill/capturing-ideas/how-to/
+✓ capturing-ideas how-to guides — dotfiles
+  http://127.0.0.1:39371/dotfiles/bundles/matt-pocock/skill/capturing-ideas/how-to
++ ab eval 'JSON.stringify([...document.querySelectorAll("main h1")].map(h=>h.textContent.trim()))'
++ agent-browser --session documentation-review-0031 eval 'JSON.stringify([...document.querySelectorAll("main h1")].map(h=>h.textContent.trim()))'
++ command agent-browser --session documentation-review-0031 --session documentation-review-0031 eval 'JSON.stringify([...document.querySelectorAll("main h1")].map(h=>h.textContent.trim()))'
