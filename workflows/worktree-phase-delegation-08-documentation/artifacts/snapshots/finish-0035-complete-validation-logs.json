@@ -1,0 +1,60 @@
+{
+  "observed_at": "2026-12-20T21:53:12.575Z",
+  "receipt_ref": "workflows/worktree-phase-delegation-08-documentation/events/finish-result-88a80134-2c64-42ec-8329-b760cf9ad009.yaml",
+  "reason": "The integration helper preserved stdout only on successful checks. Retained original output unchanged; recaptured complete stdout and stderr on the same exact candidate without repeating integration or publication.",
+  "source_commit": "731725e7bf9181e08927e5e059f3a15b738de994",
+  "source_tree": "529357adadbcb65b631ebae9658b59028f451fb3",
+  "candidate_workspace": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-d24408fa-f361-4f0a-96de-6915acc51e71",
+  "validation_results": [
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "test",
+        "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/policy.test.ts",
+        "docs/website/src/lib/documentation.test.ts",
+        "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/questionnaire-page.test.ts",
+        "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/questionnaire.test.ts"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-d24408fa-f361-4f0a-96de-6915acc51e71",
+      "exit_code": 0,
+      "source_commit": "731725e7bf9181e08927e5e059f3a15b738de994",
+      "source_tree": "529357adadbcb65b631ebae9658b59028f451fb3",
+      "ref": "workflows/worktree-phase-delegation-08-documentation/artifacts/evidence/finish-0035/integration-scoped-tests-complete.log"
+    },
+    {
+      "argv": [
+        "wt",
+        "hook",
+        "pre-merge",
+        "--var",
+        "target=master",
+        "--var",
+        "target_worktree_path=/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-d24408fa-f361-4f0a-96de-6915acc51e71",
+      "exit_code": 0,
+      "source_commit": "731725e7bf9181e08927e5e059f3a15b738de994",
+      "source_tree": "529357adadbcb65b631ebae9658b59028f451fb3",
+      "ref": "workflows/worktree-phase-delegation-08-documentation/artifacts/evidence/finish-0035/integration-pre-merge-complete.log"
+    }
+  ],
+  "artifacts": [
+    {
+      "kind": "log",
+      "ref": "workflows/worktree-phase-delegation-08-documentation/artifacts/evidence/finish-0035/integration-scoped-tests-complete.log",
+      "sha256": "18dd95c74858fda08dc70c67c625bc0febcaa4ab2827627678e30d48d4193363",
+      "bytes": 106,
+      "media_type": "text/plain"
+    },
+    {
+      "kind": "log",
+      "ref": "workflows/worktree-phase-delegation-08-documentation/artifacts/evidence/finish-0035/integration-pre-merge-complete.log",
+      "sha256": "7c0db569003042f7cf1a37b0c1f74d691a99bdbaecc9badcbcceea41827d0adf",
+      "bytes": 34,
+      "media_type": "text/plain"
+    }
+  ]
+}
