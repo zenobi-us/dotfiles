@@ -1,5 +1,6 @@
 // Shared decisions for read-only inspection and the explorer. Execution must inspect again.
 import { isSquashRecoveryApproval } from "./squash-recovery";
+import { hasOptionalFindings, priorFixSelection } from "./fix-findings";
 export type WorktreeAction = "start" | "review" | "fix" | "finish" | "submit";
 export type RecoveryMode = "begin" | "reconcile" | "retry" | "takeover" | "observe" | "blocked" | "complete";
 export interface RecoveryDecision {
@@ -71,6 +72,7 @@ export function recoveryDecision(ticket: Ticket, snapshot: { tickets: Ticket[] }
     if (submittedReview && latest.status === "completed" && latest.event !== "phase-result" && inspection?.submission?.verified && inspection.source.state === "available" && !inspection.source.dirty && inspection.source.commit === latest.sourceCommit && inspection.source.tree === latest.sourceTree && inspection.source.branch === latest.sourceBranch) return decision("finish", "begin", "Finish submitted work", "The current clean reviewed source is published and has an observed pull request. Inspect the finish safety mapping before integration.", unknownOwner);
     return decision("submit", "reconcile", "Reconcile submission", "Inspect the observed remote branch and pull requests before retrying publication. A receipt alone does not prove push or PR success.", true);
   }
+  if (receipts.some(receipt => receipt.phase === "finish")) return decision("finish", "reconcile", "Reconcile prior finish", "A prior finish has no independent pre-integration and inactive-publication proof. Preserve finish recovery priority before any source mutation.", true);
   const blockers = ticket.blockedBy.filter(id => !snapshot.tickets.some(item => item.id === id && completed(item)));
   if (blockers.length) return decision(undefined, "blocked", "Resolve blockers", `Unresolved prerequisites: ${blockers.join(", ")}.`);
   const source = inspection?.source;
@@ -98,7 +100,12 @@ export function recoveryDecision(ticket: Ticket, snapshot: { tickets: Ticket[] }
     while (parent && parent !== review?.id && byId.has(parent) && !seen.has(parent)) { seen.add(parent); parent = byId.get(parent)!.parentReceipt; }
     const inputs = Array.isArray(latest.fields.inputs) ? latest.fields.inputs : [];
     const linkedReview = review && (parent === review.id || inputs.some(input => input && typeof input === "object" && "ref" in input && (input.ref === review.ref || input.ref === review.id)));
-    const traceable = linkedReview && review?.verdict === "FAILURE" && usableReview(review, workflow) && latest.sourceBranch === review.sourceBranch && latest.sourceCommit === review.sourceCommit && latest.sourceTree === review.sourceTree;
+    const selection = review && priorFixSelection(review, latest, receipts);
+    const optionalFix = selection && usableReview(review!, workflow) && latest.sourceBranch === review!.sourceBranch
+      && inspection?.source.state === "available" && inspection.source.branch === review!.sourceBranch;
+    const legacyFix = latest.fields.fix_selection == null && review?.verdict === "FAILURE"
+      && latest.sourceBranch === review.sourceBranch && latest.sourceCommit === review.sourceCommit && latest.sourceTree === review.sourceTree;
+    const traceable = linkedReview && usableReview(review!, workflow) && (optionalFix || legacyFix);
     if (traceable) return decision("fix", "takeover", "Recover interrupted fix", "The findings and fix handoff identify the same source. Preserve dirty work and obtain scoped takeover approval before continuing.", unknownOwner);
     return decision("review", "retry", "Recover findings", "The interrupted fix has no usable, traceable findings. Inspect the source and create a fresh review before fixing.", unknownOwner);
   }
@@ -113,7 +120,7 @@ export function recoveryDecision(ticket: Ticket, snapshot: { tickets: Ticket[] }
     const result = latest.event === "phase-complete" && parentResult ? parentResult : latest.verdict ? latest : parentResult;
     if (!result || !usableReview(result, workflow)) return decision("review", "retry", "Recover review evidence", "The review result or source-bound artifact is missing or unusable. Create a fresh review; do not infer a verdict from tracker state.", unknownOwner);
     if (result.verdict === "FAILURE") return decision("fix", "begin", "Fix review findings", "The failed review has usable findings for the current source. Start a fresh fixer with those exact inputs.", unknownOwner);
-    if (result.verdict === "SUCCESS") return decision("finish", "begin", "Finish reviewed work", "The successful review matches the current clean source. The finish playbook must still verify its full safety mapping.", unknownOwner, ["submit"]);
+    if (result.verdict === "SUCCESS") return decision("finish", "begin", "Finish reviewed work", "The successful review matches the current clean source. The finish playbook must still verify its full safety mapping.", unknownOwner, hasOptionalFindings(result) ? ["submit", "fix"] : ["submit"]);
     return decision("review", "retry", "Recover review verdict", "The review has no usable verdict. Review again.", unknownOwner);
   }
   if (latest?.phase === "start") {

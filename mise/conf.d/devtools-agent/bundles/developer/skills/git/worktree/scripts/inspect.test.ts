@@ -1242,6 +1242,46 @@ test.each(["submit", "finish"])("stopped prior %s worker cannot clear a differen
   expect(mutations).toEqual([]);
 });
 
+test.each(["valid", "wrong-source", "corrupt"] as const)("externalized optional finding inspection is source-bound and read-only: %s", async state => {
+  const { context, ticket } = await fixture();
+  const root = context.repositoryRoot;
+  await writeFile(join(root, ".git/info/exclude"), "\nworkflows/\n", { flag: "a" });
+  const [commit, tree] = (await run("git", ["-C", root, "rev-parse", "HEAD", "HEAD^{tree}"])).split("\n") as [string, string];
+  const reviewRef = "workflows/T-1/artifacts/reviews/review.md";
+  const findingsRef = "workflows/T-1/artifacts/snapshots/findings.json";
+  const reviewBytes = Buffer.from(`# Review\n\nSUCCESS for ${commit}\n`);
+  const findingBytes = Buffer.from(JSON.stringify({ source_commit: state === "wrong-source" ? "f".repeat(40) : commit, source_tree: tree, findings: [{ id: "N-1", severity: "non-blocking", file: "src/model.ts", line: 1 }] }));
+  await put(join(root, reviewRef), reviewBytes.toString());
+  await put(join(root, findingsRef), state === "corrupt" ? "{}" : findingBytes.toString());
+  const common = {
+    workflowId: ticket.id, sourceCommit: commit, sourceTree: tree, createdAt: "2026-10-01T00:00:00Z",
+    workspacePath: root, sourceBranch: "main", baseBranch: "main", body: "",
+  };
+  const result = {
+    ...common, id: "review-result", ref: "workflows/T-1/events/review-result.yaml", phase: "review", status: "completed", verdict: "SUCCESS", outputs: [reviewRef, findingsRef],
+    fields: {
+      event: "phase-result", findings_ref: findingsRef, workflow: { root, ref: "workflows/T-1", store: "repository" },
+      outputs: [{ ...artifactMetadata(reviewRef, reviewBytes), kind: "review" }, { ...artifactMetadata(findingsRef, findingBytes), kind: "snapshot" }],
+    },
+  };
+  const completion = { ...common, id: "review-complete", ref: "workflows/T-1/events/review-complete.yaml", parentReceipt: result.id, phase: "review", status: "completed", outputs: [], fields: { event: "phase-complete" } };
+  const workflow: TicketWorkflow = { ticketId: ticket.id, receipts: [completion, result] };
+  const observe: Exec = async (command, args, cwd) => command === "wt"
+    ? { code: 0, stdout: JSON.stringify({ schema: 2, items: [{ branch: "main", worktree: { path: root } }] }) }
+    : exec(command, args, cwd);
+  const before = await Promise.all([reviewRef, findingsRef].map(ref => readFile(join(root, ref))));
+  workflow.inspection = await inspectWorkflow(context, ticket, workflow, observe);
+  const decision = recoveryDecision(ticket, { tickets: [ticket] }, workflow);
+  if (state === "valid") {
+    expect(decision.action).toBe("finish");
+    expect(decision.alternatives).toContain("fix");
+  } else {
+    expect(decision.action).toBe("review");
+    expect(decision.alternatives ?? []).not.toContain("fix");
+  }
+  expect(await Promise.all([reviewRef, findingsRef].map(ref => readFile(join(root, ref))))).toEqual(before);
+});
+
 test.each([1, 2, 3])("retained v%i phase evidence keeps its historical bytes and recovery semantics", async version => {
   const { context, ticket } = await fixture();
   const root = context.repositoryRoot;

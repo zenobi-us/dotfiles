@@ -5,6 +5,7 @@ import type { WorkflowInspection } from "./recovery";
 import type { WorkflowReceipt, TicketWorkflow } from "./model";
 import type { TicketRecord } from "../../../../../matt-pocock/skills/reading-and-writing-tickets/scripts/model";
 import { inspectionBlockers } from "./inspection-blockers";
+import { fixSelectionInputs, selectFixFindings } from "./fix-findings";
 
 const ticket: TicketRecord = { id: "T-1", title: "Recover", ref: "tracker/tickets/T-1.md", backend: "local-markdown", status: "open", blockedBy: [], body: "" };
 const snapshot = { tickets: [ticket], initiatives: [], backend: ticket.backend };
@@ -351,6 +352,65 @@ test("squash recovery preserves blocker, ownership, availability, and clean-sour
   }
   state.inspection!.historyValid = false;
   expect(recoveryDecision(ticket, snapshot, state)).toMatchObject({ mode: "blocked", label: "Repair workflow history" });
+});
+
+test("SUCCESS keeps finish as default and offers fix only for actual usable optional findings", () => {
+  const state = reviewed("SUCCESS");
+  state.receipts[0]!.fields.findings = [{ id: "N-1", severity: "low" }];
+  expect(recoveryDecision(ticket, snapshot, state)).toMatchObject({ action: "finish", mode: "begin", alternatives: ["submit", "fix"] });
+  state.receipts[0]!.fields.findings = [];
+  expect(recoveryDecision(ticket, snapshot, state).alternatives).toEqual(["submit"]);
+  state.receipts[0]!.fields.findings = [{ id: "N-1", severity: "unknown" }];
+  expect(recoveryDecision(ticket, snapshot, state).alternatives).toEqual(["submit", "fix"]);
+  state.receipts[0]!.fields.findings = [{ id: "N-1", severity: "low" }];
+  state.inspection!.artifacts = [];
+  expect(recoveryDecision(ticket, snapshot, state)).toMatchObject({ action: "review", mode: "retry" });
+});
+
+test.each(["SUCCESS", "FAILURE"] as const)("interrupted selected %s fix retains approval and partial dirty source", verdict => {
+  const state = reviewed(verdict), review = state.receipts[0]!;
+  review.fields.findings = [{ id: "N-1", severity: "low" }];
+  review.fields.blocking_finding_ids = [];
+  review.fields.non_blocking_finding_ids = ["N-1"];
+  const selection = selectFixFindings(review, { review_ref: review.ref, source_commit: commit, source_tree: tree, source_branch: review.sourceBranch, selected_finding_ids: ["N-1"], authorization: "Fix previously enumerated N-1." });
+  state.receipts.unshift(receipt("fix", {
+    id: "optional-start", status: "started", parentReceipt: review.id, sourceCommit: "c".repeat(40), sourceTree: "d".repeat(40),
+    createdAt: "2026-10-02T00:00:00Z", fields: { event: "phase-start", fix_selection: selection, inputs: fixSelectionInputs(review, []) },
+  }));
+  state.inspection!.source = { ...state.inspection!.source, commit: "c".repeat(40), tree: "d".repeat(40), dirty: true };
+  expect(recoveryDecision(ticket, snapshot, state)).toMatchObject({ action: "fix", mode: "takeover", parentReceipt: state.receipts[0]!.ref });
+  const start = state.receipts[0]!;
+  state.receipts.unshift(receipt("fix", {
+    id: "missing-result-complete", status: "blocked", parentReceipt: start.id,
+    sourceCommit: "c".repeat(40), sourceTree: "d".repeat(40), createdAt: "2026-10-03T00:00:00Z",
+    fields: { event: "phase-complete", result_missing: true },
+  }));
+  expect(recoveryDecision(ticket, snapshot, state)).toMatchObject({ action: "fix", mode: "takeover", parentReceipt: state.receipts[0]!.ref });
+  start.fields.fix_selection = { ...selection, authorization: null };
+  expect(recoveryDecision(ticket, snapshot, state)).toMatchObject({ action: "review", mode: "retry" });
+});
+
+test.each(["integrated", "published", "cleanup_pending", "finished", "integration_uncertain"] as const)("optional fix cannot bypass %s finish recovery", finishState => {
+  const state = reviewed("SUCCESS");
+  state.receipts[0]!.fields.findings = [{ id: "N-1", severity: "low" }];
+  state.receipts.unshift(receipt("finish", { status: "FINISH_FAILED", parentReceipt: "review-1", createdAt: "2026-10-02T00:00:00Z", fields: { event: "phase-complete", merged_commit: null, pushed: false } }));
+  state.inspection!.finishState = finishState;
+  state.inspection!.finishIntegrated = finishState !== "integration_uncertain";
+  expect(recoveryDecision(ticket, snapshot, state)).toMatchObject({ action: "finish", mode: "reconcile" });
+  expect(recoveryDecision(ticket, snapshot, state).alternatives).toBeUndefined();
+  // A later review must not hide the uncertain prior finish boundary.
+  state.receipts.unshift(receipt("review", { id: "later-review", verdict: "SUCCESS", parentReceipt: "finish-1", createdAt: "2026-10-03T00:00:00Z", fields: { event: "phase-complete", findings: [{ id: "N-2", severity: "low" }] } }));
+  expect(recoveryDecision(ticket, snapshot, state)).toMatchObject({ action: "finish", mode: "reconcile" });
+});
+
+test("successful optional fix always returns to fresh review", () => {
+  const state = reviewed("SUCCESS");
+  state.receipts[0]!.fields.findings = [{ id: "N-1", severity: "low" }];
+  state.receipts.unshift(receipt("fix", { id: "optional-complete", parentReceipt: "review-1", createdAt: "2026-10-02T00:00:00Z" }));
+  expect(recoveryDecision(ticket, snapshot, state)).toMatchObject({ action: "review", mode: "begin" });
+  state.inspection!.source.commit = "c".repeat(40);
+  state.inspection!.source.tree = "d".repeat(40);
+  expect(recoveryDecision(ticket, snapshot, state)).toMatchObject({ action: "review", mode: "retry" });
 });
 
 test.each(["submit", "finish"])("a delivered %s result reconciles without another mutation", phase => {

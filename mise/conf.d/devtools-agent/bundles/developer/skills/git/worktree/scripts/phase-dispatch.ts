@@ -20,7 +20,8 @@ import { validateReceiptContract } from "./receipt-contract";
 import { validateReceiptArtifacts } from "./receipt-size";
 import { validateReceipt } from "./receipt-validation";
 import { retainLaunchPolicy } from "./capture-policy";
-import { receiptEvent, type RecoveryDecision } from "./recovery";
+import { chronologicalReceipts, receiptEvent, receiptPhase, type RecoveryDecision } from "./recovery";
+import { fixSelectionInputs, fixSelectionOutcome, hasClassifiedFindings, loadFixReview, priorFixSelection, retainedFixSelection, selectFixFindings, validateFixResult, type FixSelection } from "./fix-findings";
 import type { TicketWorkflow } from "./model";
 import { validatePhaseConfirmation, type PhaseConfirmation } from "./entrypoint-policy";
 
@@ -174,6 +175,31 @@ export async function launchPhase(options: LaunchOptions, services = launchServi
   if (["observe", "blocked", "complete"].includes(decision.mode) || decision.mode === "reconcile" && !resumeEffects
     || ![decision.action, ...(decision.alternatives ?? [])].includes(phase)) throw new Error(`Inspect before dispatch: ${decision.mode}: ${decision.reason}`);
   if (decision.requiredApproval && !initialStart && !options.outcome.recovery_authorization) throw new Error("Dispatch requires recorded scoped recovery approval");
+  let fixOutcome: Fields = options.outcome;
+  let fixSelection: FixSelection | undefined;
+  if (phase === "fix") {
+    const history = chronologicalReceipts(inspection.workflow.receipts).reverse();
+    const reviewReceipt = history.find(receipt => receiptPhase(receipt) === "review" && receipt.verdict && receiptEvent(receipt) !== "operator-approval");
+    // Legacy FAILURE blocking fixes keep their original handoff. New selections
+    // and every SUCCESS fix are validated against persisted finding metadata.
+    if (options.outcome.fix_selection != null || reviewReceipt?.verdict === "SUCCESS"
+      || decision.mode === "takeover" && history.some(receipt => receiptPhase(receipt) === "fix" && receipt.fields.fix_selection != null)
+      || reviewReceipt?.fields.schemaVersion === "worktree-receipt/v4" && hasClassifiedFindings(reviewReceipt)) {
+      const observed = inspection.workflow.inspection;
+      if (!reviewReceipt || observed?.historyValid !== true || !observed.artifacts.some(artifact => artifact.receiptId === reviewReceipt.id && artifact.state === "readable" && artifact.matchesSource === true)
+        || reviewReceipt.fields.result_missing === true || reviewReceipt.status === "blocked" || reviewReceipt.verdict === "SUCCESS" && reviewReceipt.status !== "completed") throw new Error("Fix requires a current usable persisted review");
+      if (history[0]?.id !== context.parent_receipt) throw new Error("Fix must preserve the latest lifecycle parent; consume the review as an input");
+      if (observed.source.state !== "available" || observed.source.branch !== source.branch || observed.source.commit !== source.commit || observed.source.tree !== source.tree || observed.source.path !== source.worktree
+        || reviewReceipt.sourceBranch !== source.branch || reviewReceipt.baseBranch !== source.base_branch) throw new Error("Fix context differs from current source");
+      const review = await loadFixReview(reviewReceipt, workflow);
+      const previous = decision.mode === "takeover" ? priorFixSelection(review, history.find(receipt => receiptPhase(receipt) === "fix" && receiptEvent(receipt) !== "operator-approval"), history) : undefined;
+      fixSelection = selectFixFindings(review, options.outcome.fix_selection ?? previous);
+      if (decision.mode === "takeover") {
+        if (!previous || !isDeepStrictEqual(previous, fixSelection)) throw new Error("Fix takeover requires the prior authorized selection");
+      } else if (observed.source.dirty !== false || review.sourceCommit !== observed.source.commit || review.sourceTree !== observed.source.tree) throw new Error("Fix review is stale or current source is not clean");
+      fixOutcome = { ...options.outcome, ...fixSelectionOutcome(fixSelection), inputs: fixSelectionInputs(review, inputs(options.outcome)) };
+    }
+  }
   // Resolve policy once. Its verification opt-in decides how to probe the caller,
   // and the probed caller model then fills an inherited selection.
   const policy = await services.policy(repository, options.agent, execute);
@@ -193,10 +219,11 @@ export async function launchPhase(options: LaunchOptions, services = launchServi
   const operationId = randomUUID();
   const artifact = await retainLaunchPolicy({ path: text(workflow.path), ref: text(workflow.ref) }, text(context.workflow_id), text(context.receipt_id), phase, options.agent, policy, selection, checked.callerState, verification);
   const policyRef = artifact.ref;
-  await services.write(repository, context, { ...options.outcome, status: "started", authorized_operation_id: operationId, launch_policy_ref: policyRef, inputs: [...inputs(options.outcome), artifact] });
+  await services.write(repository, context, { ...fixOutcome, status: "started", authorized_operation_id: operationId, launch_policy_ref: policyRef, inputs: [...inputs(fixOutcome), artifact] });
   const authorization = `Authorized phase worker: ${phase}. Execute only this phase; do not dispatch another phase worker.\nPublication checkout: ${repository}\nWorkflow: ${context.workflow_id}\nPhase start: ${context.receipt_id}\nAssigned operation: ${operationId}\nRead references/dispatch.md in the worktree skill. Run dispatch.ts worker with this repository, workflow ID, phase-start ID, phase, and your live runtime identity before phase work.\n`;
   const gates = "Standard requirements remain authoritative over custom instructions: preserve authorization and exact source identity; enforce review, approval and integration policy; publish one typed final result through write-result.ts; use --parent-event for checkpoints; retain model evidence; preserve unrelated resources; leave final worker shutdown and transport acknowledgement to the dispatcher. Do not close your own pane. Do not remove the source unless finish explicitly authorizes it.";
-  return services.spawn({ muxer: options.muxer, agent: options.agent, cwd: phase === "finish" ? repository : text(source.worktree), depth: depth + 1, resultSchema: "worktree-receipt/v4", operationId, ...(["tern", "herdr-app"].includes(options.muxer) ? { title: `${ticket.id} · ${phase}` } : {}), selection, lifecycle, prompt: `${authorization}\n${options.handoff}\n\nAdditional project instructions (subordinate to standard requirements):\n${selected.instructions}\n\n${gates}` });
+  const findingScope = fixSelection ? `\nAuthorized finding scope (authoritative over handoff text): ${JSON.stringify(fixSelection)}\nPreserve fix_selection, consumed_review_receipts, unselected_finding_ids and every consumed input in the result. Partition selected IDs into resolved_finding_ids and unresolved_finding_ids. Do not change unselected findings or review severity/verdict. Source changes require fresh review.\n` : "";
+  return services.spawn({ muxer: options.muxer, agent: options.agent, cwd: phase === "finish" ? repository : text(source.worktree), depth: depth + 1, resultSchema: "worktree-receipt/v4", operationId, ...(["tern", "herdr-app"].includes(options.muxer) ? { title: `${ticket.id} · ${phase}` } : {}), selection, lifecycle, prompt: `${authorization}\n${options.handoff}${findingScope}\n\nAdditional project instructions (subordinate to standard requirements):\n${selected.instructions}\n\n${gates}` });
 }
 
 export interface WorkerServices {
@@ -234,6 +261,7 @@ export async function authorizeWorker(repository: string, id: string, startId: s
   const outcome = { status: "blocked", launch_policy_ref: start.launch_policy_ref, worker_model_ref: modelRef, inputs: [...inputs(start), artifactMetadata(modelRef, modelBytes)], outputs: [] };
   const context = { schemaVersion: "worktree-phase-context/v2", receipt_schema: "worktree-receipt/v4", workflow_id: id, ticket: start.ticket, receipt_id: `${phase}-result-${metadata.runId}`, event: "phase-result", phase: phase === "start" ? "implementation" : phase, attempt: start.attempt, parent_receipt: startId, source: { worktree: start.worktree, branch: start.source_branch, base_branch: start.base_branch, ...(!["start", "fix"].includes(phase) ? { commit: start.source_commit, tree: start.source_tree } : {}) }, session: { muxer: start.muxer, agent: owner.agent, pane_id: run.manifest.target ?? null, session_id: owner.session, run_id: metadata.runId, operation_id: metadata.operationId }, ...(start.goal_run_id ? { goal_run_id: start.goal_run_id, goal_dispatch_ref: start.goal_dispatch_ref } : {}) };
   if (start.finish_authorization_ref) Object.assign(outcome, { finish_authorization_ref: start.finish_authorization_ref });
+  if (phase === "fix" && start.fix_selection != null) Object.assign(outcome, fixSelectionOutcome(start.fix_selection as FixSelection), { resolved_finding_ids: [], unresolved_finding_ids: (start.fix_selection as FixSelection).selected_finding_ids });
   const authorizationContext = phase === "finish" ? { ...context, event: "phase-checkpoint" } : context;
   const receipt = await generateReceipt(authorizationContext, outcome, repository, workflow, start, execute, { runId: metadata.runId, operationId: metadata.operationId });
   await validatePhaseEvidence(receipt, [start], workflow, repository, execute);
@@ -263,6 +291,21 @@ export async function validateHandoff(repository: string, context: DeliveryConte
     && !inspection.workflow.inspection.artifacts.some(artifact => artifact.receiptId === result.receipt_id && artifact.state === "readable" && artifact.matchesSource === true)) throw new Error("Review artifact is missing or does not match the frozen source");
   const workflow = await services.target(repository, String(result.workflow_id));
   await validateReceiptArtifacts(result, workflow);
+  if (result.phase === "fix") {
+    const byId = new Map(inspection.workflow.receipts.map(receipt => [receipt.id, receipt]));
+    let ancestor = receipt.parentReceipt ? byId.get(receipt.parentReceipt) : undefined;
+    const seen = new Set<string>();
+    while (ancestor && receiptEvent(ancestor) !== "phase-start" && !seen.has(ancestor.id)) {
+      seen.add(ancestor.id);
+      ancestor = ancestor.parentReceipt ? byId.get(ancestor.parentReceipt) : undefined;
+    }
+    if (ancestor?.fields.fix_selection != null) {
+      const selected = object(ancestor.fields.fix_selection);
+      const review = inspection.workflow.receipts.find(receipt => receipt.ref === selected.review_ref);
+      if (!review || !retainedFixSelection(await loadFixReview(review, workflow), selected)) throw new Error("Fix result has no prior authorized finding selection");
+      validateFixResult(result, ancestor.fields);
+    } else if (result.fix_selection != null) throw new Error("Fix result has no authorized selection in its phase start");
+  }
   if (["completed", "FINISHED"].includes(String(result.status)) && result.phase !== "review") {
     if (!Array.isArray(result.validation_results) || !result.validation_results.length || result.validation_results.some(value => {
       const check = object(value);
@@ -284,7 +327,9 @@ export async function acceptPhase(repository: string, deliveryFile: string, comp
   const name = `worker-shutdown-${completionContext.receipt_id}.json`;
   await publishImmutableFile(join(await realpath(text(workflow.path)), "artifacts/snapshots", name), bytes.toString());
   const artifact = artifactMetadata(`${workflow.ref}/artifacts/snapshots/${name}`, bytes);
-  const completion = await services.write(repository, completionContext, { ...outcome, status: result.status, worker_shutdown_ref: artifact.ref, inputs: [...inputs(outcome), artifact] });
+  const findingOutcome = result.phase === "fix" && result.fix_selection != null
+    ? { ...fixSelectionOutcome(result.fix_selection as FixSelection), resolved_finding_ids: result.resolved_finding_ids, unresolved_finding_ids: result.unresolved_finding_ids } : {};
+  const completion = await services.write(repository, completionContext, { ...outcome, ...findingOutcome, status: result.status, worker_shutdown_ref: artifact.ref, inputs: [...inputs(outcome), ...(result.fix_selection != null ? inputs(result) : []), artifact] });
   await acknowledgeResult(delivery, String(reference.sha256));
   return completion;
 }

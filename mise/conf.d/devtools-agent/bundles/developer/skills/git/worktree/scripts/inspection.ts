@@ -13,6 +13,7 @@ import { verifyIntegration } from "./integration";
 import { strictReceipt } from "./contract-identity";
 import { isSquashRecoveryApproval } from "./squash-recovery";
 import { readPhaseArtifact } from "./phase-evidence";
+import { loadFixReview } from "./fix-findings";
 import { validateRecord } from "../../../../../agent-core/skills/muxer-subagents/scripts/records";
 
 export async function inspectWorkflow(context: SharedAgentContext, ticket: TicketRecord, workflow: TicketWorkflow, exec: Exec): Promise<WorkflowInspection> {
@@ -119,6 +120,11 @@ export async function inspectWorkflow(context: SharedAgentContext, ticket: Ticke
           artifact.state = typeof content === "string" && content.trim() ? "readable" : "unusable";
           artifact.matchesSource = typeof content === "string" && content.includes(receipt.sourceCommit);
           if (typeof content === "string") artifact.contentHash = createHash("sha256").update(content).digest("hex");
+          if (receipt.fields.findings_ref != null && artifact.state === "readable" && artifact.matchesSource) {
+            const workflowTarget = await resolveContextRecord(context, { kind: "workflow", id: workflowId });
+            const hydrated = await loadFixReview(receipt, { ...workflowTarget });
+            receipt.fields = hydrated.fields;
+          }
         } catch (error) {
           artifact.state = (error as NodeJS.ErrnoException).code === "ENOENT" ? "missing" : "unusable";
           artifact.error = message(error);

@@ -86,7 +86,7 @@ Reject the request when any of these conditions is true:
 15. Follow the shared parent closure procedure. Close only the review pane and confirm owned resource shutdown. Keep the worktree workspace.
 16. Use `dispatch.ts accept` to validate again, retain shutdown evidence, publish the result-bound completion, and acknowledge. Regenerate the manifest and projections without dropping earlier reviews.
 
-Require compact finding metadata in the v4 receipt and full findings only in the immutable review artifact. Record its SHA-256, byte count and media type in `outputs`. Follow the bounded-content rules in `references/receipts.md`; do not duplicate the artifact body.
+Require compact finding metadata in the v4 receipt and full findings only in the immutable review artifact. Record `blocking_finding_ids` and `non_blocking_finding_ids` as separate receipt metadata that classifies every finding exactly once. Preserve priority severity independently; medium or P2 does not itself mean blocking. These arrays support later selected fixes and retrospectives without changing the review verdict. Record its SHA-256, byte count and media type in `outputs`. Follow the bounded-content rules in `references/receipts.md`; do not duplicate the artifact body.
 
 ## Review requirements
 
