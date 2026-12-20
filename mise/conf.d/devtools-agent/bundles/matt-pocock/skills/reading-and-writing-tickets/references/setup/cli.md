@@ -35,6 +35,20 @@ Override triage values with a `triage_labels` mapping keyed by `needs-triage`, `
 
 Both answer fields remain optional in `tracker-setup-answers/v2`; `tracker-setup-state/v2` embeds that same answer definition. Omitted answers preserve existing tracker choices, then saved choices, with historical `merge`/`direct` defaults when neither exists. Normalized state always saves effective values. Explicit answers may change policy through the approved plan from a consistent saved state; they do not bypass authored-content conflicts. When managed tracker bytes still match the saved hash, plan and init reject policy differences from normalized saved answers with code 4 before writing, even with explicit policy answers. Authored tracker edits remain code 3 conflicts; invalid tracker policy remains code 4. Invalid values are errors. `check` compares the effective tracker policy against saved answers and treats missing historical fields as `merge`/`direct` without writing them. Setup configures policy only; it does not create or merge pull requests.
 
+`questionnaires` is optional. It renders the block that the [questionnaire operations](../tasks/questionnaire.md) read, into the `docs/agents/issue-tracker.md` frontmatter of every templated backend:
+
+```yaml
+questionnaires:
+  channel: confluence
+  confluence:
+    site: https://example.atlassian.net
+    space: "~123456"
+    parent: "1234567890"
+  link-base: https://example.github.io/ctx/
+```
+
+The setup answer must name `confluence.site`, because templated trackers have no top-level `site`. When the answer is omitted, setup keeps the block already in the tracker file, then the saved one, the same way it keeps the integration policy. `questionnaires: null` removes the block. Adding this optional field does not change the `tracker-setup-answers/v2` identity: existing answers and state stay valid.
+
 Answers declare `schemaVersion: tracker-setup-answers/v2`. The explicit historical reader accepts numeric `schema: 1` answers without rewriting the input. Unknown identities, mixed identity fields, unknown answer keys, and backend/route mismatches are errors. The shared-context resolver owns storage and collection paths. Preserve existing `docs/agents/context-layout.toml` and local tracker frontmatter roots. Configure or migrate routes separately before setup when the tracker adapter must change.
 
 The shared-context CLI does not resolve file-backed tracker paths for external adapters. Setup reads the reported adapter first and resolves collections only for Local Markdown.

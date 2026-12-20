@@ -33,7 +33,9 @@ Turn something the user can't answer alone into a **questionnaire**: a Markdown 
 
 2. **What do you need back?** Ask, in one exchange, the specific decisions or facts the user can't resolve alone and needs from this person. Done when you have a concrete list of what the user must walk away able to do or decide.
 
-3. **Write the questionnaire.** Draft questions aimed at the gap from steps 1–2, following the Document structure below. Write it to `to-questionnaire-<slug>.md` in the current directory (slug from the topic) and report the path. Done when the file exists and every item the user named in step 2 is covered by a question.
+3. **Write the questionnaire.** Draft questions aimed at the gap from steps 1–2, following the Document structure below. If a ticket owns the decision, use `shared-context` to resolve that ticket's workflow artifact path, and write the questionnaire to `reports/<slug>-questionnaire/index.md` under it (slug from the topic). Otherwise, write it to `to-questionnaire-<slug>.md` in the current directory. Report the path. Done when the file exists and every item the user named in step 2 is covered by a question.
+
+4. **Offer to publish.** If the file is under `ALIGNMENT_ROOT`, offer to publish it so the recipient can answer on a Confluence page. If the user accepts, use the `reading-and-writing-tickets` skill's `questionnaire publish` operation. It asks for approval before the page goes live. Later, its `questionnaire sync` operation copies the answers into `responses.md` beside the questionnaire. Done when the user declines, or the page URL is reported.
 
 ## Document structure
 

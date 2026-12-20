@@ -1,0 +1,29 @@
+{
+  "apiVersion": "v2",
+  "command": "confluence.content.create",
+  "data": {
+    "ok": true,
+    "contentType": "page",
+    "content": {
+      "id": "1000000001",
+      "type": "page",
+      "title": "Bike shed questionnaire",
+      "spaceId": "1000000002",
+      "parentId": "1234567890",
+      "webUrl": "/spaces/~test/pages/1000000001/Bike+shed+questionnaire",
+      "baseUrl": "https://example.atlassian.net/wiki",
+      "version": {
+        "number": 1,
+        "createdAt": "2026-12-17T06:03:55.563Z"
+      }
+    },
+    "snapshot": {
+      "token": "v:1"
+    }
+  },
+  "meta": {
+    "resourceClass": "entity",
+    "sourceMode": "native",
+    "resourceType": "confluence.content"
+  }
+}

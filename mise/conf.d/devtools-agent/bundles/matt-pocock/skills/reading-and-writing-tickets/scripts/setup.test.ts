@@ -4,6 +4,7 @@ import { promises as fs } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { parseQuestionnaireConfig } from "./questionnaire-config.ts";
 
 const setupCli = fileURLToPath(new URL("./setup.ts", import.meta.url));
 const sharedContextCli = fileURLToPath(new URL(
@@ -310,6 +311,45 @@ test("integration choices are persisted, preserved on omission, and explicitly c
     expect(await snapshot(fixture.target)).toEqual(stable);
     expectSuccess(await setup(fixture, "check"));
   }
+}, timeout);
+
+test("a questionnaires answer renders, is preserved on omission, is removed by null, and is validated", async () => {
+  const fixture = await createRepository();
+  const trackerFile = path.join(fixture.target, "docs/agents/issue-tracker.md");
+  const stateFile = path.join(fixture.target, "docs/agents/setup-state.json");
+  const frontmatter = async () => Bun.YAML.parse((await fs.readFile(trackerFile, "utf8")).match(/^---\n([\s\S]*?)\n---/)![1]) as Record<string, unknown>;
+  const savedAnswers = async () => JSON.parse(await fs.readFile(stateFile, "utf8")).answers;
+  const normalised = {
+    channel: "confluence",
+    confluence: { site: "https://example.atlassian.net", space: "~test", parent: "42" },
+    "link-base": "https://context.example.com/ctx/",
+  };
+
+  await fs.writeFile(fixture.answers, `${defaultAnswers}questionnaires:\n  channel: confluence\n  confluence:\n    site: https://example.atlassian.net/\n    space: "~test"\n    parent: 42\n  link-base: https://context.example.com/ctx\n`);
+  expectSuccess(await setup(fixture, "init"));
+  const rendered = await frontmatter();
+  expect(rendered.questionnaires).toEqual(normalised);
+  expect(parseQuestionnaireConfig(rendered)).toMatchObject({ site: "https://example.atlassian.net", parent: "42", linkBase: "https://context.example.com/ctx/" });
+  expect((await savedAnswers()).questionnaires).toEqual(normalised);
+
+  await fs.writeFile(fixture.answers, defaultAnswers);
+  const stable = await snapshot(fixture.target);
+  expectSuccess(await setup(fixture, "init"));
+  expect(await snapshot(fixture.target)).toEqual(stable);
+  expectSuccess(await setup(fixture, "check"));
+
+  for (const invalid of ["questionnaires:\n  channel: slack\n", "questionnaires:\n  channel: confluence\n  confluence:\n    space: x\n    parent: 1\n  link-base: https://x.example/\n"]) {
+    await fs.writeFile(fixture.answers, `${defaultAnswers}${invalid}`);
+    const result = await setup(fixture, "init");
+    expect(result.code, diagnostic(result)).toBe(2);
+    expect(await snapshot(fixture.target)).toEqual(stable);
+  }
+
+  await fs.writeFile(fixture.answers, `${defaultAnswers}questionnaires: null\n`);
+  expectSuccess(await setup(fixture, "init"));
+  expect((await frontmatter()).questionnaires).toBeUndefined();
+  expect((await savedAnswers()).questionnaires).toBeUndefined();
+  expectSuccess(await setup(fixture, "check"));
 }, timeout);
 
 test("legacy missing policy defaults remain read-only until init saves effective choices", async () => {

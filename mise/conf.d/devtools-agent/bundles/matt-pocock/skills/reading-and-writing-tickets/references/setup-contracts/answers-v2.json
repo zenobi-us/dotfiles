@@ -55,6 +55,56 @@
         "AGENTS.md",
         "CLAUDE.md"
       ]
+    },
+    "questionnaires": {
+      "description": "Optional. Renders a questionnaires block into docs/agents/issue-tracker.md for the questionnaire operations. Omitted: setup keeps the block already in the tracker file, then the saved one. null: setup removes the block.",
+      "type": [
+        "object",
+        "null"
+      ],
+      "required": [
+        "channel",
+        "confluence",
+        "link-base"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "channel": {
+          "const": "confluence"
+        },
+        "confluence": {
+          "type": "object",
+          "required": [
+            "site",
+            "space",
+            "parent"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "site": {
+              "type": "string",
+              "pattern": "^https?://"
+            },
+            "space": {
+              "type": [
+                "string",
+                "number"
+              ]
+            },
+            "parent": {
+              "type": [
+                "string",
+                "number"
+              ]
+            }
+          }
+        },
+        "link-base": {
+          "type": "string",
+          "pattern": "^https?://",
+          "description": "URL where the alignment root is served. Relative links in a questionnaire resolve against it."
+        }
+      }
     }
   },
   "required": [
