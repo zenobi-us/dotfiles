@@ -6,7 +6,6 @@ import { headingSlug } from "./headings";
 import { compileDocument, type DocumentLinkTarget } from "./markdown";
 import { moduleFiles, moduleManifestSchema } from "./module-files";
 import { moduleSource } from "./module-source";
-import { siteHref } from "./siteHref";
 
 const directory = "../../mise/conf.d";
 const modules = moduleFiles(resolve(import.meta.dirname, "../../../../mise/conf.d"));
@@ -30,7 +29,7 @@ const links = new Map<string, DocumentLinkTarget>();
 for (const [file, page] of sources) {
   const path = file.replace(/\.md$/, "");
   links.set(moduleSource(page.module, file.slice(page.module.length + 1)), {
-    href: siteHref(page.href),
+    href: page.href,
     headingPrefix: `doc-${headingSlug(path)}-`,
   });
 }

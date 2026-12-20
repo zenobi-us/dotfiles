@@ -1,3 +1,7 @@
+---
+title: Capture an idea
+---
+
 # Capture an idea
 
 Ask: “Capture this idea: Keep my exact note and reopen its concepts next week.”

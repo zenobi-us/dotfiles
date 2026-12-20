@@ -102,6 +102,11 @@ exists. `context-layout.toml` selects paths within stores, not storage mode.
 
 `resolve worktree-config --json` uses the alignment route, independent of ticket, workflow, and evidence stores.
 It reads no model policy and does not initialize storage.
+In repository mode, policy uses the designated context checkout's alignment directory.
+In shared mode, policy uses the origin-keyed alignment directory.
+In mixed mode, only the alignment route selects policy. Ticket, workflow, and evidence routes do not select it.
+An absent policy remains absent. Worktree, not shared-context, defines inheritance and invalid-policy behavior.
+Read the [worktree policy reference](../../../../developer/skills/git/worktree/references/configuration.md) for model selection and the complete example.
 
 Repository initialization preserves an authored `docs/agents/worktree.toml`.
 Shared initialization carries that policy with the layout and tracker configuration without changing its bytes.

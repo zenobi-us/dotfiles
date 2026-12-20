@@ -1,0 +1,25 @@
+{
+  "title": "Tern",
+  "description": "Use the Dotfiles configuration and local plugins in Tern.",
+  "items": [
+    {
+      "id": "tern-setup",
+      "title": "Tern configuration and plugin links",
+      "description": "Point Tern at the Dotfiles configuration and link the local prototypes.",
+      "kind": "configuration",
+      "sources": [
+        "mise.toml",
+        "mise.linux.toml",
+        "mise.macos.toml",
+        "environment.d.conf.tera",
+        "unix-setup.sh",
+        "windows-setup.ps1",
+        "config/settings.json",
+        "prototypes/context-explorer/plugin.toml",
+        "prototypes/worktree-sidebar/plugin.toml"
+      ],
+      "readme": "docs/tern-setup/README.md",
+      "howto": "docs/tern-setup/HOWTO.md"
+    }
+  ]
+}

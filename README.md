@@ -99,6 +99,19 @@ Open a new PowerShell window. Future bootstrap runs do not need `--from` or `--f
 mise bootstrap --yes
 ```
 
+## Worktree phase delegation
+
+Use fresh authorized workers for start, review, fix, submit, and finish. Keep coordination in the initiating chat.
+Policy follows the shared-context alignment route, not the source worktree or tracker store.
+
+- **Configure phases:** [Configure and inspect worktree phases](mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/how-to-configure-phases.md).
+- **Read policy behavior:** [Phase policy reference and complete example](mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/configuration.md).
+- **Read adapter limits:** [Session model runtime](mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/references/model-runtime.md).
+- **Browse the website:** [Worktree configuration guide](https://zenobi-us.github.io/dotfiles/bundles/developer/skill/worktree/how-to/).
+
+Independent review still gates finish. Direct integration does not require submit.
+Model evidence describes the selected host session, not invisible provider-internal request routing.
+
 ## Evidence and feedback
 
 Use the installed collect-evidence and collect-feedback skills for real capture and saved review notes.

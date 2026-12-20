@@ -10,6 +10,7 @@ For Dotfiles users. Updated 2026-11-27.
 - **[Kandev](docs/kandev/README.md)** — Manage the Kandev package declared for agent workflows.
 - **[Colibri](docs/colibri/README.md)** — Manage the Colibri release tool declared for agent workflows.
 - **[Dealve TUI](docs/dealve/README.md)** — Manage the Dealve terminal application declared for agent workflows.
+- **[Worktree phase delegation](bundles/developer/skills/git/worktree/SKILL.md)** — Configure five fresh phase workers with [the configuration guide](bundles/developer/skills/git/worktree/how-to-configure-phases.md).
 - **[Agent Core bundle](bundles/agent-core/skills/review-documentation/SKILL.md)** — Core agent skills, shared context, and delegation.
 - **[Creator bundle](bundles/creator/skills/comfy-build/SKILL.md)** — Product creation and user-interface skills.
 - **[Developer bundle](bundles/developer/skills/backlog-grooming/SKILL.md)** — Development, review, testing, and Git workflow skills.

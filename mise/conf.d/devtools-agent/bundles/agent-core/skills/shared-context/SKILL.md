@@ -77,6 +77,7 @@ A typed `resolve workflow` result identifies a location, not an existing workflo
 | ------------------------------------------- | -------------------------- |
 | See or change where context is stored       | `references/storage.md`    |
 | Know where a file goes and what it is named | `references/layout.md`     |
+| Resolve worktree phase policy independently of ticket/workflow stores | `references/layout.md#worktree-configuration` |
 | Pull an external source into context        | `references/ingest.md`     |
 | Fetch one specific source type              | `references/sources.md`    |
 | Make a write visible to other agents        | `references/publishing.md` |

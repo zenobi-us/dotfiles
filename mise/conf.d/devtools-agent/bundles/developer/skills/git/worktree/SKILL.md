@@ -130,4 +130,5 @@ Use `retro <initiative-id> [extra instructions]` to recheck historical non-block
 
 ## Phase policy inspection
 
+To configure the five phases, use [Configure and inspect worktree phases](how-to-configure-phases.md).
 For read-only phase-model and instruction inspection, read [Phase policy](references/configuration.md). Use `scripts/inspect-policy.ts --repository <absolute-designated-context-checkout> --agent <agent>`. This command does not authorize or launch a phase.

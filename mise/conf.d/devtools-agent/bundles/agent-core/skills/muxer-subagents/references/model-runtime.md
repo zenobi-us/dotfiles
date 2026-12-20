@@ -22,6 +22,17 @@ Rows describe inspected version and channel pairs. OMP permits only the listed e
 
 Unsupported means the cited channel lacks the required evidence. Binary availability is not capability evidence. Codex protocol research applies only to the inspected release. It does not establish runtime capture support.
 
+## Active-session model semantics
+
+Inheritance captures the caller's current host-selected model immediately before delegation, not its startup default.
+A fresh worker reports its own activation and model. Inherited environment cannot establish worker evidence.
+Requested aliases, resolved native targets, and observed provider/model remain separate values.
+A policy inspection report alone proves none of these runtime observations.
+
+Worktree owns [phase policy and the configuration example](../../../../developer/skills/git/worktree/references/configuration.md).
+Agent-adapter maintainers must preserve the capability limits in this reference.
+Native CLI model flags do not grant verified capture, release, or work-boundary enforcement.
+
 ## Delegation interface
 
 The extension publishes its actual agent, version, session and random activation instance in runtime context. Send that exact identity to `probeRuntime({owner, selection?, expectedRevision?})` immediately before delegation. The native `selection` remains separate from the resolved provider/model. For shell callers, send the same JSON to `scripts/runtime/probe.ts` on stdin.
@@ -38,7 +49,7 @@ The launch gate below uses these primitives at startup and work boundaries. It p
 
 Claude hooks consume `SessionStart.model`, `PostModelSwitch.to_model` and `SessionEnd.session_id`. They keep the requested alias outside the observed model. Claude does not expose a provider in these payloads; the lifecycle opt-in uses its own routing variables. PostModelSwitch runs asynchronously and cannot prove a synchronous pre-tool selection. Subagent events share the parent session_id; these adapters reject them as worker evidence. Install the owned hooks through `hooks/hooks.json`. The hook checks `claude --version`, not user settings.
 
-Load Zot with `zot --ext <agent-core>/extensions/model-runtime/zot`. The subprocess checks hello_ack protocol/version, but ignores its unbound startup model. It observes only model-bearing before_agent_start interceptions and invalidates state on session boundaries. Zot reruns this interception after a model change. It does not expose a live synchronous model query between interceptions. Host interception failures can preserve the original prompt; they are not launch enforcement. Ticket 04 must fail when no verified probe exists.
+Load Zot with `zot --ext <agent-core>/extensions/model-runtime/zot`. The subprocess checks hello_ack protocol/version, but ignores its unbound startup model. It observes only model-bearing before_agent_start interceptions and invalidates state on session boundaries. Zot reruns this interception after a model change. It does not expose a live synchronous model query between interceptions. Host interception failures can preserve the original prompt; they are not launch enforcement. Verified phase launch fails when no supported probe exists.
 
 Codex capture and worker observation are unsupported. The inspected app-server protocol exposes model/modelProvider in thread responses, but this bundle has no owned connection or activation handoff. Protocol fields alone do not prove the caller or worker identity. The runtime rejects Codex observations, including retained state from the former parser. The probe reports unsupported capture before it opens a socket. Explicit native selectors remain separate from capture. Generic native launch forwarding remains outside this ticket.
 
