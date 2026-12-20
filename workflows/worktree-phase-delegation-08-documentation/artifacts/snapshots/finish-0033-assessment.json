@@ -1,0 +1,38 @@
+{
+  "observed_at": "2026-12-20T05:27:47.302Z",
+  "accepted_local_base": "03c04e2e1047637d00faa12845aa8866c6893073",
+  "remote": "origin",
+  "remote_ref": "refs/heads/master",
+  "remote_tip": "81e18b59eec56be2dc40bb954bd157389b597292",
+  "common_ancestor": "9a5b6fcb9ce7aced54faa1c8d47b1641be4c54f3",
+  "local_only_commits": 30,
+  "remote_only_commits": 1,
+  "remote_only_subject": "feat(tickets): publish questionnaires to Confluence and sync answers",
+  "local_base_since_review": "Only canonical tracker and review/workflow metadata changed after 449addc3; base-only Tern CSS was already assessed by review.",
+  "remote_compatibility": "Remote questionnaire changes affect bun.lock, Matt Pocock package/schema/setup and to-questionnaire documentation. They were not in the reviewed integration base. No candidate combining this remote history was validated.",
+  "source_clean": true,
+  "source_unchanged": true,
+  "required_check_not_run": "No candidate was applied because accepted local and remote history diverge. The frozen review check remains required on any newly synchronized candidate.",
+  "policy": {
+    "method": "squash",
+    "via": "direct"
+  },
+  "coordination": "Fresh coordination has no hard blockers or proposed reservations, but incomplete unrelated inventory and stale source ticket. Canonical context ticket wins; unknown owner was reconciled by authorized dispatch and source observation.",
+  "synchronization": "Fetch succeeded. Neither current local master nor fetched origin/master is an ancestor of the other. No fast-forward is available. Preserved both histories; no non-fast-forward base reconciliation, rebase, reset, stash or force-push was attempted.",
+  "source_mutation": false,
+  "integration_applied": false,
+  "remote_publication": false,
+  "ticket_mutation": false,
+  "cleanup_attempted": false,
+  "candidate_workspace": null,
+  "candidate_branch": null,
+  "plan_is_provisional": true,
+  "known_future_blocker": "Handoff reports tracker update preflight fails on an unrelated unsupported initiative schema in tracker/ideas/youtube-topic-feed-01a28af9-674b-75b7-90ce-ce033cd107ee.md. Not rerun, bypassed or changed.",
+  "remaining_operations": [
+    "Reconcile divergent accepted master history without rewriting or discarding user work, then prepare a new integration plan and compatibility assessment.",
+    "Run frozen required candidate checks through integration.ts apply with explicit origin and refs/heads/master.",
+    "Verify merge and remote reachability and append same-worker checkpoints in a new authorized finish attempt.",
+    "Complete and publish canonical ticket through owning tracker procedure; retain reported unrelated schema blocker if still present.",
+    "Perform only authorized source/candidate cleanup after publication and ticket completion."
+  ]
+}
