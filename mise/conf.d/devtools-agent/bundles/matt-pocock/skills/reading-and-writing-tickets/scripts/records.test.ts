@@ -339,8 +339,10 @@ test("CLI failures retain the result envelope and identify the failed operation"
   });
 }, timeout);
 
-test("standalone ticket check works before the first initiative collection exists", async () => {
+test("standalone ticket check preserves ideas outside ticket and initiative collections", async () => {
   const f = await fixture();
+  const idea = path.join(f.repository, "records/ideas/topic-feed.md");
+  const ideaBefore = await markdown(idea, '---\nschemaVersion: tracker-idea/v1\nid: topic-feed\ntitle: Topic feed\n---\n\nKeep this idea separate from planned work.\n');
   const before = await markdown(f.child);
   const result = JSON.parse(execFileSync(cli, ["check", "--repository", f.repository, "--shared-context-base", f.sharedContextBase, "--ticket", "TASK-1"], { encoding: "utf8" }));
   expect(result.ok).toBe(true);
@@ -350,6 +352,7 @@ test("standalone ticket check works before the first initiative collection exist
   expect(result.graph).toContain("TASK-2");
   expect(await fs.stat(path.dirname(f.initiative)).catch(() => null)).toBeNull();
   expect(await markdown(f.child)).toBe(before);
+  expect(await markdown(idea)).toBe(ideaBefore);
 }, timeout);
 
 // Build immutable v1 fixtures from the same reviewed semantics, including property

@@ -432,8 +432,9 @@ async function discover(env: Environment): Promise<Document[]> {
       if (documents.has(filename)) continue;
       await validateStorePath(target.root!, path.relative(target.root!, filename));
       const metadata = inspect(row.text);
-      if (metadata.fields.schema !== undefined || metadata.fields.schemaVersion !== undefined) {
-        const kind = within(requiredPath(env.tickets), filename) ? "ticket" : "initiative";
+      const kind = within(requiredPath(env.tickets), filename) ? "ticket"
+        : within(requiredPath(env.initiatives), filename) ? "initiative" : undefined;
+      if (kind && (metadata.fields.schema !== undefined || metadata.fields.schemaVersion !== undefined)) {
         const errors = validateRecord(metadata.fields, kind, { allowLegacy: true });
         if (errors.length) throw new Error(`${reference(target, filename)}: ${errors.join("; ")}`);
       }
