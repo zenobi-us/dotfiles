@@ -191,10 +191,6 @@ async function indexAndRead(source: Catalog): Promise<Snapshot> {
     matches.push(record);
     initiatives.set(record.id, matches);
   }
-  for (const record of records) if (record.parent) {
-    const parents = initiatives.get(record.parent);
-    if (parents?.length === 1) parents[0]!.members.push(record.key);
-  }
   const tickets = new Map<string, RecordRow[]>();
   for (const record of records) if (record.kind === "TASK") {
     const matches = tickets.get(record.id);
@@ -209,6 +205,15 @@ async function indexAndRead(source: Catalog): Promise<Snapshot> {
       const target = matches[0]!;
       relation.key = target.key;
       target.blocks.push({ id: record.id, key: record.key });
+    }
+  }
+  for (const record of records) if (record.kind === "TASK" && record.parent) {
+    const parents = initiatives.get(record.parent);
+    if (parents?.length === 1) {
+      const parent = parents[0]!;
+      parent.members.push(record.key);
+      parent.blockedBy.push({ id: record.id, key: record.key });
+      record.blocks.push({ id: parent.id, key: parent.key });
     }
   }
   return { database: source.database, slug: source.slug, context: source.context, records, warnings: source.warnings };

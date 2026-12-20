@@ -41,7 +41,6 @@ end
 local function rows(state: State): { Row }
 	local result: { Row } = {}
 	local query = filter.parse(state.query)
-	local filtered = query.restricted or #query.clauses > 0 or query.matcher ~= ""
 	local parents: { [string]: string }? = nil
 	if query.parent then
 		parents = {}
@@ -51,9 +50,6 @@ local function rows(state: State): { Row }
 				for _, member in record.members do parents[member] = text end
 			end
 		end
-	end
-	local function add(record: Record, key: string, depth: number)
-		table.insert(result, { id = key, title = record.title, depth = depth, icon = icons[record.kind], kind = record.kind, record = record, branch = not filtered and record.members ~= nil and #record.members > 0 })
 	end
 	for _, group in groups do
 		local found: { Record } = {}
@@ -67,12 +63,7 @@ local function rows(state: State): { Row }
 			if not state.closed[group.id] then
 				for _, record in found do
 					local key = group.id .. "/" .. record.key
-					add(record, key, 1)
-					if not filtered and record.members and not state.closed[key] then
-						for _, member in record.members do
-							add(state.byKey[member], key .. "/" .. member, 2)
-						end
-					end
+					table.insert(result, { id = key, title = record.title, depth = 1, icon = icons[record.kind], kind = record.kind, record = record, branch = false })
 				end
 			end
 		end
