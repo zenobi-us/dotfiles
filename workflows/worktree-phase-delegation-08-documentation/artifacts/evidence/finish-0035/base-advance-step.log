@@ -1,0 +1,36 @@
+{
+  "commits": 2,
+  "outcome": "fast_forwarded",
+  "target": "master"
+}
+◎ Pushing 2 commits to master @ bce2dab4
+  * bce2dab4 chore: reconcile master (worktree-phase-delegation-08-documentation)
+  * 81e18b59 feat(tickets): publish questionnaires to Confluence and sync answers
+   bun.lock                                           |  27 +-
+   .../bundles/.claude-plugin/marketplace.json        |   2 +-
+   .../bundles/matt-pocock/.claude-plugin/plugin.json |   2 +-
+   .../bundles/matt-pocock/package.json               |   1 +
+   .../skills/reading-and-writing-tickets/SKILL.md    |   5 +-
+   .../reading-and-writing-tickets/assets/copier.yml  |   3 +
+   .../alignment/docs/agents/issue-tracker.md.jinja   |   9 +
+   .../reading-and-writing-tickets/contracts.json     |   9 +-
+   .../contracts/questionnaire-record-v1.json         |  34 ++
+   .../references/setup-contracts/answers-v2.json     |  50 +++
+   .../references/setup/cli.md                        |  14 +
+   .../references/tasks/questionnaire.md              |  65 ++++
+   .../scripts/fixtures/twg/confluence-comments.json  |  92 +++++
+   .../scripts/fixtures/twg/confluence-create.json    |  29 ++
+   .../scripts/fixtures/twg/confluence-page-v1.json   |  47 +++
+   .../scripts/fixtures/twg/confluence-page-v2.json   |  47 +++
+   .../scripts/fixtures/twg/confluence-users.json     |  41 +++
+   .../scripts/jira-mirror.ts                         |   2 +-
+   .../scripts/questionnaire-config.ts                |  56 +++
+   .../scripts/questionnaire-page.test.ts             | 161 +++++++++
+   .../scripts/questionnaire-page.ts                  | 392 +++++++++++++++++++++
+   .../scripts/questionnaire.test.ts                  | 187 ++++++++++
+   .../scripts/questionnaire.ts                       | 313 ++++++++++++++++
+   .../scripts/setup.test.ts                          |  40 +++
+   .../reading-and-writing-tickets/scripts/setup.ts   |  23 +-
+   .../matt-pocock/skills/to-questionnaire/SKILL.md   |   4 +-
+   26 files changed, 1641 insertions(+), 14 deletions(-)
+✓ Pushed to master (2 commits, 26 files, +1641, -14)

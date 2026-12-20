@@ -1,0 +1,57 @@
+{
+  "local": "f34a71cda3ac14c2c647cffc4f53e13de11f458f",
+  "remote": "81e18b59eec56be2dc40bb954bd157389b597292",
+  "expected_tree": "21d5c839ffc56fe34212324ad4655066dc2f1251",
+  "branch": "integration/reconcile-finish-0035",
+  "method": "history-preserving merge",
+  "ticket": "tracker/tickets/worktree-phase-delegation-08-documentation.md",
+  "approved_by": "workflows/worktree-phase-delegation-08-documentation/events/finish-0035.yaml",
+  "validation_results": [
+    {
+      "argv": [
+        "wt",
+        "hook",
+        "pre-merge",
+        "--var",
+        "target=master",
+        "--var",
+        "target_worktree_path=/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-reconcile-finish-0035",
+      "exit_code": 0,
+      "source_commit": "bce2dab4865b9cad8ce8780cf8d81bd4bd5beba2",
+      "source_tree": "76de69adb927b0dfeff6b6d4bdc30a9c4dc3f9f4",
+      "ref": "workflows/worktree-phase-delegation-08-documentation/artifacts/evidence/finish-0035/base-pre-merge.log"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "test",
+        "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/policy.test.ts",
+        "docs/website/src/lib/documentation.test.ts",
+        "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/questionnaire-page.test.ts",
+        "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/questionnaire.test.ts"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-reconcile-finish-0035",
+      "exit_code": 0,
+      "source_commit": "bce2dab4865b9cad8ce8780cf8d81bd4bd5beba2",
+      "source_tree": "76de69adb927b0dfeff6b6d4bdc30a9c4dc3f9f4",
+      "ref": "workflows/worktree-phase-delegation-08-documentation/artifacts/evidence/finish-0035/base-scoped-tests-final.log"
+    }
+  ],
+  "integrated": false,
+  "workspace": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-reconcile-finish-0035",
+  "commit": "bce2dab4865b9cad8ce8780cf8d81bd4bd5beba2",
+  "tree": "76de69adb927b0dfeff6b6d4bdc30a9c4dc3f9f4",
+  "parents": [
+    "f34a71cda3ac14c2c647cffc4f53e13de11f458f",
+    "81e18b59eec56be2dc40bb954bd157389b597292"
+  ],
+  "status": "validated_post_hook",
+  "original_tree": "21d5c839ffc56fe34212324ad4655066dc2f1251",
+  "hook_assessment": "Normal commit hook checks:agent-bundle-versions staged only the Matt Pocock plugin and matching marketplace version 0.1.42 -> 0.1.43. Original two accepted histories remain exact parents. No product conflict resolution or review-source change. Required 72 scoped tests pass on the resulting post-hook tree.",
+  "original_work_unchanged": true
+}

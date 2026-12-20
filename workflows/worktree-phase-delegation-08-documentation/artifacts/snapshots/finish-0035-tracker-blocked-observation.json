@@ -1,0 +1,107 @@
+{
+  "observed_at": "2026-12-20T21:48:55.689Z",
+  "original_files": [
+    {
+      "path": "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/phase-evidence.ts",
+      "unchanged": true
+    },
+    {
+      "path": "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/removed-finish-consumer.test.ts",
+      "unchanged": true
+    },
+    {
+      "path": "mise/conf.d/devtools-omp/config.yml",
+      "unchanged": true
+    },
+    {
+      "path": "mise/conf.d/shells-tern/prototypes/context-explorer/prototype.css",
+      "unchanged": true
+    },
+    {
+      "path": "mise/conf.d/shells-tern/prototypes/context-explorer/window.luau",
+      "unchanged": true
+    },
+    {
+      "path": "tracker/ideas/youtube-topic-feed-01a28af9-674b-75b7-90ce-ce033cd107ee.md",
+      "unchanged": true
+    },
+    {
+      "path": "workflows/worktree-phase-delegation-08-documentation/artifacts/evidence/phase-start-0011/browser-closed.log",
+      "unchanged": true
+    },
+    {
+      "path": "workflows/worktree-phase-delegation-08-documentation/artifacts/evidence/phase-start-0011/browser-locator-diagnostics.json",
+      "unchanged": true
+    },
+    {
+      "path": "workflows/worktree-phase-delegation-08-documentation/artifacts/evidence/phase-start-0011/browser-open.log",
+      "unchanged": true
+    },
+    {
+      "path": "workflows/worktree-phase-delegation-08-documentation/artifacts/evidence/phase-start-0011/chrome-closed.log",
+      "unchanged": true
+    },
+    {
+      "path": "workflows/worktree-phase-delegation-08-documentation/artifacts/evidence/phase-start-0011/chrome-open.log",
+      "unchanged": true
+    },
+    {
+      "path": "workflows/worktree-phase-delegation-08-documentation/artifacts/evidence/phase-start-0011/github-relative-links.log",
+      "unchanged": true
+    },
+    {
+      "path": "workflows/worktree-phase-delegation-08-documentation/artifacts/evidence/phase-start-0011/visual-browser-open.log",
+      "unchanged": true
+    },
+    {
+      "path": "workflows/worktree-phase-delegation-08-documentation/artifacts/snapshots/coordination-finish-0035.json",
+      "unchanged": true
+    },
+    {
+      "path": "workflows/worktree-phase-delegation-08-documentation/artifacts/snapshots/finish-authorization-finish-0035.json",
+      "unchanged": true
+    },
+    {
+      "path": "workflows/worktree-phase-delegation-08-documentation/artifacts/snapshots/launch-policy-finish-0035.json",
+      "unchanged": true
+    },
+    {
+      "path": "workflows/worktree-phase-delegation-08-documentation/artifacts/snapshots/worker-model-finish-0035-88a80134-2c64-42ec-8329-b760cf9ad009.json",
+      "unchanged": true
+    },
+    {
+      "path": "workflows/worktree-phase-delegation-08-documentation/events/finish-0035.yaml",
+      "unchanged": true
+    }
+  ],
+  "product_integration": "731725e7bf9181e08927e5e059f3a15b738de994",
+  "canonical_ticket_state": "completed",
+  "ticket_update_validation": {
+    "details": [
+      "Validated source, lossless conversion and requested mutation before atomic persistence."
+    ],
+    "status": "passed"
+  },
+  "ticket_check": {
+    "details": [
+      "tracker/ideas/youtube-topic-feed-01a28af9-674b-75b7-90ce-ce033cd107ee.md: Unsupported schema: use schemaVersion tracker-initiative/v2 or the explicit historical tracker-initiative/v1 reader."
+    ],
+    "status": "failed"
+  },
+  "ticket_publication": "not attempted after owning graph check failed",
+  "source_preserved": true,
+  "candidates": [
+    {
+      "branch": "integration/reconcile-finish-0035",
+      "workspace": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-reconcile-finish-0035",
+      "commit": "bce2dab4865b9cad8ce8780cf8d81bd4bd5beba2"
+    },
+    {
+      "branch": "integration/d24408fa-f361-4f0a-96de-6915acc51e71",
+      "workspace": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-d24408fa-f361-4f0a-96de-6915acc51e71",
+      "commit": "731725e7bf9181e08927e5e059f3a15b738de994"
+    }
+  ],
+  "cleanup_attempted": false,
+  "reason": "Tracker update was accepted locally; subsequent owning graph validation failed on unrelated unsupported initiative schema. Preserve that unrelated record and do not publish ticket completion or clean resources."
+}

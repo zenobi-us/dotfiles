@@ -1,0 +1,20 @@
+{
+  "source_commit": "8aa6f8784e53ab236a156c10e02a7c0420556a70",
+  "source_tree": "2fe7aa43f8278c7b0d2f9665d5f978d2cf529fca",
+  "base_reconciliation": "Questionnaires add a Matt Pocock HTML parser dependency and ticket-owner setup/schema support. Remote and local changes since their common base have disjoint paths. Three-way merge computed a clean tree. Preserve both histories as parents of an ordinary merge.",
+  "source_compatibility": "Base advancement adds worktree retro/fix selection and receipt references but does not change worktree-config/v1 or phase policy interfaces. Reviewed documentation uses the existing compiler and source ownership. Tern link rollback files are unchanged on the base since review. Run policy/documentation consumers and questionnaire producer/consumer checks on combined base and source candidates.",
+  "coordination": "No hard blockers or target reservations. Direct prerequisite worktree-phase-delegation-07-entrypoints is completed. Unknown ownership reconciled through explicit finish-0035 approval and exact worker authorization. Prior finish owner shutdown confirmed. Preserve unrelated historical goal errors and stale source ticket copy.",
+  "dirty_base": "Preserve baseline files byte-for-byte. Never bypass dirty target guards, stash, reset, rebase, or force push.",
+  "checks": [
+    "mise",
+    "exec",
+    "--",
+    "bun",
+    "test",
+    "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/policy.test.ts",
+    "docs/website/src/lib/documentation.test.ts",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/questionnaire-page.test.ts",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/questionnaire.test.ts"
+  ],
+  "authorization": "workflows/worktree-phase-delegation-08-documentation/events/finish-0035.yaml"
+}
