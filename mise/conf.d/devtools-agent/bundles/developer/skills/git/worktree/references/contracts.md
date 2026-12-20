@@ -10,6 +10,7 @@ The worktree owner declares contracts in `contracts.json`. Validate it with the 
 | Phase authorization | `schemaVersion: worktree-phase-context/v2` | `schema: worktree-phase-context/v1` | v2 authorizes v4; retained v3 handoffs remain v3; retained v1 keeps its assigned v1/v2 handoff |
 | Coordinator event | `schemaVersion: worktree-goal/v2` | `schema: worktree-goal/v1` | Immutable; preserve IDs, parents, timestamps and hashes |
 | Inspection | `schemaVersion: worktree-inspection/v1` | None | Read-only result; error uses `worktree-inspection-error/v1` |
+| Retro inventory | `schemaVersion: worktree-retro/v1` | None | Read-only initiative inventory; current-code validity requires the retro playbook |
 | Coordination | `schemaVersion: worktree-coordination/v2` | v1 reports are retained observations | New observations do not upgrade saved reports |
 | Manifest | `schemaVersion: worktree-workflow/v3` | `schema: worktree-workflow/v2` | Mutable generated view |
 | Latest status | `schemaVersion: worktree-latest-status/v2` | `schema: worktree-latest-status/v1` | Mutable generated view |

@@ -12,7 +12,7 @@ const scriptDir = dirname(fileURLToPath(import.meta.url));
 const skillDir = resolve(scriptDir, "..");
 const referencesDir = join(skillDir, "references");
 
-const SUBCOMMANDS = ["start", "submit", "fix", "finish", "review", "continue", "tasks", "goal"];
+const SUBCOMMANDS = ["start", "submit", "fix", "finish", "review", "continue", "tasks", "goal", "retro"];
 
 function playbookPath(name: string): string | null {
   const path = join(referencesDir, "playbooks", `${name}.md`);
@@ -60,7 +60,7 @@ const routeCmd = app
         {
           match: true,
           subcommand,
-          remainder: rest.join(" "),
+          remainder: subcommand === "retro" ? trimmed.slice(first!.length).trim() : rest.join(" "),
           playbook,
         },
         null,

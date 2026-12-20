@@ -1,6 +1,6 @@
 ---
 name: worktree
-description: Route worktree phases and dependency views to their playbooks. Use the goal workflow in a guided-goal interview to complete an initiative or explicit ticket collection.
+description: Route worktree phases, dependency views, and initiative retrospectives to their playbooks. Use goal for coordinated delivery and retro to recheck historical non-blocking findings.
 user-invocable: true
 ---
 
@@ -23,7 +23,7 @@ Use [Contract boundaries](references/contracts.md) before producing or interpret
   `WORKTREE_SKILL_ROOT` MUST be the absolute installed skill directory resolved above. The equivalent router entry is `"$WORKTREE_SKILL_ROOT/scripts/router.ts" inspect <canonical-ticket-ref> --json`. Both use the shared decision in `scripts/recovery.ts`; do not derive a competing next action from ticket status, filenames, or projections. Follow `references/receipts.md` for decision modes and execution gates. Inspection reads state only: it does not claim, reconcile, launch, kill, merge, publish, or clean up.
 
 Every mutating ticket phase MUST create a durable receipt under the workflow root resolved by
-the `shared-context` skill for `<ticket-id>`. `tasks` and goal preparation create no receipts. Receipts in `events/` are
+the `shared-context` skill for `<ticket-id>`. `tasks`, `retro`, and goal preparation create no receipts. Receipts in `events/` are
 append-only and authoritative. Chat output, pane output, temporary handoff files,
 manifests, and projections are not authoritative workflow state.
 
@@ -85,15 +85,15 @@ Run the `muxer-subagents` skill’s `scripts/router.ts` script with the `contrac
 
 Take `muxer`, `agent`, contracts, session context and transport capabilities from the output. Before a new formal child launch, pass `--result-schema worktree-receipt/v4`. Retain the delivery context and assigned target. Validate the delivered receipt against its authoritative event before acknowledgement. Retained live v1 handoffs keep v1. A transport envelope does not authorize a phase or prove completion. If `needsOperatorInput` is true, ask the user.
 
-`tasks`, goal preparation, and goal coordination stay in the caller and do not launch their own coordinator agent. Apply launch setup to each of the five mutating phase attempts. Goal preparation may resolve/read contracts for read-only liveness inspection. Authorized goal execution applies launch setup through each mutating phase playbook.
+`tasks`, `retro`, goal preparation, and goal coordination stay in the caller and do not launch their own coordinator agent. Apply launch setup to each of the five mutating phase attempts. Goal preparation may resolve/read contracts for read-only liveness inspection. Authorized goal execution applies launch setup through each mutating phase playbook.
 
 # Route
 
-Resolve the issue tracker before following a playbook that reads or updates a ticket. Mutating playbooks receive the ticket `ref` and backend as working context. `tasks` and `goal` resolve their initiative or ticket selectors through their own procedures.
+Resolve the issue tracker before following a playbook that reads or updates a ticket. Mutating playbooks receive the ticket `ref` and backend as working context. `tasks`, `goal`, and `retro` resolve their initiative or ticket selectors through their own procedures.
 
 Run `"$WORKTREE_SKILL_ROOT/scripts/router.ts" route "$ARGUMENTS"` from the target repository.
 
-The command resolves the subcommand and prints JSON: `{ match, subcommand, remainder, playbook }` on success, or `{ match: false, request }` with a non-zero exit on no match. `/skill:worktree tasks [optional ticket id]` routes to `references/playbooks/tasks.md`. `/skill:worktree goal <initiative-id>` and `/skill:worktree goal <ticket-id> [<ticket-id> ...]` route to `references/playbooks/goal.md`. A `/guided-goal` request to use the worktree goal skill loads that playbook directly, with the named selectors, without generating another prompt. Its recovery rules live in `references/goal-recovery.md`.
+The command resolves the subcommand and prints JSON: `{ match, subcommand, remainder, playbook }` on success, or `{ match: false, request }` with a non-zero exit on no match. `/skill:worktree tasks [optional ticket id]` routes to `references/playbooks/tasks.md`. `/skill:worktree goal <initiative-id>` and `/skill:worktree goal <ticket-id> [<ticket-id> ...]` route to `references/playbooks/goal.md`. `/skill:worktree retro <initiative-id> [extra instructions]` routes to `references/playbooks/retro.md`. It collects historical non-blocking findings from completed initiative tickets, checks current code, and reports validity, severity, evidence, and fix options without changing workflow or tracker state. Extra instructions guide analysis only. A `/guided-goal` request to use the worktree goal skill loads that playbook directly, with the named selectors, without generating another prompt. Its recovery rules live in `references/goal-recovery.md`.
 
 ## On match
 
@@ -121,6 +121,12 @@ Known failure modes live in the `worktree` skill’s `references/troubleshooting
 - `blocker-cycle.md`
 
 For `unknown-muxer` or `unknown-agent`, see the `muxer-subagents` skill’s `references/troubleshooting/muxer-or-agent-undetected.md` file.
+
+## Finding workflows
+
+Use `fix <ticket-id>` for blocking findings or explicitly requested non-blocking findings from the current SUCCESS or FAILURE review. Follow `references/playbooks/fix.md` for source-bound selection, approval, and recovery gates. A source change requires fresh review.
+
+Use `retro <initiative-id> [extra instructions]` to recheck historical non-blocking findings from completed initiative tickets. Follow [the retrospective guide](how-to-retro.md) and `references/playbooks/retro.md`. Retro reports evidence and fix options; it does not authorize edits or ticket changes.
 
 ## Phase policy inspection
 
