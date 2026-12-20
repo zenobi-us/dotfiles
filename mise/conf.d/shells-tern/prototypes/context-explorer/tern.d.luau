@@ -12,11 +12,271 @@
 -- callbacks wait for the pause to end. Window halves hear `tern.on("budget")` as hooks pause and
 -- resume. A native call that never returns hangs its thread: in the window half, the window.
 
+--- API supplied to a pure pane UI program. Keys are per instance; "" is its mount root.
+--- All callbacks are discrete, not animation/scroll callbacks. A browser receives the same
+--- native operations from a connection-private UI VM. No I/O, clock or process APIs exist;
+--- `require(name)` loads only its `[ui.<name>]` entry's `modules` (by file stem, once per instance;
+--- a cycle or a failing module faults only this instance) and `tern.i18n.t(key, args)` reads only
+--- the entry's own `locales`, else the package's `ui.*` messages.
+export type PaneUI = {
+	el: (key:string, parent:string, tag:string)->(),
+	text: (key:string,value:string)->(),
+	attr: (key:string,name:string,value:string)->(),
+	classes: (key:string,classes:string)->(),
+	field: (key:string,value:string)->(),
+	--- Coalesce input notifications; editing, composition and undo always remain local.
+	debounce: (key:string,milliseconds:number)->(),
+	--- Forward a native event as `event(ui, ev)`. `contextmenu` is a secondary press (⌃-click, a
+	--- touch long press) and claims it; `keydown`/`keyup` observe without claiming and never fire
+	--- while an IME composes; `wheel` and `scroll` arrive once as a burst starts and once as it
+	--- settles. `pointermove` arrives at most once a frame per pointer, folding the moves between
+	--- (`ev.coalesced` counts them), never while the node is hidden; a `pointerup` (bound anywhere or
+	--- not) delivers the pending move first, a `pointercancel` drops it. Over a `canvas`, pointer and
+	--- wheel events carry the hit region under the pointer as `value`.
+	bind: (key:string,event:"click"|"dblclick"|"contextmenu"|"pointerdown"|"pointerup"|"pointermove"
+		|"pointercancel"|"pointerenter"|"pointerleave"|"wheel"|"scroll"|"focus"|"blur"|"focusin"
+		|"focusout"|"keydown"|"keyup"|"input"|"submit"|"drop"|"dismiss")->(),
+	--- Claim a keymap chord (`"escape"`, `"shift+down"`, `"cmd+a"`) while focus is inside the node; it
+	--- arrives as `{ev="shortcut", value=action}`. In a text field only chords that do not edit
+	--- (escape, up/down, page up/down, an input's enter, ⌘/⌃ chords) are taken; Tab is never
+	--- claimable. An empty or missing action releases the chord. A `label` (at most 128 bytes, in the
+	--- user's language) also lists the action, with its keys, in the command palette and the
+	--- keyboard settings, under `category` (at most 64 bytes; the plugin's name when missing), only
+	--- while focus is inside the node and no inner node claims the chord; choosing it there sends the
+	--- same event. Nothing is claimed outside that scope.
+	shortcut: (key:string,chord:string,action:string?,opts:{label:string?,category:string?}?)->(),
+	--- Move focus to the node, only when focus is already inside this instance or nowhere.
+	focus: (key:string)->(),
+	--- A host-drawn menu below the node, or at viewport `x`/`y` (a context menu at `ev.clientX`/`clientY`).
+	--- Rows are `{id, label, keys?, disabled?, destructive?}` or `"-"`; at most 64. The first enabled row
+	--- (or `select`) takes focus; ↑↓ Home End move, Return chooses, Escape or a click outside cancels. The
+	--- answer is one `{ev="menu", key=key, value=id}`, `value` `""` when cancelled. One popup at a time.
+	menu: (key:string,rows:{{id:string,label:string,keys:string?,disabled:boolean?,destructive:boolean?} | string},
+		opts:{x:number?,y:number?,select:string?}?)->(),
+	--- A host-drawn modal alert; answers `{ev="confirm", key=key, value="confirm"|"cancel"}` once. `default`
+	--- picks the button focused first and answering Return (`"confirm"` unless `"cancel"`); Escape cancels.
+	confirm: (key:string,opts:{title:string,message:string?,confirm:string,cancel:string?,
+		destructive:boolean?,default:("confirm"|"cancel")?})->(),
+	--- Layout motion: `flip` ms (spring, `bounce` in (-1, 1)) animates later moves and resizes;
+	--- `exit` ms fades the node out when it is removed. Zero turns either off; at most 2000.
+	motion: (key:string,opts:{flip:number?,bounce:number?,exit:number?}?)->(),
+	--- Call `fn(ui)` once after `ms` (`every`: repeatedly, at least 16 ms apart); with `owner`, the
+	--- timer ends when that node is removed. All end with the instance. At most 64 pending.
+	after: (ms:number,fn:(ui:PaneUI)->(),owner:string?)->number,
+	every: (ms:number,fn:(ui:PaneUI)->(),owner:string?)->number,
+	cancel: (id:number)->(),
+	--- Route a user event to the pane's service. Rendering must not feed its own model updates.
+	send: (key:string,event:string,value:string)->(),
+	remove: (key:string)->(),
+	insert: (key:string,parent:string,before:string?)->(),
+	unset: (key:string,name:string)->(),
+	svg: (key:string,markup:string)->(),
+	scroll: (key:string,left:number,top:number)->(),
+	--- Keep a scroll container at its end as content grows (`on` defaults to true). Scrolling back
+	--- from the end lets go and leaves the user's place alone; reaching the end again resumes. Each
+	--- change arrives once as `{ev="follow", value="1"}` (pinned) or `"0"` (scrolled back).
+	follow: (key:string,on:boolean?)->(),
+	--- Scroll the containers between the node and this instance's root so it shows; those outside
+	--- the instance stay put.
+	scroll_into_view: (key:string,align:("nearest"|"start"|"center"|"end")?)->(),
+	--- Present the node in a top-layer tier. `trap`: "modal" keeps pointer, focus and Tab inside,
+	--- "stage" covers only the stage, "none" traps nothing (default by tier). `focus` is a key inside
+	--- the layer focused on open; focus returns to the opener when it closes.
+	layer: (key:string,tier:"modal"|"sheet"|"menu"|"popover"|"tooltip"|"hidden",
+		opts:{trap:("modal"|"stage"|"none")?,focus:string?}?)->(),
+	--- Place a layer next to `target` (an instance key): `side` "below"|"above"|"left"|"right" (flips to fit), `gap`
+	--- and `margin` px, `sizing` "fit"|"fixed"|"centered"|"menu", a focal `point` {x,y} or `rect`
+	--- {x,y,w,h} in the target's box, an `offset` {x,y}, and light `dismiss` (default true).
+	anchor: (key:string,target:string,opts:{side:string?,gap:number?,margin:number?,sizing:string?,
+		point:{number}?,rect:{number}?,offset:{number}?,dismiss:boolean?}?)->(),
+	fragment: (key:string)->(),
+	--- Bind a divider between three distinct direct children: `first` and `second` panes around
+	--- `grip`, side by side or stacked (`column`), the first taking `basisPoints`/10000. Dragging the
+	--- grip reports `{ev="resize", value=fraction}` on release; restating the basis it started from
+	--- moves it back. Changing the slots or axis needs a remount (remove and recreate the node).
+	split: (key:string,first:string,grip:string,second:string,basisPoints:number,column:boolean)->(),
+	--- A press arms (not one in a text field inside the node); past `threshold` px (default 4) along
+	--- `axis` the node drags (class `dragging`, `--drag-x`/`--drag-y` offsets), its click is
+	--- cancelled and no text gets selected. Release over a `drop`-bound zone of this instance sends
+	--- that zone `drop` with value `payload.."\t"..index.."\t"..beforeKey` (index among its keyed
+	--- children, or the dataset index in a virtual list; beforeKey "" = end). A zone with a
+	--- `data-drop-accept` attribute takes only payloads starting with one of its space-separated
+	--- prefixes. Slots run left to right for `x`, top to bottom for `y`, and for `both` as the
+	--- node's siblings sit. The zone shows `drop-over`, the slot's next child `drop-before` (or the
+	--- zone `drop-end`), and the scroller under the pointer autoscrolls near its edges. Escape cancels.
+	drag: (key:string,payload:string,opts:{threshold:number?,axis:("both"|"x"|"y")?}?)->(),
+	--- Swipe actions by direction; only directions with an action are claimed, so taps and scrolling
+	--- elsewhere stay normal. The node follows natively (`swiping`, `swipe-<dir>`, `swipe-armed`,
+	--- `swipe-open`; `--swipe-x`/`--swipe-y` px, `--swipe-progress` 0..1). A release past `commit`
+	--- (fraction of the node, default 0.35) sends `swipe` "commit <dir> <action>"; past half a
+	--- `reveal` width it rests open ("open <dir>") until a tap, a press elsewhere, a scroll or a drag
+	--- back closes it ("close <dir>"); otherwise "cancel <dir>". "begin <dir>" starts each swipe.
+	--- `open = false` closes an open reveal without an event; no actions removes the binding.
+	swipe: (key:string,opts:{left:string?,right:string?,up:string?,down:string?,
+		reveal:{left:number?,right:number?,up:number?,down:number?}?,commit:number?,open:boolean?}?)->(),
+	--- Bind a virtual list (or a grid of `columns`) on an empty element to a capability view.
+	--- Only rows around the viewport exist: each is a node keyed `key.."#"..rowKey` that
+	--- `row(ui, list, row, rowKey, record, index)` fills when it enters or its stamp changes, and
+	--- `retire(ui, list, row, rowKey)` hears leave. A nil view unbinds.
+	vlist: (key:string,view:CapView?,rowHeight:number)->(),
+	vgrid: (key:string,view:CapView?,rowHeight:number,columns:number)->(),
+	--- Scroll item `index` (0-based) of a bound list into view.
+	reveal: (key:string,index:number,align:("nearest"|"start"|"center"|"end")?)->(),
+	--- Show a host glyph by name (`"chev-r"`, Tern's `"tile-zsh"`); an unknown name faults.
+	icon: (key:string,name:string)->(),
+	--- Retained drawing in the node's box, painted natively and hit-tested: items in paint order,
+	--- `{"rect",x,y,w,h,fill=,stroke=,width=,radius=,hit=}`, `{"path",svgPathData,fill=,stroke=,width=,hit=}`,
+	--- `{"text",x,baselineY,text,size=,weight=,ink=,hit=}`, `{"image",x,y,w,h,token,radius=,hit=}`
+	--- (an image granted to this instance: the UI entry's declared `images` by file stem; any other
+	--- token faults, nothing is ever fetched),
+	--- `{"clip",x,y,w,h,items,radius=}` and `{"transform",{a,b,c,d,e,f},items}` (`x' = a·x + c·y + e`,
+	--- `y' = b·x + d·y + f`, invertible), nesting at most 8 deep; inks are theme tokens (`"--accent"`),
+	--- `"currentColor"` or `#hex`. Hits map through every clip and transform around an item. A click
+	--- on a named `hit` region sends `hit` with its name; the region under the pointer sends `hover`
+	--- as it changes (`""` over none), coalesced like `pointermove`, and shows as `data-hit` for CSS.
+	canvas: (key:string,items:{{any}})->(),
+	--- A native discrete slider on an empty node: `steps` are each step's text, low to high (1–1001,
+	--- each and `label` at most 128 bytes), `value` the 0-based step shown. It takes the pointer (press,
+	--- drag) and ←/→ Home End natively, is named by `label` and silent while `disabled`. Each step it
+	--- moves to arrives as `{ev="step", value=index}`, the step a press, drag or key ended on as
+	--- `{ev="change", value=index}`; restating its old step after the user moved it moves it back.
+	--- Later calls update it in place; a node stays a slider until it is removed. `values` (one
+	--- number per step, as text) make the track report that numeric range instead of step indices.
+	slider: (key:string,opts:{label:string?,steps:{string},value:number?,disabled:boolean?,values:{string}?})->(),
+	--- Native embeds accept only a token granted by the window for this pane instance,
+	--- never a numeric NodeId or a token issued to another pane.
+	embed: (key:string,kind:"vector"|"diagram"|"math"|"native",source:string)->(),
+	--- Capabilities the host granted this instance, by name: those of its entry's `capabilities`
+	--- the user approved (Settings › Plugins), leased to this mount on its own connection and
+	--- revoked when it unmounts, reloads or its connection or approval changes. `git`, `files`,
+	--- `db`, `session`, `settings`, `procs` and `board` read; `<name>.write` (`board`, `files`, `git`,
+	--- `settings`) and `clipboard` act only inside a click, key press or submit's `event` hook.
+	cap: {
+		--- A host-owned view of a dataset (sort, filter… per capability).
+		open: (name:string,params:any?)->CapView,
+		close: (view:CapView)->(),
+		--- A pure read, answered now.
+		request: (name:string,op:string,args:any?)->any,
+		--- An effect; the answer arrives as `reply(ui, ticket, ok, value)`.
+		call: (name:string,op:string,args:any?)->number,
+		--- `changed(ui, view|name, revision)` after each published change; returns the revision.
+		subscribe: (target:CapView|string)->number,
+		unsubscribe: (target:CapView|string)->(),
+	},
+}
+
+--- Opaque handle to a host view; only this instance can use it.
+export type CapView = {
+	len: (self:CapView)->number,
+	revision: (self:CapView)->number,
+	--- Current 0-based index of a row key.
+	index: (self:CapView,key:number)->number?,
+}
+
+--- `open` parameters of the window's `procs` capability (granted to window plugins and to pane UIs
+--- whose manifest lists `procs`). Without `pane`, a standalone read-only view of `host`'s processes
+--- (this machine's by default), sorted (`"cpu"` descending by default), folded and filtered as asked;
+--- the window's one sampler of that machine runs while a handle is held and in sight, and stops once
+--- the last handle is closed. With `pane`, that task-manager block's rows in its own arrangement.
+--- `request("procs", "frame", {pane=})` reads the block's meters and selection. It has no calls.
+export type ProcsOpen = {
+	host: number?,
+	pane: number?,
+	sort: ("name" | "pid" | "user" | "cpu" | "memory" | "gpu" | "threads" | "disk")?,
+	descending: boolean?,
+	tree: boolean?,
+	filter: string?,
+}
+
+--- A row record of a `procs` view, keyed by `pid`. Amounts are display text; `bars` are the CPU and
+--- memory bars in whole percent; `icon` is a host glyph name for `ui.icon`.
+export type ProcsRecord = {
+	pid: number, icon: string, name: string, args: string, user: string,
+	cpu: string, memory: string, gpu: string, threads: string, disk: string, bars: {number},
+	depth: number, kids: boolean, shut: boolean, helpers: string, context: boolean,
+	on: boolean, cur: boolean, own: boolean, state: "run" | "stop" | "zombie" | "rest",
+}
+
+--- Optional `nativeLeaves` field of a service model, keyed by instance-local lease tokens.
+--- Inline content is literal. A resource descriptor never identifies the source.
+export type NativeLeaf = { kind: "code", text: string, lang: string? }
+	| { kind: "diff" | "markdown", text: string }
+	| { kind: "terminal" | "web" }
+export type NativeLeaves = { [string]: NativeLeaf }
+
+--- A bound event as a pane program and its service hear it.
+export type PaneEvent = {
+	--- The node the binding is on.
+	key: string,
+	--- The bound event, `"shortcut"`, `"menu"`, `"confirm"`, or the name a `send` chose.
+	ev: string,
+	--- A field's text, the DOM key name (`"ArrowUp"`, `"Escape"`, `"a"`, `" "`), a shortcut's action,
+	--- dropped text or a sent value.
+	value: string,
+	--- The innermost keyed node under the pointer or focus (`key` itself otherwise).
+	target: string,
+	shift: boolean,
+	alt: boolean,
+	--- ⌘ on a Mac, Ctrl elsewhere.
+	primary: boolean,
+	--- ⌃ on a Mac, Super elsewhere.
+	secondary: boolean,
+	button: ("primary" | "secondary" | "middle")?,
+	clicks: number,
+	--- CSS px from the bound node's corner.
+	x: number,
+	y: number,
+	--- Viewport CSS px, to place a layer at the pointer.
+	clientX: number,
+	clientY: number,
+	--- Wheel delta, or a scroll's offset.
+	dx: number,
+	dy: number,
+	--- `scroll`: the offset (as `dx`/`dy`), the visible box and the scrolled content, in CSS px;
+	--- `scrollHeight - clientHeight - scrollTop` is what is left below.
+	scrollLeft: number?,
+	scrollTop: number?,
+	clientWidth: number?,
+	clientHeight: number?,
+	scrollWidth: number?,
+	scrollHeight: number?,
+	--- A text field's selection, as byte offsets.
+	anchor: number?,
+	caret: number?,
+	--- Pointer events: which contact (stable while it lasts; 1 for the mouse), its device, whether it
+	--- is the primary one of its kind, pressure 0–1, the moves folded into a `pointermove`, and the
+	--- event's document time in ms.
+	pointerId: number?,
+	pointerType: ("mouse" | "pen" | "touch")?,
+	isPrimary: boolean?,
+	pressure: number?,
+	coalesced: number?,
+	time: number?,
+	--- Service only: the window key of the sender, when the daemon knows it.
+	window: string?,
+}
+
+export type PaneProgram<M> = {
+	mount:(ui:PaneUI,model:M)->(),
+	update:((ui:PaneUI,model:M)->())?,
+	--- Without it, every bound event goes to the service unchanged.
+	event:((ui:PaneUI,ev:PaneEvent)->())?,
+	unmount:((ui:PaneUI)->())?,
+	--- Fill a virtual list row that entered the window or changed.
+	row:((ui:PaneUI,list:string,row:string,key:number,record:any,index:number)->())?,
+	--- A row left its list's window; its node and keys are gone.
+	retire:((ui:PaneUI,list:string,row:string,key:number)->())?,
+	--- A subscribed view or capability published a new revision.
+	changed:((ui:PaneUI,target:CapView|string,revision:number)->())?,
+	--- The answer to `ui.cap.call`.
+	reply:((ui:PaneUI,ticket:number,ok:boolean,value:any)->())?,
+}
+
 --- `"host"` in `host.luau` (daemon side), `"window"` in `window.luau` (UI side).
 export type Context = "host" | "window"
 
 --- Level of a toast in Tern's windows.
-export type ToastLevel = "success" | "info" | "error"
+export type ToastLevel = "success" | "info" | "warning" | "error"
 
 --- Where a file or block opens relative to the focused pane. `"over"` takes the focused (or
 --- target) pane's slot, parking that pane until the new block closes, then puts it back there.
@@ -273,7 +533,7 @@ export type Col = {
 	grow: number?,
 	--- Where cells that don't fit are cut (default `"end"`).
 	truncate: Truncate?,
-	--- Cells in the mono face, for machine strings (ids, hashes, sizes) in a sans surface.
+	--- Cells as identifiers, for machine strings (ids, hashes, sizes): tabular figures in the region's face.
 	mono: boolean?,
 }
 
@@ -366,10 +626,11 @@ export type TableOpts = {
 	empty: Spans?,
 }
 
---- Options of `tern.ui.md`: how its code blocks run and show their heads.
+--- Options of `tern.ui.md`: where its relative paths start, how its code blocks run and show their heads.
 export type MdOpts = {
-	--- The folder a shell code block's Run runs in: `~` the home, a relative path under the pane's folder
-	--- (default the pane's). Run reports a path that is no folder.
+	--- The text's folder (default the pane's): relative images, path links and path spans resolve against it,
+	--- and a shell code block's Run runs in it. `~` is the home, a relative path is under the pane's folder.
+	--- Run reports a path that is no folder.
 	cwd: string?,
 	--- `false`: shell code blocks offer no Run (for text the plugin does not trust).
 	run: boolean?,
@@ -507,10 +768,12 @@ export type Columns = {
 }
 
 --- An event from a node of a block or lens view (`{ev = "action", act = …, …}`). Blocks get only
---- action/select/activate/change/toggle/focus/edit/undo, and `send` (`id`, `text`: a prompt Tern submits into editor
+--- action/select/activate/change/toggle/focus/edit/undo/scroll, and `send` (`id`, `text`: a prompt Tern submits into editor
 --- `id`) once they list the "send" feature; lens events are not filtered. An action name containing
 --- `=` is split into `act` and `value`; `mods` lists `shift`/`ctrl`/`alt`/`meta`, present only when a modifier was
---- held. `change` comes from a clicked `tern.ui.el` checkbox/radio (`id`, `name`, `value`, `checked`). A drag in a
+--- held. `change` comes from a clicked `tern.ui.el` checkbox/radio (`id`, `name`, `value`, `checked`)
+--- or a native text field (`id`, `value`, `caret`, `anchor` as byte offsets). `scroll` comes from a `scroll` node with
+--- `report = true` once its view rests: `value = {top, left, view = {w, h}, content = {w, h}}` in CSS px. A drag in a
 --- `drag` container or onto a `drop` node arrives as one `action` on the release (see `Node.p`).
 export type UiEvent = {
 	--- Event name.
@@ -571,7 +834,11 @@ export type BlockDef<S> = {
 	--- Creates the state from the launch `args` and the last `save` result (nil when new).
 	init: (cx: BlockCx, args: { string }, saved: any) -> S,
 	--- The view of `state`; Tern diffs it against the last one and sends the changes.
-	view: (state: S, cx: BlockCx) -> BlockView,
+	view: ((state: S, cx: BlockCx) -> BlockView)?,
+	--- Service model consumed by the restricted pane UI (required instead of `view` with manifest `ui`).
+	model: ((state: S, cx: BlockCx) -> any)?,
+	--- Stop pane-owned work before close, exit or package reload.
+	unmount: ((state: S, cx: BlockCx) -> ())?,
 	--- The pane title for `state`.
 	title: ((state: S) -> string?)?,
 	--- Handles a key press. Return exactly `false` when the key changed nothing (no render, no save); any other
@@ -592,8 +859,9 @@ export type BlockDef<S> = {
 	--- agent: it wears the Agent chip, and the Agents widget, `cx.agents` and Carly reach it.
 	chat: boolean?,
 	--- The face of the block's surface (the `o` `font`): "sans" sets people's text (labels, heads, kv, lists, tables)
-	--- in the UI face on 18px lines while machine strings (`mono`/`code`/`num`/`path`/`key` spans) and kinds (code,
-	--- diff, editor, json, …) stay mono; "mono" (the default) keeps the terminal's face throughout.
+	--- in the UI face on 18px lines, `mono`/`num`/`path`/`key` spans included (`mono` and `num` with tabular figures),
+	--- while `code` spans and kinds (code, diff, editor, json, …) stay mono; "mono" (the default) keeps the terminal's
+	--- face throughout.
 	font: ("sans" | "mono")?,
 	--- Called when the pane resizes to `cols` × `rows` cells, then the block renders and saves; without it the block
 	--- still re-renders (no save), with `cx.cols`/`cx.rows` updated.
@@ -1123,7 +1391,7 @@ declare extern type SettingsCx with
 	function list(self, prefix: string?): {[string]: any}
 	--- Describes type, enum spellings, clamp range, default and existing preference documentation.
 	function describe(self, key: string): SettingDescription
-	--- Lists installed theme names; set theme_dark/theme_light to pin, nil to follow omp.
+	--- Lists installed theme ids; set theme_dark/theme_light to one to pin it (its dark or light look), nil to follow omp.
 	function themes(self): {string}
 	--- Lists the user's overrides (effective bindings are cx.actions:keys()).
 	function keybinds(self): {[string]: string | {string}}
@@ -1407,6 +1675,41 @@ export type WidgetActionEvent = {
 	act: string,
 	--- Host only: the key of the window it came from, when known.
 	window: string?,
+}
+
+--- A zero-based position as language servers count it: `character` counts UTF-16 code units.
+export type EditorPosition = { line: number, character: number }
+
+--- Window only: the pointer rests on a word in a native file editor (`tern.on("editor_hover", …)`), or the Hover
+--- command runs at the caret. Every plugin's handlers hear it; the first `ev:reply` fills the hover card, in place of
+--- the language server's. Answer later (after `tern.process.run`, a timer or a `cx` call) while the hover is current:
+--- it ends when the pointer leaves the word, the text changes or the pane closes.
+export type EditorHover = {
+	--- The file pane.
+	pane: number,
+	--- The file's host name.
+	host: string,
+	--- The file's path, absolute on its host.
+	path: string,
+	--- The file's `file://` URI.
+	uri: string,
+	--- Its language server language id (`"rust"`, `"swift"`), when Tern knows one.
+	language: string?,
+	--- The text version the position belongs to.
+	revision: number,
+	--- The byte offset under the pointer, from 0.
+	byte: number,
+	--- The word under the pointer (letters, digits and `_`).
+	word: string,
+	--- Where the pointer rests.
+	position: EditorPosition,
+	--- The word's start and end on its line.
+	range: { start: EditorPosition, ["end"]: EditorPosition },
+	--- The editor's whole text, unsaved changes included; nil once the text changed.
+	read: (self: EditorHover) -> string?,
+	--- Shows `markdown` in the hover card, anchored to the word; false when the hover ended, another reply came
+	--- first or `markdown` is blank.
+	reply: (self: EditorHover, markdown: string) -> boolean,
 }
 
 --- Window only: the Files pane as a `tern.files.button` handler sees it.
@@ -1713,7 +2016,8 @@ declare extern type BlockCx extends EffectCx with
 	function save(self): ()
 	--- Ends the block with exit `code`.
 	function exit(self, code: number): ()
-	--- Sends raw TSP frame ops.
+	--- Sends raw TSP frame ops. `{ "focus", id }` gives an `editor` or `input` the caret; `{ "focus", tern.json.null }`
+	--- (or a node of another kind) leaves no field focused and ends the user's typing: a touch keyboard goes down.
 	function frame(self, ops: { any }): ()
 	--- Stores `bytes` of type `mime` (`"image/png"`); returns the blob id for an `image` node's `blob` prop.
 	function blob(self, bytes: string, mime: string): string
@@ -2059,6 +2363,8 @@ declare extern type SessionCx with
 	function focused(self): number?
 	--- Pane id for `spec`: an id, `"@focused"`, a title or a program.
 	function resolve(self, spec: string): number?
+	--- Clears the pane's alert (its inbox entry and tab mark) without moving the focus; true when it had one.
+	function clear_alert(self, pane: number | string): boolean
 	--- Native and Ready plugin block types on this window's current host.
 	function block_types(self): { BlockTypeInfo }
 	--- Desktop: waits for the pane's shell command to finish (OSC 133), or the deadline; returns its output text.
@@ -2072,7 +2378,7 @@ declare extern type LayoutCx with
 	function new_tab(self, launch: Launch?, reveal: Reveal?): number?
 	--- Splits target; the default gives its tab's focus to the new pane without switching tabs.
 	function split(self, target: number, dir: Dir, launch: Launch?, reveal: Reveal?): number?
-	--- Focuses a pane in this window.
+	--- Focuses a pane in this window and clears its alert (inbox entry and tab mark).
 	function focus(self, pane: number): ()
 	--- Closes a pane through the raw session operation; no confirmation guard and no return.
 	function close(self, pane: number): ()
@@ -2159,10 +2465,35 @@ declare extern type NotebookCx with
 	function kernel_restart(self, nb: number): Awaitable<NotebookKernel>
 end
 
+--- Opaque host-owned view of a native capability (no pane, row or process ownership).
+declare extern type DatasetHandle with
+end
+export type DatasetRange = { from: number?, rows: number? }
+export type DatasetPage = { revision: number, len: number, rows: { { key: number, record: any } } }
+declare extern type CapabilityCx with
+	--- Host-authorize a read-only terminal or private web leaf in this plugin's running pane (a pane id)
+	--- or one of its own window mounts (a `tern.ui.mount` id). `token` names that replica's nativeLeaves
+	--- request. `source` is an existing pane on the recipient's connection, never a URL.
+	function embed(self, kind: "terminal" | "web", recipient: number | string, token: string, source: number): ()
+	--- Every method below reaches only the names in plugin.toml `capabilities` that the user approved
+	--- for the window entry (Settings › Plugins); declaring one grants nothing.
+	--- A view in the capability's own order for `params` (sort, filter…), independent of any pane.
+	function open(self, name: string, params: any?): DatasetHandle
+	--- One-based pages of 1..128 rows (default 25).
+	function pull(self, view: DatasetHandle, range: DatasetRange?): DatasetPage
+	--- A pure read, answered now.
+	function request(self, name: string, op: string, args: any?): any
+	--- An effect the capability may confirm with the user first.
+	function call(self, name: string, op: string, args: any?): Awaitable<any>
+	--- The next revision after `revision`; pauses while the window is hidden, rejects on revocation or VM teardown.
+	function subscribe(self, target: DatasetHandle | string, revision: number): Awaitable<number>
+end
+
 --- Window only: the `cx` of window handlers, valid only during the call.
 --- Plugins and Carly share ordinary window capabilities, reveal defaults and raw closes.
 --- Argument validation, target lookup and operation errors still apply.
 declare extern type WindowCx with
+	cap: CapabilityCx
 	--- Panes and tabs.
 	session: SessionCx
 	--- Named sessions across attached machines.
@@ -2219,6 +2550,12 @@ declare extern type WindowCx with
 	function prompt(self, opts: PromptOptions?): Awaitable<string?>
 	--- Shows a toast; `sub` is a secondary line.
 	function toast(self, level: ToastLevel, text: string, sub: string?): ()
+	--- Plugins only: posts a system notification under Tern's name while Tern is not the active app; true when it
+	--- posted, false while Tern is active (toast instead). A click brings Tern forward on `pane` and delivers
+	--- `notification_action` (NotificationActionEvent) to this plugin.
+	function notify(self, opts: NotifyOptions): boolean
+	--- Plugins only: takes back this plugin's notification `id` (default `""`), shown or not.
+	function remove_notification(self, id: string?): ()
 	--- Copies `text` to the clipboard.
 	function copy(self, text: string): ()
 	--- This window's key, as `tern … --window KEY` takes it and `tern inspect` lists it (`""` for the first
@@ -2239,6 +2576,28 @@ export type PickItem = {
 	--- Shows a check: the current choice.
 	current: boolean?,
 	[string]: any,
+}
+
+--- Window only: what `cx:notify` posts.
+export type NotifyOptions = {
+	--- The bold first line (required).
+	title: string,
+	--- The text below it.
+	body: string?,
+	--- The plugin's own id for it (default `""`): a newer one with the same id replaces it.
+	id: string?,
+	--- `false` posts it without a sound.
+	sound: boolean?,
+	--- A block (usually one of this plugin's) a click brings Tern forward on.
+	pane: number?,
+}
+
+--- Window only: a click on one of this plugin's notifications (`tern.on("notification_action", …)`).
+export type NotificationActionEvent = {
+	--- The `id` it was posted with (`""` without one).
+	id: string,
+	--- The block Tern came forward on; nil when it named none or the block closed.
+	pane: number?,
 }
 
 --- Window only: what `cx:pick` asks.
@@ -2333,6 +2692,45 @@ export type ExportSpec = {
 }
 
 declare tern: {
+	--- Pure pane UI only. These helpers render keyed native markup and do not reach the service.
+	kit: {
+		badge:(PaneUI,string,string,string,string?)->string,
+		button:(PaneUI,string,string,string,string?)->string,
+		toggle:(PaneUI,string,string,string,boolean)->string,
+		card:(PaneUI,string,string,string,string?)->string,
+		empty:(PaneUI,string,string,string,string?)->string,
+		field:(PaneUI,string,string,string,string,boolean?)->string,
+		detail:(PaneUI,string,string,{name:string,facts:string,detail:string},{row:string,name:string,facts:string,detail:string})->(),
+		kv:(PaneUI,string,string,string,string)->string,
+		stat:(PaneUI,string,string,string,string,string?)->string,
+		tabs:(PaneUI,string,string,string,{{id:string,label:string}},string,{string}?)->{string},
+		breadcrumbs:(PaneUI,string,string,string,{{id:string,label:string}},{string}?)->{string},
+		picker:(PaneUI,string,string,string,{{id:string,label:string}},string,{string}?)->{string},
+		pref:(PaneUI,string,string,string,string?)->string,
+		chart:(PaneUI,string,string,string,{number})->string,
+		--- Keyed view helpers: `parent` is a node a view's pass declared; handlers get `(ui, …, ev)`.
+		on:(node:any,ev:string,handler:(ui:PaneUI,ev:PaneEvent,node:any)->())->(),
+		select:(parent:any,key:string|number,props:{[string]:any},
+			options:{{id:string,label:string,icon:string?,keys:string?,disabled:boolean?,destructive:boolean?} | string},
+			value:string?,pick:((ui:PaneUI,id:string,ev:PaneEvent)->())?,placeholder:string?)->any,
+		switch:(parent:any,key:string|number,props:{[string]:any},on:boolean,
+			change:((ui:PaneUI,on:boolean,ev:PaneEvent)->())?,label:string?,hint:string?)->any,
+		--- The native slider; `change` hears values in the model's units, never its own writes.
+		slider:(parent:any,key:string|number,props:{[string]:any},value:number?,
+			opts:{min:number?,max:number?,step:number?,label:string?,unit:string?,width:number?,height:number?}?,
+			change:((ui:PaneUI,value:number,ev:PaneEvent)->())?)->any,
+		tooltip:(parent:any,key:string|number,target:any,text:string,
+			opts:{side:string?,gap:number?,margin:number?,keys:{string}?,open:boolean?,class:string?,
+				hover:boolean?,delay:number?}?)->any,
+		table:(parent:any,key:string|number,props:{[string]:any},
+			columns:{{id:string,head:string?,align:("center"|"end")?,mono:boolean?,sortable:boolean?}},
+			rows:{{id:string,cells:{[any]:any}?,disabled:boolean?}},
+			opts:{selected:string?,selectable:boolean?,sort:{col:string,dir:("asc"|"desc")}?,empty:string?,
+				onSort:((ui:PaneUI,column:string,dir:"asc"|"desc",ev:PaneEvent)->())?,
+				onSelect:((ui:PaneUI,id:string,ev:PaneEvent)->())?,
+				onActivate:((ui:PaneUI,id:string,ev:PaneEvent)->())?,
+				cell:((cell:any,row:any,column:any,value:any)->())?}?)->any,
+	},
 	--- Window only: exports/context, durable scheduling and Carly canvas handlers.
 	carly: {
 		--- Registers/replaces an export; name matches [a-z][a-z0-9_]{0,23}, max 16.
@@ -2476,8 +2874,8 @@ declare tern: {
 		& ((url: string, cb: (result: FetchResult, cx: WindowCx?) -> ()) -> ())
 		& ((url: string, opts: FetchOptions?) -> Awaitable<FetchResult>),
 
-	--- View builders, the same ones Tern's built-in lenses use.
-	ui: {
+	--- View builders, the same ones Tern's built-in lenses use, and in a window entry its mounts (`UiMounts`).
+	ui: UiMounts & {
 		--- A span of `t` styled with the tokens `s`.
 		span: (t: string, s: string?) -> Span,
 		--- A span of `t` linking to `href`.
@@ -2592,12 +2990,15 @@ declare tern: {
 	--- for `focus`, `pane_created`, `pane_closed`, `tab_created`, `tab_closed`, `command_started`, `command_finished`, `cwd`,
 	--- `title`, `agent_finished`, `agent_state` (AgentStateEvent), `float_moved` (FloatMovedEvent), `session_ended`
 	--- (SessionEndedEvent), `budget` (BudgetEvent), `canvas_action(ev: CanvasAction, cx) -> boolean?` (truthy
-	--- consumes the owner's click), `canvas_resized` (CanvasResized; every owner handler runs) and
-	--- `widget_action(ev: WidgetActionEvent, cx) -> boolean?` (truthy takes the click; none toasts).
+	--- consumes the owner's click), `canvas_resized` (CanvasResized; every owner handler runs),
+	--- `widget_action(ev: WidgetActionEvent, cx) -> boolean?` (truthy takes the click; none toasts) and
+	--- `notification_action` (NotificationActionEvent; a click on one of this plugin's `cx:notify` notifications) and
+	--- `editor_hover(ev: EditorHover, cx)` (a file editor's pointer rests on a word; `ev:reply` fills its hover card).
 	--- `window_start` runs once per plugin per window. The `spawn` and `reopen` waits (50 ms) count from when the
 	--- request is queued.
 	on: ((name: "locale", fn: (ev: LocaleEvent, cx: WindowCx) -> ()) -> ())
 		& ((name: "locale", fn: (ev: LocaleEvent) -> ()) -> ())
+		& ((name: "editor_hover", fn: (ev: EditorHover, cx: WindowCx) -> ()) -> ())
 		& ((name: string, fn: (...any) -> ...any) -> ()),
 
 	--- Window only: adds a palette command, also bindable as action `plugin.<plugin>.<id>`.
@@ -2664,4 +3065,32 @@ declare tern: {
 	--- are `.sf-block[data-role='lens.plugin.<plugin>.<lens>']`. The web tab runs no window entry, so `tern.css`
 	--- sheets don't reach it; manifest `styles` do.
 	css: (name: string, source: string) -> (),
+}
+
+--- `tern.ui`'s window mounts: the plugin's `ui` bundle in a window slot or one of its own lens blocks, with no pane.
+export type UiMounts = {
+	--- Window only: mounts (or replaces) mount `id` (letters, digits, `_`, `-`). `slot` is `"sidebar.panel"`,
+	--- `"statusbar.widget"`, `"statusbar.popover"`, `"overlay.modal"`, `"context.menu"` or `"inline.lens"`; a lens mount
+	--- names `pane` and the plugin's `lens` id and takes that pane's newest block of it. Switching tabs never
+	--- hides a window mount. `event` hears what the bundle sends (`ui.send` or a bound event without its own
+	--- handler) as the event table a pane's service gets; `closed` hears why it went without `unmount`:
+	--- `"dismissed"` (Escape, a press outside a popover or menu), `"detached"` (its lens block closed) or `"failed"`
+	--- (with the error). A reload drops every mount. Raises for a pane slot or an entry the package lacks.
+	mount: (id: string, spec: UiMount) -> (),
+	--- Window only: hands mount `id`'s bundle a new model (its `update`); its nodes stay. Raises for an unknown id.
+	update: (id: string, model: any) -> (),
+	--- Window only: removes mount `id` without calling `closed`; false when there was none.
+	unmount: (id: string) -> boolean,
+}
+
+--- `tern.ui.mount`'s spec.
+export type UiMount = {
+	--- The `[ui.<name>]` entry to mount (`"main"` when absent).
+	ui: string?,
+	slot: "sidebar.panel" | "statusbar.widget" | "statusbar.popover" | "overlay.modal" | "context.menu" | "inline.lens",
+	model: any?,
+	pane: number?,
+	lens: string?,
+	event: ((ev: { key: string, ev: string, value: string, [string]: any }, cx: WindowCx) -> ())?,
+	closed: ((reason: "dismissed" | "detached" | "failed", error: string?, cx: WindowCx) -> ())?,
 }
