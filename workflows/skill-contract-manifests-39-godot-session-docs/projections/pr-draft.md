@@ -1,58 +1,75 @@
 ---
 schemaVersion: worktree-pr-draft/v1
 workflow_id: skill-contract-manifests-39-godot-session-docs
-receipt_id: start-result-b0736629-bc3f-4ada-9d6c-1ea8a896ef52
+receipt_id: start-result-f5089442-6c32-4a61-b2f4-eed50c514d2d
 source_commit: bac950b3660d2079c898d475f7fc43a6cf6a215c
 source_tree: 2cc2b89c786c0229e175bb51b66c5d156ebb92eb
 ---
 
 # Correct Godot session restoration documentation
 
-## Ticket and problem
+Purpose: Support independent review of the preserved documentation correction.
+Reader: The dispatcher and independent reviewer. Date: 2026-12-21. Attempt: 2.
+
+## Overview
+
+The existing implementation meets the approved documentation-only scope. This attempt changes no source file.
+The registered TypeScript hook does not restore preferences. The separate shell card supplies mode-only context.
+The guides explain launch permissions, silent output, discovery, renderer, C#, instructions, fallback, calibration, and native-host evidence limits.
+godot-mentor remains the sole preference JSON owner.
+
+## Source and complete changed scope
+
+Source commit: `bac950b3660d2079c898d475f7fc43a6cf6a215c`. Tree: `2cc2b89c786c0229e175bb51b66c5d156ebb92eb`.
+Original base: `324144cbaf74537eed6f19efe06dadb0f9b2eaf4`. The preserved source is clean.
+
+- **Project guide:** `mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/project/SKILL.md`.
+- **Mentor guide:** `mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-mentor/SKILL.md`.
+- **Marketplace version:** `mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json`. Only the developer version changes from `0.2.122` to `0.2.123`.
+- **Plugin version:** `mise/conf.d/devtools-agent/bundles/developer/.claude-plugin/plugin.json`. Only the version changes from `0.2.122` to `0.2.123`.
+
+The two version changes came from the original commit hooks. This attempt does not regenerate release metadata.
+Hooks, registration, permissions, preference code, contracts, and stored preferences remain unchanged. No personal preference data was inspected.
+
+## Current checks
+
+The new `implementation-0003-recovery` run uses a byte-identical copy of the configured harness. Prepare and run both exit 0.
+All 78 cases and 18 assertions pass at the exact source commit and tree.
+All 281 excluded source files match the original pre-edit inventory by SHA-256, bytes, and mode. Synthetic preferences also remain unchanged.
+The probe retains registered exit-126 permission failures and interpreter exit-0 silent output as expected behavior, not successful context injection.
+The configured and missing-runtime cases cover mentor, normal, legacy, missing, malformed, future-version, collision, and unreadable preferences.
+They also cover nested discovery, no project, instructions, refusal behavior, and four simulated output envelopes.
+Project and mentor contract validation and current/legacy definition resolution pass. Final scoped guidance was read through mq with OKF import.
+Native host consumption, PowerShell, Windows, and macOS remain unverified and unclaimed.
+
+## Attempt history
+
+The first worker created the preserved implementation. Its initial isolated probe failed because the installed Ajv dependency was absent.
+The configured final probe then passed after dependency preparation. The original failed probe and all original artifacts remain unchanged.
+The first result included that historical failure in its successful-result checks. Dispatch therefore rejected acceptance.
+`start-complete-0002` records the failed lifecycle closure, independently passing parent probes, and confirmed previous-worker shutdown.
+`start-0003` authorizes this fresh recovery. This result lists only checks actually run in this attempt.
+No historical failed check is recast as a current passing check.
+
+## Review, publication, and references
+
+No review or fix attempt exists. Latest reviewer verdict: none. Assigned remaining findings: none. Open questions: none within scope.
+The documentation mismatch is resolved in the preserved implementation. Runtime permission and card-root defects remain deliberately outside scope.
+The source is not merged or published by this phase. The canonical ticket remains claimed. Implementation does not complete the ticket.
+The dispatcher must independently validate this result, confirm worker shutdown, and accept the phase before a fresh review.
 
 Canonical ticket: `tracker/tickets/skill-contract-manifests-39-godot-session-docs.md`.
-The registered TypeScript hook was described as restoring mentor preferences and providing shell-only project features.
-The operator approved documentation correction only.
+Canonical supporting references are repository-root-relative:
 
-## Implementation
+- **Original start:** `workflows/skill-contract-manifests-39-godot-session-docs/events/start-0001.yaml`.
+- **Original result:** `workflows/skill-contract-manifests-39-godot-session-docs/events/start-result-b0736629-bc3f-4ada-9d6c-1ea8a896ef52.yaml`.
+- **Failed acceptance:** `workflows/skill-contract-manifests-39-godot-session-docs/events/start-complete-0002.yaml`.
+- **Recovery start:** `workflows/skill-contract-manifests-39-godot-session-docs/events/start-0003.yaml`.
+- **Recovery result:** `workflows/skill-contract-manifests-39-godot-session-docs/events/start-result-f5089442-6c32-4a61-b2f4-eed50c514d2d.yaml`.
+- **Prior failed probe:** `workflows/skill-contract-manifests-39-godot-session-docs/artifacts/evidence/implementation-0001/hook-probe.json`.
+- **Prior configured probe:** `workflows/skill-contract-manifests-39-godot-session-docs/artifacts/evidence/implementation-0001-configured/hook-probe.json`.
+- **Parent probe:** `workflows/skill-contract-manifests-39-godot-session-docs/artifacts/evidence/parent-validation-0002/hook-probe.json`.
+- **Current probe:** `workflows/skill-contract-manifests-39-godot-session-docs/artifacts/evidence/implementation-0003-recovery/hook-probe.json`.
+- **Current preservation:** `workflows/skill-contract-manifests-39-godot-session-docs/artifacts/evidence/implementation-0003-recovery/scope-check.json`.
+- **Worker model:** `workflows/skill-contract-manifests-39-godot-session-docs/artifacts/snapshots/worker-model-start-0003-f5089442-6c32-4a61-b2f4-eed50c514d2d.json`.
 
-Describe the registered TypeScript hook separately from the unchanged shell hook.
-State current permission, silent-card, fallback, calibration, instructions, and host-evidence limits.
-Keep godot-mentor as the sole preference JSON owner. Preserve its existing owner commands and preference-reader guidance.
-
-## Changed files
-
-- `mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/project/SKILL.md`
-- `mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-mentor/SKILL.md`
-
-## Validation
-
-Final 78-case isolated-HOME probe: all 18 assertions passed.
-Original pre-edit and final excluded inventories match for 281 paths, including hashes, bytes, and modes.
-All fixture preferences remain byte- and mode-identical. Registered permission failures and TypeScript silent output remain unchanged.
-Read-only project and mentor manifest validation and current/legacy resolution passed.
-Final scoped guidance was read with mq and compared with source and observations.
-The initial probe failed on the fresh checkout's missing declared Ajv installation; that failure remains retained. Existing dependencies were then installed without source changes.
-
-## Review history and findings
-
-No review attempt yet. Latest reviewer verdict: none.
-Resolved documentation mismatch: unsupported TypeScript restoration and shell-feature promises.
-Remaining findings: none assigned. Known runtime defects remain outside this ticket's approved scope.
-
-## Merge status and open questions
-
-Source committed as `bac950b3660d2079c898d475f7fc43a6cf6a215c`, tree `2cc2b89c786c0229e175bb51b66c5d156ebb92eb`. Not reviewed, merged, pushed, or ticket-completed.
-Open questions: none within the approved documentation-only scope.
-
-## Supporting references
-
-References below are repository-root-relative so the immutable snapshot and mutable projection share exact bytes.
-
-- `workflows/skill-contract-manifests-39-godot-session-docs/events/start-0001.yaml`
-- `workflows/skill-contract-manifests-39-godot-session-docs/events/start-result-b0736629-bc3f-4ada-9d6c-1ea8a896ef52.yaml`
-- `workflows/skill-contract-manifests-39-godot-session-docs/artifacts/evidence/implementation-0001-configured/verification-report.md`
-- `workflows/skill-contract-manifests-39-godot-session-docs/artifacts/evidence/implementation-0001-configured/hook-probe.json`
-- `workflows/skill-contract-manifests-39-godot-session-docs/artifacts/evidence/implementation-0001/hook-probe.json`
-- `workflows/skill-contract-manifests-39-godot-session-docs/artifacts/snapshots/launch-policy-start-0001.json`
-- `workflows/skill-contract-manifests-39-godot-session-docs/artifacts/snapshots/worker-model-start-0001-b0736629-bc3f-4ada-9d6c-1ea8a896ef52.json`
