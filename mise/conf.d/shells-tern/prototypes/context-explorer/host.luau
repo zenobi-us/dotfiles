@@ -2,11 +2,12 @@
 local ui = tern.ui
 local filter = require("./filter")
 local data = require("./data")
+local nextAction = require("./next-action")
 
 type Record = data.Record
 type Group = { id: string, title: string, kind: string, icon: string }
 type Row = { id: string, title: string, depth: number, icon: string, kind: string, record: Record?, branch: boolean }
-type State = { pane: number, closed: { [string]: boolean }, selected: string, query: string, cursor: number, searching: boolean, inspected: string?, drawerTab: "detail" | "related", metadataOpen: boolean, context: data.Context?, revealed: string?, resetScroll: boolean?, cols: number, rows: number, extent: number, records: { Record }, byKey: { [string]: Record }, loading: boolean, error: string?, database: string?, slug: string?, notice: string? }
+type State = { pane: number, closed: { [string]: boolean }, selected: string, query: string, cursor: number, searching: boolean, inspected: string?, drawerTab: "detail" | "related", metadataOpen: boolean, context: data.Context?, revealed: string?, resetScroll: boolean?, cols: number, rows: number, extent: number, records: { Record }, byKey: { [string]: Record }, loading: boolean, error: string?, database: string?, slug: string?, notice: string?, nextAction: nextAction.State }
 
 local groups: { Group } = {
 	{ id = "ideas", title = "Ideas", kind = "IDEA", icon = "lightbulb" },
@@ -75,20 +76,28 @@ local function snapExtent(extent: number): number
 	return if extent < 0.625 then 0.5 elseif extent < 0.825 then 0.75 else 0.9
 end
 
-local function selectRecord(state: State, record: Record?, selected: string)
+local function loadNextAction(state: State, record: Record, cx: BlockCx)
+	local cwd = if state.context then state.context.repositoryRoot else cx.cwd
+	if cwd then
+		nextAction.load(state.nextAction, record, cwd, function() cx:render() end)
+	end
+end
+
+local function selectRecord(state: State, record: Record?, selected: string, cx: BlockCx)
 	state.metadataOpen = false
 	if not state.inspected then state.extent = snapExtent(state.extent) end
 	local inspected = if record then record.key else nil
 	if state.inspected ~= inspected then state.drawerTab = "detail" end
 	state.selected, state.inspected = selected, inspected
+	if record then loadNextAction(state, record, cx) else nextAction.clear(state.nextAction) end
 	if record and record.preview == nil and not data.preview(state.pane, record.key) then
 		state.error = "Context database watcher is not running. Retry loading the context."
 	end
 end
 
-local function activate(state: State, row: Row)
+local function activate(state: State, row: Row, cx: BlockCx)
 	if row.record then
-		selectRecord(state, row.record, row.id)
+		selectRecord(state, row.record, row.id, cx)
 	else
 		state.selected = row.id
 		if row.branch then state.closed[row.id] = not state.closed[row.id] end
@@ -98,6 +107,7 @@ end
 local function updateQuery(state: State, query: string, cursor: number)
 	if state.query ~= query then
 		state.inspected = nil; state.resetScroll = true; state.revealed = nil
+		nextAction.clear(state.nextAction)
 		if query ~= "" then
 			for _, group in groups do state.closed[group.id] = nil end
 		end
@@ -130,7 +140,12 @@ local function startData(state: State, cx: BlockCx)
 		state.notice = if #snapshot.warnings > 0 then table.concat(snapshot.warnings, "\n") else nil
 		if state.inspected and not state.byKey[state.inspected] then state.inspected = nil end
 		updateQuery(state, state.query, state.cursor)
-		if state.inspected then data.preview(state.pane, state.inspected) end
+		if state.inspected then
+			data.preview(state.pane, state.inspected)
+			loadNextAction(state, state.byKey[state.inspected], cx)
+		else
+			nextAction.clear(state.nextAction)
+		end
 		cx:render()
 	end, function(message: string)
 		state.loading = false
@@ -253,7 +268,7 @@ local explorer: BlockDef<State> = {
 	font = "sans",
 	features = { "edit" :: "edit" },
 	init = function(cx, _args, _saved): State
-		local state: State = { pane = cx.pane, closed = {}, selected = "", query = "", cursor = 0, searching = true, drawerTab = "detail", metadataOpen = false, cols = cx.cols, rows = cx.rows, extent = 0.5, records = {}, byKey = {}, loading = true }
+		local state: State = { pane = cx.pane, closed = {}, selected = "", query = "", cursor = 0, searching = true, drawerTab = "detail", metadataOpen = false, cols = cx.cols, rows = cx.rows, extent = 0.5, records = {}, byKey = {}, loading = true, nextAction = nextAction.new() }
 		startData(state, cx)
 		return state
 	end,
@@ -387,6 +402,7 @@ local explorer: BlockDef<State> = {
 									node("text", "label", { text = "Path", role = "context.inspector-label" }),
 									node("text", "value", { text = record.path, wrap = "char", grow = 1, min = { w = 0 } }),
 								}),
+								nextAction.view(state.nextAction),
 							}),
 							node("tabs", "tabs", {
 								role = "context.inspector-tabs", active = state.drawerTab,
@@ -452,7 +468,7 @@ local explorer: BlockDef<State> = {
 				for _, group in groups do
 					if group.kind == record.kind then
 						state.closed[group.id] = false
-						selectRecord(state, record, group.id .. "/" .. record.key)
+						selectRecord(state, record, group.id .. "/" .. record.key, cx)
 						break
 					end
 				end
@@ -471,7 +487,7 @@ local explorer: BlockDef<State> = {
 			end
 		elseif ev.ev == "action" and ev.act == "choose" then
 			state.searching = false
-			for _, row in rows(state) do if row.id == ev.value then activate(state, row); break end end
+			for _, row in rows(state) do if row.id == ev.value then activate(state, row, cx); break end end
 		elseif ev.ev == "focus" and ev.id == "main.filter" then
 			state.inspected = nil
 			state.searching = true
@@ -484,6 +500,9 @@ local explorer: BlockDef<State> = {
 			updateQuery(state, "", 0)
 			state.inspected = nil
 			state.searching = true
+		elseif ev.ev == "action" and ev.act == "retry-next-action" then
+			local record = if state.inspected then state.byKey[state.inspected] else nil
+			if record then loadNextAction(state, record, cx) end
 		elseif ev.ev == "action" and ev.act == "reload-data" then
 			startData(state, cx)
 		elseif ev.ev == "action" and ev.act == "maximise-drawer" then
@@ -572,7 +591,7 @@ local explorer: BlockDef<State> = {
 		if key.name == "down" or key.name == "up" then
 			local row = visible[math.clamp(index + (if key.name == "down" then 1 else -1), 1, #visible)]
 			state.selected = row.id
-		elseif key.name == "enter" or key.name == "space" then activate(state, visible[index])
+		elseif key.name == "enter" or key.name == "space" then activate(state, visible[index], cx)
 		elseif key.name == "left" or key.name == "right" then
 			local row = visible[index]
 			if row.branch then state.closed[row.id] = key.name == "left" else return false end
