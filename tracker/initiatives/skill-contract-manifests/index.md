@@ -167,6 +167,8 @@ Git history availability does not prove that a definition or upgrade is safe. Th
 
 - [Correct Godot session restoration documentation](../../tickets/skill-contract-manifests-39-godot-session-docs.md)
 
+- [Declare the Pixelcore plan contract](../../tickets/skill-contract-manifests-40-pixelcore-plan.md)
+
 ## Comments
 
 The user confirmed the shared design and the acceptance boundaries before publication.

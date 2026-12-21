@@ -1,0 +1,26 @@
+---
+schemaVersion: tracker-ticket/v2
+id: skill-contract-manifests-40-pixelcore-plan
+title: Declare the Pixelcore plan contract
+type: task
+triage: ready-for-agent
+work_status: unclaimed
+blocked_by: []
+parent: skill-contract-manifests
+sequence: 40
+---
+
+## What to build
+
+Declare the persistent `plan.json` format in Pixelcore's `contracts.json`. Trace what `scripts/refkit.mjs` writes and what `assets/engine/world/blockout.js` accepts. Keep the definition with Pixelcore. Do not change existing plan files to fit the declaration.
+
+## Acceptance criteria
+
+- [ ] Identify the version written by the producer and each version supported by the reader. Document required fields and compatibility behavior in the owner definition.
+- [ ] Validate the manifest and resolve the definition through the installed `skill-contracts` commands. An empty manifest does not satisfy this ticket.
+- [ ] Produce a plan with the documented Pixelcore command and load it with the reader. Check supported and unsupported versions against the declared behavior. Verify that validation and resolution leave the plan bytes unchanged.
+- [ ] Document the commands and a working example for the [coverage closeout](skill-contract-manifests-18-manifest-coverage.md). Leave unrelated formats and installer behavior unchanged.
+
+## Comments
+
+Evidence: [coverage assessment](../../workflows/skill-contract-manifests-18-manifest-coverage/artifacts/evidence/eb30675a-3527-4ba1-ad58-20589fd4c298/assessment.json), `new_owner_request`.
