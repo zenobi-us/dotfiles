@@ -246,6 +246,22 @@ async function inspectFinish(context: SharedAgentContext, ticket: TicketRecord, 
     inspection.finishState = "published";
     const workspace = inspection.source;
     const removed = workspace.state === "missing" && !inspection.inventoryError && !inspection.worktrees.some(row => row.path === finish.workspacePath);
+    const sourceBranches = inspection.worktrees.filter(row => row.branch === finish.sourceBranch);
+    let sourceBranchCleaned = sourceBranches.length === 0;
+    if (!sourceBranchCleaned && sourceBranches.every(row => !row.path)
+      && finish.fields.source_branch_retained === true && finish.fields.source_branch_retained_commit === finish.sourceCommit
+      && typeof finish.fields.cleanup_policy_exception === "string" && finish.fields.cleanup_policy_exception.trim()
+      && typeof finish.fields.finish_authorization_ref === "string") {
+      const target = await resolveContextRecord(context, { kind: "workflow", id: finish.fields.workflow_id as string });
+      const authorization = await readPhaseArtifact(finish.fields, "finish_authorization_ref", target);
+      const source = record(authorization.source);
+      const retained = (await run(exec, "git", ["-C", context.repositoryRoot, "rev-parse", "--verify", "--end-of-options", `refs/heads/${finish.sourceBranch}^{commit}`])).trim();
+      sourceBranchCleaned = authorization.schemaVersion === "worktree-finish-authorization/v1"
+        && authorization.workflow_id === finish.fields.workflow_id && authorization.allow_source_removal === true
+        && typeof authorization.authorization === "string" && Boolean(authorization.authorization.trim())
+        && source.worktree === finish.workspacePath && source.branch === finish.sourceBranch && source.base_branch === finish.baseBranch
+        && source.commit === finish.sourceCommit && source.tree === finish.sourceTree && retained === finish.sourceCommit;
+    }
     let candidatesRemoved = true;
     if (strictReceipt(finish.fields)) {
       const candidates = chain.filter(receipt => receipt.fields.candidate_workspace != null || receipt.fields.candidate_branch != null);
@@ -258,11 +274,11 @@ async function inspectFinish(context: SharedAgentContext, ticket: TicketRecord, 
         catch (error) {
           if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
         }
-        candidatesRemoved &&= !inspection.worktrees.some(row => row.path === candidatePath || row.branch === candidateBranch || row.branch === finish.sourceBranch);
+        candidatesRemoved &&= !inspection.worktrees.some(row => row.path === candidatePath || row.branch === candidateBranch);
       }
     }
-    inspection.finishVerified = finish.status === "FINISHED" && finish.fields.pushed === true && finish.fields.ticket_completed === true && finish.fields.worktree_removed === true && finish.fields.workspace_closed === true && removed && candidatesRemoved && ["completed", "done", "closed", "resolved", "complete"].includes(ticket.status.trim().toLowerCase());
-    if (field("ticket_completed") === true && (!removed || !candidatesRemoved)) inspection.finishState = "cleanup_pending";
+    inspection.finishVerified = finish.status === "FINISHED" && finish.fields.pushed === true && finish.fields.ticket_completed === true && finish.fields.worktree_removed === true && finish.fields.workspace_closed === true && removed && sourceBranchCleaned && candidatesRemoved && ["completed", "done", "closed", "resolved", "complete"].includes(ticket.status.trim().toLowerCase());
+    if (field("ticket_completed") === true && (!removed || !sourceBranchCleaned || !candidatesRemoved)) inspection.finishState = "cleanup_pending";
     if (inspection.finishVerified) inspection.finishState = "finished";
   } catch (error) {
     inspection.finishError = message(error);

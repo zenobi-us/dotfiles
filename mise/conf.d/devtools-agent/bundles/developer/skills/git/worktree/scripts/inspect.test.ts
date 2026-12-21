@@ -466,6 +466,50 @@ test.each(["direct", "pull-request"] as const)("%s finish remains complete after
   expect(workflow.inspection?.finishVerified).toBe(false);
   expect(workflow.inspection?.finishIntegrated).toBe(true);
   await rm(join(root, "earlier-candidate"), { recursive: true });
+  let retainedPath: string | undefined;
+  const retainedInventory: Exec = async (command, args, cwd) => command === "wt"
+    ? {
+      code: 0, stdout: JSON.stringify({
+        schema: 2, items: [
+          { branch: "main", worktree: { path: repo } },
+          { branch: "feature/T-1", ...(retainedPath ? { worktree: { path: retainedPath } } : {}) },
+        ]
+      })
+    } : exec(command, args, cwd);
+  workflow = await loadTicketWorkflow(context, ticket, retainedInventory);
+  expect(workflow.inspection?.finishState).toBe("cleanup_pending");
+  expect(workflow.inspection?.finishVerified).toBe(false);
+  const finishRecord = JSON.parse(await readFile(join(repo, "workflows/T-1/events/finish.json"), "utf8"));
+  const authorizationRef = "workflows/T-1/artifacts/snapshots/finish-authorization.json";
+  const authorization = JSON.stringify({
+    schemaVersion: "worktree-finish-authorization/v1", workflow_id: "T-1", phase_start: "finish-start",
+    source: { worktree: common.worktree, branch: common.source_branch, base_branch: common.base_branch, commit: sourceCommit, tree: sourceTree },
+    repository_common_dir: join(repo, ".git"), allow_source_removal: true,
+    authorization: "The operator approves removal of the clean source worktree while preserving its branch.",
+  });
+  await put(join(repo, authorizationRef), authorization);
+  const retention = {
+    ...finishRecord, source_branch_retained: true, source_branch_retained_commit: sourceCommit,
+    cleanup_policy_exception: "Explicit operator approval retains the frozen source branch.",
+    finish_authorization_ref: authorizationRef,
+    inputs: [{ kind: "snapshot", ref: authorizationRef, sha256: createHash("sha256").update(authorization).digest("hex"), bytes: Buffer.byteLength(authorization), media_type: "application/json" }],
+  };
+  await put(join(repo, "workflows/T-1/events/finish.json"), JSON.stringify(retention));
+  workflow = await loadTicketWorkflow(context, ticket, retainedInventory);
+  expect(workflow.inspection?.finishVerified).toBe(true);
+  expect(recoveryDecision(ticket, { tickets: [ticket] }, workflow).mode).toBe("complete");
+  await git("update-ref", "refs/heads/feature/T-1", plan.base_before);
+  workflow = await loadTicketWorkflow(context, ticket, retainedInventory);
+  expect(workflow.inspection?.finishVerified).toBe(false);
+  await git("update-ref", "refs/heads/feature/T-1", sourceCommit);
+  retainedPath = join(root, "another-source-checkout");
+  workflow = await loadTicketWorkflow(context, ticket, retainedInventory);
+  expect(workflow.inspection?.finishVerified).toBe(false);
+  retainedPath = undefined;
+  await put(join(repo, "workflows/T-1/events/finish.json"), JSON.stringify({ ...retention, finish_authorization_ref: undefined }));
+  workflow = await loadTicketWorkflow(context, ticket, retainedInventory);
+  expect(workflow.inspection?.finishVerified).toBe(false);
+  await put(join(repo, "workflows/T-1/events/finish.json"), JSON.stringify(retention));
   const other = join(root, "remote-writer");
   await run("git", ["clone", "--quiet", remote, other]);
   await run("git", ["-C", other, "config", "user.name", "Other"]);
