@@ -1,0 +1,27 @@
+[
+  {
+    "argv": [
+      "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+      "validate",
+      "--skill",
+      "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/project"
+    ]
+  },
+  {
+    "argv": [
+      "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+      "validate",
+      "--skill",
+      "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-mentor"
+    ]
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-39-godot-session-docs/artifacts/evidence/finish-0007/candidate-fixture-v2.mjs"
+    ]
+  }
+]

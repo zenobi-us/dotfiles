@@ -1,7 +1,7 @@
 ---
 schemaVersion: worktree-pr-draft/v1
 workflow_id: skill-contract-manifests-39-godot-session-docs
-receipt_id: review-complete-0006
+receipt_id: finish-worktree_removed-0007
 source_commit: bac950b3660d2079c898d475f7fc43a6cf6a215c
 source_tree: 2cc2b89c786c0229e175bb51b66c5d156ebb92eb
 ---
@@ -91,3 +91,25 @@ S1 recommends splitting the mentor session-hook paragraph. No source change is a
 [Parent acceptance](../events/review-complete-0006.yaml) records independent validation and confirmed reviewer shutdown.
 The parent passed all 78 isolated cases, 18 assertions, both owner contract checks, and the original excluded-file preservation check.
 The source worktree remains unchanged. The canonical ticket records the verdict and review link; integration and completion remain pending.
+
+
+## Finish: verified publication and cleanup
+
+[The finish checkpoint](../events/finish-worktree_removed-0007.yaml) records the current publication and cleanup boundary.
+The squash integration is `e615122723dee7818cd86922b86d9062336a7927`. Its parent is `a11079bf432c179b3bc327ff76b0e96e4508e0a0`.
+The integration tree is `ff0fbe859a79d24720adf0e98f844743feaaa5ed`. The reviewed source commit and tree remain unchanged.
+
+Both owner contract checks passed in the accepted candidate. The unchanged hook fixture passed 78 cases and 18 assertions.
+All 281 excluded files match the review inventory by SHA-256, bytes and mode. Synthetic preference bytes and modes remain unchanged.
+Permission failures and silent TypeScript output remain recorded failures of those paths. No native-host compatibility claim applies.
+
+Two earlier candidate attempts remain in the evidence history. One failed a checkout-mode comparison under umask `077`.
+The other passed its checks but failed the clean-workspace gate because its dependency link was not ignored.
+The accepted candidate used umask `022` and an ignored dependency directory. No source permission or product change occurred.
+
+The canonical ticket is completed. Commit `9fda3fff773639bbe87a902306380719d5f04985` published its completion to `origin/master`.
+The source worktree and all three recorded candidates are absent. Their local branches are absent. Unrelated resources remain untouched.
+S1 remains a low, non-blocking readability finding. No fix phase or source re-review ran.
+
+Full candidate logs, fixture observations and cleanup evidence remain under [finish-0007](../artifacts/evidence/finish-0007/).
+The worker must deliver its final typed result. The parent retains independent validation, worker closure and acknowledgement.
