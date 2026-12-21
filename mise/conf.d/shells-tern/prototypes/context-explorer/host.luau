@@ -7,7 +7,9 @@ local nextAction = require("./next-action")
 type Record = data.Record
 type Group = { id: string, title: string, kind: string, icon: string }
 type Row = { id: string, title: string, depth: number, icon: string, kind: string, record: Record?, branch: boolean }
-type State = { pane: number, closed: { [string]: boolean }, selected: string, query: string, cursor: number, searching: boolean, inspected: string?, drawerTab: "detail" | "related", metadataOpen: boolean, context: data.Context?, revealed: string?, resetScroll: boolean?, cols: number, rows: number, extent: number, records: { Record }, byKey: { [string]: Record }, loading: boolean, error: string?, database: string?, slug: string?, notice: string?, nextAction: nextAction.State }
+type DrawerTab = "meta" | "detail" | "actions" | "related"
+type State = { pane: number, closed: { [string]: boolean }, selected: string, query: string, cursor: number, searching: boolean, inspected: string?, drawerTab: DrawerTab, fullscreen: boolean, metadataOpen: boolean, context: data.Context?, revealed: string?, resetScroll: boolean?, cols: number, rows: number, extent: number, records: { Record }, byKey: { [string]: Record }, loading: boolean, error: string?, database: string?, slug: string?, notice: string?, nextAction: nextAction.State }
+local drawerTabs: { DrawerTab } = { "meta", "detail", "actions", "related" }
 
 local groups: { Group } = {
 	{ id = "ideas", title = "Ideas", kind = "IDEA", icon = "lightbulb" },
@@ -268,7 +270,7 @@ local explorer: BlockDef<State> = {
 	font = "sans",
 	features = { "edit" :: "edit" },
 	init = function(cx, _args, _saved): State
-		local state: State = { pane = cx.pane, closed = {}, selected = "", query = "", cursor = 0, searching = true, drawerTab = "detail", metadataOpen = false, cols = cx.cols, rows = cx.rows, extent = 0.5, records = {}, byKey = {}, loading = true, nextAction = nextAction.new() }
+		local state: State = { pane = cx.pane, closed = {}, selected = "", query = "", cursor = 0, searching = true, drawerTab = "detail", fullscreen = false, metadataOpen = false, cols = cx.cols, rows = cx.rows, extent = 0.5, records = {}, byKey = {}, loading = true, nextAction = nextAction.new() }
 		startData(state, cx)
 		return state
 	end,
@@ -361,55 +363,66 @@ local explorer: BlockDef<State> = {
 			local record = state.byKey[state.inspected]
 			local side = if state.cols >= 120 or (state.cols >= 80 and state.rows < 24) then "right" else "bottom"
 			local key = "drawer-" .. side
-			local compactType = state.cols * (if side == "right" then state.extent else 1) < 60
+			local extent = if state.fullscreen then 1 else state.extent
+			local compactType = state.cols * (if side == "right" then extent else 1) < 60
 			local completed = completedBlockers(state, record)
 			layer = ui.node("col", { role = "context-explorer.root" }, {
 				node("split", key, {
 					role = "context.drawer." .. side,
 					variant = "gutter",
 					dir = if side == "right" then "row" else "col",
-					sizes = { 1 - state.extent, state.extent }, min = { 0.1, 0.5 }, h = 1,
-					actions = { dblclick = "maximise-drawer" },
+					sizes = { 1 - extent, extent }, min = { 0, 0.5 }, h = 1,
+					actions = { dblclick = "toggle-fullscreen" },
 				}, {
 					ui.col({}),
 					node("col", "inspector", { gap = "none", grow = 1, min = { h = 0 }, actions = { dblclick = "" } }, {
-						node("el", "frame", { tag = "div", role = "context.inspector", attrs = { ["data-drawer-size"] = tostring(math.round(snapExtent(state.extent) * 100)) }, aria = "Record details: " .. record.title }, {
+						node("el", "frame", { tag = "div", role = "context.inspector", attrs = { ["data-drawer-size"] = tostring(math.round(extent * 100)), ["data-fullscreen"] = tostring(state.fullscreen) }, aria = "Record details: " .. record.title }, {
 							node("el", "header", { tag = "header", role = "context.inspector-header" }, {
 								node("row", "heading", { gap = "sm", align = "start" }, {
 									headerBadge("type", record.kind, icons[record.kind], "accent", compactType),
 									node("text", "title", { spans = { ui.span(record.title, "strong") }, wrap = "word", grow = 1, min = { w = 0 } }),
-									ui.button("Close", {
-										icon = "x", size = "sm", variant = "quiet",
-										role = "context.close-inspector", title = "Close record details",
-										actions = { click = "close-inspector" },
+									node("row", "tools", { role = "context.inspector-tools", gap = "none" }, {
+										node("button", "fullscreen", {
+											text = "", icon = if state.fullscreen then "shrink" else "expand", variant = "quiet",
+											role = "context.fullscreen-inspector", title = if state.fullscreen then "Restore drawer size" else "Fullscreen record details",
+											aria = if state.fullscreen then "Restore drawer size" else "Fullscreen record details", on = state.fullscreen,
+											actions = { click = "toggle-fullscreen" },
+										}),
+										node("button", "close", {
+											text = "", icon = "x", variant = "quiet",
+											role = "context.close-inspector", title = "Close record details", aria = "Close record details",
+											actions = { click = "close-inspector" },
+										}),
 									}),
 								}),
 								node("row", "badges", { gap = "sm", wrap = true, align = "center" }, {
 									headerBadge("status", if record.status == "" then "Status unavailable" else record.status, if record.status == "" then "help" else statusIcons[record.status] or "tag", "neutral", false),
 									if #record.blockedBy > 0 then headerBadge("blockers", tostring(completed) .. "/" .. tostring(#record.blockedBy) .. " completed", "check", "neutral", false) else nil,
 								}),
-								node("row", "identity", { gap = "sm", align = "center" }, {
-									node("text", "label", { text = "ID", role = "context.inspector-label" }),
-									node("el", "copy", {
-										tag = "button", role = "context.copy-record-id",
-										title = "Copy record ID", aria = "Copy record ID: " .. record.id,
-										actions = { click = "copy" },
-									}, {
-										node("text", "value", { text = record.id, wrap = "char", grow = 1, min = { w = 0 } }),
-									}),
-								}),
-								node("row", "path", { gap = "sm", align = "start" }, {
-									node("text", "label", { text = "Path", role = "context.inspector-label" }),
-									node("text", "value", { text = record.path, wrap = "char", grow = 1, min = { w = 0 } }),
-								}),
-								nextAction.view(state.nextAction),
 							}),
 							node("tabs", "tabs", {
 								role = "context.inspector-tabs", active = state.drawerTab,
-								items = { { id = "detail", label = "Detail" }, { id = "related", label = "Related (" .. (#record.blockedBy + #record.blocks) .. ")" } },
+								items = { { id = "meta", label = "Meta" }, { id = "detail", label = "Details" }, { id = "actions", label = "Actions" }, { id = "related", label = "Related (" .. (#record.blockedBy + #record.blocks) .. ")" } },
 							}),
 							node("scroll", "content/" .. record.key .. "/" .. state.drawerTab, { role = "context.inspector-content", grow = 1, min = { h = 0 } }, {
-								if state.drawerTab == "related" then relatedItems(state, record)
+								if state.drawerTab == "meta" then node("col", "metadata", { gap = "sm" }, {
+									node("row", "identity", { gap = "sm", align = "center" }, {
+										node("text", "label", { text = "ID", role = "context.inspector-label" }),
+										node("el", "copy", {
+											tag = "button", role = "context.copy-record-id",
+											title = "Copy record ID", aria = "Copy record ID: " .. record.id,
+											actions = { click = "copy" },
+										}, {
+											node("text", "value", { text = record.id, wrap = "char", grow = 1, min = { w = 0 } }),
+										}),
+									}),
+									node("row", "path", { gap = "sm", align = "start" }, {
+										node("text", "label", { text = "Path", role = "context.inspector-label" }),
+										node("text", "value", { text = record.path, wrap = "char", grow = 1, min = { w = 0 } }),
+									}),
+								})
+								elseif state.drawerTab == "actions" then nextAction.view(state.nextAction)
+								elseif state.drawerTab == "related" then relatedItems(state, record)
 								elseif record.preview == nil then ui.text("Loading record…")
 								elseif record.preview == "" then ui.text("This record is empty.")
 								else ui.md(record.preview, { cwd = record.previewCwd, run = false }),
@@ -460,7 +473,7 @@ local explorer: BlockDef<State> = {
 		elseif state.metadataOpen then
 			return
 		elseif ev.ev == "select" and (ev.id == "layer.drawer-right.inspector.frame.tabs" or ev.id == "layer.drawer-bottom.inspector.frame.tabs") then
-			state.drawerTab = ev.item :: ("detail" | "related")
+			if table.find(drawerTabs, ev.item) then state.drawerTab = ev.item :: DrawerTab end
 		elseif ev.ev == "action" and ev.act == "open-related" then
 			local record = state.byKey[ev.value]
 			if record then
@@ -505,9 +518,9 @@ local explorer: BlockDef<State> = {
 			if record then loadNextAction(state, record, cx) end
 		elseif ev.ev == "action" and ev.act == "reload-data" then
 			startData(state, cx)
-		elseif ev.ev == "action" and ev.act == "maximise-drawer" then
-			state.extent = 0.9
-		elseif ev.ev == "change" and (ev.id == "layer.drawer-right" or ev.id == "layer.drawer-bottom") then
+		elseif ev.ev == "action" and ev.act == "toggle-fullscreen" then
+			state.fullscreen = not state.fullscreen
+		elseif ev.ev == "change" and not state.fullscreen and (ev.id == "layer.drawer-right" or ev.id == "layer.drawer-bottom") then
 			local extent: number = ev.value[2]
 			local snapped = snapExtent(extent)
 			state.extent = extent
@@ -552,7 +565,8 @@ local explorer: BlockDef<State> = {
 			return true
 		end
 		if state.inspected and not state.searching and (key.name == "[" or key.name == "]") then
-			state.drawerTab = if key.name == "[" then "detail" else "related"
+			local index = table.find(drawerTabs, state.drawerTab) or 2
+			state.drawerTab = drawerTabs[(index - 1 + (if key.name == "[" then -1 else 1)) % #drawerTabs + 1]
 			return true
 		end
 		if state.searching then

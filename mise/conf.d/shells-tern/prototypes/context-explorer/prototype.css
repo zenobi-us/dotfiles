@@ -235,10 +235,8 @@
   display: flex;
   flex-direction: column;
   flex: none;
-  gap: 6px;
-  max-height: 60%;
-  overflow: hidden;
-  padding: 20px 16px 12px;
+  gap: 4px;
+  padding: 12px 100px 8px 12px;
   background: var(--bg-3);
   border-bottom: 1px solid var(--l2);
   pointer-events: none;
@@ -265,6 +263,29 @@
 }
 :is([data-role='context-explorer.root'], .sf-layer[data-surface='plugin.context-explorer-prototype.explorer']) [data-role='context.inspector-header'] button {
   pointer-events: auto;
+}
+:is([data-role='context-explorer.root'], .sf-layer[data-surface='plugin.context-explorer-prototype.explorer']) [data-role='context.inspector-tools'] {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  flex: none;
+}
+:is([data-role='context-explorer.root'], .sf-layer[data-surface='plugin.context-explorer-prototype.explorer']) [data-role='context.inspector-tools'] button {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 12px;
+  border: 1px solid var(--l2);
+  border-radius: 50%;
+}
+:is([data-role='context-explorer.root'], .sf-layer[data-surface='plugin.context-explorer-prototype.explorer']) [data-role='context.inspector-tools'] button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+:is([data-role='context-explorer.root'], .sf-layer[data-surface='plugin.context-explorer-prototype.explorer']) [data-role^='context.drawer.']:has([data-fullscreen='true']) > .sf-split-box > .sf-split-handle,
+:is([data-role='context-explorer.root'], .sf-layer[data-surface='plugin.context-explorer-prototype.explorer']) [data-role^='context.drawer.']:has([data-fullscreen='true']) > .sf-split-box > .sf-split-pane:first-child {
+  display: none;
 }
 :is([data-role='context-explorer.root'], .sf-layer[data-surface='plugin.context-explorer-prototype.explorer']) [data-role='context.next-action'] {
   min-height: 24px;
@@ -315,7 +336,8 @@
   z-index: 1;
   pointer-events: auto;
   flex: none;
-  padding: 0 16px;
+  padding: 0 8px;
+  overflow-x: auto;
   background: var(--bg-3);
 }
 :is([data-role='context-explorer.root'], .sf-layer[data-surface='plugin.context-explorer-prototype.explorer']) [data-role='context.related-item'] {
