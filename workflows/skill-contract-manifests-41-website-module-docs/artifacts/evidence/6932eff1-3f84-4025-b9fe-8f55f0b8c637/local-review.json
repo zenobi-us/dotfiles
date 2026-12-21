@@ -1,0 +1,79 @@
+{
+  "standards": {
+    "result": {
+      "axis": "standards",
+      "report": "Documented standards: One owner-guidance gap. docs/website/module-docs-contract.md:11 tells authors to use existing README.md and HOWTO.md files. docs/website/AGENTS.md (“Mise module pages”) says each local item owns its documents. A module-root README.md meets the stated filename rule and passes moduleFiles, but reusing it as an item overview stops collection with “Documentation has more than one canonical page” (docs/website/src/lib/module-collections.ts:24). Add one sentence: each item needs its own document paths, separate from the module overview and other items. Keep this distinction in the guide; do not change the reader.\n\nPossible smells: None from the supplied baseline. docs/website/contracts.json:6 points to the existing schema owner. The regression test reuses the temporary fixture and compares bytes after both reads.\n\nValidation: Static review only; no tests or tooling checks ran.",
+      "schemaVersion": "code-review-axis/v1",
+      "source_commit": "ead5e3e273c9e66dd2ea7c741baf3e354c9fac6d"
+    },
+    "ack": {
+      "schemaVersion": "result-delivery/v2",
+      "kind": "acknowledgement",
+      "runId": "e32e8342-3198-428a-8561-9b3400ff5d3a",
+      "operationId": "e32e8342-3198-428a-8561-9b3400ff5d3a",
+      "sha256": "a1a9324f4a20331d48fb783e02e8d0a0c924b8dd3db7bd7c6e72eea9f3ec9542",
+      "ref": "file:///var/home/zenobius/.local/state/result-delivery/runs/e32e8342-3198-428a-8561-9b3400ff5d3a/result.json",
+      "resultSchema": "code-review-axis/v1"
+    },
+    "release": {
+      "schemaVersion": "muxer-model-check/v1",
+      "runId": "e32e8342-3198-428a-8561-9b3400ff5d3a",
+      "stage": "released",
+      "status": "accepted",
+      "state": {
+        "agent": "omp",
+        "version": "19.7.0",
+        "session": "01a29ac1-50fe-73bc-b6b2-dd75012e8a50",
+        "instance": "9f9bb0e6-5820-4771-846b-88325cc6012d",
+        "schemaVersion": "agent-model-state/v1",
+        "observed": {
+          "provider": "openai-codex",
+          "model": "gpt-6.2-astra"
+        },
+        "revision": 1,
+        "capturedAt": 1797892691565,
+        "channel": "live-extension"
+      }
+    },
+    "shutdown": "confirmed"
+  },
+  "spec": {
+    "result": {
+      "axis": "spec",
+      "report": "No spec findings. All four acceptance criteria are covered.\n\n1. docs/website/contracts.json:4 names website-module-docs/v1 and points to the existing reader. docs/website/module-docs-contract.md:3–16 describes the strict, unversioned input, both item shapes, and the distinction from frontmatter and compiled page data.\n2. docs/website/module-docs-contract.md:16–18 identifies module authors as writers and the website route and collection code as readers. The website declares only acceptance. The authoring skill does not claim to read or produce the format.\n3. docs/website/src/lib/module-files.test.ts:35–50 checks the actual reader against a copy of assets-fonts. It checks the accepted items, rejects an added schemaVersion, and compares exact input bytes after both reads. The diff leaves the reader and its containment checks unchanged.\n4. docs/website/module-docs-contract.md:20–37 gives the public resolver command, expected definition reference, focused test, and before-and-after checksum. There are no declared skill consumers that require another resolution example.\n\nNo scope creep: the commit changes no authored manifests, rendering, or installation behavior. Static review; I did not run the example or tests.",
+      "schemaVersion": "code-review-axis/v1",
+      "source_commit": "ead5e3e273c9e66dd2ea7c741baf3e354c9fac6d"
+    },
+    "ack": {
+      "schemaVersion": "result-delivery/v2",
+      "kind": "acknowledgement",
+      "runId": "0c68e005-6f6d-4ad5-b3c3-88080b6fd77f",
+      "operationId": "0c68e005-6f6d-4ad5-b3c3-88080b6fd77f",
+      "sha256": "90a2e9a5a05778d76f3b28ede34e5944b77ab30366ef2a5ce7a9d479ccb4c4fa",
+      "ref": "file:///var/home/zenobius/.local/state/result-delivery/runs/0c68e005-6f6d-4ad5-b3c3-88080b6fd77f/result.json",
+      "resultSchema": "code-review-axis/v1"
+    },
+    "release": {
+      "schemaVersion": "muxer-model-check/v1",
+      "runId": "0c68e005-6f6d-4ad5-b3c3-88080b6fd77f",
+      "stage": "released",
+      "status": "accepted",
+      "state": {
+        "agent": "omp",
+        "version": "19.7.0",
+        "session": "01a29ac1-50f5-754b-b01e-cbf1ffaf2c44",
+        "instance": "d55e36f0-268d-4c8c-9b2b-22e0a846bd1a",
+        "schemaVersion": "agent-model-state/v1",
+        "observed": {
+          "provider": "openai-codex",
+          "model": "gpt-6.2-astra"
+        },
+        "revision": 1,
+        "capturedAt": 1797892691556,
+        "channel": "live-extension"
+      }
+    },
+    "shutdown": "confirmed"
+  },
+  "resolution": "Clarified canonical document path ownership in d872fa39b055094f2775d4203b5dd251b45fe0fc. This is implementation-local feedback, not the independent review verdict."
+}
