@@ -1,0 +1,1462 @@
+{
+  "fixture_root": "/tmp/godot-session-docs-iotvvlg6",
+  "excluded": {
+    "mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/SKILL.md": {
+      "sha256": "2459a42a4448072637e234c3b919c12c89a3b83a8426cdb02c8e1c7ea9660701",
+      "bytes": 3111,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/contracts.json": {
+      "sha256": "7fa3d5bd3b023a8b42a6d35a21e4510007f9b64301e1bf2f034354f1bba94b8d",
+      "bytes": 160,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/examples/empty/contracts.json": {
+      "sha256": "c6078336ba66a2a566254857dcce71f009125fb4db29d618dd594526217b54f9",
+      "bytes": 124,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/examples/local/contracts.json": {
+      "sha256": "80b60ba98b61b85b588cbddcec3fc4d5c808e528c3c26dbc832cb84809dcc8ef",
+      "bytes": 411,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/examples/local/record-v1.schema.json": {
+      "sha256": "0d60b8be26fb2cf712bfa8f19782fd09cedc975db05fd2df389f0a931213ced7",
+      "bytes": 296,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/examples/local/record-v2.schema.json": {
+      "sha256": "a7c6ad46ca59a7a33433614322f4d6ff22a1cae3f528299cefced3829aee14f5",
+      "bytes": 302,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/examples/local/upgrade.txt": {
+      "sha256": "aaf6ad76874027d2151d08070757b332b3f090b5f1d7f071e7a62fdc7b688bfb",
+      "bytes": 323,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/examples/upgrades/contracts.json": {
+      "sha256": "025978b617a9ae29bc917145625e3d2f9b6faef4a3c6cbc7d44e52b55c1f754a",
+      "bytes": 346,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/examples/upgrades/definitions.txt": {
+      "sha256": "ae70c5cb71c90240904e336c3c50cce5ed9eac4effd295b7d47e468801b6e182",
+      "bytes": 494,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/examples/upgrades/owner.ts": {
+      "sha256": "7323defe53d071fe768357e84a5b3f8c4e158a4c203c09755e82a31cd53ddd3c",
+      "bytes": 4177,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/examples/upgrades/upgrade.txt": {
+      "sha256": "b9163153607e778bc5284bbf9a93df2f5c5836511151187c9b0ceba6abd576b0",
+      "bytes": 489,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/how-to-validate-contracts.md": {
+      "sha256": "6cd1af0e18803a9a365962b87ca7fa6e4cbe7e4c64ee63cdf45ffd1987939596",
+      "bytes": 1107,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/references/manifest.md": {
+      "sha256": "6a44c2a9e180c828c3148a497c9a1ce6c56264afaea916d31e72ddaef461e0d0",
+      "bytes": 4776,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/references/manifest.schema.json": {
+      "sha256": "f9171ee773f429f533ad96fc795e79d7b644e04dfad57472ddaeef7b159065f4",
+      "bytes": 1433,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/references/upgrades.md": {
+      "sha256": "658c202d85dde63f20881a4a588eb2abff90afea1256f141f3fbd95739551f33",
+      "bytes": 7738,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/contracts.test.ts": {
+      "sha256": "8233e43b52db3600e1c9a27a854e2e588c19e3abf7a4d6a8a6b3033fd02a054f",
+      "bytes": 14679,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/contracts.ts": {
+      "sha256": "9f1ac4b15a23b3c2c704225640abe53d37937c263fda560578e473fda77fede3",
+      "bytes": 7630,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts": {
+      "sha256": "0c90a14456e55240d93465abe926e7c34f7f4599a9e3a48160d1d9e097f46a95",
+      "bytes": 3245,
+      "mode": "0o755"
+    },
+    "mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/upgrades.test.ts": {
+      "sha256": "689b007202de1782e6d6184d8bdd223162f17bef6653313278b7583b5ab11a7b",
+      "bytes": 14346,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/upgrades.ts": {
+      "sha256": "a846bd1f67fe8c171d9839d3da65a06a0944d164d26fa61b25c2e1d1f7bf039c",
+      "bytes": 11546,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/2d-essentials/SKILL.md": {
+      "sha256": "03c65d8c26e2da35def0f819361f12f9cef050b515d49b29294c35b95656811e",
+      "bytes": 9393,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/2d-essentials/references/2d-particles.md": {
+      "sha256": "737e03af277f5170421c0f9036c58a99e82b64f558f6368f4f28c29c165bb4b3",
+      "bytes": 4083,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/2d-essentials/references/custom-drawing.md": {
+      "sha256": "090e2e0c9b6d0ba8219563879a4e3f5918322910a508ea8f4c07ba75d7b27b9c",
+      "bytes": 3119,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/2d-essentials/references/lights-and-shadows.md": {
+      "sha256": "823cdd0efac7dfc8c3d3efa22b69ca1c98997ee3eadb84535437caa1ba0d9f77",
+      "bytes": 4006,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/2d-essentials/references/parallax.md": {
+      "sha256": "663155249f71092cc268244078ed472881d1777ad04ef8f0ebac0b125fdb3785",
+      "bytes": 2776,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/2d-essentials/references/tilemap.md": {
+      "sha256": "0bf4c9245b754def98a5fb38590a53387450a8f8f372f8643a0ed103d0621f85",
+      "bytes": 4969,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/3d-essentials/SKILL.md": {
+      "sha256": "1208b31c061edddf58f5ed08ba8eaf794558a2caa3c563c02d6d0696d7f6f535",
+      "bytes": 15066,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/3d-essentials/references/common-pitfalls.md": {
+      "sha256": "d02b05d9732c29df9eea3d8169bd25d3c0059c1bfb4f4e9ae9434e5d37f00784",
+      "bytes": 2221,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/3d-essentials/references/decals.md": {
+      "sha256": "0ecfdb7f480564fe4c8e898dfc82c218780529f17fda188e15876831046ca1e7",
+      "bytes": 2459,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/3d-essentials/references/environment-and-post.md": {
+      "sha256": "bfc80aeb2207c3f4ebae2b9bc75cfe42044272b475991fed964ee2f771f2e34b",
+      "bytes": 6266,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/3d-essentials/references/fog-recipes.md": {
+      "sha256": "9cfac460f5bf790f5e451349738892eb77445e7418a0b3d8874c822d2d48aa3a",
+      "bytes": 3244,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/3d-essentials/references/global-illumination.md": {
+      "sha256": "7a6bbb4ce5d59dbf0e14f45bb1d30342f7028baa7b21ac7b4df9c0e2f7100d33",
+      "bytes": 2545,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/3d-essentials/references/godot-4.7-additions.md": {
+      "sha256": "139c091917de0bb1cff2d493809c9435413889c88a2c3aad83da845716624c62",
+      "bytes": 1517,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/3d-essentials/references/lod-and-culling.md": {
+      "sha256": "6fe802e4966d12fa60456777ceb8162e6f281c1bbdc4e88091049f00f05a91db",
+      "bytes": 3404,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/3d-essentials/references/materials-and-lighting-recipes.md": {
+      "sha256": "3426c885efc58eebb32842199052a0d9430ca9f6bb9f7e61ea4d9b1755e00a8d",
+      "bytes": 9683,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/3d-essentials/references/renderer-comparison.md": {
+      "sha256": "e3b67b68e678799a74076b4f817b2a75493eb175bda4c87f6906e81fc92b769f",
+      "bytes": 732,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/ability-system/SKILL.md": {
+      "sha256": "f90fe4121a56bf5f4ae875aaae57b3dbcd66cbb8e5f0d597a8feaf3cf81292cb",
+      "bytes": 12161,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/ability-system/references/stat-modifiers.md": {
+      "sha256": "9ec7c1716a66a8cad1d81dcc037b0ad8bb6d0edcd9bfe58dfbea1a8df5fed3e4",
+      "bytes": 15567,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/ability-system/references/tags-and-conditions.md": {
+      "sha256": "aeaa981ef3e8a9a6d0129c9cb9bfb1b4f4918dfadf315032f79c4a1caea2a56c",
+      "bytes": 18225,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/ability-system/references/ui-binding.md": {
+      "sha256": "c9c10d4319c5b5af08cdf7767783cc816503a63d25c9d18c52604496c5c251be",
+      "bytes": 10994,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/addon-development/SKILL.md": {
+      "sha256": "2a67193f9fcbe062dea68c32cf31d22f73cbd424b3e9b7b9fa0052f3cdd789b0",
+      "bytes": 13212,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/addon-development/references/dock-panels.md": {
+      "sha256": "c35890039f7531fd8627b26b46f3b77530d8e53bb9c2573e7ea5b8e5b7dd4ae8",
+      "bytes": 2086,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/addon-development/references/gizmos-deep-dive.md": {
+      "sha256": "a11f783935f5bfbafeedb9c1aa6cb89a48a8346c41d7505cddd99cc4e95f322e",
+      "bytes": 7405,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/addon-development/references/inspector-plugins.md": {
+      "sha256": "17caea915dc52e972e9ed5f494b7b9987ec5745eb60a79139929de8264b8aabd",
+      "bytes": 10445,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/addon-development/references/testing-plugins.md": {
+      "sha256": "bad39ed4cc28e0bf48bca324f3f40e6640c9dc6f2151ab0703fcee29cdf07a17",
+      "bytes": 3844,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/ai-navigation/SKILL.md": {
+      "sha256": "60a859841843e61ff516772cc7f85ae397a04c056070dee587bbec20a4fdb48c",
+      "bytes": 15708,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/ai-navigation/references/async-baking.md": {
+      "sha256": "b2952316fa2dd03577e4bf0794215759f22ed7e2d1a806b9af21f016a3e546cf",
+      "bytes": 1433,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/ai-navigation/references/behavior-trees.md": {
+      "sha256": "f084c7efb0f206f275f96a273753aa4f296e9a1479b55337220edef5c88698d3",
+      "bytes": 6266,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/ai-navigation/references/chase-attack.md": {
+      "sha256": "f8ffb521b905e8a8e699b4f148566ba2eb2d7ac535adcaa193310af780d38f1f",
+      "bytes": 8531,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/ai-navigation/references/patrol-patterns.md": {
+      "sha256": "032bdd2ef83e2768811992186e95b8a5c5ccba6c789608ad02d62af91442bcfa",
+      "bytes": 2992,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/ai-navigation/references/steering-behaviors.md": {
+      "sha256": "dbfb90a1e843bc13099c905930f657f012eddeb41e7ec4b77a74edb144cf7b4f",
+      "bytes": 6086,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/animation-system/SKILL.md": {
+      "sha256": "a77e5974560e433710070b21a440940cb19c602f14bd0def7509c6053b48b4e4",
+      "bytes": 15493,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/animation-system/references/bone-constraints.md": {
+      "sha256": "720864a282ea7bb7bc839fff0c5a7bf5796ecde1783ec5bf0a37de024794a3fe",
+      "bytes": 3207,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/animation-system/references/common-pitfalls.md": {
+      "sha256": "afc349b7d04e088f4cf3912088ab3415628ee661fe9565c5943124e138aaba7b",
+      "bytes": 1773,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/animation-system/references/common-recipes.md": {
+      "sha256": "09e7cb4d6d338054f58038d00b494d1610439fc908076fe9710ed785b4c86c09",
+      "bytes": 3197,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/animation-system/references/ik-recipes.md": {
+      "sha256": "9093bb6424f8a5259adca1b1b17d5223f27ef778752b796105d67eda260aaa18",
+      "bytes": 6608,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/animation-system/references/ik-solver-comparison.md": {
+      "sha256": "0b4de6959288f168d3da2681faf5443413a352611b6a4d53af8825f5dc9e1d4e",
+      "bytes": 1490,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/animation-system/references/retargeting.md": {
+      "sha256": "f317f406a4f3e05e17b136b918f4cf7eb45e17ddff5d272b78e5bb90da7a6711",
+      "bytes": 838,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/animation-system/references/skeleton-modifiers.md": {
+      "sha256": "281527db39762ff6a5aa77ae99072ba4fe9068c27cdea38326d60182dabeb01c",
+      "bytes": 2000,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/animation-system/references/sprite-animation.md": {
+      "sha256": "5e28741e05638decc06194b5b5b7a299743bd84bac6da4422ac23232cf1ec72f",
+      "bytes": 2195,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/animation-system/references/state-machine-examples.md": {
+      "sha256": "a1f5889ca4451b940d4ba8f99e9e6c5d130a8c109bfb89bd7a5d62b02c49ab48",
+      "bytes": 1949,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/assets-pipeline/SKILL.md": {
+      "sha256": "7dbc4d807be87641ee0383f7be6db34950aa99b6d9d135ca879ceb5ba72da7ba",
+      "bytes": 14716,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/assets-pipeline/references/runtime-resource-loading.md": {
+      "sha256": "6e2dea0148bd70e7334b1e9a10c3a14da9b72d86206e247d4adc7c30a4632bba",
+      "bytes": 2323,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/audio-system/SKILL.md": {
+      "sha256": "c3c1cad4d873877eab78bf9be037d2d0050a8f8f47e0164a77b4f1a7a4dd3f01",
+      "bytes": 14894,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/audio-system/references/audio-settings.md": {
+      "sha256": "e132e3749b54a6e113375febc9211c667d144904e5b1ebfefca07d95c137fa08",
+      "bytes": 3635,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/audio-system/references/interactive-music.md": {
+      "sha256": "084a1aead2cf25d181dd323929cc0ac25677b2b44a63670e26749561a6edf7ad",
+      "bytes": 6540,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/audio-system/references/music-manager.md": {
+      "sha256": "ce95be0ff09165c9bfc825dcd13a8d5424d1e6717b95f7402a7fe7db550dfdcf",
+      "bytes": 3649,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/audio-system/references/sfx-pooling.md": {
+      "sha256": "81acb20d4def63d7a3ecc1e4cefda23234ff4a05a265426eb8ed96a3e856ee82",
+      "bytes": 4469,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/beehave/SKILL.md": {
+      "sha256": "4f7a6c537692539ad920ebec833b343342689d7c0fde267b1c86bfe3e7ebadf1",
+      "bytes": 11153,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/beehave/references/custom-nodes.md": {
+      "sha256": "7a49aefe3c8c0528231515a735a7658b247561adf8002a03d3eeaad0a9f2570c",
+      "bytes": 5747,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/camera-system/SKILL.md": {
+      "sha256": "fc085ffae33dd9879004ec18f16de87e9d2a82c3045222b23b7483a8b16e85b9",
+      "bytes": 11095,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/camera-system/references/camera-zones.md": {
+      "sha256": "963b1443fb2799818c78bbf05dd88f81f1c9101ed549ad363a79413c44cf4e6b",
+      "bytes": 3506,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/camera-system/references/camera3d-patterns.md": {
+      "sha256": "9592709ff2969b71fa077699ce0372a91a9388f7a0457bd46d39d8bc7d4bfb14",
+      "bytes": 6471,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/camera-system/references/split-screen.md": {
+      "sha256": "38d52d95668bc46780236b496d79e7a6e9d7d4da37b051532ea2587dea6e34e8",
+      "bytes": 3253,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/camera-system/references/transitions.md": {
+      "sha256": "48e5fcc0e28cb080bb347466587a267f7dfa27caf0ddd281f7001cb26e3229ba",
+      "bytes": 4886,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/component-system/SKILL.md": {
+      "sha256": "d583e7f92182d159b8b8db53ddd7035f2ec6fb37251d51f67b0b6be8412340fe",
+      "bytes": 14009,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/csharp-godot/SKILL.md": {
+      "sha256": "fc7f3d1cc78dee030468f34f4e3b4bbd1c9aec110964636a98f62c6d3b6c628e",
+      "bytes": 15649,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/csharp-signals/SKILL.md": {
+      "sha256": "c6bc2191a113b2878dde9b552e16bcdbd22f311718dc934e28ee39edc31ca8e9",
+      "bytes": 9651,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/csharp-signals/references/awaiting-signals.md": {
+      "sha256": "0881113f2cb7927f907f3b73cc58e1021a2dad6f4a43f4e942f73281bf5fcd48",
+      "bytes": 2550,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/csharp-signals/references/connecting-gdscript-signals.md": {
+      "sha256": "38f29da885629c733aec7eaf5cf1bdb13eab3e5c70a47bbe47893b2c3173f6d0",
+      "bytes": 1770,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/csharp-signals/references/custom-signal-patterns.md": {
+      "sha256": "0af9be6884efc414b1083e83c58f188dc0936f9e65f063ea159e393654bb2724",
+      "bytes": 4993,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/csharp-signals/references/disconnecting.md": {
+      "sha256": "6beeeaaefa0587919215b0438fbaef17bcdb3cf9ead8f324843f4ec9ccc9dec4",
+      "bytes": 2560,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/dedicated-server/SKILL.md": {
+      "sha256": "17e8764e38d05a1f9dc150a78ac893dce1b19244c6b1e543d51e1bbe4de7b9a9",
+      "bytes": 11715,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/dedicated-server/references/deployment.md": {
+      "sha256": "74833da2520d96cd661baeed399f907e92ccc325218e581f185e607c31a59abe",
+      "bytes": 4071,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/dedicated-server/references/lobby-management.md": {
+      "sha256": "6595d8c7ce78895af8d1704e989ae90180b730201dffa4d705bb2ec8f0b1b808",
+      "bytes": 9121,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/dedicated-server/references/match-flow.md": {
+      "sha256": "a05263a21e8edae0321c53b2c149f574c81b3bd5cfee90c032a1571c7597f560",
+      "bytes": 6433,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/dedicated-server/references/server-config.md": {
+      "sha256": "d550d616c2c7a092382efea0a321b81d9f44564fd4c10d6ea4d43349392e9e77",
+      "bytes": 5002,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/dependency-injection/SKILL.md": {
+      "sha256": "da5bfb0b507cb5809ba01ef4dea736c52d91b67f4268b7fbc4f7ca8c90459685",
+      "bytes": 11334,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/dependency-injection/references/autoloads.md": {
+      "sha256": "cdca18834d8ab56da89f4c76116beed96dc138fe93294a5b61c0534bf0f9ae46",
+      "bytes": 2649,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/dependency-injection/references/export-injection.md": {
+      "sha256": "3a72dd6748ba575b9e9c53219bdbe1f5931a8377fd98a96de05d8a3ae5ca48e4",
+      "bytes": 2593,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/dependency-injection/references/scene-injection.md": {
+      "sha256": "cb7554c926962742556521c6df12858b869fe339b6cbf734bc9ca302c9e6d2ef",
+      "bytes": 2402,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/dependency-injection/references/service-locator.md": {
+      "sha256": "dbd2e75252bd10f7ff071c4237e3d25091a507654e3f67586f322897d0aa76b5",
+      "bytes": 4914,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/dependency-injection/references/testing-with-di.md": {
+      "sha256": "5eb8d1c98add28ef56b253418c1d87398f185e7be5a24d8a8a01ab6fdee47cd7",
+      "bytes": 3558,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/dialogue-manager/SKILL.md": {
+      "sha256": "2171f6f8819dc00419c6b5f56160f18feb47b8012a0d3aa9e2f79d4974812011",
+      "bytes": 13469,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/dialogue-system/SKILL.md": {
+      "sha256": "b34f0b7494f106aef111e4cb41a146ce4d249951a0f6a35389cd0cf9a22572d2",
+      "bytes": 10989,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/dialogue-system/references/branching-and-conditions.md": {
+      "sha256": "f30fabbab6845634659e9b6077921dfcb5be9b5818d6ea53f2803a37a5d5ac45",
+      "bytes": 4871,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/dialogue-system/references/dialogue-manager.md": {
+      "sha256": "c7e71cf7817b0e3d5320b6651360da6836b0c2f74ad73b3332bd1e502a68f77e",
+      "bytes": 7812,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/dialogue-system/references/external-formats.md": {
+      "sha256": "cacaf99e97d33c4c7f53c6b5b2101a3fef6759858f11f8d6a77ba73732af796b",
+      "bytes": 4491,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/dialogue-system/references/ui-presentation.md": {
+      "sha256": "3f0f5b02ce9e12954e8481c790188951d30866aa2f55ec168455ba3551153ae4",
+      "bytes": 8498,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/dialogue-system/references/variable-interpolation.md": {
+      "sha256": "d5f53b8dcd8ad59a42c2c62751f729c635b4ae176b899d2ceb83e4abbd8d52a3",
+      "bytes": 2386,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/event-bus/SKILL.md": {
+      "sha256": "9fd57b7f11c593546478a88dbd2759f2d4fdd4fadb596551e64e9c1ecb529fea",
+      "bytes": 11638,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/event-bus/references/anti-patterns.md": {
+      "sha256": "2baf0f15d6228bd397bd5fda1e8c4278a0d89a2412af6f65bead0c3c479b8bda",
+      "bytes": 4028,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/event-bus/references/testing.md": {
+      "sha256": "87c259086277e000dee9ce3ab0f8042af482e43f97adfcaeec83fc347e01c305",
+      "bytes": 6372,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/event-bus/references/typed-signals.md": {
+      "sha256": "365d8d61a58dda545526a3544cad321256be76be09393044d27f200d71f4f3c1",
+      "bytes": 4175,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/export-pipeline/SKILL.md": {
+      "sha256": "39e0f14f94ef45694f448e294d7ddf9ea70ce99a6308fc45beaeb9547aa25d5f",
+      "bytes": 15691,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/export-pipeline/references/ci-cd-github-actions.md": {
+      "sha256": "5006013a65769a38d69a9a8779e09d259e3ad09b4c32ddffb8bd5f7866a07b02",
+      "bytes": 2460,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/export-pipeline/references/distribution-itch-steam.md": {
+      "sha256": "ec3da01808c835193d99d7d5e9e753f10f60d08875ccb7b50382508a1b188827",
+      "bytes": 3026,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/gdextension/SKILL.md": {
+      "sha256": "f295de63452f15f48f7caf3bc9f28599b1849173f1aabc90159083661f271ad6",
+      "bytes": 10924,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/gdextension/references/debugging-native.md": {
+      "sha256": "5a911f3ad26b804fff959f262264ebd24ba4c273bd61f1dab0bfca9eae77b9cc",
+      "bytes": 2132,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/gdextension/references/rust-gdext.md": {
+      "sha256": "f0f4737b6424832efa51d41b5134f90248c351cae9d99d1c33cdd037fc195543",
+      "bytes": 1998,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/gdscript-advanced/SKILL.md": {
+      "sha256": "da799c09125c815237777300d34c892de1c5071cdbae177c237f822ad8ed72c3",
+      "bytes": 11386,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/gdscript-advanced/references/metaprogramming-recipes.md": {
+      "sha256": "f50c24461186b79b477c7a2a8db61f1ae0b6a310b5bcd55ba20d1ede47fbc636",
+      "bytes": 2081,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/gdscript-advanced/references/profiler-recipes.md": {
+      "sha256": "f62a81fcfa8c438ab8fee1387d98d4d449dbfd49714212b2c1fb9cb257230ec5",
+      "bytes": 2497,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/gdscript-advanced/references/tool-script-recipes.md": {
+      "sha256": "11ac6a08f9ab2abf604a691a74df779e80257a35fee0e3b80b42b370d1354e8d",
+      "bytes": 2350,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/gdscript-patterns/SKILL.md": {
+      "sha256": "bf398f7863f51c67bbb9703737c0493e940ff65c3171a711be79d565b6ebdff8",
+      "bytes": 15290,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/gdscript-patterns/references/abstract-classes.md": {
+      "sha256": "7639ec30f2ff9f21b5b0c06b98ab94242e6a6ce5f017c0e2c8137a741bb4eaf2",
+      "bytes": 2422,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/gdscript-patterns/references/common-idioms.md": {
+      "sha256": "9f0dda5d64afbf30b948a99bfee62d59b67739e63cb7ed2a8e8722811dde1ad9",
+      "bytes": 2586,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/gdscript-patterns/references/export-annotations.md": {
+      "sha256": "cdb3ec65aea70c59e2885b23b0842be38e43c44b18fd4649215a5e17668b710d",
+      "bytes": 1821,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/gdscript-patterns/references/super-in-virtual-methods.md": {
+      "sha256": "971fbb54821701185c5b6656771faa7b5f7d989bef8e07bf10b7652314952046",
+      "bytes": 2771,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/gdscript-patterns/references/variadic-functions.md": {
+      "sha256": "c26cd3bf82ed709db2a305ebc16f8b625aa08b3fa6b00ac46bd6ae6ada8fb493",
+      "bytes": 1805,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-brainstorming/SKILL.md": {
+      "sha256": "8919f1516fe2c49d7b43521fd1a381f02cf4346292b7ccde5035233891858fe5",
+      "bytes": 15492,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-brainstorming/contracts.json": {
+      "sha256": "5ee5fc3ce8cfa4937774a5e405e27da09705ee8d0a68596ed8d88cfe24289fac",
+      "bytes": 431,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-brainstorming/references/example-chest.md": {
+      "sha256": "4d767dc7baaf074fbe3d40376f77c9b11695c9c8194d90d91b6ca12b68faa1de",
+      "bytes": 4578,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-code-review/SKILL.md": {
+      "sha256": "6c97986442dc56e0f44503d908c21fdb12f82c3282498dc6c4319f8d504f9c6c",
+      "bytes": 14602,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-debugging/SKILL.md": {
+      "sha256": "15e997ee3cd52a902ce9da1442bb26b663e29b73cd77dcb48efc452f2b2bf5f8",
+      "bytes": 12259,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-debugging/references/performance-debugging.md": {
+      "sha256": "b299e4205fac72065c710f13720f477d028ad3f81c7f6aaf0160126183991209",
+      "bytes": 4320,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-debugging/references/scene-tree-debugging.md": {
+      "sha256": "c7e94fc71327db43faec3650b4e6598463b44460370c24ab09a689dbd1184f33",
+      "bytes": 3218,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-debugging/references/signal-tracing.md": {
+      "sha256": "c32474230978c038fd05f8a1e0fd07872f8afd62720bfaea872169fc2d1af118",
+      "bytes": 5452,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-debugging/references/systematic-method.md": {
+      "sha256": "4267f642e0c78d23651b20f8ebef335eb99421d92afec6fc5df0d4bbd857da40",
+      "bytes": 4245,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-mentor/contracts.json": {
+      "sha256": "a24ab66d5077a592cb17ffe0b99086f9ecc7f2458d66574cd923ade1f1b98e25",
+      "bytes": 571,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-mentor/references/preferences-legacy.md": {
+      "sha256": "3b8baad3c2b7511fe331ae4f8e8e60fae985969ff3b91eb724f6fcb19f0ec348",
+      "bytes": 878,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-mentor/references/preferences.md": {
+      "sha256": "737ea4cfb635b514d802fcb0f2af1b6dc76a8ed42fb29a12b5db2fd9dfe2b078",
+      "bytes": 5741,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-mentor/references/upgrade-preferences.md": {
+      "sha256": "80576821dcb5a84dbc86a0d1c7c50adb97b508b961e514ff4b503cf7cca3d8e9",
+      "bytes": 939,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-mentor/scripts/owner.ts": {
+      "sha256": "15a61732ad94683e16ef271a9b63e2e2000db6cb6c5a3c4e7b3f6d9a9e25ff90",
+      "bytes": 2137,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-mentor/scripts/preferences.test.ts": {
+      "sha256": "945ec210c0c09b0abc0e29dd154bed6db36b118ab7d07d9a3ac69314595d728d",
+      "bytes": 10003,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-mentor/scripts/preferences.ts": {
+      "sha256": "e476c0756bd6747fa8bc18ca739b1cac585e64986ea58d629452ad0b2d0a2a22",
+      "bytes": 4616,
+      "mode": "0o755"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-mentor/scripts/state.ts": {
+      "sha256": "eab96877e1fad5cd438e41e5f89023bec936c933f723083f69751d5199761c7f",
+      "bytes": 3953,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-optimization/SKILL.md": {
+      "sha256": "bccea6c076bb71caf09869ac96ed5a8fdb48de4c17caf32401687d17c232f57f",
+      "bytes": 11865,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-optimization/references/cpu-bottlenecks.md": {
+      "sha256": "2b1e8cdee5236a80d24c76c22ad469d13ce837f538b91c1911df1e87c38f3aff",
+      "bytes": 9225,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-optimization/references/draw-calls.md": {
+      "sha256": "e3e0660448773b3bfb0f47b33649f8e9be20d0351853a72ebe472ede2ea56984",
+      "bytes": 6717,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-optimization/references/memory-management.md": {
+      "sha256": "365f6a682eebfc54bae727ca99653bdd0e4289011e509b834d152bfd206cb048",
+      "bytes": 10420,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-optimization/references/physics-tuning.md": {
+      "sha256": "1079160ef0dbfd2f83a1d4fcb2d40e5ae30917bf3f43d2d7b9ce15294d4d3742",
+      "bytes": 5413,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-project-setup/SKILL.md": {
+      "sha256": "43071fe4de8919ecdfade0c858986da260c875f60a49aa1a9bbf343d5fb914a2",
+      "bytes": 13302,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-testing/SKILL.md": {
+      "sha256": "d16ab0a15b0ee47b8ddc24835f69b6e696ea384c6e248d78693f16bd7ea1b08f",
+      "bytes": 9564,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-testing/gdunit4-reference.md": {
+      "sha256": "38922f286318cda0718aeb7ac4d3bf6698a63bc8d1fffc3eca4395eaa54b99b1",
+      "bytes": 10088,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-testing/gut-reference.md": {
+      "sha256": "6252b7f29ac35c28cd1b09742944cfc29acb3426c2ccbab11c4fb06683a8808e",
+      "bytes": 8771,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-testing/references/running-tests.md": {
+      "sha256": "1e42a3ad8d5c95452234beb971dc26ad6bcf52a205e528b23ad70c083767003b",
+      "bytes": 2577,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-testing/references/tdd-workflow.md": {
+      "sha256": "5ab622ef6ceaf1a71d7a886ca250e4578bab6ef137204bd86624705c0c8c1b33",
+      "bytes": 5945,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-testing/references/testing-patterns.md": {
+      "sha256": "706e4bbda686b51f3ff1cd13328ac444a81d9fc1b446c9b03fedccf4998f253d",
+      "bytes": 4377,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-ui/SKILL.md": {
+      "sha256": "b4514cbd13a8d257c761e66843c80214efbfcc9a385672a969789083554aaabf",
+      "bytes": 12853,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-ui/references/anchors-in-code.md": {
+      "sha256": "0a37f77578d4761291e4affa6166d1080a96813edd41245c0f8bcd36a2ca7591",
+      "bytes": 1801,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-ui/references/focus-and-navigation.md": {
+      "sha256": "da491dee04deffced85454f1d5d9c54cc35318d734bb173cf8e82f4f1ad47e9f",
+      "bytes": 2845,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-ui/references/foldable-container.md": {
+      "sha256": "b34a657fb66271390ada1edf7d33972aa1f8f816f7122f9c45a0f072a4194bd6",
+      "bytes": 2307,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-ui/references/signals.md": {
+      "sha256": "d1bf80a6267939107533e528871fb00b0edf339c9c63bc7f35a60ad795f79a78",
+      "bytes": 2472,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-ui/references/theme-system.md": {
+      "sha256": "4ecbedda787c230663d46f95603c12147a7f2413eb630f6f077a6d72ebe61eec",
+      "bytes": 3601,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-ui/references/ui-patterns.md": {
+      "sha256": "163b241de9ed3634506013af17cbd7a337c495af166033d5badd4e5fc035d798",
+      "bytes": 11670,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/hooks/sessionstart.json": {
+      "sha256": "a44884f773eb3c8ce81833d131475de62c90b5e2d64d801179b39ef4096b365a",
+      "bytes": 579,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/hud-system/SKILL.md": {
+      "sha256": "8f5d864e576b42f74215407cce349c480ce5a6b8216eebdf12a498a8bb5588c4",
+      "bytes": 11548,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/hud-system/references/damage-numbers.md": {
+      "sha256": "6cd55f8707aea4b5b30084011b480c529c23a79a0103757426aaf61807395b8f",
+      "bytes": 6451,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/hud-system/references/interaction-prompts.md": {
+      "sha256": "4dcc64e4f9863a8295a99dd908d12798df5658b613e0c9102d53b581e1473f6a",
+      "bytes": 5451,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/hud-system/references/minimap.md": {
+      "sha256": "dbc6ce4bac6c2e0e7f80c82bf9fbb37984a87cc539a0ba35ca0e3d171492edcf",
+      "bytes": 3528,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/hud-system/references/notifications.md": {
+      "sha256": "c8de3796219a2bfb691fae296053a4f32cd7c6635f86cb00b23b1545a339da47",
+      "bytes": 4179,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/input-handling/SKILL.md": {
+      "sha256": "300bdfa2b09e417ec79f025e686b6c969ae8473775dc608ba5157ef308526bd7",
+      "bytes": 15268,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/input-handling/references/action-rebinding.md": {
+      "sha256": "77caeccf4bd99d09e899ba7901ed873de202f708e320feb28dcf5688640f4b7f",
+      "bytes": 6180,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/input-handling/references/event-propagation.md": {
+      "sha256": "e2d239a618afcadf50aef0f85553cc86388e6f91ad71b7496bf2cc6773d734c6",
+      "bytes": 1412,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/input-handling/references/gamepad.md": {
+      "sha256": "f2ba8e6f6cf971937880f7f10d840d57100fdc16b09fb206b9e09d9baa24d47c",
+      "bytes": 6600,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/input-handling/references/input-buffering.md": {
+      "sha256": "33e64e1c33ae212d62bea47fe6d8be3330018bc201bcfa01d300b34b495da95c",
+      "bytes": 1550,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/input-handling/references/mouse.md": {
+      "sha256": "61d26ce79d3492f6e9c2010a51c6b500213225c882da36c3fcee5a18dd51dfef",
+      "bytes": 4510,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/input-handling/references/touch.md": {
+      "sha256": "d11d1edef5f42325be0f5b9687ea48cfb0cd8fb5e9ef72165ec215f0eda1f23d",
+      "bytes": 1229,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/inventory-system/SKILL.md": {
+      "sha256": "1a64c5ebce0255b5d9fbf0314d47fd42c0453a0226f2c01bcd232e0f7a08eea9",
+      "bytes": 13915,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/inventory-system/references/equipment.md": {
+      "sha256": "5137c0d078e21b8c26936b6dbce05197f17ff223daac00a4ad8eb6e61fd70eee",
+      "bytes": 4191,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/inventory-system/references/serialization.md": {
+      "sha256": "888bebc966764810986348f3fd55efcc06ccbd985c5a9b4d5f324184d7cf8fd2",
+      "bytes": 5705,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/inventory-system/references/ui-binding.md": {
+      "sha256": "61d64238bc92e09c8eccbe6be73b2c554696a1329546b8e6ab9c49f5a66a4c51",
+      "bytes": 6873,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/limboai/SKILL.md": {
+      "sha256": "7dc6304b0241ec166191ed0d9d903135141d97fcebed9962f61aac379f388e35",
+      "bytes": 13042,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/limboai/references/hsm.md": {
+      "sha256": "6ed6be9a2929fc52d2322e419fe366a3125532c60676ebcf85085f9d86f118a5",
+      "bytes": 4780,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/localization/SKILL.md": {
+      "sha256": "37e3f1f779326fa7f72f566130acf8c99d255c237e1df0cd1825ff1bd31c0382",
+      "bytes": 13015,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/localization/references/csv-plural-context.md": {
+      "sha256": "342c489c48d2aef6345986476148b7a18d79345e5c1be04f3b45377fa58030e9",
+      "bytes": 1961,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/localization/references/editor-preview.md": {
+      "sha256": "2e1f2e3dfc83d7da787f27a77279c521c82a0a37ddeca59f23066681d1c341cb",
+      "bytes": 1026,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/localization/references/locale-formatting.md": {
+      "sha256": "6db53267e06d84798c3f9945df7c9fe9550d7dbf82a11bce4e7f61010aed6e7e",
+      "bytes": 1205,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/localization/references/rtl-support.md": {
+      "sha256": "16fa1c5e0064752f620521e370dbc4c380fc1328ea105e9f5d563808e52b9c01",
+      "bytes": 3748,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/math-essentials/SKILL.md": {
+      "sha256": "535dcebba63dba9134f5e864c2c8b8fd76a5e4c326b640a2a63b365fb5d6b829",
+      "bytes": 13411,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/math-essentials/references/curves-and-paths.md": {
+      "sha256": "70125f6d0f8b2b0421a48798db976818870a1cd08ad2a425ff07348ebdb894af",
+      "bytes": 1895,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/math-essentials/references/game-math-recipes.md": {
+      "sha256": "054952a1127509e4244b9dd9870f34551cd23db60153b4d2b750625c9375ddce",
+      "bytes": 2727,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/math-essentials/references/random-numbers.md": {
+      "sha256": "e7963a6fa0d190d6090f343568ace99a6b28102fd0ef10230495207cc3dc36ca",
+      "bytes": 2792,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/mobile-development/SKILL.md": {
+      "sha256": "743f9012b9042bf8e96fe77913e415796a49dceb283daf707229c10b671fcbc7",
+      "bytes": 13118,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/mobile-development/references/crash-debugging.md": {
+      "sha256": "9f327e8a8ebd1d79d0009bbfc9f08e0c0176f0f092d1e9b5ca09721b20ab82d3",
+      "bytes": 1280,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/mobile-development/references/iap-and-ads.md": {
+      "sha256": "3ddfa65196feea6fd8f7b163f8358631cd1d88042fbdf800bbd1ddcdd83acd65",
+      "bytes": 3683,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/mobile-development/references/plugins.md": {
+      "sha256": "a0ff9398d0489b488fec92e1632d1dd0d32b14f3ecfbfa101e9ddc43616e7dc1",
+      "bytes": 3879,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/multiplayer-basics/SKILL.md": {
+      "sha256": "f5364956e31ff17d81ee2218f9dc08f5851b2d7a905d0b8b62299ea7374acaa1",
+      "bytes": 12352,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/multiplayer-basics/references/disconnect-handling.md": {
+      "sha256": "93931c356df9e32a52cd294c61c2a5f33e078e8f45bdbf8c6827ce746a846e79",
+      "bytes": 3212,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/multiplayer-basics/references/enet-setup.md": {
+      "sha256": "4bc007aceaaa6d47ff69dff0901636a975d3542344b4fef08cb8d2e76d74d685",
+      "bytes": 4210,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/multiplayer-basics/references/player-join-flow.md": {
+      "sha256": "024716cbe6848ac5bae384a3190a83f2140f517cd1fc555362d5f8c1ef492476",
+      "bytes": 4188,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/multiplayer-basics/references/spawning-networked-objects.md": {
+      "sha256": "ed3b70ba9f26282aedf1d1ca2b96b4d651ff1d95f9fc56d9fbd05da8874d91f9",
+      "bytes": 3144,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/multiplayer-sync/SKILL.md": {
+      "sha256": "36435adc538dd0fcbbf4657e6c15654b74f025deae1fdebebb3088495ff9076d",
+      "bytes": 10659,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/multiplayer-sync/references/bandwidth-optimization.md": {
+      "sha256": "c1f6021d8bed8a1e2f56cd404d9ce4426ccb4b6f97e70f5cc5f74fdc39bd5d25",
+      "bytes": 4431,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/multiplayer-sync/references/client-prediction.md": {
+      "sha256": "52af6e6d7b2527f6cfbe10a048a3ef341b5a32d5c6ae1d2a8320c6e33795c2d0",
+      "bytes": 5614,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/multiplayer-sync/references/interpolation.md": {
+      "sha256": "b77434673947c48841c804557f9ab5571d64d1d77e9c8486055cfec8686d5313",
+      "bytes": 3169,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/multiplayer-sync/references/lag-compensation.md": {
+      "sha256": "4152331abe47555ff344c3300ab5b914345820924913703a699ae188f8a74909",
+      "bytes": 5517,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/multithreading/SKILL.md": {
+      "sha256": "061ceb63395612193e5d6bc3bf93c92aaa7bb9ff0da26a9b768b03c3133b6b5c",
+      "bytes": 11020,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/multithreading/references/pitfalls.md": {
+      "sha256": "9395dbe6311a3684ab5b3a585ccd85bdfa36f717d2f89015f310e97307a806e6",
+      "bytes": 4182,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/particles-vfx/SKILL.md": {
+      "sha256": "9b93cf690eb662b12f01a363a4f6deb748b1b83b584a88f58d6e775a4b59c14b",
+      "bytes": 12134,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/particles-vfx/references/attractors-and-collision.md": {
+      "sha256": "b6da90a0bd2f2aebd8d7e83ecb13cedc3c7f9541849c0344e8e1cfcef563db16",
+      "bytes": 3346,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/particles-vfx/references/flipbook-animation.md": {
+      "sha256": "6f9ffc6027e8738ac5fbebf6227557ee78673fd7f2784f0aadff8fcea49f65fa",
+      "bytes": 1781,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/particles-vfx/references/performance-and-pitfalls.md": {
+      "sha256": "6b43576d689aa49df0bcdb5b127c71e3690b0e57b1907d01cad7eb001ad96ded",
+      "bytes": 4609,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/particles-vfx/references/process-material-basics.md": {
+      "sha256": "dc558772464ea45bf8bed3405b2dac1659a2de9cc036c3bcdc3087f2f8437ebb",
+      "bytes": 3708,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/particles-vfx/references/subemitters.md": {
+      "sha256": "aa40ccd5546ff7c6905e03c73158e7844224d6261606a3f366e2f515bd670329",
+      "bytes": 2319,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/particles-vfx/references/trails.md": {
+      "sha256": "2f0b51606da7a1aa01399579dcedb264be8b452a1ed07da792fe900d3b341ba9",
+      "bytes": 2007,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/particles-vfx/references/vfx-recipes.md": {
+      "sha256": "f31992bdbd851be762ce553eb9fe8883187c912116a139541ed8d2bbf63c8ec8",
+      "bytes": 4803,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/phantom-camera/SKILL.md": {
+      "sha256": "aeafab663c26277549a81a6cf0430b86b34348fbb4cee2a2f3e912624bf2db90",
+      "bytes": 15713,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/physics-system/SKILL.md": {
+      "sha256": "f9be3073fb03c350d66cd098af8a733114967f371b2a9e3099df765d8cd62962",
+      "bytes": 14682,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/physics-system/references/area-recipes.md": {
+      "sha256": "7c44510a980fac42d8ecb882d53332d6fbc614604af57e54303a3e9ee905f5da",
+      "bytes": 2233,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/physics-system/references/collision-layers.md": {
+      "sha256": "476ec6c20b00fd60bbb273dc31380dcb924f62af2b23bbb13662bb11bb92e1fa",
+      "bytes": 1053,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/physics-system/references/collision-shapes.md": {
+      "sha256": "df4f77d399831331ca734710dc35cfadfafe451398e99a5f2e53fd03e746e1f3",
+      "bytes": 1869,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/physics-system/references/interpolation-camera.md": {
+      "sha256": "48ac9c773777f4425b958a4c7a2eab01f64aea1ac34f7102a7036b5541987b03",
+      "bytes": 1734,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/physics-system/references/interpolation-tuning.md": {
+      "sha256": "cf2935eebb8cccc2d4f4c924bbc1e7d372639198974d2e16a70f6a944674c1ac",
+      "bytes": 990,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/physics-system/references/jolt-differences.md": {
+      "sha256": "22cd037d382e4e791a07cff54850594f8676f704b9362156e11a8aa441f58906",
+      "bytes": 606,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/physics-system/references/ragdoll-recipes.md": {
+      "sha256": "d351d3fefb4e62971749174de7cd3a80bbba674172ecf7a6bc582b921a1df9d6",
+      "bytes": 2528,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/physics-system/references/raycasting-recipes.md": {
+      "sha256": "dcf168811914366ceb83d5e4a152c9ffc6645937724e5b7ef37fce6f7cbd350b",
+      "bytes": 4105,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/physics-system/references/rigidbody-recipes.md": {
+      "sha256": "b73105a6d92db177affdb6db9cce32ab272675cb79c57ed517f463bc7d7408ad",
+      "bytes": 5891,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/physics-system/references/softbody-recipes.md": {
+      "sha256": "4009572e4b455bd900a95537d01adc9beef699949d54e2e4c503ad3e6c12947b",
+      "bytes": 3376,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/physics-system/references/staticbody-recipes.md": {
+      "sha256": "daf01b17efe09fb3e9116fbcbbe83a6f3ff1d1d28e38f150997c867dcdaccf01",
+      "bytes": 1879,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/physics-system/references/troubleshooting.md": {
+      "sha256": "ef00fe5a6328a0220980e9d3c638bd141b8e85b4ce56f2754630cf1459d83949",
+      "bytes": 1185,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/player-controller/SKILL.md": {
+      "sha256": "e1d1cd6a873c30539db488277ffdbb6d8e9fdeaac88c8b6313da286f9f9c43a8",
+      "bytes": 13918,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/player-controller/references/common-movement-recipes.md": {
+      "sha256": "b72ff8c1665d9e6ff8dcf690af743bc3b9cf3b04a8af05d0317c7c7ebbdc118b",
+      "bytes": 4257,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/popochiu/SKILL.md": {
+      "sha256": "5a069697844f61b939b60a8e3923d10b7bdf731c28ff22a9833f751aa1e257cc",
+      "bytes": 10598,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/popochiu/references/dialogs.md": {
+      "sha256": "f2587c5d1a497bff347f5f757638307b704e31088350341bce7451a581d24bcf",
+      "bytes": 4730,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/popochiu/references/gui.md": {
+      "sha256": "9ad31038488b4ecdef3c2cad51a5f80058d6604361083939157a8bdfd70959c6",
+      "bytes": 4012,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/popochiu/references/inventory.md": {
+      "sha256": "08a6250c37e0832d374b0b3adc9f7272958d0d704e12735e46912942cbf6dfff",
+      "bytes": 3962,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/popochiu/references/pipeline.md": {
+      "sha256": "7523db42cb5fd1bc9904288d220855a89f92034b23550cc3a687f0d82157d568",
+      "bytes": 4999,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/procedural-generation/SKILL.md": {
+      "sha256": "e091599b444b8e872f2813351c090d0124254ee1b8842f4d617fcf932d7174e7",
+      "bytes": 4975,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/procedural-generation/references/bsp-dungeons.md": {
+      "sha256": "a76396a653bc1844c2d1105d1b7af4f12541e6eb4081b535c73777aae04ebbe5",
+      "bytes": 6542,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/procedural-generation/references/cellular-automata.md": {
+      "sha256": "7c71d14f7674f55e52cdff0d1abedc6b8589ee542d3133db95ac1b2e93bc9b7e",
+      "bytes": 4655,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/procedural-generation/references/noise-generation.md": {
+      "sha256": "bff30ee7baf1374cb3322ef04f860d9a2af58b97767a2faa4e00ee10421ffa4d",
+      "bytes": 3958,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/procedural-generation/references/wave-function-collapse.md": {
+      "sha256": "4ad7d0d9c10425b09fe62cb2aa266da63caa65fad847ba4154da22ae500a2f9b",
+      "bytes": 7334,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/project/contracts.json": {
+      "sha256": "ac3826961aed6f88624d19372e8dee66dd081be0be23da2ca01fd316cb4c437d",
+      "bytes": 393,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/project/scripts/session_start.sh": {
+      "sha256": "1c64729941f5feff90d4f6e71f1003ca5d57e5d19bd1d97ee22e4c4b74b6896e",
+      "bytes": 13526,
+      "mode": "0o755"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/project/scripts/session_start.ts": {
+      "sha256": "76d86a4fb107f33ae2b6413bf79e0535b49c8a03802160e3d808ca8ec071e294",
+      "bytes": 1768,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/resource-pattern/SKILL.md": {
+      "sha256": "bb285e8301f566412cd3bcb8de58592edbcb16647f1ec9673eb1607457521915",
+      "bytes": 12545,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/resource-pattern/references/collections.md": {
+      "sha256": "3fe4f691a25ebc3e2274629bab4fe7e6cfa6adc115ec03482a7ae0fdf818915c",
+      "bytes": 3375,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/resource-pattern/references/configuration-pattern.md": {
+      "sha256": "c3e552304984a941893099afa5390ab2e19cfcf93a70b62f7a32bc24dc9c896f",
+      "bytes": 3481,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/resource-pattern/references/editor-integration.md": {
+      "sha256": "cd174eb2a36156db2a0a8ef6b6065e723ad6ba26fc948593e332286539e9cb79",
+      "bytes": 2503,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/resource-pattern/references/saving-resources.md": {
+      "sha256": "2da35ffb2eebbeb6ce2187e592b83b1cb7063763ce2f5e05845fb154208f4a24",
+      "bytes": 1882,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/resource-pattern/references/sharing-vs-unique.md": {
+      "sha256": "c91bb1fe1ea0f7cd0d41475aaf8e85eb2c8939fd9d370137f9ae0224122f91d6",
+      "bytes": 2122,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/responsive-ui/SKILL.md": {
+      "sha256": "aebf482527f8b0dd130d5afaa3815ec230dfd22fa4e368be38fd7b0c0bfee7fb",
+      "bytes": 9432,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/responsive-ui/references/adaptive-layouts.md": {
+      "sha256": "627e85f2fcdedfe12b36ddf0e0a815cd8344a58cda016a3177d36fb95fdbcacf",
+      "bytes": 2888,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/responsive-ui/references/dpi-scaling.md": {
+      "sha256": "d625b5c1ad288ff747ac94c8045506577a7d4db0f534b88b4a25b2d4e93f3f15",
+      "bytes": 1845,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/responsive-ui/references/mobile.md": {
+      "sha256": "c1f89a31df28b6a76492daae26d7c8e079db9c8c6ac26c3d616a1722fab5bede",
+      "bytes": 4787,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/responsive-ui/references/pixel-art-setup.md": {
+      "sha256": "40f88f86d701a2e66da63802df807d83c7ab2ad454ea173069fe8f8c459d1236",
+      "bytes": 2644,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/save-load/SKILL.md": {
+      "sha256": "2a810a5cdc7eab9e26cb24fa2c115838f7cf5f9f5ed1448ad292278800657997",
+      "bytes": 5253,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/save-load/references/configfile.md": {
+      "sha256": "1d2f671b774d9ed6043669a19d1ea214ac05725fb3fb67e87befa88b6ecae6bf",
+      "bytes": 3445,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/save-load/references/json-saves.md": {
+      "sha256": "711230bd86d454c6e6d1c7b1bd79c3a0b28cc02b1829e937ac088f8b62e6f398",
+      "bytes": 12833,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/save-load/references/save-architecture.md": {
+      "sha256": "00a0e2b9f3ce071a9df60934dbcb49670c2f9d0148f1c25173d0f275e71e06ad",
+      "bytes": 4160,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/save-load/references/version-migration.md": {
+      "sha256": "04d44565a11e9a08509aba45b45ba85c1c4566d816ae29e4f74dd0ca9d39393b",
+      "bytes": 2368,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/scene-organization/SKILL.md": {
+      "sha256": "48d8fee8036e5d1a630a6154057afa86524f6b9df1f28cc138e040c74f08ef19",
+      "bytes": 10447,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/shader-basics/SKILL.md": {
+      "sha256": "1721c40c4d348da4fe4e769cfaaa6dfaceae3b31c0b9c9533cc9679c88c0b562",
+      "bytes": 15030,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/shader-basics/references/2d-shader-recipes.md": {
+      "sha256": "361f3b6a89d0d95dfcb739b09ad08db3ee49c563ed710841629d52d4fac09973",
+      "bytes": 3707,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/shader-basics/references/3d-shader-recipes.md": {
+      "sha256": "76186687f9bcdc0c9b301fd86ed3f96112a2b7fb819fd5b2c773d415e85dccee",
+      "bytes": 1703,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/shader-basics/references/compositor-effects.md": {
+      "sha256": "537638c4467da0b1b182b2094bfcbecccb74c6fc99100f72d287816bbfc3314e",
+      "bytes": 4228,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/shader-basics/references/post-processing.md": {
+      "sha256": "5257667aa29f7635750fe52ada0ef8395e18fed4f30aac0e5867063b212ff4f7",
+      "bytes": 2735,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/shader-basics/references/shader-baker.md": {
+      "sha256": "68a5b89abb03fd5792c65f5700b0d633033a47bb13694f57f1fb19d27d2f28b3",
+      "bytes": 1624,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/shader-basics/references/stencil-buffer.md": {
+      "sha256": "c4b80a8e3f3f5be0842adfff1b3ca5d27fddac3a0f7f2b9e68ebbfe670af9ede",
+      "bytes": 2856,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/state-machine/SKILL.md": {
+      "sha256": "2aa1e3eacd63fdaa5c6761f763deebf05e5e4107ec7bc2058b6902c9205e5abb",
+      "bytes": 14495,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/state-machine/references/hierarchical-and-parallel.md": {
+      "sha256": "4a21b680490e763ec76e5a908cde9ba6c2236dbd4b9c6cd99a4d660b4a7a938b",
+      "bytes": 5241,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/tween-animation/SKILL.md": {
+      "sha256": "a4cf8337be9c9313ba6fb091170045f8102bfc954fb1ffd5bae4079dfe482176",
+      "bytes": 14094,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/tween-animation/references/common-recipes.md": {
+      "sha256": "1733be33215cc4f8dace9cbf9bf23c936a14ef2662a75021486438351ee27113",
+      "bytes": 5726,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/tween-animation/references/lifecycle.md": {
+      "sha256": "5ba978857617839fe658b6de04c623cd1a31b5cc146ae6645316ee8d467ee09e",
+      "bytes": 1569,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/tween-animation/references/looping-and-signals.md": {
+      "sha256": "af1118d189759f95fcfd0f4002e9c9eca18ead4f06fa5a6dc9235f953741745f",
+      "bytes": 1736,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/tween-animation/references/property-tweener-modifiers.md": {
+      "sha256": "8d9e6405d7e9cff0b92ea282b36f68b179bab8f30477164009afcaab7933d1e1",
+      "bytes": 1632,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/using-godot-prompter/SKILL.md": {
+      "sha256": "a82fbc008a6332be1d667f2d6e2b5626c1a82e2613394ecc3a6ccc33f41d06f2",
+      "bytes": 12682,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/using-godot-prompter/references/antigravity-tools.md": {
+      "sha256": "793fdbcfc8d751c387ab9c2975222840e064b7589b0c270c34efd4c261692d40",
+      "bytes": 4504,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/using-godot-prompter/references/codex-tools.md": {
+      "sha256": "01f23caaa065f2e113a2419d6f5672a9d5c9fb111dfe468d86540bd59e508772",
+      "bytes": 688,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/using-godot-prompter/references/copilot-tools.md": {
+      "sha256": "065c5433f869c79aa612a73103f6577288dabbd1b94116fd9470f46a63e53157",
+      "bytes": 712,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/using-godot-prompter/references/cursor-tools.md": {
+      "sha256": "9014b790f468a34cd88d2e424694bb1dc034737216dd4836b0271fc7f73c826c",
+      "bytes": 734,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/using-godot-prompter/references/gemini-tools.md": {
+      "sha256": "5fb185d6ba6fd63f076955deb5e9ec54c6096a0904db4c37016eee7c3dc4a3a7",
+      "bytes": 742,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/xr-development/SKILL.md": {
+      "sha256": "ff47a1f4c5b9169f982e0fdde5b507c4958ef483e043684b6a64128b62beda40",
+      "bytes": 14769,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/xr-development/references/controllers-and-input.md": {
+      "sha256": "3b34710f9aeba70ecc6bf368518a24554deb0cdfd8d4ed65f3e57262fbb21e56",
+      "bytes": 3293,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/xr-development/references/godot-4-5-features.md": {
+      "sha256": "cdb1cf07534b74b365f43680fafdbc29feca1d6b403fcd80b37e5c7f741929fb",
+      "bytes": 5341,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/xr-development/references/grabbing-objects.md": {
+      "sha256": "33a3ad291f1b4d64431b0dbbafb72e5027356d4c87c3683254132bd0eb926115",
+      "bytes": 3182,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/xr-development/references/hand-tracking.md": {
+      "sha256": "1561de6ad245fb5927dc4bb75994e3d4fcf7be91753d941d7447e204bd78c00b",
+      "bytes": 2519,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/xr-development/references/passthrough.md": {
+      "sha256": "0bd7fb2f10fc5150b625e65ac584f8000471e33873ad8160c7be05006a418c2c",
+      "bytes": 1265,
+      "mode": "0o644"
+    },
+    "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/xr-development/references/xr-ui.md": {
+      "sha256": "bef2faabd000bf46c3e5f4c9cdfedddd13e611ba95401047f9946b491098931b",
+      "bytes": 1985,
+      "mode": "0o644"
+    }
+  },
+  "fixtures": {
+    "mentor": {
+      ".godot-prompter/state/51b54f9d72494446.json": {
+        "sha256": "69a4da7aaba6d51954f7c2d359563e5dbc55ee794558cb939b2e5a6a4994e59f",
+        "bytes": 256,
+        "mode": "0o600"
+      }
+    },
+    "normal": {
+      ".godot-prompter/state/51b54f9d72494446.json": {
+        "sha256": "0379f339753a51cac876d0c37b6111bce90d5001888a3892e5850f000d9e5885",
+        "bytes": 256,
+        "mode": "0o600"
+      }
+    },
+    "legacy": {
+      ".godot-prompter/state/51b54f9d72494446.json": {
+        "sha256": "c399db6efdbc14021546589f049fa0aa88dba835cc62aa2a501c6e062cda9c70",
+        "bytes": 205,
+        "mode": "0o600"
+      }
+    },
+    "missing": {},
+    "invalid": {
+      ".godot-prompter/state/51b54f9d72494446.json": {
+        "sha256": "be302461cda285db3ed2d45fb767b23e08ca8808b35a638009937df22b332d73",
+        "bytes": 7,
+        "mode": "0o600"
+      }
+    },
+    "future": {
+      ".godot-prompter/state/51b54f9d72494446.json": {
+        "sha256": "698f33311d19a3c871f4d0ae2a7c23d4aa9e03cccc9424e99f57711c3407dda9",
+        "bytes": 257,
+        "mode": "0o600"
+      }
+    },
+    "collision": {
+      ".godot-prompter/state/51b54f9d72494446.json": {
+        "sha256": "a00de7c6e5713bef7b229fc450ec2d352b8ba0cd0fd3d816914bd115bd7fdfe5",
+        "bytes": 250,
+        "mode": "0o600"
+      }
+    },
+    "unreadable": {
+      ".godot-prompter/state/51b54f9d72494446.json": {
+        "sha256": "69a4da7aaba6d51954f7c2d359563e5dbc55ee794558cb939b2e5a6a4994e59f",
+        "bytes": 256,
+        "mode": "0o0"
+      }
+    }
+  }
+}
