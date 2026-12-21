@@ -1,0 +1,54 @@
+{
+  "receipt": "workflows/worktree-phase-delegation-08-documentation/events/finish-complete-0047.yaml",
+  "verifier_commit": "d9dbc0385bff55017f7c948e1ef1a57df5ec76e9",
+  "decision": "complete",
+  "history_valid": true,
+  "finish_verified": true,
+  "finish_state": "finished",
+  "diagnostics": [],
+  "checks": [
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "test",
+        "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/inspect.test.ts",
+        "--test-name-pattern",
+        "finish remains complete after independent remote advancement"
+      ],
+      "passed": 2,
+      "failed": 0
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "test",
+        "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/recovery.test.ts",
+        "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/inspection-blockers.test.ts"
+      ],
+      "passed": 50,
+      "failed": 0
+    }
+  ],
+  "artifacts": [
+    {
+      "ref": "workflows/worktree-phase-delegation-08-documentation/artifacts/snapshots/finish-0047-verifier-tests.txt",
+      "sha256": "32240369f09de7b8ea0e4fffe0a3e8db15e6f9f967cfc9def9c4fb62559cec0f",
+      "bytes": 116,
+      "media_type": "text/plain"
+    },
+    {
+      "ref": "workflows/worktree-phase-delegation-08-documentation/artifacts/snapshots/finish-0047-verifier-callers.txt",
+      "sha256": "7fe02865ed788a64b777f1eca058de7f12af1b7f105e6b192f2abed862703e96",
+      "bytes": 106,
+      "media_type": "text/plain"
+    }
+  ],
+  "source_branch_retained": "worktree-phase-delegation-08-documentation",
+  "source_commit": "8aa6f8784e53ab236a156c10e02a7c0420556a70"
+}

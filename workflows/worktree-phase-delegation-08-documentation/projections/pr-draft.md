@@ -1,12 +1,24 @@
 ---
 schemaVersion: worktree-pr-draft/v1
 workflow_id: worktree-phase-delegation-08-documentation
-receipt_id: fix-result-6253247a-1400-4edf-a5b0-6d4c869cb781
-source_commit: 2843723f71d0eb39b4b24c164e2e385c92717e4d
-source_tree: 07c732d67a59678f07a9b88af66baaa6ec6a85a8
+receipt_id: finish-complete-0047
+source_commit: 8aa6f8784e53ab236a156c10e02a7c0420556a70
+source_tree: 2fe7aa43f8278c7b0d2f9665d5f978d2cf529fca
 ---
 
 # Document and verify phase delegation configuration
+
+## Current status: FINISHED
+
+The [final dispatcher completion](../events/finish-complete-0047.yaml) validates the [finish worker result](../events/finish-result-e6ead0aa-6fda-4897-bf99-2bd1154aa7f5.yaml). The [current independent review](../artifacts/reviews/review-review-result-824afd80-8c14-4ccf-8016-fdd52ad54391.md) passed for source `8aa6f8784e53ab236a156c10e02a7c0420556a70`. Four non-blocking findings remain: STD-002, STD-003, SPEC-05 and SPEC-03. Earlier blocking findings were resolved before that review.
+
+Squash integration `731725e7bf9181e08927e5e059f3a15b738de994` and ticket completion `92651a6c35b4769052640931d3426062ea0a84e9` are published on `origin/master`. The exact-candidate evidence records 72 passing tests and a passing pre-merge hook; cleanup recovery reused that evidence without rerunning product tests. The owning ticket check passed again.
+
+Worktrunk removed the source worktree without force. Both recorded integration worktrees are absent. The operator explicitly approved preserving source branch `worktree-phase-delegation-08-documentation` at the reviewed commit. Worktrunk still does not recognize that branch as integrated; no deletion claim is made. Worker shutdown is independently confirmed. Repository-wide coordination timed out; scoped cleanup and ownership checks passed.
+
+## Retained implementation and review history
+
+The sections below retain earlier phase observations. Their earlier integration and review states are historical, not current.
 
 Purpose: Record the blocking review fixes and verification. Reader: the dispatcher and the next reviewer. Date: 2026-12-18.
 
