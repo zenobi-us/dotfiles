@@ -1,0 +1,23 @@
+{
+  "authorization": "User selected shutdown=approve-term for PIDs 491172,491227,491237,491278. Each recorded boot identity and start tick was checked immediately before SIGTERM.",
+  "boot_id": "0530e00c-b19c-41cb-8733-37177f18ddae",
+  "identities": [
+    {
+      "pid": 491172,
+      "start_ticks": "17314195"
+    },
+    {
+      "pid": 491227,
+      "start_ticks": "17314219"
+    },
+    {
+      "pid": 491237,
+      "start_ticks": "17314220"
+    },
+    {
+      "pid": 491278,
+      "start_ticks": "17314257"
+    }
+  ],
+  "outcome": "All recorded worker-owned processes confirmed stopped."
+}

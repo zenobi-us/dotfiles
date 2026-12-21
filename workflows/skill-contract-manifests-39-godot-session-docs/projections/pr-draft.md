@@ -1,7 +1,7 @@
 ---
 schemaVersion: worktree-pr-draft/v1
 workflow_id: skill-contract-manifests-39-godot-session-docs
-receipt_id: finish-worktree_removed-0007
+receipt_id: finish-complete-0009
 source_commit: bac950b3660d2079c898d475f7fc43a6cf6a215c
 source_tree: 2cc2b89c786c0229e175bb51b66c5d156ebb92eb
 ---
@@ -112,4 +112,7 @@ The source worktree and all three recorded candidates are absent. Their local br
 S1 remains a low, non-blocking readability finding. No fix phase or source re-review ran.
 
 Full candidate logs, fixture observations and cleanup evidence remain under [finish-0007](../artifacts/evidence/finish-0007/).
-The worker must deliver its final typed result. The parent retains independent validation, worker closure and acknowledgement.
+The worker delivered its final typed result. The parent accepted it in [finish-complete-0009](../events/finish-complete-0009.yaml).
+Independent parent checks passed 78 cases, 18 assertions, both owner contract checks, and all 281 excluded-file comparisons.
+All registered worker processes are stopped. The parent verified remote reachability, ticket completion, and every recorded workspace removal.
+The result is acknowledged. No integration, publication, tracker, or cleanup operation remains.

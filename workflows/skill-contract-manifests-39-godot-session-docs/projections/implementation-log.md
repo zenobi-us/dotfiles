@@ -89,3 +89,11 @@ S1 remains a low, non-blocking readability finding. No fix phase or source re-re
 
 Full candidate logs, fixture observations and cleanup evidence remain under [finish-0007](../artifacts/evidence/finish-0007/).
 The worker must deliver its final typed result. The parent retains independent validation, worker closure and acknowledgement.
+
+
+## Finish parent acceptance
+
+[finish-complete-0009](../events/finish-complete-0009.yaml) accepts the published squash integration and completed ticket.
+Independent parent checks passed 78 cases, 18 assertions, both owner contract checks, and all 281 excluded-file comparisons.
+All recorded source and candidate workspaces are absent. All registered worker processes are stopped after approved identity-checked service shutdown.
+The result is acknowledged. S1 remains non-blocking. No integration, tracker, or resource cleanup remains.
