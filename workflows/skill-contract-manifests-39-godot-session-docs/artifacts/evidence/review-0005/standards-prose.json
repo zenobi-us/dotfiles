@@ -1,0 +1,17 @@
+{
+  "axis": "Standards",
+  "findings": [
+    {
+      "blocking": false,
+      "description": "The changed session-hook guidance forms one seven-sentence paragraph.",
+      "file": "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-mentor/SKILL.md",
+      "id": "S1",
+      "line": 59,
+      "required_change": "Split the paragraph into shorter paragraphs without changing its guidance.",
+      "severity": "low",
+      "standard": "Installed skill://iso-24495-1, Sentence & Paragraph Limits: only paragraphs beyond 5 sentences count as violations."
+    }
+  ],
+  "report": "One non-blocking documented-standard violation. mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-mentor/SKILL.md:59 expands the session-hook guidance into one seven-sentence paragraph. The installed iso-24495-1 skill, “Sentence & Paragraph Limits,” states: “only paragraphs beyond 5 sentences count as violations.” Split the paragraph into shorter paragraphs. Keep the hook facts, calibration instruction, and project-guidance link unchanged.\n\nNo smell judgement calls. The changed guidance distinguishes the registered TypeScript hook from the shell hook, uses owner-relative links, and preserves godot-mentor preference ownership. The committed diff changes guidance and bundle versions only. Static review compared the complete changed skills with hook registration, hook source, owner guidance, and publication-checkout standards. No runtime checks or source edits were performed.",
+  "schemaVersion": "code-review-axis-prose/v1"
+}

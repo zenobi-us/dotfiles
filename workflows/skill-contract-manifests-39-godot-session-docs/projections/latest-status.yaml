@@ -2,10 +2,18 @@
   schemaVersion: worktree-latest-status/v2,
   workflow_id: skill-contract-manifests-39-godot-session-docs,
   ticket: tracker/tickets/skill-contract-manifests-39-godot-session-docs.md,
-  state: IMPLEMENTED,
-  latest_receipt: start-complete-0004,
+  state: REVIEW_PASSED,
+  latest_receipt: review-complete-0006,
   latest_source_commit: bac950b3660d2079c898d475f7fc43a6cf6a215c,
   latest_source_tree: 2cc2b89c786c0229e175bb51b66c5d156ebb92eb,
-  latest_review_verdict: null,
-  open_findings: []
+  latest_review_verdict: SUCCESS,
+  open_findings:
+    [
+      {
+          id: S1,
+          severity: low,
+          blocking: false,
+          ref: workflows/skill-contract-manifests-39-godot-session-docs/artifacts/reviews/review-review-result-1d028a57-1bcd-48d2-a3e9-799ac10f7739.md
+        }
+    ]
 }
