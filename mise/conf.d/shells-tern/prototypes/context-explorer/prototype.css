@@ -80,6 +80,20 @@
 [data-role='context-explorer.root'] [data-role^='context.row.'][data-mark='pick'] {
   background: var(--l1);
 }
+[data-role='context-explorer.root'] [data-role='context.blocker-count'] {
+  flex: none;
+  gap: 4px;
+  height: 16px;
+  padding: 0 5px;
+  border: 1px solid var(--l2);
+  border-radius: 999px;
+  background: var(--chip-bg);
+}
+[data-role='context-explorer.root'] [data-role='context.blocker-count'] .sf-mt-lbl {
+  font-size: 10px;
+  line-height: 14px;
+  font-variant-numeric: tabular-nums;
+}
 [data-role='context-explorer.root'] [data-role='context.record-id'] {
   color: var(--t3);
   font-size: 11px;

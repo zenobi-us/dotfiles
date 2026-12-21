@@ -190,6 +190,15 @@ local statusIcons: { [string]: string } = {
 	planned = "clock", viable = "lightbulb", ["review-for-agent"] = "eye",
 }
 
+local function completedBlockers(state: State, record: Record): number
+	local completed = 0
+	for _, link in record.blockedBy do
+		local target = if link.key then state.byKey[link.key] else nil
+		if target and target.kind == "TASK" and target.status == "completed" then completed += 1 end
+	end
+	return completed
+end
+
 local function headerBadge(key: string, label: string, icon: string, tone: string, compact: boolean): Node
 	return node("el", key, {
 		tag = "span", role = "context.header-badge", tone = tone,
@@ -265,8 +274,17 @@ local explorer: BlockDef<State> = {
 			local copy: { Node } = { node("text", "title", { text = row.title, wrap = "word" }) }
 			if row.record then
 				local identity: { Node } = { node("text", "id", { role = "context.record-id", text = row.record.id, wrap = "char", grow = 1, min = { w = 0 } }) }
+				if #row.record.blockedBy > 0 then
+					local completed = completedBlockers(state, row.record)
+					local count = tostring(completed) .. "/" .. tostring(#row.record.blockedBy)
+					table.insert(identity, node("meter", "blockers", {
+						role = "context.blocker-count", style = "ring", size = "sm",
+						value = completed / #row.record.blockedBy, label = count,
+						title = count .. " blocking items completed", aria = count .. " blocking items completed",
+					}))
+				end
 				if row.record.status ~= "" then table.insert(identity, ui.badge(row.record.status, "neutral")) end
-				table.insert(copy, node("row", "identity", { gap = "sm", wrap = true, align = "start" }, identity))
+				table.insert(copy, node("row", "identity", { gap = "sm", wrap = true, align = "center" }, identity))
 			end
 			table.insert(children, node("el", row.id, {
 				tag = "div", attrs = attrs, role = "context.row." .. row.depth,
@@ -329,15 +347,17 @@ local explorer: BlockDef<State> = {
 			local side = if state.cols >= 120 or (state.cols >= 80 and state.rows < 24) then "right" else "bottom"
 			local key = "drawer-" .. side
 			local compactType = state.cols * (if side == "right" then state.extent else 1) < 60
+			local completed = completedBlockers(state, record)
 			layer = ui.node("col", { role = "context-explorer.root" }, {
 				node("split", key, {
 					role = "context.drawer." .. side,
 					variant = "gutter",
 					dir = if side == "right" then "row" else "col",
 					sizes = { 1 - state.extent, state.extent }, min = { 0.1, 0.5 }, h = 1,
+					actions = { dblclick = "maximise-drawer" },
 				}, {
 					ui.col({}),
-					node("col", "inspector", { gap = "none", grow = 1, min = { h = 0 } }, {
+					node("col", "inspector", { gap = "none", grow = 1, min = { h = 0 }, actions = { dblclick = "" } }, {
 						node("el", "frame", { tag = "div", role = "context.inspector", attrs = { ["data-drawer-size"] = tostring(math.round(snapExtent(state.extent) * 100)) }, aria = "Record details: " .. record.title }, {
 							node("el", "header", { tag = "header", role = "context.inspector-header" }, {
 								node("row", "heading", { gap = "sm", align = "start" }, {
@@ -349,8 +369,9 @@ local explorer: BlockDef<State> = {
 										actions = { click = "close-inspector" },
 									}),
 								}),
-								ui.row({
+								node("row", "badges", { gap = "sm", wrap = true, align = "center" }, {
 									headerBadge("status", if record.status == "" then "Status unavailable" else record.status, if record.status == "" then "help" else statusIcons[record.status] or "tag", "neutral", false),
+									if #record.blockedBy > 0 then headerBadge("blockers", tostring(completed) .. "/" .. tostring(#record.blockedBy) .. " completed", "check", "neutral", false) else nil,
 								}),
 								node("row", "identity", { gap = "sm", align = "center" }, {
 									node("text", "label", { text = "ID", role = "context.inspector-label" }),
@@ -465,6 +486,8 @@ local explorer: BlockDef<State> = {
 			state.searching = true
 		elseif ev.ev == "action" and ev.act == "reload-data" then
 			startData(state, cx)
+		elseif ev.ev == "action" and ev.act == "maximise-drawer" then
+			state.extent = 0.9
 		elseif ev.ev == "change" and (ev.id == "layer.drawer-right" or ev.id == "layer.drawer-bottom") then
 			local extent: number = ev.value[2]
 			local snapped = snapExtent(extent)
