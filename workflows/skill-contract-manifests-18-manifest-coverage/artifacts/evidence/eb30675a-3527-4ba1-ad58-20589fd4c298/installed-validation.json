@@ -1,0 +1,4673 @@
+{
+  "summary": {
+    "valid": 45,
+    "missing": 207,
+    "installed_skills": 252,
+    "source_skills": 244,
+    "source_only": [],
+    "installed_only": [
+      "creator/skills/pixelcore",
+      "developer/skills/shells/creating-tern-plugins",
+      "developer/skills/shells/creating-tern-surface-apps",
+      "developer/skills/shells/debugging-tern-plugins",
+      "developer/skills/uidev/figlens",
+      "developer/skills/uidev/website-documentation",
+      "matt-pocock/skills/capturing-ideas",
+      "platform/skills/devtools/yubikey-bazzite"
+    ],
+    "installed_manifests_unchanged": true,
+    "full_coverage": false
+  },
+  "roots": [
+    {
+      "surface": "installed",
+      "bundle": "agent-core",
+      "declaration": "extension.json",
+      "root": "./skills",
+      "exists": true
+    },
+    {
+      "surface": "installed",
+      "bundle": "agent-core",
+      "declaration": "package.json",
+      "root": "./skills",
+      "exists": true
+    },
+    {
+      "surface": "installed",
+      "bundle": "agent-core",
+      "declaration": ".claude-plugin/plugin.json",
+      "root": "./skills/documents/",
+      "exists": false
+    },
+    {
+      "surface": "installed",
+      "bundle": "agent-core",
+      "declaration": ".claude-plugin/plugin.json",
+      "root": "./skills/skill-development/",
+      "exists": false
+    },
+    {
+      "surface": "installed",
+      "bundle": "agent-core",
+      "declaration": ".claude-plugin/plugin.json",
+      "root": "./skills/sop/",
+      "exists": false
+    },
+    {
+      "surface": "installed",
+      "bundle": "agent-core",
+      "declaration": ".claude-plugin/plugin.json",
+      "root": "./skills/artifact-shares/",
+      "exists": true
+    },
+    {
+      "surface": "installed",
+      "bundle": "agent-core",
+      "declaration": ".claude-plugin/plugin.json",
+      "root": "./skills/dumbzone/",
+      "exists": false
+    },
+    {
+      "surface": "installed",
+      "bundle": "agent-core",
+      "declaration": ".claude-plugin/plugin.json",
+      "root": "./skills/explain/",
+      "exists": true
+    },
+    {
+      "surface": "installed",
+      "bundle": "agent-core",
+      "declaration": ".claude-plugin/plugin.json",
+      "root": "./skills/install-skill/",
+      "exists": false
+    },
+    {
+      "surface": "installed",
+      "bundle": "agent-core",
+      "declaration": ".claude-plugin/plugin.json",
+      "root": "./skills/mq-query/",
+      "exists": true
+    },
+    {
+      "surface": "installed",
+      "bundle": "agent-core",
+      "declaration": ".claude-plugin/plugin.json",
+      "root": "./skills/shared-context/",
+      "exists": true
+    },
+    {
+      "surface": "installed",
+      "bundle": "creator",
+      "declaration": "extension.json",
+      "root": "./skills",
+      "exists": true
+    },
+    {
+      "surface": "installed",
+      "bundle": "creator",
+      "declaration": "package.json",
+      "root": "./skills",
+      "exists": true
+    },
+    {
+      "surface": "installed",
+      "bundle": "creator",
+      "declaration": ".claude-plugin/plugin.json",
+      "root": "./skills/imagegen/comfyui",
+      "exists": false
+    },
+    {
+      "surface": "installed",
+      "bundle": "creator",
+      "declaration": ".claude-plugin/plugin.json",
+      "root": "./skills/imagegen/generate-images-with-takumi",
+      "exists": false
+    },
+    {
+      "surface": "installed",
+      "bundle": "creator",
+      "declaration": ".claude-plugin/plugin.json",
+      "root": "./skills/html-artifact/",
+      "exists": true
+    },
+    {
+      "surface": "installed",
+      "bundle": "creator",
+      "declaration": ".claude-plugin/plugin.json",
+      "root": "./skills/web-design",
+      "exists": true
+    },
+    {
+      "surface": "installed",
+      "bundle": "creator",
+      "declaration": ".claude-plugin/plugin.json",
+      "root": "./skills/pixelcore",
+      "exists": true
+    },
+    {
+      "surface": "installed",
+      "bundle": "developer",
+      "declaration": "extension.json",
+      "root": "./skills",
+      "exists": true
+    },
+    {
+      "surface": "installed",
+      "bundle": "developer",
+      "declaration": "package.json",
+      "root": "./skills",
+      "exists": true
+    },
+    {
+      "surface": "installed",
+      "bundle": "developer",
+      "declaration": ".claude-plugin/plugin.json",
+      "root": "./skills/atlassian/",
+      "exists": true
+    },
+    {
+      "surface": "installed",
+      "bundle": "developer",
+      "declaration": ".claude-plugin/plugin.json",
+      "root": "./skills/better-auth/",
+      "exists": false
+    },
+    {
+      "surface": "installed",
+      "bundle": "developer",
+      "declaration": ".claude-plugin/plugin.json",
+      "root": "./skills/browsers/",
+      "exists": true
+    },
+    {
+      "surface": "installed",
+      "bundle": "developer",
+      "declaration": ".claude-plugin/plugin.json",
+      "root": "./skills/devtools/",
+      "exists": true
+    },
+    {
+      "surface": "installed",
+      "bundle": "developer",
+      "declaration": ".claude-plugin/plugin.json",
+      "root": "./skills/game-dev/",
+      "exists": true
+    },
+    {
+      "surface": "installed",
+      "bundle": "developer",
+      "declaration": ".claude-plugin/plugin.json",
+      "root": "./skills/git/",
+      "exists": true
+    },
+    {
+      "surface": "installed",
+      "bundle": "developer",
+      "declaration": ".claude-plugin/plugin.json",
+      "root": "./skills/shells/",
+      "exists": true
+    },
+    {
+      "surface": "installed",
+      "bundle": "developer",
+      "declaration": ".claude-plugin/plugin.json",
+      "root": "./skills/shells/neovim/",
+      "exists": true
+    },
+    {
+      "surface": "installed",
+      "bundle": "developer",
+      "declaration": ".claude-plugin/plugin.json",
+      "root": "./skills/uidev/",
+      "exists": true
+    },
+    {
+      "surface": "installed",
+      "bundle": "matt-pocock",
+      "declaration": "extension.json",
+      "root": "./skills",
+      "exists": true
+    },
+    {
+      "surface": "installed",
+      "bundle": "matt-pocock",
+      "declaration": "package.json",
+      "root": "./skills",
+      "exists": true
+    },
+    {
+      "surface": "installed",
+      "bundle": "platform",
+      "declaration": "extension.json",
+      "root": "./skills",
+      "exists": true
+    },
+    {
+      "surface": "installed",
+      "bundle": "platform",
+      "declaration": "package.json",
+      "root": "./skills",
+      "exists": true
+    },
+    {
+      "surface": "installed",
+      "bundle": "platform",
+      "declaration": ".claude-plugin/plugin.json",
+      "root": "./skills/files/devtools/",
+      "exists": false
+    },
+    {
+      "surface": "installed",
+      "bundle": "platform",
+      "declaration": ".claude-plugin/plugin.json",
+      "root": "./skills/files/devtools/cloudflare/",
+      "exists": false
+    },
+    {
+      "surface": "installed",
+      "bundle": "platform",
+      "declaration": ".claude-plugin/plugin.json",
+      "root": "./skills/files/devtools/mise/",
+      "exists": false
+    },
+    {
+      "surface": "installed",
+      "bundle": "platform",
+      "declaration": ".claude-plugin/plugin.json",
+      "root": "./skills/files/devtools/moonrepo/",
+      "exists": false
+    },
+    {
+      "surface": "installed",
+      "bundle": "platform",
+      "declaration": ".claude-plugin/plugin.json",
+      "root": "./skills/files/devtools/pi-mono/",
+      "exists": false
+    },
+    {
+      "surface": "installed",
+      "bundle": "platform",
+      "declaration": ".claude-plugin/plugin.json",
+      "root": "./skills/devtools/yubikey-bazzite/",
+      "exists": true
+    },
+    {
+      "surface": "installed",
+      "bundle": "platform",
+      "declaration": ".claude-plugin/plugin.json",
+      "root": "./skills/homeassistant/",
+      "exists": true
+    },
+    {
+      "surface": "installed",
+      "bundle": "researcher",
+      "declaration": "extension.json",
+      "root": "./skills",
+      "exists": false
+    },
+    {
+      "surface": "installed",
+      "bundle": "researcher",
+      "declaration": "package.json",
+      "root": "./skills",
+      "exists": false
+    },
+    {
+      "surface": "installed",
+      "bundle": "researcher",
+      "declaration": ".claude-plugin/plugin.json",
+      "root": "./skills/files/devtools/",
+      "exists": false
+    },
+    {
+      "surface": "installed",
+      "bundle": "writing",
+      "declaration": "extension.json",
+      "root": "./skills",
+      "exists": true
+    },
+    {
+      "surface": "installed",
+      "bundle": "writing",
+      "declaration": "package.json",
+      "root": "./skills",
+      "exists": true
+    },
+    {
+      "surface": "source",
+      "bundle": "agent-core",
+      "declaration": "extension.json",
+      "root": "./skills",
+      "exists": true
+    },
+    {
+      "surface": "source",
+      "bundle": "agent-core",
+      "declaration": "package.json",
+      "root": "./skills",
+      "exists": true
+    },
+    {
+      "surface": "source",
+      "bundle": "agent-core",
+      "declaration": ".claude-plugin/plugin.json",
+      "root": "./skills/documents/",
+      "exists": false
+    },
+    {
+      "surface": "source",
+      "bundle": "agent-core",
+      "declaration": ".claude-plugin/plugin.json",
+      "root": "./skills/skill-development/",
+      "exists": false
+    },
+    {
+      "surface": "source",
+      "bundle": "agent-core",
+      "declaration": ".claude-plugin/plugin.json",
+      "root": "./skills/sop/",
+      "exists": false
+    },
+    {
+      "surface": "source",
+      "bundle": "agent-core",
+      "declaration": ".claude-plugin/plugin.json",
+      "root": "./skills/artifact-shares/",
+      "exists": true
+    },
+    {
+      "surface": "source",
+      "bundle": "agent-core",
+      "declaration": ".claude-plugin/plugin.json",
+      "root": "./skills/dumbzone/",
+      "exists": false
+    },
+    {
+      "surface": "source",
+      "bundle": "agent-core",
+      "declaration": ".claude-plugin/plugin.json",
+      "root": "./skills/explain/",
+      "exists": true
+    },
+    {
+      "surface": "source",
+      "bundle": "agent-core",
+      "declaration": ".claude-plugin/plugin.json",
+      "root": "./skills/install-skill/",
+      "exists": false
+    },
+    {
+      "surface": "source",
+      "bundle": "agent-core",
+      "declaration": ".claude-plugin/plugin.json",
+      "root": "./skills/mq-query/",
+      "exists": true
+    },
+    {
+      "surface": "source",
+      "bundle": "agent-core",
+      "declaration": ".claude-plugin/plugin.json",
+      "root": "./skills/shared-context/",
+      "exists": true
+    },
+    {
+      "surface": "source",
+      "bundle": "creator",
+      "declaration": "extension.json",
+      "root": "./skills",
+      "exists": true
+    },
+    {
+      "surface": "source",
+      "bundle": "creator",
+      "declaration": "package.json",
+      "root": "./skills",
+      "exists": true
+    },
+    {
+      "surface": "source",
+      "bundle": "creator",
+      "declaration": ".claude-plugin/plugin.json",
+      "root": "./skills/imagegen/comfyui",
+      "exists": false
+    },
+    {
+      "surface": "source",
+      "bundle": "creator",
+      "declaration": ".claude-plugin/plugin.json",
+      "root": "./skills/imagegen/generate-images-with-takumi",
+      "exists": false
+    },
+    {
+      "surface": "source",
+      "bundle": "creator",
+      "declaration": ".claude-plugin/plugin.json",
+      "root": "./skills/html-artifact/",
+      "exists": true
+    },
+    {
+      "surface": "source",
+      "bundle": "creator",
+      "declaration": ".claude-plugin/plugin.json",
+      "root": "./skills/web-design",
+      "exists": true
+    },
+    {
+      "surface": "source",
+      "bundle": "developer",
+      "declaration": "extension.json",
+      "root": "./skills",
+      "exists": true
+    },
+    {
+      "surface": "source",
+      "bundle": "developer",
+      "declaration": "package.json",
+      "root": "./skills",
+      "exists": true
+    },
+    {
+      "surface": "source",
+      "bundle": "developer",
+      "declaration": ".claude-plugin/plugin.json",
+      "root": "./skills/atlassian/",
+      "exists": true
+    },
+    {
+      "surface": "source",
+      "bundle": "developer",
+      "declaration": ".claude-plugin/plugin.json",
+      "root": "./skills/better-auth/",
+      "exists": false
+    },
+    {
+      "surface": "source",
+      "bundle": "developer",
+      "declaration": ".claude-plugin/plugin.json",
+      "root": "./skills/browsers/",
+      "exists": true
+    },
+    {
+      "surface": "source",
+      "bundle": "developer",
+      "declaration": ".claude-plugin/plugin.json",
+      "root": "./skills/devtools/",
+      "exists": true
+    },
+    {
+      "surface": "source",
+      "bundle": "developer",
+      "declaration": ".claude-plugin/plugin.json",
+      "root": "./skills/game-dev/",
+      "exists": true
+    },
+    {
+      "surface": "source",
+      "bundle": "developer",
+      "declaration": ".claude-plugin/plugin.json",
+      "root": "./skills/git/",
+      "exists": true
+    },
+    {
+      "surface": "source",
+      "bundle": "developer",
+      "declaration": ".claude-plugin/plugin.json",
+      "root": "./skills/shells/",
+      "exists": true
+    },
+    {
+      "surface": "source",
+      "bundle": "developer",
+      "declaration": ".claude-plugin/plugin.json",
+      "root": "./skills/shells/neovim/",
+      "exists": true
+    },
+    {
+      "surface": "source",
+      "bundle": "developer",
+      "declaration": ".claude-plugin/plugin.json",
+      "root": "./skills/uidev/",
+      "exists": true
+    },
+    {
+      "surface": "source",
+      "bundle": "matt-pocock",
+      "declaration": "extension.json",
+      "root": "./skills",
+      "exists": true
+    },
+    {
+      "surface": "source",
+      "bundle": "matt-pocock",
+      "declaration": "package.json",
+      "root": "./skills",
+      "exists": true
+    },
+    {
+      "surface": "source",
+      "bundle": "platform",
+      "declaration": "extension.json",
+      "root": "./skills",
+      "exists": true
+    },
+    {
+      "surface": "source",
+      "bundle": "platform",
+      "declaration": "package.json",
+      "root": "./skills",
+      "exists": true
+    },
+    {
+      "surface": "source",
+      "bundle": "platform",
+      "declaration": ".claude-plugin/plugin.json",
+      "root": "./skills/files/devtools/",
+      "exists": false
+    },
+    {
+      "surface": "source",
+      "bundle": "platform",
+      "declaration": ".claude-plugin/plugin.json",
+      "root": "./skills/files/devtools/cloudflare/",
+      "exists": false
+    },
+    {
+      "surface": "source",
+      "bundle": "platform",
+      "declaration": ".claude-plugin/plugin.json",
+      "root": "./skills/files/devtools/mise/",
+      "exists": false
+    },
+    {
+      "surface": "source",
+      "bundle": "platform",
+      "declaration": ".claude-plugin/plugin.json",
+      "root": "./skills/files/devtools/moonrepo/",
+      "exists": false
+    },
+    {
+      "surface": "source",
+      "bundle": "platform",
+      "declaration": ".claude-plugin/plugin.json",
+      "root": "./skills/files/devtools/pi-mono/",
+      "exists": false
+    },
+    {
+      "surface": "source",
+      "bundle": "platform",
+      "declaration": ".claude-plugin/plugin.json",
+      "root": "./skills/homeassistant/",
+      "exists": true
+    },
+    {
+      "surface": "source",
+      "bundle": "researcher",
+      "declaration": "extension.json",
+      "root": "./skills",
+      "exists": false
+    },
+    {
+      "surface": "source",
+      "bundle": "researcher",
+      "declaration": "package.json",
+      "root": "./skills",
+      "exists": false
+    },
+    {
+      "surface": "source",
+      "bundle": "researcher",
+      "declaration": ".claude-plugin/plugin.json",
+      "root": "./skills/files/devtools/",
+      "exists": false
+    },
+    {
+      "surface": "source",
+      "bundle": "writing",
+      "declaration": "extension.json",
+      "root": "./skills",
+      "exists": true
+    },
+    {
+      "surface": "source",
+      "bundle": "writing",
+      "declaration": "package.json",
+      "root": "./skills",
+      "exists": true
+    }
+  ],
+  "checks": [
+    {
+      "skill": "agent-core/skills/artifact-shares",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/artifact-shares"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 0,
+      "result": "valid",
+      "manifest_sha256": "12f580a9dbb299ca0f8f8072570430d11deb6ea73ec7286d9e990392c5645599",
+      "stdout_sha256": "7e68150474c7d6040ec6704e8235695508d6b3c5790bee08a2e7336f597e5449",
+      "stderr": "",
+      "source_manifest_sha256": null
+    },
+    {
+      "skill": "agent-core/skills/asd-ste100",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/asd-ste100"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "c6078336ba66a2a566254857dcce71f009125fb4db29d618dd594526217b54f9"
+    },
+    {
+      "skill": "agent-core/skills/converting-and-parsing-documents",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/converting-and-parsing-documents"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": null
+    },
+    {
+      "skill": "agent-core/skills/explain",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/explain"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "474971ef173d79098652711bc053d4d0af2c390d712f02baf42efe6931d3a7b8"
+    },
+    {
+      "skill": "agent-core/skills/iso-24495",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/iso-24495"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "c6078336ba66a2a566254857dcce71f009125fb4db29d618dd594526217b54f9"
+    },
+    {
+      "skill": "agent-core/skills/iso-24495-1",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/iso-24495-1"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "c6078336ba66a2a566254857dcce71f009125fb4db29d618dd594526217b54f9"
+    },
+    {
+      "skill": "agent-core/skills/iso-24495-2",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/iso-24495-2"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "c6078336ba66a2a566254857dcce71f009125fb4db29d618dd594526217b54f9"
+    },
+    {
+      "skill": "agent-core/skills/iso-24495-3",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/iso-24495-3"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "c6078336ba66a2a566254857dcce71f009125fb4db29d618dd594526217b54f9"
+    },
+    {
+      "skill": "agent-core/skills/iso-24495-4",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/iso-24495-4"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 0,
+      "result": "valid",
+      "manifest_sha256": "502fea23da1273f6e7549696c06be546291a91bef48e98ec02d2a3090e3e3cd4",
+      "stdout_sha256": "ccf5a2996ab4f2aa7836b968a3c309aec283304f897d4b41697dc34f27b2aa5d",
+      "stderr": "",
+      "source_manifest_sha256": null
+    },
+    {
+      "skill": "agent-core/skills/iso-24495-5",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/iso-24495-5"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "c6078336ba66a2a566254857dcce71f009125fb4db29d618dd594526217b54f9"
+    },
+    {
+      "skill": "agent-core/skills/iso-24495-code",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/iso-24495-code"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "c6078336ba66a2a566254857dcce71f009125fb4db29d618dd594526217b54f9"
+    },
+    {
+      "skill": "agent-core/skills/iso-24495-text-audit",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/iso-24495-text-audit"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 0,
+      "result": "valid",
+      "manifest_sha256": "8219d26d1169620912edd827d3181332ac7c3351a3e0cfa4892e6980da9aa36d",
+      "stdout_sha256": "a1a44e97871652c3d58bd9bbf3c6e54997730c4e90d20466770f8b678c60b04b",
+      "stderr": "",
+      "source_manifest_sha256": null
+    },
+    {
+      "skill": "agent-core/skills/lynx-web-search",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/lynx-web-search"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "5beabd7a4d2d8e08f0b17ec51cd176bc870dc417f89882a3d80ff8fc01f4dc96"
+    },
+    {
+      "skill": "agent-core/skills/mq-query",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/mq-query"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "43da8e7d834394655ea2d754927461a6e68d81f4bcbfcd0cb40df10df80fa835"
+    },
+    {
+      "skill": "agent-core/skills/muxer-subagents",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/muxer-subagents"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 0,
+      "result": "valid",
+      "manifest_sha256": "36e37cbc3c53ae8d174ce4bacbe9cffca51a928439ae9ef4c61b517ba38de6c5",
+      "stdout_sha256": "62d3bb35582222bc189e0c1a258d2b8bf971c280a6ad17c856d128aa08267335",
+      "stderr": "",
+      "source_manifest_sha256": "46dc8bc0347e3add0cfa57ad1fd5b03f8234f1b1295501220afa08d5be4e2cd2"
+    },
+    {
+      "skill": "agent-core/skills/research",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/research"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 0,
+      "result": "valid",
+      "manifest_sha256": "6ec2bdf3b69748d7c80dda148d334e419bee8b8aef4c630bbae3e6927629ac57",
+      "stdout_sha256": "9f7f5d2188b49ab26df37e908c7aea4052b77c75821ddf24924808c0fa19e575",
+      "stderr": "",
+      "source_manifest_sha256": null
+    },
+    {
+      "skill": "agent-core/skills/result-delivery",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/result-delivery"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 0,
+      "result": "valid",
+      "manifest_sha256": "4bf0b981338bf59296cef310236e24a1f91aa5e2597f97fd5c103ae5daa8fbd5",
+      "stdout_sha256": "999a630f9884458179d240bae7b91cd96d86cf0739665c3828149d5142878aec",
+      "stderr": "",
+      "source_manifest_sha256": "4bf0b981338bf59296cef310236e24a1f91aa5e2597f97fd5c103ae5daa8fbd5"
+    },
+    {
+      "skill": "agent-core/skills/review-documentation",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/review-documentation"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "c6078336ba66a2a566254857dcce71f009125fb4db29d618dd594526217b54f9"
+    },
+    {
+      "skill": "agent-core/skills/searxng-web-search",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/searxng-web-search"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "5beabd7a4d2d8e08f0b17ec51cd176bc870dc417f89882a3d80ff8fc01f4dc96"
+    },
+    {
+      "skill": "agent-core/skills/shared-context",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/shared-context"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 0,
+      "result": "valid",
+      "manifest_sha256": "3498772e8bb1462c12b43c74ef16f429b772ad43c2331b4d3118520f9255007f",
+      "stdout_sha256": "3d1c1412bb731e17d925f1575eea98527e7188f41bcbf691020992445e0696b1",
+      "stderr": "",
+      "source_manifest_sha256": "3498772e8bb1462c12b43c74ef16f429b772ad43c2331b4d3118520f9255007f"
+    },
+    {
+      "skill": "agent-core/skills/skill-contracts",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 0,
+      "result": "valid",
+      "manifest_sha256": "7fa3d5bd3b023a8b42a6d35a21e4510007f9b64301e1bf2f034354f1bba94b8d",
+      "stdout_sha256": "dad396c42c87895e681b180fcfb318ba2b17f944863e3c50889d0f7f8a0fe047",
+      "stderr": "",
+      "source_manifest_sha256": "7fa3d5bd3b023a8b42a6d35a21e4510007f9b64301e1bf2f034354f1bba94b8d"
+    },
+    {
+      "skill": "agent-core/skills/skill-hunter",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-hunter"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "c1e53f0f9442d843faa3d79e37a642579164dc1f2448169f00edb6c61bd82419"
+    },
+    {
+      "skill": "agent-core/skills/sop-authoring",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/sop-authoring"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "c6078336ba66a2a566254857dcce71f009125fb4db29d618dd594526217b54f9"
+    },
+    {
+      "skill": "agent-core/skills/sop-maintenance",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/sop-maintenance"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "c6078336ba66a2a566254857dcce71f009125fb4db29d618dd594526217b54f9"
+    },
+    {
+      "skill": "agent-core/skills/sop-rfc2119",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/sop-rfc2119"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "c6078336ba66a2a566254857dcce71f009125fb4db29d618dd594526217b54f9"
+    },
+    {
+      "skill": "agent-core/skills/sop-structure",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/sop-structure"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "c6078336ba66a2a566254857dcce71f009125fb4db29d618dd594526217b54f9"
+    },
+    {
+      "skill": "agent-core/skills/writing-skills",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/writing-skills"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 0,
+      "result": "valid",
+      "manifest_sha256": "a2321047a1de9b75f6ef5541a2cc9e8530bdb022b66dfa395270563a957bf4f5",
+      "stdout_sha256": "3d0a1fdb84617b9e56bf75dc94f4a6ef5da3356089fbe3db0afe395893082ebe",
+      "stderr": "",
+      "source_manifest_sha256": "a2321047a1de9b75f6ef5541a2cc9e8530bdb022b66dfa395270563a957bf4f5"
+    },
+    {
+      "skill": "creator/skills/comfy",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/creator/skills/comfy"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "2e8ccc6457f952e3b78521f500ed2349d132d97fe13f67d128de5b4f35241c27"
+    },
+    {
+      "skill": "creator/skills/comfy-build",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/creator/skills/comfy-build"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "5e7ad54a6718fcbc054872bc747733fa78ae3b2cf694c9376f790abff98144c8"
+    },
+    {
+      "skill": "creator/skills/comfy-debug",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/creator/skills/comfy-debug"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "d5cfad5099ef204ca2311ca3159649e5c9914acfbce6c9ac1c75d981c4618bf5"
+    },
+    {
+      "skill": "creator/skills/comfy-deploy",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/creator/skills/comfy-deploy"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "ddb7ee00a1c8c3aa87ce12743ce80a45e6cc0e9fe7ca9eb85ebc2d38e932f783"
+    },
+    {
+      "skill": "creator/skills/comfy-director",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/creator/skills/comfy-director"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 0,
+      "result": "valid",
+      "manifest_sha256": "5d015794c401243cc47ca5c2cae0b0368c5f5e48c8245990fb0190db80e1c711",
+      "stdout_sha256": "52aeefb79b1077f875454f477d3d13316ee48bc35d3ff863479c33a317e05b50",
+      "stderr": "",
+      "source_manifest_sha256": null
+    },
+    {
+      "skill": "creator/skills/comfy-relay",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/creator/skills/comfy-relay"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "8d9c4d158fa99f3931cb948201534b7f9e6f673fb3f85023e3464978e4e0661f"
+    },
+    {
+      "skill": "creator/skills/comfyui",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/creator/skills/comfyui"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": null
+    },
+    {
+      "skill": "creator/skills/generate-images-with-takumi",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/creator/skills/generate-images-with-takumi"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "5beabd7a4d2d8e08f0b17ec51cd176bc870dc417f89882a3d80ff8fc01f4dc96"
+    },
+    {
+      "skill": "creator/skills/html-artifact",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/creator/skills/html-artifact"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "88324166a136585d7b89b14a649743c4f2809d86d2a3c91965fba35800037f2d"
+    },
+    {
+      "skill": "creator/skills/minimax-music-gen",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/creator/skills/minimax-music-gen"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "ef2d7b2ea7afb6b672a31cbcff836f29f03c6dd83658432e1789b41239841713"
+    },
+    {
+      "skill": "creator/skills/pixelcore",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/creator/skills/pixelcore"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": null
+    },
+    {
+      "skill": "creator/skills/web-design",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/creator/skills/web-design"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 0,
+      "result": "valid",
+      "manifest_sha256": "96a6bd0367752103073d287a8c3dbc7e386c4cd8395da14a4d92894ace6c6a25",
+      "stdout_sha256": "18a5eed6209bc63c306af36dc7ca90258bd2699d0c50655973c8621c019424ea",
+      "stderr": "",
+      "source_manifest_sha256": null
+    },
+    {
+      "skill": "developer/skills/atlassian/twg",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/developer/skills/atlassian/twg"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": null
+    },
+    {
+      "skill": "developer/skills/atlassian/twg-agentic-search",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/developer/skills/atlassian/twg-agentic-search"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": null
+    },
+    {
+      "skill": "developer/skills/atlassian/twg-bench-lite",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/developer/skills/atlassian/twg-bench-lite"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 0,
+      "result": "valid",
+      "manifest_sha256": "de7286f0894aa249af9b1bafc2fed0c35b17c1961ae2036b05ff34cf4ba8d684",
+      "stdout_sha256": "8e307da9040dc4af251e0c1b47c6c26a340b996d20a7401a41d73cd66f858c1b",
+      "stderr": "",
+      "source_manifest_sha256": "de7286f0894aa249af9b1bafc2fed0c35b17c1961ae2036b05ff34cf4ba8d684"
+    },
+    {
+      "skill": "developer/skills/atlassian/twg-confluence",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/developer/skills/atlassian/twg-confluence"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": null
+    },
+    {
+      "skill": "developer/skills/atlassian/twg-context-discovery",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/developer/skills/atlassian/twg-context-discovery"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": null
+    },
+    {
+      "skill": "developer/skills/atlassian/twg-engineering-work",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/developer/skills/atlassian/twg-engineering-work"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": null
+    },
+    {
+      "skill": "developer/skills/atlassian/twg-jira",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/developer/skills/atlassian/twg-jira"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": null
+    },
+    {
+      "skill": "developer/skills/atlassian/twg-jira-resolve-merged-work",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/developer/skills/atlassian/twg-jira-resolve-merged-work"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": null
+    },
+    {
+      "skill": "developer/skills/atlassian/twg-operational-health",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/developer/skills/atlassian/twg-operational-health"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": null
+    },
+    {
+      "skill": "developer/skills/atlassian/twg-responsibility-routing",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/developer/skills/atlassian/twg-responsibility-routing"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": null
+    },
+    {
+      "skill": "developer/skills/atlassian/twg-status-rollups",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/developer/skills/atlassian/twg-status-rollups"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": null
+    },
+    {
+      "skill": "developer/skills/backlog-grooming",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/developer/skills/backlog-grooming"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 0,
+      "result": "valid",
+      "manifest_sha256": "20055dcd27f0216e7a43527d2169431897f6bf2cfc6612094c6e8b6b215fc235",
+      "stdout_sha256": "8676368bc2b5a49f545d0a25e3f1a48c43a4201d4ba65ae24b038a1d47992349",
+      "stderr": "",
+      "source_manifest_sha256": "20055dcd27f0216e7a43527d2169431897f6bf2cfc6612094c6e8b6b215fc235"
+    },
+    {
+      "skill": "developer/skills/browsers/a11y-debugging",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/developer/skills/browsers/a11y-debugging"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "bc0d0f9caa95d748a1035926a407e06b76bbe815ffff7ec7459cbc30110a6270"
+    },
+    {
+      "skill": "developer/skills/browsers/agent-browser",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/developer/skills/browsers/agent-browser"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "cceb5c386b2d8d6f9590bb6b9478990e230d249d36ae455393a612a7d3211060"
+    },
+    {
+      "skill": "developer/skills/browsers/chrome-devtools",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/developer/skills/browsers/chrome-devtools"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "603d90954997564dad4615dac1114cfcb99acc74f87974c09e587598b5e4d482"
+    },
+    {
+      "skill": "developer/skills/browsers/chrome-devtools-cli",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/developer/skills/browsers/chrome-devtools-cli"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "603d90954997564dad4615dac1114cfcb99acc74f87974c09e587598b5e4d482"
+    },
+    {
+      "skill": "developer/skills/browsers/collect-evidence",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/developer/skills/browsers/collect-evidence"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 0,
+      "result": "valid",
+      "manifest_sha256": "32570903deec288906289e0b701b8a5d698ae79b344d9b27f354346be652f0ab",
+      "stdout_sha256": "40dee8748f61f471f6c5ca89c00de2511d8bd67351e052e58add657ab013b0e3",
+      "stderr": "",
+      "source_manifest_sha256": "32570903deec288906289e0b701b8a5d698ae79b344d9b27f354346be652f0ab"
+    },
+    {
+      "skill": "developer/skills/browsers/collect-feedback",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/developer/skills/browsers/collect-feedback"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 0,
+      "result": "valid",
+      "manifest_sha256": "a099a5ef8c9de98019b1e10775ba8d9e53470ef12908e08b064e2c1b7646c708",
+      "stdout_sha256": "4d699c5afeca897ea46c559ff8e3355a33f171c3a03cac444f1934619d6905f3",
+      "stderr": "",
+      "source_manifest_sha256": "a099a5ef8c9de98019b1e10775ba8d9e53470ef12908e08b064e2c1b7646c708"
+    },
+    {
+      "skill": "developer/skills/browsers/cookie-debugging",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/developer/skills/browsers/cookie-debugging"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "603d90954997564dad4615dac1114cfcb99acc74f87974c09e587598b5e4d482"
+    },
+    {
+      "skill": "developer/skills/browsers/debug-optimize-lcp",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/developer/skills/browsers/debug-optimize-lcp"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "603d90954997564dad4615dac1114cfcb99acc74f87974c09e587598b5e4d482"
+    },
+    {
+      "skill": "developer/skills/browsers/firefox-devtools",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/developer/skills/browsers/firefox-devtools"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "28ddf45526c83ce4649912c3b5d61b506ad2377c7452022854b6bca09e083d58"
+    },
+    {
+      "skill": "developer/skills/browsers/memory-leak-debugging",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/developer/skills/browsers/memory-leak-debugging"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "603d90954997564dad4615dac1114cfcb99acc74f87974c09e587598b5e4d482"
+    },
+    {
+      "skill": "developer/skills/browsers/surf",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/developer/skills/browsers/surf"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "645cce8aa4e5cb022d2bb2d459c84575cd91c75356e1d4d237efe76cb8ea6fdb"
+    },
+    {
+      "skill": "developer/skills/browsers/troubleshooting",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/developer/skills/browsers/troubleshooting"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": null
+    },
+    {
+      "skill": "developer/skills/devtools/bats-testing",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/developer/skills/devtools/bats-testing"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "6798655e16330776b723c544be1bd64ca9021e3fa7e44b4a1eb8a1225db39f27"
+    },
+    {
+      "skill": "developer/skills/devtools/code-comments",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/developer/skills/devtools/code-comments"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "c6078336ba66a2a566254857dcce71f009125fb4db29d618dd594526217b54f9"
+    },
+    {
+      "skill": "developer/skills/devtools/codemapper",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/developer/skills/devtools/codemapper"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "30f4ca6ff4d490379f8649e8ebc480cd06167fd753273aab114913948b875ef3"
+    },
+    {
+      "skill": "developer/skills/devtools/create-new-bun-package-repo",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/developer/skills/devtools/create-new-bun-package-repo"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "e6eb27ee9de3a5b221632d107378daf1a4c48083685c48d581f456b1869a4521"
+    },
+    {
+      "skill": "developer/skills/devtools/creating-cli-tools",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/developer/skills/devtools/creating-cli-tools"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "c4b5eb802756f0ad7a22517eddf0a6423fa9c40094b810a799b5eda5fb439caf"
+    },
+    {
+      "skill": "developer/skills/devtools/dead-code-sweep",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/developer/skills/devtools/dead-code-sweep"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "c6078336ba66a2a566254857dcce71f009125fb4db29d618dd594526217b54f9"
+    },
+    {
+      "skill": "developer/skills/devtools/outline-wiki-reports",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/developer/skills/devtools/outline-wiki-reports"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "ae6daf66877fc9f725eb98bfffbcfcab639c7ad0746bf4a28fc66e880f6705ff"
+    },
+    {
+      "skill": "developer/skills/devtools/publishing-with-release-please-and-moonrepo-on-github-actions",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/developer/skills/devtools/publishing-with-release-please-and-moonrepo-on-github-actions"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 0,
+      "result": "valid",
+      "manifest_sha256": "6837e4aa72e498d2930c48884a4bea1bfb965679723cc302337dc448057463d8",
+      "stdout_sha256": "40fe5b678d0b88b7795d5e7b6657df35a83a2c51074d36fc43114b95ae2fbbac",
+      "stderr": "",
+      "source_manifest_sha256": null
+    },
+    {
+      "skill": "developer/skills/devtools/release-please",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/developer/skills/devtools/release-please"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "617470e62e3243a83e2c840841c401789e2410b9e8e53895f7ef77f9810916ff"
+    },
+    {
+      "skill": "developer/skills/devtools/termscope",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/developer/skills/devtools/termscope"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "ccec0ff42aec0b51f83e9bd0d2e8ed6e345f7e5d4fe655a57a78e9aee20e0d01"
+    },
+    {
+      "skill": "developer/skills/devtools/writing-reports",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/developer/skills/devtools/writing-reports"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 0,
+      "result": "valid",
+      "manifest_sha256": "a6e99a4a6b82fd3682020095ce9b812ba34a78cd8afd87bdbb89dd9bb64e5b25",
+      "stdout_sha256": "f514ec17a397714b0687e968bb4069dbbbcef1dbfd9cb7138c3e11d3aabd4c6d",
+      "stderr": "",
+      "source_manifest_sha256": null
+    },
+    {
+      "skill": "developer/skills/game-dev/godot/2d-essentials",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/developer/skills/game-dev/godot/2d-essentials"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "75b21c433349159d5476b26de2b108afe0310d6e9cfb7739bd74af4af94566c4"
+    },
+    {
+      "skill": "developer/skills/game-dev/godot/3d-essentials",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/developer/skills/game-dev/godot/3d-essentials"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "75b21c433349159d5476b26de2b108afe0310d6e9cfb7739bd74af4af94566c4"
+    },
+    {
+      "skill": "developer/skills/game-dev/godot/ability-system",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/developer/skills/game-dev/godot/ability-system"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "75b21c433349159d5476b26de2b108afe0310d6e9cfb7739bd74af4af94566c4"
+    },
+    {
+      "skill": "developer/skills/game-dev/godot/addon-development",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/developer/skills/game-dev/godot/addon-development"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "c4427057e0cf06459979e9c7781eee77befbc5b7676643d286149aa8787e4e48"
+    },
+    {
+      "skill": "developer/skills/game-dev/godot/ai-navigation",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/developer/skills/game-dev/godot/ai-navigation"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "75b21c433349159d5476b26de2b108afe0310d6e9cfb7739bd74af4af94566c4"
+    },
+    {
+      "skill": "developer/skills/game-dev/godot/animation-system",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/developer/skills/game-dev/godot/animation-system"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "75b21c433349159d5476b26de2b108afe0310d6e9cfb7739bd74af4af94566c4"
+    },
+    {
+      "skill": "developer/skills/game-dev/godot/assets-pipeline",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/developer/skills/game-dev/godot/assets-pipeline"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "cc54c868c970247db0c46ddcb99487324fbb7dcc2292e4dc3ffb960e4468f0a5"
+    },
+    {
+      "skill": "developer/skills/game-dev/godot/audio-system",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/developer/skills/game-dev/godot/audio-system"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "2bbb8eeeb723d915ba1d5fa44b99f9f15cddf71f5fd084f57e1577f2d39f827c"
+    },
+    {
+      "skill": "developer/skills/game-dev/godot/beehave",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/developer/skills/game-dev/godot/beehave"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "75b21c433349159d5476b26de2b108afe0310d6e9cfb7739bd74af4af94566c4"
+    },
+    {
+      "skill": "developer/skills/game-dev/godot/camera-system",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/developer/skills/game-dev/godot/camera-system"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "75b21c433349159d5476b26de2b108afe0310d6e9cfb7739bd74af4af94566c4"
+    },
+    {
+      "skill": "developer/skills/game-dev/godot/component-system",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/developer/skills/game-dev/godot/component-system"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "75b21c433349159d5476b26de2b108afe0310d6e9cfb7739bd74af4af94566c4"
+    },
+    {
+      "skill": "developer/skills/game-dev/godot/csharp-godot",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/developer/skills/game-dev/godot/csharp-godot"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "5d07e288b13d2f55d79259d00b989c9f871c53e2aec25eca663e022f9f6bb559"
+    },
+    {
+      "skill": "developer/skills/game-dev/godot/csharp-signals",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/developer/skills/game-dev/godot/csharp-signals"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "5d07e288b13d2f55d79259d00b989c9f871c53e2aec25eca663e022f9f6bb559"
+    },
+    {
+      "skill": "developer/skills/game-dev/godot/dedicated-server",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/developer/skills/game-dev/godot/dedicated-server"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "75b21c433349159d5476b26de2b108afe0310d6e9cfb7739bd74af4af94566c4"
+    },
+    {
+      "skill": "developer/skills/game-dev/godot/dependency-injection",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/developer/skills/game-dev/godot/dependency-injection"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "75b21c433349159d5476b26de2b108afe0310d6e9cfb7739bd74af4af94566c4"
+    },
+    {
+      "skill": "developer/skills/game-dev/godot/dialogue-manager",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/developer/skills/game-dev/godot/dialogue-manager"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "579792f533d4d902fa3b659189ef87dd22967052710f5e905605a5ed934f94ec"
+    },
+    {
+      "skill": "developer/skills/game-dev/godot/dialogue-system",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/developer/skills/game-dev/godot/dialogue-system"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "75b21c433349159d5476b26de2b108afe0310d6e9cfb7739bd74af4af94566c4"
+    },
+    {
+      "skill": "developer/skills/game-dev/godot/event-bus",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/developer/skills/game-dev/godot/event-bus"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "75b21c433349159d5476b26de2b108afe0310d6e9cfb7739bd74af4af94566c4"
+    },
+    {
+      "skill": "developer/skills/game-dev/godot/export-pipeline",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/developer/skills/game-dev/godot/export-pipeline"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "75b21c433349159d5476b26de2b108afe0310d6e9cfb7739bd74af4af94566c4"
+    },
+    {
+      "skill": "developer/skills/game-dev/godot/gdextension",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/developer/skills/game-dev/godot/gdextension"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "bb8fe7cebf98f1d00b0f9838b4f0a17ed444a1f25e4a6b4683b30890f871f230"
+    },
+    {
+      "skill": "developer/skills/game-dev/godot/gdscript-advanced",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/developer/skills/game-dev/godot/gdscript-advanced"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "75b21c433349159d5476b26de2b108afe0310d6e9cfb7739bd74af4af94566c4"
+    },
+    {
+      "skill": "developer/skills/game-dev/godot/gdscript-patterns",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/developer/skills/game-dev/godot/gdscript-patterns"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "75b21c433349159d5476b26de2b108afe0310d6e9cfb7739bd74af4af94566c4"
+    },
+    {
+      "skill": "developer/skills/game-dev/godot/godot-brainstorming",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/developer/skills/game-dev/godot/godot-brainstorming"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 0,
+      "result": "valid",
+      "manifest_sha256": "5ee5fc3ce8cfa4937774a5e405e27da09705ee8d0a68596ed8d88cfe24289fac",
+      "stdout_sha256": "fdb56ff84bdb6b55b190f415418cff6617e1b683de60acc2b255384e7e85f287",
+      "stderr": "",
+      "source_manifest_sha256": "75ed6718ff6e1b0a4b059c92888a9c705fc0ed8240b67188710323840be4d6b3"
+    },
+    {
+      "skill": "developer/skills/game-dev/godot/godot-code-review",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/developer/skills/game-dev/godot/godot-code-review"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "75b21c433349159d5476b26de2b108afe0310d6e9cfb7739bd74af4af94566c4"
+    },
+    {
+      "skill": "developer/skills/game-dev/godot/godot-debugging",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/developer/skills/game-dev/godot/godot-debugging"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "75b21c433349159d5476b26de2b108afe0310d6e9cfb7739bd74af4af94566c4"
+    },
+    {
+      "skill": "developer/skills/game-dev/godot/godot-mentor",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/developer/skills/game-dev/godot/godot-mentor"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 0,
+      "result": "valid",
+      "manifest_sha256": "a24ab66d5077a592cb17ffe0b99086f9ecc7f2458d66574cd923ade1f1b98e25",
+      "stdout_sha256": "3b6aa1b08192a3c1b69b3152b1c899a04a7d6f61e0024fc6572e1cc72ec75e53",
+      "stderr": "",
+      "source_manifest_sha256": "75b21c433349159d5476b26de2b108afe0310d6e9cfb7739bd74af4af94566c4"
+    },
+    {
+      "skill": "developer/skills/game-dev/godot/godot-optimization",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/developer/skills/game-dev/godot/godot-optimization"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "75b21c433349159d5476b26de2b108afe0310d6e9cfb7739bd74af4af94566c4"
+    },
+    {
+      "skill": "developer/skills/game-dev/godot/godot-project-setup",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/developer/skills/game-dev/godot/godot-project-setup"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "4921958273845d54bd013adef1dba843e50f4ba1730fcde33e3620f50401264d"
+    },
+    {
+      "skill": "developer/skills/game-dev/godot/godot-testing",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/developer/skills/game-dev/godot/godot-testing"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "75b21c433349159d5476b26de2b108afe0310d6e9cfb7739bd74af4af94566c4"
+    },
+    {
+      "skill": "developer/skills/game-dev/godot/godot-ui",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/developer/skills/game-dev/godot/godot-ui"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "75b21c433349159d5476b26de2b108afe0310d6e9cfb7739bd74af4af94566c4"
+    },
+    {
+      "skill": "developer/skills/game-dev/godot/hud-system",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/developer/skills/game-dev/godot/hud-system"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "75b21c433349159d5476b26de2b108afe0310d6e9cfb7739bd74af4af94566c4"
+    },
+    {
+      "skill": "developer/skills/game-dev/godot/input-handling",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/developer/skills/game-dev/godot/input-handling"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "2bbb8eeeb723d915ba1d5fa44b99f9f15cddf71f5fd084f57e1577f2d39f827c"
+    },
+    {
+      "skill": "developer/skills/game-dev/godot/inventory-system",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/developer/skills/game-dev/godot/inventory-system"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "75b21c433349159d5476b26de2b108afe0310d6e9cfb7739bd74af4af94566c4"
+    },
+    {
+      "skill": "developer/skills/game-dev/godot/limboai",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/developer/skills/game-dev/godot/limboai"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "75b21c433349159d5476b26de2b108afe0310d6e9cfb7739bd74af4af94566c4"
+    },
+    {
+      "skill": "developer/skills/game-dev/godot/localization",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/developer/skills/game-dev/godot/localization"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "c884c353417a5adfc224e6dde50860eca5693e6c57942968e0006acf27926cd9"
+    },
+    {
+      "skill": "developer/skills/game-dev/godot/math-essentials",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/developer/skills/game-dev/godot/math-essentials"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "75b21c433349159d5476b26de2b108afe0310d6e9cfb7739bd74af4af94566c4"
+    },
+    {
+      "skill": "developer/skills/game-dev/godot/mobile-development",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/developer/skills/game-dev/godot/mobile-development"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "75b21c433349159d5476b26de2b108afe0310d6e9cfb7739bd74af4af94566c4"
+    },
+    {
+      "skill": "developer/skills/game-dev/godot/multiplayer-basics",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/developer/skills/game-dev/godot/multiplayer-basics"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "75b21c433349159d5476b26de2b108afe0310d6e9cfb7739bd74af4af94566c4"
+    },
+    {
+      "skill": "developer/skills/game-dev/godot/multiplayer-sync",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/developer/skills/game-dev/godot/multiplayer-sync"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "75b21c433349159d5476b26de2b108afe0310d6e9cfb7739bd74af4af94566c4"
+    },
+    {
+      "skill": "developer/skills/game-dev/godot/multithreading",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/developer/skills/game-dev/godot/multithreading"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "75b21c433349159d5476b26de2b108afe0310d6e9cfb7739bd74af4af94566c4"
+    },
+    {
+      "skill": "developer/skills/game-dev/godot/particles-vfx",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/developer/skills/game-dev/godot/particles-vfx"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "75b21c433349159d5476b26de2b108afe0310d6e9cfb7739bd74af4af94566c4"
+    },
+    {
+      "skill": "developer/skills/game-dev/godot/phantom-camera",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/developer/skills/game-dev/godot/phantom-camera"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "75b21c433349159d5476b26de2b108afe0310d6e9cfb7739bd74af4af94566c4"
+    },
+    {
+      "skill": "developer/skills/game-dev/godot/physics-system",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/developer/skills/game-dev/godot/physics-system"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "75b21c433349159d5476b26de2b108afe0310d6e9cfb7739bd74af4af94566c4"
+    },
+    {
+      "skill": "developer/skills/game-dev/godot/player-controller",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/developer/skills/game-dev/godot/player-controller"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "75b21c433349159d5476b26de2b108afe0310d6e9cfb7739bd74af4af94566c4"
+    },
+    {
+      "skill": "developer/skills/game-dev/godot/popochiu",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/developer/skills/game-dev/godot/popochiu"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "75b21c433349159d5476b26de2b108afe0310d6e9cfb7739bd74af4af94566c4"
+    },
+    {
+      "skill": "developer/skills/game-dev/godot/procedural-generation",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/developer/skills/game-dev/godot/procedural-generation"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "75b21c433349159d5476b26de2b108afe0310d6e9cfb7739bd74af4af94566c4"
+    },
+    {
+      "skill": "developer/skills/game-dev/godot/project",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/developer/skills/game-dev/godot/project"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 0,
+      "result": "valid",
+      "manifest_sha256": "ac3826961aed6f88624d19372e8dee66dd081be0be23da2ca01fd316cb4c437d",
+      "stdout_sha256": "a94efb65e7fe3a9999124807bab8d8846ae6447794ef3e8e16d0dda90f44cc15",
+      "stderr": "",
+      "source_manifest_sha256": null
+    },
+    {
+      "skill": "developer/skills/game-dev/godot/resource-pattern",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/developer/skills/game-dev/godot/resource-pattern"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "75b21c433349159d5476b26de2b108afe0310d6e9cfb7739bd74af4af94566c4"
+    },
+    {
+      "skill": "developer/skills/game-dev/godot/responsive-ui",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/developer/skills/game-dev/godot/responsive-ui"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "4921958273845d54bd013adef1dba843e50f4ba1730fcde33e3620f50401264d"
+    },
+    {
+      "skill": "developer/skills/game-dev/godot/save-load",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/developer/skills/game-dev/godot/save-load"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "2bbb8eeeb723d915ba1d5fa44b99f9f15cddf71f5fd084f57e1577f2d39f827c"
+    },
+    {
+      "skill": "developer/skills/game-dev/godot/scene-organization",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/developer/skills/game-dev/godot/scene-organization"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "75ed6718ff6e1b0a4b059c92888a9c705fc0ed8240b67188710323840be4d6b3"
+    },
+    {
+      "skill": "developer/skills/game-dev/godot/shader-basics",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/developer/skills/game-dev/godot/shader-basics"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "9aa2bca50129f53867e665fab3ad66baa95c5e6f691022971b5d38c55376d4c6"
+    },
+    {
+      "skill": "developer/skills/game-dev/godot/state-machine",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/developer/skills/game-dev/godot/state-machine"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "75b21c433349159d5476b26de2b108afe0310d6e9cfb7739bd74af4af94566c4"
+    },
+    {
+      "skill": "developer/skills/game-dev/godot/tween-animation",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/developer/skills/game-dev/godot/tween-animation"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "75b21c433349159d5476b26de2b108afe0310d6e9cfb7739bd74af4af94566c4"
+    },
+    {
+      "skill": "developer/skills/game-dev/godot/using-godot-prompter",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/developer/skills/game-dev/godot/using-godot-prompter"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "c6078336ba66a2a566254857dcce71f009125fb4db29d618dd594526217b54f9"
+    },
+    {
+      "skill": "developer/skills/game-dev/godot/xr-development",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/developer/skills/game-dev/godot/xr-development"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "75b21c433349159d5476b26de2b108afe0310d6e9cfb7739bd74af4af94566c4"
+    },
+    {
+      "skill": "developer/skills/game-dev/shader-effects",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/developer/skills/game-dev/shader-effects"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "936f62ee866c05d6df795c75e5574c08dfd864c317833c6068fef7cb9a41530a"
+    },
+    {
+      "skill": "developer/skills/game-dev/shader-fundamentals",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/developer/skills/game-dev/shader-fundamentals"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "936f62ee866c05d6df795c75e5574c08dfd864c317833c6068fef7cb9a41530a"
+    },
+    {
+      "skill": "developer/skills/game-dev/shader-noise",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/developer/skills/game-dev/shader-noise"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "936f62ee866c05d6df795c75e5574c08dfd864c317833c6068fef7cb9a41530a"
+    },
+    {
+      "skill": "developer/skills/game-dev/shader-router",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/developer/skills/game-dev/shader-router"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "c6078336ba66a2a566254857dcce71f009125fb4db29d618dd594526217b54f9"
+    },
+    {
+      "skill": "developer/skills/game-dev/ttrpg-gm",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/developer/skills/game-dev/ttrpg-gm"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 0,
+      "result": "valid",
+      "manifest_sha256": "ba648caff806e800dff9bca248283ba57ec2bdf7c10f9e74182af5344b234452",
+      "stdout_sha256": "a7d267902cf7974936d42a25266edbb6d499b749438baa96f431ab957512021d",
+      "stderr": "",
+      "source_manifest_sha256": null
+    },
+    {
+      "skill": "developer/skills/game-dev/webgl",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/developer/skills/game-dev/webgl"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "936f62ee866c05d6df795c75e5574c08dfd864c317833c6068fef7cb9a41530a"
+    },
+    {
+      "skill": "developer/skills/git/cleanup-merged",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/developer/skills/git/cleanup-merged"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 0,
+      "result": "valid",
+      "manifest_sha256": "81c4f0301368687825ae73d0918ae3cfe351a2aed491b4d6d863d04c90dcbd19",
+      "stdout_sha256": "3204d8d79cf4b727ad1be34e5bd184847b6ba360efbe7dfb37a6a931dfc8e3f9",
+      "stderr": "",
+      "source_manifest_sha256": null
+    },
+    {
+      "skill": "developer/skills/git/commit",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/developer/skills/git/commit"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "77807ca8d186c95f08b8ac106b6737d3ca054ca63208e6391ab3e1b114437cbf"
+    },
+    {
+      "skill": "developer/skills/git/pr",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/developer/skills/git/pr"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 0,
+      "result": "valid",
+      "manifest_sha256": "c21e053cf0d074c12ac673a63b9a7f6c613a237d124665a72d089e87c5aa1290",
+      "stdout_sha256": "ac39053655a67bbe51b96f9a361c007aa5bd87497133c287b945c7e57c524171",
+      "stderr": "",
+      "source_manifest_sha256": null
+    },
+    {
+      "skill": "developer/skills/git/worktree",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/developer/skills/git/worktree"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 0,
+      "result": "valid",
+      "manifest_sha256": "1f074c57653c8acf871a26b08f7316b5d54016da69555b29c27d79dbb77389fe",
+      "stdout_sha256": "5515e2615be1a6aa58c11af2d34695d0f63608a493d512ae8d35e8902d481e70",
+      "stderr": "",
+      "source_manifest_sha256": "8d583f78d6dab5d43f5fbade9429045c520a14fcc6c01293ec92c416901bc1e6"
+    },
+    {
+      "skill": "developer/skills/git/worktrunk",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/developer/skills/git/worktrunk"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "e5265c846c8d9a36b11229d05bad3d154a05f94698a0ea2eaf36a565ae67baae"
+    },
+    {
+      "skill": "developer/skills/shells/creating-herdr-app-mods",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/developer/skills/shells/creating-herdr-app-mods"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "4d4049736785266c25a77de6705b24b35def9fb7c8b5e7cdb30d09c44528dfad"
+    },
+    {
+      "skill": "developer/skills/shells/creating-tern-plugins",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/developer/skills/shells/creating-tern-plugins"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 0,
+      "result": "valid",
+      "manifest_sha256": "00b3fe56d399d3b9cb9eeeaea5ccbd34c0f4004283513c5962645bb0cffe0b9f",
+      "stdout_sha256": "ec57ec8ddc8af497e0f8232f363e490b41e4b863b8963a009a64342c7d0e9fc6",
+      "stderr": "",
+      "source_manifest_sha256": null
+    },
+    {
+      "skill": "developer/skills/shells/creating-tern-surface-apps",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/developer/skills/shells/creating-tern-surface-apps"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 0,
+      "result": "valid",
+      "manifest_sha256": "00b3fe56d399d3b9cb9eeeaea5ccbd34c0f4004283513c5962645bb0cffe0b9f",
+      "stdout_sha256": "ec57ec8ddc8af497e0f8232f363e490b41e4b863b8963a009a64342c7d0e9fc6",
+      "stderr": "",
+      "source_manifest_sha256": null
+    },
+    {
+      "skill": "developer/skills/shells/debugging-tern-plugins",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/developer/skills/shells/debugging-tern-plugins"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 0,
+      "result": "valid",
+      "manifest_sha256": "00b3fe56d399d3b9cb9eeeaea5ccbd34c0f4004283513c5962645bb0cffe0b9f",
+      "stdout_sha256": "ec57ec8ddc8af497e0f8232f363e490b41e4b863b8963a009a64342c7d0e9fc6",
+      "stderr": "",
+      "source_manifest_sha256": null
+    },
+    {
+      "skill": "developer/skills/shells/neovim/lazy-nvim-optimization",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/developer/skills/shells/neovim/lazy-nvim-optimization"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "896342810a3933b880e7b67109447b9229fd4845db6ee0eaabbfd722fed3b8b5"
+    },
+    {
+      "skill": "developer/skills/shells/neovim/neovim-best-practices",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/developer/skills/shells/neovim/neovim-best-practices"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "896342810a3933b880e7b67109447b9229fd4845db6ee0eaabbfd722fed3b8b5"
+    },
+    {
+      "skill": "developer/skills/shells/zellij",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/developer/skills/shells/zellij"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "f7cd6a93d503494f5b293fe73fb5dfb3873fa255e02f6c62425144dd546f606d"
+    },
+    {
+      "skill": "developer/skills/software-design",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/developer/skills/software-design"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "c6078336ba66a2a566254857dcce71f009125fb4db29d618dd594526217b54f9"
+    },
+    {
+      "skill": "developer/skills/uidev/basic-design-principles",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/developer/skills/uidev/basic-design-principles"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "6b0c2f04bae24290c9eeab456fb1d834c2c29cd964003fa03f8124b400bc858b"
+    },
+    {
+      "skill": "developer/skills/uidev/feature-arch",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/developer/skills/uidev/feature-arch"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "c4b5eb802756f0ad7a22517eddf0a6423fa9c40094b810a799b5eda5fb439caf"
+    },
+    {
+      "skill": "developer/skills/uidev/figlens",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/developer/skills/uidev/figlens"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": null
+    },
+    {
+      "skill": "developer/skills/uidev/framer-motion-animator",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/developer/skills/uidev/framer-motion-animator"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "c4b5eb802756f0ad7a22517eddf0a6423fa9c40094b810a799b5eda5fb439caf"
+    },
+    {
+      "skill": "developer/skills/uidev/frontend-design",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/developer/skills/uidev/frontend-design"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "ec4dcf96e373149bec7ee6ab767279a92aa6bbfe84c690a636d43dee356d3c07"
+    },
+    {
+      "skill": "developer/skills/uidev/frontend-patterns",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/developer/skills/uidev/frontend-patterns"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "c4b5eb802756f0ad7a22517eddf0a6423fa9c40094b810a799b5eda5fb439caf"
+    },
+    {
+      "skill": "developer/skills/uidev/gsap-framer-scroll-animation",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/developer/skills/uidev/gsap-framer-scroll-animation"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "c4b5eb802756f0ad7a22517eddf0a6423fa9c40094b810a799b5eda5fb439caf"
+    },
+    {
+      "skill": "developer/skills/uidev/playwright",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/developer/skills/uidev/playwright"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "f21e36aedb99107ed9ebe01a33b9ae3e00405f80d391f53a81e02e32301dc130"
+    },
+    {
+      "skill": "developer/skills/uidev/react",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/developer/skills/uidev/react"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "c4b5eb802756f0ad7a22517eddf0a6423fa9c40094b810a799b5eda5fb439caf"
+    },
+    {
+      "skill": "developer/skills/uidev/react-doctor",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/developer/skills/uidev/react-doctor"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "908bfe19e541902282fe4f1659ff221c3ed8c56043badc69024902c6a0380fd7"
+    },
+    {
+      "skill": "developer/skills/uidev/react-hook-form",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/developer/skills/uidev/react-hook-form"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "c4b5eb802756f0ad7a22517eddf0a6423fa9c40094b810a799b5eda5fb439caf"
+    },
+    {
+      "skill": "developer/skills/uidev/react-patterns",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/developer/skills/uidev/react-patterns"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "c4b5eb802756f0ad7a22517eddf0a6423fa9c40094b810a799b5eda5fb439caf"
+    },
+    {
+      "skill": "developer/skills/uidev/shadcn",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/developer/skills/uidev/shadcn"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "c4b5eb802756f0ad7a22517eddf0a6423fa9c40094b810a799b5eda5fb439caf"
+    },
+    {
+      "skill": "developer/skills/uidev/shadcn-installing-components",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/developer/skills/uidev/shadcn-installing-components"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "07307b91e1f8d17f3fadf776fe7c291b055ac0519a2d3461262bedce56d5ca8c"
+    },
+    {
+      "skill": "developer/skills/uidev/tailwind",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/developer/skills/uidev/tailwind"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "6b0c2f04bae24290c9eeab456fb1d834c2c29cd964003fa03f8124b400bc858b"
+    },
+    {
+      "skill": "developer/skills/uidev/tanstack-query",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/developer/skills/uidev/tanstack-query"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "c4b5eb802756f0ad7a22517eddf0a6423fa9c40094b810a799b5eda5fb439caf"
+    },
+    {
+      "skill": "developer/skills/uidev/test-driven-development",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/developer/skills/uidev/test-driven-development"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "c6078336ba66a2a566254857dcce71f009125fb4db29d618dd594526217b54f9"
+    },
+    {
+      "skill": "developer/skills/uidev/typescript",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/developer/skills/uidev/typescript"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "e148364e67cb33db089031c9cd74f346b4ba4832cd53bf2e6fda9b0caa5047f6"
+    },
+    {
+      "skill": "developer/skills/uidev/ui-design",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/developer/skills/uidev/ui-design"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "ec4dcf96e373149bec7ee6ab767279a92aa6bbfe84c690a636d43dee356d3c07"
+    },
+    {
+      "skill": "developer/skills/uidev/ux-preview",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/developer/skills/uidev/ux-preview"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "9ee6490584c1b48ca190b5b1b6ba8a08be47ad693f4213180a142f76bb63d025"
+    },
+    {
+      "skill": "developer/skills/uidev/vitest",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/developer/skills/uidev/vitest"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "c4b5eb802756f0ad7a22517eddf0a6423fa9c40094b810a799b5eda5fb439caf"
+    },
+    {
+      "skill": "developer/skills/uidev/website-documentation",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/developer/skills/uidev/website-documentation"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 0,
+      "result": "valid",
+      "manifest_sha256": "c6078336ba66a2a566254857dcce71f009125fb4db29d618dd594526217b54f9",
+      "stdout_sha256": "ec57ec8ddc8af497e0f8232f363e490b41e4b863b8963a009a64342c7d0e9fc6",
+      "stderr": "",
+      "source_manifest_sha256": null
+    },
+    {
+      "skill": "matt-pocock/skills/ask-matt",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/matt-pocock/skills/ask-matt"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "62157037c3035c970d5e73819a5b8dd8a09ad744b56214af1e7c11c2e6890932"
+    },
+    {
+      "skill": "matt-pocock/skills/capturing-ideas",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/matt-pocock/skills/capturing-ideas"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 0,
+      "result": "valid",
+      "manifest_sha256": "a4e6b2fd3c3d0c9925da85144a85fd5d784534ec7c1663bc349c168de65c92d5",
+      "stdout_sha256": "02bc4b860d783e8e074d776545e9f53e1f011763fd4fa20c142ddf9fed25e082",
+      "stderr": "",
+      "source_manifest_sha256": null
+    },
+    {
+      "skill": "matt-pocock/skills/code-review",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/matt-pocock/skills/code-review"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 0,
+      "result": "valid",
+      "manifest_sha256": "c6078336ba66a2a566254857dcce71f009125fb4db29d618dd594526217b54f9",
+      "stdout_sha256": "ec57ec8ddc8af497e0f8232f363e490b41e4b863b8963a009a64342c7d0e9fc6",
+      "stderr": "",
+      "source_manifest_sha256": null
+    },
+    {
+      "skill": "matt-pocock/skills/codebase-design",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/matt-pocock/skills/codebase-design"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "62157037c3035c970d5e73819a5b8dd8a09ad744b56214af1e7c11c2e6890932"
+    },
+    {
+      "skill": "matt-pocock/skills/diagnosing-bugs",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/matt-pocock/skills/diagnosing-bugs"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "b650d48ee1d0cb405af91bccdc24da9ea0c343a9244f51f694397781fc7bc11a"
+    },
+    {
+      "skill": "matt-pocock/skills/domain-modeling",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/matt-pocock/skills/domain-modeling"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 0,
+      "result": "valid",
+      "manifest_sha256": "1123ad6d00bb73619af753549efaf275069a4ebcd7e32ecc1170cf74c6939eba",
+      "stdout_sha256": "78e5584dcec960c49e27937cd924865b58c318ff428388f9e58e2aeeb20c7dd0",
+      "stderr": "",
+      "source_manifest_sha256": null
+    },
+    {
+      "skill": "matt-pocock/skills/feature-request",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/matt-pocock/skills/feature-request"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "f11da4e5647d8573f05de200a39886752675fe524d55f2f7bc6a82fabd025da0"
+    },
+    {
+      "skill": "matt-pocock/skills/grill-me",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/matt-pocock/skills/grill-me"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "62157037c3035c970d5e73819a5b8dd8a09ad744b56214af1e7c11c2e6890932"
+    },
+    {
+      "skill": "matt-pocock/skills/grill-with-docs",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/matt-pocock/skills/grill-with-docs"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "62157037c3035c970d5e73819a5b8dd8a09ad744b56214af1e7c11c2e6890932"
+    },
+    {
+      "skill": "matt-pocock/skills/grilling",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/matt-pocock/skills/grilling"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "62157037c3035c970d5e73819a5b8dd8a09ad744b56214af1e7c11c2e6890932"
+    },
+    {
+      "skill": "matt-pocock/skills/handoff",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/matt-pocock/skills/handoff"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "62157037c3035c970d5e73819a5b8dd8a09ad744b56214af1e7c11c2e6890932"
+    },
+    {
+      "skill": "matt-pocock/skills/implement",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/matt-pocock/skills/implement"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "3bcf6369cbff74252c70d604d803d76baaf951d55f0efd591e2d9f288bc39e2f"
+    },
+    {
+      "skill": "matt-pocock/skills/improve-codebase-architecture",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/matt-pocock/skills/improve-codebase-architecture"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "605166d8c0d90edaefd95ff0003f680a2d29491f8c5feae09cfe7b96245606a1"
+    },
+    {
+      "skill": "matt-pocock/skills/prototype",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/matt-pocock/skills/prototype"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "477ea7df8a2b13fa6436da35d7af6a382b3402d5a3b82e2f848fcd1ca0163204"
+    },
+    {
+      "skill": "matt-pocock/skills/reading-and-writing-tickets",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/matt-pocock/skills/reading-and-writing-tickets"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 0,
+      "result": "valid",
+      "manifest_sha256": "1de2c64f9fcb7690052c3f3407403243a636e78cb12db0019ff7cf2a6d39341d",
+      "stdout_sha256": "609f7cd7d7151f59bf3a3e1fb92e09e3fa8e4b7d3258b118bd8adb0122298e06",
+      "stderr": "",
+      "source_manifest_sha256": "dd9e8941fbc6db6918854d6c7ad6d87be74d0245d1f916c22e5a1470d33fb027"
+    },
+    {
+      "skill": "matt-pocock/skills/research",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/matt-pocock/skills/research"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "62157037c3035c970d5e73819a5b8dd8a09ad744b56214af1e7c11c2e6890932"
+    },
+    {
+      "skill": "matt-pocock/skills/resolving-merge-conflicts",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/matt-pocock/skills/resolving-merge-conflicts"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "7910d6c77c67e535a114b79dbabd7d16d7b9adb8d31839efd8967f2527d9c023"
+    },
+    {
+      "skill": "matt-pocock/skills/setup-matt-pocock-skills",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/matt-pocock/skills/setup-matt-pocock-skills"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "43f38a975f744b1c0273b595e50702f2bd5da27a1122e20a9b03707282167ed9"
+    },
+    {
+      "skill": "matt-pocock/skills/tdd",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/matt-pocock/skills/tdd"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "62157037c3035c970d5e73819a5b8dd8a09ad744b56214af1e7c11c2e6890932"
+    },
+    {
+      "skill": "matt-pocock/skills/teach",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/matt-pocock/skills/teach"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 0,
+      "result": "valid",
+      "manifest_sha256": "49ae220946f3583bcefbb442324653558ead06f706698bbf5d983826cb13f47a",
+      "stdout_sha256": "2b3a0655d0600fc02b69aadf99d56ce3615c82df2088f042f0a744988945a51f",
+      "stderr": "",
+      "source_manifest_sha256": null
+    },
+    {
+      "skill": "matt-pocock/skills/to-questionnaire",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/matt-pocock/skills/to-questionnaire"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "62157037c3035c970d5e73819a5b8dd8a09ad744b56214af1e7c11c2e6890932"
+    },
+    {
+      "skill": "matt-pocock/skills/to-spec",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/matt-pocock/skills/to-spec"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "7046fa254c03a398fdf6c0973f59f1677f85d9dad639ef33418732cde5a4f36c"
+    },
+    {
+      "skill": "matt-pocock/skills/to-tickets",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/matt-pocock/skills/to-tickets"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "77ebecc35755c7e30dfcc35f4ff258b02984ea735746136b39c18b170d492820"
+    },
+    {
+      "skill": "matt-pocock/skills/triage",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/matt-pocock/skills/triage"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 0,
+      "result": "valid",
+      "manifest_sha256": "8f0468bcf51cc6ce3cab78aacf10292337dff0dbbe6e65e8f90a345e3e9e8490",
+      "stdout_sha256": "194dd4f1e668f81913782aa633f555d7aea1ca2dc20451bc7c42c9c4e3ba5147",
+      "stderr": "",
+      "source_manifest_sha256": null
+    },
+    {
+      "skill": "matt-pocock/skills/wait-what",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/matt-pocock/skills/wait-what"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "62157037c3035c970d5e73819a5b8dd8a09ad744b56214af1e7c11c2e6890932"
+    },
+    {
+      "skill": "matt-pocock/skills/wayfinder",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/matt-pocock/skills/wayfinder"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "3bcf6369cbff74252c70d604d803d76baaf951d55f0efd591e2d9f288bc39e2f"
+    },
+    {
+      "skill": "matt-pocock/skills/wizard",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/matt-pocock/skills/wizard"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "3895db5b35805866d2611ed1bba457e9014c01b2a8bf86768b5c07d8cb59bfb9"
+    },
+    {
+      "skill": "matt-pocock/skills/writing-for-agents",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/matt-pocock/skills/writing-for-agents"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "62157037c3035c970d5e73819a5b8dd8a09ad744b56214af1e7c11c2e6890932"
+    },
+    {
+      "skill": "matt-pocock/skills/writing-great-skills",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/matt-pocock/skills/writing-great-skills"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 0,
+      "result": "valid",
+      "manifest_sha256": "c6078336ba66a2a566254857dcce71f009125fb4db29d618dd594526217b54f9",
+      "stdout_sha256": "ec57ec8ddc8af497e0f8232f363e490b41e4b863b8963a009a64342c7d0e9fc6",
+      "stderr": "",
+      "source_manifest_sha256": "c6078336ba66a2a566254857dcce71f009125fb4db29d618dd594526217b54f9"
+    },
+    {
+      "skill": "platform/skills/devtools/cloudflare/cloudflare-api",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 0,
+      "result": "valid",
+      "manifest_sha256": "9812ca4c2ff63a41731da463fb8298d70973efdffd8a07e46288503bfdf8c522",
+      "stdout_sha256": "32e797cd62867cf947c59b1d9915a050aa9675af21061a3d985c7609d8e1dc0f",
+      "stderr": "",
+      "source_manifest_sha256": "b4be478ad9a5967c8956d1d740ba5c8f28b7e3de23cc66703e70d7694f1fbf39"
+    },
+    {
+      "skill": "platform/skills/devtools/cloudflare/cloudflare-worker-builder",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/platform/skills/devtools/cloudflare/cloudflare-worker-builder"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "1bdbaa56343c57875d0ec42f1ebc215c730db7a3785b09ae465ed5448a44a2d1"
+    },
+    {
+      "skill": "platform/skills/devtools/cloudflare/d1-drizzle-schema",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/platform/skills/devtools/cloudflare/d1-drizzle-schema"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "56d448ce51c91f205c027a8168fb5a8fb6b3b5fc2ba40331e71a1b4eccc712e1"
+    },
+    {
+      "skill": "platform/skills/devtools/cloudflare/d1-migration",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/platform/skills/devtools/cloudflare/d1-migration"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "1bdbaa56343c57875d0ec42f1ebc215c730db7a3785b09ae465ed5448a44a2d1"
+    },
+    {
+      "skill": "platform/skills/devtools/cloudflare/db-seed",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/platform/skills/devtools/cloudflare/db-seed"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": null
+    },
+    {
+      "skill": "platform/skills/devtools/cloudflare/hono-api-scaffolder",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/platform/skills/devtools/cloudflare/hono-api-scaffolder"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": null
+    },
+    {
+      "skill": "platform/skills/devtools/cloudflare/tanstack-start",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/platform/skills/devtools/cloudflare/tanstack-start"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "1bdbaa56343c57875d0ec42f1ebc215c730db7a3785b09ae465ed5448a44a2d1"
+    },
+    {
+      "skill": "platform/skills/devtools/cloudflare/vite-flare-starter",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/platform/skills/devtools/cloudflare/vite-flare-starter"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "1bdbaa56343c57875d0ec42f1ebc215c730db7a3785b09ae465ed5448a44a2d1"
+    },
+    {
+      "skill": "platform/skills/devtools/github-settings-as-code",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/platform/skills/devtools/github-settings-as-code"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "f4ff388e73313ab94e3f816f30b85500520600052aa59aa60748f4eaedaa278d"
+    },
+    {
+      "skill": "platform/skills/devtools/mise",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/platform/skills/devtools/mise"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "19dab9cd73f6fca1c9a1bf5ae8aab4f0327a367b3592d6c6012c48d7a6903612"
+    },
+    {
+      "skill": "platform/skills/devtools/mise/writing-mise-file-tasks",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/platform/skills/devtools/mise/writing-mise-file-tasks"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "c69b24656c70c2a07fb553dc159aeb7fabd269d4f5451298f8bbe8ea06e30e81"
+    },
+    {
+      "skill": "platform/skills/devtools/moonrepo/adding-new-tasks",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/platform/skills/devtools/moonrepo/adding-new-tasks"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "3f7283cddf45b185d25e7770f838374232493d81c75562b3d44785edd124fb75"
+    },
+    {
+      "skill": "platform/skills/devtools/moonrepo/create-project",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/platform/skills/devtools/moonrepo/create-project"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "a84c7ce375b646505382b0de262bd0217b95c9d1590d3eca7d47b94f28ca9d77"
+    },
+    {
+      "skill": "platform/skills/devtools/moonrepo/optimise-tasks",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/platform/skills/devtools/moonrepo/optimise-tasks"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "351936380980e156206cce9183b4e08c5fc57afe5dfd1e3e0e57a8b8cc520d17"
+    },
+    {
+      "skill": "platform/skills/devtools/moonrepo/project-generators",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/platform/skills/devtools/moonrepo/project-generators"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "cc6eeff9502531ee871f8f8c59f88f9984a98a0dbabaa1c3191b8d9c3f925bf7"
+    },
+    {
+      "skill": "platform/skills/devtools/moonrepo/proto-non-wasm-plugin",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/platform/skills/devtools/moonrepo/proto-non-wasm-plugin"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "7821ceb9a9ec4f68014eb74fbe89cfddc10163f7578a23bcc65f0e6f40250b7b"
+    },
+    {
+      "skill": "platform/skills/devtools/moonrepo/run-tasks",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/platform/skills/devtools/moonrepo/run-tasks"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "def52b9ec9e9c73d2396e8e99f2ec1b59add49f31422915df8ddd5b96bb1ed42"
+    },
+    {
+      "skill": "platform/skills/devtools/moonrepo/with-bun",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/platform/skills/devtools/moonrepo/with-bun"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "37b6681958d445f7e5df34e80a315f26f27e3eeb302228f513e50fee7a32b92b"
+    },
+    {
+      "skill": "platform/skills/devtools/pi-mono",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/platform/skills/devtools/pi-mono"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "c6078336ba66a2a566254857dcce71f009125fb4db29d618dd594526217b54f9"
+    },
+    {
+      "skill": "platform/skills/devtools/pi-mono/creating-pi-extensions",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/platform/skills/devtools/pi-mono/creating-pi-extensions"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "e4b13d58c0c685f611a741c6092d099935e267f2b38092c173c87b3c5ed5c121"
+    },
+    {
+      "skill": "platform/skills/devtools/pi-mono/downloading-pi-extensions",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/platform/skills/devtools/pi-mono/downloading-pi-extensions"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "e4b13d58c0c685f611a741c6092d099935e267f2b38092c173c87b3c5ed5c121"
+    },
+    {
+      "skill": "platform/skills/devtools/pi-mono/working-with-pi-coding-agent-shared-sessions",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/platform/skills/devtools/pi-mono/working-with-pi-coding-agent-shared-sessions"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "5beabd7a4d2d8e08f0b17ec51cd176bc870dc417f89882a3d80ff8fc01f4dc96"
+    },
+    {
+      "skill": "platform/skills/devtools/proxmox-skill-robnew",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/platform/skills/devtools/proxmox-skill-robnew"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": null
+    },
+    {
+      "skill": "platform/skills/devtools/proxmox-skill-sunwood",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/platform/skills/devtools/proxmox-skill-sunwood"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": null
+    },
+    {
+      "skill": "platform/skills/devtools/yubikey-bazzite",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/platform/skills/devtools/yubikey-bazzite"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 0,
+      "result": "valid",
+      "manifest_sha256": "c6078336ba66a2a566254857dcce71f009125fb4db29d618dd594526217b54f9",
+      "stdout_sha256": "ec57ec8ddc8af497e0f8232f363e490b41e4b863b8963a009a64342c7d0e9fc6",
+      "stderr": "",
+      "source_manifest_sha256": null
+    },
+    {
+      "skill": "platform/skills/homeassistant/home-assistant-best-practices",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/platform/skills/homeassistant/home-assistant-best-practices"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": null
+    },
+    {
+      "skill": "platform/skills/homeassistant/home-assistant-cli-ops",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/platform/skills/homeassistant/home-assistant-cli-ops"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": null
+    },
+    {
+      "skill": "platform/skills/homeassistant/homeassistant-ops",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/platform/skills/homeassistant/homeassistant-ops"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 0,
+      "result": "valid",
+      "manifest_sha256": "711feae4ad5e80d9f99d0cefaf2113114273ae1c3581d133a367bb85552eaa78",
+      "stdout_sha256": "050302f24e2813689708ebe8ed3f0f179c0346be1c510eccb7a8905b7ea2515c",
+      "stderr": "",
+      "source_manifest_sha256": null
+    },
+    {
+      "skill": "platform/skills/homeassistant/homeassistant-router",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/platform/skills/homeassistant/homeassistant-router"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "c6078336ba66a2a566254857dcce71f009125fb4db29d618dd594526217b54f9"
+    },
+    {
+      "skill": "writing/skills/better-writing",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/writing/skills/better-writing"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "c6078336ba66a2a566254857dcce71f009125fb4db29d618dd594526217b54f9"
+    },
+    {
+      "skill": "writing/skills/business/aussie-business-english",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/writing/skills/business/aussie-business-english"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "c6078336ba66a2a566254857dcce71f009125fb4db29d618dd594526217b54f9"
+    },
+    {
+      "skill": "writing/skills/business/award-application",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/writing/skills/business/award-application"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "c6078336ba66a2a566254857dcce71f009125fb4db29d618dd594526217b54f9"
+    },
+    {
+      "skill": "writing/skills/business/nz-business-english",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/writing/skills/business/nz-business-english"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "c6078336ba66a2a566254857dcce71f009125fb4db29d618dd594526217b54f9"
+    },
+    {
+      "skill": "writing/skills/business/proposal-writer",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/writing/skills/business/proposal-writer"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "c6078336ba66a2a566254857dcce71f009125fb4db29d618dd594526217b54f9"
+    },
+    {
+      "skill": "writing/skills/business/resume-cover-letter",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/writing/skills/business/resume-cover-letter"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "c6078336ba66a2a566254857dcce71f009125fb4db29d618dd594526217b54f9"
+    },
+    {
+      "skill": "writing/skills/business/strategy-document",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/writing/skills/business/strategy-document"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "c6078336ba66a2a566254857dcce71f009125fb4db29d618dd594526217b54f9"
+    },
+    {
+      "skill": "writing/skills/business/uk-business-english",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/writing/skills/business/uk-business-english"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "c6078336ba66a2a566254857dcce71f009125fb4db29d618dd594526217b54f9"
+    },
+    {
+      "skill": "writing/skills/business/us-business-english",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/writing/skills/business/us-business-english"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "c6078336ba66a2a566254857dcce71f009125fb4db29d618dd594526217b54f9"
+    },
+    {
+      "skill": "writing/skills/fictional/arc-cartographer",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/writing/skills/fictional/arc-cartographer"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "c6078336ba66a2a566254857dcce71f009125fb4db29d618dd594526217b54f9"
+    },
+    {
+      "skill": "writing/skills/fictional/ask-narrative",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/writing/skills/fictional/ask-narrative"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "c6078336ba66a2a566254857dcce71f009125fb4db29d618dd594526217b54f9"
+    },
+    {
+      "skill": "writing/skills/fictional/canon-steward",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/writing/skills/fictional/canon-steward"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 0,
+      "result": "valid",
+      "manifest_sha256": "a24530eb79b896ebc243c0a5a26e41359c692668341cb8ba00e56d2cce343b54",
+      "stdout_sha256": "3b0c08d70dd7cbf5e0c72bf335a9b581248ffaee19f09f9d0586e77f9ccc1ef0",
+      "stderr": "",
+      "source_manifest_sha256": null
+    },
+    {
+      "skill": "writing/skills/fictional/character-designer",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/writing/skills/fictional/character-designer"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 0,
+      "result": "valid",
+      "manifest_sha256": "e5bba455e0d93bb2a799cb3a7437de6c782722b146278531a0239069113720c1",
+      "stdout_sha256": "076941e2b8cd6d2645cc6c05047a81bb84bd8d7a38b3f829c9d16cf3f56afa39",
+      "stderr": "",
+      "source_manifest_sha256": null
+    },
+    {
+      "skill": "writing/skills/fictional/continuity-keeper",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/writing/skills/fictional/continuity-keeper"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 0,
+      "result": "valid",
+      "manifest_sha256": "c98633ed90863387c986dc114ab80e61a587c16d7d52e7d030f67f10b33cc7f5",
+      "stdout_sha256": "73219018e22436210808f0ad0b4e01ddad7c0087424511e4085a0cf580cd98e5",
+      "stderr": "",
+      "source_manifest_sha256": null
+    },
+    {
+      "skill": "writing/skills/fictional/faction-designer",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/writing/skills/fictional/faction-designer"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 0,
+      "result": "valid",
+      "manifest_sha256": "78475b3a76679eeeb45d2afc0b2885ac8a08f8bd15ca6051a02f6dd5a8a3b614",
+      "stdout_sha256": "a2740d94973c6c792fa9c63e6235597074dd4776f0f46e53cf9d4b6bea189175",
+      "stderr": "",
+      "source_manifest_sha256": null
+    },
+    {
+      "skill": "writing/skills/fictional/grill-with-narrative-rules",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/writing/skills/fictional/grill-with-narrative-rules"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "c6078336ba66a2a566254857dcce71f009125fb4db29d618dd594526217b54f9"
+    },
+    {
+      "skill": "writing/skills/fictional/narrative-publishing-manager",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/writing/skills/fictional/narrative-publishing-manager"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "c6078336ba66a2a566254857dcce71f009125fb4db29d618dd594526217b54f9"
+    },
+    {
+      "skill": "writing/skills/fictional/narrative-repo-setup",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/writing/skills/fictional/narrative-repo-setup"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 0,
+      "result": "valid",
+      "manifest_sha256": "c66b5e7443da0d66e8aed20a7d41091321946160aa943f85f317fabdb1b68625",
+      "stdout_sha256": "e8f09071eadbc1cfe6b3ee4f822d7c4b48ac4f6db24a30961d8199f1c68c5cfa",
+      "stderr": "",
+      "source_manifest_sha256": null
+    },
+    {
+      "skill": "writing/skills/fictional/narrative-session-recorder",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/writing/skills/fictional/narrative-session-recorder"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "c6078336ba66a2a566254857dcce71f009125fb4db29d618dd594526217b54f9"
+    },
+    {
+      "skill": "writing/skills/fictional/narrative-style-editor",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/writing/skills/fictional/narrative-style-editor"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "c6078336ba66a2a566254857dcce71f009125fb4db29d618dd594526217b54f9"
+    },
+    {
+      "skill": "writing/skills/fictional/plot-doctor",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/writing/skills/fictional/plot-doctor"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 1,
+      "result": "missing",
+      "manifest_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Cannot read contracts.json as JSON from the installed skill directory.\n",
+      "source_manifest_sha256": "c6078336ba66a2a566254857dcce71f009125fb4db29d618dd594526217b54f9"
+    },
+    {
+      "skill": "writing/skills/fictional/story-architect",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/writing/skills/fictional/story-architect"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 0,
+      "result": "valid",
+      "manifest_sha256": "8b346e8998994a75c24e1ecf9c883d85ee661bdc454f4cd1df96c2bea73718a8",
+      "stdout_sha256": "d0705a56613efd8e333dedb285d2cd09e82173035c0feb78824057026fcb106b",
+      "stderr": "",
+      "source_manifest_sha256": null
+    },
+    {
+      "skill": "writing/skills/fictional/world-builder",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/home/zenobius/.omp/agent/bundles/writing/skills/fictional/world-builder"
+      ],
+      "cwd": "/tmp/tmp.4YJzC1E9kc",
+      "exit_code": 0,
+      "result": "valid",
+      "manifest_sha256": "29ba4192a8841d4ad48aec82ba29e162d3f81f74c115692a3495ad96fe9ced84",
+      "stdout_sha256": "9a9efae251f8f7f793f9a7311db38f465f2c02442c8051cc6d40024cd17a520e",
+      "stderr": "",
+      "source_manifest_sha256": null
+    }
+  ]
+}

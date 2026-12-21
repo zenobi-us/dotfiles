@@ -11,3 +11,9 @@ Source: 32f03b1de98d9a5de018ab21106e22fbc6395c65; tree: e1819e996b9bcd6a00e8c444
 Changed files by phase: 294 removals listed in workflows/skill-contract-manifests-18-manifest-coverage/artifacts/evidence/manifest-coverage-recovery-0006/source-binding.json. Current checks: 488 public validation operations; removed installed/source directories absent; retained files and historical artifacts unchanged. No formal review or fix history exists.
 
 Unresolved questions and proposed dependency groups: workflows/skill-contract-manifests-18-manifest-coverage/artifacts/evidence/manifest-coverage-recovery-0006/owner-requests.json. Partial and missing coverage: workflows/skill-contract-manifests-18-manifest-coverage/artifacts/evidence/manifest-coverage-recovery-0006/coverage-inventory.json. Current immutable snapshot: workflows/skill-contract-manifests-18-manifest-coverage/artifacts/snapshots/pr-draft-implementation-0006.md. Parent attempt: start-0005, approval: takeover-approval-0004. No owned services remain.
+
+## Attempt 3 — blocked
+
+[start-result-eb30675a-3527-4ba1-ad58-20589fd4c298](../events/start-result-eb30675a-3527-4ba1-ad58-20589fd4c298.yaml) records source `87581129866360558df15098f2b0c01c8a574a3e` and tree `1d01e3322dd7596e154ae2be0c47af17ce6f75b3`. The guide now demonstrates cross-bundle owner resolution. The hook increments the agent-core version in the plugin and marketplace metadata. Both checkouts passed the example. Public validation covered all 252 installed skills: 45 valid, 207 absent, no invalid manifests. Source results from attempt 2 remain historical.
+
+The [assessment](../artifacts/evidence/eb30675a-3527-4ba1-ad58-20589fd4c298/assessment.json) identifies 21 skills with no manifest in either checkout. Request a pixelcore plan owner ticket and an ancestry-preserving source reconciliation. Three owner manifests and seven version files conflict. No formal review, integration or publication occurred.

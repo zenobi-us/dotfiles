@@ -1,0 +1,23 @@
+{
+  "contract": "shared-context-resolution/v1",
+  "surfaces": [
+    {
+      "name": "installed",
+      "owner": "/home/zenobius/.omp/agent/bundles/agent-core/skills/shared-context/references/contracts.md",
+      "consumer": "/home/zenobius/.omp/agent/bundles/agent-core/skills/shared-context/references/contracts.md",
+      "same_path_and_content": true
+    },
+    {
+      "name": "source",
+      "owner": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-18-manifest-coverage/mise/conf.d/devtools-agent/bundles/agent-core/skills/shared-context/references/contracts.md",
+      "consumer": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-18-manifest-coverage/mise/conf.d/devtools-agent/bundles/agent-core/skills/shared-context/references/contracts.md",
+      "same_path_and_content": true
+    }
+  ],
+  "negative": {
+    "contract": "shared-context-resolution/v999",
+    "exit": 1,
+    "stderr": "Requested contract has no authoritative definition in this manifest.",
+    "stdout_bytes": 0
+  }
+}

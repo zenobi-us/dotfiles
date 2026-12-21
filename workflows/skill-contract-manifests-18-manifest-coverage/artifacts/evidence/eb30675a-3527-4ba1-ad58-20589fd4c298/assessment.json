@@ -1,0 +1,103 @@
+{
+  "source_commit": "87581129866360558df15098f2b0c01c8a574a3e",
+  "source_tree": "1d01e3322dd7596e154ae2be0c47af17ce6f75b3",
+  "base_commit": "909899be0e524d5f029f9371657b0068b6f71030",
+  "installed": {
+    "valid": 45,
+    "missing": 207,
+    "installed_skills": 252,
+    "source_skills": 244,
+    "source_only": [],
+    "installed_only": [
+      "creator/skills/pixelcore",
+      "developer/skills/shells/creating-tern-plugins",
+      "developer/skills/shells/creating-tern-surface-apps",
+      "developer/skills/shells/debugging-tern-plugins",
+      "developer/skills/uidev/figlens",
+      "developer/skills/uidev/website-documentation",
+      "matt-pocock/skills/capturing-ideas",
+      "platform/skills/devtools/yubikey-bazzite"
+    ],
+    "installed_manifests_unchanged": true,
+    "full_coverage": false
+  },
+  "absent_on_both": [
+    "agent-core/skills/converting-and-parsing-documents",
+    "creator/skills/comfyui",
+    "creator/skills/pixelcore",
+    "developer/skills/atlassian/twg",
+    "developer/skills/atlassian/twg-agentic-search",
+    "developer/skills/atlassian/twg-confluence",
+    "developer/skills/atlassian/twg-context-discovery",
+    "developer/skills/atlassian/twg-engineering-work",
+    "developer/skills/atlassian/twg-jira",
+    "developer/skills/atlassian/twg-jira-resolve-merged-work",
+    "developer/skills/atlassian/twg-operational-health",
+    "developer/skills/atlassian/twg-responsibility-routing",
+    "developer/skills/atlassian/twg-status-rollups",
+    "developer/skills/browsers/troubleshooting",
+    "developer/skills/uidev/figlens",
+    "platform/skills/devtools/cloudflare/db-seed",
+    "platform/skills/devtools/cloudflare/hono-api-scaffolder",
+    "platform/skills/devtools/proxmox-skill-robnew",
+    "platform/skills/devtools/proxmox-skill-sunwood",
+    "platform/skills/homeassistant/home-assistant-best-practices",
+    "platform/skills/homeassistant/home-assistant-cli-ops"
+  ],
+  "different_nonempty_manifests": [
+    "agent-core/skills/muxer-subagents",
+    "developer/skills/game-dev/godot/godot-brainstorming",
+    "developer/skills/game-dev/godot/godot-mentor",
+    "developer/skills/git/worktree",
+    "matt-pocock/skills/reading-and-writing-tickets",
+    "platform/skills/devtools/cloudflare/cloudflare-api"
+  ],
+  "retained_source_validation": {
+    "qualification": "Historical, not re-executed for this documentation-only source change. All source manifest hashes match the retained checkout.",
+    "historical_report": "workflows/skill-contract-manifests-18-manifest-coverage/artifacts/evidence/manifest-coverage-recovery-0006/source-validation.json",
+    "historical_summary": {
+      "maintained_skills": 244,
+      "installed_skills": 244,
+      "accounted_skills": 244,
+      "source_manifests": 201,
+      "current_valid_manifests": 201,
+      "missing_manifests": 43,
+      "invalid_present_manifests": 0,
+      "partial_skills": 124,
+      "by_status": {
+        "blocked": 43,
+        "added": 65,
+        "partial": 124,
+        "existing": 12
+      },
+      "unaccounted_skills": 0,
+      "full_coverage": false,
+      "source_commit": "32f03b1de98d9a5de018ab21106e22fbc6395c65",
+      "source_tree": "e1819e996b9bcd6a00e8c4441cf0e158e6b428b1",
+      "retired_skills": 17,
+      "retired_owner_requests": 14,
+      "current_owner_requests": 22,
+      "proposed_groups": 21,
+      "installed_valid_manifests": 12,
+      "installed_missing_manifests": 232,
+      "source_manifests_readonly_unchanged": true
+    }
+  },
+  "previous_external_boundaries": "workflows/skill-contract-manifests-18-manifest-coverage/artifacts/evidence/manifest-coverage-recovery-0006/unresolved-external-definitions.json",
+  "new_owner_request": {
+    "skill": "creator/skills/pixelcore",
+    "artifact": "plan.json",
+    "producer": "scripts/refkit.mjs:927",
+    "reader": "assets/engine/world/blockout.js:120",
+    "version": "assets/engine/world/blockout.js:74",
+    "requested_ticket": "Define supported pixelcore plan versions, input/output boundaries, and compatibility under the pixelcore owner. Retain existing plan bytes; do not create an empty manifest."
+  },
+  "new_external_gap": {
+    "skill": "developer/skills/uidev/figlens",
+    "artifact": ".fig",
+    "owner": "Figma",
+    "evidence": "SKILL.md:8 and Call tools through MCPorter",
+    "issue": "The skill reads a saved Figma file via figlens. No authoritative versioned input mapping was established. A figlens MCP output schema is not the .fig input definition."
+  },
+  "source_reconciliation": "Source has two original commits outside master. The three add/add owner manifests contain different supported formats. Seven bundle version files also conflict. A branch rewrite would discard the recorded lineage. The required selective commit API rejects active merge state. Request an ancestry-preserving reconciliation in the feature checkout, keeping master as the source for completed owner definitions and separately auditing external declarations. No merge, reset, cherry-pick, install or owner mutation performed."
+}

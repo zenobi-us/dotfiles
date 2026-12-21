@@ -1,52 +1,33 @@
 ---
 schemaVersion: worktree-pr-draft/v1
 workflow_id: skill-contract-manifests-18-manifest-coverage
-receipt_id: implementation-0006
-source_commit: 32f03b1de98d9a5de018ab21106e22fbc6395c65
-source_tree: e1819e996b9bcd6a00e8c4441cf0e158e6b428b1
+receipt_id: start-result-eb30675a-3527-4ba1-ad58-20589fd4c298
+source_commit: 87581129866360558df15098f2b0c01c8a574a3e
+source_tree: 1d01e3322dd7596e154ae2be0c47af17ce6f75b3
 ---
-# Manifest coverage recovery
 
-## Ticket and problem
+# Manifest coverage: implementation blocked
 
-Ticket: tracker/tickets/skill-contract-manifests-18-manifest-coverage.md.
-Retired source directories and branch-only manifest additions could resurrect removed skills. Remaining contract gaps prevent full coverage.
+The installation contains 252 maintained skills. The restored source contains 244. No single validated checkout covers all 252 skills.
 
-## Implementation
+## Source changes
 
-Reconciled all 17 retired Cyberpunk/Cyberwise source directories and eight branch-only manifests in one scoped removal commit. Preserved every retained source file and all historical evidence. Rediscovered 244 maintained skills through installed entry points and validated all 244 installed plus all 244 source directories. Source has 201 valid manifests, 43 missing, zero invalid present; 124 retained semantic boundaries remain partial. Full coverage is false. No owner migration, installation, updater change, ticket mutation, review, merge or push.
+Commit `87581129866360558df15098f2b0c01c8a574a3e` adds a cross-bundle example to `mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/how-to-validate-contracts.md`. It resolves the same definition through the producer and consumer. The commit hook updates only the agent-core version in its plugin and marketplace metadata. No manifest, domain record, installer or updater changed.
 
-## Changed files
+## Checks
 
-294 deleted files, exclusively under the 17 authorised directories. Exact paths and retained-byte hashes: [workflows/skill-contract-manifests-18-manifest-coverage/artifacts/evidence/manifest-coverage-recovery-0006/source-binding.json](workflows/skill-contract-manifests-18-manifest-coverage/artifacts/evidence/manifest-coverage-recovery-0006/source-binding.json).
-Removal authority: a675b089877ae74a6d77e2b5f5e0c91fa81e7505 and [workflows/skill-contract-manifests-18-manifest-coverage/events/takeover-approval-0004.yaml](workflows/skill-contract-manifests-18-manifest-coverage/events/takeover-approval-0004.yaml).
-No retained source, manifest, definition or version metadata changed.
+The public validator ran on every installed skill in seven bundles. It accepted 45 manifests. It rejected 207 directories with no manifest. No present manifest failed. Each manifest retained its original bytes. See the [per-skill results](../artifacts/evidence/eb30675a-3527-4ba1-ad58-20589fd4c298/installed-validation.json) and [command output](../artifacts/evidence/eb30675a-3527-4ba1-ad58-20589fd4c298/installed-cli-output.json.gz).
 
-## Validation
+The [example results](../artifacts/evidence/eb30675a-3527-4ba1-ad58-20589fd4c298/cross-bundle-example.json) show identical owner and consumer paths and content on each checkout. The CLI rejected an unknown identifier without returning a definition. The [prior source run](../artifacts/evidence/manifest-coverage-recovery-0006/source-validation.json) covers the same 244 source manifests or absent paths: 201 passed, 43 were absent. These are historical results, not a new source sweep.
 
-| Surface | Skills | Valid manifests | Missing manifests | Invalid present |
-|---|---:|---:|---:|---:|
-| Installed master | 244 | 12 | 232 | 0 |
-| Proposed source | 244 | 201 | 43 | 0 |
+## Decisions needed
 
-Public skill-contracts validate ran once per surface/directory from /tmp, with bounded concurrency. Each operation retains argv, cwd, exit, stdout, stderr, skill and manifest hashes.
-Installed and source discovery sets match. No newly added retained skill appeared since the previous inventory. Sixteen missing/stale declared roots remain diagnostics, including the empty researcher bundle; they are not silently omitted.
-All 17 directories are absent from source and installed lookup. No orphan removal-scope manifests remain. Retained Markdown and executable references contain no removed-skill references. Historical bytes and all 2216 retained source files match pre-removal hashes.
-Structural/reference resolution does not prove semantic support. Carry forward 124 partial boundaries with explicit prior-audit provenance.
+1. Authorize a reconciliation that preserves source ancestry on the feature branch. A merge preview against `909899be0e524d5f029f9371657b0068b6f71030` reports ten conflicts: three owner manifests and seven version files. Preserve the Godot and Cloudflare owner definitions. Do not resolve by copying stale manifests over them. See the [exact paths](../artifacts/evidence/eb30675a-3527-4ba1-ad58-20589fd4c298/final-source-merge-preview.txt).
+2. Request a separate owner ticket for the pixelcore plan format. Its writer persists `plan.json`, and its reader checks the plan version. No empty declaration can represent it. Figlens needs an authoritative definition for the external Figma file format, not a new local owner.
+3. Account for the 21 skills without a manifest on either checkout and the [prior external definition gaps](../artifacts/evidence/manifest-coverage-recovery-0006/unresolved-external-definitions.json). The [assessment](../artifacts/evidence/eb30675a-3527-4ba1-ad58-20589fd4c298/assessment.json) lists the skills and compares the two checkouts. The union of file paths does not prove support.
 
-## Remaining findings and questions
+## Review and publication
 
-43 missing manifests and 124 partial skills remain blocked. Keep all existing owner assignments. Current requests: 22; retired requests: 14 with removal provenance. Proposed groups: 21, not published tickets.
-Godot has one shared preference-contract proposal owned by godot-mentor. A separate integration question asks whether SessionStart should restore preferences or its prose should change. The current hook does not read preference state. No restoration was implemented.
-Other requests stay separate without proven common-format evidence. External definition gaps remain separate from new local-owner proposals. See [workflows/skill-contract-manifests-18-manifest-coverage/artifacts/evidence/manifest-coverage-recovery-0006/owner-requests.json](workflows/skill-contract-manifests-18-manifest-coverage/artifacts/evidence/manifest-coverage-recovery-0006/owner-requests.json) and [workflows/skill-contract-manifests-18-manifest-coverage/artifacts/evidence/manifest-coverage-recovery-0006/unresolved-external-definitions.json](workflows/skill-contract-manifests-18-manifest-coverage/artifacts/evidence/manifest-coverage-recovery-0006/unresolved-external-definitions.json).
+No formal review or verdict exists. No review findings were resolved. The ticket remains claimed. No merge, push, ticket change or installer run occurred.
 
-## Review and merge status
-
-No formal review has run. Latest reviewer verdict: none. Resolved formal review findings: none. Merge and push: not authorised. Ticket remains claimed; full_coverage is false.
-
-## Receipt history and evidence
-
-Consumed [workflows/skill-contract-manifests-18-manifest-coverage/events/implementation-0002.yaml](workflows/skill-contract-manifests-18-manifest-coverage/events/implementation-0002.yaml), [workflows/skill-contract-manifests-18-manifest-coverage/events/start-complete-0003.yaml](workflows/skill-contract-manifests-18-manifest-coverage/events/start-complete-0003.yaml), [workflows/skill-contract-manifests-18-manifest-coverage/events/takeover-approval-0004.yaml](workflows/skill-contract-manifests-18-manifest-coverage/events/takeover-approval-0004.yaml), and [workflows/skill-contract-manifests-18-manifest-coverage/events/start-0005.yaml](workflows/skill-contract-manifests-18-manifest-coverage/events/start-0005.yaml).
-Historical snapshot remains [workflows/skill-contract-manifests-18-manifest-coverage/artifacts/snapshots/pr-draft-implementation-0002.md](workflows/skill-contract-manifests-18-manifest-coverage/artifacts/snapshots/pr-draft-implementation-0002.md).
-New child result: [workflows/skill-contract-manifests-18-manifest-coverage/events/implementation-0006.yaml](workflows/skill-contract-manifests-18-manifest-coverage/events/implementation-0006.yaml).
-Fresh evidence: [workflows/skill-contract-manifests-18-manifest-coverage/artifacts/evidence/manifest-coverage-recovery-0006/discovery.json](workflows/skill-contract-manifests-18-manifest-coverage/artifacts/evidence/manifest-coverage-recovery-0006/discovery.json), [workflows/skill-contract-manifests-18-manifest-coverage/artifacts/evidence/manifest-coverage-recovery-0006/installed-validation.json](workflows/skill-contract-manifests-18-manifest-coverage/artifacts/evidence/manifest-coverage-recovery-0006/installed-validation.json), [workflows/skill-contract-manifests-18-manifest-coverage/artifacts/evidence/manifest-coverage-recovery-0006/source-validation.json](workflows/skill-contract-manifests-18-manifest-coverage/artifacts/evidence/manifest-coverage-recovery-0006/source-validation.json), [workflows/skill-contract-manifests-18-manifest-coverage/artifacts/evidence/manifest-coverage-recovery-0006/coverage-inventory.json](workflows/skill-contract-manifests-18-manifest-coverage/artifacts/evidence/manifest-coverage-recovery-0006/coverage-inventory.json), [workflows/skill-contract-manifests-18-manifest-coverage/artifacts/evidence/manifest-coverage-recovery-0006/smoke.json](workflows/skill-contract-manifests-18-manifest-coverage/artifacts/evidence/manifest-coverage-recovery-0006/smoke.json), and [workflows/skill-contract-manifests-18-manifest-coverage/artifacts/evidence/manifest-coverage-recovery-0006/removed-skill-lookup.json](workflows/skill-contract-manifests-18-manifest-coverage/artifacts/evidence/manifest-coverage-recovery-0006/removed-skill-lookup.json).
+The [previous draft](../artifacts/snapshots/pr-draft-implementation-0006.md) retains earlier implementation history. The [takeover approval](../events/takeover-approval-0008.yaml) and [start receipt](../events/start-0009.yaml) authorize this attempt. The [implementation receipt](../events/start-result-eb30675a-3527-4ba1-ad58-20589fd4c298.yaml) records its outcome.
