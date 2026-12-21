@@ -49,3 +49,10 @@ No review or fix attempt exists. Latest reviewer verdict: none. Open questions: 
 No assigned review findings remain. Permission and card-root defects remain outside scope by explicit policy.
 The ticket remains claimed. Independent validation, worker shutdown, parent acceptance, review, and integration remain pending.
 
+
+
+## Parent acceptance
+
+The dispatcher accepted [start-complete-0004](../events/start-complete-0004.yaml) after independent validation of the unchanged source commit `bac950b3660d2079c898d475f7fc43a6cf6a215c`. All 78 isolated cases and 18 assertions passed. Both owned worker panes are closed, and stopped process identities are recorded.
+
+The first rejected delivery and [failed acceptance closure](../events/start-complete-0002.yaml) remain unchanged. The fresh recovered result passed typed delivery validation and was acknowledged. The source worktree remains available for independent review; the ticket is not merged or completed.

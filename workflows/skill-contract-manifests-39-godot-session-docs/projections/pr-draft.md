@@ -73,3 +73,10 @@ Canonical supporting references are repository-root-relative:
 - **Current preservation:** `workflows/skill-contract-manifests-39-godot-session-docs/artifacts/evidence/implementation-0003-recovery/scope-check.json`.
 - **Worker model:** `workflows/skill-contract-manifests-39-godot-session-docs/artifacts/snapshots/worker-model-start-0003-f5089442-6c32-4a61-b2f4-eed50c514d2d.json`.
 
+
+
+## Parent acceptance
+
+The dispatcher accepted [start-complete-0004](../events/start-complete-0004.yaml) after independent validation of the unchanged source commit `bac950b3660d2079c898d475f7fc43a6cf6a215c`. All 78 isolated cases and 18 assertions passed. Both owned worker panes are closed, and stopped process identities are recorded.
+
+The first rejected delivery and [failed acceptance closure](../events/start-complete-0002.yaml) remain unchanged. The fresh recovered result passed typed delivery validation and was acknowledged. The source worktree remains available for independent review; the ticket is not merged or completed.
