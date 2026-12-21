@@ -6,7 +6,7 @@ sequence: 39
 title: Correct Godot session restoration documentation
 type: task
 triage: ready-for-agent
-work_status: unclaimed
+work_status: "claimed"
 blocked_by: []
 ---
 
