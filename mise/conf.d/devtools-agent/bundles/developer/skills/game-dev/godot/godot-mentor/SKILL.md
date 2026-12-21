@@ -56,7 +56,7 @@ Resolve `GODOT_MENTOR_ROOT` from this installed SKILL.md directory. Run its abso
 
 Ask for level once on activation when it is absent. Keep unknown metadata. Keep personal state under the user's home directory, never in a game repository. Read Godot version and renderer live from project.godot.
 
-The shell SessionStart hook reads these preferences. The TypeScript hook currently does not restore mentor mode. This change does not add restoration behavior. Subagents still need the project's GodotPrompter instructions section.
+The registered TypeScript SessionStart hook does not read preferences or restore mentor mode. The separate shell hook reads mode and section_offer only. Its static mentor card does not inject saved level or language values. Read those values through the owner command before calibrating teaching; do not infer them from the card. If the owner's mise/Bun runtime or preference read fails, the shell can emit ordinary project context without a mentor card. See [project session guidance](../project/SKILL.md) for launch, discovery, instructions, and host-evidence limits. Subagents still need the project's GodotPrompter instructions section.
 
 ## 4. Calibrating depth
 
