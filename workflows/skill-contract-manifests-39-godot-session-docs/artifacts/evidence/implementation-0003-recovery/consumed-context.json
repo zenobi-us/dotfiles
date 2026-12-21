@@ -1,0 +1,21 @@
+{
+  "reason": "Retain byte-identical cross-workflow inputs inside the result writer artifact boundary. Canonical originals are unchanged.",
+  "records": [
+    {
+      "origin": "workflows/skill-contract-manifests-20-godot-session-decision/artifacts/evidence/implementation-0002/operator-decision-documentation-only-0002.md",
+      "ref": "workflows/skill-contract-manifests-39-godot-session-docs/artifacts/evidence/implementation-0003-recovery/consumed-operator-decision.md",
+      "sha256": "1bb300f221e801b2e8aee27333da64f55f52c03e203ddeb81ccb11f8d85ba148",
+      "bytes": 4266,
+      "media_type": "text/markdown",
+      "byte_identical": true
+    },
+    {
+      "origin": "workflows/skill-contract-manifests-20-godot-session-decision/artifacts/evidence/implementation-0002/research-report.md",
+      "ref": "workflows/skill-contract-manifests-39-godot-session-docs/artifacts/evidence/implementation-0003-recovery/consumed-research-report.md",
+      "sha256": "36b422d72a54ce16f1a4b40a05336c5802359d746cb52190f0aa0af88201f911",
+      "bytes": 16214,
+      "media_type": "text/markdown",
+      "byte_identical": true
+    }
+  ]
+}
