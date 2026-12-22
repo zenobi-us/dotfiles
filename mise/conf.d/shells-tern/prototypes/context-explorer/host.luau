@@ -3,12 +3,13 @@ local ui = tern.ui
 local filter = require("./filter")
 local data = require("./data")
 local nextAction = require("./next-action")
+local metadata = require("./metadata")
 
 type Record = data.Record
 type Group = { id: string, title: string, kind: string, icon: string }
 type Row = { id: string, title: string, depth: number, icon: string, kind: string, record: Record?, branch: boolean }
 type DrawerTab = "meta" | "detail" | "actions" | "related"
-type State = { pane: number, closed: { [string]: boolean }, selected: string, query: string, cursor: number, searching: boolean, completion: number, dismissCompletion: boolean, inspected: string?, drawerTab: DrawerTab, fullscreen: boolean, metadataOpen: boolean, context: data.Context?, revealed: string?, resetScroll: boolean?, cols: number, rows: number, extent: number, records: { Record }, byKey: { [string]: Record }, loading: boolean, error: string?, database: string?, slug: string?, notice: string?, nextAction: nextAction.State }
+type State = { pane: number, closed: { [string]: boolean }, selected: string, query: string, cursor: number, searching: boolean, completion: number, dismissCompletion: boolean, inspected: string?, drawerTab: DrawerTab, fullscreen: boolean, metadataOpen: boolean, context: data.Context?, revealed: string?, resetScroll: boolean?, cols: number, rows: number, extent: number, records: { Record }, byKey: { [string]: Record }, loading: boolean, error: string?, database: string?, slug: string?, notice: string?, nextAction: nextAction.State, meta: metadata.State }
 local drawerTabs: { DrawerTab } = { "meta", "detail", "actions", "related" }
 
 local groups: { Group } = {
@@ -89,7 +90,7 @@ local function selectRecord(state: State, record: Record?, selected: string, cx:
 	state.metadataOpen = false
 	if not state.inspected then state.extent = snapExtent(state.extent) end
 	local inspected = if record then record.key else nil
-	if state.inspected ~= inspected then state.drawerTab = "detail" end
+	if state.inspected ~= inspected then state.drawerTab = "detail"; state.meta = metadata.new() end
 	state.selected, state.inspected = selected, inspected
 	if record then loadNextAction(state, record, cx) else nextAction.clear(state.nextAction) end
 	if record and record.preview == nil and not data.preview(state.pane, record.key) then
@@ -167,9 +168,9 @@ local function startData(state: State, cx: BlockCx)
 		state.loading = false
 		state.error = message
 		cx:render()
-	end, function(key: string, text: string, cwd: string)
+	end, function(key: string, text: string, cwd: string, properties: data.Metadata)
 		local record = state.byKey[key]
-		if record then record.preview, record.previewCwd = text, cwd; cx:render() end
+		if record then record.preview, record.previewCwd, record.metadata = text, cwd, properties; cx:render() end
 	end)
 end
 
@@ -284,7 +285,7 @@ local explorer: BlockDef<State> = {
 	font = "sans",
 	features = { "edit" :: "edit" },
 	init = function(cx, _args, _saved): State
-		local state: State = { pane = cx.pane, closed = {}, selected = "", query = "status: open ", cursor = 13, searching = true, completion = 1, dismissCompletion = false, drawerTab = "detail", fullscreen = false, metadataOpen = false, cols = cx.cols, rows = cx.rows, extent = 0.5, records = {}, byKey = {}, loading = true, nextAction = nextAction.new() }
+		local state: State = { pane = cx.pane, closed = {}, selected = "", query = "status: open ", cursor = 13, searching = true, completion = 1, dismissCompletion = false, drawerTab = "detail", fullscreen = false, metadataOpen = false, cols = cx.cols, rows = cx.rows, extent = 0.5, records = {}, byKey = {}, loading = true, nextAction = nextAction.new(), meta = metadata.new() }
 		startData(state, cx)
 		return state
 	end,
@@ -361,7 +362,17 @@ local explorer: BlockDef<State> = {
 				table.insert(decor, { from = previous, to = finish, s = "code" })
 			end
 		end
-		local focusOps: { { any } } = { { "focus", if state.searching and not state.metadataOpen then "main.filter" else tern.json.null } }
+		local side = if state.cols >= 120 or (state.cols >= 80 and state.rows < 24) then "right" else "bottom"
+		local metaActive = state.inspected ~= nil and state.drawerTab == "meta" and not state.metadataOpen
+		local metaPath = "layer.drawer-" .. side .. ".inspector.frame.content/" .. (state.inspected or "") .. "/meta.metadata"
+		local focusOps: { { any } } = { { "focus", if metaActive and state.meta.searching then metaPath .. ".search" elseif state.searching and not state.metadataOpen then "main.filter" else tern.json.null } }
+		if metaActive and not state.meta.searching then
+			local item = state.meta.items[state.meta.selected]
+			if item and state.meta.revealed ~= item.property.key then
+				table.insert(focusOps, { "reveal", metaPath .. "." .. item.group .. ".properties.property-" .. item.property.key, "nearest" })
+				state.meta.revealed = item.property.key
+			end
+		end
 		if state.resetScroll then
 			table.insert(focusOps, { "scroll", "main.listing", "start" })
 			state.resetScroll = false
@@ -375,7 +386,6 @@ local explorer: BlockDef<State> = {
 			layer = repositoryDrawer(state.context, state.database)
 		elseif state.inspected then
 			local record = state.byKey[state.inspected]
-			local side = if state.cols >= 120 or (state.cols >= 80 and state.rows < 24) then "right" else "bottom"
 			local key = "drawer-" .. side
 			local extent = if state.fullscreen then 1 else state.extent
 			local compactType = state.cols * (if side == "right" then extent else 1) < 60
@@ -419,22 +429,7 @@ local explorer: BlockDef<State> = {
 								items = { { id = "meta", label = "Meta" }, { id = "detail", label = "Details" }, { id = "actions", label = "Actions" }, { id = "related", label = "Related (" .. (#record.blockedBy + #record.blocks) .. ")" } },
 							}),
 							node("scroll", "content/" .. record.key .. "/" .. state.drawerTab, { role = "context.inspector-content", grow = 1, min = { h = 0 } }, {
-								if state.drawerTab == "meta" then node("col", "metadata", { gap = "sm" }, {
-									node("row", "identity", { gap = "sm", align = "center" }, {
-										node("text", "label", { text = "ID", role = "context.inspector-label" }),
-										node("el", "copy", {
-											tag = "button", role = "context.copy-record-id",
-											title = "Copy record ID", aria = "Copy record ID: " .. record.id,
-											actions = { click = "copy" },
-										}, {
-											node("text", "value", { text = record.id, wrap = "char", grow = 1, min = { w = 0 } }),
-										}),
-									}),
-									node("row", "path", { gap = "sm", align = "start" }, {
-										node("text", "label", { text = "Path", role = "context.inspector-label" }),
-										node("text", "value", { text = record.path, wrap = "char", grow = 1, min = { w = 0 } }),
-									}),
-								})
+								if state.drawerTab == "meta" then metadata.view(state.meta, record, state.records, if state.context then state.context.alignmentRoot else cx.cwd)
 								elseif state.drawerTab == "actions" then nextAction.view(state.nextAction)
 								elseif state.drawerTab == "related" then relatedItems(state, record)
 								elseif record.preview == nil then ui.text("Loading record…")
@@ -500,6 +495,17 @@ local explorer: BlockDef<State> = {
 			state.metadataOpen = false
 			state.searching = state.inspected == nil
 		elseif state.metadataOpen then
+			return
+		elseif state.inspected and state.drawerTab == "meta" and ev.ev == "focus" and ev.id and string.sub(ev.id, -16) == ".metadata.search" then
+			state.meta.searching = true
+		elseif state.inspected and state.drawerTab == "meta" and ev.ev == "edit" and ev.id and string.sub(ev.id, -16) == ".metadata.search" then
+			local meta = state.meta
+			if ev.len == utf16Length(meta.query) then
+				meta.query = string.sub(meta.query, 1, byteOffset(meta.query, ev.from)) .. string.gsub(ev.text, "[\r\n]", " ") .. string.sub(meta.query, byteOffset(meta.query, ev.to) + 1)
+				meta.cursor = byteOffset(meta.query, ev.cursor)
+				meta.selected = 1
+			end
+		elseif state.inspected and state.drawerTab == "meta" and ev.ev == "action" and ev.act and metadata.action(state.meta, ev.act, ev.value, state.byKey[state.inspected], cx) then
 			return
 		elseif ev.ev == "select" and (ev.id == "layer.drawer-right.inspector.frame.tabs" or ev.id == "layer.drawer-bottom.inspector.frame.tabs") then
 			if table.find(drawerTabs, ev.item) then state.drawerTab = ev.item :: DrawerTab end
@@ -579,6 +585,41 @@ local explorer: BlockDef<State> = {
 				if direction then cx:frame({ { "scroll", "layer.repository-context.sections", direction } }) end
 			end
 			return true
+		end
+		if state.inspected and state.drawerTab == "meta" and not state.searching then
+			local meta = state.meta
+			local record = state.byKey[state.inspected]
+			if metadata.key(meta, key, record, cx) then return true end
+			if meta.searching then
+				local first, last = meta.cursor, meta.cursor
+				if key.name == "left" or key.name == "backspace" then first = if first > 0 then (utf8.offset(meta.query, -1, first + 1) or 1) - 1 else 0 end
+				if key.name == "right" or key.name == "delete" then last = if last < #meta.query then (utf8.offset(meta.query, 2, last + 1) or (#meta.query + 1)) - 1 else last end
+				if key.name == "left" then meta.cursor = first
+				elseif key.name == "right" then meta.cursor = last
+				elseif key.name == "home" then meta.cursor = 0
+				elseif key.name == "end" then meta.cursor = #meta.query
+				elseif key.name == "backspace" or key.name == "delete" or (key.text and not key.ctrl and not key.meta) then
+					local text = if key.name == "backspace" or key.name == "delete" then "" else string.gsub(key.text or "", "[\r\n]", " ")
+					meta.query = string.sub(meta.query, 1, first) .. text .. string.sub(meta.query, last + 1)
+					meta.cursor = first + #text
+					meta.selected = 1
+				else return false end
+				return true
+			elseif key.name == "enter" then
+				local item = meta.items[meta.selected]
+				local target = if item and item.target then state.byKey[item.target] else nil
+				if target then
+					updateQuery(state, "", 0)
+					for _, group in groups do
+						if group.kind == target.kind then
+							state.closed[group.id] = false
+							selectRecord(state, target, group.id .. "/" .. target.key, cx)
+							break
+						end
+					end
+					return true
+				end
+			end
 		end
 		if state.searching and #suggestions(state) > 0 then
 			if key.name == "escape" then state.dismissCompletion = true; return true end

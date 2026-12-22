@@ -1,4 +1,5 @@
 import { expect, test } from "bun:test";
+import type { Metadata } from "./metadata";
 import { mkdir, mkdtemp, rm, stat, symlink, unlink } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { resolve } from "node:path";
@@ -10,7 +11,7 @@ type Message = {
   database?: string;
   context?: SharedAgentContext;
   records?: { key: string; id: string; kind: string; title: string; status: string; parent?: string; sequence?: number; relationships: { kind: string; name: string; ref?: string }[]; members: string[]; blockedBy: { id: string; key?: string; issue?: string }[]; blocks: { id: string; key?: string; issue?: string }[] }[];
-  preview?: { key: string; text: string; cwd: string };
+  preview?: { key: string; text: string; cwd: string; metadata: Metadata };
 };
 const backend = resolve(import.meta.dir, "data.ts");
 
@@ -65,7 +66,7 @@ test("SQL records stay synchronized across edits, deletion, concurrent readers a
     ...Array.from({ length: 12 }, (_, index) => `Paragraph ${index}: ${"Complete source remains available. ".repeat(12)}`),
     "## End of document\n\nContent after the old paragraph and character limits.",
   ].join("\n\n") + "\n";
-  const ideaText = "---\ntype: idea\nid: idea-a\ntitle: Portable context\nstatus: open\nrelationships:\n  - kind: initiative\n    name: Context navigation\n    ref: tracker/initiatives/navigation/index.md\n  - kind: ticket\n    name: An unresolved ticket\n---\n" + ideaBody;
+  const ideaText = "---\ntype: idea\nid: idea-a\ntitle: Portable context\nstatus: open\ncustom:\n  missing: null\n  empty: \"\"\n  list: []\n  object: {}\n  enabled: false\n  count: 0\n  nested:\n    - text: café 😀\nrelationships:\n  - kind: initiative\n    name: Context navigation\n    ref: tracker/initiatives/navigation/index.md\n  - kind: ticket\n    name: An unresolved ticket\n---\n" + ideaBody;
   const idea = await write("ideas/owner's idea.md", ideaText);
   const initiative = await write("tracker/initiatives/navigation/index.md", "---\nschemaVersion: tracker-initiative/v2\nid: navigation\ntitle: Context navigation\n---\n\n# Context navigation\n");
   const foundation = await write("tracker/initiatives/foundation/index.md", "---\nschemaVersion: tracker-initiative/v2\nid: foundation\ntitle: Foundation\n---\n");
@@ -140,11 +141,17 @@ test("SQL records stay synchronized across edits, deletion, concurrent readers a
     const preview = await next(message => message.preview?.key === idea);
     expect(preview.preview!.text).toBe(ideaBody);
     expect(preview.preview!.cwd).toBe(resolve(project, "ideas"));
+    expect(preview.preview!.metadata.source).toBe(ideaText.slice(0, -ideaBody.length));
+    const custom = preview.preview!.metadata.properties.find(property => property.name === "custom")!;
+    expect(JSON.parse(custom.copy)).toEqual({ missing: null, empty: "", list: [], object: {}, enabled: false, count: 0, nested: [{ text: "café 😀" }] });
+    expect(custom.children.find(property => property.name === "missing")!.kind).toBe("null");
     expect(await Bun.file(idea).text()).toBe(ideaText);
     worker.stdin.write(`${JSON.stringify({ preview: research })}\n`);
     expect((await next(message => message.preview?.key === research)).preview!.text).toBe(researchBody);
     worker.stdin.write(`${JSON.stringify({ preview: adr })}\n`);
-    expect((await next(message => message.preview?.key === adr)).preview!.text).toBe(adrText);
+    const adrPreview = (await next(message => message.preview?.key === adr)).preview!;
+    expect(adrPreview.text).toBe(adrText);
+    expect(adrPreview.metadata).toEqual({ source: "", properties: [] });
     const snapshots = await Promise.all([0, 1].map(async () => {
       const child = Bun.spawn([process.execPath, backend, "snapshot", project], { env, stdout: "pipe", stderr: "pipe" });
       const [out, error, code] = await Promise.all([new Response(child.stdout).text(), new Response(child.stderr).text(), child.exited]);

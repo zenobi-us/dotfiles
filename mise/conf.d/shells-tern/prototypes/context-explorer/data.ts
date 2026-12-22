@@ -1,4 +1,5 @@
 import { watch, type Dirent, type FSWatcher } from "node:fs";
+import { metadata } from "./metadata";
 import { chmod, mkdir, readdir, realpath, stat } from "node:fs/promises";
 import { homedir } from "node:os";
 import { basename, dirname, isAbsolute, relative, resolve, sep } from "node:path";
@@ -306,8 +307,18 @@ async function watchContext(cwd: string): Promise<void> {
         const documents = JSON.parse(await run(["flock", "--shared", `${database}.refresh.lock`, "mq-db", "sql", sql, "--db", database, "--format", "json"])) as { path: string }[];
         const document = documents[0];
         if (!document) throw new Error("The selected record is no longer indexed.");
-        const text = (await Bun.file(document.path).text()).replace(/^---\r?\n[\s\S]*?\r?\n---(?:\r?\n|$)/, "");
-        emit({ preview: { key: request.preview, text, cwd: dirname(document.path) } });
+        const source = await Bun.file(document.path).text();
+        const frontmatter = /^\uFEFF?---[ \t]*\r?\n[\s\S]*?\r?\n(?:---|\.\.\.)[ \t]*(?:\r?\n|$)/.exec(source)?.[0] ?? "";
+        const parsed = frontmatter ? JSON.parse(await run([
+          "mq", "--allow-http-import", "--lockfile", `${database}.mq.lock`, "-I", "raw", "-F", "json",
+          'import "github.com/harehare/okf.mq" | okf::okf_parse(.)["frontmatter"]',
+        ], undefined, source)) as Record<string, unknown> : {};
+        emit({
+          preview: {
+            key: request.preview, text: source.slice(frontmatter.length), cwd: dirname(document.path),
+            metadata: metadata(parsed, frontmatter),
+          }
+        });
       })().catch(fail);
     }
   });
