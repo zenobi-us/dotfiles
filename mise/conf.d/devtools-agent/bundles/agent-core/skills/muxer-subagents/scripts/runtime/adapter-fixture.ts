@@ -56,6 +56,33 @@ for (const agent of ["omp", "pi"] as const) {
     assert.equal(first.version, agent === "omp" ? ompVersion : "0.83.0");
     assert.equal(captured.instance, first.instance);
     assert.deepEqual(captured.observed, first.observed);
+    if (agent === "omp") {
+      const parent = installOmpRuntime(api as never);
+      const siblingApi = { ...api };
+      assert.equal(installOmpRuntime(siblingApi as never), parent);
+      const childBus = new EventEmitter();
+      const childApi = {
+        events: {
+          emit: (name: string, data: unknown) => { childBus.emit(name, data); },
+          on: (name: string, handler: (data: unknown) => void) => {
+            childBus.on(name, handler);
+            return () => { childBus.off(name, handler); };
+          },
+        },
+        on: () => {},
+      };
+      const child = installOmpRuntime(childApi as never);
+      try {
+        const childState = await child.capture({
+          ...ctx,
+          sessionManager: { getSessionId: () => "native-child", getEntries: () => [] },
+        } as never);
+        await emit("tool_call");
+        assert.equal(parent.runtime.probe({ owner: first }).state.instance, first.instance);
+        assert.equal((await requestRuntimeProbe(childApi.events, "native-child")).instance, childState.instance);
+      } finally { await child.runtime.close(); }
+      assert.equal((await probeRuntime({ owner: first })).state.instance, first.instance);
+    }
     model = { provider: "anthropic", id: "claude-sonnet-4-5" };
     if (agent === "pi") await emit("model_select");
     else await emit("tool_call");

@@ -10,11 +10,13 @@ interface OmpRuntime {
   runtime: LiveRuntime;
   capture(ctx: ExtensionContext): Promise<ModelState>;
 }
-const runtimeKey = Symbol.for("agent-core.omp-runtime");
-const host = globalThis as typeof globalThis & { [runtimeKey]?: OmpRuntime };
+const runtimeKey = Symbol.for("agent-core.omp-runtimes");
+const host = globalThis as typeof globalThis & { [runtimeKey]?: WeakMap<ExtensionAPI["events"], OmpRuntime> };
+const runtimes = host[runtimeKey] ??= new WeakMap<ExtensionAPI["events"], OmpRuntime>();
 
 export function installOmpRuntime(pi: ExtensionAPI): OmpRuntime {
-  if (host[runtimeKey]) return host[runtimeKey];
+  const installed = runtimes.get(pi.events);
+  if (installed) return installed;
   const runtime = new LiveRuntime("omp", VERSION);
   runtime.onChange(state => pi.events.emit("agent_model_selection_changed", state));
   let context: LiveContext | undefined;
@@ -39,5 +41,7 @@ export function installOmpRuntime(pi: ExtensionAPI): OmpRuntime {
   pi.on("tool_call", async (_event, ctx) => { await capture(ctx); });
   pi.on("before_subagent_spawn", async (_event, ctx) => { await capture(ctx); });
   pi.on("session_shutdown", async () => { latest = undefined; await runtime.close(); });
-  return host[runtimeKey] = { runtime, capture };
+  const installedRuntime = { runtime, capture };
+  runtimes.set(pi.events, installedRuntime);
+  return installedRuntime;
 }
