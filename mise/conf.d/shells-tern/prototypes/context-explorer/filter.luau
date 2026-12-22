@@ -133,6 +133,45 @@ local terminal: { [string]: boolean } = {
 	cancelled = true, canceled = true, rejected = true, superseded = true,
 }
 
+export type Completion = { from: number, to: number, text: string }
+local prefixNames = { "status", "initiative", "task", "idea", "research", "adr", "parent", "blocked-by", "blocks", "has", "id", "title", "related", "sequence" }
+local statusValues = { "open", "todo", "in-progress", "completed", "unclaimed", "claimed", "implemented", "merged", "done", "archived" }
+local hasValues = { "parent", "blockers", "blocks", "relationships", "status", "sequence" }
+
+local function complete(text: string, cursor: number): { Completion }
+	local result: { Completion } = {}
+	local before = string.sub(text, 1, cursor)
+	local after = string.sub(text, cursor + 1)
+	if after ~= "" and not string.match(after, "^%s") then return result end
+	local quote: string? = nil
+	local escaped = false
+	for at = 1, #before do
+		local char = string.sub(before, at, at)
+		if escaped then escaped = false
+		elseif quote and char == "\\" then escaped = true
+		elseif char == quote then quote = nil
+		elseif not quote and (at == 1 or string.match(string.sub(before, at - 1, at - 1), "[%s:]")) and (char == '"' or char == "'") then quote = char end
+	end
+	if quote then return result end
+	local first, _, token = string.find(before, "([%a%-]*)$")
+	if not first or not token then return result end
+	local lead = string.sub(before, 1, first - 1)
+	local field = string.match(string.lower(lead), "([%a%-]+):%s*$")
+	if field and kinds[field] then field = nil end
+	local candidates: { string }
+	if field == "status" then
+		candidates = statusValues
+	elseif field == "has" then candidates = hasValues
+	elseif field or (lead ~= "" and not string.match(lead, "%s$")) or token == "" then return result
+	else candidates = prefixNames end
+	for _, value in candidates do
+		if string.sub(string.lower(value), 1, #token) == string.lower(token) and value ~= token then
+			table.insert(result, { from = first - 1, to = cursor, text = value .. (if field then " " else ": ") })
+		end
+	end
+	return result
+end
+
 local function matches(record: Record, query: Query, parent: string?): boolean
 	if query.restricted and not query.kinds[record.kind] then return false end
 	for _, clause in query.clauses do
@@ -169,4 +208,4 @@ local function matches(record: Record, query: Query, parent: string?): boolean
 	return fuzzy(record.id .. " " .. record.title .. " " .. record.status .. " " .. record.store .. " " .. record.path, query.matcher)
 end
 
-return { parse = parse, matches = matches }
+return { parse = parse, matches = matches, complete = complete }

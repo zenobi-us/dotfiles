@@ -8,7 +8,7 @@ type Record = data.Record
 type Group = { id: string, title: string, kind: string, icon: string }
 type Row = { id: string, title: string, depth: number, icon: string, kind: string, record: Record?, branch: boolean }
 type DrawerTab = "meta" | "detail" | "actions" | "related"
-type State = { pane: number, closed: { [string]: boolean }, selected: string, query: string, cursor: number, searching: boolean, inspected: string?, drawerTab: DrawerTab, fullscreen: boolean, metadataOpen: boolean, context: data.Context?, revealed: string?, resetScroll: boolean?, cols: number, rows: number, extent: number, records: { Record }, byKey: { [string]: Record }, loading: boolean, error: string?, database: string?, slug: string?, notice: string?, nextAction: nextAction.State }
+type State = { pane: number, closed: { [string]: boolean }, selected: string, query: string, cursor: number, searching: boolean, completion: number, dismissCompletion: boolean, inspected: string?, drawerTab: DrawerTab, fullscreen: boolean, metadataOpen: boolean, context: data.Context?, revealed: string?, resetScroll: boolean?, cols: number, rows: number, extent: number, records: { Record }, byKey: { [string]: Record }, loading: boolean, error: string?, database: string?, slug: string?, notice: string?, nextAction: nextAction.State }
 local drawerTabs: { DrawerTab } = { "meta", "detail", "actions", "related" }
 
 local groups: { Group } = {
@@ -115,6 +115,7 @@ local function updateQuery(state: State, query: string, cursor: number)
 		end
 	end
 	state.query, state.cursor = query, cursor
+	state.completion, state.dismissCompletion = 1, false
 	local visible = rows(state)
 	for _, row in visible do if row.id == state.selected then return end end
 	state.selected = ""
@@ -126,6 +127,19 @@ end
 local function replaceText(state: State, first: number, last: number, text: string)
 	text = string.gsub(text, "[\r\n]", " ")
 	updateQuery(state, string.sub(state.query, 1, first) .. text .. string.sub(state.query, last + 1), first + #text)
+end
+
+local function suggestions(state: State): { filter.Completion }
+	return if state.searching and not state.dismissCompletion then filter.complete(state.query, state.cursor) else {}
+end
+
+local function acceptCompletion(state: State, index: number)
+	local suggestion = suggestions(state)[index]
+	if suggestion then
+		replaceText(state, suggestion.from, suggestion.to, suggestion.text)
+		state.searching = true
+		state.dismissCompletion = true
+	end
 end
 
 local function startData(state: State, cx: BlockCx)
@@ -270,7 +284,7 @@ local explorer: BlockDef<State> = {
 	font = "sans",
 	features = { "edit" :: "edit" },
 	init = function(cx, _args, _saved): State
-		local state: State = { pane = cx.pane, closed = {}, selected = "", query = "status: open ", cursor = 13, searching = true, drawerTab = "detail", fullscreen = false, metadataOpen = false, cols = cx.cols, rows = cx.rows, extent = 0.5, records = {}, byKey = {}, loading = true, nextAction = nextAction.new() }
+		local state: State = { pane = cx.pane, closed = {}, selected = "", query = "status: open ", cursor = 13, searching = true, completion = 1, dismissCompletion = false, drawerTab = "detail", fullscreen = false, metadataOpen = false, cols = cx.cols, rows = cx.rows, extent = 0.5, records = {}, byKey = {}, loading = true, nextAction = nextAction.new() }
 		startData(state, cx)
 		return state
 	end,
@@ -432,6 +446,15 @@ local explorer: BlockDef<State> = {
 				}),
 			})
 		end
+		local completions = suggestions(state)
+		local completionNodes: { Node } = {}
+		for index, suggestion in completions do
+			table.insert(completionNodes, node("button", tostring(index), {
+				text = suggestion.text, size = "sm", variant = "quiet",
+				on = index == state.completion, aria = "Complete filter: " .. suggestion.text,
+				actions = { click = "complete-filter=" .. index },
+			}))
+		end
 		local main: { Node } = {
 			node("button", "repository", {
 				role = "context.repository", text = state.slug or "Resolving repository…",
@@ -450,6 +473,12 @@ local explorer: BlockDef<State> = {
 				keys = { "/" },
 			}),
 		}
+		if #completionNodes > 0 then
+			table.insert(main, node("col", "completions", { gap = "xs", aria = "Filter suggestions" }, {
+				ui.text({ ui.span("↑↓ choose · Tab or Enter complete · Esc dismiss", "muted") }),
+				node("row", "choices", { gap = "xs", wrap = true }, completionNodes),
+			}))
+		end
 		if state.error then
 			table.insert(main, ui.card("Context database error", {
 				ui.text(state.error),
@@ -509,6 +538,8 @@ local explorer: BlockDef<State> = {
 				replaceText(state, byteOffset(state.query, ev.from), byteOffset(state.query, ev.to), ev.text)
 				state.cursor = byteOffset(state.query, ev.cursor)
 			end
+		elseif ev.ev == "action" and ev.act == "complete-filter" then
+			acceptCompletion(state, tonumber(ev.value) or 1)
 		elseif ev.ev == "action" and ev.act == "clear" then
 			updateQuery(state, "", 0)
 			state.inspected = nil
@@ -548,6 +579,14 @@ local explorer: BlockDef<State> = {
 				if direction then cx:frame({ { "scroll", "layer.repository-context.sections", direction } }) end
 			end
 			return true
+		end
+		if state.searching and #suggestions(state) > 0 then
+			if key.name == "escape" then state.dismissCompletion = true; return true end
+			if key.name == "tab" or key.name == "enter" then acceptCompletion(state, state.completion); return true end
+			if key.name == "down" or key.name == "up" then
+				state.completion = (state.completion - 1 + (if key.name == "down" then 1 else -1)) % #suggestions(state) + 1
+				return true
+			end
 		end
 		if key.name == "escape" then
 			if state.inspected then

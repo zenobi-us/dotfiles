@@ -118,6 +118,31 @@ for _, status in { "completed", "done", "closed", "archived", "cancelled", "canc
 	check(record, "status: " .. status, true)
 	check(record, "", true)
 end
+local function complete(text: string, expected: string?, cursor: number?)
+	local results = filter.complete(text, cursor or #text)
+	assert((if results[1] then results[1].text else nil) == expected, "completion: " .. text)
+	return results
+end
+complete("sta", "status: ")
+complete("initiative: sta", "status: ")
+complete("status:", "open ")
+complete("status: ", "open ")
+complete("status: op", "open ")
+complete("status:open", nil)
+complete("status: open ", nil)
+complete("has: blo", "blockers ")
+complete("parent:nav", nil)
+complete('title:"sta', nil)
+complete('title:"status: op', nil)
+complete("owner's sta", "status: ")
+complete("unknown:op", nil)
+complete("😀 sta", "status: ")
+complete("status: op title:hi", "open ", 10)
+complete("status: open", nil, 10)
+local suggestion = complete("😀 sta", "status: ")[1]
+assert(suggestion.from == 5 and suggestion.to == 8)
+local inserted = string.sub("😀 sta", 1, suggestion.from) .. suggestion.text
+assert(inserted == "😀 status: ")
 local parsed = filter.parse('😀 status:open parent:"Context navigation"')
 assert(parsed.matcher == "😀" and #parsed.clauses == 2 and parsed.parent)
 assert(parsed.prefixes[1].from == 5 and parsed.prefixes[1].to == 12)
