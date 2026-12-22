@@ -1,7 +1,7 @@
 --!strict
 type Identity = { cwd: string, slug: string? }
 local identities: { [number]: Identity } = {}
-local floating: { [string]: number } = {}
+local explorers: { [string]: number } = {}
 local explorerKind = "context-explorer-prototype.explorer"
 
 local function resolveFocused(cx: WindowCx)
@@ -52,56 +52,62 @@ local function toggleExplorer(cx: WindowCx)
 		return
 	end
 	local slug = identity.slug
-	local pane = if floating[slug] then cx.session:pane(floating[slug]) else nil
-	if not pane or pane.block ~= explorerKind or not (pane.floating or pane.parked) then
+	local pane = if explorers[slug] then cx.session:pane(explorers[slug]) else nil
+	if not pane or pane.block ~= explorerKind then
 		pane = nil
-		floating[slug] = nil
+		explorers[slug] = nil
 		local localPanes: { number } = {}
 		for _, host in cx.hosts:list() do
 			if host.kind == "local" then localPanes = host.panes; break end
 		end
 		for _, candidate in cx.session:panes() do
 			if candidate.block == explorerKind and table.find(localPanes, candidate.pane)
-				and (candidate.title == "Context / " .. slug or candidate.cwd == identity.cwd)
-				and (candidate.floating or candidate.parked) then
+				and (candidate.title == "Context / " .. slug or candidate.cwd == identity.cwd) then
 				pane = candidate
-				floating[slug] = candidate.pane
+				explorers[slug] = candidate.pane
 				break
 			end
 		end
 	end
-	if pane and pane.floating and pane.tab == source.tab then
+	if pane and not pane.floating and not pane.parked and pane.tab == source.tab then
 		local hidden, error = cx.layout:park(pane.pane)
 		if not hidden then cx:toast("error", "Could not hide Context Explorer.", error) end
 		return
 	end
 	local target = source.pane
-	if source.floating and source.tab then
+	if source.tab then
 		local layout = cx.session:layout(source.tab)
 		if layout then
-			for _, card in layout.floats do
-				if card.pane == source.pane then target = card.over; break end
-			end
+			local anchor = layout.root
+			while not anchor.pane do anchor = anchor[1] end
+			target = anchor.pane :: number
 		end
 	end
-	local id = if pane then pane.pane else cx:new_block(explorerKind, {}, "beside", { target = target })
-	if not id then
-		cx:toast("error", "Context Explorer is unavailable on this host.")
-		return
-	end
-	local shown, error = cx.layout:float(id, target, "tr")
-	if shown then
-		floating[slug] = id
-		cx.layout:focus(id)
+	if pane then
+		local shown, error
+		if pane.floating then
+			shown, error = cx.layout:dock(pane.pane, target, "left")
+		else
+			shown = cx.layout:move(pane.pane, target, "left")
+		end
+		if not shown then
+			cx:toast("error", "Could not show Context Explorer.", error)
+			return
+		end
+		cx.layout:focus(pane.pane)
 	else
-		if not pane then cx.layout:close(id) end
-		cx:toast("error", "Could not float Context Explorer.", error)
+		local id = cx:new_block(explorerKind, {}, "beside", { target = target, dir = "left", ratio = 0.25 })
+		if not id then
+			cx:toast("error", "Context Explorer is unavailable on this host.")
+			return
+		end
+		explorers[slug] = id
 	end
 end
 
 tern.chrome.widget("repository", {
 	name = "Context repository",
-	description = "Focused repository ID; click to show or hide floating Context Explorer.",
+	description = "Focused repository ID; click to show or hide Context Explorer.",
 	icon = "branch",
 	render = function(pane)
 		if not pane then return nil end
@@ -123,7 +129,7 @@ tern.on("command_finished", function(ev, cx)
 end)
 tern.on("pane_closed", function(ev)
 	identities[ev.pane] = nil
-	for slug, id in floating do if id == ev.pane then floating[slug] = nil end end
+	for slug, id in explorers do if id == ev.pane then explorers[slug] = nil end end
 end)
 tern.timer(0, function(cx) if cx then resolveFocused(cx) end end)
 
