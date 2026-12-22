@@ -30,6 +30,7 @@ async function select(id: string): Promise<void> {
   else await emit("model_select");
 }
 const ctx = {
+  agent: { kind: "main", id: "Main", name: "main", depth: 0 },
   get model() { return model; }, sessionManager: { getSessionId: () => session, getEntries: () => entries.slice() },
   models: { current: () => model, resolve: (value: string) => value === "@native" ? { provider: "provider's id", id: "model with 'quotes'" } : value.startsWith(`${model.provider}/`) ? { provider: model.provider, id: value.slice(model.provider.length + 1) } : model },
   modelRegistry: { find: () => model },
@@ -60,6 +61,38 @@ if (hostRuntime) publishFixture(prefix + ".host", JSON.stringify(await hostRunti
 try {
   const started = await emit("before_agent_start");
   publishFixture(prefix + ".handoff", JSON.stringify(started));
+  if (agent === "omp" && process.env.FIXTURE_NATIVE_CHILD === "1") {
+    const childHandlers = new Map<string, Array<(event: unknown, ctx: unknown) => Promise<unknown>>>();
+    const childBus = new EventEmitter();
+    const childApi = {
+      events: {
+        emit: (name: string, data: unknown) => { childBus.emit(name, data); },
+        on: (name: string, handler: (data: unknown) => void) => {
+          childBus.on(name, handler);
+          return () => { childBus.off(name, handler); };
+        },
+      },
+      on(name: string, handler: (event: unknown, ctx: unknown) => Promise<unknown>) {
+        childHandlers.set(name, [...(childHandlers.get(name) ?? []), handler]);
+      },
+    };
+    install(childApi as never);
+    const childContext = {
+      ...ctx,
+      agent: { kind: "sub", id: "helper", name: "task", depth: 0, parentId: "Main" },
+      sessionManager: { getSessionId: () => "native-helper", getEntries: () => [] },
+    };
+    const childResults: Record<string, unknown> = {};
+    try {
+      for (const name of ["session_start", "before_agent_start", "tool_call", "before_subagent_spawn"]) {
+        childResults[name] = await Promise.all((childHandlers.get(name) ?? []).map(handler => handler({}, childContext)));
+      }
+    } catch (error) { childResults.error = String(error); }
+    finally {
+      for (const handler of childHandlers.get("session_shutdown") ?? []) await handler({}, childContext);
+    }
+    publishFixture(prefix + ".native", JSON.stringify(childResults));
+  }
   const initial = await tool();
   const changed = Promise.withResolvers<void>();
   let previous = "";

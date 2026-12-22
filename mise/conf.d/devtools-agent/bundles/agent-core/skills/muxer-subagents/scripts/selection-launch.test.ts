@@ -147,6 +147,21 @@ test("OMP host identity matches the verified worker activation", async () => {
   await file(join(root, "worker.effect"));
 });
 
+for (const version of ["19.4.9", "19.7.0"]) test(`OMP ${version} native helpers do not claim their parent's verified run`, async () => {
+  process.env.FIXTURE_HOST_RUNTIME = "1";
+  process.env.FIXTURE_NATIVE_CHILD = "1";
+  process.env.FIXTURE_OMP_VERSION = version;
+  const result = await spawnAgent({ muxer: "tern", agent: "omp", prompt: "private parent phase", cwd: root, depth: 1, resultSchema: "fixture/v1", selection: { ...selection, workerVersion: version } });
+  const child = JSON.parse(await file(join(root, "worker.native")));
+  expect(child.error).toBeUndefined();
+  expect(child.before_agent_start).not.toContainEqual(expect.objectContaining({ message: expect.anything() }));
+  expect(child.tool_call).not.toContainEqual(expect.objectContaining({ block: true }));
+  expect(child.before_subagent_spawn).not.toContainEqual(expect.objectContaining({ block: true }));
+  expect(JSON.parse(await file(join(root, "worker.effect")))).not.toContainEqual(expect.objectContaining({ block: true }));
+  expect((await readCheck(result.runId, "startup"))!.state!.instance).toBe((await readCheck(result.runId, "released"))!.state!.instance);
+  expect(await readCheck(result.runId, "changed")).toBeUndefined();
+});
+
 for (const agent of ["omp", "pi"] as const) for (const command of ["change", "roundtrip"]) test(`${agent} ${command} recovery prevents later tool effects and retains earlier effects`, async () => {
   process.env.FIXTURE_AGENT = agent;
   const exact = { ...selection, native: model, workerVersion: agent === "omp" ? "19.4.9" : "0.83.0" };
