@@ -1,0 +1,9 @@
+{
+  "schemaVersion": "skill-contract-manifest/v1",
+  "produces": ["pixelcore-plan/v1"],
+  "accepts": ["pixelcore-plan/v1"],
+  "contracts": {
+    "pixelcore-plan/v1": "file:references/plan-v1.md"
+  },
+  "upgrades": []
+}
