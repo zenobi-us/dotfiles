@@ -68,7 +68,7 @@ test("finish removal boundary rejects omitted, false and alternate claims throug
     const authorizedResult = { ...result, parent_receipt: "removed", worktree_removed: true, finish_authorization_ref: authorization.ref, inputs: [], outputs: [policy, model, authorization] };
     const phase = { schemaVersion: "worktree-phase-context/v2", receipt_schema: "worktree-receipt/v4", workflow_id: "T-1", ticket: common.ticket, receipt_id: "next-finish", event: "phase-complete", phase: "finish", attempt: 1, parent_receipt: "result", source, session: { muxer: "tern", agent: "omp", pane_id: null, session_id: "parent" } };
     const outcome = { status: "blocked", worker_shutdown_ref: stopped.ref, inputs: [stopped], outputs: [] };
-    const cases: { name: string; valid: boolean; entries: Fields[]; publish?: boolean }[] = [];
+    const cases: { name: string; valid: boolean; entries: Fields[]; publish?: boolean; publishObservation?: boolean }[] = [];
     for (const flag of [undefined, false]) {
       cases.push({ name: `missing permission/checkpoint, flag=${flag}`, valid: false, entries: [initial, start, { ...result, source_removed: flag, worktree_removed: true }], publish: true });
       cases.push({ name: `missing all durable removal claims, flag=${flag}`, valid: false, entries: [initial, start, { ...result, source_removed: flag, worktree_removed: false }], publish: true });
@@ -95,6 +95,50 @@ test("finish removal boundary rejects omitted, false and alternate claims throug
     const laterCheckpoint = { ...checkpoint, ...later, event: "phase-checkpoint", status: "FINISHING", checkpoint: "worktree_removed", receipt_id: "later-checkpoint", parent_receipt: "later-start", attempt: 2, created_at: "2026-10-01T00:00:05Z", session_id: "worker" };
     const laterResult = { ...authorizedResult, ...later, status: "blocked", receipt_id: "later-result", parent_receipt: "later-checkpoint", attempt: 2, created_at: "2026-10-01T00:00:06Z", session_id: "worker", launch_policy_ref: laterPolicy.ref, finish_authorization_ref: laterAuthorization.ref, inputs: [laterPolicy, laterAuthorization, model], outputs: [] };
     cases.push({ name: "nonremoved result survives later authorized delegated cleanup", valid: true, entries: [initial, start, { ...result, source_removed: false, worktree_removed: false }, laterStart, laterCheckpoint, laterResult], publish: true });
+
+    const candidate = { ...source, worktree: join(root, "resolved-source"), branch: "resolve/T-1", commit: merged };
+    const resolved = { ...common, worktree: candidate.worktree, workspace_path: candidate.worktree, source_branch: candidate.branch, source_commit: candidate.commit };
+    const preserved = { ...result, worktree_removed: false, worktree_preserved: true };
+    const transition = {
+      ...common, receipt_id: "candidate-approved", phase: "review", event: "operator-approval", status: "approved", attempt: 0,
+      parent_receipt: "result", created_at: "2026-10-01T00:00:04Z", source_candidate: candidate
+    };
+    const review = {
+      ...resolved, receipt_id: "resolved-review", phase: "review", event: "phase-start", status: "started",
+      parent_receipt: transition.receipt_id, created_at: "2026-10-01T00:00:05Z", source_transition: transition.receipt_id
+    };
+    const disposition = { worktree: source.worktree, branch: source.branch, expected_commit: commit, remove_checkout: true, delete_branch: false };
+    const removalApproval = {
+      ...resolved, receipt_id: "cleanup-approved", phase: "finish", event: "operator-approval", status: "approved", attempt: 0,
+      parent_receipt: review.receipt_id, created_at: "2026-10-01T00:00:06Z", original_checkout_disposition: disposition
+    };
+    const removalStart = {
+      ...removalApproval, receipt_id: "cleanup-start", event: "phase-start", status: "started", attempt: 2,
+      parent_receipt: removalApproval.receipt_id, created_at: "2026-10-01T00:00:07Z"
+    };
+    const removalProof = await artifact("retired-cleanup-proof", {
+      observed_at: "2026-10-01T00:00:08Z", target: { path: source.worktree, branch: source.branch, expected_commit: commit },
+      command: { exit_code: 0, branch_outcome: "not_attempted" },
+      independent_observations: { path_absent: true, worktree_registration_absent: true, branch_retained_at: commit, worker_shutdown: "confirmed" },
+    });
+    const observation = {
+      ...resolved, receipt_id: "cleanup-observation", phase: "finish", event: "operator-approval", status: "approved", attempt: 0,
+      parent_receipt: removalStart.receipt_id, created_at: "2026-10-01T00:00:09Z", retired_source_cleanup_ref: removalProof.ref, inputs: [removalProof]
+    };
+    const prefix = [initial, start, preserved, transition, review, removalApproval, removalStart];
+    cases.push(
+      { name: "retired checkout removal needs a durable observation", valid: false, entries: prefix },
+      { name: "retired checkout removal preserves historical blocked delivery", valid: true, entries: [...prefix, observation], publishObservation: true },
+      { name: "retired checkout proof rejects changed evidence bytes", valid: false, entries: [...prefix, { ...observation, inputs: [{ ...removalProof, sha256: "0".repeat(64) }] }], publishObservation: true },
+      {
+        name: "retired checkout proof rejects another approved removal target", valid: false, entries: [...prefix.slice(0, -1),
+        { ...removalStart, original_checkout_disposition: { ...disposition, expected_commit: merged } }, observation]
+      },
+      {
+        name: "retired checkout proof cannot authorize an earlier removed-source delivery", valid: false, entries: [initial, start,
+          { ...preserved, worktree_removed: true }, ...prefix.slice(3), observation]
+      },
+    );
     for (const version of [1, 2, 3]) {
       const retained = [initial, start, result].map(entry => {
         const copy: Fields = { ...entry, delegation_contract: undefined, run_id: undefined, operation_id: undefined, launch_policy_ref: undefined, worker_model_ref: undefined, inputs: [] };
@@ -111,14 +155,21 @@ test("finish removal boundary rejects omitted, false and alternate claims throug
       expect(history.inspection?.historyValid, row.name).toBe(row.valid);
       const decision = recoveryDecision(ticket, { tickets: [ticket] }, history);
       if (!row.valid) expect(decision.mode, row.name).toBe("blocked");
-      if (row.publish) {
+      if (row.publish || row.publishObservation) {
         const latest = row.entries.at(-1)!;
-        await writeFile(join(root, "phase.json"), JSON.stringify({ ...phase, attempt: latest.attempt, parent_receipt: latest.receipt_id }));
-        await writeFile(join(root, "outcome.json"), JSON.stringify(outcome));
+        const observationFile = join(path, "events", `${latest.receipt_id}.json`);
+        if (row.publishObservation) await rm(observationFile);
+        await writeFile(join(root, "phase.json"), JSON.stringify(row.publishObservation
+          ? { ...phase, source: candidate, attempt: 0, event: "operator-approval", parent_receipt: removalStart.receipt_id }
+          : { ...phase, attempt: latest.attempt, parent_receipt: latest.receipt_id }));
+        await writeFile(join(root, "outcome.json"), JSON.stringify(row.publishObservation
+          ? { status: "approved", retired_source_cleanup_ref: removalProof.ref, inputs: latest.inputs, outputs: [] }
+          : outcome));
         const p = Bun.spawnSync([join(import.meta.dir, "write-result.ts"), "--parent-event", "--repository", root, "--phase-context", join(root, "phase.json"), "--input", join(root, "outcome.json")], { cwd: root, env: { ...process.env, RESULT_DELIVERY_CONTEXT: undefined, MUXER_SUBAGENT_ROLE: undefined }, stdout: "pipe", stderr: "pipe" });
         expect(p.exitCode === 0, row.name + ": " + new TextDecoder().decode(p.stderr)).toBe(row.valid);
         expect(await Bun.file(join(path, "events/next-finish.yaml")).exists(), row.name).toBe(row.valid);
         await rm(join(path, "events/next-finish.yaml"), { force: true });
+        if (row.publishObservation) await writeFile(observationFile, original.at(-1)!);
       }
       for (let i = 0; i < row.entries.length; i++) {
         const file = join(path, "events", `${row.entries[i].receipt_id}.json`);

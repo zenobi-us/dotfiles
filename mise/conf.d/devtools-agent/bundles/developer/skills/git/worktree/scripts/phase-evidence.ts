@@ -10,6 +10,7 @@ import { validateRecord } from "../../../../../agent-core/skills/muxer-subagents
 import { validateModelCheck } from "../../../../../agent-core/skills/muxer-subagents/scripts/runtime/selection";
 import { Ajv } from "../../../../../agent-core/schema-validator";
 import { contractIdentity } from "./contract-identity";
+import { approvedSourceTransition, sourceTransitionAncestryIssue } from "./source-transition";
 import policyDefinition from "../references/contracts/launch-policy-v1.json";
 import authorizationDefinition from "../references/contracts/finish-authorization-v1.json";
 
@@ -77,7 +78,7 @@ function delegatedResult(receipt: Fields, ancestors: Fields[]): boolean {
   return delegated;
 }
 
-export async function validatePhaseEvidence(receipt: Fields, ancestors: Fields[], workflow: Fields, repository: string, exec: Exec, history?: ReadonlyMap<unknown, Fields>): Promise<void> {
+export async function validatePhaseEvidence(receipt: Fields, ancestors: Fields[], workflow: Fields, repository: string, exec: Exec, history?: ReadonlyMap<unknown, Fields>, retiredResults?: ReadonlySet<unknown>): Promise<void> {
   if (receipt.schemaVersion !== "worktree-receipt/v4") return;
   const delegated = delegatedResult(receipt, ancestors);
   if (receipt.launch_policy_ref != null) {
@@ -114,7 +115,7 @@ export async function validatePhaseEvidence(receipt: Fields, ancestors: Fields[]
     for (const checkpoint of ancestors.slice(0, ancestors.indexOf(start))) {
       if (checkpoint.run_id !== receipt.run_id || checkpoint.operation_id !== receipt.operation_id || checkpoint.session_id !== receipt.session_id) throw new Error("Finish checkpoint belongs to a different worker");
     }
-    if (receipt.phase === "finish") await authorizeRemovedFinish(receipt, repository, workflow, ancestors, exec, history);
+    if (receipt.phase === "finish") await authorizeRemovedFinish(receipt, repository, workflow, ancestors, exec, history, retiredResults);
   }
   if (receipt.event === "phase-complete" && ancestors[0] && delegatedResult(ancestors[0], ancestors.slice(1))) {
     const shutdown = await readPhaseArtifact(receipt, "worker_shutdown_ref", workflow);
@@ -128,6 +129,15 @@ export async function validatePhaseEvidence(receipt: Fields, ancestors: Fields[]
 export async function inspectPhaseEvidence(entries: { ref: string; fields: Fields }[], workflow: Fields, repository: string, exec: Exec): Promise<ReceiptDiagnostic[]> {
   const diagnostics: ReceiptDiagnostic[] = [];
   const byId = new Map(entries.map(({ fields }) => [fields.receipt_id, fields]));
+  const retiredResults = new Set<unknown>();
+  for (const { ref, fields } of entries) {
+    if (fields.retired_source_cleanup_ref == null) continue;
+    try {
+      for (const id of await retiredFinishResults(fields, byId, workflow, repository, exec)) retiredResults.add(id);
+    } catch (error) {
+      diagnostics.push({ ref, code: "invalid_phase_evidence", severity: "error", message: error instanceof Error ? error.message : String(error) });
+    }
+  }
   for (const { ref, fields } of entries) {
     if (fields.schemaVersion !== "worktree-receipt/v4") continue;
     const ancestors: Fields[] = [];
@@ -138,7 +148,7 @@ export async function inspectPhaseEvidence(entries: { ref: string; fields: Field
       ancestors.push(parent);
       parent = byId.get(parent.parent_receipt);
     }
-    try { await validatePhaseEvidence(fields, ancestors, workflow, repository, exec, byId); }
+    try { await validatePhaseEvidence(fields, ancestors, workflow, repository, exec, byId, retiredResults); }
     catch (error) {
       diagnostics.push({ ref, code: "invalid_phase_evidence", severity: "error", message: error instanceof Error ? error.message : String(error) });
     }
@@ -146,7 +156,7 @@ export async function inspectPhaseEvidence(entries: { ref: string; fields: Field
   return diagnostics;
 }
 
-export async function authorizeRemovedFinish(identity: Fields, repository: string, workflow: Fields, ancestors: Fields[], exec: Exec, history?: ReadonlyMap<unknown, Fields>): Promise<void> {
+export async function authorizeRemovedFinish(identity: Fields, repository: string, workflow: Fields, ancestors: Fields[], exec: Exec, history?: ReadonlyMap<unknown, Fields>, retiredResults?: ReadonlySet<unknown>): Promise<void> {
   const start = phaseStart(identity, ancestors);
   const checkpoints = start ? ancestors.slice(0, ancestors.indexOf(start)) : [];
   const removalRecorded = removalBoundary(identity) || checkpoints.some(removalBoundary);
@@ -156,6 +166,7 @@ export async function authorizeRemovedFinish(identity: Fields, repository: strin
     catch (error) { if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error; }
     // Later cleanup must not retroactively turn an earlier nonremoved result into removed-source delivery.
     if (history && laterRemovalRecorded(identity, history)) return;
+    if (retiredResults?.has(identity.receipt_id)) return;
   }
   const source: Fields = { worktree: identity.worktree, branch: identity.source_branch, base_branch: identity.base_branch, commit: identity.source_commit, tree: identity.source_tree };
   const checkpoint = ancestors[0];
@@ -182,6 +193,69 @@ export async function authorizeRemovedFinish(identity: Fields, repository: strin
 
 function removalBoundary(receipt: Fields): boolean {
   return receipt.phase === "finish" && (receipt.source_removed === true || receipt.worktree_removed === true || receipt.checkpoint === "worktree_removed");
+}
+
+const sourceFields = ["worktree", "workspace_path", "source_branch", "base_branch", "source_commit", "source_tree"] as const;
+
+async function retiredFinishResults(observation: Fields, history: ReadonlyMap<unknown, Fields>, workflow: Fields, repository: string, exec: Exec): Promise<unknown[]> {
+  const chain: Fields[] = [];
+  const seen = new Set([observation.receipt_id]);
+  let child = observation;
+  while (child.parent_receipt != null) {
+    const parent = history.get(child.parent_receipt);
+    if (!parent || seen.has(parent.receipt_id) || receiptParentIssues(child, parent).some(issue => issue.severity === "error")) {
+      throw new Error("Retired source cleanup requires an intact parent chain");
+    }
+    chain.push(parent);
+    seen.add(parent.receipt_id);
+    child = parent;
+  }
+  const [cleanup, approval] = chain;
+  if (observation.schemaVersion !== "worktree-receipt/v4" || observation.phase !== "finish" || observation.event !== "operator-approval"
+    || observation.status !== "approved" || cleanup?.phase !== "finish" || cleanup.event !== "phase-start" || cleanup.status !== "started"
+    || approval?.phase !== "finish" || approval.event !== "operator-approval" || approval.status !== "approved") {
+    throw new Error("Retired source cleanup proof must follow its approved finish start");
+  }
+  validateReceiptContract(observation);
+  const transitionIndex = chain.findIndex((entry, index) => {
+    const parent = chain[index + 1];
+    return index >= 2 && parent != null && approvedSourceTransition(entry, parent);
+  });
+  const transition = chain[transitionIndex], original = chain[transitionIndex + 1];
+  if (!transition || !original || original.worktree === transition.worktree
+    || sourceFields.some(key => cleanup[key] !== transition[key])) {
+    throw new Error("Retired source cleanup requires an approved transition to the reviewed source");
+  }
+  const ancestry = await sourceTransitionAncestryIssue(transition, original, repository, exec);
+  if (ancestry) throw new Error(ancestry.message);
+  const objects = await exec("git", ["-C", repository, "rev-parse", `${original.source_commit}^{tree}`, `${transition.source_commit}^{tree}`]);
+  if (objects.code !== 0 || objects.stdout.trim() !== `${original.source_tree}\n${transition.source_tree}`) {
+    throw new Error("Retired source cleanup does not match the frozen source trees");
+  }
+  for (const receipt of [cleanup, approval]) {
+    const target = record(receipt.original_checkout_disposition);
+    if (target.worktree !== original.worktree || target.branch !== original.source_branch || target.expected_commit !== original.source_commit
+      || target.remove_checkout !== true || target.delete_branch !== false) {
+      throw new Error("Retired source cleanup does not match the approved checkout removal");
+    }
+  }
+  const proof = await readPhaseArtifact(observation, "retired_source_cleanup_ref", workflow);
+  const target = record(proof.target), command = record(proof.command), state = record(proof.independent_observations);
+  const observedAt = Date.parse(String(proof.observed_at));
+  if (!(observedAt >= Date.parse(String(cleanup.created_at)) && observedAt <= Date.parse(String(observation.created_at)))
+    || target.path !== original.worktree || target.branch !== original.source_branch || target.expected_commit !== original.source_commit
+    || command.exit_code !== 0 || command.branch_outcome !== "not_attempted"
+    || state.path_absent !== true || state.worktree_registration_absent !== true || state.branch_retained_at !== original.source_commit
+    || state.worker_shutdown !== "confirmed") {
+    throw new Error("Retired source cleanup proof does not establish removal of the approved checkout");
+  }
+  // This proves what happened later, not that an earlier worker delivered from a removed checkout.
+  const results = chain.slice(transitionIndex + 2).filter(result =>
+    result.phase === "finish" && result.event === "phase-result" && ["blocked", "failed", "FINISH_FAILED"].includes(String(result.status))
+    && result.worktree_removed === false && result.worktree_preserved === true && result.source_removed !== true
+    && sourceFields.every(key => result[key] === original[key]));
+  if (!results.length) throw new Error("Retired source cleanup proof has no matching preserved finish result");
+  return results.map(result => result.receipt_id);
 }
 
 function laterRemovalRecorded(receipt: Fields, history: ReadonlyMap<unknown, Fields>): boolean {
