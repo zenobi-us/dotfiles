@@ -1,0 +1,23 @@
+[
+  {
+    "argv": [
+      "sh",
+      "-ec",
+      "bun install --filter @zenobis/agent-bundle-agent-core --frozen-lockfile --ignore-scripts 2>&1; cd docs/website && bun install --frozen-lockfile --ignore-scripts 2>&1"
+    ]
+  },
+  {
+    "argv": [
+      "sh",
+      "-c",
+      "exec bun test docs/website/src/lib/module-files.test.ts 2>&1"
+    ]
+  },
+  {
+    "argv": [
+      "sh",
+      "-c",
+      "set -eu; target=\"$PWD/docs/website/src/lib/module-files.ts\"; f=mise/conf.d/assets-fonts/docs.json; before=$(sha256sum \"$f\"); tmp=$(mktemp); trap 'rm -f \"$tmp\"' EXIT; mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts resolve --skill \"$PWD/docs/website\" --contract website-module-docs/v1 > \"$tmp\"; jq -e --arg p \"$target\" --rawfile c \"$target\" '.path==$p and .reference==\"file:src/lib/module-files.ts\" and .content==$c' \"$tmp\"; test \"$before\" = \"$(sha256sum \"$f\")\"; printf \"%s\\n\" \"$before\""
+    ]
+  }
+]
