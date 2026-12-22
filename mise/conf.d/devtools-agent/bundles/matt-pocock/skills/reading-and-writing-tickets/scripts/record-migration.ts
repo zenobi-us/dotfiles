@@ -202,7 +202,7 @@ export async function checkMigration(options: Options, id: string): Promise<Reco
   const state = await latestState(directory);
   if (!state || state.migration !== id || state.planHash !== hash(JSON.stringify(plan))) throw new Error("Migration event does not match the immutable plan");
   if (state.state !== "applied") throw new Error(`Migration recovery is incomplete (${state.state}); further work is blocked`);
-  const content = await checkContents(options, plan);
+  const content = await checkContents(options, plan, false);
   const stores = await publicationStatus(plan, directory);
   const furtherWorkBlocked = stores.some((item) => item.status !== "published" && item.status !== "local-only");
   const status = stores.some((item) => item.status === "uncommitted") ? "required"
@@ -332,7 +332,10 @@ async function recordResult(env: Environment, kind: "ticket" | "initiative", fie
   const children: { id: string; ref: string }[] = [];
   for (const link of links) {
     const filename = linkPath(artifact, link.url);
-    if (!filename || path.dirname(filename) !== requiredPath(env.tickets) || path.extname(filename) !== ".md") throw new Error("Initiative membership must link to a canonical ticket in the resolved live collection");
+    if (!filename || path.dirname(filename) !== requiredPath(env.tickets) || path.extname(filename) !== ".md") {
+      if (fields.schema === undefined && fields.schemaVersion === undefined) continue;
+      throw new Error("Initiative membership must link to a canonical ticket in the resolved live collection");
+    }
     await validateStorePath(env.tickets.root!, path.relative(env.tickets.root!, filename));
     const child = inspect(mq<string>("read_file(filename)", "", { filename }, path.dirname(filename), false)).fields;
     assertRecord(child, "ticket", { allowLegacy: true, expectedId: path.basename(filename, ".md") });
@@ -637,20 +640,22 @@ async function latestState(directory: string): Promise<State | undefined> {
   }
   return latest;
 }
-async function checkContents(options: Options, plan: MigrationPlan): Promise<Record<string, unknown>> {
+async function checkContents(options: Options, plan: MigrationPlan, strictInputs = true): Promise<Record<string, unknown>> {
   const env = await environment(options);
   const documents = await discover(env);
   const expectedPaths = new Set(plan.inputs.map((input) => plan.changes.find((entry) => entry.oldPath === input.path)?.newPath ?? input.path));
-  if (documents.length !== expectedPaths.size || documents.some((document) => !expectedPaths.has(document.path))) throw new Error("Tracker collection membership changed since the approved migration");
+  if (strictInputs && (documents.length !== expectedPaths.size || documents.some((document) => !expectedPaths.has(document.path)))) throw new Error("Tracker collection membership changed since the approved migration");
   for (const entry of plan.changes) {
     const document = documents.find((item) => item.path === entry.newPath);
     if (!document || hash(document.text) !== entry.afterHash) throw new Error("Migrated content differs from its immutable after snapshot");
     if (entry.oldPath !== entry.newPath && await exists(entry.oldPath)) throw new Error("Moved legacy source still exists");
   }
-  for (const input of plan.inputs) {
-    if (plan.changes.some((entry) => entry.oldPath === input.path)) continue;
-    const document = documents.find((item) => item.path === input.path);
-    if (!document || hash(document.text) !== input.hash) throw new Error("Unaffected tracker input changed since migration");
+  if (strictInputs) {
+    for (const input of plan.inputs) {
+      if (plan.changes.some((entry) => entry.oldPath === input.path)) continue;
+      const document = documents.find((item) => item.path === input.path);
+      if (!document || hash(document.text) !== input.hash) throw new Error("Unaffected tracker input changed since migration");
+    }
   }
   const kind = plan.selector.kind === "ticket" ? "ticket" : "initiative";
   const checked = await checkRecord(options, kind, plan.selector.id);

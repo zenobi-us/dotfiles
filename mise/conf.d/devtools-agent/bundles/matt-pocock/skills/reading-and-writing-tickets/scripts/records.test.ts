@@ -60,6 +60,40 @@ async function fixture(mixed = false) {
   return { directory, repository, sharedContextBase, sharedRoot, issues, initiative, spec, child, childText, prerequisite, inbound, event, specBody };
 }
 
+test("migration repairs nested live links and later ignores unrelated tracker edits", async () => {
+  const f = await fixture();
+  await markdown(f.inbound, '# Tracker\n\n- [Specification](issues/launch-spec.md#details "Full spec")\n  - **[Nested](issues/launch-spec.md)**\n\n> [Quoted](issues/launch-spec.md)\n\n```md\n[Example](issues/launch-spec.md)\n```\n');
+  const unrelated = path.join(f.repository, "records/notes.md");
+  await markdown(unrelated, "# Original note\n");
+  const plan = await planMigration(f, { kind: "spec-ticket", id: "launch-spec" });
+  expect(plan.inboundReferences).toHaveLength(3);
+  await applyMigration(f, plan, true);
+  const repaired = await markdown(f.inbound);
+  expect(repaired).toContain('- [Specification](plans/launch-spec/index.md#details "Full spec")');
+  expect(repaired).toContain('**[Nested](plans/launch-spec/index.md)**');
+  expect(repaired).toContain('> [Quoted](plans/launch-spec/index.md)');
+  expect(repaired).toContain('[Example](issues/launch-spec.md)');
+  const independent = path.join(f.issues, "independent.md");
+  await markdown(independent, "---\nid: independent\ntitle: Independent\nwork_status: unclaimed\nblocked_by: []\n---\n");
+  await markdown(unrelated, "# Revised note\n");
+  expect((await checkMigration(f, plan.id)).validation).toMatchObject({ status: "passed" });
+  const saved = await markdown(f.child);
+  await markdown(f.child, saved + "\nTampered migrated content.\n");
+  await expect(checkMigration(f, plan.id)).rejects.toThrow("immutable after snapshot");
+}, timeout);
+
+test("owning upgrade accepts a legacy initiative with specification and ADR references", async () => {
+  const f = await fixture();
+  const index = path.join(f.initiative, "index.md");
+  await markdown(index, "---\nid: launch-spec\ntitle: Launch\ntype: initiative\n---\n## Records\n\n- [Specification](spec.md)\n- [Decision](../../../docs/decision.md)\n\n## Tickets\n\n- [First](../../issues/TASK-1.md)\n- [Second](../../issues/TASK-2.md)\n");
+  const selected = path.join(f.directory, "selected.json");
+  await fs.writeFile(selected, JSON.stringify([index]));
+  const result = commandResult(["upgrade", "--repository", f.repository, "--shared-context-base", f.sharedContextBase, "--artifacts", selected]);
+  expect(result).toMatchObject({ ok: true, initiatives: [{ id: "launch-spec", children: [{ id: "TASK-1" }, { id: "TASK-2" }] }] });
+  expect(recordDocument(index).frontmatter.schemaVersion).toBe("tracker-initiative/v2");
+  expect(await markdown(index)).toContain("[Decision](../../../docs/decision.md)");
+}, timeout);
+
 async function planned(f: { repository: string; sharedContextBase: string }) {
   return planMigration(f, { kind: "spec-ticket", id: "launch-spec" });
 }

@@ -1,9 +1,16 @@
 # Byte-preserving edits stay in mq; okf owns frontmatter interpretation.
 import "github.com/harehare/okf.mq" |
 
+def link_nodes(items):
+  fold(items, [], fn(found, node):
+    found + (if (!is_none(node.url)): [{url: node.url, node: node}] else: [])
+      + (if (is_array(node.children)): link_nodes(node.children) else: [])
+  ;)
+end
+
 def inspect(source):
   let normalized = replace(source, "\r\n", "\n")
-  | {fields: okf::okf_parse(normalized)["frontmatter"], links: filter(map(to_markdown(source), fn(node): {url: node.url, node: node};), fn(link): !is_none(link["url"]);)}
+  | {fields: okf::okf_parse(normalized)["frontmatter"], links: link_nodes(to_markdown(source))}
 end
 
 def stamp(source, schema, schemaField, defaults, removed):

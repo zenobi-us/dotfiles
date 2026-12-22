@@ -57,6 +57,13 @@ test("unknown, ambiguous and structurally unsafe writes preserve original bytes"
   expect(await readFile(artifact, "utf8")).toBe(ticket);
 }, 120_000);
 
+test("legacy initiative upgrades preserve document references outside child membership", async () => {
+  const source = "---\nid: release\ntitle: Release\ntype: initiative\n---\n## Records\n\n- [Specification](spec.md)\n- [Decision](../../../docs/decision.md)\n\n## Tickets\n\n- [Child](../../tickets/T-1.md)\n";
+  const artifact = await fixture(source, "release/index.md");
+  await safeUpgrade({ skill, owner, artifact, operation: "upgrade" });
+  expect(await readFile(artifact, "utf8")).toBe(source.replace("---\n", "---\nschemaVersion: tracker-initiative/v2\n"));
+}, 60_000);
+
 test("unversioned initiative conversion refuses a changed membership interpretation", async () => {
   const prefix = "---\nid: release\ntitle: Release\ntype: Initiative\n---\n";
   const unsafe = prefix + "## Specification\n\n[Child](../../tickets/T-1.md)\n\n## Tickets\n\n[Other](../../tickets/T-2.md)\n";

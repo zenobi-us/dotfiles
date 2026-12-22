@@ -29,7 +29,7 @@ const owner: UpgradeOwner = {
     if (Object.hasOwn(fields, "schema") || Object.hasOwn(fields, "schemaVersion")) return [];
     const candidates: string[] = [];
     if (validAs(fields, "ticket")) candidates.push("tracker-ticket-legacy/v1");
-    if (fields.type === "Initiative" && validAs(fields, "initiative")) candidates.push("tracker-initiative-legacy/v1");
+    if (typeof fields.type === "string" && fields.type.toLowerCase() === "initiative" && validAs(fields, "initiative")) candidates.push("tracker-initiative-legacy/v1");
     return candidates;
   },
   validate(contract, content) {
@@ -37,7 +37,7 @@ const owner: UpgradeOwner = {
     if (!kind) return false;
     const fields = inspect(content);
     const legacy = contract.endsWith("-legacy/v1");
-    if (legacy) return !Object.hasOwn(fields, "schema") && !Object.hasOwn(fields, "schemaVersion") && validAs(fields, kind) && (kind === "ticket" || fields.type === "Initiative");
+    if (legacy) return !Object.hasOwn(fields, "schema") && !Object.hasOwn(fields, "schemaVersion") && validAs(fields, kind) && (kind === "ticket" || (typeof fields.type === "string" && fields.type.toLowerCase() === "initiative"));
     const key = contract.endsWith("/v2") ? "schemaVersion" : "schema";
     return fields[key] === contract && validateRecord(fields, kind).length === 0;
   },
@@ -51,7 +51,7 @@ const owner: UpgradeOwner = {
     const fields = inspect(content);
     if (fields.immutable === true) return false;
     const explicit = fields.schemaVersion ?? fields.schema;
-    const kind = typeof explicit === "string" && sources[explicit] ? sources[explicit] : fields.type === "Initiative" ? "initiative" : "ticket";
+    const kind = typeof explicit === "string" && sources[explicit] ? sources[explicit] : typeof fields.type === "string" && fields.type.toLowerCase() === "initiative" ? "initiative" : "ticket";
     if (kind === "initiative" && path.basename(filename) !== "index.md") return false;
     const id = kind === "initiative" ? path.basename(path.dirname(filename)) : path.basename(filename, ".md");
     return fields.id === id;
@@ -88,7 +88,12 @@ function membership(content: string, legacy: boolean): string[] {
   mqBinary ??= execFileSync("mise", ["which", "mq"], { encoding: "utf8" }).trim();
   const query = `import "github.com/harehare/okf.mq" | import "section" | let source = . | let parsed = okf::okf_parse(source) | let doc = {frontmatter: {schemaVersion: "tracker-initiative/v2"}, body: parsed["body"]} | ${legacy ? "okf::okf_extract_links(source)" : INITIATIVE_LINKS_QUERY}`;
   const output = execFileSync(mqBinary, ["--allow-http-import", "--lockfile", lockfile, "-I", "raw", "-F", "json", query], { input: content, encoding: "utf8", maxBuffer: 64 * 1024 * 1024 });
-  return (JSON.parse(output) as { url: string }[]).map(link => link.url);
+  const links = (JSON.parse(output) as { url: string }[]).map(link => link.url);
+  if (!legacy) return links;
+  const declared = membership(content, false);
+  if (!declared.length) return links;
+  const directories = new Set(declared.map(url => path.posix.dirname(url.split(/[?#]/, 1)[0]!)));
+  return links.filter(url => directories.has(path.posix.dirname(url.split(/[?#]/, 1)[0]!)));
 }
 function validAs(fields: Record<string, unknown>, kind: RecordKind): boolean {
   return validateRecord({ ...fields, schemaVersion: kind === "ticket" ? TICKET_SCHEMA : INITIATIVE_SCHEMA }, kind).length === 0;
