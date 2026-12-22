@@ -1,0 +1,300 @@
+{
+  "configuration_check": {
+    "result": "valid",
+    "errors": null,
+    "warnings": null
+  },
+  "schema_validation": {
+    "triggers": {
+      "valid": true,
+      "error": null,
+      "errors": []
+    },
+    "conditions": {
+      "valid": true,
+      "error": null,
+      "errors": []
+    },
+    "actions": {
+      "valid": true,
+      "error": null,
+      "errors": []
+    }
+  },
+  "weather_cases": [
+    {
+      "name": "below_24",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "name": "at_24_dry",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "name": "below_28_rain_at_2",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "name": "at_28_rain_2",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "name": "below_32_rain_at_5",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "name": "at_32_heavy_rain",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "name": "at_32_missing_rain",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "name": "hotter_heavy_rain",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "name": "below_32_low_probability",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "name": "below_32_at_probability_threshold",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "name": "24_observed_at_limit",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "name": "28_observed_at_limit",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "name": "below_32_missing_observation",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "name": "below_32_stale_observation",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "name": "below_32_observation_at_age_limit",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "name": "below_32_future_observation",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "name": "below_32_missing_probability",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "name": "below_32_missing_rain",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "name": "below_32_invalid_probability",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "name": "below_32_negative_rain",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "name": "32_stale_forecast",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "name": "32_forecast_at_age_limit",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "name": "32_future_forecast",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "name": "missing_temperature",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "name": "unavailable_temperature",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    }
+  ],
+  "date_cases": [
+    {
+      "name": "missing",
+      "passed": true
+    },
+    {
+      "name": "wrong_date",
+      "passed": true
+    },
+    {
+      "name": "today",
+      "passed": true
+    }
+  ],
+  "event_cases": [
+    {
+      "location": "2",
+      "duration": 600,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "location": "2",
+      "duration": 601,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "location": "2",
+      "duration": 0,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "location": "2",
+      "duration": -60,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "location": "1",
+      "duration": 600,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "location": "1,2",
+      "duration": 600,
+      "expected": false,
+      "passed": true
+    }
+  ],
+  "duplicate_cases": [
+    {
+      "name": "only_candidate",
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "no_candidate",
+      "expected": false,
+      "passed": true
+    },
+    {
+      "name": "duplicate_candidate",
+      "expected": false,
+      "passed": true
+    },
+    {
+      "name": "regular_plus_candidate",
+      "expected": false,
+      "passed": true
+    },
+    {
+      "name": "front_plus_candidate",
+      "expected": true,
+      "passed": true
+    }
+  ],
+  "branch_probes": {
+    "blocked_hot": {
+      "route": "skipped"
+    },
+    "regular": {
+      "route": "regular_station_action"
+    }
+  },
+  "live_forecast_probe": {
+    "maximum": 40.0,
+    "rain_override": true,
+    "forecast_issue": "2026-12-22T22:08:27+10:30"
+  },
+  "controller_safety_condition": {
+    "result": true
+  },
+  "automation_enabled": true,
+  "regular_occurrences_unchanged": 9,
+  "conditional_occurrences_verified": 12,
+  "first_conditional_event": {
+    "start": {
+      "dateTime": "2026-12-23T05:00:00+10:30"
+    },
+    "end": {
+      "dateTime": "2026-12-23T05:10:00+10:30"
+    },
+    "summary": "WaterBackYardHot",
+    "description": "Conditional extra watering, not a guaranteed run. BOM forecast max >=24 C; ignore rain >=32 C. Below 32 C: rain limit 2 mm below 28 C, otherwise 5 mm. Forecast blocks at >=60% chance plus amount limit; observed rain also blocks at amount limit. Forecast <=12 h old, observation <=90 min old. Controller restrictions and same-day calendar duplicates still block. Runtime capped at 10 minutes.",
+    "location": "2",
+    "uid": "10bccfec-fdfd-11f1-ab83-02b04f240202",
+    "recurrence_id": "20261223T050000",
+    "rrule": "FREQ=WEEKLY;BYDAY=TU,WE,FR,SU",
+    "status": null
+  },
+  "station_last_changed_unchanged": true,
+  "physical_watering_command_sent": false,
+  "rollback": {
+    "restore_automation_endpoint": "/api/config/automation/config/1777587057880",
+    "restore_automation_from": "before.json:automation",
+    "delete_event_ws_type": "calendar/event/delete",
+    "delete_event_payload": {
+      "entity_id": "calendar.gardenwatering",
+      "uid": "10bccfec-fdfd-11f1-ab83-02b04f240202"
+    }
+  }
+}

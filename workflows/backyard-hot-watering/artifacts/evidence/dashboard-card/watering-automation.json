@@ -1,0 +1,153 @@
+{
+  "id": "1777587057880",
+  "alias": "OpenSprinklerSchedule",
+  "description": "Regular calendar events run their listed stations for the event duration. WaterBackYardHot is a conditional backyard run: daily at 10:00, maximum 10 minutes, forecast maximum >=24 C, rain override >=32 C. Below 32 C: 2 mm limit below 28 C, otherwise 5 mm; forecast rain blocks at >=60% chance and the amount limit; observed rain blocks at the amount limit. Forecast issue age <=12 h, observation age <=90 min. Controller restrictions, station status and duplicate conditional calendar entries block extra runs. Shared read-only evaluator supplies both this automation and the Garden card; conditional outcomes are recorded.",
+  "triggers": [
+    {
+      "trigger": "calendar",
+      "event": "start",
+      "entity_id": "calendar.gardenwatering"
+    }
+  ],
+  "conditions": [],
+  "actions": [
+    {
+      "if": [
+        {
+          "condition": "template",
+          "value_template": "{{ trigger.calendar_event.summary == 'WaterBackYardHot' }}"
+        }
+      ],
+      "then": [
+        {
+          "action": "input_text.set_value",
+          "target": {
+            "entity_id": "input_text.backyard_watering_outcome"
+          },
+          "data": {
+            "value": "{{ {\"at\":as_timestamp(now())|int,\"s\":\"evaluating\",\"r\":\"\"}|to_json }}"
+          }
+        },
+        {
+          "action": "script.backyard_watering_decision",
+          "response_variable": "decision"
+        },
+        {
+          "action": "input_text.set_value",
+          "target": {
+            "entity_id": "input_text.backyard_watering_preview"
+          },
+          "data": {
+            "value": "{{ decision.preview if decision.preview|length<=255 else '{\"error\":\"data_too_large\"}' }}"
+          }
+        },
+        {
+          "action": "input_text.set_value",
+          "target": {
+            "entity_id": "input_text.backyard_watering_forecast"
+          },
+          "data": {
+            "value": "{{ decision.forecast if decision.forecast|length<=255 else '{\"error\":\"data_too_large\"}' }}"
+          }
+        },
+        {
+          "action": "input_text.set_value",
+          "target": {
+            "entity_id": "input_text.backyard_watering_schedule"
+          },
+          "data": {
+            "value": "{{ decision.schedule if decision.schedule|length<=255 else '{\"error\":\"data_too_large\"}' }}"
+          }
+        },
+        {
+          "action": "input_text.set_value",
+          "target": {
+            "entity_id": "input_text.backyard_watering_outlooks"
+          },
+          "data": {
+            "value": "{{ decision.outlooks if decision.outlooks|string|length<=255 else '{\"error\":\"data_too_large\"}' }}"
+          }
+        },
+        {
+          "variables": {
+            "event_reason": "{{ 'invalid_event' if not (trigger.calendar_event.location|trim=='2' and 0<as_timestamp(trigger.calendar_event.end)-as_timestamp(trigger.calendar_event.start)<=600) else decision.reason }}"
+          }
+        },
+        {
+          "if": [
+            {
+              "condition": "template",
+              "value_template": "{{ event_reason in [\"heat_override\",\"dry\"] }}"
+            }
+          ],
+          "then": [
+            {
+              "action": "input_text.set_value",
+              "target": {
+                "entity_id": "input_text.backyard_watering_outcome"
+              },
+              "data": {
+                "value": "{{ {\"at\":as_timestamp(now())|int,\"s\":\"requesting\",\"r\":event_reason}|to_json }}"
+              }
+            },
+            {
+              "repeat": {
+                "for_each": "{{ trigger.calendar_event.location.split(',') | map('trim') | list }}",
+                "sequence": [
+                  {
+                    "target": {
+                      "entity_id": "{{ 'switch.s%02d_station_enabled' | format(repeat.item | int) }}"
+                    },
+                    "action": "opensprinkler.run_station",
+                    "data": {
+                      "run_seconds": "{{ (as_timestamp(trigger.calendar_event.end) - as_timestamp(trigger.calendar_event.start)) | int }}"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "action": "input_text.set_value",
+              "target": {
+                "entity_id": "input_text.backyard_watering_outcome"
+              },
+              "data": {
+                "value": "{{ {\"at\":as_timestamp(now())|int,\"s\":\"command_sent\",\"r\":event_reason}|to_json }}"
+              }
+            }
+          ],
+          "else": [
+            {
+              "action": "input_text.set_value",
+              "target": {
+                "entity_id": "input_text.backyard_watering_outcome"
+              },
+              "data": {
+                "value": "{{ {\"at\":as_timestamp(now())|int,\"s\":\"skipped\",\"r\":event_reason}|to_json }}"
+              }
+            }
+          ]
+        }
+      ],
+      "else": [
+        {
+          "repeat": {
+            "for_each": "{{ trigger.calendar_event.location.split(',') | map('trim') | list }}",
+            "sequence": [
+              {
+                "target": {
+                  "entity_id": "{{ 'switch.s%02d_station_enabled' | format(repeat.item | int) }}"
+                },
+                "action": "opensprinkler.run_station",
+                "data": {
+                  "run_seconds": "{{ (as_timestamp(trigger.calendar_event.end) - as_timestamp(trigger.calendar_event.start)) | int }}"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "mode": "single"
+}

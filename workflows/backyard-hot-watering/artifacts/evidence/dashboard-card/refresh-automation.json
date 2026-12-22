@@ -1,0 +1,75 @@
+{
+  "id": "backyard_watering_dashboard_refresh",
+  "alias": "Backyard Watering Dashboard Refresh",
+  "description": "Refresh read-only decision and calendar data. Never starts watering.",
+  "triggers": [
+    {
+      "trigger": "homeassistant",
+      "event": "start"
+    },
+    {
+      "trigger": "time_pattern",
+      "minutes": "/15"
+    },
+    {
+      "trigger": "state",
+      "entity_id": [
+        "weather.strathalbyn",
+        "sensor.strathalbyn_extended_text_0",
+        "sensor.strathalbyn_rain_since_9am",
+        "calendar.gardenwatering",
+        "automation.opensprinklerschedule",
+        "switch.opensprinkler_enabled",
+        "switch.s02_station_enabled",
+        "binary_sensor.opensprinkler_paused",
+        "binary_sensor.opensprinkler_rain_delay_active",
+        "binary_sensor.opensprinkler_weather_restriction_active",
+        "binary_sensor.s02_station_running"
+      ]
+    }
+  ],
+  "conditions": [],
+  "actions": [
+    {
+      "action": "script.backyard_watering_decision",
+      "response_variable": "decision"
+    },
+    {
+      "action": "input_text.set_value",
+      "target": {
+        "entity_id": "input_text.backyard_watering_preview"
+      },
+      "data": {
+        "value": "{{ decision.preview if decision.preview|length<=255 else '{\"error\":\"data_too_large\"}' }}"
+      }
+    },
+    {
+      "action": "input_text.set_value",
+      "target": {
+        "entity_id": "input_text.backyard_watering_forecast"
+      },
+      "data": {
+        "value": "{{ decision.forecast if decision.forecast|length<=255 else '{\"error\":\"data_too_large\"}' }}"
+      }
+    },
+    {
+      "action": "input_text.set_value",
+      "target": {
+        "entity_id": "input_text.backyard_watering_schedule"
+      },
+      "data": {
+        "value": "{{ decision.schedule if decision.schedule|length<=255 else '{\"error\":\"data_too_large\"}' }}"
+      }
+    },
+    {
+      "action": "input_text.set_value",
+      "target": {
+        "entity_id": "input_text.backyard_watering_outlooks"
+      },
+      "data": {
+        "value": "{{ decision.outlooks if decision.outlooks|string|length<=255 else '{\"error\":\"data_too_large\"}' }}"
+      }
+    }
+  ],
+  "mode": "single"
+}

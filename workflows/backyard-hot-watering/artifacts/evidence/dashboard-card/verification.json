@@ -1,0 +1,221 @@
+{
+  "weather_cases": [
+    {
+      "name": "below_24",
+      "reason": "below_24",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "name": "at_24_dry",
+      "reason": "dry",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "below_28_rain_at_2",
+      "reason": "forecast_rain",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "name": "at_28_rain_2",
+      "reason": "dry",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "below_32_rain_at_5",
+      "reason": "forecast_rain",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "name": "at_32_heavy_rain",
+      "reason": "heat_override",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "at_32_missing_rain",
+      "reason": "heat_override",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "hotter_heavy_rain",
+      "reason": "heat_override",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "below_32_low_probability",
+      "reason": "dry",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "below_32_at_probability_threshold",
+      "reason": "forecast_rain",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "name": "24_observed_at_limit",
+      "reason": "observed_rain",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "name": "28_observed_at_limit",
+      "reason": "observed_rain",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "name": "below_32_missing_observation",
+      "reason": "observation_missing",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "name": "below_32_stale_observation",
+      "reason": "observation_stale",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "name": "below_32_observation_at_age_limit",
+      "reason": "dry",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "below_32_future_observation",
+      "reason": "observation_stale",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "name": "below_32_missing_probability",
+      "reason": "rain_forecast_invalid",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "name": "below_32_missing_rain",
+      "reason": "rain_forecast_invalid",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "name": "below_32_invalid_probability",
+      "reason": "rain_forecast_invalid",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "name": "below_32_negative_rain",
+      "reason": "rain_forecast_invalid",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "name": "32_stale_forecast",
+      "reason": "forecast_stale",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "name": "32_forecast_at_age_limit",
+      "reason": "heat_override",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "32_future_forecast",
+      "reason": "forecast_stale",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "name": "missing_temperature",
+      "reason": "forecast_missing",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "name": "unavailable_temperature",
+      "reason": "forecast_missing",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    }
+  ],
+  "calendar_cases": [
+    {
+      "name": "none",
+      "passed": true
+    },
+    {
+      "name": "single",
+      "passed": true
+    },
+    {
+      "name": "normal_and_hot",
+      "passed": true
+    },
+    {
+      "name": "duplicate",
+      "passed": true
+    }
+  ],
+  "card_fixtures": [
+    {
+      "name": "missing_helpers",
+      "passed": true
+    },
+    {
+      "name": "unconfirmed_outcome",
+      "passed": true
+    },
+    {
+      "name": "recorded_skip",
+      "passed": true
+    },
+    {
+      "name": "recorded_command",
+      "passed": true
+    }
+  ],
+  "core_configuration_valid": true,
+  "normal_watering_path_unchanged": true,
+  "existing_dashboard_sections_unchanged": true,
+  "station_unchanged": true,
+  "no_physical_watering_command_sent": true,
+  "no_fabricated_run_history": true
+}

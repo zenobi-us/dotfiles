@@ -1,0 +1,11 @@
+{
+  "entity_id": "calendar.gardenwatering",
+  "event": {
+    "summary": "WaterBackYardHot",
+    "dtstart": "2026-12-23T05:00:00+10:30",
+    "dtend": "2026-12-23T05:10:00+10:30",
+    "location": "2",
+    "rrule": "FREQ=WEEKLY;BYDAY=TU,WE,FR,SU",
+    "description": "Conditional extra watering, not a guaranteed run. BOM forecast max >=24 C; ignore rain >=32 C. Below 32 C: rain limit 2 mm below 28 C, otherwise 5 mm. Forecast blocks at >=60% chance plus amount limit; observed rain also blocks at amount limit. Forecast <=12 h old, observation <=90 min old. Controller restrictions and same-day calendar duplicates still block. Runtime capped at 10 minutes."
+  }
+}

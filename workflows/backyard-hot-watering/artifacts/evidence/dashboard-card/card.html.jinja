@@ -1,0 +1,133 @@
+{% set preview = states('input_text.backyard_watering_preview') | from_json({}) %}
+{% set forecast = states('input_text.backyard_watering_forecast') | from_json({}) %}
+{% set schedule = states('input_text.backyard_watering_schedule') | from_json({}) %}
+{% set outcome = states('input_text.backyard_watering_outcome') | from_json({}) %}
+{% set clock = as_timestamp(now()) %}
+{% set fresh = preview.get('d') == now().date().isoformat() and 0 <= clock - preview.get('at', 0) <= 1200 %}
+{% set schedule_fresh = schedule.get('d') == now().date().isoformat() and 0 <= clock - schedule.get('at', 0) <= 1800 %}
+{% set forecast_fresh = forecast.get('d') == now().date().isoformat() and 0 <= clock - (forecast.get('i') or 0) <= 43200 %}
+{% set reason = preview.get('r', 'preview_unavailable') if fresh else 'preview_unavailable' %}
+{% set reasons = {
+'heat_override':'Heat override: forecast maximum is at least 32°C. Rain checks are bypassed.',
+'dry':'Rain is below the applicable limits. The extra run is allowed.',
+'below_24':'Forecast maximum is below 24°C. No extra watering.',
+'forecast_missing':'Today’s forecast maximum is missing. Watering is blocked.',
+'forecast_stale':'Forecast issue time is missing, future-dated or older than 12 hours.',
+'rain_forecast_invalid':'Rain amount or probability is missing or invalid.',
+'observation_missing':'The measured rain amount is missing or invalid.',
+'observation_stale':'Rain observation is missing, future-dated or older than 90 minutes.',
+'observed_rain':'Measured rain since 9 am reaches the temperature band’s limit.',
+'forecast_rain':'Rain chance is at least 60% and the upper amount reaches the limit.',
+'automation_disabled':'The watering automation is disabled.',
+'controller_disabled':'The OpenSprinkler controller is disabled or unavailable.',
+'station_disabled':'The backyard station is disabled or unavailable.',
+'rain_delay':'OpenSprinkler rain delay is active or unavailable.',
+'controller_weather_restriction':'OpenSprinkler weather restriction is active or unavailable.',
+'controller_paused':'The controller is paused or unavailable.',
+'station_busy':'The backyard station is running or unavailable.',
+'no_candidate':'There is no conditional backyard entry today.',
+'duplicate_candidate':'There is more than one conditional backyard entry today.',
+'invalid_event':'The event must target backyard station 2 for at most 10 minutes.',
+'preview_unavailable':'Decision data is unavailable or older than 20 minutes. Check the dashboard refresh automation.'} %}
+{% set allowed = reason in ['heat_override', 'dry'] %}
+{% set unavailable = reason in ['preview_unavailable','forecast_missing','forecast_stale','rain_forecast_invalid','observation_missing','observation_stale'] %}
+{% set next = namespace(hot=none, normal=none) %}
+{% if schedule_fresh %}
+ {% for event in schedule.get('e', []) %}
+  {% set instant = today_at('00:00') + timedelta(days=event[0], minutes=event[1]) %}
+  {% if as_timestamp(instant) >= clock %}
+   {% if event[3] == 1 and next.hot is none %}{% set next.hot = instant %}{% endif %}
+   {% if event[3] == 0 and next.normal is none %}{% set next.normal = instant %}{% endif %}
+  {% endif %}
+ {% endfor %}
+{% endif %}
+<style>
+ha-card{border-radius:0!important;box-shadow:none!important}
+.bw{--bw-fg:var(--primary-text-color);--bw-muted:var(--secondary-text-color);--bw-border:var(--divider-color);--bw-control:color-mix(in srgb,var(--primary-text-color) 55%,var(--card-background-color));--bw-accent:var(--primary-color);--bw-success:var(--success-color,var(--primary-color));--bw-warning:var(--warning-color,var(--secondary-text-color));--bw-error:var(--error-color);color:var(--bw-fg);font:13px/1.5 'JetBrains Mono',monospace;padding:20px;box-sizing:border-box;overflow:hidden}
+.bw *{box-sizing:border-box}.bw h2,.bw h3,.bw p{margin:0}.bw h2{font-size:18px;font-weight:500;letter-spacing:-.02em}.bw h3{font-size:14px;font-weight:500}.bw .muted{color:var(--bw-muted)}.bw .eyebrow{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--bw-muted)}.bw .line{border-top:1px solid var(--bw-border);margin-top:20px;padding-top:16px}.bw .pill{border:1px solid var(--bw-border);padding:4px 8px;font-size:11px;white-space:nowrap}.bw .status{color:var(--bw-success)}.bw .warning{color:var(--bw-warning)}.bw .error{color:var(--bw-error)}.bw .headline{font-size:clamp(23px,4vw,32px);line-height:1.25;letter-spacing:-.04em;margin:8px 0}.bw .decision{border-left:2px solid currentColor;padding-left:12px;margin-top:16px}.bw .decision p{color:var(--bw-fg);margin-top:4px}.bw .week-scroll{overflow-x:auto;scrollbar-width:thin;margin:12px -2px 0;padding:2px}.bw .week{display:grid;grid-template-columns:repeat(7,minmax(66px,1fr));gap:4px;min-width:486px}.bw .day{position:relative}.bw .radio{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}.bw .day label{display:flex;min-height:116px;padding:8px 4px;flex-direction:column;align-items:center;justify-content:space-between;border:1px solid var(--bw-control);cursor:pointer;gap:4px}.bw .radio:checked+label{border-color:var(--bw-accent);outline:1px solid var(--bw-accent);outline-offset:-1px}.bw .radio:focus-visible+label{outline:2px solid var(--bw-accent);outline-offset:2px}.bw .dayname{font-size:11px}.bw .date{font-size:10px;color:var(--bw-muted)}.bw .times{font-size:10px;min-height:30px;display:flex;flex-direction:column;justify-content:center}.bw .temperature{font-size:14px}.bw .day-panel{display:none;padding-top:16px}.bw .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}.bw .fact dt{font-size:11px;color:var(--bw-muted)}.bw .fact dd{font-size:18px;margin:4px 0 0}.bw .disclosure>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:12px;list-style:none}.bw .disclosure>summary::-webkit-details-marker{display:none}.bw .disclosure>summary::after{content:'+';font-size:18px;color:var(--bw-muted)}.bw .disclosure[open]>summary::after{content:'−'}.bw summary:focus-visible,.bw a:focus-visible{outline:2px solid var(--bw-accent);outline-offset:3px}.bw .evidence{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;margin:8px 0 16px}.bw .evidence dt{color:var(--bw-muted)}.bw .evidence dd{margin:0;text-align:right;overflow-wrap:anywhere}.bw .outcome{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}.bw .note{font-size:11px;color:var(--bw-muted);margin-top:8px}.bw .event-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;padding:8px 0;border-bottom:1px solid var(--bw-border)}.bw a{color:var(--bw-accent);text-decoration:underline;text-underline-offset:3px}.bw .empty{padding:12px 0;color:var(--bw-warning)}
+{% for offset in range(7) %}.bw:has(#bw-day-{{offset}}:checked) .panel-{{offset}}{display:block}
+{% endfor %}
+@media(max-width:460px){.bw{padding:16px}.bw .facts{gap:8px}.bw .fact dd{font-size:16px}.bw .evidence{grid-template-columns:minmax(0,1fr)}.bw .evidence dd{text-align:left}.bw .headline{font-size:26px}}
+</style>
+<section class="bw" aria-label="Backyard watering schedule and decisions">
+ <header class="flex items-center justify-between gap-4">
+  <h2>Backyard watering</h2>
+  <span class="pill {{ 'status' if is_state('binary_sensor.s02_station_running','on') else '' }}">{{ 'RUNNING' if is_state('binary_sensor.s02_station_running','on') else 'IDLE' if is_state('binary_sensor.s02_station_running','off') else 'STATION UNAVAILABLE' }}</span>
+ </header>
+ <div class="mt-4">
+  <p class="eyebrow">Next conditional candidate · Adelaide time</p>
+  <p class="headline">{{ next.hot.strftime('%a %d %b · %H:%M') if next.hot is not none else 'Schedule unavailable' }}</p>
+  <p class="muted">Up to 10 minutes · decision repeated at the event start</p>
+ </div>
+ <div class="decision {{ 'status' if allowed else 'warning' if unavailable else 'muted' }}" aria-live="polite">
+  <strong>{{ 'WOULD WATER NOW' if allowed else 'CANNOT EVALUATE' if unavailable else 'WOULD SKIP NOW' }}</strong>
+  <p>{{ reasons.get(reason,'Unknown decision: '~reason) }}</p>
+  <p class="note">Current-day preview only. This does not start another run.</p>
+ </div>
+ <div class="line">
+  <div class="flex items-center justify-between gap-4"><h3>Next seven days</h3><span class="eyebrow">Select a day</span></div>
+  <div class="week-scroll" tabindex="0" aria-label="Seven-day watering schedule, scroll horizontally on small screens">
+   <div class="week">
+   {% for offset in range(7) %}
+    {% set date=now()+timedelta(days=offset) %}
+    {% set row=forecast.get('f',[])[offset] if forecast_fresh and forecast.get('f',[])|length>offset else [none,none,none,none] %}
+    <div class="day">
+     <input class="radio" type="radio" name="bw-selected-day" id="bw-day-{{offset}}" {% if offset==0 %}checked{% endif %}>
+     <label for="bw-day-{{offset}}" aria-label="{{ date.strftime('%A %d %B') }} watering details">
+      <span class="dayname">{{ 'TODAY' if offset==0 else date.strftime('%a')|upper }}</span>
+      <span class="date">{{ date.strftime('%d %b') }}</span>
+      <span class="times">
+       {% if schedule_fresh %}{% for event in schedule.get('e',[]) if event[0]==offset %}<span>{{ '%02d:%02d'|format(event[1]//60,event[1]%60) }} {{ 'C' if event[3]==1 else 'R' }}</span>{% endfor %}{% else %}<span>—</span>{% endif %}
+      </span>
+      <span class="temperature">{{ row[0]~'°' if row[0] is not none else '—' }}</span>
+     </label>
+    </div>
+   {% endfor %}
+   </div>
+  </div>
+  <p class="note">R · regular &nbsp; C · conditional &nbsp; Temperature · forecast maximum</p>
+  {% for offset in range(7) %}
+   {% set date=now()+timedelta(days=offset) %}
+   {% set row=forecast.get('f',[])[offset] if forecast_fresh and forecast.get('f',[])|length>offset else [none,none,none,none] %}
+   <section class="day-panel panel-{{offset}}" aria-label="{{ date.strftime('%A') }} details">
+    <h3>{{ date.strftime('%A %d %B') }}</h3>
+    {% if schedule_fresh %}
+     {% set day=namespace(count=0) %}
+     {% for event in schedule.get('e',[]) if event[0]==offset %}
+      {% set day.count=day.count+1 %}
+      <div class="event-row"><span>{{ 'Conditional candidate' if event[3]==1 else 'Regular watering' }}</span><span>{{ '%02d:%02d'|format(event[1]//60,event[1]%60) }} · {{ event[2] }} min</span></div>
+     {% endfor %}
+     {% if day.count==0 %}<p class="empty">No backyard entries on this day.</p>{% endif %}
+    {% else %}<p class="empty">Calendar data is unavailable or older than 30 minutes.</p>{% endif %}
+    <dl class="facts">
+     <div class="fact"><dt>Maximum</dt><dd>{{ row[0]~'°C' if row[0] is not none else '—' }}</dd></div>
+     <div class="fact"><dt>Rain chance</dt><dd>{{ row[1]~'%' if row[1] is not none else '—' }}</dd></div>
+     <div class="fact"><dt>Rain range</dt><dd>{{ row[2]~'–'~row[3]~' mm' if row[2] is not none and row[3] is not none else '≤ '~row[3]~' mm' if row[3] is not none else '—' }}</dd></div>
+    </dl>
+    <p class="note">{{ 'Today’s gate is shown above. Regular watering does not use weather checks.' if offset==0 else 'Decision pending. The current-day forecast, observation and safety checks run at 10:00.' }}</p>
+    {% if row[2] is none and row[3] is not none %}<p class="note">Upper forecast amount only; lower amount is unavailable. This is not guaranteed rainfall.</p>{% endif %}
+   </section>
+  {% endfor %}
+ </div>
+ <details class="disclosure line">
+  <summary>Decision evidence and safeguards</summary>
+  <dl class="evidence">
+   <dt>Forecast issued</dt><dd>{{ (preview.get('i')|timestamp_custom('%d %b %H:%M',true)) if preview.get('i') is number else 'Unavailable' }}</dd>
+   <dt>Observed rain since 9 am</dt><dd>{{ preview.get('o')~' mm' if preview.get('o') is not none else 'Unavailable' }}</dd>
+   <dt>Observation time</dt><dd>{{ (preview.get('ot')|timestamp_custom('%d %b %H:%M',true)) if preview.get('ot') is number else 'Unavailable' }}</dd>
+   <dt>Rain gate</dt><dd>{{ 'Bypassed: heat override' if preview.get('h') and fresh else 'Active below 32°C' }}</dd>
+   <dt>Watering automation</dt><dd>{{ states('automation.opensprinklerschedule') }}</dd>
+   <dt>Controller / backyard enabled</dt><dd>{{ states('switch.opensprinkler_enabled') }} / {{ states('switch.s02_station_enabled') }}</dd>
+   <dt>Rain delay / weather restriction</dt><dd>{{ states('binary_sensor.opensprinkler_rain_delay_active') }} / {{ states('binary_sensor.opensprinkler_weather_restriction_active') }}</dd>
+   <dt>Paused / station running</dt><dd>{{ states('binary_sensor.opensprinkler_paused') }} / {{ states('binary_sensor.s02_station_running') }}</dd>
+  </dl>
+  <p class="note">Below 24°C: skip. From 24–&lt;28°C: 2 mm limit. From 28–&lt;32°C: 5 mm limit. At 32°C or hotter: ignore rain. Below 32°C, observed rain at the limit blocks; forecast rain blocks only when its chance is at least 60% and its upper amount reaches the limit.</p>
+  <p class="note">At 10 am, rain since 9 am covers about one hour, not overnight rainfall. Forecast must be at most 12 hours old; observations at most 90 minutes old. Controller restrictions and duplicate conditional entries always block extra runs.</p>
+ </details>
+ <footer class="line">
+  <div class="outcome"><span class="eyebrow">Last conditional outcome</span><span class="muted">{{ outcome.get('at')|timestamp_custom('%d %b %H:%M',true) if outcome.get('at') is number else 'No recorded run yet' }}</span></div>
+  <p class="mt-2">{% if outcome.get('s')=='command_sent' %}Command sent · {{ reasons.get(outcome.get('r'),'') }}{% elif outcome.get('s')=='skipped' %}Skipped · {{ reasons.get(outcome.get('r'),'') }}{% elif outcome.get('s') in ['evaluating','requesting'] %}Outcome unconfirmed · evaluation or command did not complete.{% else %}A future run will record its actual decision here.{% endif %}</p>
+  <p class="note">A sent command does not prove watering completed. Station status above is live.</p>
+  <div class="flex items-center justify-between gap-4 mt-4"><span class="note">{{ 'Preview updated '~(preview.get('at')|timestamp_custom('%H:%M',true)) if preview.get('at') is number else 'Preview not available' }}</span><a href="/calendar" aria-label="Open Home Assistant calendar">Open calendar</a></div>
+ </footer>
+</section>

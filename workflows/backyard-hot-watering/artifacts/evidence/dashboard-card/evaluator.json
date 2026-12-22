@@ -1,0 +1,85 @@
+{
+  "alias": "Backyard Watering Decision",
+  "description": "Read-only shared evaluator for the calendar automation and Garden dashboard. No valve commands. Returns current decision, forecast and actual seven-day calendar entries.",
+  "mode": "parallel",
+  "max": 4,
+  "sequence": [
+    {
+      "action": "weather.get_forecasts",
+      "target": {
+        "entity_id": "weather.strathalbyn"
+      },
+      "data": {
+        "type": "daily"
+      },
+      "response_variable": "forecast_response"
+    },
+    {
+      "action": "calendar.get_events",
+      "target": {
+        "entity_id": "calendar.gardenwatering"
+      },
+      "data": {
+        "start_date_time": "{{ today_at(\"00:00\").isoformat() }}",
+        "end_date_time": "{{ (today_at(\"00:00\")+timedelta(days=7)).isoformat() }}"
+      },
+      "response_variable": "calendar_response"
+    },
+    {
+      "variables": {
+        "forecast_today": "{% set ns = namespace(day={}) %}\n{% for day in forecast_response.get('weather.strathalbyn', {}).get('forecast', []) %}\n  {% set stamp = as_datetime(day.get('datetime'), none) %}\n  {% if stamp is not none and stamp.date() == now().date() %}\n    {% set ns.day = day %}\n  {% endif %}\n{% endfor %}\n{{ ns.day }}",
+        "forecast_issue": "{{ state_attr(\"sensor.strathalbyn_extended_text_0\",\"issue_time\") }}",
+        "observed_rain": "{{ states(\"sensor.strathalbyn_rain_since_9am\") }}",
+        "observation_time": "{{ state_attr(\"sensor.strathalbyn_rain_since_9am\",\"observation_time\") }}"
+      }
+    },
+    {
+      "variables": {
+        "maximum": "{{ forecast_today.get(\"temperature\")|float(-999) }}"
+      }
+    },
+    {
+      "variables": {
+        "rain_limit": "{{ 2 if maximum<28 else 5 }}"
+      }
+    },
+    {
+      "variables": {
+        "calendar_reason": "{% set ns=namespace(count=0) %}\n{% for event in calendar_response.get('calendar.gardenwatering',{}).get('events',[]) %}\n{% set stamp=as_datetime(event.get('start'),none) %}\n{% if stamp is not none and stamp.date()==now().date() and event.get('summary')=='WaterBackYardHot' and '2' in event.get('location','').split(',') | map('trim') | list %}{% set ns.count=ns.count+1 %}{% endif %}\n{% endfor %}\n{{ 'no_candidate' if ns.count==0 else 'duplicate_candidate' if ns.count>1 else 'clear' }}",
+        "forecast_rows": "{% set ns=namespace(rows=[]) %}\n{% for offset in range(7) %}\n {% set date=(now()+timedelta(days=offset)).date() %}\n {% set found=namespace(day={}) %}\n {% for day in forecast_response.get('weather.strathalbyn',{}).get('forecast',[]) %}\n  {% set stamp=as_datetime(day.get('datetime'),none) %}\n  {% if stamp is not none and stamp.date()==date %}{% set found.day=day %}{% endif %}\n {% endfor %}\n {% set low_entity='sensor.strathalbyn_rain_amount_min_'~offset %}\n {% set low_date=as_datetime(state_attr(low_entity,'date'),none) %}\n {% set low=states(low_entity)|float if low_date is not none and low_date.date()==date and is_number(states(low_entity)) else none %}\n {% set ns.rows=ns.rows+[[found.day.get('temperature'),found.day.get('precipitation_probability'),low,found.day.get('precipitation')]] %}\n{% endfor %}\n{{ ns.rows }}",
+        "schedule_rows": "{% set ns=namespace(rows=[]) %}\n{% for event in calendar_response.get('calendar.gardenwatering',{}).get('events',[]) %}\n {% set start=as_datetime(event.get('start'),none) %}{% set end=as_datetime(event.get('end'),none) %}\n {% if start is not none and end is not none and '2' in event.get('location','').split(',') | map('trim') | list %}\n  {% set ns.rows=ns.rows+[[(start.date()-now().date()).days,start.hour*60+start.minute,((as_timestamp(end)-as_timestamp(start))/60)|int,1 if event.get('summary')=='WaterBackYardHot' else 0]] %}\n {% endif %}\n{% endfor %}\n{{ ns.rows }}"
+      }
+    },
+    {
+      "variables": {
+        "day_outlooks": "{% macro evaluate(row, offset) %}\n{% set forecast_today={'temperature':row[0],'precipitation_probability':row[1],'precipitation':row[3]} %}\n{% set maximum=row[0]|float(-999) %}{% set rain_limit=2 if maximum<28 else 5 %}\n{% if forecast_today is not mapping or not is_number(forecast_today.get('temperature')) %}forecast_missing\n{% elif not (0 <= as_timestamp(now()) - as_timestamp(forecast_issue, 0) <= 43200) %}forecast_stale\n{% elif maximum < 24 %}below_24\n{% elif maximum >= 32 %}heat_override\n{% elif not is_number(forecast_today.get('precipitation')) or forecast_today.get('precipitation') | float < 0 or not is_number(forecast_today.get('precipitation_probability')) or not (0 <= forecast_today.get('precipitation_probability') | float <= 100) %}rain_forecast_invalid\n{% elif offset > 0 and forecast_today.get('precipitation_probability') | float >= 60 and forecast_today.get('precipitation') | float >= rain_limit %}forecast_rain\n{% elif offset > 0 %}observation_pending\n{% elif not is_number(observed_rain) or observed_rain | float < 0 %}observation_missing\n{% elif not (0 <= as_timestamp(now()) - as_timestamp(observation_time, 0) <= 5400) %}observation_stale\n{% elif observed_rain | float >= rain_limit %}observed_rain\n{% elif forecast_today.get('precipitation_probability') | float >= 60 and forecast_today.get('precipitation') | float >= rain_limit %}forecast_rain\n{% else %}dry{% endif %}\n{% endmacro %}\n{% set ns=namespace(reasons=[]) %}\n{% for row in forecast_rows %}{% set ns.reasons=ns.reasons+[evaluate(row,loop.index0)|trim] %}{% endfor %}\n{{ ns.reasons }}"
+      }
+    },
+    {
+      "variables": {
+        "weather_reason": "{{ day_outlooks[0] }}"
+      }
+    },
+    {
+      "variables": {
+        "reason": "{% if not is_state('automation.opensprinklerschedule','on') %}automation_disabled\n{% elif not is_state('switch.opensprinkler_enabled','on') %}controller_disabled\n{% elif not is_state('switch.s02_station_enabled','on') %}station_disabled\n{% elif not is_state('binary_sensor.opensprinkler_rain_delay_active','off') %}rain_delay\n{% elif not is_state('binary_sensor.opensprinkler_weather_restriction_active','off') %}controller_weather_restriction\n{% elif not is_state('binary_sensor.opensprinkler_paused','off') %}controller_paused\n{% elif not is_state('binary_sensor.s02_station_running','off') %}station_busy\n{% elif calendar_reason!='clear' %}{{ calendar_reason }}\n{% else %}{{ weather_reason }}{% endif %}"
+      }
+    },
+    {
+      "variables": {
+        "decision": {
+          "allowed": "{{ reason in [\"heat_override\",\"dry\"] }}",
+          "reason": "{{ reason }}",
+          "preview": "{{ {\"d\":now().date().isoformat(),\"at\":as_timestamp(now())|int,\"r\":reason,\"h\":maximum>=32,\"t\":forecast_today.get(\"temperature\"),\"p\":forecast_today.get(\"precipitation_probability\"),\"lo\":forecast_rows[0][2],\"hi\":forecast_today.get(\"precipitation\"),\"o\":observed_rain|float(none),\"ot\":as_timestamp(observation_time,none),\"i\":as_timestamp(forecast_issue,none)}|to_json|replace(\" \",\"\") }}",
+          "forecast": "{{ {\"d\":now().date().isoformat(),\"i\":as_timestamp(forecast_issue,none),\"f\":forecast_rows}|to_json|replace(\" \",\"\") }}",
+          "schedule": "{{ {\"d\":now().date().isoformat(),\"at\":as_timestamp(now())|int,\"e\":schedule_rows}|to_json|replace(\" \",\"\") }}",
+          "outlooks": "{{ {\"d\":now().date().isoformat(),\"i\":as_timestamp(forecast_issue,none),\"r\":day_outlooks}|to_json|replace(\" \",\"\") }}"
+        }
+      }
+    },
+    {
+      "stop": "Return decision without watering",
+      "response_variable": "decision"
+    }
+  ]
+}

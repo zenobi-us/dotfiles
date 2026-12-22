@@ -1,0 +1,466 @@
+{
+  "automation": {
+    "id": "1777587057880",
+    "alias": "OpenSprinklerSchedule",
+    "description": "Regular calendar events run their listed stations for the event duration. WaterBackYardHot is a conditional backyard run: daily at 10:00, maximum 10 minutes, forecast maximum >=24 C, rain override >=32 C. Below 32 C: 2 mm limit below 28 C, otherwise 5 mm; forecast rain blocks at >=60% chance and the amount limit; observed rain blocks at the amount limit. Forecast issue age <=12 h, observation age <=90 min. Controller restrictions, station status and duplicate conditional calendar entries block extra runs.",
+    "triggers": [
+      {
+        "trigger": "calendar",
+        "event": "start",
+        "entity_id": "calendar.gardenwatering"
+      }
+    ],
+    "conditions": [],
+    "actions": [
+      {
+        "if": [
+          {
+            "condition": "template",
+            "value_template": "{{ trigger.calendar_event.summary == 'WaterBackYardHot' }}"
+          }
+        ],
+        "then": [
+          {
+            "alias": "Require a backyard event of at most 10 minutes",
+            "condition": "template",
+            "value_template": "{{ trigger.calendar_event.location | trim == '2'\n  and 0 < as_timestamp(trigger.calendar_event.end) - as_timestamp(trigger.calendar_event.start) <= 600 }}"
+          },
+          {
+            "condition": "state",
+            "entity_id": "switch.opensprinkler_enabled",
+            "state": "on"
+          },
+          {
+            "condition": "state",
+            "entity_id": "switch.s02_station_enabled",
+            "state": "on"
+          },
+          {
+            "condition": "state",
+            "entity_id": "binary_sensor.opensprinkler_rain_delay_active",
+            "state": "off"
+          },
+          {
+            "condition": "state",
+            "entity_id": "binary_sensor.opensprinkler_weather_restriction_active",
+            "state": "off"
+          },
+          {
+            "condition": "state",
+            "entity_id": "binary_sensor.opensprinkler_paused",
+            "state": "off"
+          },
+          {
+            "condition": "state",
+            "entity_id": "binary_sensor.s02_station_running",
+            "state": "off"
+          },
+          {
+            "alias": "Read all watering entries for this local day",
+            "action": "calendar.get_events",
+            "target": {
+              "entity_id": "calendar.gardenwatering"
+            },
+            "data": {
+              "start_date_time": "{{ today_at(\"00:00\").isoformat() }}",
+              "end_date_time": "{{ (today_at(\"00:00\") + timedelta(days=1)).isoformat() }}"
+            },
+            "response_variable": "day_events"
+          },
+          {
+            "alias": "Skip duplicate conditional backyard entries; allow regular watering on the same day",
+            "condition": "template",
+            "value_template": "{% set ns = namespace(count=0) %}\n{% for event in day_events.get('calendar.gardenwatering', {}).get('events', []) %}\n  {% if event.get('summary') == 'WaterBackYardHot' and '2' in event.get('location', '').split(',') | map('trim') | list %}\n    {% set ns.count = ns.count + 1 %}\n  {% endif %}\n{% endfor %}\n{{ ns.count == 1 }}"
+          },
+          {
+            "alias": "Read the BOM daily forecast",
+            "action": "weather.get_forecasts",
+            "target": {
+              "entity_id": "weather.strathalbyn"
+            },
+            "data": {
+              "type": "daily"
+            },
+            "response_variable": "forecast_response"
+          },
+          {
+            "variables": {
+              "forecast_today": "{% set ns = namespace(day={}) %}\n{% for day in forecast_response.get('weather.strathalbyn', {}).get('forecast', []) %}\n  {% set stamp = as_datetime(day.get('datetime'), none) %}\n  {% if stamp is not none and stamp.date() == now().date() %}\n    {% set ns.day = day %}\n  {% endif %}\n{% endfor %}\n{{ ns.day }}",
+              "forecast_issue": "{{ state_attr(\"sensor.strathalbyn_extended_text_0\", \"issue_time\") }}"
+            }
+          },
+          {
+            "alias": "Require today and a forecast issued within 12 hours",
+            "condition": "template",
+            "value_template": "{{ forecast_today is mapping\n   and is_number(forecast_today.get('temperature'))\n   and 0 <= as_timestamp(now()) - as_timestamp(forecast_issue, 0) <= 43200 }}"
+          },
+          {
+            "variables": {
+              "maximum": "{{ forecast_today.temperature | float }}"
+            }
+          },
+          {
+            "alias": "Start extra watering at 24 degrees",
+            "condition": "template",
+            "value_template": "{{ maximum >= 24 }}"
+          },
+          {
+            "variables": {
+              "rain_limit": "{{ 2 if maximum < 28 else 5 }}",
+              "observed_rain": "{{ states(\"sensor.strathalbyn_rain_since_9am\") }}",
+              "observation_time": "{{ state_attr(\"sensor.strathalbyn_rain_since_9am\", \"observation_time\") }}"
+            }
+          },
+          {
+            "alias": "At 32 degrees ignore rain; otherwise apply probability, amount and observation gates",
+            "condition": "template",
+            "value_template": "{{ maximum >= 32 or (\n  is_number(forecast_today.get('precipitation'))\n  and forecast_today.get('precipitation') | float >= 0\n  and is_number(forecast_today.get('precipitation_probability'))\n  and 0 <= forecast_today.get('precipitation_probability') | float <= 100\n  and is_number(observed_rain)\n  and observed_rain | float >= 0\n  and 0 <= as_timestamp(now()) - as_timestamp(observation_time, 0) <= 5400\n  and observed_rain | float < rain_limit\n  and (forecast_today.get('precipitation_probability') | float < 60\n       or forecast_today.get('precipitation') | float < rain_limit)\n) }}"
+          },
+          {
+            "repeat": {
+              "for_each": "{{ trigger.calendar_event.location.split(',') | map('trim') | list }}",
+              "sequence": [
+                {
+                  "target": {
+                    "entity_id": "{{ 'switch.s%02d_station_enabled' | format(repeat.item | int) }}"
+                  },
+                  "action": "opensprinkler.run_station",
+                  "data": {
+                    "run_seconds": "{{ (as_timestamp(trigger.calendar_event.end) - as_timestamp(trigger.calendar_event.start)) | int }}"
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "else": [
+          {
+            "repeat": {
+              "for_each": "{{ trigger.calendar_event.location.split(',') | map('trim') | list }}",
+              "sequence": [
+                {
+                  "target": {
+                    "entity_id": "{{ 'switch.s%02d_station_enabled' | format(repeat.item | int) }}"
+                  },
+                  "action": "opensprinkler.run_station",
+                  "data": {
+                    "run_seconds": "{{ (as_timestamp(trigger.calendar_event.end) - as_timestamp(trigger.calendar_event.start)) | int }}"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "mode": "single"
+  },
+  "dashboard": {
+    "views": [
+      {
+        "type": "sections",
+        "sections": [
+          {
+            "type": "grid",
+            "cards": [
+              {
+                "type": "heading",
+                "heading": "OpenSprinkler"
+              },
+              {
+                "type": "tile",
+                "entity": "switch.opensprinkler_enabled"
+              },
+              {
+                "type": "tile",
+                "entity": "switch.s01_station_enabled"
+              },
+              {
+                "type": "tile",
+                "entity": "switch.s02_station_enabled"
+              },
+              {
+                "type": "tile",
+                "entity": "switch.s03_station_enabled"
+              },
+              {
+                "type": "tile",
+                "entity": "switch.s04_station_enabled"
+              },
+              {
+                "type": "tile",
+                "entity": "switch.s05_station_enabled"
+              },
+              {
+                "type": "tile",
+                "entity": "switch.s06_station_enabled"
+              },
+              {
+                "type": "tile",
+                "entity": "switch.s07_station_enabled"
+              },
+              {
+                "type": "tile",
+                "entity": "switch.s08_station_enabled"
+              }
+            ]
+          },
+          {
+            "type": "grid",
+            "cards": [
+              {
+                "type": "heading",
+                "heading": "OpenSprinkler"
+              },
+              {
+                "type": "tile",
+                "entity": "binary_sensor.s02_station_running"
+              },
+              {
+                "type": "tile",
+                "entity": "binary_sensor.s01_station_running"
+              },
+              {
+                "type": "tile",
+                "entity": "binary_sensor.s03_station_running"
+              },
+              {
+                "type": "tile",
+                "entity": "binary_sensor.s04_station_running"
+              },
+              {
+                "type": "tile",
+                "entity": "binary_sensor.s05_station_running"
+              },
+              {
+                "type": "tile",
+                "entity": "binary_sensor.s06_station_running"
+              },
+              {
+                "type": "tile",
+                "entity": "binary_sensor.s07_station_running"
+              },
+              {
+                "type": "tile",
+                "entity": "binary_sensor.s08_station_running"
+              }
+            ]
+          },
+          {
+            "type": "grid",
+            "cards": [
+              {
+                "type": "heading",
+                "heading": "OpenSprinkler"
+              },
+              {
+                "type": "tile",
+                "entity": "sensor.opensprinkler_current_draw"
+              },
+              {
+                "type": "tile",
+                "entity": "sensor.opensprinkler_flow_rate"
+              },
+              {
+                "type": "tile",
+                "entity": "sensor.opensprinkler_last_run"
+              },
+              {
+                "type": "tile",
+                "entity": "sensor.opensprinkler_pause_end_time"
+              },
+              {
+                "type": "tile",
+                "entity": "binary_sensor.opensprinkler_paused"
+              },
+              {
+                "type": "tile",
+                "entity": "binary_sensor.opensprinkler_rain_delay_active"
+              },
+              {
+                "type": "tile",
+                "entity": "sensor.opensprinkler_rain_delay_stop_time"
+              },
+              {
+                "type": "tile",
+                "entity": "sensor.s01_station_status"
+              },
+              {
+                "type": "tile",
+                "entity": "sensor.s02_station_status"
+              },
+              {
+                "type": "tile",
+                "entity": "sensor.s03_station_status"
+              },
+              {
+                "type": "tile",
+                "entity": "sensor.s04_station_status"
+              },
+              {
+                "type": "tile",
+                "entity": "sensor.s05_station_status"
+              },
+              {
+                "type": "tile",
+                "entity": "sensor.s06_station_status"
+              },
+              {
+                "type": "tile",
+                "entity": "sensor.s07_station_status"
+              },
+              {
+                "type": "tile",
+                "entity": "sensor.s08_station_status"
+              },
+              {
+                "type": "tile",
+                "entity": "binary_sensor.opensprinkler_sensor_1_active"
+              },
+              {
+                "type": "tile",
+                "entity": "binary_sensor.opensprinkler_sensor_2_active"
+              },
+              {
+                "type": "tile",
+                "entity": "sensor.opensprinkler_water_level"
+              }
+            ]
+          },
+          {
+            "type": "grid",
+            "cards": [
+              {
+                "type": "tile",
+                "entity": "sensor.strathalbyn_extended_text_0"
+              },
+              {
+                "type": "tile",
+                "entity": "sensor.strathalbyn_extended_text_1"
+              },
+              {
+                "type": "tile",
+                "entity": "sensor.strathalbyn_extended_text_2"
+              },
+              {
+                "type": "tile",
+                "entity": "sensor.strathalbyn_extended_text_3"
+              },
+              {
+                "type": "tile",
+                "entity": "weather.strathalbyn_hourly"
+              },
+              {
+                "type": "tile",
+                "entity": "sensor.strathalbyn_humidity"
+              },
+              {
+                "type": "tile",
+                "entity": "sensor.strathalbyn_rain_amount_max_0"
+              },
+              {
+                "type": "tile",
+                "entity": "sensor.strathalbyn_rain_amount_max_1"
+              },
+              {
+                "type": "tile",
+                "entity": "sensor.strathalbyn_rain_amount_max_2"
+              },
+              {
+                "type": "tile",
+                "entity": "sensor.strathalbyn_rain_amount_max_3"
+              },
+              {
+                "type": "tile",
+                "entity": "sensor.strathalbyn_rain_amount_min_0"
+              },
+              {
+                "type": "tile",
+                "entity": "sensor.strathalbyn_rain_amount_min_1"
+              },
+              {
+                "type": "tile",
+                "entity": "sensor.strathalbyn_rain_amount_min_2"
+              },
+              {
+                "type": "tile",
+                "entity": "sensor.strathalbyn_rain_amount_min_3"
+              },
+              {
+                "type": "tile",
+                "entity": "sensor.strathalbyn_rain_amount_range_0"
+              },
+              {
+                "type": "tile",
+                "entity": "sensor.strathalbyn_rain_amount_range_1"
+              },
+              {
+                "type": "tile",
+                "entity": "sensor.strathalbyn_rain_amount_range_2"
+              },
+              {
+                "type": "tile",
+                "entity": "sensor.strathalbyn_rain_amount_range_3"
+              },
+              {
+                "type": "tile",
+                "entity": "sensor.strathalbyn_rain_chance_0"
+              },
+              {
+                "type": "tile",
+                "entity": "sensor.strathalbyn_rain_chance_1"
+              },
+              {
+                "type": "tile",
+                "entity": "sensor.strathalbyn_rain_chance_2"
+              },
+              {
+                "type": "tile",
+                "entity": "sensor.strathalbyn_rain_chance_3"
+              },
+              {
+                "type": "tile",
+                "entity": "sensor.strathalbyn_rain_since_9am"
+              },
+              {
+                "type": "tile",
+                "entity": "weather.strathalbyn"
+              },
+              {
+                "type": "tile",
+                "entity": "sensor.strathalbyn_warnings"
+              }
+            ],
+            "title": "Strathalbyn"
+          }
+        ]
+      }
+    ]
+  },
+  "station": {
+    "entity_id": "binary_sensor.s02_station_running",
+    "state": "off",
+    "attributes": {
+      "opensprinkler_type": "station",
+      "name": "S02",
+      "index": 1,
+      "is_master": false,
+      "running_program_id": 0,
+      "group": 1,
+      "group_label": "B",
+      "start_time": null,
+      "end_time": null,
+      "device_class": "running",
+      "icon": "mdi:valve-closed",
+      "friendly_name": "BackYardWatering"
+    },
+    "last_changed": "2026-12-22T11:26:16.810644+00:00",
+    "last_reported": "2026-12-22T11:26:22.046605+00:00",
+    "last_updated": "2026-12-22T11:26:16.810644+00:00",
+    "context": {
+      "id": "01MAER12QA876DY6A2CJ5JG7W7",
+      "parent_id": null,
+      "user_id": null
+    }
+  }
+}
