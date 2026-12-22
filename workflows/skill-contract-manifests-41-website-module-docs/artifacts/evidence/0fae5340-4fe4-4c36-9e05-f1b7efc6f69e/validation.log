@@ -1,0 +1,87 @@
+{"check":"before","argv":["sha256sum","mise/conf.d/assets-fonts/docs.json"],"cwd":"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-41-website-module-docs","exit_code":0,"source_commit":"d872fa39b055094f2775d4203b5dd251b45fe0fc","source_tree":"64adbea76f57c7594c3cb5d533a7f4fdb8c2c14a"}
+--- stdout ---
+0ad0d3ab4a82289eab00c60f971c35a8bcf6db7d25d2a00077ad1e2e80d6ae67  mise/conf.d/assets-fonts/docs.json
+
+--- stderr ---
+
+{"check":"validate","argv":["mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts","validate","--skill","/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-41-website-module-docs/docs/website"],"cwd":"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-41-website-module-docs","exit_code":0,"source_commit":"d872fa39b055094f2775d4203b5dd251b45fe0fc","source_tree":"64adbea76f57c7594c3cb5d533a7f4fdb8c2c14a"}
+--- stdout ---
+{
+  "manifest": {
+    "schemaVersion": "skill-contract-manifest/v1",
+    "produces": [],
+    "accepts": [
+      "website-module-docs/v1"
+    ],
+    "contracts": {
+      "website-module-docs/v1": "file:src/lib/module-files.ts"
+    },
+    "upgrades": []
+  },
+  "definitions": {
+    "website-module-docs/v1": {
+      "reference": "file:src/lib/module-files.ts",
+      "path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-41-website-module-docs/docs/website/src/lib/module-files.ts",
+      "content": "import { existsSync, readdirSync, readFileSync, realpathSync, statSync } from \"node:fs\";\nimport { basename, isAbsolute, join, relative, resolve, sep } from \"node:path\";\nimport { z } from \"zod\";\nimport type { ModuleSummary } from \"./module-document.ts\";\n\nconst slug = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);\nconst text = z.string().trim().min(1);\nconst itemFields = {\n  id: slug,\n  title: text,\n  description: text,\n  kind: z.enum([\"tool\", \"command\", \"extension\", \"plugin\", \"integration\", \"configuration\", \"bundle\"]),\n  sources: z.array(text).min(1),\n};\n\nexport const moduleManifestSchema = z.strictObject({\n  title: text,\n  description: text,\n  items: z\n    .array(\n      z.union([\n        z.strictObject({ ...itemFields, readme: text, howto: text }),\n        z.strictObject({ ...itemFields, href: text.regex(/^\\/(?:bundles|modules)\\/[a-z0-9/-]+\\/$/) }),\n      ]),\n    )\n    .min(1),\n});\n\n/** Resolve authored paths without allowing a manifest or symlink to escape its module. */\nexport function moduleFile(directory: string, path: string): string {\n  const root = realpathSync(directory);\n  const file = resolve(root, path);\n  const local = relative(root, file);\n  if (isAbsolute(path) || !local || local === \"..\" || local.startsWith(`..${sep}`))\n    throw new Error(`Module path must stay within ${directory}: ${path}`);\n  if (!existsSync(file)) throw new Error(`Module source does not exist: ${file}`);\n  const target = relative(root, realpathSync(file));\n  if (target === \"..\" || target.startsWith(`..${sep}`)) throw new Error(`Module symlink escapes ${directory}: ${path}`);\n  if (/(?:^|\\/)(?:credentials|\\.env)(?:[./]|$)/i.test(path))\n    throw new Error(`Credential files cannot be documentation sources: ${path}`);\n  return file;\n}\n\n/** Shared discovery drives the build collection and static routes from the same records. */\nexport function moduleFiles(directory: string): ModuleSummary[] {\n  const modules = readdirSync(directory, { withFileTypes: true })\n    .filter((entry) => entry.isDirectory() && !entry.name.startsWith(\".\"))\n    .toSorted((a, b) => a.name.localeCompare(b.name))\n    .map((entry): ModuleSummary => {\n      const root = join(directory, entry.name);\n      slug.parse(entry.name);\n      const manifest = moduleManifestSchema.parse(JSON.parse(readFileSync(moduleFile(root, \"docs.json\"), \"utf8\")));\n      if (!statSync(moduleFile(root, \"README.md\")).isFile())\n        throw new Error(`Expected module README.md: ${entry.name}`);\n      const ids = new Set<string>();\n      for (const item of manifest.items) {\n        if (ids.has(item.id)) throw new Error(`Duplicate item ID: ${entry.name}/${item.id}`);\n        ids.add(item.id);\n        for (const source of item.sources) moduleFile(root, source);\n        if (\"readme\" in item) {\n          for (const [path, name] of [\n            [item.readme, \"README.md\"],\n            [item.howto, \"HOWTO.md\"],\n          ] as const) {\n            const file = moduleFile(root, path);\n            if (basename(path) !== name || !statSync(file).isFile())\n              throw new Error(`Expected ${name} document for ${entry.name}/${item.id}: ${path}`);\n          }\n        }\n      }\n      return {\n        id: entry.name,\n        family: entry.name.includes(\"-\") ? entry.name.split(\"-\")[0]! : entry.name,\n        title: manifest.title,\n        description: manifest.description,\n        configurations: readdirSync(root)\n          .filter((name) => /^mise(?:\\.[a-z0-9]+)?\\.toml$/.test(name))\n          .toSorted(),\n        items: manifest.items,\n      };\n    });\n  const destinations = new Set(\n    modules.flatMap((module) =>\n      module.items.filter((item) => !item.href).map((item) => `/modules/${module.id}/items/${item.id}/`),\n    ),\n  );\n  for (const module of modules) {\n    for (const item of module.items) {\n      if (!item.href) continue;\n      const bundle = item.href.match(/^\\/bundles\\/([a-z0-9-]+)\\/$/);\n      if (bundle && existsSync(join(directory, \"devtools-agent/bundles\", bundle[1]!, \".claude-plugin/plugin.json\")))\n        continue;\n      if (!destinations.has(item.href))\n        throw new Error(`Unknown canonical destination for ${module.id}/${item.id}: ${item.href}`);\n    }\n  }\n  return modules;\n}\n"
+    }
+  },
+  "procedures": []
+}
+
+--- stderr ---
+
+{"check":"resolve","argv":["mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts","resolve","--skill","/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-41-website-module-docs/docs/website","--contract","website-module-docs/v1"],"cwd":"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-41-website-module-docs","exit_code":0,"source_commit":"d872fa39b055094f2775d4203b5dd251b45fe0fc","source_tree":"64adbea76f57c7594c3cb5d533a7f4fdb8c2c14a"}
+--- stdout ---
+{
+  "reference": "file:src/lib/module-files.ts",
+  "path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-41-website-module-docs/docs/website/src/lib/module-files.ts",
+  "content": "import { existsSync, readdirSync, readFileSync, realpathSync, statSync } from \"node:fs\";\nimport { basename, isAbsolute, join, relative, resolve, sep } from \"node:path\";\nimport { z } from \"zod\";\nimport type { ModuleSummary } from \"./module-document.ts\";\n\nconst slug = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);\nconst text = z.string().trim().min(1);\nconst itemFields = {\n  id: slug,\n  title: text,\n  description: text,\n  kind: z.enum([\"tool\", \"command\", \"extension\", \"plugin\", \"integration\", \"configuration\", \"bundle\"]),\n  sources: z.array(text).min(1),\n};\n\nexport const moduleManifestSchema = z.strictObject({\n  title: text,\n  description: text,\n  items: z\n    .array(\n      z.union([\n        z.strictObject({ ...itemFields, readme: text, howto: text }),\n        z.strictObject({ ...itemFields, href: text.regex(/^\\/(?:bundles|modules)\\/[a-z0-9/-]+\\/$/) }),\n      ]),\n    )\n    .min(1),\n});\n\n/** Resolve authored paths without allowing a manifest or symlink to escape its module. */\nexport function moduleFile(directory: string, path: string): string {\n  const root = realpathSync(directory);\n  const file = resolve(root, path);\n  const local = relative(root, file);\n  if (isAbsolute(path) || !local || local === \"..\" || local.startsWith(`..${sep}`))\n    throw new Error(`Module path must stay within ${directory}: ${path}`);\n  if (!existsSync(file)) throw new Error(`Module source does not exist: ${file}`);\n  const target = relative(root, realpathSync(file));\n  if (target === \"..\" || target.startsWith(`..${sep}`)) throw new Error(`Module symlink escapes ${directory}: ${path}`);\n  if (/(?:^|\\/)(?:credentials|\\.env)(?:[./]|$)/i.test(path))\n    throw new Error(`Credential files cannot be documentation sources: ${path}`);\n  return file;\n}\n\n/** Shared discovery drives the build collection and static routes from the same records. */\nexport function moduleFiles(directory: string): ModuleSummary[] {\n  const modules = readdirSync(directory, { withFileTypes: true })\n    .filter((entry) => entry.isDirectory() && !entry.name.startsWith(\".\"))\n    .toSorted((a, b) => a.name.localeCompare(b.name))\n    .map((entry): ModuleSummary => {\n      const root = join(directory, entry.name);\n      slug.parse(entry.name);\n      const manifest = moduleManifestSchema.parse(JSON.parse(readFileSync(moduleFile(root, \"docs.json\"), \"utf8\")));\n      if (!statSync(moduleFile(root, \"README.md\")).isFile())\n        throw new Error(`Expected module README.md: ${entry.name}`);\n      const ids = new Set<string>();\n      for (const item of manifest.items) {\n        if (ids.has(item.id)) throw new Error(`Duplicate item ID: ${entry.name}/${item.id}`);\n        ids.add(item.id);\n        for (const source of item.sources) moduleFile(root, source);\n        if (\"readme\" in item) {\n          for (const [path, name] of [\n            [item.readme, \"README.md\"],\n            [item.howto, \"HOWTO.md\"],\n          ] as const) {\n            const file = moduleFile(root, path);\n            if (basename(path) !== name || !statSync(file).isFile())\n              throw new Error(`Expected ${name} document for ${entry.name}/${item.id}: ${path}`);\n          }\n        }\n      }\n      return {\n        id: entry.name,\n        family: entry.name.includes(\"-\") ? entry.name.split(\"-\")[0]! : entry.name,\n        title: manifest.title,\n        description: manifest.description,\n        configurations: readdirSync(root)\n          .filter((name) => /^mise(?:\\.[a-z0-9]+)?\\.toml$/.test(name))\n          .toSorted(),\n        items: manifest.items,\n      };\n    });\n  const destinations = new Set(\n    modules.flatMap((module) =>\n      module.items.filter((item) => !item.href).map((item) => `/modules/${module.id}/items/${item.id}/`),\n    ),\n  );\n  for (const module of modules) {\n    for (const item of module.items) {\n      if (!item.href) continue;\n      const bundle = item.href.match(/^\\/bundles\\/([a-z0-9-]+)\\/$/);\n      if (bundle && existsSync(join(directory, \"devtools-agent/bundles\", bundle[1]!, \".claude-plugin/plugin.json\")))\n        continue;\n      if (!destinations.has(item.href))\n        throw new Error(`Unknown canonical destination for ${module.id}/${item.id}: ${item.href}`);\n    }\n  }\n  return modules;\n}\n"
+}
+
+--- stderr ---
+
+{"check":"reader","argv":["bun","test","docs/website/src/lib/module-files.test.ts"],"cwd":"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-41-website-module-docs","exit_code":0,"source_commit":"d872fa39b055094f2775d4203b5dd251b45fe0fc","source_tree":"64adbea76f57c7594c3cb5d533a7f4fdb8c2c14a"}
+--- stdout ---
+bun test v1.4.4 (38afee6c8)
+
+--- stderr ---
+
+ 3 pass
+ 0 fail
+ 8 expect() calls
+Ran 3 tests across 1 file. [186.00ms]
+
+{"check":"unchanged","argv":["sha256sum","-c","/tmp/tmp.6RN2ulCEeu/before.stdout"],"cwd":"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-41-website-module-docs","exit_code":0,"source_commit":"d872fa39b055094f2775d4203b5dd251b45fe0fc","source_tree":"64adbea76f57c7594c3cb5d533a7f4fdb8c2c14a"}
+--- stdout ---
+mise/conf.d/assets-fonts/docs.json: OK
+
+--- stderr ---
+
+{"check":"definition","argv":["jq","-e","--rawfile","expected","docs/website/src/lib/module-files.ts","--arg","path","/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-41-website-module-docs/docs/website/src/lib/module-files.ts",".content == $expected and .reference == \"file:src/lib/module-files.ts\" and .path == $path","/tmp/tmp.6RN2ulCEeu/resolve.stdout"],"cwd":"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-41-website-module-docs","exit_code":0,"source_commit":"d872fa39b055094f2775d4203b5dd251b45fe0fc","source_tree":"64adbea76f57c7594c3cb5d533a7f4fdb8c2c14a"}
+--- stdout ---
+true
+
+--- stderr ---
+
+{"check":"format","argv":["bun","run","format:check","contracts.json","src/lib/module-files.test.ts"],"cwd":"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-41-website-module-docs/docs/website","exit_code":0,"source_commit":"d872fa39b055094f2775d4203b5dd251b45fe0fc","source_tree":"64adbea76f57c7594c3cb5d533a7f4fdb8c2c14a"}
+--- stdout ---
+Checking formatting...
+
+All matched files use the correct format.
+Finished in 6ms on 2 files using 16 threads.
+
+--- stderr ---
+$ oxfmt --check contracts.json src/lib/module-files.test.ts
+
+{"check":"lint","argv":["bun","run","lint","src/lib/module-files.test.ts"],"cwd":"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-41-website-module-docs/docs/website","exit_code":0,"source_commit":"d872fa39b055094f2775d4203b5dd251b45fe0fc","source_tree":"64adbea76f57c7594c3cb5d533a7f4fdb8c2c14a"}
+--- stdout ---
+
+--- stderr ---
+$ oxlint --deny-warnings src/lib/module-files.test.ts
+
+{"check":"roles","argv":["jq","-e",".manifest.accepts == [\"website-module-docs/v1\"] and .manifest.produces == [] and .manifest.upgrades == []","/tmp/tmp.6RN2ulCEeu/validate.stdout"],"cwd":"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-41-website-module-docs","exit_code":0,"source_commit":"d872fa39b055094f2775d4203b5dd251b45fe0fc","source_tree":"64adbea76f57c7594c3cb5d533a7f4fdb8c2c14a"}
+--- stdout ---
+true
+
+--- stderr ---
+
