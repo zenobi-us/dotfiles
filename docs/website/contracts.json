@@ -1,0 +1,9 @@
+{
+  "schemaVersion": "skill-contract-manifest/v1",
+  "produces": [],
+  "accepts": ["website-module-docs/v1"],
+  "contracts": {
+    "website-module-docs/v1": "file:src/lib/module-files.ts"
+  },
+  "upgrades": []
+}

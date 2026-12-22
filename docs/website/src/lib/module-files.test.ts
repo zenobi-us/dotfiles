@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { moduleFiles } from "./module-files";
@@ -31,6 +31,23 @@ function fixture(run: (root: string) => void): void {
     rmSync(root, { recursive: true, force: true });
   }
 }
+
+test("the authored module contract accepts only unversioned input and preserves its bytes", () =>
+  fixture((root) => {
+    const directory = join(root, "assets-fonts");
+    const source = join(import.meta.dir, "../../../../mise/conf.d/assets-fonts");
+    cpSync(source, directory, { recursive: true });
+    const file = join(directory, "docs.json");
+    const authored = readFileSync(file);
+    const manifest = JSON.parse(authored.toString("utf8"));
+    expect(moduleFiles(root)).toMatchObject([{ id: "assets-fonts", items: manifest.items }]);
+    expect(readFileSync(file)).toEqual(authored);
+
+    const stamped = Buffer.from(JSON.stringify({ ...manifest, schemaVersion: "website-module-docs/v1" }));
+    writeFileSync(file, stamped);
+    expect(() => moduleFiles(root)).toThrow(/schemaVersion/);
+    expect(readFileSync(file)).toEqual(stamped);
+  }));
 
 test("module manifests reject source traversal and symlinks outside the module", () =>
   fixture((root) => {
