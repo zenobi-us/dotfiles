@@ -1,0 +1,16 @@
+{
+  "start_commit": "083b0fe0531ceddb2032faea5c94c2803418b630",
+  "final_commit": "da8ea3c8583a016fc79dc1e3a6f4e9af2ef7dee6",
+  "changes": [
+    "mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/.claude-plugin/plugin.json",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/to-spec/SKILL.md",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/to-tickets/SKILL.md"
+  ],
+  "all_entrypoint_differences_version_only": {
+    "mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json": true,
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/.claude-plugin/plugin.json": true
+  },
+  "manifests_and_definitions_unchanged": true,
+  "qualification": "Full sweep began on the first commit. Second commit changes two tracker guides and version metadata only; both affected source manifests validated again after the final commit. The checks are reported with this distinction."
+}

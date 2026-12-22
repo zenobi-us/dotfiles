@@ -1,0 +1,460 @@
+[
+  {
+    "skill": "agent-core/skills/converting-and-parsing-documents",
+    "manifest": "mise/conf.d/devtools-agent/bundles/agent-core/skills/converting-and-parsing-documents/contracts.json",
+    "source_sha256": "88324166a136585d7b89b14a649743c4f2809d86d2a3c91965fba35800037f2d",
+    "accepts": [
+      "whatwg-html/v1"
+    ],
+    "produces": [
+      "whatwg-html/v1"
+    ],
+    "sourceRepository": "https://github.com/whatwg/html.git",
+    "definitions": {
+      "whatwg-html/v1": "git:6eac2b50b1af183f30fa2760b0269a0410f58a91:source"
+    },
+    "upgrades": []
+  },
+  {
+    "skill": "creator/skills/comfyui",
+    "manifest": "mise/conf.d/devtools-agent/bundles/creator/skills/comfyui/contracts.json",
+    "source_sha256": "a9a318e826dcabab8981163c984a091f3059add468fa44d983f55d3d0bb5dadd",
+    "accepts": [
+      "comfyui-api-prompt-graph/v1"
+    ],
+    "produces": [
+      "comfyui-api-prompt-graph/v1"
+    ],
+    "sourceRepository": "https://github.com/comfyanonymous/ComfyUI.git",
+    "definitions": {
+      "comfyui-api-prompt-graph/v1": "git:70507edacf8ad9a77d431636840ca2e9a4ecad33:execution.py"
+    },
+    "upgrades": []
+  },
+  {
+    "skill": "developer/skills/atlassian/twg-agentic-search",
+    "manifest": "mise/conf.d/devtools-agent/bundles/developer/skills/atlassian/twg-agentic-search/contracts.json",
+    "source_sha256": "c53a0ce2a5eb50c4c5597ed0036d299c190f1efd466b464b80319a3ef1f805e3",
+    "accepts": [
+      "twg-agent-output-summary/v1"
+    ],
+    "produces": [],
+    "sourceRepository": null,
+    "definitions": {
+      "twg-agent-output-summary/v1": "file:../twg/references/OUTPUT.md"
+    },
+    "upgrades": []
+  },
+  {
+    "skill": "developer/skills/atlassian/twg-confluence",
+    "manifest": "mise/conf.d/devtools-agent/bundles/developer/skills/atlassian/twg-confluence/contracts.json",
+    "source_sha256": "c53a0ce2a5eb50c4c5597ed0036d299c190f1efd466b464b80319a3ef1f805e3",
+    "accepts": [
+      "twg-agent-output-summary/v1"
+    ],
+    "produces": [],
+    "sourceRepository": null,
+    "definitions": {
+      "twg-agent-output-summary/v1": "file:../twg/references/OUTPUT.md"
+    },
+    "upgrades": []
+  },
+  {
+    "skill": "developer/skills/atlassian/twg-context-discovery",
+    "manifest": "mise/conf.d/devtools-agent/bundles/developer/skills/atlassian/twg-context-discovery/contracts.json",
+    "source_sha256": "c53a0ce2a5eb50c4c5597ed0036d299c190f1efd466b464b80319a3ef1f805e3",
+    "accepts": [
+      "twg-agent-output-summary/v1"
+    ],
+    "produces": [],
+    "sourceRepository": null,
+    "definitions": {
+      "twg-agent-output-summary/v1": "file:../twg/references/OUTPUT.md"
+    },
+    "upgrades": []
+  },
+  {
+    "skill": "developer/skills/atlassian/twg-engineering-work",
+    "manifest": "mise/conf.d/devtools-agent/bundles/developer/skills/atlassian/twg-engineering-work/contracts.json",
+    "source_sha256": "c53a0ce2a5eb50c4c5597ed0036d299c190f1efd466b464b80319a3ef1f805e3",
+    "accepts": [
+      "twg-agent-output-summary/v1"
+    ],
+    "produces": [],
+    "sourceRepository": null,
+    "definitions": {
+      "twg-agent-output-summary/v1": "file:../twg/references/OUTPUT.md"
+    },
+    "upgrades": []
+  },
+  {
+    "skill": "developer/skills/atlassian/twg-jira-resolve-merged-work",
+    "manifest": "mise/conf.d/devtools-agent/bundles/developer/skills/atlassian/twg-jira-resolve-merged-work/contracts.json",
+    "source_sha256": "c53a0ce2a5eb50c4c5597ed0036d299c190f1efd466b464b80319a3ef1f805e3",
+    "accepts": [
+      "twg-agent-output-summary/v1"
+    ],
+    "produces": [],
+    "sourceRepository": null,
+    "definitions": {
+      "twg-agent-output-summary/v1": "file:../twg/references/OUTPUT.md"
+    },
+    "upgrades": []
+  },
+  {
+    "skill": "developer/skills/atlassian/twg-jira",
+    "manifest": "mise/conf.d/devtools-agent/bundles/developer/skills/atlassian/twg-jira/contracts.json",
+    "source_sha256": "c53a0ce2a5eb50c4c5597ed0036d299c190f1efd466b464b80319a3ef1f805e3",
+    "accepts": [
+      "twg-agent-output-summary/v1"
+    ],
+    "produces": [],
+    "sourceRepository": null,
+    "definitions": {
+      "twg-agent-output-summary/v1": "file:../twg/references/OUTPUT.md"
+    },
+    "upgrades": []
+  },
+  {
+    "skill": "developer/skills/atlassian/twg-operational-health",
+    "manifest": "mise/conf.d/devtools-agent/bundles/developer/skills/atlassian/twg-operational-health/contracts.json",
+    "source_sha256": "c53a0ce2a5eb50c4c5597ed0036d299c190f1efd466b464b80319a3ef1f805e3",
+    "accepts": [
+      "twg-agent-output-summary/v1"
+    ],
+    "produces": [],
+    "sourceRepository": null,
+    "definitions": {
+      "twg-agent-output-summary/v1": "file:../twg/references/OUTPUT.md"
+    },
+    "upgrades": []
+  },
+  {
+    "skill": "developer/skills/atlassian/twg-responsibility-routing",
+    "manifest": "mise/conf.d/devtools-agent/bundles/developer/skills/atlassian/twg-responsibility-routing/contracts.json",
+    "source_sha256": "c53a0ce2a5eb50c4c5597ed0036d299c190f1efd466b464b80319a3ef1f805e3",
+    "accepts": [
+      "twg-agent-output-summary/v1"
+    ],
+    "produces": [],
+    "sourceRepository": null,
+    "definitions": {
+      "twg-agent-output-summary/v1": "file:../twg/references/OUTPUT.md"
+    },
+    "upgrades": []
+  },
+  {
+    "skill": "developer/skills/atlassian/twg-status-rollups",
+    "manifest": "mise/conf.d/devtools-agent/bundles/developer/skills/atlassian/twg-status-rollups/contracts.json",
+    "source_sha256": "c53a0ce2a5eb50c4c5597ed0036d299c190f1efd466b464b80319a3ef1f805e3",
+    "accepts": [
+      "twg-agent-output-summary/v1"
+    ],
+    "produces": [],
+    "sourceRepository": null,
+    "definitions": {
+      "twg-agent-output-summary/v1": "file:../twg/references/OUTPUT.md"
+    },
+    "upgrades": []
+  },
+  {
+    "skill": "developer/skills/atlassian/twg",
+    "manifest": "mise/conf.d/devtools-agent/bundles/developer/skills/atlassian/twg/contracts.json",
+    "source_sha256": "95980fad653d5dbb10b0968550b2eb30459b8f72cef29540ea5d608ba7dd9e90",
+    "accepts": [
+      "twg-agent-output-summary/v1"
+    ],
+    "produces": [],
+    "sourceRepository": null,
+    "definitions": {
+      "twg-agent-output-summary/v1": "file:references/OUTPUT.md"
+    },
+    "upgrades": []
+  },
+  {
+    "skill": "developer/skills/browsers/troubleshooting",
+    "manifest": "mise/conf.d/devtools-agent/bundles/developer/skills/browsers/troubleshooting/contracts.json",
+    "source_sha256": "d0f4fd9ffae6d7d2ca279ba23cabc340934ace36effcd34df81fb63c73165ffc",
+    "accepts": [
+      "chrome-devtools-mcp-result/v1"
+    ],
+    "produces": [
+      "chrome-devtools-mcp-request/v1"
+    ],
+    "sourceRepository": "https://github.com/ChromeDevTools/chrome-devtools-mcp.git",
+    "definitions": {
+      "chrome-devtools-mcp-result/v1": "git:ab911a6dd71ed4960c1c679f831c7b5607bc5505:src/McpResponse.ts",
+      "chrome-devtools-mcp-request/v1": "git:ab911a6dd71ed4960c1c679f831c7b5607bc5505:docs/tool-reference.md"
+    },
+    "upgrades": []
+  },
+  {
+    "skill": "developer/skills/game-dev/godot/godot-brainstorming",
+    "manifest": "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-brainstorming/contracts.json",
+    "source_sha256": "c86072ca96a1ac8d1877ea1e612a5767630236f992970781d39edefed99a0e90",
+    "accepts": [
+      "godot-gdscript/v1",
+      "godot-tscn/v1",
+      "godot-project-preferences/v1",
+      "godot-project-preferences-legacy/v1"
+    ],
+    "produces": [
+      "godot-gdscript/v1",
+      "godot-tscn/v1",
+      "godot-project-preferences/v1"
+    ],
+    "sourceRepository": "https://github.com/godotengine/godot-docs.git",
+    "definitions": {
+      "godot-gdscript/v1": "git:4b22866ffab240404ffa3d5da43cd6590b0e2324:tutorials/scripting/gdscript/gdscript_basics.rst",
+      "godot-tscn/v1": "git:4b22866ffab240404ffa3d5da43cd6590b0e2324:engine_details/file_formats/tscn.rst",
+      "godot-project-preferences/v1": "file:../godot-mentor/references/preferences.md",
+      "godot-project-preferences-legacy/v1": "file:../godot-mentor/references/preferences-legacy.md"
+    },
+    "upgrades": []
+  },
+  {
+    "skill": "developer/skills/game-dev/godot/godot-mentor",
+    "manifest": "mise/conf.d/devtools-agent/bundles/developer/skills/game-dev/godot/godot-mentor/contracts.json",
+    "source_sha256": "cec0acf411b5dee6e1a39f530b09bf8eee7d6c4d6ffefa90b099f92d24d7cc1e",
+    "accepts": [
+      "godot-gdscript/v1",
+      "godot-project-preferences/v1",
+      "godot-project-preferences-legacy/v1"
+    ],
+    "produces": [
+      "godot-gdscript/v1",
+      "godot-project-preferences/v1"
+    ],
+    "sourceRepository": "https://github.com/godotengine/godot-docs.git",
+    "definitions": {
+      "godot-gdscript/v1": "git:4b22866ffab240404ffa3d5da43cd6590b0e2324:tutorials/scripting/gdscript/gdscript_basics.rst",
+      "godot-project-preferences/v1": "file:references/preferences.md",
+      "godot-project-preferences-legacy/v1": "file:references/preferences-legacy.md"
+    },
+    "upgrades": [
+      {
+        "from": "godot-project-preferences-legacy/v1",
+        "to": "godot-project-preferences/v1",
+        "procedure": "file:references/upgrade-preferences.md"
+      }
+    ]
+  },
+  {
+    "skill": "developer/skills/shells/creating-tern-plugins",
+    "manifest": "mise/conf.d/devtools-agent/bundles/developer/skills/shells/creating-tern-plugins/contracts.json",
+    "source_sha256": "4334409275619315e774d9212aa5741082a8cb0151f91d06e6397b885c29d803",
+    "accepts": [
+      "tern-plugin-manifest/v1"
+    ],
+    "produces": [
+      "tern-plugin-manifest/v1"
+    ],
+    "sourceRepository": "https://github.com/stencil-hq/tern.git",
+    "definitions": {
+      "tern-plugin-manifest/v1": "git:ce4a63cabd8890d0705639b1e608c316d60d2818:crates/plugins/src/manifest.rs"
+    },
+    "upgrades": []
+  },
+  {
+    "skill": "developer/skills/shells/creating-tern-surface-apps",
+    "manifest": "mise/conf.d/devtools-agent/bundles/developer/skills/shells/creating-tern-surface-apps/contracts.json",
+    "source_sha256": "14b83e28746b79201ea4db29d12dd9d7791680f7c286d23f8520a2db5874304e",
+    "accepts": [
+      "tern-surface-input-event/v1"
+    ],
+    "produces": [
+      "tern-surface-document-frame/v1"
+    ],
+    "sourceRepository": "https://github.com/stencil-hq/tern.git",
+    "definitions": {
+      "tern-surface-document-frame/v1": "git:ce4a63cabd8890d0705639b1e608c316d60d2818:docs/src/protocol/documents.md",
+      "tern-surface-input-event/v1": "git:ce4a63cabd8890d0705639b1e608c316d60d2818:docs/src/protocol/input.md"
+    },
+    "upgrades": []
+  },
+  {
+    "skill": "developer/skills/shells/debugging-tern-plugins",
+    "manifest": "mise/conf.d/devtools-agent/bundles/developer/skills/shells/debugging-tern-plugins/contracts.json",
+    "source_sha256": "4334409275619315e774d9212aa5741082a8cb0151f91d06e6397b885c29d803",
+    "accepts": [
+      "tern-plugin-manifest/v1"
+    ],
+    "produces": [
+      "tern-plugin-manifest/v1"
+    ],
+    "sourceRepository": "https://github.com/stencil-hq/tern.git",
+    "definitions": {
+      "tern-plugin-manifest/v1": "git:ce4a63cabd8890d0705639b1e608c316d60d2818:crates/plugins/src/manifest.rs"
+    },
+    "upgrades": []
+  },
+  {
+    "skill": "developer/skills/uidev/figlens",
+    "manifest": "mise/conf.d/devtools-agent/bundles/developer/skills/uidev/figlens/contracts.json",
+    "source_sha256": "e4903d5d85d2325784fea5c5e5a0ee06108a1f59cd4d3b5f8dfd3c2cc1df8495",
+    "accepts": [],
+    "produces": [
+      "figlens-mcp-tool-arguments/v1"
+    ],
+    "sourceRepository": "https://github.com/RunKids/figlens.git",
+    "definitions": {
+      "figlens-mcp-tool-arguments/v1": "git:43b5922a356d1d5cb48d2e4b4825ffffcdb4df5e:src/contract.rs"
+    },
+    "upgrades": []
+  },
+  {
+    "skill": "developer/skills/uidev/website-documentation",
+    "manifest": "mise/conf.d/devtools-agent/bundles/developer/skills/uidev/website-documentation/contracts.json",
+    "source_sha256": "2d0c36b642cc606b71a98a3b8a7838760f545ec45cdbe22436f470eebbceaa27",
+    "accepts": [
+      "mise-config/v1"
+    ],
+    "produces": [],
+    "sourceRepository": "https://github.com/jdx/mise.git",
+    "definitions": {
+      "mise-config/v1": "git:27e25502d76b35e1ffa0491a11aa10f012100a10:schema/mise.json"
+    },
+    "upgrades": []
+  },
+  {
+    "skill": "platform/skills/devtools/cloudflare/cloudflare-api",
+    "manifest": "mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/cloudflare-api/contracts.json",
+    "source_sha256": "538e36486dd49c81c21cf899a080d76bea1bda1657b429a6eca3d2c3be3d7ec0",
+    "accepts": [
+      "cloudflare-dns-csv/v1",
+      "cloudflare-redirect-csv/v1",
+      "cloudflare-rest-api/v1"
+    ],
+    "produces": [
+      "cloudflare-dns-csv/v1",
+      "cloudflare-rest-api/v1"
+    ],
+    "sourceRepository": "https://github.com/cloudflare/api-schemas.git",
+    "definitions": {
+      "cloudflare-rest-api/v1": "git:6468b0158971220db1a76ee20f7b64e1826f030e:openapi.json",
+      "cloudflare-dns-csv/v1": "file:contracts/dns-csv-v1.json",
+      "cloudflare-redirect-csv/v1": "file:contracts/redirect-csv-v1.json"
+    },
+    "upgrades": []
+  },
+  {
+    "skill": "platform/skills/devtools/cloudflare/db-seed",
+    "manifest": "mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/db-seed/contracts.json",
+    "source_sha256": "aa2c60ff4a6dd163347d9cd4fb985ec1d6d751e6a9a3ff4f3001f85e63d8eb8a",
+    "accepts": [
+      "typescript-source/v1"
+    ],
+    "produces": [
+      "typescript-source/v1"
+    ],
+    "sourceRepository": "https://github.com/microsoft/TypeScript.git",
+    "definitions": {
+      "typescript-source/v1": "git:01f1a759d92b19ea7024776da02358995d56a7ff:tsc/internal/parser/parser.go"
+    },
+    "upgrades": []
+  },
+  {
+    "skill": "platform/skills/devtools/cloudflare/hono-api-scaffolder",
+    "manifest": "mise/conf.d/devtools-agent/bundles/platform/skills/devtools/cloudflare/hono-api-scaffolder/contracts.json",
+    "source_sha256": "aa2c60ff4a6dd163347d9cd4fb985ec1d6d751e6a9a3ff4f3001f85e63d8eb8a",
+    "accepts": [
+      "typescript-source/v1"
+    ],
+    "produces": [
+      "typescript-source/v1"
+    ],
+    "sourceRepository": "https://github.com/microsoft/TypeScript.git",
+    "definitions": {
+      "typescript-source/v1": "git:01f1a759d92b19ea7024776da02358995d56a7ff:tsc/internal/parser/parser.go"
+    },
+    "upgrades": []
+  },
+  {
+    "skill": "platform/skills/devtools/proxmox-skill-robnew",
+    "manifest": "mise/conf.d/devtools-agent/bundles/platform/skills/devtools/proxmox-skill-robnew/contracts.json",
+    "source_sha256": "16d92c40a0b091b79d4819422918adc97fb345027919eabfd15eda45327603f1",
+    "accepts": [
+      "proxmox-node-index/v1",
+      "proxmox-node-status/v1",
+      "proxmox-cluster-resources/v1"
+    ],
+    "produces": [],
+    "sourceRepository": "https://github.com/proxmox/pve-manager.git",
+    "definitions": {
+      "proxmox-node-index/v1": "git:ca3bcb0f76d464d365294baa4e571388a6f21912:PVE/API2/Nodes.pm",
+      "proxmox-node-status/v1": "git:ca3bcb0f76d464d365294baa4e571388a6f21912:PVE/API2/Nodes.pm",
+      "proxmox-cluster-resources/v1": "git:ca3bcb0f76d464d365294baa4e571388a6f21912:PVE/API2/Cluster.pm"
+    },
+    "upgrades": []
+  },
+  {
+    "skill": "platform/skills/devtools/proxmox-skill-sunwood",
+    "manifest": "mise/conf.d/devtools-agent/bundles/platform/skills/devtools/proxmox-skill-sunwood/contracts.json",
+    "source_sha256": "1676c8b7e6436332495a970978bebebda011608fdd378a62c0ba60be0a35cc05",
+    "accepts": [
+      "proxmox-node-index/v1"
+    ],
+    "produces": [
+      "proxmox-node-index/v1"
+    ],
+    "sourceRepository": "https://github.com/proxmox/pve-manager.git",
+    "definitions": {
+      "proxmox-node-index/v1": "git:ca3bcb0f76d464d365294baa4e571388a6f21912:PVE/API2/Nodes.pm"
+    },
+    "upgrades": []
+  },
+  {
+    "skill": "platform/skills/devtools/yubikey-bazzite",
+    "manifest": "mise/conf.d/devtools-agent/bundles/platform/skills/devtools/yubikey-bazzite/contracts.json",
+    "source_sha256": "39b00878dc2ef7c5a180a70d6128b9705bf9df8395e0c6c08c150a730a041cb0",
+    "accepts": [
+      "gnupg-scdaemon-config/v1",
+      "gnupg-agent-config/v1"
+    ],
+    "produces": [
+      "gnupg-scdaemon-config/v1"
+    ],
+    "sourceRepository": "https://github.com/gpg/gnupg.git",
+    "definitions": {
+      "gnupg-scdaemon-config/v1": "git:a17cd7e9089bb4b89cb0edc5731778c4d1906a0f:doc/scdaemon.texi",
+      "gnupg-agent-config/v1": "git:a17cd7e9089bb4b89cb0edc5731778c4d1906a0f:doc/gpg-agent.texi"
+    },
+    "upgrades": []
+  },
+  {
+    "skill": "platform/skills/homeassistant/home-assistant-best-practices",
+    "manifest": "mise/conf.d/devtools-agent/bundles/platform/skills/homeassistant/home-assistant-best-practices/contracts.json",
+    "source_sha256": "8ee3e3645e6bda9b17c8df6d430175121ea2354aa4f8a6483959a6435b2694dd",
+    "accepts": [
+      "homeassistant-automation-config/v1",
+      "homeassistant-scene-config/v1"
+    ],
+    "produces": [
+      "homeassistant-automation-config/v1",
+      "homeassistant-scene-config/v1"
+    ],
+    "sourceRepository": "https://github.com/home-assistant/core.git",
+    "definitions": {
+      "homeassistant-automation-config/v1": "git:eac7632562415066afc5eafb463f26ed852de8f0:homeassistant/components/automation/config.py",
+      "homeassistant-scene-config/v1": "git:eac7632562415066afc5eafb463f26ed852de8f0:homeassistant/components/homeassistant/scene.py"
+    },
+    "upgrades": []
+  },
+  {
+    "skill": "platform/skills/homeassistant/home-assistant-cli-ops",
+    "manifest": "mise/conf.d/devtools-agent/bundles/platform/skills/homeassistant/home-assistant-cli-ops/contracts.json",
+    "source_sha256": "5f78a74dbc30c7ea393480025c032c4efd27cb70d242e5b74a6acf373e8c492a",
+    "accepts": [
+      "homeassistant-rest-state/v1"
+    ],
+    "produces": [
+      "homeassistant-rest-service-call/v1"
+    ],
+    "sourceRepository": "https://github.com/home-assistant/core.git",
+    "definitions": {
+      "homeassistant-rest-state/v1": "git:eac7632562415066afc5eafb463f26ed852de8f0:homeassistant/core.py",
+      "homeassistant-rest-service-call/v1": "git:eac7632562415066afc5eafb463f26ed852de8f0:homeassistant/components/api/__init__.py"
+    },
+    "upgrades": []
+  }
+]

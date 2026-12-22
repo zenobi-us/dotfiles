@@ -1,0 +1,19 @@
+{
+  "records_check_exit": 0,
+  "unchanged_checksums": "a0a902ea3a642c9eaeeca7856c4496bfc419837e04b7b7ebbd9964d47e0493a5  /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/tracker/tickets/skill-contract-manifests-18-manifest-coverage.md\n266c576ec7379ea188391c3a12c682ea4ece17fa23b8a5e20f43217ba2360481  /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/tracker/initiatives/skill-contract-manifests/index.md",
+  "spec": {
+    "guide": "Request the current initiative schema through the ticket skill. Produce its `tracker-result/v2` result and deliver it with the agent-core `result-delivery` skill. Show human sessions a short outcome and the canonical initiative reference. Preserve required parent handoffs; do not paste raw JSON unless the selected machine output requires it. New Local Markdown initiatives use `tracker-initiative/v2`. For legacy input, request a read-only migration plan; publication approval alone does not authorize applying that plan.\n",
+    "produces": [
+      "tracker-initiative/v2",
+      "tracker-result/v2"
+    ]
+  },
+  "tickets": {
+    "guide": "Request `tracker-ticket/v2` for new Local Markdown children and `tracker-initiative/v2` for a new parent. The ticket skill validates these contracts and produces `tracker-result/v2`. Use the agent-core `result-delivery` skill for the result. Show a human session the created records, dependency summary, validation and publication state. Preserve required parent handoffs; do not paste raw JSON unless the selected machine output requires it. Legacy parent or membership records require an approved migration before publication; ticket-decomposition approval is not migration approval.\n",
+    "produces": [
+      "tracker-initiative/v2",
+      "tracker-ticket/v2",
+      "tracker-result/v2"
+    ]
+  }
+}

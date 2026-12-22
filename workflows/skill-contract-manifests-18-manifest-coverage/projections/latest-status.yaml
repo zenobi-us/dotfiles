@@ -3,23 +3,19 @@
   workflow_id: skill-contract-manifests-18-manifest-coverage,
   ticket: tracker/tickets/skill-contract-manifests-18-manifest-coverage.md,
   state: implementation_blocked,
-  latest_receipt: start-result-eb30675a-3527-4ba1-ad58-20589fd4c298,
-  latest_source_commit: 87581129866360558df15098f2b0c01c8a574a3e,
-  latest_source_tree: 1d01e3322dd7596e154ae2be0c47af17ce6f75b3,
+  latest_receipt: start-complete-0020,
+  latest_source_commit: da8ea3c8583a016fc79dc1e3a6f4e9af2ef7dee6,
+  latest_source_tree: b9104529be22c77eb41a3d237110ff06a096a02e,
   latest_review_verdict: null,
   open_findings:
     [
       {
-          kind: source_reconciliation,
-          report_ref: workflows/skill-contract-manifests-18-manifest-coverage/artifacts/evidence/eb30675a-3527-4ba1-ad58-20589fd4c298/assessment.json
-        },
-      {
           kind: pixelcore_plan_owner,
-          report_ref: workflows/skill-contract-manifests-18-manifest-coverage/artifacts/evidence/eb30675a-3527-4ba1-ad58-20589fd4c298/assessment.json
+          report_ref: workflows/skill-contract-manifests-18-manifest-coverage/artifacts/evidence/start-result-b25c818b-22dd-4053-b4f2-53db060cf590/assessment.json
         },
       {
-          kind: missing_or_partial_contracts,
-          report_ref: workflows/skill-contract-manifests-18-manifest-coverage/artifacts/evidence/eb30675a-3527-4ba1-ad58-20589fd4c298/assessment.json
+          kind: partial_or_missing_contracts,
+          report_ref: workflows/skill-contract-manifests-18-manifest-coverage/artifacts/evidence/start-result-b25c818b-22dd-4053-b4f2-53db060cf590/assessment.json
         }
     ]
 }
