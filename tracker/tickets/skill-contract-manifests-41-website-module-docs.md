@@ -4,7 +4,7 @@ id: skill-contract-manifests-41-website-module-docs
 title: Define the website module docs.json contract
 type: task
 triage: ready-for-agent
-work_status: "claimed"
+work_status: "completed"
 blocked_by: []
 parent: skill-contract-manifests
 sequence: 41
