@@ -1,0 +1,40 @@
+{
+  "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+  "validate_definition": {
+    "argv": [
+      "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+      "resolve",
+      "--skill",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/docs/website",
+      "--contract",
+      "website-module-docs/v1"
+    ],
+    "exit_code": 0
+  },
+  "reader": {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "test",
+      "docs/website/src/lib/module-files.test.ts",
+      "-t",
+      "authored module contract"
+    ],
+    "exit_code": 0
+  },
+  "guidance_only": {
+    "argv": [
+      "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+      "resolve",
+      "--skill",
+      "/home/zenobius/.omp/agent/bundles/developer/skills/uidev/website-documentation",
+      "--contract",
+      "website-module-docs/v1"
+    ],
+    "exit_code": 1
+  },
+  "module_before": "0ad0d3ab4a82289eab00c60f971c35a8bcf6db7d25d2a00077ad1e2e80d6ae67  mise/conf.d/assets-fonts/docs.json",
+  "module_after": "0ad0d3ab4a82289eab00c60f971c35a8bcf6db7d25d2a00077ad1e2e80d6ae67  mise/conf.d/assets-fonts/docs.json"
+}

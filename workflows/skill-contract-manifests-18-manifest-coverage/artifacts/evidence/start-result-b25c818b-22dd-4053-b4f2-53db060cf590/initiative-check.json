@@ -1,0 +1,548 @@
+{
+  "backend": "local-markdown",
+  "changes": null,
+  "coverage": "Resolved tracker collections; normal Markdown graph and explorer discovery",
+  "graph": "```worktree-task-dep\n# worktree-task-dep/v1\n# roots: skill-contract-manifests-01-local-definitions, skill-contract-manifests-02-historical-definitions, skill-contract-manifests-03-safe-upgrades, skill-contract-manifests-04-tracker, skill-contract-manifests-05-result-delivery, skill-contract-manifests-06-muxer-handoffs, skill-contract-manifests-07-shared-context, skill-contract-manifests-08-worktree, skill-contract-manifests-09-evidence, skill-contract-manifests-10-authoring, skill-contract-manifests-11-artifact-sharing, skill-contract-manifests-12-backlog-grooming, skill-contract-manifests-13-twg-benchmark, skill-contract-manifests-14-homeassistant, skill-contract-manifests-15-plain-language, skill-contract-manifests-16-web-design-metadata, skill-contract-manifests-17-report-generation, skill-contract-manifests-18-manifest-coverage, skill-contract-manifests-19-godot-preferences, skill-contract-manifests-20-godot-session-decision, skill-contract-manifests-21-campaign-persistence, skill-contract-manifests-22-review-body-boundary, skill-contract-manifests-23-domain-records, skill-contract-manifests-24-learning-records, skill-contract-manifests-25-triage-records, skill-contract-manifests-26-canon-records, skill-contract-manifests-27-character-records, skill-contract-manifests-28-continuity-records, skill-contract-manifests-29-faction-records, skill-contract-manifests-30-narrative-workspace, skill-contract-manifests-31-story-records, skill-contract-manifests-32-world-records, skill-contract-manifests-33-cleanup-records, skill-contract-manifests-34-pr-results, skill-contract-manifests-35-release-metadata, skill-contract-manifests-36-comfy-director, skill-contract-manifests-37-cloudflare-interchange, skill-contract-manifests-38-research-records, skill-contract-manifests-39-godot-session-docs, skill-contract-manifests-40-pixelcore-plan, skill-contract-manifests-41-website-module-docs\n# initiative: skill-contract-manifests\nskill-contract-manifests-01-local-definitions | enhancement | Validate manifests and resolve local definitions | COMPLETED\nskill-contract-manifests-02-historical-definitions | enhancement | Resolve pinned historical definitions | COMPLETED | blocked-by: skill-contract-manifests-01-local-definitions\n  skill-contract-manifests-01-local-definitions | enhancement | Validate manifests and resolve local definitions | COMPLETED\nskill-contract-manifests-03-safe-upgrades | enhancement | Perform safe contract upgrades | COMPLETED | blocked-by: skill-contract-manifests-01-local-definitions\n  skill-contract-manifests-01-local-definitions | enhancement | Validate manifests and resolve local definitions | COMPLETED\nskill-contract-manifests-04-tracker | enhancement | Adopt contracts in tracker operations | COMPLETED | blocked-by: skill-contract-manifests-03-safe-upgrades\n  skill-contract-manifests-03-safe-upgrades | enhancement | Perform safe contract upgrades | COMPLETED | blocked-by: skill-contract-manifests-01-local-definitions\nskill-contract-manifests-05-result-delivery | enhancement | Adopt contracts in result delivery | COMPLETED | blocked-by: skill-contract-manifests-03-safe-upgrades\n  skill-contract-manifests-03-safe-upgrades | enhancement | Perform safe contract upgrades | COMPLETED | blocked-by: skill-contract-manifests-01-local-definitions\nskill-contract-manifests-06-muxer-handoffs | enhancement | Adopt contracts in muxer handoffs | COMPLETED | blocked-by: skill-contract-manifests-05-result-delivery\n  skill-contract-manifests-05-result-delivery | enhancement | Adopt contracts in result delivery | COMPLETED | blocked-by: skill-contract-manifests-03-safe-upgrades\nskill-contract-manifests-07-shared-context | enhancement | Adopt contracts in shared-context operations | COMPLETED | blocked-by: skill-contract-manifests-03-safe-upgrades\n  skill-contract-manifests-03-safe-upgrades | enhancement | Perform safe contract upgrades | COMPLETED | blocked-by: skill-contract-manifests-01-local-definitions\nskill-contract-manifests-08-worktree | enhancement | Adopt contracts in worktree operations | COMPLETED | blocked-by: skill-contract-manifests-03-safe-upgrades\n  skill-contract-manifests-03-safe-upgrades | enhancement | Perform safe contract upgrades | COMPLETED | blocked-by: skill-contract-manifests-01-local-definitions\nskill-contract-manifests-09-evidence | enhancement | Adopt contracts in evidence operations | COMPLETED | blocked-by: skill-contract-manifests-03-safe-upgrades\n  skill-contract-manifests-03-safe-upgrades | enhancement | Perform safe contract upgrades | COMPLETED | blocked-by: skill-contract-manifests-01-local-definitions\nskill-contract-manifests-10-authoring | enhancement | Update skill-authoring rules | COMPLETED | blocked-by: skill-contract-manifests-03-safe-upgrades\n  skill-contract-manifests-03-safe-upgrades | enhancement | Perform safe contract upgrades | COMPLETED | blocked-by: skill-contract-manifests-01-local-definitions\nskill-contract-manifests-11-artifact-sharing | enhancement | Adopt contracts in artifact sharing | COMPLETED | blocked-by: skill-contract-manifests-03-safe-upgrades\n  skill-contract-manifests-03-safe-upgrades | enhancement | Perform safe contract upgrades | COMPLETED | blocked-by: skill-contract-manifests-01-local-definitions\nskill-contract-manifests-12-backlog-grooming | enhancement | Adopt contracts in backlog grooming | COMPLETED | blocked-by: skill-contract-manifests-03-safe-upgrades\n  skill-contract-manifests-03-safe-upgrades | enhancement | Perform safe contract upgrades | COMPLETED | blocked-by: skill-contract-manifests-01-local-definitions\nskill-contract-manifests-13-twg-benchmark | enhancement | Adopt contracts in TWG benchmark runs | COMPLETED | blocked-by: skill-contract-manifests-03-safe-upgrades\n  skill-contract-manifests-03-safe-upgrades | enhancement | Perform safe contract upgrades | COMPLETED | blocked-by: skill-contract-manifests-01-local-definitions\nskill-contract-manifests-14-homeassistant | enhancement | Adopt contracts in Home Assistant bulk operations | COMPLETED | blocked-by: skill-contract-manifests-03-safe-upgrades\n  skill-contract-manifests-03-safe-upgrades | enhancement | Perform safe contract upgrades | COMPLETED | blocked-by: skill-contract-manifests-01-local-definitions\nskill-contract-manifests-15-plain-language | enhancement | Adopt contracts in plain-language assessments | COMPLETED | blocked-by: skill-contract-manifests-03-safe-upgrades\n  skill-contract-manifests-03-safe-upgrades | enhancement | Perform safe contract upgrades | COMPLETED | blocked-by: skill-contract-manifests-01-local-definitions\nskill-contract-manifests-16-web-design-metadata | enhancement | Adopt contracts in web-design source metadata | COMPLETED | blocked-by: skill-contract-manifests-03-safe-upgrades\n  skill-contract-manifests-03-safe-upgrades | enhancement | Perform safe contract upgrades | COMPLETED | blocked-by: skill-contract-manifests-01-local-definitions\nskill-contract-manifests-17-report-generation | enhancement | Adopt contracts in report generation | COMPLETED | blocked-by: skill-contract-manifests-03-safe-upgrades\n  skill-contract-manifests-03-safe-upgrades | enhancement | Perform safe contract upgrades | COMPLETED | blocked-by: skill-contract-manifests-01-local-definitions\nskill-contract-manifests-18-manifest-coverage | enhancement | Complete manifest coverage for other maintained skills | IN PROGRESS | blocked-by: skill-contract-manifests-11-artifact-sharing, skill-contract-manifests-14-homeassistant, skill-contract-manifests-15-plain-language, skill-contract-manifests-16-web-design-metadata, skill-contract-manifests-17-report-generation, skill-contract-manifests-20-godot-session-decision, skill-contract-manifests-21-campaign-persistence, skill-contract-manifests-22-review-body-boundary, skill-contract-manifests-23-domain-records, skill-contract-manifests-24-learning-records, skill-contract-manifests-25-triage-records, skill-contract-manifests-26-canon-records, skill-contract-manifests-27-character-records, skill-contract-manifests-28-continuity-records, skill-contract-manifests-29-faction-records, skill-contract-manifests-30-narrative-workspace, skill-contract-manifests-31-story-records, skill-contract-manifests-32-world-records, skill-contract-manifests-33-cleanup-records, skill-contract-manifests-34-pr-results, skill-contract-manifests-35-release-metadata, skill-contract-manifests-36-comfy-director, skill-contract-manifests-37-cloudflare-interchange, skill-contract-manifests-38-research-records\n  skill-contract-manifests-11-artifact-sharing | enhancement | Adopt contracts in artifact sharing | COMPLETED | blocked-by: skill-contract-manifests-03-safe-upgrades\n  skill-contract-manifests-14-homeassistant | enhancement | Adopt contracts in Home Assistant bulk operations | COMPLETED | blocked-by: skill-contract-manifests-03-safe-upgrades\n  skill-contract-manifests-15-plain-language | enhancement | Adopt contracts in plain-language assessments | COMPLETED | blocked-by: skill-contract-manifests-03-safe-upgrades\n  skill-contract-manifests-16-web-design-metadata | enhancement | Adopt contracts in web-design source metadata | COMPLETED | blocked-by: skill-contract-manifests-03-safe-upgrades\n  skill-contract-manifests-17-report-generation | enhancement | Adopt contracts in report generation | COMPLETED | blocked-by: skill-contract-manifests-03-safe-upgrades\n  skill-contract-manifests-20-godot-session-decision | task | Resolve the Godot mentor restoration mismatch | COMPLETED | blocked-by: skill-contract-manifests-19-godot-preferences\n    skill-contract-manifests-19-godot-preferences | enhancement | Adopt contracts in shared Godot mentor preferences | COMPLETED\n  skill-contract-manifests-21-campaign-persistence | enhancement | Adopt contracts in campaign persistence | COMPLETED\n  skill-contract-manifests-22-review-body-boundary | enhancement | Declare code-review storage boundaries | COMPLETED\n  skill-contract-manifests-23-domain-records | enhancement | Adopt contracts in domain records | COMPLETED\n  skill-contract-manifests-24-learning-records | enhancement | Adopt contracts in learning workspace records | COMPLETED\n  skill-contract-manifests-25-triage-records | enhancement | Adopt contracts in triage handoff records | COMPLETED\n  skill-contract-manifests-26-canon-records | enhancement | Adopt contracts in canon source records | COMPLETED\n  skill-contract-manifests-27-character-records | enhancement | Adopt contracts in character records | COMPLETED\n  skill-contract-manifests-28-continuity-records | enhancement | Adopt contracts in continuity review records | COMPLETED\n  skill-contract-manifests-29-faction-records | enhancement | Adopt contracts in faction records | COMPLETED\n  skill-contract-manifests-30-narrative-workspace | enhancement | Adopt contracts in narrative workspace metadata | COMPLETED\n  skill-contract-manifests-31-story-records | enhancement | Adopt contracts in story records | COMPLETED\n  skill-contract-manifests-32-world-records | enhancement | Adopt contracts in world records | COMPLETED\n  skill-contract-manifests-33-cleanup-records | enhancement | Adopt contracts in cleanup state and results | COMPLETED\n  skill-contract-manifests-34-pr-results | enhancement | Adopt contracts in derived PR results | COMPLETED\n  skill-contract-manifests-35-release-metadata | enhancement | Adopt contracts in release publish metadata | COMPLETED\n  skill-contract-manifests-36-comfy-director | enhancement | Adopt contracts in director recovery records | COMPLETED\n  skill-contract-manifests-37-cloudflare-interchange | enhancement | Adopt contracts in Cloudflare interchange records | COMPLETED\n  skill-contract-manifests-38-research-records | enhancement | Adopt contracts in structured research records | COMPLETED\nskill-contract-manifests-19-godot-preferences | enhancement | Adopt contracts in shared Godot mentor preferences | COMPLETED\nskill-contract-manifests-20-godot-session-decision | task | Resolve the Godot mentor restoration mismatch | COMPLETED | blocked-by: skill-contract-manifests-19-godot-preferences\nskill-contract-manifests-21-campaign-persistence | enhancement | Adopt contracts in campaign persistence | COMPLETED\nskill-contract-manifests-22-review-body-boundary | enhancement | Declare code-review storage boundaries | COMPLETED\nskill-contract-manifests-23-domain-records | enhancement | Adopt contracts in domain records | COMPLETED\nskill-contract-manifests-24-learning-records | enhancement | Adopt contracts in learning workspace records | COMPLETED\nskill-contract-manifests-25-triage-records | enhancement | Adopt contracts in triage handoff records | COMPLETED\nskill-contract-manifests-26-canon-records | enhancement | Adopt contracts in canon source records | COMPLETED\nskill-contract-manifests-27-character-records | enhancement | Adopt contracts in character records | COMPLETED\nskill-contract-manifests-28-continuity-records | enhancement | Adopt contracts in continuity review records | COMPLETED\nskill-contract-manifests-29-faction-records | enhancement | Adopt contracts in faction records | COMPLETED\nskill-contract-manifests-30-narrative-workspace | enhancement | Adopt contracts in narrative workspace metadata | COMPLETED\nskill-contract-manifests-31-story-records | enhancement | Adopt contracts in story records | COMPLETED\nskill-contract-manifests-32-world-records | enhancement | Adopt contracts in world records | COMPLETED\nskill-contract-manifests-33-cleanup-records | enhancement | Adopt contracts in cleanup state and results | COMPLETED\nskill-contract-manifests-34-pr-results | enhancement | Adopt contracts in derived PR results | COMPLETED\nskill-contract-manifests-35-release-metadata | enhancement | Adopt contracts in release publish metadata | COMPLETED\nskill-contract-manifests-36-comfy-director | enhancement | Adopt contracts in director recovery records | COMPLETED\nskill-contract-manifests-37-cloudflare-interchange | enhancement | Adopt contracts in Cloudflare interchange records | COMPLETED\nskill-contract-manifests-38-research-records | enhancement | Adopt contracts in structured research records | COMPLETED\nskill-contract-manifests-39-godot-session-docs | task | Correct Godot session restoration documentation | COMPLETED\nskill-contract-manifests-40-pixelcore-plan | task | Declare the Pixelcore plan contract | NOT STARTED\nskill-contract-manifests-41-website-module-docs | task | Define the website module docs.json contract | COMPLETED\n```",
+  "graphScope": "initiative dependency graph",
+  "id": "skill-contract-manifests",
+  "initiatives": [
+    {
+      "children": [
+        {
+          "id": "skill-contract-manifests-01-local-definitions",
+          "ref": "tracker/tickets/skill-contract-manifests-01-local-definitions.md"
+        },
+        {
+          "id": "skill-contract-manifests-02-historical-definitions",
+          "ref": "tracker/tickets/skill-contract-manifests-02-historical-definitions.md"
+        },
+        {
+          "id": "skill-contract-manifests-03-safe-upgrades",
+          "ref": "tracker/tickets/skill-contract-manifests-03-safe-upgrades.md"
+        },
+        {
+          "id": "skill-contract-manifests-04-tracker",
+          "ref": "tracker/tickets/skill-contract-manifests-04-tracker.md"
+        },
+        {
+          "id": "skill-contract-manifests-05-result-delivery",
+          "ref": "tracker/tickets/skill-contract-manifests-05-result-delivery.md"
+        },
+        {
+          "id": "skill-contract-manifests-06-muxer-handoffs",
+          "ref": "tracker/tickets/skill-contract-manifests-06-muxer-handoffs.md"
+        },
+        {
+          "id": "skill-contract-manifests-07-shared-context",
+          "ref": "tracker/tickets/skill-contract-manifests-07-shared-context.md"
+        },
+        {
+          "id": "skill-contract-manifests-08-worktree",
+          "ref": "tracker/tickets/skill-contract-manifests-08-worktree.md"
+        },
+        {
+          "id": "skill-contract-manifests-09-evidence",
+          "ref": "tracker/tickets/skill-contract-manifests-09-evidence.md"
+        },
+        {
+          "id": "skill-contract-manifests-10-authoring",
+          "ref": "tracker/tickets/skill-contract-manifests-10-authoring.md"
+        },
+        {
+          "id": "skill-contract-manifests-11-artifact-sharing",
+          "ref": "tracker/tickets/skill-contract-manifests-11-artifact-sharing.md"
+        },
+        {
+          "id": "skill-contract-manifests-12-backlog-grooming",
+          "ref": "tracker/tickets/skill-contract-manifests-12-backlog-grooming.md"
+        },
+        {
+          "id": "skill-contract-manifests-13-twg-benchmark",
+          "ref": "tracker/tickets/skill-contract-manifests-13-twg-benchmark.md"
+        },
+        {
+          "id": "skill-contract-manifests-14-homeassistant",
+          "ref": "tracker/tickets/skill-contract-manifests-14-homeassistant.md"
+        },
+        {
+          "id": "skill-contract-manifests-15-plain-language",
+          "ref": "tracker/tickets/skill-contract-manifests-15-plain-language.md"
+        },
+        {
+          "id": "skill-contract-manifests-16-web-design-metadata",
+          "ref": "tracker/tickets/skill-contract-manifests-16-web-design-metadata.md"
+        },
+        {
+          "id": "skill-contract-manifests-17-report-generation",
+          "ref": "tracker/tickets/skill-contract-manifests-17-report-generation.md"
+        },
+        {
+          "id": "skill-contract-manifests-18-manifest-coverage",
+          "ref": "tracker/tickets/skill-contract-manifests-18-manifest-coverage.md"
+        },
+        {
+          "id": "skill-contract-manifests-19-godot-preferences",
+          "ref": "tracker/tickets/skill-contract-manifests-19-godot-preferences.md"
+        },
+        {
+          "id": "skill-contract-manifests-20-godot-session-decision",
+          "ref": "tracker/tickets/skill-contract-manifests-20-godot-session-decision.md"
+        },
+        {
+          "id": "skill-contract-manifests-21-campaign-persistence",
+          "ref": "tracker/tickets/skill-contract-manifests-21-campaign-persistence.md"
+        },
+        {
+          "id": "skill-contract-manifests-22-review-body-boundary",
+          "ref": "tracker/tickets/skill-contract-manifests-22-review-body-boundary.md"
+        },
+        {
+          "id": "skill-contract-manifests-23-domain-records",
+          "ref": "tracker/tickets/skill-contract-manifests-23-domain-records.md"
+        },
+        {
+          "id": "skill-contract-manifests-24-learning-records",
+          "ref": "tracker/tickets/skill-contract-manifests-24-learning-records.md"
+        },
+        {
+          "id": "skill-contract-manifests-25-triage-records",
+          "ref": "tracker/tickets/skill-contract-manifests-25-triage-records.md"
+        },
+        {
+          "id": "skill-contract-manifests-26-canon-records",
+          "ref": "tracker/tickets/skill-contract-manifests-26-canon-records.md"
+        },
+        {
+          "id": "skill-contract-manifests-27-character-records",
+          "ref": "tracker/tickets/skill-contract-manifests-27-character-records.md"
+        },
+        {
+          "id": "skill-contract-manifests-28-continuity-records",
+          "ref": "tracker/tickets/skill-contract-manifests-28-continuity-records.md"
+        },
+        {
+          "id": "skill-contract-manifests-29-faction-records",
+          "ref": "tracker/tickets/skill-contract-manifests-29-faction-records.md"
+        },
+        {
+          "id": "skill-contract-manifests-30-narrative-workspace",
+          "ref": "tracker/tickets/skill-contract-manifests-30-narrative-workspace.md"
+        },
+        {
+          "id": "skill-contract-manifests-31-story-records",
+          "ref": "tracker/tickets/skill-contract-manifests-31-story-records.md"
+        },
+        {
+          "id": "skill-contract-manifests-32-world-records",
+          "ref": "tracker/tickets/skill-contract-manifests-32-world-records.md"
+        },
+        {
+          "id": "skill-contract-manifests-33-cleanup-records",
+          "ref": "tracker/tickets/skill-contract-manifests-33-cleanup-records.md"
+        },
+        {
+          "id": "skill-contract-manifests-34-pr-results",
+          "ref": "tracker/tickets/skill-contract-manifests-34-pr-results.md"
+        },
+        {
+          "id": "skill-contract-manifests-35-release-metadata",
+          "ref": "tracker/tickets/skill-contract-manifests-35-release-metadata.md"
+        },
+        {
+          "id": "skill-contract-manifests-36-comfy-director",
+          "ref": "tracker/tickets/skill-contract-manifests-36-comfy-director.md"
+        },
+        {
+          "id": "skill-contract-manifests-37-cloudflare-interchange",
+          "ref": "tracker/tickets/skill-contract-manifests-37-cloudflare-interchange.md"
+        },
+        {
+          "id": "skill-contract-manifests-38-research-records",
+          "ref": "tracker/tickets/skill-contract-manifests-38-research-records.md"
+        },
+        {
+          "id": "skill-contract-manifests-39-godot-session-docs",
+          "ref": "tracker/tickets/skill-contract-manifests-39-godot-session-docs.md"
+        },
+        {
+          "id": "skill-contract-manifests-40-pixelcore-plan",
+          "ref": "tracker/tickets/skill-contract-manifests-40-pixelcore-plan.md"
+        },
+        {
+          "id": "skill-contract-manifests-41-website-module-docs",
+          "ref": "tracker/tickets/skill-contract-manifests-41-website-module-docs.md"
+        }
+      ],
+      "id": "skill-contract-manifests",
+      "ref": "tracker/initiatives/skill-contract-manifests/index.md",
+      "title": "Skill contract manifests and safe automatic upgrades"
+    }
+  ],
+  "kind": "initiative",
+  "legacy": false,
+  "normalTrackerDiscovery": {
+    "initiatives": 12,
+    "tickets": 110
+  },
+  "ok": true,
+  "operation": "check",
+  "publication": null,
+  "recordSchema": "tracker-initiative/v2",
+  "ref": "tracker/initiatives/skill-contract-manifests/index.md",
+  "rendered": "```worktree-task-dep\n# worktree-task-dep/v1\n# roots: skill-contract-manifests-01-local-definitions, skill-contract-manifests-02-historical-definitions, skill-contract-manifests-03-safe-upgrades, skill-contract-manifests-04-tracker, skill-contract-manifests-05-result-delivery, skill-contract-manifests-06-muxer-handoffs, skill-contract-manifests-07-shared-context, skill-contract-manifests-08-worktree, skill-contract-manifests-09-evidence, skill-contract-manifests-10-authoring, skill-contract-manifests-11-artifact-sharing, skill-contract-manifests-12-backlog-grooming, skill-contract-manifests-13-twg-benchmark, skill-contract-manifests-14-homeassistant, skill-contract-manifests-15-plain-language, skill-contract-manifests-16-web-design-metadata, skill-contract-manifests-17-report-generation, skill-contract-manifests-18-manifest-coverage, skill-contract-manifests-19-godot-preferences, skill-contract-manifests-20-godot-session-decision, skill-contract-manifests-21-campaign-persistence, skill-contract-manifests-22-review-body-boundary, skill-contract-manifests-23-domain-records, skill-contract-manifests-24-learning-records, skill-contract-manifests-25-triage-records, skill-contract-manifests-26-canon-records, skill-contract-manifests-27-character-records, skill-contract-manifests-28-continuity-records, skill-contract-manifests-29-faction-records, skill-contract-manifests-30-narrative-workspace, skill-contract-manifests-31-story-records, skill-contract-manifests-32-world-records, skill-contract-manifests-33-cleanup-records, skill-contract-manifests-34-pr-results, skill-contract-manifests-35-release-metadata, skill-contract-manifests-36-comfy-director, skill-contract-manifests-37-cloudflare-interchange, skill-contract-manifests-38-research-records, skill-contract-manifests-39-godot-session-docs, skill-contract-manifests-40-pixelcore-plan, skill-contract-manifests-41-website-module-docs\n# initiative: skill-contract-manifests\nskill-contract-manifests-01-local-definitions | enhancement | Validate manifests and resolve local definitions | COMPLETED\nskill-contract-manifests-02-historical-definitions | enhancement | Resolve pinned historical definitions | COMPLETED | blocked-by: skill-contract-manifests-01-local-definitions\n  skill-contract-manifests-01-local-definitions | enhancement | Validate manifests and resolve local definitions | COMPLETED\nskill-contract-manifests-03-safe-upgrades | enhancement | Perform safe contract upgrades | COMPLETED | blocked-by: skill-contract-manifests-01-local-definitions\n  skill-contract-manifests-01-local-definitions | enhancement | Validate manifests and resolve local definitions | COMPLETED\nskill-contract-manifests-04-tracker | enhancement | Adopt contracts in tracker operations | COMPLETED | blocked-by: skill-contract-manifests-03-safe-upgrades\n  skill-contract-manifests-03-safe-upgrades | enhancement | Perform safe contract upgrades | COMPLETED | blocked-by: skill-contract-manifests-01-local-definitions\nskill-contract-manifests-05-result-delivery | enhancement | Adopt contracts in result delivery | COMPLETED | blocked-by: skill-contract-manifests-03-safe-upgrades\n  skill-contract-manifests-03-safe-upgrades | enhancement | Perform safe contract upgrades | COMPLETED | blocked-by: skill-contract-manifests-01-local-definitions\nskill-contract-manifests-06-muxer-handoffs | enhancement | Adopt contracts in muxer handoffs | COMPLETED | blocked-by: skill-contract-manifests-05-result-delivery\n  skill-contract-manifests-05-result-delivery | enhancement | Adopt contracts in result delivery | COMPLETED | blocked-by: skill-contract-manifests-03-safe-upgrades\nskill-contract-manifests-07-shared-context | enhancement | Adopt contracts in shared-context operations | COMPLETED | blocked-by: skill-contract-manifests-03-safe-upgrades\n  skill-contract-manifests-03-safe-upgrades | enhancement | Perform safe contract upgrades | COMPLETED | blocked-by: skill-contract-manifests-01-local-definitions\nskill-contract-manifests-08-worktree | enhancement | Adopt contracts in worktree operations | COMPLETED | blocked-by: skill-contract-manifests-03-safe-upgrades\n  skill-contract-manifests-03-safe-upgrades | enhancement | Perform safe contract upgrades | COMPLETED | blocked-by: skill-contract-manifests-01-local-definitions\nskill-contract-manifests-09-evidence | enhancement | Adopt contracts in evidence operations | COMPLETED | blocked-by: skill-contract-manifests-03-safe-upgrades\n  skill-contract-manifests-03-safe-upgrades | enhancement | Perform safe contract upgrades | COMPLETED | blocked-by: skill-contract-manifests-01-local-definitions\nskill-contract-manifests-10-authoring | enhancement | Update skill-authoring rules | COMPLETED | blocked-by: skill-contract-manifests-03-safe-upgrades\n  skill-contract-manifests-03-safe-upgrades | enhancement | Perform safe contract upgrades | COMPLETED | blocked-by: skill-contract-manifests-01-local-definitions\nskill-contract-manifests-11-artifact-sharing | enhancement | Adopt contracts in artifact sharing | COMPLETED | blocked-by: skill-contract-manifests-03-safe-upgrades\n  skill-contract-manifests-03-safe-upgrades | enhancement | Perform safe contract upgrades | COMPLETED | blocked-by: skill-contract-manifests-01-local-definitions\nskill-contract-manifests-12-backlog-grooming | enhancement | Adopt contracts in backlog grooming | COMPLETED | blocked-by: skill-contract-manifests-03-safe-upgrades\n  skill-contract-manifests-03-safe-upgrades | enhancement | Perform safe contract upgrades | COMPLETED | blocked-by: skill-contract-manifests-01-local-definitions\nskill-contract-manifests-13-twg-benchmark | enhancement | Adopt contracts in TWG benchmark runs | COMPLETED | blocked-by: skill-contract-manifests-03-safe-upgrades\n  skill-contract-manifests-03-safe-upgrades | enhancement | Perform safe contract upgrades | COMPLETED | blocked-by: skill-contract-manifests-01-local-definitions\nskill-contract-manifests-14-homeassistant | enhancement | Adopt contracts in Home Assistant bulk operations | COMPLETED | blocked-by: skill-contract-manifests-03-safe-upgrades\n  skill-contract-manifests-03-safe-upgrades | enhancement | Perform safe contract upgrades | COMPLETED | blocked-by: skill-contract-manifests-01-local-definitions\nskill-contract-manifests-15-plain-language | enhancement | Adopt contracts in plain-language assessments | COMPLETED | blocked-by: skill-contract-manifests-03-safe-upgrades\n  skill-contract-manifests-03-safe-upgrades | enhancement | Perform safe contract upgrades | COMPLETED | blocked-by: skill-contract-manifests-01-local-definitions\nskill-contract-manifests-16-web-design-metadata | enhancement | Adopt contracts in web-design source metadata | COMPLETED | blocked-by: skill-contract-manifests-03-safe-upgrades\n  skill-contract-manifests-03-safe-upgrades | enhancement | Perform safe contract upgrades | COMPLETED | blocked-by: skill-contract-manifests-01-local-definitions\nskill-contract-manifests-17-report-generation | enhancement | Adopt contracts in report generation | COMPLETED | blocked-by: skill-contract-manifests-03-safe-upgrades\n  skill-contract-manifests-03-safe-upgrades | enhancement | Perform safe contract upgrades | COMPLETED | blocked-by: skill-contract-manifests-01-local-definitions\nskill-contract-manifests-18-manifest-coverage | enhancement | Complete manifest coverage for other maintained skills | IN PROGRESS | blocked-by: skill-contract-manifests-11-artifact-sharing, skill-contract-manifests-14-homeassistant, skill-contract-manifests-15-plain-language, skill-contract-manifests-16-web-design-metadata, skill-contract-manifests-17-report-generation, skill-contract-manifests-20-godot-session-decision, skill-contract-manifests-21-campaign-persistence, skill-contract-manifests-22-review-body-boundary, skill-contract-manifests-23-domain-records, skill-contract-manifests-24-learning-records, skill-contract-manifests-25-triage-records, skill-contract-manifests-26-canon-records, skill-contract-manifests-27-character-records, skill-contract-manifests-28-continuity-records, skill-contract-manifests-29-faction-records, skill-contract-manifests-30-narrative-workspace, skill-contract-manifests-31-story-records, skill-contract-manifests-32-world-records, skill-contract-manifests-33-cleanup-records, skill-contract-manifests-34-pr-results, skill-contract-manifests-35-release-metadata, skill-contract-manifests-36-comfy-director, skill-contract-manifests-37-cloudflare-interchange, skill-contract-manifests-38-research-records\n  skill-contract-manifests-11-artifact-sharing | enhancement | Adopt contracts in artifact sharing | COMPLETED | blocked-by: skill-contract-manifests-03-safe-upgrades\n  skill-contract-manifests-14-homeassistant | enhancement | Adopt contracts in Home Assistant bulk operations | COMPLETED | blocked-by: skill-contract-manifests-03-safe-upgrades\n  skill-contract-manifests-15-plain-language | enhancement | Adopt contracts in plain-language assessments | COMPLETED | blocked-by: skill-contract-manifests-03-safe-upgrades\n  skill-contract-manifests-16-web-design-metadata | enhancement | Adopt contracts in web-design source metadata | COMPLETED | blocked-by: skill-contract-manifests-03-safe-upgrades\n  skill-contract-manifests-17-report-generation | enhancement | Adopt contracts in report generation | COMPLETED | blocked-by: skill-contract-manifests-03-safe-upgrades\n  skill-contract-manifests-20-godot-session-decision | task | Resolve the Godot mentor restoration mismatch | COMPLETED | blocked-by: skill-contract-manifests-19-godot-preferences\n    skill-contract-manifests-19-godot-preferences | enhancement | Adopt contracts in shared Godot mentor preferences | COMPLETED\n  skill-contract-manifests-21-campaign-persistence | enhancement | Adopt contracts in campaign persistence | COMPLETED\n  skill-contract-manifests-22-review-body-boundary | enhancement | Declare code-review storage boundaries | COMPLETED\n  skill-contract-manifests-23-domain-records | enhancement | Adopt contracts in domain records | COMPLETED\n  skill-contract-manifests-24-learning-records | enhancement | Adopt contracts in learning workspace records | COMPLETED\n  skill-contract-manifests-25-triage-records | enhancement | Adopt contracts in triage handoff records | COMPLETED\n  skill-contract-manifests-26-canon-records | enhancement | Adopt contracts in canon source records | COMPLETED\n  skill-contract-manifests-27-character-records | enhancement | Adopt contracts in character records | COMPLETED\n  skill-contract-manifests-28-continuity-records | enhancement | Adopt contracts in continuity review records | COMPLETED\n  skill-contract-manifests-29-faction-records | enhancement | Adopt contracts in faction records | COMPLETED\n  skill-contract-manifests-30-narrative-workspace | enhancement | Adopt contracts in narrative workspace metadata | COMPLETED\n  skill-contract-manifests-31-story-records | enhancement | Adopt contracts in story records | COMPLETED\n  skill-contract-manifests-32-world-records | enhancement | Adopt contracts in world records | COMPLETED\n  skill-contract-manifests-33-cleanup-records | enhancement | Adopt contracts in cleanup state and results | COMPLETED\n  skill-contract-manifests-34-pr-results | enhancement | Adopt contracts in derived PR results | COMPLETED\n  skill-contract-manifests-35-release-metadata | enhancement | Adopt contracts in release publish metadata | COMPLETED\n  skill-contract-manifests-36-comfy-director | enhancement | Adopt contracts in director recovery records | COMPLETED\n  skill-contract-manifests-37-cloudflare-interchange | enhancement | Adopt contracts in Cloudflare interchange records | COMPLETED\n  skill-contract-manifests-38-research-records | enhancement | Adopt contracts in structured research records | COMPLETED\nskill-contract-manifests-19-godot-preferences | enhancement | Adopt contracts in shared Godot mentor preferences | COMPLETED\nskill-contract-manifests-20-godot-session-decision | task | Resolve the Godot mentor restoration mismatch | COMPLETED | blocked-by: skill-contract-manifests-19-godot-preferences\nskill-contract-manifests-21-campaign-persistence | enhancement | Adopt contracts in campaign persistence | COMPLETED\nskill-contract-manifests-22-review-body-boundary | enhancement | Declare code-review storage boundaries | COMPLETED\nskill-contract-manifests-23-domain-records | enhancement | Adopt contracts in domain records | COMPLETED\nskill-contract-manifests-24-learning-records | enhancement | Adopt contracts in learning workspace records | COMPLETED\nskill-contract-manifests-25-triage-records | enhancement | Adopt contracts in triage handoff records | COMPLETED\nskill-contract-manifests-26-canon-records | enhancement | Adopt contracts in canon source records | COMPLETED\nskill-contract-manifests-27-character-records | enhancement | Adopt contracts in character records | COMPLETED\nskill-contract-manifests-28-continuity-records | enhancement | Adopt contracts in continuity review records | COMPLETED\nskill-contract-manifests-29-faction-records | enhancement | Adopt contracts in faction records | COMPLETED\nskill-contract-manifests-30-narrative-workspace | enhancement | Adopt contracts in narrative workspace metadata | COMPLETED\nskill-contract-manifests-31-story-records | enhancement | Adopt contracts in story records | COMPLETED\nskill-contract-manifests-32-world-records | enhancement | Adopt contracts in world records | COMPLETED\nskill-contract-manifests-33-cleanup-records | enhancement | Adopt contracts in cleanup state and results | COMPLETED\nskill-contract-manifests-34-pr-results | enhancement | Adopt contracts in derived PR results | COMPLETED\nskill-contract-manifests-35-release-metadata | enhancement | Adopt contracts in release publish metadata | COMPLETED\nskill-contract-manifests-36-comfy-director | enhancement | Adopt contracts in director recovery records | COMPLETED\nskill-contract-manifests-37-cloudflare-interchange | enhancement | Adopt contracts in Cloudflare interchange records | COMPLETED\nskill-contract-manifests-38-research-records | enhancement | Adopt contracts in structured research records | COMPLETED\nskill-contract-manifests-39-godot-session-docs | task | Correct Godot session restoration documentation | COMPLETED\nskill-contract-manifests-40-pixelcore-plan | task | Declare the Pixelcore plan contract | NOT STARTED\nskill-contract-manifests-41-website-module-docs | task | Define the website module docs.json contract | COMPLETED\n```",
+  "schemaVersion": "tracker-result/v2",
+  "tickets": [
+    {
+      "blocked_by": [],
+      "id": "skill-contract-manifests-01-local-definitions",
+      "ref": "tracker/tickets/skill-contract-manifests-01-local-definitions.md",
+      "state": "completed",
+      "title": "Validate manifests and resolve local definitions"
+    },
+    {
+      "blocked_by": [
+        "skill-contract-manifests-01-local-definitions"
+      ],
+      "id": "skill-contract-manifests-02-historical-definitions",
+      "ref": "tracker/tickets/skill-contract-manifests-02-historical-definitions.md",
+      "state": "completed",
+      "title": "Resolve pinned historical definitions"
+    },
+    {
+      "blocked_by": [
+        "skill-contract-manifests-01-local-definitions"
+      ],
+      "id": "skill-contract-manifests-03-safe-upgrades",
+      "ref": "tracker/tickets/skill-contract-manifests-03-safe-upgrades.md",
+      "state": "completed",
+      "title": "Perform safe contract upgrades"
+    },
+    {
+      "blocked_by": [
+        "skill-contract-manifests-03-safe-upgrades"
+      ],
+      "id": "skill-contract-manifests-04-tracker",
+      "ref": "tracker/tickets/skill-contract-manifests-04-tracker.md",
+      "state": "completed",
+      "title": "Adopt contracts in tracker operations"
+    },
+    {
+      "blocked_by": [
+        "skill-contract-manifests-03-safe-upgrades"
+      ],
+      "id": "skill-contract-manifests-05-result-delivery",
+      "ref": "tracker/tickets/skill-contract-manifests-05-result-delivery.md",
+      "state": "completed",
+      "title": "Adopt contracts in result delivery"
+    },
+    {
+      "blocked_by": [
+        "skill-contract-manifests-05-result-delivery"
+      ],
+      "id": "skill-contract-manifests-06-muxer-handoffs",
+      "ref": "tracker/tickets/skill-contract-manifests-06-muxer-handoffs.md",
+      "state": "completed",
+      "title": "Adopt contracts in muxer handoffs"
+    },
+    {
+      "blocked_by": [
+        "skill-contract-manifests-03-safe-upgrades"
+      ],
+      "id": "skill-contract-manifests-07-shared-context",
+      "ref": "tracker/tickets/skill-contract-manifests-07-shared-context.md",
+      "state": "completed",
+      "title": "Adopt contracts in shared-context operations"
+    },
+    {
+      "blocked_by": [
+        "skill-contract-manifests-03-safe-upgrades"
+      ],
+      "id": "skill-contract-manifests-08-worktree",
+      "ref": "tracker/tickets/skill-contract-manifests-08-worktree.md",
+      "state": "completed",
+      "title": "Adopt contracts in worktree operations"
+    },
+    {
+      "blocked_by": [
+        "skill-contract-manifests-03-safe-upgrades"
+      ],
+      "id": "skill-contract-manifests-09-evidence",
+      "ref": "tracker/tickets/skill-contract-manifests-09-evidence.md",
+      "state": "completed",
+      "title": "Adopt contracts in evidence operations"
+    },
+    {
+      "blocked_by": [
+        "skill-contract-manifests-03-safe-upgrades"
+      ],
+      "id": "skill-contract-manifests-10-authoring",
+      "ref": "tracker/tickets/skill-contract-manifests-10-authoring.md",
+      "state": "completed",
+      "title": "Update skill-authoring rules"
+    },
+    {
+      "blocked_by": [
+        "skill-contract-manifests-03-safe-upgrades"
+      ],
+      "id": "skill-contract-manifests-11-artifact-sharing",
+      "ref": "tracker/tickets/skill-contract-manifests-11-artifact-sharing.md",
+      "state": "completed",
+      "title": "Adopt contracts in artifact sharing"
+    },
+    {
+      "blocked_by": [
+        "skill-contract-manifests-03-safe-upgrades"
+      ],
+      "id": "skill-contract-manifests-12-backlog-grooming",
+      "ref": "tracker/tickets/skill-contract-manifests-12-backlog-grooming.md",
+      "state": "completed",
+      "title": "Adopt contracts in backlog grooming"
+    },
+    {
+      "blocked_by": [
+        "skill-contract-manifests-03-safe-upgrades"
+      ],
+      "id": "skill-contract-manifests-13-twg-benchmark",
+      "ref": "tracker/tickets/skill-contract-manifests-13-twg-benchmark.md",
+      "state": "completed",
+      "title": "Adopt contracts in TWG benchmark runs"
+    },
+    {
+      "blocked_by": [
+        "skill-contract-manifests-03-safe-upgrades"
+      ],
+      "id": "skill-contract-manifests-14-homeassistant",
+      "ref": "tracker/tickets/skill-contract-manifests-14-homeassistant.md",
+      "state": "completed",
+      "title": "Adopt contracts in Home Assistant bulk operations"
+    },
+    {
+      "blocked_by": [
+        "skill-contract-manifests-03-safe-upgrades"
+      ],
+      "id": "skill-contract-manifests-15-plain-language",
+      "ref": "tracker/tickets/skill-contract-manifests-15-plain-language.md",
+      "state": "completed",
+      "title": "Adopt contracts in plain-language assessments"
+    },
+    {
+      "blocked_by": [
+        "skill-contract-manifests-03-safe-upgrades"
+      ],
+      "id": "skill-contract-manifests-16-web-design-metadata",
+      "ref": "tracker/tickets/skill-contract-manifests-16-web-design-metadata.md",
+      "state": "completed",
+      "title": "Adopt contracts in web-design source metadata"
+    },
+    {
+      "blocked_by": [
+        "skill-contract-manifests-03-safe-upgrades"
+      ],
+      "id": "skill-contract-manifests-17-report-generation",
+      "ref": "tracker/tickets/skill-contract-manifests-17-report-generation.md",
+      "state": "completed",
+      "title": "Adopt contracts in report generation"
+    },
+    {
+      "blocked_by": [
+        "skill-contract-manifests-11-artifact-sharing",
+        "skill-contract-manifests-14-homeassistant",
+        "skill-contract-manifests-15-plain-language",
+        "skill-contract-manifests-16-web-design-metadata",
+        "skill-contract-manifests-17-report-generation",
+        "skill-contract-manifests-20-godot-session-decision",
+        "skill-contract-manifests-21-campaign-persistence",
+        "skill-contract-manifests-22-review-body-boundary",
+        "skill-contract-manifests-23-domain-records",
+        "skill-contract-manifests-24-learning-records",
+        "skill-contract-manifests-25-triage-records",
+        "skill-contract-manifests-26-canon-records",
+        "skill-contract-manifests-27-character-records",
+        "skill-contract-manifests-28-continuity-records",
+        "skill-contract-manifests-29-faction-records",
+        "skill-contract-manifests-30-narrative-workspace",
+        "skill-contract-manifests-31-story-records",
+        "skill-contract-manifests-32-world-records",
+        "skill-contract-manifests-33-cleanup-records",
+        "skill-contract-manifests-34-pr-results",
+        "skill-contract-manifests-35-release-metadata",
+        "skill-contract-manifests-36-comfy-director",
+        "skill-contract-manifests-37-cloudflare-interchange",
+        "skill-contract-manifests-38-research-records"
+      ],
+      "id": "skill-contract-manifests-18-manifest-coverage",
+      "ref": "tracker/tickets/skill-contract-manifests-18-manifest-coverage.md",
+      "state": "claimed",
+      "title": "Complete manifest coverage for other maintained skills"
+    },
+    {
+      "blocked_by": [],
+      "id": "skill-contract-manifests-19-godot-preferences",
+      "ref": "tracker/tickets/skill-contract-manifests-19-godot-preferences.md",
+      "state": "completed",
+      "title": "Adopt contracts in shared Godot mentor preferences"
+    },
+    {
+      "blocked_by": [
+        "skill-contract-manifests-19-godot-preferences"
+      ],
+      "id": "skill-contract-manifests-20-godot-session-decision",
+      "ref": "tracker/tickets/skill-contract-manifests-20-godot-session-decision.md",
+      "state": "completed",
+      "title": "Resolve the Godot mentor restoration mismatch"
+    },
+    {
+      "blocked_by": [],
+      "id": "skill-contract-manifests-21-campaign-persistence",
+      "ref": "tracker/tickets/skill-contract-manifests-21-campaign-persistence.md",
+      "state": "completed",
+      "title": "Adopt contracts in campaign persistence"
+    },
+    {
+      "blocked_by": [],
+      "id": "skill-contract-manifests-22-review-body-boundary",
+      "ref": "tracker/tickets/skill-contract-manifests-22-review-body-boundary.md",
+      "state": "completed",
+      "title": "Declare code-review storage boundaries"
+    },
+    {
+      "blocked_by": [],
+      "id": "skill-contract-manifests-23-domain-records",
+      "ref": "tracker/tickets/skill-contract-manifests-23-domain-records.md",
+      "state": "completed",
+      "title": "Adopt contracts in domain records"
+    },
+    {
+      "blocked_by": [],
+      "id": "skill-contract-manifests-24-learning-records",
+      "ref": "tracker/tickets/skill-contract-manifests-24-learning-records.md",
+      "state": "completed",
+      "title": "Adopt contracts in learning workspace records"
+    },
+    {
+      "blocked_by": [],
+      "id": "skill-contract-manifests-25-triage-records",
+      "ref": "tracker/tickets/skill-contract-manifests-25-triage-records.md",
+      "state": "completed",
+      "title": "Adopt contracts in triage handoff records"
+    },
+    {
+      "blocked_by": [],
+      "id": "skill-contract-manifests-26-canon-records",
+      "ref": "tracker/tickets/skill-contract-manifests-26-canon-records.md",
+      "state": "completed",
+      "title": "Adopt contracts in canon source records"
+    },
+    {
+      "blocked_by": [],
+      "id": "skill-contract-manifests-27-character-records",
+      "ref": "tracker/tickets/skill-contract-manifests-27-character-records.md",
+      "state": "completed",
+      "title": "Adopt contracts in character records"
+    },
+    {
+      "blocked_by": [],
+      "id": "skill-contract-manifests-28-continuity-records",
+      "ref": "tracker/tickets/skill-contract-manifests-28-continuity-records.md",
+      "state": "completed",
+      "title": "Adopt contracts in continuity review records"
+    },
+    {
+      "blocked_by": [],
+      "id": "skill-contract-manifests-29-faction-records",
+      "ref": "tracker/tickets/skill-contract-manifests-29-faction-records.md",
+      "state": "completed",
+      "title": "Adopt contracts in faction records"
+    },
+    {
+      "blocked_by": [],
+      "id": "skill-contract-manifests-30-narrative-workspace",
+      "ref": "tracker/tickets/skill-contract-manifests-30-narrative-workspace.md",
+      "state": "completed",
+      "title": "Adopt contracts in narrative workspace metadata"
+    },
+    {
+      "blocked_by": [],
+      "id": "skill-contract-manifests-31-story-records",
+      "ref": "tracker/tickets/skill-contract-manifests-31-story-records.md",
+      "state": "completed",
+      "title": "Adopt contracts in story records"
+    },
+    {
+      "blocked_by": [],
+      "id": "skill-contract-manifests-32-world-records",
+      "ref": "tracker/tickets/skill-contract-manifests-32-world-records.md",
+      "state": "completed",
+      "title": "Adopt contracts in world records"
+    },
+    {
+      "blocked_by": [],
+      "id": "skill-contract-manifests-33-cleanup-records",
+      "ref": "tracker/tickets/skill-contract-manifests-33-cleanup-records.md",
+      "state": "completed",
+      "title": "Adopt contracts in cleanup state and results"
+    },
+    {
+      "blocked_by": [],
+      "id": "skill-contract-manifests-34-pr-results",
+      "ref": "tracker/tickets/skill-contract-manifests-34-pr-results.md",
+      "state": "completed",
+      "title": "Adopt contracts in derived PR results"
+    },
+    {
+      "blocked_by": [],
+      "id": "skill-contract-manifests-35-release-metadata",
+      "ref": "tracker/tickets/skill-contract-manifests-35-release-metadata.md",
+      "state": "completed",
+      "title": "Adopt contracts in release publish metadata"
+    },
+    {
+      "blocked_by": [],
+      "id": "skill-contract-manifests-36-comfy-director",
+      "ref": "tracker/tickets/skill-contract-manifests-36-comfy-director.md",
+      "state": "completed",
+      "title": "Adopt contracts in director recovery records"
+    },
+    {
+      "blocked_by": [],
+      "id": "skill-contract-manifests-37-cloudflare-interchange",
+      "ref": "tracker/tickets/skill-contract-manifests-37-cloudflare-interchange.md",
+      "state": "completed",
+      "title": "Adopt contracts in Cloudflare interchange records"
+    },
+    {
+      "blocked_by": [],
+      "id": "skill-contract-manifests-38-research-records",
+      "ref": "tracker/tickets/skill-contract-manifests-38-research-records.md",
+      "state": "completed",
+      "title": "Adopt contracts in structured research records"
+    },
+    {
+      "blocked_by": [],
+      "id": "skill-contract-manifests-39-godot-session-docs",
+      "ref": "tracker/tickets/skill-contract-manifests-39-godot-session-docs.md",
+      "state": "completed",
+      "title": "Correct Godot session restoration documentation"
+    },
+    {
+      "blocked_by": [],
+      "id": "skill-contract-manifests-40-pixelcore-plan",
+      "ref": "tracker/tickets/skill-contract-manifests-40-pixelcore-plan.md",
+      "state": "unclaimed",
+      "title": "Declare the Pixelcore plan contract"
+    },
+    {
+      "blocked_by": [],
+      "id": "skill-contract-manifests-41-website-module-docs",
+      "ref": "tracker/tickets/skill-contract-manifests-41-website-module-docs.md",
+      "state": "completed",
+      "title": "Define the website module docs.json contract"
+    }
+  ],
+  "validation": {
+    "details": [
+      "Validated the selected record through the normal graph and tracker explorer readers."
+    ],
+    "status": "passed"
+  }
+}

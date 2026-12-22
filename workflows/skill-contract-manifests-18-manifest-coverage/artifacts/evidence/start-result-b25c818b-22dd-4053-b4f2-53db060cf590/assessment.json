@@ -1,0 +1,211 @@
+{
+  "source_commit": "da8ea3c8583a016fc79dc1e3a6f4e9af2ef7dee6",
+  "source_tree": "b9104529be22c77eb41a3d237110ff06a096a02e",
+  "canonical_base_commit": "56c75b20a4b9a92f7325ec6a8267447136a32bd4",
+  "canonical_base_tree": "fbfe2076c85fade1c102efd014d030a125fb1e8b",
+  "full_coverage": false,
+  "coverage": {
+    "source": {
+      "valid": 251,
+      "missing": 1
+    },
+    "base_checkout": {
+      "valid": 45,
+      "missing": 207
+    },
+    "installed": {
+      "valid": 45,
+      "missing": 207
+    }
+  },
+  "distinct_skill_paths": 252,
+  "same_paths_on_all_three_surfaces": true,
+  "base_installed_manifest_mismatches": 0,
+  "historical_source_boundary_rows": 148,
+  "historical_semantic_assessment": "workflows/skill-contract-manifests-18-manifest-coverage/artifacts/evidence/1f4086c6-0a41-4f19-b31f-bb150c531cf8/assessment.json",
+  "note": "Structural success is not exhaustive support. Prior per-skill semantic notes are preserved, not rerun or counted as new owner requests. The website disposition below supersedes the old request.",
+  "owner_requests": {
+    "pixelcore": {
+      "ticket": "tracker/tickets/skill-contract-manifests-40-pixelcore-plan.md",
+      "status": "unclaimed",
+      "disposition": "No plan manifest on any surface. Ticket 40 owns producer, reader and version decisions. No placeholder or implementation."
+    },
+    "website": {
+      "ticket": "tracker/tickets/skill-contract-manifests-41-website-module-docs.md",
+      "closure": "workflows/skill-contract-manifests-41-website-module-docs/events/finish-complete-0022.yaml",
+      "integration": "f384567a19fb4f797914b9c87c7b1a680443f70d",
+      "status": "completed",
+      "disposition": "Canonical docs/website/contracts.json accepts website-module-docs/v1, produces nothing. Module authors write unversioned docs.json. The website schema and reader own validation; page frontmatter and compiled metadata are separate. The installed guidance skill is not a docs.json reader/writer. Source has no website owner manifest and accepts only mise-config/v1 in the skill. Do not backfill or count the site as an installed skill."
+    },
+    "proxmox": {
+      "disposition": "No tracker record among 110 canonical tickets mentions Proxmox. No identified persistence consumer for the helper wrappers. Two proposed native API declarations remain in source only; wrappers, aggregates and task results are not that API definition. Leave persistence undetermined unless an owner supplies consumer evidence."
+    }
+  },
+  "tracker_states": [
+    {
+      "id": "skill-contract-manifests-01-local-definitions",
+      "state": "completed"
+    },
+    {
+      "id": "skill-contract-manifests-02-historical-definitions",
+      "state": "completed"
+    },
+    {
+      "id": "skill-contract-manifests-03-safe-upgrades",
+      "state": "completed"
+    },
+    {
+      "id": "skill-contract-manifests-04-tracker",
+      "state": "completed"
+    },
+    {
+      "id": "skill-contract-manifests-05-result-delivery",
+      "state": "completed"
+    },
+    {
+      "id": "skill-contract-manifests-06-muxer-handoffs",
+      "state": "completed"
+    },
+    {
+      "id": "skill-contract-manifests-07-shared-context",
+      "state": "completed"
+    },
+    {
+      "id": "skill-contract-manifests-08-worktree",
+      "state": "completed"
+    },
+    {
+      "id": "skill-contract-manifests-09-evidence",
+      "state": "completed"
+    },
+    {
+      "id": "skill-contract-manifests-10-authoring",
+      "state": "completed"
+    },
+    {
+      "id": "skill-contract-manifests-11-artifact-sharing",
+      "state": "completed"
+    },
+    {
+      "id": "skill-contract-manifests-12-backlog-grooming",
+      "state": "completed"
+    },
+    {
+      "id": "skill-contract-manifests-13-twg-benchmark",
+      "state": "completed"
+    },
+    {
+      "id": "skill-contract-manifests-14-homeassistant",
+      "state": "completed"
+    },
+    {
+      "id": "skill-contract-manifests-15-plain-language",
+      "state": "completed"
+    },
+    {
+      "id": "skill-contract-manifests-16-web-design-metadata",
+      "state": "completed"
+    },
+    {
+      "id": "skill-contract-manifests-17-report-generation",
+      "state": "completed"
+    },
+    {
+      "id": "skill-contract-manifests-18-manifest-coverage",
+      "state": "claimed"
+    },
+    {
+      "id": "skill-contract-manifests-19-godot-preferences",
+      "state": "completed"
+    },
+    {
+      "id": "skill-contract-manifests-20-godot-session-decision",
+      "state": "completed"
+    },
+    {
+      "id": "skill-contract-manifests-21-campaign-persistence",
+      "state": "completed"
+    },
+    {
+      "id": "skill-contract-manifests-22-review-body-boundary",
+      "state": "completed"
+    },
+    {
+      "id": "skill-contract-manifests-23-domain-records",
+      "state": "completed"
+    },
+    {
+      "id": "skill-contract-manifests-24-learning-records",
+      "state": "completed"
+    },
+    {
+      "id": "skill-contract-manifests-25-triage-records",
+      "state": "completed"
+    },
+    {
+      "id": "skill-contract-manifests-26-canon-records",
+      "state": "completed"
+    },
+    {
+      "id": "skill-contract-manifests-27-character-records",
+      "state": "completed"
+    },
+    {
+      "id": "skill-contract-manifests-28-continuity-records",
+      "state": "completed"
+    },
+    {
+      "id": "skill-contract-manifests-29-faction-records",
+      "state": "completed"
+    },
+    {
+      "id": "skill-contract-manifests-30-narrative-workspace",
+      "state": "completed"
+    },
+    {
+      "id": "skill-contract-manifests-31-story-records",
+      "state": "completed"
+    },
+    {
+      "id": "skill-contract-manifests-32-world-records",
+      "state": "completed"
+    },
+    {
+      "id": "skill-contract-manifests-33-cleanup-records",
+      "state": "completed"
+    },
+    {
+      "id": "skill-contract-manifests-34-pr-results",
+      "state": "completed"
+    },
+    {
+      "id": "skill-contract-manifests-35-release-metadata",
+      "state": "completed"
+    },
+    {
+      "id": "skill-contract-manifests-36-comfy-director",
+      "state": "completed"
+    },
+    {
+      "id": "skill-contract-manifests-37-cloudflare-interchange",
+      "state": "completed"
+    },
+    {
+      "id": "skill-contract-manifests-38-research-records",
+      "state": "completed"
+    },
+    {
+      "id": "skill-contract-manifests-39-godot-session-docs",
+      "state": "completed"
+    },
+    {
+      "id": "skill-contract-manifests-40-pixelcore-plan",
+      "state": "unclaimed"
+    },
+    {
+      "id": "skill-contract-manifests-41-website-module-docs",
+      "state": "completed"
+    }
+  ],
+  "attempt_scope": "Read-only implementation reassessment. No source, owner, deployment or tracker edits."
+}
