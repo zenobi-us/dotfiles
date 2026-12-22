@@ -1,0 +1,13 @@
+mise/conf.d/shells-tern/docs/tern-setup/README.md
+Error: mq::syntax
+
+  × Expected a closing parenthesis `)` but got `.url` delimiter
+   ╭─[:1:52]
+ 1 │ nodes | import "github.com/harehare/okf.mq" | pluck(..link.url)
+   ·                                                    ┬      ──┬─
+   ·                                                    │        ╰── expected `)` here
+   ·                                                    ╰── opened here
+   ╰────
+  help: Expected a closing parenthesis ')'. Check your parentheses for
+        balance.
+
