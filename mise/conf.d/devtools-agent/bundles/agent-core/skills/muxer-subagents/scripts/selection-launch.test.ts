@@ -153,11 +153,12 @@ for (const version of ["19.4.9", "19.7.0"]) test(`OMP ${version} native helpers 
   process.env.FIXTURE_OMP_VERSION = version;
   const result = await spawnAgent({ muxer: "tern", agent: "omp", prompt: "private parent phase", cwd: root, depth: 1, resultSchema: "fixture/v1", selection: { ...selection, workerVersion: version } });
   const child = JSON.parse(await file(join(root, "worker.native")));
+  const parentEffect = JSON.parse(await file(join(root, "worker.effect")));
   expect(child.error).toBeUndefined();
   expect(child.before_agent_start).not.toContainEqual(expect.objectContaining({ message: expect.anything() }));
   expect(child.tool_call).not.toContainEqual(expect.objectContaining({ block: true }));
   expect(child.before_subagent_spawn).not.toContainEqual(expect.objectContaining({ block: true }));
-  expect(JSON.parse(await file(join(root, "worker.effect")))).not.toContainEqual(expect.objectContaining({ block: true }));
+  expect(parentEffect).not.toContainEqual(expect.objectContaining({ block: true }));
   expect((await readCheck(result.runId, "startup"))!.state!.instance).toBe((await readCheck(result.runId, "released"))!.state!.instance);
   expect(await readCheck(result.runId, "changed")).toBeUndefined();
 });
