@@ -1,0 +1,36 @@
++ set -eu
+++ mktemp -d
++ work=/tmp/tmp.3GySaLd4zz
++ trap 'rm -rf "$work"' EXIT
++ cd /tmp/tmp.3GySaLd4zz
++ printf '%s\n' '{"size":[32,32],"shapes":[{"id":"tile","box":[0.25,0.5,0.5,0.25],"tone":"#445566"}]}'
++ node /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-40-pixelcore-plan/mise/conf.d/devtools-agent/bundles/creator/skills/pixelcore/scripts/refkit.mjs plan --brief brief.json --out plan.json
+plan: 32x32 · planes play 36-52, bg1 20-60, bg2 20-60, bg3 20-60, sky 20-60 · 1 shapes · 1 ramps, 5 colours
+light: key from 120 deg, elevation 45 · haze 20-60 % · 0 lamp(s) · 0 mirror(s) · 0 thing(s) that would move
+PLAN: the sky and the play plane hold 100 % of the first view (85 % at most): the planes behind the play plane show 0 %, too little to read as depth; let them show more (ref.mjs primitives 4)
+PLAN: no shape on a plane in front of the play plane: a near plane of 10 % to 20 % of the frame, in two or three tones with a broken edge, frames a view (a shape on plane "fore"; ref.mjs primitives 4)
+wrote plan.json
+(node:2303584) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-40-pixelcore-plan/mise/conf.d/devtools-agent/bundles/creator/skills/pixelcore/assets/engine/paint/form-material.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-40-pixelcore-plan/mise/conf.d/devtools-agent/bundles/creator/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
++ node /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-40-pixelcore-plan/mise/conf.d/devtools-agent/bundles/creator/skills/pixelcore/scripts/refkit.mjs plan-check plan.json
+PLAN: the sky and the play plane hold 100 % of the first view (85 % at most): the planes behind the play plane show 0 %, too little to read as depth; let them show more (ref.mjs primitives 4)
+PLAN: no shape on a plane in front of the play plane: a near plane of 10 % to 20 % of the frame, in two or three tones with a broken edge, frames a view (a shape on plane "fore"; ref.mjs primitives 4)
+plan-check: nothing missing, nothing contradictory
+(node:2303597) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-40-pixelcore-plan/mise/conf.d/devtools-agent/bundles/creator/skills/pixelcore/assets/engine/paint/form-material.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-40-pixelcore-plan/mise/conf.d/devtools-agent/bundles/creator/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
++ cp plan.json original.json
++ /home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts validate --skill /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-40-pixelcore-plan/mise/conf.d/devtools-agent/bundles/creator/skills/pixelcore
++ cmp original.json plan.json
++ /home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts resolve --skill /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-40-pixelcore-plan/mise/conf.d/devtools-agent/bundles/creator/skills/pixelcore --contract pixelcore-plan/v1
++ cmp original.json plan.json
++ node --input-type=module - /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-40-pixelcore-plan/mise/conf.d/devtools-agent/bundles/creator/skills/pixelcore
+v1 loaded; validator rejected 0, 2, "1" and absent version; direct construction did not check version.
+(node:2303713) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-40-pixelcore-plan/mise/conf.d/devtools-agent/bundles/creator/skills/pixelcore/assets/engine/world/blockout.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-40-pixelcore-plan/mise/conf.d/devtools-agent/bundles/creator/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+++ rm -rf /tmp/tmp.3GySaLd4zz
