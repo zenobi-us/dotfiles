@@ -82,6 +82,26 @@ test("migration repairs nested live links and later ignores unrelated tracker ed
   await expect(checkMigration(f, plan.id)).rejects.toThrow("immutable after snapshot");
 }, timeout);
 
+test("migration recheck accepts committed successors only with the original snapshot proof", async () => {
+  const f = await fixture();
+  const plan = await planMigration(f, { kind: "spec-ticket", id: "launch-spec" });
+  await applyMigration(f, plan, true);
+  execFileSync("git", ["-C", f.repository, "add", "."]);
+  execFileSync("git", ["-C", f.repository, "-c", "user.name=Migration Test", "-c", "user.email=migration@example.invalid", "commit", "-qm", "Record original migration"]);
+  const event = path.join(f.repository, "workflows/migration-" + plan.id, "events/000002-migration.json");
+  const originalEvent = await fs.readFile(event, "utf8");
+  await markdown(f.child, (await markdown(f.child)) + "\nReviewed successor content.\n");
+  await expect(checkMigration(f, plan.id)).rejects.toThrow("commit the reviewed successor");
+  execFileSync("git", ["-C", f.repository, "add", "."]);
+  execFileSync("git", ["-C", f.repository, "-c", "user.name=Migration Test", "-c", "user.email=migration@example.invalid", "commit", "-qm", "Record reviewed successor"]);
+  expect(await checkMigration(f, plan.id)).toMatchObject({ evolvedRecords: ["records/issues/TASK-1.md"], validation: { status: "passed" } });
+  expect(await fs.readFile(event, "utf8")).toBe(originalEvent);
+  await markdown(path.join(f.initiative, "index.md"), "---\nschemaVersion: tracker-initiative/v2\nid: launch-spec\ntitle: Invalid successor\n---\n## Tickets\n");
+  execFileSync("git", ["-C", f.repository, "add", "."]);
+  execFileSync("git", ["-C", f.repository, "-c", "user.name=Migration Test", "-c", "user.email=migration@example.invalid", "commit", "-qm", "Record invalid successor"]);
+  await expect(checkMigration(f, plan.id)).rejects.toThrow();
+}, timeout);
+
 test("owning upgrade accepts a legacy initiative with specification and ADR references", async () => {
   const f = await fixture();
   const index = path.join(f.initiative, "index.md");

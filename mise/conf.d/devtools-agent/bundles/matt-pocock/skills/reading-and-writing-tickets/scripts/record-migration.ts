@@ -645,9 +645,32 @@ async function checkContents(options: Options, plan: MigrationPlan, strictInputs
   const documents = await discover(env);
   const expectedPaths = new Set(plan.inputs.map((input) => plan.changes.find((entry) => entry.oldPath === input.path)?.newPath ?? input.path));
   if (strictInputs && (documents.length !== expectedPaths.size || documents.some((document) => !expectedPaths.has(document.path)))) throw new Error("Tracker collection membership changed since the approved migration");
+  const evolvedRecords: string[] = [];
   for (const entry of plan.changes) {
     const document = documents.find((item) => item.path === entry.newPath);
-    if (!document || hash(document.text) !== entry.afterHash) throw new Error("Migrated content differs from its immutable after snapshot");
+    if (!document) throw new Error("Migrated content differs from its immutable after snapshot");
+    if (hash(document.text) !== entry.afterHash) {
+      if (strictInputs) throw new Error("Migrated content differs from its immutable after snapshot");
+      const gitRoot = git(entry.newRoot, ["rev-parse", "--show-toplevel"]);
+      if (!gitRoot) throw new Error("Migrated content differs from its immutable after snapshot");
+      const relative = path.relative(realpathSync(gitRoot), realpathSync(entry.newPath)).split(path.sep).join("/");
+      const snapshot = path.relative(realpathSync(gitRoot), realpathSync(path.join(requiredPath(plan.routes.workflow), "artifacts/snapshots/migration-plan.json"))).split(path.sep).join("/");
+      const head = spawnSync("git", ["-C", entry.newRoot, "show", `HEAD:${relative}`], { encoding: "utf8" });
+      if (head.status !== 0 || hash(head.stdout) !== hash(document.text)) throw new Error("Migrated content differs from its immutable after snapshot; commit the reviewed successor first");
+      const commits = git(entry.newRoot, ["log", "--format=%H", "--follow", "--", path.relative(entry.newRoot, entry.newPath)])?.split("\n") ?? [];
+      let originalCommitted = false;
+      for (const commit of commits) {
+        const original = spawnSync("git", ["-C", entry.newRoot, "show", `${commit}:${relative}`], { encoding: "utf8" });
+        if (original.status !== 0 || hash(original.stdout) !== entry.afterHash) continue;
+        const recorded = spawnSync("git", ["-C", entry.newRoot, "show", `${commit}:${snapshot}`], { encoding: "utf8" });
+        if (recorded.status === 0 && recorded.stdout === JSON.stringify(plan, null, 2) + "\n") {
+          originalCommitted = true;
+          break;
+        }
+      }
+      if (!originalCommitted) throw new Error("Migrated content differs from its immutable after snapshot; original committed migration proof is missing");
+      evolvedRecords.push(entry.newRef);
+    }
     if (entry.oldPath !== entry.newPath && await exists(entry.oldPath)) throw new Error("Moved legacy source still exists");
   }
   if (strictInputs) {
@@ -658,8 +681,11 @@ async function checkContents(options: Options, plan: MigrationPlan, strictInputs
     }
   }
   const kind = plan.selector.kind === "ticket" ? "ticket" : "initiative";
+  const selected = documents.find(document => document.path === plan.changes[0]!.newPath)!;
+  const target = await resolveContextRecord(env.context, { kind, id: plan.selector.id });
+  await recordResult(env, kind, selected.fields, target, selected.path);
   const checked = await checkRecord(options, kind, plan.selector.id);
-  return { initiatives: checked.initiatives, tickets: checked.tickets, contentVerified: true, membershipVerified: true, dependencyGraph: checked.graph, graphScope: checked.graphScope, normalTrackerDiscovery: checked.normalTrackerDiscovery, discovery: "Normal shared-context collections, markdownGraph and tracker explorer" };
+  return { initiatives: checked.initiatives, tickets: checked.tickets, contentVerified: true, membershipVerified: true, evolvedRecords, dependencyGraph: checked.graph, graphScope: checked.graphScope, normalTrackerDiscovery: checked.normalTrackerDiscovery, discovery: "Normal shared-context collections, markdownGraph and tracker explorer" };
 }
 async function publicationStatus(plan: MigrationPlan, directory: string): Promise<{ root: string; status: string; required: string }[]> {
   const roots = [...new Set([...plan.changes.flatMap((entry) => [entry.oldRoot, entry.newRoot]), plan.routes.workflow.root!])];
