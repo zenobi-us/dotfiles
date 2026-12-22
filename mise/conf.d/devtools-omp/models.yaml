@@ -55,6 +55,44 @@ providers:
     apiKey: "!jq -r .api_key $HOME/Applications/Strata/strata-iq3_xxs.json"
     discovery:
       type: llama.cpp
+  herbert:
+    baseUrl: http://127.0.0.1:8000/v1
+    api: openai-completions
+    auth: none
+    models:
+      - id: google/gemma-4-E2B-it-qat-q4_0-unquantized
+        name: Gemma 4 E2B (Herbert CPU Q4)
+        reasoning: false
+        input: [text]
+        contextWindow: 65536
+        maxTokens: 4096
+        cost: {input: 0, output: 0, cacheRead: 0, cacheWrite: 0}
+        compat:
+          supportsStore: false
+          supportsDeveloperRole: false
+          supportsReasoningEffort: false
+          maxTokensField: max_tokens
+      - id: Qwen/Qwen3.5-0.8B
+        name: Qwen3.5 0.8B (Herbert CPU Q4)
+        reasoning: false
+        input: [text]
+        contextWindow: 65536
+        maxTokens: 4096
+        cost: {input: 0, output: 0, cacheRead: 0, cacheWrite: 0}
+        compat:
+          supportsStore: false
+          supportsDeveloperRole: false
+          supportsReasoningEffort: false
+          maxTokensField: max_tokens
+          extraBody:
+            chat_template_kwargs:
+              enable_thinking: false
+      - id: google/embeddinggemma-2
+        name: EmbeddingGemma 2 (Herbert CPU)
+        api: openai-embeddings
+        kind: embedding
+        input: [text]
+        cost: {input: 0, output: 0, cacheRead: 0, cacheWrite: 0}
   sensenova:
     baseUrl: http://127.0.0.1:8081/v1
     api: openai-completions
