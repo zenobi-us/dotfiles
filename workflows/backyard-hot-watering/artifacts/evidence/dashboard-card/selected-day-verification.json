@@ -1,0 +1,226 @@
+{
+  "gate_regressions": [
+    {
+      "name": "below_24",
+      "reason": "below_24",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "name": "at_24_dry",
+      "reason": "dry",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "name": "below_28_rain_at_2",
+      "reason": "forecast_rain",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "name": "at_28_rain_2",
+      "reason": "dry",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "name": "below_32_rain_at_5",
+      "reason": "forecast_rain",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "name": "at_32_heavy_rain",
+      "reason": "heat_override",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "name": "at_32_missing_rain",
+      "reason": "heat_override",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "name": "hotter_heavy_rain",
+      "reason": "heat_override",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "name": "below_32_low_probability",
+      "reason": "dry",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "name": "below_32_at_probability_threshold",
+      "reason": "forecast_rain",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "name": "24_observed_at_limit",
+      "reason": "observed_rain",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "name": "28_observed_at_limit",
+      "reason": "observed_rain",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "name": "below_32_missing_observation",
+      "reason": "observation_missing",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "name": "below_32_stale_observation",
+      "reason": "observation_stale",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "name": "below_32_observation_at_age_limit",
+      "reason": "dry",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "name": "below_32_future_observation",
+      "reason": "observation_stale",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "name": "below_32_missing_probability",
+      "reason": "rain_forecast_invalid",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "name": "below_32_missing_rain",
+      "reason": "rain_forecast_invalid",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "name": "below_32_invalid_probability",
+      "reason": "rain_forecast_invalid",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "name": "below_32_negative_rain",
+      "reason": "rain_forecast_invalid",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "name": "32_stale_forecast",
+      "reason": "forecast_stale",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "name": "32_forecast_at_age_limit",
+      "reason": "heat_override",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "name": "32_future_forecast",
+      "reason": "forecast_stale",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "name": "missing_temperature",
+      "reason": "forecast_missing",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "name": "unavailable_temperature",
+      "reason": "forecast_missing",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    }
+  ],
+  "future_outlooks": [
+    "below_24",
+    "observation_pending",
+    "forecast_rain",
+    "observation_pending",
+    "forecast_rain",
+    "heat_override",
+    "forecast_missing"
+  ],
+  "card_fixtures": [
+    {
+      "name": "future_rain_pending",
+      "passed": true
+    },
+    {
+      "name": "future_heat_override",
+      "passed": true
+    },
+    {
+      "name": "future_forecast_rain",
+      "passed": true
+    },
+    {
+      "name": "future_below_24",
+      "passed": true
+    },
+    {
+      "name": "missing_future_forecast",
+      "passed": true
+    },
+    {
+      "name": "stale_outlooks",
+      "passed": true
+    },
+    {
+      "name": "regular_plus_conditional",
+      "passed": true
+    },
+    {
+      "name": "duplicate_conditionals",
+      "passed": true
+    }
+  ],
+  "largest_outlook_payload": 230,
+  "core_config_valid": true,
+  "normal_watering_path_unchanged": true,
+  "station_unchanged": true
+}

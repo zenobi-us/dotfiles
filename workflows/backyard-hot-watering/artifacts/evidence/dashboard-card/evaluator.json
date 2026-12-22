@@ -73,7 +73,7 @@
           "preview": "{{ {\"d\":now().date().isoformat(),\"at\":as_timestamp(now())|int,\"r\":reason,\"h\":maximum>=32,\"t\":forecast_today.get(\"temperature\"),\"p\":forecast_today.get(\"precipitation_probability\"),\"lo\":forecast_rows[0][2],\"hi\":forecast_today.get(\"precipitation\"),\"o\":observed_rain|float(none),\"ot\":as_timestamp(observation_time,none),\"i\":as_timestamp(forecast_issue,none)}|to_json|replace(\" \",\"\") }}",
           "forecast": "{{ {\"d\":now().date().isoformat(),\"i\":as_timestamp(forecast_issue,none),\"f\":forecast_rows}|to_json|replace(\" \",\"\") }}",
           "schedule": "{{ {\"d\":now().date().isoformat(),\"at\":as_timestamp(now())|int,\"e\":schedule_rows}|to_json|replace(\" \",\"\") }}",
-          "outlooks": "{{ {\"d\":now().date().isoformat(),\"i\":as_timestamp(forecast_issue,none),\"r\":day_outlooks}|to_json|replace(\" \",\"\") }}"
+          "outlooks": "{{ {\"d\":now().date().isoformat(),\"at\":as_timestamp(now())|int,\"i\":as_timestamp(forecast_issue,none),\"r\":day_outlooks}|to_json|replace(\" \",\"\") }}"
         }
       }
     },
