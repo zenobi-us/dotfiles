@@ -1,0 +1,27 @@
+[
+  {
+    "argv": [
+      "bash",
+      "-euo",
+      "pipefail",
+      "-c",
+      "export S=\"$PWD/$1\" C=\"$2\"; mise exec -- mq --allow-http-import -I markdown -F text 'import \"github.com/harehare/okf.mq\" | .code(\"sh\").value' \"$S/references/plan-v1.md\" | bash -ex",
+      "check-plan",
+      "mise/conf.d/devtools-agent/bundles/creator/skills/pixelcore",
+      "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts"
+    ]
+  },
+  {
+    "argv": [
+      "jq",
+      "-sen",
+      "--slurpfile",
+      "plugin",
+      "mise/conf.d/devtools-agent/bundles/creator/.claude-plugin/plugin.json",
+      "--slurpfile",
+      "market",
+      "mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json",
+      "($plugin[0].name == \"creator\") and ($plugin[0].version == \"0.1.19\") and ([$market[0].plugins[] | select(.name == \"creator\") | .version] == [$plugin[0].version])"
+    ]
+  }
+]

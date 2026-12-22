@@ -1,0 +1,9 @@
+plan: 32x32 · planes play 36-52, bg1 20-60, bg2 20-60, bg3 20-60, sky 20-60 · 1 shapes · 1 ramps, 5 colours
+light: key from 120 deg, elevation 45 · haze 20-60 % · 0 lamp(s) · 0 mirror(s) · 0 thing(s) that would move
+PLAN: the sky and the play plane hold 100 % of the first view (85 % at most): the planes behind the play plane show 0 %, too little to read as depth; let them show more (ref.mjs primitives 4)
+PLAN: no shape on a plane in front of the play plane: a near plane of 10 % to 20 % of the frame, in two or three tones with a broken edge, frames a view (a shape on plane "fore"; ref.mjs primitives 4)
+wrote plan.json
+PLAN: the sky and the play plane hold 100 % of the first view (85 % at most): the planes behind the play plane show 0 %, too little to read as depth; let them show more (ref.mjs primitives 4)
+PLAN: no shape on a plane in front of the play plane: a near plane of 10 % to 20 % of the frame, in two or three tones with a broken edge, frames a view (a shape on plane "fore"; ref.mjs primitives 4)
+plan-check: nothing missing, nothing contradictory
+v1 loaded; validator rejected 0, 2, "1" and absent version; direct construction did not check version.
