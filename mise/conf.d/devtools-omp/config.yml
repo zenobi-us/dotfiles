@@ -35,10 +35,20 @@ tui:
   reactions: false
 display:
   shimmer: kitt
-  showTokenUsage: true
   cacheMissMarker: true
   subagentLivePreview: true
   pinnedAgents: collapsed
+  usage:
+    items:
+      - turn.time
+      - turn.tokens
+      - turn.cost
+      - request.stamp
+      - request.input
+      - request.output
+      - request.cache
+      - request.ttft
+      - request.rate
 recap:
   enabled: false
 dev:
@@ -47,7 +57,7 @@ composer:
   shape: claude
   tokenRate: true
 git:
-  enabled: false
+  enabled: true
 skills:
   customDirectories:
     - ~/.omp/agent/bundles/agent-core/skills
@@ -73,9 +83,14 @@ skills:
 codexResets:
   autoRedeem5h: no
   autoRedeemWeekly: no
-hideThinkingBlock: false
+hideThinkingBlock: true
 update:
   auto: false
 extensionRenderers:
   assistantText: true
   transcriptPresenters: true
+startup:
+  showSplash: true
+stt:
+  enabled: true
+  submitTrigger: say-submit
