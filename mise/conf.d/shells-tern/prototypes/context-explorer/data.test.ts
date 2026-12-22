@@ -114,10 +114,10 @@ test("SQL records stay synchronized across edits, deletion, concurrent readers a
     });
     expect(initial.context!.routeSource).toContain(".context-routes.toml");
     expect(initial.records!.find(record => record.id === "navigation")).toMatchObject({
-      members: [task], status: "", blockedBy: [{ id: "move", key: task }], blocks: [],
+      members: [task], status: "todo", blockedBy: [{ id: "move", key: task }], blocks: [],
     });
     expect(initial.records!.find(record => record.id === "foundation")).toMatchObject({
-      status: "", blockedBy: [{ id: "bootstrap", key: bootstrap }, { id: "ship", key: ship }],
+      status: "in-progress", blockedBy: [{ id: "bootstrap", key: bootstrap }, { id: "ship", key: ship }],
     });
     expect(initial.records!.find(record => record.id === "move")!.status).toBe("unclaimed");
     expect(initial.records!.find(record => record.id === "move")).toMatchObject({ parent: "navigation", sequence: 2, relationships: [] });
@@ -153,6 +153,11 @@ test("SQL records stay synchronized across edits, deletion, concurrent readers a
       return JSON.parse(out) as Message;
     }));
     for (const snapshot of snapshots) expect(snapshot.records).toEqual(initial.records);
+    for (const status of ["claimed", "implemented", "merged"]) {
+      await write("tracker/tickets/move.md", `---\nschemaVersion: tracker-ticket/v2\nid: move\ntitle: Move context\nwork_status: ${status}\nblocked_by: [bootstrap]\nparent: navigation\nsequence: 2\n---\n`);
+      const progressing = await next(message => message.records?.some(record => record.id === "move" && record.status === status) === true);
+      expect(progressing.records!.find(record => record.id === "navigation")!.status).toBe("in-progress");
+    }
     await write("tracker/tickets/move.md", "---\nschemaVersion: tracker-ticket/v2\nid: move\ntitle: Context moved\nwork_status: completed\nblocked_by: []\nparent: navigation\n---\n");
     const updated = await next(message => message.records?.some(record => record.id === "move" && record.title === "Context moved") === true);
     expect(updated.records!.find(record => record.id === "move")!.status).toBe("completed");
@@ -160,7 +165,7 @@ test("SQL records stay synchronized across edits, deletion, concurrent readers a
     expect(updated.records!.find(record => record.id === "bootstrap")!.blocks).toEqual([{ id: "foundation", key: foundation }]);
     expect(updated.records!.find(record => record.id === "move")!.blockedBy).toEqual([]);
     expect(updated.records!.find(record => record.id === "navigation")).toMatchObject({
-      status: "", blockedBy: [{ id: "move", key: task }],
+      status: "completed", blockedBy: [{ id: "move", key: task }],
     });
     expect(updated.records!.find(record => record.id === "move")!.blocks).toEqual([{ id: "ship", key: ship }, { id: "navigation", key: initiative }]);
     expect(await Bun.file(initiative).text()).toBe("---\nschemaVersion: tracker-initiative/v2\nid: navigation\ntitle: Context navigation\n---\n\n# Context navigation\n");
@@ -187,7 +192,7 @@ test("SQL records stay synchronized across edits, deletion, concurrent readers a
     await unlink(task);
     const missing = await next(message => message.records?.find(record => record.id === "ship")?.blockedBy[0]?.issue === "missing");
     expect(missing.records!.find(record => record.id === "ship")!.blockedBy).toEqual([{ id: "move", issue: "missing" }]);
-    expect(missing.records!.find(record => record.id === "navigation")).toMatchObject({ members: [], blockedBy: [] });
+    expect(missing.records!.find(record => record.id === "navigation")).toMatchObject({ status: "todo", members: [], blockedBy: [] });
     await Promise.all([idea, initiative, foundation, bootstrap, ship, research, adr, overview, readme].map(path => unlink(path)));
     const empty = await next(message => message.records?.length === 0);
     expect(empty.records).toEqual([]);

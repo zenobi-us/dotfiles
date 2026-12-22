@@ -128,6 +128,11 @@ local function has(record: Record, field: string): boolean
 	return false
 end
 
+local terminal: { [string]: boolean } = {
+	completed = true, done = true, closed = true, archived = true,
+	cancelled = true, canceled = true, rejected = true, superseded = true,
+}
+
 local function matches(record: Record, query: Query, parent: string?): boolean
 	if query.restricted and not query.kinds[record.kind] then return false end
 	for _, clause in query.clauses do
@@ -136,7 +141,10 @@ local function matches(record: Record, query: Query, parent: string?): boolean
 			local text = parent or record.parent
 			if not text or text == "" or not fuzzy(text, value) then return false end
 		elseif field == "status" then
-			if record.status == "" or (value ~= "" and string.lower(record.status) ~= value) then return false end
+			local status = string.lower(record.status)
+			if value == "open" then
+				if terminal[status] then return false end
+			elseif status == "" or (value ~= "" and status ~= value) then return false end
 		elseif field == "blocked-by" then
 			if not includes(record.blockedBy, value) then return false end
 		elseif field == "blocks" then

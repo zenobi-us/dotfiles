@@ -104,6 +104,20 @@ check(task, "move status:unclaimed sequence:1 blocked-by:bootstrap has:parent", 
 check(task, 'parent:"Context navigation" status:unclaimed title:"Move context"', true, "navigation Context navigation")
 check(idea, 'idea: related:"Context navigation" status:open title:"Portable context 😀"', true)
 check(idea, '😀 status:open', true)
+check(task, "status: open", true)
+check(initiative, "initiative: status: open", true)
+for _, status in { "todo", "in-progress", "unclaimed", "claimed", "implemented", "merged", "" } do
+	local record = table.clone(initiative)
+	record.status = status
+	check(record, "initiative: status: open", true)
+end
+for _, status in { "completed", "done", "closed", "archived", "cancelled", "canceled", "rejected", "superseded", "COMPLETED" } do
+	local record = table.clone(initiative)
+	record.status = status
+	check(record, "initiative: status: open", false)
+	check(record, "status: " .. status, true)
+	check(record, "", true)
+end
 local parsed = filter.parse('😀 status:open parent:"Context navigation"')
 assert(parsed.matcher == "😀" and #parsed.clauses == 2 and parsed.parent)
 assert(parsed.prefixes[1].from == 5 and parsed.prefixes[1].to == 12)

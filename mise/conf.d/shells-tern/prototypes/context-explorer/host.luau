@@ -270,7 +270,7 @@ local explorer: BlockDef<State> = {
 	font = "sans",
 	features = { "edit" :: "edit" },
 	init = function(cx, _args, _saved): State
-		local state: State = { pane = cx.pane, closed = {}, selected = "", query = "", cursor = 0, searching = true, drawerTab = "detail", fullscreen = false, metadataOpen = false, cols = cx.cols, rows = cx.rows, extent = 0.5, records = {}, byKey = {}, loading = true, nextAction = nextAction.new() }
+		local state: State = { pane = cx.pane, closed = {}, selected = "", query = "status: open ", cursor = 13, searching = true, drawerTab = "detail", fullscreen = false, metadataOpen = false, cols = cx.cols, rows = cx.rows, extent = 0.5, records = {}, byKey = {}, loading = true, nextAction = nextAction.new() }
 		startData(state, cx)
 		return state
 	end,
@@ -444,7 +444,7 @@ local explorer: BlockDef<State> = {
 				role = "context.filter", decor = decor,
 				text = state.query,
 				cursor = utf16Length(string.sub(state.query, 1, state.cursor)),
-				placeholder = "Filter records…  task: status:unclaimed parent:matcher",
+				placeholder = "Filter records…  initiative: status: open",
 				aria = "Filter records by type, status, parent, dependencies, ID, title, relationships, or sequence",
 				icon = "search", variant = "field", clear = true,
 				keys = { "/" },

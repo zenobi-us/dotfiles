@@ -216,6 +216,17 @@ async function indexAndRead(source: Catalog): Promise<Snapshot> {
       record.blocks.push({ id: parent.id, key: parent.key });
     }
   }
+  const byKey = new Map(records.map(record => [record.key, record]));
+  for (const record of records) if (record.kind === "INIT" && record.status === "") {
+    let completed = 0;
+    let started = false;
+    for (const key of record.members) {
+      const status = byKey.get(key)!.status;
+      if (status === "completed") completed++;
+      if (status !== "" && status !== "unclaimed") started = true;
+    }
+    record.status = record.members.length > 0 && completed === record.members.length ? "completed" : started ? "in-progress" : "todo";
+  }
   return { database: source.database, slug: source.slug, context: source.context, records, warnings: source.warnings };
 }
 
