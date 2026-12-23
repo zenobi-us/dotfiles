@@ -176,7 +176,7 @@
       "passed": true
     }
   ],
-  "future_outlooks": [
+  "future_cases": [
     "below_24",
     "observation_pending",
     "forecast_rain",
@@ -187,23 +187,23 @@
   ],
   "card_fixtures": [
     {
-      "name": "future_rain_pending",
+      "name": "future_pending",
       "passed": true
     },
     {
-      "name": "future_heat_override",
+      "name": "future_heat",
       "passed": true
     },
     {
-      "name": "future_forecast_rain",
+      "name": "future_rain",
       "passed": true
     },
     {
-      "name": "future_below_24",
+      "name": "future_cool",
       "passed": true
     },
     {
-      "name": "missing_future_forecast",
+      "name": "future_missing",
       "passed": true
     },
     {
@@ -211,16 +211,16 @@
       "passed": true
     },
     {
-      "name": "regular_plus_conditional",
+      "name": "regular_plus_hot",
       "passed": true
     },
     {
-      "name": "duplicate_conditionals",
+      "name": "duplicate_hot",
       "passed": true
     }
   ],
-  "largest_outlook_payload": 230,
-  "core_config_valid": true,
+  "configuration_valid": true,
   "normal_watering_path_unchanged": true,
-  "station_unchanged": true
+  "station_unchanged": true,
+  "largest_outlook_payload": 230
 }
