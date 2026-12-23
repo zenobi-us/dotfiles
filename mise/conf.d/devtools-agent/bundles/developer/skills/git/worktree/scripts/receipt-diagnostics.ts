@@ -50,7 +50,10 @@ export function receiptParentIssues(receipt: Fields, parent?: Fields): ReceiptIs
     return issues;
   }
   if (["source_commit", "source_tree", "source_branch"].some(key => receipt[key] !== parent[key])) issues.push({ code: "completion_source_mismatch", severity: strict ? "error" : "warning", message: "The phase completion source commit, tree or branch differs from its child result." });
-  if (receipt.status !== parent.status) issues.push({ code: "completion_status_mismatch", severity: strict ? "error" : "warning", message: "The phase completion status differs from its child result." });
+  const rejectedResult = receipt.schemaVersion === "worktree-receipt/v4" && receipt.result_missing === true
+    && ["failed", "blocked"].includes(String(receipt.status))
+    && ["implementation", "review", "fix"].includes(String(phase));
+  if (receipt.status !== parent.status && !rejectedResult) issues.push({ code: "completion_status_mismatch", severity: strict ? "error" : "warning", message: "The phase completion status differs from its child result." });
   return issues;
 }
 

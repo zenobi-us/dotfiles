@@ -30,6 +30,47 @@ test("requires existing workflow parents and causal timestamps", () => {
   expect(receiptParentIssues(complete, { ...child, status: "blocked" })).toEqual([expect.objectContaining({ code: "completion_status_mismatch", severity: "error" })]);
 });
 
+test.each(["failed", "blocked"])("v4 can record a %s rejection of an unusable child", status => {
+  const result = { ...child, schema: undefined, schemaVersion: "worktree-receipt/v4", attempt: 1 };
+  const rejection = { ...complete, schema: undefined, schemaVersion: "worktree-receipt/v4", status, attempt: 1, result_missing: true };
+  expect(receiptParentIssues(rejection, result)).toEqual([]);
+  for (const patch of [
+    { result_missing: undefined }, { result_missing: false }, { result_missing: "true" },
+    { schemaVersion: "worktree-receipt/v3" },
+    { schema: "worktree-receipt/v2", schemaVersion: undefined },
+  ]) {
+    expect(receiptParentIssues({ ...rejection, ...patch }, result)).toEqual(
+      expect.arrayContaining([expect.objectContaining({ code: "completion_status_mismatch", severity: "error" })]),
+    );
+  }
+  for (const key of ["source_commit", "source_tree", "source_branch"]) {
+    expect(receiptParentIssues({ ...rejection, [key]: "c".repeat(40) }, result)).toEqual(
+      expect.arrayContaining([expect.objectContaining({ code: "completion_source_mismatch", severity: "error" })]),
+    );
+  }
+  expect(receiptParentIssues({ ...rejection, attempt: 2 }, result)).toEqual(
+    expect.arrayContaining([expect.objectContaining({ code: "parent_attempt_mismatch", severity: "error" })]),
+  );
+});
+
+test("an unusable-result flag cannot promote a failed or blocked child to success", () => {
+  const result = { ...child, schema: undefined, schemaVersion: "worktree-receipt/v4" };
+  const completion = { ...complete, schema: undefined, schemaVersion: "worktree-receipt/v4", result_missing: true };
+  for (const status of ["failed", "blocked"]) {
+    expect(receiptParentIssues(completion, { ...result, status })).toEqual(
+      expect.arrayContaining([expect.objectContaining({ code: "completion_status_mismatch", severity: "error" })]),
+    );
+  }
+});
+
+test.each(["submit", "finish"])("unusable-result rejection cannot override %s publication outcomes", phase => {
+  const result = { ...child, schema: undefined, schemaVersion: "worktree-receipt/v4", phase, run_id: "worker-run" };
+  const rejection = { ...complete, schema: undefined, schemaVersion: "worktree-receipt/v4", phase, status: "failed", result_missing: true };
+  expect(receiptParentIssues(rejection, result)).toEqual(
+    expect.arrayContaining([expect.objectContaining({ code: "completion_status_mismatch", severity: "error" })]),
+  );
+});
+
 test("binds child results to the matching ticket and launch phase", () => {
   const start = { ...child, receipt_id: child.parent_receipt, event: "phase-start", ticket_ref: "tracker/tickets/T-1.md" };
   const result = { ...child, ticket_ref: start.ticket_ref };
