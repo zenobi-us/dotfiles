@@ -24,6 +24,25 @@ providers:
         reasoning: false
         input: [text]
         cost: {input: 0, output: 0, cacheRead: 0, cacheWrite: 0}
+  unsloth-lan:
+    baseUrl: http://192.168.1.102:8888/v1
+    api: openai-completions
+    auth: none
+    discovery:
+      type: openai-models-list
+    models:
+      - id: unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF
+        name: NemoChonk Nano 95B A7B Preview (Unsloth LAN UD-Q8_K_XL)
+        contextWindow: 220000
+        maxTokens: 8192
+        reasoning: true
+        input: [text, image]
+        cost: {input: 0, output: 0, cacheRead: 0, cacheWrite: 0}
+        compat:
+          supportsStore: false
+          supportsDeveloperRole: false
+          supportsReasoningEffort: false
+          maxTokensField: max_tokens
   strata:
     baseUrl: http://127.0.0.1:47831/v1
     api: openai-completions
