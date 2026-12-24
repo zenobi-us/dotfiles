@@ -43,7 +43,7 @@ This request covers contextual actions on Markdown selections and blocks. Custom
 
 ## Submission
 
-Upstream submission pending.
+Submitted on 2026-12-24: https://github.com/stencil-hq/tern/issues/714
 
 ## Tickets
 

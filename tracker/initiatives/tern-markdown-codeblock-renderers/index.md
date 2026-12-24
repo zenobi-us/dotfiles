@@ -47,7 +47,7 @@ This request extends that infrastructure through a supported plugin API and adds
 
 ## Submission
 
-Upstream submission pending.
+Submitted on 2026-12-24: https://github.com/stencil-hq/tern/issues/715
 
 ## Tickets
 
