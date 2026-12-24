@@ -1,4 +1,21 @@
 providers:
+  fermion:
+    baseUrl: http://127.0.0.1:8000/v1
+    api: openai-completions
+    auth: none
+    models:
+      - id: neutrino-2
+        name: Neutrino-2 (Fermion)
+        reasoning: true
+        input: [text]
+        contextWindow: 131072
+        maxTokens: 16384
+        cost: {input: 0, output: 0, cacheRead: 0, cacheWrite: 0}
+        compat:
+          supportsStore: false
+          supportsDeveloperRole: false
+          supportsReasoningEffort: true
+          maxTokensField: max_tokens
   unsloth:
     baseUrl: http://127.0.0.1:8888/v1
     api: openai-completions
