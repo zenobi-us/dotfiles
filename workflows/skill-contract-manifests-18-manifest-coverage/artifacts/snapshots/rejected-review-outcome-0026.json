@@ -1,0 +1,69 @@
+{
+  "status": "blocked",
+  "failure_reason": "Frozen source became dirty at mise/conf.d/shells-tern/config/settings.json. HEAD and tree remain exact. Preserve the unrelated change; no usable overall review verdict.",
+  "dirty_paths": ["mise/conf.d/shells-tern/config/settings.json"],
+  "review_base_commit": "fbf2485ac759c0639b74bc84deb36048e68fb7d9",
+  "changed_scope": ["mise/conf.d/devtools-agent/bundles"],
+  "affected_contracts": ["skill-contract-manifest/v1", "maintained-skill contract production and acceptance", "authoritative definition discovery", "pixelcore-plan/v1"],
+  "integration_checks": [
+    {"argv": ["/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts", "validate", "--skill", "mise/conf.d/devtools-agent/bundles/creator/skills/pixelcore"]},
+    {"argv": ["/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts", "validate", "--skill", "mise/conf.d/devtools-agent/bundles/agent-core/skills/shared-context"]},
+    {"argv": ["/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts", "resolve", "--skill", "mise/conf.d/devtools-agent/bundles/agent-core/skills/shared-context", "--contract", "shared-context-resolution/v1"]},
+    {"argv": ["/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts", "resolve", "--skill", "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree", "--contract", "shared-context-resolution/v1"]}
+  ],
+  "findings": [
+    {"id": "STD-1", "severity": "high", "file": "mise/conf.d/devtools-agent/bundles/developer/skills/browsers/chrome-devtools/contracts.json", "line": 4, "ref": "workflows/skill-contract-manifests-18-manifest-coverage/artifacts/reviews/review-review-start-0026.md"},
+    {"id": "SPC-1", "severity": "high", "file": "mise/conf.d/devtools-agent/bundles/agent-core/skills/converting-and-parsing-documents/contracts.json", "line": 4, "ref": "workflows/skill-contract-manifests-18-manifest-coverage/artifacts/reviews/review-review-start-0026.md"},
+    {"id": "SPC-2", "severity": "medium", "file": "mise/conf.d/devtools-agent/bundles/developer/skills/browsers/chrome-devtools/contracts.json", "line": 4, "ref": "workflows/skill-contract-manifests-18-manifest-coverage/artifacts/reviews/review-review-start-0026.md"}
+  ],
+  "blocking_finding_ids": ["STD-1", "SPC-1", "SPC-2"],
+  "non_blocking_finding_ids": [],
+  "axis_evidence": [
+    {"axis": "Standards", "run_id": "a69533d5-42a6-48c5-9efd-37599adaa689", "model": "openai-codex/gpt-6.1-sol", "report_sha256": "7862679bdb4487ddc9e6908d46825c465578f188ed288cb42cbb8bdfa578e23c", "acknowledged": true, "shutdown": "confirmed"},
+    {"axis": "Spec", "run_id": "d78b97cb-1532-4aca-98d9-e9c48fd6f749", "model": "openai-codex/gpt-6.1-sol", "report_sha256": "4188d868c48d0bf2ef1f892ee3bef7145d855a2124507f8db7f3bb667e44676f", "acknowledged": true, "shutdown": "confirmed"}
+  ],
+  "validation_results": [
+    {"argv": ["/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts", "validate", "--skill", "mise/conf.d/devtools-agent/bundles/creator/skills/pixelcore"], "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-18-manifest-coverage", "exit_code": 0},
+    {"argv": ["/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts", "validate", "--skill", "mise/conf.d/devtools-agent/bundles/agent-core/skills/shared-context"], "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-18-manifest-coverage", "exit_code": 0},
+    {"argv": ["node", "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/skill-contract-manifests-18-manifest-coverage/artifacts/evidence/start-result-a08e5aeb-cd3e-4105-933b-ad29ab267491/check-pixelcore.mjs"], "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-18-manifest-coverage", "exit_code": 0}
+  ],
+  "validation_summary": "Required public validates, shared owner/consumer resolution equality and Pixelcore producer/reader/version scenarios passed. 415 source hashes and both validator hashes matched retained evidence. Semantic checks confirmed missing mappings and five missing MCP-result consumers. Final source-clean check failed.",
+  "coordination_summary": "Dispatch handoff had no hard blockers. Fresh coordination scan timed out at 60 seconds without a report. Shared-context/worktree interface resolved identically; base-only receipt-recovery changes must survive integration.",
+  "launch_policy_ref": "workflows/skill-contract-manifests-18-manifest-coverage/artifacts/snapshots/launch-policy-review-start-0026.json",
+  "worker_model_ref": "workflows/skill-contract-manifests-18-manifest-coverage/artifacts/snapshots/worker-model-review-start-0026-12a6523f-1926-4660-a2a1-48286995cbc3.json",
+  "inputs": [
+    {
+      "kind": "receipt",
+      "ref": "workflows/skill-contract-manifests-18-manifest-coverage/events/start-complete-0023.yaml"
+    },
+    {
+      "kind": "receipt",
+      "ref": "workflows/skill-contract-manifests-18-manifest-coverage/events/start-result-a08e5aeb-cd3e-4105-933b-ad29ab267491.yaml"
+    },
+    {
+      "kind": "receipt",
+      "ref": "workflows/skill-contract-manifests-18-manifest-coverage/events/takeover-approval-0021.yaml"
+    },
+    {
+      "kind": "receipt",
+      "ref": "workflows/skill-contract-manifests-18-manifest-coverage/events/review-complete-0025.yaml"
+    },
+    {
+      "kind": "snapshot",
+      "ref": "workflows/skill-contract-manifests-18-manifest-coverage/artifacts/snapshots/launch-policy-review-start-0026.json",
+      "sha256": "822b4f356d040a1c2bc0f230d034fc61903135cb4f1ec03a8c162c5b5b58baf3",
+      "bytes": 1479,
+      "media_type": "application/json"
+    },
+    {
+      "kind": "snapshot",
+      "ref": "workflows/skill-contract-manifests-18-manifest-coverage/artifacts/snapshots/worker-model-review-start-0026-12a6523f-1926-4660-a2a1-48286995cbc3.json",
+      "sha256": "7970f2659243580177a8c18890c820df9a382355ee8cfe26651491e7316b9c2f",
+      "bytes": 436,
+      "media_type": "application/json"
+    }
+  ],
+  "outputs": [
+    {"kind": "review", "ref": "workflows/skill-contract-manifests-18-manifest-coverage/artifacts/reviews/review-review-start-0026.md", "sha256": "97278971f41f1d6c9f996ee4cb8b7afca87f6821450b93a18b96bf3c49987e8f", "bytes": 15664, "media_type": "text/markdown"}
+  ]
+}
