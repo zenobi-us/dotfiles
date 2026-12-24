@@ -1,0 +1,260 @@
+{
+  "source_commit": "23552e8398f162889159fc35c18b73b41bd905cc",
+  "source_tree": "a597a10b6d10eea663f55eb5ba261419c7ab979d",
+  "canonical_base_commit": "9bede68e2ad7053e555a148c72cf48644bc40fe7",
+  "canonical_base_tree": "6f9b9c3c6082dd5c86c4a4296e894c9a186a7a0d",
+  "coverage": {
+    "source": {
+      "valid": 252
+    },
+    "base_checkout": {
+      "valid": 46,
+      "missing": 206
+    },
+    "installed": {
+      "valid": 46,
+      "missing": 206
+    }
+  },
+  "source_manifest_coverage_complete": true,
+  "deployed_manifest_coverage_complete": false,
+  "full_semantic_support_claimed": false,
+  "unaccounted_existing_skills": 0,
+  "distinct_skill_paths": 252,
+  "source_change": "Imported two Pixelcore owner declaration files from reviewed e0975399d43bf2f2098fc250fe4383bab9e674e3, without content changes. No runtime, installer, tracker or installed-root changes.",
+  "owner_closures": {
+    "pixelcore": {
+      "ticket": "tracker/tickets/skill-contract-manifests-40-pixelcore-plan.md",
+      "canonical_status": "completed",
+      "reviewed_source": "e0975399d43bf2f2098fc250fe4383bab9e674e3",
+      "completion": "workflows/skill-contract-manifests-40-pixelcore-plan/events/finish-complete-0021.yaml",
+      "owner_files": [
+        {
+          "path": "mise/conf.d/devtools-agent/bundles/creator/skills/pixelcore/contracts.json",
+          "owner_commit": "e0975399d43bf2f2098fc250fe4383bab9e674e3",
+          "sha256": "b102543d9fbab8f88e845c8bbc0b141a0845d56bdd10c2b236df54413615a283",
+          "bytes": 219
+        },
+        {
+          "path": "mise/conf.d/devtools-agent/bundles/creator/skills/pixelcore/references/plan-v1.md",
+          "owner_commit": "e0975399d43bf2f2098fc250fe4383bab9e674e3",
+          "sha256": "ba2845114f703a5a05588067b4ce2a8602defd91b897858e32fc63a87996629f",
+          "bytes": 5459
+        }
+      ]
+    },
+    "website": {
+      "ticket": "tracker/tickets/skill-contract-manifests-41-website-module-docs.md",
+      "canonical_status": "completed",
+      "completion": "workflows/skill-contract-manifests-41-website-module-docs/events/finish-complete-0022.yaml",
+      "boundary": "Website docs.json ownership stays outside installed guidance skill."
+    }
+  },
+  "new_owner_requests": [],
+  "proxmox": "Prior uncertainty remains: no persisted consumer is established for wrapper aggregates/task results. Native API declarations are not a claim about those wrappers. No device or remote API contacted.",
+  "retained_semantic_assessment": {
+    "ref": "workflows/skill-contract-manifests-18-manifest-coverage/artifacts/evidence/1f4086c6-0a41-4f19-b31f-bb150c531cf8/assessment.json",
+    "sha256": "8df7fcb090ace41b524fb1697e2ce3fe97ace9b255903fe0a7cbbc04fdc6c7cd",
+    "prior_skills_with_notes": 148,
+    "explicit_external_mapping_notes": 124,
+    "disposition": "Preserved, not resolved by manifest structural validation; current per-skill inventory includes the notes. Pixelcore and website owner-status observations are superseded as above."
+  },
+  "entrypoint_drift": [
+    {
+      "surface": "source",
+      "path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-18-manifest-coverage/mise/conf.d/devtools-agent/bundles/agent-core/.claude-plugin/plugin.json",
+      "missing_declared_roots": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-18-manifest-coverage/mise/conf.d/devtools-agent/bundles/agent-core/skills/documents",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-18-manifest-coverage/mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-development",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-18-manifest-coverage/mise/conf.d/devtools-agent/bundles/agent-core/skills/sop",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-18-manifest-coverage/mise/conf.d/devtools-agent/bundles/agent-core/skills/dumbzone",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-18-manifest-coverage/mise/conf.d/devtools-agent/bundles/agent-core/skills/install-skill"
+      ]
+    },
+    {
+      "surface": "source",
+      "path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-18-manifest-coverage/mise/conf.d/devtools-agent/bundles/creator/.claude-plugin/plugin.json",
+      "missing_declared_roots": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-18-manifest-coverage/mise/conf.d/devtools-agent/bundles/creator/skills/imagegen/comfyui",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-18-manifest-coverage/mise/conf.d/devtools-agent/bundles/creator/skills/imagegen/generate-images-with-takumi"
+      ]
+    },
+    {
+      "surface": "source",
+      "path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-18-manifest-coverage/mise/conf.d/devtools-agent/bundles/developer/.claude-plugin/plugin.json",
+      "missing_declared_roots": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-18-manifest-coverage/mise/conf.d/devtools-agent/bundles/developer/skills/better-auth"
+      ]
+    },
+    {
+      "surface": "source",
+      "path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-18-manifest-coverage/mise/conf.d/devtools-agent/bundles/platform/.claude-plugin/plugin.json",
+      "missing_declared_roots": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-18-manifest-coverage/mise/conf.d/devtools-agent/bundles/platform/skills/files/devtools",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-18-manifest-coverage/mise/conf.d/devtools-agent/bundles/platform/skills/files/devtools/cloudflare",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-18-manifest-coverage/mise/conf.d/devtools-agent/bundles/platform/skills/files/devtools/mise",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-18-manifest-coverage/mise/conf.d/devtools-agent/bundles/platform/skills/files/devtools/moonrepo",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-18-manifest-coverage/mise/conf.d/devtools-agent/bundles/platform/skills/files/devtools/pi-mono"
+      ]
+    },
+    {
+      "surface": "source",
+      "path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-18-manifest-coverage/mise/conf.d/devtools-agent/bundles/researcher/extension.json",
+      "missing_declared_roots": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-18-manifest-coverage/mise/conf.d/devtools-agent/bundles/researcher/skills"
+      ]
+    },
+    {
+      "surface": "source",
+      "path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-18-manifest-coverage/mise/conf.d/devtools-agent/bundles/researcher/package.json",
+      "missing_declared_roots": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-18-manifest-coverage/mise/conf.d/devtools-agent/bundles/researcher/skills"
+      ]
+    },
+    {
+      "surface": "source",
+      "path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-18-manifest-coverage/mise/conf.d/devtools-agent/bundles/researcher/.claude-plugin/plugin.json",
+      "missing_declared_roots": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-18-manifest-coverage/mise/conf.d/devtools-agent/bundles/researcher/skills/files/devtools"
+      ]
+    },
+    {
+      "surface": "base_checkout",
+      "path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/mise/conf.d/devtools-agent/bundles/agent-core/.claude-plugin/plugin.json",
+      "missing_declared_roots": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/mise/conf.d/devtools-agent/bundles/agent-core/skills/documents",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-development",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/mise/conf.d/devtools-agent/bundles/agent-core/skills/sop",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/mise/conf.d/devtools-agent/bundles/agent-core/skills/dumbzone",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/mise/conf.d/devtools-agent/bundles/agent-core/skills/install-skill"
+      ]
+    },
+    {
+      "surface": "base_checkout",
+      "path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/mise/conf.d/devtools-agent/bundles/creator/.claude-plugin/plugin.json",
+      "missing_declared_roots": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/mise/conf.d/devtools-agent/bundles/creator/skills/imagegen/comfyui",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/mise/conf.d/devtools-agent/bundles/creator/skills/imagegen/generate-images-with-takumi"
+      ]
+    },
+    {
+      "surface": "base_checkout",
+      "path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/mise/conf.d/devtools-agent/bundles/developer/.claude-plugin/plugin.json",
+      "missing_declared_roots": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/mise/conf.d/devtools-agent/bundles/developer/skills/better-auth"
+      ]
+    },
+    {
+      "surface": "base_checkout",
+      "path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/mise/conf.d/devtools-agent/bundles/platform/.claude-plugin/plugin.json",
+      "missing_declared_roots": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/mise/conf.d/devtools-agent/bundles/platform/skills/files/devtools",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/mise/conf.d/devtools-agent/bundles/platform/skills/files/devtools/cloudflare",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/mise/conf.d/devtools-agent/bundles/platform/skills/files/devtools/mise",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/mise/conf.d/devtools-agent/bundles/platform/skills/files/devtools/moonrepo",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/mise/conf.d/devtools-agent/bundles/platform/skills/files/devtools/pi-mono"
+      ]
+    },
+    {
+      "surface": "base_checkout",
+      "path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/mise/conf.d/devtools-agent/bundles/researcher/extension.json",
+      "missing_declared_roots": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/mise/conf.d/devtools-agent/bundles/researcher/skills"
+      ]
+    },
+    {
+      "surface": "base_checkout",
+      "path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/mise/conf.d/devtools-agent/bundles/researcher/package.json",
+      "missing_declared_roots": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/mise/conf.d/devtools-agent/bundles/researcher/skills"
+      ]
+    },
+    {
+      "surface": "base_checkout",
+      "path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/mise/conf.d/devtools-agent/bundles/researcher/.claude-plugin/plugin.json",
+      "missing_declared_roots": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/mise/conf.d/devtools-agent/bundles/researcher/skills/files/devtools"
+      ]
+    },
+    {
+      "surface": "installed",
+      "path": "/home/zenobius/.omp/agent/bundles/agent-core/.claude-plugin/plugin.json",
+      "missing_declared_roots": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/documents",
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-development",
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/sop",
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/dumbzone",
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/install-skill"
+      ]
+    },
+    {
+      "surface": "installed",
+      "path": "/home/zenobius/.omp/agent/bundles/creator/.claude-plugin/plugin.json",
+      "missing_declared_roots": [
+        "/home/zenobius/.omp/agent/bundles/creator/skills/imagegen/comfyui",
+        "/home/zenobius/.omp/agent/bundles/creator/skills/imagegen/generate-images-with-takumi"
+      ]
+    },
+    {
+      "surface": "installed",
+      "path": "/home/zenobius/.omp/agent/bundles/developer/.claude-plugin/plugin.json",
+      "missing_declared_roots": [
+        "/home/zenobius/.omp/agent/bundles/developer/skills/better-auth"
+      ]
+    },
+    {
+      "surface": "installed",
+      "path": "/home/zenobius/.omp/agent/bundles/platform/.claude-plugin/plugin.json",
+      "missing_declared_roots": [
+        "/home/zenobius/.omp/agent/bundles/platform/skills/files/devtools",
+        "/home/zenobius/.omp/agent/bundles/platform/skills/files/devtools/cloudflare",
+        "/home/zenobius/.omp/agent/bundles/platform/skills/files/devtools/mise",
+        "/home/zenobius/.omp/agent/bundles/platform/skills/files/devtools/moonrepo",
+        "/home/zenobius/.omp/agent/bundles/platform/skills/files/devtools/pi-mono"
+      ]
+    },
+    {
+      "surface": "installed",
+      "path": "/home/zenobius/.omp/agent/bundles/researcher/extension.json",
+      "missing_declared_roots": [
+        "/home/zenobius/.omp/agent/bundles/researcher/skills"
+      ]
+    },
+    {
+      "surface": "installed",
+      "path": "/home/zenobius/.omp/agent/bundles/researcher/package.json",
+      "missing_declared_roots": [
+        "/home/zenobius/.omp/agent/bundles/researcher/skills"
+      ]
+    },
+    {
+      "surface": "installed",
+      "path": "/home/zenobius/.omp/agent/bundles/researcher/.claude-plugin/plugin.json",
+      "missing_declared_roots": [
+        "/home/zenobius/.omp/agent/bundles/researcher/skills/files/devtools"
+      ]
+    }
+  ],
+  "entrypoint_drift_disposition": "Pre-existing declared paths without existing directories are reported, not counted as maintained skills. All 252 existing skills are discovered through extension/package roots on all three surfaces. No plugin loading or installed-update behavior changed.",
+  "validator_reuse_binding": [
+    {
+      "path": "scripts/router.ts",
+      "historical_source_sha256": "0c90a14456e55240d93465abe926e7c34f7f4599a9e3a48160d1d9e097f46a95",
+      "installed_sha256": "0c90a14456e55240d93465abe926e7c34f7f4599a9e3a48160d1d9e097f46a95",
+      "equal": true
+    },
+    {
+      "path": "scripts/contracts.ts",
+      "historical_source_sha256": "9f1ac4b15a23b3c2c704225640abe53d37937c263fda560578e473fda77fede3",
+      "installed_sha256": "9f1ac4b15a23b3c2c704225640abe53d37937c263fda560578e473fda77fede3",
+      "equal": true
+    },
+    {
+      "path": "references/manifest.schema.json",
+      "historical_source_sha256": "f9171ee773f429f533ad96fc795e79d7b644e04dfad57472ddaeef7b159065f4",
+      "installed_sha256": "f9171ee773f429f533ad96fc795e79d7b644e04dfad57472ddaeef7b159065f4",
+      "equal": true
+    }
+  ],
+  "checks": "251 unchanged source public-command results reused only after manifest-byte and local-definition-byte comparison; 505 validate commands and Pixelcore resolve executed in this run. Pixelcore producer/reader and all version examples passed; 1242 tracked input hashes unchanged."
+}

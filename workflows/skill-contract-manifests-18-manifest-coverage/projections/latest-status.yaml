@@ -2,20 +2,20 @@
   schemaVersion: worktree-latest-status/v2,
   workflow_id: skill-contract-manifests-18-manifest-coverage,
   ticket: tracker/tickets/skill-contract-manifests-18-manifest-coverage.md,
-  state: implementation_blocked,
-  latest_receipt: start-complete-0020,
-  latest_source_commit: da8ea3c8583a016fc79dc1e3a6f4e9af2ef7dee6,
-  latest_source_tree: b9104529be22c77eb41a3d237110ff06a096a02e,
+  state: IMPLEMENTED,
+  latest_receipt: start-result-a08e5aeb-cd3e-4105-933b-ad29ab267491,
+  latest_source_commit: 23552e8398f162889159fc35c18b73b41bd905cc,
+  latest_source_tree: a597a10b6d10eea663f55eb5ba261419c7ab979d,
   latest_review_verdict: null,
   open_findings:
     [
       {
-          kind: pixelcore_plan_owner,
-          report_ref: workflows/skill-contract-manifests-18-manifest-coverage/artifacts/evidence/start-result-b25c818b-22dd-4053-b4f2-53db060cf590/assessment.json
+          kind: retained_semantic_format_limitations,
+          report_ref: workflows/skill-contract-manifests-18-manifest-coverage/artifacts/evidence/start-result-a08e5aeb-cd3e-4105-933b-ad29ab267491/assessment.json
         },
       {
-          kind: partial_or_missing_contracts,
-          report_ref: workflows/skill-contract-manifests-18-manifest-coverage/artifacts/evidence/start-result-b25c818b-22dd-4053-b4f2-53db060cf590/assessment.json
+          kind: preexisting_entrypoint_drift,
+          report_ref: workflows/skill-contract-manifests-18-manifest-coverage/artifacts/evidence/start-result-a08e5aeb-cd3e-4105-933b-ad29ab267491/assessment.json
         }
     ]
 }
