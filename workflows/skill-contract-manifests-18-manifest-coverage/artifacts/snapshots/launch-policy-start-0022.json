@@ -1,0 +1,52 @@
+{
+  "schemaVersion": "worktree-launch-policy/v1",
+  "workflow_id": "skill-contract-manifests-18-manifest-coverage",
+  "phase": "start",
+  "phase_start": "start-0022",
+  "captured_at": "2026-12-24T10:55:01.603Z",
+  "config": {
+    "ref": "docs/agents/worktree.toml",
+    "root": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/docs/agents/worktree.toml",
+    "store": "repository",
+    "present": false,
+    "sha256": null
+  },
+  "caller": {
+    "agent": "omp",
+    "version": "19.7.0",
+    "session": "01a2a18e-2c4f-7651-bed1-4e6b2b3adf56",
+    "instance": "0f867fbd-4929-4ee0-97ef-e43f2d79a4bf"
+  },
+  "caller_state": {
+    "agent": "omp",
+    "version": "19.7.0",
+    "session": "01a2a18e-2c4f-7651-bed1-4e6b2b3adf56",
+    "instance": "0f867fbd-4929-4ee0-97ef-e43f2d79a4bf",
+    "schemaVersion": "agent-model-state/v1",
+    "observed": {
+      "provider": "openai-codex",
+      "model": "gpt-6.1-sol"
+    },
+    "revision": 1,
+    "capturedAt": 1798109701602,
+    "channel": "live-extension"
+  },
+  "requested_selector": "inherit",
+  "selection_source": "caller",
+  "selected_agent": "omp",
+  "native_target": {
+    "model": "gpt-6.1-sol",
+    "provider": "openai-codex"
+  },
+  "expected_model": {
+    "provider": "openai-codex",
+    "model": "gpt-6.1-sol"
+  },
+  "worker_version": "19.7.0",
+  "model_verification": {
+    "caller": "live",
+    "worker": "live"
+  },
+  "instructions": ""
+}
