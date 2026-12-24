@@ -161,20 +161,21 @@ async function visible(s: Session, expected: string, timeout: number, destinatio
     // Terminal text is sparse; single-block OCR can discard it beside tmux padding.
     const ocr = await command(["tesseract", frame, "stdout", "--psm", "11"], s);
     if (credentials.test(ocr) || credentialPrompt.test(ocr)) throw new CliError("SAFETY STOP: visible credential prompt; human handling required", 3);
-    // A heading can survive a new dialog. Only an explicitly approved operation
-    // may permit its named prompt; read-only checks must stop at confirmations.
-    const approved = approvedPrompt?.replace(/\s+/g, " ").trim();
-    for (const screen of [text, ocr]) {
-      for (const line of screen.split("\n").map(line => line.replace(/\s+/g, " ").trim())) {
-        if (hasTerminalConfirmation(line) && !approved?.includes(line)) throw new CliError("SAFETY STOP: unexpected terminal confirmation; approve the actual prompt before input", 3);
-      }
-    }
     const hash = createHash("sha256").update(await readFile(frame)).digest("hex");
-    // Two consecutive native frames must agree; the text buffer alone cannot pass.
-    if (text.includes(expected) && ocr.includes(expected) && hash === previous) {
-      try { await copyFile(frame, destination); }
-      catch (error) { throw new NativeCaptureError((error as Error).message); }
-      return;
+    // A transition can leave a stale snapshot beside a new native frame.
+    // Credentials always stop above; confirmations must settle before inspection.
+    if (hash === previous) {
+      const approved = approvedPrompt?.replace(/\s+/g, " ").trim();
+      for (const screen of [text, ocr]) {
+        for (const line of screen.split("\n").map(line => line.replace(/\s+/g, " ").trim())) {
+          if (hasTerminalConfirmation(line) && !approved?.includes(line)) throw new CliError("SAFETY STOP: unexpected terminal confirmation; approve the actual prompt before input", 3);
+        }
+      }
+      if (text.includes(expected) && ocr.includes(expected)) {
+        try { await copyFile(frame, destination); }
+        catch (error) { throw new NativeCaptureError((error as Error).message); }
+        return;
+      }
     }
     previous = hash;
     await Bun.sleep(120);

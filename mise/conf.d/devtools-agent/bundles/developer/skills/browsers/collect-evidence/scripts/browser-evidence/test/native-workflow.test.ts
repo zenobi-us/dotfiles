@@ -67,7 +67,7 @@ process.stdin.on("data", () => { screen("Loading screen"); setTimeout(() => scre
 const credentialPrompts = ["API token:", "Token:", "API-key:", "PIN:", "OTP:", "Enter your access token"];
 const credentialScenarios = credentialPrompts.flatMap((prompt, index) =>
   (["expect", "fill", "press"] as const).map(action => ({ id: `credential-${index}-${action}`, prompt, action })));
-for (const scenario of ["capture", "precondition", "unexpected", "approved", "assertion", "expect-confirmation", "precondition-confirmation", "wait-confirmation", "credential-words", "shortcut-legend", ...credentialScenarios.map(scenario => scenario.id)]) {
+for (const scenario of ["capture", "precondition", "unexpected", "approved", "assertion", "expect-confirmation", "precondition-confirmation", "wait-confirmation", "credential-words", "shortcut-legend", "inline-key-legend", "continue-transition", ...credentialScenarios.map(scenario => scenario.id)]) {
   test.skipIf(process.env.RUN_NATIVE_EVIDENCE_TESTS !== "1")(`native public workflow preserves ${scenario} outcomes`, async () => {
     const root = await mkdtemp(join(tmpdir(), "evidence-native-regression-"));
     try {
@@ -81,7 +81,7 @@ for (const scenario of ["capture", "precondition", "unexpected", "approved", "as
       const credential = credentialScenarios.find(entry => entry.id === scenario);
       const blocked = scenario === "precondition" || scenario === "unexpected" || unapprovedConfirmation || !!credential;
       const precondition = scenario === "precondition" || scenario === "precondition-confirmation";
-      const prompt = credential?.prompt ?? (scenario === "credential-words" ? "Token count 3. API-key documentation. PIN settings. OTP support." : scenario === "shortcut-legend" ? "? Help | Esc/? Back" : scenario === "unexpected" || scenario === "approved" || unapprovedConfirmation ? "Delete files? [y/N]" : "");
+      const prompt = credential?.prompt ?? (scenario === "credential-words" ? "Token count 3. API-key documentation. PIN settings. OTP support." : scenario === "shortcut-legend" ? "[?] Help | Esc/? Back" : scenario === "inline-key-legend" ? "Help pauses play. Esc or ? returns without an action." : scenario === "continue-transition" ? "Continue" : scenario === "unexpected" || scenario === "approved" || unapprovedConfirmation ? "Delete files? [y/N]" : "");
       const input = join(root, "input");
       const identity = join(root, "identity.json");
       await writeFile(fixture, `import { writeFileSync, appendFileSync, readdirSync, readlinkSync, readFileSync } from "node:fs";
@@ -99,7 +99,10 @@ if (cage) for (const pid of readFileSync("/proc/" + cage.pid + "/task/" + cage.p
 writeFileSync(${JSON.stringify(identity)}, JSON.stringify({ runtime: process.env.XDG_RUNTIME_DIR, pid: process.pid, server: process.ppid, display }));
 process.stdin.setRawMode(true);
 process.stdout.write("\\x1b[?25l\\x1b[2J\\x1b[HReady screen\\r\\nSelected item\\r\\n\\x1b[48;2;201;166;255m" + " ".repeat(30) + "\\x1b[0m\\r\\n${prompt}\\r\\n");
-process.stdin.on("data", data => appendFileSync(${JSON.stringify(input)}, data));
+process.stdin.on("data", data => {
+  appendFileSync(${JSON.stringify(input)}, data);
+  if (${scenario === "continue-transition"}) process.stdout.write("\\x1b[2J\\x1b[HReady screen\\r\\nSelected item\\r\\n\\x1b[48;2;201;166;255m" + " ".repeat(30) + "\\x1b[0m");
+});
 `);
       const directory = join(root, "working");
       await checked([cli, "init", directory, "--repository", repository, "--workflow", "native", "--run", scenario, "--driver", "tui", "--json"], root);
@@ -112,7 +115,10 @@ process.stdin.on("data", data => appendFileSync(${JSON.stringify(input)}, data))
         ...(precondition ? { preconditions: [{ id: "ready", desc: "Required screen", check: { locator: "screen", text: scenario === "precondition" ? "Absent screen" : "Ready screen", timeoutMs: scenario === "precondition" ? 300 : 5000 } }] } : {}),
         tests: [{ id: "case", claim: "Native outcome", pass: "Expected outcome", fail: "Unexpected outcome",
           ...(precondition ? { requires: ["ready"] } : {}),
-          steps: credential?.action === "fill"
+          steps: scenario === "continue-transition"
+            ? [{ do: "press", says: "Leave the approved Continue-labelled screen.", key: "n", screen: "Continue" },
+               { do: "expect", says: "Inspect the new screen without the old confirmation label.", locator: "screen", text: "Ready screen", shot: "transition", image }]
+            : credential?.action === "fill"
             ? [{ do: "fill", says: "Try approved harmless input.", locator: "screen", screen: prompt, text: "fixture-probe" }]
             : credential?.action === "press"
               ? [{ do: "press", says: "Try approved Enter.", key: "RET", screen: prompt }]
@@ -139,7 +145,7 @@ process.stdin.on("data", data => appendFileSync(${JSON.stringify(input)}, data))
       const run = join(repository, `workflows/native/artifacts/evidence/${scenario}`);
       await checked([cli, "validate", run, "--json"], root);
       const verdicts = JSON.parse(await checked([cli, "verdicts", run, "--json"], root));
-      expect(verdicts.verdicts).toEqual([{ caseId: "case", verdict: blocked ? "BLOCKED" : scenario === "approved" ? "PARTIAL" : scenario === "credential-words" || scenario === "shortcut-legend" ? "PASS" : "FAIL" }]);
+      expect(verdicts.verdicts).toEqual([{ caseId: "case", verdict: blocked ? "BLOCKED" : scenario === "approved" ? "PARTIAL" : ["credential-words", "shortcut-legend", "inline-key-legend", "continue-transition"].includes(scenario) ? "PASS" : "FAIL" }]);
       const result = JSON.parse(await readFile(join(run, "cases/case/case.json"), "utf8"));
       if (scenario === "capture") {
         expect(result.steps[0].assertionResult).toBe("not-run");
@@ -154,6 +160,7 @@ process.stdin.on("data", data => appendFileSync(${JSON.stringify(input)}, data))
       }
       if (scenario === "unexpected" || unapprovedConfirmation || credential) expect(await stat(input).then(() => true, () => false)).toBe(false);
       if (scenario === "approved") expect(await readFile(input, "utf8")).toBe("\r");
+      if (scenario === "continue-transition") expect(await readFile(input, "utf8")).toBe("n");
       if (credential) expect(result.errors.some((error: { message: string }) => error.message.includes("credential prompt"))).toBe(true);
       if (precondition || unapprovedConfirmation || credential) {
         const native = join(run, "native/workflows");
