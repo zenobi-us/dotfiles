@@ -67,7 +67,7 @@ process.stdin.on("data", () => { screen("Loading screen"); setTimeout(() => scre
 const credentialPrompts = ["API token:", "Token:", "API-key:", "PIN:", "OTP:", "Enter your access token"];
 const credentialScenarios = credentialPrompts.flatMap((prompt, index) =>
   (["expect", "fill", "press"] as const).map(action => ({ id: `credential-${index}-${action}`, prompt, action })));
-for (const scenario of ["capture", "precondition", "unexpected", "approved", "assertion", "expect-confirmation", "precondition-confirmation", "wait-confirmation", "credential-words", ...credentialScenarios.map(scenario => scenario.id)]) {
+for (const scenario of ["capture", "precondition", "unexpected", "approved", "assertion", "expect-confirmation", "precondition-confirmation", "wait-confirmation", "credential-words", "shortcut-legend", ...credentialScenarios.map(scenario => scenario.id)]) {
   test.skipIf(process.env.RUN_NATIVE_EVIDENCE_TESTS !== "1")(`native public workflow preserves ${scenario} outcomes`, async () => {
     const root = await mkdtemp(join(tmpdir(), "evidence-native-regression-"));
     try {
@@ -81,7 +81,7 @@ for (const scenario of ["capture", "precondition", "unexpected", "approved", "as
       const credential = credentialScenarios.find(entry => entry.id === scenario);
       const blocked = scenario === "precondition" || scenario === "unexpected" || unapprovedConfirmation || !!credential;
       const precondition = scenario === "precondition" || scenario === "precondition-confirmation";
-      const prompt = credential?.prompt ?? (scenario === "credential-words" ? "Token count 3. API-key documentation. PIN settings. OTP support." : scenario === "unexpected" || scenario === "approved" || unapprovedConfirmation ? "Delete files? [y/N]" : "");
+      const prompt = credential?.prompt ?? (scenario === "credential-words" ? "Token count 3. API-key documentation. PIN settings. OTP support." : scenario === "shortcut-legend" ? "? Help | Esc/? Back" : scenario === "unexpected" || scenario === "approved" || unapprovedConfirmation ? "Delete files? [y/N]" : "");
       const input = join(root, "input");
       const identity = join(root, "identity.json");
       await writeFile(fixture, `import { writeFileSync, appendFileSync, readdirSync, readlinkSync, readFileSync } from "node:fs";
@@ -139,7 +139,7 @@ process.stdin.on("data", data => appendFileSync(${JSON.stringify(input)}, data))
       const run = join(repository, `workflows/native/artifacts/evidence/${scenario}`);
       await checked([cli, "validate", run, "--json"], root);
       const verdicts = JSON.parse(await checked([cli, "verdicts", run, "--json"], root));
-      expect(verdicts.verdicts).toEqual([{ caseId: "case", verdict: blocked ? "BLOCKED" : scenario === "approved" ? "PARTIAL" : scenario === "credential-words" ? "PASS" : "FAIL" }]);
+      expect(verdicts.verdicts).toEqual([{ caseId: "case", verdict: blocked ? "BLOCKED" : scenario === "approved" ? "PARTIAL" : scenario === "credential-words" || scenario === "shortcut-legend" ? "PASS" : "FAIL" }]);
       const result = JSON.parse(await readFile(join(run, "cases/case/case.json"), "utf8"));
       if (scenario === "capture") {
         expect(result.steps[0].assertionResult).toBe("not-run");

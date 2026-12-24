@@ -1,0 +1,36 @@
+import { expect, test } from "bun:test";
+import { hasTerminalConfirmation } from "../drivers/tui-confirmation.ts";
+
+test.each([
+  "? Help",
+  "? Inspect",
+  "Esc/? Back",
+  "Up/Down PgUp/PgDn Home/End | Esc/? Back | 1-18/84",
+  "Enter Open | ? Help | Esc Back",
+])("native question-key legend is not a confirmation: %s", line => {
+  expect(hasTerminalConfirmation(line)).toBe(false);
+});
+
+test.each([
+  "Delete files? [y/N]",
+  "Delete files [y/N]",
+  "[yes/no]",
+  "(n/y)",
+  "Delete files?",
+  "Delete files ?",
+  "Delete files? Press Enter",
+  "Are you sure?",
+  "Confirm operation",
+  "Proceed",
+  "Continue",
+  "[C] Continue",
+  "Continue selects the newest save.",
+  "?",
+  "Esc/?",
+  "Esc/? Back | Delete files?",
+  "? Help | Continue",
+  "? Help | Delete files? [y/N]",
+  "? Delete files? [y/N]",
+])("native real or ambiguous confirmation remains gated: %s", line => {
+  expect(hasTerminalConfirmation(line)).toBe(true);
+});

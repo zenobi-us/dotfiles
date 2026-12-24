@@ -6,6 +6,7 @@ import type { Driver, RunContext } from "./driver.ts";
 import { shotPath, stepNumber, type Evidence, type Plan } from "../plan.ts";
 import type { DriverRun } from "../verdict.ts";
 import { CliError } from "../sh.ts";
+import { hasTerminalConfirmation } from "./tui-confirmation.ts";
 
 type Session = {
   root: string; socket: string; name: string; env: Record<string, string>;
@@ -23,7 +24,6 @@ const credentials = /\b(password|passphrase|passcode|username|sign\s*in|log\s*in
 // Token-like words also occur in ordinary output; require a field or input request.
 const credentialLabel = String.raw`(?:(?:api|access|auth(?:entication)?|personal[ -]+access|bearer)[ -]+)?token|api[ -]?key|pin|otp|one[ -]time[ -](?:password|passcode|code)`;
 const credentialPrompt = new RegExp(String.raw`\b(?:${credentialLabel})\b[ \t]*[:?]|\b(?:enter|provide|type|paste|input)[ \t]+(?:(?:your|the|an?)[ \t]+)?(?:${credentialLabel})\b`, "i");
-const confirmation = /\?|[\[(]\s*(?:y(?:es)?\s*[/|,]\s*n(?:o)?|n(?:o)?\s*[/|,]\s*y(?:es)?)\s*[\])]|\b(?:confirm|are you sure|proceed|continue)\b/i;
 class NativeCaptureError extends Error {}
 
 export const tuiDriver: Driver = {
@@ -166,7 +166,7 @@ async function visible(s: Session, expected: string, timeout: number, destinatio
     const approved = approvedPrompt?.replace(/\s+/g, " ").trim();
     for (const screen of [text, ocr]) {
       for (const line of screen.split("\n").map(line => line.replace(/\s+/g, " ").trim())) {
-        if (confirmation.test(line) && !approved?.includes(line)) throw new CliError("SAFETY STOP: unexpected terminal confirmation; approve the actual prompt before input", 3);
+        if (hasTerminalConfirmation(line) && !approved?.includes(line)) throw new CliError("SAFETY STOP: unexpected terminal confirmation; approve the actual prompt before input", 3);
       }
     }
     const hash = createHash("sha256").update(await readFile(frame)).digest("hex");
