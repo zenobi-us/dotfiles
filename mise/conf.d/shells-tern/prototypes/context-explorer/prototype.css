@@ -456,39 +456,86 @@
   font-family: var(--mono);
 }
 [data-role='context.meta-section'] {
-  border-top: 1px solid var(--l2);
-  padding-top: 12px;
+  min-width: 0;
+}
+[data-role='context.meta-section-heading'] {
+  color: var(--t3);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0;
+  justify-content: flex-start;
 }
 [data-role='context.meta-property'] {
   min-width: 0;
   max-width: 100%;
   box-sizing: border-box;
-  padding: 6px 4px;
+  align-items: flex-start;
+  padding: 8px 4px;
   border-left: 2px solid transparent;
+  border-bottom: 1px solid var(--l2);
+}
+[data-role='context.meta-property']:not([data-depth='0']) {
+  padding-left: 16px;
 }
 [data-role='context.meta-property'][data-selected='true'] {
   border-left-color: var(--accent);
   background: var(--l1);
 }
-[data-role='context.meta-property']:not([data-depth='0']) {
-  border-left-color: var(--l2);
-}
 [data-role='context.meta-name'] {
-  min-width: 100px;
-  max-width: 100%;
+  flex: 0 0 100px;
+  width: 100px;
+  min-width: 0;
+  max-width: 35%;
+  padding: 0;
   color: var(--t3);
-  white-space: pre-wrap;
-}
-[data-role='context.meta-type'] {
-  font-size: 10px;
-  color: var(--t3);
-}
-[data-role='context.meta-property'][data-selected='true'] {
-  border-left-color: var(--accent);
-}
-[data-role='context.meta-value'] {
+  font: inherit;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
+  text-align: left;
+  justify-content: flex-start;
+}
+[data-role='context.meta-content'] {
+  min-width: 0;
+}
+[data-role='context.meta-type'],
+[data-role='context.meta-help'] {
+  font-size: 10px;
+  color: var(--t3);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+[data-role='context.meta-value'] {
+  min-width: 0;
+  max-width: 100%;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+button[data-role='context.meta-value'] {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 24px;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--t2);
+  font: inherit;
+  line-height: inherit;
+  text-align: left;
+  cursor: pointer;
+  user-select: text;
+}
+button[data-role='context.meta-value']:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+button[data-role='context.meta-value']:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 [data-role='context.meta'] .sf-button,
 [data-role='context.meta-search'],

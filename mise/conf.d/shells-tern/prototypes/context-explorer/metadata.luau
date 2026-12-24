@@ -2,13 +2,20 @@
 local data = require("./data")
 local ui = tern.ui
 
-type Item = { property: data.Property, group: string, target: string?, issue: string?, expandable: boolean }
-export type State = { query: string, cursor: number, searching: boolean, selected: number, expanded: { [string]: boolean }, source: boolean, items: { Item }, revealed: string? }
+type Item = { property: data.Property, group: string, target: string?, issue: string?, expandable: boolean, copyOnActivate: boolean }
+export type State = { query: string, cursor: number, searching: boolean, selected: number, expanded: { [string]: boolean }, source: boolean, raw: boolean, items: { Item }, revealed: string? }
 local groups = {
-	{ name = "Identity", fields = { "id", "title", "type", "schema", "schemaVersion" } },
+	{ name = "Identity", fields = { "id", "title", "type" } },
 	{ name = "Workflow", fields = { "work_status", "triage", "status", "sequence" } },
 	{ name = "Connections", fields = { "parent", "blocked_by", "relationships" } },
 	{ name = "Content", fields = { "original", "expansion", "concepts", "suggestions" } },
+}
+local labels: { [string]: string } = {
+	id = "ID", title = "Title", type = "Type", schema = "Schema", schemaVersion = "Schema version",
+	work_status = "Status", triage = "Triage", status = "Status", sequence = "Sequence",
+	parent = "Parent", blocked_by = "Blocked by", relationships = "Relationships",
+	original = "Original", expansion = "Expansion", concepts = "Concepts", suggestions = "Suggestions",
+	path = "Path", store = "Store", ["source-details"] = "Full path",
 }
 
 local function node(kind: string, key: string, props: { [string]: any }, children: { Node }?): Node
@@ -17,11 +24,11 @@ local function node(kind: string, key: string, props: { [string]: any }, childre
 end
 
 local function new(): State
-	return { query = "", cursor = 0, searching = false, selected = 1, expanded = {}, source = false, items = {} }
+	return { query = "", cursor = 0, searching = false, selected = 1, expanded = {}, source = false, raw = false, items = {} }
 end
 
 local function matches(property: data.Property, query: string): boolean
-	if query == "" or string.find(string.lower(property.name .. " " .. property.text), query, 1, true) then return true end
+	if query == "" or string.find(string.lower(property.name .. " " .. (labels[property.name] or "") .. " " .. property.text), query, 1, true) then return true end
 	for _, child in property.children do if matches(child, query) then return true end end
 	return false
 end
@@ -45,7 +52,7 @@ local function view(state: State, record: data.Record, records: { data.Record },
 	for _, codepoint in utf8.codes(string.sub(state.query, 1, state.cursor)) do cursor += if codepoint > 0xFFFF then 2 else 1 end
 	local children: { Node } = {
 		node("input", "search", { text = state.query, cursor = cursor, placeholder = "Search properties…", aria = "Search property names and values", role = "context.meta-search" }),
-		ui.text({ ui.span("/ search · Tab browse · ↑↓ select · Enter expand/open · C copy · S source · Y copy YAML", "muted") }),
+		node("button", "raw", { text = "Raw keys & types", size = "sm", variant = "quiet", on = state.raw, aria = "Show raw keys and types", actions = { click = "meta-raw" } }),
 	}
 	state.items = {}
 	local metadata = record.metadata
@@ -54,35 +61,39 @@ local function view(state: State, record: data.Record, records: { data.Record },
 		return node("col", "metadata", { gap = "sm", role = "context.meta" }, children)
 	end
 	local query = string.lower(state.query)
-	local used: { [string]: boolean } = {}
+	local used: { [string]: boolean } = { schema = true, schemaVersion = true }
 	local currentGroup = ""
 	local function render(property: data.Property, depth: number, field: string, parentMatch: boolean): { Node }
 		if not parentMatch and not matches(property, query) then return {} end
 		local ownMatch = query ~= "" and string.find(string.lower(property.name .. " " .. property.text), query, 1, true) ~= nil
-		local expandable = #property.children > 0 or (property.kind == "string" and (#property.text > 180 or string.find(property.text, "\n", 1, true) ~= nil))
+		local expandable = #property.children > 0
 		local open = query ~= "" or state.expanded[property.key] == true
 		local target, issue = reference(property, field, records, root)
-		table.insert(state.items, { property = property, group = currentGroup, target = target, issue = issue, expandable = expandable })
+		local copyOnActivate = not expandable and (property.name == "id" or property.name == "parent" or property.name == "path" or property.name == "source-details")
+		table.insert(state.items, { property = property, group = currentGroup, target = target, issue = issue, expandable = expandable, copyOnActivate = copyOnActivate })
 		local index = #state.items
-		local text = property.text
-		if expandable and #property.children == 0 and not open then
-			local finish = utf8.offset(text, 121)
-			text = string.gsub(if finish then string.sub(text, 1, finish - 1) else text, "\n", " ") .. "…"
+		local label = if state.raw then property.name else labels[property.name] or property.name
+		local nameProps: { [string]: any } = { text = label, wrap = "char", role = "context.meta-name", title = property.name }
+		local heading: Node
+		if expandable then
+			heading = node("button", "name", { text = label, icon = if open then "caret-down" else "caret-right", size = "sm", variant = "quiet", role = "context.meta-name", aria = (if open then "Collapse " else "Expand ") .. label, actions = { click = "meta-toggle=" .. property.key } })
+		else
+			heading = node("text", "name", nameProps)
 		end
-		local value = if field == "work_status" or field == "triage" or field == "status" then
-			node("badge", "value", { text = text, tone = "neutral" })
-			else node("text", "value", { text = text, wrap = "char", w = 1, min = { w = 0 }, role = "context.meta-value" })
-		local tools: { Node } = {
-			node("text", "name", { text = string.rep("│ ", depth) .. (if expandable then (if open then "▾ " else "▸ ") else "") .. property.name, wrap = "char", grow = 1, min = { w = 0 }, role = "context.meta-name" }),
-			node("text", "type", { spans = { ui.span(property.kind, "muted") }, role = "context.meta-type" }),
-			node("button", "copy", { text = "", icon = "copy", size = "sm", variant = "quiet", title = "Copy " .. property.name, aria = "Copy " .. property.name, actions = { click = "meta-copy=" .. property.key } }),
-		}
-		if target then table.insert(tools, node("button", "open", { text = "Open", size = "sm", variant = "quiet", actions = { click = "open-related=" .. target } })) end
-		if expandable then table.insert(tools, node("button", "expand", { text = if open then "Collapse" else "Expand", size = "sm", variant = "quiet", actions = { click = "meta-toggle=" .. property.key } })) end
-		local rowChildren: { Node } = { node("row", "heading", { gap = "sm", wrap = true, align = "center", w = 1 }, tools), value }
-		if issue then table.insert(rowChildren, ui.text({ ui.span(issue, "warning") })) end
+		local value: Node
+		if copyOnActivate then
+			value = node("el", "value", { tag = "button", text = property.text, role = "context.meta-value", title = "Click to copy " .. label, aria = "Copy " .. label .. ": " .. property.text, attrs = { ["data-copy"] = property.name }, actions = { click = "meta-copy=" .. property.key } })
+		else
+			value = node("text", "value", { text = property.text, wrap = "char", min = { w = 0 }, role = "context.meta-value" })
+		end
+		local valueChildren: { Node } = { value }
+		if state.raw then table.insert(valueChildren, node("text", "type", { text = property.name .. " · " .. property.kind, role = "context.meta-type" })) end
+		if target and not copyOnActivate then table.insert(valueChildren, node("button", "open", { text = "Open", size = "sm", variant = "quiet", actions = { click = "open-related=" .. target } })) end
+		if issue then table.insert(valueChildren, ui.text(ui.span(issue, "warning"))) end
 		local result: { Node } = {
-			node("col", "property-" .. property.key, { gap = "xs", w = 1, min = { w = 0 }, role = "context.meta-property", attrs = { ["data-depth"] = tostring(depth), ["data-selected"] = tostring(not state.searching and index == state.selected) }, actions = { click = "meta-select=" .. tostring(index) } }, rowChildren),
+			node("row", "property-" .. property.key, { gap = "sm", w = 1, min = { w = 0 }, role = "context.meta-property", attrs = { ["data-depth"] = tostring(depth), ["data-selected"] = tostring(not state.searching and index == state.selected) }, actions = { click = "meta-select=" .. tostring(index), menu = { { id = "meta-copy=" .. property.key, label = "Copy value", icon = "copy" } } } }, {
+				heading, node("col", "content", { gap = "xs", grow = 1, min = { w = 0 }, role = "context.meta-content" }, valueChildren),
+			}),
 		}
 		if open then
 			for _, child in property.children do
@@ -91,15 +102,21 @@ local function view(state: State, record: data.Record, records: { data.Record },
 		end
 		return result
 	end
-	local function section(name: string, properties: { data.Property })
+	local function section(name: string, properties: { data.Property }, disclosure: string?, open: boolean?)
 		currentGroup = name
 		local content: { Node } = {}
 		for _, property in properties do
-			for _, item in render(property, 0, property.name, false) do table.insert(content, item) end
+			if matches(property, query) and (not disclosure or open or query ~= "") then
+				for _, item in render(property, 0, property.name, false) do table.insert(content, item) end
+			end
 		end
-		if #content > 0 then
+		local hasMatch = false
+		for _, property in properties do if matches(property, query) then hasMatch = true; break end end
+		if #content > 0 or (disclosure and hasMatch) then
+			local heading = if disclosure then node("button", "heading", { text = name, icon = if open or query ~= "" then "caret-down" else "caret-right", size = "sm", variant = "quiet", role = "context.meta-section-heading", actions = { click = disclosure } })
+				else node("text", "heading", { text = name, role = "context.meta-section-heading" })
 			table.insert(children, node("col", name, { gap = "xs", role = "context.meta-section" }, {
-				ui.text({ ui.span(name, "strong") }), node("col", "properties", { gap = "xs" }, content),
+				heading, node("col", "properties", { gap = "xs" }, content),
 			}))
 		end
 	end
@@ -107,35 +124,63 @@ local function view(state: State, record: data.Record, records: { data.Record },
 		local properties: { data.Property } = {}
 		for _, field in group.fields do
 			used[field] = true
-			for _, property in metadata.properties do if property.name == field then table.insert(properties, property); break end end
+			for _, property in metadata.properties do
+				if property.name == field then
+					if query ~= "" or (field ~= "title" and not ((field == "work_status" or field == "status") and property.copy == record.status)) then table.insert(properties, property) end
+					break
+				end
+			end
 		end
 		section(group.name, properties)
 	end
 	local other: { data.Property } = {}
-	for _, property in metadata.properties do if not used[property.name] then table.insert(other, property) end end
+	local technical: { data.Property } = {}
+	for _, property in metadata.properties do
+		if property.name == "schema" or property.name == "schemaVersion" then table.insert(technical, property)
+		elseif not used[property.name] then table.insert(other, property) end
+	end
 	section("Other properties", other)
+	local function location(key: string, name: string, value: string): data.Property
+		return { key = key, name = name, kind = "string", text = value, copy = value, children = {} }
+	end
+	local relativePath = record.path
+	local prefix = if root then string.gsub(root, "/+$", "") .. "/" else nil
+	if prefix and string.sub(record.path, 1, #prefix) == prefix then relativePath = string.sub(record.path, #prefix + 1) end
+	section("Location", { location("$path", "path", relativePath), location("$store", "store", record.store) })
+	section("Technical", technical, "meta-technical", state.expanded["$technical"])
+	section("Source details", { location("$source-details", "source-details", record.path) }, "meta-source", state.source)
+	if state.source then
+		table.insert(children, node("button", "copy-source", { text = "Copy frontmatter", icon = "copy", size = "sm", variant = "quiet", disabled = metadata.source == "", actions = { click = "meta-copy-source" } }))
+		table.insert(children, if metadata.source == "" then ui.text("This record has no frontmatter.") else ui.code(metadata.source, "yaml"))
+	end
 	state.selected = math.clamp(state.selected, 1, math.max(1, #state.items))
-	if #state.items == 0 then table.insert(children, ui.text(if query == "" then "No frontmatter properties." else "No matching properties.")) end
-	table.insert(children, node("col", "location", { gap = "xs", role = "context.meta-section" }, {
-		ui.text({ ui.span("Location", "strong") }),
-		ui.text({ ui.span("Path  ", "muted"), ui.path(record.path, root) }),
-		ui.text({ ui.span("Store  ", "muted"), ui.span(record.store) }),
-	}))
-	table.insert(children, node("row", "source-tools", { gap = "sm", wrap = true }, {
-		node("button", "show", { text = if state.source then "Hide source" else "Show source", size = "sm", variant = "quiet", on = state.source, actions = { click = "meta-source" } }),
-		node("button", "copy", { text = "Copy frontmatter", icon = "copy", size = "sm", variant = "quiet", disabled = metadata.source == "", actions = { click = "meta-copy-source" } }),
-	}))
-	if state.source then table.insert(children, if metadata.source == "" then ui.text("This record has no frontmatter.") else ui.code(metadata.source, "yaml")) end
+	if #state.items == 0 and query ~= "" then
+		table.insert(children, ui.text("No matching properties."))
+		table.insert(children, node("button", "clear", { text = "Clear filter", size = "sm", variant = "quiet", actions = { click = "meta-clear" } }))
+	end
+	table.insert(children, node("text", "help", { text = "/ search · ↑↓ select · Enter copy/expand · C copy · S source · Y YAML", role = "context.meta-help", wrap = "word" }))
 	return node("col", "metadata", { gap = "md", role = "context.meta" }, children)
+end
+
+local function copyItem(state: State, index: number, cx: BlockCx)
+	local item = state.items[index]
+	if item then
+		state.selected, state.searching = index, false
+		cx:copy(item.property.copy)
+		cx:toast("info", "Copied " .. (labels[item.property.name] or item.property.name))
+	end
 end
 
 local function action(state: State, act: string, value: string?, record: data.Record, cx: BlockCx): boolean
 	if act == "meta-source" then state.source = not state.source
+	elseif act == "meta-raw" then state.raw = not state.raw
+	elseif act == "meta-technical" then state.expanded["$technical"] = not state.expanded["$technical"]
+	elseif act == "meta-clear" then state.query, state.cursor, state.selected = "", 0, 1; state.searching = true
 	elseif act == "meta-copy-source" then if record.metadata then cx:copy(record.metadata.source) end
 	elseif act == "meta-select" then state.selected = tonumber(value) or 1; state.searching = false
 	elseif act == "meta-toggle" and value then state.expanded[value] = not state.expanded[value]
 	elseif act == "meta-copy" then
-		for _, item in state.items do if item.property.key == value then cx:copy(item.property.copy); break end end
+		for index, item in state.items do if item.property.key == value then copyItem(state, index, cx); break end end
 	else return false end
 	return true
 end
@@ -151,12 +196,11 @@ local function key(state: State, key: Key, record: data.Record, cx: BlockCx): bo
 		state.selected = math.clamp(state.selected + (if key.name == "up" then -1 else 1), 1, math.max(1, #state.items))
 	elseif key.name == "s" then state.source = not state.source
 	elseif key.name == "y" then if record.metadata then cx:copy(record.metadata.source) end
-	elseif key.name == "c" then
-		local item = state.items[state.selected]
-		if item then cx:copy(item.property.copy) end
+	elseif key.name == "c" then copyItem(state, state.selected, cx)
 	elseif key.name == "enter" or key.name == "space" then
 		local item = state.items[state.selected]
-		if item and item.expandable then state.expanded[item.property.key] = not state.expanded[item.property.key]
+		if item and item.copyOnActivate then copyItem(state, state.selected, cx)
+		elseif item and item.expandable then state.expanded[item.property.key] = not state.expanded[item.property.key]
 		elseif item and item.target then return false end
 	else return false end
 	return true
