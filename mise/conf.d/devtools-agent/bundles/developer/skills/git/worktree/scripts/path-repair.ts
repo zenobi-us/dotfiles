@@ -101,6 +101,7 @@ async function proveRecoveredSource(fields: Fields, correction: PathCorrection, 
  for (const key of ["worktree", "workspace_path"] as const) {
   const path = fields[key];
   if (typeof path !== "string" || !isAbsolute(path) || correction.original_roots[key] !== path) throw new Error("Recovery original paths must identify the missing checkout.");
+  if (!recheck) continue;
   try {
    await lstat(path);
   } catch (error) {

@@ -91,6 +91,9 @@ test("recreated source repairs absent paths without changing historical receipt 
  const inspected = await inspectTicket(f.request.ticket_ref, exec, f.base);
  expect(inspected.workflow.inspection?.historyValid).toBe(true);
  expect(inspected.workflow.receipts.find(item => item.id === "start-1")?.workspacePath).toBe(destination);
+ await put(join(f.sourcePath, "unrelated.txt"), "New unrelated data at the abandoned path");
+ expect((await inspectTicket(f.request.ticket_ref, exec, f.base)).workflow.inspection?.historyValid).toBe(true);
+ expect(await readFile(join(f.sourcePath, "unrelated.txt"), "utf8")).toBe("New unrelated data at the abandoned path");
 }, 60_000);
 
 test("source recreation rejects lost work, live ownership, occupied paths, ambiguous inventory and dirty source", async () => {
