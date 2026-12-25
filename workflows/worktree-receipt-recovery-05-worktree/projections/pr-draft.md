@@ -68,3 +68,7 @@ None. Ownership permission and evidence that no uncommitted work was lost remain
 - Consumed start: [start-0001](../events/start-0001.yaml).
 - Produced result: [implementation-0002](../events/implementation-0002.yaml).
 - Snapshot: `artifacts/snapshots/pr-draft-implementation-0002.md`.
+
+## Independent review
+
+Verdict: FAILURE for commit f69df15a2798f83ed2f1bc573cc086482803cd8d. See [review](../artifacts/reviews/review-review-0006.md), [result](../events/review-result-033a0347-6d5c-4a2e-9df3-ba4b8f8ba538.yaml), and [completion](../events/review-complete-0007.yaml). Four blocking finding IDs identify three distinct defects. Source remains unmerged. The worker is closed with confirmed process shutdown.

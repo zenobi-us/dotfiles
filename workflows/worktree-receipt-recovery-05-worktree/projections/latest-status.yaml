@@ -2,10 +2,47 @@
   schemaVersion: worktree-latest-status/v2,
   workflow_id: worktree-receipt-recovery-05-worktree,
   ticket: tracker/tickets/worktree-receipt-recovery-05-worktree.md,
-  state: IMPLEMENTED,
-  latest_receipt: start-complete-0003,
+  state: REVIEW_FAILED,
+  latest_receipt: review-complete-0007,
   latest_source_commit: f69df15a2798f83ed2f1bc573cc086482803cd8d,
   latest_source_tree: d0f9a5c73aabeeb16ce54c727f0125af71a5e327,
-  latest_review_verdict: null,
-  open_findings: []
+  latest_review_verdict: FAILURE,
+  open_findings:
+    [
+      {
+          file: mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/source-recovery.ts,
+          id: STD-1,
+          line: 61,
+          ref: artifacts/reviews/review-review-0006.md,
+          severity: Medium
+        },
+      {
+          file: mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/path-repair.ts,
+          id: STD-2,
+          line: 40,
+          ref: artifacts/reviews/review-review-0006.md,
+          severity: Medium
+        },
+      {
+          file: mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/source-recovery.ts,
+          id: STD-3,
+          line: 28,
+          ref: artifacts/reviews/review-review-0006.md,
+          severity: Low
+        },
+      {
+          file: mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/path-repair.ts,
+          id: SPEC-1,
+          line: 58,
+          ref: artifacts/reviews/review-review-0006.md,
+          severity: P1
+        },
+      {
+          file: mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/path-repair.ts,
+          id: SPEC-2,
+          line: 40,
+          ref: artifacts/reviews/review-review-0006.md,
+          severity: P2
+        }
+    ]
 }

@@ -1,0 +1,43 @@
+bun test v1.4.4 (38afee6c8)
+
+mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/repair.test.ts:
+267 |  const competing: Exec = async (command, args, cwd) => {
+268 |   if (!competed && await Bun.file(join(f.base, "workflows/T-1/events/.publication.lock")).exists()) {
+269 |    competed = true;
+270 |    const result = await publishCheckpoint(f);
+271 |    expect(result.code).toBe(1);
+272 |    expect(result.stdout).toContain("workflow lock");
+                               ^
+error: expect(received).toContain(expected)
+
+Expected to contain: "workflow lock"
+Received: "\nerror: Cannot find module '@crustjs/core@^0.0.19' from '/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/recovered-worktree-receipt-recovery-05-worktree/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/write-result.ts'\n\nBun v1.4.4 (Linux x64)\n"
+
+      at <anonymous> (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/recovered-worktree-receipt-recovery-05-worktree/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/repair.test.ts:272:26)
+      at async git (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/recovered-worktree-receipt-recovery-05-worktree/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/path-repair.ts:152:23)
+      at async checkoutIdentity (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/recovered-worktree-receipt-recovery-05-worktree/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/path-repair.ts:146:36)
+      at async observeSource (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/recovered-worktree-receipt-recovery-05-worktree/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/path-repair.ts:125:25)
+      at async planRepair (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/recovered-worktree-receipt-recovery-05-worktree/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/repair.ts:48:27)
+      at async appendApprovedRepair (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/recovered-worktree-receipt-recovery-05-worktree/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/repair.ts:128:22)
+      at async applyRepair (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/recovered-worktree-receipt-recovery-05-worktree/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/repair.ts:123:16)
+      at async <anonymous> (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/recovered-worktree-receipt-recovery-05-worktree/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/repair.test.ts:277:8)
+(fail) normal writer cannot publish inside repair's final checks and immutable append [658.69ms]
+290 |    competed = true;
+291 |    expect((await publishCheckpoint(f)).code).toBe(0);
+292 |   }
+293 |   return exec(command, args, cwd);
+294 |  };
+295 |  await expect(applyRepair(plan, f.approve(plan), f.context, competing)).rejects.toThrow(/Stale|Records changed/);
+                                                                                      ^
+error: expect(received).toThrow(expected)
+
+Expected pattern: /Stale|Records changed/
+Received message: "expect(received).toBe(expected)\n\nExpected: 0\nReceived: 1\n"
+
+      at <anonymous> (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/recovered-worktree-receipt-recovery-05-worktree/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/repair.test.ts:295:81)
+(fail) normal publication before repair acquires the lock rejects the stale plan without partial repair [549.24ms]
+
+ 21 pass
+ 2 fail
+ 142 expect() calls
+Ran 23 tests across 2 files. [27.27s]

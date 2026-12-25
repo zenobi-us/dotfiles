@@ -1,0 +1,36 @@
+{
+  "source_commit": "f69df15a2798f83ed2f1bc573cc086482803cd8d",
+  "results": [
+    {
+      "finding": "SPEC-1",
+      "actual": [
+        "workflows/T-1/events/start-1.json: Recreated committed source changed; prepare a new recovery plan.",
+        "workflows/T-1/events/implementation-2.json: [invalid_source_transition] A source transition requires an exact approved candidate and a fresh review start."
+      ],
+      "expected": "Both ancestor A and recreated latest B can receive the approved path correction while retaining their own committed identities"
+    },
+    {
+      "finding": "STD-2 / SPEC-2",
+      "before_history_valid": true,
+      "after_history_valid": false,
+      "error": "Recovery original paths must remain absent.",
+      "preserved_new_owner_data": "unrelated data"
+    },
+    {
+      "finding": "STD-1",
+      "recover_returned": {
+        "source_path": "/tmp/review-0006-case-bL4fqg/old",
+        "recovery": {
+          "authorization": "Isolated review fixture authorizes inactive retained committed-source recovery",
+          "ownership": "inactive",
+          "uncommitted": "none",
+          "kind": "recreated"
+        }
+      },
+      "checkout_created": "A\n",
+      "repair_blockers": [
+        "workflows/T-1/events/start-1.json: Recovery original paths must remain absent."
+      ]
+    }
+  ]
+}

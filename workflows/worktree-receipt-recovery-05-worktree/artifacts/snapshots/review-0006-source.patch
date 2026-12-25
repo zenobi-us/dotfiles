@@ -1,0 +1,493 @@
+diff --git a/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/playbooks/start.md b/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/playbooks/start.md
+index 17ec1128..13955f78 100644
+--- a/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/playbooks/start.md
++++ b/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/playbooks/start.md
+@@ -72,7 +72,7 @@ Record the assessed scope as optional `scope_paths` in the new phase-start recei
+    safely classified or isolated, stop and report the paths and ask for
+    direction. Never silently discard, stash, or commit unrelated changes.
+ 2. Read the relevant context, ADRs, and agent instructions.
+-3. For `begin`, resolve the base branch and create the source branch with Worktrunk. For authorized `takeover`, verify repository, recorded source branch/commit and base identity, liveness, reservations, and ownership. Reuse the existing worktree and preserve partial source, including dirty work. If the worktree was removed but the surviving source branch is uniquely identified and verified, use Worktrunk to recreate a checkout of that existing branch after those same checks. Never reset source, create a replacement branch, overwrite an occupied path, or infer branch identity from a name alone. If identity cannot be established, stop for targeted recovery instructions. Reconcile an existing valid result without launching another implementer. A missing/unusable result requires a fresh implementation session and new attempt, not a fabricated completion.
++3. For `begin`, resolve the base branch and create the source branch with Worktrunk. For authorized `takeover`, verify repository, recorded source branch/commit and base identity, liveness, reservations, and ownership. Reuse the existing worktree and preserve partial source, including dirty work. If the source path is absent, follow the moved or removed source recovery procedure in `references/receipts.md`. Use its Worktrunk discovery or recreation, approved append-only repair, and fresh inspection before selecting a phase. Never reset source, create a replacement branch, overwrite an occupied path, or infer branch identity from a name alone. If identity cannot be established, stop for targeted recovery instructions. Reconcile an existing valid result without launching another implementer. A missing/unusable result requires a fresh implementation session and new attempt, not a fabricated completion.
+ 4. Create the workflow root and fixed internal directories only for an authorized new workflow write. For recovery, preserve existing storage and append a new `start` phase-start receipt linked to prior attempt and consumed inputs. Regenerate projections from events without resetting history.
+ 5. Write a temporary implementation handoff. Include the ticket `ref` and
+    backend, branch, worktree, base branch, designated context checkout path,
+diff --git a/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/receipts.md b/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/receipts.md
+index 17445db4..06f3b9de 100644
+--- a/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/receipts.md
++++ b/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/receipts.md
+@@ -562,3 +562,25 @@ Retained full-v1 child publication checks the observed source branch as well as
+ ## Retained workflow-root continuation
+ 
+ Generated publication uses the same linked-checkout rule as inspection. A retained repository workflow root may equal the receipt repository or source workspace when both roots resolve to the same real Git common directory. Store and workflow reference must still match the resolved workflow. A matching origin or source commit is not enough. Keep retained parent bytes unchanged and record the current resolved workflow root in the new receipt.
++
++## Moved or removed source recovery
++
++When a recorded source path is absent, use `scripts/source-recovery.ts` from the surviving publication checkout. It uses Worktrunk inventory and verifies the real Git common directory, branch, recorded commit/tree and current ancestry. Multiple candidates block selection. Execution cwd is never a source fallback.
++
++Prepare `request.json` with `workflow_id`, canonical `ticket_ref`, and the exact event `ref`. For recreation, also set `destination` to a new, unoccupied absolute path, different from the historical source paths.
++
++```sh
++"$WORKTREE_SKILL_ROOT/scripts/source-recovery.ts" locate request.json
++"$WORKTREE_SKILL_ROOT/scripts/source-recovery.ts" recover request.json permission.json > repair-request.json
++"$WORKTREE_SKILL_ROOT/scripts/repair.ts" plan repair-request.json > plan.json
++"$WORKTREE_SKILL_ROOT/scripts/repair.ts" apply plan.json approval.json
++"$WORKTREE_SKILL_ROOT/scripts/inspect.ts" <canonical-ticket-ref> --json
++```
++
++`locate` reads state only. Before `recover`, verify session liveness, ticket ownership and goal reservations through their owning tools. Record that evidence in `permission.json`: non-empty `authorization`, `ownership: "inactive"`, and `uncommitted: "retained"` or `"none"`. These are explicit operator assertions, not automatic liveness checks. A known live owner must be observed or handed off; never terminate it implicitly.
++
++Use `retained` only when the candidate checkout retains all uncommitted source. Use `none` only with evidence that no uncommitted source was lost. `lost` reports unrecoverable source; `unknown` blocks recovery until the evidence is resolved. A retained commit does not prove full recovery. Without a retained checkout, recreation requires `none` and the existing local branch at the exact recorded commit/tree. The command uses Worktrunk with hooks disabled. For a physically removed checkout, it prunes only the absent recorded registration through `wt remove --no-delete-branch --no-hooks --foreground`. It preserves the retained branch and refuses an occupied registration. It does not create a replacement branch, overwrite paths, or reset source.
++
++The recovery output is a request for the existing approved repair procedure, not a phase result. If several events use the missing path, include each exact target in the request with the same recovery evidence. Obtain approval for the resulting exact plan hash. Apply appends a checksum-bound `path_correction.recovery` supplement and retains all historical bytes. It rechecks absent historical paths, unique Worktrunk candidates, repository and source proof under the publication lock. Recreated source must remain clean and exact. Relocated source can retain dirty changes.
++
++After apply, inspect the recovered source and follow the shared recovery decision and normal ownership gates. Recovery does not authorize a phase, inherit a review verdict, or claim implementation success. If recovery creates a checkout but later validation fails, preserve it and inspect the failure before another attempt.
+diff --git a/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/inspection.ts b/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/inspection.ts
+index 93bbfc10..a8765096 100644
+--- a/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/inspection.ts
++++ b/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/inspection.ts
+@@ -56,7 +56,10 @@ export async function inspectWorkflow(context: SharedAgentContext, ticket: Ticke
+       inspection.source = { state: (error as NodeJS.ErrnoException).code === "ENOENT" ? "missing" : "unknown", path: sourcePath, error: message(error) };
+     }
+   } else if (!inspection.inventoryError && candidates.length === 0) inspection.source.state = "missing";
+-  if (candidates.length > 1 && !latest) inspection.source.error = "Multiple worktrees match the ticket. Resolve the source workspace explicitly.";
++  if (candidates.length > 1) {
++    inspection.source.state = "unknown";
++    inspection.source.error = "Multiple worktrees match the ticket. Resolve the source workspace explicitly.";
++  }
+   if (candidates.length === 1 && !sourcePath) inspection.source.error = "A ticket branch exists without a checked-out worktree. Locate and reconcile its source before starting.";
+   inspection.source.candidates = candidates.length;
+   try { await inspectCommits(context, ticket, workflow, inspection, exec); }
+diff --git a/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/path-repair.ts b/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/path-repair.ts
+index e66b5b28..f1f341ab 100644
+--- a/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/path-repair.ts
++++ b/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/path-repair.ts
+@@ -1,13 +1,14 @@
+ // Proves live source identity at approval, then validates retained proof without requiring live history.
+-import { realpath } from "node:fs/promises";
++import { lstat, realpath } from "node:fs/promises";
+ import { createHash } from "node:crypto";
+ import { isAbsolute, join } from "node:path";
+ import type { Exec } from "../../../../../agent-core/skills/shared-context/scripts/shared-context/lib";
+ import { DocumentReadSession } from "./document-cache";
+ import { validateReceipt } from "./receipt-validation";
++import type { SourceRecoveryProof } from "./source-recovery";
+ 
+ type Fields = Record<string, unknown>;
+-type SourceObservation = { root: string; git_dir: string; common_dir: string; branch: string; commit: string; tree: string };
++export type SourceObservation = { root: string; git_dir: string; common_dir: string; branch: string; commit: string; tree: string };
+ export type PathCorrection = {
+  source_path: string;
+  original_paths: { worktree: unknown; workspace_path: unknown };
+@@ -20,6 +21,7 @@ export type PathCorrection = {
+  launch_source_root?: string;
+  source_ref?: string;
+  source_sha256?: string;
++ recovery?: SourceRecoveryProof;
+ };
+ 
+ /** Apply rechecks live observations. Inspection uses the approved retained proof after normal cleanup. */
+@@ -31,17 +33,43 @@ export async function provePathCorrection(fields: Fields, correction: PathCorrec
+  }
+  if (source.branch !== fields.source_branch || source.common_dir !== parent.common_dir) throw new Error("Repair source does not match the recorded source branch and repository.");
+  if (correction.original_paths.worktree !== fields.worktree || correction.original_paths.workspace_path !== fields.workspace_path) throw new Error("Repair original paths changed.");
++ if (correction.recovery) {
++  const proof = correction.recovery;
++  if (!["relocated", "recreated"].includes(proof.kind) || !proof.authorization?.trim() || proof.ownership !== "inactive"
++   || !["retained", "none"].includes(proof.uncommitted) || (proof.kind === "recreated" && proof.uncommitted !== "none")) throw new Error("Recovery requires approved ownership and retained source evidence; lost uncommitted work is unrecoverable.");
++  for (const key of ["worktree", "workspace_path"] as const) {
++   const path = fields[key];
++   if (typeof path !== "string" || !isAbsolute(path) || correction.original_roots[key] !== path || await exists(path)) throw new Error("Recovery original paths must remain absent.");
++  }
++  if (recheck) {
++   const inventory = await exec("wt", ["-C", parent.root, "--config-set", "list.full=false", "--config-set", "list.summary=false", "list", "--format=json", "--branches"]);
++   if (inventory.code) throw new Error("Worktrunk source inventory is unavailable.");
++   const output = JSON.parse(inventory.stdout);
++   const rows = Array.isArray(output) ? output : output.schema === 2 ? output.items : undefined;
++   if (!Array.isArray(rows)) throw new Error("Worktrunk returned an unsupported inventory schema.");
++   const paths = new Set<string>();
++   for (const row of rows) {
++    const path = row.path ?? row.worktree?.path;
++    if (row.branch === fields.source_branch && typeof path === "string" && await exists(path)) paths.add(await realpath(path));
++   }
++   if (paths.size !== 1 || !paths.has(source.root)) throw new Error("Worktrunk source candidates are missing or ambiguous.");
++   const ancestry = await exec("git", ["-C", source.root, "merge-base", "--is-ancestor", String(fields.source_commit), source.commit]);
++   if (ancestry.code) throw new Error("Recovered source does not retain the recorded commit.");
++   if (proof.kind === "recreated" && (source.commit !== fields.source_commit || source.tree !== fields.source_tree
++    || (await exec("git", ["--no-optional-locks", "-C", source.root, "status", "--porcelain=v1", "--untracked-files=all"])).stdout.trim())) throw new Error("Recreated committed source changed; prepare a new recovery plan.");
++  }
++ }
+  let needsLaunch = false;
+  for (const key of ["worktree", "workspace_path"] as const) {
+   const path = fields[key];
+   const actual = correction.original_roots[key];
+   if (typeof path !== "string" || !isAbsolute(path) || !isAbsolute(actual)) throw new Error("Ambiguous source path: expected an absolute checkout root.");
+-  if (actual !== source.root) {
++  if (actual !== source.root && !correction.recovery) {
+    if (actual !== parent.root || parent.root === source.root) throw new Error("Ambiguous source path: neither the source nor its recorded parent checkout.");
+    needsLaunch = true;
+   }
+   const current = await optionalRealpath(path);
+-  if ((recheck || current !== undefined) && current !== actual) throw new Error("Repair original path identity changed.");
++  if (!correction.recovery && (recheck || current !== undefined) && current !== actual) throw new Error("Repair original path identity changed.");
+  }
+  if (fields.worktree === correction.source_path && fields.workspace_path === correction.source_path) throw new Error("Receipt paths need no correction.");
+  if (recheck) {
+@@ -130,3 +158,8 @@ async function optionalRealpath(path: string): Promise<string | undefined> {
+  try { return await realpath(path); }
+  catch (error) { if ((error as NodeJS.ErrnoException).code === "ENOENT") return undefined; throw error; }
+ }
++
++async function exists(path: string): Promise<boolean> {
++ try { await lstat(path); return true; }
++ catch (error) { if ((error as NodeJS.ErrnoException).code === "ENOENT") return false; throw error; }
++}
+diff --git a/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/recovery.ts b/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/recovery.ts
+index f2776ddc..c39cd4fc 100644
+--- a/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/recovery.ts
++++ b/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/recovery.ts
+@@ -76,6 +76,7 @@ export function recoveryDecision(ticket: Ticket, snapshot: { tickets: Ticket[] }
+   // A child result must be reconciled by its parent, not rerun or promoted to success.
+   if (latest?.phase === "review" && latest.event === "phase-result" && latest.status === "completed" && !usableReview(latest, workflow)) return decision("review", "retry", "Recover review evidence", "The child review has no usable source-bound result artifact. Preserve its history and use a fresh reviewer; do not append a successful parent completion.", true);
+   if (latest?.event === "phase-result") return decision(actionFor(latest.phase), "reconcile", `Reconcile ${actionFor(latest.phase)}`, "Read the child result and artifacts, verify the frozen source and outcome, then append the parent completion. Do not repeat the child work.", unknownOwner);
++  if (sourceUnavailable && latest) return decision(undefined, "blocked", "Locate source worktree", source?.error ?? workflow.error ?? "Readable history exists, but the source worktree is unavailable. Recover it through Worktrunk and approved append-only repair before choosing a phase.");
+   if (interrupted && (latest.phase === "start" || latest.phase === "implementation")) return decision("start", "takeover", "Recover implementation", "Preserve existing work and inspect the interrupted start before a scoped takeover. Resolve liveness, reservations, and ownership first.", unknownOwner);
+   if (interrupted && latest.phase === "fix") {
+     const byId = new Map(receipts.map(receipt => [receipt.id, receipt]));
+@@ -88,7 +89,6 @@ export function recoveryDecision(ticket: Ticket, snapshot: { tickets: Ticket[] }
+     if (traceable) return decision("fix", "takeover", "Recover interrupted fix", "The findings and fix handoff identify the same source. Preserve dirty work and obtain scoped takeover approval before continuing.", unknownOwner);
+     return decision("review", "retry", "Recover findings", "The interrupted fix has no usable, traceable findings. Inspect the source and create a fresh review before fixing.", unknownOwner);
+   }
+-  if (sourceUnavailable && latest) return decision(undefined, "blocked", "Locate source worktree", source?.error ?? workflow.error ?? "Readable history exists, but the source worktree is unavailable. Locate the recorded branch and workspace before review or fix.");
+   if (latest && source?.state === "available" && source.branch !== latest.sourceBranch) return decision(undefined, "blocked", "Resolve source branch", "The recorded workspace is on a different branch or detached HEAD. Locate the recorded source branch before running a phase.");
+   if (interrupted && latest.phase === "review") return decision("review", "retry", "Retry interrupted review", source?.dirty ? "Preserve dirty changes and resolve them before review. Inspect prior output, then use a fresh reviewer only after the source is clean." : "Inspect prior review output, then use a fresh reviewer. An interrupted review is not a verdict.", unknownOwner || Boolean(source?.dirty));
+   if (source && latest && source.dirty === undefined) return decision(undefined, "blocked", "Inspect source cleanliness", "Current source cleanliness is unknown. Inspect it without changing the worktree before review or finish.");
+diff --git a/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/repair.ts b/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/repair.ts
+index 2dc0ce90..bf0eae53 100755
+--- a/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/repair.ts
++++ b/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/repair.ts
+@@ -14,8 +14,9 @@ import { publishImmutableFile } from "../../../../../agent-core/skills/result-de
+ import { inspectReceiptDiagnostics, receiptParentIssues } from "./receipt-diagnostics";
+ import { acquirePublicationLock } from "./publication-lock";
+ import { validateReceiptArtifacts, validateReceiptSize } from "./receipt-size";
++import type { SourceRecoveryProof } from "./source-recovery";
+ 
+-type Request = { ticket_ref: string; targets: { ref: string; source_path: string; launch_ref?: string; source_ref?: string }[] };
++type Request = { ticket_ref: string; targets: { ref: string; source_path: string; launch_ref?: string; source_ref?: string; recovery?: SourceRecoveryProof }[] };
+ export type RepairPlan = {
+  schema: "worktree-path-repair-plan/v1"; request: Request;
+  workflow: { root: string; ref: string; path: string; store: string };
+@@ -56,9 +57,12 @@ export async function planRepair(request: Request, context: SharedAgentContext,
+    const correction: PathCorrection = {
+     source_path: target.source_path,
+     original_paths: { worktree: doc.fields.worktree, workspace_path: doc.fields.workspace_path },
+-    original_roots: { worktree: await realpath(String(doc.fields.worktree)), workspace_path: await realpath(String(doc.fields.workspace_path)) },
++    original_roots: target.recovery
++     ? { worktree: String(doc.fields.worktree), workspace_path: String(doc.fields.workspace_path) }
++     : { worktree: await realpath(String(doc.fields.worktree)), workspace_path: await realpath(String(doc.fields.workspace_path)) },
+     source: await observeSource(target.source_path, exec),
+     parent: await observeSource(String(doc.fields.repository), exec),
++    ...(target.recovery ? { recovery: target.recovery } : {}),
+    };
+    if (correction.source.common_dir !== repository.common_dir) throw new Error("Target source belongs to another repository.");
+    if (target.launch_ref) {
+diff --git a/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/source-recovery.test.ts b/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/source-recovery.test.ts
+new file mode 100644
+index 00000000..91d1eb9f
+--- /dev/null
++++ b/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/source-recovery.test.ts
+@@ -0,0 +1,162 @@
++import { afterEach, expect, test } from "bun:test";
++import { mkdtemp, mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
++import { tmpdir } from "node:os";
++import { join } from "node:path";
++import { fileURLToPath } from "node:url";
++import type { Exec, SharedAgentContext } from "../../../../../agent-core/skills/shared-context/scripts/shared-context/lib";
++import { resolveSharedContext } from "../../../../../agent-core/skills/shared-context/scripts/shared-context/lib";
++import { locateSource, recoverSource } from "./source-recovery";
++import type { RecoveredSource, SourceRecoveryPermission } from "./source-recovery";
++import { applyRepair, planRepair, repairPlanHash } from "./repair";
++import { inspectTicket } from "./inspect";
++
++type RecoveryFixture = {
++ fields: Record<string, unknown> & { ticket_ref: string; source_commit: string; source_tree: string };
++ ref: string; context: SharedAgentContext; base: string; original: string;
++};
++const roots: string[] = [];
++afterEach(async () => { for (const root of roots.splice(0)) await rm(root, { recursive: true, force: true }); });
++const exec: Exec = async (command, args, cwd) => {
++ const child = Bun.spawn([command, ...args], { cwd, stdout: "pipe", stderr: "pipe", env: { ...process.env, GIT_OPTIONAL_LOCKS: "0" } });
++ const [stdout, stderr, code] = await Promise.all([new Response(child.stdout).text(), new Response(child.stderr).text(), child.exited]);
++ return { code, stdout: code ? `${stdout}\n${stderr}` : stdout };
++};
++async function run(command: string, args: string[], cwd?: string) {
++ const result = await exec(command, args, cwd);
++ if (result.code) throw new Error(result.stdout);
++ return result.stdout.trim();
++}
++const permission: SourceRecoveryPermission = { authorization: "Operator verified inactive owners and reservations and approves retained source recovery", ownership: "inactive", uncommitted: "none" };
++async function fixture() {
++ const root = await mkdtemp(join(tmpdir(), "source-recovery-")); roots.push(root);
++ const base = join(root, "repo"), source = join(root, "original"), recovered = join(root, "recovered");
++ await run("git", ["init", "-q", "-b", "main", base]);
++ await run("git", ["-C", base, "config", "user.name", "Fixture"]);
++ await run("git", ["-C", base, "config", "user.email", "fixture@example.invalid"]);
++ await run("git", ["-C", base, "remote", "add", "origin", `https://github.com/example/${root.split("/").at(-1)}.git`]);
++ await mkdir(join(base, "docs/agents"), { recursive: true });
++ await mkdir(join(base, "tracker/tickets"), { recursive: true });
++ await writeFile(join(base, "docs/agents/issue-tracker.md"), "---\nbackend: local-markdown\n---\n");
++ await writeFile(join(base, "tracker/tickets/T-1.md"), "---\nid: T-1\ntitle: Recover source\nwork_status: claimed\nblocked_by: []\n---\n");
++ await writeFile(join(base, "payload.txt"), "committed source\n");
++ await run("git", ["-C", base, "add", "."]);
++ await run("git", ["-C", base, "commit", "-qm", "Initial source"]);
++ await run("wt", ["--config-set", `worktree-path=${JSON.stringify(source)}`, "switch", "--create", "feature/T-1", "--no-cd", "--no-hooks"], base);
++ const commit = await run("git", ["-C", source, "rev-parse", "HEAD"]), tree = await run("git", ["-C", source, "rev-parse", "HEAD^{tree}"]);
++ const ref = "workflows/T-1/events/start-1.json";
++ const fields = { schemaVersion: "worktree-receipt/v4", receipt_id: "start-1", workflow_id: "T-1", phase: "start", event: "phase-start", status: "started", attempt: 1, parent_receipt: null, repository: base, worktree: source, workspace_path: source, source_branch: "feature/T-1", base_branch: "main", source_commit: commit, source_tree: tree, created_at: "2026-10-01T00:00:00Z", muxer: "herdr-app", pane_id: "fixture", session_id: "fixture-session", agent: "omp", ticket: { backend: "local-markdown", id: "T-1", ref: "tracker/tickets/T-1.md" }, ticket_ref: "tracker/tickets/T-1.md", workflow: { root: base, store: "repository", ref: "workflows/T-1" }, inputs: [], outputs: [] };
++ await mkdir(join(base, "workflows/T-1/events"), { recursive: true });
++ const original = JSON.stringify(fields); await writeFile(join(base, ref), original);
++ const context = await resolveSharedContext(exec, base); if (!context || context.error) throw new Error(context?.error ?? "No context");
++ const remove = () => run("wt", ["remove", "feature/T-1", "--no-delete-branch", "--no-hooks", "--foreground"], base);
++ const move = () => run("wt", ["--config-set", `worktree-path=${JSON.stringify(recovered)}`, "step", "relocate", "feature/T-1"], base);
++ return { root, base, source, recovered, fields, ref, original, context, move, remove };
++}
++
++async function appendRecovery(f: RecoveryFixture, recovery: RecoveredSource) {
++ const request = { ticket_ref: f.fields.ticket_ref, targets: [{ ref: f.ref, ...recovery }] };
++ const plan = await planRepair(request, f.context, exec);
++ expect(plan.blockers).toEqual([]);
++ const receipt = { ...f.fields, worktree: recovery.source_path, workspace_path: recovery.source_path, receipt_id: "repair-2", parent_receipt: "start-1", event: "operator-approval", status: "approved", attempt: 0, created_at: "2026-10-02T00:00:00Z", inputs: [{ kind: "receipt", ref: f.ref }], outputs: [{ kind: "receipt", ref: "workflows/T-1/events/repair-2.yaml" }] };
++ await applyRepair(plan, { authorization: permission.authorization, plan_sha256: repairPlanHash(plan), receipt }, f.context, exec);
++ expect(await readFile(join(f.base, f.ref), "utf8")).toBe(f.original);
++ const inspected = await inspectTicket(f.fields.ticket_ref, exec, f.base);
++ expect(inspected.workflow.inspection?.historyValid).toBe(true);
++ expect(inspected.workflow.inspection?.source).toMatchObject({ state: "available", path: recovery.source_path, branch: "feature/T-1", commit: f.fields.source_commit, tree: f.fields.source_tree });
++ expect(inspected.decision).toMatchObject({ action: "start", mode: "takeover" });
++ return inspected;
++}
++
++test("Worktrunk locates a moved dirty source and approved repair preserves its changes and history", async () => {
++ const f = await fixture();
++ await writeFile(join(f.source, "payload.txt"), "uncommitted source\n");
++ await writeFile(join(f.source, "untracked.txt"), "retained untracked source\n");
++ await f.move();
++ expect(await locateSource(f.fields, f.base, exec)).toMatchObject([{ root: f.recovered, branch: "feature/T-1", commit: f.fields.source_commit, tree: f.fields.source_tree }]);
++ const recovered = await recoverSource(f.fields, f.base, { ...permission, uncommitted: "retained" }, exec);
++ const inspected = await appendRecovery(f, recovered);
++ expect(inspected.workflow.inspection?.source.dirty).toBe(true);
++ expect(await readFile(join(f.recovered, "payload.txt"), "utf8")).toBe("uncommitted source\n");
++ expect(await readFile(join(f.recovered, "untracked.txt"), "utf8")).toBe("retained untracked source\n");
++});
++
++test("Worktrunk recreates removed committed source and inspection consumes append-only recreation proof", async () => {
++ const f = await fixture(); await f.remove();
++ const before = await inspectTicket(f.fields.ticket_ref, exec, f.base);
++ expect(before.decision.mode).toBe("blocked");
++ const recovered = await recoverSource(f.fields, f.base, permission, exec, f.recovered);
++ expect(recovered.recovery.kind).toBe("recreated");
++ await appendRecovery(f, recovered);
++ expect(await readFile(join(f.recovered, "payload.txt"), "utf8")).toBe("committed source\n");
++});
++
++test("multiple real Worktrunk candidates block selection without cwd fallback or repair append", async () => {
++ const f = await fixture(); await f.move();
++ const duplicate = join(f.root, "duplicate");
++ await run("wt", ["--config-set", `worktree-path=${JSON.stringify(duplicate)}`, "switch", "--create", "duplicate", "--no-cd", "--no-hooks"], f.base);
++ await run("git", ["-C", duplicate, "symbolic-ref", "HEAD", "refs/heads/feature/T-1"]);
++ expect(await locateSource(f.fields, f.base, exec)).toHaveLength(2);
++ await expect(recoverSource(f.fields, f.base, permission, exec)).rejects.toThrow("ambiguous");
++ const plan = await planRepair({ ticket_ref: f.fields.ticket_ref, targets: [{ ref: f.ref, source_path: f.recovered, recovery: { ...permission, kind: "relocated" } }] }, f.context, exec);
++ expect(plan.blockers.join("\n")).toContain("ambiguous");
++ expect(await readdir(join(f.base, "workflows/T-1/events"))).toEqual(["start-1.json"]);
++});
++
++test("lost, unknown and absent retained source never recover from a commit alone", async () => {
++ const f = await fixture();
++ await writeFile(join(f.source, "lost.txt"), "uncommitted source without a retained copy");
++ await run("wt", ["remove", "feature/T-1", "--force", "--no-delete-branch", "--no-hooks", "--foreground"], f.base);
++ for (const uncommitted of ["lost", "retained", "unknown"] as const) {
++  await expect(recoverSource(f.fields, f.base, { ...permission, uncommitted }, exec, f.recovered)).rejects.toThrow(uncommitted === "unknown" ? "Determine" : "unrecoverable");
++ }
++ await run("git", ["-C", f.base, "branch", "-D", "feature/T-1"]);
++ await expect(recoverSource(f.fields, f.base, permission, exec, f.recovered)).rejects.toThrow();
++ expect(await readdir(f.root)).not.toContain("recovered");
++ expect(await readdir(join(f.base, "workflows/T-1/events"))).toEqual(["start-1.json"]);
++});
++
++test("ownership, occupied destinations, source objects and changed branches block recreation", async () => {
++ const f = await fixture(); await f.remove();
++ await expect(recoverSource(f.fields, f.base, { ...permission, authorization: "" }, exec, f.recovered)).rejects.toThrow("ownership permission");
++ await mkdir(f.recovered); await writeFile(join(f.recovered, "keep.txt"), "user data");
++ await expect(recoverSource(f.fields, f.base, permission, exec, f.recovered)).rejects.toThrow("unoccupied");
++ expect(await readFile(join(f.recovered, "keep.txt"), "utf8")).toBe("user data");
++ await expect(locateSource({ ...f.fields, source_tree: "0".repeat(40) }, f.base, exec)).rejects.toThrow("do not match");
++ await expect(locateSource({ ...f.fields, source_commit: "0".repeat(40) }, f.base, exec)).rejects.toThrow();
++ await run("git", ["-C", f.base, "commit", "--allow-empty", "-qm", "Advance branch"]);
++ await run("git", ["-C", f.base, "branch", "-f", "feature/T-1", "HEAD"]);
++ await expect(recoverSource(f.fields, f.base, permission, exec, join(f.root, "fresh"))).rejects.toThrow("no longer matches");
++});
++
++test("actual recovery CLI produces an approved repair request without writing events", async () => {
++ const f = await fixture(); await f.remove();
++ const cli = fileURLToPath(new URL("./source-recovery.ts", import.meta.url));
++ const request = join(f.root, "request.json"), approval = join(f.root, "permission.json");
++ await writeFile(request, JSON.stringify({ workflow_id: "T-1", ticket_ref: f.fields.ticket_ref, ref: f.ref, destination: f.recovered }));
++ await writeFile(approval, JSON.stringify(permission));
++ expect(JSON.parse(await run("bun", [cli, "locate", request], f.base)).candidates).toEqual([]);
++ const output = JSON.parse(await run("bun", [cli, "recover", request, approval], f.base));
++ expect(output.targets[0].source_path).toBe(f.recovered);
++ expect(await readdir(join(f.base, "workflows/T-1/events"))).toEqual(["start-1.json"]);
++ await appendRecovery(f, output.targets[0]);
++});
++
++test("a reoccupied historical path invalidates recovery approval without overwriting its data", async () => {
++ const f = await fixture(); await f.remove();
++ const recovered = await recoverSource(f.fields, f.base, permission, exec, f.recovered);
++ const plan = await planRepair({ ticket_ref: f.fields.ticket_ref, targets: [{ ref: f.ref, ...recovered }] }, f.context, exec);
++ expect(plan.blockers).toEqual([]);
++ await mkdir(f.source); await writeFile(join(f.source, "keep.txt"), "new owner data");
++ const receipt = { ...f.fields, worktree: f.recovered, workspace_path: f.recovered, receipt_id: "repair-2", parent_receipt: "start-1", event: "operator-approval", status: "approved", attempt: 0, created_at: "2026-10-02T00:00:00Z", inputs: [{ kind: "receipt", ref: f.ref }], outputs: [] };
++ await expect(applyRepair(plan, { authorization: permission.authorization, plan_sha256: repairPlanHash(plan), receipt }, f.context, exec)).rejects.toThrow("Stale");
++ expect(await readFile(join(f.source, "keep.txt"), "utf8")).toBe("new owner data");
++ expect(await readdir(join(f.base, "workflows/T-1/events"))).toEqual(["start-1.json"]);
++});
++
++test("a physically removed checkout with stale Worktrunk registration recreates retained committed source", async () => {
++ const f = await fixture();
++ await rm(f.source, { recursive: true });
++ const recovered = await recoverSource(f.fields, f.base, permission, exec, f.recovered);
++ expect(recovered.recovery.kind).toBe("recreated");
++ await appendRecovery(f, recovered);
++});
+diff --git a/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/source-recovery.ts b/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/source-recovery.ts
+new file mode 100755
+index 00000000..e62b853c
+--- /dev/null
++++ b/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/source-recovery.ts
+@@ -0,0 +1,114 @@
++#!/usr/bin/env -S mise x -- bun --install=fallback
++import { lstat, readFile, realpath } from "node:fs/promises";
++import { isAbsolute, resolve } from "node:path";
++import type { Exec } from "../../../../../agent-core/skills/shared-context/scripts/shared-context/lib";
++import { resolveSharedContext, resolveContextRecord } from "../../../../../agent-core/skills/shared-context/scripts/shared-context/lib";
++import { observeSource } from "./path-repair";
++import { validateReceipt } from "./receipt-validation";
++import type { SourceObservation } from "./path-repair";
++import { DocumentReadSession } from "./document-cache";
++
++type Fields = Record<string, unknown>;
++export type SourceRecoveryPermission = { authorization: string; ownership: "inactive"; uncommitted: "retained" | "none" | "lost" | "unknown" };
++export type SourceRecoveryProof = SourceRecoveryPermission & { kind: "relocated" | "recreated" };
++export type RecoveredSource = { source_path: string; recovery: SourceRecoveryProof };
++type Candidate = SourceObservation;
++
++async function run(repository: string, command: string, args: string[], exec: Exec): Promise<string> {
++ const result = await exec(command, args, repository);
++ if (result.code) throw new Error(result.stdout.trim() || `${command} failed.`);
++ return result.stdout.trim();
++}
++
++export async function locateSource(fields: Fields, repository: string, exec: Exec): Promise<Candidate[]> {
++ validateReceipt(fields);
++ const parent = await observeSource(repository, exec);
++ const tree = await run(repository, "git", ["rev-parse", "--verify", `${String(fields.source_commit)}^{tree}`], exec);
++ if (tree !== fields.source_tree) throw new Error("Retained source commit and tree do not match.");
++ const inventory = JSON.parse(await run(repository, "wt", ["--config-set", "list.full=false", "--config-set", "list.summary=false", "list", "--format=json", "--branches"], exec));
++ const rows = Array.isArray(inventory) ? inventory : inventory.schema === 2 ? inventory.items : undefined;
++ if (!Array.isArray(rows)) throw new Error("Worktrunk returned an unsupported inventory schema.");
++ const candidates: Candidate[] = [];
++ const seen = new Set<string>();
++ for (const row of rows) {
++  if (row.branch !== fields.source_branch) continue;
++  const path = typeof row.path === "string" ? row.path : row.worktree?.path;
++  if (!path) continue;
++  if (!await pathExists(path)) continue;
++  const source = await observeSource(path, exec);
++  if (source.common_dir !== parent.common_dir || source.branch !== fields.source_branch) throw new Error("Worktrunk candidate has inconsistent repository or branch evidence.");
++  const ancestor = await exec("git", ["-C", source.root, "merge-base", "--is-ancestor", String(fields.source_commit), source.commit]);
++  if (ancestor.code) throw new Error("Worktrunk candidate does not retain the recorded source commit.");
++  if (!seen.has(source.root)) { seen.add(source.root); candidates.push(source); }
++ }
++ return candidates;
++}
++
++export async function recoverSource(fields: Fields, repository: string, permission: SourceRecoveryPermission, exec: Exec, destination?: string): Promise<RecoveredSource> {
++ if (!permission.authorization?.trim() || permission.ownership !== "inactive") throw new Error("Source recovery requires explicit ownership permission and verified inactive owners and reservations.");
++ if (permission.uncommitted === "lost") throw new Error("Uncommitted source is unrecoverable without a retained copy. A commit is not full recovery.");
++ if (permission.uncommitted === "unknown") throw new Error("Determine whether uncommitted source has a retained copy before recovery.");
++ const candidates = await locateSource(fields, repository, exec);
++ if (candidates.length > 1) throw new Error("Multiple Worktrunk source candidates remain; source recovery is ambiguous.");
++ for (const path of new Set([fields.worktree, fields.workspace_path])) {
++  if (typeof path !== "string" || !isAbsolute(path) || await pathExists(path)) throw new Error("Recorded source paths must be absent; preserve existing checkouts and changes.");
++ }
++ if (candidates.length === 1) {
++  if (destination) throw new Error("A retained checkout exists; do not recreate its source.");
++  return { source_path: candidates[0]!.root, recovery: { ...permission, kind: "relocated" } };
++ }
++ if (permission.uncommitted !== "none") throw new Error("Uncommitted source is unrecoverable without a retained copy. A commit is not full recovery.");
++ if (!destination || !isAbsolute(destination) || await pathExists(destination)) throw new Error("Recreation requires an unoccupied absolute destination.");
++ if (await realpath(repository) !== await realpath(String(fields.repository))) throw new Error("Recover source from its recorded publication checkout.");
++ const branch = String(fields.source_branch);
++ const retained = await exec("git", ["-C", repository, "rev-parse", "--verify", `refs/heads/${branch}^{commit}`]);
++ if (retained.code) throw new Error("Retained source branch is unavailable; source cannot be recreated.");
++ const commit = retained.stdout.trim();
++ if (commit !== fields.source_commit) throw new Error("Retained branch no longer matches the recorded committed source.");
++ const inventory = JSON.parse(await run(repository, "wt", ["--config-set", "list.full=false", "--config-set", "list.summary=false", "list", "--format=json", "--branches"], exec));
++ const rows = Array.isArray(inventory) ? inventory : inventory.schema === 2 ? inventory.items : undefined;
++ if (!Array.isArray(rows)) throw new Error("Worktrunk returned an unsupported inventory schema.");
++ for (const row of rows) {
++  if (row.branch !== branch) continue;
++  const path = row.path ?? row.worktree?.path;
++  if (!path) continue;
++  if (![fields.worktree, fields.workspace_path].includes(path) || await pathExists(path)) throw new Error("Source registration changed; preserve it and inspect before recreation.");
++  await run(repository, "wt", ["remove", path, "--no-delete-branch", "--no-hooks", "--foreground"], exec);
++ }
++ await run(repository, "wt", ["--config-set", `worktree-path=${JSON.stringify(destination)}`, "switch", branch, "--no-cd", "--no-hooks"], exec);
++ const recovered = await locateSource(fields, repository, exec);
++ if (recovered.length !== 1 || recovered[0]!.root !== await realpath(destination) || recovered[0]!.commit !== commit || recovered[0]!.tree !== fields.source_tree) throw new Error("Recreated source identity is inconsistent; preserve it and inspect before continuing.");
++ return { source_path: recovered[0]!.root, recovery: { ...permission, kind: "recreated" } };
++}
++
++export async function pathExists(path: string): Promise<boolean> {
++ try { await lstat(path); return true; }
++ catch (error) { if ((error as NodeJS.ErrnoException).code === "ENOENT") return false; throw error; }
++}
++
++if (import.meta.main) {
++ try {
++  const [mode, requestFile, permissionFile, ...extra] = process.argv.slice(2);
++  if (!requestFile || extra.length || !["locate", "recover"].includes(mode ?? "") || (mode === "recover" && !permissionFile) || (mode === "locate" && permissionFile)) throw new Error("Usage: source-recovery.ts locate <request.json> | recover <request.json> <permission.json>");
++  const exec: Exec = async (command, args, cwd) => {
++   const child = Bun.spawn([command, ...args], { cwd, stdout: "pipe", stderr: "pipe", env: { ...process.env, GIT_OPTIONAL_LOCKS: "0" } });
++   const [stdout, stderr, code] = await Promise.all([new Response(child.stdout).text(), new Response(child.stderr).text(), child.exited]);
++   return { stdout: code ? `${stdout}\n${stderr}` : stdout, code };
++  };
++  const context = await resolveSharedContext(exec, process.cwd());
++  if (!context || context.error) throw new Error(context?.error ?? "Recovery requires a configured repository.");
++  const request = JSON.parse(await readFile(resolve(requestFile), "utf8"));
++  const workflow = await resolveContextRecord(context, { kind: "workflow", id: request.workflow_id });
++  if (!workflow.root || !workflow.path) throw new Error("Recovery requires a file-backed workflow.");
++  const session = new DocumentReadSession(context, exec);
++  if (typeof request.ref !== "string" || !request.ref.startsWith(`${workflow.ref}/events/`) || request.ref.split("/").includes("..")) throw new Error("Recovery requires an exact workflow event reference.");
++  const { fields } = await session.read(resolve(workflow.root, request.ref), workflow.root);
++  if (fields.workflow_id !== request.workflow_id || fields.ticket_ref !== request.ticket_ref) throw new Error("Recovery ticket and workflow identity differ.");
++  await session.validate();
++  if (mode === "locate") console.log(JSON.stringify({ candidates: await locateSource(fields, context.repositoryRoot, exec) }, null, 2));
++  else {
++   const recovered = await recoverSource(fields, context.repositoryRoot, JSON.parse(await readFile(resolve(permissionFile!), "utf8")), exec, request.destination);
++   console.log(JSON.stringify({ ticket_ref: request.ticket_ref, targets: [{ ref: request.ref, ...recovered }] }, null, 2));
++  }
++ } catch (error) { console.error(error instanceof Error ? error.message : String(error)); process.exitCode = 1; }
++}
+diff --git a/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/workflow.ts b/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/workflow.ts
+index a28889f1..95877f02 100644
+--- a/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/workflow.ts
++++ b/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/workflow.ts
+@@ -393,7 +393,7 @@ async function historySupplements(
+      || repairFingerprint(plan.repairs) !== repairFingerprint(doc.fields.history_supplements) || !Array.isArray(plan.blockers) || plan.blockers.length) throw new Error("Path repair lacks exact unblocked plan approval.");
+     if (Object.keys(supplement).some(key => !["ref", "sha256", "path_correction"].includes(key))) throw new Error("Path repair cannot include other envelope changes.");
+     const correction = object(supplement.path_correction, "path correction");
+-    if (Object.keys(correction).some(key => !["source_path", "original_paths", "original_roots", "source", "parent", "launch_ref", "launch_sha256", "launch_source_path", "launch_source_root", "source_ref", "source_sha256"].includes(key))) throw new Error("Path correction contains unsupported fields.");
++    if (Object.keys(correction).some(key => !["source_path", "original_paths", "original_roots", "source", "parent", "launch_ref", "launch_sha256", "launch_source_path", "launch_source_root", "source_ref", "source_sha256", "recovery"].includes(key))) throw new Error("Path correction contains unsupported fields.");
+     for (const ref of [correction.launch_ref, correction.source_ref]) if (ref && !inputs.includes(String(ref))) throw new Error("Path repair must retain launch and source evidence in inputs.");
+     Object.assign(fields, await provePathCorrection(fields, correction as PathCorrection, record.root, record.ref, session, exec, false));
+    }
