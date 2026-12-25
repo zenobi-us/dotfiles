@@ -1,0 +1,176 @@
+{
+  "schemaVersion": "worktree-fix-validation/v1",
+  "workflow_id": "worktree-receipt-recovery-05-worktree",
+  "phase_start": "fix-start-0008",
+  "receipt_id": "fix-result-3faa478f-49ab-434d-9bac-dc9383dc1597",
+  "source": {
+    "worktree": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/recovered-worktree-receipt-recovery-05-worktree",
+    "branch": "feature/worktree-receipt-recovery-05-worktree",
+    "commit": "98f0da951bbca467e00b53a74d6bb10b0bb07413",
+    "tree": "88fa21eaa2af1d67b7dc0dea7e418cd2801e7c0d"
+  },
+  "review": {
+    "ref": "workflows/worktree-receipt-recovery-05-worktree/events/review-result-033a0347-6d5c-4a2e-9df3-ba4b8f8ba538.yaml",
+    "verdict": "FAILURE",
+    "selected": [
+      "STD-1",
+      "STD-2",
+      "SPEC-1",
+      "SPEC-2"
+    ],
+    "resolved": [
+      "STD-1",
+      "STD-2",
+      "SPEC-1",
+      "SPEC-2"
+    ],
+    "unresolved": [],
+    "unselected": [
+      "STD-3"
+    ],
+    "severities": {
+      "STD-1": "Medium",
+      "STD-2": "Medium",
+      "SPEC-1": "P1",
+      "SPEC-2": "P2",
+      "STD-3": "Low"
+    }
+  },
+  "changed_files": [
+    "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/path-repair.ts",
+    "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/source-recovery.test.ts",
+    "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/source-recovery.ts"
+  ],
+  "check": {
+    "argv": [
+      "bun",
+      "test",
+      "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/source-recovery.test.ts",
+      "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/repair.test.ts",
+      "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/inspect.test.ts",
+      "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/recovery.test.ts",
+      "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/inspection-blockers.test.ts"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/recovered-worktree-receipt-recovery-05-worktree",
+    "env": {
+      "BUN_OPTIONS": "--install=fallback"
+    },
+    "runtime": "bun 1.4.4 (38afee6c8)",
+    "exit_code": 0,
+    "pass": 89,
+    "fail": 0,
+    "assertions": 571,
+    "files": 5,
+    "duration_seconds": 42.1,
+    "log": "artifacts/snapshots/fix-0008-tests-final.log"
+  },
+  "regressions": [
+    {
+      "ids": [
+        "STD-1"
+      ],
+      "test": "historical destinations and normalized equivalents reject before Worktrunk mutation",
+      "cases": [
+        "Both recorded historical fields",
+        "Exact, trailing slash and dot-dot normalized destinations",
+        "No Worktrunk remove/switch calls or registration changes on rejection",
+        "Clean distinct destination completes approved repair and inspection"
+      ]
+    },
+    {
+      "ids": [
+        "SPEC-1"
+      ],
+      "test": "recreated snapshot repairs ancestor start A and implementation B without changing their identities",
+      "cases": [
+        "Recreate selected B; approve multi-target path repair for A and B",
+        "Valid history and exact retained B",
+        "Original A and B commit/tree and event bytes unchanged"
+      ]
+    },
+    {
+      "ids": [
+        "SPEC-1"
+      ],
+      "test": "recreated snapshot rejects %s changes before a new approval",
+      "cases": [
+        "head",
+        "tracked",
+        "untracked"
+      ]
+    },
+    {
+      "ids": [
+        "STD-2",
+        "SPEC-2"
+      ],
+      "test": "approved recreation remains valid after unrelated data reuses the abandoned path",
+      "cases": [
+        "Valid before and after unrelated old-path data",
+        "Original event and holder bytes unchanged",
+        "Effective source replacement rejected without overwriting either owner"
+      ]
+    },
+    {
+      "ids": [
+        "STD-1",
+        "STD-2",
+        "SPEC-2"
+      ],
+      "tests": [
+        "ownership, occupied destinations, source objects and changed branches block recreation",
+        "a reoccupied historical path invalidates recovery approval without overwriting its data"
+      ],
+      "cases": [
+        "Occupied destination before recreation",
+        "Occupied original path before recreation",
+        "Original path reused between plan and apply"
+      ]
+    }
+  ],
+  "preserved_guards": [
+    "Inactive-owner authorization",
+    "Ambiguous candidates",
+    "Unavailable branch and source objects",
+    "Lost/unknown uncommitted work",
+    "Moved tracked and untracked changes",
+    "Recreated cleanliness and snapshot exactness",
+    "Frozen review source and base identity",
+    "Effective-source replacement identity",
+    "Append-only event bytes"
+  ],
+  "attempts": [
+    {
+      "log": "artifacts/snapshots/fix-0008-tests-attempt1.log",
+      "pass": 87,
+      "fail": 2,
+      "reason": "Child process.execPath lacked fallback; historical-destination fixture reached strict equal-path validation before destination guard."
+    },
+    {
+      "log": "artifacts/snapshots/fix-0008-tests-attempt2.log",
+      "pass": 88,
+      "fail": 1,
+      "reason": "BUN_OPTIONS fixed child CLI environment; destination fixture still reached strict validation. Guard now rejects destination before discovery and receipt validation."
+    },
+    {
+      "log": "artifacts/snapshots/fix-0008-tests-final.log",
+      "pass": 89,
+      "fail": 0
+    }
+  ],
+  "verification_limits": [
+    "LSP references unavailable: TypeScript language server initialization could not locate a valid workspace TypeScript installation. Text references used; no static-check success claimed.",
+    "No whole suite, integration candidate, merge, rebase, push or tracker mutation.",
+    "Original FAILURE verdict and severities retained. Fresh independent review is required."
+  ],
+  "events_before_result": {
+    "source-recovery-0004.yaml": "96ba86331073b754681e7d5a12f838b28aeded1a16f0d38984497a46d5195476",
+    "fix-start-0008.yaml": "ba3a3c1b10bf794146aa060951de35b17ee8b597bf440da7979f779ff930449f",
+    "start-0001.yaml": "472d20ff93b9c0bcea23b9cf672f3f8dc2830c5ece958a3f9c2440f4f6ba170c",
+    "review-complete-0007.yaml": "16780cd9aa312c5b5e76b7d1d9ce655f3fd1b85558f2db25ea9b08d41b0523cb",
+    "review-result-033a0347-6d5c-4a2e-9df3-ba4b8f8ba538.yaml": "da035667bec694d0e80077d142b38952a871a3a4aebe203e87c9afe65fa9170a",
+    "review-start-0005.yaml": "0bde32a6d088bb287b70d3a1cc01d0b34bd70416783c721c6d34e51fd5fa497d",
+    "start-complete-0003.yaml": "7367ca31fdec61d5955e251536382bfc9fc3c85501e241d7e7894d923d6f0aff",
+    "implementation-0002.yaml": "6517525515fc4e3e21a6ef7ab5416b3be8f640db25ddeb943a31da7acdde8224"
+  }
+}

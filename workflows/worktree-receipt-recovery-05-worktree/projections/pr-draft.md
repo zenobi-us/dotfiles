@@ -1,8 +1,10 @@
 ---
-receipt_id: implementation-0002
+description: Fix selected recovery findings and retain validation evidence
+receipt_id: fix-result-3faa478f-49ab-434d-9bac-dc9383dc1597
 schemaVersion: worktree-pr-draft/v1
-source_commit: f69df15a2798f83ed2f1bc573cc086482803cd8d
-source_tree: d0f9a5c73aabeeb16ce54c727f0125af71a5e327
+source_commit: 98f0da951bbca467e00b53a74d6bb10b0bb07413
+source_tree: 88fa21eaa2af1d67b7dc0dea7e418cd2801e7c0d
+title: Recover moved or removed source
 type: Concept
 workflow_id: worktree-receipt-recovery-05-worktree
 ---
@@ -11,64 +13,57 @@ workflow_id: worktree-receipt-recovery-05-worktree
 
 ## Ticket summary
 
-Implement [worktree-receipt-recovery-05-worktree](../../../tracker/tickets/worktree-receipt-recovery-05-worktree.md). Recover retained source without hiding lost uncommitted work.
+Recover retained source without hiding lost uncommitted work. [Canonical ticket](../../../tracker/tickets/worktree-receipt-recovery-05-worktree.md). [Initiative](../../../tracker/initiatives/worktree-receipt-recovery/index.md).
 
 ## Problem
 
-Missing source paths blocked path repair. Interrupted start could recommend takeover before source recovery.
+Historical destinations could mutate Worktrunk before rejection. Per-receipt HEAD equality rejected ancestor receipts after recreation. Retained inspection repeated abandoned-path absence checks after approval.
 
 ## Implementation
 
-Use Worktrunk to locate moved source and recreate retained committed source. Verify the real Git common directory, branch, commit, tree and ancestry. Reject ambiguous candidates and preserve existing changes. Require explicit ownership and uncommitted-source evidence. Feed relocation or recreation proof into the existing approved append-only repair. Inspect recovered source before selecting a phase.
+Reject destinations equal to either historical field, including normalized equivalents, before source discovery or Worktrunk mutation. Pin recreated commit and tree in recovery proof. Use that snapshot for exactness and keep per-receipt tree and ancestry checks. Require abandoned paths to remain absent during plan/apply only. Retained inspection still checks the corrected checkout identity.
 
-## Changed files
+## Changed files in fix-0008
 
-- `mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/playbooks/start.md`
-- `mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/receipts.md`
-- `mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/inspection.ts`
 - `mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/path-repair.ts`
-- `mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/recovery.ts`
-- `mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/repair.ts`
 - `mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/source-recovery.test.ts`
 - `mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/source-recovery.ts`
-- `mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/workflow.ts`
 
 ## Validation
 
-Committed source: `f69df15a2798f83ed2f1bc573cc086482803cd8d`. Tree: `d0f9a5c73aabeeb16ce54c727f0125af71a5e327`.
+Source commit: `98f0da951bbca467e00b53a74d6bb10b0bb07413`. Tree: `88fa21eaa2af1d67b7dc0dea7e418cd2801e7c0d`.
 
-```sh
-bun test mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/source-recovery.test.ts mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/repair.test.ts mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/recovery.test.ts mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/inspect.test.ts mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/inspection-blockers.test.ts mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/session-actions.test.ts
-```
+89 pass, 0 fail, 571 assertions across five focused files. Runtime: 42.10 seconds. `BUN_OPTIONS=--install=fallback` applies to child CLIs as well as the test runner.
 
-Result: 92 pass, 0 fail, 584 assertions across 6 files. Runtime: 34.38 seconds.
+`source-recovery.test.ts`, `repair.test.ts`, `inspect.test.ts`, `recovery.test.ts`, and `inspection-blockers.test.ts` passed after the final source edit. Cases include both historical fields and normalized paths, A-to-B multi-target repair, old-path reuse after approval, occupied original/destination before approval, and distinct-destination success. Snapshot/head/dirty-source, ownership, ambiguous-candidate, lost-source, frozen-review, and replacement-identity guards remain covered.
 
-The tests use actual Worktrunk discovery, relocation, removal and recreation. They exercise approved repair and fresh inspection. [Full command and log](../artifacts/evidence/implementation-0002/focused-tests.log) and [coverage and limits](../artifacts/evidence/implementation-0002/validation.json) bind the checks to committed source. LSP diagnostics timed out; no static-check success is claimed. Temporary dependency links were removed.
+[Final test log](../artifacts/snapshots/fix-0008-tests-final.log). [Full validation and case mapping](../artifacts/snapshots/fix-0008-validation.json). Earlier failed attempts remain in [attempt 1](../artifacts/snapshots/fix-0008-tests-attempt1.log) and [attempt 2](../artifacts/snapshots/fix-0008-tests-attempt2.log).
+
+LSP references were unavailable because the language server could not locate a workspace TypeScript installation. No static-check success, whole-suite run, integration test, merge, rebase, push, or tracker change is claimed.
 
 ## Review history
 
-No separate review phase ran. Latest reviewer verdict: none.
+[Implementation-0002](../events/implementation-0002.yaml) recorded source `f69df15a2798f83ed2f1bc573cc086482803cd8d`. Its [immutable draft](../artifacts/snapshots/pr-draft-implementation-0002.md) retains the original change list and validation.
 
-## Findings
+[Independent review-0006](../artifacts/reviews/review-review-0006.md) returned FAILURE for that source. [Review result](../events/review-result-033a0347-6d5c-4a2e-9df3-ba4b8f8ba538.yaml) and [review completion](../events/review-complete-0007.yaml) retain the verdict and severities. [Fix-start-0008](../events/fix-start-0008.yaml) authorized this fix. [Fix result](../events/fix-result-3faa478f-49ab-434d-9bac-dc9383dc1597.yaml) records the new source.
 
-Resolved: absent-path repair rejected verified source recovery; interrupted start could select a phase while source remained unavailable. No known implementation findings remain. An independent review is still required.
+## Resolved findings
+
+- STD-1 — Medium, blocking: reject historical destinations before mutation.
+- STD-2 — Medium, blocking, and SPEC-2 — P2, blocking: retain approved history after unrelated old-path reuse.
+- SPEC-1 — P1, blocking: repair retained ancestor receipts at the selected recreated snapshot without rewriting identities.
+
+These are fix-worker resolutions. Fresh independent review remains required. The latest reviewer verdict remains FAILURE for the old source only.
+
+## Remaining findings
+
+STD-3 — Low, non-blocking: Worktrunk inventory duplication. It was not selected or changed. No selected finding remains unresolved.
 
 ## Merge status
 
-Source is committed on `feature/worktree-receipt-recovery-05-worktree`. It is not merged or pushed. Ticket completion state is unchanged.
+Committed on `feature/worktree-receipt-recovery-05-worktree`. Not merged or pushed. Ticket state is unchanged. The dispatcher owns independent result validation, worker shutdown, and phase completion.
 
-## Open questions
+## Supporting recovery evidence
 
-None. Ownership permission and evidence that no uncommitted work was lost remain required inputs to each recovery operation.
+[Approved source recovery](../events/source-recovery-0004.yaml) retains the source-path supplement. The [diagnosed failures](../artifacts/snapshots/review-0006-reproductions.json) and [reproduction harness](../artifacts/snapshots/review-0006-reproductions.ts) guided the isolated regressions.
 
-## References
-
-- Ticket: `tracker/tickets/worktree-receipt-recovery-05-worktree.md`.
-- Initiative: `tracker/initiatives/worktree-receipt-recovery/index.md`.
-- Consumed start: [start-0001](../events/start-0001.yaml).
-- Produced result: [implementation-0002](../events/implementation-0002.yaml).
-- Snapshot: `artifacts/snapshots/pr-draft-implementation-0002.md`.
-
-## Independent review
-
-Verdict: FAILURE for commit f69df15a2798f83ed2f1bc573cc086482803cd8d. See [review](../artifacts/reviews/review-review-0006.md), [result](../events/review-result-033a0347-6d5c-4a2e-9df3-ba4b8f8ba538.yaml), and [completion](../events/review-complete-0007.yaml). Four blocking finding IDs identify three distinct defects. Source remains unmerged. The worker is closed with confirmed process shutdown.

@@ -1,0 +1,22 @@
+bun test v1.4.4 (38afee6c8)
+
+mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/source-recovery.test.ts:
+101 |   return exec(command, args, cwd);
+102 |  };
+103 |  const registrations = await readdir(join(f.base, ".git/worktrees"));
+104 |  for (const path of [fields.worktree, fields.workspace_path]) {
+105 |   for (const destination of [String(path), `${path}/`, `${path}/../${String(path).split("/").at(-1)}`]) {
+106 |    await expect(recoverSource(fields, f.base, permission, observed, destination)).rejects.toThrow("different from both recorded source paths");
+                                                                                                ^
+error: expect(received).toThrow(expected)
+
+Expected substring: "different from both recorded source paths"
+Received message: "Receipt worktree and workspace_path must name the same absolute worktree."
+
+      at <anonymous> (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/recovered-worktree-receipt-recovery-05-worktree/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/source-recovery.test.ts:106:91)
+(fail) historical destinations and normalized equivalents reject before Worktrunk mutation [466.15ms]
+
+ 88 pass
+ 1 fail
+ 557 expect() calls
+Ran 89 tests across 5 files. [41.24s]

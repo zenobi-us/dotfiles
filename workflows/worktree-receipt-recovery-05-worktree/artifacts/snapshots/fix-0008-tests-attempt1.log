@@ -1,0 +1,37 @@
+bun test v1.4.4 (38afee6c8)
+
+mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/inspect.test.ts:
+164 |   for (const script of ["inspect.ts", "router.ts"]) {
+165 |     const path = fileURLToPath(new URL(script, import.meta.url));
+166 |     const args = script === "router.ts" ? ["inspect", ticket.ref, "--json"] : [ticket.ref, "--json"];
+167 |     const child = Bun.spawn([process.execPath, path, ...args], { cwd: context.repositoryRoot, stdout: "pipe", stderr: "pipe" });
+168 |     const [stdout, stderr, code] = await Promise.all([new Response(child.stdout).text(), new Response(child.stderr).text(), child.exited]);
+169 |     if (code) throw new Error(stderr || stdout);
+                              ^
+error: error: Cannot find module '@crustjs/core@^0.0.19' from '/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/recovered-worktree-receipt-recovery-05-worktree/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/router.ts'
+
+Bun v1.4.4 (Linux x64)
+
+      at <anonymous> (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/recovered-worktree-receipt-recovery-05-worktree/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/inspect.test.ts:169:25)
+(fail) canonical CLI inspection resolves the current adapter and prints real JSON without editing tracked state [667.61ms]
+
+mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/source-recovery.test.ts:
+100 |   return exec(command, args, cwd);
+101 |  };
+102 |  const registrations = await readdir(join(f.base, ".git/worktrees"));
+103 |  for (const path of [fields.worktree, fields.workspace_path]) {
+104 |   for (const destination of [String(path), `${path}/`, `${path}/../${String(path).split("/").at(-1)}`]) {
+105 |    await expect(recoverSource(fields, f.base, permission, observed, destination)).rejects.toThrow("different from both recorded source paths");
+                                                                                                ^
+error: expect(received).toThrow(expected)
+
+Expected substring: "different from both recorded source paths"
+Received message: "Receipt worktree and workspace_path must name the same absolute worktree."
+
+      at <anonymous> (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/recovered-worktree-receipt-recovery-05-worktree/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/source-recovery.test.ts:105:91)
+(fail) historical destinations and normalized equivalents reject before Worktrunk mutation [443.65ms]
+
+ 87 pass
+ 2 fail
+ 554 expect() calls
+Ran 89 tests across 5 files. [41.22s]
