@@ -1,0 +1,172 @@
+{
+  "schema": "worktree-path-repair-plan/v1",
+  "request": {
+    "ticket_ref": "tracker/tickets/worktree-receipt-recovery-05-worktree.md",
+    "targets": [
+      {
+        "ref": "workflows/worktree-receipt-recovery-05-worktree/events/start-0001.yaml",
+        "source_path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/recovered-worktree-receipt-recovery-05-worktree",
+        "recovery": {
+          "kind": "recreated",
+          "ownership": "inactive",
+          "uncommitted": "none",
+          "authorization": "User requested: checkout the commit into a new worktree and continue. Prior implementation completion records clean committed source and confirmed worker shutdown; current resource observation confirms shutdown and coordination lists no reservations."
+        }
+      },
+      {
+        "ref": "workflows/worktree-receipt-recovery-05-worktree/events/implementation-0002.yaml",
+        "source_path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/recovered-worktree-receipt-recovery-05-worktree",
+        "recovery": {
+          "kind": "recreated",
+          "ownership": "inactive",
+          "uncommitted": "none",
+          "authorization": "User requested: checkout the commit into a new worktree and continue. Prior implementation completion records clean committed source and confirmed worker shutdown; current resource observation confirms shutdown and coordination lists no reservations."
+        }
+      },
+      {
+        "ref": "workflows/worktree-receipt-recovery-05-worktree/events/start-complete-0003.yaml",
+        "source_path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/recovered-worktree-receipt-recovery-05-worktree",
+        "recovery": {
+          "kind": "recreated",
+          "ownership": "inactive",
+          "uncommitted": "none",
+          "authorization": "User requested: checkout the commit into a new worktree and continue. Prior implementation completion records clean committed source and confirmed worker shutdown; current resource observation confirms shutdown and coordination lists no reservations."
+        }
+      }
+    ]
+  },
+  "workflow": {
+    "root": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "ref": "workflows/worktree-receipt-recovery-05-worktree",
+    "path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/worktree-receipt-recovery-05-worktree",
+    "store": "repository"
+  },
+  "inventory": [
+    {
+      "ref": "workflows/worktree-receipt-recovery-05-worktree/events/implementation-0002.yaml",
+      "sha256": "6517525515fc4e3e21a6ef7ab5416b3be8f640db25ddeb943a31da7acdde8224"
+    },
+    {
+      "ref": "workflows/worktree-receipt-recovery-05-worktree/events/start-0001.yaml",
+      "sha256": "472d20ff93b9c0bcea23b9cf672f3f8dc2830c5ece958a3f9c2440f4f6ba170c"
+    },
+    {
+      "ref": "workflows/worktree-receipt-recovery-05-worktree/events/start-complete-0003.yaml",
+      "sha256": "7367ca31fdec61d5955e251536382bfc9fc3c85501e241d7e7894d923d6f0aff"
+    }
+  ],
+  "repairs": [
+    {
+      "ref": "workflows/worktree-receipt-recovery-05-worktree/events/start-0001.yaml",
+      "sha256": "472d20ff93b9c0bcea23b9cf672f3f8dc2830c5ece958a3f9c2440f4f6ba170c",
+      "path_correction": {
+        "source_path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/recovered-worktree-receipt-recovery-05-worktree",
+        "original_paths": {
+          "worktree": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-receipt-recovery-05-worktree",
+          "workspace_path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-receipt-recovery-05-worktree"
+        },
+        "original_roots": {
+          "worktree": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-receipt-recovery-05-worktree",
+          "workspace_path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-receipt-recovery-05-worktree"
+        },
+        "source": {
+          "root": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/recovered-worktree-receipt-recovery-05-worktree",
+          "git_dir": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/.git/worktrees/recovered-worktree-receipt-recovery-05-worktree",
+          "common_dir": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/.git",
+          "branch": "feature/worktree-receipt-recovery-05-worktree",
+          "commit": "f69df15a2798f83ed2f1bc573cc086482803cd8d",
+          "tree": "d0f9a5c73aabeeb16ce54c727f0125af71a5e327"
+        },
+        "parent": {
+          "root": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+          "git_dir": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/.git",
+          "common_dir": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/.git",
+          "branch": "master",
+          "commit": "4980b2f173223b5251439e90fe6100c35c303b1e",
+          "tree": "94417e6e6717331f4b4fb6cdd69e5a807129b202"
+        },
+        "recovery": {
+          "kind": "recreated",
+          "ownership": "inactive",
+          "uncommitted": "none",
+          "authorization": "User requested: checkout the commit into a new worktree and continue. Prior implementation completion records clean committed source and confirmed worker shutdown; current resource observation confirms shutdown and coordination lists no reservations."
+        }
+      }
+    },
+    {
+      "ref": "workflows/worktree-receipt-recovery-05-worktree/events/implementation-0002.yaml",
+      "sha256": "6517525515fc4e3e21a6ef7ab5416b3be8f640db25ddeb943a31da7acdde8224",
+      "path_correction": {
+        "source_path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/recovered-worktree-receipt-recovery-05-worktree",
+        "original_paths": {
+          "worktree": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-receipt-recovery-05-worktree",
+          "workspace_path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-receipt-recovery-05-worktree"
+        },
+        "original_roots": {
+          "worktree": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-receipt-recovery-05-worktree",
+          "workspace_path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-receipt-recovery-05-worktree"
+        },
+        "source": {
+          "root": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/recovered-worktree-receipt-recovery-05-worktree",
+          "git_dir": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/.git/worktrees/recovered-worktree-receipt-recovery-05-worktree",
+          "common_dir": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/.git",
+          "branch": "feature/worktree-receipt-recovery-05-worktree",
+          "commit": "f69df15a2798f83ed2f1bc573cc086482803cd8d",
+          "tree": "d0f9a5c73aabeeb16ce54c727f0125af71a5e327"
+        },
+        "parent": {
+          "root": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+          "git_dir": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/.git",
+          "common_dir": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/.git",
+          "branch": "master",
+          "commit": "4980b2f173223b5251439e90fe6100c35c303b1e",
+          "tree": "94417e6e6717331f4b4fb6cdd69e5a807129b202"
+        },
+        "recovery": {
+          "kind": "recreated",
+          "ownership": "inactive",
+          "uncommitted": "none",
+          "authorization": "User requested: checkout the commit into a new worktree and continue. Prior implementation completion records clean committed source and confirmed worker shutdown; current resource observation confirms shutdown and coordination lists no reservations."
+        }
+      }
+    },
+    {
+      "ref": "workflows/worktree-receipt-recovery-05-worktree/events/start-complete-0003.yaml",
+      "sha256": "7367ca31fdec61d5955e251536382bfc9fc3c85501e241d7e7894d923d6f0aff",
+      "path_correction": {
+        "source_path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/recovered-worktree-receipt-recovery-05-worktree",
+        "original_paths": {
+          "worktree": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-receipt-recovery-05-worktree",
+          "workspace_path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-receipt-recovery-05-worktree"
+        },
+        "original_roots": {
+          "worktree": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-receipt-recovery-05-worktree",
+          "workspace_path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-worktree-receipt-recovery-05-worktree"
+        },
+        "source": {
+          "root": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/recovered-worktree-receipt-recovery-05-worktree",
+          "git_dir": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/.git/worktrees/recovered-worktree-receipt-recovery-05-worktree",
+          "common_dir": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/.git",
+          "branch": "feature/worktree-receipt-recovery-05-worktree",
+          "commit": "f69df15a2798f83ed2f1bc573cc086482803cd8d",
+          "tree": "d0f9a5c73aabeeb16ce54c727f0125af71a5e327"
+        },
+        "parent": {
+          "root": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+          "git_dir": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/.git",
+          "common_dir": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/.git",
+          "branch": "master",
+          "commit": "4980b2f173223b5251439e90fe6100c35c303b1e",
+          "tree": "94417e6e6717331f4b4fb6cdd69e5a807129b202"
+        },
+        "recovery": {
+          "kind": "recreated",
+          "ownership": "inactive",
+          "uncommitted": "none",
+          "authorization": "User requested: checkout the commit into a new worktree and continue. Prior implementation completion records clean committed source and confirmed worker shutdown; current resource observation confirms shutdown and coordination lists no reservations."
+        }
+      }
+    }
+  ],
+  "blockers": []
+}
