@@ -72,6 +72,52 @@ async function fixture(parentMismatch = true) {
  return { root, base, sourcePath, context, request, receipt, approve, ref, original: originalEvent, launchRef, sourceRef, launchBytes, source };
 }
 
+test("recreated source repairs absent paths without changing historical receipt bytes", async () => {
+ const f = await fixture(false);
+ const original = { ...JSON.parse(f.original), workspace_path: f.sourcePath };
+ const originalBytes = JSON.stringify(original);
+ await put(join(f.base, f.ref), originalBytes);
+ await run("wt", ["remove", "feature/T-1", "--no-delete-branch", "--no-hooks", "--foreground"], f.base);
+ const destination = join(f.root, "recreated");
+ await run("wt", ["--config-set", `worktree-path=${JSON.stringify(destination)}`, "switch", "feature/T-1", "--no-cd", "--no-hooks"], f.base);
+ const request = { ticket_ref: f.request.ticket_ref, targets: [{ ref: f.ref, source_path: destination, recovery: { kind: "recreated" as const, ownership: "inactive" as const, uncommitted: "none" as const, authorization: "Restore retained committed source in the new checkout" } }] };
+ const plan = await planRepair(request, f.context, exec);
+ expect(plan.blockers).toEqual([]);
+ const approval = f.approve(plan);
+ approval.receipt.worktree = destination;
+ approval.receipt.workspace_path = destination;
+ await applyRepair(plan, approval, f.context, exec);
+ expect(await readFile(join(f.base, f.ref), "utf8")).toBe(originalBytes);
+ const inspected = await inspectTicket(f.request.ticket_ref, exec, f.base);
+ expect(inspected.workflow.inspection?.historyValid).toBe(true);
+ expect(inspected.workflow.receipts.find(item => item.id === "start-1")?.workspacePath).toBe(destination);
+}, 60_000);
+
+test("source recreation rejects lost work, live ownership, occupied paths, ambiguous inventory and dirty source", async () => {
+ const f = await fixture(false);
+ await put(join(f.base, f.ref), JSON.stringify({ ...JSON.parse(f.original), workspace_path: f.sourcePath }));
+ const proof = { kind: "recreated" as const, ownership: "inactive" as const, uncommitted: "none" as const, authorization: "Recover source" };
+ const destination = join(f.root, "recreated");
+ const request = { ticket_ref: f.request.ticket_ref, targets: [{ ref: f.ref, source_path: destination, recovery: proof }] };
+ await run("wt", ["remove", "feature/T-1", "--no-delete-branch", "--no-hooks", "--foreground"], f.base);
+ await run("wt", ["--config-set", `worktree-path=${JSON.stringify(destination)}`, "switch", "feature/T-1", "--no-cd", "--no-hooks"], f.base);
+ for (const recovery of [{ ...proof, uncommitted: "lost" }, { ...proof, uncommitted: "unknown" }, { ...proof, ownership: "active" }, { ...proof, authorization: "" }]) {
+  const plan = await planRepair({ ...request, targets: [{ ...request.targets[0]!, recovery: recovery as typeof proof }] }, f.context, exec);
+  expect(plan.blockers.join(" ")).toContain("Recovery requires");
+ }
+ await mkdir(f.sourcePath);
+ expect((await planRepair(request, f.context, exec)).blockers.join(" ")).toContain("remain absent");
+ await rm(f.sourcePath, { recursive: true });
+ await put(join(destination, "partial.txt"), "Uncommitted source");
+ expect((await planRepair(request, f.context, exec)).blockers.join(" ")).toContain("must be clean");
+ await rm(join(destination, "partial.txt"));
+ const ambiguous: Exec = async (command, args, cwd) => command === "wt" && args?.includes("list")
+  ? { code: 0, stdout: JSON.stringify([{ branch: "feature/T-1", path: destination }, { branch: "feature/T-1", path: f.base }]) }
+  : exec(command, args, cwd);
+ expect((await planRepair(request, f.context, ambiguous)).blockers.join(" ")).toContain("ambiguous");
+ expect((await planRepair(request, f.context, exec)).blockers).toEqual([]);
+}, 60_000);
+
 test("parent-checkout repair requires retained launch evidence; aliases identify the same checkout", async () => {
  const f = await fixture();
  const missingLaunch = structuredClone(f.request); delete missingLaunch.targets[0]!.launch_ref;

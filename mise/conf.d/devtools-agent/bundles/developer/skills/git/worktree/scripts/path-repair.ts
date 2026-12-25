@@ -1,5 +1,5 @@
 // Proves live source identity at approval, then validates retained proof without requiring live history.
-import { realpath } from "node:fs/promises";
+import { lstat, realpath } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import { isAbsolute, join } from "node:path";
 import type { Exec } from "../../../../../agent-core/skills/shared-context/scripts/shared-context/lib";
@@ -7,6 +7,12 @@ import { DocumentReadSession } from "./document-cache";
 import { validateReceipt } from "./receipt-validation";
 
 type Fields = Record<string, unknown>;
+export type SourceRecoveryProof = {
+ kind: "relocated" | "recreated";
+ authorization: string;
+ ownership: "inactive";
+ uncommitted: "retained" | "none";
+};
 type SourceObservation = { root: string; git_dir: string; common_dir: string; branch: string; commit: string; tree: string };
 export type PathCorrection = {
  source_path: string;
@@ -20,6 +26,7 @@ export type PathCorrection = {
  launch_source_root?: string;
  source_ref?: string;
  source_sha256?: string;
+ recovery?: SourceRecoveryProof;
 };
 
 /** Apply rechecks live observations. Inspection uses the approved retained proof after normal cleanup. */
@@ -31,17 +38,18 @@ export async function provePathCorrection(fields: Fields, correction: PathCorrec
  }
  if (source.branch !== fields.source_branch || source.common_dir !== parent.common_dir) throw new Error("Repair source does not match the recorded source branch and repository.");
  if (correction.original_paths.worktree !== fields.worktree || correction.original_paths.workspace_path !== fields.workspace_path) throw new Error("Repair original paths changed.");
+ if (correction.recovery) await proveRecoveredSource(fields, correction, exec, recheck);
  let needsLaunch = false;
  for (const key of ["worktree", "workspace_path"] as const) {
   const path = fields[key];
   const actual = correction.original_roots[key];
   if (typeof path !== "string" || !isAbsolute(path) || !isAbsolute(actual)) throw new Error("Ambiguous source path: expected an absolute checkout root.");
-  if (actual !== source.root) {
+  if (actual !== source.root && !correction.recovery) {
    if (actual !== parent.root || parent.root === source.root) throw new Error("Ambiguous source path: neither the source nor its recorded parent checkout.");
    needsLaunch = true;
   }
   const current = await optionalRealpath(path);
-  if ((recheck || current !== undefined) && current !== actual) throw new Error("Repair original path identity changed.");
+  if (!correction.recovery && (recheck || current !== undefined) && current !== actual) throw new Error("Repair original path identity changed.");
  }
  if (fields.worktree === correction.source_path && fields.workspace_path === correction.source_path) throw new Error("Receipt paths need no correction.");
  if (recheck) {
@@ -83,6 +91,44 @@ export async function provePathCorrection(fields: Fields, correction: PathCorrec
   }
  }
  return { ...fields, worktree: correction.source_path, workspace_path: correction.source_path };
+}
+
+async function proveRecoveredSource(fields: Fields, correction: PathCorrection, exec: Exec, recheck: boolean): Promise<void> {
+ const proof = correction.recovery!;
+ if (!["relocated", "recreated"].includes(proof.kind) || typeof proof.authorization !== "string" || !proof.authorization.trim()
+  || proof.ownership !== "inactive" || !["retained", "none"].includes(proof.uncommitted)
+  || (proof.kind === "recreated" && proof.uncommitted !== "none")) throw new Error("Recovery requires approved inactive ownership and retained source; lost or unknown uncommitted work cannot be recovered.");
+ for (const key of ["worktree", "workspace_path"] as const) {
+  const path = fields[key];
+  if (typeof path !== "string" || !isAbsolute(path) || correction.original_roots[key] !== path) throw new Error("Recovery original paths must identify the missing checkout.");
+  try {
+   await lstat(path);
+  } catch (error) {
+   if ((error as NodeJS.ErrnoException).code === "ENOENT") continue;
+   throw error;
+  }
+  throw new Error("Recovery original paths must remain absent.");
+ }
+ if (!recheck) return;
+ const inventory = await exec("wt", ["-C", correction.parent.root, "--config-set", "list.full=false", "--config-set", "list.summary=false", "list", "--format=json", "--branches"]);
+ if (inventory.code) throw new Error("Worktrunk source inventory is unavailable.");
+ const output = JSON.parse(inventory.stdout);
+ const rows = Array.isArray(output) ? output : output.schema === 2 ? output.items : undefined;
+ if (!Array.isArray(rows)) throw new Error("Worktrunk returned an unsupported inventory schema.");
+ const candidates = new Set<string>();
+ for (const row of rows) {
+  const path = row.path ?? row.worktree?.path;
+  if (row.branch !== fields.source_branch || typeof path !== "string") continue;
+  const actual = await optionalRealpath(path);
+  if (actual) candidates.add(actual);
+ }
+ if (candidates.size !== 1 || !candidates.has(correction.source.root)) throw new Error("Worktrunk source candidates are missing or ambiguous.");
+ const ancestry = await exec("git", ["-C", correction.source.root, "merge-base", "--is-ancestor", String(fields.source_commit), correction.source.commit]);
+ if (ancestry.code) throw new Error("Recovered source does not retain the recorded commit.");
+ if (proof.kind === "recreated") {
+  const status = await exec("git", ["--no-optional-locks", "-C", correction.source.root, "status", "--porcelain=v1", "--untracked-files=all"]);
+  if (status.code || status.stdout.trim()) throw new Error("Recreated committed source must be clean and readable.");
+ }
 }
 
 async function retainedArtifact(ref: string, digest: string | undefined, root: string, workflowRef: string, session: DocumentReadSession): Promise<Fields> {

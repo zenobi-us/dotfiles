@@ -8,7 +8,7 @@ import type { Exec, SharedAgentContext } from "../../../../../agent-core/skills/
 import { DocumentReadSession } from "./document-cache";
 import { loadExplorerSnapshot, loadTicketWorkflow } from "./workflow";
 import { observeSource, provePathCorrection, repairFingerprint } from "./path-repair";
-import type { PathCorrection } from "./path-repair";
+import type { PathCorrection, SourceRecoveryProof } from "./path-repair";
 import { validateReceipt, validateSourceWorktree } from "./receipt-validation";
 import { publishImmutableFile } from "../../../../../agent-core/skills/result-delivery/scripts/delivery";
 import { inspectReceiptDiagnostics, receiptParentIssues } from "./receipt-diagnostics";
@@ -16,7 +16,7 @@ import { acquirePublicationLock } from "./publication-lock";
 import { validateReceiptArtifacts, validateReceiptSize } from "./receipt-size";
 import { runSquashRepair } from "./squash-repair";
 
-type Request = { ticket_ref: string; targets: { ref: string; source_path: string; launch_ref?: string; source_ref?: string }[] };
+type Request = { ticket_ref: string; targets: { ref: string; source_path: string; launch_ref?: string; source_ref?: string; recovery?: SourceRecoveryProof }[] };
 export type RepairPlan = {
  schema: "worktree-path-repair-plan/v1"; request: Request;
  workflow: { root: string; ref: string; path: string; store: string };
@@ -57,9 +57,12 @@ export async function planRepair(request: Request, context: SharedAgentContext, 
    const correction: PathCorrection = {
     source_path: target.source_path,
     original_paths: { worktree: doc.fields.worktree, workspace_path: doc.fields.workspace_path },
-    original_roots: { worktree: await realpath(String(doc.fields.worktree)), workspace_path: await realpath(String(doc.fields.workspace_path)) },
+    original_roots: target.recovery
+     ? { worktree: String(doc.fields.worktree), workspace_path: String(doc.fields.workspace_path) }
+     : { worktree: await realpath(String(doc.fields.worktree)), workspace_path: await realpath(String(doc.fields.workspace_path)) },
     source: await observeSource(target.source_path, exec),
     parent: await observeSource(String(doc.fields.repository), exec),
+    ...(target.recovery ? { recovery: target.recovery } : {}),
    };
    if (correction.source.common_dir !== repository.common_dir) throw new Error("Target source belongs to another repository.");
    if (target.launch_ref) {
@@ -199,24 +202,24 @@ if (import.meta.main) {
   } else if (process.argv[2] === "squash") {
    await runSquashRepair(process.argv.slice(3));
   } else {
-  const [mode, input, approvalFile, ...extra] = process.argv.slice(2);
-  if (!input || extra.length || !["plan", "apply"].includes(mode ?? "") || (mode === "apply" && !approvalFile) || (mode === "plan" && approvalFile)) throw new Error("Usage: repair.ts plan <request.json> | apply <plan.json> <approval.json> | squash plan <request.json> | squash apply <plan.json> <approval.json>");
-  const exec: Exec = async (command, args, cwd) => {
-   const child = Bun.spawn([command, ...args], { cwd, stdout: "pipe", stderr: "pipe", env: { ...process.env, GIT_OPTIONAL_LOCKS: "0" } });
-   const [stdout, stderr, code] = await Promise.all([new Response(child.stdout).text(), new Response(child.stderr).text(), child.exited]);
-   return { stdout: code ? `${stdout}\n${stderr}` : stdout, code };
-  };
-  const context = await resolveSharedContext(exec, process.cwd());
-  if (!context || context.error) throw new Error(context?.error ?? "Repair requires a configured repository.");
-  const data = JSON.parse(await readFile(resolve(input), "utf8"));
-  if (mode === "plan") {
-   const plan = await planRepair(data, context, exec);
-   console.log(JSON.stringify({ ...plan, plan_sha256: repairPlanHash(plan) }, null, 2));
-  } else {
-   const { plan_sha256: _digest, ...plan } = data;
-   const ref = await applyRepair(plan as RepairPlan, JSON.parse(await readFile(resolve(approvalFile!), "utf8")), context, exec);
-   console.log(JSON.stringify({ receipt: ref }));
-  }
+   const [mode, input, approvalFile, ...extra] = process.argv.slice(2);
+   if (!input || extra.length || !["plan", "apply"].includes(mode ?? "") || (mode === "apply" && !approvalFile) || (mode === "plan" && approvalFile)) throw new Error("Usage: repair.ts plan <request.json> | apply <plan.json> <approval.json> | squash plan <request.json> | squash apply <plan.json> <approval.json>");
+   const exec: Exec = async (command, args, cwd) => {
+    const child = Bun.spawn([command, ...args], { cwd, stdout: "pipe", stderr: "pipe", env: { ...process.env, GIT_OPTIONAL_LOCKS: "0" } });
+    const [stdout, stderr, code] = await Promise.all([new Response(child.stdout).text(), new Response(child.stderr).text(), child.exited]);
+    return { stdout: code ? `${stdout}\n${stderr}` : stdout, code };
+   };
+   const context = await resolveSharedContext(exec, process.cwd());
+   if (!context || context.error) throw new Error(context?.error ?? "Repair requires a configured repository.");
+   const data = JSON.parse(await readFile(resolve(input), "utf8"));
+   if (mode === "plan") {
+    const plan = await planRepair(data, context, exec);
+    console.log(JSON.stringify({ ...plan, plan_sha256: repairPlanHash(plan) }, null, 2));
+   } else {
+    const { plan_sha256: _digest, ...plan } = data;
+    const ref = await applyRepair(plan as RepairPlan, JSON.parse(await readFile(resolve(approvalFile!), "utf8")), context, exec);
+    console.log(JSON.stringify({ receipt: ref }));
+   }
   }
  } catch (error) { console.error(error instanceof Error ? error.message : String(error)); process.exitCode = 1; }
 }

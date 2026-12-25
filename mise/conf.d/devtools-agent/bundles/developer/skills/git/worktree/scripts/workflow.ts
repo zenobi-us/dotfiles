@@ -409,7 +409,7 @@ async function historySupplements(
      || repairFingerprint(plan.repairs) !== repairFingerprint(doc.fields.history_supplements) || !Array.isArray(plan.blockers) || plan.blockers.length) throw new Error("Path repair lacks exact unblocked plan approval.");
     if (Object.keys(supplement).some(key => !["ref", "sha256", "path_correction"].includes(key))) throw new Error("Path repair cannot include other envelope changes.");
     const correction = object(supplement.path_correction, "path correction");
-    if (Object.keys(correction).some(key => !["source_path", "original_paths", "original_roots", "source", "parent", "launch_ref", "launch_sha256", "launch_source_path", "launch_source_root", "source_ref", "source_sha256"].includes(key))) throw new Error("Path correction contains unsupported fields.");
+    if (Object.keys(correction).some(key => !["source_path", "original_paths", "original_roots", "source", "parent", "launch_ref", "launch_sha256", "launch_source_path", "launch_source_root", "source_ref", "source_sha256", "recovery"].includes(key))) throw new Error("Path correction contains unsupported fields.");
     for (const ref of [correction.launch_ref, correction.source_ref]) if (ref && !inputs.includes(String(ref))) throw new Error("Path repair must retain launch and source evidence in inputs.");
     Object.assign(fields, await provePathCorrection(fields, correction as PathCorrection, record.root, record.ref, session, exec, false));
    }
