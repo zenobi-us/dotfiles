@@ -76,3 +76,7 @@ The dispatcher owns independent validation, worker shutdown, acknowledgement, an
 ## Physical-path fix closure
 
 [fix-complete-0016](../events/fix-complete-0016.yaml) accepts the physical-alias fix at b76c48969df1319fc7ad4ce9b4d1ff2fc745b96b. Selected STD-1 is resolved; STD-3 remains unselected. Parent checks: 17 recovery tests passed. The original reproduction now rejects before mutation with no historical checkout. Worker shutdown is confirmed and delivery is acknowledged. Fresh independent review is required; source remains unmerged.
+
+## Independent physical-path review
+
+Verdict: FAILURE for b76c48969df1319fc7ad4ce9b4d1ff2fc745b96b. See [review](../artifacts/reviews/review-review-0018.md), [result](../events/review-result-26091b7e-4d14-4277-b103-cadf4579dac2.yaml), and [completion](../events/review-complete-0019.yaml). STD-1 and SPEC-2 remain blocking; STD-3 remains non-blocking. Parent independently reproduced both blockers. Source is unchanged and unmerged. Delivery acknowledged and reviewer shutdown confirmed.

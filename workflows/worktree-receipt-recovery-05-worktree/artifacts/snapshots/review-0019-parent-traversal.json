@@ -1,0 +1,18 @@
+{
+  "destination": "/tmp/review-traversal-ddolqu/hop/../original",
+  "historical": "/tmp/review-traversal-ddolqu/historical-alias/original",
+  "error": "Error: ENOENT: no such file or directory, realpath '/tmp/review-traversal-ddolqu/hop/../original'",
+  "mutations": [
+    [
+      "--config-set",
+      "worktree-path=\"/tmp/review-traversal-ddolqu/hop/../original\"",
+      "switch",
+      "feature/T-1",
+      "--no-cd",
+      "--no-hooks"
+    ]
+  ],
+  "historical_exists": true,
+  "lexical_original_exists": true,
+  "physical_destination_exists": false
+}

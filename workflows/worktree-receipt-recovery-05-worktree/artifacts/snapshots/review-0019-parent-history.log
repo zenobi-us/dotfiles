@@ -1,0 +1,10 @@
+bun test v1.4.4 (38afee6c8)
+
+workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/review-0018-history.test.ts:
+{"kind":"unreadable-symlink","historyValid":false,"errors":"EACCES: permission denied, realpath '/tmp/source-recovery-phmYl9/historical-parent/original'","source":{"state":"available","path":"/tmp/source-recovery-phmYl9/recovered","branch":"feature/T-1","commit":"0102843f3add8df165b157e6cfdbf8fb886a974b","tree":"6580411d65638b9a708f41e2cad67eb790059e81","dirty":false,"candidates":1}}
+{"kind":"non-directory-parent","historyValid":false,"errors":"ENOTDIR: not a directory, realpath '/tmp/source-recovery-MitxD9/historical-parent/original'","source":{"state":"available","path":"/tmp/source-recovery-MitxD9/recovered","branch":"feature/T-1","commit":"919a2bbffdde30af62ba6a60f913249c3bb9bb6c","tree":"6580411d65638b9a708f41e2cad67eb790059e81","dirty":false,"candidates":1}}
+
+ 2 pass
+ 0 fail
+ 18 expect() calls
+Ran 2 tests across 1 file. [3.77s]

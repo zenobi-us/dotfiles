@@ -1,0 +1,10 @@
+bun test v1.4.4 (38afee6c8)
+
+../../../../../../../../../tmp/review-0018-history.test.ts:
+{"kind":"unreadable-symlink","historyValid":false,"errors":"EACCES: permission denied, realpath '/tmp/source-recovery-e8TuNd/historical-parent/original'","source":{"state":"available","path":"/tmp/source-recovery-e8TuNd/recovered","branch":"feature/T-1","commit":"72987ce73c6c641a89f4bf5494f9deed91fbc596","tree":"6580411d65638b9a708f41e2cad67eb790059e81","dirty":false,"candidates":1}}
+{"kind":"non-directory-parent","historyValid":false,"errors":"ENOTDIR: not a directory, realpath '/tmp/source-recovery-fdB2kZ/historical-parent/original'","source":{"state":"available","path":"/tmp/source-recovery-fdB2kZ/recovered","branch":"feature/T-1","commit":"a10ff2e27ebe64f2369d4041551fd96c4b7840c7","tree":"6580411d65638b9a708f41e2cad67eb790059e81","dirty":false,"candidates":1}}
+
+ 2 pass
+ 0 fail
+ 18 expect() calls
+Ran 2 tests across 1 file. [3.77s]
