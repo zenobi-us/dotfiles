@@ -1,0 +1,30 @@
+{
+  "source_commit": "bef8d0deaf3a8d6a1d7fee27209e964001a708b4",
+  "finding": "SPEC-3",
+  "results": [
+    {
+      "kind": "relocated",
+      "supportedBefore": true,
+      "recovered": "relocated",
+      "blockers": [
+        "workflows/T-1/events/start-1.json: Target workflow root differs from the resolved store."
+      ],
+      "original_unchanged": true,
+      "events": [
+        "start-1.json"
+      ]
+    },
+    {
+      "kind": "recreated",
+      "supportedBefore": true,
+      "recovered": "recreated",
+      "blockers": [
+        "workflows/T-1/events/start-1.json: Target workflow root differs from the resolved store."
+      ],
+      "original_unchanged": true,
+      "events": [
+        "start-1.json"
+      ]
+    }
+  ]
+}

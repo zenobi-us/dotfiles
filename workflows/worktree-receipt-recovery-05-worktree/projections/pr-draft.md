@@ -11,7 +11,15 @@ workflow_id: worktree-receipt-recovery-05-worktree
 
 # Recover moved or removed source
 
-## Current fix-0020
+## Current independent review
+
+Verdict: FAILURE for `bef8d0deaf3a8d6a1d7fee27209e964001a708b4`, tree `b914d239d05bbded9bae44384b59dabc6363f47c`. [Immutable review](../artifacts/reviews/review-review-0024.md). [Result](../events/review-result-9dddde80-1fbd-4c7f-bb71-4abef86c0253.yaml). [Completion](../events/review-complete-0025.yaml).
+
+SPEC-3 is Medium and blocking. STD-3 is Low and non-blocking. STD-1 and SPEC-2 are independently confirmed resolved. Full findings remain only in the immutable review.
+
+Reviewer checks: 97 recovery tests and 39 tracker tests passed. Parent checks: 22 recovery tests passed; the source-root reproduction confirmed the blocker for both moved and recreated checkouts. [Parent log](../artifacts/snapshots/review-0025-parent-tests.log). [Parent reproduction](../artifacts/snapshots/review-0025-parent-root-repro.json). Source is unchanged and unmerged. Delivery is acknowledged; reviewer shutdown is confirmed. A separately authorized fix is required before fresh review.
+
+## Prior fix-0020
 
 Source commit: `bef8d0deaf3a8d6a1d7fee27209e964001a708b4`. Tree: `b914d239d05bbded9bae44384b59dabc6363f47c`. [Fix result](../events/fix-result-71ed80ce-4f68-4916-8df6-00455c54a490.yaml). [Immutable draft](../artifacts/snapshots/pr-draft-fix-0020.md). [Full validation](../artifacts/snapshots/fix-0020-validation.json). [Test log](../artifacts/snapshots/fix-0020-tests.log).
 
