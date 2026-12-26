@@ -1,0 +1,74 @@
+---
+description: Reject physical historical destinations before Worktrunk mutation
+receipt_id: fix-result-355af50b-d2af-459c-9094-ee1b02466836
+schemaVersion: worktree-pr-draft/v1
+source_commit: b76c48969df1319fc7ad4ce9b4d1ff2fc745b96b
+source_tree: a9c6e06d28ff30e2b2d3e6da7fb8917bfb7e0a45
+title: Recover moved or removed source
+type: Concept
+workflow_id: worktree-receipt-recovery-05-worktree
+---
+
+# Recover moved or removed source
+
+## Ticket summary
+
+Recover retained source without hiding lost uncommitted work. [Canonical ticket](../../../../tracker/tickets/worktree-receipt-recovery-05-worktree.md). [Initiative](../../../../tracker/initiatives/worktree-receipt-recovery/index.md).
+
+## Problem
+
+Lexical normalization did not detect symlinked parents. Recovery recreated a historical physical path before repair rejected it.
+
+## Implementation
+
+Compare the destination with both historical fields before source discovery or Worktrunk mutation. Keep the lexical normalized-equivalence rejection. Resolve each existing ancestor physically before interpreting later parent components. Retain missing components until an existing ancestor becomes reachable again. Reject dangling or unreadable identities.
+
+The fix leaves inventory decoding, permission, lost-source, snapshot, ancestry, ambiguity, and immutable repair safeguards unchanged. STD-3 remains outside the authorized selection.
+
+## Changed files in fix-0014
+
+- `mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/source-recovery.ts`
+- `mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/source-recovery.test.ts`
+
+## Validation
+
+Source commit: `b76c48969df1319fc7ad4ce9b4d1ff2fc745b96b`. Tree: `a9c6e06d28ff30e2b2d3e6da7fb8917bfb7e0a45`.
+
+92 tests passed, 0 failed, with 893 assertions across five focused files. Runtime: 51.15 seconds. The command set `BUN_OPTIONS=--install=fallback`.
+
+`source-recovery.test.ts`, `repair.test.ts`, `inspect.test.ts`, `recovery.test.ts`, and `inspection-blockers.test.ts` passed after the final source edit.
+
+Cases cover aliases in either direction for both historical fields, nested absent components, symlink-before-parent traversal, normalized paths, dangling ancestors, and unreadable ancestors. Rejections preserve registration files, event bytes, payloads, and historical path absence. Distinct physical destinations pass recreation, approved repair, and inspection. Existing preservation and recovery gates pass.
+
+[Passing test log](fix-0014-tests-attempt2.log). [Full validation and case map](fix-0014-validation.json). [Earlier failed fixture attempt](fix-0014-tests-final.log). The earlier attempt exposed guard ordering before receipt validation. The final run covers valid matching-field receipts and isolated-field preflight inputs.
+
+The [original review reproduction](review-0012-physical-destination.ts) now rejects recovery with no Worktrunk mutation and no historical checkout. [Observed result](fix-0014-physical-destination.json). [Stderr log](fix-0014-physical-destination.stderr.log).
+
+LSP references failed because the server could not locate a workspace TypeScript installation. No static-check success, whole-suite run, or integration candidate is claimed.
+
+## Review and fix history
+
+- [Implementation-0002](../../events/implementation-0002.yaml) recorded commit `f69df15a2798f83ed2f1bc573cc086482803cd8d`. Its [immutable draft](pr-draft-implementation-0002.md) retains the original scope and checks.
+- [Review-0006](../reviews/review-review-0006.md) returned FAILURE for that source. [Result](../../events/review-result-033a0347-6d5c-4a2e-9df3-ba4b8f8ba538.yaml). [Completion](../../events/review-complete-0007.yaml).
+- [Fix-0008 draft](pr-draft-fix-0008.md), [result](../../events/fix-result-3faa478f-49ab-434d-9bac-dc9383dc1597.yaml), and [completion-0010](../../events/fix-complete-0010.yaml) recorded commit `98f0da951bbca467e00b53a74d6bb10b0bb07413`.
+- [Review-0012](../reviews/review-review-0012.md) returned FAILURE for that exact source. [Result](../../events/review-result-f4e3cb6d-1e98-4e0d-945f-9b240f8daedc.yaml). [Completion-0013](../../events/review-complete-0013.yaml). Its physical-parent reproduction confirmed STD-1. STD-2, SPEC-1, and SPEC-2 remained resolved for their reported defects.
+- [Authorized fix start-0014](../../events/fix-start-0014.yaml) selected only STD-1. [This fix result](../../events/fix-result-355af50b-d2af-459c-9094-ee1b02466836.yaml) records the new source and evidence.
+
+## Resolved findings
+
+STD-1 — Medium, blocking: reject historical physical destinations before any Worktrunk remove or switch. This is the fix-worker resolution. Fresh independent review remains required.
+
+## Remaining findings and reviewer verdict
+
+No selected finding remains unresolved. STD-3 — Low, non-blocking: inventory duplication remains unselected and unchanged. The latest reviewer verdict remains FAILURE for commit `98f0da951bbca467e00b53a74d6bb10b0bb07413` only. No verdict covers the new source.
+
+## Merge status and questions
+
+Committed on `feature/worktree-receipt-recovery-05-worktree`. No merge, rebase, push, tracker mutation, owner termination, or phase dispatch ran. The publication checkout remains separate from source. Base-only preflight repair changes remain untouched. No open implementation question remains.
+
+The dispatcher owns independent validation, worker shutdown, acknowledgement, and parent completion. A fresh review follows only after that acceptance.
+
+## Supporting recovery evidence
+
+[Approved source recovery](../../events/source-recovery-0004.yaml) retains the immutable source-path supplement. [Parent physical reproduction](review-0013-parent-physical-destination.json) confirms the prior defect. Earlier receipt and artifact bytes remain unchanged.
+

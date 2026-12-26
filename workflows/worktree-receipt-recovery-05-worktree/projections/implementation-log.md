@@ -54,3 +54,37 @@ None.
 ## Fix phase closure
 
 [fix-complete-0010](../events/fix-complete-0010.yaml) records verified completion at commit 98f0da951bbca467e00b53a74d6bb10b0bb07413. Parent recovery checks: 14 passed, 0 failed. The typed delivery is acknowledged and worker shutdown is confirmed. Fresh review is next; source remains unmerged.
+
+
+## Review-0012 and completion-0013
+
+[Review-0012](../artifacts/reviews/review-review-0012.md) returned FAILURE for commit `98f0da951bbca467e00b53a74d6bb10b0bb07413`. [Review result](../events/review-result-f4e3cb6d-1e98-4e0d-945f-9b240f8daedc.yaml). [Parent completion](../events/review-complete-0013.yaml). STD-1 remained blocking because a parent symlink bypassed lexical rejection. STD-3 remained Low, non-blocking, and unselected.
+
+## fix-result-355af50b-d2af-459c-9094-ee1b02466836
+
+Source: `b76c48969df1319fc7ad4ce9b4d1ff2fc745b96b`. Tree: `a9c6e06d28ff30e2b2d3e6da7fb8917bfb7e0a45`.
+
+[Authorized fix start-0014](../events/fix-start-0014.yaml). [Fix result](../events/fix-result-355af50b-d2af-459c-9094-ee1b02466836.yaml). [Immutable draft](../artifacts/snapshots/pr-draft-fix-0014.md).
+
+### Changed files
+
+- `mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/source-recovery.ts`
+- `mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/source-recovery.test.ts`
+
+### Validation
+
+92 tests passed, 0 failed, with 893 assertions across five focused files after the final source edit. Runtime: 51.15 seconds. [Passing log](../artifacts/snapshots/fix-0014-tests-attempt2.log). [Full command, cases, and limits](../artifacts/snapshots/fix-0014-validation.json). [Earlier failed fixture attempt](../artifacts/snapshots/fix-0014-tests-final.log).
+
+The original [physical-parent reproduction](../artifacts/snapshots/review-0012-physical-destination.ts) now rejects recovery before mutation. [Observed result](../artifacts/snapshots/fix-0014-physical-destination.json). LSP references remained unavailable. No static-check success is claimed.
+
+### Findings and next action
+
+Resolved selected: STD-1 (Medium, blocking). Unresolved selected: none. Unselected STD-3 (Low, non-blocking) is unchanged. Review-0012 remains FAILURE for its old exact source only. The dispatcher owns independent result acceptance, shutdown, and acknowledgement. Fresh independent review must cover the new source after acceptance.
+
+### Unresolved questions
+
+None. No merge, rebase, push, tracker mutation, owner termination, or next-phase dispatch ran.
+
+## Physical-path fix closure
+
+[fix-complete-0016](../events/fix-complete-0016.yaml) records verified completion at b76c48969df1319fc7ad4ce9b4d1ff2fc745b96b. Parent checks: 17 recovery tests passed and original physical-alias reproduction rejects before mutation. Delivery acknowledged; worker shutdown confirmed. Fresh review is next; no merge or push occurred.

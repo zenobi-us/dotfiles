@@ -1,0 +1,55 @@
+{
+  "workflow_id": "worktree-receipt-recovery-05-worktree",
+  "phase_start": "fix-start-0014",
+  "receipt_id": "fix-result-355af50b-d2af-459c-9094-ee1b02466836",
+  "source_commit": "b76c48969df1319fc7ad4ce9b4d1ff2fc745b96b",
+  "source_tree": "a9c6e06d28ff30e2b2d3e6da7fb8917bfb7e0a45",
+  "consumed_review": "workflows/worktree-receipt-recovery-05-worktree/events/review-result-f4e3cb6d-1e98-4e0d-945f-9b240f8daedc.yaml",
+  "selected_finding_ids": ["STD-1"],
+  "resolved_finding_ids": ["STD-1"],
+  "unresolved_finding_ids": [],
+  "unselected_finding_ids": ["STD-3"],
+  "command": {
+    "argv": ["bun", "test", "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/source-recovery.test.ts", "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/repair.test.ts", "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/inspect.test.ts", "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/recovery.test.ts", "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/inspection-blockers.test.ts"],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/recovered-worktree-receipt-recovery-05-worktree",
+    "env": {"BUN_OPTIONS": "--install=fallback"},
+    "exit_code": 0,
+    "result": {"passed": 92, "failed": 0, "assertions": 893, "files": 5, "seconds": 51.15},
+    "log_ref": "artifacts/snapshots/fix-0014-tests-attempt2.log"
+  },
+  "earlier_attempt": {
+    "exit_code": 1,
+    "passed": 89,
+    "failed": 3,
+    "assertions": 604,
+    "log_ref": "artifacts/snapshots/fix-0014-tests-final.log",
+    "cause": "New isolated-field fixtures reached the receipt path-equality validator before the later physical guard. Move physical rejection beside lexical rejection, before source discovery, and exercise valid matching-field receipts as well as each isolated historical field."
+  },
+  "edge_cases": [
+    {"case": "Destination alias of either historical field", "test": "physical aliases of historical %s reject before removing stale registrations or creating source", "result": "pass", "coverage": "worktree and workspace_path, each with valid matching-field receipts and isolated-field preflight inputs"},
+    {"case": "Historical field alias of destination", "test": "physical aliases of historical %s reject before removing stale registrations or creating source", "result": "pass", "coverage": "Both orientations for each field"},
+    {"case": "Nested absent components", "test": "physical aliases of historical %s reject before removing stale registrations or creating source", "result": "pass", "coverage": "absent/nested/source, including a missing component followed by .. and an existing parent alias"},
+    {"case": "Symlink before ..", "test": "physical aliases of historical %s reject before removing stale registrations or creating source", "result": "pass", "coverage": "A symlink to parent/child followed by ../../source retains physical parent semantics"},
+    {"case": "Lexical normalized-equivalence rejection", "test": "historical destinations and normalized equivalents reject before Worktrunk mutation", "result": "pass", "coverage": "Both historical fields, trailing slash and normalized parent components"},
+    {"case": "Rejection before remove or switch", "test": "physical aliases of historical %s reject before removing stale registrations or creating source", "result": "pass", "coverage": "Every rejection records zero mutating Worktrunk calls, unchanged complete registration files and event bytes, absent historical source, and unchanged payload and parent data"},
+    {"case": "Dangling or unreadable identity", "test": "dangling or unreadable ancestors fail closed for destination and both historical fields", "result": "pass", "coverage": "Real dangling symlink and mode-000 directory, destination and both fields, zero mutation, unchanged registrations/events/data"},
+    {"case": "Distinct physical destination success", "test": "physical aliases of historical %s reject before removing stale registrations or creating source", "result": "pass", "coverage": "A distinct destination below a symlinked existing parent and nested missing directories recreates retained source; approved repair and inspection pass"},
+    {"case": "Normal recovery and immutable repair", "test": "source-recovery.test.ts and repair.test.ts", "result": "pass", "coverage": "Moved dirty source, removed committed source, stale absent registration, ancestor snapshots, approved history and immutable bytes"},
+    {"case": "Preservation and existing gates", "test": "source-recovery.test.ts", "result": "pass", "coverage": "Inactive-owner authorization, occupied destination and historical paths, lost/unknown uncommitted source, absent source objects, changed branches, ambiguous candidates and changed snapshots"},
+    {"case": "Inspector and recovery consumers", "test": "inspect.test.ts, recovery.test.ts, inspection-blockers.test.ts", "result": "pass"}
+  ],
+  "original_reproduction_after_fix": {
+    "argv": ["bun", "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/review-0012-physical-destination.ts"],
+    "env": {"BUN_OPTIONS": "--install=fallback"},
+    "exit_code": 0,
+    "ref": "artifacts/snapshots/fix-0014-physical-destination.json",
+    "stderr_ref": "artifacts/snapshots/fix-0014-physical-destination.stderr.log",
+    "observed": "Recovery rejects the historical physical destination, mutations is empty, historical_path_exists is false"
+  },
+  "verification_limits": [
+    "LSP references failed because typescript-language-server could not locate a workspace TypeScript installation. No static-check success is claimed.",
+    "The project manifest defines no static-check script. The five focused test files ran after the final source edit. No whole suite ran.",
+    "The separate publication checkout has base-only preflight repair changes. No integration candidate, merge, rebase, push, tracker mutation, owner termination or next-phase dispatch ran.",
+    "STD-3 remains unselected and unchanged. A fresh independent review must assess the new source commit."
+  ]
+}

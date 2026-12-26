@@ -1,0 +1,50 @@
+bun test v1.4.4 (38afee6c8)
+
+mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/source-recovery.test.ts:
+144 |  for (const tail of ["original", "absent/nested/source"]) {
+145 |   const physical = join(f.root, tail);
+146 |   for (const aliased of [join(alias, tail), `${nestedAlias}/../../${tail}`, `${f.root}/missing/../alias/${tail}`]) {
+147 |    for (const [historical, destination] of [[physical, aliased], [aliased, physical]]) {
+148 |     const fields = { ...identity, schema: "worktree-receipt/v1", workspace_path: join(f.root, "old-workspace"), [field]: historical };
+149 |     await expect(recoverSource(fields, f.base, permission, observed, destination)).rejects.toThrow("different from both recorded source paths");
+                                                                                                 ^
+error: expect(received).toThrow(expected)
+
+Expected substring: "different from both recorded source paths"
+Received message: "Receipt worktree and workspace_path must name the same absolute worktree."
+
+      at <anonymous> (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/recovered-worktree-receipt-recovery-05-worktree/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/source-recovery.test.ts:149:92)
+(fail) physical aliases of historical worktree reject before removing stale registrations or creating source [463.45ms]
+144 |  for (const tail of ["original", "absent/nested/source"]) {
+145 |   const physical = join(f.root, tail);
+146 |   for (const aliased of [join(alias, tail), `${nestedAlias}/../../${tail}`, `${f.root}/missing/../alias/${tail}`]) {
+147 |    for (const [historical, destination] of [[physical, aliased], [aliased, physical]]) {
+148 |     const fields = { ...identity, schema: "worktree-receipt/v1", workspace_path: join(f.root, "old-workspace"), [field]: historical };
+149 |     await expect(recoverSource(fields, f.base, permission, observed, destination)).rejects.toThrow("different from both recorded source paths");
+                                                                                                 ^
+error: expect(received).toThrow(expected)
+
+Expected substring: "different from both recorded source paths"
+Received message: "Receipt worktree and workspace_path must name the same absolute worktree."
+
+      at <anonymous> (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/recovered-worktree-receipt-recovery-05-worktree/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/source-recovery.test.ts:149:92)
+(fail) physical aliases of historical workspace_path reject before removing stale registrations or creating source [647.53ms]
+181 |  try {
+182 |   for (const [ancestor, error] of [[dangling, "ENOENT"], [locked, "EACCES"]]) {
+183 |    for (const field of ["destination", "worktree", "workspace_path"]) {
+184 |     const path = join(ancestor, "source");
+185 |     const fields = { ...identity, schema: "worktree-receipt/v1", workspace_path: join(f.root, "old-workspace"), ...(field === "destination" ? {} : { [field]: path }) };
+186 |     await expect(recoverSource(fields, f.base, permission, observed, field === "destination" ? path : f.recovered)).rejects.toThrow(error);
+                                                                                                                                  ^
+error: expect(received).toThrow(expected)
+
+Expected substring: "ENOENT"
+Received message: "Receipt worktree and workspace_path must name the same absolute worktree."
+
+      at <anonymous> (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/recovered-worktree-receipt-recovery-05-worktree/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/source-recovery.test.ts:186:125)
+(fail) dangling or unreadable ancestors fail closed for destination and both historical fields [474.06ms]
+
+ 89 pass
+ 3 fail
+ 604 expect() calls
+Ran 92 tests across 5 files. [51.31s]
