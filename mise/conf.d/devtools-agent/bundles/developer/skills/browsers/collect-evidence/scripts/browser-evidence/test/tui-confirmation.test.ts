@@ -12,6 +12,8 @@ test.each([
   "? opens this help. Esc or ? returns without an action.",
   "Help pauses play. Esc or ? returns without an action.",
   "Esc or ? returns",
+  "THE HOLLOW ROAD [?] Help",
+  "Character creation    [?] Help",
 ])("native question-key legend is not a confirmation: %s", line => {
   expect(hasTerminalConfirmation(line)).toBe(false);
 });
@@ -37,6 +39,12 @@ test.each([
   "? Help | Delete files? [y/N]",
   "? Delete files? [y/N]",
   "[?] Help | Delete files? [y/N]",
+  "THE HOLLOW ROAD [?] Help | Delete files? [y/N]",
+  "THE HOLLOW ROAD [?] Help | Delete files?",
+  "THE HOLLOW ROAD [?] Help | Confirm name",
+  "THE HOLLOW ROAD [?] Help | Continue",
+  "THE HOLLOW ROAD [?] Delete files",
+  "Need [?] Help?",
 ])("native real or ambiguous confirmation remains gated: %s", line => {
   expect(hasTerminalConfirmation(line)).toBe(true);
 });

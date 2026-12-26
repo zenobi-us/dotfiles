@@ -149,6 +149,7 @@ async function runTerminal(ctx: RunContext): Promise<DriverRun> {
 
 async function visible(s: Session, expected: string, timeout: number, destination = join(s.root, `screen-${randomUUID()}.png`), approvedPrompt?: string): Promise<void> {
   const deadline = Date.now() + timeout;
+  const normalizedExpected = expected.replace(/\s+/g, " ").trim();
   let previous = "";
   do {
     if (s.stopped) throw new Error("Native collection interrupted");
@@ -171,7 +172,8 @@ async function visible(s: Session, expected: string, timeout: number, destinatio
           if (hasTerminalConfirmation(line) && !approved?.includes(line)) throw new CliError("SAFETY STOP: unexpected terminal confirmation; approve the actual prompt before input", 3);
         }
       }
-      if (text.includes(expected) && ocr.includes(expected)) {
+      if ((text.includes(expected) || text.replace(/\s+/g, " ").includes(normalizedExpected)) &&
+          (ocr.includes(expected) || ocr.replace(/\s+/g, " ").includes(normalizedExpected))) {
         try { await copyFile(frame, destination); }
         catch (error) { throw new NativeCaptureError((error as Error).message); }
         return;
