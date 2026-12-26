@@ -2,18 +2,25 @@
   schemaVersion: worktree-latest-status/v2,
   workflow_id: worktree-receipt-recovery-05-worktree,
   ticket: tracker/tickets/worktree-receipt-recovery-05-worktree.md,
-  state: FIXED,
-  latest_receipt: fix-complete-0010,
+  state: REVIEW_FAILED,
+  latest_receipt: review-complete-0013,
   latest_source_commit: 98f0da951bbca467e00b53a74d6bb10b0bb07413,
   latest_source_tree: 88fa21eaa2af1d67b7dc0dea7e418cd2801e7c0d,
-  latest_review_verdict: null,
+  latest_review_verdict: FAILURE,
   open_findings:
     [
       {
           file: mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/source-recovery.ts,
+          id: STD-1,
+          line: 51,
+          ref: artifacts/reviews/review-review-0012.md,
+          severity: Medium
+        },
+      {
+          file: mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/source-recovery.ts,
           id: STD-3,
           line: 28,
-          ref: artifacts/reviews/review-review-0006.md,
+          ref: artifacts/reviews/review-review-0012.md,
           severity: Low
         }
     ]

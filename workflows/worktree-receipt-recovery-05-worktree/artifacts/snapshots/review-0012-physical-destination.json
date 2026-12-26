@@ -1,0 +1,28 @@
+{
+  "outcome": {
+    "returned": {
+      "source_path": "/tmp/review-0012-alias-DzpMbq/original",
+      "recovery": {
+        "authorization": "Approved isolated reproduction",
+        "ownership": "inactive",
+        "uncommitted": "none",
+        "kind": "recreated",
+        "snapshot": {
+          "commit": "d267e6d2054a559f72121fe198f0192cf098ccc2",
+          "tree": "b108dad754332344fd040072eed66da934d6d85c"
+        }
+      }
+    }
+  },
+  "mutations": [
+    [
+      "--config-set",
+      "worktree-path=\"/tmp/review-0012-alias-DzpMbq/alias/original\"",
+      "switch",
+      "feature/T-1",
+      "--no-cd",
+      "--no-hooks"
+    ]
+  ],
+  "historical_path_exists": true
+}

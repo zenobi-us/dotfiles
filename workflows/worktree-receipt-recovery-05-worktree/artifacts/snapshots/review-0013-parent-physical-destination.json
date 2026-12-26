@@ -1,0 +1,28 @@
+{
+  "outcome": {
+    "returned": {
+      "source_path": "/tmp/review-0012-alias-4GRGh7/original",
+      "recovery": {
+        "authorization": "Approved isolated reproduction",
+        "ownership": "inactive",
+        "uncommitted": "none",
+        "kind": "recreated",
+        "snapshot": {
+          "commit": "80a56f6bc27b967a4fa3c645edd415ceb8a21cb6",
+          "tree": "b108dad754332344fd040072eed66da934d6d85c"
+        }
+      }
+    }
+  },
+  "mutations": [
+    [
+      "--config-set",
+      "worktree-path=\"/tmp/review-0012-alias-4GRGh7/alias/original\"",
+      "switch",
+      "feature/T-1",
+      "--no-cd",
+      "--no-hooks"
+    ]
+  ],
+  "historical_path_exists": true
+}
