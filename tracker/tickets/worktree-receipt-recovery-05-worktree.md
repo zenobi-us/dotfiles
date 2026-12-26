@@ -32,3 +32,5 @@ Recovery must locate a moved source checkout or recreate retained committed sour
 - Independent review: FAILURE. Reviewed commit 98f0da951bbca467e00b53a74d6bb10b0bb07413; tree 88fa21eaa2af1d67b7dc0dea7e418cd2801e7c0d. Timestamp: 2026-12-26T00:57:00.446Z. Review: [review-review-0012](../../workflows/worktree-receipt-recovery-05-worktree/artifacts/reviews/review-review-0012.md).
 
 - Independent review: FAILURE. Reviewed commit b76c48969df1319fc7ad4ce9b4d1ff2fc745b96b; tree a9c6e06d28ff30e2b2d3e6da7fb8917bfb7e0a45. Timestamp: 2026-12-26T09:57:08.471Z. Review: [review-review-0018](../../workflows/worktree-receipt-recovery-05-worktree/artifacts/reviews/review-review-0018.md).
+
+- Independent review: FAILURE. Reviewed commit bef8d0deaf3a8d6a1d7fee27209e964001a708b4; tree b914d239d05bbded9bae44384b59dabc6363f47c. Timestamp: 2026-12-26T22:30:06.869Z. Review: [review-review-0024](../../workflows/worktree-receipt-recovery-05-worktree/artifacts/reviews/review-review-0024.md).
