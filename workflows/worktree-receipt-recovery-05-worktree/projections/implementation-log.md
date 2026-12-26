@@ -88,3 +88,36 @@ None. No merge, rebase, push, tracker mutation, owner termination, or next-phase
 ## Physical-path fix closure
 
 [fix-complete-0016](../events/fix-complete-0016.yaml) records verified completion at b76c48969df1319fc7ad4ce9b4d1ff2fc745b96b. Parent checks: 17 recovery tests passed and original physical-alias reproduction rejects before mutation. Delivery acknowledged; worker shutdown confirmed. Fresh review is next; no merge or push occurred.
+
+
+## fix-result-71ed80ce-4f68-4916-8df6-00455c54a490
+
+Source: `bef8d0deaf3a8d6a1d7fee27209e964001a708b4`. Tree: `b914d239d05bbded9bae44384b59dabc6363f47c`.
+
+[Authorized fix start-0020](../events/fix-start-0020.yaml). [Fix result](../events/fix-result-71ed80ce-4f68-4916-8df6-00455c54a490.yaml). [Immutable draft](../artifacts/snapshots/pr-draft-fix-0020.md). [Consumed review-0018](../artifacts/reviews/review-review-0018.md), [review result](../events/review-result-26091b7e-4d14-4277-b103-cadf4579dac2.yaml) and [parent completion-0019](../events/review-complete-0019.yaml).
+
+### Changed files
+
+- `mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/source-recovery.ts`
+- `mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/path-repair.ts`
+- `mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/source-recovery.test.ts`
+
+### Validation
+
+97 tests passed across source-recovery.test.ts, repair.test.ts, inspect.test.ts, recovery.test.ts and inspection-blockers.test.ts after the final source edit. Zero failures. 1,022 assertions. 69.19 seconds. BUN_OPTIONS=--install=fallback. [Full test log](../artifacts/snapshots/fix-0020-tests.log). [Exact command, cases and limits](../artifacts/snapshots/fix-0020-validation.json).
+
+The checks cover both historical fields and alias directions, lexical/physical traversal mismatches, nested absence, symlink/parent ambiguity, inaccessible and dangling ancestors, occupied destinations and stale registrations. Rejected recovery and stale approval preserve registration bytes, historical events and payloads. Distinct physical alias recovery passes. Approved old-path EACCES, ENOTDIR and ordinary reuse preserve history. Effective replacement remains rejected. Ownership, ambiguity, lost source, dirty relocation, clean recreation snapshots and per-receipt ancestor checks remain covered.
+
+LSP references failed because the server could not find a usable workspace TypeScript installation. No static-check success, whole-suite run or integration candidate is claimed.
+
+### Findings and next action
+
+Resolved selected: STD-1 and SPEC-2 (Medium, blocking). Unresolved selected: none. Unselected STD-3 (Low, non-blocking) remains unchanged. Review-0018 remains FAILURE only for its exact old source. The dispatcher owns independent validation, worker shutdown, acknowledgement and parent completion. Fresh independent review is required after acceptance.
+
+### Unresolved questions
+
+None. No merge, rebase, push, tracker mutation, owner termination, phase dispatch or self-shutdown ran.
+
+## Traversal and retained-history fix closure
+
+[fix-complete-0022](../events/fix-complete-0022.yaml) records verified completion at bef8d0deaf3a8d6a1d7fee27209e964001a708b4. Parent independently passed 22 recovery tests and asserted original traversal rejection before mutation. Both selected blockers resolved, STD-3 unselected. Delivery acknowledged and worker shutdown confirmed. Fresh review is next; no merge or push occurred.

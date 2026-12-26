@@ -1,0 +1,61 @@
+{
+  "source_commit": "bef8d0deaf3a8d6a1d7fee27209e964001a708b4",
+  "source_tree": "b914d239d05bbded9bae44384b59dabc6363f47c",
+  "argv": [
+    "bun",
+    "test",
+    "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/source-recovery.test.ts",
+    "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/repair.test.ts",
+    "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/inspect.test.ts",
+    "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/recovery.test.ts",
+    "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/inspection-blockers.test.ts"
+  ],
+  "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/recovered-worktree-receipt-recovery-05-worktree",
+  "env": {
+    "BUN_OPTIONS": "--install=fallback"
+  },
+  "exit_code": 0,
+  "tests": 97,
+  "failures": 0,
+  "assertions": 1022,
+  "duration_seconds": 69.19,
+  "log_ref": "artifacts/snapshots/fix-0020-tests.log",
+  "cases": [
+    {
+      "finding": "STD-1",
+      "tests": [
+        "historical destinations and normalized equivalents reject before Worktrunk mutation",
+        "physical aliases of historical worktree/workspace_path reject before removing stale registrations or creating source",
+        "Worktrunk lexical/physical traversal rejects combined historical worktree/workspace_path aliases without side effects",
+        "one effective destination binds normalized aliases, occupancy, mutation and returned source",
+        "dangling or unreadable ancestors fail closed for destination and both historical fields",
+        "a physically removed checkout with stale Worktrunk registration recreates retained committed source"
+      ],
+      "coverage": "Both fields; alias directions; lexical/physical mismatch; nested missing components; symlink/parent ambiguity; stale and removed registrations; occupied canonical destination; unchanged registrations, event bytes and payloads; distinct alias destination recovery and approval."
+    },
+    {
+      "finding": "SPEC-2",
+      "tests": [
+        "approved recovered history ignores unreadable-symlink abandoned-path reuse",
+        "approved recovered history ignores non-directory-parent abandoned-path reuse",
+        "approved recreation remains valid after unrelated data reuses the abandoned path",
+        "a reoccupied historical path invalidates recovery approval without overwriting its data",
+        "recreated snapshot repairs ancestor start A and implementation B without changing their identities",
+        "recreated snapshot rejects head/tracked/untracked changes before a new approval"
+      ],
+      "coverage": "Retained EACCES/ENOTDIR and ordinary reuse keep valid history and immutable source/event/supplement bytes; effective replacement remains rejected; live plan/apply absence and clean snapshots, original absolute metadata, checksums and per-receipt ancestry remain enforced."
+    }
+  ],
+  "limits": [
+    "LSP references failed: server could not find a usable workspace TypeScript installation. No static-check success claimed.",
+    "No whole suite, integration candidate, merge, rebase, push, tracker mutation, owner termination or phase dispatch.",
+    "Unchanged defect-reproduction assertions were not used as acceptance checks."
+  ],
+  "resolved_finding_ids": [
+    "STD-1",
+    "SPEC-2"
+  ],
+  "unselected_finding_ids": [
+    "STD-3"
+  ]
+}

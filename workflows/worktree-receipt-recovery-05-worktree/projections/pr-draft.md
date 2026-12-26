@@ -1,13 +1,34 @@
 ---
-description: Reject physical historical destinations before Worktrunk mutation
-receipt_id: fix-result-355af50b-d2af-459c-9094-ee1b02466836
+description: Bind recovery destinations and preserve approved source history
+receipt_id: fix-result-71ed80ce-4f68-4916-8df6-00455c54a490
 schemaVersion: worktree-pr-draft/v1
-source_commit: b76c48969df1319fc7ad4ce9b4d1ff2fc745b96b
-source_tree: a9c6e06d28ff30e2b2d3e6da7fb8917bfb7e0a45
+source_commit: bef8d0deaf3a8d6a1d7fee27209e964001a708b4
+source_tree: b914d239d05bbded9bae44384b59dabc6363f47c
 title: Recover moved or removed source
 type: Concept
 workflow_id: worktree-receipt-recovery-05-worktree
 ---
+
+# Recover moved or removed source
+
+## Current fix-0020
+
+Source commit: `bef8d0deaf3a8d6a1d7fee27209e964001a708b4`. Tree: `b914d239d05bbded9bae44384b59dabc6363f47c`. [Fix result](../events/fix-result-71ed80ce-4f68-4916-8df6-00455c54a490.yaml). [Immutable draft](../artifacts/snapshots/pr-draft-fix-0020.md). [Full validation](../artifacts/snapshots/fix-0020-validation.json). [Test log](../artifacts/snapshots/fix-0020-tests.log).
+
+STD-1 and SPEC-2 are resolved by this worker. No selected finding remains unresolved. STD-3 remains Low, non-blocking, unselected and unchanged. Worktrunk validation, occupancy, mutation and postchecks use one effective destination. Ambiguous symlink/parent traversal rejects before mutation. Retained recovery inspection no longer resolves abandoned historical paths. Live plan/apply and effective-checkout checks remain enforced.
+
+Changed files:
+- `mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/source-recovery.ts`
+- `mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/path-repair.ts`
+- `mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/source-recovery.test.ts`
+
+Validation after the final source edit: 97 tests passed across the five requested files. Zero failures. 1,022 assertions. LSP references were unavailable. No static-check success or whole-suite run is claimed.
+
+[Review-0018](../artifacts/reviews/review-review-0018.md) remains FAILURE for b76c48969df1319fc7ad4ce9b4d1ff2fc745b96b only. [Consumed result](../events/review-result-26091b7e-4d14-4277-b103-cadf4579dac2.yaml). [Parent completion](../events/review-complete-0019.yaml). No review covers the new source. Fresh independent review follows only after parent validation, closure and acknowledgement.
+
+Source remains unmerged and unpushed. No rebase, merge, tracker mutation, phase dispatch or self-shutdown ran. No open implementation question remains.
+
+## Retained earlier draft history
 
 # Recover moved or removed source
 
@@ -80,3 +101,7 @@ The dispatcher owns independent validation, worker shutdown, acknowledgement, an
 ## Independent physical-path review
 
 Verdict: FAILURE for b76c48969df1319fc7ad4ce9b4d1ff2fc745b96b. See [review](../artifacts/reviews/review-review-0018.md), [result](../events/review-result-26091b7e-4d14-4277-b103-cadf4579dac2.yaml), and [completion](../events/review-complete-0019.yaml). STD-1 and SPEC-2 remain blocking; STD-3 remains non-blocking. Parent independently reproduced both blockers. Source is unchanged and unmerged. Delivery acknowledged and reviewer shutdown confirmed.
+
+## Traversal and retained-history fix closure
+
+[fix-complete-0022](../events/fix-complete-0022.yaml) accepts bef8d0deaf3a8d6a1d7fee27209e964001a708b4. Selected STD-1 and SPEC-2 are resolved; STD-3 remains unselected. Parent checks: 22 recovery tests passed, including EACCES/ENOTDIR retained-history reuse. Original traversal reproduction rejects before mutation. Delivery acknowledged; worker shutdown confirmed. Fresh independent review is required; source remains unmerged.
