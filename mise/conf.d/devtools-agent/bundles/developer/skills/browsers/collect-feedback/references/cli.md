@@ -72,6 +72,12 @@ The direct `collect-feedback/scripts/collect-feedback/serve.ts <session> --port 
 
 ## Output and flags
 
+Collector `init` and `run` return canonical `root` and `path` values for the resolver-approved store.
+Use the returned path for `validate`, `report`, and feedback import.
+If a workspace uses the old path spelling, create a new workspace and run ID.
+Do not edit its destination.
+Symlinks below the approved root remain invalid.
+
 - **Machine output:** `--json` writes versioned JSON events or errors to stdout. Diagnostics use stderr. Schemas are `collect-evidence/v2` and `collect-feedback/v2`.
 - **Collector defaults:** Human-oriented output is command-specific. `report` prints HTML and `comment` prints Markdown. `--json` wraps their text in events.
 - **Feedback defaults:** Commands print JSON with indentation. `--json` emits compact records. Export has kind `export`, not a readiness event.

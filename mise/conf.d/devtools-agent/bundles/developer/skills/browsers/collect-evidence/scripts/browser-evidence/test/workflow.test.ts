@@ -1,13 +1,15 @@
 // Consumer-visible command contracts. Real browser proof runs separately against
 // an owned HTTP page; these tests need no browser, credentials or network calls.
-import { afterAll, beforeAll, expect, test } from "bun:test";
-import { mkdtemp, writeFile, readFile, readdir, rm, mkdir, chmod } from "node:fs/promises";
-import { join, resolve } from "node:path";
-import { tmpdir } from "node:os";
+import { afterAll, afterEach, beforeAll, expect, test } from "bun:test";
+import { mkdtemp, writeFile, readFile, readdir, rm, mkdir, chmod, symlink, realpath, rename, lstat } from "node:fs/promises";
+import { basename, dirname, join, resolve } from "node:path";
+import { homedir, tmpdir } from "node:os";
+import { finalizeRun, type FinalizeRunOptions } from "../records.ts";
 
 const cli = resolve(import.meta.dir, "../../collect-evidence.ts");
 let root: string;
 let repository: string;
+const aliasFixtureRoots: string[] = [];
 async function command(args: string[], env: Record<string, string> = {}) {
   const p = Bun.spawn([cli, ...args], { cwd: root, stdout: "pipe", stderr: "pipe", env: { ...process.env, NO_COLOR: "1", TERM: "dumb", ...env } });
   const [out, err] = await Promise.all([new Response(p.stdout).text(), new Response(p.stderr).text()]);
@@ -24,6 +26,118 @@ beforeAll(async () => {
   await writeFile(join(repository, ".context-routes.toml"), 'schema = 2\n[records.alignment]\nadapter = "markdown"\nstore = "repository"\n[records.tickets]\nadapter = "local-markdown"\nstore = "repository"\n[records.initiatives]\nadapter = "markdown"\nstore = "repository"\n[records.sources]\nadapter = "files"\nstore = "inherit:alignment"\n[records.evidence]\nadapter = "files"\nstore = "repository"\n[records.workflows]\nadapter = "files"\nstore = "repository"\n');
 });
 afterAll(async () => { await rm(root, { recursive: true, force: true }); });
+afterEach(async () => {
+  while (aliasFixtureRoots.length) {
+    const fixture = aliasFixtureRoots.pop()!;
+    await writableFixtureDirectories(fixture);
+    await rm(fixture, { recursive: true, force: true });
+  }
+});
+
+async function aliasedStore(name: string) {
+  const fixtureRoot = await mkdtemp(join(tmpdir(), "evidence-root-alias-"));
+  aliasFixtureRoots.push(fixtureRoot);
+  const home = join(fixtureRoot, `${name}-home`);
+  const physicalStore = join(fixtureRoot, `${name}-store`);
+  const storeAlias = join(fixtureRoot, `${name}-alias`);
+  const repo = join(fixtureRoot, `${name}-repository`);
+  await Promise.all([mkdir(physicalStore), mkdir(repo), mkdir(join(home, ".config/shared-agent-context"), { recursive: true })]);
+  await symlink(physicalStore, storeAlias, "dir");
+  await writeFile(join(home, ".config/shared-agent-context/config.json"), JSON.stringify({ schemaVersion: "shared-context-config/v1", storage_path: storeAlias }));
+  for (const args of [["init", "--quiet", repo], ["-C", repo, "remote", "add", "origin", `https://example.invalid/owned/${name}.git`]]) {
+    const p = Bun.spawn(["git", ...args], { stdout: "pipe", stderr: "pipe" });
+    if (await p.exited !== 0) throw new Error(await new Response(p.stderr).text());
+  }
+  await writeFile(join(repo, ".context-routes.toml"), (await readFile(join(repository, ".context-routes.toml"), "utf8")).replaceAll('store = "repository"', 'store = "shared"'));
+  const env = {
+    HOME: home,
+    PATH: `${dirname(process.execPath)}:${process.env.PATH}`,
+    BUN_INSTALL_CACHE_DIR: process.env.BUN_INSTALL_CACHE_DIR ?? join(homedir(), ".bun/install/cache"),
+  };
+  const contextCli = resolve(import.meta.dir, "../../../../../../../agent-core/skills/shared-context/scripts/shared-context/cli.ts");
+  const initialized = Bun.spawn([contextCli, "init", "--store", "shared"], { cwd: repo, stdout: "pipe", stderr: "pipe", env: { ...process.env, ...env } });
+  const [out, err] = await Promise.all([new Response(initialized.stdout).text(), new Response(initialized.stderr).text()]);
+  if (await initialized.exited !== 0) throw new Error(err || out);
+  const workspace = join(fixtureRoot, `${name}-workspace`);
+  const result = await command(["init", workspace, "--repository", repo, "--workflow", name, "--run", "fresh", "--driver", "surf", "--json"], env);
+  if (result.code) throw new Error(result.err || result.out);
+  return { root: fixtureRoot, workspace, env, repo, destination: JSON.parse(result.out).destination, physicalStore };
+}
+
+async function finalizationOptions(destination: string, name: string, fixtureRoot: string): Promise<FinalizeRunOptions> {
+  const staging = join(fixtureRoot, `${name}-staging`);
+  await mkdir(staging);
+  const plan: FinalizeRunOptions["plan"] = {
+    schemaVersion: "collect-evidence/v2", kind: "plan", workId: name,
+    driver: "surf", base: "http://127.0.0.1:1", approval: { origins: ["http://127.0.0.1:1"] },
+    tests: [{ id: "case", claim: "Retain unexecuted diagnostics", pass: "Assertions execute", fail: "Assertions fail", steps: [{ do: "expect", says: "Read the approved heading.", locator: "h1", text: "Unexecuted diagnostics" }] }],
+  };
+  await writeFile(join(staging, "plan.ts"), `export const plan = ${JSON.stringify(plan)};`);
+  return { staging, destination, plan, records: [], startedAt: "2026-01-01T00:00:00.000Z", finishedAt: "2026-01-01T00:00:00.000Z", driverVersion: "unit-fixture", runId: "fresh" };
+}
+
+async function writableFixtureDirectories(directory: string): Promise<void> {
+  await chmod(directory, 0o755);
+  for (const entry of await readdir(directory, { withFileTypes: true })) {
+    if (entry.isDirectory()) await writableFixtureDirectories(join(directory, entry.name));
+  }
+}
+
+test("the public CLI canonicalizes an approved root alias and its output can seal and validate diagnostics", async () => {
+  const fixture = await aliasedStore("approved-root-alias");
+  const expectedRoot = join(fixture.physicalStore, basename(fixture.destination.root));
+  const expectedPath = join(expectedRoot, "workflows/approved-root-alias/artifacts/evidence/fresh");
+  expect(fixture.destination).toMatchObject({ store: "shared", root: expectedRoot, path: expectedPath, ref: "shared://workflows/approved-root-alias/artifacts/evidence/fresh" });
+  expect(await realpath(expectedRoot)).toBe(expectedRoot);
+  expect(JSON.parse(await readFile(join(fixture.workspace, "workspace.json"), "utf8")).destination).toEqual(fixture.destination);
+  const options = await finalizationOptions(expectedPath, "approved-root-alias", fixture.root);
+  const finalized = await finalizeRun(options);
+  expect(finalized.directory).toBe(expectedPath);
+  expect(finalized.cases[0]!.steps[0]!.assertionResult).toBe("not-run");
+  expect(await readFile(join(finalized.directory, "native/plan.ts"), "utf8")).toBe(await readFile(join(options.staging, "plan.ts"), "utf8"));
+  const validated = await command(["validate", finalized.directory, "--json"], fixture.env);
+  expect(validated.code).toBe(0);
+  expect(JSON.parse(validated.out)).toMatchObject({ schemaVersion: "collect-evidence/v2", kind: "event", success: true });
+});
+
+test.each(["inside", "outside"])("finalization rejects a descendant symlink pointing %s the approved root", async (scope) => {
+  const name = `descendant-${scope}`;
+  const fixture = await aliasedStore(name);
+  const target = scope === "inside" ? join(fixture.destination.root, "target") : join(fixture.root, `${name}-target`);
+  await mkdir(target);
+  const workflows = join(fixture.destination.root, "workflows");
+  await mkdir(workflows, { recursive: true });
+  await symlink(target, join(workflows, name), "dir");
+  await expect(finalizeRun(await finalizationOptions(fixture.destination.path, name, fixture.root))).rejects.toThrow("Symlink paths are not allowed");
+  expect(await readdir(target)).toEqual([]);
+});
+
+test("the public CLI rejects a traversing workflow without creating a destination or workspace", async () => {
+  const fixture = await aliasedStore("traversal-boundary");
+  const workspace = join(fixture.root, "traversal-rejected");
+  const before = (await readdir(fixture.destination.root, { recursive: true })).sort();
+  const result = await command(["init", workspace, "--repository", fixture.repo, "--workflow", "../escaped", "--run", "fresh", "--driver", "surf", "--json"], fixture.env);
+  expect(result.code).not.toBe(0);
+  await expect(lstat(workspace)).rejects.toMatchObject({ code: "ENOENT" });
+  expect((await readdir(fixture.destination.root, { recursive: true })).sort()).toEqual(before);
+});
+
+test("a missing approved root stops run before driver startup and does not create a replacement", async () => {
+  const fixture = await aliasedStore("missing-approved-root");
+  const options = await finalizationOptions(fixture.destination.path, "missing-approved-root", fixture.root);
+  await writeFile(join(fixture.workspace, "plan.ts"), await readFile(join(options.staging, "plan.ts")));
+  expect((await command(["compile", fixture.workspace, "--json"], fixture.env)).code).toBe(0);
+  await rename(fixture.destination.root, `${fixture.destination.root}-retained`);
+  const bin = join(fixture.root, "missing-root-driver");
+  const marker = join(fixture.root, "missing-root-driver-started");
+  await mkdir(bin);
+  await writeFile(join(bin, "surf"), `#!/bin/sh\n: > '${marker}'\nexit 99\n`);
+  await chmod(join(bin, "surf"), 0o755);
+  const result = await command(["run", fixture.workspace, "--json"], { ...fixture.env, PATH: `${bin}:${fixture.env.PATH}` });
+  expect(result.code).not.toBe(0);
+  await expect(lstat(marker)).rejects.toMatchObject({ code: "ENOENT" });
+  await expect(lstat(fixture.destination.root)).rejects.toMatchObject({ code: "ENOENT" });
+});
 
 test("dry-run resolves a temporary store without creating a workspace or starting a driver", async () => {
   const dir = join(root, "working");

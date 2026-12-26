@@ -28,14 +28,27 @@ const json = (kind: string, fields: object) => JSON.stringify({ schemaVersion, k
 const digest = (plan: Plan) => createHash("sha256").update(JSON.stringify(plan)).digest("hex");
 function invalid(message: string): never { throw new CliError(message, 2); }
 
-async function route(options: Options): Promise<{ path: string; ref: string; root: string; store: string }> {
+type EvidenceDestination = { path: string; ref: string; root: string; store: string };
+
+async function route(options: Options): Promise<EvidenceDestination> {
   if (!options.repository || !options.workflow || !options.run) invalid("--repository, --workflow and --run are required");
   const p = Bun.spawn([contextCli, "resolve", "evidence", "--workflow", options.workflow!, "--run", options.run!, "--json"], {
     cwd: resolve(options.repository!), stdout: "pipe", stderr: "pipe",
   });
   const [out, err] = await Promise.all([new Response(p.stdout).text(), new Response(p.stderr).text()]);
   if (await p.exited !== 0) throw new CliError(`shared-context resolution failed: ${err.trim()}`, 3);
-  return JSON.parse(out);
+  const destination: EvidenceDestination = JSON.parse(out);
+  if (!isAbsolute(destination.root) || !isAbsolute(destination.path)
+    || resolve(destination.root) !== destination.root || resolve(destination.path) !== destination.path) {
+    invalid("Evidence route must use normalized absolute paths");
+  }
+  const suffix = relative(destination.root, destination.path);
+  if (!suffix || suffix === ".." || suffix.startsWith(`..${sep}`) || isAbsolute(suffix)) {
+    invalid("Evidence destination must be inside its approved root");
+  }
+  // Resolve only the approved root. Descendant symlinks must remain visible to finalization checks.
+  const root = await realpath(destination.root);
+  return { ...destination, root, path: join(root, suffix) };
 }
 
 async function outsideSource(dir: string, repository: string): Promise<void> {
