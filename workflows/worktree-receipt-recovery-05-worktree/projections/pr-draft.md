@@ -1,13 +1,33 @@
 ---
-description: Bind recovery destinations and preserve approved source history
-receipt_id: fix-result-71ed80ce-4f68-4916-8df6-00455c54a490
+description: Preserve proven source-root history through approved recovery
+receipt_id: fix-result-4f07b3ef-c2a8-44a8-bbbb-7f709f3a6945
 schemaVersion: worktree-pr-draft/v1
-source_commit: bef8d0deaf3a8d6a1d7fee27209e964001a708b4
-source_tree: b914d239d05bbded9bae44384b59dabc6363f47c
+source_commit: 36b2f0e4d2f3c2636a6d2cf6857833c7f593c9bf
+source_tree: aee60d5c2ffcc986dd84eeabe04b3fb14c15eb28
 title: Recover moved or removed source
 type: Concept
 workflow_id: worktree-receipt-recovery-05-worktree
 ---
+
+# Recover moved or removed source
+
+
+## Source-root continuity fix-0026
+
+Source: 36b2f0e4d2f3c2636a6d2cf6857833c7f593c9bf. Tree: aee60d5c2ffcc986dd84eeabe04b3fb14c15eb28. [Fix result](../events/fix-result-4f07b3ef-c2a8-44a8-bbbb-7f709f3a6945.yaml). [Immutable draft](../artifacts/snapshots/pr-draft-fix-0026.md). [Validation](../artifacts/snapshots/fix-0026-validation.json). [Test log](../artifacts/snapshots/fix-0026-tests.log). [Local review evidence](../artifacts/snapshots/fix-0026-local-review.json).
+
+SPEC-3 is resolved by this fix worker. The approved path supplement normalizes only a proven original source-workspace root to the matching repository store. Unrelated roots and replacement checkouts remain invalid. Original bytes and exact-plan approval remain enforced. STD-3 remains Low, non-blocking and unselected.
+
+Changed files:
+- `mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/path-repair.ts`
+- `mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/source-recovery.test.ts`
+- `mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/receipts.md`
+
+After the final source edit, all 104 tests passed across the five requested files. Zero failures and 1,070 assertions. Seven new cases cover moved/removed source-root recovery, mismatch rejection, replacement rejection and source/approval invalidation. Existing traversal, ambiguity and preservation cases pass. LSP references were unavailable. No static-check success is claimed. Both implementation-local review axes reported zero findings and confirmed shutdown.
+
+The independent [review-0024](../artifacts/reviews/review-review-0024.md) remains FAILURE only for bef8d0deaf3a8d6a1d7fee27209e964001a708b4. Its original findings, severity and history remain unchanged. No phase verdict covers this new commit. Fresh independent review follows parent validation, worker shutdown and acceptance. Source remains unmerged and unpushed. No open implementation question remains.
+
+## Retained earlier projection
 
 # Recover moved or removed source
 
@@ -113,3 +133,8 @@ Verdict: FAILURE for b76c48969df1319fc7ad4ce9b4d1ff2fc745b96b. See [review](../a
 ## Traversal and retained-history fix closure
 
 [fix-complete-0022](../events/fix-complete-0022.yaml) accepts bef8d0deaf3a8d6a1d7fee27209e964001a708b4. Selected STD-1 and SPEC-2 are resolved; STD-3 remains unselected. Parent checks: 22 recovery tests passed, including EACCES/ENOTDIR retained-history reuse. Original traversal reproduction rejects before mutation. Delivery acknowledged; worker shutdown confirmed. Fresh independent review is required; source remains unmerged.
+
+
+## Source-root fix closure
+
+[fix-complete-0028](../events/fix-complete-0028.yaml) accepts 36b2f0e4d2f3c2636a6d2cf6857833c7f593c9bf. Selected SPEC-3 is resolved; STD-3 remains non-blocking and unselected. [Fix result](../events/fix-result-4f07b3ef-c2a8-44a8-bbbb-7f709f3a6945.yaml). [Immutable draft](../artifacts/snapshots/pr-draft-fix-0026.md). Parent checks: seven source-root regressions passed, with 48 assertions and zero failures. [Parent validation](../artifacts/snapshots/fix-0028-parent-tests.log). Moved and recreated source-root history passes approved append and inspection; unrelated roots, replacement checkouts, changed source and approval data remain rejected. Delivery acknowledged; fixer shutdown confirmed. Fresh independent review is required for the new source. Source remains unmerged and unpushed.

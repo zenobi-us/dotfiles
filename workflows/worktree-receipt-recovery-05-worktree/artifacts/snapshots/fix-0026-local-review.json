@@ -1,0 +1,381 @@
+[
+  {
+    "axis": "standards",
+    "run": "ddbf53aa-d4a2-49d4-aaa2-30a7f5f939f4",
+    "release": {
+      "schemaVersion": "muxer-model-check/v1",
+      "runId": "ddbf53aa-d4a2-49d4-aaa2-30a7f5f939f4",
+      "stage": "released",
+      "status": "accepted",
+      "state": {
+        "agent": "omp",
+        "version": "19.7.0",
+        "session": "01a2b4f1-0d37-7229-bd76-3b4fb4ff4bf3",
+        "instance": "8967181c-246c-476f-a515-9b6ce57b7a67",
+        "schemaVersion": "agent-model-state/v1",
+        "observed": {
+          "provider": "openai-codex",
+          "model": "gpt-6.1-sol"
+        },
+        "revision": 1,
+        "capturedAt": 1798332027228,
+        "channel": "live-extension"
+      }
+    },
+    "fresh": {
+      "state": {
+        "agent": "omp",
+        "version": "19.7.0",
+        "session": "01a2b4f1-0d37-7229-bd76-3b4fb4ff4bf3",
+        "instance": "8967181c-246c-476f-a515-9b6ce57b7a67",
+        "schemaVersion": "agent-model-state/v1",
+        "observed": {
+          "provider": "openai-codex",
+          "model": "gpt-6.1-sol"
+        },
+        "revision": 1,
+        "capturedAt": 1798332182796,
+        "channel": "live-extension"
+      },
+      "requested": {
+        "model": "gpt-6.1-sol",
+        "provider": "openai-codex"
+      },
+      "resolved": {
+        "provider": "openai-codex",
+        "model": "gpt-6.1-sol"
+      }
+    },
+    "reference": {
+      "schemaVersion": "result-delivery/v2",
+      "kind": "reference",
+      "runId": "ddbf53aa-d4a2-49d4-aaa2-30a7f5f939f4",
+      "operationId": "ddbf53aa-d4a2-49d4-aaa2-30a7f5f939f4",
+      "sha256": "2e64924eaba74387adb7ee2d4e59983eb24b466cfff30b0041db9c4b2bada926",
+      "ref": "file:///var/home/zenobius/.local/state/result-delivery/runs/ddbf53aa-d4a2-49d4-aaa2-30a7f5f939f4/result.json",
+      "resultSchema": "code-review-axis/v1"
+    },
+    "result": {
+      "axis": "standards",
+      "findings": [],
+      "fixed_point": "bef8d0deaf3a8d6a1d7fee27209e964001a708b4",
+      "model_probe": {
+        "expectedRevision": 1,
+        "fresh": {
+          "state": {
+            "agent": "omp",
+            "capturedAt": 1798332149899,
+            "channel": "live-extension",
+            "instance": "8967181c-246c-476f-a515-9b6ce57b7a67",
+            "observed": {
+              "model": "gpt-6.1-sol",
+              "provider": "openai-codex"
+            },
+            "revision": 1,
+            "schemaVersion": "agent-model-state/v1",
+            "session": "01a2b4f1-0d37-7229-bd76-3b4fb4ff4bf3",
+            "version": "19.7.0"
+          }
+        },
+        "released": {
+          "runId": "ddbf53aa-d4a2-49d4-aaa2-30a7f5f939f4",
+          "schemaVersion": "muxer-model-check/v1",
+          "stage": "released",
+          "state": {
+            "agent": "omp",
+            "capturedAt": 1798332027228,
+            "channel": "live-extension",
+            "instance": "8967181c-246c-476f-a515-9b6ce57b7a67",
+            "observed": {
+              "model": "gpt-6.1-sol",
+              "provider": "openai-codex"
+            },
+            "revision": 1,
+            "schemaVersion": "agent-model-state/v1",
+            "session": "01a2b4f1-0d37-7229-bd76-3b4fb4ff4bf3",
+            "version": "19.7.0"
+          },
+          "status": "accepted"
+        },
+        "review_start_probe": {
+          "state": {
+            "agent": "omp",
+            "capturedAt": 1798332062563,
+            "channel": "live-extension",
+            "instance": "8967181c-246c-476f-a515-9b6ce57b7a67",
+            "observed": {
+              "model": "gpt-6.1-sol",
+              "provider": "openai-codex"
+            },
+            "revision": 1,
+            "schemaVersion": "agent-model-state/v1",
+            "session": "01a2b4f1-0d37-7229-bd76-3b4fb4ff4bf3",
+            "version": "19.7.0"
+          }
+        }
+      },
+      "report": "SUCCESS. Reviewed the complete current working diff against the fixed point, including unstaged changes; cached diff was empty. No documented-standard breach or actionable new smell-baseline finding in the selected SPEC-3 fix. No source or tracker mutation; no tests ran.\n\nStandards: supplied AGENTS.md; canonical CONTEXT-MAP.md, CONTEXT.md, domain/tracker configuration, ticket, prior review and receipt guidance; TypeScript and code-comments skills. The only indexed ADR concerns Pi Ink and does not apply. Canonical documents were read through mq+okf with explicit formats.\n\nPer hunk, paths relative to mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/:\n\nscripts/path-repair.ts import and lines 119–132: repositoryIdentity reuses the existing real-common-directory rule. Recovery alone can clone the effective workflow root; recorded repository/source-workspace, workflow reference, store and common-directory checks constrain normalization. The added comment explains why absent checkout proof differs from unrelated store identity. Original fields remain unchanged. Existing source identity, ownership, ancestry, exact approval, stale-plan and traversal checks remain in place. No naming, delegation or speculative-abstraction smell warrants a finding.\n\nscripts/source-recovery.test.ts fixture and appendRecovery hunks: the optional source-root layout serves the new regression directly; the approval uses the current publication root. Added parameterized recovery, root-rejection and stale-approval hunks assert consumer-visible history validity, effective roots, original-byte preservation, replacement-checkout rejection and no appended event after rejection. Related fixture setup is not an actionable duplication finding.\n\nreferences/receipts.md both hunks: distinguishing ordinary path correction from recovery removes the former blanket claim. The new recovery paragraph states repository identity, workflow reference, exact-plan binding and immutable-original requirements consistently with the implementation.\n\nUnselected pre-existing STD-3 inventory duplication was excluded. Runtime acceptance remains the parent’s responsibility.",
+      "schemaVersion": "code-review-axis/v1",
+      "status": "completed"
+    },
+    "resources_before": {
+      "schemaVersion": "muxer-resource-report/v2",
+      "manifest": {
+        "schemaVersion": "muxer-run/v2",
+        "runId": "ddbf53aa-d4a2-49d4-aaa2-30a7f5f939f4",
+        "muxer": "tern",
+        "agent": "omp",
+        "target": "18120467021826",
+        "createdAt": "2026-12-27T00:40:23.681Z",
+        "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/recovered-worktree-receipt-recovery-05-worktree",
+        "operationId": "ddbf53aa-d4a2-49d4-aaa2-30a7f5f939f4",
+        "parentRunId": "4f07b3ef-c2a8-44a8-bbbb-7f709f3a6945"
+      },
+      "resources": {
+        "schemaVersion": "muxer-resources/v2",
+        "runId": "ddbf53aa-d4a2-49d4-aaa2-30a7f5f939f4",
+        "observedAt": "2026-12-27T00:43:16.742Z",
+        "processes": [
+          {
+            "pid": 1055858,
+            "bootId": "b08edc0f-9f7f-47dd-94ce-9dae37859a4a",
+            "startTicks": "10946096",
+            "command": "bun",
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/recovered-worktree-receipt-recovery-05-worktree",
+            "state": "running"
+          },
+          {
+            "pid": 1056150,
+            "bootId": "b08edc0f-9f7f-47dd-94ce-9dae37859a4a",
+            "startTicks": "10946219",
+            "command": "omp",
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/recovered-worktree-receipt-recovery-05-worktree",
+            "state": "running"
+          }
+        ],
+        "shutdown": "pending"
+      }
+    },
+    "resources_after": {
+      "schemaVersion": "muxer-resource-report/v2",
+      "manifest": {
+        "schemaVersion": "muxer-run/v2",
+        "runId": "ddbf53aa-d4a2-49d4-aaa2-30a7f5f939f4",
+        "muxer": "tern",
+        "agent": "omp",
+        "target": "18120467021826",
+        "createdAt": "2026-12-27T00:40:23.681Z",
+        "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/recovered-worktree-receipt-recovery-05-worktree",
+        "operationId": "ddbf53aa-d4a2-49d4-aaa2-30a7f5f939f4",
+        "parentRunId": "4f07b3ef-c2a8-44a8-bbbb-7f709f3a6945"
+      },
+      "resources": {
+        "schemaVersion": "muxer-resources/v2",
+        "runId": "ddbf53aa-d4a2-49d4-aaa2-30a7f5f939f4",
+        "observedAt": "2026-12-27T00:43:17.452Z",
+        "processes": [
+          {
+            "pid": 1055858,
+            "bootId": "b08edc0f-9f7f-47dd-94ce-9dae37859a4a",
+            "startTicks": "10946096",
+            "command": "bun",
+            "parentPid": 20401,
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/recovered-worktree-receipt-recovery-05-worktree",
+            "state": "stopped"
+          },
+          {
+            "pid": 1056150,
+            "bootId": "b08edc0f-9f7f-47dd-94ce-9dae37859a4a",
+            "startTicks": "10946219",
+            "command": "omp",
+            "parentPid": 1055858,
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/recovered-worktree-receipt-recovery-05-worktree",
+            "state": "stopped"
+          }
+        ],
+        "shutdown": "confirmed"
+      }
+    }
+  },
+  {
+    "axis": "spec",
+    "run": "549fe259-16be-449a-8cc2-b6b5efc4b0f9",
+    "release": {
+      "schemaVersion": "muxer-model-check/v1",
+      "runId": "549fe259-16be-449a-8cc2-b6b5efc4b0f9",
+      "stage": "released",
+      "status": "accepted",
+      "state": {
+        "agent": "omp",
+        "version": "19.7.0",
+        "session": "01a2b4f1-0d35-73d0-9899-c47a292f7435",
+        "instance": "717cb8ee-5025-4776-bb62-0ac1794e3fb9",
+        "schemaVersion": "agent-model-state/v1",
+        "observed": {
+          "provider": "openai-codex",
+          "model": "gpt-6.1-sol"
+        },
+        "revision": 1,
+        "capturedAt": 1798332027248,
+        "channel": "live-extension"
+      }
+    },
+    "fresh": {
+      "state": {
+        "agent": "omp",
+        "version": "19.7.0",
+        "session": "01a2b4f1-0d35-73d0-9899-c47a292f7435",
+        "instance": "717cb8ee-5025-4776-bb62-0ac1794e3fb9",
+        "schemaVersion": "agent-model-state/v1",
+        "observed": {
+          "provider": "openai-codex",
+          "model": "gpt-6.1-sol"
+        },
+        "revision": 1,
+        "capturedAt": 1798332182828,
+        "channel": "live-extension"
+      },
+      "requested": {
+        "model": "gpt-6.1-sol",
+        "provider": "openai-codex"
+      },
+      "resolved": {
+        "provider": "openai-codex",
+        "model": "gpt-6.1-sol"
+      }
+    },
+    "reference": {
+      "schemaVersion": "result-delivery/v2",
+      "kind": "reference",
+      "runId": "549fe259-16be-449a-8cc2-b6b5efc4b0f9",
+      "operationId": "549fe259-16be-449a-8cc2-b6b5efc4b0f9",
+      "sha256": "27078643b44517e9d3f45948e0fbd0b06549f11e24952aa4ef1970777373b363",
+      "ref": "file:///var/home/zenobius/.local/state/result-delivery/runs/549fe259-16be-449a-8cc2-b6b5efc4b0f9/result.json",
+      "resultSchema": "code-review-axis/v1"
+    },
+    "result": {
+      "axis": "spec",
+      "findings": [],
+      "fixed_point": "bef8d0deaf3a8d6a1d7fee27209e964001a708b4",
+      "model_probe": {
+        "probe": {
+          "state": {
+            "agent": "omp",
+            "capturedAt": 1798332061803,
+            "channel": "live-extension",
+            "instance": "717cb8ee-5025-4776-bb62-0ac1794e3fb9",
+            "observed": {
+              "model": "gpt-6.1-sol",
+              "provider": "openai-codex"
+            },
+            "revision": 1,
+            "schemaVersion": "agent-model-state/v1",
+            "session": "01a2b4f1-0d35-73d0-9899-c47a292f7435",
+            "version": "19.7.0"
+          }
+        },
+        "release": {
+          "runId": "549fe259-16be-449a-8cc2-b6b5efc4b0f9",
+          "schemaVersion": "muxer-model-check/v1",
+          "stage": "released",
+          "state": {
+            "agent": "omp",
+            "capturedAt": 1798332027248,
+            "channel": "live-extension",
+            "instance": "717cb8ee-5025-4776-bb62-0ac1794e3fb9",
+            "observed": {
+              "model": "gpt-6.1-sol",
+              "provider": "openai-codex"
+            },
+            "revision": 1,
+            "schemaVersion": "agent-model-state/v1",
+            "session": "01a2b4f1-0d35-73d0-9899-c47a292f7435",
+            "version": "19.7.0"
+          },
+          "status": "accepted"
+        }
+      },
+      "report": "SUCCESS. No missing requirement, unrequested scope, or incorrect implementation found in the complete working diff against the fixed point, including unstaged changes. The cached diff was empty.\n\nSPEC-3 is addressed by static inspection. For approved recovery, provePathCorrection normalizes only an original source-workspace workflow.root. It requires repository storage, the matching workflow reference, and the resolved store’s real Git common directory to match the recorded parent proof. Unrelated historical roots remain rejected. Ordinary repairs retain their previous root behavior.\n\nThis satisfies the ticket requirement: \"Record relocation or recreation through the approved append-only repair procedure. Inspect the recovered source before selecting the next phase.\" The existing checksum and exact-plan approval checks bind the original receipt and resolved workflow route. Fresh planning under the publication lock still checks source identity, ownership evidence, ancestry, and unchanged preconditions. Retained inspection still rejects replacement effective checkouts. Original receipts remain untouched; normalization changes only effective fields.\n\nThe added regression definitions cover supported source-root history before movement, both relocation and recreation, approved append, valid inspection, unchanged original bytes, historical-path reuse, replacement checkout rejection, unrelated roots, and invalidation after receipt-root, source-HEAD, or approval changes. Documentation describes the same bounded behavior. STD-3 remains unselected and untouched.\n\nRead-only review. No tests, phase commands, source changes, or tracker changes ran. Runtime acceptance remains the caller’s responsibility. The retained fresh live probe matched this worker’s accepted release at revision 1.",
+      "schemaVersion": "code-review-axis/v1",
+      "status": "completed"
+    },
+    "resources_before": {
+      "schemaVersion": "muxer-resource-report/v2",
+      "manifest": {
+        "schemaVersion": "muxer-run/v2",
+        "runId": "549fe259-16be-449a-8cc2-b6b5efc4b0f9",
+        "muxer": "tern",
+        "agent": "omp",
+        "target": "18116172054530",
+        "createdAt": "2026-12-27T00:40:23.681Z",
+        "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/recovered-worktree-receipt-recovery-05-worktree",
+        "operationId": "549fe259-16be-449a-8cc2-b6b5efc4b0f9",
+        "parentRunId": "4f07b3ef-c2a8-44a8-bbbb-7f709f3a6945"
+      },
+      "resources": {
+        "schemaVersion": "muxer-resources/v2",
+        "runId": "549fe259-16be-449a-8cc2-b6b5efc4b0f9",
+        "observedAt": "2026-12-27T00:43:17.052Z",
+        "processes": [
+          {
+            "pid": 1055857,
+            "bootId": "b08edc0f-9f7f-47dd-94ce-9dae37859a4a",
+            "startTicks": "10946096",
+            "command": "bun",
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/recovered-worktree-receipt-recovery-05-worktree",
+            "state": "running"
+          },
+          {
+            "pid": 1056151,
+            "bootId": "b08edc0f-9f7f-47dd-94ce-9dae37859a4a",
+            "startTicks": "10946219",
+            "command": "omp",
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/recovered-worktree-receipt-recovery-05-worktree",
+            "state": "running"
+          }
+        ],
+        "shutdown": "pending"
+      }
+    },
+    "resources_after": {
+      "schemaVersion": "muxer-resource-report/v2",
+      "manifest": {
+        "schemaVersion": "muxer-run/v2",
+        "runId": "549fe259-16be-449a-8cc2-b6b5efc4b0f9",
+        "muxer": "tern",
+        "agent": "omp",
+        "target": "18116172054530",
+        "createdAt": "2026-12-27T00:40:23.681Z",
+        "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/recovered-worktree-receipt-recovery-05-worktree",
+        "operationId": "549fe259-16be-449a-8cc2-b6b5efc4b0f9",
+        "parentRunId": "4f07b3ef-c2a8-44a8-bbbb-7f709f3a6945"
+      },
+      "resources": {
+        "schemaVersion": "muxer-resources/v2",
+        "runId": "549fe259-16be-449a-8cc2-b6b5efc4b0f9",
+        "observedAt": "2026-12-27T00:43:17.764Z",
+        "processes": [
+          {
+            "pid": 1055857,
+            "bootId": "b08edc0f-9f7f-47dd-94ce-9dae37859a4a",
+            "startTicks": "10946096",
+            "command": "bun",
+            "parentPid": 20401,
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/recovered-worktree-receipt-recovery-05-worktree",
+            "state": "stopped"
+          },
+          {
+            "pid": 1056151,
+            "bootId": "b08edc0f-9f7f-47dd-94ce-9dae37859a4a",
+            "startTicks": "10946219",
+            "command": "omp",
+            "parentPid": 1055857,
+            "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/recovered-worktree-receipt-recovery-05-worktree",
+            "state": "stopped"
+          }
+        ],
+        "shutdown": "confirmed"
+      }
+    }
+  }
+]

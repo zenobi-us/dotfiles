@@ -1,0 +1,49 @@
+{
+  "source_commit": "36b2f0e4d2f3c2636a6d2cf6857833c7f593c9bf",
+  "source_tree": "aee60d5c2ffcc986dd84eeabe04b3fb14c15eb28",
+  "source_branch": "feature/worktree-receipt-recovery-05-worktree",
+  "checks": [
+    {
+      "argv": [
+        "bun",
+        "test",
+        "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/source-recovery.test.ts",
+        "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/repair.test.ts",
+        "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/inspect.test.ts",
+        "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/recovery.test.ts",
+        "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/inspection-blockers.test.ts"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/recovered-worktree-receipt-recovery-05-worktree",
+      "env": {
+        "BUN_OPTIONS": "--install=fallback"
+      },
+      "exit_code": 0,
+      "source_commit": "36b2f0e4d2f3c2636a6d2cf6857833c7f593c9bf",
+      "source_tree": "aee60d5c2ffcc986dd84eeabe04b3fb14c15eb28",
+      "summary": "104 pass, 0 fail, 1070 assertions across five requested files after the final source edit. Seven new source-root regression cases passed.",
+      "ref": "artifacts/snapshots/fix-0026-tests.log"
+    }
+  ],
+  "elapsed_seconds": 60.28,
+  "selected_finding_ids": [
+    "SPEC-3"
+  ],
+  "unselected_finding_ids": [
+    "STD-3"
+  ],
+  "case_map": {
+    "source_root_relocation": "Approved relocated source-root history normalizes the effective root, appends exact-plan repair, passes inspection, and preserves original receipt bytes.",
+    "source_root_recreation": "Approved recreated source-root history normalizes the effective root, appends exact-plan repair, passes inspection, and preserves original receipt bytes.",
+    "unrelated_roots": "Historical roots naming the recovered checkout or a different linked checkout reject without append.",
+    "replacement_checkout": "Both source-root recovery kinds reject an unrelated replacement checkout, preserving receipt, holder and owner data.",
+    "approval_and_source_invalidation": "Changed workflow-root receipt bytes, recovered source HEAD, and exact approval digest reject without append.",
+    "existing_edges": "The same run covers destination/traversal rejection, ambiguity, ownership, retained objects, dirty relocation, clean recreation, ancestor identities, abandoned-path reuse and immutable history."
+  },
+  "limits": [
+    "LSP references failed: the TypeScript language server could not find a valid workspace TypeScript installation. No static-check success is claimed.",
+    "The receipt guide is ordinary Markdown without OKF frontmatter. Generic OKF validation reports its existing missing type. This fix does not convert the document.",
+    "No full repository suite, integration candidate, tracker mutation, push, merge or rebase ran.",
+    "The historical defect-asserting reproduction was not rerun or changed. Positive acceptance uses the new regression tests."
+  ],
+  "local_review": "Both verified implementation-local review axes report zero findings. Their transports are acknowledged and owned resources have confirmed shutdown. This does not replace fresh independent phase review."
+}
