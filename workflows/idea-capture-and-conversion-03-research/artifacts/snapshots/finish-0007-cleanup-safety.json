@@ -1,0 +1,45 @@
+{
+  "source": {
+    "worktree": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-03-research",
+    "branch": "feature/idea-capture-and-conversion-03-research",
+    "base_branch": "master",
+    "commit": "604ace9f9b8d9ad4e75def16b69d6842a723dd2f",
+    "tree": "80b92a51192bec5bcca499208a2a89d818de2cd6"
+  },
+  "candidate_branch": "integration/9ceb82f5-2af8-4530-8b73-5701ac87c16a",
+  "candidate_workspace": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-9ceb82f5-2af8-4530-8b73-5701ac87c16a",
+  "execution_cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+  "prior_phase_shutdowns": [
+    {
+      "runId": "ef9e39d8-d816-4609-99ff-7b0e7ec755d6",
+      "shutdown": "confirmed"
+    },
+    {
+      "runId": "33014624-6421-4ca5-b910-603b6fec2e35",
+      "shutdown": "confirmed"
+    },
+    {
+      "runId": "ab755759-6402-4de7-b826-da8ebda8db37",
+      "shutdown": "confirmed"
+    }
+  ],
+  "configured_pre_remove": "lsof -ti :{{ branch | hash_port }} -sTCP:LISTEN | xargs kill 2>/dev/null || true",
+  "source_port": 15958,
+  "candidate_port": 16359,
+  "listeners_observed": false,
+  "signals_sent_by_worker": false,
+  "worktrunk_removal": {
+    "schemaVersion": "cleanup-remove-result/v1",
+    "removed": [
+      "feature/idea-capture-and-conversion-03-research",
+      "integration/9ceb82f5-2af8-4530-8b73-5701ac87c16a"
+    ],
+    "refused": []
+  },
+  "source_path_absent": true,
+  "candidate_path_absent": true,
+  "source_retained_ref": "refs/worktree-reviews/604ace9f9b8d9ad4e75def16b69d6842a723dd2f",
+  "reviewed_source_commit": "604ace9f9b8d9ad4e75def16b69d6842a723dd2f",
+  "reviewed_source_tree": "80b92a51192bec5bcca499208a2a89d818de2cd6",
+  "worker_shutdown": "dispatcher_owned_after_result"
+}

@@ -1,7 +1,7 @@
 ---
 schemaVersion: worktree-pr-draft/v1
 workflow_id: idea-capture-and-conversion-03-research
-receipt_id: start-result-33014624-6421-4ca5-b910-603b6fec2e35
+receipt_id: finish-result-fdbaf8fc-cc67-4f95-b841-dcd670cedd68
 source_commit: 604ace9f9b8d9ad4e75def16b69d6842a723dd2f
 source_tree: 80b92a51192bec5bcca499208a2a89d818de2cd6
 ---
@@ -10,24 +10,13 @@ source_tree: 80b92a51192bec5bcca499208a2a89d818de2cd6
 
 ## Ticket and problem
 
-[Ticket 03](file:///run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/tracker/tickets/idea-capture-and-conversion-03-research.md) requires real research for canonical ideas and stable concept selections. Findings belong in separate idea-owned exploration records. The compact idea receives supporting links only.
-
-The [approved initiative](file:///run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/tracker/initiatives/idea-capture-and-conversion/index.md) requires no application shell, graphical interface, or multiplexer. Ticket 02 is removed.
+[Canonical ticket](file:///run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/tracker/tickets/idea-capture-and-conversion-03-research.md) needs cited research for whole ideas or stable concept selections. Separate exploration records retain findings. Ideas receive labeled links only.
 
 ## Implementation
 
-The existing committed implementation remains unchanged. Its commit is `604ace9f9b8d9ad4e75def16b69d6842a723dd2f`. Its tree is `80b92a51192bec5bcca499208a2a89d818de2cd6`.
-
-- **Current selection:** Prepare whole-idea or selected stable concept IDs from authoritative idea reads.
-- **Separate storage:** Resolve exploration records through shared-context. Persist cited findings through tracker-owned versioned operations.
-- **Scope protection:** Reject stale, unsafe, foreign, missing, and out-of-scope input. Preserve concept wording, checkboxes, coverage, and status.
-- **Supporting links:** Attach CITATION and NEEDS CLARIFICATION links only beneath relevant concepts. Keep summaries in the exploration record.
-- **Failure integrity:** Retain saved research when later attachment fails. A missing or failed result receives no success link.
-- **Independent playbook:** Run real research directly. Preserve standalone research and keep grilling and conversion separate.
+The reviewed source adds shared-context exploration resolution, versioned public prepare/persist/read/attach operations, and the independent research playbook. Scope, checkboxes, coverage, clarification state, grilling, conversion, and standalone research remain protected.
 
 ## Changed files
-
-This list includes all 21 implementation paths, including bundle metadata. Recovery adds no source file changes.
 
 - `mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json`
 - `mise/conf.d/devtools-agent/bundles/agent-core/.claude-plugin/plugin.json`
@@ -53,56 +42,31 @@ This list includes all 21 implementation paths, including bundle metadata. Recov
 
 ## Validation
 
-All current scoped checks pass. The anchor command ran all four files without name filters under `TMPDIR=/var/home/zenobius/.cache/idea-goal.FYfrvk`.
+All required checks ran on integration commit `db8ee3390e67c2dd38e02e4e09033b29ea156416`, tree `58ba1918afe5a39816dc934565471c710c55cb9f`, before publication.
 
-| Check | Result | Evidence |
-| --- | --- | --- |
-| 81 passed, 0 failed, 717 assertions across all four unfiltered anchor files, including all four migration/setup cases. | Exit 0 | [Full log](file:///run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/idea-capture-and-conversion-03-research/artifacts/evidence/33014624-6421-4ca5-b910-603b6fec2e35/anchors-full-01.log) |
-| Focused affected modules and both owners declarations passed again without source edits. | Exit 0 | [Full log](file:///run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/idea-capture-and-conversion-03-research/artifacts/evidence/33014624-6421-4ca5-b910-603b6fec2e35/focused-typecheck-01.log) |
-| Current source owner contract manifest validated again. | Exit 0 | [Full log](file:///run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/idea-capture-and-conversion-03-research/artifacts/evidence/33014624-6421-4ca5-b910-603b6fec2e35/contracts-reading-and-writing-tickets-01.log) |
-| Current source owner contract manifest validated again. | Exit 0 | [Full log](file:///run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/idea-capture-and-conversion-03-research/artifacts/evidence/33014624-6421-4ca5-b910-603b6fec2e35/contracts-research-01.log) |
-| Current source owner contract manifest validated again. | Exit 0 | [Full log](file:///run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/idea-capture-and-conversion-03-research/artifacts/evidence/33014624-6421-4ca5-b910-603b6fec2e35/contracts-shared-context-01.log) |
-| Retained genuine selected/whole research for unchanged source. Current owner schemas, 11 public outputs, artifact hashes, scope and cleanup revalidated; not a new smoke run. | Exit 0 | [Full log](file:///run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/idea-capture-and-conversion-03-research/artifacts/evidence/ef9e39d8-d816-4609-99ff-7b0e7ec755d6/research-playbook-smoke-01.log) |
+- **Dependency setup:** Filtered frozen installation passed. [Log](file:///run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/idea-capture-and-conversion-03-research/artifacts/snapshots/finish-0007-check-02.log).
+- **Behavior:** All four unfiltered exploration, idea, layout and API files passed: 81 tests, zero failures, 717 assertions. [Log](file:///run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/idea-capture-and-conversion-03-research/artifacts/snapshots/finish-0007-check-03.log).
+- **Typing:** Focused affected-module TypeScript check passed with explicit package cd. [Log](file:///run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/idea-capture-and-conversion-03-research/artifacts/snapshots/finish-0007-check-04.log).
+- **Hooks:** No pre-merge or post-merge hooks require additional work. [Pre-merge log](file:///run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/idea-capture-and-conversion-03-research/artifacts/snapshots/finish-0007-check-01.log).
 
-The complete anchor run passed 81 tests and 717 assertions. All four earlier migration/setup failures now pass. The focused affected-module typecheck and all three owner contract manifests pass.
-
-The genuine earlier smoke remains valid for the identical source. It ran selected-concept research, then whole-idea research, through public operations. It read cited persisted records in separate processes. Fresh idea reads proved unchanged scope and relevant labeled links. Temporary smoke records remain removed.
-
-Recovery validated 11 retained public results against current owner contracts. It also validated all prior checksum-bound artifacts, selections, link boundaries, and scope equality. Recovery reread all three first-party W3C sources. This validation is not a claim that recovery reran the smoke.
-
-[Retained evidence validation](file:///run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/idea-capture-and-conversion-03-research/artifacts/evidence/33014624-6421-4ca5-b910-603b6fec2e35/retained-evidence-verification-02.json) records this proof. [Source-bound commands](file:///run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/idea-capture-and-conversion-03-research/artifacts/evidence/33014624-6421-4ca5-b910-603b6fec2e35/source-bound-checks-01.json) retains exact commands, source identity, environment, and exits.
-
-## Limitations and preserved failures
-
-Package-wide typechecks did not pass. Both packages retain untouched `preintegration.ts` typing errors. Matt-pocock also retains unrelated domain-modeling `yaml@2.8.1` import and callback typing errors.
-
-[Recovery limitations](file:///run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/idea-capture-and-conversion-03-research/artifacts/evidence/33014624-6421-4ca5-b910-603b6fec2e35/recovery-limitations-01.json) retains exact failed commands, exits, original log hashes, and prior findings. The rejected result remains immutable. Its 77-pass/four-fail anchor attempt remains historical evidence, not a current product exception.
-
-The first recovery evidence verifier used the wrong schema-registration order. The throwaway verifier was corrected. Product code already used the correct order. The original verifier failure log remains separate from accepted source checks.
-
-No unrelated module, old result, review, or history record changed. No failed baseline appears as a passing validation entry.
+Package-wide unrelated preintegration and domain-modeling typing failures remain documented limitations. They are not passing checks. [Earlier limitations](file:///run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/idea-capture-and-conversion-03-research/artifacts/evidence/33014624-6421-4ca5-b910-603b6fec2e35/recovery-limitations-01.json).
 
 ## Review history and findings
 
-[Implementation-local review](file:///run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/idea-capture-and-conversion-03-research/artifacts/evidence/ef9e39d8-d816-4609-99ff-7b0e7ec755d6/implementation-local-review.md) reported no Standards or Spec findings. It is not an independent phase review verdict.
+[Attempt 1 draft](file:///run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/idea-capture-and-conversion-03-research/artifacts/snapshots/pr-draft-start-result-ef9e39d8-d816-4609-99ff-7b0e7ec755d6.md) and [verification recovery draft](file:///run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/idea-capture-and-conversion-03-research/artifacts/snapshots/pr-draft-start-result-33014624-6421-4ca5-b910-603b6fec2e35.md) retain implementation history. No fix phase or source change followed recovery. The original temporary-directory validation failure was resolved without product edits.
 
-Resolved findings: the temporary-directory validation failure is resolved. Remaining implementation findings: none identified during recovery. Latest independent reviewer verdict: none.
+The [independent review](file:///run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/idea-capture-and-conversion-03-research/artifacts/reviews/review-review-result-ab755759-6402-4de7-b826-da8ebda8db37.md) returned SUCCESS for exact source `604ace9f9b8d9ad4e75def16b69d6842a723dd2f`, tree `80b92a51192bec5bcca499208a2a89d818de2cd6`. Standards reported low nonblocking ST-1, a duplicated Markdown helper. Spec reported no findings. ST-1 remains open; finish did not change it.
 
-[Rejected first result](file:///run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/idea-capture-and-conversion-03-research/artifacts/snapshots/rejected-result-start-0001.json) and [blocked parent closure](file:///run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/idea-capture-and-conversion-03-research/events/start-complete-0002.yaml) preserve attempt 1. This draft does not relabel that result or acknowledge it.
+## Merge and completion
 
-## Merge status and open questions
+Squash/direct integration onto `master` is published to `origin/master`. [Plan](file:///run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/idea-capture-and-conversion-03-research/artifacts/snapshots/finish-0007-integration-plan.json), [compatibility assessment](file:///run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/idea-capture-and-conversion-03-research/artifacts/snapshots/finish-0007-compatibility.json), and [execution evidence](file:///run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/idea-capture-and-conversion-03-research/artifacts/snapshots/finish-0007-integration-execution.json) retain the exact mapping and actual candidate checks.
 
-No product question blocks ticket 03. No new source commit was necessary. The source remains on `feature/idea-capture-and-conversion-03-research` with base `master`.
+The canonical ticket reads completed in verified remote history. [Publication proof](file:///run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/idea-capture-and-conversion-03-research/artifacts/snapshots/finish-0007-ticket-publication.json). Worktrunk removed only the authorized source and candidate branches/workspaces. Prior phase resources are confirmed stopped; no unrelated process was signalled. [Cleanup proof](file:///run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/idea-capture-and-conversion-03-research/artifacts/snapshots/finish-0007-cleanup-safety.json). The reviewed Git objects remain under `refs/worktree-reviews/604ace9f9b8d9ad4e75def16b69d6842a723dd2f`.
 
-No merge, push, ticket completion, self-acknowledgement, or worker closure occurred. Independent review, exact integration compatibility, parent validation, shutdown, and acknowledgement remain parent-owned.
+## Canonical receipts and open questions
 
-## Canonical provenance
+- **Review:** [SUCCESS result](file:///run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/idea-capture-and-conversion-03-research/events/review-result-ab755759-6402-4de7-b826-da8ebda8db37.yaml) and [parent acceptance](file:///run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/idea-capture-and-conversion-03-research/events/review-complete-0006.yaml).
+- **Finish boundaries:** [Prepared](file:///run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/idea-capture-and-conversion-03-research/events/finish-0007-prepared.yaml), [merged](file:///run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/idea-capture-and-conversion-03-research/events/finish-0007-merged.yaml), [pushed](file:///run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/idea-capture-and-conversion-03-research/events/finish-0007-pushed.yaml), [ticket completed](file:///run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/idea-capture-and-conversion-03-research/events/finish-0007-ticket_completed.yaml), [worktree removed](file:///run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/idea-capture-and-conversion-03-research/events/finish-0007-worktree_removed.yaml).
+- **Final result:** [finish-result-fdbaf8fc-cc67-4f95-b841-dcd670cedd68](file:///run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/idea-capture-and-conversion-03-research/events/finish-result-fdbaf8fc-cc67-4f95-b841-dcd670cedd68.yaml).
 
-- **Recovery start:** [start-0003](file:///run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/idea-capture-and-conversion-03-research/events/start-0003.yaml).
-- **Recovery result:** [start-result-33014624-6421-4ca5-b910-603b6fec2e35](file:///run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/idea-capture-and-conversion-03-research/events/start-result-33014624-6421-4ca5-b910-603b6fec2e35.yaml).
-- **Goal reservation:** [dispatch_reserved_0007](file:///run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/goal-idea-capture-and-conversion/events/dispatch_reserved_0007.yaml).
-- **Launch policy:** [exact policy](file:///run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/idea-capture-and-conversion-03-research/artifacts/snapshots/launch-policy-start-0003.json).
-- **Worker model:** [released live model](file:///run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/idea-capture-and-conversion-03-research/artifacts/snapshots/worker-model-start-0003-33014624-6421-4ca5-b910-603b6fec2e35.json).
-- **Coordination:** [takeover assessment](file:///run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/idea-capture-and-conversion-03-research/artifacts/snapshots/start-0003-assessment.json).
-- **Prior source evidence:** [original implementation result](file:///run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/idea-capture-and-conversion-03-research/events/start-result-ef9e39d8-d816-4609-99ff-7b0e7ec755d6.yaml).
-
+No product question blocks completion. The dispatcher still owns independent final validation, finish-worker shutdown, parent completion, and acknowledgement.
