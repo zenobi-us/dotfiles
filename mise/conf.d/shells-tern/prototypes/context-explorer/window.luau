@@ -117,17 +117,23 @@ tern.chrome.widget("repository", {
 	end,
 })
 
-tern.on("focus", function(_ev, cx) resolveFocused(cx) end)
-tern.on("cwd", function(ev, cx)
+tern.on("focus", function(...: any)
+	local _ev: FocusEvent, cx: WindowCx = ...
+	resolveFocused(cx)
+end)
+tern.on("cwd", function(...: any)
+	local ev: CwdEvent, cx: WindowCx = ...
 	identities[ev.pane] = nil
 	resolveFocused(cx)
 end)
-tern.on("command_finished", function(ev, cx)
+tern.on("command_finished", function(...: any)
+	local ev: CommandFinishedEvent, cx: WindowCx = ...
 	if ev.pane ~= cx.session:focused() then return end
 	identities[ev.pane] = nil
 	resolveFocused(cx)
 end)
-tern.on("pane_closed", function(ev)
+tern.on("pane_closed", function(...: any)
+	local ev: { pane: number } = ...
 	identities[ev.pane] = nil
 	for slug, id in explorers do if id == ev.pane then explorers[slug] = nil end end
 end)

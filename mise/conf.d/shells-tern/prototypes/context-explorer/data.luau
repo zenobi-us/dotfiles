@@ -30,12 +30,9 @@ local function start(cx: BlockCx, onSnapshot: (Snapshot) -> (), onError: (string
 	stop(cx.pane)
 	local stderr = ""
 	local child: Child
-	local ok, result = pcall(tern.process.spawn, {
-		"mise", "exec", "bun@1.4.4", "github:harehare/mq-db@0.4.2", "--", "bun",
-		tern.plugin.dir .. "/data.ts", "watch", cx.cwd or tern.plugin.dir,
-	}, {
+	local options: SpawnOptions = {
 		cwd = cx.cwd,
-		stdout = function(line: string)
+		stdout = function(line: string, _cx: WindowCx?)
 			if children[cx.pane] ~= child or not running(cx.pane) then return end
 			local ok, message = pcall(tern.json.decode, line)
 			if not ok then onError("Invalid context database response: " .. tostring(message)); return end
@@ -43,17 +40,21 @@ local function start(cx: BlockCx, onSnapshot: (Snapshot) -> (), onError: (string
 			elseif message.preview then onPreview(message.preview.key, message.preview.text, message.preview.cwd, message.preview.metadata)
 			else onSnapshot(message) end
 		end,
-		stderr = function(text: string)
+		stderr = function(text: string, _cx: WindowCx?)
 			stderr = string.sub(stderr .. text .. "\n", -8192)
 		end,
-		exit = function(result: SpawnExit)
+		exit = function(result: SpawnExit, _cx: WindowCx?)
 			if children[cx.pane] ~= child then return end
 			children[cx.pane] = nil
 			if running(cx.pane) then
 				onError("Context database watcher exited " .. tostring(result.status) .. ". " .. stderr)
 			end
 		end,
-	})
+	}
+	local ok, result = pcall(tern.process.spawn, {
+		"mise", "exec", "bun@1.4.4", "github:harehare/mq-db@0.4.2", "--", "bun",
+		tern.plugin.dir .. "/data.ts", "watch", cx.cwd or tern.plugin.dir,
+	}, options)
 	if not ok then onError(tostring(result)); return end
 	child = result
 	children[cx.pane] = child

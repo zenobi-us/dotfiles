@@ -175,30 +175,32 @@ local function startData(state: State, cx: BlockCx)
 end
 
 local function repositoryDrawer(context: data.Context, database: string?): Node
-	local routeRows: { { string } } = {}
+	local routeRows: { { Spans } } = {}
 	for _, kind in { "alignment", "tickets", "initiatives", "workflows", "evidence", "sources" } do
 		local route = context.routes[kind]
 		local inherited = if route.inherits then context.routes[route.inherits] else nil
 		local store = (if inherited then inherited.store else route.store) or "External"
-		table.insert(routeRows, { kind, store .. " · " .. route.adapter .. (if route.inherits then " · inherits " .. route.inherits else "") })
+		local row: { Spans } = { kind, store .. " · " .. route.adapter .. (if route.inherits then " · inherits " .. route.inherits else "") }
+		table.insert(routeRows, row)
 	end
-	local layoutRows: { { string } } = {}
+	local layoutRows: { { Spans } } = {}
 	for _, entry in { { "tracker", "Tracker" }, { "tickets", "Tickets" }, { "initiatives", "Initiatives" }, { "sources", "Sources" } } do
-		table.insert(layoutRows, { entry[2], if context.layout then context.layout[entry[1]] or "Not configured" else "Not configured" })
+		local row: { Spans } = { entry[2], if context.layout then context.layout[entry[1]] or "Not configured" else "Not configured" }
+		table.insert(layoutRows, row)
 	end
 	local delivery = if not context.source then "No agent instruction file resolved"
 		elseif context.storage == "shared" and context.instructions then "Included in agent context"
 		else "Loaded separately by the agent"
 	local sections: { Node } = {
-		ui.text({ ui.span("Repository", "strong") }),
+		ui.text(ui.span("Repository", "strong")),
 		ui.kv({ { "Origin", context.origin }, { "Storage mode", context.mode }, { "Default store", context.storage }, { "Route configuration", context.routeSource or "Not configured" } }),
-		ui.text({ ui.span("Context roots", "strong") }),
+		ui.text(ui.span("Context roots", "strong")),
 		ui.kv({ { "Repository", context.repositoryRoot }, { "Alignment", context.alignmentRoot }, { "Shared context", context.sharedRoot }, { "SQL cache", database or "Unavailable" } }),
-		ui.text({ ui.span("Storage routes", "strong") }),
+		ui.text(ui.span("Storage routes", "strong")),
 		ui.kv(routeRows),
-		ui.text({ ui.span("Collection paths", "strong") }),
+		ui.text(ui.span("Collection paths", "strong")),
 		ui.kv(layoutRows),
-		ui.text({ ui.span("Agent instructions", "strong") }),
+		ui.text(ui.span("Agent instructions", "strong")),
 		ui.kv({ { "Source", context.source or "Not configured" }, { "Delivery", delivery } }),
 	}
 	if context.instructions then table.insert(sections, ui.md(context.instructions, { cwd = context.alignmentRoot, run = false })) end
@@ -244,8 +246,9 @@ end
 
 local function relatedItems(state: State, record: Record): Node
 	local function section(key: string, title: string, links: { data.Relation }, empty: string): Node
-		local items: { Node } = { ui.text({ ui.span(title, "strong"), ui.span(" (" .. #links .. ")", "muted") }) }
-		if #links == 0 then table.insert(items, ui.text({ ui.span(empty, "muted") })) end
+		local heading: { Span | string } = { ui.span(title, "strong"), ui.span(" (" .. #links .. ")", "muted") }
+		local items: { Node } = { ui.text(heading) }
+		if #links == 0 then table.insert(items, ui.text(ui.span(empty, "muted"))) end
 		for _, link in links do
 			if link.key then
 				local target = state.byKey[link.key]
@@ -345,7 +348,7 @@ local explorer: BlockDef<State> = {
 				node("col", "rows", { gap = "none" }, children),
 			}),
 		})
-		local decor: { { [string]: any } } = {}
+		local decor: { { from: number, to: number, s: string } } = {}
 		local previous = 0
 		for _, prefix in query.prefixes do
 			local first = utf16Length(string.sub(state.query, 1, prefix.from))
@@ -390,6 +393,12 @@ local explorer: BlockDef<State> = {
 			local extent = if state.fullscreen then 1 else state.extent
 			local compactType = state.cols * (if side == "right" then extent else 1) < 60
 			local completed = completedBlockers(state, record)
+			local badges: { Node } = {
+				headerBadge("status", if record.status == "" then "Status unavailable" else record.status, if record.status == "" then "help" else statusIcons[record.status] or "tag", "neutral", false),
+			}
+			if #record.blockedBy > 0 then
+				table.insert(badges, headerBadge("blockers", tostring(completed) .. "/" .. tostring(#record.blockedBy) .. " completed", "check", "neutral", false))
+			end
 			layer = ui.node("col", { role = "context-explorer.root" }, {
 				node("split", key, {
 					role = "context.drawer." .. side,
@@ -419,10 +428,7 @@ local explorer: BlockDef<State> = {
 										}),
 									}),
 								}),
-								node("row", "badges", { gap = "sm", wrap = true, align = "center" }, {
-									headerBadge("status", if record.status == "" then "Status unavailable" else record.status, if record.status == "" then "help" else statusIcons[record.status] or "tag", "neutral", false),
-									if #record.blockedBy > 0 then headerBadge("blockers", tostring(completed) .. "/" .. tostring(#record.blockedBy) .. " completed", "check", "neutral", false) else nil,
-								}),
+								node("row", "badges", { gap = "sm", wrap = true, align = "center" }, badges),
 							}),
 							node("tabs", "tabs", {
 								role = "context.inspector-tabs", active = state.drawerTab,
@@ -470,7 +476,7 @@ local explorer: BlockDef<State> = {
 		}
 		if #completionNodes > 0 then
 			table.insert(main, node("col", "completions", { gap = "xs", aria = "Filter suggestions" }, {
-				ui.text({ ui.span("↑↓ choose · Tab or Enter complete · Esc dismiss", "muted") }),
+				ui.text(ui.span("↑↓ choose · Tab or Enter complete · Esc dismiss", "muted")),
 				node("row", "choices", { gap = "xs", wrap = true }, completionNodes),
 			}))
 		end
@@ -480,7 +486,7 @@ local explorer: BlockDef<State> = {
 				ui.button("Retry", { icon = "repeat", actions = { click = "reload-data" } }),
 			}))
 		end
-		if state.notice then table.insert(main, ui.text({ ui.span(state.notice, "warning") })) end
+		if state.notice then table.insert(main, ui.text(ui.span(state.notice, "warning"))) end
 		table.insert(main, listing)
 		return {
 			main = ui.node("col", { role = "context-explorer.root" }, main),
