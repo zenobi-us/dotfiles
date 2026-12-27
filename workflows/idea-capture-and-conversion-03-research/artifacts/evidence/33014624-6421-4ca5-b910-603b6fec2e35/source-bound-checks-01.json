@@ -1,0 +1,129 @@
+{
+  "source_commit": "604ace9f9b8d9ad4e75def16b69d6842a723dd2f",
+  "source_tree": "80b92a51192bec5bcca499208a2a89d818de2cd6",
+  "environment": {
+    "TMPDIR": "/var/home/zenobius/.cache/idea-goal.FYfrvk"
+  },
+  "validation_results": [
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "test",
+        "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/explorations.test.ts",
+        "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/ideas.test.ts",
+        "mise/conf.d/devtools-agent/bundles/agent-core/skills/shared-context/scripts/shared-context/test/layout.test.ts",
+        "mise/conf.d/devtools-agent/bundles/agent-core/skills/shared-context/scripts/shared-context/test/api.test.ts"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-03-research",
+      "exit_code": 0,
+      "source_commit": "604ace9f9b8d9ad4e75def16b69d6842a723dd2f",
+      "source_tree": "80b92a51192bec5bcca499208a2a89d818de2cd6",
+      "summary": "81 passed, 0 failed, 717 assertions across all four unfiltered anchor files, including all four migration/setup cases.",
+      "ref": "workflows/idea-capture-and-conversion-03-research/artifacts/evidence/33014624-6421-4ca5-b910-603b6fec2e35/anchors-full-01.log"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "run",
+        "tsc",
+        "--noEmit",
+        "--target",
+        "ESNext",
+        "--module",
+        "Preserve",
+        "--moduleResolution",
+        "bundler",
+        "--allowImportingTsExtensions",
+        "--resolveJsonModule",
+        "--skipLibCheck",
+        "--strict",
+        "--types",
+        "bun,node",
+        "types/versioned-imports.d.ts",
+        "../agent-core/types/versioned-imports.d.ts",
+        "skills/reading-and-writing-tickets/scripts/explorations.ts",
+        "skills/reading-and-writing-tickets/scripts/explorations.test.ts",
+        "../agent-core/skills/shared-context/scripts/shared-context/cli.ts",
+        "../agent-core/skills/shared-context/scripts/shared-context/test/layout.test.ts"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-03-research/mise/conf.d/devtools-agent/bundles/matt-pocock",
+      "exit_code": 0,
+      "source_commit": "604ace9f9b8d9ad4e75def16b69d6842a723dd2f",
+      "source_tree": "80b92a51192bec5bcca499208a2a89d818de2cd6",
+      "summary": "Focused affected modules and both owners declarations passed again without source edits.",
+      "ref": "workflows/idea-capture-and-conversion-03-research/artifacts/evidence/33014624-6421-4ca5-b910-603b6fec2e35/focused-typecheck-01.log"
+    },
+    {
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-03-research/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-03-research",
+      "exit_code": 0,
+      "source_commit": "604ace9f9b8d9ad4e75def16b69d6842a723dd2f",
+      "source_tree": "80b92a51192bec5bcca499208a2a89d818de2cd6",
+      "summary": "Current source owner contract manifest validated again.",
+      "ref": "workflows/idea-capture-and-conversion-03-research/artifacts/evidence/33014624-6421-4ca5-b910-603b6fec2e35/contracts-reading-and-writing-tickets-01.log"
+    },
+    {
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-03-research/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/research"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-03-research",
+      "exit_code": 0,
+      "source_commit": "604ace9f9b8d9ad4e75def16b69d6842a723dd2f",
+      "source_tree": "80b92a51192bec5bcca499208a2a89d818de2cd6",
+      "summary": "Current source owner contract manifest validated again.",
+      "ref": "workflows/idea-capture-and-conversion-03-research/artifacts/evidence/33014624-6421-4ca5-b910-603b6fec2e35/contracts-research-01.log"
+    },
+    {
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-03-research/mise/conf.d/devtools-agent/bundles/agent-core/skills/shared-context"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-03-research",
+      "exit_code": 0,
+      "source_commit": "604ace9f9b8d9ad4e75def16b69d6842a723dd2f",
+      "source_tree": "80b92a51192bec5bcca499208a2a89d818de2cd6",
+      "summary": "Current source owner contract manifest validated again.",
+      "ref": "workflows/idea-capture-and-conversion-03-research/artifacts/evidence/33014624-6421-4ca5-b910-603b6fec2e35/contracts-shared-context-01.log"
+    },
+    {
+      "argv": [
+        "bash",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/.git/idea-goal-tmp.Uac8Gq/research-start.2rAnxp/research-smoke.sh"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-03-research",
+      "exit_code": 0,
+      "source_commit": "604ace9f9b8d9ad4e75def16b69d6842a723dd2f",
+      "source_tree": "80b92a51192bec5bcca499208a2a89d818de2cd6",
+      "summary": "Retained genuine selected/whole research for unchanged source. Current owner schemas, 11 public outputs, artifact hashes, scope and cleanup revalidated; not a new smoke run.",
+      "ref": "workflows/idea-capture-and-conversion-03-research/artifacts/evidence/ef9e39d8-d816-4609-99ff-7b0e7ec755d6/research-playbook-smoke-01.log"
+    }
+  ],
+  "retained_evidence_verification": {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "/var/home/zenobius/.cache/idea-goal.FYfrvk/recovery-start-0003.UQYQcO/verify-retained-evidence.ts"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-03-research",
+    "exit_code": 0,
+    "ref": "workflows/idea-capture-and-conversion-03-research/artifacts/evidence/33014624-6421-4ca5-b910-603b6fec2e35/retained-evidence-verification-02.json"
+  }
+}

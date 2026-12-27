@@ -1,0 +1,23 @@
+16 |         const { root } = env;
+17 |         if (($ref === "#" || $ref === "#/") && baseId === root.baseId)
+18 |             return callRootRef();
+19 |         const schOrEnv = compile_1.resolveRef.call(self, root, baseId, $ref);
+20 |         if (schOrEnv === undefined)
+21 |             throw new ref_error_1.default(it.opts.uriResolver, baseId, $ref);
+                       ^
+error: can't resolve reference tracker-exploration-selection/v1 from id #
+ missingRef: "tracker-exploration-selection/v1",
+ missingSchema: "tracker-exploration-selection/v1",
+
+      at code (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-03-research/node_modules/.bun/ajv@8.20.0/node_modules/ajv/dist/vocabularies/core/ref.js:21:19)
+      at keywordCode (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-03-research/node_modules/.bun/ajv@8.20.0/node_modules/ajv/dist/compile/validate/index.js:464:13)
+      at code (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-03-research/node_modules/.bun/ajv@8.20.0/node_modules/ajv/dist/compile/codegen/index.js:439:13)
+      at block (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-03-research/node_modules/.bun/ajv@8.20.0/node_modules/ajv/dist/compile/codegen/index.js:568:18)
+      at schemaKeywords (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-03-research/node_modules/.bun/ajv@8.20.0/node_modules/ajv/dist/compile/validate/index.js:185:13)
+      at typeAndKeywords (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-03-research/node_modules/.bun/ajv@8.20.0/node_modules/ajv/dist/compile/validate/index.js:128:5)
+      at subSchemaObjCode (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-03-research/node_modules/.bun/ajv@8.20.0/node_modules/ajv/dist/compile/validate/index.js:115:5)
+      at subschemaCode (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-03-research/node_modules/.bun/ajv@8.20.0/node_modules/ajv/dist/compile/validate/index.js:91:13)
+      at subschema (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-03-research/node_modules/.bun/ajv@8.20.0/node_modules/ajv/dist/compile/validate/index.js:438:9)
+      at applyPropertySchema (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-03-research/node_modules/.bun/ajv@8.20.0/node_modules/ajv/dist/vocabularies/applicator/properties.js:45:17)
+
+Bun v1.4.4 (Linux x64)
