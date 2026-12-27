@@ -28,7 +28,14 @@ export function receiptParentIssues(receipt: Fields, parent?: Fields): ReceiptIs
   if (receipt.receipt_id === parent.receipt_id) issues.push({ code: "self_parent", severity: "error", message: "A receipt cannot name itself as its parent." });
   if (Date.parse(String(parent.created_at)) > Date.parse(String(receipt.created_at))) issues.push({ code: "parent_after_child", severity: "error", message: "The receipt timestamp precedes its parent timestamp." });
   if (strict && receipt.ticket_ref !== parent.ticket_ref) issues.push({ code: "parent_ticket_mismatch", severity: "error", message: "The parent event identifies a different ticket." });
-  if (strict && ["phase-result", "phase-complete", "phase-checkpoint"].includes(String(receipt.event)) && receipt.attempt != null && parent.attempt != null && receipt.attempt !== parent.attempt) issues.push({ code: "parent_attempt_mismatch", severity: "error", message: "A phase result, checkpoint or completion must retain its attempt." });
+  // Retained nondelegated finishes can begin with a prepared checkpoint.
+  // Review and finish attempts count different phases. Worker-bound checkpoints still require a finish start.
+  const retainedFinishBoundary = receipt.phase === "finish" && receipt.event === "phase-checkpoint" && receipt.checkpoint === "prepared"
+    && parent.phase === "review" && parent.event === "phase-complete" && parent.status === "completed"
+    && receipt.run_id == null && receipt.operation_id == null && receipt.authorized_operation_id == null
+    && receipt.launch_policy_ref == null && receipt.worker_model_ref == null && receipt.delegation_contract == null
+    && receipt.finish_authorization_ref == null;
+  if (strict && !retainedFinishBoundary && ["phase-result", "phase-complete", "phase-checkpoint"].includes(String(receipt.event)) && receipt.attempt != null && parent.attempt != null && receipt.attempt !== parent.attempt) issues.push({ code: "parent_attempt_mismatch", severity: "error", message: "A phase result, checkpoint or completion must retain its attempt." });
   if ((receipt.source_transition != null || strict && sourceIdentityChanged(receipt, parent))
     && !approvedSourceTransition(receipt, parent) && !squashContinuation
     && !(isSquashRecoveryApproval(receipt) && receipt.source_transition == null && receipt.squash_continuation == null)) issues.push({ code: "invalid_source_transition", severity: "error", message: "A source transition requires an exact approved candidate and a fresh review start, or a validated squash recovery and fresh start." });
