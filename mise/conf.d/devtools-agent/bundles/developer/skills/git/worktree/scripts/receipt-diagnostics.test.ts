@@ -1,6 +1,7 @@
 // Relationship failures must not promote a child result into a different source or outcome.
 import { expect, test } from "bun:test";
 import { receiptParentIssues } from "./receipt-diagnostics";
+import { inspectPhaseEvidence } from "./phase-evidence";
 
 const child = {
   schema: "worktree-receipt/v2", receipt_id: "fix-2", workflow_id: "T-1",
@@ -77,6 +78,77 @@ test("binds child results to the matching ticket and launch phase", () => {
   expect(receiptParentIssues(result, start)).toEqual([]);
   expect(receiptParentIssues(result, { ...start, phase: "review" })).toEqual([expect.objectContaining({ code: "result_parent_not_start", severity: "error" })]);
   expect(receiptParentIssues(result, { ...start, ticket_ref: "tracker/tickets/T-2.md" })).toEqual([expect.objectContaining({ code: "parent_ticket_mismatch", severity: "error" })]);
+});
+
+const retainedReview = {
+  ...child, schema: undefined, schemaVersion: "worktree-receipt/v4",
+  receipt_id: "retained-review", event: "phase-complete", phase: "review", status: "completed", attempt: 2,
+  ticket_ref: "tracker/tickets/T-1.md", created_at: "2026-10-31T23:59:00Z",
+};
+const retainedFinish = {
+  ...retainedReview, receipt_id: "retained-prepared", parent_receipt: retainedReview.receipt_id,
+  event: "phase-checkpoint", phase: "finish", status: "FINISHING", checkpoint: "prepared", attempt: 1,
+  created_at: "2026-11-01T00:00:00Z",
+};
+
+test.each([1, 2, 3])("retained prepared finish keeps its own attempt after review attempt %s", attempt => {
+  for (const identity of [
+    { schema: "worktree-receipt/v2", schemaVersion: undefined },
+    { schema: undefined, schemaVersion: "worktree-receipt/v3" },
+    { schema: undefined, schemaVersion: "worktree-receipt/v4" },
+  ]) {
+    expect(receiptParentIssues({ ...retainedFinish, ...identity }, { ...retainedReview, ...identity, attempt })).toEqual([]);
+  }
+});
+
+test.each(["run_id", "operation_id", "authorized_operation_id", "launch_policy_ref", "worker_model_ref", "delegation_contract", "finish_authorization_ref"])(
+  "publication bound by %s cannot use the retained finish boundary", key => {
+    expect(receiptParentIssues({ ...retainedFinish, [key]: "bound" }, retainedReview)).toEqual(
+      expect.arrayContaining([expect.objectContaining({ code: "parent_attempt_mismatch", severity: "error" })]),
+    );
+  },
+);
+
+test("retained boundary leaves other phase edges and same-finish attempt drift invalid", () => {
+  for (const [receipt, parent] of [
+    [{ ...retainedFinish, checkpoint: "merged" }, retainedReview],
+    [{ ...retainedFinish, event: "phase-result" }, retainedReview],
+    [retainedFinish, { ...retainedReview, status: "failed" }],
+    [retainedFinish, { ...retainedReview, phase: "fix" }],
+    [retainedFinish, { ...retainedReview, event: "phase-result" }],
+    [{ ...retainedFinish, checkpoint: "merged" }, { ...retainedReview, phase: "finish", event: "phase-checkpoint" }],
+  ] as const) {
+    expect(receiptParentIssues(receipt, parent)).toEqual(
+      expect.arrayContaining([expect.objectContaining({ code: "parent_attempt_mismatch", severity: "error" })]),
+    );
+  }
+});
+
+test("retained boundary preserves ticket, source and chronology errors", () => {
+  for (const [patch, code] of [
+    [{ ticket_ref: "tracker/tickets/T-2.md" }, "parent_ticket_mismatch"],
+    [{ source_commit: "c".repeat(40) }, "invalid_source_transition"],
+    [{ created_at: "2026-10-31T23:58:00Z" }, "parent_after_child"],
+  ] as const) {
+    expect(receiptParentIssues({ ...retainedFinish, ...patch }, retainedReview)).toEqual(
+      expect.arrayContaining([expect.objectContaining({ code, severity: "error" })]),
+    );
+  }
+});
+
+test("phase evidence reads the retained boundary without inventing a worker start", async () => {
+  const result = {
+    ...retainedFinish, receipt_id: "retained-finished", parent_receipt: retainedFinish.receipt_id,
+    event: "phase-result", status: "FINISHED", created_at: "2026-11-01T00:01:00Z",
+  };
+  const entries = [retainedReview, retainedFinish, result].map(fields => ({ ref: fields.receipt_id, fields }));
+  const exec = async () => { throw new Error("Retained boundary must not invent worker or Git evidence."); };
+  expect(await inspectPhaseEvidence(entries, {}, "/unused", exec)).toEqual([]);
+  const delegated = entries.map(entry => entry.fields === result
+    ? { ...entry, fields: { ...result, run_id: "new-worker" } } : entry);
+  expect(await inspectPhaseEvidence(delegated, {}, "/unused", exec)).toEqual(
+    expect.arrayContaining([expect.objectContaining({ ref: result.receipt_id, code: "invalid_phase_evidence" })]),
+  );
 });
 
 const squashApproval = {
