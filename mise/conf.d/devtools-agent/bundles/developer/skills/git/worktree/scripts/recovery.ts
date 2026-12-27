@@ -47,9 +47,14 @@ export function recoveryDecision(ticket: Ticket, snapshot: { tickets: Ticket[] }
   if (!workflow) return { mode: "blocked", label: "Inspect workflow", reason: "Load the current workflow before choosing a recovery action.", requiredApproval: false, inputs: [ticket.ref] };
   const inspection = workflow.inspection;
   const history = chronologicalReceipts(workflow.receipts).reverse().map(receipt => ({ ...receipt, phase: receiptPhase(receipt), event: receiptEvent(receipt) }));
-  const boundary = history.findIndex(receipt => isSquashRecoveryApproval(receipt.fields));
-  const squashApproval = boundary < 0 ? undefined : history[boundary];
-  const receipts = boundary < 0 ? history : history.slice(0, boundary);
+  const squashBoundary = history.findIndex(receipt => isSquashRecoveryApproval(receipt.fields));
+  const squashApproval = squashBoundary < 0 ? undefined : history[squashBoundary];
+  const resolution = inspection?.historyValid === true && !inspection.finishIntegrated && !inspection.finishVerified && !inspection.submission?.merged
+    && !["pending_pr", "integrated", "published", "cleanup_pending", "finished"].includes(inspection.finishState ?? "")
+    ? approvedPreintegrationResolution(history) : undefined;
+  const resolutionBoundary = resolution?.transitionIndex ?? -1;
+  const boundary = squashBoundary < 0 ? resolutionBoundary : resolutionBoundary < 0 ? squashBoundary : Math.min(squashBoundary, resolutionBoundary);
+  const receipts = boundary < 0 ? history : history.slice(0, boundary + (boundary === resolutionBoundary ? 1 : 0));
   const latest = receipts.find(receipt => receipt.event !== "operator-approval");
   const inputs = [...new Set([ticket.ref, ...history.flatMap(receipt => [receipt.ref, ...receipt.outputs])])];
   const decision = (action: WorktreeAction | undefined, mode: RecoveryMode, label: string, reason: string, approval = false, alternatives?: WorktreeAction[]): RecoveryDecision => ({
@@ -61,8 +66,13 @@ export function recoveryDecision(ticket: Ticket, snapshot: { tickets: Ticket[] }
   if (inspection?.historyValid === false || (!inspection && workflow.error)) return decision(undefined, "blocked", "Repair workflow history", inspection?.historyError ?? workflow.error ?? "Receipt history is invalid. Preserve the receipts and repair their identity or parent graph.");
   if (inspection?.finishVerified && latest?.event !== "phase-result") return decision(undefined, "complete", "Finished", "Verified finish history records integration, publication, and ticket completion.");
   if (inspection?.finishError?.startsWith("Remote verification unavailable:")) return decision(undefined, "blocked", "Fetch remote verification objects", inspection.finishError);
-  if (inspection?.ownership === "active") return decision(undefined, "observe", "Observe active owner", "An agent may still own this workspace. Observe that session; do not restart or terminate it.");
+  if (inspection?.ownership === "active" || inspection?.worker?.state === "active") return decision(undefined, "observe", "Observe active owner", "An agent may still own this workspace. Observe that session; do not restart or terminate it.");
   const unknownOwner = inspection?.ownership !== "inactive";
+  if (resolution && resolution.transitionIndex < 0 && history[0]?.id === resolution.approval.id && !completed(ticket)) {
+    const blockers = ticket.blockedBy.filter(id => !snapshot.tickets.some(item => item.id === id && completed(item)));
+    if (blockers.length) return decision(undefined, "blocked", "Resolve blockers", `Unresolved prerequisites: ${blockers.join(", ")}.`);
+    return { ...decision("review", "begin", "Review approved resolution", "The closed finish stopped before integration. Review only the exact approved source candidate; preserve the original source and publication safeguards.", unknownOwner), parentReceipt: resolution.approval.ref };
+  }
   if (latest?.event === "phase-result" && ["submit", "finish"].includes(latest.phase)) return decision(actionFor(latest.phase), "reconcile", `Reconcile ${latest.phase} result`, "Validate the existing worker result and actual remote effects, then append parent completion after worker shutdown. Do not repeat push, PR creation or merge.", unknownOwner);
   const finishedTracker = completed(ticket);
   if (latest?.phase === "finish" || finishedTracker && !squashApproval) return decision("finish", "reconcile", "Reconcile finish", inspection?.finishIntegrated ? "Integration is recorded. Reconcile publication, ticket completion, and cleanup without repeating the merge." : inspection?.finishError ?? "Inspect the finish mapping, integration, publication, and cleanup before any merge. Tracker state alone does not prove finish.", true);
@@ -151,6 +161,41 @@ export function recoveryState(decision: RecoveryDecision): string {
 
 export function isUnstarted(ticket: { status: string }): boolean {
   return ["open", "todo", "to do", "new", "backlog", "queued", "unclaimed", "ready"].includes(ticket.status.trim().toLowerCase());
+}
+
+function approvedPreintegrationResolution(history: (Receipt & { event?: string })[]): { approval: Receipt; transitionIndex: number } | undefined {
+  const approvalIndex = history.findIndex(receipt => receipt.event === "operator-approval" && receipt.fields.source_candidate != null);
+  if (approvalIndex < 0) return;
+  const approval = history[approvalIndex]!;
+  const candidate = approval.fields.source_candidate;
+  if (approval.status !== "approved" || typeof approval.fields.authorization !== "string" || !approval.fields.authorization
+    || !candidate || typeof candidate !== "object" || Array.isArray(candidate)) return;
+  const target = candidate as Record<string, unknown>;
+  if (["worktree", "branch", "base_branch", "commit", "tree"].some(key => typeof target[key] !== "string" || !target[key])
+    || target.base_branch !== approval.baseBranch
+    || !/^(?:[a-f0-9]{40}|[a-f0-9]{64})$/.test(String(target.commit))
+    || !/^(?:[a-f0-9]{40}|[a-f0-9]{64})$/.test(String(target.tree))) return;
+  const previous = history.slice(approvalIndex + 1);
+  const finishes = previous.filter(receipt => receipt.phase === "finish" && receipt.event !== "operator-approval");
+  if (!finishes.length) return;
+  for (const receipt of finishes) {
+    if (receipt.fields.schemaVersion !== "worktree-receipt/v4" || receipt.fields.checkpoint != null) return;
+    if (receipt.event === "phase-start") {
+      const result = finishes.find(item => item.event === "phase-result" && item.parentReceipt === receipt.id);
+      if (!result || !finishes.some(item => item.event === "phase-complete" && item.parentReceipt === result.id)) return;
+    } else {
+      if (!["phase-result", "phase-complete"].includes(receipt.event ?? "") || !["blocked", "failed"].includes(receipt.status)
+        || receipt.fields.failure_step !== "prepare" || receipt.fields.merged_commit !== null
+        || ["pushed", "ticket_completed", "worktree_removed", "workspace_closed"].some(key => receipt.fields[key] !== false)) return;
+      if (receipt.event === "phase-complete" && (typeof receipt.fields.worker_shutdown_ref !== "string" || !receipt.fields.worker_shutdown_ref)) return;
+    }
+  }
+  const transitionIndex = history.findIndex((receipt, index) => index < approvalIndex && receipt.phase === "review" && receipt.event === "phase-start"
+    && receipt.parentReceipt === approval.id && receipt.fields.source_transition === approval.id
+    && receipt.sourceCommit === target.commit && receipt.sourceTree === target.tree
+    && receipt.sourceBranch === target.branch && receipt.baseBranch === target.base_branch
+    && receipt.fields.worktree === target.worktree);
+  return { approval, transitionIndex };
 }
 
 function completed(ticket: Ticket): boolean {

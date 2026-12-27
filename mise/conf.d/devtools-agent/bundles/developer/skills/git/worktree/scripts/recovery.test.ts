@@ -413,6 +413,79 @@ test("successful optional fix always returns to fresh review", () => {
   expect(recoveryDecision(ticket, snapshot, state)).toMatchObject({ action: "review", mode: "retry" });
 });
 
+function approvedResolution(): TicketWorkflow {
+  const state = reviewed("SUCCESS");
+  const start = receipt("finish", { id: "finish-start", parentReceipt: state.receipts[0]!.id, status: "started", fields: { schemaVersion: "worktree-receipt/v4", event: "phase-start" } });
+  const outcome = { schemaVersion: "worktree-receipt/v4", failure_step: "prepare", merged_commit: null, pushed: false, ticket_completed: false, worktree_removed: false, workspace_closed: false };
+  const result = receipt("finish", { id: "finish-result", parentReceipt: start.id, status: "blocked", fields: { ...outcome, event: "phase-result" } });
+  const completion = receipt("finish", { id: "finish-complete", parentReceipt: result.id, status: "blocked", fields: { ...outcome, event: "phase-complete", worker_shutdown_ref: "shutdown.json" } });
+  const approval = receipt("finish", {
+    id: "resolution-approval", parentReceipt: completion.id, status: "approved", fields: {
+      event: "operator-approval", authorization: "Approve exact candidate for review",
+      source_candidate: { worktree: "/work/resolved", branch: "resolve/T-1", base_branch: "main", commit: "c".repeat(40), tree: "d".repeat(40) },
+    }
+  });
+  state.receipts.unshift(approval, completion, result, start);
+  return state;
+}
+
+test("approved pre-integration resolution permits only fresh candidate review", () => {
+  const state = approvedResolution();
+  const decision = recoveryDecision(ticket, snapshot, state);
+  expect(decision).toMatchObject({ action: "review", mode: "begin", parentReceipt: state.receipts[0]!.ref, requiredApproval: false });
+  expect(decision.alternatives).toBeUndefined();
+  state.inspection!.ownership = "unknown";
+  expect(recoveryDecision(ticket, snapshot, state)).toMatchObject({ action: "review", requiredApproval: true });
+  state.inspection!.worker = { runId: "worker", state: "active" };
+  expect(recoveryDecision(ticket, snapshot, state).mode).toBe("observe");
+});
+
+test("approved resolution preserves prerequisite, history and completed-ticket gates", () => {
+  const state = approvedResolution();
+  expect(recoveryDecision({ ...ticket, blockedBy: ["missing"] }, snapshot, state).mode).toBe("blocked");
+  expect(recoveryDecision({ ...ticket, status: "completed" }, snapshot, state)).toMatchObject({ action: "finish", mode: "reconcile" });
+  state.inspection!.historyValid = false;
+  expect(recoveryDecision(ticket, snapshot, state).mode).toBe("blocked");
+});
+
+test.each([
+  ["missing result", (state: TicketWorkflow) => { state.receipts.splice(2, 1); }],
+  ["missing completion", (state: TicketWorkflow) => { state.receipts.splice(1, 1); }],
+  ["missing shutdown", (state: TicketWorkflow) => { delete state.receipts[1]!.fields.worker_shutdown_ref; }],
+  ["unknown publication", (state: TicketWorkflow) => { delete state.receipts[2]!.fields.pushed; }],
+  ["published", (state: TicketWorkflow) => { state.receipts[2]!.fields.pushed = true; }],
+  ["integrated", (state: TicketWorkflow) => { state.receipts[2]!.fields.merged_commit = commit; }],
+  ["checkpoint", (state: TicketWorkflow) => { state.receipts[2]!.fields.checkpoint = "prepared"; }],
+  ["later failure", (state: TicketWorkflow) => { state.receipts[2]!.fields.failure_step = "push"; }],
+  ["legacy receipt", (state: TicketWorkflow) => { state.receipts[2]!.fields.schemaVersion = "worktree-receipt/v3"; }],
+  ["missing authorization", (state: TicketWorkflow) => { delete state.receipts[0]!.fields.authorization; }],
+  ["malformed candidate", (state: TicketWorkflow) => { (state.receipts[0]!.fields.source_candidate as Record<string, unknown>).commit = "missing"; }],
+  ["different base", (state: TicketWorkflow) => { (state.receipts[0]!.fields.source_candidate as Record<string, unknown>).base_branch = "other"; }],
+  ["observed integration", (state: TicketWorkflow) => { state.inspection!.finishIntegrated = true; }],
+  ["pending PR", (state: TicketWorkflow) => { state.inspection!.finishState = "pending_pr"; }],
+] as const)("approved resolution cannot bypass %s evidence", (_name, mutate) => {
+  const state = approvedResolution();
+  mutate(state);
+  expect(recoveryDecision(ticket, snapshot, state).action).toBe("finish");
+});
+
+test("validated candidate transition retires only the closed pre-integration finish", () => {
+  const state = approvedResolution();
+  const approval = state.receipts[0]!;
+  const start = receipt("review", { id: "resolution-review-start", parentReceipt: approval.id, status: "started", sourceCommit: "c".repeat(40), sourceTree: "d".repeat(40), sourceBranch: "resolve/T-1", fields: { event: "phase-start", source_transition: approval.id, worktree: "/work/resolved" } });
+  state.receipts.unshift(start);
+  state.inspection!.source = { state: "available", path: "/work/resolved", branch: start.sourceBranch, commit: start.sourceCommit, tree: start.sourceTree, dirty: false };
+  expect(recoveryDecision(ticket, snapshot, state)).toMatchObject({ action: "review", mode: "retry" });
+  const result = receipt("review", { ...start, id: "resolution-review-result", parentReceipt: start.id, status: "completed", verdict: "SUCCESS", fields: { event: "phase-result" } });
+  state.receipts.unshift(result);
+  state.inspection!.artifacts.push({ receiptId: result.id, ref: "candidate-review.md", state: "readable", matchesSource: true });
+  expect(recoveryDecision(ticket, snapshot, state)).toMatchObject({ action: "review", mode: "reconcile" });
+  state.receipts.unshift(receipt("review", { ...result, id: "resolution-review-complete", parentReceipt: result.id, verdict: undefined, fields: { event: "phase-complete" } }));
+  expect(recoveryDecision(ticket, snapshot, state)).toMatchObject({ action: "finish", mode: "begin" });
+  start.fields.source_transition = "unrelated";
+  expect(recoveryDecision(ticket, snapshot, state)).toMatchObject({ action: "finish", mode: "reconcile" });
+});
+
 test.each(["submit", "finish"])("a delivered %s result reconciles without another mutation", phase => {
   const state = workflow([receipt(phase, { status: phase === "finish" ? "FINISHED" : "completed", fields: { event: "phase-result" } })], {
     finishVerified: phase === "finish", submission: { verified: true, merged: true },
