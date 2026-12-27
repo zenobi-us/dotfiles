@@ -120,7 +120,7 @@ async function retainedObservation(attempt: ClosedPrepareFinish, entries: Fields
       if (cwd != null || !recorded || command !== recorded.command || JSON.stringify(args) !== JSON.stringify(recorded.args)) throw new Error("Historical pre-integration command evidence is incomplete or changed");
       if (command === "git" && ["show", "diff-tree", "cat-file", "merge-base"].includes(args[2] ?? "")) {
         const actual = await exec(command, args);
-        if (actual.code !== recorded.code || actual.stdout !== recorded.stdout) throw new Error("Historical pre-integration Git objects differ from recorded evidence");
+        if (actual.code !== recorded.code || comparableGitOutput(args, actual.code, actual.stdout) !== comparableGitOutput(args, recorded.code, recorded.stdout)) throw new Error("Historical pre-integration Git objects differ from recorded evidence");
         return actual;
       }
       return { code: recorded.code, stdout: recorded.stdout };
@@ -249,6 +249,10 @@ async function refInterval(repository: string, ref: string, begin: number, end: 
   if (!hash.test(current)) throw new Error("Target ref is unavailable");
   return { before: prior.commit, atEnd, current };
 }
+function comparableGitOutput(args: string[], code: number, stdout: string): string {
+  return args[2] === "merge-base" && args[3] === "--is-ancestor" && (code === 0 || code === 1) && /^\s*$/.test(stdout) ? "" : stdout;
+}
+
 async function run(exec: Exec, command: string, args: string[]): Promise<string> {
   const value = await exec(command, args);
   if (value.code !== 0) throw new Error(`Pre-integration observation failed: ${command} (exit ${value.code}): ${value.stdout}`);

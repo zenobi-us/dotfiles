@@ -238,7 +238,7 @@ test.each(["exact", "wrong-tree", "wrong-parent", "wrong-paths", "wrong-run", "u
   expect(recoveryDecision(f.ticket, { tickets: [f.ticket] }, state)).toMatchObject({ action: edge === "exact" ? "review" : "finish" });
 });
 
-test.each(["valid", "invalid-transition", "corrupt-proof", "later-finish"] as const)("retained prepare-only proof survives later base/remote changes and removed historical source: %s", async edge => {
+test.each(["valid", "raw-capture", "raw-replay", "integrated", "unknown-ancestry", "ancestry-diagnostic", "object-output", "invalid-transition", "corrupt-proof", "later-finish"] as const)("retained prepare-only proof survives later base/remote changes and removed historical source: %s", async edge => {
   const f = await prepareOnlyFixture(), root = f.context.repositoryRoot;
   const config = join(root, "wt.toml");
   await writeFile(config, "");
@@ -250,7 +250,22 @@ test.each(["valid", "invalid-transition", "corrupt-proof", "later-finish"] as co
   await f.save();
   const attempt = closedPrepareFinishes(f.entries.filter(entry => entry.phase === "finish" && entry.event !== "operator-approval"))![0]!;
   const target = { path: join(root, "workflows/T-1"), ref: "workflows/T-1" };
-  const proof = await capturePreintegration(attempt, f.entries, target, root, f.observe);
+  const capture: Exec = async (command, args, cwd) => {
+    const value = await f.observe(command, args, cwd);
+    return command === "git" && args[2] === "merge-base" && args[3] === "--is-ancestor" && value.code === 1 && edge !== "raw-replay"
+      ? { ...value, stdout: "" } : value;
+  };
+  const replay: Exec = async (command, args, cwd) => {
+    const value = await f.observe(command, args, cwd);
+    if (command === "git" && args[2] === "merge-base" && args[3] === "--is-ancestor") {
+      if (edge === "integrated") return { code: 0, stdout: "" };
+      if (edge === "unknown-ancestry") return { code: 2, stdout: "" };
+      if (edge === "ancestry-diagnostic") return { ...value, stdout: "unverified ancestry" };
+      if (edge === "raw-replay") return { ...value, stdout: "" };
+    }
+    return command === "git" && args[2] === "cat-file" && edge === "object-output" ? { ...value, stdout: "different object output" } : value;
+  };
+  const proof = await capturePreintegration(attempt, f.entries, target, root, capture);
   if (edge === "corrupt-proof") proof.commands[0]!.stdout = "{}";
   const metadata = await f.artifact("retained-prepare-observation", proof);
   const source = { worktree: root, workspace_path: root, source_branch: "feature/T-1" };
@@ -272,8 +287,8 @@ test.each(["valid", "invalid-transition", "corrupt-proof", "later-finish"] as co
   await run("wt", ["--config", config, "-C", root, "remove", "retained/T-1", "--foreground", "--no-delete-branch", "--no-hooks"]);
   f.setRemoteChanged();
   await run("git", ["-C", root, "update-ref", "refs/heads/main", f.commit]);
-  const state = await loadTicketWorkflow(f.context, f.ticket, f.observe);
-  if (edge === "valid") {
+  const state = await loadTicketWorkflow(f.context, f.ticket, replay);
+  if (edge === "valid" || edge === "raw-capture" || edge === "raw-replay") {
     expect(state.diagnostics?.filter(row => row.severity === "error")).toEqual([]);
     expect(state.inspection?.historyValid).toBe(true);
     expect(state.inspection?.finishState).toBe("preintegration");
