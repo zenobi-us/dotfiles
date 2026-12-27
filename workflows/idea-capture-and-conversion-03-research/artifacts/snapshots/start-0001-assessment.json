@@ -1,0 +1,26 @@
+{
+  "operation": "start/begin",
+  "ticket_ref": "tracker/tickets/idea-capture-and-conversion-03-research.md",
+  "canonical_prerequisites": [
+    {
+      "ref": "tracker/tickets/idea-capture-and-conversion-01-capture.md",
+      "state": "completed",
+      "receipt": "workflows/idea-capture-and-conversion-01-capture/events/finish-complete-0054.yaml"
+    }
+  ],
+  "ownership": "No source, owner, or outstanding reservation for this ticket. User authorized initial claim.",
+  "scope_paths": [
+    "mise/conf.d/devtools-agent/bundles/agent-core/skills/shared-context",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/research"
+  ],
+  "decision": "Allow isolated implementation at a pinned published-context base; no integration authorization is inferred from textual independence.",
+  "overlap_risks": [
+    "skill-contract-manifests-18-manifest-coverage changes contract manifests; preserve ownership and validate contract compatibility before integration.",
+    "worktree-receipt-recovery-05-worktree includes overlapping tracker/resolver files; do not edit its source or share its workers. Reassess exact reviewed source against current base before integration."
+  ],
+  "unknown_streams": "Unrelated unknown-scope and damaged historical workflows are retained observations, not completed work. They reserve no exclusive resource or dispatch for this ticket. No changes to their state are authorized.",
+  "stale_copies": "Current designated context and approved six-ticket initiative are authoritative; removed ticket 02 and older linked snapshots cannot reintroduce UI work.",
+  "resources": "No shared deployment, ports, device, database, or application surface is required. Source checkout is isolated. Only own workflow metadata is written in the context checkout.",
+  "temporary_storage": "Use context .git/idea-goal-tmp.Uac8Gq as TMPDIR; user /tmp quota is full. Do not clear unrelated temporary files."
+}
