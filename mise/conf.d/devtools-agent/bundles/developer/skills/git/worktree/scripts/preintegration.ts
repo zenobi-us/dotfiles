@@ -155,7 +155,10 @@ async function observeClosedPrepare(attempt: ClosedPrepareFinish, entries: Field
     let child = receipt;
     while (child.parent_receipt != null) {
       const parent = byId.get(child.parent_receipt);
-      if (!parent || seen.has(parent.receipt_id) || receiptParentIssues(child, parent).some(issue => issue.severity === "error")) throw new Error("Prepare-only recovery requires an intact authorized parent chain");
+      if (!parent || seen.has(parent.receipt_id)) throw new Error("Prepare-only recovery requires an intact authorized parent chain");
+      // The workflow inspector owns older repaired envelopes; publication can supply their immutable raw bytes.
+      // Validate this phase's links without reinterpreting unrelated pre-repair source identities.
+      if ((child === receipt || child.receipt_id === result.receipt_id) && receiptParentIssues(child, parent).some(issue => issue.severity === "error")) throw new Error("Prepare-only recovery requires matching authorized phase links");
       seen.add(parent.receipt_id); ancestors.push(parent); child = parent;
     }
     await validatePhaseEvidence(receipt, ancestors, workflow, repository, exec, byId, historical ? new Set([result.receipt_id]) : undefined);
