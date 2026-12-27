@@ -1,0 +1,27 @@
+{
+  "operation": "start/begin",
+  "ticket_ref": "tracker/tickets/idea-capture-and-conversion-04-grilling.md",
+  "canonical_prerequisites": [
+    {
+      "ref": "tracker/tickets/idea-capture-and-conversion-03-research.md",
+      "state": "completed",
+      "receipt": "workflows/idea-capture-and-conversion-03-research/events/finish-complete-0008.yaml",
+      "integration": "db8ee3390e67c2dd38e02e4e09033b29ea156416"
+    }
+  ],
+  "ownership": "No source, owner, or outstanding reservation for grilling. Same approved coordinator owns the six-ticket run; user authorized initial claim.",
+  "scope_paths": [
+    "mise/conf.d/devtools-agent/bundles/agent-core/skills/shared-context",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/grilling"
+  ],
+  "decision": "Allow isolated implementation at the pinned current published base. Reassess shared tracker/resolver contracts before review and integration.",
+  "overlap_risks": [
+    "skill-contract-manifests-18-manifest-coverage changes contract manifests; preserve ownership and validate contract compatibility before integration.",
+    "worktree-receipt-recovery-05-worktree includes overlapping tracker/resolver files; do not edit its source or share its workers. Reassess exact reviewed source against current base before integration."
+  ],
+  "unknown_streams": "Unrelated unknown-scope and damaged historical workflows are retained observations, not completed work. They reserve no exclusive resource or dispatch for this ticket. No changes to their state are authorized.",
+  "stale_copies": "Current designated context and approved six-ticket initiative are authoritative; removed ticket 02 and older linked snapshots cannot reintroduce UI work.",
+  "resources": "No device, deployment, app shell or shared service is required. Source checkout and workflow writes are isolated to this ticket.",
+  "temporary_storage": "/var/home/zenobius/.cache/idea-goal.FYfrvk"
+}

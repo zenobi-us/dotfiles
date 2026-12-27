@@ -1,14 +1,14 @@
 ---
+schemaVersion: tracker-ticket/v2
 blocked_by: 
   - idea-capture-and-conversion-03-research
 id: idea-capture-and-conversion-04-grilling
 parent: idea-capture-and-conversion
-schema: tracker-ticket/v1
 sequence: 4
 title: Grill concepts and resolve clarifications
 triage: ready-for-agent
 type: enhancement
-work_status: unclaimed
+work_status: "claimed"
 ---
 
 ## What to build
