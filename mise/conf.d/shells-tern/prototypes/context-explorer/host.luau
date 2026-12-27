@@ -358,10 +358,12 @@ local explorer: BlockDef<State> = {
 		local decor: { { from: number, to: number, s: string } } = {}
 		local previous = 0
 		for _, prefix in query.prefixes do
-			local first = utf16Length(string.sub(state.query, 1, prefix.from))
+			local before = string.sub(state.query, 1, prefix.from)
+			local finish = utf16Length((string.gsub(before, "%s+$", "")))
+			local first = utf16Length(before)
 			local last = utf16Length(string.sub(state.query, 1, prefix.to))
-			if previous < first then
-				table.insert(decor, { from = previous, to = first, s = "code" })
+			if previous < finish then
+				table.insert(decor, { from = previous, to = finish, s = "code" })
 			end
 			table.insert(decor, { from = first, to = last, s = "code accent" })
 			previous = last
