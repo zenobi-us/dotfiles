@@ -545,3 +545,92 @@ button[data-role='context.meta-value']:focus-visible {
 [data-role='context.meta'] .sf-button {
   min-height: 24px;
 }
+
+[data-role='context.receipts'] {
+  min-width: 0;
+  font-family: var(--mono);
+}
+[data-role='context.receipt-search-area'] {
+  position: sticky;
+  top: -12px;
+  z-index: 1;
+  padding: 8px 0;
+  background: var(--bg-3);
+}
+[data-role='context.receipt-search'] {
+  border-radius: 0;
+}
+[data-role='context.receipt-toolbar'],
+[data-role='context.receipt-time'],
+[data-role='context.receipt-help'] {
+  font-size: 11px;
+  color: var(--t3);
+}
+[data-role='context.receipt-date'] {
+  margin: 12px 0 4px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--l2);
+  color: var(--accent);
+  font-size: 11px;
+}
+[data-role='context.receipt'] {
+  flex: none;
+  min-width: 0;
+  margin-left: 4px;
+  padding-left: 12px;
+  border-left: 1px solid var(--l2);
+  border-bottom: 1px solid var(--l2);
+}
+[data-role='context.receipt'][data-selected='true'] {
+  border-left-color: var(--accent);
+  background: var(--l1);
+}
+[data-role='context.receipt-summary'] {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  height: auto;
+  align-items: stretch;
+  gap: 6px;
+  min-width: 0;
+  width: 100%;
+  min-height: 44px;
+  padding: 12px 4px;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  color: var(--t1);
+  font: inherit;
+  text-align: left;
+  white-space: normal;
+  cursor: pointer;
+}
+[data-role='context.receipt-summary'] > * {
+  flex: none;
+}
+[data-role='context.receipt-summary']:hover {
+  background: var(--l1);
+}
+[data-role='context.receipt-summary']:focus-visible,
+[data-role='context.receipts'] .sf-button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+[data-role='context.receipt-outcome'],
+[data-role='context.receipt-warning'],
+[data-role='context.receipt-details'] {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: 12px;
+}
+[data-role='context.receipt-details'] {
+  padding: 0 4px 12px;
+}
+[data-role='context.receipt-details'] .sf-markdown {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+[data-role='context.receipts'] .sf-button {
+  border-radius: 0;
+  min-height: 32px;
+}

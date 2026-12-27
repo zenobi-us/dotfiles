@@ -2,9 +2,10 @@ import { relative } from "node:path";
 import { resolveContextRecord, resolveSharedContext, type Exec } from "../../../devtools-agent/bundles/agent-core/skills/shared-context/scripts/shared-context/lib";
 import { inspectTicket } from "../../../devtools-agent/bundles/developer/skills/git/worktree/scripts/inspect";
 import type { RecoveryDecision } from "../../../devtools-agent/bundles/developer/skills/git/worktree/scripts/recovery";
+import { projectReceipts, type ReceiptRow } from "./receipts";
 
 export type Selection = { kind: string; id: string; path: string };
-export type NextAction = { command?: string; reason: string };
+export type NextAction = { command?: string; reason: string; receipts?: ReceiptRow[]; receiptError?: string };
 
 export function recommendation(record: Selection, decision?: RecoveryDecision): NextAction {
   if (record.kind === "TASK") {
@@ -36,7 +37,7 @@ async function load(record: Selection, cwd: string): Promise<NextAction> {
   const path = relative(tickets.path, record.path).split("\\").join("/");
   if (path === ".." || path.startsWith("../")) throw new Error("The selected ticket is outside the configured ticket collection.");
   const result = await inspectTicket(`${tickets.ref}/${path}`, exec, cwd);
-  return recommendation({ ...record, id: result.ticket.id }, result.decision);
+  return { ...recommendation({ ...record, id: result.ticket.id }, result.decision), ...projectReceipts(result.workflow) };
 }
 
 if (import.meta.main) {

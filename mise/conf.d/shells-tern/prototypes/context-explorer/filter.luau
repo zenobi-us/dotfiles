@@ -20,7 +20,14 @@ local fields: { [string]: boolean } = {
 }
 local multiword: { [string]: boolean } = { parent = true, id = true, title = true, related = true }
 
-local function parse(text: string): Query
+export type Config = {
+	fields: { [string]: boolean },
+	multiword: { [string]: boolean },
+	prefixNames: { string },
+	values: { [string]: { string } },
+}
+
+local function parseConfigured(text: string, config: Config, kindNames: { [string]: string }): Query
 	local query: Query = { kinds = {}, restricted = false, parent = false, matcher = "", clauses = {}, prefixes = {} }
 	local words: { string } = {}
 	local values: { string } = {}
@@ -39,17 +46,17 @@ local function parse(text: string): Query
 		local first, last, name = string.find(text, "([%a][%a,-]*):", at)
 		local prefix = if first == at and name then string.lower(name) else ""
 		local selected: { string }? = nil
-		if prefix ~= "" and not fields[prefix] then
+		if prefix ~= "" and not config.fields[prefix] then
 			selected = {}
 			for part in string.gmatch(prefix, "[^,]+") do
-				local kind = kinds[part]
+				local kind = kindNames[part]
 				if not kind then selected = nil; break end
 				table.insert(selected, kind)
 			end
 		end
-		if last and (fields[prefix] or (selected and #selected > 0 and not string.find(prefix, ",,", 1, true) and string.sub(prefix, -1) ~= ",")) then
+		if last and (config.fields[prefix] or (selected and #selected > 0 and not string.find(prefix, ",,", 1, true) and string.sub(prefix, -1) ~= ",")) then
 			table.insert(query.prefixes, { from = at - 1, to = last })
-			if fields[prefix] then
+			if config.fields[prefix] then
 				finish()
 				field = prefix
 				if field == "parent" then query.parent = true end
@@ -86,7 +93,7 @@ local function parse(text: string): Query
 		local word = table.concat(pieces)
 		if field then
 			table.insert(values, word)
-			if not multiword[field] then finish() end
+			if not config.multiword[field] then finish() end
 		else
 			table.insert(words, word)
 		end
@@ -138,7 +145,12 @@ local prefixNames = { "status", "initiative", "task", "idea", "research", "adr",
 local statusValues = { "open", "todo", "in-progress", "completed", "unclaimed", "claimed", "implemented", "merged", "done", "archived" }
 local hasValues = { "parent", "blockers", "blocks", "relationships", "status", "sequence" }
 
-local function complete(text: string, cursor: number): { Completion }
+local defaultConfig: Config = {
+	fields = fields, multiword = multiword, prefixNames = prefixNames,
+	values = { status = statusValues, has = hasValues },
+}
+
+local function completeConfigured(text: string, cursor: number, config: Config, kindNames: { [string]: string }): { Completion }
 	local result: { Completion } = {}
 	local before = string.sub(text, 1, cursor)
 	local after = string.sub(text, cursor + 1)
@@ -157,19 +169,38 @@ local function complete(text: string, cursor: number): { Completion }
 	if not first or not token then return result end
 	local lead = string.sub(before, 1, first - 1)
 	local field = string.match(string.lower(lead), "([%a%-]+):%s*$")
-	if field and kinds[field] then field = nil end
+	if field and kindNames[field] then field = nil end
 	local candidates: { string }
-	if field == "status" then
-		candidates = statusValues
-	elseif field == "has" then candidates = hasValues
+	if field and config.values[field] then
+		candidates = config.values[field]
 	elseif field or (lead ~= "" and not string.match(lead, "%s$")) or token == "" then return result
-	else candidates = prefixNames end
+	else candidates = config.prefixNames end
 	for _, value in candidates do
 		if string.sub(string.lower(value), 1, #token) == string.lower(token) and value ~= token then
 			table.insert(result, { from = first - 1, to = cursor, text = value .. (if field then " " else ": ") })
 		end
 	end
 	return result
+end
+
+local function configure(config: Config)
+	local noKinds: { [string]: string } = {}
+	return {
+		parse = function(text: string): Query
+			return parseConfigured(text, config, noKinds)
+		end,
+		complete = function(text: string, cursor: number): { Completion }
+			return completeConfigured(text, cursor, config, noKinds)
+		end,
+	}
+end
+
+local function parse(text: string): Query
+	return parseConfigured(text, defaultConfig, kinds)
+end
+
+local function complete(text: string, cursor: number): { Completion }
+	return completeConfigured(text, cursor, defaultConfig, kinds)
 end
 
 local function matches(record: Record, query: Query, parent: string?): boolean
@@ -208,4 +239,4 @@ local function matches(record: Record, query: Query, parent: string?): boolean
 	return fuzzy(record.id .. " " .. record.title .. " " .. record.status .. " " .. record.store .. " " .. record.path, query.matcher)
 end
 
-return { parse = parse, matches = matches, complete = complete }
+return { parse = parse, matches = matches, complete = complete, configure = configure, fuzzy = fuzzy }

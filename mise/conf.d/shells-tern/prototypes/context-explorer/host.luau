@@ -4,13 +4,20 @@ local filter = require("./filter")
 local data = require("./data")
 local nextAction = require("./next-action")
 local metadata = require("./metadata")
+local receipts = require("./receipts")
 
 type Record = data.Record
 type Group = { id: string, title: string, kind: string, icon: string }
 type Row = { id: string, title: string, depth: number, icon: string, kind: string, record: Record?, branch: boolean }
-type DrawerTab = "meta" | "detail" | "actions" | "related"
-type State = { pane: number, closed: { [string]: boolean }, selected: string, query: string, cursor: number, searching: boolean, completion: number, dismissCompletion: boolean, inspected: string?, drawerTab: DrawerTab, fullscreen: boolean, metadataOpen: boolean, context: data.Context?, revealed: string?, resetScroll: boolean?, cols: number, rows: number, extent: number, records: { Record }, byKey: { [string]: Record }, loading: boolean, error: string?, database: string?, slug: string?, notice: string?, nextAction: nextAction.State, meta: metadata.State }
+type DrawerTab = "meta" | "detail" | "actions" | "related" | "receipts"
+type EditEvent = { from: number, to: number, text: string, cursor: number, len: number }
+type State = { pane: number, closed: { [string]: boolean }, selected: string, query: string, cursor: number, searching: boolean, completion: number, dismissCompletion: boolean, inspected: string?, drawerTab: DrawerTab, fullscreen: boolean, metadataOpen: boolean, context: data.Context?, revealed: string?, resetScroll: boolean?, cols: number, rows: number, extent: number, records: { Record }, byKey: { [string]: Record }, loading: boolean, error: string?, database: string?, slug: string?, notice: string?, nextAction: nextAction.State, meta: metadata.State, receipts: receipts.State }
 local drawerTabs: { DrawerTab } = { "meta", "detail", "actions", "related" }
+
+local function tabsFor(record: Record?): { DrawerTab }
+	if record and record.kind == "TASK" then return { "meta", "detail", "actions", "related", "receipts" } end
+	return drawerTabs
+end
 
 local groups: { Group } = {
 	{ id = "ideas", title = "Ideas", kind = "IDEA", icon = "lightbulb" },
@@ -90,7 +97,7 @@ local function selectRecord(state: State, record: Record?, selected: string, cx:
 	state.metadataOpen = false
 	if not state.inspected then state.extent = snapExtent(state.extent) end
 	local inspected = if record then record.key else nil
-	if state.inspected ~= inspected then state.drawerTab = "detail"; state.meta = metadata.new() end
+	if state.inspected ~= inspected then state.drawerTab = "detail"; state.meta = metadata.new(); state.receipts = receipts.new() end
 	state.selected, state.inspected = selected, inspected
 	if record then loadNextAction(state, record, cx) else nextAction.clear(state.nextAction) end
 	if record and record.preview == nil and not data.preview(state.pane, record.key) then
@@ -288,7 +295,7 @@ local explorer: BlockDef<State> = {
 	font = "sans",
 	features = { "edit" :: "edit" },
 	init = function(cx, _args, _saved): State
-		local state: State = { pane = cx.pane, closed = {}, selected = "", query = "status: open ", cursor = 13, searching = true, completion = 1, dismissCompletion = false, drawerTab = "detail", fullscreen = false, metadataOpen = false, cols = cx.cols, rows = cx.rows, extent = 0.5, records = {}, byKey = {}, loading = true, nextAction = nextAction.new(), meta = metadata.new() }
+		local state: State = { pane = cx.pane, closed = {}, selected = "", query = "status: open ", cursor = 13, searching = true, completion = 1, dismissCompletion = false, drawerTab = "detail", fullscreen = false, metadataOpen = false, cols = cx.cols, rows = cx.rows, extent = 0.5, records = {}, byKey = {}, loading = true, nextAction = nextAction.new(), meta = metadata.new(), receipts = receipts.new() }
 		startData(state, cx)
 		return state
 	end,
@@ -368,7 +375,17 @@ local explorer: BlockDef<State> = {
 		local side = if state.cols >= 120 or (state.cols >= 80 and state.rows < 24) then "right" else "bottom"
 		local metaActive = state.inspected ~= nil and state.drawerTab == "meta" and not state.metadataOpen
 		local metaPath = "layer.drawer-" .. side .. ".inspector.frame.content/" .. (state.inspected or "") .. "/meta.metadata"
-		local focusOps: { { any } } = { { "focus", if metaActive and state.meta.searching then metaPath .. ".search" elseif state.searching and not state.metadataOpen then "main.filter" else tern.json.null } }
+		local receiptActive = state.inspected ~= nil and state.drawerTab == "receipts" and not state.metadataOpen
+		local receiptPath = "layer.drawer-" .. side .. ".inspector.frame.content/" .. (state.inspected or "") .. "/receipts.receipts"
+		local focusOps: { { any } } = { { "focus", if receiptActive and state.receipts.searching then receiptPath .. ".search-area.search" elseif metaActive and state.meta.searching then metaPath .. ".search" elseif state.searching and not state.metadataOpen then "main.filter" else tern.json.null } }
+		if receiptActive and not state.receipts.searching then
+			local index = state.receipts.visible[state.receipts.selected]
+			local row = if index then state.nextAction.receipts[index] else nil
+			if row and state.receipts.revealed ~= row.ref then
+				table.insert(focusOps, { "reveal", receiptPath .. ".timeline.receipt-" .. tostring(index), "nearest" })
+				state.receipts.revealed = row.ref
+			end
+		end
 		if metaActive and not state.meta.searching then
 			local item = state.meta.items[state.meta.selected]
 			if item and state.meta.revealed ~= item.property.key then
@@ -432,12 +449,13 @@ local explorer: BlockDef<State> = {
 							}),
 							node("tabs", "tabs", {
 								role = "context.inspector-tabs", active = state.drawerTab,
-								items = { { id = "meta", label = "Meta" }, { id = "detail", label = "Details" }, { id = "actions", label = "Actions" }, { id = "related", label = "Related (" .. (#record.blockedBy + #record.blocks) .. ")" } },
+								items = { { id = "meta", label = "Meta" }, { id = "detail", label = "Details" }, { id = "actions", label = "Actions" }, { id = "related", label = "Related (" .. (#record.blockedBy + #record.blocks) .. ")" }, if record.kind == "TASK" then { id = "receipts", label = "Receipts" .. (if state.nextAction.loading then " (…)" elseif state.nextAction.error then " (!)" else " (" .. #state.nextAction.receipts .. ")") } else nil },
 							}),
 							node("scroll", "content/" .. record.key .. "/" .. state.drawerTab, { role = "context.inspector-content", grow = 1, min = { h = 0 } }, {
 								if state.drawerTab == "meta" then metadata.view(state.meta, record, state.records, if state.context then state.context.alignmentRoot else cx.cwd)
 								elseif state.drawerTab == "actions" then nextAction.view(state.nextAction)
 								elseif state.drawerTab == "related" then relatedItems(state, record)
+								elseif state.drawerTab == "receipts" then receipts.view(state.receipts, state.nextAction, if state.context then state.context.repositoryRoot else cx.cwd)
 								elseif record.preview == nil then ui.text("Loading record…")
 								elseif record.preview == "" then ui.text("This record is empty.")
 								else ui.md(record.preview, { cwd = record.previewCwd, run = false }),
@@ -493,29 +511,34 @@ local explorer: BlockDef<State> = {
 			layer = layer,
 		}
 	end,
-	event = function(state: State, ev, cx)
-		if ev.ev == "action" and ev.act == "toggle-context" and state.context then
+	event = function(state: State, ev: UiEvent, cx)
+		if state.inspected and state.drawerTab == "receipts" and not state.metadataOpen and receipts.event(state.receipts, state.nextAction, ev, cx) then return end
+		local event, action, id = ev.ev, ev.act, ev.id
+		if event == "action" and action == "toggle-context" and state.context then
 			state.metadataOpen = not state.metadataOpen
 			state.searching = not state.metadataOpen and state.inspected == nil
-		elseif ev.ev == "action" and ev.act == "close-context" then
+		elseif event == "action" and action == "close-context" then
 			state.metadataOpen = false
 			state.searching = state.inspected == nil
 		elseif state.metadataOpen then
 			return
-		elseif state.inspected and state.drawerTab == "meta" and ev.ev == "focus" and ev.id and string.sub(ev.id, -16) == ".metadata.search" then
+		elseif state.inspected and state.drawerTab == "meta" and event == "focus" and id and string.sub(id, -16) == ".metadata.search" then
 			state.meta.searching = true
-		elseif state.inspected and state.drawerTab == "meta" and ev.ev == "edit" and ev.id and string.sub(ev.id, -16) == ".metadata.search" then
+		elseif state.inspected and state.drawerTab == "meta" and event == "edit" and id and string.sub(id, -16) == ".metadata.search" then
 			local meta = state.meta
-			if ev.len == utf16Length(meta.query) then
-				meta.query = string.sub(meta.query, 1, byteOffset(meta.query, ev.from)) .. string.gsub(ev.text, "[\r\n]", " ") .. string.sub(meta.query, byteOffset(meta.query, ev.to) + 1)
-				meta.cursor = byteOffset(meta.query, ev.cursor)
+			local edit = ev :: EditEvent
+			if edit.len == utf16Length(meta.query) then
+				meta.query = string.sub(meta.query, 1, byteOffset(meta.query, edit.from)) .. string.gsub(edit.text, "[\r\n]", " ") .. string.sub(meta.query, byteOffset(meta.query, edit.to) + 1)
+				meta.cursor = byteOffset(meta.query, edit.cursor)
 				meta.selected = 1
 			end
-		elseif state.inspected and state.drawerTab == "meta" and ev.ev == "action" and ev.act and metadata.action(state.meta, ev.act, ev.value, state.byKey[state.inspected], cx) then
+		elseif state.inspected and state.drawerTab == "meta" and event == "action" and action and metadata.action(state.meta, action, ev.value, state.byKey[state.inspected], cx) then
 			return
-		elseif ev.ev == "select" and (ev.id == "layer.drawer-right.inspector.frame.tabs" or ev.id == "layer.drawer-bottom.inspector.frame.tabs") then
-			if table.find(drawerTabs, ev.item) then state.drawerTab = ev.item :: DrawerTab end
-		elseif ev.ev == "action" and ev.act == "open-related" then
+		elseif event == "select" and (id == "layer.drawer-right.inspector.frame.tabs" or id == "layer.drawer-bottom.inspector.frame.tabs") then
+			for _, tab in tabsFor(state.byKey[state.inspected or ""]) do
+				if tab == ev.item then state.drawerTab, state.searching = tab, false; break end
+			end
+		elseif event == "action" and action == "open-related" then
 			local record = state.byKey[ev.value]
 			if record then
 				updateQuery(state, "", 0)
@@ -530,7 +553,7 @@ local explorer: BlockDef<State> = {
 			else
 				cx:toast("info", "Related item is no longer indexed.")
 			end
-		elseif ev.ev == "action" and ev.act == "fold" then
+		elseif event == "action" and action == "fold" then
 			state.searching = false
 			for _, row in rows(state) do
 				if row.id == ev.value and row.branch then
@@ -539,31 +562,32 @@ local explorer: BlockDef<State> = {
 					break
 				end
 			end
-		elseif ev.ev == "action" and ev.act == "choose" then
+		elseif event == "action" and action == "choose" then
 			state.searching = false
 			for _, row in rows(state) do if row.id == ev.value then activate(state, row, cx); break end end
-		elseif ev.ev == "focus" and ev.id == "main.filter" then
+		elseif event == "focus" and id == "main.filter" then
 			state.inspected = nil
 			state.searching = true
-		elseif ev.ev == "edit" and ev.id == "main.filter" then
-			if ev.len == utf16Length(state.query) then
-				replaceText(state, byteOffset(state.query, ev.from), byteOffset(state.query, ev.to), ev.text)
-				state.cursor = byteOffset(state.query, ev.cursor)
+		elseif event == "edit" and id == "main.filter" then
+			local edit = ev :: EditEvent
+			if edit.len == utf16Length(state.query) then
+				replaceText(state, byteOffset(state.query, edit.from), byteOffset(state.query, edit.to), edit.text)
+				state.cursor = byteOffset(state.query, edit.cursor)
 			end
-		elseif ev.ev == "action" and ev.act == "complete-filter" then
+		elseif event == "action" and action == "complete-filter" then
 			acceptCompletion(state, tonumber(ev.value) or 1)
-		elseif ev.ev == "action" and ev.act == "clear" then
+		elseif event == "action" and action == "clear" then
 			updateQuery(state, "", 0)
 			state.inspected = nil
 			state.searching = true
-		elseif ev.ev == "action" and ev.act == "retry-next-action" then
+		elseif event == "action" and action == "retry-next-action" then
 			local record = if state.inspected then state.byKey[state.inspected] else nil
 			if record then loadNextAction(state, record, cx) end
-		elseif ev.ev == "action" and ev.act == "reload-data" then
+		elseif event == "action" and action == "reload-data" then
 			startData(state, cx)
-		elseif ev.ev == "action" and ev.act == "toggle-fullscreen" then
+		elseif event == "action" and action == "toggle-fullscreen" then
 			state.fullscreen = not state.fullscreen
-		elseif ev.ev == "change" and not state.fullscreen and (ev.id == "layer.drawer-right" or ev.id == "layer.drawer-bottom") then
+		elseif event == "change" and not state.fullscreen and (id == "layer.drawer-right" or id == "layer.drawer-bottom") then
 			local extent: number = ev.value[2]
 			local snapped = snapExtent(extent)
 			state.extent = extent
@@ -576,7 +600,7 @@ local explorer: BlockDef<State> = {
 					end
 				end)
 			end
-		elseif ev.ev == "action" and ev.act == "close-inspector" then
+		elseif event == "action" and action == "close-inspector" then
 			state.inspected = nil
 			state.searching = true
 		end
@@ -591,6 +615,9 @@ local explorer: BlockDef<State> = {
 				if direction then cx:frame({ { "scroll", "layer.repository-context.sections", direction } }) end
 			end
 			return true
+		end
+		if state.inspected and state.drawerTab == "receipts" and not state.searching then
+			if receipts.key(state.receipts, state.nextAction, key, cx) then return true end
 		end
 		if state.inspected and state.drawerTab == "meta" and not state.searching then
 			local meta = state.meta
@@ -651,8 +678,9 @@ local explorer: BlockDef<State> = {
 			return true
 		end
 		if state.inspected and not state.searching and (key.name == "[" or key.name == "]") then
-			local index = table.find(drawerTabs, state.drawerTab) or 2
-			state.drawerTab = drawerTabs[(index - 1 + (if key.name == "[" then -1 else 1)) % #drawerTabs + 1]
+			local tabs = tabsFor(state.byKey[state.inspected])
+			local index = table.find(tabs, state.drawerTab) or 2
+			state.drawerTab = tabs[(index - 1 + (if key.name == "[" then -1 else 1)) % #tabs + 1]
 			return true
 		end
 		if state.searching then

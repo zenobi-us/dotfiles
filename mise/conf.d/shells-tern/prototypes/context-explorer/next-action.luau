@@ -2,15 +2,17 @@
 local ui = tern.ui
 
 type Selection = { kind: string, id: string, path: string }
-export type State = { generation: number, loading: boolean, command: string?, reason: string, error: boolean }
+export type Receipt = { id: string, ref: string, phase: string, event: string, status: string, verdict: string?, createdAt: string, date: string, time: string, attempt: number?, summary: string, warning: string?, agent: string, has: { string }, searchText: string, details: string }
+export type State = { generation: number, loading: boolean, command: string?, reason: string, error: boolean, receipts: { Receipt }, receiptError: string? }
 
 local function new(): State
-	return { generation = 0, loading = false, reason = "", error = false }
+	return { generation = 0, loading = false, reason = "", error = false, receipts = {} }
 end
 
 local function clear(state: State)
 	state.generation += 1
 	state.loading, state.command, state.reason, state.error = false, nil, "", false
+	state.receipts, state.receiptError = {}, nil
 end
 
 local function load(state: State, record: Selection, cwd: string, render: () -> ())
@@ -36,6 +38,9 @@ local function load(state: State, record: Selection, cwd: string, render: () -> 
 					or (value.command ~= nil and type(value.command) ~= "string") then
 					fail("Invalid next-action response."); return
 				end
+				if value.receipts ~= nil and type(value.receipts) ~= "table" then fail("Invalid receipt history response."); return end
+				state.receipts = value.receipts or {}
+				state.receiptError = if type(value.receiptError) == "string" then value.receiptError else nil
 				state.loading, state.command, state.reason = false, value.command, value.reason
 				render()
 			end)

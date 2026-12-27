@@ -37,4 +37,5 @@ test("non-ticket records use their owning skills without inspecting workflows", 
   expect(recommendation({ ...ticket, kind: "RESEARCH" }).command).toBe(`/skill:research review ${ticket.path}`);
   expect(recommendation({ ...ticket, kind: "ADR" }).command).toBe(`/skill:domain-modeling review ${ticket.path}`);
   expect(recommendation({ ...ticket, kind: "UNKNOWN" }).command).toBeUndefined();
+  expect(recommendation({ ...ticket, kind: "IDEA" }).receipts).toBeUndefined();
 });
