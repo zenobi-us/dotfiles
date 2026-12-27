@@ -1,0 +1,92 @@
+{
+  "schema": "worktree-integration/v2",
+  "integration_method": "squash",
+  "integration_via": "direct",
+  "reviewed_source_commit": "604ace9f9b8d9ad4e75def16b69d6842a723dd2f",
+  "reviewed_source_tree": "80b92a51192bec5bcca499208a2a89d818de2cd6",
+  "base_branch": "master",
+  "base_before": "1b1f0a8d6a4558770571f0ab2d35eb41592c9b1d",
+  "expected_merge_tree": "58ba1918afe5a39816dc934565471c710c55cb9f",
+  "merged_commit": "db8ee3390e67c2dd38e02e4e09033b29ea156416",
+  "merged_tree": "58ba1918afe5a39816dc934565471c710c55cb9f",
+  "merged_parents": [
+    "1b1f0a8d6a4558770571f0ab2d35eb41592c9b1d"
+  ],
+  "validation_results": [
+    {
+      "argv": [
+        "wt",
+        "-C",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-9ceb82f5-2af8-4530-8b73-5701ac87c16a",
+        "hook",
+        "pre-merge",
+        "--var",
+        "target=master",
+        "--var",
+        "target_worktree_path=/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-9ceb82f5-2af8-4530-8b73-5701ac87c16a",
+      "exit_code": 0,
+      "output": "▲ No pre-merge hooks configured\n",
+      "source_commit": "db8ee3390e67c2dd38e02e4e09033b29ea156416",
+      "source_tree": "58ba1918afe5a39816dc934565471c710c55cb9f"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "install",
+        "--filter",
+        "@zenobis/agent-bundle-agent-core",
+        "--filter",
+        "@zenobis/agent-bundle-matt-pocock",
+        "--frozen-lockfile",
+        "--ignore-scripts"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-9ceb82f5-2af8-4530-8b73-5701ac87c16a",
+      "exit_code": 0,
+      "output": "bun install v1.4.4 (38afee6c8)\n\n+ typescript@5.9.3\n\n300 packages installed [593.00ms]\n",
+      "source_commit": "db8ee3390e67c2dd38e02e4e09033b29ea156416",
+      "source_tree": "58ba1918afe5a39816dc934565471c710c55cb9f"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "test",
+        "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/explorations.test.ts",
+        "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/ideas.test.ts",
+        "mise/conf.d/devtools-agent/bundles/agent-core/skills/shared-context/scripts/shared-context/test/layout.test.ts",
+        "mise/conf.d/devtools-agent/bundles/agent-core/skills/shared-context/scripts/shared-context/test/api.test.ts"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-9ceb82f5-2af8-4530-8b73-5701ac87c16a",
+      "exit_code": 0,
+      "output": "bun test v1.4.4 (38afee6c8)\n\n 81 pass\n 0 fail\n 717 expect() calls\nRan 81 tests across 4 files. [53.91s]\n",
+      "source_commit": "db8ee3390e67c2dd38e02e4e09033b29ea156416",
+      "source_tree": "58ba1918afe5a39816dc934565471c710c55cb9f"
+    },
+    {
+      "argv": [
+        "bash",
+        "-c",
+        "cd mise/conf.d/devtools-agent/bundles/matt-pocock && mise exec -- bun run tsc --noEmit --target ESNext --module Preserve --moduleResolution bundler --allowImportingTsExtensions --resolveJsonModule --skipLibCheck --strict --types bun,node types/versioned-imports.d.ts ../agent-core/types/versioned-imports.d.ts skills/reading-and-writing-tickets/scripts/explorations.ts skills/reading-and-writing-tickets/scripts/explorations.test.ts ../agent-core/skills/shared-context/scripts/shared-context/cli.ts ../agent-core/skills/shared-context/scripts/shared-context/test/layout.test.ts"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-9ceb82f5-2af8-4530-8b73-5701ac87c16a",
+      "exit_code": 0,
+      "output": "",
+      "source_commit": "db8ee3390e67c2dd38e02e4e09033b29ea156416",
+      "source_tree": "58ba1918afe5a39816dc934565471c710c55cb9f"
+    }
+  ],
+  "candidate_branch": "integration/9ceb82f5-2af8-4530-8b73-5701ac87c16a",
+  "candidate_workspace": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-9ceb82f5-2af8-4530-8b73-5701ac87c16a",
+  "pushed": true,
+  "reviewed_source_ref": "refs/worktree-reviews/604ace9f9b8d9ad4e75def16b69d6842a723dd2f",
+  "already_published": false,
+  "remote_observed_commit": "db8ee3390e67c2dd38e02e4e09033b29ea156416",
+  "integration_reachable": true
+}
