@@ -1,0 +1,57 @@
+{
+  "schemaVersion": "worktree-goal/v2",
+  "run_id": "78bf9ef5-1461-42d7-85ef-6a830e40f3ec",
+  "repository": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+  "initiative_ref": "tracker/initiatives/idea-capture-and-conversion/index.md",
+  "frozen_ticket_refs": [
+    "tracker/tickets/idea-capture-and-conversion-01-capture.md",
+    "tracker/tickets/idea-capture-and-conversion-03-research.md",
+    "tracker/tickets/idea-capture-and-conversion-04-grilling.md",
+    "tracker/tickets/idea-capture-and-conversion-05-to-spec.md",
+    "tracker/tickets/idea-capture-and-conversion-06-to-tickets.md",
+    "tracker/tickets/idea-capture-and-conversion-07-corrections.md"
+  ],
+  "workflow": {
+    "store": "repository",
+    "root": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "ref": "workflows/goal-idea-capture-and-conversion"
+  },
+  "coordinator": {
+    "session_id": "01a2b6f5-8838-7392-b95b-c8cef3df9add",
+    "muxer": "tern",
+    "agent": "omp",
+    "pane_id": "17313013170177"
+  },
+  "event_id": "goal_started_0001",
+  "parent_event": null,
+  "kind": "goal_started",
+  "created_at": "2026-12-27T21:06:41.593Z",
+  "objective": "continue with the worktree goal for idea-capture-and-conversion",
+  "success": "All frozen tickets have verified finish receipts, accepted implementation, remote publication and required cleanup. Preserve the completed capture implementation and reconcile only its missing parent completion.",
+  "initial_ticket_receipt_baseline": {
+    "tracker/tickets/idea-capture-and-conversion-01-capture.md": "workflows/idea-capture-and-conversion-01-capture/events/finish-result-0053.yaml"
+  },
+  "takeover_approvals": [
+    "tracker/tickets/idea-capture-and-conversion-01-capture.md"
+  ],
+  "per_ticket_fix_limit": 2,
+  "dispatch_limit": 30,
+  "configured_token_budget": 500000,
+  "omp_session_id": "01a2b6f5-8838-7392-b95b-c8cef3df9add",
+  "omp_objective": "continue with the worktree goal for idea-capture-and-conversion",
+  "omp_accounting": {
+    "tokens_used": 234682,
+    "token_budget": null,
+    "configured_run_total": 500000,
+    "remaining_run_allowance": 265318,
+    "source": "goal.get in active session"
+  },
+  "dispatches_consumed": 0,
+  "fixes_consumed": {},
+  "approval_ref": "workflows/goal-idea-capture-and-conversion/artifacts/snapshots/approval-0001.json",
+  "base_branch": "master",
+  "remote": "origin",
+  "remote_ref": "refs/heads/master",
+  "integration_method": "squash",
+  "integration_via": "direct"
+}

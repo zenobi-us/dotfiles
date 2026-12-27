@@ -1,0 +1,37 @@
+{
+  "approved_authority": "execute-through-finish",
+  "scope": [
+    "tracker/tickets/idea-capture-and-conversion-01-capture.md",
+    "tracker/tickets/idea-capture-and-conversion-03-research.md",
+    "tracker/tickets/idea-capture-and-conversion-04-grilling.md",
+    "tracker/tickets/idea-capture-and-conversion-05-to-spec.md",
+    "tracker/tickets/idea-capture-and-conversion-06-to-tickets.md",
+    "tracker/tickets/idea-capture-and-conversion-07-corrections.md"
+  ],
+  "adopt_existing_workflows": [
+    "tracker/tickets/idea-capture-and-conversion-01-capture.md"
+  ],
+  "operations": [
+    "claim",
+    "isolated source",
+    "fresh workers",
+    "scoped commits",
+    "independent review",
+    "squash integration",
+    "non-force push",
+    "ticket completion",
+    "verified owned cleanup"
+  ],
+  "base_branch": "master",
+  "remote": "origin",
+  "remote_ref": "refs/heads/master",
+  "per_ticket_fix_limit": 2,
+  "dispatch_limit": 30,
+  "token_budget": 500000,
+  "source": "User selected execute-through-finish in this session; subsequently activated goal mode and requested continuation.",
+  "excluded": [
+    "ticket 02",
+    "Herdr/Tern application integration",
+    "unrelated repairs"
+  ]
+}
