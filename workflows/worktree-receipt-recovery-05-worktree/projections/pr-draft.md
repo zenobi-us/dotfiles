@@ -1,13 +1,159 @@
 ---
-description: Preserve proven source-root history through approved recovery
-receipt_id: fix-result-4f07b3ef-c2a8-44a8-bbbb-7f709f3a6945
+receipt_id: fix-result-e8af4431-ad83-409c-ba13-dcdbf0936931
 schemaVersion: worktree-pr-draft/v1
-source_commit: 36b2f0e4d2f3c2636a6d2cf6857833c7f593c9bf
-source_tree: aee60d5c2ffcc986dd84eeabe04b3fb14c15eb28
-title: Recover moved or removed source
+source_commit: 39fe0af441bff9e5ba7e7fb2e37481fa355b7f82
+source_tree: e514a138c6a4fe12d7883cdef40bbbf172c5339a
+title: Canonical ancestry replay correction
 type: Concept
 workflow_id: worktree-receipt-recovery-05-worktree
 ---
+
+# Canonical ancestry replay correction
+
+Ticket: tracker/tickets/worktree-receipt-recovery-05-worktree.md.
+
+Source: 39fe0af441bff9e5ba7e7fb2e37481fa355b7f82; tree: e514a138c6a4fe12d7883cdef40bbbf172c5339a. Prior partial source6b remains an ancestor. Original source36b remains an ancestor.
+
+## Narrow correction
+
+Port ae53427f into preintegration.ts and inspect.test.ts only. Normalize whitespace-only merge-base --is-ancestor output for exit0/1. Preserve exact argv, exit codes, non-whitespace diagnostics, object/hash/NUL-path output, artifact hashes and model/shutdown identities. Both files exactly match canonical ae53427f. No accepted-base code or metadata changed.
+
+## Validation and findings
+
+Source replay/consumer checks:40 pass,0 fail,96 assertions. Source recovery acceptance:11 pass,0 fail,75 assertions. Both top-level checks bind this final source commit/tree. Initial parallel runs hit five-second fixture limits; their immutable logs remain. Sequential runs used a twenty-second per-test limit. The interrupted source run has no claimed result. Final acceptance and canonical inspection used explicit noninteractive Git guards. Canonical reader reports historyValid:true,errors:[]; this is separate publication-context evidence, not a source check.
+
+BASE-1 and BASE-2 resolved by this fixer after validation. STD-3 remains Low, optional and unselected. Review0037 remains FAILURE on reviewed724f only. Fresh independent review is mandatory for this new source. No review verdict or severity changed.
+
+## Exact base comparison and remaining boundary
+
+The full tree differs from ae53427f only in the original eight resolution paths. All other accepted-base content, including metadata, matches. Accepted-base Git ancestry remains absent. Prior real merge-tree reports five product conflicts. This worker did not merge, push, clean up or claim FINISHED. Parent owns one human ancestry-only merge preserving this exact tree, then fresh independent review.
+
+## Evidence and recovery provenance
+
+- [Current result](../events/fix-result-e8af4431-ad83-409c-ba13-dcdbf0936931.yaml)
+- [Immutable source validation](../artifacts/snapshots/fix-0041-validation.json)
+- [Source diff](../artifacts/snapshots/fix-0041-source.diff)
+- [Full tree comparison](../artifacts/snapshots/fix-0041-final-comparison.log)
+- [Prior unusable result](../events/fix-result-637c7fca-ff26-401b-9049-adda6ec088b0.yaml)
+- [Prior blocked closure](../events/fix-blocked-0040.yaml)
+- [Unchanged independent review](../artifacts/reviews/review-review-0037.md)
+
+The prior result, transport and proof bytes remain unchanged. Every original finding selection and consumed reference is retained.
+
+## Retained previous projection (historical; not current acceptance)
+
+# Current fix candidate
+
+BASE-1 and BASE-2 are resolved. STD-3 remains unselected optional Low work. The latest independent review remains FAILURE on source 724f26fd90f3527337ea3085be5c934ea8850403. Fresh exact-source review is mandatory. Earlier local Standards/Spec reports are stale and informational, not acceptance.
+
+## Exact source and base
+
+Source commit: 6b5e372c31d5ac1353aa0a7931e3877a3ea08161
+
+Source tree: cf47e14146a0f5d2cba1d8b34be8ba00544d8116
+
+Source parent: ba849f5eff139e75aa5344c4098832c30de9a03e
+
+Accepted base commit: f9565edee81307622072a3f97872448860821b54
+
+Accepted base tree: 14d653716e7c6384383b80a0e2b30458302d17ef
+
+Base gate commits: 38b75a59044bf188c3e7ad0cb492868d8e60fd78, d3fa49de73391b907cf78491b2c2b0788ba47966, f9565edee81307622072a3f97872448860821b54. All remain ordinary descendants; the captured immutable observation retains its original base object.
+
+## Repairs
+
+- BASE-1: Require the exact authorized delegated v4 prepare-only start/result/completion chain, canonical released model and exact canonical shutdown snapshot. Check local effects through confirmed shutdown and the unchanged remote target. Missing, contradictory or uncertain evidence still requires finish reconciliation.
+- BASE-2: Require a positive read-only pre-integration observation. Retire only after the exact approved source transition, immutable Git-object checks and canonical evidence replay. Later finish attempts retain priority. Later legitimate publication or historical source removal does not invalidate a proven closed epoch.
+- Preserve strict phase links without reinterpreting older raw source-repair envelopes. The owning inspector continues to validate effective repaired history.
+
+## Validation
+
+Source consumer tests: 226 pass, 0 fail. Base lifecycle tests: 83 pass, 0 fail. Base inspector cases: 39 pass, 0 fail. Source and base publication cases: 24 pass each, 0 fail. After the final metadata-only sync, source and base gate cases: 61 pass each, 0 fail. Three accepted metadata/ticket blobs match exactly.
+
+The original immutable historical reproducer is retained. Its old defect assertion fails on the corrected code; the positive companion checks all three cases still select finish/reconcile. New cases use canonical receipt, model, resource and observation validation rather than mocked history validity.
+
+## Integration boundary
+
+The exhaustive committed-tree comparison differs only on the eight known ticket-resolution paths. Every other accepted base blob matches, including diagnostics, proof/helper/schema/test gates, developer metadata 0.2.137 and the standalone legacy ticket. Original 36b2f0e4d2f3c2636a6d2cf6857833c7f593c9bf remains an ancestor.
+
+Real merge-tree still reports five ancestry conflicts: start.md, receipts.md, path-repair.ts, recovery.ts and repair.ts. The source carried base content without a corresponding Git merge parent. No integration, push, cleanup or ancestry shortcut occurred. Parent owns any human ancestry-only merge, then fresh exact-source review.
+
+## Changed files
+
+- mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json
+- mise/conf.d/devtools-agent/bundles/developer/.claude-plugin/plugin.json
+- mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/contracts.json
+- mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/contracts.md
+- mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/contracts/preintegration-base-advance-approval-v1.json
+- mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/contracts/preintegration-observation-v1.json
+- mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/inspect.test.ts
+- mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/inspection.ts
+- mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/phase-evidence.ts
+- mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/preintegration.ts
+- mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/receipt-diagnostics.test.ts
+- mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/receipt-diagnostics.ts
+- mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/recovery.test.ts
+- mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/recovery.ts
+- tracker/tickets/worktree-legacy-finish-attempts.md
+
+## Evidence
+
+- [Validation](../artifacts/snapshots/fix-0039-validation-v2.json)
+- [Full committed-tree comparison](../artifacts/snapshots/fix-0039-frozen-full-tree-compatibility-v2.log)
+- [Retained pre-integration observation](../artifacts/snapshots/fix-0039-preintegration-observation.json)
+- [Exact base-advance approval](../artifacts/snapshots/preintegration-base-advance-approval-0039.json)
+- [Local review provenance, stale](../artifacts/snapshots/fix-0039-local-review.json)
+- [Read-only canonical publication preflight](../artifacts/snapshots/fix-0039-writer-preflight.ts)
+
+
+## Retained previous projection
+
+# Recover moved or removed source
+
+## Current fix: BASE-1 and BASE-2
+
+Source: `ba849f5eff139e75aa5344c4098832c30de9a03e`, tree `9b73bc26d2306ba3e20c1f02b4b8e194ad9fe255`. Accepted base: `d3fa49de73391b907cf78491b2c2b0788ba47966`, tree `6164d10930e84b0163877cb29b1f310e555d57ff`.
+
+The fix requires an authorized delegated v4 start, result and completion. It binds the retained model and shutdown artifacts to exact canonical released-model and process observations. The inspector verifies local target history through confirmed shutdown and checks the named remote. It accepts only exact independently approved base advances.
+
+A checksum-bound observation can retire that closed epoch only after the exact approved source transition. Later publication and historical source removal do not invalidate the proof. Active owners, uncertain effects and later finish attempts retain priority.
+
+Validation: source226 tests; base83 tests plus39 inspector cases; source and base24 publication cases each. Final inspect/recovery consumers:139 tests each. Post-metadata gate filter:61 tests. All passed. [Validation](../artifacts/snapshots/fix-0039-validation.json). [Fix result](../events/fix-result-637c7fca-ff26-401b-9049-adda6ec088b0.yaml).
+
+BASE-1 and BASE-2 are resolved by this fixer. STD-3 remains Low, optional and unselected. The latest independent review remains FAILURE for candidate724f, not this new source. [Review0037](../artifacts/reviews/review-review-0037.md). Local review reports are stale and informational; they establish no acceptance for this source. A fresh independent review is mandatory.
+
+## Integration boundary
+
+The full committed tree differs from the final accepted base only in the ticket's eight known resolution paths. Accepted diagnostics, tests, contracts, helper code, plugin metadata0.2.136 and standalone legacy ticket match. Git still reports five ancestry-related merge conflicts. The candidate did not record its carried base as a parent. The required commit API cannot create a merge parent. No merge, push, tracker completion or cleanup occurred. [Full-tree proof](../artifacts/snapshots/fix-0039-frozen-full-tree-compatibility.log). Parent owns the next decision.
+
+## Changed files
+
+- `mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json`
+- `mise/conf.d/devtools-agent/bundles/developer/.claude-plugin/plugin.json`
+- `mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/contracts.json`
+- `mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/contracts.md`
+- `mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/contracts/preintegration-base-advance-approval-v1.json`
+- `mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/contracts/preintegration-observation-v1.json`
+- `mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/inspect.test.ts`
+- `mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/inspection.ts`
+- `mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/phase-evidence.ts`
+- `mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/preintegration.ts`
+- `mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/receipt-diagnostics.test.ts`
+- `mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/receipt-diagnostics.ts`
+- `mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/recovery.test.ts`
+- `mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/recovery.ts`
+- `tracker/tickets/worktree-legacy-finish-attempts.md`
+
+## Supporting evidence
+
+- [Independent observation](../artifacts/snapshots/fix-0039-preintegration-observation.json)
+- [Exact base advance approval](../artifacts/snapshots/preintegration-base-advance-approval-0039.json)
+- [Base gate patch](../artifacts/snapshots/fix-0039-base-gate.diff)
+- [Source patch](../artifacts/snapshots/fix-0039-source.diff)
+
+
+
+## Retained previous projection
 
 # Recover moved or removed source
 
@@ -147,3 +293,10 @@ Verdict: FAILURE for b76c48969df1319fc7ad4ce9b4d1ff2fc745b96b. See [review](../a
 ## Source-root fix closure
 
 [fix-complete-0028](../events/fix-complete-0028.yaml) accepts 36b2f0e4d2f3c2636a6d2cf6857833c7f593c9bf. Selected SPEC-3 is resolved; STD-3 remains non-blocking and unselected. [Fix result](../events/fix-result-4f07b3ef-c2a8-44a8-bbbb-7f709f3a6945.yaml). [Immutable draft](../artifacts/snapshots/pr-draft-fix-0026.md). Parent checks: seven source-root regressions passed, with 48 assertions and zero failures. [Parent validation](../artifacts/snapshots/fix-0028-parent-tests.log). Moved and recreated source-root history passes approved append and inspection; unrelated roots, replacement checkouts, changed source and approval data remain rejected. Delivery acknowledged; fixer shutdown confirmed. Fresh independent review is required for the new source. Source remains unmerged and unpushed.
+
+
+## Preserved finish checkpoint: fix-complete-0042
+
+[Accepted correction](../events/fix-complete-0042.yaml) records source39fe0af441bff9e5ba7e7fb2e37481fa355b7f82, treee514a138c6a4fe12d7883cdef40bbbf172c5339a. Source checks:40 replay/consumer cases and11 recovery cases passed. Independent parent checks:21 passed. BASE-1 and BASE-2 are resolved; STD-3 remains optional. No independent phase review covers this corrected source. The previous FAILURE remains bound to724f26fd.
+
+Finish is blocked on a human-created accepted-base ancestry commit because the required assistant commit API cannot represent merge parents. The operator selected not_completed. Source and evidence are preserved; no merge, push, ticket completion or cleanup occurred. [Exact guarded handoff](../artifacts/snapshots/manual-ancestry-handoff-0042.txt). Authentication must remain command-scoped and noninteractive; failures stop checks instead of opening prompts.

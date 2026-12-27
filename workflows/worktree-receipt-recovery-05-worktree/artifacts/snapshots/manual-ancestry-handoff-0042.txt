@@ -1,0 +1,40 @@
+Finish is incomplete. The operator selected not_completed for the required human ancestry merge. Preserve the candidate. No product integration, target publication, ticket completion or source cleanup is authorized before the ancestry commit and a fresh independent review.
+
+Canonical ticket: tracker/tickets/worktree-receipt-recovery-05-worktree.md
+Last accepted fix completion: workflows/worktree-receipt-recovery-05-worktree/events/fix-complete-0042.yaml
+Current source: /tmp/finish-0032-resolution-candidate
+Branch: resolution/worktree-receipt-recovery-05-worktree-0032
+Commit: 39fe0af441bff9e5ba7e7fb2e37481fa355b7f82
+Tree: e514a138c6a4fe12d7883cdef40bbbf172c5339a
+Pinned accepted base for ancestry: ae53427f1aee03c2f875b3389ab8e81067d4b3e3
+Expected merge parents, in order: 39fe0af441bff9e5ba7e7fb2e37481fa355b7f82, ae53427f1aee03c2f875b3389ab8e81067d4b3e3
+Expected unchanged merge tree: e514a138c6a4fe12d7883cdef40bbbf172c5339a
+
+The required assistant commit API cannot create additional merge parents and refuses an active merge. Do not bypass it with an assistant raw commit, replace/graft, a forged integration plan or a virtual merge-base feature. The operator may perform the following guarded human-only commit. It records actual accepted-base ancestry while retaining the reviewed resolution tree. Every accepted-base blob outside the ticket's eight known resolution paths was independently verified equal. Later canonical workflow metadata commits do not change this pinned ancestry base.
+
+HUMAN TERMINAL COMMANDS:
+(
+  export GIT_CONFIG_COUNT=3
+  export GIT_CONFIG_KEY_0=credential.helper GIT_CONFIG_VALUE_0=''
+  export GIT_CONFIG_KEY_1=credential.interactive GIT_CONFIG_VALUE_1=false
+  export GIT_CONFIG_KEY_2=core.askPass GIT_CONFIG_VALUE_2=/bin/false
+  export GIT_TERMINAL_PROMPT=0 GIT_ASKPASS=/bin/false GCM_INTERACTIVE=never
+  export SSH_ASKPASS=/bin/false SSH_ASKPASS_REQUIRE=never
+  export GIT_SSH_COMMAND='ssh -o BatchMode=yes'
+  export GH_PROMPT_DISABLED=1 GH_BROWSER=/bin/false BROWSER=/bin/false
+  cd /tmp/finish-0032-resolution-candidate || exit 1
+  test "$(git rev-parse HEAD)" = 39fe0af441bff9e5ba7e7fb2e37481fa355b7f82 || exit 1
+  test "$(git branch --show-current)" = resolution/worktree-receipt-recovery-05-worktree-0032 || exit 1
+  test -z "$(git status --porcelain)" || exit 1
+  git merge --no-commit --no-ff -s ours ae53427f1aee03c2f875b3389ab8e81067d4b3e3 &&
+  git diff --cached --exit-code &&
+  git commit -m 'chore: retain base worktree-receipt-recovery-05-worktree'
+)
+
+If any command fails or requests credentials, stop. Do not force it, discard changes, bypass hooks or approve an authentication prompt as an implied step. The coordinator must verify actual commit, parents, unchanged tree, source branch, repository identity and ownership after the operator completes it. A hook-induced tree change is a new source change, never invisible metadata. Record the operator's exact resulting source approval and obtain a fresh independent review before preparing integration.
+
+Verification already observed after the final source correction: source replay/consumer checks40 pass, source named recovery acceptance11 pass, independent parent replay+acceptance21 pass. BASE-1 and BASE-2 are resolved by the accepted fix; STD-3 remains Low, optional and unselected. No independent phase review covers this corrected source. The earlier FAILURE review remains immutable and source-bound to724f26fd; do not reuse its source-only SUCCESS as a current integration verdict.
+
+User reported repeated HTTPS GitHub credential prompts. All further commands must retain command-scoped noninteractive authentication as above; global Git settings remain unchanged. An authentication failure blocks the check. Never fall back to default helpers or interactive authentication. The resumed guarded verification completed without observed prompts.
+
+Previous source36b, generated sparse preparation, unrelated source session and unrelated canonical UI changes remain preserved. Conditional publication/cleanup consent is retained separately in final-cleanup-authorization-0039.txt; it proves no completion boundary and does not bypass integration, dirty or busy guards. Finish policy remains squash/direct. Resume only the missing ancestry, exact source approval/review, candidate-bound integration checks, publication, tracker completion and guarded cleanup. Inspect the canonical workflow before each phase; all earlier events and unusable fix-result637c remain unchanged.

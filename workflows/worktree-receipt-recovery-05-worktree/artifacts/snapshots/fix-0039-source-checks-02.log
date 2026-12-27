@@ -1,0 +1,36 @@
+bun test v1.4.4 (38afee6c8)
+
+mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/inspect.test.ts:
+272 |   await run("wt", ["--config", config, "-C", root, "remove", "retained/T-1", "--foreground", "--no-delete-branch", "--no-hooks"]);
+273 |   f.setRemoteChanged();
+274 |   await run("git", ["-C", root, "update-ref", "refs/heads/main", f.commit]);
+275 |   const state = await loadTicketWorkflow(f.context, f.ticket, f.observe);
+276 |   if (edge === "valid") {
+277 |     expect(state.inspection?.historyValid).toBe(true);
+                                                 ^
+error: expect(received).toBe(expected)
+
+Expected: true
+Received: false
+
+      at <anonymous> (/tmp/finish-0032-resolution-candidate/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/inspect.test.ts:277:44)
+(fail) retained prepare-only proof survives later base/remote changes and removed historical source: valid [690.76ms]
+276 |   if (edge === "valid") {
+277 |     expect(state.inspection?.historyValid).toBe(true);
+278 |     expect(state.inspection?.finishState).toBe("preintegration");
+279 |     expect(recoveryDecision(f.ticket, { tickets: [f.ticket] }, state)).toMatchObject({ action: "fix", mode: "reconcile" });
+280 |   } else if (edge === "later-finish") {
+281 |     expect(state.inspection?.historyValid).toBe(true);
+                                                 ^
+error: expect(received).toBe(expected)
+
+Expected: true
+Received: false
+
+      at <anonymous> (/tmp/finish-0032-resolution-candidate/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/inspect.test.ts:281:44)
+(fail) retained prepare-only proof survives later base/remote changes and removed historical source: later-finish [700.75ms]
+
+ 224 pass
+ 2 fail
+ 1777 expect() calls
+Ran 226 tests across 8 files. [86.49s]

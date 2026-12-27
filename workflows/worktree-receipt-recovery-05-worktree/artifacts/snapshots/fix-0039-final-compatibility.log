@@ -1,0 +1,56 @@
+source commit/tree/parents
+08f02a2e1e4ac8f0da21969358be704113d70b59
+fb37e276b65cb6044e4910395f7a453aa6cc33ef
+724f26fd90f3527337ea3085be5c934ea8850403
+base commit/tree/parents
+38b75a59044bf188c3e7ad0cb492868d8e60fd78
+b357b5522c9ac9004320cf950a9d83735e2bc96b
+f9dd4c8cee3c0a3dec3d33f8df0cbcea8aa19a33
+original source ancestry
+ancestry exit=0
+metadata and diagnostics exact equality to accepted56d
+equality exit=0
+product tree differences against accepted base
+ .../git/worktree/references/playbooks/start.md     |   2 +-
+ .../skills/git/worktree/references/receipts.md     |  25 +-
+ .../skills/git/worktree/scripts/inspect.test.ts    |   1 -
+ .../skills/git/worktree/scripts/inspection.ts      |   5 +-
+ .../skills/git/worktree/scripts/path-repair.ts     |  33 +-
+ .../skills/git/worktree/scripts/recovery.test.ts   |   1 +
+ .../skills/git/worktree/scripts/recovery.ts        |   4 +-
+ .../skills/git/worktree/scripts/repair.ts          |   3 +-
+ .../git/worktree/scripts/source-recovery.test.ts   | 488 +++++++++++++++++++++
+ .../skills/git/worktree/scripts/source-recovery.ts | 145 ++++++
+ 10 files changed, 688 insertions(+), 19 deletions(-)
+merge-tree actual Git ancestry
+d135463da8f7fcdabeb6a4bac17e04452f575433
+mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json
+mise/conf.d/devtools-agent/bundles/developer/.claude-plugin/plugin.json
+mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/playbooks/start.md
+mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/receipts.md
+mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/inspect.test.ts
+mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/path-repair.ts
+mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/recovery.test.ts
+mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/recovery.ts
+mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/repair.ts
+
+Auto-merging mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json
+CONFLICT (content): Merge conflict in mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json
+Auto-merging mise/conf.d/devtools-agent/bundles/developer/.claude-plugin/plugin.json
+CONFLICT (content): Merge conflict in mise/conf.d/devtools-agent/bundles/developer/.claude-plugin/plugin.json
+Auto-merging mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/playbooks/start.md
+CONFLICT (content): Merge conflict in mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/playbooks/start.md
+Auto-merging mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/receipts.md
+CONFLICT (content): Merge conflict in mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/receipts.md
+Auto-merging mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/inspect.test.ts
+CONFLICT (content): Merge conflict in mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/inspect.test.ts
+Auto-merging mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/inspection.ts
+Auto-merging mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/path-repair.ts
+CONFLICT (content): Merge conflict in mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/path-repair.ts
+Auto-merging mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/recovery.test.ts
+CONFLICT (content): Merge conflict in mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/recovery.test.ts
+Auto-merging mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/recovery.ts
+CONFLICT (content): Merge conflict in mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/recovery.ts
+Auto-merging mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/repair.ts
+CONFLICT (content): Merge conflict in mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/repair.ts
+merge-tree exit=1

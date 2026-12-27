@@ -1,0 +1,36 @@
+import { readFile, writeFile } from "node:fs/promises";
+import { createHash } from "node:crypto";
+import type { TicketWorkflow } from "../../../../mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/model";
+import type { TicketRecord } from "../../../../mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/model";
+import { closedPrepareFinishes, capturePreintegration, observePreintegration } from "../../../../mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/preintegration";
+import { recoveryDecision } from "../../../../mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/recovery";
+const repository = "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles";
+const ref = "workflows/worktree-receipt-recovery-05-worktree";
+const retained: { workflow: TicketWorkflow; ticket: TicketRecord } = JSON.parse(await readFile(`${repository}/${ref}/artifacts/snapshots/review-0036-inspection.json`, "utf8"));
+const state = retained.workflow;
+const approvalRef = `${ref}/artifacts/snapshots/preintegration-base-advance-approval-0039.json`;
+const bytes = await readFile(`${repository}/${approvalRef}`);
+const metadata = { kind: "snapshot", ref: approvalRef, sha256: createHash("sha256").update(bytes).digest("hex"), bytes: bytes.length, media_type: "application/json" };
+// This prepared fix outcome consumes newly authored reconciliation evidence. It is not an earlier receipt.
+const preparedOutcome = { preintegration_base_advance_approval_ref: approvalRef, inputs: [metadata], outputs: [] };
+const fields = state.receipts.map((receipt) => receipt.fields);
+const attempts = closedPrepareFinishes(fields.filter((receipt) => receipt.phase === "finish" && receipt.event !== "operator-approval"));
+if (!attempts) throw new Error("Retained finish is not a closed authorized delegated prepare-only attempt");
+const exec = async (command: string, args: string[], cwd?: string) => {
+  const child = Bun.spawn([command, ...args], { cwd, stdout: "pipe", stderr: "pipe" });
+  const [stdout, stderr, code] = await Promise.all([new Response(child.stdout).text(), new Response(child.stderr).text(), child.exited]);
+  return { code, stdout: code ? stdout + stderr : stdout };
+};
+const proofs = await Promise.all(attempts.map(attempt => capturePreintegration(attempt, [...fields, preparedOutcome], { path: `${repository}/${ref}`, ref }, repository, exec)));
+if (proofs.length !== 1) throw new Error("Expected one exact historical finish epoch");
+await writeFile(`${repository}/${ref}/artifacts/snapshots/fix-0039-preintegration-observation.json`, JSON.stringify(proofs[0], null, 2) + "\n", { flag: "wx" });
+const observations = proofs.map(proof => proof.observation);
+if (!state.inspection) throw new Error("Missing retained inspection");
+state.inspection = { ...state.inspection, finishState: "preintegration", preintegration: observations, ownership: "inactive", worker: undefined };
+const tickets = [retained.ticket, ...retained.ticket.blockedBy.map((id: string) => ({ id, status: "completed" }))];
+const transitioned = recoveryDecision(retained.ticket, { tickets }, state);
+if (transitioned.action !== "review" || transitioned.mode !== "retry") throw new Error(`Unexpected exact-transition decision: ${JSON.stringify(transitioned)}`);
+state.receipts = state.receipts.filter((receipt) => receipt.id !== "review-start-0036");
+const pending = recoveryDecision(retained.ticket, { tickets }, state);
+if (pending.action !== "review" || pending.mode !== "begin") throw new Error(`Unexpected exact-approval decision: ${JSON.stringify(pending)}`);
+console.log(JSON.stringify({ observation_kind: "new read-only reconciliation, not a previous checkpoint", source_modified: false, workflow_mutated: false, observations, pending: { action: pending.action, mode: pending.mode }, transitioned: { action: transitioned.action, mode: transitioned.mode } }, null, 2));

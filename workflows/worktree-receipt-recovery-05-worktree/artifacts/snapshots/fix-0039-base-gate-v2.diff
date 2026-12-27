@@ -1,0 +1,955 @@
+diff --git a/mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json b/mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json
+index 56d49cf8..1775aed0 100644
+--- a/mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json
++++ b/mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json
+@@ -20,7 +20,7 @@
+       "name": "developer",
+       "source": "./developer",
+       "description": "Code writing, git workflow, testing, and language/quality experts",
+-      "version": "0.2.134"
++      "version": "0.2.137"
+     },
+     {
+       "name": "matt-pocock",
+diff --git a/mise/conf.d/devtools-agent/bundles/developer/.claude-plugin/plugin.json b/mise/conf.d/devtools-agent/bundles/developer/.claude-plugin/plugin.json
+index 348f6260..2dd54f7b 100644
+--- a/mise/conf.d/devtools-agent/bundles/developer/.claude-plugin/plugin.json
++++ b/mise/conf.d/devtools-agent/bundles/developer/.claude-plugin/plugin.json
+@@ -1,7 +1,7 @@
+ {
+   "name": "developer",
+   "description": "Code writing, git workflow, testing, and language/quality experts",
+-  "version": "0.2.134",
++  "version": "0.2.137",
+   "skills": [
+     "./skills/atlassian/",
+     "./skills/better-auth/",
+diff --git a/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/contracts.json b/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/contracts.json
+index d0476992..ab5ed92a 100644
+--- a/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/contracts.json
++++ b/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/contracts.json
+@@ -4,6 +4,8 @@
+     "muxer-spawn/v2",
+     "worktree-launch-policy/v1",
+     "worktree-finish-authorization/v1",
++    "worktree-preintegration-base-advance-approval/v1",
++    "worktree-preintegration-observation/v1",
+     "worktree-delegated-phase/v1",
+     "worktree-receipt/v4",
+     "worktree-receipt/v3",
+@@ -28,6 +30,8 @@
+     "muxer-run/v2",
+     "worktree-launch-policy/v1",
+     "worktree-finish-authorization/v1",
++    "worktree-preintegration-base-advance-approval/v1",
++    "worktree-preintegration-observation/v1",
+     "worktree-delegated-phase/v1",
+     "muxer-model-check/v1",
+     "muxer-resources/v2",
+@@ -64,6 +68,8 @@
+     "muxer-spawn/v2": "file:../../../../agent-core/skills/muxer-subagents/references/contracts/cli-v2.json",
+     "worktree-launch-policy/v1": "file:references/contracts/launch-policy-v1.json",
+     "worktree-finish-authorization/v1": "file:references/contracts/finish-authorization-v1.json",
++    "worktree-preintegration-base-advance-approval/v1": "file:references/contracts/preintegration-base-advance-approval-v1.json",
++    "worktree-preintegration-observation/v1": "file:references/contracts/preintegration-observation-v1.json",
+     "worktree-delegated-phase/v1": "file:references/contracts/delegated-phase-v1.json",
+     "muxer-model-check/v1": "file:../../../../agent-core/skills/muxer-subagents/references/contracts/muxer-model-check-v1.json",
+     "muxer-resources/v2": "file:../../../../agent-core/skills/muxer-subagents/references/contracts/muxer-resources-v2.json",
+diff --git a/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/contracts.md b/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/contracts.md
+index f30c5899..e3e7669a 100644
+--- a/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/contracts.md
++++ b/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/contracts.md
+@@ -59,3 +59,15 @@ Worktree accepts `worktree-config/v1` in TOML. Its structural definition is `con
+ ## Delegated publication extension
+ 
+ `worktree-delegated-phase/v1` extends bounded v4 submit and finish results. Its definition is `contracts/delegated-phase-v1.json`. It does not relabel historical receipts or alter their bytes. `worktree-launch-policy/v1` and `worktree-finish-authorization/v1` are immutable workflow artifacts. Their definitions live beside the receipt definitions. `phase-evidence.ts` validates artifact hashes, lifecycle bindings, removed-source authorization and separate worker shutdown evidence. Observed model and shutdown records retain the muxer owner definitions. See [Delegated submit and finish](receipts.md#delegated-submit-and-finish) for publication steps.
++
++
++## Closed pre-integration observations
++
++The inspector reports `preintegration` only after it validates each authorized delegated v4 start, result and completion, checksum-bound model and shutdown artifacts, and the stopped live run. It independently reads the local target reflog from start through confirmed shutdown. The named remote must still match its prelaunch tracking observation. Missing mapping fields and `pushed: false` do not establish this boundary. Missing reflogs, changed remote targets and unknown local advances retain `integration_uncertain`.
++
++A separate base advance inside that interval requires `worktree-preintegration-base-advance-approval/v1`. Its definition is `contracts/preintegration-base-advance-approval-v1.json`; `scripts/preintegration.ts` owns validation. A receipt consumes the immutable artifact through `preintegration_base_advance_approval_ref` and checksum-bound inputs. The observer verifies the exact workflow, finish start, run, operation, target refs, earlier tips, ordered commits, trees, parents and changed path sets against Git. Approval alone proves no effects. This new observation does not change earlier receipts.
++
++An exact candidate approval can retire only the independently closed prepare-only epoch. The source-transition writer still checks the approved candidate and its ancestry. Active workers, later finish attempts, integration, publication, pending pull requests and cleanup keep their existing recovery gates.
++
++
++`worktree-preintegration-observation/v1` retains the verified command observations in an immutable artifact. Its definition is `contracts/preintegration-observation-v1.json`; `scripts/preintegration.ts` owns capture and validation. A result consumes it through `preintegration_observation_ref` and checksum-bound inputs. Pending candidate authorization still requires current observations. After the exact approved source transition, the inspector verifies the retained command evidence, actual Git objects and ancestry, launch model and shutdown artifacts. Later legitimate target advancement and historical checkout removal do not invalidate that closed epoch. A later finish attempt remains a separate recovery boundary.
+diff --git a/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/contracts/preintegration-base-advance-approval-v1.json b/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/contracts/preintegration-base-advance-approval-v1.json
+new file mode 100644
+index 00000000..9c908929
+--- /dev/null
++++ b/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/contracts/preintegration-base-advance-approval-v1.json
+@@ -0,0 +1,36 @@
++{
++  "$schema": "https://json-schema.org/draft/2020-12/schema",
++  "$id": "worktree-preintegration-base-advance-approval/v1",
++  "type": "object",
++  "required": ["schemaVersion", "workflow_id", "finish_start", "run_id", "operation_id", "authorization", "base_ref", "base_before", "remote", "remote_ref", "remote_before", "allowed_advances"],
++  "properties": {
++    "schemaVersion": {"const": "worktree-preintegration-base-advance-approval/v1"},
++    "workflow_id": {"type": "string", "minLength": 1},
++    "finish_start": {"type": "string", "minLength": 1},
++    "run_id": {"type": "string", "minLength": 1},
++    "operation_id": {"type": "string", "minLength": 1},
++    "authorization": {"type": "string", "pattern": "\\S"},
++    "base_ref": {"type": "string", "pattern": "^refs/heads/.+"},
++    "base_before": {"type": "string", "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$"},
++    "remote": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"},
++    "remote_ref": {"type": "string", "pattern": "^refs/heads/.+"},
++    "remote_before": {"type": "string", "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$"},
++    "allowed_advances": {
++      "type": "array", "minItems": 1,
++      "items": {
++        "type": "object", "required": ["commit", "tree", "parents", "paths"],
++        "properties": {
++          "commit": {"type": "string", "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$"},
++          "tree": {"type": "string", "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$"},
++          "parents": {"type": "array", "minItems": 1, "maxItems": 1, "items": {"type": "string", "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$"}},
++          "paths": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1}}
++        },
++        "additionalProperties": false
++      }
++    }
++  },
++  "not": {"required": ["schema"]},
++  "additionalProperties": false,
++  "x-owner-validator": "scripts/preintegration.ts",
++  "x-compatibility": "Immutable approval of exact independently reviewed base advances during one finish start-to-confirmed-shutdown interval. This is not proof of pre-integration. The owning observer revalidates canonical delegated evidence, live stopped resources, historical ref observations, exact commit/tree/parent/path identities and the current named remote. Unknown effects retain finish recovery priority."
++}
+diff --git a/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/contracts/preintegration-observation-v1.json b/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/contracts/preintegration-observation-v1.json
+new file mode 100644
+index 00000000..cd64701d
+--- /dev/null
++++ b/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/contracts/preintegration-observation-v1.json
+@@ -0,0 +1,34 @@
++{
++  "$schema": "https://json-schema.org/draft/2020-12/schema",
++  "$id": "worktree-preintegration-observation/v1",
++  "type": "object",
++  "required": ["schemaVersion", "workflow_id", "observation", "commands"],
++  "properties": {
++    "schemaVersion": {"const": "worktree-preintegration-observation/v1"},
++    "workflow_id": {"type": "string", "minLength": 1},
++    "observation": {
++      "type": "object",
++      "required": ["start", "result", "completion", "runId", "operationId", "shutdownRef", "observedAt", "baseRef", "baseAtStart", "baseAtShutdown", "baseCurrent", "remote", "remoteRef", "remoteBefore", "remoteCurrent"],
++      "properties": {
++        "start": {"type": "string", "minLength": 1}, "result": {"type": "string", "minLength": 1}, "completion": {"type": "string", "minLength": 1},
++        "runId": {"type": "string", "minLength": 1}, "operationId": {"type": "string", "minLength": 1}, "shutdownRef": {"type": "string", "minLength": 1},
++        "observedAt": {"type": "string", "minLength": 1}, "baseRef": {"type": "string", "minLength": 1}, "baseAtStart": {"type": "string", "minLength": 1},
++        "baseAtShutdown": {"type": "string", "minLength": 1}, "baseCurrent": {"type": "string", "minLength": 1}, "remote": {"type": "string", "minLength": 1},
++        "remoteRef": {"type": "string", "minLength": 1}, "remoteBefore": {"type": "string", "minLength": 1}, "remoteCurrent": {"type": "string", "minLength": 1}
++      },
++      "additionalProperties": false
++    },
++    "commands": {
++      "type": "array", "minItems": 1,
++      "items": {
++        "type": "object", "required": ["command", "args", "code", "stdout"],
++        "properties": {"command": {"type": "string", "minLength": 1}, "args": {"type": "array", "items": {"type": "string"}}, "code": {"type": "integer"}, "stdout": {"type": "string"}},
++        "additionalProperties": false
++      }
++    }
++  },
++  "not": {"required": ["schema"]},
++  "additionalProperties": false,
++  "x-owner-validator": "scripts/preintegration.ts",
++  "x-compatibility": "Checksum-bound independent observations of one closed delegated prepare-only attempt. Pending authorization requires fresh observation. Historical retirement requires an exact approved source transition, actual retained Git source objects and ancestry, canonical launch/model/shutdown validation and replay of the recorded read-only observations. Later publication does not change historical evidence or retire a later finish attempt."
++}
+diff --git a/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/inspect.test.ts b/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/inspect.test.ts
+index 5b4a0a81..fdc37638 100644
+--- a/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/inspect.test.ts
++++ b/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/inspect.test.ts
+@@ -16,6 +16,7 @@ import { prepareIntegration } from "./integration";
+ import { captureSquashMapping, squashPlanHash } from "./squash-recovery";
+ import type { SquashRecoveryPlan } from "./squash-recovery";
+ import { artifactMetadata } from "./phase-evidence";
++import { capturePreintegration, closedPrepareFinishes } from "./preintegration";
+ 
+ const directories: string[] = [];
+ afterEach(async () => { await Promise.all(directories.splice(0).map(path => rm(path, { recursive: true, force: true }))); });
+@@ -33,7 +34,7 @@ async function put(path: string, content: string): Promise<void> {
+   await mkdir(dirname(path), { recursive: true });
+   await writeFile(path, content);
+ }
+-async function fixture() {
++async function fixture(seedDate?: string) {
+   const root = await mkdtemp(join(tmpdir(), "worktree-inspect-"));
+   directories.push(root);
+   const repositoryRoot = join(root, "repo");
+@@ -43,7 +44,9 @@ async function fixture() {
+   await put(join(repositoryRoot, "docs/agents/issue-tracker.md"), "---\nbackend: local-markdown\n---\n");
+   await put(join(repositoryRoot, "tracker/tickets/T-1.md"), "---\nid: T-1\ntitle: Recover ticket\nwork_status: open\nblocked_by: []\n---\n");
+   await run("git", ["-C", repositoryRoot, "add", "."]);
+-  await run("git", ["-C", repositoryRoot, "commit", "-m", "Initial tracker"]);
++  await run(seedDate ? "env" : "git", seedDate
++    ? [`GIT_COMMITTER_DATE=${seedDate}`, "git", "-C", repositoryRoot, "commit", "-m", "Initial tracker"]
++    : ["-C", repositoryRoot, "commit", "-m", "Initial tracker"]);
+   const context: SharedAgentContext = {
+     repositoryRoot, origin: "https://github.com/example/inspection-fixture.git", canonicalOrigin: "github.com/example/inspection-fixture", slug: "inspection-fixture", root: repositoryRoot, sharedRoot: repositoryRoot, candidateSharedRoot: join(root, "shared"), alignmentRoot: repositoryRoot, storage: "repository", mode: "repository",
+     layout: { tracker: "tracker", tickets: "tracker/tickets", initiatives: "tracker/initiatives", sources: "sources" },
+@@ -53,6 +56,238 @@ async function fixture() {
+   return { root, context, ticket };
+ }
+ 
++async function prepareOnlyFixture() {
++  const { context, ticket } = await fixture("2026-09-30T00:00:00Z");
++  const root = context.repositoryRoot, workflowRef = "workflows/T-1";
++  await run("git", ["-C", root, "remote", "add", "origin", "https://github.com/example/inspection-fixture.git"]);
++  const base = await run("git", ["-C", root, "rev-parse", "HEAD"]);
++  await run("env", ["GIT_COMMITTER_DATE=2026-09-30T00:00:00Z", "git", "-C", root, "update-ref", "--create-reflog", "refs/remotes/origin/main", base]);
++  await run("git", ["-C", root, "switch", "-c", "feature/T-1"]);
++  await put(join(root, "product.ts"), "export const product = true;\n");
++  await run("git", ["-C", root, "add", "product.ts"]);
++  await run("git", ["-C", root, "commit", "-m", "T-1 product"]);
++  const commit = await run("git", ["-C", root, "rev-parse", "HEAD"]);
++  const tree = await run("git", ["-C", root, "rev-parse", "HEAD^{tree}"]);
++  await writeFile(join(root, ".git/info/exclude"), "\nworkflows/\n", { flag: "a" });
++  const runId = "00000000-0000-4000-8000-000000000001", operation = "closed-prepare-operation";
++  const artifact = async (name: string, value: unknown) => {
++    const ref = `${workflowRef}/artifacts/snapshots/${name}.json`, bytes = Buffer.from(JSON.stringify(value));
++    await put(join(root, ref), bytes.toString());
++    return artifactMetadata(ref, bytes);
++  };
++  const policy = await artifact("prepare-policy", {
++    schemaVersion: "worktree-launch-policy/v1", workflow_id: ticket.id, phase: "finish", phase_start: "prepare-start", captured_at: "2026-10-01T00:00:00Z",
++    config: { ref: "docs/agents/worktree.toml", present: false, sha256: null },
++    caller: { agent: "omp", version: "19.4.9", session: "parent", instance: "parent-instance" },
++    requested_selector: "inherit", selected_agent: "omp", native_target: { model: "selected" },
++    expected_model: { model: "selected", provider: "fixture" }, instructions: "",
++  });
++  const model = await artifact("prepare-model", {
++    schemaVersion: "muxer-model-check/v1", runId, stage: "released", status: "accepted",
++    state: {
++      schemaVersion: "agent-model-state/v1", agent: "omp", version: "19.4.9", session: "worker", instance: "worker-instance", revision: 1,
++      capturedAt: Date.parse("2026-10-01T00:00:02Z"), channel: "live-extension", observed: { model: "selected", provider: "fixture" }
++    },
++  });
++  const resources = {
++    schemaVersion: "muxer-resources/v2", runId, observedAt: "2026-10-01T00:00:04Z", shutdown: "confirmed",
++    processes: [{ pid: 123, bootId: "00000000-0000-4000-8000-000000000002", startTicks: "42", command: "fixture", state: "stopped" }],
++  };
++  const shutdown = await artifact("prepare-shutdown", resources);
++  const modelCheck: Record<string, unknown> = JSON.parse(await readFile(join(root, model.ref), "utf8"));
++  const common = {
++    schemaVersion: "worktree-receipt/v4", workflow_id: ticket.id, attempt: 1, repository: root, worktree: root, workspace_path: root,
++    source_branch: "feature/T-1", base_branch: "main", source_commit: commit, source_tree: tree, muxer: "tern", agent: "omp", pane_id: "pane", session_id: "parent",
++    ticket: { id: ticket.id, ref: ticket.ref, backend: ticket.backend }, ticket_ref: ticket.ref, workflow: { store: "repository", root, ref: workflowRef }, inputs: [], outputs: [],
++  };
++  const outcome = { failure_step: "prepare", merged_commit: null, pushed: false, ticket_completed: false, worktree_removed: false, workspace_closed: false };
++  const entries: Record<string, unknown>[] = [
++    { ...common, receipt_id: "start", phase: "start", event: "phase-start", status: "started", parent_receipt: null, created_at: "2026-09-30T01:00:00Z" },
++    {
++      ...common, receipt_id: "prepare-start", phase: "finish", event: "phase-start", status: "started", parent_receipt: "start", created_at: "2026-10-01T00:00:01Z",
++      authorized_operation_id: operation, integration_resolution_authorization: "Prepare a separate candidate only; no integration.", launch_policy_ref: policy.ref, inputs: [policy]
++    },
++    {
++      ...common, ...outcome, receipt_id: "prepare-result", phase: "finish", event: "phase-result", status: "blocked", parent_receipt: "prepare-start", created_at: "2026-10-01T00:00:03Z",
++      session_id: "worker", run_id: runId, operation_id: operation, delegation_contract: "worktree-delegated-phase/v1", launch_policy_ref: policy.ref, worker_model_ref: model.ref, inputs: [policy, model]
++    },
++    {
++      ...common, ...outcome, receipt_id: "prepare-complete", phase: "finish", event: "phase-complete", status: "blocked", parent_receipt: "prepare-result", created_at: "2026-10-01T00:00:05Z",
++      worker_shutdown_ref: shutdown.ref, inputs: [shutdown]
++    },
++    {
++      ...common, receipt_id: "candidate-approval", phase: "finish", event: "operator-approval", status: "approved", attempt: 0, parent_receipt: "prepare-complete", created_at: "2026-10-01T00:00:06Z",
++      authorization: "Review this exact candidate.", source_candidate: { worktree: root, branch: "feature/T-1", base_branch: "main", commit, tree }
++    },
++  ];
++  const save = async () => { for (const entry of entries) await put(join(root, workflowRef, "events", `${entry.receipt_id}.json`), JSON.stringify(entry)); };
++  await save();
++  let active = false, remoteChanged = false, canonicalMismatch = "";
++  const observe: Exec = async (command, args, cwd) => {
++    if (command === "wt") return { code: 0, stdout: JSON.stringify([{ branch: "feature/T-1", path: root }]) };
++    if (command.endsWith("/muxer-subagents/scripts/router.ts")) {
++      const released = structuredClone(modelCheck), state = released.state as Record<string, unknown>;
++      if (canonicalMismatch === "revision") state.revision = 2;
++      if (canonicalMismatch === "session") state.session = "different";
++      if (canonicalMismatch === "status") released.status = "rejected";
++      if (canonicalMismatch === "model" || canonicalMismatch === "provider") (state.observed as Record<string, unknown>)[canonicalMismatch] = "different";
++      const stopped = canonicalMismatch === "shutdown-time" ? { ...resources, observedAt: "2026-10-01T00:00:06Z" }
++        : canonicalMismatch === "shutdown-process" ? { ...resources, processes: [{ ...resources.processes[0], startTicks: "99" }] } : resources;
++      return {
++        code: 0, stdout: JSON.stringify({
++          manifest: { runId, operationId: operation, agent: "omp" }, signal: { state: active ? "running" : "completed" },
++          resources: active ? { ...resources, shutdown: "pending", processes: [{ ...resources.processes[0], state: "running" }] } : stopped,
++          modelChecks: [released],
++        })
++      };
++    }
++    if (args.includes("ls-remote")) return { code: 0, stdout: `${remoteChanged ? commit : base}\trefs/heads/main\n` };
++    return exec(command, args, cwd);
++  };
++  return {
++    context, ticket, entries, save, observe, artifact, resources, base, commit, tree,
++    setActive: () => { active = true; }, setRemoteChanged: () => { remoteChanged = true; },
++    setCanonicalMismatch: (edge: string) => { canonicalMismatch = edge; }
++  };
++}
++
++test("closed prepare-only resolution uses canonical artifacts and independent effects observations", async () => {
++  const f = await prepareOnlyFixture();
++  const state = await loadTicketWorkflow(f.context, f.ticket, f.observe);
++  expect(state.error).toBeUndefined();
++  expect(state.inspection).toMatchObject({ historyValid: true, ownership: "inactive", finishState: "preintegration" });
++  expect(state.inspection?.preintegration).toMatchObject([{ runId: f.resources.runId, baseAtStart: f.base, baseAtShutdown: f.base, remoteBefore: f.base, remoteCurrent: f.base }]);
++  expect(recoveryDecision(f.ticket, { tickets: [f.ticket] }, state)).toMatchObject({ action: "review", mode: "begin" });
++  state.inspection!.finishState = "integration_uncertain";
++  expect(recoveryDecision(f.ticket, { tickets: [f.ticket] }, state)).toMatchObject({ action: "finish", mode: "reconcile" });
++});
++
++test.each(["missing-start", "nondelegated", "unconfirmed-shutdown", "wrong-operation", "wrong-session", "changed-model"] as const)("closed prepare-only resolution rejects %s through canonical validators", async edge => {
++  const f = await prepareOnlyFixture();
++  if (edge === "missing-start") {
++    await rm(join(f.context.repositoryRoot, "workflows/T-1/events/prepare-start.json"));
++    f.entries.splice(1, 1);
++  } else if (edge === "nondelegated") {
++    for (const entry of f.entries.slice(1, 4)) for (const key of ["authorized_operation_id", "delegation_contract", "run_id", "operation_id", "launch_policy_ref", "worker_model_ref"]) delete entry[key];
++  } else if (edge === "unconfirmed-shutdown") {
++    const artifact = await f.artifact("pending-shutdown", { ...f.resources, shutdown: "pending", processes: [{ ...f.resources.processes[0], state: "running" }] });
++    f.entries[3]!.worker_shutdown_ref = artifact.ref; f.entries[3]!.inputs = [artifact];
++  } else if (edge === "wrong-operation") f.entries[2]!.operation_id = "different";
++  else if (edge === "wrong-session") f.entries[2]!.session_id = "different";
++  else await put(join(f.context.repositoryRoot, "workflows/T-1/artifacts/snapshots/prepare-model.json"), "{}");
++  await f.save();
++  const state = await loadTicketWorkflow(f.context, f.ticket, f.observe);
++  expect(state.inspection?.preintegration).toBeUndefined();
++  expect(recoveryDecision(f.ticket, { tickets: [f.ticket] }, state).action).not.toBe("review");
++});
++
++test.each(["provider", "model", "revision", "status", "session", "shutdown-time", "shutdown-process"])("prepare-only proof binds exact canonical released and shutdown observations: %s", async edge => {
++  const f = await prepareOnlyFixture();
++  f.setCanonicalMismatch(edge);
++  const state = await loadTicketWorkflow(f.context, f.ticket, f.observe);
++  expect(state.inspection?.preintegration).toBeUndefined();
++  expect(recoveryDecision(f.ticket, { tickets: [f.ticket] }, state).action).not.toBe("review");
++});
++
++test("candidate approval cannot shadow an active prepare-only owner", async () => {
++  const f = await prepareOnlyFixture();
++  f.setActive();
++  const state = await loadTicketWorkflow(f.context, f.ticket, f.observe);
++  expect(state.inspection?.worker?.state).toBe("active");
++  expect(state.inspection?.finishState).toBe("integration_uncertain");
++  expect(recoveryDecision(f.ticket, { tickets: [f.ticket] }, state).mode).toBe("observe");
++});
++
++test.each(["remote-changed", "local-changed", "missing-reflog"] as const)("prepare-only effects remain uncertain: %s", async edge => {
++  const f = await prepareOnlyFixture();
++  if (edge === "remote-changed") f.setRemoteChanged();
++  else if (edge === "local-changed") await run("env", ["GIT_COMMITTER_DATE=2026-10-01T00:00:02Z", "git", "-C", f.context.repositoryRoot, "update-ref", "refs/heads/main", f.commit]);
++  else await run("git", ["-C", f.context.repositoryRoot, "reflog", "expire", "--expire=all", "refs/heads/main"]);
++  const state = await loadTicketWorkflow(f.context, f.ticket, f.observe);
++  expect(state.inspection?.finishState).toBe("integration_uncertain");
++  expect(recoveryDecision(f.ticket, { tickets: [f.ticket] }, state)).toMatchObject({ action: "finish", mode: "reconcile" });
++});
++
++test.each(["exact", "wrong-tree", "wrong-parent", "wrong-paths", "wrong-run", "unknown-intermediate", "missing-approval"] as const)("prepare-only shutdown interval reconciles only exact approved base advances: %s", async edge => {
++  const f = await prepareOnlyFixture(), root = f.context.repositoryRoot;
++  const advance = await run("env", ["GIT_COMMITTER_DATE=2026-10-01T00:00:03Z", "git", "-C", root, "commit-tree", f.tree, "-p", f.base, "-m", "Separate reviewed base input"]);
++  await run("env", ["GIT_COMMITTER_DATE=2026-10-01T00:00:03Z", "git", "-C", root, "update-ref", "refs/heads/main", advance]);
++  const approval: Record<string, unknown> = {
++    schemaVersion: "worktree-preintegration-base-advance-approval/v1", workflow_id: f.ticket.id, finish_start: "prepare-start", run_id: f.resources.runId,
++    operation_id: "closed-prepare-operation", authorization: "Approve this exact independently reviewed base commit; verify actual effects.",
++    base_ref: "refs/heads/main", base_before: f.base, remote: "origin", remote_ref: "refs/heads/main", remote_before: f.base,
++    allowed_advances: [{ commit: advance, tree: f.tree, parents: [f.base], paths: ["product.ts"] }],
++  };
++  const allowed = (approval.allowed_advances as Record<string, unknown>[])[0]!;
++  if (edge === "wrong-tree") allowed.tree = "f".repeat(40);
++  if (edge === "wrong-parent") allowed.parents = [f.commit];
++  if (edge === "wrong-paths") allowed.paths = ["unrelated.ts"];
++  if (edge === "wrong-run") approval.run_id = "00000000-0000-4000-8000-000000000099";
++  if (edge === "unknown-intermediate") {
++    const unknown = await run("git", ["-C", root, "commit-tree", f.tree, "-p", advance, "-m", "Unknown advance"]);
++    await run("env", ["GIT_COMMITTER_DATE=2026-10-01T00:00:04Z", "git", "-C", root, "update-ref", "refs/heads/main", unknown]);
++  }
++  if (edge !== "missing-approval") {
++    const metadata = await f.artifact("base-advance-approval", approval);
++    f.entries[4]!.preintegration_base_advance_approval_ref = metadata.ref;
++    f.entries[4]!.inputs = [metadata];
++    await f.save();
++  }
++  const state = await loadTicketWorkflow(f.context, f.ticket, f.observe);
++  expect(state.inspection?.finishState).toBe(edge === "exact" ? "preintegration" : "integration_uncertain");
++  expect(recoveryDecision(f.ticket, { tickets: [f.ticket] }, state)).toMatchObject({ action: edge === "exact" ? "review" : "finish" });
++});
++
++test.each(["valid", "invalid-transition", "corrupt-proof", "later-finish"] as const)("retained prepare-only proof survives later base/remote changes and removed historical source: %s", async edge => {
++  const f = await prepareOnlyFixture(), root = f.context.repositoryRoot;
++  const config = join(root, "wt.toml");
++  await writeFile(config, "");
++  await run("wt", ["--config", config, "-C", root, "switch", "--create", "retained/T-1", "--base", "feature/T-1", "--no-cd", "--no-hooks"]);
++  const inventory = JSON.parse(await run("wt", ["--config", config, "-C", root, "list", "--format=json"]));
++  const rows = Array.isArray(inventory) ? inventory : inventory.items;
++  const oldPath = rows.find((row: { branch: string }) => row.branch === "retained/T-1").worktree.path;
++  for (const entry of f.entries) Object.assign(entry, { worktree: oldPath, workspace_path: oldPath, source_branch: "retained/T-1" });
++  await f.save();
++  const attempt = closedPrepareFinishes(f.entries.filter(entry => entry.phase === "finish" && entry.event !== "operator-approval"))![0]!;
++  const target = { path: join(root, "workflows/T-1"), ref: "workflows/T-1" };
++  const proof = await capturePreintegration(attempt, f.entries, target, root, f.observe);
++  if (edge === "corrupt-proof") proof.commands[0]!.stdout = "{}";
++  const metadata = await f.artifact("retained-prepare-observation", proof);
++  const source = { worktree: root, workspace_path: root, source_branch: "feature/T-1" };
++  const transition = {
++    ...f.entries[4], ...source, receipt_id: "transition", parent_receipt: "candidate-approval", phase: "review", event: "phase-start", status: "started", attempt: 1,
++    source_transition: edge === "invalid-transition" ? "wrong" : "candidate-approval", created_at: "2026-10-01T00:00:07Z", inputs: [], outputs: [],
++  };
++  const start = { ...transition, receipt_id: "fix-start", parent_receipt: "transition", phase: "fix", source_transition: undefined, created_at: new Date().toISOString() };
++  const result = {
++    ...start, receipt_id: "fix-result", parent_receipt: "fix-start", event: "phase-result", status: "completed", created_at: new Date(Date.now() + 1).toISOString(),
++    preintegration_observation_ref: metadata.ref, inputs: [metadata],
++  };
++  f.entries.push(transition, start, result);
++  if (edge === "later-finish") f.entries.push({
++    ...result, receipt_id: "later-finish", parent_receipt: "fix-result", phase: "finish", event: "phase-start", status: "started",
++    created_at: new Date(Date.now() + 2).toISOString(), preintegration_observation_ref: undefined, inputs: [],
++  });
++  await f.save();
++  await run("wt", ["--config", config, "-C", root, "remove", "retained/T-1", "--foreground", "--no-delete-branch", "--no-hooks"]);
++  f.setRemoteChanged();
++  await run("git", ["-C", root, "update-ref", "refs/heads/main", f.commit]);
++  const state = await loadTicketWorkflow(f.context, f.ticket, f.observe);
++  if (edge === "valid") {
++    expect(state.diagnostics?.filter(row => row.severity === "error")).toEqual([]);
++    expect(state.inspection?.historyValid).toBe(true);
++    expect(state.inspection?.finishState).toBe("preintegration");
++    expect(recoveryDecision(f.ticket, { tickets: [f.ticket] }, state)).toMatchObject({ action: "fix", mode: "reconcile" });
++  } else if (edge === "later-finish") {
++    expect(state.diagnostics?.filter(row => row.severity === "error")).toEqual([]);
++    expect(state.inspection?.historyValid).toBe(true);
++    expect(recoveryDecision(f.ticket, { tickets: [f.ticket] }, state)).toMatchObject({ action: "finish", mode: "reconcile" });
++  } else {
++    expect(state.inspection?.historyValid).toBe(false);
++    expect(recoveryDecision(f.ticket, { tickets: [f.ticket] }, state).mode).toBe("blocked");
++  }
++});
++
+ test("tracker planning with research evidence permits start but mixed source commits require recovery", async () => {
+   const { context, ticket } = await fixture();
+   const root = context.repositoryRoot;
+diff --git a/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/inspection.ts b/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/inspection.ts
+index c9f3bb35..cf1c08ea 100644
+--- a/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/inspection.ts
++++ b/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/inspection.ts
+@@ -8,7 +8,8 @@ import type { Exec, SharedAgentContext } from "../../../../../agent-core/skills/
+ import type { TicketRecord } from "../../../../../matt-pocock/skills/reading-and-writing-tickets/scripts/model";
+ import type { TicketWorkflow } from "./model";
+ import type { WorkflowInspection } from "./recovery";
+-import { receiptEvent, receiptPhase } from "./recovery";
++import { chronologicalReceipts, receiptEvent, receiptPhase } from "./recovery";
++import { closedPrepareFinishes, observePreintegration } from "./preintegration";
+ import { verifyIntegration } from "./integration";
+ import { strictReceipt } from "./contract-identity";
+ import { isSquashRecoveryApproval } from "./squash-recovery";
+@@ -35,14 +36,16 @@ export async function inspectWorkflow(context: SharedAgentContext, ticket: Ticke
+       ...(typeof row.marker === "string" ? { marker: row.marker } : {}),
+     }));
+   } catch (error) { inspection.inventoryError = message(error); }
+-  const latest = workflow.receipts[0];
+-  const boundary = workflow.receipts.findIndex(receipt => isSquashRecoveryApproval(receipt.fields));
+-  const currentReceipts = boundary < 0 ? workflow.receipts : workflow.receipts.slice(0, boundary);
++  const ordered = chronologicalReceipts(workflow.receipts).reverse();
++  const latest = ordered[0];
++  const boundary = ordered.findIndex(receipt => isSquashRecoveryApproval(receipt.fields));
++  const currentReceipts = boundary < 0 ? ordered : ordered.slice(0, boundary);
++  const owner = currentReceipts.find(receipt => receiptEvent(receipt) !== "operator-approval");
+   const workflowId = ticket.backend === "github" ? `GH-${ticket.id}` : ticket.id;
+   const token = new RegExp(`(?:^|[/_.-])${workflowId.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?:$|[/_.-])`, "i");
+   const candidates = inspection.worktrees.filter(row => latest ? row.path === latest.workspacePath || row.branch === latest.sourceBranch : row.branch && token.test(row.branch));
+   if (candidates.some(row => row.marker && /🤖|💬|(?:^|\W)(?:working|waiting|active)(?:$|\W)/i.test(row.marker))) inspection.ownership = "active";
+-  const worker = currentReceipts.find(receipt => receipt.fields.run_id != null && receiptPhase(receipt) === receiptPhase(latest!) && receipt.fields.attempt === latest?.fields.attempt);
++  const worker = owner && currentReceipts.find(receipt => receipt.fields.run_id != null && receiptPhase(receipt) === receiptPhase(owner) && receipt.fields.attempt === owner.fields.attempt);
+   if (worker) {
+     const observation: NonNullable<WorkflowInspection["worker"]> = { runId: String(worker.fields.run_id), sessionId: worker.sessionId, state: "unknown" };
+     inspection.worker = observation;
+@@ -58,12 +61,12 @@ export async function inspectWorkflow(context: SharedAgentContext, ticket: Ticke
+       if (inspection.ownership !== "active") inspection.ownership = observation.state;
+     } catch (error) { observation.error = message(error); }
+   }
+-  if (!worker && latest?.fields.result_missing === true && latest.fields.worker_shutdown_ref) {
++  if (!worker && owner?.fields.result_missing === true && owner.fields.worker_shutdown_ref) {
+     try {
+       const target = await resolveContextRecord(context, { kind: "workflow", id: workflowId });
+-      const shutdown = await readPhaseArtifact(latest.fields, "worker_shutdown_ref", target);
++      const shutdown = await readPhaseArtifact(owner.fields, "worker_shutdown_ref", target);
+       validateRecord(shutdown, "muxer-resources", String(shutdown.runId));
+-      const start = currentReceipts.find(receipt => receiptEvent(receipt) === "phase-start" && receiptPhase(receipt) === receiptPhase(latest) && receipt.fields.attempt === latest.fields.attempt);
++      const start = currentReceipts.find(receipt => receiptEvent(receipt) === "phase-start" && receiptPhase(receipt) === receiptPhase(owner) && receipt.fields.attempt === owner.fields.attempt);
+       if (!start?.fields.authorized_operation_id) throw new Error("Missing-result closure has no authorized phase start");
+       const router = fileURLToPath(new URL("../../../../../agent-core/skills/muxer-subagents/scripts/router.ts", import.meta.url));
+       const evidence = record(JSON.parse(await run(exec, router, ["read", String(shutdown.runId)])));
+@@ -184,8 +187,11 @@ async function inspectCommits(context: SharedAgentContext, ticket: TicketRecord,
+ }
+ 
+ async function inspectFinish(context: SharedAgentContext, ticket: TicketRecord, workflow: TicketWorkflow, inspection: WorkflowInspection, exec: Exec): Promise<void> {
+-  const finish = workflow.receipts[0];
+-  if (!finish || isSquashRecoveryApproval(finish.fields) || receiptPhase(finish) !== "finish") return;
++  const ordered = chronologicalReceipts(workflow.receipts).reverse();
++  const boundary = ordered.findIndex(receipt => isSquashRecoveryApproval(receipt.fields));
++  const active = boundary < 0 ? ordered : ordered.slice(0, boundary);
++  const finish = active.find(receipt => receiptPhase(receipt) === "finish" && receiptEvent(receipt) !== "operator-approval");
++  if (!finish) return;
+   const byId = new Map(workflow.receipts.map(receipt => [receipt.id, receipt]));
+   const chain: TicketWorkflow["receipts"] = [];
+   const seen = new Set<string>();
+@@ -203,6 +209,18 @@ async function inspectFinish(context: SharedAgentContext, ticket: TicketRecord,
+     inspection.finishError = "Pull request is pending. Observe its actual merge state; do not create or merge another PR.";
+     return;
+   }
++  const prepareOnly = closedPrepareFinishes(chain.filter(receipt => receiptPhase(receipt) === "finish" && receiptEvent(receipt) !== "operator-approval").map(receipt => receipt.fields));
++  if (prepareOnly) {
++    try {
++      const target = await resolveContextRecord(context, { kind: "workflow", id: ticket.backend === "github" ? `GH-${ticket.id}` : ticket.id });
++      inspection.preintegration = await Promise.all(prepareOnly.map(attempt => observePreintegration(attempt, workflow.receipts.map(receipt => receipt.fields), target, context.repositoryRoot, exec)));
++      inspection.finishState = "preintegration";
++      return;
++    } catch (error) {
++      inspection.finishError = message(error);
++      return;
++    }
++  }
+   try {
+     const ids = ["merged_commit", "base_before", "expected_merge_tree", "reviewed_source_commit", "reviewed_source_tree"] as const;
+     const mapping: Record<string, string> = {};
+diff --git a/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/phase-evidence.ts b/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/phase-evidence.ts
+index e1e72c32..f4192700 100644
+--- a/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/phase-evidence.ts
++++ b/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/phase-evidence.ts
+@@ -13,6 +13,7 @@ import { contractIdentity } from "./contract-identity";
+ import { approvedSourceTransition, sourceTransitionAncestryIssue } from "./source-transition";
+ import policyDefinition from "../references/contracts/launch-policy-v1.json";
+ import authorizationDefinition from "../references/contracts/finish-authorization-v1.json";
++import { retainedPreintegrationResults } from "./preintegration";
+ 
+ const artifactAjv = new Ajv({ allErrors: true, ownProperties: true, strict: false });
+ artifactAjv.addFormat("date-time", value => {
+@@ -130,6 +131,14 @@ export async function inspectPhaseEvidence(entries: { ref: string; fields: Field
+   const diagnostics: ReceiptDiagnostic[] = [];
+   const byId = new Map(entries.map(({ fields }) => [fields.receipt_id, fields]));
+   const retiredResults = new Set<unknown>();
++  if (entries.some(entry => entry.fields.preintegration_observation_ref != null)) {
++    try {
++      for (const id of await retainedPreintegrationResults(entries.map(entry => entry.fields), workflow, repository, exec)) retiredResults.add(id);
++    } catch (error) {
++      const ref = entries.find(entry => entry.fields.preintegration_observation_ref != null)!.ref;
++      diagnostics.push({ ref, code: "invalid_phase_evidence", severity: "error", message: error instanceof Error ? error.message : String(error) });
++    }
++  }
+   for (const { ref, fields } of entries) {
+     if (fields.retired_source_cleanup_ref == null) continue;
+     try {
+diff --git a/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/preintegration.ts b/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/preintegration.ts
+new file mode 100644
+index 00000000..07e784ff
+--- /dev/null
++++ b/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/preintegration.ts
+@@ -0,0 +1,256 @@
++import { fileURLToPath } from "node:url";
++import { isDeepStrictEqual } from "node:util";
++import type { Exec } from "../../../../../agent-core/skills/shared-context/scripts/shared-context/lib";
++import { validateRecord } from "../../../../../agent-core/skills/muxer-subagents/scripts/records";
++import { validateReceiptContract } from "./receipt-contract";
++import { validateReceipt } from "./receipt-validation";
++import { receiptParentIssues } from "./receipt-diagnostics";
++import { readPhaseArtifact, validatePhaseEvidence } from "./phase-evidence";
++import { Ajv } from "../../../../../agent-core/schema-validator";
++import advanceDefinition from "../references/contracts/preintegration-base-advance-approval-v1.json";
++import observationDefinition from "../references/contracts/preintegration-observation-v1.json";
++import { approvedSourceTransition, sourceTransitionAncestryIssue } from "./source-transition";
++
++type Fields = Record<string, unknown>;
++export interface ClosedPrepareFinish { start: Fields; result: Fields; completion: Fields }
++export interface PreintegrationObservation {
++  start: string; result: string; completion: string; runId: string; operationId: string;
++  shutdownRef: string; observedAt: string; baseRef: string; baseAtStart: string; baseAtShutdown: string;
++  baseCurrent: string; remote: string; remoteRef: string; remoteBefore: string; remoteCurrent: string;
++}
++const sourceKeys = ["workflow_id", "ticket_ref", "repository", "worktree", "workspace_path", "source_branch", "base_branch", "source_commit", "source_tree", "attempt"];
++const hash = /^(?:[a-f0-9]{40}|[a-f0-9]{64})$/;
++const { $schema: _dialect, ...advanceSchema } = advanceDefinition;
++const validator = new Ajv({ allErrors: true, ownProperties: true, strict: false });
++const validAdvanceApproval = validator.compile(advanceSchema);
++const { $schema: _observationDialect, ...observationSchema } = observationDefinition;
++const validObservation = validator.compile(observationSchema);
++export interface RetainedPreintegrationObservation {
++  schemaVersion: "worktree-preintegration-observation/v1";
++  workflow_id: string;
++  observation: PreintegrationObservation;
++  commands: { command: string; args: string[]; code: number; stdout: string }[];
++}
++
++// A reference string is not closure evidence. The observer below validates the actual artifacts.
++export function closedPrepareFinishes(finishes: Fields[]): ClosedPrepareFinish[] | undefined {
++  if (!finishes.length || finishes.some(row => row.schemaVersion !== "worktree-receipt/v4" || row.phase !== "finish" || row.checkpoint != null)) return;
++  const starts = finishes.filter(row => row.event === "phase-start");
++  const attempts: ClosedPrepareFinish[] = [];
++  for (const start of starts) {
++    const results = finishes.filter(row => row.event === "phase-result" && row.parent_receipt === start.receipt_id);
++    if (start.status !== "started" || typeof start.authorized_operation_id !== "string" || !start.authorized_operation_id.trim()
++      || typeof start.integration_resolution_authorization !== "string" || !start.integration_resolution_authorization.trim()
++      || results.length !== 1) return;
++    const result = results[0]!;
++    const completions = finishes.filter(row => row.event === "phase-complete" && row.parent_receipt === result.receipt_id);
++    if (completions.length !== 1 || result.delegation_contract !== "worktree-delegated-phase/v1"
++      || result.operation_id !== start.authorized_operation_id
++      || ["run_id", "operation_id", "session_id", "launch_policy_ref", "worker_model_ref"].some(key => typeof result[key] !== "string" || !String(result[key]).trim())
++      || result.launch_policy_ref !== start.launch_policy_ref) return;
++    const completion = completions[0]!;
++    for (const row of [result, completion]) {
++      if (sourceKeys.some(key => row[key] !== start[key]) || !["blocked", "failed"].includes(String(row.status))
++        || row.failure_step !== "prepare" || row.merged_commit !== null
++        || ["pushed", "ticket_completed", "worktree_removed", "workspace_closed"].some(key => row[key] !== false)
++        || row.integration_via === "pull-request" || row.pull_request_url != null || row.source_removed === true) return;
++    }
++    if (completion.status !== result.status || typeof completion.worker_shutdown_ref !== "string" || !completion.worker_shutdown_ref.trim()) return;
++    attempts.push({ start, result, completion });
++  }
++  if (!attempts.length || attempts.length * 3 !== finishes.length) return;
++  return attempts;
++}
++
++export async function observePreintegration(attempt: ClosedPrepareFinish, entries: Fields[], workflow: Fields, repository: string, exec: Exec): Promise<PreintegrationObservation> {
++  return await retainedObservation(attempt, entries, workflow, repository, exec)
++    ?? await observeClosedPrepare(attempt, entries, workflow, repository, exec);
++}
++
++export async function capturePreintegration(attempt: ClosedPrepareFinish, entries: Fields[], workflow: Fields, repository: string, exec: Exec): Promise<RetainedPreintegrationObservation> {
++  const commands: RetainedPreintegrationObservation["commands"] = [];
++  const capture: Exec = async (command, args, cwd) => {
++    if (cwd != null) throw new Error("Pre-integration capture requires explicit command paths");
++    const result = await exec(command, args);
++    commands.push({ command, args: [...args], code: result.code, stdout: result.stdout });
++    return result;
++  };
++  const observation = await observeClosedPrepare(attempt, entries, workflow, repository, capture);
++  return { schemaVersion: "worktree-preintegration-observation/v1", workflow_id: String(attempt.start.workflow_id), observation, commands };
++}
++
++// Historical proof retires only an exact transitioned epoch, never a pending authorization or a later finish.
++async function retainedObservation(attempt: ClosedPrepareFinish, entries: Fields[], workflow: Fields, repository: string, exec: Exec): Promise<PreintegrationObservation | undefined> {
++  const byId = new Map(entries.map(entry => [entry.receipt_id, entry]));
++  const transitioned = entries.find(entry => {
++    const approval = byId.get(entry.parent_receipt);
++    return approval?.parent_receipt === attempt.completion.receipt_id && approvedSourceTransition(entry, approval);
++  });
++  if (!transitioned) return;
++  const approval = byId.get(transitioned.parent_receipt)!;
++  const ancestry = await sourceTransitionAncestryIssue(transitioned, approval, repository, exec);
++  if (ancestry) throw new Error(ancestry.message);
++  const objects = await run(exec, "git", ["-C", repository, "rev-parse", `${attempt.start.source_commit}^{tree}`, `${transitioned.source_commit}^{tree}`]);
++  if (objects.trim() !== `${attempt.start.source_tree}\n${transitioned.source_tree}`) throw new Error("Historical pre-integration source objects differ");
++  const refs = new Set<unknown>();
++  for (const holder of entries) {
++    if (holder.preintegration_observation_ref == null || refs.has(holder.preintegration_observation_ref)) continue;
++    refs.add(holder.preintegration_observation_ref);
++    const raw = await readPhaseArtifact(holder, "preintegration_observation_ref", workflow);
++    if (!validObservation(raw)) throw new Error(`Invalid retained pre-integration observation: ${validator.errorsText(validObservation.errors)}`);
++    const proof = raw as unknown as RetainedPreintegrationObservation;
++    if (proof.observation.start !== attempt.start.receipt_id) continue;
++    const observedAt = Date.parse(proof.observation.observedAt);
++    const ancestors = new Set<unknown>();
++    let ancestor: Fields | undefined = holder;
++    while (ancestor && !ancestors.has(ancestor.receipt_id)) {
++      ancestors.add(ancestor.receipt_id);
++      ancestor = byId.get(ancestor.parent_receipt);
++    }
++    if (!ancestors.has(transitioned.receipt_id)) throw new Error("Historical proof must follow its exact approved source transition");
++    if (holder.schemaVersion !== "worktree-receipt/v4" || !["phase-result", "phase-complete"].includes(String(holder.event))
++      || proof.workflow_id !== attempt.start.workflow_id || proof.observation.result !== attempt.result.receipt_id
++      || proof.observation.completion !== attempt.completion.receipt_id || proof.observation.runId !== attempt.result.run_id
++      || proof.observation.operationId !== attempt.result.operation_id || proof.observation.shutdownRef !== attempt.completion.worker_shutdown_ref
++      || !Number.isFinite(observedAt) || observedAt < Date.parse(String(attempt.completion.created_at))
++      || observedAt > Date.parse(String(holder.created_at))) throw new Error("Historical pre-integration observation does not bind its closed attempt and receipt");
++    let index = 0;
++    const replay: Exec = async (command, args, cwd) => {
++      const recorded = proof.commands[index++];
++      if (cwd != null || !recorded || command !== recorded.command || JSON.stringify(args) !== JSON.stringify(recorded.args)) throw new Error("Historical pre-integration command evidence is incomplete or changed");
++      if (command === "git" && ["show", "diff-tree", "cat-file", "merge-base"].includes(args[2] ?? "")) {
++        const actual = await exec(command, args);
++        if (actual.code !== recorded.code || actual.stdout !== recorded.stdout) throw new Error("Historical pre-integration Git objects differ from recorded evidence");
++        return actual;
++      }
++      return { code: recorded.code, stdout: recorded.stdout };
++    };
++    const verified = await observeClosedPrepare(attempt, entries, workflow, repository, replay, true);
++    const { observedAt: _newTime, ...actual } = verified;
++    const { observedAt: _oldTime, ...expected } = proof.observation;
++    if (index !== proof.commands.length || Object.keys(actual).some(key => actual[key as keyof typeof actual] !== expected[key as keyof typeof expected])) throw new Error("Historical pre-integration observations differ from their verified evidence");
++    return proof.observation;
++  }
++}
++
++export async function retainedPreintegrationResults(entries: Fields[], workflow: Fields, repository: string, exec: Exec): Promise<unknown[]> {
++  const results: unknown[] = [];
++  for (const start of entries.filter(entry => entry.phase === "finish" && entry.event === "phase-start")) {
++    const result = entries.find(entry => entry.event === "phase-result" && entry.parent_receipt === start.receipt_id);
++    const completion = result && entries.find(entry => entry.event === "phase-complete" && entry.parent_receipt === result.receipt_id);
++    const attempt = result && completion && closedPrepareFinishes([start, result, completion])?.[0];
++    if (attempt && await retainedObservation(attempt, entries, workflow, repository, exec)) results.push(result!.receipt_id);
++  }
++  return results;
++}
++
++async function observeClosedPrepare(attempt: ClosedPrepareFinish, entries: Fields[], workflow: Fields, repository: string, exec: Exec, historical = false): Promise<PreintegrationObservation> {
++  const { start, result, completion } = attempt;
++  const byId = new Map(entries.map(row => [row.receipt_id, row]));
++  for (const receipt of [start, result, completion]) {
++    validateReceiptContract(receipt);
++    validateReceipt(receipt);
++    const ancestors: Fields[] = [];
++    const seen = new Set([receipt.receipt_id]);
++    let child = receipt;
++    while (child.parent_receipt != null) {
++      const parent = byId.get(child.parent_receipt);
++      if (!parent || seen.has(parent.receipt_id)) throw new Error("Prepare-only recovery requires an intact authorized parent chain");
++      // The workflow inspector owns older repaired envelopes; publication can supply their immutable raw bytes.
++      // Validate this phase's links without reinterpreting unrelated pre-repair source identities.
++      if ((child === receipt || child.receipt_id === result.receipt_id) && receiptParentIssues(child, parent).some(issue => issue.severity === "error")) throw new Error("Prepare-only recovery requires matching authorized phase links");
++      seen.add(parent.receipt_id); ancestors.push(parent); child = parent;
++    }
++    await validatePhaseEvidence(receipt, ancestors, workflow, repository, exec, byId, historical ? new Set([result.receipt_id]) : undefined);
++  }
++  const shutdown = await readPhaseArtifact(completion, "worker_shutdown_ref", workflow);
++  const router = fileURLToPath(new URL("../../../../../agent-core/skills/muxer-subagents/scripts/router.ts", import.meta.url));
++  const live = JSON.parse(await run(exec, router, ["read", String(result.run_id)]));
++  const manifest = live.manifest, resources = live.resources;
++  validateRecord(resources, "muxer-resources", String(result.run_id));
++  const retainedModel = await readPhaseArtifact(result, "worker_model_ref", workflow);
++  const released = Array.isArray(live.modelChecks) ? live.modelChecks.filter((check: Fields) => check.stage === "released") : [];
++  if (released.length !== 1 || !isDeepStrictEqual(released[0], retainedModel) || !isDeepStrictEqual(resources, shutdown)) throw new Error("Canonical released model or shutdown observation differs from retained worker evidence");
++  if (manifest?.runId !== result.run_id || manifest?.operationId !== result.operation_id || manifest?.agent !== result.agent
++    || resources.shutdown !== "confirmed" || !resources.processes?.length || resources.processes.some((row: Fields) => row.state !== "stopped")
++    || !["completed", "failed", "cancelled"].includes(live.signal?.state)
++    || !live.modelChecks?.some((row: Fields) => (row.state as Fields | undefined)?.session === result.session_id)) throw new Error("Prepare-only worker is active or its live identity is unverified");
++  const begin = Math.floor(Date.parse(String(start.created_at)) / 1000) * 1000;
++  const end = Math.ceil(Date.parse(String(shutdown.observedAt)) / 1000) * 1000;
++  if (!Number.isFinite(begin) || !Number.isFinite(end) || end < begin || Date.parse(String(result.created_at)) > end) throw new Error("Prepare-only execution interval is unverified");
++  const baseRef = `refs/heads/${start.base_branch}`;
++  await run(exec, "git", ["-C", repository, "check-ref-format", baseRef]);
++  const remote = typeof start.remote === "string" ? start.remote : "origin";
++  if (!/^[A-Za-z0-9][A-Za-z0-9._-]*$/.test(remote)) throw new Error("Prepare-only remote identity is invalid");
++  const remoteRef = `refs/heads/${start.base_branch}`;
++  const trackingRef = `refs/remotes/${remote}/${start.base_branch}`;
++  const fetchUrls = await run(exec, "git", ["-C", repository, "remote", "get-url", "--all", remote]);
++  const pushUrls = await run(exec, "git", ["-C", repository, "remote", "get-url", "--push", "--all", remote]);
++  if (fetchUrls !== pushUrls || fetchUrls.trim().split("\n").length !== 1) throw new Error("Prepare-only remote destinations differ");
++  const approvalHolders = entries.filter(row => row.preintegration_base_advance_approval_ref != null);
++  let approval: Fields | undefined;
++  const approvalRefs = new Set<unknown>();
++  for (const holder of approvalHolders) {
++    if (approvalRefs.has(holder.preintegration_base_advance_approval_ref)) continue;
++    approvalRefs.add(holder.preintegration_base_advance_approval_ref);
++    const candidate = await readPhaseArtifact(holder, "preintegration_base_advance_approval_ref", workflow);
++    if (!validAdvanceApproval(candidate)) throw new Error(`Invalid pre-integration advance approval: ${validator.errorsText(validAdvanceApproval.errors)}`);
++    if (candidate.finish_start !== start.receipt_id) continue;
++    if (approval || candidate.workflow_id !== start.workflow_id || candidate.run_id !== result.run_id || candidate.operation_id !== result.operation_id
++      || candidate.base_ref !== baseRef || candidate.remote !== remote || candidate.remote_ref !== remoteRef) throw new Error("Base advance approval does not bind this exact finish");
++    approval = candidate;
++  }
++  const base = await refInterval(repository, baseRef, begin, end, exec, approval);
++  const tracking = await refInterval(repository, trackingRef, begin, Date.now(), exec);
++  const observed = (await run(exec, "git", ["-C", repository, "ls-remote", "--heads", remote, remoteRef])).trim().split(/\s+/);
++  if (observed.length !== 2 || observed[1] !== remoteRef || observed[0] !== tracking.before) throw new Error("Remote target changed or its earlier observation is unavailable");
++  if (approval && (approval.base_before !== base.before || approval.remote_before !== observed[0])) throw new Error("Base advance approval differs from independent target observations");
++  for (const tip of [base.current, observed[0]!]) {
++    await run(exec, "git", ["-C", repository, "cat-file", "-e", `${tip}^{commit}`]);
++    const contains = await exec("git", ["-C", repository, "merge-base", "--is-ancestor", String(start.source_commit), tip]);
++    if (contains.code !== 1) throw new Error("Source integration is present or its absence cannot be verified");
++  }
++  await run(exec, "git", ["-C", repository, "merge-base", "--is-ancestor", base.atEnd, base.current]);
++  // Reflogs cover start through independently confirmed shutdown, including interactive time after delivery.
++  // Only exact separately approved commits can explain ref movement inside that interval.
++  return {
++    start: String(start.receipt_id), result: String(result.receipt_id), completion: String(completion.receipt_id),
++    runId: String(result.run_id), operationId: String(result.operation_id), shutdownRef: String(completion.worker_shutdown_ref), observedAt: new Date().toISOString(),
++    baseRef, baseAtStart: base.before, baseAtShutdown: base.atEnd, baseCurrent: base.current,
++    remote, remoteRef, remoteBefore: tracking.before, remoteCurrent: observed[0]!,
++  };
++}
++
++async function refInterval(repository: string, ref: string, begin: number, end: number, exec: Exec, approval?: Fields): Promise<{ before: string; atEnd: string; current: string }> {
++  const text = await run(exec, "git", ["-C", repository, "reflog", "show", "--date=iso-strict", "--format=%H %gD", `--since=${new Date(begin - 86400000).toISOString()}`, ref]);
++  // Include one older entry even if the last change was more than a day before execution.
++  const anchor = await run(exec, "git", ["-C", repository, "reflog", "show", "-1", "--date=iso-strict", "--format=%H %gD", `--until=${new Date(begin).toISOString()}`, ref]);
++  const rows = [...new Set((text + "\n" + anchor).trim().split("\n").filter(Boolean))].map(line => {
++    const match = /^([a-f0-9]{40}|[a-f0-9]{64}) .+@\{([^}]+)\}$/.exec(line);
++    if (!match || !Number.isFinite(Date.parse(match[2]!))) throw new Error("Target reflog cannot establish an execution interval");
++    return { commit: match[1]!, time: Date.parse(match[2]!) };
++  });
++  const prior = rows.find(row => row.time < begin);
++  if (!prior) throw new Error("The earlier target reflog is unavailable");
++  const advances = rows.filter(row => row.time >= begin && row.time <= end).reverse();
++  const allowed = approval?.allowed_advances as { commit: string; tree: string; parents: string[]; paths: string[] }[] | undefined;
++  if (advances.length !== (allowed?.length ?? 0)) throw new Error("Target changed during execution without exact independent base-advance approval");
++  let atEnd = prior.commit;
++  for (let index = 0; index < advances.length; index++) {
++    const actual = advances[index]!, expected = allowed![index]!;
++    if (actual.commit !== expected.commit || expected.parents.length !== 1 || expected.parents[0] !== atEnd) throw new Error("An intermediate base advance is unknown or rewrites history");
++    const identity = (await run(exec, "git", ["-C", repository, "show", "-s", "--format=%T%n%P", actual.commit])).trim().split("\n");
++    const paths = (await run(exec, "git", ["-C", repository, "diff-tree", "--no-commit-id", "--name-only", "-r", "-z", actual.commit])).split("\0").filter(Boolean).sort();
++    if (identity[0] !== expected.tree || identity[1] !== expected.parents.join(" ")
++      || JSON.stringify(paths) !== JSON.stringify([...expected.paths].sort())) throw new Error("The approved base commit tree, parents or paths differ from Git");
++    atEnd = actual.commit;
++  }
++  const current = (await run(exec, "git", ["-C", repository, "rev-parse", "--verify", `${ref}^{commit}`])).trim();
++  if (!hash.test(current)) throw new Error("Target ref is unavailable");
++  return { before: prior.commit, atEnd, current };
++}
++async function run(exec: Exec, command: string, args: string[]): Promise<string> {
++  const value = await exec(command, args);
++  if (value.code !== 0) throw new Error(`Pre-integration observation failed: ${command} (exit ${value.code}): ${value.stdout}`);
++  return value.stdout;
++}
+diff --git a/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/recovery.test.ts b/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/recovery.test.ts
+index 06b0beab..08ac968d 100644
+--- a/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/recovery.test.ts
++++ b/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/recovery.test.ts
+@@ -415,9 +415,19 @@ test("successful optional fix always returns to fresh review", () => {
+ 
+ function approvedResolution(): TicketWorkflow {
+   const state = reviewed("SUCCESS");
+-  const start = receipt("finish", { id: "finish-start", parentReceipt: state.receipts[0]!.id, status: "started", fields: { schemaVersion: "worktree-receipt/v4", event: "phase-start" } });
++  const start = receipt("finish", {
++    id: "finish-start", parentReceipt: state.receipts[0]!.id, status: "started", fields: {
++      schemaVersion: "worktree-receipt/v4", event: "phase-start", authorized_operation_id: "operation",
++      integration_resolution_authorization: "Prepare a separate candidate only.", launch_policy_ref: "policy.json",
++    }
++  });
+   const outcome = { schemaVersion: "worktree-receipt/v4", failure_step: "prepare", merged_commit: null, pushed: false, ticket_completed: false, worktree_removed: false, workspace_closed: false };
+-  const result = receipt("finish", { id: "finish-result", parentReceipt: start.id, status: "blocked", fields: { ...outcome, event: "phase-result" } });
++  const result = receipt("finish", {
++    id: "finish-result", parentReceipt: start.id, status: "blocked", fields: {
++      ...outcome, event: "phase-result", delegation_contract: "worktree-delegated-phase/v1", run_id: "run", operation_id: "operation",
++      session_id: "worker", launch_policy_ref: "policy.json", worker_model_ref: "model.json",
++    }
++  });
+   const completion = receipt("finish", { id: "finish-complete", parentReceipt: result.id, status: "blocked", fields: { ...outcome, event: "phase-complete", worker_shutdown_ref: "shutdown.json" } });
+   const approval = receipt("finish", {
+     id: "resolution-approval", parentReceipt: completion.id, status: "approved", fields: {
+@@ -425,7 +435,17 @@ function approvedResolution(): TicketWorkflow {
+       source_candidate: { worktree: "/work/resolved", branch: "resolve/T-1", base_branch: "main", commit: "c".repeat(40), tree: "d".repeat(40) },
+     }
+   });
++  for (const row of [start, result, completion]) Object.assign(row.fields, {
++    receipt_id: row.id, parent_receipt: row.parentReceipt, phase: row.phase, status: row.status,
++    source_commit: row.sourceCommit, source_tree: row.sourceTree, source_branch: row.sourceBranch, base_branch: row.baseBranch,
++  });
+   state.receipts.unshift(approval, completion, result, start);
++  state.inspection!.finishState = "preintegration";
++  state.inspection!.preintegration = [{
++    start: start.id, result: result.id, completion: completion.id, runId: "run", operationId: "operation", shutdownRef: "shutdown.json",
++    observedAt: "2026-10-01T00:00:05Z", baseRef: "refs/heads/main", baseAtStart: commit, baseAtShutdown: commit, baseCurrent: commit,
++    remote: "origin", remoteRef: "refs/heads/main", remoteBefore: commit, remoteCurrent: commit,
++  }];
+   return state;
+ }
+ 
+@@ -450,6 +470,12 @@ test("approved resolution preserves prerequisite, history and completed-ticket g
+ 
+ test.each([
+   ["missing result", (state: TicketWorkflow) => { state.receipts.splice(2, 1); }],
++  ["missing delegated start", (state: TicketWorkflow) => { state.receipts.splice(3, 1); }],
++  ["nondelegated result", (state: TicketWorkflow) => { delete state.receipts[2]!.fields.delegation_contract; }],
++  ["unconfirmed observation", (state: TicketWorkflow) => { delete state.inspection!.preintegration; }],
++  ["wrong observed run", (state: TicketWorkflow) => { state.inspection!.preintegration![0]!.runId = "other"; }],
++  ["explicit uncertainty", (state: TicketWorkflow) => { state.inspection!.finishState = "integration_uncertain"; }],
++  ["wrong operation", (state: TicketWorkflow) => { state.receipts[2]!.fields.operation_id = "other"; }],
+   ["missing completion", (state: TicketWorkflow) => { state.receipts.splice(1, 1); }],
+   ["missing shutdown", (state: TicketWorkflow) => { delete state.receipts[1]!.fields.worker_shutdown_ref; }],
+   ["unknown publication", (state: TicketWorkflow) => { delete state.receipts[2]!.fields.pushed; }],
+@@ -482,6 +508,13 @@ test("validated candidate transition retires only the closed pre-integration fin
+   expect(recoveryDecision(ticket, snapshot, state)).toMatchObject({ action: "review", mode: "reconcile" });
+   state.receipts.unshift(receipt("review", { ...result, id: "resolution-review-complete", parentReceipt: result.id, verdict: undefined, fields: { event: "phase-complete" } }));
+   expect(recoveryDecision(ticket, snapshot, state)).toMatchObject({ action: "finish", mode: "begin" });
++  // A new finish epoch remains authoritative even when the previous one was independently closed.
++  const current = state.receipts[0]!;
++  state.receipts.unshift(receipt("finish", { id: "new-finish-start", parentReceipt: current.id, status: "started", fields: { event: "phase-start" } }));
++  state.inspection!.finishState = "integration_uncertain";
++  expect(recoveryDecision(ticket, snapshot, state)).toMatchObject({ action: "finish", mode: "reconcile" });
++  state.receipts.shift();
++  state.inspection!.finishState = "preintegration";
+   start.fields.source_transition = "unrelated";
+   expect(recoveryDecision(ticket, snapshot, state)).toMatchObject({ action: "finish", mode: "reconcile" });
+ });
+diff --git a/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/recovery.ts b/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/recovery.ts
+index 33c0a73c..cd9800de 100644
+--- a/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/recovery.ts
++++ b/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/recovery.ts
+@@ -1,6 +1,7 @@
+ // Shared decisions for read-only inspection and the explorer. Execution must inspect again.
+ import { isSquashRecoveryApproval } from "./squash-recovery";
+ import { hasOptionalFindings, priorFixSelection } from "./fix-findings";
++import { closedPrepareFinishes, type PreintegrationObservation } from "./preintegration";
+ export type WorktreeAction = "start" | "review" | "fix" | "finish" | "submit";
+ export type RecoveryMode = "begin" | "reconcile" | "retry" | "takeover" | "observe" | "blocked" | "complete";
+ export interface RecoveryDecision {
+@@ -28,7 +29,8 @@ export interface WorkflowInspection {
+   finishError?: string;
+   submission?: { remoteCommit?: string; pullRequests?: string[]; verified?: boolean; merged?: boolean; error?: string };
+   worker?: { runId: string; sessionId?: string; state: "active" | "inactive" | "unknown"; error?: string };
+-  finishState?: "pending_pr" | "integration_uncertain" | "integrated" | "published" | "cleanup_pending" | "finished";
++  finishState?: "preintegration" | "pending_pr" | "integration_uncertain" | "integrated" | "published" | "cleanup_pending" | "finished";
++  preintegration?: PreintegrationObservation[];
+ }
+ interface Ticket {
+   id: string; ref: string; status: string; blockedBy: string[]; documentType?: string;
+@@ -49,9 +51,9 @@ export function recoveryDecision(ticket: Ticket, snapshot: { tickets: Ticket[] }
+   const history = chronologicalReceipts(workflow.receipts).reverse().map(receipt => ({ ...receipt, phase: receiptPhase(receipt), event: receiptEvent(receipt) }));
+   const squashBoundary = history.findIndex(receipt => isSquashRecoveryApproval(receipt.fields));
+   const squashApproval = squashBoundary < 0 ? undefined : history[squashBoundary];
+-  const resolution = inspection?.historyValid === true && !inspection.finishIntegrated && !inspection.finishVerified && !inspection.submission?.merged
+-    && !["pending_pr", "integrated", "published", "cleanup_pending", "finished"].includes(inspection.finishState ?? "")
+-    ? approvedPreintegrationResolution(history) : undefined;
++  const resolution = inspection?.historyValid === true && inspection.finishState === "preintegration"
++    && !inspection.finishIntegrated && !inspection.finishVerified && !inspection.submission?.merged
++    ? approvedPreintegrationResolution(history, inspection.preintegration ?? []) : undefined;
+   const resolutionBoundary = resolution?.transitionIndex ?? -1;
+   const boundary = squashBoundary < 0 ? resolutionBoundary : resolutionBoundary < 0 ? squashBoundary : Math.min(squashBoundary, resolutionBoundary);
+   const receipts = boundary < 0 ? history : history.slice(0, boundary + (boundary === resolutionBoundary ? 1 : 0));
+@@ -163,12 +165,12 @@ export function isUnstarted(ticket: { status: string }): boolean {
+   return ["open", "todo", "to do", "new", "backlog", "queued", "unclaimed", "ready"].includes(ticket.status.trim().toLowerCase());
+ }
+ 
+-function approvedPreintegrationResolution(history: (Receipt & { event?: string })[]): { approval: Receipt; transitionIndex: number } | undefined {
++function approvedPreintegrationResolution(history: (Receipt & { event?: string })[], observations: PreintegrationObservation[]): { approval: Receipt; transitionIndex: number } | undefined {
+   const approvalIndex = history.findIndex(receipt => receipt.event === "operator-approval" && receipt.fields.source_candidate != null);
+   if (approvalIndex < 0) return;
+   const approval = history[approvalIndex]!;
+   const candidate = approval.fields.source_candidate;
+-  if (approval.status !== "approved" || typeof approval.fields.authorization !== "string" || !approval.fields.authorization
++  if (approval.status !== "approved" || typeof approval.fields.authorization !== "string" || !approval.fields.authorization.trim()
+     || !candidate || typeof candidate !== "object" || Array.isArray(candidate)) return;
+   const target = candidate as Record<string, unknown>;
+   if (["worktree", "branch", "base_branch", "commit", "tree"].some(key => typeof target[key] !== "string" || !target[key])
+@@ -177,24 +179,17 @@ function approvedPreintegrationResolution(history: (Receipt & { event?: string }
+     || !/^(?:[a-f0-9]{40}|[a-f0-9]{64})$/.test(String(target.tree))) return;
+   const previous = history.slice(approvalIndex + 1);
+   const finishes = previous.filter(receipt => receipt.phase === "finish" && receipt.event !== "operator-approval");
+-  if (!finishes.length) return;
+-  for (const receipt of finishes) {
+-    if (receipt.fields.schemaVersion !== "worktree-receipt/v4" || receipt.fields.checkpoint != null) return;
+-    if (receipt.event === "phase-start") {
+-      const result = finishes.find(item => item.event === "phase-result" && item.parentReceipt === receipt.id);
+-      if (!result || !finishes.some(item => item.event === "phase-complete" && item.parentReceipt === result.id)) return;
+-    } else {
+-      if (!["phase-result", "phase-complete"].includes(receipt.event ?? "") || !["blocked", "failed"].includes(receipt.status)
+-        || receipt.fields.failure_step !== "prepare" || receipt.fields.merged_commit !== null
+-        || ["pushed", "ticket_completed", "worktree_removed", "workspace_closed"].some(key => receipt.fields[key] !== false)) return;
+-      if (receipt.event === "phase-complete" && (typeof receipt.fields.worker_shutdown_ref !== "string" || !receipt.fields.worker_shutdown_ref)) return;
+-    }
+-  }
++  const attempts = closedPrepareFinishes(finishes.map(receipt => receipt.fields));
++  if (!attempts || attempts.some(({ start, result, completion }) => !observations.some(observation =>
++    observation.start === start.receipt_id && observation.result === result.receipt_id && observation.completion === completion.receipt_id
++    && observation.runId === result.run_id && observation.operationId === result.operation_id && observation.shutdownRef === completion.worker_shutdown_ref))) return;
+   const transitionIndex = history.findIndex((receipt, index) => index < approvalIndex && receipt.phase === "review" && receipt.event === "phase-start"
+     && receipt.parentReceipt === approval.id && receipt.fields.source_transition === approval.id
+     && receipt.sourceCommit === target.commit && receipt.sourceTree === target.tree
+     && receipt.sourceBranch === target.branch && receipt.baseBranch === target.base_branch
+     && receipt.fields.worktree === target.worktree);
++  // A later review/fix can advance source only after this exact approved transition.
++  if (transitionIndex < 0 && approvalIndex !== 0) return;
+   return { approval, transitionIndex };
+ }
+ 

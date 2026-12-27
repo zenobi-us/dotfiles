@@ -1,0 +1,187 @@
+{
+  "workflow_id": "worktree-receipt-recovery-05-worktree",
+  "fix_start": "fix-start-0039",
+  "selected_finding_ids": [
+    "BASE-1",
+    "BASE-2"
+  ],
+  "resolved_finding_ids": [
+    "BASE-1",
+    "BASE-2"
+  ],
+  "unresolved_finding_ids": [],
+  "unselected_finding_ids": [
+    "STD-3"
+  ],
+  "source": {
+    "source_commit": "6b5e372c31d5ac1353aa0a7931e3877a3ea08161",
+    "source_tree": "cf47e14146a0f5d2cba1d8b34be8ba00544d8116",
+    "parent": "ba849f5eff139e75aa5344c4098832c30de9a03e",
+    "prior_fix_commit": "ba849f5eff139e75aa5344c4098832c30de9a03e",
+    "changed_files": [
+      "mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json",
+      "mise/conf.d/devtools-agent/bundles/developer/.claude-plugin/plugin.json",
+      "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/contracts.json",
+      "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/contracts.md",
+      "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/contracts/preintegration-base-advance-approval-v1.json",
+      "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/contracts/preintegration-observation-v1.json",
+      "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/inspect.test.ts",
+      "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/inspection.ts",
+      "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/phase-evidence.ts",
+      "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/preintegration.ts",
+      "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/receipt-diagnostics.test.ts",
+      "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/receipt-diagnostics.ts",
+      "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/recovery.test.ts",
+      "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/recovery.ts",
+      "tracker/tickets/worktree-legacy-finish-attempts.md"
+    ]
+  },
+  "base": {
+    "source_commit": "f9565edee81307622072a3f97872448860821b54",
+    "source_tree": "14d653716e7c6384383b80a0e2b30458302d17ef",
+    "commits": [
+      {
+        "source_commit": "38b75a59044bf188c3e7ad0cb492868d8e60fd78",
+        "source_tree": "b357b5522c9ac9004320cf950a9d83735e2bc96b",
+        "parent": "f9dd4c8cee3c0a3dec3d33f8df0cbcea8aa19a33",
+        "paths": [
+          "mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json",
+          "mise/conf.d/devtools-agent/bundles/developer/.claude-plugin/plugin.json",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/contracts.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/contracts/preintegration-base-advance-approval-v1.json",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/inspect.test.ts",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/inspection.ts",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/preintegration.ts",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/recovery.test.ts",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/recovery.ts"
+        ]
+      },
+      {
+        "source_commit": "d3fa49de73391b907cf78491b2c2b0788ba47966",
+        "source_tree": "6164d10930e84b0163877cb29b1f310e555d57ff",
+        "parent": "38b75a59044bf188c3e7ad0cb492868d8e60fd78",
+        "paths": [
+          "mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json",
+          "mise/conf.d/devtools-agent/bundles/developer/.claude-plugin/plugin.json",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/contracts.json",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/contracts.md",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/contracts/preintegration-observation-v1.json",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/inspect.test.ts",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/phase-evidence.ts",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/preintegration.ts"
+        ]
+      },
+      {
+        "source_commit": "f9565edee81307622072a3f97872448860821b54",
+        "source_tree": "14d653716e7c6384383b80a0e2b30458302d17ef",
+        "parent": "d3fa49de73391b907cf78491b2c2b0788ba47966",
+        "paths": [
+          "mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json",
+          "mise/conf.d/devtools-agent/bundles/developer/.claude-plugin/plugin.json",
+          "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/preintegration.ts"
+        ]
+      }
+    ]
+  },
+  "checks": [
+    {
+      "name": "source consumer tests",
+      "passed": 226,
+      "failed": 0,
+      "assertions": 1782,
+      "ref": "fix-0039-source-checks-v2.log",
+      "metadata_note": "Behavior checked after the phase-boundary correction; final metadata-only sync checked separately."
+    },
+    {
+      "name": "base lifecycle tests",
+      "passed": 83,
+      "failed": 0,
+      "assertions": 282,
+      "ref": "fix-0039-base-checks-v2.log"
+    },
+    {
+      "name": "base inspector cases",
+      "passed": 39,
+      "failed": 0,
+      "assertions": 188,
+      "ref": "fix-0039-base-inspector-checks-v2.log"
+    },
+    {
+      "name": "source publication cases",
+      "passed": 24,
+      "failed": 0,
+      "assertions": 1425,
+      "ref": "fix-0039-source-publication-checks-v2.log"
+    },
+    {
+      "name": "base publication cases",
+      "passed": 24,
+      "failed": 0,
+      "assertions": 1425,
+      "ref": "fix-0039-base-publication-checks-v2.log"
+    },
+    {
+      "name": "source final metadata gate",
+      "passed": 61,
+      "failed": 0,
+      "assertions": 129,
+      "ref": "fix-0039-post-metadata-gate-checks-v2.log"
+    },
+    {
+      "name": "base final metadata gate",
+      "passed": 61,
+      "failed": 0,
+      "assertions": 129,
+      "ref": "fix-0039-base-post-metadata-gate-checks-v2.log"
+    }
+  ],
+  "compatibility": {
+    "source_commit": "6b5e372c31d5ac1353aa0a7931e3877a3ea08161",
+    "source_tree": "cf47e14146a0f5d2cba1d8b34be8ba00544d8116",
+    "source_parent": "ba849f5eff139e75aa5344c4098832c30de9a03e",
+    "base_commit": "f9565edee81307622072a3f97872448860821b54",
+    "base_tree": "14d653716e7c6384383b80a0e2b30458302d17ef",
+    "base_parent": "d3fa49de73391b907cf78491b2c2b0788ba47966",
+    "complete_tree_difference": [
+      "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/playbooks/start.md",
+      "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/receipts.md",
+      "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/inspection.ts",
+      "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/path-repair.ts",
+      "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/recovery.ts",
+      "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/repair.ts",
+      "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/source-recovery.test.ts",
+      "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/source-recovery.ts"
+    ],
+    "every_other_base_blob_matches": true,
+    "original_36b_ancestry_exit": 0,
+    "merge_tree": {
+      "code": 1,
+      "stdout": "eb2aff95f6df02f6182aef59adb4082d78296894\nmise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/playbooks/start.md\nmise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/receipts.md\nmise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/path-repair.ts\nmise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/recovery.ts\nmise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/repair.ts\n\nAuto-merging mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/playbooks/start.md\nCONFLICT (content): Merge conflict in mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/playbooks/start.md\nAuto-merging mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/receipts.md\nCONFLICT (content): Merge conflict in mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/receipts.md\nAuto-merging mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/inspection.ts\nAuto-merging mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/path-repair.ts\nCONFLICT (content): Merge conflict in mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/path-repair.ts\nAuto-merging mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/recovery.ts\nCONFLICT (content): Merge conflict in mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/recovery.ts\nAuto-merging mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/repair.ts\nCONFLICT (content): Merge conflict in mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/repair.ts\n",
+      "stderr": ""
+    },
+    "integration_performed": false
+  },
+  "boundary_correction": {
+    "raw_child": "source-recovery-0004",
+    "raw_parent": "start-complete-0003",
+    "raw_issue": "invalid_source_transition",
+    "scope": "Strict canonical finish start/result/completion links remain checked. The owning inspector validates older effective append-only repaired envelopes; publication passes immutable raw ancestors."
+  },
+  "canonical_evidence": [
+    "fix-0039-preintegration-observation.json",
+    "preintegration-base-advance-approval-0039.json",
+    "fix-0039-positive-repro-v2.json"
+  ],
+  "local_review": {
+    "status": "stale and informational; not final source acceptance",
+    "ref": "fix-0039-local-review.json",
+    "earlier_spec_findings_corrected": true
+  },
+  "limits": [
+    "Latest independent review remains FAILURE on 724f26fd90f3527337ea3085be5c934ea8850403; fresh exact-source review is mandatory.",
+    "Five real merge-tree ancestry conflicts remain; no merge, push or source cleanup occurred.",
+    "No claim that this worker has stopped; parent owns closure and acceptance."
+  ],
+  "unrelated_failure": "records.test.ts:281 retained unchanged; no broad typecheck claimed"
+}

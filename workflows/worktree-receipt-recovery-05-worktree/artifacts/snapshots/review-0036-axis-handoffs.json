@@ -1,0 +1,614 @@
+{
+  "reserved_slots": 2,
+  "limits": {
+    "maxSubagentsPerSession": 5,
+    "maxDepth": 2,
+    "currentDepth": 1
+  },
+  "selection": {
+    "requested": "inherit",
+    "source": "caller",
+    "caller": {
+      "agent": "omp",
+      "version": "19.7.0",
+      "session": "01a2b641-171d-70dd-98bf-679eac36b03c",
+      "instance": "75c2a80d-15f1-458a-83a4-01b382613219"
+    },
+    "native": {
+      "model": "gpt-6.1-sol",
+      "provider": "openai-codex"
+    },
+    "expected": {
+      "provider": "openai-codex",
+      "model": "gpt-6.1-sol"
+    },
+    "workerVersion": "19.7.0"
+  },
+  "acceptance_models": [
+    {
+      "axis": "standards",
+      "released": {
+        "schemaVersion": "muxer-model-check/v1",
+        "runId": "681e202d-56a8-4fd4-a81b-36108d562d86",
+        "stage": "released",
+        "status": "accepted",
+        "state": {
+          "agent": "omp",
+          "version": "19.7.0",
+          "session": "01a2b643-d017-701e-ba6f-c175f96a1751",
+          "instance": "ef519269-edc0-4ffc-98bd-4dd965d0ed3e",
+          "schemaVersion": "agent-model-state/v1",
+          "observed": {
+            "provider": "openai-codex",
+            "model": "gpt-6.1-sol"
+          },
+          "revision": 1,
+          "capturedAt": 1798354228527,
+          "channel": "live-extension"
+        }
+      },
+      "live": {
+        "state": {
+          "agent": "omp",
+          "version": "19.7.0",
+          "session": "01a2b643-d017-701e-ba6f-c175f96a1751",
+          "instance": "ef519269-edc0-4ffc-98bd-4dd965d0ed3e",
+          "schemaVersion": "agent-model-state/v1",
+          "observed": {
+            "provider": "openai-codex",
+            "model": "gpt-6.1-sol"
+          },
+          "revision": 1,
+          "capturedAt": 1798354631229,
+          "channel": "live-extension"
+        }
+      },
+      "source_bound": true
+    },
+    {
+      "axis": "spec",
+      "released": {
+        "schemaVersion": "muxer-model-check/v1",
+        "runId": "e64bf952-bd58-4b5b-8485-a2b6c9569873",
+        "stage": "released",
+        "status": "accepted",
+        "state": {
+          "agent": "omp",
+          "version": "19.7.0",
+          "session": "01a2b643-d010-756a-a690-732ab2ce0c00",
+          "instance": "c52c59fa-3d77-4c9d-8251-68cfe223d1d1",
+          "schemaVersion": "agent-model-state/v1",
+          "observed": {
+            "provider": "openai-codex",
+            "model": "gpt-6.1-sol"
+          },
+          "revision": 1,
+          "capturedAt": 1798354228515,
+          "channel": "live-extension"
+        }
+      },
+      "live": {
+        "state": {
+          "agent": "omp",
+          "version": "19.7.0",
+          "session": "01a2b643-d010-756a-a690-732ab2ce0c00",
+          "instance": "c52c59fa-3d77-4c9d-8251-68cfe223d1d1",
+          "schemaVersion": "agent-model-state/v1",
+          "observed": {
+            "provider": "openai-codex",
+            "model": "gpt-6.1-sol"
+          },
+          "revision": 1,
+          "capturedAt": 1798354631231,
+          "channel": "live-extension"
+        }
+      },
+      "source_bound": true
+    }
+  ],
+  "axes": [
+    {
+      "axis": "standards",
+      "spawn": {
+        "schemaVersion": "muxer-spawn/v2",
+        "runId": "681e202d-56a8-4fd4-a81b-36108d562d86",
+        "target": "18674517803010",
+        "parentRunId": "f724b5aa-1803-4324-abde-541575106609",
+        "operationId": "681e202d-56a8-4fd4-a81b-36108d562d86",
+        "contextFile": "/var/home/zenobius/.local/state/result-delivery/runs/681e202d-56a8-4fd4-a81b-36108d562d86/context.json",
+        "deliveryContext": {
+          "schemaVersion": "result-delivery/v2",
+          "kind": "context",
+          "audience": "agent",
+          "mode": "artifact-reference",
+          "runId": "681e202d-56a8-4fd4-a81b-36108d562d86",
+          "operationId": "681e202d-56a8-4fd4-a81b-36108d562d86",
+          "target": {
+            "path": "/var/home/zenobius/.local/state/result-delivery/runs/681e202d-56a8-4fd4-a81b-36108d562d86/result.json",
+            "ref": "file:///var/home/zenobius/.local/state/result-delivery/runs/681e202d-56a8-4fd4-a81b-36108d562d86/result.json",
+            "schema": "code-review-axis/v1"
+          }
+        },
+        "resultTarget": {
+          "path": "/var/home/zenobius/.local/state/result-delivery/runs/681e202d-56a8-4fd4-a81b-36108d562d86/result.json",
+          "ref": "file:///var/home/zenobius/.local/state/result-delivery/runs/681e202d-56a8-4fd4-a81b-36108d562d86/result.json",
+          "schema": "code-review-axis/v1"
+        },
+        "selectionEvidence": "/home/zenobius/.local/state/muxer-subagents/runs/681e202d-56a8-4fd4-a81b-36108d562d86/selection.json",
+        "muxer": "tern",
+        "agent": "omp",
+        "depth": 2
+      },
+      "completion": {
+        "schemaVersion": "muxer-wait/v2",
+        "signal": {
+          "schemaVersion": "muxer-completion/v2",
+          "runId": "681e202d-56a8-4fd4-a81b-36108d562d86",
+          "sequence": 2,
+          "state": "completed",
+          "source": "agent",
+          "timestamp": "2026-12-27T06:54:23.657Z",
+          "detail": "Agent turn ended after typed result delivery. Domain outcome and process shutdown require separate validation."
+        },
+        "resources": {
+          "schemaVersion": "muxer-resources/v2",
+          "runId": "681e202d-56a8-4fd4-a81b-36108d562d86",
+          "observedAt": "2026-12-27T06:54:23.807Z",
+          "processes": [
+            {
+              "pid": 2451461,
+              "bootId": "b08edc0f-9f7f-47dd-94ce-9dae37859a4a",
+              "startTicks": "13166217",
+              "command": "bun",
+              "cwd": "/tmp/finish-0032-resolution-candidate",
+              "state": "running"
+            },
+            {
+              "pid": 2451741,
+              "bootId": "b08edc0f-9f7f-47dd-94ce-9dae37859a4a",
+              "startTicks": "13166335",
+              "command": "omp",
+              "cwd": "/tmp/finish-0032-resolution-candidate",
+              "state": "running"
+            },
+            {
+              "pid": 2460817,
+              "bootId": "b08edc0f-9f7f-47dd-94ce-9dae37859a4a",
+              "startTicks": "13173456",
+              "command": "node",
+              "cwd": "/tmp/finish-0032-resolution-candidate",
+              "state": "running"
+            },
+            {
+              "pid": 2460833,
+              "bootId": "b08edc0f-9f7f-47dd-94ce-9dae37859a4a",
+              "startTicks": "13173465",
+              "command": "node",
+              "cwd": "/tmp/finish-0032-resolution-candidate",
+              "state": "running"
+            },
+            {
+              "pid": 2460834,
+              "bootId": "b08edc0f-9f7f-47dd-94ce-9dae37859a4a",
+              "startTicks": "13173465",
+              "command": "node",
+              "cwd": "/tmp/finish-0032-resolution-candidate",
+              "state": "running"
+            },
+            {
+              "pid": 2460952,
+              "bootId": "b08edc0f-9f7f-47dd-94ce-9dae37859a4a",
+              "startTicks": "13173487",
+              "command": "node",
+              "cwd": "/tmp/finish-0032-resolution-candidate",
+              "state": "running"
+            }
+          ],
+          "shutdown": "pending"
+        }
+      },
+      "acknowledgement": {
+        "schemaVersion": "result-delivery/v2",
+        "kind": "acknowledgement",
+        "runId": "681e202d-56a8-4fd4-a81b-36108d562d86",
+        "operationId": "681e202d-56a8-4fd4-a81b-36108d562d86",
+        "sha256": "d00d2c8be8063df206937f8ec16c10d5b088b2104b9fbf86d1513bf867b5a1c3",
+        "ref": "file:///var/home/zenobius/.local/state/result-delivery/runs/681e202d-56a8-4fd4-a81b-36108d562d86/result.json",
+        "resultSchema": "code-review-axis/v1"
+      },
+      "resources_before": {
+        "schemaVersion": "muxer-resources/v2",
+        "runId": "681e202d-56a8-4fd4-a81b-36108d562d86",
+        "observedAt": "2026-12-27T06:57:26.603Z",
+        "processes": [
+          {
+            "pid": 2451461,
+            "bootId": "b08edc0f-9f7f-47dd-94ce-9dae37859a4a",
+            "startTicks": "13166217",
+            "command": "bun",
+            "cwd": "/tmp/finish-0032-resolution-candidate",
+            "state": "running"
+          },
+          {
+            "pid": 2451741,
+            "bootId": "b08edc0f-9f7f-47dd-94ce-9dae37859a4a",
+            "startTicks": "13166335",
+            "command": "omp",
+            "cwd": "/tmp/finish-0032-resolution-candidate",
+            "state": "running"
+          },
+          {
+            "pid": 2460817,
+            "bootId": "b08edc0f-9f7f-47dd-94ce-9dae37859a4a",
+            "startTicks": "13173456",
+            "command": "node",
+            "cwd": "/tmp/finish-0032-resolution-candidate",
+            "state": "running"
+          },
+          {
+            "pid": 2460833,
+            "bootId": "b08edc0f-9f7f-47dd-94ce-9dae37859a4a",
+            "startTicks": "13173465",
+            "command": "node",
+            "cwd": "/tmp/finish-0032-resolution-candidate",
+            "state": "running"
+          },
+          {
+            "pid": 2460834,
+            "bootId": "b08edc0f-9f7f-47dd-94ce-9dae37859a4a",
+            "startTicks": "13173465",
+            "command": "node",
+            "cwd": "/tmp/finish-0032-resolution-candidate",
+            "state": "running"
+          },
+          {
+            "pid": 2460952,
+            "bootId": "b08edc0f-9f7f-47dd-94ce-9dae37859a4a",
+            "startTicks": "13173487",
+            "command": "node",
+            "cwd": "/tmp/finish-0032-resolution-candidate",
+            "state": "running"
+          }
+        ],
+        "shutdown": "pending"
+      },
+      "resources_after": {
+        "schemaVersion": "muxer-resources/v2",
+        "runId": "681e202d-56a8-4fd4-a81b-36108d562d86",
+        "observedAt": "2026-12-27T10:04:43.057Z",
+        "processes": [
+          {
+            "pid": 2451461,
+            "bootId": "b08edc0f-9f7f-47dd-94ce-9dae37859a4a",
+            "startTicks": "13166217",
+            "command": "bun",
+            "parentPid": 20401,
+            "cwd": "/tmp/finish-0032-resolution-candidate",
+            "state": "stopped"
+          },
+          {
+            "pid": 2451741,
+            "bootId": "b08edc0f-9f7f-47dd-94ce-9dae37859a4a",
+            "startTicks": "13166335",
+            "command": "omp",
+            "parentPid": 2451461,
+            "cwd": "/tmp/finish-0032-resolution-candidate",
+            "state": "stopped"
+          },
+          {
+            "pid": 2460817,
+            "bootId": "b08edc0f-9f7f-47dd-94ce-9dae37859a4a",
+            "startTicks": "13173456",
+            "command": "node",
+            "parentPid": 23389,
+            "cwd": "/tmp/finish-0032-resolution-candidate",
+            "state": "stopped"
+          },
+          {
+            "pid": 2460833,
+            "bootId": "b08edc0f-9f7f-47dd-94ce-9dae37859a4a",
+            "startTicks": "13173465",
+            "command": "node",
+            "parentPid": 2460817,
+            "cwd": "/tmp/finish-0032-resolution-candidate",
+            "state": "stopped"
+          },
+          {
+            "pid": 2460834,
+            "bootId": "b08edc0f-9f7f-47dd-94ce-9dae37859a4a",
+            "startTicks": "13173465",
+            "command": "node",
+            "parentPid": 2460817,
+            "cwd": "/tmp/finish-0032-resolution-candidate",
+            "state": "stopped"
+          },
+          {
+            "pid": 2460952,
+            "bootId": "b08edc0f-9f7f-47dd-94ce-9dae37859a4a",
+            "startTicks": "13173487",
+            "command": "node",
+            "parentPid": 2460834,
+            "cwd": "/tmp/finish-0032-resolution-candidate",
+            "state": "stopped"
+          }
+        ],
+        "shutdown": "confirmed"
+      }
+    },
+    {
+      "axis": "spec",
+      "spawn": {
+        "schemaVersion": "muxer-spawn/v2",
+        "runId": "e64bf952-bd58-4b5b-8485-a2b6c9569873",
+        "target": "18678812770306",
+        "parentRunId": "f724b5aa-1803-4324-abde-541575106609",
+        "operationId": "e64bf952-bd58-4b5b-8485-a2b6c9569873",
+        "contextFile": "/var/home/zenobius/.local/state/result-delivery/runs/e64bf952-bd58-4b5b-8485-a2b6c9569873/context.json",
+        "deliveryContext": {
+          "schemaVersion": "result-delivery/v2",
+          "kind": "context",
+          "audience": "agent",
+          "mode": "artifact-reference",
+          "runId": "e64bf952-bd58-4b5b-8485-a2b6c9569873",
+          "operationId": "e64bf952-bd58-4b5b-8485-a2b6c9569873",
+          "target": {
+            "path": "/var/home/zenobius/.local/state/result-delivery/runs/e64bf952-bd58-4b5b-8485-a2b6c9569873/result.json",
+            "ref": "file:///var/home/zenobius/.local/state/result-delivery/runs/e64bf952-bd58-4b5b-8485-a2b6c9569873/result.json",
+            "schema": "code-review-axis/v1"
+          }
+        },
+        "resultTarget": {
+          "path": "/var/home/zenobius/.local/state/result-delivery/runs/e64bf952-bd58-4b5b-8485-a2b6c9569873/result.json",
+          "ref": "file:///var/home/zenobius/.local/state/result-delivery/runs/e64bf952-bd58-4b5b-8485-a2b6c9569873/result.json",
+          "schema": "code-review-axis/v1"
+        },
+        "selectionEvidence": "/home/zenobius/.local/state/muxer-subagents/runs/e64bf952-bd58-4b5b-8485-a2b6c9569873/selection.json",
+        "muxer": "tern",
+        "agent": "omp",
+        "depth": 2
+      },
+      "completion": {
+        "schemaVersion": "muxer-wait/v2",
+        "signal": {
+          "schemaVersion": "muxer-completion/v2",
+          "runId": "e64bf952-bd58-4b5b-8485-a2b6c9569873",
+          "sequence": 2,
+          "state": "completed",
+          "source": "agent",
+          "timestamp": "2026-12-27T06:53:22.252Z",
+          "detail": "Agent turn ended after typed result delivery. Domain outcome and process shutdown require separate validation."
+        },
+        "resources": {
+          "schemaVersion": "muxer-resources/v2",
+          "runId": "e64bf952-bd58-4b5b-8485-a2b6c9569873",
+          "observedAt": "2026-12-27T06:53:41.482Z",
+          "processes": [
+            {
+              "pid": 2451469,
+              "bootId": "b08edc0f-9f7f-47dd-94ce-9dae37859a4a",
+              "startTicks": "13166220",
+              "command": "bun",
+              "cwd": "/tmp/finish-0032-resolution-candidate",
+              "state": "running"
+            },
+            {
+              "pid": 2451740,
+              "bootId": "b08edc0f-9f7f-47dd-94ce-9dae37859a4a",
+              "startTicks": "13166335",
+              "command": "omp",
+              "cwd": "/tmp/finish-0032-resolution-candidate",
+              "state": "running"
+            },
+            {
+              "pid": 2454600,
+              "bootId": "b08edc0f-9f7f-47dd-94ce-9dae37859a4a",
+              "startTicks": "13171861",
+              "command": "node",
+              "cwd": "/tmp/finish-0032-resolution-candidate",
+              "state": "running"
+            },
+            {
+              "pid": 2454671,
+              "bootId": "b08edc0f-9f7f-47dd-94ce-9dae37859a4a",
+              "startTicks": "13171869",
+              "command": "node",
+              "cwd": "/tmp/finish-0032-resolution-candidate",
+              "state": "running"
+            },
+            {
+              "pid": 2454673,
+              "bootId": "b08edc0f-9f7f-47dd-94ce-9dae37859a4a",
+              "startTicks": "13171870",
+              "command": "node",
+              "cwd": "/tmp/finish-0032-resolution-candidate",
+              "state": "running"
+            },
+            {
+              "pid": 2454859,
+              "bootId": "b08edc0f-9f7f-47dd-94ce-9dae37859a4a",
+              "startTicks": "13171892",
+              "command": "node",
+              "cwd": "/tmp/finish-0032-resolution-candidate",
+              "state": "running"
+            }
+          ],
+          "shutdown": "pending"
+        }
+      },
+      "acknowledgement": {
+        "schemaVersion": "result-delivery/v2",
+        "kind": "acknowledgement",
+        "runId": "e64bf952-bd58-4b5b-8485-a2b6c9569873",
+        "operationId": "e64bf952-bd58-4b5b-8485-a2b6c9569873",
+        "sha256": "4242f71b663cbc55727bdc4461b7ea0084812507ee9eb2fc4a6e062e3e8d3052",
+        "ref": "file:///var/home/zenobius/.local/state/result-delivery/runs/e64bf952-bd58-4b5b-8485-a2b6c9569873/result.json",
+        "resultSchema": "code-review-axis/v1"
+      },
+      "resources_before": {
+        "schemaVersion": "muxer-resources/v2",
+        "runId": "e64bf952-bd58-4b5b-8485-a2b6c9569873",
+        "observedAt": "2026-12-27T06:57:27.005Z",
+        "processes": [
+          {
+            "pid": 2451469,
+            "bootId": "b08edc0f-9f7f-47dd-94ce-9dae37859a4a",
+            "startTicks": "13166220",
+            "command": "bun",
+            "cwd": "/tmp/finish-0032-resolution-candidate",
+            "state": "running"
+          },
+          {
+            "pid": 2451740,
+            "bootId": "b08edc0f-9f7f-47dd-94ce-9dae37859a4a",
+            "startTicks": "13166335",
+            "command": "omp",
+            "cwd": "/tmp/finish-0032-resolution-candidate",
+            "state": "running"
+          },
+          {
+            "pid": 2454600,
+            "bootId": "b08edc0f-9f7f-47dd-94ce-9dae37859a4a",
+            "startTicks": "13171861",
+            "command": "node",
+            "cwd": "/tmp/finish-0032-resolution-candidate",
+            "state": "running"
+          },
+          {
+            "pid": 2454671,
+            "bootId": "b08edc0f-9f7f-47dd-94ce-9dae37859a4a",
+            "startTicks": "13171869",
+            "command": "node",
+            "cwd": "/tmp/finish-0032-resolution-candidate",
+            "state": "running"
+          },
+          {
+            "pid": 2454673,
+            "bootId": "b08edc0f-9f7f-47dd-94ce-9dae37859a4a",
+            "startTicks": "13171870",
+            "command": "node",
+            "cwd": "/tmp/finish-0032-resolution-candidate",
+            "state": "running"
+          },
+          {
+            "pid": 2454859,
+            "bootId": "b08edc0f-9f7f-47dd-94ce-9dae37859a4a",
+            "startTicks": "13171892",
+            "command": "node",
+            "cwd": "/tmp/finish-0032-resolution-candidate",
+            "state": "running"
+          }
+        ],
+        "shutdown": "pending"
+      },
+      "resources_after": {
+        "schemaVersion": "muxer-resources/v2",
+        "runId": "e64bf952-bd58-4b5b-8485-a2b6c9569873",
+        "observedAt": "2026-12-27T10:04:43.357Z",
+        "processes": [
+          {
+            "pid": 2451469,
+            "bootId": "b08edc0f-9f7f-47dd-94ce-9dae37859a4a",
+            "startTicks": "13166220",
+            "command": "bun",
+            "parentPid": 20401,
+            "cwd": "/tmp/finish-0032-resolution-candidate",
+            "state": "stopped"
+          },
+          {
+            "pid": 2451740,
+            "bootId": "b08edc0f-9f7f-47dd-94ce-9dae37859a4a",
+            "startTicks": "13166335",
+            "command": "omp",
+            "parentPid": 2451469,
+            "cwd": "/tmp/finish-0032-resolution-candidate",
+            "state": "stopped"
+          },
+          {
+            "pid": 2454600,
+            "bootId": "b08edc0f-9f7f-47dd-94ce-9dae37859a4a",
+            "startTicks": "13171861",
+            "command": "node",
+            "parentPid": 23389,
+            "cwd": "/tmp/finish-0032-resolution-candidate",
+            "state": "stopped"
+          },
+          {
+            "pid": 2454671,
+            "bootId": "b08edc0f-9f7f-47dd-94ce-9dae37859a4a",
+            "startTicks": "13171869",
+            "command": "node",
+            "parentPid": 2454600,
+            "cwd": "/tmp/finish-0032-resolution-candidate",
+            "state": "stopped"
+          },
+          {
+            "pid": 2454673,
+            "bootId": "b08edc0f-9f7f-47dd-94ce-9dae37859a4a",
+            "startTicks": "13171870",
+            "command": "node",
+            "parentPid": 2454600,
+            "cwd": "/tmp/finish-0032-resolution-candidate",
+            "state": "stopped"
+          },
+          {
+            "pid": 2454859,
+            "bootId": "b08edc0f-9f7f-47dd-94ce-9dae37859a4a",
+            "startTicks": "13171892",
+            "command": "node",
+            "parentPid": 2454673,
+            "cwd": "/tmp/finish-0032-resolution-candidate",
+            "state": "stopped"
+          }
+        ],
+        "shutdown": "confirmed"
+      }
+    }
+  ],
+  "scoped_process_cleanup": {
+    "authorization": "Explicit operator form approval: terminate_exact_owned_processes; exact eight named reviewer-owned PIDs only, after fresh identity check",
+    "verified_and_terminated": [
+      {
+        "pid": 2460817,
+        "runId": "681e202d-56a8-4fd4-a81b-36108d562d86",
+        "state": "already_stopped"
+      },
+      {
+        "pid": 2460833,
+        "runId": "681e202d-56a8-4fd4-a81b-36108d562d86",
+        "state": "already_stopped"
+      },
+      {
+        "pid": 2460834,
+        "runId": "681e202d-56a8-4fd4-a81b-36108d562d86",
+        "state": "already_stopped"
+      },
+      {
+        "pid": 2460952,
+        "runId": "681e202d-56a8-4fd4-a81b-36108d562d86",
+        "state": "already_stopped"
+      },
+      {
+        "pid": 2454600,
+        "runId": "e64bf952-bd58-4b5b-8485-a2b6c9569873",
+        "state": "already_stopped"
+      },
+      {
+        "pid": 2454671,
+        "runId": "e64bf952-bd58-4b5b-8485-a2b6c9569873",
+        "state": "already_stopped"
+      },
+      {
+        "pid": 2454673,
+        "runId": "e64bf952-bd58-4b5b-8485-a2b6c9569873",
+        "state": "already_stopped"
+      },
+      {
+        "pid": 2454859,
+        "runId": "e64bf952-bd58-4b5b-8485-a2b6c9569873",
+        "state": "already_stopped"
+      }
+    ],
+    "other_processes_affected": false,
+    "all_named_processes_exited": true
+  }
+}

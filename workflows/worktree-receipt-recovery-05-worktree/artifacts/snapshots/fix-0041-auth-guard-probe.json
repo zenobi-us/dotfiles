@@ -1,0 +1,30 @@
+{
+  "argv": [
+    "git",
+    "config",
+    "--get-regexp",
+    "^(credential.helper|credential.interactive|core.askPass)$"
+  ],
+  "cwd": "/tmp/finish-0032-resolution-candidate",
+  "env": {
+    "GIT_CONFIG_COUNT": "3",
+    "GIT_CONFIG_KEY_0": "credential.helper",
+    "GIT_CONFIG_VALUE_0": "",
+    "GIT_CONFIG_KEY_1": "credential.interactive",
+    "GIT_CONFIG_VALUE_1": "false",
+    "GIT_CONFIG_KEY_2": "core.askPass",
+    "GIT_CONFIG_VALUE_2": "/bin/false",
+    "GIT_TERMINAL_PROMPT": "0",
+    "GIT_ASKPASS": "/bin/false",
+    "GCM_INTERACTIVE": "never",
+    "SSH_ASKPASS": "/bin/false",
+    "SSH_ASKPASS_REQUIRE": "never",
+    "GIT_SSH_COMMAND": "ssh -o BatchMode=yes",
+    "GH_PROMPT_DISABLED": "1",
+    "GH_BROWSER": "/bin/false",
+    "BROWSER": "/bin/false"
+  },
+  "exit_code": 0,
+  "stdout": "credential.helper \ncredential.interactive false\ncore.askpass /bin/false\n",
+  "stderr": ""
+}

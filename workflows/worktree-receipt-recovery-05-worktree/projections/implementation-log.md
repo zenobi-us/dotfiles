@@ -142,3 +142,22 @@ The independent [review-0024](../artifacts/reviews/review-review-0024.md) remain
 ## Source-root fix closure
 
 [fix-complete-0028](../events/fix-complete-0028.yaml) accepts 36b2f0e4d2f3c2636a6d2cf6857833c7f593c9bf. Selected SPEC-3 is resolved; STD-3 remains non-blocking and unselected. [Fix result](../events/fix-result-4f07b3ef-c2a8-44a8-bbbb-7f709f3a6945.yaml). [Immutable draft](../artifacts/snapshots/pr-draft-fix-0026.md). Parent checks: seven source-root regressions passed, with 48 assertions and zero failures. [Parent validation](../artifacts/snapshots/fix-0028-parent-tests.log). Moved and recreated source-root history passes approved append and inspection; unrelated roots, replacement checkouts, changed source and approval data remain rejected. Delivery acknowledged; fixer shutdown confirmed. Fresh independent review is required for the new source. Source remains unmerged and unpushed.
+
+
+## Fix0039: verified prepare-only recovery
+
+Source `ba849f5eff139e75aa5344c4098832c30de9a03e`, tree `9b73bc26d2306ba3e20c1f02b4b8e194ad9fe255`. Base gate commits `38b75a59044bf188c3e7ad0cb492868d8e60fd78` and `d3fa49de73391b907cf78491b2c2b0788ba47966`. [Fix result](../events/fix-result-637c7fca-ff26-401b-9049-adda6ec088b0.yaml). [Validation](../artifacts/snapshots/fix-0039-validation.json). BASE-1/BASE-2 resolved; STD-3 remains unselected. Source226, base83+39 and publication24-per-checkout checks pass. Final consumers139-per-checkout and post-metadata61 pass. The immutable observation preserves exact model/shutdown/ref evidence after an approved source transition. Existing source recovery behavior remains. Accepted base inputs are retained; five Git ancestry conflicts remain. The commit API cannot record a merge parent. Parent owns the human ancestry step, fresh review and all later publication. No tracker completion, push or cleanup occurred.
+
+
+## Fix 0039 publication-boundary correction
+
+The owning writer exposed one older raw source-transition edge before publication. No result or transport target was written. Strict phase-local closure now leaves older effective-envelope validation to the owning inspector. Final source 6b5e372c31d5ac1353aa0a7931e3877a3ea08161, tree cf47e14146a0f5d2cba1d8b34be8ba00544d8116; accepted base f9565edee81307622072a3f97872448860821b54, tree 14d653716e7c6384383b80a0e2b30458302d17ef. Source 226, base 83 + 39, publication 24 each, final metadata gate 61 each: all pass. Complete tree equality outside eight known resolution paths remains; five ancestry conflicts remain. Fresh exact-source review is required; no integration, push, cleanup or worker-stop claim.
+
+
+## Fix0041: canonical replay correction
+
+Source 39fe0af441bff9e5ba7e7fb2e37481fa355b7f82; tree e514a138c6a4fe12d7883cdef40bbbf172c5339a. Only preintegration.ts and inspect.test.ts changed in this attempt. Canonical ae53427f two-file equality and full-tree equality outside the original eight resolution paths are confirmed. Original36b and prior6b remain ancestors.
+
+[Result](../events/fix-result-e8af4431-ad83-409c-ba13-dcdbf0936931.yaml). [Draft](../artifacts/snapshots/pr-draft-fix-0041.md). [Validation](../artifacts/snapshots/fix-0041-validation.json). [Comparison](../artifacts/snapshots/fix-0041-final-comparison.log). Replay/consumer40 pass and source acceptance11 pass, zero failures, each bound to this final source. Initial timeout logs and interrupted-run provenance remain immutable. User paused network work; same-attempt resume used noninteractive Git guards. Canonical reader reports valid history and no errors separately from source checks.
+
+BASE-1/BASE-2 resolved by the fixer; STD-3 remains optional Low and unselected. Latest independent review0037 remains FAILURE for724f only. The prior unusable result and fix-blocked0040 remain unchanged. No accepted-base metadata changed. No integration, push or cleanup. Known missing accepted-base Git parent remains; parent owns human ancestry-only merge and fresh exact-source review. No open implementation question remains; integration ancestry is an explicit manual boundary.

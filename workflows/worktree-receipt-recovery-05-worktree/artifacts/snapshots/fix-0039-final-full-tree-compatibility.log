@@ -1,0 +1,87 @@
+source commit/tree/parents
+4eeb3e1ac4ce9a5dca12d10e115d3e4a77f64d83
+34db013640d48fbd764f27f1fa0e38cf837142b7
+724f26fd90f3527337ea3085be5c934ea8850403
+base commit/tree/parents
+d3fa49de73391b907cf78491b2c2b0788ba47966
+6164d10930e84b0163877cb29b1f310e555d57ff
+38b75a59044bf188c3e7ad0cb492868d8e60fd78
+original source ancestry
+ancestry exit=0
+COMPLETE committed tree differences: accepted base -> source
+M	mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json
+M	mise/conf.d/devtools-agent/bundles/developer/.claude-plugin/plugin.json
+M	mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/playbooks/start.md
+M	mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/receipts.md
+M	mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/inspection.ts
+M	mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/path-repair.ts
+M	mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/recovery.ts
+M	mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/repair.ts
+A	mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/source-recovery.test.ts
+A	mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/source-recovery.ts
+complete diff summary
+ .../bundles/.claude-plugin/marketplace.json        |   2 +-
+ .../bundles/developer/.claude-plugin/plugin.json   |   2 +-
+ .../git/worktree/references/playbooks/start.md     |   2 +-
+ .../skills/git/worktree/references/receipts.md     |  25 +-
+ .../skills/git/worktree/scripts/inspection.ts      |   5 +-
+ .../skills/git/worktree/scripts/path-repair.ts     |  33 +-
+ .../skills/git/worktree/scripts/recovery.ts        |   4 +-
+ .../skills/git/worktree/scripts/repair.ts          |   3 +-
+ .../git/worktree/scripts/source-recovery.test.ts   | 488 +++++++++++++++++++++
+ .../skills/git/worktree/scripts/source-recovery.ts | 145 ++++++
+ 10 files changed, 689 insertions(+), 20 deletions(-)
+accepted base diagnostics, plugin metadata and standalone ticket equality
+diff --git a/mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json b/mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json
+index 2fe1e3ec..4103fd99 100644
+--- a/mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json
++++ b/mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json
+@@ -20,7 +20,7 @@
+       "name": "developer",
+       "source": "./developer",
+       "description": "Code writing, git workflow, testing, and language/quality experts",
+-      "version": "0.2.136"
++      "version": "0.2.135"
+     },
+     {
+       "name": "matt-pocock",
+diff --git a/mise/conf.d/devtools-agent/bundles/developer/.claude-plugin/plugin.json b/mise/conf.d/devtools-agent/bundles/developer/.claude-plugin/plugin.json
+index 424c4768..14841dbe 100644
+--- a/mise/conf.d/devtools-agent/bundles/developer/.claude-plugin/plugin.json
++++ b/mise/conf.d/devtools-agent/bundles/developer/.claude-plugin/plugin.json
+@@ -1,7 +1,7 @@
+ {
+   "name": "developer",
+   "description": "Code writing, git workflow, testing, and language/quality experts",
+-  "version": "0.2.136",
++  "version": "0.2.135",
+   "skills": [
+     "./skills/atlassian/",
+     "./skills/better-auth/",
+equality exit=1
+actual merge-tree using committed ancestry
+661c40b4fdef5395b89258a3fd66b7e3fbc63396
+mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json
+mise/conf.d/devtools-agent/bundles/developer/.claude-plugin/plugin.json
+mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/playbooks/start.md
+mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/receipts.md
+mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/path-repair.ts
+mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/recovery.ts
+mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/repair.ts
+
+Auto-merging mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json
+CONFLICT (content): Merge conflict in mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json
+Auto-merging mise/conf.d/devtools-agent/bundles/developer/.claude-plugin/plugin.json
+CONFLICT (content): Merge conflict in mise/conf.d/devtools-agent/bundles/developer/.claude-plugin/plugin.json
+Auto-merging mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/playbooks/start.md
+CONFLICT (content): Merge conflict in mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/playbooks/start.md
+Auto-merging mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/receipts.md
+CONFLICT (content): Merge conflict in mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/receipts.md
+Auto-merging mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/inspection.ts
+Auto-merging mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/path-repair.ts
+CONFLICT (content): Merge conflict in mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/path-repair.ts
+Auto-merging mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/recovery.ts
+CONFLICT (content): Merge conflict in mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/recovery.ts
+Auto-merging mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/repair.ts
+CONFLICT (content): Merge conflict in mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/repair.ts
+merge-tree exit=1

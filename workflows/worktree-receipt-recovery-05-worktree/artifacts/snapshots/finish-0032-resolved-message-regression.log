@@ -1,0 +1,22 @@
+bun test v1.4.4 (38afee6c8)
+
+mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/repair.test.ts:
+110 |  }
+111 |  await mkdir(f.sourcePath);
+112 |  expect((await planRepair(request, f.context, exec)).blockers.join(" ")).toContain("remain absent");
+113 |  await rm(f.sourcePath, { recursive: true });
+114 |  await put(join(destination, "partial.txt"), "Uncommitted source");
+115 |  expect((await planRepair(request, f.context, exec)).blockers.join(" ")).toContain("must be clean");
+                                                                               ^
+error: expect(received).toContain(expected)
+
+Expected to contain: "must be clean"
+Received: "workflows/T-1/events/start-1.json: Recreated committed source changed; prepare a new recovery plan."
+
+      at <anonymous> (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-worktree-receipt-recovery-05-worktree/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/repair.test.ts:115:74)
+(fail) source recreation rejects lost work, live ownership, occupied paths, ambiguous inventory and dirty source [908.59ms]
+
+ 135 pass
+ 1 fail
+ 1504 expect() calls
+Ran 136 tests across 5 files. [67.32s]

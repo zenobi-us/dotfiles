@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "worktree-preintegration-base-advance-approval/v1",
+  "workflow_id": "worktree-receipt-recovery-05-worktree",
+  "finish_start": "finish-start-0032",
+  "run_id": "feb46e8b-5f76-4af1-b58b-96d52a502fcf",
+  "operation_id": "1d359f53-5875-41be-8d82-c3e16ee09d06",
+  "authorization": "User explicitly selected approve_current_base: approve review evidence41ca359f, separately reviewed legacy receipt fix56d6e164, and approved recovery-gate fixf9dd4c8 as integration inputs and publication to origin/master after checks pass. This newly authored exact advance approval binds only56d during the historical finish-start→confirmed-shutdown interval. Independent agent22623 reported verified Standards0/Spec0 for exact reviewed legacy fix46313f356a11b713924941cf64ba9309c3d18292, with28diagnostic+1repair+2delegated-publication checks passing; local accepted commit56d has the exact content/tree/parent/path identity below. The owning verifier must independently validate historical Git observations and stopped-worker evidence. This is neither a fabricated earlier checkpoint nor an operator assertion of no integration.",
+  "base_ref": "refs/heads/master",
+  "base_before": "41ca359f3fd4374e60a2d0cda4c5cbe89eb0a1d3",
+  "remote": "origin",
+  "remote_ref": "refs/heads/master",
+  "remote_before": "21cf0fe9467acebbc64f63e6e7c39e90bdfcb68e",
+  "allowed_advances": [
+    {
+      "commit": "56d6e16495b36342511bb81cd44b1e85cc04e24f",
+      "tree": "906198acc964bf2e29826f4db5406a402d26bff7",
+      "parents": [
+        "41ca359f3fd4374e60a2d0cda4c5cbe89eb0a1d3"
+      ],
+      "paths": [
+        "mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json",
+        "mise/conf.d/devtools-agent/bundles/developer/.claude-plugin/plugin.json",
+        "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/receipt-diagnostics.test.ts",
+        "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/receipt-diagnostics.ts",
+        "tracker/tickets/worktree-legacy-finish-attempts.md"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "argv": [
+    "bun",
+    "test",
+    "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/source-recovery.test.ts",
+    "--test-name-pattern",
+    "moved dirty source|recreates removed committed|multiple real Worktrunk|lost, unknown|source-root|historical workflow root",
+    "--timeout",
+    "20000"
+  ],
+  "cwd": "/tmp/finish-0032-resolution-candidate",
+  "env": {
+    "GIT_CONFIG_COUNT": "3",
+    "GIT_CONFIG_KEY_0": "credential.helper",
+    "GIT_CONFIG_VALUE_0": "",
+    "GIT_CONFIG_KEY_1": "credential.interactive",
+    "GIT_CONFIG_VALUE_1": "false",
+    "GIT_CONFIG_KEY_2": "core.askPass",
+    "GIT_CONFIG_VALUE_2": "/bin/false",
+    "GIT_TERMINAL_PROMPT": "0",
+    "GIT_ASKPASS": "/bin/false",
+    "GCM_INTERACTIVE": "never",
+    "SSH_ASKPASS": "/bin/false",
+    "SSH_ASKPASS_REQUIRE": "never",
+    "GIT_SSH_COMMAND": "ssh -o BatchMode=yes",
+    "GH_PROMPT_DISABLED": "1",
+    "GH_BROWSER": "/bin/false",
+    "BROWSER": "/bin/false",
+    "BUN_OPTIONS": "--install=fallback"
+  },
+  "exit_code": 0,
+  "stdout": "bun test v1.4.4 (38afee6c8)\n",
+  "stderr": "\nmise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/source-recovery.test.ts:\n(pass) Worktrunk locates a moved dirty source and approved repair preserves its changes and history [1459.20ms]\n(pass) Worktrunk recreates removed committed source and inspection consumes append-only recreation proof [1462.82ms]\n(pass) approved relocated source-root history normalizes only the effective root and rejects replacement checkout [2100.65ms]\n(pass) approved recreated source-root history normalizes only the effective root and rejects replacement checkout [2282.82ms]\n(pass) recovery rejects a historical workflow root naming recovered-source rather than its recorded source [686.53ms]\n(pass) recovery rejects a historical workflow root naming unrelated-linked-checkout rather than its recorded source [734.90ms]\n(pass) source-root recovery approval rejects changed workflow-root without append [970.82ms]\n(pass) source-root recovery approval rejects changed source-head without append [965.79ms]\n(pass) source-root recovery approval rejects changed approval without append [817.32ms]\n(pass) multiple real Worktrunk candidates block selection without cwd fallback or repair append [788.68ms]\n(pass) lost, unknown and absent retained source never recover from a commit alone [652.14ms]\n\n 11 pass\n 18 filtered out\n 0 fail\n 75 expect() calls\nRan 11 tests across 1 file. [13.16s]\n",
+  "source_commit": "39fe0af441bff9e5ba7e7fb2e37481fa355b7f82",
+  "source_tree": "e514a138c6a4fe12d7883cdef40bbbf172c5339a"
+}

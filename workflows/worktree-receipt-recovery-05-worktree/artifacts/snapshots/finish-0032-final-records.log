@@ -1,0 +1,56 @@
+bun test v1.4.4 (38afee6c8)
+
+mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/records.test.ts:
+180 |     const recovery: string[] = [];
+181 |     for (const entry of applied.reverse()) {
+182 |       try { await restoreChange(entry); } catch (rollbackError) { recovery.push(`${entry.oldRef}: ${message(rollbackError)}`); }
+183 |     }
+184 |     if (stateStarted) await appendState(directory, plan, recovery.length ? "recovery-required" : "rolled-back", message(error), recovery);
+185 |     throw new Error(`${message(error)}; ${recovery.length ? "manual recovery required; inspect migration events" : "partial writes rolled back"}`);
+                    ^
+error: Record identity does not match its canonical path.; partial writes rolled back
+      at applyMigration (/tmp/finish-0032-resolution-candidate/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/record-migration.ts:185:15)
+      at async <anonymous> (/tmp/finish-0032-resolution-candidate/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/records.test.ts:281:9)
+(fail) legacy ticket stamping preserves fields and initiative spec consolidation is separate [1342.36ms]
+Error: mq::runtime
+
+  × Runtime error: Failed to parse YAML: String("schema"): duplicated key in
+  │ mapping at byte 34 line 2 column 9
+    ╭─[yaml.mq:75:3]
+ 74 │ def yaml_parse(input):
+ 75 │   _yaml_parse(to_string(input))
+    ·   ─────┬─────
+    ·        ╰── error occurred here
+ 76 │ end
+    ╰────
+  help: A runtime error occurred during evaluation.
+
+Error: mq::runtime
+
+  × Runtime error: Failed to read file /tmp/records-migration-E2OEJR/
+  │ repository/records/issues/missing.md: /tmp/records-migration-E2OEJR/
+  │ repository/records/issues/missing.md not found
+   ╭─[:1:39]
+ 1 │ import "github.com/harehare/okf.mq" | read_file(filename)
+   ·                                       ────┬────
+   ·                                           ╰── error occurred here
+   ╰────
+  help: A runtime error occurred during evaluation.
+
+Error: mq::runtime
+
+  × Runtime error: Failed to read file /tmp/records-migration-E2OEJR/
+  │ repository/records/issues/missing.md: /tmp/records-migration-E2OEJR/
+  │ repository/records/issues/missing.md not found
+   ╭─[:1:39]
+ 1 │ import "github.com/harehare/okf.mq" | read_file(filename)
+   ·                                       ────┬────
+   ·                                           ╰── error occurred here
+   ╰────
+  help: A runtime error occurred during evaluation.
+
+
+ 46 pass
+ 1 fail
+ 227 expect() calls
+Ran 47 tests across 2 files. [71.43s]

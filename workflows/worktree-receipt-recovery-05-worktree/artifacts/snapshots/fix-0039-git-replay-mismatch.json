@@ -1,0 +1,44 @@
+{
+  "source_commit": "6b5e372c31d5ac1353aa0a7931e3877a3ea08161",
+  "base_commit": "f9565edee81307622072a3f97872448860821b54",
+  "mismatches": [
+    {
+      "command": "git",
+      "args": [
+        "-C",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+        "merge-base",
+        "--is-ancestor",
+        "36b2f0e4d2f3c2636a6d2cf6857833c7f593c9bf",
+        "38b75a59044bf188c3e7ad0cb492868d8e60fd78"
+      ],
+      "recorded_code": 1,
+      "actual_code": 1,
+      "recorded_stdout": "",
+      "actual_raw_stdout": "",
+      "actual_stderr": "",
+      "canonical_inspector_stdout": "\n",
+      "writer_stdout_matches": true
+    },
+    {
+      "command": "git",
+      "args": [
+        "-C",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+        "merge-base",
+        "--is-ancestor",
+        "36b2f0e4d2f3c2636a6d2cf6857833c7f593c9bf",
+        "21cf0fe9467acebbc64f63e6e7c39e90bdfcb68e"
+      ],
+      "recorded_code": 1,
+      "actual_code": 1,
+      "recorded_stdout": "",
+      "actual_raw_stdout": "",
+      "actual_stderr": "",
+      "canonical_inspector_stdout": "\n",
+      "writer_stdout_matches": true
+    }
+  ],
+  "mutated_receipts": false,
+  "mutated_source": false
+}

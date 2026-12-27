@@ -1,0 +1,260 @@
+{
+  "schemaVersion": "worktree-preintegration-observation/v1",
+  "workflow_id": "worktree-receipt-recovery-05-worktree",
+  "observation": {
+    "start": "finish-start-0032",
+    "result": "finish-result-feb46e8b-5f76-4af1-b58b-96d52a502fcf",
+    "completion": "finish-complete-0034",
+    "runId": "feb46e8b-5f76-4af1-b58b-96d52a502fcf",
+    "operationId": "1d359f53-5875-41be-8d82-c3e16ee09d06",
+    "shutdownRef": "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/worker-shutdown-finish-complete-0034.json",
+    "observedAt": "2026-12-27T10:48:01.824Z",
+    "baseRef": "refs/heads/master",
+    "baseAtStart": "41ca359f3fd4374e60a2d0cda4c5cbe89eb0a1d3",
+    "baseAtShutdown": "56d6e16495b36342511bb81cd44b1e85cc04e24f",
+    "baseCurrent": "38b75a59044bf188c3e7ad0cb492868d8e60fd78",
+    "remote": "origin",
+    "remoteRef": "refs/heads/master",
+    "remoteBefore": "21cf0fe9467acebbc64f63e6e7c39e90bdfcb68e",
+    "remoteCurrent": "21cf0fe9467acebbc64f63e6e7c39e90bdfcb68e"
+  },
+  "commands": [
+    {
+      "command": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/mise/conf.d/devtools-agent/bundles/agent-core/skills/muxer-subagents/scripts/router.ts",
+      "args": [
+        "read",
+        "feb46e8b-5f76-4af1-b58b-96d52a502fcf"
+      ],
+      "code": 0,
+      "stdout": "{\"schemaVersion\":\"muxer-evidence/v1\",\"manifest\":{\"schemaVersion\":\"muxer-run/v2\",\"runId\":\"feb46e8b-5f76-4af1-b58b-96d52a502fcf\",\"muxer\":\"tern\",\"agent\":\"omp\",\"target\":\"18524193947650\",\"createdAt\":\"2026-12-27T04:03:11.563Z\",\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles\",\"operationId\":\"1d359f53-5875-41be-8d82-c3e16ee09d06\"},\"signal\":{\"schemaVersion\":\"muxer-completion/v2\",\"runId\":\"feb46e8b-5f76-4af1-b58b-96d52a502fcf\",\"sequence\":2,\"state\":\"completed\",\"source\":\"agent\",\"timestamp\":\"2026-12-27T04:21:49.465Z\",\"detail\":\"Agent turn ended after typed result delivery. Domain outcome and process shutdown require separate validation.\"},\"resources\":{\"schemaVersion\":\"muxer-resources/v2\",\"runId\":\"feb46e8b-5f76-4af1-b58b-96d52a502fcf\",\"observedAt\":\"2026-12-27T06:26:55.456Z\",\"processes\":[{\"pid\":1894344,\"bootId\":\"b08edc0f-9f7f-47dd-94ce-9dae37859a4a\",\"startTicks\":\"12162884\",\"command\":\"bun\",\"parentPid\":20401,\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles\",\"state\":\"stopped\"},{\"pid\":1894571,\"bootId\":\"b08edc0f-9f7f-47dd-94ce-9dae37859a4a\",\"startTicks\":\"12163016\",\"command\":\"omp\",\"parentPid\":1894344,\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles\",\"state\":\"stopped\"},{\"pid\":1900754,\"bootId\":\"b08edc0f-9f7f-47dd-94ce-9dae37859a4a\",\"startTicks\":\"12172122\",\"command\":\"node\",\"parentPid\":23389,\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles\",\"state\":\"stopped\"},{\"pid\":1900852,\"bootId\":\"b08edc0f-9f7f-47dd-94ce-9dae37859a4a\",\"startTicks\":\"12172131\",\"command\":\"node\",\"parentPid\":1900754,\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles\",\"state\":\"stopped\"},{\"pid\":1900854,\"bootId\":\"b08edc0f-9f7f-47dd-94ce-9dae37859a4a\",\"startTicks\":\"12172131\",\"command\":\"node\",\"parentPid\":1900754,\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles\",\"state\":\"stopped\"},{\"pid\":1900870,\"bootId\":\"b08edc0f-9f7f-47dd-94ce-9dae37859a4a\",\"startTicks\":\"12172132\",\"command\":\"node\",\"parentPid\":23389,\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-worktree-receipt-recovery-05-worktree\",\"state\":\"stopped\"},{\"pid\":1900957,\"bootId\":\"b08edc0f-9f7f-47dd-94ce-9dae37859a4a\",\"startTicks\":\"12172140\",\"command\":\"node\",\"parentPid\":1900870,\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-worktree-receipt-recovery-05-worktree\",\"state\":\"stopped\"},{\"pid\":1900959,\"bootId\":\"b08edc0f-9f7f-47dd-94ce-9dae37859a4a\",\"startTicks\":\"12172141\",\"command\":\"node\",\"parentPid\":1900870,\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-worktree-receipt-recovery-05-worktree\",\"state\":\"stopped\"},{\"pid\":1901115,\"bootId\":\"b08edc0f-9f7f-47dd-94ce-9dae37859a4a\",\"startTicks\":\"12172155\",\"command\":\"node\",\"parentPid\":1900854,\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles\",\"state\":\"stopped\"},{\"pid\":1901165,\"bootId\":\"b08edc0f-9f7f-47dd-94ce-9dae37859a4a\",\"startTicks\":\"12172166\",\"command\":\"node\",\"parentPid\":1900959,\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-worktree-receipt-recovery-05-worktree\",\"state\":\"stopped\"},{\"pid\":2210851,\"bootId\":\"b08edc0f-9f7f-47dd-94ce-9dae37859a4a\",\"startTicks\":\"12248744\",\"command\":\"node\",\"parentPid\":23389,\"cwd\":\"/tmp/finish-0032-resolution-candidate\",\"state\":\"stopped\"},{\"pid\":2210866,\"bootId\":\"b08edc0f-9f7f-47dd-94ce-9dae37859a4a\",\"startTicks\":\"12248752\",\"command\":\"node\",\"parentPid\":2210851,\"cwd\":\"/tmp/finish-0032-resolution-candidate\",\"state\":\"stopped\"},{\"pid\":2210883,\"bootId\":\"b08edc0f-9f7f-47dd-94ce-9dae37859a4a\",\"startTicks\":\"12248752\",\"command\":\"node\",\"parentPid\":2210851,\"cwd\":\"/tmp/finish-0032-resolution-candidate\",\"state\":\"stopped\"},{\"pid\":2210916,\"bootId\":\"b08edc0f-9f7f-47dd-94ce-9dae37859a4a\",\"startTicks\":\"12248772\",\"command\":\"node\",\"parentPid\":2210883,\"cwd\":\"/tmp/finish-0032-resolution-candidate\",\"state\":\"stopped\"},{\"pid\":2048318,\"bootId\":\"b08edc0f-9f7f-47dd-94ce-9dae37859a4a\",\"startTicks\":\"12221332\",\"command\":\"python3\",\"parentPid\":1894571,\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles\",\"state\":\"stopped\"}],\"shutdown\":\"confirmed\"},\"completions\":[{\"schemaVersion\":\"muxer-completion/v2\",\"runId\":\"feb46e8b-5f76-4af1-b58b-96d52a502fcf\",\"sequence\":0,\"state\":\"starting\",\"source\":\"launcher\",\"timestamp\":\"2026-12-27T04:03:11.565Z\"},{\"schemaVersion\":\"muxer-completion/v2\",\"runId\":\"feb46e8b-5f76-4af1-b58b-96d52a502fcf\",\"sequence\":1,\"state\":\"running\",\"source\":\"process\",\"timestamp\":\"2026-12-27T04:03:12.957Z\"},{\"schemaVersion\":\"muxer-completion/v2\",\"runId\":\"feb46e8b-5f76-4af1-b58b-96d52a502fcf\",\"sequence\":2,\"state\":\"completed\",\"source\":\"agent\",\"timestamp\":\"2026-12-27T04:21:49.465Z\",\"detail\":\"Agent turn ended after typed result delivery. Domain outcome and process shutdown require separate validation.\"}],\"processes\":[{\"schemaVersion\":\"muxer-owned-process/v2\",\"runId\":\"feb46e8b-5f76-4af1-b58b-96d52a502fcf\",\"pid\":1894344,\"bootId\":\"b08edc0f-9f7f-47dd-94ce-9dae37859a4a\",\"startTicks\":\"12162884\",\"command\":\"bun\",\"parentPid\":20401,\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles\",\"state\":\"running\"},{\"schemaVersion\":\"muxer-owned-process/v2\",\"runId\":\"feb46e8b-5f76-4af1-b58b-96d52a502fcf\",\"pid\":1894571,\"bootId\":\"b08edc0f-9f7f-47dd-94ce-9dae37859a4a\",\"startTicks\":\"12163016\",\"command\":\"omp\",\"parentPid\":1894344,\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles\",\"state\":\"running\"},{\"schemaVersion\":\"muxer-owned-process/v2\",\"runId\":\"feb46e8b-5f76-4af1-b58b-96d52a502fcf\",\"pid\":1900754,\"bootId\":\"b08edc0f-9f7f-47dd-94ce-9dae37859a4a\",\"startTicks\":\"12172122\",\"command\":\"node\",\"parentPid\":23389,\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles\",\"state\":\"running\"},{\"schemaVersion\":\"muxer-owned-process/v2\",\"runId\":\"feb46e8b-5f76-4af1-b58b-96d52a502fcf\",\"pid\":1900852,\"bootId\":\"b08edc0f-9f7f-47dd-94ce-9dae37859a4a\",\"startTicks\":\"12172131\",\"command\":\"node\",\"parentPid\":1900754,\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles\",\"state\":\"running\"},{\"schemaVersion\":\"muxer-owned-process/v2\",\"runId\":\"feb46e8b-5f76-4af1-b58b-96d52a502fcf\",\"pid\":1900854,\"bootId\":\"b08edc0f-9f7f-47dd-94ce-9dae37859a4a\",\"startTicks\":\"12172131\",\"command\":\"node\",\"parentPid\":1900754,\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles\",\"state\":\"running\"},{\"schemaVersion\":\"muxer-owned-process/v2\",\"runId\":\"feb46e8b-5f76-4af1-b58b-96d52a502fcf\",\"pid\":1900870,\"bootId\":\"b08edc0f-9f7f-47dd-94ce-9dae37859a4a\",\"startTicks\":\"12172132\",\"command\":\"node\",\"parentPid\":23389,\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-worktree-receipt-recovery-05-worktree\",\"state\":\"running\"},{\"schemaVersion\":\"muxer-owned-process/v2\",\"runId\":\"feb46e8b-5f76-4af1-b58b-96d52a502fcf\",\"pid\":1900957,\"bootId\":\"b08edc0f-9f7f-47dd-94ce-9dae37859a4a\",\"startTicks\":\"12172140\",\"command\":\"node\",\"parentPid\":1900870,\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-worktree-receipt-recovery-05-worktree\",\"state\":\"running\"},{\"schemaVersion\":\"muxer-owned-process/v2\",\"runId\":\"feb46e8b-5f76-4af1-b58b-96d52a502fcf\",\"pid\":1900959,\"bootId\":\"b08edc0f-9f7f-47dd-94ce-9dae37859a4a\",\"startTicks\":\"12172141\",\"command\":\"node\",\"parentPid\":1900870,\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-worktree-receipt-recovery-05-worktree\",\"state\":\"running\"},{\"schemaVersion\":\"muxer-owned-process/v2\",\"runId\":\"feb46e8b-5f76-4af1-b58b-96d52a502fcf\",\"pid\":1901115,\"bootId\":\"b08edc0f-9f7f-47dd-94ce-9dae37859a4a\",\"startTicks\":\"12172155\",\"command\":\"node\",\"parentPid\":1900854,\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles\",\"state\":\"running\"},{\"schemaVersion\":\"muxer-owned-process/v2\",\"runId\":\"feb46e8b-5f76-4af1-b58b-96d52a502fcf\",\"pid\":1901165,\"bootId\":\"b08edc0f-9f7f-47dd-94ce-9dae37859a4a\",\"startTicks\":\"12172166\",\"command\":\"node\",\"parentPid\":1900959,\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-worktree-receipt-recovery-05-worktree\",\"state\":\"running\"},{\"schemaVersion\":\"muxer-owned-process/v2\",\"runId\":\"feb46e8b-5f76-4af1-b58b-96d52a502fcf\",\"pid\":2048318,\"bootId\":\"b08edc0f-9f7f-47dd-94ce-9dae37859a4a\",\"startTicks\":\"12221332\",\"command\":\"python3\",\"parentPid\":1894571,\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles\",\"state\":\"running\"},{\"schemaVersion\":\"muxer-owned-process/v2\",\"runId\":\"feb46e8b-5f76-4af1-b58b-96d52a502fcf\",\"pid\":2210851,\"bootId\":\"b08edc0f-9f7f-47dd-94ce-9dae37859a4a\",\"startTicks\":\"12248744\",\"command\":\"node\",\"parentPid\":23389,\"cwd\":\"/tmp/finish-0032-resolution-candidate\",\"state\":\"running\"},{\"schemaVersion\":\"muxer-owned-process/v2\",\"runId\":\"feb46e8b-5f76-4af1-b58b-96d52a502fcf\",\"pid\":2210866,\"bootId\":\"b08edc0f-9f7f-47dd-94ce-9dae37859a4a\",\"startTicks\":\"12248752\",\"command\":\"node\",\"parentPid\":2210851,\"cwd\":\"/tmp/finish-0032-resolution-candidate\",\"state\":\"running\"},{\"schemaVersion\":\"muxer-owned-process/v2\",\"runId\":\"feb46e8b-5f76-4af1-b58b-96d52a502fcf\",\"pid\":2210883,\"bootId\":\"b08edc0f-9f7f-47dd-94ce-9dae37859a4a\",\"startTicks\":\"12248752\",\"command\":\"node\",\"parentPid\":2210851,\"cwd\":\"/tmp/finish-0032-resolution-candidate\",\"state\":\"running\"},{\"schemaVersion\":\"muxer-owned-process/v2\",\"runId\":\"feb46e8b-5f76-4af1-b58b-96d52a502fcf\",\"pid\":2210916,\"bootId\":\"b08edc0f-9f7f-47dd-94ce-9dae37859a4a\",\"startTicks\":\"12248772\",\"command\":\"node\",\"parentPid\":2210883,\"cwd\":\"/tmp/finish-0032-resolution-candidate\",\"state\":\"running\"}],\"selection\":{\"schemaVersion\":\"muxer-selection/v1\",\"runId\":\"feb46e8b-5f76-4af1-b58b-96d52a502fcf\",\"agent\":\"omp\",\"selection\":{\"requested\":\"inherit\",\"source\":\"caller\",\"caller\":{\"agent\":\"omp\",\"version\":\"19.7.0\",\"session\":\"01a2b508-338b-742e-b9a0-3d42ef9a6369\",\"instance\":\"39218b37-88db-4055-a271-120f47fb2a0a\"},\"native\":{\"model\":\"gpt-6.1-sol\",\"provider\":\"openai-codex\"},\"expected\":{\"provider\":\"openai-codex\",\"model\":\"gpt-6.1-sol\"},\"workerVersion\":\"19.7.0\"},\"callerState\":{\"agent\":\"omp\",\"version\":\"19.7.0\",\"session\":\"01a2b508-338b-742e-b9a0-3d42ef9a6369\",\"instance\":\"39218b37-88db-4055-a271-120f47fb2a0a\",\"schemaVersion\":\"agent-model-state/v1\",\"observed\":{\"provider\":\"openai-codex\",\"model\":\"gpt-6.1-sol\"},\"revision\":1,\"capturedAt\":1798344191561,\"channel\":\"live-extension\"}},\"modelChecks\":[{\"schemaVersion\":\"muxer-model-check/v1\",\"runId\":\"feb46e8b-5f76-4af1-b58b-96d52a502fcf\",\"stage\":\"startup\",\"status\":\"accepted\",\"state\":{\"agent\":\"omp\",\"version\":\"19.7.0\",\"session\":\"01a2b5aa-b8c0-745e-8aaa-b76affd8d6ef\",\"instance\":\"4119d5cd-3956-43b0-a42f-6a005ebca737\",\"schemaVersion\":\"agent-model-state/v1\",\"observed\":{\"provider\":\"openai-codex\",\"model\":\"gpt-6.1-sol\"},\"revision\":1,\"capturedAt\":1798344195184,\"channel\":\"live-extension\"}},{\"schemaVersion\":\"muxer-model-check/v1\",\"runId\":\"feb46e8b-5f76-4af1-b58b-96d52a502fcf\",\"stage\":\"released\",\"status\":\"accepted\",\"state\":{\"agent\":\"omp\",\"version\":\"19.7.0\",\"session\":\"01a2b5aa-b8c0-745e-8aaa-b76affd8d6ef\",\"instance\":\"4119d5cd-3956-43b0-a42f-6a005ebca737\",\"schemaVersion\":\"agent-model-state/v1\",\"observed\":{\"provider\":\"openai-codex\",\"model\":\"gpt-6.1-sol\"},\"revision\":1,\"capturedAt\":1798344195189,\"channel\":\"live-extension\"}}]}\n"
+    },
+    {
+      "command": "git",
+      "args": [
+        "-C",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+        "check-ref-format",
+        "refs/heads/master"
+      ],
+      "code": 0,
+      "stdout": ""
+    },
+    {
+      "command": "git",
+      "args": [
+        "-C",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+        "remote",
+        "get-url",
+        "--all",
+        "origin"
+      ],
+      "code": 0,
+      "stdout": "git@github.com:zenobi-us/dotfiles.git\n"
+    },
+    {
+      "command": "git",
+      "args": [
+        "-C",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+        "remote",
+        "get-url",
+        "--push",
+        "--all",
+        "origin"
+      ],
+      "code": 0,
+      "stdout": "git@github.com:zenobi-us/dotfiles.git\n"
+    },
+    {
+      "command": "git",
+      "args": [
+        "-C",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+        "reflog",
+        "show",
+        "--date=iso-strict",
+        "--format=%H %gD",
+        "--since=2026-12-26T04:03:11.000Z",
+        "refs/heads/master"
+      ],
+      "code": 0,
+      "stdout": "38b75a59044bf188c3e7ad0cb492868d8e60fd78 refs/heads/master@{2026-12-27T21:34:57+11:00}\nf9dd4c8cee3c0a3dec3d33f8df0cbcea8aa19a33 refs/heads/master@{2026-12-27T17:44:55+11:00}\n56d6e16495b36342511bb81cd44b1e85cc04e24f refs/heads/master@{2026-12-27T15:26:32+11:00}\n41ca359f3fd4374e60a2d0cda4c5cbe89eb0a1d3 refs/heads/master@{2026-12-27T12:31:56+11:00}\n21cf0fe9467acebbc64f63e6e7c39e90bdfcb68e refs/heads/master@{2026-12-27T11:51:10+11:00}\nf5d8f523ea3c5e7b3ee02464411f806e229ff0c4 refs/heads/master@{2026-12-27T11:51:00+11:00}\nfcc9d9c828812e1814006907f0b16eb62c1455de refs/heads/master@{2026-12-27T11:50:44+11:00}\n971d94b67bf6b96977ef033039a8bb3576abd1c3 refs/heads/master@{2026-12-27T09:34:19+11:00}\n0df377cf66b5aedb7b944ac721a60d996f65346a refs/heads/master@{2026-12-27T09:34:17+11:00}\n2dbc4e867f8cfa0ad2436344fc1d76c315d69d74 refs/heads/master@{2026-12-27T08:02:40+11:00}\nc80bdd8230fff971b0225f03ce0582fe856c9f3c refs/heads/master@{2026-12-26T21:17:32+11:00}\n9815ca0031dfb4199c704c76876da09b7935eca7 refs/heads/master@{2026-12-26T20:59:35+11:00}\n"
+    },
+    {
+      "command": "git",
+      "args": [
+        "-C",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+        "reflog",
+        "show",
+        "-1",
+        "--date=iso-strict",
+        "--format=%H %gD",
+        "--until=2026-12-27T04:03:11.000Z",
+        "refs/heads/master"
+      ],
+      "code": 0,
+      "stdout": "41ca359f3fd4374e60a2d0cda4c5cbe89eb0a1d3 refs/heads/master@{2026-12-27T12:31:56+11:00}\n"
+    },
+    {
+      "command": "git",
+      "args": [
+        "-C",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+        "show",
+        "-s",
+        "--format=%T%n%P",
+        "56d6e16495b36342511bb81cd44b1e85cc04e24f"
+      ],
+      "code": 0,
+      "stdout": "906198acc964bf2e29826f4db5406a402d26bff7\n41ca359f3fd4374e60a2d0cda4c5cbe89eb0a1d3\n"
+    },
+    {
+      "command": "git",
+      "args": [
+        "-C",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+        "diff-tree",
+        "--no-commit-id",
+        "--name-only",
+        "-r",
+        "-z",
+        "56d6e16495b36342511bb81cd44b1e85cc04e24f"
+      ],
+      "code": 0,
+      "stdout": "mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json\u0000mise/conf.d/devtools-agent/bundles/developer/.claude-plugin/plugin.json\u0000mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/receipt-diagnostics.test.ts\u0000mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/receipt-diagnostics.ts\u0000tracker/tickets/worktree-legacy-finish-attempts.md\u0000"
+    },
+    {
+      "command": "git",
+      "args": [
+        "-C",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+        "rev-parse",
+        "--verify",
+        "refs/heads/master^{commit}"
+      ],
+      "code": 0,
+      "stdout": "38b75a59044bf188c3e7ad0cb492868d8e60fd78\n"
+    },
+    {
+      "command": "git",
+      "args": [
+        "-C",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+        "reflog",
+        "show",
+        "--date=iso-strict",
+        "--format=%H %gD",
+        "--since=2026-12-26T04:03:11.000Z",
+        "refs/remotes/origin/master"
+      ],
+      "code": 0,
+      "stdout": "21cf0fe9467acebbc64f63e6e7c39e90bdfcb68e refs/remotes/origin/master@{2026-12-27T12:06:08+11:00}\n"
+    },
+    {
+      "command": "git",
+      "args": [
+        "-C",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+        "reflog",
+        "show",
+        "-1",
+        "--date=iso-strict",
+        "--format=%H %gD",
+        "--until=2026-12-27T04:03:11.000Z",
+        "refs/remotes/origin/master"
+      ],
+      "code": 0,
+      "stdout": "21cf0fe9467acebbc64f63e6e7c39e90bdfcb68e refs/remotes/origin/master@{2026-12-27T12:06:08+11:00}\n"
+    },
+    {
+      "command": "git",
+      "args": [
+        "-C",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+        "rev-parse",
+        "--verify",
+        "refs/remotes/origin/master^{commit}"
+      ],
+      "code": 0,
+      "stdout": "21cf0fe9467acebbc64f63e6e7c39e90bdfcb68e\n"
+    },
+    {
+      "command": "git",
+      "args": [
+        "-C",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+        "ls-remote",
+        "--heads",
+        "origin",
+        "refs/heads/master"
+      ],
+      "code": 0,
+      "stdout": "21cf0fe9467acebbc64f63e6e7c39e90bdfcb68e\trefs/heads/master\n"
+    },
+    {
+      "command": "git",
+      "args": [
+        "-C",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+        "cat-file",
+        "-e",
+        "38b75a59044bf188c3e7ad0cb492868d8e60fd78^{commit}"
+      ],
+      "code": 0,
+      "stdout": ""
+    },
+    {
+      "command": "git",
+      "args": [
+        "-C",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+        "merge-base",
+        "--is-ancestor",
+        "36b2f0e4d2f3c2636a6d2cf6857833c7f593c9bf",
+        "38b75a59044bf188c3e7ad0cb492868d8e60fd78"
+      ],
+      "code": 1,
+      "stdout": ""
+    },
+    {
+      "command": "git",
+      "args": [
+        "-C",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+        "cat-file",
+        "-e",
+        "21cf0fe9467acebbc64f63e6e7c39e90bdfcb68e^{commit}"
+      ],
+      "code": 0,
+      "stdout": ""
+    },
+    {
+      "command": "git",
+      "args": [
+        "-C",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+        "merge-base",
+        "--is-ancestor",
+        "36b2f0e4d2f3c2636a6d2cf6857833c7f593c9bf",
+        "21cf0fe9467acebbc64f63e6e7c39e90bdfcb68e"
+      ],
+      "code": 1,
+      "stdout": ""
+    },
+    {
+      "command": "git",
+      "args": [
+        "-C",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+        "merge-base",
+        "--is-ancestor",
+        "56d6e16495b36342511bb81cd44b1e85cc04e24f",
+        "38b75a59044bf188c3e7ad0cb492868d8e60fd78"
+      ],
+      "code": 0,
+      "stdout": ""
+    }
+  ]
+}

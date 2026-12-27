@@ -1,0 +1,147 @@
+{
+  "status": "stale and informational; no final-source acceptance",
+  "selection": {
+    "requested": "inherit",
+    "source": "caller",
+    "caller": {
+      "agent": "omp",
+      "version": "19.7.0",
+      "session": "01a2b6fd-ec85-72c6-abad-2758f1e57891",
+      "instance": "952db3e1-63b6-4d91-9239-2905ad6c02c6"
+    },
+    "native": {
+      "model": "gpt-6.1-sol",
+      "provider": "openai-codex"
+    },
+    "expected": {
+      "provider": "openai-codex",
+      "model": "gpt-6.1-sol"
+    },
+    "workerVersion": "19.7.0"
+  },
+  "axes": [
+    {
+      "axis": "Standards",
+      "manifest": {
+        "schemaVersion": "muxer-run/v2",
+        "runId": "3cd984d0-b2ba-481e-9034-0375bc9f66b0",
+        "muxer": "tern",
+        "agent": "omp",
+        "target": "18842021527554",
+        "createdAt": "2026-12-27T10:29:50.243Z",
+        "cwd": "/tmp/finish-0032-resolution-candidate",
+        "operationId": "3cd984d0-b2ba-481e-9034-0375bc9f66b0",
+        "parentRunId": "637c7fca-ff26-401b-9049-adda6ec088b0"
+      },
+      "released": {
+        "schemaVersion": "muxer-model-check/v1",
+        "runId": "3cd984d0-b2ba-481e-9034-0375bc9f66b0",
+        "stage": "released",
+        "status": "accepted",
+        "state": {
+          "agent": "omp",
+          "version": "19.7.0",
+          "session": "01a2b70c-b185-713b-852c-7c1f5977e9ea",
+          "instance": "ca1a34c3-62ac-45c3-96ed-7152e31b80df",
+          "schemaVersion": "agent-model-state/v1",
+          "observed": {
+            "provider": "openai-codex",
+            "model": "gpt-6.1-sol"
+          },
+          "revision": 1,
+          "capturedAt": 1798367392884,
+          "channel": "live-extension"
+        }
+      },
+      "result_ref": "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/fix-0039-local-standards-report.json",
+      "shutdown": {
+        "schemaVersion": "muxer-resources/v2",
+        "runId": "3cd984d0-b2ba-481e-9034-0375bc9f66b0",
+        "observedAt": "2026-12-27T10:53:27.304Z",
+        "processes": [
+          {
+            "pid": 2728820,
+            "bootId": "b08edc0f-9f7f-47dd-94ce-9dae37859a4a",
+            "startTicks": "14482752",
+            "command": "bun",
+            "parentPid": 20401,
+            "cwd": "/tmp/finish-0032-resolution-candidate",
+            "state": "stopped"
+          },
+          {
+            "pid": 2729097,
+            "bootId": "b08edc0f-9f7f-47dd-94ce-9dae37859a4a",
+            "startTicks": "14482845",
+            "command": "omp",
+            "parentPid": 2728820,
+            "cwd": "/tmp/finish-0032-resolution-candidate",
+            "state": "stopped"
+          }
+        ],
+        "shutdown": "confirmed"
+      }
+    },
+    {
+      "axis": "Spec",
+      "manifest": {
+        "schemaVersion": "muxer-run/v2",
+        "runId": "255de806-50e2-4688-ade9-0777e1240f0d",
+        "muxer": "tern",
+        "agent": "omp",
+        "target": "18837726560258",
+        "createdAt": "2026-12-27T10:29:50.251Z",
+        "cwd": "/tmp/finish-0032-resolution-candidate",
+        "operationId": "255de806-50e2-4688-ade9-0777e1240f0d",
+        "parentRunId": "637c7fca-ff26-401b-9049-adda6ec088b0"
+      },
+      "released": {
+        "schemaVersion": "muxer-model-check/v1",
+        "runId": "255de806-50e2-4688-ade9-0777e1240f0d",
+        "stage": "released",
+        "status": "accepted",
+        "state": {
+          "agent": "omp",
+          "version": "19.7.0",
+          "session": "01a2b70c-b184-7134-b54c-b2a7e0707649",
+          "instance": "1e2bb9b3-8e43-4c46-b48c-1574ce88eeea",
+          "schemaVersion": "agent-model-state/v1",
+          "observed": {
+            "provider": "openai-codex",
+            "model": "gpt-6.1-sol"
+          },
+          "revision": 1,
+          "capturedAt": 1798367392870,
+          "channel": "live-extension"
+        }
+      },
+      "result_ref": "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/fix-0039-local-spec-report.json",
+      "shutdown": {
+        "schemaVersion": "muxer-resources/v2",
+        "runId": "255de806-50e2-4688-ade9-0777e1240f0d",
+        "observedAt": "2026-12-27T10:53:50.231Z",
+        "processes": [
+          {
+            "pid": 2728819,
+            "bootId": "b08edc0f-9f7f-47dd-94ce-9dae37859a4a",
+            "startTicks": "14482752",
+            "command": "bun",
+            "parentPid": 20401,
+            "cwd": "/tmp/finish-0032-resolution-candidate",
+            "state": "stopped"
+          },
+          {
+            "pid": 2729096,
+            "bootId": "b08edc0f-9f7f-47dd-94ce-9dae37859a4a",
+            "startTicks": "14482845",
+            "command": "omp",
+            "parentPid": 2728819,
+            "cwd": "/tmp/finish-0032-resolution-candidate",
+            "state": "stopped"
+          }
+        ],
+        "shutdown": "confirmed"
+      }
+    }
+  ],
+  "fix_response": "The earlier Spec findings for canonical released-model identity and exact shutdown snapshot/time/process identity were corrected. Seven consumer-seam regression cases passed. This is not an independent final-source review."
+}

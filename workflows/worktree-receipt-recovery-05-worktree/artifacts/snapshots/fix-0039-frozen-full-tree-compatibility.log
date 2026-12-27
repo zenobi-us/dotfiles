@@ -1,0 +1,51 @@
+source commit/tree/parents
+ba849f5eff139e75aa5344c4098832c30de9a03e
+9b73bc26d2306ba3e20c1f02b4b8e194ad9fe255
+724f26fd90f3527337ea3085be5c934ea8850403
+base commit/tree/parents
+d3fa49de73391b907cf78491b2c2b0788ba47966
+6164d10930e84b0163877cb29b1f310e555d57ff
+38b75a59044bf188c3e7ad0cb492868d8e60fd78
+COMPLETE committed tree differences: accepted base -> source
+M	mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/playbooks/start.md
+M	mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/receipts.md
+M	mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/inspection.ts
+M	mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/path-repair.ts
+M	mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/recovery.ts
+M	mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/repair.ts
+A	mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/source-recovery.test.ts
+A	mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/source-recovery.ts
+complete diff summary
+ .../git/worktree/references/playbooks/start.md     |   2 +-
+ .../skills/git/worktree/references/receipts.md     |  25 +-
+ .../skills/git/worktree/scripts/inspection.ts      |   5 +-
+ .../skills/git/worktree/scripts/path-repair.ts     |  33 +-
+ .../skills/git/worktree/scripts/recovery.ts        |   4 +-
+ .../skills/git/worktree/scripts/repair.ts          |   3 +-
+ .../git/worktree/scripts/source-recovery.test.ts   | 488 +++++++++++++++++++++
+ .../skills/git/worktree/scripts/source-recovery.ts | 145 ++++++
+ 8 files changed, 687 insertions(+), 18 deletions(-)
+accepted diagnostics/tests, plugin metadata, standalone ticket, proof/contracts/test gates equality
+equality exit=0
+original source ancestry
+ancestry exit=0
+actual merge-tree
+fe1a60b06ba0cf4aab8a16e9b1bb4ec00b274397
+mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/playbooks/start.md
+mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/receipts.md
+mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/path-repair.ts
+mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/recovery.ts
+mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/repair.ts
+
+Auto-merging mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/playbooks/start.md
+CONFLICT (content): Merge conflict in mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/playbooks/start.md
+Auto-merging mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/receipts.md
+CONFLICT (content): Merge conflict in mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/receipts.md
+Auto-merging mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/inspection.ts
+Auto-merging mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/path-repair.ts
+CONFLICT (content): Merge conflict in mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/path-repair.ts
+Auto-merging mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/recovery.ts
+CONFLICT (content): Merge conflict in mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/recovery.ts
+Auto-merging mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/repair.ts
+CONFLICT (content): Merge conflict in mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/repair.ts
+merge-tree exit=1

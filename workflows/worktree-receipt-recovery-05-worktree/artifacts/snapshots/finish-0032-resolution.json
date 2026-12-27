@@ -1,0 +1,391 @@
+{
+  "schemaVersion": "worktree-resolution-candidate-evidence/v1",
+  "workflow_id": "worktree-receipt-recovery-05-worktree",
+  "phase_start": "finish-start-0032",
+  "operation_id": "1d359f53-5875-41be-8d82-c3e16ee09d06",
+  "created_at": "2026-12-27T04:20:54.763214+00:00",
+  "status": "blocked",
+  "failure_step": "prepare",
+  "failure_reason": "Product conflicts require exact candidate approval and fresh independent review.",
+  "original_source": {
+    "worktree": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/recovered-worktree-receipt-recovery-05-worktree",
+    "branch": "feature/worktree-receipt-recovery-05-worktree",
+    "base_branch": "master",
+    "commit": "36b2f0e4d2f3c2636a6d2cf6857833c7f593c9bf",
+    "tree": "aee60d5c2ffcc986dd84eeabe04b3fb14c15eb28"
+  },
+  "source_candidate": {
+    "worktree": "/tmp/finish-0032-resolution-candidate",
+    "branch": "resolution/worktree-receipt-recovery-05-worktree-0032",
+    "base_branch": "master",
+    "commit": "724f26fd90f3527337ea3085be5c934ea8850403",
+    "tree": "653a37eceb5f1c11328f8952ed39f33513dc8f6c"
+  },
+  "base_snapshot": {
+    "branch": "master",
+    "commit": "41ca359f3fd4374e60a2d0cda4c5cbe89eb0a1d3",
+    "tree": "7140800e032a4875d4c77733d4f1d128e6beb376"
+  },
+  "git_provenance": {
+    "common_directory": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/.git",
+    "original_source_ancestor": true,
+    "ancestry_command": [
+      "git",
+      "-C",
+      "/tmp/finish-0032-resolution-candidate",
+      "merge-base",
+      "--is-ancestor",
+      "36b2f0e4d2f3c2636a6d2cf6857833c7f593c9bf",
+      "724f26fd90f3527337ea3085be5c934ea8850403"
+    ],
+    "ancestry_exit_code": 0,
+    "candidate_parents": [
+      "36b2f0e4d2f3c2636a6d2cf6857833c7f593c9bf"
+    ],
+    "base_is_git_parent": false,
+    "base_materialization": "git merge-tree --write-tree ORIGINAL PINNED_BASE, then materialize the generated tree without merge state, resolve seven paths, and commit one normal descendant through eval commit.draft."
+  },
+  "freeze": {
+    "candidate_clean": true,
+    "original_source_clean": true,
+    "original_source_unchanged": true,
+    "observed_base_commit": "41ca359f3fd4374e60a2d0cda4c5cbe89eb0a1d3",
+    "check_timing": "All final candidate tests ran after the final product-file materialization. Commit changed no product files. The generated index was then synchronized to that commit without changing worktree files.",
+    "ref": "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/finish-0032-candidate-freeze.log"
+  },
+  "preserved_workspaces": [
+    {
+      "worktree": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "role": "surviving publication checkout; unrelated dirty sidebar.luau and window.test.mjs untouched"
+    },
+    {
+      "worktree": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/recovered-worktree-receipt-recovery-05-worktree",
+      "branch": "feature/worktree-receipt-recovery-05-worktree",
+      "base_branch": "master",
+      "commit": "36b2f0e4d2f3c2636a6d2cf6857833c7f593c9bf",
+      "tree": "aee60d5c2ffcc986dd84eeabe04b3fb14c15eb28"
+    },
+    {
+      "worktree": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-worktree-receipt-recovery-05-worktree",
+      "branch": "resolution/worktree-receipt-recovery-05-worktree",
+      "base_branch": "master",
+      "commit": "36b2f0e4d2f3c2636a6d2cf6857833c7f593c9bf",
+      "tree": "aee60d5c2ffcc986dd84eeabe04b3fb14c15eb28",
+      "role": "preserved non-final sparse preparation",
+      "sparse_checkout": true,
+      "source_dirty": true,
+      "generated_tree": "c7d5e91f21cd680d55e5b9f9d99f3a2cb76fb736"
+    },
+    {
+      "worktree": "/tmp/finish-0032-resolution-candidate",
+      "branch": "resolution/worktree-receipt-recovery-05-worktree-0032",
+      "base_branch": "master",
+      "commit": "724f26fd90f3527337ea3085be5c934ea8850403",
+      "tree": "653a37eceb5f1c11328f8952ed39f33513dc8f6c"
+    }
+  ],
+  "storage_events": [
+    "Store ran out of space while materializing the first candidate tree. Existing source and publication checkouts stayed unchanged.",
+    "Only this attempt\u2019s generated workflow copies were removed before the parent\u2019s later no-deletion instruction; Git objects and all existing checkouts remained preserved. The partial candidate uses sparse checkout excluding workflows.",
+    "commit.draft treated sparse excluded files as deletions. No sparse candidate commit was made. report_issue recorded the tool behavior.",
+    "Worktrunk cross-filesystem relocation failed with Invalid cross-device link. A second Worktrunk candidate on /tmp fully materializes the merged tree. The partial candidate remains preserved."
+  ],
+  "resolved_conflicts": [
+    {
+      "path": "mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json",
+      "resolution": "Retain accepted base versions developer 0.2.131 and matt-pocock 0.1.46. Match both plugin manifests; do not downgrade to source versions."
+    },
+    {
+      "path": "mise/conf.d/devtools-agent/bundles/developer/.claude-plugin/plugin.json",
+      "resolution": "Retain accepted base version 0.2.131 and its complete skill inventory."
+    },
+    {
+      "path": "mise/conf.d/devtools-agent/bundles/matt-pocock/.claude-plugin/plugin.json",
+      "resolution": "Retain accepted base version 0.1.46."
+    },
+    {
+      "path": "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/playbooks/start.md",
+      "resolution": "Retain initial prepare-start pinning, clean launch and single dispatch-owned phase start. Replace ad hoc recreation with reviewed Worktrunk discovery/recreation, exact approved append-only repair and fresh inspection."
+    },
+    {
+      "path": "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/receipts.md",
+      "resolution": "Keep moved/removed source recovery and effective source-root normalization as an additive section. Keep all current delegated phase, bounded v4, launch/model, finish authorization, shutdown and squash/source-transition contracts."
+    },
+    {
+      "path": "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/path-repair.ts",
+      "resolution": "Keep the accepted base proveRecoveredSource helper, strict authorization type check, Worktrunk uniqueness, ancestry, source identity and retained immutable proof validation. Import the reviewed shared SourceRecoveryProof type and export SourceObservation. Add exact recreated snapshot commit/tree invalidation and effective workflow-root normalization. Skip abandoned-path filesystem traversal when consuming approved historical recovery proof. Keep dirty-source wording compatible with both source and base consumers."
+    },
+    {
+      "path": "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/repair.ts",
+      "resolution": "Retain squash CLI routing, v4 repair receipts, artifact validation and exclusive publication lock. Use the reviewed recovery proof type and existing source observation/recovery flow."
+    }
+  ],
+  "changed_product_paths_relative_to_pinned_base": [
+    {
+      "status": "M",
+      "path": "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/playbooks/start.md"
+    },
+    {
+      "status": "M",
+      "path": "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/receipts.md"
+    },
+    {
+      "status": "M",
+      "path": "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/inspection.ts"
+    },
+    {
+      "status": "M",
+      "path": "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/path-repair.ts"
+    },
+    {
+      "status": "M",
+      "path": "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/recovery.ts"
+    },
+    {
+      "status": "M",
+      "path": "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/repair.ts"
+    },
+    {
+      "status": "A",
+      "path": "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/source-recovery.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/source-recovery.ts"
+    }
+  ],
+  "automatic_merge_compatibility": {
+    "inspection": "Retain all newer inspection/source-transition handling; ambiguity marks source unknown even with existing receipts.",
+    "recovery": "Keep newer squash/delegation decisions; unavailable source blocks takeover before implementation/fix selection.",
+    "workflow": "Resolved tree keeps the accepted base workflow implementation unchanged. Base already permits recovery proof fields and validates approved transition ancestry.",
+    "tracker": "The complete reading-and-writing-tickets/scripts subtree is byte-identical to pinned base. Its current schema/initiative/quoted-identifier fixes remain intact.",
+    "tracker_equality_ref": "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/finish-0032-tracker-base-equality.log"
+  },
+  "checks": [
+    {
+      "argv": [
+        "bun",
+        "test",
+        "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/source-recovery.test.ts",
+        "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/repair.test.ts",
+        "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/inspect.test.ts",
+        "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/recovery.test.ts",
+        "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/inspection-blockers.test.ts"
+      ],
+      "cwd": "/tmp/finish-0032-resolution-candidate",
+      "env": {
+        "BUN_OPTIONS": "--install=fallback"
+      },
+      "exit_code": 0,
+      "passed": 136,
+      "failed": 0,
+      "expectations": 1506,
+      "duration_ms": 67810,
+      "ref": "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/finish-0032-final-recovery.log",
+      "source_commit": "724f26fd90f3527337ea3085be5c934ea8850403",
+      "source_tree": "653a37eceb5f1c11328f8952ed39f33513dc8f6c"
+    },
+    {
+      "argv": [
+        "bun",
+        "test",
+        "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/phase-dispatch.test.ts",
+        "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/receipt-policy.test.ts",
+        "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/receipt-size.test.ts",
+        "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/receipt-diagnostics.test.ts",
+        "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/squash-continuation.test.ts",
+        "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/squash-repair.test.ts"
+      ],
+      "cwd": "/tmp/finish-0032-resolution-candidate",
+      "env": {
+        "BUN_OPTIONS": "--install=fallback"
+      },
+      "exit_code": 0,
+      "passed": 52,
+      "failed": 0,
+      "expectations": 214,
+      "duration_ms": 31170,
+      "ref": "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/finish-0032-final-contracts.log",
+      "source_commit": "724f26fd90f3527337ea3085be5c934ea8850403",
+      "source_tree": "653a37eceb5f1c11328f8952ed39f33513dc8f6c"
+    },
+    {
+      "argv": [
+        "bun",
+        "test",
+        "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/records.test.ts",
+        "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/record-upgrade.test.ts"
+      ],
+      "cwd": "/tmp/finish-0032-resolution-candidate",
+      "env": {
+        "BUN_OPTIONS": "--install=fallback"
+      },
+      "exit_code": 1,
+      "passed": 46,
+      "failed": 1,
+      "duration_ms": 71430,
+      "ref": "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/finish-0032-final-records.log",
+      "source_commit": "724f26fd90f3527337ea3085be5c934ea8850403",
+      "source_tree": "653a37eceb5f1c11328f8952ed39f33513dc8f6c",
+      "summary": "Unchanged pinned-base tracker migration test fails its canonical-path identity check."
+    }
+  ],
+  "other_checks": {
+    "plugin_manifest_versions": "Three jq assertions passed for matching accepted base versions.",
+    "document_conflict_markers": "mq raw-input/json-output checks returned false for conflict markers in both resolved documents.",
+    "lsp": {
+      "repair.ts": "OK",
+      "source-recovery.ts": "OK",
+      "path-repair.ts": "No diagnostics report yet from typescript-language-server on initial request and one retry. No typecheck success claimed."
+    }
+  },
+  "named_acceptance_coverage": {
+    "moved_dirty_source": "source-recovery.test.ts: Worktrunk locates a moved dirty source and approved repair preserves its changes and history",
+    "removed_committed_recreation": "source-recovery.test.ts: Worktrunk recreates removed committed source and inspection consumes append-only recreation proof",
+    "ambiguity": "source-recovery.test.ts: multiple real Worktrunk candidates block selection without cwd fallback or repair append",
+    "absent_lost_uncommitted_retained_evidence": "source-recovery.test.ts: lost, unknown and absent retained source never recover from a commit alone",
+    "source_root_moved_recreated_continuity": "source-recovery.test.ts: approved relocated/recreated source-root history normalizes only the effective root and rejects replacement checkout",
+    "unrelated_root_rejection": "source-recovery.test.ts: recovery rejects a historical workflow root naming recovered-source/unrelated-linked-checkout rather than its recorded source",
+    "replacement_and_changed_approval_source": "source-recovery.test.ts: replacement checkout, source-root changed workflow-root/source-head/approval, and recreated snapshot head/tracked/untracked changes",
+    "traversal_ancestry_retained_proofs": "source-recovery.test.ts: historical destinations, physical aliases, lexical/physical traversal, dangling/unreadable ancestors and recreated ancestor start A/implementation B; repair.test.ts retained proof after removal and immutable history; inspect.test.ts exact approved source transition checks"
+  },
+  "known_unrelated_failure": {
+    "test": "legacy ticket stamping preserves fields and initiative spec consolidation is separate",
+    "location": "records.test.ts:281",
+    "error": "Record identity does not match its canonical path.; partial writes rolled back",
+    "reason_not_changed": "The entire tracker scripts subtree matches pinned base. This resolution does not modify that implementation or its tests.",
+    "test_counts": {
+      "passed": 46,
+      "failed": 1
+    },
+    "ref": "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/finish-0032-final-records.log"
+  },
+  "prior_check_identity": {
+    "worktree": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-worktree-receipt-recovery-05-worktree",
+    "head": "36b2f0e4d2f3c2636a6d2cf6857833c7f593c9bf",
+    "generated_tree": "c7d5e91f21cd680d55e5b9f9d99f3a2cb76fb736",
+    "resolved_but_uncommitted": true,
+    "recovery": {
+      "pass": 136,
+      "fail": 0,
+      "ref": "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/finish-0032-sparse-recovery.log"
+    },
+    "base_contracts": {
+      "pass": 52,
+      "fail": 0,
+      "ref": "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/finish-0032-sparse-contracts.log"
+    }
+  },
+  "publication": {
+    "merged_commit": null,
+    "pushed": false,
+    "ticket_completed": false,
+    "worktree_removed": false,
+    "workspace_closed": false,
+    "source_transition_performed": false,
+    "independent_candidate_review_performed": false,
+    "candidate_approval_obtained": false
+  },
+  "required_next_action": "Parent obtains approval of this exact candidate and dispatches a fresh independent review. Preserve the original source identity until an approved source transition. Do not integrate on the old review.",
+  "optional_review_finding": "STD-3 remains optional Low; no optional cleanup performed.",
+  "retained_logs": [
+    {
+      "kind": "artifact",
+      "ref": "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/finish-0032-final-recovery.log",
+      "sha256": "6f01c0b033c39deec260c131b05b6777a31331d5b508c6df3ee2333625b1c6f5",
+      "bytes": 107,
+      "media_type": "text/plain"
+    },
+    {
+      "kind": "artifact",
+      "ref": "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/finish-0032-final-contracts.log",
+      "sha256": "67e91017520515666a9e8bfc7e9d4af46ca1533c56a2515a92563fb034c490b8",
+      "bytes": 104,
+      "media_type": "text/plain"
+    },
+    {
+      "kind": "artifact",
+      "ref": "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/finish-0032-final-records.log",
+      "sha256": "ec65464357f85d1615ac0d97f5dc0db7ca348fc9934d95f2ce687cb574e53ba8",
+      "bytes": 2776,
+      "media_type": "text/plain"
+    },
+    {
+      "kind": "artifact",
+      "ref": "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/finish-0032-sparse-recovery.log",
+      "sha256": "d2ca202f6cffb9d2033b7526449f6c74c760ffa10f045bcd82b59ab5541fcc3a",
+      "bytes": 107,
+      "media_type": "text/plain"
+    },
+    {
+      "kind": "artifact",
+      "ref": "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/finish-0032-sparse-contracts.log",
+      "sha256": "b3b62383fda67ed0230640fcd433f84ce367b466d8fbe9dfff8920a72394b717",
+      "bytes": 104,
+      "media_type": "text/plain"
+    },
+    {
+      "kind": "artifact",
+      "ref": "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/finish-0032-initial-dependency-failure.log",
+      "sha256": "443ca93473d670aeb7ef218afe62a935ed4994e1c0c70918a8f3c8c555bdb935",
+      "bytes": 1319,
+      "media_type": "text/plain"
+    },
+    {
+      "kind": "artifact",
+      "ref": "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/finish-0032-resolved-message-regression.log",
+      "sha256": "b9a062c6d02776db270cfa7f8399cccb2ab51db9cf0810b91f0f730028d7d7c0",
+      "bytes": 1213,
+      "media_type": "text/plain"
+    },
+    {
+      "kind": "artifact",
+      "ref": "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/finish-0032-identity-observations.log",
+      "sha256": "4f4310f1375b3cf76a69f8ff6b4c8a409219638023a7378f1c7c9f32e0fae976",
+      "bytes": 2689,
+      "media_type": "text/plain"
+    },
+    {
+      "kind": "artifact",
+      "ref": "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/finish-0032-candidate-freeze.log",
+      "sha256": "70028c8ba2b6afa7566431fcd11648edd2c4ffc1774564f4971b1bc04dbbd8ec",
+      "bytes": 140,
+      "media_type": "text/plain"
+    },
+    {
+      "kind": "artifact",
+      "ref": "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/finish-0032-tracker-base-equality.log",
+      "sha256": "f6e4a30e9ad1fac94eb3b79a7f9ad918debb72ed07b0c7a96581d868bf4a828d",
+      "bytes": 29,
+      "media_type": "text/plain"
+    },
+    {
+      "kind": "artifact",
+      "ref": "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/finish-0032-lsp-path-repair.log",
+      "sha256": "be1a1d03ddefe510a4ed31bfe14d8e4352cc0181c570b3aef05115c74d1b4cc3",
+      "bytes": 223,
+      "media_type": "text/plain"
+    },
+    {
+      "kind": "artifact",
+      "ref": "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/finish-0032-lsp-repair.log",
+      "sha256": "a12b7cb43c9d9134b5bb1b35e9096b66775d9e92e7611d1cc92b02edd6782a87",
+      "bytes": 3,
+      "media_type": "text/plain"
+    },
+    {
+      "kind": "artifact",
+      "ref": "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/finish-0032-lsp-source-recovery.log",
+      "sha256": "a12b7cb43c9d9134b5bb1b35e9096b66775d9e92e7611d1cc92b02edd6782a87",
+      "bytes": 3,
+      "media_type": "text/plain"
+    },
+    {
+      "kind": "artifact",
+      "ref": "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/finish-0032-merge-tree.log",
+      "sha256": "aac2f678132ccf16f020f81ad0264853418d7550bab13082f2d3bb40d62c0b79",
+      "bytes": 4890,
+      "media_type": "text/plain"
+    }
+  ]
+}

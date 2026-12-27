@@ -1,0 +1,149 @@
+{
+  "source": {
+    "source_commit": "ba849f5eff139e75aa5344c4098832c30de9a03e",
+    "source_tree": "9b73bc26d2306ba3e20c1f02b4b8e194ad9fe255",
+    "parent": "724f26fd90f3527337ea3085be5c934ea8850403",
+    "branch": "resolution/worktree-receipt-recovery-05-worktree-0032",
+    "worktree": "/tmp/finish-0032-resolution-candidate"
+  },
+  "base": {
+    "source_commit": "d3fa49de73391b907cf78491b2c2b0788ba47966",
+    "source_tree": "6164d10930e84b0163877cb29b1f310e555d57ff",
+    "commits": [
+      {
+        "source_commit": "38b75a59044bf188c3e7ad0cb492868d8e60fd78",
+        "source_tree": "b357b5522c9ac9004320cf950a9d83735e2bc96b",
+        "parents": [
+          "f9dd4c8cee3c0a3dec3d33f8df0cbcea8aa19a33"
+        ],
+        "paths": [
+          "mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.jsonmise/conf.d/devtools-agent/bundles/developer/.claude-plugin/plugin.jsonmise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/contracts.jsonmise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/contracts.mdmise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/contracts/preintegration-base-advance-approval-v1.jsonmise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/inspect.test.tsmise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/inspection.tsmise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/preintegration.tsmise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/recovery.test.tsmise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/recovery.ts"
+        ]
+      },
+      {
+        "source_commit": "d3fa49de73391b907cf78491b2c2b0788ba47966",
+        "source_tree": "6164d10930e84b0163877cb29b1f310e555d57ff",
+        "parents": [
+          "38b75a59044bf188c3e7ad0cb492868d8e60fd78"
+        ],
+        "paths": [
+          "mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.jsonmise/conf.d/devtools-agent/bundles/developer/.claude-plugin/plugin.jsonmise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/contracts.jsonmise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/contracts.mdmise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/contracts/preintegration-observation-v1.jsonmise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/inspect.test.tsmise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/phase-evidence.tsmise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/preintegration.ts"
+        ]
+      }
+    ]
+  },
+  "selected": [
+    "BASE-1",
+    "BASE-2"
+  ],
+  "resolved": [
+    "BASE-1",
+    "BASE-2"
+  ],
+  "unselected": [
+    "STD-3"
+  ],
+  "checks": [
+    {
+      "scope": "source",
+      "files": [
+        "source-recovery.test.ts",
+        "repair.test.ts",
+        "inspect.test.ts",
+        "recovery.test.ts",
+        "inspection-blockers.test.ts",
+        "phase-dispatch.test.ts",
+        "receipt-diagnostics.test.ts",
+        "session-actions.test.ts"
+      ],
+      "pass": 226,
+      "fail": 0,
+      "assertions": 1782,
+      "ref": "fix-0039-source-checks-final.log"
+    },
+    {
+      "scope": "base",
+      "files": [
+        "recovery.test.ts",
+        "session-actions.test.ts",
+        "inspection-blockers.test.ts",
+        "phase-dispatch.test.ts"
+      ],
+      "pass": 83,
+      "fail": 0,
+      "assertions": 282,
+      "ref": "fix-0039-base-checks-final.log"
+    },
+    {
+      "scope": "base inspector affected filter",
+      "pass": 39,
+      "fail": 0,
+      "assertions": 188,
+      "ref": "fix-0039-base-inspector-checks-final.log"
+    },
+    {
+      "scope": "source/base exact publication filter each",
+      "pass": 24,
+      "fail": 0,
+      "assertions": 1425,
+      "refs": [
+        "fix-0039-source-publication-checks-final.log",
+        "fix-0039-base-publication-checks-final.log"
+      ]
+    },
+    {
+      "scope": "source/base final inspect/recovery each",
+      "pass": 139,
+      "fail": 0,
+      "assertions": 879,
+      "refs": [
+        "fix-0039-source-final-consumers.log",
+        "fix-0039-base-final-consumers.log"
+      ]
+    },
+    {
+      "scope": "post-final-metadata source gate filter",
+      "pass": 61,
+      "fail": 0,
+      "assertions": 129,
+      "ref": "fix-0039-post-metadata-gate-checks.log"
+    }
+  ],
+  "preintegration_proof": "fix-0039-preintegration-observation.json",
+  "reconciliation_approval": "preintegration-base-advance-approval-0039.json",
+  "reproducer": {
+    "historical_script_sha256": "6c5f23a88ffafc489ff723ed70aae172b15d14c65804cc798cceebe2368e592a",
+    "historical_exit": 1,
+    "historical_exit_meaning": "Expected historical defect assertion fails after repair; bytes unchanged.",
+    "positive_assertions": 3,
+    "ref": "fix-0039-positive-repro-final.json"
+  },
+  "compatibility": {
+    "complete_committed_tree_differences": 8,
+    "differences": "Only the eight previously reviewed resolution paths.",
+    "accepted_base_blobs_outside_resolution": "identical",
+    "merge_tree_exit": 1,
+    "conflict_paths": [
+      "references/playbooks/start.md",
+      "references/receipts.md",
+      "scripts/path-repair.ts",
+      "scripts/recovery.ts",
+      "scripts/repair.ts"
+    ],
+    "limitation": "Candidate724f carried41ca content without recording41ca as a Git parent. Required commit.draft API has no merge-parent facility and refuses an in-progress merge. No assistant merge or ancestry rewrite was attempted. Parent owns any human-created ancestry-only merge and mandatory fresh review.",
+    "ref": "fix-0039-frozen-full-tree-compatibility.log"
+  },
+  "local_review": {
+    "status": "stale informational; no final-source acceptance",
+    "standards": "SUCCESS; optional Low duplicate history selection heuristic remains unselected.",
+    "spec": "Earlier FAILURE identified canonical released-model/shutdown binding gaps. Both were corrected and seven canonical mismatch regression cases passed.",
+    "standards_run": "3cd984d0-b2ba-481e-9034-0375bc9f66b0",
+    "spec_run": "255de806-50e2-4688-ade9-0777e1240f0d",
+    "shutdown": "both confirmed after normal owned pane closure"
+  },
+  "limits": [
+    "No broad typecheck claimed.",
+    "Unrelated pinned records.test.ts:281 legacy migration failure remains out of scope.",
+    "No integration, push, tracker completion, source cleanup, phase dispatch or self closure."
+  ]
+}

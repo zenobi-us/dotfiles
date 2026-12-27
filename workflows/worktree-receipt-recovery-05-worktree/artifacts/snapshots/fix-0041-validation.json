@@ -1,0 +1,121 @@
+{
+  "source_commit": "39fe0af441bff9e5ba7e7fb2e37481fa355b7f82",
+  "source_tree": "e514a138c6a4fe12d7883cdef40bbbf172c5339a",
+  "validation_results": [
+    {
+      "argv": [
+        "bun",
+        "test",
+        "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/inspect.test.ts",
+        "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/recovery.test.ts",
+        "--test-name-pattern",
+        "prepare-only|source transition|source substitution|optional fix cannot bypass",
+        "--timeout",
+        "20000"
+      ],
+      "cwd": "/tmp/finish-0032-resolution-candidate",
+      "env": {
+        "BUN_OPTIONS": "--install=fallback"
+      },
+      "exit_code": 0,
+      "source_commit": "39fe0af441bff9e5ba7e7fb2e37481fa355b7f82",
+      "source_tree": "e514a138c6a4fe12d7883cdef40bbbf172c5339a",
+      "log_ref": "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/fix-0041-replay-checks-sequential.log"
+    },
+    {
+      "argv": [
+        "bun",
+        "test",
+        "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/source-recovery.test.ts",
+        "--test-name-pattern",
+        "moved dirty source|recreates removed committed|multiple real Worktrunk|lost, unknown|source-root|historical workflow root",
+        "--timeout",
+        "20000"
+      ],
+      "cwd": "/tmp/finish-0032-resolution-candidate",
+      "env": {
+        "GIT_CONFIG_COUNT": "3",
+        "GIT_CONFIG_KEY_0": "credential.helper",
+        "GIT_CONFIG_VALUE_0": "",
+        "GIT_CONFIG_KEY_1": "credential.interactive",
+        "GIT_CONFIG_VALUE_1": "false",
+        "GIT_CONFIG_KEY_2": "core.askPass",
+        "GIT_CONFIG_VALUE_2": "/bin/false",
+        "GIT_TERMINAL_PROMPT": "0",
+        "GIT_ASKPASS": "/bin/false",
+        "GCM_INTERACTIVE": "never",
+        "SSH_ASKPASS": "/bin/false",
+        "SSH_ASKPASS_REQUIRE": "never",
+        "GIT_SSH_COMMAND": "ssh -o BatchMode=yes",
+        "GH_PROMPT_DISABLED": "1",
+        "GH_BROWSER": "/bin/false",
+        "BROWSER": "/bin/false",
+        "BUN_OPTIONS": "--install=fallback"
+      },
+      "exit_code": 0,
+      "source_commit": "39fe0af441bff9e5ba7e7fb2e37481fa355b7f82",
+      "source_tree": "e514a138c6a4fe12d7883cdef40bbbf172c5339a",
+      "log_ref": "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/fix-0041-source-recovery-guarded.log"
+    }
+  ],
+  "attempt_logs": [
+    {
+      "kind": "artifact",
+      "ref": "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/fix-0041-source-recovery-guarded.log",
+      "sha256": "9546a5d73de52a303b12e643ca879081d1cd84f94e2654e07794d85f10a4f94b",
+      "bytes": 2622,
+      "media_type": "text/plain"
+    },
+    {
+      "kind": "artifact",
+      "ref": "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/fix-0041-replay-checks.log",
+      "sha256": "7312c3b7711e6e14ee24cbb4c541ebc02d31a1a020bf81f340de0e3c078f7648",
+      "bytes": 12878,
+      "media_type": "text/plain"
+    },
+    {
+      "kind": "artifact",
+      "ref": "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/fix-0041-source-recovery-checks.log",
+      "sha256": "e8a596bd570af72cb6566f4351a71fa83aa37a61d35ee8d8800d69cba9bbf65b",
+      "bytes": 11058,
+      "media_type": "text/plain"
+    },
+    {
+      "kind": "artifact",
+      "ref": "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/fix-0041-replay-checks-sequential.log",
+      "sha256": "5256d2341996a5d28c63427f893de55fe14b01dfe951102a466fe59963f93a85",
+      "bytes": 5130,
+      "media_type": "text/plain"
+    },
+    {
+      "kind": "artifact",
+      "ref": "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/fix-0041-final-comparison.log",
+      "sha256": "f23f9af67258dea8c047d2bf30d0d2f307614c2efa471bc2f547ba217eab46b9",
+      "bytes": 1316,
+      "media_type": "text/plain"
+    }
+  ],
+  "canonical_reader_observation": {
+    "kind": "artifact",
+    "ref": "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/fix-0041-canonical-prepublication-guarded.json",
+    "sha256": "03a660f3cd72906d25c573592282715c90c683fcfc98757b138032d251b79ddc",
+    "bytes": 1647423,
+    "media_type": "application/json"
+  },
+  "comparison": {
+    "kind": "artifact",
+    "ref": "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/fix-0041-final-comparison.log",
+    "sha256": "f23f9af67258dea8c047d2bf30d0d2f307614c2efa471bc2f547ba217eab46b9",
+    "bytes": 1316,
+    "media_type": "text/plain"
+  },
+  "auth_guard": {
+    "kind": "artifact",
+    "ref": "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/fix-0041-auth-guard-probe.json",
+    "sha256": "9416eeabb68314ee0a7876180727ef0ee0a3e71d5961040930855adb81c7a7c8",
+    "bytes": 893,
+    "media_type": "application/json"
+  },
+  "interruption": "User paused network activity; sequential source acceptance run was interrupted without a retained completed log. Resumed same attempt under explicit resume_noninteractive authorization. Initial parallel attempts timed out; all bytes remain unchanged.",
+  "remaining_boundary": "Known missing accepted-base Git parent; prior real merge-tree reports five product conflicts. No integration or ancestry change authorized. Parent owns human ancestry-only merge preserving exact tree, then fresh independent review."
+}

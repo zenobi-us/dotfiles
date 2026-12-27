@@ -1,0 +1,32 @@
+{
+  "observation_kind": "new read-only reconciliation, not a previous checkpoint",
+  "source_modified": false,
+  "workflow_mutated": false,
+  "observations": [
+    {
+      "start": "finish-start-0032",
+      "result": "finish-result-feb46e8b-5f76-4af1-b58b-96d52a502fcf",
+      "completion": "finish-complete-0034",
+      "runId": "feb46e8b-5f76-4af1-b58b-96d52a502fcf",
+      "operationId": "1d359f53-5875-41be-8d82-c3e16ee09d06",
+      "shutdownRef": "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/worker-shutdown-finish-complete-0034.json",
+      "observedAt": "2026-12-27T10:48:01.824Z",
+      "baseRef": "refs/heads/master",
+      "baseAtStart": "41ca359f3fd4374e60a2d0cda4c5cbe89eb0a1d3",
+      "baseAtShutdown": "56d6e16495b36342511bb81cd44b1e85cc04e24f",
+      "baseCurrent": "38b75a59044bf188c3e7ad0cb492868d8e60fd78",
+      "remote": "origin",
+      "remoteRef": "refs/heads/master",
+      "remoteBefore": "21cf0fe9467acebbc64f63e6e7c39e90bdfcb68e",
+      "remoteCurrent": "21cf0fe9467acebbc64f63e6e7c39e90bdfcb68e"
+    }
+  ],
+  "pending": {
+    "action": "review",
+    "mode": "begin"
+  },
+  "transitioned": {
+    "action": "review",
+    "mode": "retry"
+  }
+}
