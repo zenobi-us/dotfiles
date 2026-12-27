@@ -1,0 +1,95 @@
+{
+  "ticket_ref": "tracker/tickets/idea-capture-and-conversion-03-research.md",
+  "source_worktree": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-03-research",
+  "source_branch": "feature/idea-capture-and-conversion-03-research",
+  "base_branch": "master",
+  "source_commit": "604ace9f9b8d9ad4e75def16b69d6842a723dd2f",
+  "source_tree": "80b92a51192bec5bcca499208a2a89d818de2cd6",
+  "review_base_commit": "44d7570097b1104656d9f31b930f3513bcb35aa6",
+  "changed_scope": [
+    "mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json",
+    "mise/conf.d/devtools-agent/bundles/agent-core/.claude-plugin/plugin.json",
+    "mise/conf.d/devtools-agent/bundles/agent-core/skills/shared-context/references/contracts.md",
+    "mise/conf.d/devtools-agent/bundles/agent-core/skills/shared-context/references/layout.md",
+    "mise/conf.d/devtools-agent/bundles/agent-core/skills/shared-context/scripts/shared-context/cli.ts",
+    "mise/conf.d/devtools-agent/bundles/agent-core/skills/shared-context/scripts/shared-context/lib.ts",
+    "mise/conf.d/devtools-agent/bundles/agent-core/skills/shared-context/scripts/shared-context/test/layout.test.ts",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/.claude-plugin/plugin.json",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/SKILL.md",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/contracts.json",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/references/contracts/exploration-selection-v1.json",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/references/contracts/exploration-v1.json",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/references/explorations.md",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/references/ideas.md",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/explorations.test.ts",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/explorations.ts",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/records.ts",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/research/SKILL.md",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/research/contracts.json",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/research/how-to-research-ideas.md",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/research/references/idea-research.md"
+  ],
+  "affected_contracts": [
+    "shared-context-resolution/v1",
+    "tracker-idea/v1",
+    "public tracker exploration prepare/persist/read/attach operations",
+    "research skill explicit idea input and standalone behavior",
+    "tracker-exploration-selection/v1",
+    "tracker-exploration/v1",
+    "tracker-result/v2"
+  ],
+  "integration_checks": [
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "install",
+        "--filter",
+        "@zenobis/agent-bundle-agent-core",
+        "--filter",
+        "@zenobis/agent-bundle-matt-pocock",
+        "--frozen-lockfile",
+        "--ignore-scripts"
+      ]
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "test",
+        "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/explorations.test.ts",
+        "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/ideas.test.ts",
+        "mise/conf.d/devtools-agent/bundles/agent-core/skills/shared-context/scripts/shared-context/test/layout.test.ts",
+        "mise/conf.d/devtools-agent/bundles/agent-core/skills/shared-context/scripts/shared-context/test/api.test.ts"
+      ]
+    },
+    {
+      "argv": [
+        "bash",
+        "-c",
+        "cd mise/conf.d/devtools-agent/bundles/matt-pocock && mise exec -- bun run tsc --noEmit --target ESNext --module Preserve --moduleResolution bundler --allowImportingTsExtensions --resolveJsonModule --skipLibCheck --strict --types bun,node types/versioned-imports.d.ts ../agent-core/types/versioned-imports.d.ts skills/reading-and-writing-tickets/scripts/explorations.ts skills/reading-and-writing-tickets/scripts/explorations.test.ts ../agent-core/skills/shared-context/scripts/shared-context/cli.ts ../agent-core/skills/shared-context/scripts/shared-context/test/layout.test.ts"
+      ]
+    }
+  ],
+  "implementation_receipt": "workflows/idea-capture-and-conversion-03-research/events/start-result-33014624-6421-4ca5-b910-603b6fec2e35.yaml",
+  "implementation_completion": "workflows/idea-capture-and-conversion-03-research/events/start-complete-0004.yaml",
+  "draft_snapshot_ref": "workflows/idea-capture-and-conversion-03-research/artifacts/snapshots/pr-draft-start-result-33014624-6421-4ca5-b910-603b6fec2e35.md",
+  "coordination_ref": "workflows/idea-capture-and-conversion-03-research/artifacts/snapshots/finish-0007-coordination.json",
+  "assessment": "Same approved coordinator owns source; no outstanding scoped reservation. All implementation/review workers and both review axes are stopped. Current base advancement observed so far is metadata-only; finish must inspect current contracts and validate the actual combined candidate. Overlap and unknown-history observations are not dropped and grant no peer cleanup authority.",
+  "temporary_directory": "/var/home/zenobius/.cache/idea-goal.FYfrvk",
+  "review_receipt": "workflows/idea-capture-and-conversion-03-research/events/review-result-ab755759-6402-4de7-b826-da8ebda8db37.yaml",
+  "review_completion": "workflows/idea-capture-and-conversion-03-research/events/review-complete-0006.yaml",
+  "review_artifact": "workflows/idea-capture-and-conversion-03-research/artifacts/reviews/review-review-result-ab755759-6402-4de7-b826-da8ebda8db37.md",
+  "integration_method": "squash",
+  "integration_via": "direct",
+  "remote": "origin",
+  "remote_ref": "refs/heads/master",
+  "finish_authorization_ref": "workflows/idea-capture-and-conversion-03-research/artifacts/snapshots/finish-authorization-0007.json",
+  "non_blocking_finding_ids": [
+    "ST-1"
+  ]
+}
