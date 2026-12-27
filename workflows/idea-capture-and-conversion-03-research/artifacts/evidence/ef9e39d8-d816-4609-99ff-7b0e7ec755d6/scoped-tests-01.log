@@ -1,0 +1,58 @@
+bun test v1.4.4 (38afee6c8)
+
+mise/conf.d/devtools-agent/bundles/agent-core/skills/shared-context/scripts/shared-context/test/layout.test.ts:
+93 |   const stat = await lstat(path);
+94 |   if (!stat.isFile() || stat.nlink !== 1) throw new Error("Artifact must be a regular, non-symlink, singly linked file.");
+95 |   const original = await readFile(path);
+96 |   const content = original.toString("utf8");
+97 |   if (!Buffer.from(content).equals(original)) throw new Error("Artifact must contain losslessly decoded UTF-8 text.");
+98 |   if (await owner.mutable(path, content) !== true) throw new Error("Immutable artifact requires a historical reader; conversion is forbidden.");
+                                                                  ^
+error: Immutable artifact requires a historical reader; conversion is forbidden.
+      at preflightUpgrade (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-03-research/mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/upgrades.ts:98:62)
+      at async migrateContextRoute (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-03-research/mise/conf.d/devtools-agent/bundles/agent-core/skills/shared-context/scripts/shared-context/lib.ts:734:11)
+      at async <anonymous> (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-03-research/mise/conf.d/devtools-agent/bundles/agent-core/skills/shared-context/scripts/shared-context/test/layout.test.ts:144:11)
+(fail) mixed routes interpret layout against selected stores and retain configured data through migrations [24.51ms]
+93 |   const stat = await lstat(path);
+94 |   if (!stat.isFile() || stat.nlink !== 1) throw new Error("Artifact must be a regular, non-symlink, singly linked file.");
+95 |   const original = await readFile(path);
+96 |   const content = original.toString("utf8");
+97 |   if (!Buffer.from(content).equals(original)) throw new Error("Artifact must contain losslessly decoded UTF-8 text.");
+98 |   if (await owner.mutable(path, content) !== true) throw new Error("Immutable artifact requires a historical reader; conversion is forbidden.");
+                                                                  ^
+error: Immutable artifact requires a historical reader; conversion is forbidden.
+      at preflightUpgrade (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-03-research/mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/upgrades.ts:98:62)
+      at async migrateContextRoute (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-03-research/mise/conf.d/devtools-agent/bundles/agent-core/skills/shared-context/scripts/shared-context/lib.ts:734:11)
+      at async <anonymous> (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-03-research/mise/conf.d/devtools-agent/bundles/agent-core/skills/shared-context/scripts/shared-context/test/layout.test.ts:360:9)
+(fail) alignment migration carries policy both ways, including contained policy symlinks [22.75ms]
+
+mise/conf.d/devtools-agent/bundles/agent-core/skills/shared-context/scripts/shared-context/test/api.test.ts:
+93 |   const stat = await lstat(path);
+94 |   if (!stat.isFile() || stat.nlink !== 1) throw new Error("Artifact must be a regular, non-symlink, singly linked file.");
+95 |   const original = await readFile(path);
+96 |   const content = original.toString("utf8");
+97 |   if (!Buffer.from(content).equals(original)) throw new Error("Artifact must contain losslessly decoded UTF-8 text.");
+98 |   if (await owner.mutable(path, content) !== true) throw new Error("Immutable artifact requires a historical reader; conversion is forbidden.");
+                                                                  ^
+error: Immutable artifact requires a historical reader; conversion is forbidden.
+      at preflightUpgrade (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-03-research/mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/upgrades.ts:98:62)
+      at async migrateContextRoute (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-03-research/mise/conf.d/devtools-agent/bundles/agent-core/skills/shared-context/scripts/shared-context/lib.ts:734:11)
+      at async <anonymous> (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-03-research/mise/conf.d/devtools-agent/bundles/agent-core/skills/shared-context/scripts/shared-context/test/api.test.ts:114:9)
+(fail) same-store mixed setup preserves routes and shared policies take precedence [6.17ms]
+93 |   const stat = await lstat(path);
+94 |   if (!stat.isFile() || stat.nlink !== 1) throw new Error("Artifact must be a regular, non-symlink, singly linked file.");
+95 |   const original = await readFile(path);
+96 |   const content = original.toString("utf8");
+97 |   if (!Buffer.from(content).equals(original)) throw new Error("Artifact must contain losslessly decoded UTF-8 text.");
+98 |   if (await owner.mutable(path, content) !== true) throw new Error("Immutable artifact requires a historical reader; conversion is forbidden.");
+                                                                  ^
+error: Immutable artifact requires a historical reader; conversion is forbidden.
+      at preflightUpgrade (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-03-research/mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/upgrades.ts:98:62)
+      at async migrateContextRoute (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-03-research/mise/conf.d/devtools-agent/bundles/agent-core/skills/shared-context/scripts/shared-context/lib.ts:734:11)
+      at async <anonymous> (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-03-research/mise/conf.d/devtools-agent/bundles/agent-core/skills/shared-context/scripts/shared-context/test/api.test.ts:156:9)
+(fail) repository-aligned mixed setup preserves shared record routes [6.22ms]
+
+ 77 pass
+ 4 fail
+ 695 expect() calls
+Ran 81 tests across 4 files. [50.29s]

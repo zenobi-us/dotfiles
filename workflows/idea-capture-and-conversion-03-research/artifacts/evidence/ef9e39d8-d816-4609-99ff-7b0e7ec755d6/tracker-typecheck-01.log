@@ -1,0 +1,11 @@
+$ tsc --noEmit
+../developer/skills/git/worktree/scripts/preintegration.ts(87,106): error TS2345: Argument of type 'Fields | undefined' is not assignable to parameter of type 'Fields'.
+  Type 'undefined' is not assignable to type 'Fields'.
+../developer/skills/git/worktree/scripts/preintegration.ts(175,68): error TS2339: Property 'length' does not exist on type '{}'.
+../developer/skills/git/worktree/scripts/preintegration.ts(175,98): error TS2339: Property 'some' does not exist on type '{}'.
+skills/domain-modeling/scripts/owner.ts(2,64): error TS2307: Cannot find module 'yaml@2.8.1' or its corresponding type declarations.
+skills/domain-modeling/scripts/owner.ts(32,15): error TS7006: Parameter '_key' implicitly has an 'any' type.
+skills/domain-modeling/scripts/owner.ts(32,21): error TS7006: Parameter 'node' implicitly has an 'any' type.
+skills/domain-modeling/scripts/owner.ts(179,58): error TS7006: Parameter 'length' implicitly has an 'any' type.
+skills/domain-modeling/scripts/owner.ts(179,66): error TS7006: Parameter 'prop' implicitly has an 'any' type.
+skills/reading-and-writing-tickets/scripts/explorations.ts(102,47): error TS2345: Argument of type 'YAMLMap<Scalar<"ref"> | Scalar<"label"> | Scalar<"exploration_id">, Scalar<string>>' is not assignable to parameter of type 'never'.

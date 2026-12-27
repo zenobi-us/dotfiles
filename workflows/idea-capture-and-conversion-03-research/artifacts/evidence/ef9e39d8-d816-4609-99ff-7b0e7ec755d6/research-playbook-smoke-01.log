@@ -1,0 +1,939 @@
++ git init -q /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/.git/idea-goal-tmp.Uac8Gq/research-start.2rAnxp/playbook-smoke.95gb8T/repo
++ git -C /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/.git/idea-goal-tmp.Uac8Gq/research-start.2rAnxp/playbook-smoke.95gb8T/repo remote add origin https://github.com/idea-research-smoke/accessibility.git
++ cat
++ cat
++ /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-03-research/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/records.ts create --repository /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/.git/idea-goal-tmp.Uac8Gq/research-start.2rAnxp/playbook-smoke.95gb8T/repo --shared-context-base /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/.git/idea-goal-tmp.Uac8Gq/research-start.2rAnxp/playbook-smoke.95gb8T/shared --idea accessible-forms --request /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/.git/idea-goal-tmp.Uac8Gq/research-start.2rAnxp/playbook-smoke.95gb8T/idea.json
++ cat /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/.git/idea-goal-tmp.Uac8Gq/research-start.2rAnxp/playbook-smoke.95gb8T/before.json
+{
+  "backend": "local-markdown",
+  "changes": {
+    "dependency_edges_added": [],
+    "dependency_edges_removed": [],
+    "fields": {
+      "concepts": [
+        {
+          "checked": false,
+          "id": "keyboard",
+          "text": "Support keyboard operation"
+        },
+        {
+          "checked": false,
+          "id": "focus",
+          "text": "Keep keyboard focus visible"
+        }
+      ],
+      "expansion": "Web form users need keyboard operation and visible focus. Research the relevant W3C requirements before making implementation decisions.",
+      "id": "accessible-forms",
+      "original": "Support keyboard operation and visible focus in web forms.",
+      "relationships": [],
+      "repository": "github.com/idea-research-smoke/accessibility",
+      "schemaVersion": "tracker-idea/v1",
+      "status": "open",
+      "suggestions": [],
+      "title": "Accessible forms"
+    }
+  },
+  "ideas": [
+    {
+      "id": "accessible-forms",
+      "path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/.git/idea-goal-tmp.Uac8Gq/research-start.2rAnxp/playbook-smoke.95gb8T/repo/tracker/ideas/accessible-forms.md",
+      "record": {
+        "concepts": [
+          {
+            "checked": false,
+            "id": "keyboard",
+            "text": "Support keyboard operation"
+          },
+          {
+            "checked": false,
+            "id": "focus",
+            "text": "Keep keyboard focus visible"
+          }
+        ],
+        "expansion": "Web form users need keyboard operation and visible focus. Research the relevant W3C requirements before making implementation decisions.",
+        "id": "accessible-forms",
+        "original": "Support keyboard operation and visible focus in web forms.",
+        "relationships": [],
+        "repository": "github.com/idea-research-smoke/accessibility",
+        "schemaVersion": "tracker-idea/v1",
+        "status": "open",
+        "suggestions": [],
+        "title": "Accessible forms"
+      },
+      "ref": "tracker/ideas/accessible-forms.md",
+      "sha256": "cbb4f92aeeee05cb917a4c38edb4b627401870c530b619c1494229bd7df181e2",
+      "source": "---\nschemaVersion: tracker-idea/v1\nid: accessible-forms\ntitle: Accessible forms\noriginal: Support keyboard operation and visible focus in web forms.\nexpansion: Web form users need keyboard operation and visible focus. Research\n  the relevant W3C requirements before making implementation decisions.\nconcepts:\n  - id: keyboard\n    text: Support keyboard operation\n    checked: false\n  - id: focus\n    text: Keep keyboard focus visible\n    checked: false\nsuggestions: []\nrelationships: []\nrepository: github.com/idea-research-smoke/accessibility\nstatus: open\n---\n"
+    }
+  ],
+  "initiatives": [],
+  "ok": true,
+  "operation": "create",
+  "publication": {
+    "ref": "tracker/ideas/accessible-forms.md",
+    "root": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/.git/idea-goal-tmp.Uac8Gq/research-start.2rAnxp/playbook-smoke.95gb8T/repo",
+    "rule": "repository",
+    "status": "required",
+    "store": "repository"
+  },
+  "references": [
+    "tracker/ideas/accessible-forms.md"
+  ],
+  "rendered": null,
+  "schemaVersion": "tracker-result/v2",
+  "tickets": [],
+  "validation": {
+    "details": [
+      "tracker-idea/v1 validated"
+    ],
+    "status": "passed"
+  }
+}
++ jq '{idea_ref:.ideas[0].ref,concept_ids:["keyboard"],expected_sha256:.ideas[0].sha256}' /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/.git/idea-goal-tmp.Uac8Gq/research-start.2rAnxp/playbook-smoke.95gb8T/before.json
++ /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-03-research/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/records.ts exploration prepare --repository /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/.git/idea-goal-tmp.Uac8Gq/research-start.2rAnxp/playbook-smoke.95gb8T/repo --shared-context-base /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/.git/idea-goal-tmp.Uac8Gq/research-start.2rAnxp/playbook-smoke.95gb8T/shared --request /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/.git/idea-goal-tmp.Uac8Gq/research-start.2rAnxp/playbook-smoke.95gb8T/selected-request.json
++ cat /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/.git/idea-goal-tmp.Uac8Gq/research-start.2rAnxp/playbook-smoke.95gb8T/selected-prepared.json
+{
+  "backend": "local-markdown",
+  "changes": null,
+  "initiatives": [],
+  "ok": true,
+  "operation": "exploration prepare",
+  "publication": null,
+  "references": [
+    "tracker/ideas/accessible-forms.md"
+  ],
+  "rendered": null,
+  "schemaVersion": "tracker-result/v2",
+  "selection": {
+    "concepts": [
+      {
+        "id": "keyboard",
+        "text": "Support keyboard operation"
+      }
+    ],
+    "idea_id": "accessible-forms",
+    "idea_ref": "tracker/ideas/accessible-forms.md",
+    "idea_sha256": "cbb4f92aeeee05cb917a4c38edb4b627401870c530b619c1494229bd7df181e2",
+    "repository": "github.com/idea-research-smoke/accessibility",
+    "schemaVersion": "tracker-exploration-selection/v1",
+    "scope": "selected"
+  },
+  "tickets": [],
+  "validation": {
+    "details": [
+      "Current idea and concept identities loaded"
+    ],
+    "status": "passed"
+  }
+}
++ jq '{schemaVersion:"tracker-exploration/v1",id:"keyboard-research",kind:"research",title:"W3C keyboard operation findings",selection:.selection,status:"completed",findings:[{concept_id:"keyboard",summary:"WCAG 2.1.1 requires keyboard operation without specific keystroke timings, except underlying path-dependent input. W3C explains that keyboard users need comparable functionality, not necessarily focus on every pointer control.",citations:[{title:"W3C Understanding SC 2.1.1 Keyboard",url:"https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html"}]},{concept_id:"keyboard",summary:"WCAG 2.1.2 requires keyboard users to leave a component. If departure needs a nonstandard method, the interface must explain that method.",citations:[{title:"W3C Understanding SC 2.1.2 No Keyboard Trap",url:"https://www.w3.org/WAI/WCAG22/Understanding/no-keyboard-trap.html"}]}],questions:[]}' /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/.git/idea-goal-tmp.Uac8Gq/research-start.2rAnxp/playbook-smoke.95gb8T/selected-prepared.json
++ /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-03-research/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/records.ts exploration persist --repository /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/.git/idea-goal-tmp.Uac8Gq/research-start.2rAnxp/playbook-smoke.95gb8T/repo --shared-context-base /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/.git/idea-goal-tmp.Uac8Gq/research-start.2rAnxp/playbook-smoke.95gb8T/shared --request /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/.git/idea-goal-tmp.Uac8Gq/research-start.2rAnxp/playbook-smoke.95gb8T/selected-record.json
++ cat /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/.git/idea-goal-tmp.Uac8Gq/research-start.2rAnxp/playbook-smoke.95gb8T/selected-saved.json
+{
+  "attached": false,
+  "backend": "local-markdown",
+  "changes": null,
+  "exploration": {
+    "id": "keyboard-research",
+    "path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/.git/idea-goal-tmp.Uac8Gq/research-start.2rAnxp/playbook-smoke.95gb8T/repo/tracker/explorations/accessible-forms/keyboard-research.md",
+    "record": {
+      "findings": [
+        {
+          "citations": [
+            {
+              "title": "W3C Understanding SC 2.1.1 Keyboard",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html"
+            }
+          ],
+          "concept_id": "keyboard",
+          "summary": "WCAG 2.1.1 requires keyboard operation without specific keystroke timings, except underlying path-dependent input. W3C explains that keyboard users need comparable functionality, not necessarily focus on every pointer control."
+        },
+        {
+          "citations": [
+            {
+              "title": "W3C Understanding SC 2.1.2 No Keyboard Trap",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/no-keyboard-trap.html"
+            }
+          ],
+          "concept_id": "keyboard",
+          "summary": "WCAG 2.1.2 requires keyboard users to leave a component. If departure needs a nonstandard method, the interface must explain that method."
+        }
+      ],
+      "id": "keyboard-research",
+      "kind": "research",
+      "questions": [],
+      "schemaVersion": "tracker-exploration/v1",
+      "selection": {
+        "concepts": [
+          {
+            "id": "keyboard",
+            "text": "Support keyboard operation"
+          }
+        ],
+        "idea_id": "accessible-forms",
+        "idea_ref": "tracker/ideas/accessible-forms.md",
+        "idea_sha256": "cbb4f92aeeee05cb917a4c38edb4b627401870c530b619c1494229bd7df181e2",
+        "repository": "github.com/idea-research-smoke/accessibility",
+        "schemaVersion": "tracker-exploration-selection/v1",
+        "scope": "selected"
+      },
+      "status": "completed",
+      "title": "W3C keyboard operation findings"
+    },
+    "ref": "tracker/explorations/accessible-forms/keyboard-research.md",
+    "sha256": "e1dfa9c4272b54082328761d7a9b4eba2f7b56b4d0637dbaac7da7ae669e21d6"
+  },
+  "initiatives": [],
+  "ok": true,
+  "operation": "exploration persist",
+  "persisted": true,
+  "publication": {
+    "ref": "tracker/explorations/accessible-forms/keyboard-research.md",
+    "root": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/.git/idea-goal-tmp.Uac8Gq/research-start.2rAnxp/playbook-smoke.95gb8T/repo",
+    "rule": "repository",
+    "status": "required",
+    "store": "repository"
+  },
+  "references": [
+    "tracker/explorations/accessible-forms/keyboard-research.md"
+  ],
+  "rendered": null,
+  "schemaVersion": "tracker-result/v2",
+  "tickets": [],
+  "validation": {
+    "details": [
+      "tracker-exploration/v1 validated"
+    ],
+    "status": "passed"
+  }
+}
++ jq '{idea_ref:.exploration.record.selection.idea_ref,id:.exploration.id}' /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/.git/idea-goal-tmp.Uac8Gq/research-start.2rAnxp/playbook-smoke.95gb8T/selected-saved.json
++ /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-03-research/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/records.ts exploration read --repository /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/.git/idea-goal-tmp.Uac8Gq/research-start.2rAnxp/playbook-smoke.95gb8T/repo --shared-context-base /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/.git/idea-goal-tmp.Uac8Gq/research-start.2rAnxp/playbook-smoke.95gb8T/shared --request /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/.git/idea-goal-tmp.Uac8Gq/research-start.2rAnxp/playbook-smoke.95gb8T/selected-read.json
+{
+  "attached": false,
+  "backend": "local-markdown",
+  "changes": null,
+  "exploration": {
+    "id": "keyboard-research",
+    "path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/.git/idea-goal-tmp.Uac8Gq/research-start.2rAnxp/playbook-smoke.95gb8T/repo/tracker/explorations/accessible-forms/keyboard-research.md",
+    "record": {
+      "findings": [
+        {
+          "citations": [
+            {
+              "title": "W3C Understanding SC 2.1.1 Keyboard",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html"
+            }
+          ],
+          "concept_id": "keyboard",
+          "summary": "WCAG 2.1.1 requires keyboard operation without specific keystroke timings, except underlying path-dependent input. W3C explains that keyboard users need comparable functionality, not necessarily focus on every pointer control."
+        },
+        {
+          "citations": [
+            {
+              "title": "W3C Understanding SC 2.1.2 No Keyboard Trap",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/no-keyboard-trap.html"
+            }
+          ],
+          "concept_id": "keyboard",
+          "summary": "WCAG 2.1.2 requires keyboard users to leave a component. If departure needs a nonstandard method, the interface must explain that method."
+        }
+      ],
+      "id": "keyboard-research",
+      "kind": "research",
+      "questions": [],
+      "schemaVersion": "tracker-exploration/v1",
+      "selection": {
+        "concepts": [
+          {
+            "id": "keyboard",
+            "text": "Support keyboard operation"
+          }
+        ],
+        "idea_id": "accessible-forms",
+        "idea_ref": "tracker/ideas/accessible-forms.md",
+        "idea_sha256": "cbb4f92aeeee05cb917a4c38edb4b627401870c530b619c1494229bd7df181e2",
+        "repository": "github.com/idea-research-smoke/accessibility",
+        "schemaVersion": "tracker-exploration-selection/v1",
+        "scope": "selected"
+      },
+      "status": "completed",
+      "title": "W3C keyboard operation findings"
+    },
+    "ref": "tracker/explorations/accessible-forms/keyboard-research.md",
+    "sha256": "e1dfa9c4272b54082328761d7a9b4eba2f7b56b4d0637dbaac7da7ae669e21d6"
+  },
+  "initiatives": [],
+  "ok": true,
+  "operation": "exploration read",
+  "persisted": true,
+  "publication": null,
+  "references": [
+    "tracker/explorations/accessible-forms/keyboard-research.md"
+  ],
+  "rendered": null,
+  "schemaVersion": "tracker-result/v2",
+  "tickets": [],
+  "validation": {
+    "details": [
+      "tracker-exploration/v1 validated"
+    ],
+    "status": "passed"
+  }
+}
++ jq '{idea_ref:.exploration.record.selection.idea_ref,id:.exploration.id,expected_sha256:.exploration.sha256}' /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/.git/idea-goal-tmp.Uac8Gq/research-start.2rAnxp/playbook-smoke.95gb8T/selected-saved.json
++ /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-03-research/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/records.ts exploration attach --repository /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/.git/idea-goal-tmp.Uac8Gq/research-start.2rAnxp/playbook-smoke.95gb8T/repo --shared-context-base /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/.git/idea-goal-tmp.Uac8Gq/research-start.2rAnxp/playbook-smoke.95gb8T/shared --request /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/.git/idea-goal-tmp.Uac8Gq/research-start.2rAnxp/playbook-smoke.95gb8T/selected-attach.json
+{
+  "attached": true,
+  "backend": "local-markdown",
+  "changes": null,
+  "exploration": {
+    "id": "keyboard-research",
+    "path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/.git/idea-goal-tmp.Uac8Gq/research-start.2rAnxp/playbook-smoke.95gb8T/repo/tracker/explorations/accessible-forms/keyboard-research.md",
+    "record": {
+      "findings": [
+        {
+          "citations": [
+            {
+              "title": "W3C Understanding SC 2.1.1 Keyboard",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html"
+            }
+          ],
+          "concept_id": "keyboard",
+          "summary": "WCAG 2.1.1 requires keyboard operation without specific keystroke timings, except underlying path-dependent input. W3C explains that keyboard users need comparable functionality, not necessarily focus on every pointer control."
+        },
+        {
+          "citations": [
+            {
+              "title": "W3C Understanding SC 2.1.2 No Keyboard Trap",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/no-keyboard-trap.html"
+            }
+          ],
+          "concept_id": "keyboard",
+          "summary": "WCAG 2.1.2 requires keyboard users to leave a component. If departure needs a nonstandard method, the interface must explain that method."
+        }
+      ],
+      "id": "keyboard-research",
+      "kind": "research",
+      "questions": [],
+      "schemaVersion": "tracker-exploration/v1",
+      "selection": {
+        "concepts": [
+          {
+            "id": "keyboard",
+            "text": "Support keyboard operation"
+          }
+        ],
+        "idea_id": "accessible-forms",
+        "idea_ref": "tracker/ideas/accessible-forms.md",
+        "idea_sha256": "cbb4f92aeeee05cb917a4c38edb4b627401870c530b619c1494229bd7df181e2",
+        "repository": "github.com/idea-research-smoke/accessibility",
+        "schemaVersion": "tracker-exploration-selection/v1",
+        "scope": "selected"
+      },
+      "status": "completed",
+      "title": "W3C keyboard operation findings"
+    },
+    "ref": "tracker/explorations/accessible-forms/keyboard-research.md",
+    "sha256": "e1dfa9c4272b54082328761d7a9b4eba2f7b56b4d0637dbaac7da7ae669e21d6"
+  },
+  "initiatives": [],
+  "ok": true,
+  "operation": "exploration attach",
+  "persisted": true,
+  "publication": {
+    "ref": "tracker/ideas/accessible-forms.md",
+    "root": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/.git/idea-goal-tmp.Uac8Gq/research-start.2rAnxp/playbook-smoke.95gb8T/repo",
+    "rule": "repository",
+    "status": "required",
+    "store": "repository"
+  },
+  "references": [
+    "tracker/explorations/accessible-forms/keyboard-research.md",
+    "tracker/ideas/accessible-forms.md"
+  ],
+  "rendered": null,
+  "schemaVersion": "tracker-result/v2",
+  "tickets": [],
+  "validation": {
+    "details": [
+      "tracker-exploration/v1 validated"
+    ],
+    "status": "passed"
+  }
+}
++ /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-03-research/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/records.ts read --repository /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/.git/idea-goal-tmp.Uac8Gq/research-start.2rAnxp/playbook-smoke.95gb8T/repo --shared-context-base /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/.git/idea-goal-tmp.Uac8Gq/research-start.2rAnxp/playbook-smoke.95gb8T/shared --idea accessible-forms
++ cat /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/.git/idea-goal-tmp.Uac8Gq/research-start.2rAnxp/playbook-smoke.95gb8T/after-selected.json
+{
+  "backend": "local-markdown",
+  "changes": null,
+  "ideas": [
+    {
+      "id": "accessible-forms",
+      "path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/.git/idea-goal-tmp.Uac8Gq/research-start.2rAnxp/playbook-smoke.95gb8T/repo/tracker/ideas/accessible-forms.md",
+      "record": {
+        "concepts": [
+          {
+            "checked": false,
+            "evidence_links": [
+              {
+                "exploration_id": "keyboard-research",
+                "label": "CITATION",
+                "ref": "tracker/explorations/accessible-forms/keyboard-research.md"
+              }
+            ],
+            "id": "keyboard",
+            "text": "Support keyboard operation"
+          },
+          {
+            "checked": false,
+            "id": "focus",
+            "text": "Keep keyboard focus visible"
+          }
+        ],
+        "expansion": "Web form users need keyboard operation and visible focus. Research the relevant W3C requirements before making implementation decisions.",
+        "id": "accessible-forms",
+        "original": "Support keyboard operation and visible focus in web forms.",
+        "relationships": [],
+        "repository": "github.com/idea-research-smoke/accessibility",
+        "schemaVersion": "tracker-idea/v1",
+        "status": "open",
+        "suggestions": [],
+        "title": "Accessible forms"
+      },
+      "ref": "tracker/ideas/accessible-forms.md",
+      "sha256": "28590e778ca5fa39cff59f86be7260ab4c9ec5e739dc5eaa9c77ac70a74d0d3d",
+      "source": "---\nschemaVersion: tracker-idea/v1\nid: accessible-forms\ntitle: Accessible forms\noriginal: Support keyboard operation and visible focus in web forms.\nexpansion: Web form users need keyboard operation and visible focus. Research\n  the relevant W3C requirements before making implementation decisions.\nconcepts:\n  - id: keyboard\n    text: Support keyboard operation\n    checked: false\n    evidence_links:\n      - label: CITATION\n        ref: tracker/explorations/accessible-forms/keyboard-research.md\n        exploration_id: keyboard-research\n  - id: focus\n    text: Keep keyboard focus visible\n    checked: false\nsuggestions: []\nrelationships: []\nrepository: github.com/idea-research-smoke/accessibility\nstatus: open\n---\n"
+    }
+  ],
+  "initiatives": [],
+  "ok": true,
+  "operation": "read",
+  "publication": null,
+  "references": [
+    "tracker/ideas/accessible-forms.md"
+  ],
+  "rendered": null,
+  "schemaVersion": "tracker-result/v2",
+  "tickets": [],
+  "validation": {
+    "details": [
+      "tracker-idea/v1 validated"
+    ],
+    "status": "passed"
+  }
+}
++ jq -e '.ideas[0].record.concepts[0].evidence_links[0].label == "CITATION" and (.ideas[0].record.concepts[1] | has("evidence_links") | not)' /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/.git/idea-goal-tmp.Uac8Gq/research-start.2rAnxp/playbook-smoke.95gb8T/after-selected.json
+true
++ jq '{idea_ref:.ideas[0].ref}' /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/.git/idea-goal-tmp.Uac8Gq/research-start.2rAnxp/playbook-smoke.95gb8T/after-selected.json
++ /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-03-research/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/records.ts exploration prepare --repository /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/.git/idea-goal-tmp.Uac8Gq/research-start.2rAnxp/playbook-smoke.95gb8T/repo --shared-context-base /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/.git/idea-goal-tmp.Uac8Gq/research-start.2rAnxp/playbook-smoke.95gb8T/shared --request /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/.git/idea-goal-tmp.Uac8Gq/research-start.2rAnxp/playbook-smoke.95gb8T/whole-request.json
++ cat /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/.git/idea-goal-tmp.Uac8Gq/research-start.2rAnxp/playbook-smoke.95gb8T/whole-prepared.json
+{
+  "backend": "local-markdown",
+  "changes": null,
+  "initiatives": [],
+  "ok": true,
+  "operation": "exploration prepare",
+  "publication": null,
+  "references": [
+    "tracker/ideas/accessible-forms.md"
+  ],
+  "rendered": null,
+  "schemaVersion": "tracker-result/v2",
+  "selection": {
+    "concepts": [
+      {
+        "id": "keyboard",
+        "text": "Support keyboard operation"
+      },
+      {
+        "id": "focus",
+        "text": "Keep keyboard focus visible"
+      }
+    ],
+    "idea_id": "accessible-forms",
+    "idea_ref": "tracker/ideas/accessible-forms.md",
+    "idea_sha256": "28590e778ca5fa39cff59f86be7260ab4c9ec5e739dc5eaa9c77ac70a74d0d3d",
+    "repository": "github.com/idea-research-smoke/accessibility",
+    "schemaVersion": "tracker-exploration-selection/v1",
+    "scope": "whole"
+  },
+  "tickets": [],
+  "validation": {
+    "details": [
+      "Current idea and concept identities loaded"
+    ],
+    "status": "passed"
+  }
+}
++ jq --slurpfile selected /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/.git/idea-goal-tmp.Uac8Gq/research-start.2rAnxp/playbook-smoke.95gb8T/selected-record.json '{schemaVersion:"tracker-exploration/v1",id:"whole-idea-research",kind:"research",title:"W3C keyboard and focus findings",selection:.selection,status:"completed",findings:($selected[0].findings + [{concept_id:"focus",summary:"WCAG 2.4.7 requires a mode with a visible keyboard focus indicator. W3C explains that the indicator must remain visible while focus remains and cannot be time limited. Focus Appearance is a separate AAA criterion.",citations:[{title:"W3C Understanding SC 2.4.7 Focus Visible",url:"https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html"}]}]),questions:[{concept_id:"focus",question:"Does the required conformance target include AAA Focus Appearance, or only AA Focus Visible? This research does not decide the target."}]}' /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/.git/idea-goal-tmp.Uac8Gq/research-start.2rAnxp/playbook-smoke.95gb8T/whole-prepared.json
++ /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-03-research/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/records.ts exploration persist --repository /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/.git/idea-goal-tmp.Uac8Gq/research-start.2rAnxp/playbook-smoke.95gb8T/repo --shared-context-base /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/.git/idea-goal-tmp.Uac8Gq/research-start.2rAnxp/playbook-smoke.95gb8T/shared --request /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/.git/idea-goal-tmp.Uac8Gq/research-start.2rAnxp/playbook-smoke.95gb8T/whole-record.json
++ cat /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/.git/idea-goal-tmp.Uac8Gq/research-start.2rAnxp/playbook-smoke.95gb8T/whole-saved.json
+{
+  "attached": false,
+  "backend": "local-markdown",
+  "changes": null,
+  "exploration": {
+    "id": "whole-idea-research",
+    "path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/.git/idea-goal-tmp.Uac8Gq/research-start.2rAnxp/playbook-smoke.95gb8T/repo/tracker/explorations/accessible-forms/whole-idea-research.md",
+    "record": {
+      "findings": [
+        {
+          "citations": [
+            {
+              "title": "W3C Understanding SC 2.1.1 Keyboard",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html"
+            }
+          ],
+          "concept_id": "keyboard",
+          "summary": "WCAG 2.1.1 requires keyboard operation without specific keystroke timings, except underlying path-dependent input. W3C explains that keyboard users need comparable functionality, not necessarily focus on every pointer control."
+        },
+        {
+          "citations": [
+            {
+              "title": "W3C Understanding SC 2.1.2 No Keyboard Trap",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/no-keyboard-trap.html"
+            }
+          ],
+          "concept_id": "keyboard",
+          "summary": "WCAG 2.1.2 requires keyboard users to leave a component. If departure needs a nonstandard method, the interface must explain that method."
+        },
+        {
+          "citations": [
+            {
+              "title": "W3C Understanding SC 2.4.7 Focus Visible",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html"
+            }
+          ],
+          "concept_id": "focus",
+          "summary": "WCAG 2.4.7 requires a mode with a visible keyboard focus indicator. W3C explains that the indicator must remain visible while focus remains and cannot be time limited. Focus Appearance is a separate AAA criterion."
+        }
+      ],
+      "id": "whole-idea-research",
+      "kind": "research",
+      "questions": [
+        {
+          "concept_id": "focus",
+          "question": "Does the required conformance target include AAA Focus Appearance, or only AA Focus Visible? This research does not decide the target."
+        }
+      ],
+      "schemaVersion": "tracker-exploration/v1",
+      "selection": {
+        "concepts": [
+          {
+            "id": "keyboard",
+            "text": "Support keyboard operation"
+          },
+          {
+            "id": "focus",
+            "text": "Keep keyboard focus visible"
+          }
+        ],
+        "idea_id": "accessible-forms",
+        "idea_ref": "tracker/ideas/accessible-forms.md",
+        "idea_sha256": "28590e778ca5fa39cff59f86be7260ab4c9ec5e739dc5eaa9c77ac70a74d0d3d",
+        "repository": "github.com/idea-research-smoke/accessibility",
+        "schemaVersion": "tracker-exploration-selection/v1",
+        "scope": "whole"
+      },
+      "status": "completed",
+      "title": "W3C keyboard and focus findings"
+    },
+    "ref": "tracker/explorations/accessible-forms/whole-idea-research.md",
+    "sha256": "340da5160a0f3239254c0bfd9c04626da3966fcad2b9018eb9d899440ad7b6fe"
+  },
+  "initiatives": [],
+  "ok": true,
+  "operation": "exploration persist",
+  "persisted": true,
+  "publication": {
+    "ref": "tracker/explorations/accessible-forms/whole-idea-research.md",
+    "root": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/.git/idea-goal-tmp.Uac8Gq/research-start.2rAnxp/playbook-smoke.95gb8T/repo",
+    "rule": "repository",
+    "status": "required",
+    "store": "repository"
+  },
+  "references": [
+    "tracker/explorations/accessible-forms/whole-idea-research.md"
+  ],
+  "rendered": null,
+  "schemaVersion": "tracker-result/v2",
+  "tickets": [],
+  "validation": {
+    "details": [
+      "tracker-exploration/v1 validated"
+    ],
+    "status": "passed"
+  }
+}
++ jq '{idea_ref:.exploration.record.selection.idea_ref,id:.exploration.id}' /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/.git/idea-goal-tmp.Uac8Gq/research-start.2rAnxp/playbook-smoke.95gb8T/whole-saved.json
++ /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-03-research/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/records.ts exploration read --repository /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/.git/idea-goal-tmp.Uac8Gq/research-start.2rAnxp/playbook-smoke.95gb8T/repo --shared-context-base /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/.git/idea-goal-tmp.Uac8Gq/research-start.2rAnxp/playbook-smoke.95gb8T/shared --request /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/.git/idea-goal-tmp.Uac8Gq/research-start.2rAnxp/playbook-smoke.95gb8T/whole-read.json
+{
+  "attached": false,
+  "backend": "local-markdown",
+  "changes": null,
+  "exploration": {
+    "id": "whole-idea-research",
+    "path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/.git/idea-goal-tmp.Uac8Gq/research-start.2rAnxp/playbook-smoke.95gb8T/repo/tracker/explorations/accessible-forms/whole-idea-research.md",
+    "record": {
+      "findings": [
+        {
+          "citations": [
+            {
+              "title": "W3C Understanding SC 2.1.1 Keyboard",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html"
+            }
+          ],
+          "concept_id": "keyboard",
+          "summary": "WCAG 2.1.1 requires keyboard operation without specific keystroke timings, except underlying path-dependent input. W3C explains that keyboard users need comparable functionality, not necessarily focus on every pointer control."
+        },
+        {
+          "citations": [
+            {
+              "title": "W3C Understanding SC 2.1.2 No Keyboard Trap",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/no-keyboard-trap.html"
+            }
+          ],
+          "concept_id": "keyboard",
+          "summary": "WCAG 2.1.2 requires keyboard users to leave a component. If departure needs a nonstandard method, the interface must explain that method."
+        },
+        {
+          "citations": [
+            {
+              "title": "W3C Understanding SC 2.4.7 Focus Visible",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html"
+            }
+          ],
+          "concept_id": "focus",
+          "summary": "WCAG 2.4.7 requires a mode with a visible keyboard focus indicator. W3C explains that the indicator must remain visible while focus remains and cannot be time limited. Focus Appearance is a separate AAA criterion."
+        }
+      ],
+      "id": "whole-idea-research",
+      "kind": "research",
+      "questions": [
+        {
+          "concept_id": "focus",
+          "question": "Does the required conformance target include AAA Focus Appearance, or only AA Focus Visible? This research does not decide the target."
+        }
+      ],
+      "schemaVersion": "tracker-exploration/v1",
+      "selection": {
+        "concepts": [
+          {
+            "id": "keyboard",
+            "text": "Support keyboard operation"
+          },
+          {
+            "id": "focus",
+            "text": "Keep keyboard focus visible"
+          }
+        ],
+        "idea_id": "accessible-forms",
+        "idea_ref": "tracker/ideas/accessible-forms.md",
+        "idea_sha256": "28590e778ca5fa39cff59f86be7260ab4c9ec5e739dc5eaa9c77ac70a74d0d3d",
+        "repository": "github.com/idea-research-smoke/accessibility",
+        "schemaVersion": "tracker-exploration-selection/v1",
+        "scope": "whole"
+      },
+      "status": "completed",
+      "title": "W3C keyboard and focus findings"
+    },
+    "ref": "tracker/explorations/accessible-forms/whole-idea-research.md",
+    "sha256": "340da5160a0f3239254c0bfd9c04626da3966fcad2b9018eb9d899440ad7b6fe"
+  },
+  "initiatives": [],
+  "ok": true,
+  "operation": "exploration read",
+  "persisted": true,
+  "publication": null,
+  "references": [
+    "tracker/explorations/accessible-forms/whole-idea-research.md"
+  ],
+  "rendered": null,
+  "schemaVersion": "tracker-result/v2",
+  "tickets": [],
+  "validation": {
+    "details": [
+      "tracker-exploration/v1 validated"
+    ],
+    "status": "passed"
+  }
+}
++ jq '{idea_ref:.exploration.record.selection.idea_ref,id:.exploration.id,expected_sha256:.exploration.sha256}' /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/.git/idea-goal-tmp.Uac8Gq/research-start.2rAnxp/playbook-smoke.95gb8T/whole-saved.json
++ /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-03-research/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/records.ts exploration attach --repository /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/.git/idea-goal-tmp.Uac8Gq/research-start.2rAnxp/playbook-smoke.95gb8T/repo --shared-context-base /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/.git/idea-goal-tmp.Uac8Gq/research-start.2rAnxp/playbook-smoke.95gb8T/shared --request /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/.git/idea-goal-tmp.Uac8Gq/research-start.2rAnxp/playbook-smoke.95gb8T/whole-attach.json
+{
+  "attached": true,
+  "backend": "local-markdown",
+  "changes": null,
+  "exploration": {
+    "id": "whole-idea-research",
+    "path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/.git/idea-goal-tmp.Uac8Gq/research-start.2rAnxp/playbook-smoke.95gb8T/repo/tracker/explorations/accessible-forms/whole-idea-research.md",
+    "record": {
+      "findings": [
+        {
+          "citations": [
+            {
+              "title": "W3C Understanding SC 2.1.1 Keyboard",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html"
+            }
+          ],
+          "concept_id": "keyboard",
+          "summary": "WCAG 2.1.1 requires keyboard operation without specific keystroke timings, except underlying path-dependent input. W3C explains that keyboard users need comparable functionality, not necessarily focus on every pointer control."
+        },
+        {
+          "citations": [
+            {
+              "title": "W3C Understanding SC 2.1.2 No Keyboard Trap",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/no-keyboard-trap.html"
+            }
+          ],
+          "concept_id": "keyboard",
+          "summary": "WCAG 2.1.2 requires keyboard users to leave a component. If departure needs a nonstandard method, the interface must explain that method."
+        },
+        {
+          "citations": [
+            {
+              "title": "W3C Understanding SC 2.4.7 Focus Visible",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html"
+            }
+          ],
+          "concept_id": "focus",
+          "summary": "WCAG 2.4.7 requires a mode with a visible keyboard focus indicator. W3C explains that the indicator must remain visible while focus remains and cannot be time limited. Focus Appearance is a separate AAA criterion."
+        }
+      ],
+      "id": "whole-idea-research",
+      "kind": "research",
+      "questions": [
+        {
+          "concept_id": "focus",
+          "question": "Does the required conformance target include AAA Focus Appearance, or only AA Focus Visible? This research does not decide the target."
+        }
+      ],
+      "schemaVersion": "tracker-exploration/v1",
+      "selection": {
+        "concepts": [
+          {
+            "id": "keyboard",
+            "text": "Support keyboard operation"
+          },
+          {
+            "id": "focus",
+            "text": "Keep keyboard focus visible"
+          }
+        ],
+        "idea_id": "accessible-forms",
+        "idea_ref": "tracker/ideas/accessible-forms.md",
+        "idea_sha256": "28590e778ca5fa39cff59f86be7260ab4c9ec5e739dc5eaa9c77ac70a74d0d3d",
+        "repository": "github.com/idea-research-smoke/accessibility",
+        "schemaVersion": "tracker-exploration-selection/v1",
+        "scope": "whole"
+      },
+      "status": "completed",
+      "title": "W3C keyboard and focus findings"
+    },
+    "ref": "tracker/explorations/accessible-forms/whole-idea-research.md",
+    "sha256": "340da5160a0f3239254c0bfd9c04626da3966fcad2b9018eb9d899440ad7b6fe"
+  },
+  "initiatives": [],
+  "ok": true,
+  "operation": "exploration attach",
+  "persisted": true,
+  "publication": {
+    "ref": "tracker/ideas/accessible-forms.md",
+    "root": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/.git/idea-goal-tmp.Uac8Gq/research-start.2rAnxp/playbook-smoke.95gb8T/repo",
+    "rule": "repository",
+    "status": "required",
+    "store": "repository"
+  },
+  "references": [
+    "tracker/explorations/accessible-forms/whole-idea-research.md",
+    "tracker/ideas/accessible-forms.md"
+  ],
+  "rendered": null,
+  "schemaVersion": "tracker-result/v2",
+  "tickets": [],
+  "validation": {
+    "details": [
+      "tracker-exploration/v1 validated"
+    ],
+    "status": "passed"
+  }
+}
++ /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-03-research/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/records.ts read --repository /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/.git/idea-goal-tmp.Uac8Gq/research-start.2rAnxp/playbook-smoke.95gb8T/repo --shared-context-base /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/.git/idea-goal-tmp.Uac8Gq/research-start.2rAnxp/playbook-smoke.95gb8T/shared --idea accessible-forms
++ cat /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/.git/idea-goal-tmp.Uac8Gq/research-start.2rAnxp/playbook-smoke.95gb8T/after-whole.json
+{
+  "backend": "local-markdown",
+  "changes": null,
+  "ideas": [
+    {
+      "id": "accessible-forms",
+      "path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/.git/idea-goal-tmp.Uac8Gq/research-start.2rAnxp/playbook-smoke.95gb8T/repo/tracker/ideas/accessible-forms.md",
+      "record": {
+        "concepts": [
+          {
+            "checked": false,
+            "evidence_links": [
+              {
+                "exploration_id": "keyboard-research",
+                "label": "CITATION",
+                "ref": "tracker/explorations/accessible-forms/keyboard-research.md"
+              },
+              {
+                "exploration_id": "whole-idea-research",
+                "label": "CITATION",
+                "ref": "tracker/explorations/accessible-forms/whole-idea-research.md"
+              }
+            ],
+            "id": "keyboard",
+            "text": "Support keyboard operation"
+          },
+          {
+            "checked": false,
+            "evidence_links": [
+              {
+                "exploration_id": "whole-idea-research",
+                "label": "CITATION",
+                "ref": "tracker/explorations/accessible-forms/whole-idea-research.md"
+              },
+              {
+                "exploration_id": "whole-idea-research",
+                "label": "NEEDS CLARIFICATION",
+                "ref": "tracker/explorations/accessible-forms/whole-idea-research.md"
+              }
+            ],
+            "id": "focus",
+            "text": "Keep keyboard focus visible"
+          }
+        ],
+        "expansion": "Web form users need keyboard operation and visible focus. Research the relevant W3C requirements before making implementation decisions.",
+        "id": "accessible-forms",
+        "original": "Support keyboard operation and visible focus in web forms.",
+        "relationships": [],
+        "repository": "github.com/idea-research-smoke/accessibility",
+        "schemaVersion": "tracker-idea/v1",
+        "status": "open",
+        "suggestions": [],
+        "title": "Accessible forms"
+      },
+      "ref": "tracker/ideas/accessible-forms.md",
+      "sha256": "18db0cb99fafc1ea40cd66112e4bbe5493eee8cf98d915aa4dc64f8490bb506f",
+      "source": "---\nschemaVersion: tracker-idea/v1\nid: accessible-forms\ntitle: Accessible forms\noriginal: Support keyboard operation and visible focus in web forms.\nexpansion: Web form users need keyboard operation and visible focus. Research\n  the relevant W3C requirements before making implementation decisions.\nconcepts:\n  - id: keyboard\n    text: Support keyboard operation\n    checked: false\n    evidence_links:\n      - label: CITATION\n        ref: tracker/explorations/accessible-forms/keyboard-research.md\n        exploration_id: keyboard-research\n      - label: CITATION\n        ref: tracker/explorations/accessible-forms/whole-idea-research.md\n        exploration_id: whole-idea-research\n  - id: focus\n    text: Keep keyboard focus visible\n    checked: false\n    evidence_links:\n      - label: CITATION\n        ref: tracker/explorations/accessible-forms/whole-idea-research.md\n        exploration_id: whole-idea-research\n      - label: NEEDS CLARIFICATION\n        ref: tracker/explorations/accessible-forms/whole-idea-research.md\n        exploration_id: whole-idea-research\nsuggestions: []\nrelationships: []\nrepository: github.com/idea-research-smoke/accessibility\nstatus: open\n---\n"
+    }
+  ],
+  "initiatives": [],
+  "ok": true,
+  "operation": "read",
+  "publication": null,
+  "references": [
+    "tracker/ideas/accessible-forms.md"
+  ],
+  "rendered": null,
+  "schemaVersion": "tracker-result/v2",
+  "tickets": [],
+  "validation": {
+    "details": [
+      "tracker-idea/v1 validated"
+    ],
+    "status": "passed"
+  }
+}
++ jq -e --slurpfile before /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/.git/idea-goal-tmp.Uac8Gq/research-start.2rAnxp/playbook-smoke.95gb8T/before.json '(.ideas[0].record | .concepts |= map(del(.evidence_links))) == $before[0].ideas[0].record and (.ideas[0].record.status == "open") and ([.ideas[0].record.concepts[1].evidence_links[].label] == ["CITATION","NEEDS CLARIFICATION"])' /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/.git/idea-goal-tmp.Uac8Gq/research-start.2rAnxp/playbook-smoke.95gb8T/after-whole.json
+true
++ cd /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/.git/idea-goal-tmp.Uac8Gq/research-start.2rAnxp/playbook-smoke.95gb8T/repo
++ /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-03-research/mise/conf.d/devtools-agent/bundles/agent-core/skills/shared-context/scripts/shared-context/cli.ts resolve exploration --idea accessible-forms --id whole-idea-research --json
+{
+  "schemaVersion": "shared-context-resolution/v1",
+  "kind": "exploration",
+  "adapter": "markdown",
+  "store": "repository",
+  "root": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/.git/idea-goal-tmp.Uac8Gq/research-start.2rAnxp/playbook-smoke.95gb8T/repo",
+  "path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/.git/idea-goal-tmp.Uac8Gq/research-start.2rAnxp/playbook-smoke.95gb8T/repo/tracker/explorations/accessible-forms/whole-idea-research.md",
+  "ref": "tracker/explorations/accessible-forms/whole-idea-research.md",
+  "publication": "repository"
+}
+++ jq -r .exploration.path /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/.git/idea-goal-tmp.Uac8Gq/research-start.2rAnxp/playbook-smoke.95gb8T/selected-saved.json
++ SELECTED_PATH=/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/.git/idea-goal-tmp.Uac8Gq/research-start.2rAnxp/playbook-smoke.95gb8T/repo/tracker/explorations/accessible-forms/keyboard-research.md
+++ jq -r .exploration.path /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/.git/idea-goal-tmp.Uac8Gq/research-start.2rAnxp/playbook-smoke.95gb8T/whole-saved.json
++ WHOLE_PATH=/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/.git/idea-goal-tmp.Uac8Gq/research-start.2rAnxp/playbook-smoke.95gb8T/repo/tracker/explorations/accessible-forms/whole-idea-research.md
++ mise exec -- mq --allow-http-import --lockfile /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/.git/idea-goal-tmp.Uac8Gq/research-start.2rAnxp/mq.lock -I raw -F raw 'import "github.com/harehare/okf.mq" | .' /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/.git/idea-goal-tmp.Uac8Gq/research-start.2rAnxp/playbook-smoke.95gb8T/repo/tracker/explorations/accessible-forms/keyboard-research.md /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/.git/idea-goal-tmp.Uac8Gq/research-start.2rAnxp/playbook-smoke.95gb8T/repo/tracker/explorations/accessible-forms/whole-idea-research.md
+---
+schemaVersion: tracker-exploration/v1
+id: keyboard-research
+kind: research
+title: W3C keyboard operation findings
+selection:
+  concepts:
+    - id: keyboard
+      text: Support keyboard operation
+  idea_id: accessible-forms
+  idea_ref: tracker/ideas/accessible-forms.md
+  idea_sha256: cbb4f92aeeee05cb917a4c38edb4b627401870c530b619c1494229bd7df181e2
+  repository: github.com/idea-research-smoke/accessibility
+  schemaVersion: tracker-exploration-selection/v1
+  scope: selected
+status: completed
+findings:
+  - concept_id: keyboard
+    summary: WCAG 2.1.1 requires keyboard operation without specific keystroke
+      timings, except underlying path-dependent input. W3C explains that
+      keyboard users need comparable functionality, not necessarily focus on
+      every pointer control.
+    citations:
+      - title: W3C Understanding SC 2.1.1 Keyboard
+        url: https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html
+  - concept_id: keyboard
+    summary: WCAG 2.1.2 requires keyboard users to leave a component. If departure
+      needs a nonstandard method, the interface must explain that method.
+    citations:
+      - title: W3C Understanding SC 2.1.2 No Keyboard Trap
+        url: https://www.w3.org/WAI/WCAG22/Understanding/no-keyboard-trap.html
+questions: []
+---
+---
+schemaVersion: tracker-exploration/v1
+id: whole-idea-research
+kind: research
+title: W3C keyboard and focus findings
+selection:
+  concepts:
+    - id: keyboard
+      text: Support keyboard operation
+    - id: focus
+      text: Keep keyboard focus visible
+  idea_id: accessible-forms
+  idea_ref: tracker/ideas/accessible-forms.md
+  idea_sha256: 28590e778ca5fa39cff59f86be7260ab4c9ec5e739dc5eaa9c77ac70a74d0d3d
+  repository: github.com/idea-research-smoke/accessibility
+  schemaVersion: tracker-exploration-selection/v1
+  scope: whole
+status: completed
+findings:
+  - concept_id: keyboard
+    summary: WCAG 2.1.1 requires keyboard operation without specific keystroke
+      timings, except underlying path-dependent input. W3C explains that
+      keyboard users need comparable functionality, not necessarily focus on
+      every pointer control.
+    citations:
+      - title: W3C Understanding SC 2.1.1 Keyboard
+        url: https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html
+  - concept_id: keyboard
+    summary: WCAG 2.1.2 requires keyboard users to leave a component. If departure
+      needs a nonstandard method, the interface must explain that method.
+    citations:
+      - title: W3C Understanding SC 2.1.2 No Keyboard Trap
+        url: https://www.w3.org/WAI/WCAG22/Understanding/no-keyboard-trap.html
+  - concept_id: focus
+    summary: WCAG 2.4.7 requires a mode with a visible keyboard focus indicator. W3C
+      explains that the indicator must remain visible while focus remains and
+      cannot be time limited. Focus Appearance is a separate AAA criterion.
+    citations:
+      - title: W3C Understanding SC 2.4.7 Focus Visible
+        url: https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html
+questions:
+  - concept_id: focus
+    question: Does the required conformance target include AAA Focus Appearance, or
+      only AA Focus Visible? This research does not decide the target.
+---
++ printf 'REAL_PLAYBOOK_SELECTED_AND_WHOLE_PASS\n'
+REAL_PLAYBOOK_SELECTED_AND_WHOLE_PASS
++ set +x
+SMOKE_RECORDS_REMOVED=true

@@ -1,0 +1,15 @@
+{
+  "backend": "local-markdown",
+  "changes": null,
+  "initiatives": [],
+  "ok": true,
+  "operation": "implementation-local-review",
+  "publication": null,
+  "rendered": "Standards: PASS. No documented-standard breaches or actionable Fowler smells found.\n\nReviewed commit: 604ace9f9b8d9ad4e75def16b69d6842a723dd2f. Base: 2e0e13952d1fe53a65c775fc64e4d36bad78866f. Scope: commits b093bb3ee6366fd178c8729e13d5022bf42c437e and 604ace9f9b8d9ad4e75def16b69d6842a723dd2f for tracker/tickets/idea-capture-and-conversion-03-research.md. Read the canonical ticket and initiative from the designated context checkout, not the stale source snapshot.\n\nOwnership remains consistent. The tracker owns selection and record validation at mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/explorations.ts:121 and :133. Shared-context resolves exploration storage at mise/conf.d/devtools-agent/bundles/agent-core/skills/shared-context/scripts/shared-context/lib.ts:530. The public CLI reuses that tracker operation at mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/records.ts:116. The change adds no test-only production interface or second idea validator.\n\nValidation: static review of the frozen diff, related record operations, schemas, tests, playbooks, AGENTS rules, domain context, and package scripts. No tests or builds ran, as instructed. LSP navigation was unavailable because its server could not find a valid TypeScript installation. This review does not independently certify the caller's runtime evidence.",
+  "schemaVersion": "tracker-result/v2",
+  "tickets": [],
+  "validation": {
+    "details": [],
+    "status": "passed"
+  }
+}
