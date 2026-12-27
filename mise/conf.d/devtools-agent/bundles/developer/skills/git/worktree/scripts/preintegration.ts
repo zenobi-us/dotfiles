@@ -1,4 +1,5 @@
 import { fileURLToPath } from "node:url";
+import { isDeepStrictEqual } from "node:util";
 import type { Exec } from "../../../../../agent-core/skills/shared-context/scripts/shared-context/lib";
 import { validateRecord } from "../../../../../agent-core/skills/muxer-subagents/scripts/records";
 import { validateReceiptContract } from "./receipt-contract";
@@ -7,6 +8,8 @@ import { receiptParentIssues } from "./receipt-diagnostics";
 import { readPhaseArtifact, validatePhaseEvidence } from "./phase-evidence";
 import { Ajv } from "../../../../../agent-core/schema-validator";
 import advanceDefinition from "../references/contracts/preintegration-base-advance-approval-v1.json";
+import observationDefinition from "../references/contracts/preintegration-observation-v1.json";
+import { approvedSourceTransition, sourceTransitionAncestryIssue } from "./source-transition";
 
 type Fields = Record<string, unknown>;
 export interface ClosedPrepareFinish { start: Fields; result: Fields; completion: Fields }
@@ -20,6 +23,14 @@ const hash = /^(?:[a-f0-9]{40}|[a-f0-9]{64})$/;
 const { $schema: _dialect, ...advanceSchema } = advanceDefinition;
 const validator = new Ajv({ allErrors: true, ownProperties: true, strict: false });
 const validAdvanceApproval = validator.compile(advanceSchema);
+const { $schema: _observationDialect, ...observationSchema } = observationDefinition;
+const validObservation = validator.compile(observationSchema);
+export interface RetainedPreintegrationObservation {
+  schemaVersion: "worktree-preintegration-observation/v1";
+  workflow_id: string;
+  observation: PreintegrationObservation;
+  commands: { command: string; args: string[]; code: number; stdout: string }[];
+}
 
 // A reference string is not closure evidence. The observer below validates the actual artifacts.
 export function closedPrepareFinishes(finishes: Fields[]): ClosedPrepareFinish[] | undefined {
@@ -52,6 +63,88 @@ export function closedPrepareFinishes(finishes: Fields[]): ClosedPrepareFinish[]
 }
 
 export async function observePreintegration(attempt: ClosedPrepareFinish, entries: Fields[], workflow: Fields, repository: string, exec: Exec): Promise<PreintegrationObservation> {
+  return await retainedObservation(attempt, entries, workflow, repository, exec)
+    ?? await observeClosedPrepare(attempt, entries, workflow, repository, exec);
+}
+
+export async function capturePreintegration(attempt: ClosedPrepareFinish, entries: Fields[], workflow: Fields, repository: string, exec: Exec): Promise<RetainedPreintegrationObservation> {
+  const commands: RetainedPreintegrationObservation["commands"] = [];
+  const capture: Exec = async (command, args, cwd) => {
+    if (cwd != null) throw new Error("Pre-integration capture requires explicit command paths");
+    const result = await exec(command, args);
+    commands.push({ command, args: [...args], code: result.code, stdout: result.stdout });
+    return result;
+  };
+  const observation = await observeClosedPrepare(attempt, entries, workflow, repository, capture);
+  return { schemaVersion: "worktree-preintegration-observation/v1", workflow_id: String(attempt.start.workflow_id), observation, commands };
+}
+
+// Historical proof retires only an exact transitioned epoch, never a pending authorization or a later finish.
+async function retainedObservation(attempt: ClosedPrepareFinish, entries: Fields[], workflow: Fields, repository: string, exec: Exec): Promise<PreintegrationObservation | undefined> {
+  const byId = new Map(entries.map(entry => [entry.receipt_id, entry]));
+  const transitioned = entries.find(entry => {
+    const approval = byId.get(entry.parent_receipt);
+    return approval?.parent_receipt === attempt.completion.receipt_id && approvedSourceTransition(entry, approval);
+  });
+  if (!transitioned) return;
+  const approval = byId.get(transitioned.parent_receipt)!;
+  const ancestry = await sourceTransitionAncestryIssue(transitioned, approval, repository, exec);
+  if (ancestry) throw new Error(ancestry.message);
+  const objects = await run(exec, "git", ["-C", repository, "rev-parse", `${attempt.start.source_commit}^{tree}`, `${transitioned.source_commit}^{tree}`]);
+  if (objects.trim() !== `${attempt.start.source_tree}\n${transitioned.source_tree}`) throw new Error("Historical pre-integration source objects differ");
+  const refs = new Set<unknown>();
+  for (const holder of entries) {
+    if (holder.preintegration_observation_ref == null || refs.has(holder.preintegration_observation_ref)) continue;
+    refs.add(holder.preintegration_observation_ref);
+    const raw = await readPhaseArtifact(holder, "preintegration_observation_ref", workflow);
+    if (!validObservation(raw)) throw new Error(`Invalid retained pre-integration observation: ${validator.errorsText(validObservation.errors)}`);
+    const proof = raw as unknown as RetainedPreintegrationObservation;
+    if (proof.observation.start !== attempt.start.receipt_id) continue;
+    const observedAt = Date.parse(proof.observation.observedAt);
+    const ancestors = new Set<unknown>();
+    let ancestor: Fields | undefined = holder;
+    while (ancestor && !ancestors.has(ancestor.receipt_id)) {
+      ancestors.add(ancestor.receipt_id);
+      ancestor = byId.get(ancestor.parent_receipt);
+    }
+    if (!ancestors.has(transitioned.receipt_id)) throw new Error("Historical proof must follow its exact approved source transition");
+    if (holder.schemaVersion !== "worktree-receipt/v4" || !["phase-result", "phase-complete"].includes(String(holder.event))
+      || proof.workflow_id !== attempt.start.workflow_id || proof.observation.result !== attempt.result.receipt_id
+      || proof.observation.completion !== attempt.completion.receipt_id || proof.observation.runId !== attempt.result.run_id
+      || proof.observation.operationId !== attempt.result.operation_id || proof.observation.shutdownRef !== attempt.completion.worker_shutdown_ref
+      || !Number.isFinite(observedAt) || observedAt < Date.parse(String(attempt.completion.created_at))
+      || observedAt > Date.parse(String(holder.created_at))) throw new Error("Historical pre-integration observation does not bind its closed attempt and receipt");
+    let index = 0;
+    const replay: Exec = async (command, args, cwd) => {
+      const recorded = proof.commands[index++];
+      if (cwd != null || !recorded || command !== recorded.command || JSON.stringify(args) !== JSON.stringify(recorded.args)) throw new Error("Historical pre-integration command evidence is incomplete or changed");
+      if (command === "git" && ["show", "diff-tree", "cat-file", "merge-base"].includes(args[2] ?? "")) {
+        const actual = await exec(command, args);
+        if (actual.code !== recorded.code || actual.stdout !== recorded.stdout) throw new Error("Historical pre-integration Git objects differ from recorded evidence");
+        return actual;
+      }
+      return { code: recorded.code, stdout: recorded.stdout };
+    };
+    const verified = await observeClosedPrepare(attempt, entries, workflow, repository, replay, true);
+    const { observedAt: _newTime, ...actual } = verified;
+    const { observedAt: _oldTime, ...expected } = proof.observation;
+    if (index !== proof.commands.length || Object.keys(actual).some(key => actual[key as keyof typeof actual] !== expected[key as keyof typeof expected])) throw new Error("Historical pre-integration observations differ from their verified evidence");
+    return proof.observation;
+  }
+}
+
+export async function retainedPreintegrationResults(entries: Fields[], workflow: Fields, repository: string, exec: Exec): Promise<unknown[]> {
+  const results: unknown[] = [];
+  for (const start of entries.filter(entry => entry.phase === "finish" && entry.event === "phase-start")) {
+    const result = entries.find(entry => entry.event === "phase-result" && entry.parent_receipt === start.receipt_id);
+    const completion = result && entries.find(entry => entry.event === "phase-complete" && entry.parent_receipt === result.receipt_id);
+    const attempt = result && completion && closedPrepareFinishes([start, result, completion])?.[0];
+    if (attempt && await retainedObservation(attempt, entries, workflow, repository, exec)) results.push(result!.receipt_id);
+  }
+  return results;
+}
+
+async function observeClosedPrepare(attempt: ClosedPrepareFinish, entries: Fields[], workflow: Fields, repository: string, exec: Exec, historical = false): Promise<PreintegrationObservation> {
   const { start, result, completion } = attempt;
   const byId = new Map(entries.map(row => [row.receipt_id, row]));
   for (const receipt of [start, result, completion]) {
@@ -65,13 +158,16 @@ export async function observePreintegration(attempt: ClosedPrepareFinish, entrie
       if (!parent || seen.has(parent.receipt_id) || receiptParentIssues(child, parent).some(issue => issue.severity === "error")) throw new Error("Prepare-only recovery requires an intact authorized parent chain");
       seen.add(parent.receipt_id); ancestors.push(parent); child = parent;
     }
-    await validatePhaseEvidence(receipt, ancestors, workflow, repository, exec, byId);
+    await validatePhaseEvidence(receipt, ancestors, workflow, repository, exec, byId, historical ? new Set([result.receipt_id]) : undefined);
   }
   const shutdown = await readPhaseArtifact(completion, "worker_shutdown_ref", workflow);
   const router = fileURLToPath(new URL("../../../../../agent-core/skills/muxer-subagents/scripts/router.ts", import.meta.url));
   const live = JSON.parse(await run(exec, router, ["read", String(result.run_id)]));
   const manifest = live.manifest, resources = live.resources;
   validateRecord(resources, "muxer-resources", String(result.run_id));
+  const retainedModel = await readPhaseArtifact(result, "worker_model_ref", workflow);
+  const released = Array.isArray(live.modelChecks) ? live.modelChecks.filter((check: Fields) => check.stage === "released") : [];
+  if (released.length !== 1 || !isDeepStrictEqual(released[0], retainedModel) || !isDeepStrictEqual(resources, shutdown)) throw new Error("Canonical released model or shutdown observation differs from retained worker evidence");
   if (manifest?.runId !== result.run_id || manifest?.operationId !== result.operation_id || manifest?.agent !== result.agent
     || resources.shutdown !== "confirmed" || !resources.processes?.length || resources.processes.some((row: Fields) => row.state !== "stopped")
     || !["completed", "failed", "cancelled"].includes(live.signal?.state)

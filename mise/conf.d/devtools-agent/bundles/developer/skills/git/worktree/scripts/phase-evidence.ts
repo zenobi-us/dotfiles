@@ -13,6 +13,7 @@ import { contractIdentity } from "./contract-identity";
 import { approvedSourceTransition, sourceTransitionAncestryIssue } from "./source-transition";
 import policyDefinition from "../references/contracts/launch-policy-v1.json";
 import authorizationDefinition from "../references/contracts/finish-authorization-v1.json";
+import { retainedPreintegrationResults } from "./preintegration";
 
 const artifactAjv = new Ajv({ allErrors: true, ownProperties: true, strict: false });
 artifactAjv.addFormat("date-time", value => {
@@ -130,6 +131,14 @@ export async function inspectPhaseEvidence(entries: { ref: string; fields: Field
   const diagnostics: ReceiptDiagnostic[] = [];
   const byId = new Map(entries.map(({ fields }) => [fields.receipt_id, fields]));
   const retiredResults = new Set<unknown>();
+  if (entries.some(entry => entry.fields.preintegration_observation_ref != null)) {
+    try {
+      for (const id of await retainedPreintegrationResults(entries.map(entry => entry.fields), workflow, repository, exec)) retiredResults.add(id);
+    } catch (error) {
+      const ref = entries.find(entry => entry.fields.preintegration_observation_ref != null)!.ref;
+      diagnostics.push({ ref, code: "invalid_phase_evidence", severity: "error", message: error instanceof Error ? error.message : String(error) });
+    }
+  }
   for (const { ref, fields } of entries) {
     if (fields.retired_source_cleanup_ref == null) continue;
     try {

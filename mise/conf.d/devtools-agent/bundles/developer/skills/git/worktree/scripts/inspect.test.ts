@@ -16,6 +16,7 @@ import { prepareIntegration } from "./integration";
 import { captureSquashMapping, squashPlanHash } from "./squash-recovery";
 import type { SquashRecoveryPlan } from "./squash-recovery";
 import { artifactMetadata } from "./phase-evidence";
+import { capturePreintegration, closedPrepareFinishes } from "./preintegration";
 
 const directories: string[] = [];
 afterEach(async () => { await Promise.all(directories.splice(0).map(path => rm(path, { recursive: true, force: true }))); });
@@ -93,6 +94,7 @@ async function prepareOnlyFixture() {
     processes: [{ pid: 123, bootId: "00000000-0000-4000-8000-000000000002", startTicks: "42", command: "fixture", state: "stopped" }],
   };
   const shutdown = await artifact("prepare-shutdown", resources);
+  const modelCheck: Record<string, unknown> = JSON.parse(await readFile(join(root, model.ref), "utf8"));
   const common = {
     schemaVersion: "worktree-receipt/v4", workflow_id: ticket.id, attempt: 1, repository: root, worktree: root, workspace_path: root,
     source_branch: "feature/T-1", base_branch: "main", source_commit: commit, source_tree: tree, muxer: "tern", agent: "omp", pane_id: "pane", session_id: "parent",
@@ -120,22 +122,32 @@ async function prepareOnlyFixture() {
   ];
   const save = async () => { for (const entry of entries) await put(join(root, workflowRef, "events", `${entry.receipt_id}.json`), JSON.stringify(entry)); };
   await save();
-  let active = false, remoteChanged = false;
+  let active = false, remoteChanged = false, canonicalMismatch = "";
   const observe: Exec = async (command, args, cwd) => {
     if (command === "wt") return { code: 0, stdout: JSON.stringify([{ branch: "feature/T-1", path: root }]) };
-    if (command.endsWith("/muxer-subagents/scripts/router.ts")) return {
-      code: 0, stdout: JSON.stringify({
-        manifest: { runId, operationId: operation, agent: "omp" }, signal: { state: active ? "running" : "completed" },
-        resources: active ? { ...resources, shutdown: "pending", processes: [{ ...resources.processes[0], state: "running" }] } : resources,
-        modelChecks: [{ state: { session: "worker" } }],
-      })
-    };
+    if (command.endsWith("/muxer-subagents/scripts/router.ts")) {
+      const released = structuredClone(modelCheck), state = released.state as Record<string, unknown>;
+      if (canonicalMismatch === "revision") state.revision = 2;
+      if (canonicalMismatch === "session") state.session = "different";
+      if (canonicalMismatch === "status") released.status = "rejected";
+      if (canonicalMismatch === "model" || canonicalMismatch === "provider") (state.observed as Record<string, unknown>)[canonicalMismatch] = "different";
+      const stopped = canonicalMismatch === "shutdown-time" ? { ...resources, observedAt: "2026-10-01T00:00:06Z" }
+        : canonicalMismatch === "shutdown-process" ? { ...resources, processes: [{ ...resources.processes[0], startTicks: "99" }] } : resources;
+      return {
+        code: 0, stdout: JSON.stringify({
+          manifest: { runId, operationId: operation, agent: "omp" }, signal: { state: active ? "running" : "completed" },
+          resources: active ? { ...resources, shutdown: "pending", processes: [{ ...resources.processes[0], state: "running" }] } : stopped,
+          modelChecks: [released],
+        })
+      };
+    }
     if (args.includes("ls-remote")) return { code: 0, stdout: `${remoteChanged ? commit : base}\trefs/heads/main\n` };
     return exec(command, args, cwd);
   };
   return {
     context, ticket, entries, save, observe, artifact, resources, base, commit, tree,
-    setActive: () => { active = true; }, setRemoteChanged: () => { remoteChanged = true; }
+    setActive: () => { active = true; }, setRemoteChanged: () => { remoteChanged = true; },
+    setCanonicalMismatch: (edge: string) => { canonicalMismatch = edge; }
   };
 }
 
@@ -164,6 +176,14 @@ test.each(["missing-start", "nondelegated", "unconfirmed-shutdown", "wrong-opera
   else if (edge === "wrong-session") f.entries[2]!.session_id = "different";
   else await put(join(f.context.repositoryRoot, "workflows/T-1/artifacts/snapshots/prepare-model.json"), "{}");
   await f.save();
+  const state = await loadTicketWorkflow(f.context, f.ticket, f.observe);
+  expect(state.inspection?.preintegration).toBeUndefined();
+  expect(recoveryDecision(f.ticket, { tickets: [f.ticket] }, state).action).not.toBe("review");
+});
+
+test.each(["provider", "model", "revision", "status", "session", "shutdown-time", "shutdown-process"])("prepare-only proof binds exact canonical released and shutdown observations: %s", async edge => {
+  const f = await prepareOnlyFixture();
+  f.setCanonicalMismatch(edge);
   const state = await loadTicketWorkflow(f.context, f.ticket, f.observe);
   expect(state.inspection?.preintegration).toBeUndefined();
   expect(recoveryDecision(f.ticket, { tickets: [f.ticket] }, state).action).not.toBe("review");
@@ -218,6 +238,55 @@ test.each(["exact", "wrong-tree", "wrong-parent", "wrong-paths", "wrong-run", "u
   expect(recoveryDecision(f.ticket, { tickets: [f.ticket] }, state)).toMatchObject({ action: edge === "exact" ? "review" : "finish" });
 });
 
+test.each(["valid", "invalid-transition", "corrupt-proof", "later-finish"] as const)("retained prepare-only proof survives later base/remote changes and removed historical source: %s", async edge => {
+  const f = await prepareOnlyFixture(), root = f.context.repositoryRoot;
+  const config = join(root, "wt.toml");
+  await writeFile(config, "");
+  await run("wt", ["--config", config, "-C", root, "switch", "--create", "retained/T-1", "--base", "feature/T-1", "--no-cd", "--no-hooks"]);
+  const inventory = JSON.parse(await run("wt", ["--config", config, "-C", root, "list", "--format=json"]));
+  const rows = Array.isArray(inventory) ? inventory : inventory.items;
+  const oldPath = rows.find((row: { branch: string }) => row.branch === "retained/T-1").worktree.path;
+  for (const entry of f.entries) Object.assign(entry, { worktree: oldPath, workspace_path: oldPath, source_branch: "retained/T-1" });
+  await f.save();
+  const attempt = closedPrepareFinishes(f.entries.filter(entry => entry.phase === "finish" && entry.event !== "operator-approval"))![0]!;
+  const target = { path: join(root, "workflows/T-1"), ref: "workflows/T-1" };
+  const proof = await capturePreintegration(attempt, f.entries, target, root, f.observe);
+  if (edge === "corrupt-proof") proof.commands[0]!.stdout = "{}";
+  const metadata = await f.artifact("retained-prepare-observation", proof);
+  const source = { worktree: root, workspace_path: root, source_branch: "feature/T-1" };
+  const transition = {
+    ...f.entries[4], ...source, receipt_id: "transition", parent_receipt: "candidate-approval", phase: "review", event: "phase-start", status: "started", attempt: 1,
+    source_transition: edge === "invalid-transition" ? "wrong" : "candidate-approval", created_at: "2026-10-01T00:00:07Z", inputs: [], outputs: [],
+  };
+  const start = { ...transition, receipt_id: "fix-start", parent_receipt: "transition", phase: "fix", source_transition: undefined, created_at: new Date().toISOString() };
+  const result = {
+    ...start, receipt_id: "fix-result", parent_receipt: "fix-start", event: "phase-result", status: "completed", created_at: new Date(Date.now() + 1).toISOString(),
+    preintegration_observation_ref: metadata.ref, inputs: [metadata],
+  };
+  f.entries.push(transition, start, result);
+  if (edge === "later-finish") f.entries.push({
+    ...result, receipt_id: "later-finish", parent_receipt: "fix-result", phase: "finish", event: "phase-start", status: "started",
+    created_at: new Date(Date.now() + 2).toISOString(), preintegration_observation_ref: undefined, inputs: [],
+  });
+  await f.save();
+  await run("wt", ["--config", config, "-C", root, "remove", "retained/T-1", "--foreground", "--no-delete-branch", "--no-hooks"]);
+  f.setRemoteChanged();
+  await run("git", ["-C", root, "update-ref", "refs/heads/main", f.commit]);
+  const state = await loadTicketWorkflow(f.context, f.ticket, f.observe);
+  if (edge === "valid") {
+    expect(state.diagnostics?.filter(row => row.severity === "error")).toEqual([]);
+    expect(state.inspection?.historyValid).toBe(true);
+    expect(state.inspection?.finishState).toBe("preintegration");
+    expect(recoveryDecision(f.ticket, { tickets: [f.ticket] }, state)).toMatchObject({ action: "fix", mode: "reconcile" });
+  } else if (edge === "later-finish") {
+    expect(state.diagnostics?.filter(row => row.severity === "error")).toEqual([]);
+    expect(state.inspection?.historyValid).toBe(true);
+    expect(recoveryDecision(f.ticket, { tickets: [f.ticket] }, state)).toMatchObject({ action: "finish", mode: "reconcile" });
+  } else {
+    expect(state.inspection?.historyValid).toBe(false);
+    expect(recoveryDecision(f.ticket, { tickets: [f.ticket] }, state).mode).toBe("blocked");
+  }
+});
 
 test("tracker planning with research evidence permits start but mixed source commits require recovery", async () => {
   const { context, ticket } = await fixture();
