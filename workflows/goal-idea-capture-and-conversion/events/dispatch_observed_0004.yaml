@@ -1,0 +1,49 @@
+{
+  "schemaVersion": "worktree-goal/v2",
+  "run_id": "78bf9ef5-1461-42d7-85ef-6a830e40f3ec",
+  "repository": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+  "initiative_ref": "tracker/initiatives/idea-capture-and-conversion/index.md",
+  "frozen_ticket_refs": [
+    "tracker/tickets/idea-capture-and-conversion-01-capture.md",
+    "tracker/tickets/idea-capture-and-conversion-03-research.md",
+    "tracker/tickets/idea-capture-and-conversion-04-grilling.md",
+    "tracker/tickets/idea-capture-and-conversion-05-to-spec.md",
+    "tracker/tickets/idea-capture-and-conversion-06-to-tickets.md",
+    "tracker/tickets/idea-capture-and-conversion-07-corrections.md"
+  ],
+  "workflow": {
+    "store": "repository",
+    "root": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "ref": "workflows/goal-idea-capture-and-conversion"
+  },
+  "coordinator": {
+    "session_id": "01a2b6f5-8838-7392-b95b-c8cef3df9add",
+    "muxer": "tern",
+    "agent": "omp",
+    "pane_id": "17313013170177"
+  },
+  "event_id": "dispatch_observed_0004",
+  "parent_event": "dispatch_reserved_0003",
+  "kind": "dispatch_observed",
+  "created_at": "2026-12-27T21:13:28.224Z",
+  "ticket_ref": "tracker/tickets/idea-capture-and-conversion-03-research.md",
+  "phase": "start",
+  "attempt": 1,
+  "dispatch_ref": "workflows/goal-idea-capture-and-conversion/events/dispatch_reserved_0003.yaml",
+  "phase_start_ref": "workflows/idea-capture-and-conversion-03-research/events/start-0001.yaml",
+  "worker_run_id": "ef9e39d8-d816-4609-99ff-7b0e7ec755d6",
+  "worker_operation_id": "dc5a9806-7791-460a-9493-dab4c11a186e",
+  "worker_pane_id": "18953690677250",
+  "delivery_context": "/var/home/zenobius/.local/state/result-delivery/runs/ef9e39d8-d816-4609-99ff-7b0e7ec755d6/context.json",
+  "dispatches_consumed": 1,
+  "remaining_dispatches": 29,
+  "omp_accounting": {
+    "tokens_used": 284624,
+    "configured_run_total": 500000,
+    "remaining_run_allowance": 215376,
+    "source": "goal.get immediately before launch"
+  },
+  "outstanding_dispatches": [
+    "ef9e39d8-d816-4609-99ff-7b0e7ec755d6"
+  ]
+}
