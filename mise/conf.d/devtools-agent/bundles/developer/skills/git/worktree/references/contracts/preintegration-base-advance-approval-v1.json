@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "worktree-preintegration-base-advance-approval/v1",
+  "type": "object",
+  "required": ["schemaVersion", "workflow_id", "finish_start", "run_id", "operation_id", "authorization", "base_ref", "base_before", "remote", "remote_ref", "remote_before", "allowed_advances"],
+  "properties": {
+    "schemaVersion": {"const": "worktree-preintegration-base-advance-approval/v1"},
+    "workflow_id": {"type": "string", "minLength": 1},
+    "finish_start": {"type": "string", "minLength": 1},
+    "run_id": {"type": "string", "minLength": 1},
+    "operation_id": {"type": "string", "minLength": 1},
+    "authorization": {"type": "string", "pattern": "\\S"},
+    "base_ref": {"type": "string", "pattern": "^refs/heads/.+"},
+    "base_before": {"type": "string", "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$"},
+    "remote": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"},
+    "remote_ref": {"type": "string", "pattern": "^refs/heads/.+"},
+    "remote_before": {"type": "string", "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$"},
+    "allowed_advances": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "required": ["commit", "tree", "parents", "paths"],
+        "properties": {
+          "commit": {"type": "string", "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$"},
+          "tree": {"type": "string", "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$"},
+          "parents": {"type": "array", "minItems": 1, "maxItems": 1, "items": {"type": "string", "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$"}},
+          "paths": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1}}
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "not": {"required": ["schema"]},
+  "additionalProperties": false,
+  "x-owner-validator": "scripts/preintegration.ts",
+  "x-compatibility": "Immutable approval of exact independently reviewed base advances during one finish start-to-confirmed-shutdown interval. This is not proof of pre-integration. The owning observer revalidates canonical delegated evidence, live stopped resources, historical ref observations, exact commit/tree/parent/path identities and the current named remote. Unknown effects retain finish recovery priority."
+}

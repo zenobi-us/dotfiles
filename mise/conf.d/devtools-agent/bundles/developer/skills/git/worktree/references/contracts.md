@@ -59,3 +59,12 @@ Worktree accepts `worktree-config/v1` in TOML. Its structural definition is `con
 ## Delegated publication extension
 
 `worktree-delegated-phase/v1` extends bounded v4 submit and finish results. Its definition is `contracts/delegated-phase-v1.json`. It does not relabel historical receipts or alter their bytes. `worktree-launch-policy/v1` and `worktree-finish-authorization/v1` are immutable workflow artifacts. Their definitions live beside the receipt definitions. `phase-evidence.ts` validates artifact hashes, lifecycle bindings, removed-source authorization and separate worker shutdown evidence. Observed model and shutdown records retain the muxer owner definitions. See [Delegated submit and finish](receipts.md#delegated-submit-and-finish) for publication steps.
+
+
+## Closed pre-integration observations
+
+The inspector reports `preintegration` only after it validates each authorized delegated v4 start, result and completion, checksum-bound model and shutdown artifacts, and the stopped live run. It independently reads the local target reflog from start through confirmed shutdown. The named remote must still match its prelaunch tracking observation. Missing mapping fields and `pushed: false` do not establish this boundary. Missing reflogs, changed remote targets and unknown local advances retain `integration_uncertain`.
+
+A separate base advance inside that interval requires `worktree-preintegration-base-advance-approval/v1`. Its definition is `contracts/preintegration-base-advance-approval-v1.json`; `scripts/preintegration.ts` owns validation. A receipt consumes the immutable artifact through `preintegration_base_advance_approval_ref` and checksum-bound inputs. The observer verifies the exact workflow, finish start, run, operation, target refs, earlier tips, ordered commits, trees, parents and changed path sets against Git. Approval alone proves no effects. This new observation does not change earlier receipts.
+
+An exact candidate approval can retire only the independently closed prepare-only epoch. The source-transition writer still checks the approved candidate and its ancestry. Active workers, later finish attempts, integration, publication, pending pull requests and cleanup keep their existing recovery gates.

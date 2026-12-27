@@ -8,7 +8,8 @@ import type { Exec, SharedAgentContext } from "../../../../../agent-core/skills/
 import type { TicketRecord } from "../../../../../matt-pocock/skills/reading-and-writing-tickets/scripts/model";
 import type { TicketWorkflow } from "./model";
 import type { WorkflowInspection } from "./recovery";
-import { receiptEvent, receiptPhase } from "./recovery";
+import { chronologicalReceipts, receiptEvent, receiptPhase } from "./recovery";
+import { closedPrepareFinishes, observePreintegration } from "./preintegration";
 import { verifyIntegration } from "./integration";
 import { strictReceipt } from "./contract-identity";
 import { isSquashRecoveryApproval } from "./squash-recovery";
@@ -35,14 +36,16 @@ export async function inspectWorkflow(context: SharedAgentContext, ticket: Ticke
       ...(typeof row.marker === "string" ? { marker: row.marker } : {}),
     }));
   } catch (error) { inspection.inventoryError = message(error); }
-  const latest = workflow.receipts[0];
-  const boundary = workflow.receipts.findIndex(receipt => isSquashRecoveryApproval(receipt.fields));
-  const currentReceipts = boundary < 0 ? workflow.receipts : workflow.receipts.slice(0, boundary);
+  const ordered = chronologicalReceipts(workflow.receipts).reverse();
+  const latest = ordered[0];
+  const boundary = ordered.findIndex(receipt => isSquashRecoveryApproval(receipt.fields));
+  const currentReceipts = boundary < 0 ? ordered : ordered.slice(0, boundary);
+  const owner = currentReceipts.find(receipt => receiptEvent(receipt) !== "operator-approval");
   const workflowId = ticket.backend === "github" ? `GH-${ticket.id}` : ticket.id;
   const token = new RegExp(`(?:^|[/_.-])${workflowId.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?:$|[/_.-])`, "i");
   const candidates = inspection.worktrees.filter(row => latest ? row.path === latest.workspacePath || row.branch === latest.sourceBranch : row.branch && token.test(row.branch));
   if (candidates.some(row => row.marker && /🤖|💬|(?:^|\W)(?:working|waiting|active)(?:$|\W)/i.test(row.marker))) inspection.ownership = "active";
-  const worker = currentReceipts.find(receipt => receipt.fields.run_id != null && receiptPhase(receipt) === receiptPhase(latest!) && receipt.fields.attempt === latest?.fields.attempt);
+  const worker = owner && currentReceipts.find(receipt => receipt.fields.run_id != null && receiptPhase(receipt) === receiptPhase(owner) && receipt.fields.attempt === owner.fields.attempt);
   if (worker) {
     const observation: NonNullable<WorkflowInspection["worker"]> = { runId: String(worker.fields.run_id), sessionId: worker.sessionId, state: "unknown" };
     inspection.worker = observation;
@@ -58,12 +61,12 @@ export async function inspectWorkflow(context: SharedAgentContext, ticket: Ticke
       if (inspection.ownership !== "active") inspection.ownership = observation.state;
     } catch (error) { observation.error = message(error); }
   }
-  if (!worker && latest?.fields.result_missing === true && latest.fields.worker_shutdown_ref) {
+  if (!worker && owner?.fields.result_missing === true && owner.fields.worker_shutdown_ref) {
     try {
       const target = await resolveContextRecord(context, { kind: "workflow", id: workflowId });
-      const shutdown = await readPhaseArtifact(latest.fields, "worker_shutdown_ref", target);
+      const shutdown = await readPhaseArtifact(owner.fields, "worker_shutdown_ref", target);
       validateRecord(shutdown, "muxer-resources", String(shutdown.runId));
-      const start = currentReceipts.find(receipt => receiptEvent(receipt) === "phase-start" && receiptPhase(receipt) === receiptPhase(latest) && receipt.fields.attempt === latest.fields.attempt);
+      const start = currentReceipts.find(receipt => receiptEvent(receipt) === "phase-start" && receiptPhase(receipt) === receiptPhase(owner) && receipt.fields.attempt === owner.fields.attempt);
       if (!start?.fields.authorized_operation_id) throw new Error("Missing-result closure has no authorized phase start");
       const router = fileURLToPath(new URL("../../../../../agent-core/skills/muxer-subagents/scripts/router.ts", import.meta.url));
       const evidence = record(JSON.parse(await run(exec, router, ["read", String(shutdown.runId)])));
@@ -184,8 +187,11 @@ async function inspectCommits(context: SharedAgentContext, ticket: TicketRecord,
 }
 
 async function inspectFinish(context: SharedAgentContext, ticket: TicketRecord, workflow: TicketWorkflow, inspection: WorkflowInspection, exec: Exec): Promise<void> {
-  const finish = workflow.receipts[0];
-  if (!finish || isSquashRecoveryApproval(finish.fields) || receiptPhase(finish) !== "finish") return;
+  const ordered = chronologicalReceipts(workflow.receipts).reverse();
+  const boundary = ordered.findIndex(receipt => isSquashRecoveryApproval(receipt.fields));
+  const active = boundary < 0 ? ordered : ordered.slice(0, boundary);
+  const finish = active.find(receipt => receiptPhase(receipt) === "finish" && receiptEvent(receipt) !== "operator-approval");
+  if (!finish) return;
   const byId = new Map(workflow.receipts.map(receipt => [receipt.id, receipt]));
   const chain: TicketWorkflow["receipts"] = [];
   const seen = new Set<string>();
@@ -202,6 +208,18 @@ async function inspectFinish(context: SharedAgentContext, ticket: TicketRecord, 
     inspection.finishState = "pending_pr";
     inspection.finishError = "Pull request is pending. Observe its actual merge state; do not create or merge another PR.";
     return;
+  }
+  const prepareOnly = closedPrepareFinishes(chain.filter(receipt => receiptPhase(receipt) === "finish" && receiptEvent(receipt) !== "operator-approval").map(receipt => receipt.fields));
+  if (prepareOnly) {
+    try {
+      const target = await resolveContextRecord(context, { kind: "workflow", id: ticket.backend === "github" ? `GH-${ticket.id}` : ticket.id });
+      inspection.preintegration = await Promise.all(prepareOnly.map(attempt => observePreintegration(attempt, workflow.receipts.map(receipt => receipt.fields), target, context.repositoryRoot, exec)));
+      inspection.finishState = "preintegration";
+      return;
+    } catch (error) {
+      inspection.finishError = message(error);
+      return;
+    }
   }
   try {
     const ids = ["merged_commit", "base_before", "expected_merge_tree", "reviewed_source_commit", "reviewed_source_tree"] as const;

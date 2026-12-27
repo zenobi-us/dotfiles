@@ -33,7 +33,7 @@ async function put(path: string, content: string): Promise<void> {
   await mkdir(dirname(path), { recursive: true });
   await writeFile(path, content);
 }
-async function fixture() {
+async function fixture(seedDate?: string) {
   const root = await mkdtemp(join(tmpdir(), "worktree-inspect-"));
   directories.push(root);
   const repositoryRoot = join(root, "repo");
@@ -43,7 +43,9 @@ async function fixture() {
   await put(join(repositoryRoot, "docs/agents/issue-tracker.md"), "---\nbackend: local-markdown\n---\n");
   await put(join(repositoryRoot, "tracker/tickets/T-1.md"), "---\nid: T-1\ntitle: Recover ticket\nwork_status: open\nblocked_by: []\n---\n");
   await run("git", ["-C", repositoryRoot, "add", "."]);
-  await run("git", ["-C", repositoryRoot, "commit", "-m", "Initial tracker"]);
+  await run(seedDate ? "env" : "git", seedDate
+    ? [`GIT_COMMITTER_DATE=${seedDate}`, "git", "-C", repositoryRoot, "commit", "-m", "Initial tracker"]
+    : ["-C", repositoryRoot, "commit", "-m", "Initial tracker"]);
   const context: SharedAgentContext = {
     repositoryRoot, origin: "https://github.com/example/inspection-fixture.git", canonicalOrigin: "github.com/example/inspection-fixture", slug: "inspection-fixture", root: repositoryRoot, sharedRoot: repositoryRoot, candidateSharedRoot: join(root, "shared"), alignmentRoot: repositoryRoot, storage: "repository", mode: "repository",
     layout: { tracker: "tracker", tickets: "tracker/tickets", initiatives: "tracker/initiatives", sources: "sources" },
@@ -52,6 +54,170 @@ async function fixture() {
   const ticket: TicketRecord = { id: "T-1", title: "Recover ticket", ref: "tracker/tickets/T-1.md", backend: "local-markdown", status: "open", blockedBy: [], body: "" };
   return { root, context, ticket };
 }
+
+async function prepareOnlyFixture() {
+  const { context, ticket } = await fixture("2026-09-30T00:00:00Z");
+  const root = context.repositoryRoot, workflowRef = "workflows/T-1";
+  await run("git", ["-C", root, "remote", "add", "origin", "https://github.com/example/inspection-fixture.git"]);
+  const base = await run("git", ["-C", root, "rev-parse", "HEAD"]);
+  await run("env", ["GIT_COMMITTER_DATE=2026-09-30T00:00:00Z", "git", "-C", root, "update-ref", "--create-reflog", "refs/remotes/origin/main", base]);
+  await run("git", ["-C", root, "switch", "-c", "feature/T-1"]);
+  await put(join(root, "product.ts"), "export const product = true;\n");
+  await run("git", ["-C", root, "add", "product.ts"]);
+  await run("git", ["-C", root, "commit", "-m", "T-1 product"]);
+  const commit = await run("git", ["-C", root, "rev-parse", "HEAD"]);
+  const tree = await run("git", ["-C", root, "rev-parse", "HEAD^{tree}"]);
+  await writeFile(join(root, ".git/info/exclude"), "\nworkflows/\n", { flag: "a" });
+  const runId = "00000000-0000-4000-8000-000000000001", operation = "closed-prepare-operation";
+  const artifact = async (name: string, value: unknown) => {
+    const ref = `${workflowRef}/artifacts/snapshots/${name}.json`, bytes = Buffer.from(JSON.stringify(value));
+    await put(join(root, ref), bytes.toString());
+    return artifactMetadata(ref, bytes);
+  };
+  const policy = await artifact("prepare-policy", {
+    schemaVersion: "worktree-launch-policy/v1", workflow_id: ticket.id, phase: "finish", phase_start: "prepare-start", captured_at: "2026-10-01T00:00:00Z",
+    config: { ref: "docs/agents/worktree.toml", present: false, sha256: null },
+    caller: { agent: "omp", version: "19.4.9", session: "parent", instance: "parent-instance" },
+    requested_selector: "inherit", selected_agent: "omp", native_target: { model: "selected" },
+    expected_model: { model: "selected", provider: "fixture" }, instructions: "",
+  });
+  const model = await artifact("prepare-model", {
+    schemaVersion: "muxer-model-check/v1", runId, stage: "released", status: "accepted",
+    state: {
+      schemaVersion: "agent-model-state/v1", agent: "omp", version: "19.4.9", session: "worker", instance: "worker-instance", revision: 1,
+      capturedAt: Date.parse("2026-10-01T00:00:02Z"), channel: "live-extension", observed: { model: "selected", provider: "fixture" }
+    },
+  });
+  const resources = {
+    schemaVersion: "muxer-resources/v2", runId, observedAt: "2026-10-01T00:00:04Z", shutdown: "confirmed",
+    processes: [{ pid: 123, bootId: "00000000-0000-4000-8000-000000000002", startTicks: "42", command: "fixture", state: "stopped" }],
+  };
+  const shutdown = await artifact("prepare-shutdown", resources);
+  const common = {
+    schemaVersion: "worktree-receipt/v4", workflow_id: ticket.id, attempt: 1, repository: root, worktree: root, workspace_path: root,
+    source_branch: "feature/T-1", base_branch: "main", source_commit: commit, source_tree: tree, muxer: "tern", agent: "omp", pane_id: "pane", session_id: "parent",
+    ticket: { id: ticket.id, ref: ticket.ref, backend: ticket.backend }, ticket_ref: ticket.ref, workflow: { store: "repository", root, ref: workflowRef }, inputs: [], outputs: [],
+  };
+  const outcome = { failure_step: "prepare", merged_commit: null, pushed: false, ticket_completed: false, worktree_removed: false, workspace_closed: false };
+  const entries: Record<string, unknown>[] = [
+    { ...common, receipt_id: "start", phase: "start", event: "phase-start", status: "started", parent_receipt: null, created_at: "2026-09-30T01:00:00Z" },
+    {
+      ...common, receipt_id: "prepare-start", phase: "finish", event: "phase-start", status: "started", parent_receipt: "start", created_at: "2026-10-01T00:00:01Z",
+      authorized_operation_id: operation, integration_resolution_authorization: "Prepare a separate candidate only; no integration.", launch_policy_ref: policy.ref, inputs: [policy]
+    },
+    {
+      ...common, ...outcome, receipt_id: "prepare-result", phase: "finish", event: "phase-result", status: "blocked", parent_receipt: "prepare-start", created_at: "2026-10-01T00:00:03Z",
+      session_id: "worker", run_id: runId, operation_id: operation, delegation_contract: "worktree-delegated-phase/v1", launch_policy_ref: policy.ref, worker_model_ref: model.ref, inputs: [policy, model]
+    },
+    {
+      ...common, ...outcome, receipt_id: "prepare-complete", phase: "finish", event: "phase-complete", status: "blocked", parent_receipt: "prepare-result", created_at: "2026-10-01T00:00:05Z",
+      worker_shutdown_ref: shutdown.ref, inputs: [shutdown]
+    },
+    {
+      ...common, receipt_id: "candidate-approval", phase: "finish", event: "operator-approval", status: "approved", attempt: 0, parent_receipt: "prepare-complete", created_at: "2026-10-01T00:00:06Z",
+      authorization: "Review this exact candidate.", source_candidate: { worktree: root, branch: "feature/T-1", base_branch: "main", commit, tree }
+    },
+  ];
+  const save = async () => { for (const entry of entries) await put(join(root, workflowRef, "events", `${entry.receipt_id}.json`), JSON.stringify(entry)); };
+  await save();
+  let active = false, remoteChanged = false;
+  const observe: Exec = async (command, args, cwd) => {
+    if (command === "wt") return { code: 0, stdout: JSON.stringify([{ branch: "feature/T-1", path: root }]) };
+    if (command.endsWith("/muxer-subagents/scripts/router.ts")) return {
+      code: 0, stdout: JSON.stringify({
+        manifest: { runId, operationId: operation, agent: "omp" }, signal: { state: active ? "running" : "completed" },
+        resources: active ? { ...resources, shutdown: "pending", processes: [{ ...resources.processes[0], state: "running" }] } : resources,
+        modelChecks: [{ state: { session: "worker" } }],
+      })
+    };
+    if (args.includes("ls-remote")) return { code: 0, stdout: `${remoteChanged ? commit : base}\trefs/heads/main\n` };
+    return exec(command, args, cwd);
+  };
+  return {
+    context, ticket, entries, save, observe, artifact, resources, base, commit, tree,
+    setActive: () => { active = true; }, setRemoteChanged: () => { remoteChanged = true; }
+  };
+}
+
+test("closed prepare-only resolution uses canonical artifacts and independent effects observations", async () => {
+  const f = await prepareOnlyFixture();
+  const state = await loadTicketWorkflow(f.context, f.ticket, f.observe);
+  expect(state.error).toBeUndefined();
+  expect(state.inspection).toMatchObject({ historyValid: true, ownership: "inactive", finishState: "preintegration" });
+  expect(state.inspection?.preintegration).toMatchObject([{ runId: f.resources.runId, baseAtStart: f.base, baseAtShutdown: f.base, remoteBefore: f.base, remoteCurrent: f.base }]);
+  expect(recoveryDecision(f.ticket, { tickets: [f.ticket] }, state)).toMatchObject({ action: "review", mode: "begin" });
+  state.inspection!.finishState = "integration_uncertain";
+  expect(recoveryDecision(f.ticket, { tickets: [f.ticket] }, state)).toMatchObject({ action: "finish", mode: "reconcile" });
+});
+
+test.each(["missing-start", "nondelegated", "unconfirmed-shutdown", "wrong-operation", "wrong-session", "changed-model"] as const)("closed prepare-only resolution rejects %s through canonical validators", async edge => {
+  const f = await prepareOnlyFixture();
+  if (edge === "missing-start") {
+    await rm(join(f.context.repositoryRoot, "workflows/T-1/events/prepare-start.json"));
+    f.entries.splice(1, 1);
+  } else if (edge === "nondelegated") {
+    for (const entry of f.entries.slice(1, 4)) for (const key of ["authorized_operation_id", "delegation_contract", "run_id", "operation_id", "launch_policy_ref", "worker_model_ref"]) delete entry[key];
+  } else if (edge === "unconfirmed-shutdown") {
+    const artifact = await f.artifact("pending-shutdown", { ...f.resources, shutdown: "pending", processes: [{ ...f.resources.processes[0], state: "running" }] });
+    f.entries[3]!.worker_shutdown_ref = artifact.ref; f.entries[3]!.inputs = [artifact];
+  } else if (edge === "wrong-operation") f.entries[2]!.operation_id = "different";
+  else if (edge === "wrong-session") f.entries[2]!.session_id = "different";
+  else await put(join(f.context.repositoryRoot, "workflows/T-1/artifacts/snapshots/prepare-model.json"), "{}");
+  await f.save();
+  const state = await loadTicketWorkflow(f.context, f.ticket, f.observe);
+  expect(state.inspection?.preintegration).toBeUndefined();
+  expect(recoveryDecision(f.ticket, { tickets: [f.ticket] }, state).action).not.toBe("review");
+});
+
+test("candidate approval cannot shadow an active prepare-only owner", async () => {
+  const f = await prepareOnlyFixture();
+  f.setActive();
+  const state = await loadTicketWorkflow(f.context, f.ticket, f.observe);
+  expect(state.inspection?.worker?.state).toBe("active");
+  expect(state.inspection?.finishState).toBe("integration_uncertain");
+  expect(recoveryDecision(f.ticket, { tickets: [f.ticket] }, state).mode).toBe("observe");
+});
+
+test.each(["remote-changed", "local-changed", "missing-reflog"] as const)("prepare-only effects remain uncertain: %s", async edge => {
+  const f = await prepareOnlyFixture();
+  if (edge === "remote-changed") f.setRemoteChanged();
+  else if (edge === "local-changed") await run("env", ["GIT_COMMITTER_DATE=2026-10-01T00:00:02Z", "git", "-C", f.context.repositoryRoot, "update-ref", "refs/heads/main", f.commit]);
+  else await run("git", ["-C", f.context.repositoryRoot, "reflog", "expire", "--expire=all", "refs/heads/main"]);
+  const state = await loadTicketWorkflow(f.context, f.ticket, f.observe);
+  expect(state.inspection?.finishState).toBe("integration_uncertain");
+  expect(recoveryDecision(f.ticket, { tickets: [f.ticket] }, state)).toMatchObject({ action: "finish", mode: "reconcile" });
+});
+
+test.each(["exact", "wrong-tree", "wrong-parent", "wrong-paths", "wrong-run", "unknown-intermediate", "missing-approval"] as const)("prepare-only shutdown interval reconciles only exact approved base advances: %s", async edge => {
+  const f = await prepareOnlyFixture(), root = f.context.repositoryRoot;
+  const advance = await run("env", ["GIT_COMMITTER_DATE=2026-10-01T00:00:03Z", "git", "-C", root, "commit-tree", f.tree, "-p", f.base, "-m", "Separate reviewed base input"]);
+  await run("env", ["GIT_COMMITTER_DATE=2026-10-01T00:00:03Z", "git", "-C", root, "update-ref", "refs/heads/main", advance]);
+  const approval: Record<string, unknown> = {
+    schemaVersion: "worktree-preintegration-base-advance-approval/v1", workflow_id: f.ticket.id, finish_start: "prepare-start", run_id: f.resources.runId,
+    operation_id: "closed-prepare-operation", authorization: "Approve this exact independently reviewed base commit; verify actual effects.",
+    base_ref: "refs/heads/main", base_before: f.base, remote: "origin", remote_ref: "refs/heads/main", remote_before: f.base,
+    allowed_advances: [{ commit: advance, tree: f.tree, parents: [f.base], paths: ["product.ts"] }],
+  };
+  const allowed = (approval.allowed_advances as Record<string, unknown>[])[0]!;
+  if (edge === "wrong-tree") allowed.tree = "f".repeat(40);
+  if (edge === "wrong-parent") allowed.parents = [f.commit];
+  if (edge === "wrong-paths") allowed.paths = ["unrelated.ts"];
+  if (edge === "wrong-run") approval.run_id = "00000000-0000-4000-8000-000000000099";
+  if (edge === "unknown-intermediate") {
+    const unknown = await run("git", ["-C", root, "commit-tree", f.tree, "-p", advance, "-m", "Unknown advance"]);
+    await run("env", ["GIT_COMMITTER_DATE=2026-10-01T00:00:04Z", "git", "-C", root, "update-ref", "refs/heads/main", unknown]);
+  }
+  if (edge !== "missing-approval") {
+    const metadata = await f.artifact("base-advance-approval", approval);
+    f.entries[4]!.preintegration_base_advance_approval_ref = metadata.ref;
+    f.entries[4]!.inputs = [metadata];
+    await f.save();
+  }
+  const state = await loadTicketWorkflow(f.context, f.ticket, f.observe);
+  expect(state.inspection?.finishState).toBe(edge === "exact" ? "preintegration" : "integration_uncertain");
+  expect(recoveryDecision(f.ticket, { tickets: [f.ticket] }, state)).toMatchObject({ action: edge === "exact" ? "review" : "finish" });
+});
+
 
 test("tracker planning with research evidence permits start but mixed source commits require recovery", async () => {
   const { context, ticket } = await fixture();

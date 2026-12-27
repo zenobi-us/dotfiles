@@ -415,9 +415,19 @@ test("successful optional fix always returns to fresh review", () => {
 
 function approvedResolution(): TicketWorkflow {
   const state = reviewed("SUCCESS");
-  const start = receipt("finish", { id: "finish-start", parentReceipt: state.receipts[0]!.id, status: "started", fields: { schemaVersion: "worktree-receipt/v4", event: "phase-start" } });
+  const start = receipt("finish", {
+    id: "finish-start", parentReceipt: state.receipts[0]!.id, status: "started", fields: {
+      schemaVersion: "worktree-receipt/v4", event: "phase-start", authorized_operation_id: "operation",
+      integration_resolution_authorization: "Prepare a separate candidate only.", launch_policy_ref: "policy.json",
+    }
+  });
   const outcome = { schemaVersion: "worktree-receipt/v4", failure_step: "prepare", merged_commit: null, pushed: false, ticket_completed: false, worktree_removed: false, workspace_closed: false };
-  const result = receipt("finish", { id: "finish-result", parentReceipt: start.id, status: "blocked", fields: { ...outcome, event: "phase-result" } });
+  const result = receipt("finish", {
+    id: "finish-result", parentReceipt: start.id, status: "blocked", fields: {
+      ...outcome, event: "phase-result", delegation_contract: "worktree-delegated-phase/v1", run_id: "run", operation_id: "operation",
+      session_id: "worker", launch_policy_ref: "policy.json", worker_model_ref: "model.json",
+    }
+  });
   const completion = receipt("finish", { id: "finish-complete", parentReceipt: result.id, status: "blocked", fields: { ...outcome, event: "phase-complete", worker_shutdown_ref: "shutdown.json" } });
   const approval = receipt("finish", {
     id: "resolution-approval", parentReceipt: completion.id, status: "approved", fields: {
@@ -425,7 +435,17 @@ function approvedResolution(): TicketWorkflow {
       source_candidate: { worktree: "/work/resolved", branch: "resolve/T-1", base_branch: "main", commit: "c".repeat(40), tree: "d".repeat(40) },
     }
   });
+  for (const row of [start, result, completion]) Object.assign(row.fields, {
+    receipt_id: row.id, parent_receipt: row.parentReceipt, phase: row.phase, status: row.status,
+    source_commit: row.sourceCommit, source_tree: row.sourceTree, source_branch: row.sourceBranch, base_branch: row.baseBranch,
+  });
   state.receipts.unshift(approval, completion, result, start);
+  state.inspection!.finishState = "preintegration";
+  state.inspection!.preintegration = [{
+    start: start.id, result: result.id, completion: completion.id, runId: "run", operationId: "operation", shutdownRef: "shutdown.json",
+    observedAt: "2026-10-01T00:00:05Z", baseRef: "refs/heads/main", baseAtStart: commit, baseAtShutdown: commit, baseCurrent: commit,
+    remote: "origin", remoteRef: "refs/heads/main", remoteBefore: commit, remoteCurrent: commit,
+  }];
   return state;
 }
 
@@ -450,6 +470,12 @@ test("approved resolution preserves prerequisite, history and completed-ticket g
 
 test.each([
   ["missing result", (state: TicketWorkflow) => { state.receipts.splice(2, 1); }],
+  ["missing delegated start", (state: TicketWorkflow) => { state.receipts.splice(3, 1); }],
+  ["nondelegated result", (state: TicketWorkflow) => { delete state.receipts[2]!.fields.delegation_contract; }],
+  ["unconfirmed observation", (state: TicketWorkflow) => { delete state.inspection!.preintegration; }],
+  ["wrong observed run", (state: TicketWorkflow) => { state.inspection!.preintegration![0]!.runId = "other"; }],
+  ["explicit uncertainty", (state: TicketWorkflow) => { state.inspection!.finishState = "integration_uncertain"; }],
+  ["wrong operation", (state: TicketWorkflow) => { state.receipts[2]!.fields.operation_id = "other"; }],
   ["missing completion", (state: TicketWorkflow) => { state.receipts.splice(1, 1); }],
   ["missing shutdown", (state: TicketWorkflow) => { delete state.receipts[1]!.fields.worker_shutdown_ref; }],
   ["unknown publication", (state: TicketWorkflow) => { delete state.receipts[2]!.fields.pushed; }],
@@ -482,6 +508,13 @@ test("validated candidate transition retires only the closed pre-integration fin
   expect(recoveryDecision(ticket, snapshot, state)).toMatchObject({ action: "review", mode: "reconcile" });
   state.receipts.unshift(receipt("review", { ...result, id: "resolution-review-complete", parentReceipt: result.id, verdict: undefined, fields: { event: "phase-complete" } }));
   expect(recoveryDecision(ticket, snapshot, state)).toMatchObject({ action: "finish", mode: "begin" });
+  // A new finish epoch remains authoritative even when the previous one was independently closed.
+  const current = state.receipts[0]!;
+  state.receipts.unshift(receipt("finish", { id: "new-finish-start", parentReceipt: current.id, status: "started", fields: { event: "phase-start" } }));
+  state.inspection!.finishState = "integration_uncertain";
+  expect(recoveryDecision(ticket, snapshot, state)).toMatchObject({ action: "finish", mode: "reconcile" });
+  state.receipts.shift();
+  state.inspection!.finishState = "preintegration";
   start.fields.source_transition = "unrelated";
   expect(recoveryDecision(ticket, snapshot, state)).toMatchObject({ action: "finish", mode: "reconcile" });
 });
