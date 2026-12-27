@@ -1,0 +1,15 @@
+{
+  "backend": "local-markdown",
+  "changes": null,
+  "initiatives": [],
+  "ok": true,
+  "operation": "code-review-standards",
+  "publication": null,
+  "rendered": "## Standards review\n\nReviewed 44d7570097b1104656d9f31b930f3513bcb35aa6...604ace9f9b8d9ad4e75def16b69d6842a723dd2f against AGENTS.md, canonical domain/tracker guidance, and relevant skill-authoring contracts. No documented-standard violations found. No relevant ADR applies.\n\n### Baseline smell\n\n**ST-1 — Low; nonblocking; Duplicated Code.** `mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/explorations.ts:181-185` repeats `ideas.ts:229-233`: `spawnSync(\"mq\", [\"--allow-http-import\", \"--lockfile\", lockfile, ...args]` and the same error handling and buffer limit. Changes to Markdown execution policy now require edits in both modules. This is a baseline judgment, not a documented-standard violation.\n\nRequired change: extract the shared mq execution helper and retain domain validation in each module. Validation command: `mise exec -- bun test mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/explorations.test.ts`. ADR: **NO ADR**.\n\nReview used source and public contract inspection. No product tests ran; no source files changed.",
+  "schemaVersion": "tracker-result/v2",
+  "tickets": [],
+  "validation": {
+    "details": [],
+    "status": "passed"
+  }
+}

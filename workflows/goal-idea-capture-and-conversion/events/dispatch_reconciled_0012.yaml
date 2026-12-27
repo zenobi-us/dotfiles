@@ -1,0 +1,50 @@
+{
+  "schemaVersion": "worktree-goal/v2",
+  "run_id": "78bf9ef5-1461-42d7-85ef-6a830e40f3ec",
+  "repository": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+  "initiative_ref": "tracker/initiatives/idea-capture-and-conversion/index.md",
+  "frozen_ticket_refs": [
+    "tracker/tickets/idea-capture-and-conversion-01-capture.md",
+    "tracker/tickets/idea-capture-and-conversion-03-research.md",
+    "tracker/tickets/idea-capture-and-conversion-04-grilling.md",
+    "tracker/tickets/idea-capture-and-conversion-05-to-spec.md",
+    "tracker/tickets/idea-capture-and-conversion-06-to-tickets.md",
+    "tracker/tickets/idea-capture-and-conversion-07-corrections.md"
+  ],
+  "workflow": {
+    "store": "repository",
+    "root": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "ref": "workflows/goal-idea-capture-and-conversion"
+  },
+  "coordinator": {
+    "session_id": "01a2b6f5-8838-7392-b95b-c8cef3df9add",
+    "muxer": "tern",
+    "agent": "omp",
+    "pane_id": "17313013170177"
+  },
+  "event_id": "dispatch_reconciled_0012",
+  "parent_event": "dispatch_observed_0011",
+  "kind": "dispatch_reconciled",
+  "created_at": "2026-12-27T22:17:51.971Z",
+  "ticket_ref": "tracker/tickets/idea-capture-and-conversion-03-research.md",
+  "phase": "review",
+  "attempt": 1,
+  "dispatch_ref": "workflows/goal-idea-capture-and-conversion/events/dispatch_reserved_0010.yaml",
+  "complete_receipt_ref": "workflows/idea-capture-and-conversion-03-research/events/review-complete-0006.yaml",
+  "result_ref": "workflows/idea-capture-and-conversion-03-research/events/review-result-ab755759-6402-4de7-b826-da8ebda8db37.yaml",
+  "worker_run_id": "ab755759-6402-4de7-b826-da8ebda8db37",
+  "domain_status": "completed",
+  "verdict": "SUCCESS",
+  "source_commit": "604ace9f9b8d9ad4e75def16b69d6842a723dd2f",
+  "source_tree": "80b92a51192bec5bcca499208a2a89d818de2cd6",
+  "transport_acknowledged": true,
+  "worker_shutdown": "confirmed",
+  "blocking_finding_ids": [],
+  "non_blocking_finding_ids": [
+    "ST-1"
+  ],
+  "dispatches_consumed": 3,
+  "remaining_dispatches": 27,
+  "outstanding_dispatches": [],
+  "next_action": "finish reviewed source under squash/direct policy; preserve optional nonblocking finding"
+}

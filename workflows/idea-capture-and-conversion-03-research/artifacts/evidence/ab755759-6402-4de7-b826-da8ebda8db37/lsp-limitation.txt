@@ -1,0 +1,7 @@
+Command attempted from the frozen source checkout:
+lsp references --file mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/explorations.ts --line 24 --symbol explorationOperation
+
+Observed failure:
+LSP error: Failed to initialize LSP server /home/zenobius/.local/share/mise/installs/npm-typescript-language-server/latest/node_modules/.bin/typescript-language-server: LSP error -32603: Request initialize failed with message: Could not find a valid TypeScript installation. Please ensure that the "typescript" dependency is installed in the workspace or that a valid `tsserver.path` is specified. Exiting.
+
+No LSP configuration or dependencies changed. Callers were inspected from actual source imports. The scoped behavior run covered the public CLI, idea owner, and resolver. The corrected focused TypeScript command passed separately.
