@@ -1,0 +1,37 @@
+[
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "install",
+      "--filter",
+      "@zenobis/agent-bundle-agent-core",
+      "--filter",
+      "@zenobis/agent-bundle-matt-pocock",
+      "--frozen-lockfile",
+      "--ignore-scripts"
+    ]
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "test",
+      "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/explorations.test.ts",
+      "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/ideas.test.ts",
+      "mise/conf.d/devtools-agent/bundles/agent-core/skills/shared-context/scripts/shared-context/test/layout.test.ts",
+      "mise/conf.d/devtools-agent/bundles/agent-core/skills/shared-context/scripts/shared-context/test/api.test.ts"
+    ]
+  },
+  {
+    "argv": [
+      "bash",
+      "-c",
+      "cd mise/conf.d/devtools-agent/bundles/matt-pocock && mise exec -- bun run tsc --noEmit --target ESNext --module Preserve --moduleResolution bundler --allowImportingTsExtensions --resolveJsonModule --skipLibCheck --strict --types bun,node types/versioned-imports.d.ts ../agent-core/types/versioned-imports.d.ts skills/reading-and-writing-tickets/scripts/explorations.ts skills/reading-and-writing-tickets/scripts/explorations.test.ts ../agent-core/skills/shared-context/scripts/shared-context/cli.ts ../agent-core/skills/shared-context/scripts/shared-context/test/layout.test.ts"
+    ]
+  }
+]
