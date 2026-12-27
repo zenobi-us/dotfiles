@@ -11,6 +11,7 @@ theme:
   dark: dark-github
   light: dark-rose-pine
 setupVersion: 3
+shellCommandPrefix: "export GIT_TERMINAL_PROMPT=0 GIT_ASKPASS=/usr/bin/false SSH_ASKPASS=/usr/bin/false GCM_INTERACTIVE=never; "
 extensions:
   - ~/.omp/agent/bundles/agent-core/hooks/pre
   - ~/.omp/agent/bundles/agent-core/extensions/shared-context/omp.ts

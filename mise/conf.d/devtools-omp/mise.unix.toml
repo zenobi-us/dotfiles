@@ -1,6 +1,7 @@
 [dotfiles]
 "~/.omp/agent/config.yml" = { source = "./config.yml", mode = "symlink" }
 "~/.omp/agent/models.yaml" = { source = "./models.yaml", mode = "symlink" }
+"~/.omp/agent/rules/git-authentication.md" = { source = "./rules/git-authentication.md", mode = "symlink" }
 "~/.omp/agent/bundles/agent-core" = { source = "../devtools-agent/bundles/agent-core", mode = "symlink" }
 "~/.omp/agent/bundles/creator" = { source = "../devtools-agent/bundles/creator", mode = "symlink" }
 "~/.omp/agent/bundles/developer" = { source = "../devtools-agent/bundles/developer", mode = "symlink" }
