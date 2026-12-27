@@ -1,0 +1,63 @@
+{
+  "receipt_ref": "workflows/idea-capture-and-conversion-03-research/events/start-result-ef9e39d8-d816-4609-99ff-7b0e7ec755d6.yaml",
+  "transport_hash": "ae2a15591f3661e5366060d0f1169e429c446247a91a3d41f9a56f5103698825",
+  "validation_error": "Successful result requires passing source-bound checks",
+  "source_commit": "604ace9f9b8d9ad4e75def16b69d6842a723dd2f",
+  "source_tree": "80b92a51192bec5bcca499208a2a89d818de2cd6",
+  "failed_checks": [
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "run",
+        "typecheck"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-03-research/mise/conf.d/devtools-agent/bundles/matt-pocock",
+      "exit_code": 2,
+      "ref": "workflows/idea-capture-and-conversion-03-research/artifacts/evidence/ef9e39d8-d816-4609-99ff-7b0e7ec755d6/tracker-typecheck-02.log",
+      "source_commit": "604ace9f9b8d9ad4e75def16b69d6842a723dd2f",
+      "source_tree": "80b92a51192bec5bcca499208a2a89d818de2cd6",
+      "summary": "Unchanged preintegration.ts errors and unresolved domain-modeling yaml import remain."
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "run",
+        "typecheck"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-03-research/mise/conf.d/devtools-agent/bundles/agent-core",
+      "exit_code": 2,
+      "ref": "workflows/idea-capture-and-conversion-03-research/artifacts/evidence/ef9e39d8-d816-4609-99ff-7b0e7ec755d6/context-typecheck-02.log",
+      "source_commit": "604ace9f9b8d9ad4e75def16b69d6842a723dd2f",
+      "source_tree": "80b92a51192bec5bcca499208a2a89d818de2cd6",
+      "summary": "Unchanged preintegration.ts typing errors remain."
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "test",
+        "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/ideas.test.ts",
+        "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/explorations.test.ts",
+        "mise/conf.d/devtools-agent/bundles/agent-core/skills/shared-context/scripts/shared-context/test/layout.test.ts",
+        "mise/conf.d/devtools-agent/bundles/agent-core/skills/shared-context/scripts/shared-context/test/api.test.ts"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-03-research",
+      "exit_code": 1,
+      "ref": "workflows/idea-capture-and-conversion-03-research/artifacts/evidence/ef9e39d8-d816-4609-99ff-7b0e7ec755d6/scoped-tests-01.log",
+      "source_commit": "604ace9f9b8d9ad4e75def16b69d6842a723dd2f",
+      "source_tree": "80b92a51192bec5bcca499208a2a89d818de2cd6",
+      "summary": "Initial anchors: 77 passed, 4 existing migration cases blocked by .git TMPDIR immutability guard."
+    }
+  ],
+  "disposition": "Preserve immutable result and source; no acknowledgement or successful parent completion. Fresh start takeover must establish a valid scoped result and retain unrelated failures as limitations.",
+  "shutdown": "confirmed",
+  "environment_correction": "Use /var/home/zenobius/.cache/idea-goal.FYfrvk as TMPDIR. It avoids both the exhausted tmpfs quota and .git path immutability guards."
+}
