@@ -1,0 +1,47 @@
+{
+  "schemaVersion": "worktree-goal/v2",
+  "run_id": "78bf9ef5-1461-42d7-85ef-6a830e40f3ec",
+  "repository": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+  "initiative_ref": "tracker/initiatives/idea-capture-and-conversion/index.md",
+  "frozen_ticket_refs": [
+    "tracker/tickets/idea-capture-and-conversion-01-capture.md",
+    "tracker/tickets/idea-capture-and-conversion-03-research.md",
+    "tracker/tickets/idea-capture-and-conversion-04-grilling.md",
+    "tracker/tickets/idea-capture-and-conversion-05-to-spec.md",
+    "tracker/tickets/idea-capture-and-conversion-06-to-tickets.md",
+    "tracker/tickets/idea-capture-and-conversion-07-corrections.md"
+  ],
+  "workflow": {
+    "store": "repository",
+    "root": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "ref": "workflows/goal-idea-capture-and-conversion"
+  },
+  "coordinator": {
+    "session_id": "01a2b6f5-8838-7392-b95b-c8cef3df9add",
+    "muxer": "tern",
+    "agent": "omp",
+    "pane_id": "17313013170177"
+  },
+  "event_id": "dispatch_reconciled_0006",
+  "parent_event": "dispatch_reconciled_0005",
+  "kind": "dispatch_reconciled",
+  "created_at": "2026-12-27T21:46:04.779Z",
+  "ticket_ref": "tracker/tickets/idea-capture-and-conversion-03-research.md",
+  "phase": "start",
+  "attempt": 1,
+  "dispatch_ref": "workflows/goal-idea-capture-and-conversion/events/dispatch_reserved_0003.yaml",
+  "worker_run_id": "ef9e39d8-d816-4609-99ff-7b0e7ec755d6",
+  "phase_start_ref": "workflows/idea-capture-and-conversion-03-research/events/start-0001.yaml",
+  "result_ref": "workflows/idea-capture-and-conversion-03-research/events/start-result-ef9e39d8-d816-4609-99ff-7b0e7ec755d6.yaml",
+  "completion_ref": "workflows/idea-capture-and-conversion-03-research/events/start-complete-0002.yaml",
+  "domain_status": "blocked",
+  "transport_acknowledged": false,
+  "worker_shutdown": "confirmed",
+  "reason": "Bind the verified blocked completion through the coordinator reader’s complete_receipt_ref field; prior history and rejected result remain unchanged.",
+  "dispatches_consumed": 1,
+  "remaining_dispatches": 29,
+  "outstanding_dispatches": [],
+  "next_action": "start/takeover in fresh authorized worker; no implementation repeated unless checks expose a scoped defect.",
+  "complete_receipt_ref": "workflows/idea-capture-and-conversion-03-research/events/start-complete-0002.yaml",
+  "supplements_event": "dispatch_reconciled_0005"
+}

@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "worktree-goal/v2",
+  "run_id": "78bf9ef5-1461-42d7-85ef-6a830e40f3ec",
+  "repository": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+  "initiative_ref": "tracker/initiatives/idea-capture-and-conversion/index.md",
+  "frozen_ticket_refs": [
+    "tracker/tickets/idea-capture-and-conversion-01-capture.md",
+    "tracker/tickets/idea-capture-and-conversion-03-research.md",
+    "tracker/tickets/idea-capture-and-conversion-04-grilling.md",
+    "tracker/tickets/idea-capture-and-conversion-05-to-spec.md",
+    "tracker/tickets/idea-capture-and-conversion-06-to-tickets.md",
+    "tracker/tickets/idea-capture-and-conversion-07-corrections.md"
+  ],
+  "workflow": {
+    "store": "repository",
+    "root": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "ref": "workflows/goal-idea-capture-and-conversion"
+  },
+  "coordinator": {
+    "session_id": "01a2b6f5-8838-7392-b95b-c8cef3df9add",
+    "muxer": "tern",
+    "agent": "omp",
+    "pane_id": "17313013170177"
+  },
+  "event_id": "dispatch_reserved_0007",
+  "parent_event": "dispatch_reconciled_0006",
+  "kind": "dispatch_reserved",
+  "created_at": "2026-12-27T21:49:15.770Z",
+  "ticket_ref": "tracker/tickets/idea-capture-and-conversion-03-research.md",
+  "phase": "start",
+  "attempt": 2,
+  "scope_paths": [
+    "mise/conf.d/devtools-agent/bundles/agent-core/skills/shared-context",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/research"
+  ],
+  "consumed_receipt_refs": [
+    "workflows/idea-capture-and-conversion-03-research/events/start-complete-0002.yaml"
+  ],
+  "source_commit": "604ace9f9b8d9ad4e75def16b69d6842a723dd2f",
+  "source_tree": "80b92a51192bec5bcca499208a2a89d818de2cd6",
+  "dispatches_consumed": 2,
+  "remaining_dispatches": 28,
+  "per_ticket_fix_limit": 2,
+  "fixes_consumed": {},
+  "remaining_fix_cycles": 2,
+  "omp_accounting": {
+    "tokens_used": 335277,
+    "configured_run_total": 500000,
+    "remaining_run_allowance": 164723,
+    "source": "goal.get before recovery reservation"
+  },
+  "coordination_ref": "workflows/idea-capture-and-conversion-03-research/artifacts/snapshots/start-0003-coordination.json",
+  "assessment_ref": "workflows/idea-capture-and-conversion-03-research/artifacts/snapshots/start-0003-assessment.json",
+  "ownership_approval_ref": "workflows/goal-idea-capture-and-conversion/artifacts/snapshots/approval-0001.json"
+}
