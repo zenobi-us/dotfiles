@@ -8,7 +8,7 @@ sequence: 3
 title: Research ideas and attach concept evidence
 triage: ready-for-agent
 type: enhancement
-work_status: "claimed"
+work_status: "completed"
 ---
 
 ## What to build
