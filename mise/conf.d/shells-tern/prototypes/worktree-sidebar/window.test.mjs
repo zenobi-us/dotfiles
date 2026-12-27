@@ -110,6 +110,7 @@ local function native()
         end
     end
     function ui.el(key, parent, tag)
+        assert(#key > 0 and #key <= 128, "invalid UI key")
         assert(not nodes[key], "Duplicate native element " .. key)
         assert(nodes[parent], "Missing parent " .. parent)
         nodes[key] = { parent = parent, tag = tag, attrs = {}, children = {}, bound = {} }
@@ -147,6 +148,12 @@ end
 function tern.ui.update(_id, data) updates += 1; panel.model = data; program.update(surface, data) end
 function tern.ui.unmount(_id) unmounts += 1; panel = nil; surface = nil; return true end
 local function click(key) program.event(surface, { key = key, ev = "click", value = "" }) end
+local function worktreeKey(path)
+    for key, node in surface.nodes do
+        if node.class == "wt-worktree" and string.sub(node.attrs["aria-label"], -#path - 2) == ", " .. path then return key end
+    end
+    return nil
+end
 local codec = require("./launcher-model")
 local function answer(host, worker, path, root, common, remote, branch, main, status)
     local body = encode({ channel = workerChannels[worker], key = host .. ":" .. path, directory = { checkout = { root = root, common = host .. ":" .. common, remote = remote, branch = branch, main = main, status = status } } })
@@ -206,12 +213,13 @@ answer(0, 20, "/clone", "/clone", "/clone/.git", "https://github.com/Owner/repo"
 tick()
 assert(#panel.model.repos == 1 and #panel.model.repos[1].worktrees == 2, "Equivalent Git remotes must share a group without merging checkouts")
 assert(surface.nodes["pane:1/status"].text == "Needs input" and surface.nodes["pane:2/status"].text == "Working")
-assert(surface.nodes["pane:1/icon"].icon == "brain" and surface.nodes["0:/repo/status"].text == "Dirty")
-assert(not surface.nodes["0:/clone/status"], "Clean status must stay quiet")
-click("0:/repo/fold")
-assert(not surface.nodes["pane:1"] and surface.nodes["0:/repo/activity"].text == "1 needs input", "Folding must replace pane rows with aggregate activity")
-click("0:/repo/fold")
-assert(surface.nodes["pane:1"] and not surface.nodes["0:/repo/activity"], "Unfolding must restore pane rows without stale activity")
+local repoKey, cloneKey = worktreeKey("/repo"), worktreeKey("/clone")
+assert(surface.nodes["pane:1/icon"].icon == "brain" and surface.nodes[repoKey .. "/status"].text == "Dirty")
+assert(not surface.nodes[cloneKey .. "/status"], "Clean status must stay quiet")
+click(repoKey .. "/fold")
+assert(not surface.nodes["pane:1"] and surface.nodes[repoKey .. "/activity"].text == "1 needs input", "Folding must replace pane rows with aggregate activity")
+click(repoKey .. "/fold")
+assert(surface.nodes["pane:1"] and not surface.nodes[repoKey .. "/activity"], "Unfolding must restore pane rows without stale activity")
 click("pane:2/focus")
 assert(switched == 2 and focus == 2, "A pane press must select its real session and pane")
 program.event(surface, { key = "pane:1/focus", ev = "shortcut", value = "menu" })
@@ -220,25 +228,58 @@ program.event(surface, { key = "pane:1/focus", ev = "menu", value = popup.rows[1
 assert(surface.nodes["action/session2"].text == "Review · 2" and not surface.nodes["action/session3"], "Move choices must stay on the source host")
 click("action/cancel")
 assert(not surface.nodes.action and #moves == 0)
-program.event(surface, { key = "0:/repo/head", ev = "contextmenu", value = "", clientX = 10, clientY = 10 })
+program.event(surface, { key = repoKey .. "/head", ev = "contextmenu", value = "", clientX = 10, clientY = 10 })
 local disabled
 for _, row in popup.rows do if type(row) == "table" and row.label == "Remove worktree…" then disabled = row end end
 assert(disabled.disabled and not disabled.destructive, "The main checkout must not offer removal")
-program.event(surface, { key = "0:/repo/head", ev = "menu", value = disabled.id })
+program.event(surface, { key = repoKey .. "/head", ev = "menu", value = disabled.id })
 assert(not surface.nodes.action, "A forged disabled menu choice must not reach the controller")
-program.event(surface, { key = "0:/clone/head", ev = "contextmenu", value = "", clientX = 10, clientY = 10 })
+program.event(surface, { key = cloneKey .. "/head", ev = "contextmenu", value = "", clientX = 10, clientY = 10 })
 local close
 for _, row in popup.rows do if type(row) == "table" and row.label == "Close…" then close = row end end
-program.event(surface, { key = "0:/clone/head", ev = "menu", value = close.id })
+program.event(surface, { key = cloneKey .. "/head", ev = "menu", value = close.id })
 assert(panes[2] and surface.nodes["action/confirm"], "Close must require confirmation")
 click("action/cancel"); assert(panes[2])
-program.event(surface, { key = "0:/clone/head", ev = "menu", value = close.id })
+program.event(surface, { key = cloneKey .. "/head", ev = "menu", value = close.id })
 click("action/confirm")
 assert(not panes[2] and panes[1] and panes[20], "Confirmed Close must preserve other work and the worker")
 local before = #events
 click("refresh"); tick()
 assert(#events > before and events[#events].data.force, "Refresh must force a host scan")
 print("Passed native grouping, activity, folds, focus, keyboard menus, disabled actions and close confirmation")
+`));
+
+test("long worktree paths and remotes retain distinct nodes and route folds and menus", () => run(String.raw`
+local prefix = "/projects/" .. string.rep("long-directory/", 20)
+local first, second = prefix .. "first", prefix .. "second"
+local remote = "https://example.test/" .. string.rep("long-namespace/", 20)
+panes[1].cwd, panes[2].cwd = first, second
+loadPlugin(); tick()
+answer(0, 20, first, first, first .. "/.git", remote .. "first.git", "first", false, "Dirty")
+answer(0, 20, second, second, second .. "/.git", remote .. "second.git", "second", false, "Clean")
+tick()
+local firstKey, secondKey = worktreeKey(first), worktreeKey(second)
+assert(firstKey and secondKey and firstKey ~= secondKey, "Long common prefixes must not merge worktree nodes")
+local firstNode = surface.nodes[firstKey]
+click(firstKey .. "/fold")
+assert(panel.model.folded["0:" .. first] and not surface.nodes["pane:1"] and surface.nodes["pane:2"], "Fold must route the full identity to the correct worktree")
+click(firstKey .. "/fold")
+assert(surface.nodes["pane:1"] and surface.nodes[firstKey] == firstNode, "Updates must preserve the surviving native node")
+program.event(surface, { key = secondKey .. "/head", ev = "contextmenu", value = "" })
+local close
+for _, row in popup.rows do if type(row) == "table" and row.label == "Close…" then close = row end end
+assert(close, "Long worktree identities must retain their context menus")
+program.event(surface, { key = secondKey .. "/head", ev = "menu", value = close.id })
+assert(surface.nodes["action/confirm"] and surface.nodes.action.parent == secondKey, "The action must mount under the selected worktree")
+click("action/cancel")
+click("collapse")
+assert(not worktreeKey(first) and not worktreeKey(second), "Collapsing repositories must retire their worktree nodes")
+click("expand")
+assert(worktreeKey(first) and worktreeKey(second) and surface.nodes["pane:1"] and surface.nodes["pane:2"], "Expanding must restore both long identities")
+panes[1].cwd = "/short"
+emit("cwd", { pane = 1 }); tick()
+assert(not worktreeKey(first) and worktreeKey("/short") and worktreeKey(second), "Removing a long identity must preserve unrelated rows")
+print("Passed long paths and remotes, distinct identities, stable nodes, folds, menus and removal")
 `));
 
 test("one native panel keeps local and remote identities while both hosts use workers", () => run(String.raw`
@@ -254,11 +295,11 @@ answer(1, 21, "/home/me/repo", "/home/me/repo", "/home/me/repo/.git", "https://g
 tick()
 local repo = panel.model.repos[1]
 assert(#repo.hosts == 2 and #repo.worktrees == 3, "A shared remote must retain distinct host-qualified checkouts")
-assert(surface.nodes["0:/repo"] and surface.nodes["1:/home/me/repo"], "Local and remote data must reach the same panel")
+assert(worktreeKey("/repo") and worktreeKey("/home/me/repo"), "Local and remote data must reach the same panel")
 assert(not surface.nodes["pane:20"] and not surface.nodes["pane:21"], "Workers must never appear as content")
 -- A different pane cannot inject a scan result into another host's requested directory.
 answer(1, 20, "/home/me/repo", "/wrong", "/wrong/.git", "https://example.test/wrong", "wrong", false, "Clean")
 tick()
-assert(surface.nodes["1:/home/me/repo"] and not surface.nodes["1:/wrong"], "Scan results must belong to the answering host worker")
+assert(worktreeKey("/home/me/repo") and not worktreeKey("/wrong"), "Scan results must belong to the answering host worker")
 print("Passed local and remote workers, host-qualified identity, normalized paths and reply provenance")
 `));

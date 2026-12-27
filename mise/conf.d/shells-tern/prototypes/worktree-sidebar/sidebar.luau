@@ -2,6 +2,19 @@
 -- Restricted panel UI. The window supplies data and menus and handles every privileged action.
 local previous: { [string]: any } = {}
 local bindings: { [string]: { action: string?, menu: { any }? } } = {}
+local nodeKeys: { [string]: string } = {}
+local nextKey = 0
+
+-- Native UI keys have a 128-byte limit; paths and remotes are unbounded model identities.
+local function nodeKey(identity: string): string
+    local key = nodeKeys[identity]
+    if not key then
+        nextKey += 1
+        key = "item" .. nextKey
+        nodeKeys[identity] = key
+    end
+    return key
+end
 
 local paneTypes = {
     terminal = { "Terminal", "terminal" }, agent = { "Agent", "brain" }, plugin = { "Plugin", "puzzle" },
@@ -55,7 +68,7 @@ local function render(ui: PaneUI, data: any)
     local function actionView(worktree: any)
         local request = data.action
         if not request or request.key ~= worktree.key then return end
-        local root = element("action", worktree.key, "div", "wt-worktree-action", nil, { ["aria-label"] = "Worktree action" })
+        local root = element("action", nodeKey(worktree.key), "div", "wt-worktree-action", nil, { ["aria-label"] = "Worktree action" })
         local line = 0
         local function notice(text: string)
             line += 1
@@ -92,28 +105,28 @@ local function render(ui: PaneUI, data: any)
     element("repos", "sidebar", "nav", "wt-repos", nil, { ["aria-label"] = "Git remotes, worktrees, and panes" })
     if #data.repos == 0 then label("empty", "repos", "No open worktree panes", "wt-path") end
     for _, repo in data.repos do
-        local key = repo.key
+        local key = nodeKey(repo.key)
         element(key, "repos", "section", "wt-repo", nil, { ["aria-label"] = repo.name })
-        element(key .. "/head", key, "div", "wt-repo-head", nil, { tabindex = "0" }, nil, data.menus[key])
-        button(key .. "/fold", key .. "/head", if data.folded[key] then "chev-r" else "chev-up", "Toggle " .. repo.name, "fold=" .. key)
+        element(key .. "/head", key, "div", "wt-repo-head", nil, { tabindex = "0" }, nil, data.menus[repo.key])
+        button(key .. "/fold", key .. "/head", if data.folded[repo.key] then "chev-r" else "chev-up", "Toggle " .. repo.name, "fold=" .. repo.key)
         element(key .. "/name", key .. "/head", "span", "wt-name", repo.label, { title = repo.name })
         for _, host in repo.hosts do
             element(key .. "/host" .. host.id, key .. "/head", "span", "wt-host-badge", host.name, { title = "Session host: " .. host.name })
         end
         element(key .. "/worktrees", key, "div", "wt-worktrees")
-        if data.folded[key] then continue end
+        if data.folded[repo.key] then continue end
         for _, worktree in repo.worktrees do
-            local wk = worktree.key
+            local wk = nodeKey(worktree.key)
             element(wk, key .. "/worktrees", "section", "wt-worktree", nil, { ["aria-label"] = worktree.branch .. ", " .. worktree.path })
-            element(wk .. "/head", wk, "div", "wt-row", nil, { tabindex = "0" }, nil, data.menus[wk])
-            button(wk .. "/fold", wk .. "/head", if data.folded[wk] then "chev-r" else "chev-up", "Toggle " .. worktree.branch, "fold=" .. wk)
+            element(wk .. "/head", wk, "div", "wt-row", nil, { tabindex = "0" }, nil, data.menus[worktree.key])
+            button(wk .. "/fold", wk .. "/head", if data.folded[worktree.key] then "chev-r" else "chev-up", "Toggle " .. worktree.branch, "fold=" .. worktree.key)
             element(wk .. "/name", wk .. "/head", "span", "wt-name", worktree.branch, { title = worktree.hostName .. " · " .. worktree.path })
             local status = worktree.status
             if status and status ~= "Clean" then
                 element(wk .. "/status", wk .. "/head", "span", "wt-status", if string.sub(status, 1, 5) == "Stale" then "Stale" else status, { title = status })
             end
             if worktree.hint then element(wk .. "/hint", wk, "div", "wt-breadcrumb", worktree.hint, { title = worktree.path }) end
-            if data.folded[wk] then
+            if data.folded[worktree.key] then
                 if worktree.activity and worktree.activity ~= "" then element(wk .. "/activity", wk, "div", "wt-activity", worktree.activity) end
             else
                 element(wk .. "/panes", wk, "div", "wt-panes")
@@ -151,6 +164,9 @@ local function render(ui: PaneUI, data: any)
     -- Move surviving keyed nodes before removing their former parents.
     for key, old in previous do
         if not seen[key] and (old.parent == "" or seen[old.parent]) then ui.remove(key) end
+    end
+    for identity, key in nodeKeys do
+        if not seen[key] then nodeKeys[identity] = nil end
     end
     previous = seen
 end
