@@ -229,3 +229,7 @@ Shared-context does not parse policy content.
 Pass the intended checkout explicitly to `resolveSharedContext(exec, checkout, sharedBase)` before a prepared launch.
 Retain that context for `resolveContextRecord(context, { kind: "worktree-config" })`.
 The execution directory does not replace the selected checkout.
+
+## Idea-owned explorations
+
+Resolve an idea's exploration collection with `resolve explorations --idea <idea-id> --json`. Resolve one record with `resolve exploration --idea <idea-id> --id <record-id> --json`. Both use the initiative store and publication rule. Collection paths are `<layout.tracker>/explorations/<idea-id>`; record paths append `<record-id>.md`. Keep these targets separate from idea files and executable tickets. Shared-context validates location safety; the tracker validates exploration content and ownership.

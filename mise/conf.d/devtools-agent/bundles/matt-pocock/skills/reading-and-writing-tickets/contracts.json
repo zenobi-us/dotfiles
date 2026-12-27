@@ -2,6 +2,8 @@
   "schemaVersion": "skill-contract-manifest/v1",
   "produces": [
     "tracker-idea/v1",
+    "tracker-exploration/v1",
+    "tracker-exploration-selection/v1",
     "tracker-ticket/v2",
     "tracker-initiative/v2",
     "tracker-result/v2",
@@ -15,6 +17,8 @@
   ],
   "accepts": [
     "tracker-idea/v1",
+    "tracker-exploration/v1",
+    "tracker-exploration-selection/v1",
     "tracker-ticket/v2",
     "tracker-initiative/v2",
     "tracker-result/v2",
@@ -37,6 +41,8 @@
   ],
   "contracts": {
     "tracker-idea/v1": "file:references/contracts/idea-v1.json",
+    "tracker-exploration/v1": "file:references/contracts/exploration-v1.json",
+    "tracker-exploration-selection/v1": "file:references/contracts/exploration-selection-v1.json",
     "tracker-ticket/v2": "file:references/contracts/ticket-v2.json",
     "tracker-initiative/v2": "file:references/contracts/initiative-v2.json",
     "tracker-result/v2": "file:references/contracts/result-v2.json",

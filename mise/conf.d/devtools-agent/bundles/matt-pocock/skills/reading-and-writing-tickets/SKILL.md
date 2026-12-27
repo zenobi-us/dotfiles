@@ -38,3 +38,7 @@ Read [Tracker schemas](references/schema.md) before Local Markdown writes. New i
 
 The user-facing `setup-matt-pocock-skills` skill gathers decisions and approval. This skill owns setup scripts, templates, file changes, checks, and publication results.
 
+
+## Idea explorations
+
+For idea research selections, separately resolved exploration records, and supporting concept links, read [Exploration operations](references/explorations.md). These operations use stable concept identities and never establish clarification resolution, completed grilling, coverage, or conversion.

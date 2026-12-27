@@ -25,3 +25,7 @@ Update input is an operation request: `{"approved":true,"expected_sha256":"<read
 Relationship updates use `fields.relationships` as an operations object, not a replacement array. Use `add` for new relationship objects, `update` for corrections, and `remove` for explicit removal. Each operation is a list. For updates, supply `{"match":{"kind":"ticket","ref":"tracker/tickets/example.md"},"fields":{"name":"Corrected name"}}`. For unresolved relationships, match the saved `kind` and `name` instead of `ref`. A selector must match exactly one saved relationship. Updates merge known fields (`kind`, `name`, `ref`) and retain unknown authored metadata. Omitted relationships remain unchanged. Removal takes selectors, for example `{"remove":[{"kind":"initiative","name":"Unresolved name"}]}`. Unknown or ambiguous selectors, repeated selections, and replacement arrays reject the complete request before writing.
 
 Use `--deliver` or `--delivery-context` only at a caller's requested result boundary. Intermediate reads do not consume an inherited handoff. Publish a shared record with a usable Git remote through shared-context's publication playbook. A non-Git shared store remains local.
+
+## Research and exploration
+
+For research selections, immutable exploration records, and supporting concept links, read [Exploration operations](explorations.md). These operations do not require scope-change approval and cannot resolve clarification, grilling, coverage, or conversion.

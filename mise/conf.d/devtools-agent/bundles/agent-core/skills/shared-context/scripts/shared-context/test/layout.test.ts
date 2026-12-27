@@ -62,6 +62,27 @@ test("layout resolves collection roots, files, refs, unchanged workflows and ind
   expect((await resolveContextRecord(context, { kind: "source", library: true, source: "document" })).path).toBe(path.join(repo, "docs/sources/library/document"));
 });
 
+for (const store of ["repository", "shared"] as const) test(`exploration locations follow custom layout and idea store: ${store}`, async () => {
+  const { repo, base, shared, sandbox } = await fixture();
+  await routes(shared, { initiatives: store });
+  const context = (await resolveSharedContext(exec, repo, base))!;
+  const root = store === "shared" ? shared : repo;
+  const ref = `${store === "shared" ? "shared://" : ""}docs/tracker/explorations/note`;
+  expect(await resolveContextRecord(context, { kind: "explorations", idea: "note" })).toMatchObject({ schemaVersion: "shared-context-resolution/v1", kind: "explorations", store, root, path: path.join(root, "docs/tracker/explorations/note"), ref });
+  expect(await resolveContextRecord(context, { kind: "exploration", idea: "note", id: "research-1" })).toMatchObject({ schemaVersion: "shared-context-resolution/v1", kind: "exploration", path: path.join(root, "docs/tracker/explorations/note/research-1.md"), ref: `${ref}/research-1.md`, publication: store === "shared" ? "push-if-remote" : "repository" });
+  for (const invalid of ["../outside", "/absolute", "nested/id", "x\\y", ""]) {
+    await expect(resolveContextRecord(context, { kind: "exploration", idea: invalid, id: "research-1" })).rejects.toThrow();
+    await expect(resolveContextRecord(context, { kind: "exploration", idea: "note", id: invalid })).rejects.toThrow();
+  }
+  const outside = path.join(sandbox, "outside");
+  await fs.mkdir(outside);
+  await fs.mkdir(path.join(root, "docs/tracker"), { recursive: true });
+  await fs.symlink(outside, path.join(root, "docs/tracker/explorations"));
+  await expect(resolveContextRecord(context, { kind: "explorations", idea: "note" })).rejects.toThrow("symlink");
+  await expect(resolveContextRecord(context, { kind: "exploration", idea: "note", id: "research-1" })).rejects.toThrow("symlink");
+  expect(await fs.readdir(outside)).toEqual([]);
+});
+
 test("explicit local tracker roots override layout defaults independently", async () => {
   const { repo, base } = await fixture();
   await fs.writeFile(path.join(repo, "docs/agents/issue-tracker.md"), "---\nbackend: local-markdown\nissue-root: 'records/issues'\ninitiative-root: records/plans\n---\n");

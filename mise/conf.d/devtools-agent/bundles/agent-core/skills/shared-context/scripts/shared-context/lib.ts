@@ -37,7 +37,7 @@ export type ContextRoutes = Record<RecordKind, RecordRoute>;
 
 export type ResolvedRecord = {
   schemaVersion: "shared-context-resolution/v1";
-  kind: RecordKind | "adr" | "tracker" | "ticket" | "initiative" | "workflow" | "source" | "worktree-config" | "idea" | "ideas";
+  kind: RecordKind | "adr" | "tracker" | "ticket" | "initiative" | "workflow" | "source" | "worktree-config" | "idea" | "ideas" | "exploration" | "explorations";
   adapter: string;
   store?: Store;
   root?: string;
@@ -492,6 +492,8 @@ export async function resolveContextRecord(
     | { kind: "initiatives" }
     | { kind: "ideas" }
     | { kind: "idea"; id: string }
+    | { kind: "explorations"; idea: string }
+    | { kind: "exploration"; idea: string; id: string }
     | { kind: "sources" }
     | { kind: "ticket"; id: string }
     | { kind: "initiative"; id: string }
@@ -502,7 +504,7 @@ export async function resolveContextRecord(
 ): Promise<ResolvedRecord> {
   const kind: RecordKind = options.kind === "tracker" ? "tickets" : options.kind === "adr" || options.kind === "worktree-config" ? "alignment"
     : options.kind === "ticket" ? "tickets"
-      : options.kind === "initiative" || options.kind === "idea" || options.kind === "ideas" ? "initiatives"
+      : options.kind === "initiative" || options.kind === "idea" || options.kind === "ideas" || options.kind === "exploration" || options.kind === "explorations" ? "initiatives"
         : options.kind === "workflow" ? "workflows"
           : options.kind === "source" ? "sources"
             : options.kind;
@@ -524,6 +526,14 @@ export async function resolveContextRecord(
   else if (options.kind === "idea") {
     assertSegment(options.id, "id");
     relative = path.join(layout.tracker, "ideas", `${options.id}.md`);
+  }
+  else if (options.kind === "explorations" || options.kind === "exploration") {
+    assertSegment(options.idea, "idea");
+    relative = path.join(layout.tracker, "explorations", options.idea);
+    if (options.kind === "exploration") {
+      assertSegment(options.id, "id");
+      relative = path.join(relative, `${options.id}.md`);
+    }
   }
   else if (options.kind === "sources") relative = layout.sources;
   else if (options.kind === "ticket") {
@@ -841,6 +851,8 @@ export function renderSharedContext(context: SharedAgentContext): string {
 export type ContextPathOptions =
   | { kind: "tracker" | "tickets" | "initiatives" | "sources" | "ideas" }
   | { kind: "idea"; id: string }
+  | { kind: "explorations"; idea: string }
+  | { kind: "exploration"; idea: string; id: string }
   | { kind: "ticket"; id: string }
   | { kind: "initiative"; id: string }
   | { kind: "workflow"; id: string }

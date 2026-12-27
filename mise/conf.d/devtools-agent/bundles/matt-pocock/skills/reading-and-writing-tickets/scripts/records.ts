@@ -7,8 +7,13 @@ import { RESULT_SCHEMA } from "./record-schema.ts";
 import { assertTrackerResult } from "./validate-result.ts";
 import { deliverResult, loadDeliveryContext, type DeliveryContext } from "../../../../agent-core/skills/result-delivery/scripts/delivery.ts";
 import { ideaOperation } from "./ideas.ts";
+import { explorationOperation } from "./explorations.ts";
 
 const help = `Usage:
+  records.ts exploration prepare --repository <absolute-path> --request <selection-request.json>
+  records.ts exploration persist --repository <absolute-path> --request <research-request.json>
+  records.ts exploration read --repository <absolute-path> --request <record-selector.json>
+  records.ts exploration attach --repository <absolute-path> --request <record-selector.json>
   records.ts create --repository <absolute-path> --idea <id> --request <record.json>
   records.ts read --repository <absolute-path> --idea <id>
   records.ts list --repository <absolute-path> --ideas
@@ -65,7 +70,7 @@ then repeat migrate check. Incomplete recovery/publication blocks further migrat
 export async function main(argv = process.argv.slice(2)): Promise<void> {
   if (!argv.length || argv.includes("--help") || argv.includes("-h")) { console.log(help); return; }
   let operation = argv.shift()!;
-  if (operation === "migrate") operation += ` ${argv.shift() ?? ""}`;
+  if (operation === "migrate" || operation === "exploration") operation += ` ${argv.shift() ?? ""}`;
   const values: Record<string, string> = {};
   let acknowledged = false;
   let deliver = false;
@@ -98,6 +103,7 @@ export async function main(argv = process.argv.slice(2)): Promise<void> {
   const options = { repository: values.repository, sharedContextBase: values["shared-context-base"] };
   const permitted: Record<string, string[]> = {
     create: ["idea", "request"], read: ["idea"], list: ["ideas"],
+    "exploration prepare": ["request"], "exploration persist": ["request"], "exploration read": ["request"], "exploration attach": ["request"],
     check: ["ticket", "initiative", "idea"], update: ["ticket", "initiative", "idea", "request"], upgrade: ["artifacts"], "migrate plan": ["ticket", "spec-ticket", "initiative-spec", "output"],
     "migrate apply": ["plan"], "migrate check": ["migration"],
   };
@@ -107,7 +113,10 @@ export async function main(argv = process.argv.slice(2)): Promise<void> {
   if (["create", "read", "list"].includes(operation) && !values.idea && !values.ideas) throw new Error("Select --idea <id>, or --ideas for list");
   const delivery = await recordDeliveryContext(values["delivery-context"], values.format, deliver);
   let result: Record<string, unknown>;
-  if (values.idea || values.ideas) {
+  if (operation.startsWith("exploration ")) {
+    if (!values.request) throw new Error("Exploration operations require --request <request.json>");
+    result = await explorationOperation(options, operation.slice(12), JSON.parse(await fs.readFile(values.request, "utf8")));
+  } else if (values.idea || values.ideas) {
     if (values.ticket || values.initiative) throw new Error("Select only one record kind");
     result = await ideaOperation(options, operation, values.idea, values.request ? JSON.parse(await fs.readFile(values.request, "utf8")) : undefined);
   } else if (operation === "check" || operation === "update") {

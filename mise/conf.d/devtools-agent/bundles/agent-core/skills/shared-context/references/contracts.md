@@ -44,3 +44,7 @@ An explicitly resolved checkout remains authoritative when execution uses a diff
 ## Idea resolution
 
 Public `resolve ideas` and `resolve idea --id <id>` return `shared-context-resolution/v1`. Both use the resolved initiative route, including its store and publication rule, independently of the ticket adapter. Collection paths are `<layout.tracker>/ideas`; record paths append `<id>.md`. IDs and symlink containment use the existing record-path validators. No new route table, configuration rewrite, implicit initialization, or migration is required.
+
+## Exploration resolution
+
+`resolve explorations --idea <idea-id>` and `resolve exploration --idea <idea-id> --id <record-id>` return `shared-context-resolution/v1`. Both use the initiative route, like ideas, regardless of the ticket adapter. The collection is `<layout.tracker>/explorations/<idea-id>`; individual records append `<record-id>.md`. Existing ID and symlink-containment checks apply independently to both IDs. Resolution creates no records. The tracker owns record identity, content, current-selection checks, and link validation. No route or layout key changes.

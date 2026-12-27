@@ -168,6 +168,7 @@ async function runMigrate(ctx: {
 
 type RecordFlags = {
   id?: string;
+  idea?: string;
   workflow?: string;
   run?: string;
   ticket?: string;
@@ -193,6 +194,12 @@ function recordOptions(kind: string, flags: RecordFlags, operation: string): Rec
     case "idea":
       if (!flags.id) throw new Error(`${operation} idea requires --id`);
       return { kind: "idea", id: flags.id };
+    case "explorations":
+      if (!flags.idea) throw new Error(`${operation} explorations requires --idea`);
+      return { kind: "explorations", idea: flags.idea };
+    case "exploration":
+      if (!flags.idea || !flags.id) throw new Error(`${operation} exploration requires --idea and --id`);
+      return { kind: "exploration", idea: flags.idea, id: flags.id };
     case "initiative":
     case "workflow":
     case "adr":
@@ -211,7 +218,7 @@ function recordOptions(kind: string, flags: RecordFlags, operation: string): Rec
 
 async function runResolve(ctx: {
   args: { kind: string };
-  flags: { id?: string; workflow?: string; run?: string; ticket?: string; source?: string; library?: boolean; json?: boolean };
+  flags: { id?: string; idea?: string; workflow?: string; run?: string; ticket?: string; source?: string; library?: boolean; json?: boolean };
 }): Promise<void> {
   const context = await requireContext();
   if (!context) return;
@@ -225,7 +232,7 @@ async function runResolve(ctx: {
   }
 }
 
-type PathFlags = { id?: string; ticket?: string; source?: string; library?: boolean };
+type PathFlags = { id?: string; idea?: string; ticket?: string; source?: string; library?: boolean };
 
 async function runPath(ctx: { args: { kind: string }; flags: PathFlags }): Promise<void> {
   const context = await requireContext();
@@ -385,6 +392,7 @@ const cli = new Crust("shared-context")
     .meta({ description: "Resolve a record or collection (tracker, tickets, initiatives, sources) through its configured store" })
     .flags({
       id: { type: "string" },
+      idea: { type: "string" },
       workflow: { type: "string" },
       run: { type: "string" },
       ticket: { type: "string" },
@@ -398,6 +406,7 @@ const cli = new Crust("shared-context")
     .meta({ description: "Print a typed path under the resolved context root" })
     .flags({
       id: { type: "string" },
+      idea: { type: "string" },
       ticket: { type: "string" },
       source: { type: "string" },
       library: { type: "boolean" },
@@ -410,6 +419,7 @@ const cli = new Crust("shared-context")
       force: { type: "boolean" },
       kind: { type: "string" },
       id: { type: "string" },
+      idea: { type: "string" },
       workflow: { type: "string" },
       run: { type: "string" },
       ticket: { type: "string" },

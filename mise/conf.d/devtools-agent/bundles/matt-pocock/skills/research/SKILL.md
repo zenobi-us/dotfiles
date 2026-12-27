@@ -1,33 +1,29 @@
 ---
 name: research
-description: Investigate a question against high-trust primary sources and capture the findings as a Markdown file in the repo. Use when the user wants a topic researched, docs or API facts gathered, or reading legwork delegated to a background agent.
+description: Investigates questions against primary sources and saves cited findings. Use for standalone research or a canonical idea reference with optional stable concept IDs. Idea research creates a separate exploration record and supporting concept links.
 user-invocable: true
 ---
 
-## Language
+# Research
 
-All agent-authored prose MUST follow **ASD-STE100 Simplified Technical English**. Apply it to questions, explanations, recommendations, issue text, reports, handoffs, and procedures.
+Use primary sources. Follow each claim to its official documentation, specification, source code, or first-party API. State uncertainty and keep proposals separate from confirmed intent.
 
-- Use short, complete sentences and active voice.
-- Use one term for one meaning.
-- Put conditions before commands.
-- Use imperative sentences for procedures.
-- Keep code, identifiers, commands, quoted text, product names, and exact domain terms unchanged.
-- Use the `iso-24495-1` skill for the full rule set.
+Use short, complete sentences and active voice. Follow `iso-24495-1`. Preserve code, identifiers, commands, product names, and quoted source text.
 
-## Context resolution
+## Select the workflow
 
-Before reading or writing workflow or domain artifacts, use the `agent-core:shared-context` skill from the repository root. Use the root that the skill resolves as `ALIGNMENT_ROOT`. Use the repository root for source code and ordinary project files. Do not inspect the prompt or environment, or derive an alignment path by hand.
+- **Idea research:** If the request names a canonical idea reference, read [Idea research](references/idea-research.md). Accept optional stable concept IDs. Default to the whole idea. This workflow needs no application shell, graphical interface, or multiplexer.
+- **Standalone research:** For an ordinary question, use the procedure below. An idea is not required. Do not create an idea or executable ticket implicitly.
 
-For a write under a shared `ALIGNMENT_ROOT`, use the `agent-core:shared-context` skill to resolve tracker, workflow, source, and ADR targets. Use that skill to update the source index only after a source directory changes and to apply the publishing procedure after the write.
-Follow [ALIGNMENT-ROOT.md](../../ALIGNMENT-ROOT.md) for the complete rule.
+## Standalone research
 
+Resolve context with `shared-context` from the repository. Use its alignment root for domain context and the repository root for ordinary project files. Resolve shared artifact targets and follow their publication rules.
 
+Use a background research agent while other work can proceed. Follow `muxer-subagents` for a delegated session. If delegation is unavailable, investigate directly and report that choice.
 
-Spin up a **background agent** to do the research, so you keep working while it reads.
+1. Investigate the question against primary sources.
+2. Write findings to one Markdown file. Cite each factual claim and identify open questions.
+3. Use the repository's existing notes convention. If no convention exists, select a suitable location and report it.
+4. Read the saved findings. Report the canonical reference and any publication failure.
 
-Its job:
-
-1. Investigate the question against **primary sources** (official docs, source code, specs, first-party APIs), not a secondary write-up of them. Follow every claim back to the source that owns it.
-2. Write the findings to a single Markdown file, citing each claim's source.
-3. Save it where the repo already keeps such notes; match the existing convention, and if there is none, put it somewhere sensible and say where.
+For an idea invocation example, read [Research an idea](how-to-research-ideas.md).
