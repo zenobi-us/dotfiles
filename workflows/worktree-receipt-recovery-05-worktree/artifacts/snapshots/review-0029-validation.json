@@ -1,0 +1,1003 @@
+{
+  "timestamp": "2026-12-27T01:27:43.853Z",
+  "source_commit": "36b2f0e4d2f3c2636a6d2cf6857833c7f593c9bf",
+  "source_tree": "aee60d5c2ffcc986dd84eeabe04b3fb14c15eb28",
+  "review_base_commit": "21cf0fe9467acebbc64f63e6e7c39e90bdfcb68e",
+  "validation_results": [
+    {
+      "argv": [
+        "bun",
+        "test",
+        "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/source-recovery.test.ts",
+        "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/repair.test.ts",
+        "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/inspect.test.ts",
+        "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/recovery.test.ts",
+        "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/inspection-blockers.test.ts"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/recovered-worktree-receipt-recovery-05-worktree",
+      "env": {
+        "BUN_OPTIONS": "--install=fallback"
+      },
+      "exit_code": 0,
+      "source_commit": "36b2f0e4d2f3c2636a6d2cf6857833c7f593c9bf",
+      "source_tree": "aee60d5c2ffcc986dd84eeabe04b3fb14c15eb28",
+      "summary": "104 pass, 0 fail, 1070 assertions; 60.72 seconds. Includes every named recovery acceptance edge.",
+      "ref": "artifacts/snapshots/review-0029-tests.log"
+    },
+    {
+      "argv": [
+        "bun",
+        "test",
+        "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/records.test.ts",
+        "--test-name-pattern",
+        "actual claim|actual update upgrades"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/recovered-worktree-receipt-recovery-05-worktree",
+      "env": {
+        "BUN_OPTIONS": "--install=fallback"
+      },
+      "exit_code": 0,
+      "source_commit": "36b2f0e4d2f3c2636a6d2cf6857833c7f593c9bf",
+      "source_tree": "aee60d5c2ffcc986dd84eeabe04b3fb14c15eb28",
+      "summary": "10 pass, 0 fail, 25 assertions; 29 unrelated cases filtered; 15.92 seconds.",
+      "ref": "artifacts/snapshots/review-0029-records-tests.log"
+    }
+  ],
+  "source_observations": {
+    "initial": {
+      "historyValid": true,
+      "source": {
+        "state": "available",
+        "path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/recovered-worktree-receipt-recovery-05-worktree",
+        "branch": "feature/worktree-receipt-recovery-05-worktree",
+        "commit": "36b2f0e4d2f3c2636a6d2cf6857833c7f593c9bf",
+        "tree": "aee60d5c2ffcc986dd84eeabe04b3fb14c15eb28",
+        "dirty": false,
+        "candidates": 1
+      },
+      "ownership": "unknown",
+      "worktrees": [
+        {
+          "path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+          "branch": "master"
+        },
+        {
+          "path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/recovered-worktree-receipt-recovery-05-worktree",
+          "branch": "feature/worktree-receipt-recovery-05-worktree"
+        },
+        {
+          "path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-18-manifest-coverage",
+          "branch": "feature/skill-contract-manifests-18-manifest-coverage"
+        },
+        {
+          "path": "/tmp/roguelite-pages-publish"
+        },
+        {
+          "branch": "worktree-phase-delegation-08-documentation"
+        },
+        {
+          "branch": "worktree-phase-delegation-07-entrypoints"
+        }
+      ],
+      "commits": [
+        {
+          "commit": "36b2f0e4d2f3c2636a6d2cf6857833c7f593c9bf",
+          "paths": [
+            "mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json",
+            "mise/conf.d/devtools-agent/bundles/developer/.claude-plugin/plugin.json",
+            "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/receipts.md",
+            "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/path-repair.ts",
+            "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/source-recovery.test.ts"
+          ],
+          "kind": "source",
+          "relatedBy": "receipt"
+        },
+        {
+          "commit": "bef8d0deaf3a8d6a1d7fee27209e964001a708b4",
+          "paths": [
+            "mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json",
+            "mise/conf.d/devtools-agent/bundles/developer/.claude-plugin/plugin.json",
+            "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/path-repair.ts",
+            "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/source-recovery.test.ts",
+            "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/source-recovery.ts"
+          ],
+          "kind": "source",
+          "relatedBy": "receipt"
+        },
+        {
+          "commit": "b76c48969df1319fc7ad4ce9b4d1ff2fc745b96b",
+          "paths": [
+            "mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json",
+            "mise/conf.d/devtools-agent/bundles/developer/.claude-plugin/plugin.json",
+            "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/source-recovery.test.ts",
+            "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/source-recovery.ts"
+          ],
+          "kind": "source",
+          "relatedBy": "receipt"
+        },
+        {
+          "commit": "98f0da951bbca467e00b53a74d6bb10b0bb07413",
+          "paths": [
+            "mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json",
+            "mise/conf.d/devtools-agent/bundles/developer/.claude-plugin/plugin.json",
+            "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/path-repair.ts",
+            "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/source-recovery.test.ts",
+            "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/source-recovery.ts"
+          ],
+          "kind": "source",
+          "relatedBy": "receipt"
+        },
+        {
+          "commit": "f69df15a2798f83ed2f1bc573cc086482803cd8d",
+          "paths": [
+            "mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json",
+            "mise/conf.d/devtools-agent/bundles/developer/.claude-plugin/plugin.json",
+            "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/playbooks/start.md",
+            "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/receipts.md",
+            "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/inspection.ts",
+            "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/path-repair.ts",
+            "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/recovery.ts",
+            "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/repair.ts",
+            "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/source-recovery.test.ts",
+            "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/source-recovery.ts",
+            "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/workflow.ts"
+          ],
+          "kind": "source",
+          "relatedBy": "receipt"
+        },
+        {
+          "commit": "9c221182439a4d2f8530ad29a392c618216b3b5f",
+          "paths": [
+            "tracker/tickets/worktree-receipt-recovery-05-worktree.md"
+          ],
+          "kind": "tracker-evidence-only",
+          "relatedBy": "receipt"
+        },
+        {
+          "commit": "fcc9d9c828812e1814006907f0b16eb62c1455de",
+          "paths": [
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/fix-0026-local-review.json",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/fix-0026-tests.log",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/fix-0026-validation.json",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/fix-0028-parent-tests.log",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/fix-coordination-0026.json",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/launch-policy-fix-start-0026.json",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/pr-draft-fix-0026.md",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/worker-model-fix-start-0026-4f07b3ef-c2a8-44a8-bbbb-7f709f3a6945.json",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/worker-shutdown-fix-complete-0028.json",
+            "workflows/worktree-receipt-recovery-05-worktree/events/fix-complete-0028.yaml",
+            "workflows/worktree-receipt-recovery-05-worktree/events/fix-result-4f07b3ef-c2a8-44a8-bbbb-7f709f3a6945.yaml",
+            "workflows/worktree-receipt-recovery-05-worktree/events/fix-start-0026.yaml",
+            "workflows/worktree-receipt-recovery-05-worktree/manifest.yaml",
+            "workflows/worktree-receipt-recovery-05-worktree/projections/implementation-log.md",
+            "workflows/worktree-receipt-recovery-05-worktree/projections/latest-status.yaml",
+            "workflows/worktree-receipt-recovery-05-worktree/projections/pr-draft.md"
+          ],
+          "kind": "tracker-evidence-only",
+          "relatedBy": "message-and-diff"
+        },
+        {
+          "commit": "971d94b67bf6b96977ef033039a8bb3576abd1c3",
+          "paths": [
+            "tracker/tickets/worktree-receipt-recovery-05-worktree.md"
+          ],
+          "kind": "tracker-evidence-only",
+          "relatedBy": "ticket-path"
+        },
+        {
+          "commit": "0df377cf66b5aedb7b944ac721a60d996f65346a",
+          "paths": [
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/reviews/review-review-0024.md",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/launch-policy-review-start-0023.json",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/review-0023-axis-handoffs.json",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/review-0023-records-tests.log",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/review-0023-root-repro.json",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/review-0023-root-repro.stderr.log",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/review-0023-root-repro.ts",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/review-0023-tests.log",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/review-0025-parent-root-repro.json",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/review-0025-parent-tests.log",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/review-coordination-0023.json",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/worker-model-review-start-0023-9dddde80-1fbd-4c7f-bb71-4abef86c0253.json",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/worker-shutdown-review-complete-0025.json",
+            "workflows/worktree-receipt-recovery-05-worktree/events/review-complete-0025.yaml",
+            "workflows/worktree-receipt-recovery-05-worktree/events/review-result-9dddde80-1fbd-4c7f-bb71-4abef86c0253.yaml",
+            "workflows/worktree-receipt-recovery-05-worktree/events/review-start-0023.yaml",
+            "workflows/worktree-receipt-recovery-05-worktree/manifest.yaml",
+            "workflows/worktree-receipt-recovery-05-worktree/projections/latest-status.yaml",
+            "workflows/worktree-receipt-recovery-05-worktree/projections/pr-draft.md"
+          ],
+          "kind": "tracker-evidence-only",
+          "relatedBy": "message-and-diff"
+        },
+        {
+          "commit": "c80bdd8230fff971b0225f03ce0582fe856c9f3c",
+          "paths": [
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/fix-0020-tests.log",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/fix-0020-validation.json",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/fix-0022-parent-tests.log",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/fix-0022-parent-traversal.json",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/fix-coordination-0020.json",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/launch-policy-fix-start-0020.json",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/pr-draft-fix-0020.md",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/worker-model-fix-start-0020-71ed80ce-4f68-4916-8df6-00455c54a490.json",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/worker-shutdown-fix-complete-0022.json",
+            "workflows/worktree-receipt-recovery-05-worktree/events/fix-complete-0022.yaml",
+            "workflows/worktree-receipt-recovery-05-worktree/events/fix-result-71ed80ce-4f68-4916-8df6-00455c54a490.yaml",
+            "workflows/worktree-receipt-recovery-05-worktree/events/fix-start-0020.yaml",
+            "workflows/worktree-receipt-recovery-05-worktree/manifest.yaml",
+            "workflows/worktree-receipt-recovery-05-worktree/projections/implementation-log.md",
+            "workflows/worktree-receipt-recovery-05-worktree/projections/latest-status.yaml",
+            "workflows/worktree-receipt-recovery-05-worktree/projections/pr-draft.md"
+          ],
+          "kind": "tracker-evidence-only",
+          "relatedBy": "message-and-diff"
+        },
+        {
+          "commit": "9815ca0031dfb4199c704c76876da09b7935eca7",
+          "paths": [
+            "tracker/tickets/worktree-receipt-recovery-05-worktree.md",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/reviews/review-review-0018.md",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/launch-policy-review-start-0017.json",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/review-0018-axis-handoffs.json",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/review-0018-history.log",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/review-0018-history.test.ts",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/review-0018-original-alias.json",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/review-0018-tests.log",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/review-0018-traversal.json",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/review-0018-traversal.ts",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/review-0019-parent-history.log",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/review-0019-parent-tests.log",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/review-0019-parent-traversal.json",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/review-coordination-0017.json",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/worker-model-review-start-0017-26091b7e-4d14-4277-b103-cadf4579dac2.json",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/worker-shutdown-review-complete-0019.json",
+            "workflows/worktree-receipt-recovery-05-worktree/events/review-complete-0019.yaml",
+            "workflows/worktree-receipt-recovery-05-worktree/events/review-result-26091b7e-4d14-4277-b103-cadf4579dac2.yaml",
+            "workflows/worktree-receipt-recovery-05-worktree/events/review-start-0017.yaml",
+            "workflows/worktree-receipt-recovery-05-worktree/manifest.yaml",
+            "workflows/worktree-receipt-recovery-05-worktree/projections/latest-status.yaml",
+            "workflows/worktree-receipt-recovery-05-worktree/projections/pr-draft.md"
+          ],
+          "kind": "tracker-evidence-only",
+          "relatedBy": "ticket-path"
+        },
+        {
+          "commit": "2196031d844df6c65d6b7211d4975f8f16362316",
+          "paths": [
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/fix-0014-physical-destination.json",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/fix-0014-physical-destination.stderr.log",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/fix-0014-tests-attempt2.log",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/fix-0014-tests-final.log",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/fix-0014-validation.json",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/fix-0016-parent-physical-destination.json",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/fix-0016-parent-tests.log",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/fix-coordination-0014.json",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/launch-policy-fix-start-0014.json",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/pr-draft-fix-0014.md",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/worker-model-fix-start-0014-355af50b-d2af-459c-9094-ee1b02466836.json",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/worker-shutdown-fix-complete-0016.json",
+            "workflows/worktree-receipt-recovery-05-worktree/events/fix-complete-0016.yaml",
+            "workflows/worktree-receipt-recovery-05-worktree/events/fix-result-355af50b-d2af-459c-9094-ee1b02466836.yaml",
+            "workflows/worktree-receipt-recovery-05-worktree/events/fix-start-0014.yaml",
+            "workflows/worktree-receipt-recovery-05-worktree/manifest.yaml",
+            "workflows/worktree-receipt-recovery-05-worktree/projections/implementation-log.md",
+            "workflows/worktree-receipt-recovery-05-worktree/projections/latest-status.yaml",
+            "workflows/worktree-receipt-recovery-05-worktree/projections/pr-draft.md"
+          ],
+          "kind": "tracker-evidence-only",
+          "relatedBy": "message-and-diff"
+        },
+        {
+          "commit": "dcf13f0ed0fd142917c758f4b3d5b3ff3dd7582f",
+          "paths": [
+            "tracker/tickets/worktree-receipt-recovery-05-worktree.md",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/reviews/review-review-0012.md",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/launch-policy-review-start-0011.json",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/review-0012-axis-handoffs.json",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/review-0012-physical-destination.json",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/review-0012-physical-destination.ts",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/review-0012-tests.log",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/review-0013-parent-physical-destination.json",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/review-0013-parent-tests.log",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/review-coordination-0011.json",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/worker-model-review-start-0011-f4e3cb6d-1e98-4e0d-945f-9b240f8daedc.json",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/worker-shutdown-review-complete-0013.json",
+            "workflows/worktree-receipt-recovery-05-worktree/events/review-complete-0013.yaml",
+            "workflows/worktree-receipt-recovery-05-worktree/events/review-result-f4e3cb6d-1e98-4e0d-945f-9b240f8daedc.yaml",
+            "workflows/worktree-receipt-recovery-05-worktree/events/review-start-0011.yaml",
+            "workflows/worktree-receipt-recovery-05-worktree/manifest.yaml",
+            "workflows/worktree-receipt-recovery-05-worktree/projections/latest-status.yaml",
+            "workflows/worktree-receipt-recovery-05-worktree/projections/pr-draft.md"
+          ],
+          "kind": "tracker-evidence-only",
+          "relatedBy": "ticket-path"
+        },
+        {
+          "commit": "94931cb0823210f1ec6c529cab3d054b3e63734d",
+          "paths": [
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/fix-0010-parent-tests.log",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/fix-coordination-0008.json",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/launch-policy-fix-start-0008.json",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/worker-shutdown-fix-complete-0010.json",
+            "workflows/worktree-receipt-recovery-05-worktree/events/fix-complete-0010.yaml",
+            "workflows/worktree-receipt-recovery-05-worktree/events/fix-start-0008.yaml",
+            "workflows/worktree-receipt-recovery-05-worktree/manifest.yaml",
+            "workflows/worktree-receipt-recovery-05-worktree/projections/implementation-log.md",
+            "workflows/worktree-receipt-recovery-05-worktree/projections/latest-status.yaml",
+            "workflows/worktree-receipt-recovery-05-worktree/projections/pr-draft.md"
+          ],
+          "kind": "tracker-evidence-only",
+          "relatedBy": "message-and-diff"
+        },
+        {
+          "commit": "2ac832e58f202ceb884e4bbad453544530fb0a90",
+          "paths": [
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/fix-0008-tests-attempt1.log",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/fix-0008-tests-attempt2.log",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/fix-0008-tests-final.log",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/fix-0008-validation.json",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/pr-draft-fix-0008.md",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/worker-model-fix-start-0008-3faa478f-49ab-434d-9bac-dc9383dc1597.json",
+            "workflows/worktree-receipt-recovery-05-worktree/events/fix-result-3faa478f-49ab-434d-9bac-dc9383dc1597.yaml",
+            "workflows/worktree-receipt-recovery-05-worktree/manifest.yaml",
+            "workflows/worktree-receipt-recovery-05-worktree/projections/implementation-log.md",
+            "workflows/worktree-receipt-recovery-05-worktree/projections/latest-status.yaml",
+            "workflows/worktree-receipt-recovery-05-worktree/projections/pr-draft.md"
+          ],
+          "kind": "tracker-evidence-only",
+          "relatedBy": "message-and-diff"
+        },
+        {
+          "commit": "5dca5c7d63c4b2d6c70158f5b4aff3a2aa5d1252",
+          "paths": [
+            "tracker/tickets/worktree-receipt-recovery-05-worktree.md",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/reviews/review-review-0006.md",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/launch-policy-review-start-0005.json",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/review-0006-axis-handoffs.json",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/review-0006-base-repair.patch",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/review-0006-base-tests.log",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/review-0006-reproductions.json",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/review-0006-reproductions.ts",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/review-0006-source-tests-initial.log",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/review-0006-source-tests.log",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/review-0006-source.patch",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/review-coordination-0005.json",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/worker-model-review-start-0005-033a0347-6d5c-4a2e-9df3-ba4b8f8ba538.json",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/worker-shutdown-review-complete-0007.json",
+            "workflows/worktree-receipt-recovery-05-worktree/events/review-complete-0007.yaml",
+            "workflows/worktree-receipt-recovery-05-worktree/events/review-result-033a0347-6d5c-4a2e-9df3-ba4b8f8ba538.yaml",
+            "workflows/worktree-receipt-recovery-05-worktree/events/review-start-0005.yaml",
+            "workflows/worktree-receipt-recovery-05-worktree/manifest.yaml",
+            "workflows/worktree-receipt-recovery-05-worktree/projections/latest-status.yaml",
+            "workflows/worktree-receipt-recovery-05-worktree/projections/pr-draft.md"
+          ],
+          "kind": "tracker-evidence-only",
+          "relatedBy": "ticket-path"
+        },
+        {
+          "commit": "1a77e71d3bc93286716553b81c050bc25e62003d",
+          "paths": [
+            "mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json",
+            "mise/conf.d/devtools-agent/bundles/developer/.claude-plugin/plugin.json",
+            "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/path-repair.ts",
+            "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/repair.test.ts"
+          ],
+          "kind": "source",
+          "relatedBy": "message-and-diff"
+        },
+        {
+          "commit": "dd8b2edeab5c1edd38221c9efec21cf66e0b6a7a",
+          "paths": [
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/repair-plan-0adf3a2807aafb268d7a07268ebc725a53a9fe584753d7ae36e66f8d2ae48544.json",
+            "workflows/worktree-receipt-recovery-05-worktree/events/source-recovery-0004.yaml"
+          ],
+          "kind": "tracker-evidence-only",
+          "relatedBy": "message-and-diff"
+        },
+        {
+          "commit": "4980b2f173223b5251439e90fe6100c35c303b1e",
+          "paths": [
+            "mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json",
+            "mise/conf.d/devtools-agent/bundles/developer/.claude-plugin/plugin.json",
+            "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/path-repair.ts",
+            "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/repair.test.ts",
+            "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/repair.ts",
+            "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/workflow.ts"
+          ],
+          "kind": "source",
+          "relatedBy": "message-and-diff"
+        },
+        {
+          "commit": "8b944237361f3407bfc23f03ba536e2740f7ad2f",
+          "paths": [
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/evidence/implementation-0002/focused-tests.log",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/evidence/implementation-0002/validation.json",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/implementation-shutdown-0003.json",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/implementation-shutdown-final-0003.json",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/pr-draft-implementation-0002.md",
+            "workflows/worktree-receipt-recovery-05-worktree/events/implementation-0002.yaml",
+            "workflows/worktree-receipt-recovery-05-worktree/events/start-complete-0003.yaml",
+            "workflows/worktree-receipt-recovery-05-worktree/manifest.yaml",
+            "workflows/worktree-receipt-recovery-05-worktree/projections/implementation-log.md",
+            "workflows/worktree-receipt-recovery-05-worktree/projections/latest-status.yaml",
+            "workflows/worktree-receipt-recovery-05-worktree/projections/pr-draft.md"
+          ],
+          "kind": "tracker-evidence-only",
+          "relatedBy": "message-and-diff"
+        },
+        {
+          "commit": "ccad61d4b2f2c1a423f93fd1841f072193eb339b",
+          "paths": [
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/start-coordination-0001.json",
+            "workflows/worktree-receipt-recovery-05-worktree/events/start-0001.yaml"
+          ],
+          "kind": "tracker-evidence-only",
+          "relatedBy": "message-and-diff"
+        },
+        {
+          "commit": "dee46eb4eec8ab0cfa59b49368bef5c573b0e617",
+          "paths": [
+            "tracker/tickets/worktree-receipt-recovery-05-worktree.md"
+          ],
+          "kind": "tracker-evidence-only",
+          "relatedBy": "ticket-path"
+        },
+        {
+          "commit": "caf7e0497d887b3833804310532dd1f03360a0d9",
+          "paths": [
+            "mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json",
+            "mise/conf.d/devtools-agent/bundles/matt-pocock/.claude-plugin/plugin.json",
+            "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/record-upgrade.ts",
+            "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/records.test.ts"
+          ],
+          "kind": "source",
+          "relatedBy": "message-and-diff"
+        },
+        {
+          "commit": "84b9643d6131633fc5508d9923fcf318f969d872",
+          "paths": [
+            "mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json",
+            "mise/conf.d/devtools-agent/bundles/matt-pocock/.claude-plugin/plugin.json",
+            "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/record-upgrade.ts",
+            "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/records.test.ts"
+          ],
+          "kind": "source",
+          "relatedBy": "message-and-diff"
+        },
+        {
+          "commit": "7a8d0262d8e880e31ce97c973f3a177aaa6e2faf",
+          "paths": [
+            "tracker/initiatives/worktree-receipt-recovery/index.md",
+            "tracker/tickets/worktree-receipt-recovery-01-validation.md",
+            "tracker/tickets/worktree-receipt-recovery-02-identity.md",
+            "tracker/tickets/worktree-receipt-recovery-03-blockers.md",
+            "tracker/tickets/worktree-receipt-recovery-04-repair.md",
+            "tracker/tickets/worktree-receipt-recovery-05-worktree.md",
+            "tracker/tickets/worktree-receipt-recovery-06-interruptions.md"
+          ],
+          "kind": "tracker-evidence-only",
+          "relatedBy": "ticket-path"
+        }
+      ],
+      "artifacts": [
+        {
+          "receiptId": "review-result-9dddde80-1fbd-4c7f-bb71-4abef86c0253",
+          "ref": "workflows/worktree-receipt-recovery-05-worktree/artifacts/reviews/review-review-0024.md",
+          "state": "readable",
+          "matchesSource": true,
+          "contentHash": "1c65b29fa429ec197bee5c41e6444f9e3a8026c168a6bb3da3054ac3930f4909"
+        },
+        {
+          "receiptId": "review-result-26091b7e-4d14-4277-b103-cadf4579dac2",
+          "ref": "artifacts/reviews/review-review-0018.md",
+          "state": "readable",
+          "matchesSource": true,
+          "contentHash": "893cb2e78619066d892abde0fe7db5824d99bba26644995408ba6e2cbf26fb55"
+        },
+        {
+          "receiptId": "review-result-f4e3cb6d-1e98-4e0d-945f-9b240f8daedc",
+          "ref": "artifacts/reviews/review-review-0012.md",
+          "state": "readable",
+          "matchesSource": true,
+          "contentHash": "813d78bd6e1345042416430a7a1aa015d0ef657ddba2377858d59e53f8ee0f42"
+        },
+        {
+          "receiptId": "review-result-033a0347-6d5c-4a2e-9df3-ba4b8f8ba538",
+          "ref": "artifacts/reviews/review-review-0006.md",
+          "state": "readable",
+          "matchesSource": true,
+          "contentHash": "df153dfddbf7cd4f9bdcb3eaf15faafa1a1c390660d61ee7028b57a70958cc39"
+        }
+      ]
+    },
+    "final": {
+      "historyValid": true,
+      "source": {
+        "state": "available",
+        "path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/recovered-worktree-receipt-recovery-05-worktree",
+        "branch": "feature/worktree-receipt-recovery-05-worktree",
+        "commit": "36b2f0e4d2f3c2636a6d2cf6857833c7f593c9bf",
+        "tree": "aee60d5c2ffcc986dd84eeabe04b3fb14c15eb28",
+        "dirty": false,
+        "candidates": 1
+      },
+      "ownership": "unknown",
+      "worktrees": [
+        {
+          "path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+          "branch": "master"
+        },
+        {
+          "path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/recovered-worktree-receipt-recovery-05-worktree",
+          "branch": "feature/worktree-receipt-recovery-05-worktree"
+        },
+        {
+          "path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-18-manifest-coverage",
+          "branch": "feature/skill-contract-manifests-18-manifest-coverage"
+        },
+        {
+          "path": "/tmp/roguelite-pages-publish"
+        },
+        {
+          "branch": "worktree-phase-delegation-08-documentation"
+        },
+        {
+          "branch": "worktree-phase-delegation-07-entrypoints"
+        }
+      ],
+      "commits": [
+        {
+          "commit": "36b2f0e4d2f3c2636a6d2cf6857833c7f593c9bf",
+          "paths": [
+            "mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json",
+            "mise/conf.d/devtools-agent/bundles/developer/.claude-plugin/plugin.json",
+            "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/receipts.md",
+            "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/path-repair.ts",
+            "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/source-recovery.test.ts"
+          ],
+          "kind": "source",
+          "relatedBy": "receipt"
+        },
+        {
+          "commit": "bef8d0deaf3a8d6a1d7fee27209e964001a708b4",
+          "paths": [
+            "mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json",
+            "mise/conf.d/devtools-agent/bundles/developer/.claude-plugin/plugin.json",
+            "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/path-repair.ts",
+            "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/source-recovery.test.ts",
+            "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/source-recovery.ts"
+          ],
+          "kind": "source",
+          "relatedBy": "receipt"
+        },
+        {
+          "commit": "b76c48969df1319fc7ad4ce9b4d1ff2fc745b96b",
+          "paths": [
+            "mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json",
+            "mise/conf.d/devtools-agent/bundles/developer/.claude-plugin/plugin.json",
+            "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/source-recovery.test.ts",
+            "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/source-recovery.ts"
+          ],
+          "kind": "source",
+          "relatedBy": "receipt"
+        },
+        {
+          "commit": "98f0da951bbca467e00b53a74d6bb10b0bb07413",
+          "paths": [
+            "mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json",
+            "mise/conf.d/devtools-agent/bundles/developer/.claude-plugin/plugin.json",
+            "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/path-repair.ts",
+            "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/source-recovery.test.ts",
+            "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/source-recovery.ts"
+          ],
+          "kind": "source",
+          "relatedBy": "receipt"
+        },
+        {
+          "commit": "f69df15a2798f83ed2f1bc573cc086482803cd8d",
+          "paths": [
+            "mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json",
+            "mise/conf.d/devtools-agent/bundles/developer/.claude-plugin/plugin.json",
+            "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/playbooks/start.md",
+            "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/references/receipts.md",
+            "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/inspection.ts",
+            "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/path-repair.ts",
+            "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/recovery.ts",
+            "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/repair.ts",
+            "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/source-recovery.test.ts",
+            "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/source-recovery.ts",
+            "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/workflow.ts"
+          ],
+          "kind": "source",
+          "relatedBy": "receipt"
+        },
+        {
+          "commit": "9c221182439a4d2f8530ad29a392c618216b3b5f",
+          "paths": [
+            "tracker/tickets/worktree-receipt-recovery-05-worktree.md"
+          ],
+          "kind": "tracker-evidence-only",
+          "relatedBy": "receipt"
+        },
+        {
+          "commit": "fcc9d9c828812e1814006907f0b16eb62c1455de",
+          "paths": [
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/fix-0026-local-review.json",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/fix-0026-tests.log",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/fix-0026-validation.json",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/fix-0028-parent-tests.log",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/fix-coordination-0026.json",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/launch-policy-fix-start-0026.json",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/pr-draft-fix-0026.md",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/worker-model-fix-start-0026-4f07b3ef-c2a8-44a8-bbbb-7f709f3a6945.json",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/worker-shutdown-fix-complete-0028.json",
+            "workflows/worktree-receipt-recovery-05-worktree/events/fix-complete-0028.yaml",
+            "workflows/worktree-receipt-recovery-05-worktree/events/fix-result-4f07b3ef-c2a8-44a8-bbbb-7f709f3a6945.yaml",
+            "workflows/worktree-receipt-recovery-05-worktree/events/fix-start-0026.yaml",
+            "workflows/worktree-receipt-recovery-05-worktree/manifest.yaml",
+            "workflows/worktree-receipt-recovery-05-worktree/projections/implementation-log.md",
+            "workflows/worktree-receipt-recovery-05-worktree/projections/latest-status.yaml",
+            "workflows/worktree-receipt-recovery-05-worktree/projections/pr-draft.md"
+          ],
+          "kind": "tracker-evidence-only",
+          "relatedBy": "message-and-diff"
+        },
+        {
+          "commit": "971d94b67bf6b96977ef033039a8bb3576abd1c3",
+          "paths": [
+            "tracker/tickets/worktree-receipt-recovery-05-worktree.md"
+          ],
+          "kind": "tracker-evidence-only",
+          "relatedBy": "ticket-path"
+        },
+        {
+          "commit": "0df377cf66b5aedb7b944ac721a60d996f65346a",
+          "paths": [
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/reviews/review-review-0024.md",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/launch-policy-review-start-0023.json",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/review-0023-axis-handoffs.json",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/review-0023-records-tests.log",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/review-0023-root-repro.json",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/review-0023-root-repro.stderr.log",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/review-0023-root-repro.ts",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/review-0023-tests.log",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/review-0025-parent-root-repro.json",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/review-0025-parent-tests.log",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/review-coordination-0023.json",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/worker-model-review-start-0023-9dddde80-1fbd-4c7f-bb71-4abef86c0253.json",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/worker-shutdown-review-complete-0025.json",
+            "workflows/worktree-receipt-recovery-05-worktree/events/review-complete-0025.yaml",
+            "workflows/worktree-receipt-recovery-05-worktree/events/review-result-9dddde80-1fbd-4c7f-bb71-4abef86c0253.yaml",
+            "workflows/worktree-receipt-recovery-05-worktree/events/review-start-0023.yaml",
+            "workflows/worktree-receipt-recovery-05-worktree/manifest.yaml",
+            "workflows/worktree-receipt-recovery-05-worktree/projections/latest-status.yaml",
+            "workflows/worktree-receipt-recovery-05-worktree/projections/pr-draft.md"
+          ],
+          "kind": "tracker-evidence-only",
+          "relatedBy": "message-and-diff"
+        },
+        {
+          "commit": "c80bdd8230fff971b0225f03ce0582fe856c9f3c",
+          "paths": [
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/fix-0020-tests.log",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/fix-0020-validation.json",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/fix-0022-parent-tests.log",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/fix-0022-parent-traversal.json",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/fix-coordination-0020.json",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/launch-policy-fix-start-0020.json",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/pr-draft-fix-0020.md",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/worker-model-fix-start-0020-71ed80ce-4f68-4916-8df6-00455c54a490.json",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/worker-shutdown-fix-complete-0022.json",
+            "workflows/worktree-receipt-recovery-05-worktree/events/fix-complete-0022.yaml",
+            "workflows/worktree-receipt-recovery-05-worktree/events/fix-result-71ed80ce-4f68-4916-8df6-00455c54a490.yaml",
+            "workflows/worktree-receipt-recovery-05-worktree/events/fix-start-0020.yaml",
+            "workflows/worktree-receipt-recovery-05-worktree/manifest.yaml",
+            "workflows/worktree-receipt-recovery-05-worktree/projections/implementation-log.md",
+            "workflows/worktree-receipt-recovery-05-worktree/projections/latest-status.yaml",
+            "workflows/worktree-receipt-recovery-05-worktree/projections/pr-draft.md"
+          ],
+          "kind": "tracker-evidence-only",
+          "relatedBy": "message-and-diff"
+        },
+        {
+          "commit": "9815ca0031dfb4199c704c76876da09b7935eca7",
+          "paths": [
+            "tracker/tickets/worktree-receipt-recovery-05-worktree.md",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/reviews/review-review-0018.md",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/launch-policy-review-start-0017.json",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/review-0018-axis-handoffs.json",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/review-0018-history.log",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/review-0018-history.test.ts",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/review-0018-original-alias.json",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/review-0018-tests.log",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/review-0018-traversal.json",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/review-0018-traversal.ts",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/review-0019-parent-history.log",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/review-0019-parent-tests.log",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/review-0019-parent-traversal.json",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/review-coordination-0017.json",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/worker-model-review-start-0017-26091b7e-4d14-4277-b103-cadf4579dac2.json",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/worker-shutdown-review-complete-0019.json",
+            "workflows/worktree-receipt-recovery-05-worktree/events/review-complete-0019.yaml",
+            "workflows/worktree-receipt-recovery-05-worktree/events/review-result-26091b7e-4d14-4277-b103-cadf4579dac2.yaml",
+            "workflows/worktree-receipt-recovery-05-worktree/events/review-start-0017.yaml",
+            "workflows/worktree-receipt-recovery-05-worktree/manifest.yaml",
+            "workflows/worktree-receipt-recovery-05-worktree/projections/latest-status.yaml",
+            "workflows/worktree-receipt-recovery-05-worktree/projections/pr-draft.md"
+          ],
+          "kind": "tracker-evidence-only",
+          "relatedBy": "ticket-path"
+        },
+        {
+          "commit": "2196031d844df6c65d6b7211d4975f8f16362316",
+          "paths": [
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/fix-0014-physical-destination.json",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/fix-0014-physical-destination.stderr.log",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/fix-0014-tests-attempt2.log",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/fix-0014-tests-final.log",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/fix-0014-validation.json",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/fix-0016-parent-physical-destination.json",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/fix-0016-parent-tests.log",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/fix-coordination-0014.json",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/launch-policy-fix-start-0014.json",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/pr-draft-fix-0014.md",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/worker-model-fix-start-0014-355af50b-d2af-459c-9094-ee1b02466836.json",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/worker-shutdown-fix-complete-0016.json",
+            "workflows/worktree-receipt-recovery-05-worktree/events/fix-complete-0016.yaml",
+            "workflows/worktree-receipt-recovery-05-worktree/events/fix-result-355af50b-d2af-459c-9094-ee1b02466836.yaml",
+            "workflows/worktree-receipt-recovery-05-worktree/events/fix-start-0014.yaml",
+            "workflows/worktree-receipt-recovery-05-worktree/manifest.yaml",
+            "workflows/worktree-receipt-recovery-05-worktree/projections/implementation-log.md",
+            "workflows/worktree-receipt-recovery-05-worktree/projections/latest-status.yaml",
+            "workflows/worktree-receipt-recovery-05-worktree/projections/pr-draft.md"
+          ],
+          "kind": "tracker-evidence-only",
+          "relatedBy": "message-and-diff"
+        },
+        {
+          "commit": "dcf13f0ed0fd142917c758f4b3d5b3ff3dd7582f",
+          "paths": [
+            "tracker/tickets/worktree-receipt-recovery-05-worktree.md",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/reviews/review-review-0012.md",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/launch-policy-review-start-0011.json",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/review-0012-axis-handoffs.json",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/review-0012-physical-destination.json",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/review-0012-physical-destination.ts",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/review-0012-tests.log",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/review-0013-parent-physical-destination.json",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/review-0013-parent-tests.log",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/review-coordination-0011.json",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/worker-model-review-start-0011-f4e3cb6d-1e98-4e0d-945f-9b240f8daedc.json",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/worker-shutdown-review-complete-0013.json",
+            "workflows/worktree-receipt-recovery-05-worktree/events/review-complete-0013.yaml",
+            "workflows/worktree-receipt-recovery-05-worktree/events/review-result-f4e3cb6d-1e98-4e0d-945f-9b240f8daedc.yaml",
+            "workflows/worktree-receipt-recovery-05-worktree/events/review-start-0011.yaml",
+            "workflows/worktree-receipt-recovery-05-worktree/manifest.yaml",
+            "workflows/worktree-receipt-recovery-05-worktree/projections/latest-status.yaml",
+            "workflows/worktree-receipt-recovery-05-worktree/projections/pr-draft.md"
+          ],
+          "kind": "tracker-evidence-only",
+          "relatedBy": "ticket-path"
+        },
+        {
+          "commit": "94931cb0823210f1ec6c529cab3d054b3e63734d",
+          "paths": [
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/fix-0010-parent-tests.log",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/fix-coordination-0008.json",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/launch-policy-fix-start-0008.json",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/worker-shutdown-fix-complete-0010.json",
+            "workflows/worktree-receipt-recovery-05-worktree/events/fix-complete-0010.yaml",
+            "workflows/worktree-receipt-recovery-05-worktree/events/fix-start-0008.yaml",
+            "workflows/worktree-receipt-recovery-05-worktree/manifest.yaml",
+            "workflows/worktree-receipt-recovery-05-worktree/projections/implementation-log.md",
+            "workflows/worktree-receipt-recovery-05-worktree/projections/latest-status.yaml",
+            "workflows/worktree-receipt-recovery-05-worktree/projections/pr-draft.md"
+          ],
+          "kind": "tracker-evidence-only",
+          "relatedBy": "message-and-diff"
+        },
+        {
+          "commit": "2ac832e58f202ceb884e4bbad453544530fb0a90",
+          "paths": [
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/fix-0008-tests-attempt1.log",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/fix-0008-tests-attempt2.log",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/fix-0008-tests-final.log",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/fix-0008-validation.json",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/pr-draft-fix-0008.md",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/worker-model-fix-start-0008-3faa478f-49ab-434d-9bac-dc9383dc1597.json",
+            "workflows/worktree-receipt-recovery-05-worktree/events/fix-result-3faa478f-49ab-434d-9bac-dc9383dc1597.yaml",
+            "workflows/worktree-receipt-recovery-05-worktree/manifest.yaml",
+            "workflows/worktree-receipt-recovery-05-worktree/projections/implementation-log.md",
+            "workflows/worktree-receipt-recovery-05-worktree/projections/latest-status.yaml",
+            "workflows/worktree-receipt-recovery-05-worktree/projections/pr-draft.md"
+          ],
+          "kind": "tracker-evidence-only",
+          "relatedBy": "message-and-diff"
+        },
+        {
+          "commit": "5dca5c7d63c4b2d6c70158f5b4aff3a2aa5d1252",
+          "paths": [
+            "tracker/tickets/worktree-receipt-recovery-05-worktree.md",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/reviews/review-review-0006.md",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/launch-policy-review-start-0005.json",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/review-0006-axis-handoffs.json",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/review-0006-base-repair.patch",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/review-0006-base-tests.log",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/review-0006-reproductions.json",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/review-0006-reproductions.ts",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/review-0006-source-tests-initial.log",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/review-0006-source-tests.log",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/review-0006-source.patch",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/review-coordination-0005.json",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/worker-model-review-start-0005-033a0347-6d5c-4a2e-9df3-ba4b8f8ba538.json",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/worker-shutdown-review-complete-0007.json",
+            "workflows/worktree-receipt-recovery-05-worktree/events/review-complete-0007.yaml",
+            "workflows/worktree-receipt-recovery-05-worktree/events/review-result-033a0347-6d5c-4a2e-9df3-ba4b8f8ba538.yaml",
+            "workflows/worktree-receipt-recovery-05-worktree/events/review-start-0005.yaml",
+            "workflows/worktree-receipt-recovery-05-worktree/manifest.yaml",
+            "workflows/worktree-receipt-recovery-05-worktree/projections/latest-status.yaml",
+            "workflows/worktree-receipt-recovery-05-worktree/projections/pr-draft.md"
+          ],
+          "kind": "tracker-evidence-only",
+          "relatedBy": "ticket-path"
+        },
+        {
+          "commit": "1a77e71d3bc93286716553b81c050bc25e62003d",
+          "paths": [
+            "mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json",
+            "mise/conf.d/devtools-agent/bundles/developer/.claude-plugin/plugin.json",
+            "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/path-repair.ts",
+            "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/repair.test.ts"
+          ],
+          "kind": "source",
+          "relatedBy": "message-and-diff"
+        },
+        {
+          "commit": "dd8b2edeab5c1edd38221c9efec21cf66e0b6a7a",
+          "paths": [
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/repair-plan-0adf3a2807aafb268d7a07268ebc725a53a9fe584753d7ae36e66f8d2ae48544.json",
+            "workflows/worktree-receipt-recovery-05-worktree/events/source-recovery-0004.yaml"
+          ],
+          "kind": "tracker-evidence-only",
+          "relatedBy": "message-and-diff"
+        },
+        {
+          "commit": "4980b2f173223b5251439e90fe6100c35c303b1e",
+          "paths": [
+            "mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json",
+            "mise/conf.d/devtools-agent/bundles/developer/.claude-plugin/plugin.json",
+            "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/path-repair.ts",
+            "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/repair.test.ts",
+            "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/repair.ts",
+            "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/workflow.ts"
+          ],
+          "kind": "source",
+          "relatedBy": "message-and-diff"
+        },
+        {
+          "commit": "8b944237361f3407bfc23f03ba536e2740f7ad2f",
+          "paths": [
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/evidence/implementation-0002/focused-tests.log",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/evidence/implementation-0002/validation.json",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/implementation-shutdown-0003.json",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/implementation-shutdown-final-0003.json",
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/pr-draft-implementation-0002.md",
+            "workflows/worktree-receipt-recovery-05-worktree/events/implementation-0002.yaml",
+            "workflows/worktree-receipt-recovery-05-worktree/events/start-complete-0003.yaml",
+            "workflows/worktree-receipt-recovery-05-worktree/manifest.yaml",
+            "workflows/worktree-receipt-recovery-05-worktree/projections/implementation-log.md",
+            "workflows/worktree-receipt-recovery-05-worktree/projections/latest-status.yaml",
+            "workflows/worktree-receipt-recovery-05-worktree/projections/pr-draft.md"
+          ],
+          "kind": "tracker-evidence-only",
+          "relatedBy": "message-and-diff"
+        },
+        {
+          "commit": "ccad61d4b2f2c1a423f93fd1841f072193eb339b",
+          "paths": [
+            "workflows/worktree-receipt-recovery-05-worktree/artifacts/snapshots/start-coordination-0001.json",
+            "workflows/worktree-receipt-recovery-05-worktree/events/start-0001.yaml"
+          ],
+          "kind": "tracker-evidence-only",
+          "relatedBy": "message-and-diff"
+        },
+        {
+          "commit": "dee46eb4eec8ab0cfa59b49368bef5c573b0e617",
+          "paths": [
+            "tracker/tickets/worktree-receipt-recovery-05-worktree.md"
+          ],
+          "kind": "tracker-evidence-only",
+          "relatedBy": "ticket-path"
+        },
+        {
+          "commit": "caf7e0497d887b3833804310532dd1f03360a0d9",
+          "paths": [
+            "mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json",
+            "mise/conf.d/devtools-agent/bundles/matt-pocock/.claude-plugin/plugin.json",
+            "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/record-upgrade.ts",
+            "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/records.test.ts"
+          ],
+          "kind": "source",
+          "relatedBy": "message-and-diff"
+        },
+        {
+          "commit": "84b9643d6131633fc5508d9923fcf318f969d872",
+          "paths": [
+            "mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json",
+            "mise/conf.d/devtools-agent/bundles/matt-pocock/.claude-plugin/plugin.json",
+            "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/record-upgrade.ts",
+            "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/records.test.ts"
+          ],
+          "kind": "source",
+          "relatedBy": "message-and-diff"
+        },
+        {
+          "commit": "7a8d0262d8e880e31ce97c973f3a177aaa6e2faf",
+          "paths": [
+            "tracker/initiatives/worktree-receipt-recovery/index.md",
+            "tracker/tickets/worktree-receipt-recovery-01-validation.md",
+            "tracker/tickets/worktree-receipt-recovery-02-identity.md",
+            "tracker/tickets/worktree-receipt-recovery-03-blockers.md",
+            "tracker/tickets/worktree-receipt-recovery-04-repair.md",
+            "tracker/tickets/worktree-receipt-recovery-05-worktree.md",
+            "tracker/tickets/worktree-receipt-recovery-06-interruptions.md"
+          ],
+          "kind": "tracker-evidence-only",
+          "relatedBy": "ticket-path"
+        }
+      ],
+      "artifacts": [
+        {
+          "receiptId": "review-result-9dddde80-1fbd-4c7f-bb71-4abef86c0253",
+          "ref": "workflows/worktree-receipt-recovery-05-worktree/artifacts/reviews/review-review-0024.md",
+          "state": "readable",
+          "matchesSource": true,
+          "contentHash": "1c65b29fa429ec197bee5c41e6444f9e3a8026c168a6bb3da3054ac3930f4909"
+        },
+        {
+          "receiptId": "review-result-26091b7e-4d14-4277-b103-cadf4579dac2",
+          "ref": "artifacts/reviews/review-review-0018.md",
+          "state": "readable",
+          "matchesSource": true,
+          "contentHash": "893cb2e78619066d892abde0fe7db5824d99bba26644995408ba6e2cbf26fb55"
+        },
+        {
+          "receiptId": "review-result-f4e3cb6d-1e98-4e0d-945f-9b240f8daedc",
+          "ref": "artifacts/reviews/review-review-0012.md",
+          "state": "readable",
+          "matchesSource": true,
+          "contentHash": "813d78bd6e1345042416430a7a1aa015d0ef657ddba2377858d59e53f8ee0f42"
+        },
+        {
+          "receiptId": "review-result-033a0347-6d5c-4a2e-9df3-ba4b8f8ba538",
+          "ref": "artifacts/reviews/review-review-0006.md",
+          "state": "readable",
+          "matchesSource": true,
+          "contentHash": "df153dfddbf7cd4f9bdcb3eaf15faafa1a1c390660d61ee7028b57a70958cc39"
+        }
+      ]
+    }
+  },
+  "limits": [
+    "Source review only; no integration candidate executed.",
+    "LSP unavailable: TypeScript installation missing.",
+    "Existing source session is unrelated and preserved."
+  ],
+  "edge_coverage": [
+    "moved dirty tracked and untracked source",
+    "removed committed recreation through Worktrunk",
+    "approved moved and recreated source-root histories with unchanged original bytes",
+    "multiple candidates without cwd fallback",
+    "lost, unknown, absent source",
+    "inactive-ownership authorization",
+    "occupied and reoccupied paths",
+    "historical lexical and physical aliases",
+    "symlink/parent traversal and unreadable ancestors",
+    "recreated ancestor commit identity and changed snapshots",
+    "stale inventory and exact approval rejection",
+    "effective replacement checkout rejection",
+    "retained abandoned-path reuse",
+    "actual CLI repair request then append-only inspection"
+  ]
+}

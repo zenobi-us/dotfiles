@@ -11,8 +11,17 @@ workflow_id: worktree-receipt-recovery-05-worktree
 
 # Recover moved or removed source
 
+## Current independent review
 
-## Source-root continuity fix-0026
+Verdict: SUCCESS for `36b2f0e4d2f3c2636a6d2cf6857833c7f593c9bf`, tree `aee60d5c2ffcc986dd84eeabe04b3fb14c15eb28`. [Immutable review](../artifacts/reviews/review-review-0030.md). [Result](../events/review-result-4b73ce6b-fca4-4bf8-adcc-c58de775e171.yaml). [Completion](../events/review-complete-0031.yaml). No blocking finding remains. STD-3 stays Low and optional. SPEC-3 is independently confirmed resolved.
+
+Reviewer checks: 104 recovery tests and 10 changed tracker cases passed. Parent acceptance: 11 recovery cases passed, 75 assertions, zero failures. [Parent log](../artifacts/snapshots/review-0031-parent-tests.log). [Reviewer validation](../artifacts/snapshots/review-0029-validation.json). Output hashes match. Worker shutdown is confirmed and delivery is acknowledged. The canonical ticket records the source-bound verdict.
+
+Source remains unchanged and unmerged. This verdict does not approve an integration candidate. The base has conflicting later product changes; preserve them, resolve the candidate separately and obtain required independent review before integration. No open implementation question remains.
+
+## Retained source-root fix history
+
+### Source-root continuity fix-0026
 
 Source: 36b2f0e4d2f3c2636a6d2cf6857833c7f593c9bf. Tree: aee60d5c2ffcc986dd84eeabe04b3fb14c15eb28. [Fix result](../events/fix-result-4f07b3ef-c2a8-44a8-bbbb-7f709f3a6945.yaml). [Immutable draft](../artifacts/snapshots/pr-draft-fix-0026.md). [Validation](../artifacts/snapshots/fix-0026-validation.json). [Test log](../artifacts/snapshots/fix-0026-tests.log). [Local review evidence](../artifacts/snapshots/fix-0026-local-review.json).
 

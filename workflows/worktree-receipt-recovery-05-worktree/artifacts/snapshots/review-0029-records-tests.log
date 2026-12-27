@@ -1,0 +1,20 @@
+bun test v1.4.4 (38afee6c8)
+Error: mq::runtime
+
+  × Runtime error: Failed to parse YAML: String("schema"): duplicated key in
+  │ mapping at byte 34 line 2 column 9
+    ╭─[yaml.mq:75:3]
+ 74 │ def yaml_parse(input):
+ 75 │   _yaml_parse(to_string(input))
+    ·   ─────┬─────
+    ·        ╰── error occurred here
+ 76 │ end
+    ╰────
+  help: A runtime error occurred during evaluation.
+
+
+ 10 pass
+ 29 filtered out
+ 0 fail
+ 25 expect() calls
+Ran 10 tests across 1 file. [15.92s]

@@ -1,0 +1,563 @@
+{
+  "reserved_slots": 2,
+  "limits": {
+    "direct_children": 5,
+    "max_depth": 2,
+    "current_depth": 1
+  },
+  "selection": {
+    "requested": "inherit",
+    "source": "caller",
+    "caller": {
+      "agent": "omp",
+      "version": "19.7.0",
+      "session": "01a2b514-bd6b-760c-85f4-ebae2daa07f5",
+      "instance": "1738f588-98d2-4b92-887d-f23ca9c7c56d"
+    },
+    "native": {
+      "model": "gpt-6.1-sol",
+      "provider": "openai-codex"
+    },
+    "expected": {
+      "provider": "openai-codex",
+      "model": "gpt-6.1-sol"
+    },
+    "workerVersion": "19.7.0"
+  },
+  "acceptance_models": [
+    {
+      "axis": "Standards",
+      "run": "2380f18f-7b53-488c-9795-091b2e83ebba",
+      "selection": {
+        "schemaVersion": "muxer-selection/v1",
+        "runId": "2380f18f-7b53-488c-9795-091b2e83ebba",
+        "agent": "omp",
+        "selection": {
+          "requested": "inherit",
+          "source": "caller",
+          "caller": {
+            "agent": "omp",
+            "version": "19.7.0",
+            "session": "01a2b514-bd6b-760c-85f4-ebae2daa07f5",
+            "instance": "1738f588-98d2-4b92-887d-f23ca9c7c56d"
+          },
+          "native": {
+            "model": "gpt-6.1-sol",
+            "provider": "openai-codex"
+          },
+          "expected": {
+            "provider": "openai-codex",
+            "model": "gpt-6.1-sol"
+          },
+          "workerVersion": "19.7.0"
+        },
+        "callerState": {
+          "agent": "omp",
+          "version": "19.7.0",
+          "session": "01a2b514-bd6b-760c-85f4-ebae2daa07f5",
+          "instance": "1738f588-98d2-4b92-887d-f23ca9c7c56d",
+          "schemaVersion": "agent-model-state/v1",
+          "observed": {
+            "provider": "openai-codex",
+            "model": "gpt-6.1-sol"
+          },
+          "revision": 1,
+          "capturedAt": 1798334481757,
+          "channel": "live-extension"
+        }
+      },
+      "released": {
+        "schemaVersion": "muxer-model-check/v1",
+        "runId": "2380f18f-7b53-488c-9795-091b2e83ebba",
+        "stage": "released",
+        "status": "accepted",
+        "state": {
+          "agent": "omp",
+          "version": "19.7.0",
+          "session": "01a2b516-8f28-7079-9fd9-33bb883d6d98",
+          "instance": "0bfc8838-c369-43f5-a614-927a6f2bca69",
+          "schemaVersion": "agent-model-state/v1",
+          "observed": {
+            "provider": "openai-codex",
+            "model": "gpt-6.1-sol"
+          },
+          "revision": 1,
+          "capturedAt": 1798334485309,
+          "channel": "live-extension"
+        }
+      },
+      "live": {
+        "state": {
+          "agent": "omp",
+          "version": "19.7.0",
+          "session": "01a2b516-8f28-7079-9fd9-33bb883d6d98",
+          "instance": "0bfc8838-c369-43f5-a614-927a6f2bca69",
+          "schemaVersion": "agent-model-state/v1",
+          "observed": {
+            "provider": "openai-codex",
+            "model": "gpt-6.1-sol"
+          },
+          "revision": 1,
+          "capturedAt": 1798334675899,
+          "channel": "live-extension"
+        },
+        "requested": {
+          "model": "gpt-6.1-sol",
+          "provider": "openai-codex"
+        },
+        "resolved": {
+          "provider": "openai-codex",
+          "model": "gpt-6.1-sol"
+        }
+      }
+    },
+    {
+      "axis": "Spec",
+      "run": "5df52c1a-f4e0-41c3-8809-2ca383621272",
+      "selection": {
+        "schemaVersion": "muxer-selection/v1",
+        "runId": "5df52c1a-f4e0-41c3-8809-2ca383621272",
+        "agent": "omp",
+        "selection": {
+          "requested": "inherit",
+          "source": "caller",
+          "caller": {
+            "agent": "omp",
+            "version": "19.7.0",
+            "session": "01a2b514-bd6b-760c-85f4-ebae2daa07f5",
+            "instance": "1738f588-98d2-4b92-887d-f23ca9c7c56d"
+          },
+          "native": {
+            "model": "gpt-6.1-sol",
+            "provider": "openai-codex"
+          },
+          "expected": {
+            "provider": "openai-codex",
+            "model": "gpt-6.1-sol"
+          },
+          "workerVersion": "19.7.0"
+        },
+        "callerState": {
+          "agent": "omp",
+          "version": "19.7.0",
+          "session": "01a2b514-bd6b-760c-85f4-ebae2daa07f5",
+          "instance": "1738f588-98d2-4b92-887d-f23ca9c7c56d",
+          "schemaVersion": "agent-model-state/v1",
+          "observed": {
+            "provider": "openai-codex",
+            "model": "gpt-6.1-sol"
+          },
+          "revision": 1,
+          "capturedAt": 1798334481773,
+          "channel": "live-extension"
+        }
+      },
+      "released": {
+        "schemaVersion": "muxer-model-check/v1",
+        "runId": "5df52c1a-f4e0-41c3-8809-2ca383621272",
+        "stage": "released",
+        "status": "accepted",
+        "state": {
+          "agent": "omp",
+          "version": "19.7.0",
+          "session": "01a2b516-8f29-7399-b859-e6453458e54f",
+          "instance": "28e7f80a-c870-4743-bbed-3cc3b44c41c0",
+          "schemaVersion": "agent-model-state/v1",
+          "observed": {
+            "provider": "openai-codex",
+            "model": "gpt-6.1-sol"
+          },
+          "revision": 1,
+          "capturedAt": 1798334485323,
+          "channel": "live-extension"
+        }
+      },
+      "live": {
+        "state": {
+          "agent": "omp",
+          "version": "19.7.0",
+          "session": "01a2b516-8f29-7399-b859-e6453458e54f",
+          "instance": "28e7f80a-c870-4743-bbed-3cc3b44c41c0",
+          "schemaVersion": "agent-model-state/v1",
+          "observed": {
+            "provider": "openai-codex",
+            "model": "gpt-6.1-sol"
+          },
+          "revision": 1,
+          "capturedAt": 1798334675903,
+          "channel": "live-extension"
+        },
+        "requested": {
+          "model": "gpt-6.1-sol",
+          "provider": "openai-codex"
+        },
+        "resolved": {
+          "provider": "openai-codex",
+          "model": "gpt-6.1-sol"
+        }
+      }
+    }
+  ],
+  "axes": [
+    {
+      "axis": "standards",
+      "spawn": {
+        "schemaVersion": "muxer-spawn/v2",
+        "runId": "2380f18f-7b53-488c-9795-091b2e83ebba",
+        "target": "18326625452034",
+        "parentRunId": "4b73ce6b-fca4-4bf8-adcc-c58de775e171",
+        "operationId": "2380f18f-7b53-488c-9795-091b2e83ebba",
+        "contextFile": "/var/home/zenobius/.local/state/result-delivery/runs/2380f18f-7b53-488c-9795-091b2e83ebba/context.json",
+        "deliveryContext": {
+          "schemaVersion": "result-delivery/v2",
+          "kind": "context",
+          "audience": "agent",
+          "mode": "artifact-reference",
+          "runId": "2380f18f-7b53-488c-9795-091b2e83ebba",
+          "operationId": "2380f18f-7b53-488c-9795-091b2e83ebba",
+          "target": {
+            "path": "/var/home/zenobius/.local/state/result-delivery/runs/2380f18f-7b53-488c-9795-091b2e83ebba/result.json",
+            "ref": "file:///var/home/zenobius/.local/state/result-delivery/runs/2380f18f-7b53-488c-9795-091b2e83ebba/result.json",
+            "schema": "code-review-axis/v1"
+          }
+        },
+        "resultTarget": {
+          "path": "/var/home/zenobius/.local/state/result-delivery/runs/2380f18f-7b53-488c-9795-091b2e83ebba/result.json",
+          "ref": "file:///var/home/zenobius/.local/state/result-delivery/runs/2380f18f-7b53-488c-9795-091b2e83ebba/result.json",
+          "schema": "code-review-axis/v1"
+        },
+        "selectionEvidence": "/home/zenobius/.local/state/muxer-subagents/runs/2380f18f-7b53-488c-9795-091b2e83ebba/selection.json",
+        "muxer": "tern",
+        "agent": "omp",
+        "depth": 2
+      },
+      "completion": {
+        "schemaVersion": "muxer-wait/v2",
+        "signal": {
+          "schemaVersion": "muxer-completion/v2",
+          "runId": "2380f18f-7b53-488c-9795-091b2e83ebba",
+          "sequence": 2,
+          "state": "completed",
+          "source": "agent",
+          "timestamp": "2026-12-27T01:23:58.643Z",
+          "detail": "Agent turn ended after typed result delivery. Domain outcome and process shutdown require separate validation."
+        },
+        "resources": {
+          "schemaVersion": "muxer-resources/v2",
+          "runId": "2380f18f-7b53-488c-9795-091b2e83ebba",
+          "observedAt": "2026-12-27T01:23:58.766Z",
+          "processes": [
+            {
+              "pid": 1290188,
+              "bootId": "b08edc0f-9f7f-47dd-94ce-9dae37859a4a",
+              "startTicks": "11191905",
+              "command": "bun",
+              "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/recovered-worktree-receipt-recovery-05-worktree",
+              "state": "running"
+            },
+            {
+              "pid": 1290470,
+              "bootId": "b08edc0f-9f7f-47dd-94ce-9dae37859a4a",
+              "startTicks": "11192028",
+              "command": "omp",
+              "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/recovered-worktree-receipt-recovery-05-worktree",
+              "state": "running"
+            },
+            {
+              "pid": 1372912,
+              "bootId": "b08edc0f-9f7f-47dd-94ce-9dae37859a4a",
+              "startTicks": "11207589",
+              "command": "git",
+              "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/recovered-worktree-receipt-recovery-05-worktree",
+              "state": "running"
+            }
+          ],
+          "shutdown": "pending"
+        }
+      },
+      "transport": {
+        "schemaVersion": "result-delivery/v2",
+        "runId": "2380f18f-7b53-488c-9795-091b2e83ebba",
+        "operationId": "2380f18f-7b53-488c-9795-091b2e83ebba",
+        "resultSchema": "code-review-axis/v1",
+        "ref": "file:///var/home/zenobius/.local/state/result-delivery/runs/2380f18f-7b53-488c-9795-091b2e83ebba/result.json",
+        "sha256": "6f44f5d417c64b3af8a169b5bf76bcd6701161e954306e4320cef3b671fbe5cc"
+      },
+      "acknowledgement": {
+        "schemaVersion": "result-delivery/v2",
+        "kind": "acknowledgement",
+        "runId": "2380f18f-7b53-488c-9795-091b2e83ebba",
+        "operationId": "2380f18f-7b53-488c-9795-091b2e83ebba",
+        "sha256": "6f44f5d417c64b3af8a169b5bf76bcd6701161e954306e4320cef3b671fbe5cc",
+        "ref": "file:///var/home/zenobius/.local/state/result-delivery/runs/2380f18f-7b53-488c-9795-091b2e83ebba/result.json",
+        "resultSchema": "code-review-axis/v1"
+      },
+      "before_close": {
+        "schemaVersion": "muxer-resource-report/v2",
+        "manifest": {
+          "schemaVersion": "muxer-run/v2",
+          "runId": "2380f18f-7b53-488c-9795-091b2e83ebba",
+          "muxer": "tern",
+          "agent": "omp",
+          "target": "18326625452034",
+          "createdAt": "2026-12-27T01:21:21.763Z",
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/recovered-worktree-receipt-recovery-05-worktree",
+          "operationId": "2380f18f-7b53-488c-9795-091b2e83ebba",
+          "parentRunId": "4b73ce6b-fca4-4bf8-adcc-c58de775e171"
+        },
+        "resources": {
+          "schemaVersion": "muxer-resources/v2",
+          "runId": "2380f18f-7b53-488c-9795-091b2e83ebba",
+          "observedAt": "2026-12-27T01:24:46.862Z",
+          "processes": [
+            {
+              "pid": 1290188,
+              "bootId": "b08edc0f-9f7f-47dd-94ce-9dae37859a4a",
+              "startTicks": "11191905",
+              "command": "bun",
+              "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/recovered-worktree-receipt-recovery-05-worktree",
+              "state": "running"
+            },
+            {
+              "pid": 1290470,
+              "bootId": "b08edc0f-9f7f-47dd-94ce-9dae37859a4a",
+              "startTicks": "11192028",
+              "command": "omp",
+              "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/recovered-worktree-receipt-recovery-05-worktree",
+              "state": "running"
+            },
+            {
+              "pid": 1372912,
+              "bootId": "b08edc0f-9f7f-47dd-94ce-9dae37859a4a",
+              "startTicks": "11207589",
+              "command": "git",
+              "parentPid": 1290470,
+              "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/recovered-worktree-receipt-recovery-05-worktree",
+              "state": "stopped"
+            }
+          ],
+          "shutdown": "pending"
+        }
+      },
+      "close": {
+        "block": 18326625452034
+      },
+      "after_close": {
+        "schemaVersion": "muxer-resource-report/v2",
+        "manifest": {
+          "schemaVersion": "muxer-run/v2",
+          "runId": "2380f18f-7b53-488c-9795-091b2e83ebba",
+          "muxer": "tern",
+          "agent": "omp",
+          "target": "18326625452034",
+          "createdAt": "2026-12-27T01:21:21.763Z",
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/recovered-worktree-receipt-recovery-05-worktree",
+          "operationId": "2380f18f-7b53-488c-9795-091b2e83ebba",
+          "parentRunId": "4b73ce6b-fca4-4bf8-adcc-c58de775e171"
+        },
+        "resources": {
+          "schemaVersion": "muxer-resources/v2",
+          "runId": "2380f18f-7b53-488c-9795-091b2e83ebba",
+          "observedAt": "2026-12-27T01:24:47.224Z",
+          "processes": [
+            {
+              "pid": 1290188,
+              "bootId": "b08edc0f-9f7f-47dd-94ce-9dae37859a4a",
+              "startTicks": "11191905",
+              "command": "bun",
+              "parentPid": 20401,
+              "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/recovered-worktree-receipt-recovery-05-worktree",
+              "state": "stopped"
+            },
+            {
+              "pid": 1290470,
+              "bootId": "b08edc0f-9f7f-47dd-94ce-9dae37859a4a",
+              "startTicks": "11192028",
+              "command": "omp",
+              "parentPid": 1290188,
+              "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/recovered-worktree-receipt-recovery-05-worktree",
+              "state": "stopped"
+            },
+            {
+              "pid": 1372912,
+              "bootId": "b08edc0f-9f7f-47dd-94ce-9dae37859a4a",
+              "startTicks": "11207589",
+              "command": "git",
+              "parentPid": 1290470,
+              "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/recovered-worktree-receipt-recovery-05-worktree",
+              "state": "stopped"
+            }
+          ],
+          "shutdown": "confirmed"
+        }
+      }
+    },
+    {
+      "axis": "spec",
+      "spawn": {
+        "schemaVersion": "muxer-spawn/v2",
+        "runId": "5df52c1a-f4e0-41c3-8809-2ca383621272",
+        "target": "18330920419330",
+        "parentRunId": "4b73ce6b-fca4-4bf8-adcc-c58de775e171",
+        "operationId": "5df52c1a-f4e0-41c3-8809-2ca383621272",
+        "contextFile": "/var/home/zenobius/.local/state/result-delivery/runs/5df52c1a-f4e0-41c3-8809-2ca383621272/context.json",
+        "deliveryContext": {
+          "schemaVersion": "result-delivery/v2",
+          "kind": "context",
+          "audience": "agent",
+          "mode": "artifact-reference",
+          "runId": "5df52c1a-f4e0-41c3-8809-2ca383621272",
+          "operationId": "5df52c1a-f4e0-41c3-8809-2ca383621272",
+          "target": {
+            "path": "/var/home/zenobius/.local/state/result-delivery/runs/5df52c1a-f4e0-41c3-8809-2ca383621272/result.json",
+            "ref": "file:///var/home/zenobius/.local/state/result-delivery/runs/5df52c1a-f4e0-41c3-8809-2ca383621272/result.json",
+            "schema": "code-review-axis/v1"
+          }
+        },
+        "resultTarget": {
+          "path": "/var/home/zenobius/.local/state/result-delivery/runs/5df52c1a-f4e0-41c3-8809-2ca383621272/result.json",
+          "ref": "file:///var/home/zenobius/.local/state/result-delivery/runs/5df52c1a-f4e0-41c3-8809-2ca383621272/result.json",
+          "schema": "code-review-axis/v1"
+        },
+        "selectionEvidence": "/home/zenobius/.local/state/muxer-subagents/runs/5df52c1a-f4e0-41c3-8809-2ca383621272/selection.json",
+        "muxer": "tern",
+        "agent": "omp",
+        "depth": 2
+      },
+      "completion": {
+        "schemaVersion": "muxer-wait/v2",
+        "signal": {
+          "schemaVersion": "muxer-completion/v2",
+          "runId": "5df52c1a-f4e0-41c3-8809-2ca383621272",
+          "sequence": 2,
+          "state": "completed",
+          "source": "agent",
+          "timestamp": "2026-12-27T01:23:31.124Z",
+          "detail": "Agent turn ended after typed result delivery. Domain outcome and process shutdown require separate validation."
+        },
+        "resources": {
+          "schemaVersion": "muxer-resources/v2",
+          "runId": "5df52c1a-f4e0-41c3-8809-2ca383621272",
+          "observedAt": "2026-12-27T01:23:32.722Z",
+          "processes": [
+            {
+              "pid": 1290189,
+              "bootId": "b08edc0f-9f7f-47dd-94ce-9dae37859a4a",
+              "startTicks": "11191905",
+              "command": "bun",
+              "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/recovered-worktree-receipt-recovery-05-worktree",
+              "state": "running"
+            },
+            {
+              "pid": 1290471,
+              "bootId": "b08edc0f-9f7f-47dd-94ce-9dae37859a4a",
+              "startTicks": "11192028",
+              "command": "omp",
+              "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/recovered-worktree-receipt-recovery-05-worktree",
+              "state": "running"
+            }
+          ],
+          "shutdown": "pending"
+        }
+      },
+      "transport": {
+        "schemaVersion": "result-delivery/v2",
+        "runId": "5df52c1a-f4e0-41c3-8809-2ca383621272",
+        "operationId": "5df52c1a-f4e0-41c3-8809-2ca383621272",
+        "resultSchema": "code-review-axis/v1",
+        "ref": "file:///var/home/zenobius/.local/state/result-delivery/runs/5df52c1a-f4e0-41c3-8809-2ca383621272/result.json",
+        "sha256": "212f999bd746d57dc33b8a0f7a5a1ba18963ba8d447c63778b362c6119d3a186"
+      },
+      "acknowledgement": {
+        "schemaVersion": "result-delivery/v2",
+        "kind": "acknowledgement",
+        "runId": "5df52c1a-f4e0-41c3-8809-2ca383621272",
+        "operationId": "5df52c1a-f4e0-41c3-8809-2ca383621272",
+        "sha256": "212f999bd746d57dc33b8a0f7a5a1ba18963ba8d447c63778b362c6119d3a186",
+        "ref": "file:///var/home/zenobius/.local/state/result-delivery/runs/5df52c1a-f4e0-41c3-8809-2ca383621272/result.json",
+        "resultSchema": "code-review-axis/v1"
+      },
+      "before_close": {
+        "schemaVersion": "muxer-resource-report/v2",
+        "manifest": {
+          "schemaVersion": "muxer-run/v2",
+          "runId": "5df52c1a-f4e0-41c3-8809-2ca383621272",
+          "muxer": "tern",
+          "agent": "omp",
+          "target": "18330920419330",
+          "createdAt": "2026-12-27T01:21:21.777Z",
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/recovered-worktree-receipt-recovery-05-worktree",
+          "operationId": "5df52c1a-f4e0-41c3-8809-2ca383621272",
+          "parentRunId": "4b73ce6b-fca4-4bf8-adcc-c58de775e171"
+        },
+        "resources": {
+          "schemaVersion": "muxer-resources/v2",
+          "runId": "5df52c1a-f4e0-41c3-8809-2ca383621272",
+          "observedAt": "2026-12-27T01:24:47.802Z",
+          "processes": [
+            {
+              "pid": 1290189,
+              "bootId": "b08edc0f-9f7f-47dd-94ce-9dae37859a4a",
+              "startTicks": "11191905",
+              "command": "bun",
+              "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/recovered-worktree-receipt-recovery-05-worktree",
+              "state": "running"
+            },
+            {
+              "pid": 1290471,
+              "bootId": "b08edc0f-9f7f-47dd-94ce-9dae37859a4a",
+              "startTicks": "11192028",
+              "command": "omp",
+              "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/recovered-worktree-receipt-recovery-05-worktree",
+              "state": "running"
+            }
+          ],
+          "shutdown": "pending"
+        }
+      },
+      "close": {
+        "block": 18330920419330
+      },
+      "after_close": {
+        "schemaVersion": "muxer-resource-report/v2",
+        "manifest": {
+          "schemaVersion": "muxer-run/v2",
+          "runId": "5df52c1a-f4e0-41c3-8809-2ca383621272",
+          "muxer": "tern",
+          "agent": "omp",
+          "target": "18330920419330",
+          "createdAt": "2026-12-27T01:21:21.777Z",
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/recovered-worktree-receipt-recovery-05-worktree",
+          "operationId": "5df52c1a-f4e0-41c3-8809-2ca383621272",
+          "parentRunId": "4b73ce6b-fca4-4bf8-adcc-c58de775e171"
+        },
+        "resources": {
+          "schemaVersion": "muxer-resources/v2",
+          "runId": "5df52c1a-f4e0-41c3-8809-2ca383621272",
+          "observedAt": "2026-12-27T01:24:48.169Z",
+          "processes": [
+            {
+              "pid": 1290189,
+              "bootId": "b08edc0f-9f7f-47dd-94ce-9dae37859a4a",
+              "startTicks": "11191905",
+              "command": "bun",
+              "parentPid": 20401,
+              "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/recovered-worktree-receipt-recovery-05-worktree",
+              "state": "stopped"
+            },
+            {
+              "pid": 1290471,
+              "bootId": "b08edc0f-9f7f-47dd-94ce-9dae37859a4a",
+              "startTicks": "11192028",
+              "command": "omp",
+              "parentPid": 1290189,
+              "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/recovered-worktree-receipt-recovery-05-worktree",
+              "state": "stopped"
+            }
+          ],
+          "shutdown": "confirmed"
+        }
+      }
+    }
+  ]
+}
