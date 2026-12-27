@@ -19,7 +19,7 @@ Add a first-class idea record for the repository context already resolved for th
 
 Each idea preserves the exact sentence. Its short expansion contains one or two paragraphs. A checklist identifies individual concepts from the user's stated intent. Separate exploration suggestions contain agent-proposed directions, not requirements.
 
-Show open ideas as ordinary items before initiatives in the Herdr file tree. Use the existing filter footer to reveal done and archived ideas. Provide Research, Grill, and advice-only Ask Matt actions.
+Deliver the workflow through reusable skill playbooks and public record operations. Users select a canonical idea reference and, when needed, stable concept identifiers. No operation requires Herdr, Tern, a graphical interface, or a multiplexer.
 
 Keep research and grilling in separate linked records. Support the whole idea or selected concepts. Under each relevant concept, attach labeled links rather than findings summaries. Use CITATION for supporting material and NEEDS CLARIFICATION for unresolved questions.
 
@@ -47,8 +47,8 @@ Use /to-spec and /to-tickets as the explicit conversion commands. These commands
 16. As a user, I want several related initiative or ticket links, so that an idea can concern existing work.
 17. As a user, I want unresolved relationships by name, so that missing canonical references do not block capture.
 18. As a user, I want relationship links separate from coverage, so that a related ticket does not finish an idea.
-19. As a user, I want open ideas before initiatives, so that I can find unplanned thoughts in the normal tree.
-20. As a user, I want the existing filter footer, so that I do not learn a separate navigation model.
+19. As a user, I want to discover open ideas through public record operations, so that I can find unplanned thoughts without an application shell.
+20. As a user, I want reusable playbooks, so that I can use ideas without Herdr, Tern, or a multiplexer.
 21. As a user, I want done and archived ideas hidden by default, so that open ideas remain visible.
 22. As a user, I want concept coverage counts, so that I can see planned scope without confusing it with implementation.
 23. As a user, I want research for the whole idea, so that I can investigate its overall direction.
@@ -100,7 +100,7 @@ Use /to-spec and /to-tickets as the explicit conversion commands. These commands
 - **Route defaults:** Default idea storage to the resolved initiative store for the same repository context. Keep explicit routing inside shared-context. Preserve valid existing route configurations and require explicit requests for initialization or migration.
 - **Versioned schema:** Use schema tracker-idea/v1, consistent with existing tracker schemas. An idea is neither a tracker-ticket/v1 record nor a tracker-initiative/v1 record.
 - **Independent lifecycle:** Use open, done, and archived for ideas. Do not use ticket work_status, dependency edges, claims, or worktree receipts to represent idea state.
-- **Single validation owner:** Keep authoritative idea validation and coverage rules in the tracker record module. Skills, explorer actions, and Herdr reuse that interface.
+- **Single validation owner:** Keep authoritative idea validation and coverage rules in the tracker record module. Skills and optional interface adapters reuse that interface.
 - **Existing records:** Preserve unrelated tracker metadata, initiative discussion, child membership, and legacy records. This feature does not authorize content migrations.
 
 ### Capture and concept identity
@@ -116,7 +116,7 @@ Use /to-spec and /to-tickets as the explicit conversion commands. These commands
 
 ### Research, grilling, and advice
 
-- **Action scope:** Research and Grill accept the whole idea or selected concept identifiers. Default Research to the whole idea.
+- **Playbook scope:** Research and grilling accept a canonical idea reference and optional concept identifiers. Default research to the whole idea.
 - **Separate exploration:** Persist research and grilling outputs as separate idea-linked records. Do not treat these outputs as executable tickets or replace the compact idea with their content.
 - **Labeled evidence:** Attach only labeled links beneath relevant concepts. Use CITATION and NEEDS CLARIFICATION. Do not add findings summaries to the checklist.
 - **Supporting writes:** The agent can attach these links without separate approval. Supporting material does not change the concept checklist or mark concepts covered.
@@ -125,8 +125,8 @@ Use /to-spec and /to-tickets as the explicit conversion commands. These commands
 - **Confirmed resolution:** After the user confirms a grilling resolution, change its label to CLARIFIED. Preserve the original research link and add the grilling result link.
 - **Scope protection:** Exploration proposes concept changes. The user must approve those changes before the tracker updates conversion scope.
 - **Advice only:** Ask Matt answers general questions about the idea and available workflows. It does not start another workflow, alter records, or satisfy grilling requirements.
-- **Fresh action input:** Reuse existing action preparation and session-launch interfaces. Resolve current idea content, routes, and selected concepts before an action starts. Reject stale or missing selections.
-- **No recovery participation:** Idea actions do not claim tickets, inspect execution liveness, or enter worktree recovery. Existing ticket actions remain unchanged.
+- **Fresh playbook input:** Resolve current idea content, routes, repository identity, and selected concepts before an operation starts. Reject stale, missing, or cross-repository selections. Do not require an application launcher or a separate session.
+- **No recovery participation:** Idea playbooks do not claim tickets, inspect execution liveness, or enter worktree recovery. Existing ticket workflows remain unchanged.
 
 ### Conversion and confirmed coverage
 
@@ -151,26 +151,25 @@ Use /to-spec and /to-tickets as the explicit conversion commands. These commands
 - **Unchanged meaning:** If an approved accuracy correction leaves meaning and confirmed coverage unchanged, retain grilling, coverage, and done status.
 - **Explicit archive:** Archive only at the user's explicit request. Archive does not require conversion and does not delete the idea or exploration records.
 
-### Herdr integration
+### Playbooks and optional interfaces
 
-- **Normal tree items:** Place an Ideas section before initiatives in the existing file tree. Show open ideas by default. Do not introduce a separate card view.
-- **Existing footer:** Extend the existing filter footer to reveal done and archived ideas. Preserve existing ticket queues and their meanings.
-- **Coverage display:** Show covered-concept counts without presenting them as implementation progress. Keep exploration and destination links available from the selected idea.
-- **Actions:** Offer Research, Grill, and Ask Matt for idea targets. Research and Grill support concept selection. Ask Matt retains the existing prompt interaction and remains advice-only.
-- **Typed selection:** Extend shared explorer targets, snapshots, requests, and action preparation with idea records. Keep ideas distinct from tickets and initiatives, even when identifiers match.
-- **Existing launcher:** Reuse the current isolated session launcher and command-availability handling. Do not duplicate skill routing inside the interface.
-- **State refresh:** Preserve the existing repository identity and selection checks. Refresh the displayed idea after record changes and handle missing or filtered selections without opening the wrong record.
-- **Existing consumers:** Update affected shared-model consumers so the new idea kind does not fall through a ticket or initiative branch. Preserve unrelated consumer behavior.
+- **Independent execution:** Every acceptance criterion must be satisfiable through skill playbooks and public record operations without Herdr, Tern, or another application shell.
+- **Interaction ownership:** Skills own conversational interaction. Tracker operations own validation, lifecycle, and coverage. Shared-context owns storage resolution.
+- **Canonical selection:** Use canonical idea references and stable concept identifiers. Keep ideas distinct from tickets and initiatives with matching identifiers. Missing records fail explicitly.
+- **Discovery and reads:** Use public list and read operations. Show open ideas by default and support explicit done and archived selections. Return concept coverage counts and exploration and destination links.
+- **Fresh results:** Read authoritative records after changes. Report coverage as planned scope, not implementation progress.
+- **Optional adapters:** Application interfaces can reuse these contracts without their own business rules. New adapter work is outside this initiative.
+- **Compatibility:** Preserve existing unrelated interface behavior. Do not require new tree items, filters, launchers, panes, or application-specific commands.
 
 ## Testing Decisions
 
 ### Confirmed verification seams
 
-The user confirmed three existing interfaces for verification. The primary behavioral seam is public tracker record operations. Shared-context resolution and the actual Herdr surface provide integration proof. Do not add a test-only interface.
+Use three existing interfaces for verification: public tracker operations, shared-context resolution, and real skill playbooks. Do not add a test-only interface. Application-specific proof is not required.
 
 - **Tracker operations:** Exercise idea capture persistence, stable concepts, relationship distinctions, clarification blocks, grilling requirements, coverage confirmation, conversion, archive, and correction through public record operations.
 - **Context resolution:** Exercise repository and shared storage through the existing typed resolver. Include a mixed-route configuration and unchanged existing configurations. Confirm canonical references and reject paths outside the selected store.
-- **Herdr surface:** Exercise discovery, open-by-default behavior, footer filters, selection, concept-scoped actions, and session launch in the actual application.
+- **Skill playbooks:** Exercise explicit capture, concept-scoped exploration, advice, conversion, corrections, and archive through real conversations and public operations. Read persisted results in a later session without an application shell.
 
 ### Behavioral cases
 
@@ -187,16 +186,16 @@ The user confirmed three existing interfaces for verification. The primary behav
 - **Incomplete conversion:** Confirm open status after partial coverage or a destination failure. Confirm that the result names any persisted changes accurately.
 - **Lifecycle separation:** Confirm that done does not imply implementation. Confirm that explicit archive preserves the idea and its supporting records.
 - **Correction analysis:** Confirm that new intent produces a new-idea recommendation. Confirm that a harmless approved accuracy correction can leave a done idea unchanged in status.
-- **Action safety:** Confirm that Ask Matt gives advice without mutation. Confirm that stale record selections and unavailable commands cannot launch actions against the wrong target.
-- **Consumer compatibility:** Confirm that existing initiative membership, ticket queues, and ordinary /to-spec and /to-tickets inputs retain their behavior.
+- **Playbook safety:** Confirm that Ask Matt gives advice without mutation. Confirm that stale, missing, or cross-repository references cannot direct operations at the wrong record.
+- **Consumer compatibility:** Confirm that existing initiative membership, ticket operations, and ordinary /to-spec and /to-tickets inputs retain their behavior.
 
 ### Prior art and runtime proof
 
-Reuse the existing tracker schema and membership checks, shared-context route and layout cases, explorer action-preparation cases, and Herdr tree cases. Keep permanent tests deterministic and focused on consumer-visible behavior, boundaries, errors, and transitions. Do not test source text, copied prompts, forwarding, or internal wiring.
+Reuse the existing tracker schema and membership checks and shared-context route and layout cases. Keep permanent tests deterministic and focused on public behavior, boundaries, errors, and transitions. Do not test source text, copied prompts, forwarding, or internal wiring.
 
-For smoke proof, capture an idea through the real skill, reopen it in Herdr, run concept-scoped research and grilling, and exercise both blocked and successful conversion. Use isolated records for destructive or failure cases. Observe persisted coverage and status, not just a successful command exit.
+For smoke proof, capture an idea through the real skill and reopen it through public record operations in a later session. Run concept-scoped research and grilling. Exercise blocked and successful conversion, corrections, and explicit archive. Use isolated records for destructive or failure cases. Observe persisted coverage and status, not just a successful command exit.
 
-For Herdr proof, run the mod checks, refresh the active layout through the required round-trip, and inspect the real tree, filters, and action launcher. Capture a screenshot and confirm that the application reports no new errors. A passing unit suite alone does not prove the visible feature.
+Run these scenarios without Herdr, Tern, a graphical interface, or a multiplexer. Verify exact original text, concept identities, linked evidence, coverage, and status through fresh public reads. Mod checks, layout refreshes, screenshots, and application launchers are not acceptance requirements.
 
 ## Out of Scope
 
@@ -207,7 +206,7 @@ For Herdr proof, run the mod checks, refresh the active layout through the requi
 - **Unapproved scope:** No automatic checklist changes, accepted uncertainty, or coverage confirmation by the agent.
 - **Duplicate specifications:** No separate specification ticket or second specification document for an initiative.
 - **Forced hierarchy:** No mandatory initiative for tickets-only idea conversion.
-- **New interface surface:** No separate idea card dashboard or replacement for the existing tree footer.
+- **Application adapters:** No new Herdr, Tern, or other application integration. No required tree, footer, dashboard, launcher, pane, or graphical interface. Optional adapters are separate work.
 - **Automatic storage changes:** No implicit context initialization, migration, or relocation.
 - **Legacy migration:** No unrelated tracker schema migration, reparenting, or historical receipt rewrite.
 
@@ -215,18 +214,17 @@ For Herdr proof, run the mod checks, refresh the active layout through the requi
 
 This specification records the confirmed interview. The concept checklist is conversion scope. Research findings and agent suggestions are not requirements unless the user approves a scope change.
 
-The implementation must update the capture, record, resolver, exploration, conversion, and shared-interface contracts together. The current record validator and explorer targets support initiatives and tickets, not the complete idea behavior specified here.
+The remaining implementation must update the exploration, conversion, and correction playbooks with their tracker and resolver contracts. It reuses the completed capture foundation. Application-specific explorer contracts are not part of the required scope.
 
 The default storage decision keeps ideas inside the session's existing repository context. A shared physical store does not make an idea span repository identities.
 
-No idea record exists for this feature because idea capture is not implemented yet. This initiative therefore comes from the confirmed conversation. Publication must not fabricate an idea record, checked concepts, or conversion history.
+This initiative originated in the confirmed conversation, not an idea record. Do not fabricate a source idea, checked concepts, or conversion history. The capture ticket is complete and remains complete.
 
-This operation creates the initiative only. Ticket decomposition remains a separate /to-tickets request. Implementation requires a later explicit request.
+The Tickets section defines the current implementation scope. Removing the application-specific ticket does not renumber the remaining ticket identities or reset their status. Implementation still requires explicit workflow authorization.
 
 ## Tickets
 
 - [Capture and reopen an idea](../../tickets/idea-capture-and-conversion-01-capture.md)
-- [Browse, ask about, and archive ideas in Herdr](../../tickets/idea-capture-and-conversion-02-herdr.md)
 - [Research ideas and attach concept evidence](../../tickets/idea-capture-and-conversion-03-research.md)
 - [Grill concepts and resolve clarifications](../../tickets/idea-capture-and-conversion-04-grilling.md)
 - [Convert an idea into an initiative](../../tickets/idea-capture-and-conversion-05-to-spec.md)
@@ -236,4 +234,6 @@ This operation creates the initiative only. Ticket decomposition remains a separ
 ## Comments
 
 The user confirmed the feature model and the tracker, resolver, and actual Herdr verification seams before publication. The user selected /to-spec to publish this specification.
+
+The user later removed the Herdr-only ticket and approved interface-independent playbooks. The current scope requires no Herdr, Tern, graphical interface, or multiplexer. Public operations and real playbook scenarios replace application-specific acceptance proof.
 

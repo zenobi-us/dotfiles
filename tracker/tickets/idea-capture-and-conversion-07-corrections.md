@@ -27,8 +27,9 @@ Prefer a new idea when the adjustment introduces new intent. If an approved corr
 - **Changed meaning:** An approved correction that changes meaning or questions confirmed coverage reopens the idea and invalidates only the affected concept confirmations.
 - **Selective grilling:** Affected concepts require new grilling and coverage confirmation. Unaffected concepts retain valid confirmations and do not repeat completed interviews.
 - **Evidence preservation:** Keep prior research and grilling records and destination links available as history. An old destination reference does not automatically restore current coverage.
-- **User-visible state:** Fresh reads and Herdr show revised concept coverage and open or done status accurately. Existing destination implementation progress does not determine idea status.
+- **User-visible state:** Fresh public reads show revised concept coverage, coverage counts, and open or done status accurately. Existing destination implementation progress does not determine idea status.
 - **Safe reconversion:** Subsequent /to-spec or shared coverage operations enforce the current concept state. Stale approval cannot finish the changed idea.
+- **Independent execution:** The real correction playbook works without Herdr, Tern, a graphical interface, or a multiplexer.
 - **Independent delivery:** This behavior works with initiative destinations and the shared coverage contract before tickets-only conversion is implemented.
 
 ## Verification
@@ -37,7 +38,7 @@ Start with a real done idea whose initiative covers several confirmed concepts. 
 
 Grill that concept again, confirm current destination coverage, and observe done status return. Confirm that the other concepts retain their valid records. For a new desired outcome, observe a new-idea recommendation without implicit capture.
 
-Add deterministic behavior cases for approved versus unapproved corrections, meaning changes, harmless wording changes, evidence retention, stable identifiers, and stale confirmation rejection. Use public tracker operations and observe the refreshed Herdr surface for coverage and status.
+Add deterministic behavior cases for approved versus unapproved corrections, meaning changes, harmless wording changes, evidence retention, stable identifiers, and stale confirmation rejection. Use public tracker operations and the real correction playbook without an application shell or multiplexer. Read persisted coverage, status, and retained evidence in a later session.
 
 ## Scope boundaries
 

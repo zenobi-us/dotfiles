@@ -1,6 +1,6 @@
 ---
 blocked_by: 
-  - idea-capture-and-conversion-02-herdr
+  - idea-capture-and-conversion-01-capture
 id: idea-capture-and-conversion-03-research
 parent: idea-capture-and-conversion
 schema: tracker-ticket/v1
@@ -13,14 +13,14 @@ work_status: unclaimed
 
 ## What to build
 
-Provide the Research action for real ideas through the research skill and Herdr launcher. Support the whole idea by default or selected concept identifiers. Research runs against primary sources and leaves a separate, cited research record.
+Provide a research playbook for real ideas through the research skill. Accept a canonical idea reference and optional stable concept identifiers. Default to the whole idea. Research uses primary sources and leaves a separate, cited research record.
 
 Add the shared, versioned exploration-record operations and typed storage resolution needed by research and later grilling. Keep exploration records idea-owned and separate from executable tickets. Link findings beneath relevant concepts without expanding the compact checklist with summaries.
 
 ## Acceptance criteria
 
-- **Selectable scope:** Research can target the whole idea or selected concepts. The action passes stable concept identities, not only display text or row positions.
-- **Current selection:** Action preparation reloads the idea and selected concepts. Missing, changed, or cross-repository selections cannot silently redirect research.
+- **Selectable scope:** Research can target the whole idea or selected concepts. The playbook uses stable concept identities, not only display text or row positions.
+- **Current selection:** The playbook reloads the idea and selected concepts before research. Missing, changed, or cross-repository selections cannot silently redirect research.
 - **Separate record:** Research persists its findings and primary-source citations in a separately resolved exploration record. It records the originating idea and relevant concepts.
 - **Labeled links:** Attach CITATION links for supporting evidence and NEEDS CLARIFICATION links for unresolved questions beneath the appropriate concepts.
 - **Compact checklist:** The idea receives labeled links only. Research summaries remain in the separate record.
@@ -28,15 +28,16 @@ Add the shared, versioned exploration-record operations and typed storage resolu
 - **No resolution:** Research alone cannot clear a clarification block, establish completed grilling, or finish conversion. Suggestions for scope changes remain proposals.
 - **Storage consistency:** Resolve exploration targets through shared-context and use the tracker-owned contract for their links. Apply the resolved store's publication rules.
 - **Failure integrity:** Do not attach a success link to a missing or failed research result. Report a persisted research record accurately if a later link or publication step fails.
+- **Independent execution:** The real playbook works without Herdr, Tern, a graphical interface, or a multiplexer.
 - **Existing behavior:** Standalone research remains usable. Idea-specific behavior does not turn ordinary research into executable tickets or alter unrelated records.
 
 ## Verification
 
-Start research from the real Herdr idea action, first for a selected concept and then for the whole idea. Open the separate result and its primary-source citations. Reopen the idea and confirm the relevant labeled links and unchanged scope.
+Invoke the real research playbook with a canonical idea reference, first for a selected concept and then for the whole idea. Read the separate result and its primary-source citations. Reopen the idea through public record operations and confirm the relevant labeled links and unchanged scope.
 
-Add deterministic behavior cases for concept targeting, record identity, attachment boundaries, invalid selections, and partial persistence failures. Use the public exploration interface and existing action preparation cases. Do not test mocked prompt echoes.
+Add deterministic behavior cases for concept targeting, record identity, attachment boundaries, invalid selections, and partial persistence failures. Use the public exploration interface and current-reference validation cases. Do not test mocked prompt echoes.
 
-Run the mod checks, refresh the layout, and observe the Research action and concept selection in the actual application. Capture visual evidence and remove temporary smoke records after verification.
+Run the playbook without an application shell or multiplexer. Read its persisted results in a later session. Remove temporary smoke records after verification. No mod checks, layout refresh, or screenshots are required.
 
 ## Scope boundaries
 
@@ -45,4 +46,6 @@ This ticket supplies real research and the reusable exploration record interface
 ## Comments
 
 The user approved this slice after Herdr idea integration. The grilling slice reuses its exploration storage and evidence links.
+
+The user removed the Herdr-only prerequisite. Research now depends directly on capture and uses an interface-independent playbook.
 

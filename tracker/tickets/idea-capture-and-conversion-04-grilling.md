@@ -13,13 +13,13 @@ work_status: unclaimed
 
 ## What to build
 
-Provide the Grill action for the whole idea or selected concepts. Use the existing grilling and grill-with-docs workflows with the compact idea and its linked research as input. Persist questions, answers, and confirmed conclusions in a separate exploration record.
+Provide a grilling playbook for a canonical idea reference and optional stable concept identifiers. Use the existing grilling and grill-with-docs workflows with the compact idea and its linked research as input. Persist questions, answers, and confirmed conclusions in a separate exploration record.
 
 Track completed grilling per current concept. Every concept requires grilling, even when it has no NEEDS CLARIFICATION link. Preserve a clear distinction between a running interview, proposed conclusions, and user-confirmed resolution.
 
 ## Acceptance criteria
 
-- **Scoped grilling:** Users can grill the whole idea or selected stable concept identifiers through the skill and Herdr action. Linked research is available to the interview.
+- **Scoped grilling:** Users can grill the whole idea or selected stable concept identifiers through the skill playbook without an application-specific action. Linked research is available to the interview.
 - **Separate history:** Persist a separately resolved grilling record with the relevant idea and concept references. Do not replace the compact idea with the interview transcript.
 - **Explicit confirmation:** Ask one question at a time during grilling. Record confirmed conclusions without treating session exit or agent confidence as user approval.
 - **Universal requirement:** Each concept records completed grilling before conversion eligibility. A concept without research links still requires grilling.
@@ -28,15 +28,16 @@ Track completed grilling per current concept. Every concept requires grilling, e
 - **Scope protection:** Exploration can propose checklist changes, but it cannot apply them without user approval. Preserve the exact original sentence and separate agent suggestions.
 - **Concept freshness:** Associate confirmed conclusions with the concept meaning that the user reviewed. A different concept or changed meaning cannot inherit stale confirmation. Unaffected concepts retain valid records.
 - **Failure integrity:** An incomplete or interrupted interview cannot satisfy completed grilling. Failed writes or required publication do not produce false success.
+- **Independent execution:** The real playbook works without Herdr, Tern, a graphical interface, or a multiplexer.
 - **No conversion:** Completed grilling does not create or update initiatives or tickets. It does not start another workflow automatically.
 
 ## Verification
 
-Use the actual Grill action on an idea with two concepts and a research clarification link. Resolve one concept, preserve the original evidence, and confirm that the other concept remains incomplete. Complete the remaining grilling in a later session.
+Invoke the real grilling playbook with an idea reference, two concepts, and a research clarification link. Resolve one concept, preserve the original evidence, and confirm that the other concept remains incomplete. Complete the remaining grilling in a later session.
 
-Add behavior cases for selected-concept scope, confirmed and unconfirmed resolutions, no-research concepts, interruption, approved scope changes, and stale concept meanings. Exercise the tracker exploration interface and existing action preparation interface.
+Add behavior cases for selected-concept scope, confirmed and unconfirmed resolutions, no-research concepts, interruption, approved scope changes, and stale concept meanings. Exercise the public tracker exploration interface and current-reference validation.
 
-Run mod checks and the required layout refresh. Inspect concept selection and linked results in the running application and capture visual evidence.
+Run the playbook without an application shell or multiplexer. Read concept confirmations and linked results through public operations in a later session. No mod checks, layout refresh, or screenshots are required.
 
 ## Scope boundaries
 

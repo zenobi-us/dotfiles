@@ -30,16 +30,17 @@ Add the shared tracker operations for proposed coverage, user-confirmed coverage
 - **Initiative-only completion:** Mark the idea done when an initiative alone has confirmed coverage of every concept. Do not wait for child tickets or implementation.
 - **Partial coverage:** Keep the idea open when any concept lacks confirmed coverage. Preserve valid links and existing confirmed coverage without inventing full completion.
 - **Failure integrity:** Failed destination writes, validation, or required publication cannot mark the idea done. Report any persisted changes precisely and preserve incomplete conversion state.
-- **Shared contract:** Make confirmation freshness and full-coverage completion rules authoritative in tracker operations. Herdr reflects the resulting counts and status without its own completion logic.
+- **Shared contract:** Make confirmation freshness and full-coverage completion rules authoritative in tracker operations. Public reads return the resulting counts and status. Optional interfaces do not own completion logic.
+- **Independent execution:** The real conversion playbook works without Herdr, Tern, a graphical interface, or a multiplexer.
 - **Compatibility:** Ordinary /to-spec conversation and initiative inputs retain their existing behavior. Idea-specific gates do not apply to unrelated inputs.
 
 ## Verification
 
-Exercise /to-spec against a real persisted idea. First use incomplete grilling and observe that no destination record changes. Then complete grilling, create or update an initiative, confirm coverage, and observe done status in a fresh read and Herdr filter view.
+Exercise /to-spec against a real persisted idea. First use incomplete grilling and observe that no destination record changes. Then complete grilling, create or update an initiative, confirm coverage, and observe done status and coverage counts through fresh public reads and status-filtered idea listings.
 
 Add deterministic behavior cases for unresolved clarifications, stale confirmations, relation-versus-coverage, unapproved checkboxes, partial coverage, failed publication, and initiative-only completion. Exercise public tracker operations and the real conversion skill rather than source-text assertions.
 
-Confirm that destination content and initiative membership survive an update. Record runtime proof for the changed conversion path.
+Confirm that destination content and initiative membership survive an update. Record runtime proof through the real conversion playbook without an application shell or multiplexer. Read the persisted results in a later session.
 
 ## Scope boundaries
 

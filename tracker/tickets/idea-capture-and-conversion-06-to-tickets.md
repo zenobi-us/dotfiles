@@ -29,6 +29,7 @@ Allow tickets-only conversion without forcing a new initiative. If the user sele
 - **Confirmed coverage:** Reuse the shared concept-to-destination proposal and user confirmation operations. Related records alone and unapproved suggestions do not count.
 - **Tickets-only completion:** Mark the idea done when the persisted ticket destinations have confirmed coverage of every concept. No initiative or implementation completion is required.
 - **Failure integrity:** Partial writes, invalid membership, dependency errors, or required publication failures cannot produce false complete conversion. Report exact persisted changes.
+- **Independent execution:** The real conversion playbook works without Herdr, Tern, a graphical interface, or a multiplexer.
 - **Compatibility:** Ordinary conversation and initiative inputs keep their existing behavior. Do not alter ticket claims or implementation status during conversion.
 
 ## Verification
@@ -37,7 +38,7 @@ Use a real grilled idea for tickets-only conversion. Approve its breakdown, publ
 
 Add behavior cases for the shared pre-write gate, optional parent, mixed destinations, incomplete coverage, dependency cycles, membership consistency, and partial failure. Verify normal tracker discovery and preserve the initiative specification and discussion on membership updates.
 
-Exercise the real /to-tickets interaction and confirm the resulting idea status and canonical links in a later read.
+Exercise the real /to-tickets interaction without an application shell or multiplexer. Confirm the resulting idea status, coverage counts, and canonical links through public reads in a later session.
 
 ## Scope boundaries
 
