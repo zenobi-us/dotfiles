@@ -1,0 +1,58 @@
+{
+  "schemaVersion": "worktree-goal/v2",
+  "run_id": "78bf9ef5-1461-42d7-85ef-6a830e40f3ec",
+  "repository": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+  "initiative_ref": "tracker/initiatives/idea-capture-and-conversion/index.md",
+  "frozen_ticket_refs": [
+    "tracker/tickets/idea-capture-and-conversion-01-capture.md",
+    "tracker/tickets/idea-capture-and-conversion-03-research.md",
+    "tracker/tickets/idea-capture-and-conversion-04-grilling.md",
+    "tracker/tickets/idea-capture-and-conversion-05-to-spec.md",
+    "tracker/tickets/idea-capture-and-conversion-06-to-tickets.md",
+    "tracker/tickets/idea-capture-and-conversion-07-corrections.md"
+  ],
+  "workflow": {
+    "store": "repository",
+    "root": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "ref": "workflows/goal-idea-capture-and-conversion"
+  },
+  "coordinator": {
+    "session_id": "01a2b6f5-8838-7392-b95b-c8cef3df9add",
+    "muxer": "tern",
+    "agent": "omp",
+    "pane_id": "17313013170177"
+  },
+  "event_id": "limits_renewed_0033",
+  "parent_event": "checkpoint_0032",
+  "kind": "limits_renewed",
+  "created_at": "2026-12-28T07:15:25.109Z",
+  "authorization": "User selected renew-total-2000000 and approve-exact-source-recovery. Extend the total without resetting consumption; retain six frozen tickets, 30-dispatch cap, two fix cycles per ticket and execute-through-finish authority.",
+  "previous_token_budget": 1000000,
+  "configured_token_budget": 2000000,
+  "dispatch_limit": 30,
+  "per_ticket_fix_limit": 2,
+  "prior_consumption": {
+    "tokens_used": 1051392,
+    "dispatches_consumed": 9,
+    "fixes_consumed": {}
+  },
+  "new_total_limits": {
+    "configured_token_budget": 2000000,
+    "dispatch_limit": 30,
+    "per_ticket_fix_limit": 2
+  },
+  "remaining_allowances": {
+    "tokens": 948608,
+    "dispatches": 21
+  },
+  "omp_accounting": {
+    "session_id": "01a2b6f5-8838-7392-b95b-c8cef3df9add",
+    "objective": "continue with the worktree goal for idea-capture-and-conversion",
+    "tokens_used": 1051392,
+    "native_token_budget": null,
+    "source": "goal.resume after explicit renewal approval; same goal and accounting retained"
+  },
+  "outstanding_dispatches": [],
+  "active_agents": [],
+  "next_action": "Approved exact-source initiative-conversion recovery after fresh inspection and coordination."
+}
