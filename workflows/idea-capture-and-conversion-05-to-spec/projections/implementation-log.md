@@ -20,3 +20,18 @@ The real conversion reused preserved genuine grilling. It did not fabricate an i
 Five local dual-axis attempts remain in evidence. The current attempt passes both axes. These local reviews are not independent worktree review verdicts.
 
 Unresolved: the required records caller failure. No unrelated migration repair or baseline exception is authorized. The phase remains blocked, and the source is committed and preserved.
+
+
+## start-0003 verification recovery
+
+Result: workflows/idea-capture-and-conversion-05-to-spec/events/start-result-0a315268-1b1b-467b-85e1-07d959877297.yaml. Authorization: workflows/idea-capture-and-conversion-05-to-spec/artifacts/snapshots/start-0003-authorization.json.
+
+Source remains 4a69f862e628a0185bec420be1d1619d237adbb6, tree 73a65cbf2b774b7c72bf223c5f52c8d6ea132445. No source edit or new source commit occurred. The original 19-file feature scope remains unchanged.
+
+The recovery retains 126 passing tests across nine files, the CLI build, contract checks, and four final-source public checks. It validates all 355 inventoried evidence files, both local review envelopes, their model/acknowledgement/shutdown bindings, and genuine persisted coverage. The archive equals the sealed holding copy across 118 members and modes.
+
+The original caller failure remains failed at 41 passes and one failure. Parent prior-code execution establishes the identical failure as pre-existing. The scoped typecheck remains failed with three unchanged transitive diagnostics. Neither limitation appears among successful checks. Earlier blocked status and malformed baseline history remain unchanged.
+
+Current-source domain validation accepts five retained reports. No feature acceptance proof remains missing. This implementation result is completed under explicit recovery approval, not an all-green claim or formal review verdict.
+
+Verification: workflows/idea-capture-and-conversion-05-to-spec/artifacts/evidence/start-0003/verification-recovery-01.json. Draft: workflows/idea-capture-and-conversion-05-to-spec/artifacts/snapshots/pr-draft-start-result-0a315268-1b1b-467b-85e1-07d959877297.md. The parent owns independent validation, shutdown, and a distinct formal review. No product integration, product-origin push, ticket completion, or goal mutation occurred.

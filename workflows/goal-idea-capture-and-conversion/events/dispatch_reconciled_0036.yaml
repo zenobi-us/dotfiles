@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "worktree-goal/v2",
+  "run_id": "78bf9ef5-1461-42d7-85ef-6a830e40f3ec",
+  "repository": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+  "initiative_ref": "tracker/initiatives/idea-capture-and-conversion/index.md",
+  "frozen_ticket_refs": [
+    "tracker/tickets/idea-capture-and-conversion-01-capture.md",
+    "tracker/tickets/idea-capture-and-conversion-03-research.md",
+    "tracker/tickets/idea-capture-and-conversion-04-grilling.md",
+    "tracker/tickets/idea-capture-and-conversion-05-to-spec.md",
+    "tracker/tickets/idea-capture-and-conversion-06-to-tickets.md",
+    "tracker/tickets/idea-capture-and-conversion-07-corrections.md"
+  ],
+  "workflow": {
+    "store": "repository",
+    "root": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "ref": "workflows/goal-idea-capture-and-conversion"
+  },
+  "coordinator": {
+    "session_id": "01a2b6f5-8838-7392-b95b-c8cef3df9add",
+    "muxer": "tern",
+    "agent": "omp",
+    "pane_id": "17313013170177"
+  },
+  "event_id": "dispatch_reconciled_0036",
+  "parent_event": "dispatch_observed_0035",
+  "kind": "dispatch_reconciled",
+  "created_at": "2026-12-28T07:36:01.489Z",
+  "ticket_ref": "tracker/tickets/idea-capture-and-conversion-05-to-spec.md",
+  "phase": "start",
+  "attempt": 2,
+  "dispatch_ref": "workflows/goal-idea-capture-and-conversion/events/dispatch_reserved_0034.yaml",
+  "worker_run_id": "0a315268-1b1b-467b-85e1-07d959877297",
+  "domain_status": "completed",
+  "result_ref": "workflows/idea-capture-and-conversion-05-to-spec/events/start-result-0a315268-1b1b-467b-85e1-07d959877297.yaml",
+  "complete_receipt_ref": "workflows/idea-capture-and-conversion-05-to-spec/events/start-complete-0004.yaml",
+  "source_commit": "4a69f862e628a0185bec420be1d1619d237adbb6",
+  "source_tree": "73a65cbf2b774b7c72bf223c5f52c8d6ea132445",
+  "worker_shutdown": "confirmed",
+  "acknowledged": true,
+  "dispatches_consumed": 10,
+  "remaining_dispatches": 20,
+  "configured_token_budget": 2000000,
+  "fixes_consumed": {},
+  "outstanding_dispatches": [],
+  "baseline_limitations": [
+    "Observed pre-existing legacy migration caller failure remains nonpassing.",
+    "Unchanged transitive worktree type diagnostics remain nonpassing."
+  ],
+  "next_action": "Fresh independent review of exact implemented source, with explicit baseline and archived-fixture provenance. Implementation-local PASS is not merge authority."
+}

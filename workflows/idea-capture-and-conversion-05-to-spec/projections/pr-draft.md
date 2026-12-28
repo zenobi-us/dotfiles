@@ -1,18 +1,34 @@
+---
+schemaVersion: worktree-pr-draft/v1
+workflow_id: idea-capture-and-conversion-05-to-spec
+receipt_id: start-result-0a315268-1b1b-467b-85e1-07d959877297
+source_commit: 4a69f862e628a0185bec420be1d1619d237adbb6
+source_tree: 73a65cbf2b774b7c72bf223c5f52c8d6ea132445
+---
+
 # Convert an idea into an initiative
 
-## Ticket and problem
+## Ticket and outcome
 
 Ticket: tracker/tickets/idea-capture-and-conversion-05-to-spec.md. Initiative: tracker/initiatives/idea-capture-and-conversion/index.md.
 
-Ideas need explicit conversion into planned work. Related links, old confirmations, and manual checkboxes must not imply coverage.
+Implementation verification is complete on the unchanged source. This recovery creates no source commit. The caller file and scoped typecheck remain nonpassing baseline limitations.
 
-## Implementation
+## Problem and implementation
 
-The tracker owns current-meaning coverage for initiatives and tickets. Conversion requires completed grilling and resolved clarifications for every concept. The to-spec playbook accepts canonical ideas and preserves ordinary inputs. Destination writes preserve specification content, discussion, and children. Candidate membership and dependencies validate before persistence. Coverage requires a saved proposal, a genuine user answer, current destination proof, and actual publication.
+Ideas need explicit conversion into planned work. Related links, stale confirmations, and manual checkboxes cannot establish coverage.
+
+The tracker owns coverage for initiatives and tickets. Every current concept requires completed grilling and resolved clarifications before destination writes. Saved proposals, genuine coverage answers, current destination proof, and actual publication govern completion.
+
+The to-spec playbook accepts canonical ideas and preserves ordinary inputs. Normal destination operations preserve unrelated specification content, discussion, and children. The change adds no to-tickets converter, application dependency, or execution workflow.
 
 ## Source
 
-Branch: feature/idea-capture-and-conversion-05-to-spec. Base: master. Commit: 4a69f862e628a0185bec420be1d1619d237adbb6. Tree: 73a65cbf2b774b7c72bf223c5f52c8d6ea132445.
+Branch: feature/idea-capture-and-conversion-05-to-spec. Base: master.
+
+Commit: 4a69f862e628a0185bec420be1d1619d237adbb6. Tree: 73a65cbf2b774b7c72bf223c5f52c8d6ea132445.
+
+The source worktree is clean. Its 19 changed files match the final source binding. It shares the publication checkout's real Git common directory.
 
 ## Changed files
 
@@ -38,30 +54,49 @@ Branch: feature/idea-capture-and-conversion-05-to-spec. Base: master. Commit: 4a
 
 ## Validation
 
-- 126 tests passed in nine focused files, including all six inherited anchors and new coverage/dependency cases. Each file ran unfiltered.
-- The unfiltered records caller file has 41 passes and one failure: legacy ticket stamping preserves fields and initiative spec consolidation is separate.
-- The actual records CLI module build and both owner contract manifests pass.
-- The scoped typecheck reports three diagnostics in unchanged worktree/scripts/preintegration.ts. It is not green.
-- The real isolated conversion retained genuine coverage approval, preserved discussion and a child, and returned done with 2/2 coverage. Fresh final-source public reads and done-filtered lists passed without muxer environment variables. Fixture publication is local-only.
+The following successful checks are retained exact-source executions, not new test runs:
+
+- **Feature tests:** 126 passes across nine unfiltered files. Coverage cases include both destination kinds, stale proof, unresolved clarifications, unapproved checkboxes, partial coverage, and failed publication.
+- **CLI and contracts:** The actual records CLI build, both skill manifests, and the coverage contract resolution pass.
+- **Public readback:** Fresh read, coverage status, done-filtered listing, and membership discovery pass. Both concepts remain covered. The idea is done at 2/2.
+- **Actual conversion:** Genuine coverage approval applies to both persisted mappings. Named-section updates preserve discussion and an existing child. Fixture publication is local-only.
+
+This recovery validates all 355 inventoried evidence files, the source binding, and 50 referenced artifact bindings. The 118 archived fixture members match the holding copy, including modes. Saved consent, grilling confirmations, and destination hashes match the archived bytes.
+
+The delivery owner validates both retained review envelopes. The current source validator accepts the Standards, Spec, baseline-recovery, pressure, and real-conversion domain reports. No live probe targets the closed reviewers.
+
+## Nonpassing baseline limitations
+
+The unfiltered records caller file remains at 41 passes and one failure. The parent observed the identical canonical-identity failure on unchanged prior product code. This recovery neither repairs the unrelated legacy migration fixture nor reruns its 95-second file.
+
+The scoped typecheck remains failed with three diagnostics in unchanged worktree/scripts/preintegration.ts. The passing CLI build does not establish a green typecheck.
+
+The original malformed baseline envelope and premature acknowledgement remain disclosed. A later valid baseline-recovery report is separate evidence. No RED-first chronology is claimed.
 
 ## Review history
 
-Implementation-local Standards and Spec both pass on the final source. Earlier local findings were fixed and independently re-reviewed. See artifacts/evidence/start-0001/local-review-aggregate-05.md. No independent worktree review has run. Latest formal reviewer verdict: none.
+Attempt 01 found candidate prevalidation, operation identity, and canonical failure references. Attempt 02 found shared-store alias publication paths. Attempt 03 found failure-operation identity. Attempt 04 found candidate dependency validation. Their source bindings are historical.
 
-## Remaining blocker
+Attempt 05 passes Standards and Spec on the exact final source. Report, model, acknowledgement, and shutdown bindings remain valid. These are implementation-local reviews, not formal worktree verdicts. Latest formal reviewer verdict: none.
 
-The required unfiltered records caller check remains failed. No unrelated migration repair or baseline waiver is authorized. The implementation phase is blocked rather than completed. See artifacts/evidence/start-0001/final-records.test-15.log and the final verification limitations.
+The prior implementation result remains blocked in history. Parent start-complete-0002 records that outcome. This recovery uses explicit start-0003 authorization and the later observed prior-code failure. It does not rewrite the prior result.
 
-## Merge and publication
+## Remaining requirements and publication
 
-No product-origin push, merge, ticket completion, or source removal occurred. The source and live fixture remain preserved. The dispatcher owns the next workflow decision.
+No feature acceptance proof remains missing. The parent must independently validate this result, confirm worker shutdown, and launch a distinct formal review. Incomplete overlapping tracker/schema/resolver/bundle histories require a fresh parent assessment before review or integration.
 
-## Evidence
+No product-origin push, integration, ticket completion, source removal, or goal mutation occurred. The genuine fixture survives in its sealed holding copy and immutable archive. Historical command paths precede that relocation.
 
-- events/start-0001.yaml
-- events/start-result-49f5433b-026c-4e7f-87ce-b643faa3d142.yaml
-- artifacts/evidence/start-0001/final-check-results-15.json
-- artifacts/evidence/start-0001/final-source-binding-15.json
-- artifacts/evidence/start-0001/candidate-real-report-01.json
-- artifacts/evidence/start-0001/candidate-pressure-report-01.json
-- artifacts/evidence/start-0001/baseline-recovery-report-03.json
+## Canonical evidence
+
+- **Current result:** workflows/idea-capture-and-conversion-05-to-spec/events/start-result-0a315268-1b1b-467b-85e1-07d959877297.yaml
+- **Recovery verification:** workflows/idea-capture-and-conversion-05-to-spec/artifacts/evidence/start-0003/verification-recovery-01.json
+- **Prior result:** workflows/idea-capture-and-conversion-05-to-spec/events/start-result-49f5433b-026c-4e7f-87ce-b643faa3d142.yaml
+- **Authorization:** workflows/idea-capture-and-conversion-05-to-spec/artifacts/snapshots/start-0003-authorization.json
+- **Observed baseline:** workflows/idea-capture-and-conversion-05-to-spec/artifacts/snapshots/parent-blocked-verification-0002.json
+- **Final checks:** workflows/idea-capture-and-conversion-05-to-spec/artifacts/evidence/start-0001/final-check-results-15.json
+- **Final binding:** workflows/idea-capture-and-conversion-05-to-spec/artifacts/evidence/start-0001/final-source-binding-15.json
+- **Local reviews:** workflows/idea-capture-and-conversion-05-to-spec/artifacts/evidence/start-0001/local-review-aggregate-05.md
+- **Skill acceptance history:** workflows/idea-capture-and-conversion-05-to-spec/artifacts/evidence/start-0001/skill-acceptance-15.json
+- **Real conversion:** workflows/idea-capture-and-conversion-05-to-spec/artifacts/evidence/start-0001/candidate-real-report-01.json
+- **Preserved fixture:** workflows/idea-capture-and-conversion-05-to-spec/artifacts/snapshots/parent-real-fixture-0002.tar
