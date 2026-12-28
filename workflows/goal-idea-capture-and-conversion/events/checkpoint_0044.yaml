@@ -1,0 +1,65 @@
+{
+  "schemaVersion": "worktree-goal/v2",
+  "run_id": "78bf9ef5-1461-42d7-85ef-6a830e40f3ec",
+  "repository": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+  "initiative_ref": "tracker/initiatives/idea-capture-and-conversion/index.md",
+  "frozen_ticket_refs": [
+    "tracker/tickets/idea-capture-and-conversion-01-capture.md",
+    "tracker/tickets/idea-capture-and-conversion-03-research.md",
+    "tracker/tickets/idea-capture-and-conversion-04-grilling.md",
+    "tracker/tickets/idea-capture-and-conversion-05-to-spec.md",
+    "tracker/tickets/idea-capture-and-conversion-06-to-tickets.md",
+    "tracker/tickets/idea-capture-and-conversion-07-corrections.md"
+  ],
+  "workflow": {
+    "store": "repository",
+    "root": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "ref": "workflows/goal-idea-capture-and-conversion"
+  },
+  "coordinator": {
+    "session_id": "01a2b6f5-8838-7392-b95b-c8cef3df9add",
+    "muxer": "tern",
+    "agent": "omp",
+    "pane_id": "17313013170177"
+  },
+  "event_id": "checkpoint_0044",
+  "parent_event": "dispatch_reserved_0043",
+  "kind": "checkpoint",
+  "created_at": "2026-12-28T08:37:44.883Z",
+  "reason": "Ticket06 prepublication launch validation failed; no event or worker exists. Exact own prepared source retained, inspector requires recovery approval.",
+  "ticket_ref": "tracker/tickets/idea-capture-and-conversion-06-to-tickets.md",
+  "phase": "start",
+  "attempt": 1,
+  "source_commit": "5a002c954d08856560809931f4b2e4c69a6d4a31",
+  "source_tree": "97c849abddf3636e0d1ea3cd0f4ec955106bd626",
+  "source_path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets",
+  "dispatches_consumed": 13,
+  "remaining_dispatches": 17,
+  "configured_token_budget": 2000000,
+  "fixes_consumed": {},
+  "active_agents": [],
+  "outstanding_dispatches": [
+    "workflows/goal-idea-capture-and-conversion/events/dispatch_reserved_0043.yaml"
+  ],
+  "outstanding_dispatch_status": "Known failed before start publication/allocation, preserved pending scoped recovery; not a live worker.",
+  "failure_ref": "workflows/idea-capture-and-conversion-06-to-tickets/artifacts/snapshots/start-0001-prepublication-failure.json",
+  "latest_valid_ticket_receipts": {
+    "idea-capture-and-conversion-05-to-spec": "workflows/idea-capture-and-conversion-05-to-spec/events/finish-complete-0010.yaml"
+  },
+  "required_approval": {
+    "ticket_ref": "tracker/tickets/idea-capture-and-conversion-06-to-tickets.md",
+    "source": {
+      "worktree": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets",
+      "branch": "feature/idea-capture-and-conversion-06-to-tickets",
+      "base_branch": "master",
+      "commit": "5a002c954d08856560809931f4b2e4c69a6d4a31",
+      "tree": "97c849abddf3636e0d1ea3cd0f4ec955106bd626"
+    },
+    "operations": [
+      "preserve and continue exact clean caller-prepared source",
+      "retain claim and failed policy",
+      "fresh authorized implementation worker and consumed new dispatch",
+      "no resets, new source, source edits or data loss"
+    ]
+  }
+}
