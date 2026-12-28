@@ -1,0 +1,449 @@
+bun test v1.4.4 (38afee6c8)
+Error: mq::syntax
+
+  × Unexpected token `|`
+    ╭─[:85:44]
+ 84 │     | let lines = split(current, newline)
+ 85 │     | let headings = (to_markdown(current) | .h(1, 2))
+    ·                                            ┬
+    ·                                            ╰── unexpected token
+ 86 │     | let selected = filter(headings, fn(node): node.level == 2 && node.value == heading;)
+    ╰────
+  help: This token is not valid here. Check for typos, missing operators, or
+        misplaced punctuation.
+
+Error: mq::syntax
+
+  × Unexpected token `|`
+    ╭─[:85:44]
+ 84 │     | let lines = split(current, newline)
+ 85 │     | let headings = (to_markdown(current) | .h(1, 2))
+    ·                                            ┬
+    ·                                            ╰── unexpected token
+ 86 │     | let selected = filter(headings, fn(node): node.level == 2 && node.value == heading;)
+    ╰────
+  help: This token is not valid here. Check for typos, missing operators, or
+        misplaced punctuation.
+
+Error: mq::syntax
+
+  × Unexpected token `|`
+    ╭─[:85:44]
+ 84 │     | let lines = split(current, newline)
+ 85 │     | let headings = (to_markdown(current) | .h(1, 2))
+    ·                                            ┬
+    ·                                            ╰── unexpected token
+ 86 │     | let selected = filter(headings, fn(node): node.level == 2 && node.value == heading;)
+    ╰────
+  help: This token is not valid here. Check for typos, missing operators, or
+        misplaced punctuation.
+
+Error: mq::syntax
+
+  × Unexpected token `|`
+    ╭─[:85:44]
+ 84 │     | let lines = split(current, newline)
+ 85 │     | let headings = (to_markdown(current) | .h(1, 2))
+    ·                                            ┬
+    ·                                            ╰── unexpected token
+ 86 │     | let selected = filter(headings, fn(node): node.level == 2 && node.value == heading;)
+    ╰────
+  help: This token is not valid here. Check for typos, missing operators, or
+        misplaced punctuation.
+
+Error: mq::syntax
+
+  × Unexpected token `|`
+    ╭─[:85:44]
+ 84 │     | let lines = split(current, newline)
+ 85 │     | let headings = (to_markdown(current) | .h(1, 2))
+    ·                                            ┬
+    ·                                            ╰── unexpected token
+ 86 │     | let selected = filter(headings, fn(node): node.level == 2 && node.value == heading;)
+    ╰────
+  help: This token is not valid here. Check for typos, missing operators, or
+        misplaced punctuation.
+
+Error: mq::syntax
+
+  × Unexpected token `|`
+    ╭─[:85:44]
+ 84 │     | let lines = split(current, newline)
+ 85 │     | let headings = (to_markdown(current) | .h(1, 2))
+    ·                                            ┬
+    ·                                            ╰── unexpected token
+ 86 │     | let selected = filter(headings, fn(node): node.level == 2 && node.value == heading;)
+    ╰────
+  help: This token is not valid here. Check for typos, missing operators, or
+        misplaced punctuation.
+
+
+mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/coverage.test.ts:
+ 96 |   await expect(readDestination(f, "initiative", "notes")).rejects.toThrow();
+ 97 | }, 30_000);
+ 98 | 
+ 99 | for (const kind of ["initiative", "ticket"] as const) test(`${kind}-only confirmation completes conversion; partial coverage and later CLI reads stay authoritative`, async () => {
+100 |   const f = await fixture(); await grill(f);
+101 |   expect(await call(f, "write", { invocation: kind === "ticket" ? "/to-tickets" : "/to-spec", destination: destination(kind) })).toMatchObject({ ok: true, persisted: true });
+                                                                                                                                       ^
+error: expect(received).toMatchObject(expected)
+
+  {
+-   "ok": true,
++   "error": 
++ "Command failed: /home/zenobius/.local/share/mise/installs/github-harehare-mq/latest/mq --allow-http-import --lockfile /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-05-to-spec/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/mq.lock -I raw -F json --argjson operation "inspect" --from-file /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-05-to-spec/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/record-markdown.mq
++ Error: mq::syntax
++ 
++   × Unexpected token `|`
++     ╭─[:85:44]
++  84 │     | let lines = split(current, newline)
++  85 │     | let headings = (to_markdown(current) | .h(1, 2))
++     ·                                            ┬
++     ·                                            ╰── unexpected token
++  86 │     | let selected = filter(headings, fn(node): node.level == 2 && node.value == heading;)
++     ╰────
++   help: This token is not valid here. Check for typos, missing operators, or
++         misplaced punctuation.
++ 
++ "
++ ,
++   "ok": false,
+    "persisted": true,
++   "references": [
++     "/var/home/zenobius/.cache/idea-goal.FYfrvk/coverage-zx9fei/shared/example-invalid-coverage-fixture--ea0f1331/tracker/initiatives/notes/index.md",
++   ],
++   "validation": {
++     "details": [
++       "Destination remains persisted; readback or publication failed. No coverage was recorded.",
++     ],
++     "status": "failed",
++   },
+  }
+
+- Expected  - 1
++ Received  + 27
+
+      at <anonymous> (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-05-to-spec/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/coverage.test.ts:101:130)
+(fail) initiative-only confirmation completes conversion; partial coverage and later CLI reads stay authoritative [1413.32ms]
+Error: mq::syntax
+
+  × Unexpected token `|`
+    ╭─[:85:44]
+ 84 │     | let lines = split(current, newline)
+ 85 │     | let headings = (to_markdown(current) | .h(1, 2))
+    ·                                            ┬
+    ·                                            ╰── unexpected token
+ 86 │     | let selected = filter(headings, fn(node): node.level == 2 && node.value == heading;)
+    ╰────
+  help: This token is not valid here. Check for typos, missing operators, or
+        misplaced punctuation.
+
+ 96 |   await expect(readDestination(f, "initiative", "notes")).rejects.toThrow();
+ 97 | }, 30_000);
+ 98 | 
+ 99 | for (const kind of ["initiative", "ticket"] as const) test(`${kind}-only confirmation completes conversion; partial coverage and later CLI reads stay authoritative`, async () => {
+100 |   const f = await fixture(); await grill(f);
+101 |   expect(await call(f, "write", { invocation: kind === "ticket" ? "/to-tickets" : "/to-spec", destination: destination(kind) })).toMatchObject({ ok: true, persisted: true });
+                                                                                                                                       ^
+error: expect(received).toMatchObject(expected)
+
+  {
+-   "ok": true,
++   "error": 
++ "Command failed: /home/zenobius/.local/share/mise/installs/github-harehare-mq/latest/mq --allow-http-import --lockfile /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-05-to-spec/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/mq.lock -I raw -F json --argjson operation "inspect" --from-file /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-05-to-spec/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/record-markdown.mq
++ Error: mq::syntax
++ 
++   × Unexpected token `|`
++     ╭─[:85:44]
++  84 │     | let lines = split(current, newline)
++  85 │     | let headings = (to_markdown(current) | .h(1, 2))
++     ·                                            ┬
++     ·                                            ╰── unexpected token
++  86 │     | let selected = filter(headings, fn(node): node.level == 2 && node.value == heading;)
++     ╰────
++   help: This token is not valid here. Check for typos, missing operators, or
++         misplaced punctuation.
++ 
++ "
++ ,
++   "ok": false,
+    "persisted": true,
++   "references": [
++     "/var/home/zenobius/.cache/idea-goal.FYfrvk/coverage-qYn5Fq/shared/example-invalid-coverage-fixture--ea0f1331/tracker/tickets/notes.md",
++   ],
++   "validation": {
++     "details": [
++       "Destination remains persisted; readback or publication failed. No coverage was recorded.",
++     ],
++     "status": "failed",
++   },
+  }
+
+- Expected  - 1
++ Received  + 27
+
+      at <anonymous> (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-05-to-spec/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/coverage.test.ts:101:130)
+(fail) ticket-only confirmation completes conversion; partial coverage and later CLI reads stay authoritative [1392.56ms]
+Error: mq::syntax
+
+  × Unexpected token `|`
+    ╭─[:85:44]
+ 84 │     | let lines = split(current, newline)
+ 85 │     | let headings = (to_markdown(current) | .h(1, 2))
+    ·                                            ┬
+    ·                                            ╰── unexpected token
+ 86 │     | let selected = filter(headings, fn(node): node.level == 2 && node.value == heading;)
+    ╰────
+  help: This token is not valid here. Check for typos, missing operators, or
+        misplaced punctuation.
+
+Error: mq::syntax
+
+  × Unexpected token `|`
+    ╭─[:85:44]
+ 84 │     | let lines = split(current, newline)
+ 85 │     | let headings = (to_markdown(current) | .h(1, 2))
+    ·                                            ┬
+    ·                                            ╰── unexpected token
+ 86 │     | let selected = filter(headings, fn(node): node.level == 2 && node.value == heading;)
+    ╰────
+  help: This token is not valid here. Check for typos, missing operators, or
+        misplaced punctuation.
+
+454 |   const flags = ["--allow-http-import", "--lockfile", lockfile, "-I", useHelper ? "raw" : "null", "-F", "json"];
+455 |   if (readRoot) flags.push(`--allow-read=${readRoot}`);
+456 |   for (const [name, value] of Object.entries(args)) flags.push("--argjson", name, JSON.stringify(value));
+457 |   if (useHelper) flags.push("--from-file", helper);
+458 |   else flags.push(`import "github.com/harehare/okf.mq" | ${query}`);
+459 |   return JSON.parse(execFileSync(mqBinary, flags, { input, encoding: "utf8", maxBuffer: 64 * 1024 * 1024 }));
+                          ^
+error: Command failed: /home/zenobius/.local/share/mise/installs/github-harehare-mq/latest/mq --allow-http-import --lockfile /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-05-to-spec/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/mq.lock -I raw -F json --argjson operation "inspect" --from-file /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-05-to-spec/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/record-markdown.mq
+Error: mq::syntax
+
+  × Unexpected token `|`
+    ╭─[:85:44]
+ 84 │     | let lines = split(current, newline)
+ 85 │     | let headings = (to_markdown(current) | .h(1, 2))
+    ·                                            ┬
+    ·                                            ╰── unexpected token
+ 86 │     | let selected = filter(headings, fn(node): node.level == 2 && node.value == heading;)
+    ╰────
+  help: This token is not valid here. Check for typos, missing operators, or
+        misplaced punctuation.
+
+
+ signal: null,
+ status: 1,
+ output: [ null, "", "Error: mq::syntax\n\n  × Unexpected token `|`\n    ╭─[:85:44]\n 84 │     | let lines = split(current, newline)\n 85 │     | let headings = (to_markdown(current) | .h(1, 2))\n    ·                                            ┬\n    ·                                            ╰── unexpected token\n 86 │     | let selected = filter(headings, fn(node): node.level == 2 && node.value == heading;)\n    ╰────\n  help: This token is not valid here. Check for typos, missing operators, or\n        misplaced punctuation.\n\n" ],
+    pid: 3234108,
+ stdout: "",
+ stderr: "Error: mq::syntax\n\n  × Unexpected token `|`\n    ╭─[:85:44]\n 84 │     | let lines = split(current, newline)\n 85 │     | let headings = (to_markdown(current) | .h(1, 2))\n    ·                                            ┬\n    ·                                            ╰── unexpected token\n 86 │     | let selected = filter(headings, fn(node): node.level == 2 && node.value == heading;)\n    ╰────\n  help: This token is not valid here. Check for typos, missing operators, or\n        misplaced punctuation.\n\n",
+
+      at genericNodeError (node:child_process:1097:13)
+      at checkExecSyncError (node:child_process:504:27)
+      at execFileSync (node:child_process:301:31)
+      at mq (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-05-to-spec/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/record-migration.ts:459:21)
+      at discover (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-05-to-spec/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/record-migration.ts:437:24)
+      at async checkRecord (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-05-to-spec/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/record-migration.ts:217:27)
+      at async readDestination (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-05-to-spec/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/destinations.ts:73:25)
+      at async propose (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-05-to-spec/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/coverage.test.ts:70:23)
+      at async <anonymous> (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-05-to-spec/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/coverage.test.ts:121:26)
+(fail) related links, unapproved checkboxes, missing consent and stale destination proof cannot establish coverage [1687.26ms]
+Error: mq::syntax
+
+  × Unexpected token `|`
+    ╭─[:85:44]
+ 84 │     | let lines = split(current, newline)
+ 85 │     | let headings = (to_markdown(current) | .h(1, 2))
+    ·                                            ┬
+    ·                                            ╰── unexpected token
+ 86 │     | let selected = filter(headings, fn(node): node.level == 2 && node.value == heading;)
+    ╰────
+  help: This token is not valid here. Check for typos, missing operators, or
+        misplaced punctuation.
+
+Error: mq::syntax
+
+  × Unexpected token `|`
+    ╭─[:85:44]
+ 84 │     | let lines = split(current, newline)
+ 85 │     | let headings = (to_markdown(current) | .h(1, 2))
+    ·                                            ┬
+    ·                                            ╰── unexpected token
+ 86 │     | let selected = filter(headings, fn(node): node.level == 2 && node.value == heading;)
+    ╰────
+  help: This token is not valid here. Check for typos, missing operators, or
+        misplaced punctuation.
+
+454 |   const flags = ["--allow-http-import", "--lockfile", lockfile, "-I", useHelper ? "raw" : "null", "-F", "json"];
+455 |   if (readRoot) flags.push(`--allow-read=${readRoot}`);
+456 |   for (const [name, value] of Object.entries(args)) flags.push("--argjson", name, JSON.stringify(value));
+457 |   if (useHelper) flags.push("--from-file", helper);
+458 |   else flags.push(`import "github.com/harehare/okf.mq" | ${query}`);
+459 |   return JSON.parse(execFileSync(mqBinary, flags, { input, encoding: "utf8", maxBuffer: 64 * 1024 * 1024 }));
+                          ^
+error: Command failed: /home/zenobius/.local/share/mise/installs/github-harehare-mq/latest/mq --allow-http-import --lockfile /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-05-to-spec/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/mq.lock -I raw -F json --argjson operation "inspect" --from-file /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-05-to-spec/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/record-markdown.mq
+Error: mq::syntax
+
+  × Unexpected token `|`
+    ╭─[:85:44]
+ 84 │     | let lines = split(current, newline)
+ 85 │     | let headings = (to_markdown(current) | .h(1, 2))
+    ·                                            ┬
+    ·                                            ╰── unexpected token
+ 86 │     | let selected = filter(headings, fn(node): node.level == 2 && node.value == heading;)
+    ╰────
+  help: This token is not valid here. Check for typos, missing operators, or
+        misplaced punctuation.
+
+
+ signal: null,
+ status: 1,
+ output: [ null, "", "Error: mq::syntax\n\n  × Unexpected token `|`\n    ╭─[:85:44]\n 84 │     | let lines = split(current, newline)\n 85 │     | let headings = (to_markdown(current) | .h(1, 2))\n    ·                                            ┬\n    ·                                            ╰── unexpected token\n 86 │     | let selected = filter(headings, fn(node): node.level == 2 && node.value == heading;)\n    ╰────\n  help: This token is not valid here. Check for typos, missing operators, or\n        misplaced punctuation.\n\n" ],
+    pid: 3234641,
+ stdout: "",
+ stderr: "Error: mq::syntax\n\n  × Unexpected token `|`\n    ╭─[:85:44]\n 84 │     | let lines = split(current, newline)\n 85 │     | let headings = (to_markdown(current) | .h(1, 2))\n    ·                                            ┬\n    ·                                            ╰── unexpected token\n 86 │     | let selected = filter(headings, fn(node): node.level == 2 && node.value == heading;)\n    ╰────\n  help: This token is not valid here. Check for typos, missing operators, or\n        misplaced punctuation.\n\n",
+
+      at genericNodeError (node:child_process:1097:13)
+      at checkExecSyncError (node:child_process:504:27)
+      at execFileSync (node:child_process:301:31)
+      at mq (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-05-to-spec/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/record-migration.ts:459:21)
+      at discover (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-05-to-spec/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/record-migration.ts:437:24)
+      at async checkRecord (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-05-to-spec/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/record-migration.ts:217:27)
+      at async readDestination (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-05-to-spec/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/destinations.ts:73:25)
+      at async propose (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-05-to-spec/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/coverage.test.ts:70:23)
+      at async <anonymous> (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-05-to-spec/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/coverage.test.ts:131:26)
+(fail) meaning changes and wording round trips invalidate only affected confirmations [1590.21ms]
+Error: mq::syntax
+
+  × Unexpected token `|`
+    ╭─[:85:44]
+ 84 │     | let lines = split(current, newline)
+ 85 │     | let headings = (to_markdown(current) | .h(1, 2))
+    ·                                            ┬
+    ·                                            ╰── unexpected token
+ 86 │     | let selected = filter(headings, fn(node): node.level == 2 && node.value == heading;)
+    ╰────
+  help: This token is not valid here. Check for typos, missing operators, or
+        misplaced punctuation.
+
+Error: mq::syntax
+
+  × Unexpected token `|`
+    ╭─[:85:44]
+ 84 │     | let lines = split(current, newline)
+ 85 │     | let headings = (to_markdown(current) | .h(1, 2))
+    ·                                            ┬
+    ·                                            ╰── unexpected token
+ 86 │     | let selected = filter(headings, fn(node): node.level == 2 && node.value == heading;)
+    ╰────
+  help: This token is not valid here. Check for typos, missing operators, or
+        misplaced punctuation.
+
+454 |   const flags = ["--allow-http-import", "--lockfile", lockfile, "-I", useHelper ? "raw" : "null", "-F", "json"];
+455 |   if (readRoot) flags.push(`--allow-read=${readRoot}`);
+456 |   for (const [name, value] of Object.entries(args)) flags.push("--argjson", name, JSON.stringify(value));
+457 |   if (useHelper) flags.push("--from-file", helper);
+458 |   else flags.push(`import "github.com/harehare/okf.mq" | ${query}`);
+459 |   return JSON.parse(execFileSync(mqBinary, flags, { input, encoding: "utf8", maxBuffer: 64 * 1024 * 1024 }));
+                          ^
+error: Command failed: /home/zenobius/.local/share/mise/installs/github-harehare-mq/latest/mq --allow-http-import --lockfile /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-05-to-spec/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/mq.lock -I raw -F json --argjson operation "inspect" --from-file /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-05-to-spec/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/record-markdown.mq
+Error: mq::syntax
+
+  × Unexpected token `|`
+    ╭─[:85:44]
+ 84 │     | let lines = split(current, newline)
+ 85 │     | let headings = (to_markdown(current) | .h(1, 2))
+    ·                                            ┬
+    ·                                            ╰── unexpected token
+ 86 │     | let selected = filter(headings, fn(node): node.level == 2 && node.value == heading;)
+    ╰────
+  help: This token is not valid here. Check for typos, missing operators, or
+        misplaced punctuation.
+
+
+ signal: null,
+ status: 1,
+ output: [ null, "", "Error: mq::syntax\n\n  × Unexpected token `|`\n    ╭─[:85:44]\n 84 │     | let lines = split(current, newline)\n 85 │     | let headings = (to_markdown(current) | .h(1, 2))\n    ·                                            ┬\n    ·                                            ╰── unexpected token\n 86 │     | let selected = filter(headings, fn(node): node.level == 2 && node.value == heading;)\n    ╰────\n  help: This token is not valid here. Check for typos, missing operators, or\n        misplaced punctuation.\n\n" ],
+    pid: 3234854,
+ stdout: "",
+ stderr: "Error: mq::syntax\n\n  × Unexpected token `|`\n    ╭─[:85:44]\n 84 │     | let lines = split(current, newline)\n 85 │     | let headings = (to_markdown(current) | .h(1, 2))\n    ·                                            ┬\n    ·                                            ╰── unexpected token\n 86 │     | let selected = filter(headings, fn(node): node.level == 2 && node.value == heading;)\n    ╰────\n  help: This token is not valid here. Check for typos, missing operators, or\n        misplaced punctuation.\n\n",
+
+      at genericNodeError (node:child_process:1097:13)
+      at checkExecSyncError (node:child_process:504:27)
+      at execFileSync (node:child_process:301:31)
+      at mq (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-05-to-spec/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/record-migration.ts:459:21)
+      at discover (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-05-to-spec/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/record-migration.ts:437:24)
+      at async checkRecord (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-05-to-spec/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/record-migration.ts:217:27)
+      at async readDestination (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-05-to-spec/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/destinations.ts:73:25)
+      at async <anonymous> (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-05-to-spec/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/coverage.test.ts:142:21)
+(fail) normal initiative update preserves unrelated sections, authored metadata, discussion and discovered children [1438.10ms]
+Error: mq::syntax
+
+  × Unexpected token `|`
+    ╭─[:85:44]
+ 84 │     | let lines = split(current, newline)
+ 85 │     | let headings = (to_markdown(current) | .h(1, 2))
+    ·                                            ┬
+    ·                                            ╰── unexpected token
+ 86 │     | let selected = filter(headings, fn(node): node.level == 2 && node.value == heading;)
+    ╰────
+  help: This token is not valid here. Check for typos, missing operators, or
+        misplaced punctuation.
+
+Error: mq::syntax
+
+  × Unexpected token `|`
+    ╭─[:85:44]
+ 84 │     | let lines = split(current, newline)
+ 85 │     | let headings = (to_markdown(current) | .h(1, 2))
+    ·                                            ┬
+    ·                                            ╰── unexpected token
+ 86 │     | let selected = filter(headings, fn(node): node.level == 2 && node.value == heading;)
+    ╰────
+  help: This token is not valid here. Check for typos, missing operators, or
+        misplaced punctuation.
+
+454 |   const flags = ["--allow-http-import", "--lockfile", lockfile, "-I", useHelper ? "raw" : "null", "-F", "json"];
+455 |   if (readRoot) flags.push(`--allow-read=${readRoot}`);
+456 |   for (const [name, value] of Object.entries(args)) flags.push("--argjson", name, JSON.stringify(value));
+457 |   if (useHelper) flags.push("--from-file", helper);
+458 |   else flags.push(`import "github.com/harehare/okf.mq" | ${query}`);
+459 |   return JSON.parse(execFileSync(mqBinary, flags, { input, encoding: "utf8", maxBuffer: 64 * 1024 * 1024 }));
+                          ^
+error: Command failed: /home/zenobius/.local/share/mise/installs/github-harehare-mq/latest/mq --allow-http-import --lockfile /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-05-to-spec/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/mq.lock -I raw -F json --argjson operation "inspect" --from-file /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-05-to-spec/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/record-markdown.mq
+Error: mq::syntax
+
+  × Unexpected token `|`
+    ╭─[:85:44]
+ 84 │     | let lines = split(current, newline)
+ 85 │     | let headings = (to_markdown(current) | .h(1, 2))
+    ·                                            ┬
+    ·                                            ╰── unexpected token
+ 86 │     | let selected = filter(headings, fn(node): node.level == 2 && node.value == heading;)
+    ╰────
+  help: This token is not valid here. Check for typos, missing operators, or
+        misplaced punctuation.
+
+
+ signal: null,
+ status: 1,
+ output: [ null, "", "Error: mq::syntax\n\n  × Unexpected token `|`\n    ╭─[:85:44]\n 84 │     | let lines = split(current, newline)\n 85 │     | let headings = (to_markdown(current) | .h(1, 2))\n    ·                                            ┬\n    ·                                            ╰── unexpected token\n 86 │     | let selected = filter(headings, fn(node): node.level == 2 && node.value == heading;)\n    ╰────\n  help: This token is not valid here. Check for typos, missing operators, or\n        misplaced punctuation.\n\n" ],
+    pid: 3235070,
+ stdout: "",
+ stderr: "Error: mq::syntax\n\n  × Unexpected token `|`\n    ╭─[:85:44]\n 84 │     | let lines = split(current, newline)\n 85 │     | let headings = (to_markdown(current) | .h(1, 2))\n    ·                                            ┬\n    ·                                            ╰── unexpected token\n 86 │     | let selected = filter(headings, fn(node): node.level == 2 && node.value == heading;)\n    ╰────\n  help: This token is not valid here. Check for typos, missing operators, or\n        misplaced punctuation.\n\n",
+
+      at genericNodeError (node:child_process:1097:13)
+      at checkExecSyncError (node:child_process:504:27)
+      at execFileSync (node:child_process:301:31)
+      at mq (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-05-to-spec/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/record-migration.ts:459:21)
+      at discover (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-05-to-spec/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/record-migration.ts:437:24)
+      at async checkRecord (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-05-to-spec/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/record-migration.ts:217:27)
+      at async readDestination (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-05-to-spec/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/destinations.ts:73:25)
+      at async <anonymous> (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-05-to-spec/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/coverage.test.ts:156:23)
+(fail) required publication and failed local push preserve pending state and prior confirmed coverage [1395.26ms]
+
+ 3 pass
+ 6 fail
+ 17 expect() calls
+Ran 9 tests across 1 file. [12.66s]

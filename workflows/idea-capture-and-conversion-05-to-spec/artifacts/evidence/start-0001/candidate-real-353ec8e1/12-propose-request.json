@@ -1,0 +1,29 @@
+{
+  "idea_ref": "tracker/ideas/manual-notes.md",
+  "expected_sha256": "e53e464aec7f3c5ffa2857ef2e8b14e34be4b6cd97922789106afa4ca0b9342e",
+  "invocation": "/to-spec",
+  "mappings": [
+    {
+      "concept_id": "retention",
+      "explanation": "The initiative requires indefinite retention of interview notes and prohibits deleting them, including after verification. It preserves the genuine operator conclusion: never delete notes.",
+      "destinations": [
+        {
+          "kind": "initiative",
+          "id": "retained-interview-notes",
+          "ref": "tracker/initiatives/retained-interview-notes/index.md"
+        }
+      ]
+    },
+    {
+      "concept_id": "reopening",
+      "explanation": "The initiative requires reopening notes in a later session through the saved canonical idea reference and its linked interview records, as the operator confirmed.",
+      "destinations": [
+        {
+          "kind": "initiative",
+          "id": "retained-interview-notes",
+          "ref": "tracker/initiatives/retained-interview-notes/index.md"
+        }
+      ]
+    }
+  ]
+}

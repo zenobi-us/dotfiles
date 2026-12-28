@@ -1,0 +1,58 @@
+bun test v1.4.4 (38afee6c8)
+
+mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/records.test.ts:
+180 |     const recovery: string[] = [];
+181 |     for (const entry of applied.reverse()) {
+182 |       try { await restoreChange(entry); } catch (rollbackError) { recovery.push(`${entry.oldRef}: ${message(rollbackError)}`); }
+183 |     }
+184 |     if (stateStarted) await appendState(directory, plan, recovery.length ? "recovery-required" : "rolled-back", message(error), recovery);
+185 |     throw new Error(`${message(error)}; ${recovery.length ? "manual recovery required; inspect migration events" : "partial writes rolled back"}`);
+                    ^
+error: Record identity does not match its canonical path.; partial writes rolled back
+      at applyMigration (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-05-to-spec/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/record-migration.ts:185:15)
+      at async <anonymous> (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-05-to-spec/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/records.test.ts:281:9)
+(fail) legacy ticket stamping preserves fields and initiative spec consolidation is separate [1896.27ms]
+Error: mq::runtime
+
+  × Runtime error: Failed to parse YAML: String("schema"): duplicated key in
+  │ mapping at byte 34 line 2 column 9
+    ╭─[yaml.mq:75:3]
+ 74 │ def yaml_parse(input):
+ 75 │   _yaml_parse(to_string(input))
+    ·   ─────┬─────
+    ·        ╰── error occurred here
+ 76 │ end
+    ╰────
+  help: A runtime error occurred during evaluation.
+
+Error: mq::runtime
+
+  × Runtime error: Failed to read file /var/home/zenobius/.cache/idea-
+  │ goal.FYfrvk/records-migration-oUsC3j/repository/records/issues/
+  │ missing.md: /var/home/zenobius/.cache/idea-goal.FYfrvk/records-migration-
+  │ oUsC3j/repository/records/issues/missing.md not found
+   ╭─[:1:39]
+ 1 │ import "github.com/harehare/okf.mq" | read_file(filename)
+   ·                                       ────┬────
+   ·                                           ╰── error occurred here
+   ╰────
+  help: A runtime error occurred during evaluation.
+
+Error: mq::runtime
+
+  × Runtime error: Failed to read file /var/home/zenobius/.cache/idea-
+  │ goal.FYfrvk/records-migration-oUsC3j/repository/records/issues/
+  │ missing.md: /var/home/zenobius/.cache/idea-goal.FYfrvk/records-migration-
+  │ oUsC3j/repository/records/issues/missing.md not found
+   ╭─[:1:39]
+ 1 │ import "github.com/harehare/okf.mq" | read_file(filename)
+   ·                                       ────┬────
+   ·                                           ╰── error occurred here
+   ╰────
+  help: A runtime error occurred during evaluation.
+
+
+ 41 pass
+ 1 fail
+ 202 expect() calls
+Ran 42 tests across 1 file. [97.73s]

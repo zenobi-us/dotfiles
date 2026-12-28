@@ -1,0 +1,120 @@
+bun test v1.4.4 (38afee6c8)
+killed 1 dangling process
+
+mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/coverage.test.ts:
+
+# Unhandled error between tests
+-------------------------------
+271 | }
+272 | 
+273 | function mq(args: string[], source: string): string {
+274 |   const result = spawnSync("mq", ["--allow-http-import", "--lockfile", lockfile, ...args], { input: source, encoding: "utf8", maxBuffer: 16 * 1024 * 1024 });
+275 |   if (result.error) throw result.error;
+276 |   if (result.status !== 0) throw new Error(`Markdown operation failed: ${result.stderr}`);
+                                           ^
+error: Markdown operation failed: 
+      at mq (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-05-to-spec/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/ideas.ts:276:38)
+      at readIdea (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-05-to-spec/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/ideas.ts:208:18)
+      at async ideaOperation (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-05-to-spec/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/ideas.ts:46:20)
+      at async <anonymous> (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-05-to-spec/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/coverage.ts:76:35)
+      at async coverageOperation (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-05-to-spec/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/coverage.ts:77:26)
+-------------------------------
+
+(fail) initiative-only confirmation completes conversion; partial coverage and later CLI reads stay authoritative [5003.42ms]
+  ^ this test timed out after 5000ms.
+killed 1 dangling process
+
+# Unhandled error between tests
+-------------------------------
+152 |       const observed = publication(target.root!, idea.path, idea.source);
+153 |       return { ok: true, persisted: true, proposal: operation === "confirm" ? conversion.proposals.find(item => item.id === input.proposal_id) : conversion.proposals.at(-1), ideas: [idea], coverage: await coverageView(options, idea), publication: observed, changes: { fields: { conversion }, dependency_edges_added: [], dependency_edges_removed: [] }, validation: { status: "passed", details: ["Persisted coverage proposal and current destination proof checked. Required idea publication remains separate from successful coverage."] } };
+154 |     } catch (error) {
+155 |       return { ok: false, persisted: true, references: [fresh.ref], changes: { fields: { conversion }, dependency_edges_added: [], dependency_edges_removed: [] }, error: error instanceof Error ? error.message : String(error), validation: { status: "failed", details: ["Coverage metadata remains persisted. Readback or publication failed; do not report completion."] } };
+156 |     }
+157 |   } finally { await lock.close(); await fs.unlink(`${current.path}.lock`); }
+                                                 ^
+ENOENT: no such file or directory, unlink '/var/home/zenobius/.cache/idea-goal.FYfrvk/coverage-qK26CZ/shared/example-invalid-coverage-fixture--ea0f1331/tracker/ideas/notes.md.lock'
+    path: "/var/home/zenobius/.cache/idea-goal.FYfrvk/coverage-qK26CZ/shared/example-invalid-coverage-fixture--ea0f1331/tracker/ideas/notes.md.lock",
+ syscall: "unlink",
+   errno: -2,
+    code: "ENOENT"
+
+      at async coverageOperation (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-05-to-spec/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/coverage.ts:157:44)
+      at async <anonymous> (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-05-to-spec/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/coverage.test.ts:107:16)
+-------------------------------
+
+(fail) ticket-only confirmation completes conversion; partial coverage and later CLI reads stay authoritative [5004.00ms]
+  ^ this test timed out after 5000ms.
+25 |   return target;
+26 | }
+27 | export function markdown(args: string[], input: string): string {
+28 |   const result = spawnSync("mq", ["--allow-http-import", "--lockfile", lockfile, ...args], { input, encoding: "utf8", maxBuffer: 16 * 1024 * 1024 });
+29 |   if (result.error) throw result.error;
+30 |   if (result.status !== 0) throw new Error(`Markdown operation failed: ${result.stderr}`);
+                                          ^
+error: Markdown operation failed: Error: mq::runtime (https://mqlang.org/book)
+
+  × Invalid types for "get", got markdown, string
+    ╭─[:85:61]
+ 84 │     | let lines = split(current, newline)
+ 85 │     | let headings = filter(to_markdown(current), fn(node): node["type"] == "Heading" && node["depth"] <= 2;)
+    ·                                                             ──┬─
+    ·                                                               ╰── error occurred here
+ 86 │     | let selected = filter(headings, fn(node): lines[node["position"]["start"]["line"] - 1] == "## " + heading;)
+    ╰────
+  help: Type mismatch. Check the types of your operands.
+
+
+      at markdown (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-05-to-spec/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/destinations.ts:30:38)
+      at destinationOperation (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-05-to-spec/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/destinations.ts:113:16)
+      at async <anonymous> (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-05-to-spec/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/coverage.test.ts:124:9)
+(fail) related links, unapproved checkboxes, missing consent and stale destination proof cannot establish coverage [3185.48ms]
+25 |   return target;
+26 | }
+27 | export function markdown(args: string[], input: string): string {
+28 |   const result = spawnSync("mq", ["--allow-http-import", "--lockfile", lockfile, ...args], { input, encoding: "utf8", maxBuffer: 16 * 1024 * 1024 });
+29 |   if (result.error) throw result.error;
+30 |   if (result.status !== 0) throw new Error(`Markdown operation failed: ${result.stderr}`);
+                                          ^
+error: Markdown operation failed: Error: mq::runtime (https://mqlang.org/book)
+
+  × Invalid types for "get", got markdown, string
+    ╭─[:85:61]
+ 84 │     | let lines = split(current, newline)
+ 85 │     | let headings = filter(to_markdown(current), fn(node): node["type"] == "Heading" && node["depth"] <= 2;)
+    ·                                                             ──┬─
+    ·                                                               ╰── error occurred here
+ 86 │     | let selected = filter(headings, fn(node): lines[node["position"]["start"]["line"] - 1] == "## " + heading;)
+    ╰────
+  help: Type mismatch. Check the types of your operands.
+
+
+      at markdown (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-05-to-spec/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/destinations.ts:30:38)
+      at destinationOperation (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-05-to-spec/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/destinations.ts:113:16)
+      at async coverageOperation (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-05-to-spec/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/coverage.ts:95:20)
+(fail) normal initiative update preserves unrelated sections, authored metadata, discussion and discovered children [2672.02ms]
+killed 1 dangling process
+
+# Unhandled error between tests
+-------------------------------
+23 |   const context = await resolveSharedContext(async (command, args, cwd) => {
+24 |     const result = spawnSync(command, args, { cwd: cwd ?? options.repository, encoding: "utf8" });
+25 |     if (result.error) throw result.error;
+26 |     return { stdout: result.stdout, code: result.status ?? 1 };
+27 |   }, options.repository, options.sharedContextBase);
+28 |   if (!context || context.error) throw new Error(context?.error ?? "No repository identity is available");
+                                                ^
+error: No repository identity is available
+      at ideaOperation (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-05-to-spec/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/ideas.ts:28:44)
+      at async read (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-05-to-spec/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/coverage.test.ts:34:24)
+      at async call (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-05-to-spec/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/coverage.test.ts:39:22)
+-------------------------------
+
+(fail) required publication and failed local push preserve pending state and prior confirmed coverage [5012.69ms]
+  ^ this test timed out after 5000ms.
+
+ 4 pass
+ 5 fail
+ 3 errors
+ 28 expect() calls
+Ran 9 tests across 1 file. [29.53s]

@@ -1,0 +1,137 @@
+bun test v1.4.4 (38afee6c8)
+
+mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/coverage.test.ts:
+94 |   await expect(readDestination(f, "initiative", "notes")).rejects.toThrow();
+95 | });
+96 | 
+97 | for (const kind of ["initiative", "ticket"] as const) test(`${kind}-only confirmation completes conversion; partial coverage and later CLI reads stay authoritative`, async () => {
+98 |   const f = await fixture(); await grill(f);
+99 |   expect(await call(f, "write", { invocation: kind === "ticket" ? "/to-tickets" : "/to-spec", destination: destination(kind) })).toMatchObject({ ok: true, persisted: true });
+                                                                                                                                      ^
+error: expect(received).toMatchObject(expected)
+
+  {
+-   "ok": true,
++   "error": "Missing tracker definition: /var/home/zenobius/.cache/idea-goal.FYfrvk/coverage-MxZJ4x/repository/docs/agents/issue-tracker.md. Configure docs/agents/issue-tracker.md before opening the explorer.",
++   "ok": false,
+    "persisted": true,
++   "references": [
++     "/var/home/zenobius/.cache/idea-goal.FYfrvk/coverage-MxZJ4x/shared/example-invalid-coverage-fixture--ea0f1331/tracker/initiatives/notes/index.md",
++   ],
++   "validation": {
++     "details": [
++       "Destination remains persisted; readback or publication failed. No coverage was recorded.",
++     ],
++     "status": "failed",
++   },
+  }
+
+- Expected  - 1
++ Received  + 11
+
+      at <anonymous> (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-05-to-spec/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/coverage.test.ts:99:130)
+(fail) initiative-only confirmation completes conversion; partial coverage and later CLI reads stay authoritative [1514.32ms]
+94 |   await expect(readDestination(f, "initiative", "notes")).rejects.toThrow();
+95 | });
+96 | 
+97 | for (const kind of ["initiative", "ticket"] as const) test(`${kind}-only confirmation completes conversion; partial coverage and later CLI reads stay authoritative`, async () => {
+98 |   const f = await fixture(); await grill(f);
+99 |   expect(await call(f, "write", { invocation: kind === "ticket" ? "/to-tickets" : "/to-spec", destination: destination(kind) })).toMatchObject({ ok: true, persisted: true });
+                                                                                                                                      ^
+error: expect(received).toMatchObject(expected)
+
+  {
+-   "ok": true,
++   "error": "Missing tracker definition: /var/home/zenobius/.cache/idea-goal.FYfrvk/coverage-7XqUxw/repository/docs/agents/issue-tracker.md. Configure docs/agents/issue-tracker.md before opening the explorer.",
++   "ok": false,
+    "persisted": true,
++   "references": [
++     "/var/home/zenobius/.cache/idea-goal.FYfrvk/coverage-7XqUxw/shared/example-invalid-coverage-fixture--ea0f1331/tracker/tickets/notes.md",
++   ],
++   "validation": {
++     "details": [
++       "Destination remains persisted; readback or publication failed. No coverage was recorded.",
++     ],
++     "status": "failed",
++   },
+  }
+
+- Expected  - 1
++ Received  + 11
+
+      at <anonymous> (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-05-to-spec/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/coverage.test.ts:99:130)
+(fail) ticket-only confirmation completes conversion; partial coverage and later CLI reads stay authoritative [1483.53ms]
+112 |   expect(JSON.parse(reopened.stdout).ideas[0]).toMatchObject({ status: "done", counts: { covered: 2, total: 2 } });
+113 | });
+114 | 
+115 | test("related links, unapproved checkboxes, missing consent and stale destination proof cannot establish coverage", async () => {
+116 |   const f = await fixture(); await grill(f); await call(f, "write", { destination: destination() });
+117 |   expect((await call(f, "status")).coverage).toMatchObject({ status: "open", counts: { covered: 0 }, concepts: [{ checked: false }] });
+                                                   ^
+error: expect(received).toMatchObject(expected)
+
+@@ -4,2 +4,9 @@
+        "checked": false,
++       "destinations": [],
++       "id": "keep",
++     },
++     {
++       "checked": false,
++       "destinations": [],
++       "id": "reopen",
+      },
+@@ -8,2 +15,3 @@
+      "covered": 0,
++     "total": 2,
+    },
+
+- Expected  - 0
++ Received  + 8
+
+      at <anonymous> (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-05-to-spec/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/coverage.test.ts:117:46)
+(fail) related links, unapproved checkboxes, missing consent and stale destination proof cannot establish coverage [1543.77ms]
+44 |  let localDefinition: { file: string; root: string } | undefined;
+45 |  if (context.checkoutAvailable !== false || context.routes.alignment.store === "shared") {
+46 |   const alignment = await resolveContextRecord(context, { kind: "alignment" });
+47 |   if (!alignment.path) throw new Error("Alignment has no file-backed tracker definition.");
+48 |   const definition = join(alignment.path, "docs/agents/issue-tracker.md");
+49 |   if (!await exists(definition)) throw new Error(`Missing tracker definition: ${definition}. Configure docs/agents/issue-tracker.md before opening the explorer.`);
+                                                ^
+error: Missing tracker definition: /var/home/zenobius/.cache/idea-goal.FYfrvk/coverage-mpUHCU/repository/docs/agents/issue-tracker.md. Configure docs/agents/issue-tracker.md before opening the explorer.
+      at loadExplorerSnapshot (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-05-to-spec/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/workflow.ts:49:44)
+      at async checkRecord (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-05-to-spec/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/record-migration.ts:244:26)
+      at async readDestination (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-05-to-spec/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/destinations.ts:73:25)
+      at async propose (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-05-to-spec/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/coverage.test.ts:68:23)
+      at async <anonymous> (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-05-to-spec/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/coverage.test.ts:129:26)
+(fail) meaning changes and wording round trips invalidate only affected confirmations [1596.95ms]
+44 |  let localDefinition: { file: string; root: string } | undefined;
+45 |  if (context.checkoutAvailable !== false || context.routes.alignment.store === "shared") {
+46 |   const alignment = await resolveContextRecord(context, { kind: "alignment" });
+47 |   if (!alignment.path) throw new Error("Alignment has no file-backed tracker definition.");
+48 |   const definition = join(alignment.path, "docs/agents/issue-tracker.md");
+49 |   if (!await exists(definition)) throw new Error(`Missing tracker definition: ${definition}. Configure docs/agents/issue-tracker.md before opening the explorer.`);
+                                                ^
+error: Missing tracker definition: /var/home/zenobius/.cache/idea-goal.FYfrvk/coverage-QyV6cD/repository/docs/agents/issue-tracker.md. Configure docs/agents/issue-tracker.md before opening the explorer.
+      at loadExplorerSnapshot (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-05-to-spec/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/workflow.ts:49:44)
+      at async checkRecord (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-05-to-spec/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/record-migration.ts:244:26)
+      at async readDestination (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-05-to-spec/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/destinations.ts:73:25)
+      at async <anonymous> (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-05-to-spec/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/coverage.test.ts:140:21)
+(fail) normal initiative update preserves unrelated sections, authored metadata, discussion and discovered children [1678.77ms]
+44 |  let localDefinition: { file: string; root: string } | undefined;
+45 |  if (context.checkoutAvailable !== false || context.routes.alignment.store === "shared") {
+46 |   const alignment = await resolveContextRecord(context, { kind: "alignment" });
+47 |   if (!alignment.path) throw new Error("Alignment has no file-backed tracker definition.");
+48 |   const definition = join(alignment.path, "docs/agents/issue-tracker.md");
+49 |   if (!await exists(definition)) throw new Error(`Missing tracker definition: ${definition}. Configure docs/agents/issue-tracker.md before opening the explorer.`);
+                                                ^
+error: Missing tracker definition: /var/home/zenobius/.cache/idea-goal.FYfrvk/coverage-xqSyfs/repository/docs/agents/issue-tracker.md. Configure docs/agents/issue-tracker.md before opening the explorer.
+      at loadExplorerSnapshot (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-05-to-spec/mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/workflow.ts:49:44)
+      at async checkRecord (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-05-to-spec/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/record-migration.ts:244:26)
+      at async readDestination (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-05-to-spec/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/destinations.ts:73:25)
+      at async <anonymous> (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-05-to-spec/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/coverage.test.ts:154:23)
+(fail) required publication and failed local push preserve pending state and prior confirmed coverage [1913.84ms]
+
+ 100 pass
+ 6 fail
+ 855 expect() calls
+Ran 106 tests across 7 files. [82.47s]

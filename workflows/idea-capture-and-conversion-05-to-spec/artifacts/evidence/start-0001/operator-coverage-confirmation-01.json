@@ -1,0 +1,23 @@
+{
+  "proposal_id": "63e8cbc7-0faa-44f0-af81-c614be5b52f6",
+  "destination_ref": "tracker/initiatives/retained-interview-notes/index.md",
+  "destination_sha256": "bcf12bbd288f467a1e42fb34f29f381689ed9c2fe5f2c469aecc0f71243f2d7a",
+  "fixture_ref": "workflows/idea-capture-and-conversion-05-to-spec/artifacts/evidence/start-0001/candidate-real-353ec8e1/fixture",
+  "question": "Does this exact saved initiative cover both concepts as shown?",
+  "shown_mappings": [
+    {"concept_id":"retention","text":"Keep temporary interview notes","coverage":"Retain notes indefinitely. Never delete them, including after verification."},
+    {"concept_id":"reopening","text":"Reopen notes in a later session","coverage":"Use the saved canonical idea reference to find its linked interview records."}
+  ],
+  "confirmation": {
+    "approved": true,
+    "question": "Does this exact saved initiative cover both concepts as shown?",
+    "answer": {
+      "text": "confirm",
+      "source": "operator-answer:functions.ask:coverage_approval:49f5433b-026c-4e7f-87ce-b643faa3d142"
+    }
+  },
+  "actual_submitted_fields": {"coverage_approval":"confirm"},
+  "selected_label": "Yes, confirm both mappings in this proposal.",
+  "notices_shown": ["This is the isolated conversion test fixture, not a canonical user idea.", "No notes will be deleted."],
+  "authority": "Actual operator response to the parent implementation worker's functions.ask form. This is coverage approval for this persisted proposal only, not prior grilling or broad implementation approval."
+}

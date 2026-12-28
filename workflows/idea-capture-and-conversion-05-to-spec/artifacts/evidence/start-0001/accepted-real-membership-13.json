@@ -1,0 +1,49 @@
+{
+  "backend": "local-markdown",
+  "changes": null,
+  "coverage": "Resolved tracker collections; normal Markdown graph and explorer discovery",
+  "graph": "```worktree-task-dep\n# worktree-task-dep/v1\n# roots: existing-note-fixture\n# initiative: retained-interview-notes\nexisting-note-fixture | ticket | Existing fixture child | NOT STARTED\n```",
+  "graphScope": "initiative dependency graph",
+  "id": "retained-interview-notes",
+  "initiatives": [
+    {
+      "children": [
+        {
+          "id": "existing-note-fixture",
+          "ref": "tracker/tickets/existing-note-fixture.md"
+        }
+      ],
+      "id": "retained-interview-notes",
+      "ref": "tracker/initiatives/retained-interview-notes/index.md",
+      "title": "Retain and reopen interview notes"
+    }
+  ],
+  "kind": "initiative",
+  "legacy": false,
+  "normalTrackerDiscovery": {
+    "initiatives": 1,
+    "tickets": 1
+  },
+  "ok": true,
+  "operation": "check",
+  "publication": null,
+  "recordSchema": "tracker-initiative/v2",
+  "ref": "tracker/initiatives/retained-interview-notes/index.md",
+  "rendered": "```worktree-task-dep\n# worktree-task-dep/v1\n# roots: existing-note-fixture\n# initiative: retained-interview-notes\nexisting-note-fixture | ticket | Existing fixture child | NOT STARTED\n```",
+  "schemaVersion": "tracker-result/v2",
+  "tickets": [
+    {
+      "blocked_by": [],
+      "id": "existing-note-fixture",
+      "ref": "tracker/tickets/existing-note-fixture.md",
+      "state": "unclaimed",
+      "title": "Existing fixture child"
+    }
+  ],
+  "validation": {
+    "details": [
+      "Validated the selected record through the normal graph and tracker explorer readers."
+    ],
+    "status": "passed"
+  }
+}

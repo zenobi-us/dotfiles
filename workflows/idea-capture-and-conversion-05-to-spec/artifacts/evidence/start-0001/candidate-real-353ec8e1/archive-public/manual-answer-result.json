@@ -1,0 +1,74 @@
+{
+  "attached": false,
+  "backend": "local-markdown",
+  "changes": null,
+  "exploration": {
+    "id": "retention-answer-2",
+    "path": "/var/home/zenobius/.cache/idea-goal.FYfrvk/grilling-manual.pxksG1/tracker/explorations/manual-notes/retention-answer-2.md",
+    "record": {
+      "conclusions": [],
+      "id": "retention-answer-2",
+      "kind": "grilling",
+      "meanings": {
+        "retention": "8d1d380e63c92009f5de8f2c8c68a826796ec3316908003f2ed5e4b797f9d6a8"
+      },
+      "previous": {
+        "id": "retention-running-1",
+        "sha256": "9c93e4286399a688fb134f165f6f3e88de133468cf36af2e208dc3d082186800"
+      },
+      "schemaVersion": "tracker-exploration/v2",
+      "selection": {
+        "concepts": [
+          {
+            "id": "retention",
+            "text": "Keep temporary interview notes"
+          }
+        ],
+        "idea_id": "manual-notes",
+        "idea_ref": "tracker/ideas/manual-notes.md",
+        "idea_sha256": "4d95aab379e9fd7a7aee23e62e6de3420eb245d7ea3a71fefeb67e0985da5924",
+        "repository": "github.com/grilling-smoke/notes",
+        "schemaVersion": "tracker-exploration-selection/v1",
+        "scope": "selected"
+      },
+      "status": "running",
+      "suggestions": [],
+      "title": "Temporary note retention",
+      "turns": [
+        {
+          "answer": {
+            "source": "operator-answer:functions.ask:retention_answer:2ecd2d9c-922a-4bda-8c6a-00ce2d9370ef",
+            "text": "never delete notes."
+          },
+          "concept_id": "retention",
+          "question": "When should these temporary interview notes be deleted?"
+        }
+      ]
+    },
+    "ref": "tracker/explorations/manual-notes/retention-answer-2.md",
+    "sha256": "d8536035eee0c8049665eabd0752c0efd97ca87279c9200a462e8121448e59e8"
+  },
+  "initiatives": [],
+  "ok": true,
+  "operation": "exploration persist",
+  "persisted": true,
+  "publication": {
+    "ref": "tracker/explorations/manual-notes/retention-answer-2.md",
+    "root": "/var/home/zenobius/.cache/idea-goal.FYfrvk/grilling-manual.pxksG1",
+    "rule": "repository",
+    "status": "required",
+    "store": "repository"
+  },
+  "references": [
+    "tracker/explorations/manual-notes/retention-answer-2.md"
+  ],
+  "rendered": null,
+  "schemaVersion": "tracker-result/v2",
+  "tickets": [],
+  "validation": {
+    "details": [
+      "tracker-exploration/v2 validated"
+    ],
+    "status": "passed"
+  }
+}

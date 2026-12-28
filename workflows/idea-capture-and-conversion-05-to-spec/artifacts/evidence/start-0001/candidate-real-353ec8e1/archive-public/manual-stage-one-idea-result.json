@@ -1,0 +1,71 @@
+{
+  "backend": "local-markdown",
+  "changes": null,
+  "ideas": [
+    {
+      "id": "manual-notes",
+      "path": "/var/home/zenobius/.cache/idea-goal.FYfrvk/grilling-manual.pxksG1/tracker/ideas/manual-notes.md",
+      "record": {
+        "concepts": [
+          {
+            "evidence_links": [
+              {
+                "exploration_id": "retention-research",
+                "grilling_results": [
+                  {
+                    "exploration_id": "retention-confirmed-4",
+                    "ref": "tracker/explorations/manual-notes/retention-confirmed-4.md"
+                  }
+                ],
+                "label": "CLARIFIED",
+                "ref": "tracker/explorations/manual-notes/retention-research.md"
+              }
+            ],
+            "grilling_confirmations": [
+              {
+                "exploration_id": "retention-confirmed-4",
+                "meaning": "8d1d380e63c92009f5de8f2c8c68a826796ec3316908003f2ed5e4b797f9d6a8",
+                "ref": "tracker/explorations/manual-notes/retention-confirmed-4.md",
+                "sha256": "2789409473cd6f67a7a647f23622d7fc19f6d265e7836d60e15c6519d506ea3d"
+              }
+            ],
+            "id": "retention",
+            "text": "Keep temporary interview notes"
+          },
+          {
+            "id": "reopening",
+            "text": "Reopen notes in a later session"
+          }
+        ],
+        "expansion": "Keep temporary interview notes. Reopen them in a later session.",
+        "id": "manual-notes",
+        "original": "Keep temporary interview notes and reopen them in a later session.",
+        "relationships": [],
+        "repository": "github.com/grilling-smoke/notes",
+        "schemaVersion": "tracker-idea/v1",
+        "status": "open",
+        "suggestions": [],
+        "title": "Temporary interview notes"
+      },
+      "ref": "tracker/ideas/manual-notes.md",
+      "sha256": "829c7caaaee074dcc2333bf070703e411332eedc4dc7f38ad6ddc5ce163abdfb",
+      "source": "---\nschemaVersion: tracker-idea/v1\nid: manual-notes\ntitle: Temporary interview notes\noriginal: Keep temporary interview notes and reopen them in a later session.\nexpansion: Keep temporary interview notes. Reopen them in a later session.\nconcepts:\n  - id: retention\n    text: Keep temporary interview notes\n    evidence_links:\n      - label: CLARIFIED\n        ref: tracker/explorations/manual-notes/retention-research.md\n        exploration_id: retention-research\n        grilling_results:\n          - ref: tracker/explorations/manual-notes/retention-confirmed-4.md\n            exploration_id: retention-confirmed-4\n    grilling_confirmations:\n      - ref: tracker/explorations/manual-notes/retention-confirmed-4.md\n        exploration_id: retention-confirmed-4\n        sha256: 2789409473cd6f67a7a647f23622d7fc19f6d265e7836d60e15c6519d506ea3d\n        meaning: 8d1d380e63c92009f5de8f2c8c68a826796ec3316908003f2ed5e4b797f9d6a8\n  - id: reopening\n    text: Reopen notes in a later session\nsuggestions: []\nrelationships: []\nrepository: github.com/grilling-smoke/notes\nstatus: open\n---\n"
+    }
+  ],
+  "initiatives": [],
+  "ok": true,
+  "operation": "read",
+  "publication": null,
+  "references": [
+    "tracker/ideas/manual-notes.md"
+  ],
+  "rendered": null,
+  "schemaVersion": "tracker-result/v2",
+  "tickets": [],
+  "validation": {
+    "details": [
+      "tracker-idea/v1 validated"
+    ],
+    "status": "passed"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "backend": "local-markdown",
+  "changes": null,
+  "destination": {
+    "id": "retained-interview-notes",
+    "kind": "initiative",
+    "path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/idea-capture-and-conversion-05-to-spec/artifacts/evidence/start-0001/candidate-real-353ec8e1/fixture/tracker/initiatives/retained-interview-notes/index.md",
+    "publication": {
+      "commit": "27948ec56c80a756937544dd335723f270999915",
+      "status": "local-only"
+    },
+    "ref": "tracker/initiatives/retained-interview-notes/index.md",
+    "root": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/idea-capture-and-conversion-05-to-spec/artifacts/evidence/start-0001/candidate-real-353ec8e1/fixture",
+    "sha256": "bcf12bbd288f467a1e42fb34f29f381689ed9c2fe5f2c469aecc0f71243f2d7a",
+    "source": "---\nschemaVersion: tracker-initiative/v2\nid: retained-interview-notes\ntitle: Retain and reopen interview notes\nfixture_marker: candidate-real-353ec8e1\n---\n\n## Problem Statement\nInterview notes must remain available when the operator returns in a later session.\n\n## Solution\nRetain the temporary interview notes indefinitely. Never delete the notes. Reopen them through the saved canonical idea reference and its linked interview records.\n\n## User Stories\n1. As the operator, I want to keep interview notes indefinitely so that the original answers remain available.\n2. As the operator, I want no automatic deletion after verification so that verification does not remove notes.\n3. As the operator, I want to reopen the saved canonical idea reference in a later session so that I can find its linked interview records.\n4. As the operator, I want the linked interview records to preserve questions, answers, conclusions, and provenance so that I can recover the decision.\n\n## Implementation Decisions\nUse persisted idea and exploration records. Preserve the original sentence, current concept meanings, research evidence, and explicit confirmations. Retain the notes indefinitely; do not implement note deletion. Use the canonical idea reference as the reopening entry point.\n\n## Testing Decisions\nUse the current public tracker operations to read the saved idea and its linked interview records in a fresh process. Check indefinite retention and canonical-reference reopening against the preserved operator conclusions. This conversion exercise does not implement an application or run a new interview.\n\n## Out of Scope\nApplication implementation, new interviews, note deletion, external publication, and work dispatch are outside this isolated conversion exercise.\n\n## Further Notes\n\nReuse the genuine retention and reopening interviews from run 2ecd2d9c-922a-4bda-8c6a-00ce2d9370ef. They are grilling evidence, not conversion coverage approval.\n\nThis named-section update preserves the original specification, the existing fixture discussion, and the discovered child membership. Notes remain retained indefinitely and reopen through the canonical idea reference.\n\n## Tickets\n- [Existing fixture child](../../tickets/existing-note-fixture.md)\n\n## Comments\nFixture setup discussion: retain this note and the existing child during specification updates. The child is deterministic setup, not generated implementation work.\n"
+  },
+  "initiatives": [],
+  "ok": true,
+  "operation": "destination read",
+  "publication": null,
+  "rendered": null,
+  "schemaVersion": "tracker-result/v2",
+  "tickets": [],
+  "validation": {
+    "details": [],
+    "status": "passed"
+  }
+}

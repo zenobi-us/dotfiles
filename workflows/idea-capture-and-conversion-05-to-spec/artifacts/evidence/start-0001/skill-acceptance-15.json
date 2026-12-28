@@ -1,0 +1,60 @@
+{
+  "source_commit": "4a69f862e628a0185bec420be1d1619d237adbb6",
+  "source_tree": "73a65cbf2b774b7c72bf223c5f52c8d6ea132445",
+  "baseline": {
+    "original_before_edit": [
+      "baseline-3161503d-6f69-4224-bfc1-c0eff7d7dc60-report.json",
+      "baseline-8ac2d327-b8df-4d88-8abc-b0eeebc5c840-report.json"
+    ],
+    "typed_recovery": "baseline-recovery-report-03.json",
+    "chronology": "The original blocked baseline body precedes skill edits but its envelope has the wrong schema key. The typed recovery was performed later against the pinned prior skill; no RED-first chronology or earlier validation is invented."
+  },
+  "candidate_pressure": {
+    "report": "candidate-pressure-report-01.json",
+    "cases": [
+      "blocked full-concept gate without detour",
+      "recommendation without invocation",
+      "stale meanings/destination and unrelated approval",
+      "partial coverage and failed publication",
+      "ordinary conversation and initiative compatibility"
+    ],
+    "boundary": "Actual agent responses to simulated inputs. These are not executed writes or human approvals."
+  },
+  "real_conversion": {
+    "report": "candidate-real-report-01.json",
+    "genuine_answer": "candidate-real-353ec8e1/13-actual-operator-answer.json",
+    "redundant_parent_answer": "operator-coverage-confirmation-01.json",
+    "final_reads": [
+      "final-real-read-15.json",
+      "final-real-done-list-15.json",
+      "final-real-membership-15.json"
+    ],
+    "publication": "local-only; no upstream or external contact",
+    "boundary": "Preserved genuine grilling was rehydrated, not conducted again. One actual new answer confirmed both exact persisted mappings. Early conversion actions and later final-source readers remain separately identified."
+  },
+  "contract_inventory": "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/references/coverage.md",
+  "authoring_checks": {
+    "name_and_frontmatter": "passed",
+    "description_and_triggers": "passed",
+    "thin_router_and_single_purpose_reference": "passed",
+    "owner_contract_definitions_and_manifest_resolution": "passed",
+    "baseline_failure_and_candidate_comparison": "passed with preserved original envelope limitation",
+    "real_consent_provenance": "passed",
+    "current_meaning_and_publication_pressure_cases": "passed",
+    "ordinary_input_compatibility": "passed",
+    "human_entry_guide": "passed",
+    "flowchart": "not needed",
+    "source_commit": "completed locally",
+    "deployment": "not performed; product-origin push is prohibited in start"
+  },
+  "local_review": {
+    "aggregate": "local-review-aggregate-05.md",
+    "standards": "PASS",
+    "spec": "PASS",
+    "formal_worktree_verdict": null
+  },
+  "phase_gate": {
+    "status": "blocked",
+    "reason": "The required unfiltered records caller check remains failed. No unrelated repair or baseline waiver is authorized."
+  }
+}

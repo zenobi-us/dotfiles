@@ -1,0 +1,15 @@
+{
+  "backend": "local-markdown",
+  "changes": null,
+  "initiatives": [],
+  "ok": true,
+  "operation": "code-review-standards",
+  "publication": null,
+  "rendered": "## Standards review\n\nReviewed exact HEAD 4a69f862e628a0185bec420be1d1619d237adbb6 against 3c551e1f82c635ebbb5dd8efcee88f426367eeab. Read the complete committed diff and every new file. Cached and unstaged diffs were empty.\n\n### Hard violations\n\nNone found against the designated AGENTS.md, CONTEXT-MAP.md, CONTEXT.md, domain and tracker configuration, contract ownership, and skill-authoring rules.\n\n- `scripts/record-migration.ts:264-281` exposes candidate validation through the existing owner. It checks current schemas, canonical identity, complete initiative membership, and dependency traversal before `scripts/destinations.ts` persists bytes. The shared dependency reader replaces the earlier inline implementation.\n- `scripts/destinations.ts:107-122` rejects legacy writes and limits updates to specification sections. Metadata, discussion, and membership remain outside this mutation. `scripts/record-markdown.mq` retains surrounding sections.\n- `scripts/coverage.ts:23-70` supplies the public projection used by `scripts/ideas.ts`; current meanings, exact destination bytes, and published confirmation snapshots determine coverage. This follows CONTEXT.md's distinction between conversion and implementation.\n- Tracker and to-spec manifests reference the tracker-owned coverage definition. The new reference routes explicit conversion through that authority; no application or worktree changes appear.\n\n### Judgement calls\n\nNo actionable baseline smell retained after applying repository ownership boundaries.\n\n### Verification and recommendation\n\nStatic review only; no source edits or test suites run. LSP references were unavailable because the language server could not find TypeScript. Parent-reported test/build results were not independently reproduced.\n\nSeverity: none blocking. Local recommendation: PASS. This is not a formal worktree verdict.",
+  "schemaVersion": "tracker-result/v2",
+  "tickets": [],
+  "validation": {
+    "details": [],
+    "status": "passed"
+  }
+}

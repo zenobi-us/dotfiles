@@ -1,0 +1,48 @@
+{
+  "schemaVersion": "worktree-goal/v2",
+  "run_id": "78bf9ef5-1461-42d7-85ef-6a830e40f3ec",
+  "repository": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+  "initiative_ref": "tracker/initiatives/idea-capture-and-conversion/index.md",
+  "frozen_ticket_refs": [
+    "tracker/tickets/idea-capture-and-conversion-01-capture.md",
+    "tracker/tickets/idea-capture-and-conversion-03-research.md",
+    "tracker/tickets/idea-capture-and-conversion-04-grilling.md",
+    "tracker/tickets/idea-capture-and-conversion-05-to-spec.md",
+    "tracker/tickets/idea-capture-and-conversion-06-to-tickets.md",
+    "tracker/tickets/idea-capture-and-conversion-07-corrections.md"
+  ],
+  "workflow": {
+    "store": "repository",
+    "root": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "ref": "workflows/goal-idea-capture-and-conversion"
+  },
+  "coordinator": {
+    "session_id": "01a2b6f5-8838-7392-b95b-c8cef3df9add",
+    "muxer": "tern",
+    "agent": "omp",
+    "pane_id": "17313013170177"
+  },
+  "event_id": "dispatch_reconciled_0031",
+  "parent_event": "dispatch_observed_0030",
+  "kind": "dispatch_reconciled",
+  "created_at": "2026-12-28T06:51:19.533Z",
+  "ticket_ref": "tracker/tickets/idea-capture-and-conversion-05-to-spec.md",
+  "phase": "start",
+  "attempt": 1,
+  "dispatch_ref": "workflows/goal-idea-capture-and-conversion/events/dispatch_reserved_0029.yaml",
+  "worker_run_id": "49f5433b-026c-4e7f-87ce-b643faa3d142",
+  "domain_status": "blocked",
+  "result_ref": "workflows/idea-capture-and-conversion-05-to-spec/events/start-result-49f5433b-026c-4e7f-87ce-b643faa3d142.yaml",
+  "complete_receipt_ref": "workflows/idea-capture-and-conversion-05-to-spec/events/start-complete-0002.yaml",
+  "source_commit": "4a69f862e628a0185bec420be1d1619d237adbb6",
+  "source_tree": "73a65cbf2b774b7c72bf223c5f52c8d6ea132445",
+  "worker_shutdown": "confirmed",
+  "acknowledged": true,
+  "dispatches_consumed": 9,
+  "remaining_dispatches": 21,
+  "configured_token_budget": 1000000,
+  "fixes_consumed": {},
+  "outstanding_dispatches": [],
+  "parent_verification_ref": "workflows/idea-capture-and-conversion-05-to-spec/artifacts/snapshots/parent-blocked-verification-0002.json",
+  "next_action": "Obtain exact-source implementation recovery approval and explicit allowance renewal before another dispatch. Preserve the observed unrelated baseline failure as a limitation, not a passing check or repair target."
+}

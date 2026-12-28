@@ -1,0 +1,20 @@
+{
+  schemaVersion: worktree-latest-status/v2,
+  workflow_id: idea-capture-and-conversion-05-to-spec,
+  ticket: tracker/tickets/idea-capture-and-conversion-05-to-spec.md,
+  state: BLOCKED,
+  latest_receipt: start-complete-0002,
+  latest_source_commit: 4a69f862e628a0185bec420be1d1619d237adbb6,
+  latest_source_tree: 73a65cbf2b774b7c72bf223c5f52c8d6ea132445,
+  latest_review_verdict: null,
+  open_findings:
+    [
+      {
+          id: required-records-caller,
+          kind: validation,
+          message: Unfiltered records.test.ts has 41 passes and one legacy migration
+            failure.,
+          ref: workflows/idea-capture-and-conversion-05-to-spec/artifacts/evidence/start-0001/final-records.test-15.log
+        }
+    ]
+}

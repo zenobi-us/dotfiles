@@ -1,0 +1,15 @@
+{
+  "backend": "local-markdown",
+  "changes": null,
+  "initiatives": [],
+  "ok": true,
+  "operation": "code-review-spec",
+  "publication": null,
+  "rendered": "Spec review: FAIL. Reviewed exact source cc30adead1e99c9f411ff51670281e51c2c4a619 against 3c551e1f82c635ebbb5dd8efcee88f426367eeab. Staged and unstaged diffs were empty; no untracked files existed. Canonical requirements: publication checkout tracker/tickets/idea-capture-and-conversion-05-to-spec.md and tracker/initiatives/idea-capture-and-conversion/index.md.\n\nBlocking — wrong publication path for a supported shared-store layout. The ticket requires: ‘Apply their actual publication rules.’ Under mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/, destinations.ts:44 computes the Git object path with path.relative(top.stdout.trim(), filename); destinations.ts:67 repeats it for published idea snapshots. Git reports a physical repository root, but shared-context retains the configured shared-root spelling (agent-core/skills/shared-context/scripts/shared-context/lib.ts:281,516,581). Shared-context references/publishing.md explicitly permits a store symlink into a Git repository. [INFERENCE] When that symlink names a different path, both calculations produce a path outside the Git tree. Committed destinations remain publication-required; published confirmations cannot be loaded. Coverage cannot complete through this supported layout. Canonicalize both paths with realpath before computing the object path, as record-migration.ts:716-717 already does for publication checks.\n\nMissing or partial requirements: successful publication and completion in that shared-store layout. No separate scope creep found. The normal candidate interface in record-migration.ts:260-270 checks current schema and complete initiative membership before persistence. The playbook preserves explicit invocation, the all-concept gate, persisted proposals, genuine-answer provenance, and ordinary-input routing.\n\nEvidence limits, nonblocking for this source review: inspected deterministic coverage cases and retained runtime logs; simulated test answers do not establish real coverage approval. final-required-checks-08.log reports 113 passes. final-records-caller-08.log reports 41 passes and one legacy migration failure; this review does not establish its origin. Runtime evidence inspected reaches an unconfirmed persisted proposal. Parent-owned runtime and caller verification remain separate. No source edits or test runs performed by this reviewer.",
+  "schemaVersion": "tracker-result/v2",
+  "tickets": [],
+  "validation": {
+    "details": [],
+    "status": "passed"
+  }
+}

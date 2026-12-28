@@ -1,0 +1,15 @@
+{
+  "backend": "local-markdown",
+  "changes": null,
+  "initiatives": [],
+  "ok": true,
+  "operation": "code-review-spec",
+  "publication": null,
+  "rendered": "## Spec review\n\nLocal recommendation: PASS. No blocking source findings.\n\nReviewed the fixed point 3c551e1f82c635ebbb5dd8efcee88f426367eeab, committed/staged/unstaged changes, and all eight new untracked files. Authoritative requirements came from the publication checkout's ticket idea-capture-and-conversion-05-to-spec and initiative idea-capture-and-conversion. Paths below are relative to mise/conf.d/devtools-agent/bundles/matt-pocock/skills/.\n\n### Missing or partial requirements\n\nNone found in the implementation. The requirement \"Before any destination write\" is enforced across every current concept in reading-and-writing-tickets/scripts/coverage.ts:88-104. The blocked result names affected concepts and performs no destination write. The real playbook requires explicit invocation and forbids an automatic grilling detour in to-spec/references/idea-conversion.md:3-9.\n\n### Scope creep\n\nNone found. Ticket destinations belong to the required \"shared tracker operations\". No to-tickets playbook, worktree, or UI changes appear in the reviewed diff.\n\n### Wrong-looking implementations\n\nNone found that warrant a defect report. \"Require user confirmation\" maps to persisted proposals and freshness checks in reading-and-writing-tickets/scripts/coverage.ts:109-145. The playbook requires the actual answer and message reference in to-spec/references/idea-conversion.md:24-26. \"Public reads return the resulting counts and status\" maps to coverage.ts:24-74 and ideas.ts:178-193. Destination discovery and actual publication checks are in destinations.ts:40-81.\n\n### Evidence limits — nonblocking for this source review\n\nInspected deterministic source and coverage-checks-05.log: nine passing cases. Tests explicitly use simulated answers; they do not establish genuine coverage approval. The retained manual-dialogue.log proves earlier grilling, not conversion approval. The separate runtime worker still owns real conversion evidence. final-caller-checks-06.log contains two failures and one error; this report does not claim green caller checks or release readiness. No tests, source edits, or formal worktree verdict were produced by this reviewer.",
+  "schemaVersion": "tracker-result/v2",
+  "tickets": [],
+  "validation": {
+    "details": [],
+    "status": "passed"
+  }
+}

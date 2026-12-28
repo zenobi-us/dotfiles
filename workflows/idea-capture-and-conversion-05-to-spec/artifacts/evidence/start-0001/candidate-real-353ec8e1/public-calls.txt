@@ -1,0 +1,47 @@
+Actual public operation journal. This is a retained call record, not a script to replay mutations.
+
+Environment for every subprocess:
+TMPDIR=/var/home/zenobius/.cache/idea-goal.FYfrvk
+REPOSITORY=<this directory>/fixture
+SHARED_CONTEXT_BASE=<this directory>/shared-base
+SOURCE_TRACKER=/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-05-to-spec/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets
+All records.ts calls invoke SOURCE_TRACKER/scripts/records.ts with --repository REPOSITORY --shared-context-base SHARED_CONTEXT_BASE. Each call starts a new public process. All requests and full JSON outputs remain in this directory.
+
+01 read --idea manual-notes -> 01-stage-one-read.json
+02 exploration status --request status-request.json -> 02-stage-one-status.json
+03 coverage write --request 03-blocked-write-request.json -> 03-blocked-write-result.json; persisted=false; reopening blocks the write. Child checksum remains identical; initiative remains absent.
+04 exploration read --request archive-public/manual-read-reopening-confirmed-4.json -> 04-preserved-reopening-read.json
+04 exploration resolve --request 04-resolve-reopening-request.json -> 04-resolve-reopening-result.json
+05 read --idea manual-notes -> 05-ready-idea.json
+05 exploration status --request status-request.json -> 05-ready-status.json
+06 coverage write --request 06-create-request.json -> 06-create-result.json
+07 destination read --request destination-read-request.json -> 07-destination-read.json
+07 check --initiative retained-interview-notes -> 07-normal-discovery.json
+08 coverage write --request 08-update-request.json -> 08-update-result.json
+09 destination read --request destination-read-request.json -> 09-updated-destination.json
+09 check --initiative retained-interview-notes -> 09-normal-discovery.json
+10 Local-only fixture commit through eval commit namespace -> 10-local-fixture-commit.json
+11 destination read --request destination-read-request.json -> 11-local-destination-read.json
+11 read --idea manual-notes -> 11-current-idea.json
+12 coverage propose --request 12-propose-request.json -> 12-propose-result.json
+13 Actual functions.ask coverage decision, with no selected default -> 13-actual-operator-answer.json
+14 read --idea manual-notes -> 14-before-confirm-idea.json
+14 coverage confirm --request 14-confirm-request.json -> 14-confirm-result.json
+15 coverage status --request status-request.json -> 15-before-commit-status.json; open 0/2 until the required local commit.
+16 Local-only coverage commit through eval commit namespace -> 16-local-coverage-commit.json
+17 read --idea manual-notes -> 17-fresh-done-read.json
+17 coverage status --request status-request.json -> 17-fresh-coverage-status.json
+17 list --ideas --status done -> 17-fresh-done-list.json
+17 destination read --request destination-read-request.json -> 17-fresh-local-destination.json
+18 Source identity and source bytes preserved separately -> 18-loaded-source-identity.txt, 18-loaded-source-sha256.txt, 18-source-candidate.tar
+19 Later fresh public processes:
+read --idea manual-notes -> 19-later-fresh-read.json
+coverage status --request status-request.json -> 19-later-fresh-status.json
+list --ideas --status done -> 19-later-fresh-done-list.json
+check --initiative retained-interview-notes -> 19-later-normal-discovery.json
+
+Setup, not candidate conversion: git init; configure archived origin identity locally; rehydrate stage-one idea bytes and nine archived exploration bytes; prepare local tracker configuration and existing-note-fixture child. No fetch, ls-remote, push, or fabricated-remote contact occurred. No application adapter or worktree phase was used.
+
+Setup command corrections retained in session history: shared-context CLI rejects --shared-context-base; --help was read and the plain resolver CLI was then used successfully. Two incorrect mq JSON selectors were corrected to get("ideas") | get(0) | get("source") before the stage-one file passed the exact archived SHA-256 check and the first successful read. These setup errors did not create interview or conversion approval.
+
+The coverage write create result labels operation as check after merging normal discovery output. report_issue recorded this mismatch. The request, persisted=true, destination hash, and readback establish the actual create.

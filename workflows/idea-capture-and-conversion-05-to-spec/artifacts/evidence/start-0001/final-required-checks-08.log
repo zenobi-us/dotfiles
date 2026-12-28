@@ -1,0 +1,20 @@
+bun test v1.4.4 (38afee6c8)
+Error: mq::runtime
+
+  × Runtime error: Failed to read file /var/home/zenobius/.cache/idea-
+  │ goal.FYfrvk/coverage-DcY5lC/shared/example-invalid-coverage-
+  │ fixture--ea0f1331/tracker/tickets/missing.md: /var/home/zenobius/.cache/
+  │ idea-goal.FYfrvk/coverage-DcY5lC/shared/example-invalid-coverage-
+  │ fixture--ea0f1331/tracker/tickets/missing.md not found
+   ╭─[:1:39]
+ 1 │ import "github.com/harehare/okf.mq" | read_file(filename)
+   ·                                       ────┬────
+   ·                                           ╰── error occurred here
+   ╰────
+  help: A runtime error occurred during evaluation.
+
+
+ 113 pass
+ 0 fail
+ 923 expect() calls
+Ran 113 tests across 8 files. [111.97s]

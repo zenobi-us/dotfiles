@@ -1,0 +1,55 @@
+{
+  "status": "blocked",
+  "launch_policy_ref": "workflows/idea-capture-and-conversion-05-to-spec/artifacts/snapshots/launch-policy-start-0001.json",
+  "worker_model_ref": "workflows/idea-capture-and-conversion-05-to-spec/artifacts/snapshots/worker-model-start-0001-49f5433b-026c-4e7f-87ce-b643faa3d142.json",
+  "inputs": [
+    {
+      "kind": "ticket",
+      "ref": "tracker/tickets/idea-capture-and-conversion-05-to-spec.md"
+    },
+    {
+      "kind": "dispatch",
+      "ref": "workflows/goal-idea-capture-and-conversion/events/dispatch_reserved_0029.yaml"
+    },
+    {
+      "kind": "receipt",
+      "ref": "workflows/idea-capture-and-conversion-04-grilling/events/finish-complete-0009.yaml"
+    },
+    {
+      "kind": "snapshot",
+      "ref": "workflows/idea-capture-and-conversion-05-to-spec/artifacts/snapshots/start-preparation-start-0001.json",
+      "sha256": "bab72d1f42698d25453f3852166dc72ff44957fe7a03776112b43d09cfb16de5",
+      "bytes": 976,
+      "media_type": "application/json"
+    },
+    {
+      "kind": "artifact",
+      "ref": "workflows/idea-capture-and-conversion-05-to-spec/artifacts/snapshots/start-0001-coordination.json",
+      "sha256": "a11ea0603799512995436da826df22f6dfe463c855ea4801925fbe3876a4cedc",
+      "bytes": 1680407,
+      "media_type": "application/json"
+    },
+    {
+      "kind": "artifact",
+      "ref": "workflows/idea-capture-and-conversion-05-to-spec/artifacts/snapshots/start-0001-assessment.json",
+      "sha256": "3398bdc10cfa605f589fe8961db5eb7251cb819fc2276277f01eb6ba7932363a",
+      "bytes": 1794,
+      "media_type": "application/json"
+    },
+    {
+      "kind": "snapshot",
+      "ref": "workflows/idea-capture-and-conversion-05-to-spec/artifacts/snapshots/launch-policy-start-0001.json",
+      "sha256": "154ab13db9929df7d909fe4d943eab40da25f48e943b69f1459cadcb8c8f1946",
+      "bytes": 1464,
+      "media_type": "application/json"
+    },
+    {
+      "kind": "snapshot",
+      "ref": "workflows/idea-capture-and-conversion-05-to-spec/artifacts/snapshots/worker-model-start-0001-49f5433b-026c-4e7f-87ce-b643faa3d142.json",
+      "sha256": "4d73d415e9edb88576700593e3fef13ffe60a8536a627dd0740182d4f036232f",
+      "bytes": 436,
+      "media_type": "application/json"
+    }
+  ],
+  "outputs": []
+}

@@ -1,0 +1,10 @@
+../developer/skills/git/worktree/scripts/preintegration.ts(87,106): error TS2345: Argument of type 'Fields | undefined' is not assignable to parameter of type 'Fields'.
+  Type 'undefined' is not assignable to type 'Fields'.
+../developer/skills/git/worktree/scripts/preintegration.ts(175,68): error TS2339: Property 'length' does not exist on type '{}'.
+../developer/skills/git/worktree/scripts/preintegration.ts(175,98): error TS2339: Property 'some' does not exist on type '{}'.
+skills/reading-and-writing-tickets/scripts/destinations.ts(23,54): error TS2345: Argument of type '{ kind: "alignment" | "ticket" | "initiative" | "idea"; id: string | undefined; }' is not assignable to parameter of type '{ kind: "alignment"; } | { kind: "worktree-config"; } | { kind: "tracker"; } | { kind: "tickets"; } | { kind: "initiatives"; } | { kind: "ideas"; } | { kind: "idea"; id: string; } | { kind: "explorations"; idea: string; } | ... 7 more ... | { ...; }'.
+  Type '{ kind: "alignment" | "ticket" | "initiative" | "idea"; id: string | undefined; }' is not assignable to type '{ kind: "alignment"; } | { kind: "idea"; id: string; } | { kind: "ticket"; id: string; } | { kind: "initiative"; id: string; }'.
+    Type '{ kind: "alignment" | "ticket" | "initiative" | "idea"; id: string | undefined; }' is not assignable to type '{ kind: "initiative"; id: string; }'.
+      Types of property 'kind' are incompatible.
+        Type '"alignment" | "ticket" | "initiative" | "idea"' is not assignable to type '"initiative"'.
+          Type '"alignment"' is not assignable to type '"initiative"'.

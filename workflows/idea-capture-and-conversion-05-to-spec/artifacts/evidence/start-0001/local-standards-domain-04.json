@@ -1,0 +1,15 @@
+{
+  "backend": "local-markdown",
+  "changes": null,
+  "initiatives": [],
+  "ok": true,
+  "operation": "code-review-standards",
+  "publication": null,
+  "rendered": "## Standards\n\nReviewed commit 32917bc119d6ee12e35d89e0d2f731cdbe108ec1 against 3c551e1f82c635ebbb5dd8efcee88f426367eeab, including staged and unstaged diffs and every new file. Both working-tree diffs were empty. Standards came from the designated source checkout and the requested skills.\n\n### Correctness finding\n\n**P2 — Candidate validation omits normal dependency validation.** In reading-and-writing-tickets/scripts/record-migration.ts:260-268, the new validator ends with `return recordResult(...)`. Its ticket branch at :339-341 validates only parent membership; `assertRecord` checks blocker field shape, not dependency existence or cycles. In scripts/destinations.ts:121-132, persistence follows that incomplete check, and normal `checkRecord` runs only afterward.\n\n[INFERENCE] A standalone current-schema ticket with `blocked_by: [<its own id>]` therefore passes candidate validation, is installed, and then fails the normal graph reader with a dependency cycle. The operation leaves an invalid ticket persisted and blocks later discovery. This conflicts with the documented normal-validation boundary in references/coverage.md and the correctness-first engineering rule. Validate the candidate dependency graph before installing it, using the existing tracker owner.\n\n### Judgement calls\n\nNo additional evidence-backed baseline smell warrants a finding. Owner schema references, explicit conversion authority, preservation, and refusal of implicit legacy migration otherwise follow the documented boundaries.\n\nValidation: static review only; no source edits or test runs. Parent-reported test results were not independently rerun. LSP navigation was unavailable because its server could not locate TypeScript.\n\nWorst severity: P2. Local recommendation: FAIL. This is not a worktree phase verdict.",
+  "schemaVersion": "tracker-result/v2",
+  "tickets": [],
+  "validation": {
+    "details": [],
+    "status": "passed"
+  }
+}

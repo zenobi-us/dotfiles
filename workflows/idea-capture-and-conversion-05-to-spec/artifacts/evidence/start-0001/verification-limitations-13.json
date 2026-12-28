@@ -1,0 +1,23 @@
+{
+  "source_commit": "32917bc119d6ee12e35d89e0d2f731cdbe108ec1",
+  "source_tree": "4fa92c6511a8c28f93e6c1c6f60940ac58217f32",
+  "required_feature_checks": {"status":"passed","tests":114,"files":8,"ref":"accepted-required-checks-13.log"},
+  "caller_check": {
+    "status":"failed","passed":41,"failed":1,
+    "test":"legacy ticket stamping preserves fields and initiative spec consolidation is separate",
+    "file":"mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/records.test.ts:281",
+    "error":"Record identity does not match its canonical path.; partial writes rolled back",
+    "ref":"accepted-records-caller-13.log",
+    "assessment":"[INFERENCE] The failure is inherited: the unchanged test creates a legacy initiative index without identity metadata, and the prior normal membership reader already rejects a missing canonical identity. No execution of the initial base is claimed. No unrelated migration fix or baseline waiver was authorized."
+  },
+  "typecheck": {
+    "status":"failed","exit_code":2,"ref":"accepted-typecheck-13.log",
+    "errors":["unchanged worktree/scripts/preintegration.ts:87 TS2345","unchanged worktree/scripts/preintegration.ts:175 TS2339 (two diagnostics)"],
+    "assessment":"The scoped actual-module typecheck reports only these transitive errors. The actual records CLI module build passes; typecheck success is not claimed."
+  },
+  "lsp":"The configured TypeScript language server could not initialize because it could not find its TypeScript installation. References were attempted before existing exported changes. No unrelated environment configuration was changed.",
+  "original_baseline_contract":"The original before-edit blocked baseline body used schema rather than schemaVersion for tracker-result/v2. Owner validation failed. The original artifact was retained; it was acknowledged before that error was understood. A separate fresh typed baseline-recovery report reads the pinned prior skill and preserves the chronology. No earlier passing validation is invented.",
+  "publication":"No product-origin push, target merge, ticket completion, or external test repository creation occurred. Real conversion proof uses an isolated no-upstream fixture and correctly reports local-only publication. The deterministic publication case uses a local test remote and a rejecting hook.",
+  "runtime_proof":"The real conversion worker reused preserved genuine grilling, not a new interview. It obtained a new actual coverage answer. Its early create output had the old operation-label defect; that defect was fixed and covered by current public CLI regression tests. Fresh final-source reads verify the same persisted confirmation and done 2/2 state. Earlier process-start source hashes were not captured and are not invented.",
+  "coordination":"Initial inventory was incomplete. Source edits remain isolated to the assigned branch. The parent must reassess actual shared tracker/schema/bundle compatibility before independent review or integration."
+}

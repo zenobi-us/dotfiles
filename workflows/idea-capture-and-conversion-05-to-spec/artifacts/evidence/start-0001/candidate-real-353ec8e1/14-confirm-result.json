@@ -1,0 +1,257 @@
+{
+  "backend": "local-markdown",
+  "changes": {
+    "dependency_edges_added": [],
+    "dependency_edges_removed": [],
+    "fields": {
+      "conversion": {
+        "proposals": [
+          {
+            "confirmation": {
+              "answer": {
+                "source": "operator-answer:functions.ask:coverage_decision:353ec8e1-2516-4cc2-89e5-f8787dc057e8:proposal-63e8cbc7-0faa-44f0-af81-c614be5b52f6",
+                "text": "Yes, I confirm this exact initiative covers both retention and reopening in proposal 63e8cbc7-0faa-44f0-af81-c614be5b52f6."
+              },
+              "approved": true,
+              "question": "Does this exact initiative cover both concepts in proposal 63e8cbc7-0faa-44f0-af81-c614be5b52f6?"
+            },
+            "id": "63e8cbc7-0faa-44f0-af81-c614be5b52f6",
+            "mappings": [
+              {
+                "concept_id": "retention",
+                "destinations": [
+                  {
+                    "id": "retained-interview-notes",
+                    "kind": "initiative",
+                    "ref": "tracker/initiatives/retained-interview-notes/index.md",
+                    "sha256": "bcf12bbd288f467a1e42fb34f29f381689ed9c2fe5f2c469aecc0f71243f2d7a"
+                  }
+                ],
+                "explanation": "The initiative requires indefinite retention of interview notes and prohibits deleting them, including after verification. It preserves the genuine operator conclusion: never delete notes.",
+                "meaning": "8d1d380e63c92009f5de8f2c8c68a826796ec3316908003f2ed5e4b797f9d6a8"
+              },
+              {
+                "concept_id": "reopening",
+                "destinations": [
+                  {
+                    "id": "retained-interview-notes",
+                    "kind": "initiative",
+                    "ref": "tracker/initiatives/retained-interview-notes/index.md",
+                    "sha256": "bcf12bbd288f467a1e42fb34f29f381689ed9c2fe5f2c469aecc0f71243f2d7a"
+                  }
+                ],
+                "explanation": "The initiative requires reopening notes in a later session through the saved canonical idea reference and its linked interview records, as the operator confirmed.",
+                "meaning": "fe22217cc8372cd421628fc29f7c79a668e2e358304a7eef21ecedbc8086ba5d"
+              }
+            ]
+          }
+        ],
+        "schemaVersion": "tracker-coverage/v1"
+      }
+    }
+  },
+  "coverage": {
+    "concepts": [
+      {
+        "checked": false,
+        "destinations": [],
+        "id": "retention"
+      },
+      {
+        "checked": false,
+        "destinations": [],
+        "id": "reopening"
+      }
+    ],
+    "counts": {
+      "covered": 0,
+      "total": 2
+    },
+    "status": "open"
+  },
+  "ideas": [
+    {
+      "counts": {
+        "covered": 0,
+        "total": 2
+      },
+      "coverage": {
+        "concepts": [
+          {
+            "checked": false,
+            "destinations": [],
+            "id": "retention"
+          },
+          {
+            "checked": false,
+            "destinations": [],
+            "id": "reopening"
+          }
+        ],
+        "counts": {
+          "covered": 0,
+          "total": 2
+        },
+        "status": "open"
+      },
+      "id": "manual-notes",
+      "path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/idea-capture-and-conversion-05-to-spec/artifacts/evidence/start-0001/candidate-real-353ec8e1/fixture/tracker/ideas/manual-notes.md",
+      "record": {
+        "concepts": [
+          {
+            "checked": false,
+            "evidence_links": [
+              {
+                "exploration_id": "retention-research",
+                "grilling_results": [
+                  {
+                    "exploration_id": "retention-confirmed-4",
+                    "ref": "tracker/explorations/manual-notes/retention-confirmed-4.md"
+                  }
+                ],
+                "label": "CLARIFIED",
+                "ref": "tracker/explorations/manual-notes/retention-research.md"
+              }
+            ],
+            "grilling_confirmations": [
+              {
+                "exploration_id": "retention-confirmed-4",
+                "meaning": "8d1d380e63c92009f5de8f2c8c68a826796ec3316908003f2ed5e4b797f9d6a8",
+                "ref": "tracker/explorations/manual-notes/retention-confirmed-4.md",
+                "sha256": "2789409473cd6f67a7a647f23622d7fc19f6d265e7836d60e15c6519d506ea3d"
+              }
+            ],
+            "id": "retention",
+            "text": "Keep temporary interview notes"
+          },
+          {
+            "checked": false,
+            "grilling_confirmations": [
+              {
+                "exploration_id": "reopening-confirmed-4",
+                "meaning": "fe22217cc8372cd421628fc29f7c79a668e2e358304a7eef21ecedbc8086ba5d",
+                "ref": "tracker/explorations/manual-notes/reopening-confirmed-4.md",
+                "sha256": "14f25a838f61b806b6a497879a12dc61b95332d566b09329e8687908593cfce6"
+              }
+            ],
+            "id": "reopening",
+            "text": "Reopen notes in a later session"
+          }
+        ],
+        "conversion": {
+          "proposals": [
+            {
+              "confirmation": {
+                "answer": {
+                  "source": "operator-answer:functions.ask:coverage_decision:353ec8e1-2516-4cc2-89e5-f8787dc057e8:proposal-63e8cbc7-0faa-44f0-af81-c614be5b52f6",
+                  "text": "Yes, I confirm this exact initiative covers both retention and reopening in proposal 63e8cbc7-0faa-44f0-af81-c614be5b52f6."
+                },
+                "approved": true,
+                "question": "Does this exact initiative cover both concepts in proposal 63e8cbc7-0faa-44f0-af81-c614be5b52f6?"
+              },
+              "id": "63e8cbc7-0faa-44f0-af81-c614be5b52f6",
+              "mappings": [
+                {
+                  "concept_id": "retention",
+                  "destinations": [
+                    {
+                      "id": "retained-interview-notes",
+                      "kind": "initiative",
+                      "ref": "tracker/initiatives/retained-interview-notes/index.md",
+                      "sha256": "bcf12bbd288f467a1e42fb34f29f381689ed9c2fe5f2c469aecc0f71243f2d7a"
+                    }
+                  ],
+                  "explanation": "The initiative requires indefinite retention of interview notes and prohibits deleting them, including after verification. It preserves the genuine operator conclusion: never delete notes.",
+                  "meaning": "8d1d380e63c92009f5de8f2c8c68a826796ec3316908003f2ed5e4b797f9d6a8"
+                },
+                {
+                  "concept_id": "reopening",
+                  "destinations": [
+                    {
+                      "id": "retained-interview-notes",
+                      "kind": "initiative",
+                      "ref": "tracker/initiatives/retained-interview-notes/index.md",
+                      "sha256": "bcf12bbd288f467a1e42fb34f29f381689ed9c2fe5f2c469aecc0f71243f2d7a"
+                    }
+                  ],
+                  "explanation": "The initiative requires reopening notes in a later session through the saved canonical idea reference and its linked interview records, as the operator confirmed.",
+                  "meaning": "fe22217cc8372cd421628fc29f7c79a668e2e358304a7eef21ecedbc8086ba5d"
+                }
+              ]
+            }
+          ],
+          "schemaVersion": "tracker-coverage/v1"
+        },
+        "expansion": "Keep temporary interview notes. Reopen them in a later session.",
+        "id": "manual-notes",
+        "original": "Keep temporary interview notes and reopen them in a later session.",
+        "relationships": [],
+        "repository": "github.com/grilling-smoke/notes",
+        "schemaVersion": "tracker-idea/v1",
+        "status": "open",
+        "suggestions": [],
+        "title": "Temporary interview notes"
+      },
+      "ref": "tracker/ideas/manual-notes.md",
+      "sha256": "0a2dfe595a7445601823f8a288e2afe438a2cd6c204b476c66d51f1676ef4287",
+      "source": "---\nschemaVersion: tracker-idea/v1\nid: manual-notes\ntitle: Temporary interview notes\noriginal: Keep temporary interview notes and reopen them in a later session.\nexpansion: Keep temporary interview notes. Reopen them in a later session.\nconcepts:\n  - id: retention\n    text: Keep temporary interview notes\n    evidence_links:\n      - label: CLARIFIED\n        ref: tracker/explorations/manual-notes/retention-research.md\n        exploration_id: retention-research\n        grilling_results:\n          - ref: tracker/explorations/manual-notes/retention-confirmed-4.md\n            exploration_id: retention-confirmed-4\n    grilling_confirmations:\n      - ref: tracker/explorations/manual-notes/retention-confirmed-4.md\n        exploration_id: retention-confirmed-4\n        sha256: 2789409473cd6f67a7a647f23622d7fc19f6d265e7836d60e15c6519d506ea3d\n        meaning: 8d1d380e63c92009f5de8f2c8c68a826796ec3316908003f2ed5e4b797f9d6a8\n  - id: reopening\n    text: Reopen notes in a later session\n    grilling_confirmations:\n      - ref: tracker/explorations/manual-notes/reopening-confirmed-4.md\n        exploration_id: reopening-confirmed-4\n        sha256: 14f25a838f61b806b6a497879a12dc61b95332d566b09329e8687908593cfce6\n        meaning: fe22217cc8372cd421628fc29f7c79a668e2e358304a7eef21ecedbc8086ba5d\nsuggestions: []\nrelationships: []\nrepository: github.com/grilling-smoke/notes\nstatus: open\nconversion:\n  schemaVersion: tracker-coverage/v1\n  proposals:\n    - id: 63e8cbc7-0faa-44f0-af81-c614be5b52f6\n      mappings:\n        - concept_id: retention\n          meaning: 8d1d380e63c92009f5de8f2c8c68a826796ec3316908003f2ed5e4b797f9d6a8\n          destinations:\n            - kind: initiative\n              id: retained-interview-notes\n              ref: tracker/initiatives/retained-interview-notes/index.md\n              sha256: bcf12bbd288f467a1e42fb34f29f381689ed9c2fe5f2c469aecc0f71243f2d7a\n          explanation: \"The initiative requires indefinite retention of interview notes\n            and prohibits deleting them, including after verification. It\n            preserves the genuine operator conclusion: never delete notes.\"\n        - concept_id: reopening\n          meaning: fe22217cc8372cd421628fc29f7c79a668e2e358304a7eef21ecedbc8086ba5d\n          destinations:\n            - kind: initiative\n              id: retained-interview-notes\n              ref: tracker/initiatives/retained-interview-notes/index.md\n              sha256: bcf12bbd288f467a1e42fb34f29f381689ed9c2fe5f2c469aecc0f71243f2d7a\n          explanation: The initiative requires reopening notes in a later session through\n            the saved canonical idea reference and its linked interview records,\n            as the operator confirmed.\n      confirmation:\n        approved: true\n        question: Does this exact initiative cover both concepts in proposal\n          63e8cbc7-0faa-44f0-af81-c614be5b52f6?\n        answer:\n          text: Yes, I confirm this exact initiative covers both retention and reopening\n            in proposal 63e8cbc7-0faa-44f0-af81-c614be5b52f6.\n          source: operator-answer:functions.ask:coverage_decision:353ec8e1-2516-4cc2-89e5-f8787dc057e8:proposal-63e8cbc7-0faa-44f0-af81-c614be5b52f6\n---\n",
+      "status": "open"
+    }
+  ],
+  "initiatives": [],
+  "ok": true,
+  "operation": "coverage confirm",
+  "persisted": true,
+  "proposal": {
+    "confirmation": {
+      "answer": {
+        "source": "operator-answer:functions.ask:coverage_decision:353ec8e1-2516-4cc2-89e5-f8787dc057e8:proposal-63e8cbc7-0faa-44f0-af81-c614be5b52f6",
+        "text": "Yes, I confirm this exact initiative covers both retention and reopening in proposal 63e8cbc7-0faa-44f0-af81-c614be5b52f6."
+      },
+      "approved": true,
+      "question": "Does this exact initiative cover both concepts in proposal 63e8cbc7-0faa-44f0-af81-c614be5b52f6?"
+    },
+    "id": "63e8cbc7-0faa-44f0-af81-c614be5b52f6",
+    "mappings": [
+      {
+        "concept_id": "retention",
+        "destinations": [
+          {
+            "id": "retained-interview-notes",
+            "kind": "initiative",
+            "ref": "tracker/initiatives/retained-interview-notes/index.md",
+            "sha256": "bcf12bbd288f467a1e42fb34f29f381689ed9c2fe5f2c469aecc0f71243f2d7a"
+          }
+        ],
+        "explanation": "The initiative requires indefinite retention of interview notes and prohibits deleting them, including after verification. It preserves the genuine operator conclusion: never delete notes.",
+        "meaning": "8d1d380e63c92009f5de8f2c8c68a826796ec3316908003f2ed5e4b797f9d6a8"
+      },
+      {
+        "concept_id": "reopening",
+        "destinations": [
+          {
+            "id": "retained-interview-notes",
+            "kind": "initiative",
+            "ref": "tracker/initiatives/retained-interview-notes/index.md",
+            "sha256": "bcf12bbd288f467a1e42fb34f29f381689ed9c2fe5f2c469aecc0f71243f2d7a"
+          }
+        ],
+        "explanation": "The initiative requires reopening notes in a later session through the saved canonical idea reference and its linked interview records, as the operator confirmed.",
+        "meaning": "fe22217cc8372cd421628fc29f7c79a668e2e358304a7eef21ecedbc8086ba5d"
+      }
+    ]
+  },
+  "publication": {
+    "commit": "27948ec56c80a756937544dd335723f270999915",
+    "status": "required"
+  },
+  "rendered": null,
+  "schemaVersion": "tracker-result/v2",
+  "tickets": [],
+  "validation": {
+    "details": [
+      "Persisted coverage proposal and current destination proof checked. Required idea publication remains separate from successful coverage."
+    ],
+    "status": "passed"
+  }
+}

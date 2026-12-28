@@ -1,0 +1,82 @@
+{
+  "attached": false,
+  "backend": "local-markdown",
+  "changes": null,
+  "exploration": {
+    "id": "reopening-confirmed-4",
+    "path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/idea-capture-and-conversion-05-to-spec/artifacts/evidence/start-0001/candidate-real-353ec8e1/fixture/tracker/explorations/manual-notes/reopening-confirmed-4.md",
+    "record": {
+      "conclusions": [
+        {
+          "concept_id": "reopening",
+          "confirmation": {
+            "answer": {
+              "source": "operator-answer:functions.ask:reopening_confirmation:2ecd2d9c-922a-4bda-8c6a-00ce2d9370ef",
+              "text": "yes"
+            },
+            "approved": true,
+            "question": "Do you confirm this exact reopening conclusion?"
+          },
+          "resolves": [],
+          "text": "Reopen notes by using the saved canonical idea reference to find its linked interview records."
+        }
+      ],
+      "id": "reopening-confirmed-4",
+      "kind": "grilling",
+      "meanings": {
+        "reopening": "fe22217cc8372cd421628fc29f7c79a668e2e358304a7eef21ecedbc8086ba5d"
+      },
+      "previous": {
+        "id": "reopening-proposed-3",
+        "sha256": "4d79486ba33309bb87c550fb65b9674e44e2e571927045e979fa1d2053ebef2e"
+      },
+      "schemaVersion": "tracker-exploration/v2",
+      "selection": {
+        "concepts": [
+          {
+            "id": "reopening",
+            "text": "Reopen notes in a later session"
+          }
+        ],
+        "idea_id": "manual-notes",
+        "idea_ref": "tracker/ideas/manual-notes.md",
+        "idea_sha256": "829c7caaaee074dcc2333bf070703e411332eedc4dc7f38ad6ddc5ce163abdfb",
+        "repository": "github.com/grilling-smoke/notes",
+        "schemaVersion": "tracker-exploration-selection/v1",
+        "scope": "selected"
+      },
+      "status": "confirmed",
+      "suggestions": [],
+      "title": "Later reopening interview",
+      "turns": [
+        {
+          "answer": {
+            "source": "operator-answer:functions.ask:reopening_answer:2ecd2d9c-922a-4bda-8c6a-00ce2d9370ef",
+            "text": "agree"
+          },
+          "concept_id": "reopening",
+          "question": "How should you reopen these notes in a later session?"
+        }
+      ]
+    },
+    "ref": "tracker/explorations/manual-notes/reopening-confirmed-4.md",
+    "sha256": "14f25a838f61b806b6a497879a12dc61b95332d566b09329e8687908593cfce6"
+  },
+  "initiatives": [],
+  "ok": true,
+  "operation": "exploration read",
+  "persisted": true,
+  "publication": null,
+  "references": [
+    "tracker/explorations/manual-notes/reopening-confirmed-4.md"
+  ],
+  "rendered": null,
+  "schemaVersion": "tracker-result/v2",
+  "tickets": [],
+  "validation": {
+    "details": [
+      "tracker-exploration/v2 validated"
+    ],
+    "status": "passed"
+  }
+}

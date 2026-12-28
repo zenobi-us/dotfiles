@@ -1,0 +1,15 @@
+{
+  "backend": "local-markdown",
+  "changes": null,
+  "initiatives": [],
+  "ok": true,
+  "operation": "code-review-standards",
+  "publication": null,
+  "rendered": "## Standards\n\nReviewed commit cc30adead1e99c9f411ff51670281e51c2c4a619 against 3c551e1f82c635ebbb5dd8efcee88f426367eeab. Reviewed the three-dot committed diff, staged diff, unstaged diff, and every new file. Staged and unstaged diffs were empty.\n\nHard violations: none found.\n\n- Tracker authority: coverage.ts owns current-meaning coverage. ideas.ts uses that projection. to-spec guidance delegates writes, destination reads, coverage confirmation, and completion to the tracker. This follows CONTEXT.md and docs/agents/issue-tracker.md.\n- Destination preservation: destinations.ts rejects direct Tickets/Comments replacement, rejects implicit legacy upgrades, and validates candidates before persistence. record-migration.ts:260–270 exposes validateDestinationCandidate through the existing recordResult membership reader. Its sourceOverride lets that reader inspect candidate initiative links without writing first. Existing child and direct-parent checks remain shared.\n- Contract ownership: tracker-coverage/v1 has one tracker-owned definition. to-spec/contracts.json references that definition and the existing tracker definitions. No competing manifest validator or upgrade procedure was added. This follows skill-contracts and writing-skills contract-authoring rules.\n- Skill guidance: the new references retain explicit invocation, real answer provenance, publication/readback checks, and the distinction between conversion and implementation. No application or worktree source changed.\n\nBaseline judgement calls: no actionable possible smell found. Shared owner validation is a real boundary, not a Middle Man violation.\n\nValidation: static source review only. No tests or repository suites ran. TypeScript language-server navigation was unavailable because its TypeScript installation could not initialize; scoped source reads supplied the evidence.\n\nSeverity: none. Local recommendation: PASS. This is not a formal worktree verdict.",
+  "schemaVersion": "tracker-result/v2",
+  "tickets": [],
+  "validation": {
+    "details": [],
+    "status": "passed"
+  }
+}
