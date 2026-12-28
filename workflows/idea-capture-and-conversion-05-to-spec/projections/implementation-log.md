@@ -41,3 +41,8 @@ Verdict: **SUCCESS**. Commit: `4a69f862e628a0185bec420be1d1619d237adbb6`. Tree: 
 
 [Immutable review](../artifacts/reviews/review-review-result-c14cb69b-ceb3-4c71-b798-e82699224f55.md). Parent completion: `review-complete-0006`. No blockers. Nonblocking finding: `STD-J01`. Known legacy caller and transitive typing failures remain nonpassing limitations. Integration/publication remain pending.
 
+
+## Verified finish — 2026-12-28T08:24:25.069Z
+
+Direct squash `ad79a1fdfd6acba2d898767c28c365e607916302`, tree `349a059e90822d42069c4b015eeb686df9208436`. All13 candidate checks and normal pre-merge hook passed. Product and completed tracker commit `daf76aa19bbc20a0c3e9439152c1cfe10e01c03a` are published and ancestry verified. Owned source/candidate paths and branches are absent. Parent current-main public update preservation passed. All worker-owned processes stopped; result acknowledged under `finish-complete-0010`. Retained baseline failures and nonblocking `STD-J01` remain limitations, not green checks. Rejected parent publications wrote no events and caused no repeated integration/publication.
+

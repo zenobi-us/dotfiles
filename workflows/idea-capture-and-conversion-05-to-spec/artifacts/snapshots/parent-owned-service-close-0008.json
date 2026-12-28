@@ -1,0 +1,40 @@
+{
+  "run_id": "0788a204-ade8-4101-a371-88ef40e8874f",
+  "observedAt": "2026-12-28T08:20:07.638Z",
+  "reason": "Owned idle finish-session language server survived pane closure; current caller LSP client has no started server. All four services match exact finish delivery context, boot and start identities.",
+  "services": [
+    {
+      "pid": 268199,
+      "command": "node",
+      "start_matches": true,
+      "boot_matches": true,
+      "delivery_context": "/var/home/zenobius/.local/state/result-delivery/runs/0788a204-ade8-4101-a371-88ef40e8874f/context.json"
+    },
+    {
+      "pid": 268219,
+      "command": "node",
+      "start_matches": true,
+      "boot_matches": true,
+      "delivery_context": "/var/home/zenobius/.local/state/result-delivery/runs/0788a204-ade8-4101-a371-88ef40e8874f/context.json"
+    },
+    {
+      "pid": 268220,
+      "command": "node",
+      "start_matches": true,
+      "boot_matches": true,
+      "delivery_context": "/var/home/zenobius/.local/state/result-delivery/runs/0788a204-ade8-4101-a371-88ef40e8874f/context.json"
+    },
+    {
+      "pid": 268236,
+      "command": "node",
+      "start_matches": true,
+      "boot_matches": true,
+      "delivery_context": "/var/home/zenobius/.local/state/result-delivery/runs/0788a204-ade8-4101-a371-88ef40e8874f/context.json"
+    }
+  ],
+  "normal_stop": {
+    "pid": 268199,
+    "signal": "SIGTERM"
+  },
+  "unrelated_services_signalled": false
+}
