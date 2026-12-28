@@ -1,0 +1,55 @@
+{
+  "operation": "review/begin",
+  "ticket_ref": "tracker/tickets/idea-capture-and-conversion-04-grilling.md",
+  "source": {
+    "worktree": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-04-grilling",
+    "branch": "feature/idea-capture-and-conversion-04-grilling",
+    "base_branch": "master",
+    "commit": "438e5caf8fca8932ba4f3945530b8e9fc95e01fb",
+    "tree": "dbfd11d26728b4dde6ae25be3441b4045628c2c1"
+  },
+  "review_base_commit": "0fba25d4e33008f95c520ba081c0f0e871dfda61",
+  "scope_paths": [
+    "mise/conf.d/devtools-agent/bundles/agent-core/skills/shared-context",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/grilling",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/grill-with-docs",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/package.json",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/extension.json",
+    "mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/.claude-plugin/plugin.json"
+  ],
+  "changed_scope": [
+    "mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/.claude-plugin/plugin.json",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/extension.json",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/package.json",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/grill-with-docs/SKILL.md",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/grilling/SKILL.md",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/grilling/contracts.json",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/grilling/how-to-ideas.md",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/grilling/references/ideas.md",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/SKILL.md",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/contracts.json",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/references/contracts/exploration-v2.json",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/references/explorations.md",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/references/grilling.md",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/references/ideas.md",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/explorations.ts",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/grilling.test.ts",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/grilling.ts",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/idea-schema.ts",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/ideas.test.ts",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/ideas.ts",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/records.ts"
+  ],
+  "ownership": "Held by this same approved coordinator. Both implementation runs have validated parent completions, delivery acknowledgements and independently confirmed full shutdown. No outstanding own reservation remains.",
+  "approval_refs": [
+    "workflows/goal-idea-capture-and-conversion/artifacts/snapshots/approval-0001.json",
+    "workflows/idea-capture-and-conversion-04-grilling/artifacts/snapshots/start-0003-authorization.json"
+  ],
+  "canonical_prerequisite": "Research is completed and terminally verified in finish-complete-0008; no canonical direct blocker remains.",
+  "base_changed_product_scope": [],
+  "decision": "Allow exact clean-source independent review under approved execute-through-finish authority. Current base introduced no changes in all eight assessed product/metadata scopes since pinned implementation base. Source is isolated; no exclusive app/service resource is needed. Review covers all 22 actual source paths.",
+  "remaining_uncertainty": "Inventory incomplete and other streams retain unknown/stale histories and overlapping contracts. This is not a compatibility claim. Reassess actual moving-base tracker/schema/resolver/marketplace/bundle changes before integration; reserve publication per repository/target branch."
+}
