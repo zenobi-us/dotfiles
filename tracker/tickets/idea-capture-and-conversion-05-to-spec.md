@@ -1,14 +1,14 @@
 ---
+schemaVersion: tracker-ticket/v2
 blocked_by: 
   - idea-capture-and-conversion-04-grilling
 id: idea-capture-and-conversion-05-to-spec
 parent: idea-capture-and-conversion
-schema: tracker-ticket/v1
 sequence: 5
 title: Convert an idea into an initiative
 triage: ready-for-agent
 type: enhancement
-work_status: unclaimed
+work_status: "claimed"
 ---
 
 ## What to build

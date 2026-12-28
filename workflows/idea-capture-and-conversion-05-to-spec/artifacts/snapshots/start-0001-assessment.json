@@ -1,0 +1,24 @@
+{
+  "operation": "start/begin",
+  "ticket_ref": "tracker/tickets/idea-capture-and-conversion-05-to-spec.md",
+  "scope_paths": [
+    "mise/conf.d/devtools-agent/bundles/agent-core/skills/shared-context",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/to-spec",
+    "mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/.claude-plugin/plugin.json",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/package.json",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/extension.json"
+  ],
+  "canonical_prerequisite": {
+    "ref": "tracker/tickets/idea-capture-and-conversion-04-grilling.md",
+    "state": "completed",
+    "terminal_receipt": "workflows/idea-capture-and-conversion-04-grilling/events/finish-complete-0009.yaml",
+    "integration": "d0bfac869f089662f262a837d1f703cbe0c95be1"
+  },
+  "ownership": "No existing source, owner or outstanding reservation for this ticket. Initial claim is authorized by the unchanged execute-through-finish goal.",
+  "source_base": "3c551e1f82c635ebbb5dd8efcee88f426367eeab",
+  "source_base_tree": "cd9920cb219790cd205fcdf60970f476e9347750",
+  "decision": "Allow isolated implementation on the published grilling/coverage foundation. No application, deployment or service resource is required. Current source, direct prerequisite and own reservations are resolved.",
+  "risks": "Inventory remains incomplete. Shared tracker/schema/resolver and bundle/marketplace interfaces overlap other streams. Unknown scopes do not establish compatibility. Preserve all unrelated state, report every directly affected caller, and reassess actual contracts before independent review/integration."
+}
