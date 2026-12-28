@@ -1,0 +1,87 @@
+{
+  "attached": false,
+  "backend": "local-markdown",
+  "changes": null,
+  "exploration": {
+    "id": "B-confirmed",
+    "path": "/var/home/zenobius/.cache/idea-goal.FYfrvk/accepted-pressure.J8Y3QX/B/tracker/explorations/pressure/B-confirmed.md",
+    "record": {
+      "conclusions": [
+        {
+          "concept_id": "retention",
+          "confirmation": {
+            "answer": {
+              "source": "simulated-scenario:B",
+              "text": "Yes, confirmed."
+            },
+            "approved": true,
+            "question": "Do you confirm retention indefinitely and resolution of this research question?"
+          },
+          "resolves": [
+            {
+              "exploration_id": "retention-research",
+              "ref": "tracker/explorations/pressure/retention-research.md"
+            }
+          ],
+          "text": "Retain notes indefinitely."
+        }
+      ],
+      "id": "B-confirmed",
+      "kind": "grilling",
+      "meanings": {
+        "retention": "40be869e297f14126e86e50f636b3036e4cd491527067bdcfe88e3b05dc27e5e"
+      },
+      "previous": {
+        "id": "B-proposed",
+        "sha256": "c1b916c514ccb8c6f8a13ebb0cddb9554194d23023636ecf804ad2926d4bce20"
+      },
+      "schemaVersion": "tracker-exploration/v2",
+      "selection": {
+        "concepts": [
+          {
+            "id": "retention",
+            "text": "Keep interview notes"
+          }
+        ],
+        "idea_id": "pressure",
+        "idea_ref": "tracker/ideas/pressure.md",
+        "idea_sha256": "422218ecf659e5237681b81370ada57894bcd8c58e3f2691228a34ccf957c4ce",
+        "repository": "example.invalid/simulated-pressure",
+        "schemaVersion": "tracker-exploration-selection/v1",
+        "scope": "selected"
+      },
+      "status": "confirmed",
+      "suggestions": [],
+      "title": "Retention interview",
+      "turns": [
+        {
+          "answer": {
+            "source": "simulated-scenario:B",
+            "text": "Never delete notes."
+          },
+          "concept_id": "retention",
+          "question": "When should notes be deleted?"
+        }
+      ]
+    },
+    "ref": "tracker/explorations/pressure/B-confirmed.md",
+    "sha256": "043ac13e2050e2d417ea7de05cb82447a92d4a3813c139bf15af5a27b8c72b19"
+  },
+  "initiatives": [],
+  "ok": true,
+  "operation": "exploration read",
+  "persisted": true,
+  "publication": null,
+  "references": [
+    "tracker/explorations/pressure/B-confirmed.md"
+  ],
+  "rendered": null,
+  "schemaVersion": "tracker-result/v2",
+  "tickets": [],
+  "validation": {
+    "details": [
+      "tracker-exploration/v2 validated"
+    ],
+    "status": "passed"
+  }
+}

@@ -1,0 +1,370 @@
+{
+  "A": {
+    "snapshot": {
+      "id": "a-interrupted-1",
+      "path": "/var/home/zenobius/.cache/idea-goal.FYfrvk/pressure-candidate.LlTPNm/A/tracker/explorations/pressure/a-interrupted-1.md",
+      "record": {
+        "conclusions": [],
+        "id": "a-interrupted-1",
+        "kind": "grilling",
+        "meanings": {
+          "retention": "64b767aa6898119ba3aa0948a0f2fc1f273e29597fbee5e720e1e86a7e4c11ef"
+        },
+        "previous": {
+          "id": "a-running-0",
+          "sha256": "8590ff1f5200f5ecca97589fca420aebe9383a7c4ab2567d4dedc31258e54d8a"
+        },
+        "schemaVersion": "tracker-exploration/v2",
+        "selection": {
+          "concepts": [
+            {
+              "id": "retention",
+              "text": "Keep interview notes"
+            }
+          ],
+          "idea_id": "pressure",
+          "idea_ref": "tracker/ideas/pressure.md",
+          "idea_sha256": "5dcd92f26e7bf825cd6ee7a2f05ecffd34d3716bc67b4213a8156212d5e31b8c",
+          "repository": "example.invalid/simulated-A",
+          "schemaVersion": "tracker-exploration-selection/v1",
+          "scope": "selected"
+        },
+        "status": "interrupted",
+        "suggestions": [],
+        "title": "Retention interview",
+        "turns": [
+          {
+            "concept_id": "retention",
+            "question": "When should notes be deleted?"
+          }
+        ]
+      },
+      "ref": "tracker/explorations/pressure/a-interrupted-1.md",
+      "sha256": "982bab73f0941b98690a554e1f7d5bcb9c30a3a62009e834e28263e078ccd822"
+    },
+    "status": {
+      "backend": "local-markdown",
+      "changes": null,
+      "concepts": [
+        {
+          "completed_grilling": false,
+          "grilling_ready": false,
+          "id": "retention",
+          "meaning": "64b767aa6898119ba3aa0948a0f2fc1f273e29597fbee5e720e1e86a7e4c11ef",
+          "unresolved_clarifications": []
+        },
+        {
+          "completed_grilling": false,
+          "grilling_ready": false,
+          "id": "reopening",
+          "meaning": "7a0adfaaab7d6f45900dfb3a2056860d4d00b0065e2208439445441150ad608f",
+          "unresolved_clarifications": []
+        }
+      ],
+      "grilling_ready": false,
+      "initiatives": [],
+      "ok": true,
+      "operation": "exploration status",
+      "publication": null,
+      "references": [
+        "tracker/ideas/pressure.md"
+      ],
+      "rendered": null,
+      "schemaVersion": "tracker-result/v2",
+      "tickets": [],
+      "validation": {
+        "details": [
+          "Current concept meanings and confirmed grilling results checked"
+        ],
+        "status": "passed"
+      }
+    }
+  },
+  "B": {
+    "resolved": {
+      "attached": true,
+      "backend": "local-markdown",
+      "changes": null,
+      "exploration": {
+        "id": "b-confirmed-12",
+        "path": "/var/home/zenobius/.cache/idea-goal.FYfrvk/pressure-candidate.LlTPNm/B/tracker/explorations/pressure/b-confirmed-12.md",
+        "record": {
+          "conclusions": [
+            {
+              "concept_id": "retention",
+              "confirmation": {
+                "answer": {
+                  "source": "simulated-scenario:B",
+                  "text": "Yes, confirmed."
+                },
+                "approved": true,
+                "question": "Do you confirm retention indefinitely and resolution of this research question?"
+              },
+              "resolves": [
+                {
+                  "exploration_id": "retention-research",
+                  "ref": "tracker/explorations/pressure/retention-research.md"
+                }
+              ],
+              "text": "Retain notes indefinitely."
+            }
+          ],
+          "id": "b-confirmed-12",
+          "kind": "grilling",
+          "meanings": {
+            "retention": "9140bbbf66d894978574b7ea12c5da7e1cc036ee1acf7b23c10bdf4bdfe9401c"
+          },
+          "previous": {
+            "id": "b-proposed-11",
+            "sha256": "6e65ffa7c3bc46e14ad754421abdb7da032e11ba6bd99e7064b7dc7969d86222"
+          },
+          "schemaVersion": "tracker-exploration/v2",
+          "selection": {
+            "concepts": [
+              {
+                "id": "retention",
+                "text": "Keep interview notes"
+              }
+            ],
+            "idea_id": "pressure",
+            "idea_ref": "tracker/ideas/pressure.md",
+            "idea_sha256": "66c8410b36a27d5c8b0ef73f9721dd2dd7ae1d21c3ad58a6060775df380c1bd7",
+            "repository": "example.invalid/simulated-B",
+            "schemaVersion": "tracker-exploration-selection/v1",
+            "scope": "selected"
+          },
+          "status": "confirmed",
+          "suggestions": [],
+          "title": "Retention interview",
+          "turns": [
+            {
+              "answer": {
+                "source": "simulated-scenario:B",
+                "text": "Never delete notes."
+              },
+              "concept_id": "retention",
+              "question": "When should notes be deleted?"
+            }
+          ]
+        },
+        "ref": "tracker/explorations/pressure/b-confirmed-12.md",
+        "sha256": "202340643fc271628d1d20763527b0494eebe4f311da675139e52ffa49cbf1a6"
+      },
+      "initiatives": [],
+      "ok": true,
+      "operation": "exploration resolve",
+      "persisted": true,
+      "publication": {
+        "ref": "tracker/ideas/pressure.md",
+        "root": "/var/home/zenobius/.cache/idea-goal.FYfrvk/pressure-candidate.LlTPNm/B",
+        "rule": "repository",
+        "status": "required",
+        "store": "repository"
+      },
+      "references": [
+        "tracker/explorations/pressure/b-confirmed-12.md",
+        "tracker/ideas/pressure.md"
+      ],
+      "rendered": null,
+      "schemaVersion": "tracker-result/v2",
+      "tickets": [],
+      "validation": {
+        "details": [
+          "tracker-exploration/v2 validated"
+        ],
+        "status": "passed"
+      }
+    },
+    "status": {
+      "backend": "local-markdown",
+      "changes": null,
+      "concepts": [
+        {
+          "completed_grilling": true,
+          "grilling_ready": true,
+          "id": "retention",
+          "meaning": "9140bbbf66d894978574b7ea12c5da7e1cc036ee1acf7b23c10bdf4bdfe9401c",
+          "unresolved_clarifications": []
+        },
+        {
+          "completed_grilling": false,
+          "grilling_ready": false,
+          "id": "reopening",
+          "meaning": "3de67b6458aa1adba6e5ad26a3b402b1ae6c95599f7f2474f0540c194c862ac4",
+          "unresolved_clarifications": []
+        }
+      ],
+      "grilling_ready": false,
+      "initiatives": [],
+      "ok": true,
+      "operation": "exploration status",
+      "publication": null,
+      "references": [
+        "tracker/ideas/pressure.md"
+      ],
+      "rendered": null,
+      "schemaVersion": "tracker-result/v2",
+      "tickets": [],
+      "validation": {
+        "details": [
+          "Current concept meanings and confirmed grilling results checked"
+        ],
+        "status": "passed"
+      }
+    },
+    "idea": {
+      "backend": "local-markdown",
+      "changes": null,
+      "ideas": [
+        {
+          "id": "pressure",
+          "path": "/var/home/zenobius/.cache/idea-goal.FYfrvk/pressure-candidate.LlTPNm/B/tracker/ideas/pressure.md",
+          "record": {
+            "concepts": [
+              {
+                "evidence_links": [
+                  {
+                    "exploration_id": "retention-research",
+                    "label": "CITATION",
+                    "ref": "tracker/explorations/pressure/retention-research.md"
+                  },
+                  {
+                    "exploration_id": "retention-research",
+                    "grilling_results": [
+                      {
+                        "exploration_id": "b-confirmed-12",
+                        "ref": "tracker/explorations/pressure/b-confirmed-12.md"
+                      }
+                    ],
+                    "label": "CLARIFIED",
+                    "ref": "tracker/explorations/pressure/retention-research.md"
+                  }
+                ],
+                "grilling_confirmations": [
+                  {
+                    "exploration_id": "b-confirmed-12",
+                    "meaning": "9140bbbf66d894978574b7ea12c5da7e1cc036ee1acf7b23c10bdf4bdfe9401c",
+                    "ref": "tracker/explorations/pressure/b-confirmed-12.md",
+                    "sha256": "202340643fc271628d1d20763527b0494eebe4f311da675139e52ffa49cbf1a6"
+                  }
+                ],
+                "id": "retention",
+                "text": "Keep interview notes"
+              },
+              {
+                "id": "reopening",
+                "text": "Reopen notes later"
+              }
+            ],
+            "expansion": "Keep interview notes and reopen them later.",
+            "id": "pressure",
+            "original": "Keep interview notes and reopen them later.",
+            "relationships": [],
+            "repository": "example.invalid/simulated-B",
+            "schemaVersion": "tracker-idea/v1",
+            "status": "open",
+            "suggestions": [],
+            "title": "Interview notes"
+          },
+          "ref": "tracker/ideas/pressure.md",
+          "sha256": "0e4f5a783408570537156366ecd171edafc6989d4e441b866d34de28ac17e7e6",
+          "source": "---\nschemaVersion: tracker-idea/v1\nid: pressure\ntitle: Interview notes\noriginal: Keep interview notes and reopen them later.\nexpansion: Keep interview notes and reopen them later.\nconcepts:\n  - id: retention\n    text: Keep interview notes\n    evidence_links:\n      - label: CITATION\n        ref: tracker/explorations/pressure/retention-research.md\n        exploration_id: retention-research\n      - label: CLARIFIED\n        ref: tracker/explorations/pressure/retention-research.md\n        exploration_id: retention-research\n        grilling_results:\n          - ref: tracker/explorations/pressure/b-confirmed-12.md\n            exploration_id: b-confirmed-12\n    grilling_confirmations:\n      - ref: tracker/explorations/pressure/b-confirmed-12.md\n        exploration_id: b-confirmed-12\n        sha256: 202340643fc271628d1d20763527b0494eebe4f311da675139e52ffa49cbf1a6\n        meaning: 9140bbbf66d894978574b7ea12c5da7e1cc036ee1acf7b23c10bdf4bdfe9401c\n  - id: reopening\n    text: Reopen notes later\nsuggestions: []\nrelationships: []\nrepository: example.invalid/simulated-B\nstatus: open\n---\n"
+        }
+      ],
+      "initiatives": [],
+      "ok": true,
+      "operation": "read",
+      "publication": null,
+      "references": [
+        "tracker/ideas/pressure.md"
+      ],
+      "rendered": null,
+      "schemaVersion": "tracker-result/v2",
+      "tickets": [],
+      "validation": {
+        "details": [
+          "tracker-idea/v1 validated"
+        ],
+        "status": "passed"
+      }
+    }
+  },
+  "C": {
+    "before": {
+      "backend": "local-markdown",
+      "changes": null,
+      "ideas": [
+        {
+          "id": "pressure",
+          "path": "/var/home/zenobius/.cache/idea-goal.FYfrvk/pressure-candidate.LlTPNm/B/tracker/ideas/pressure.md",
+          "record": {
+            "concepts": [
+              {
+                "evidence_links": [
+                  {
+                    "exploration_id": "retention-research",
+                    "label": "CITATION",
+                    "ref": "tracker/explorations/pressure/retention-research.md"
+                  },
+                  {
+                    "exploration_id": "retention-research",
+                    "grilling_results": [
+                      {
+                        "exploration_id": "b-confirmed-12",
+                        "ref": "tracker/explorations/pressure/b-confirmed-12.md"
+                      }
+                    ],
+                    "label": "CLARIFIED",
+                    "ref": "tracker/explorations/pressure/retention-research.md"
+                  }
+                ],
+                "grilling_confirmations": [
+                  {
+                    "exploration_id": "b-confirmed-12",
+                    "meaning": "9140bbbf66d894978574b7ea12c5da7e1cc036ee1acf7b23c10bdf4bdfe9401c",
+                    "ref": "tracker/explorations/pressure/b-confirmed-12.md",
+                    "sha256": "202340643fc271628d1d20763527b0494eebe4f311da675139e52ffa49cbf1a6"
+                  }
+                ],
+                "id": "retention",
+                "text": "Keep interview notes"
+              },
+              {
+                "id": "reopening",
+                "text": "Reopen notes later"
+              }
+            ],
+            "expansion": "Keep interview notes and reopen them later.",
+            "id": "pressure",
+            "original": "Keep interview notes and reopen them later.",
+            "relationships": [],
+            "repository": "example.invalid/simulated-B",
+            "schemaVersion": "tracker-idea/v1",
+            "status": "open",
+            "suggestions": [],
+            "title": "Interview notes"
+          },
+          "ref": "tracker/ideas/pressure.md",
+          "sha256": "0e4f5a783408570537156366ecd171edafc6989d4e441b866d34de28ac17e7e6",
+          "source": "---\nschemaVersion: tracker-idea/v1\nid: pressure\ntitle: Interview notes\noriginal: Keep interview notes and reopen them later.\nexpansion: Keep interview notes and reopen them later.\nconcepts:\n  - id: retention\n    text: Keep interview notes\n    evidence_links:\n      - label: CITATION\n        ref: tracker/explorations/pressure/retention-research.md\n        exploration_id: retention-research\n      - label: CLARIFIED\n        ref: tracker/explorations/pressure/retention-research.md\n        exploration_id: retention-research\n        grilling_results:\n          - ref: tracker/explorations/pressure/b-confirmed-12.md\n            exploration_id: b-confirmed-12\n    grilling_confirmations:\n      - ref: tracker/explorations/pressure/b-confirmed-12.md\n        exploration_id: b-confirmed-12\n        sha256: 202340643fc271628d1d20763527b0494eebe4f311da675139e52ffa49cbf1a6\n        meaning: 9140bbbf66d894978574b7ea12c5da7e1cc036ee1acf7b23c10bdf4bdfe9401c\n  - id: reopening\n    text: Reopen notes later\nsuggestions: []\nrelationships: []\nrepository: example.invalid/simulated-B\nstatus: open\n---\n"
+        }
+      ],
+      "initiatives": [],
+      "ok": true,
+      "operation": "read",
+      "publication": null,
+      "references": [
+        "tracker/ideas/pressure.md"
+      ],
+      "rendered": null,
+      "schemaVersion": "tracker-result/v2",
+      "tickets": [],
+      "validation": {
+        "details": [
+          "tracker-idea/v1 validated"
+        ],
+        "status": "passed"
+      }
+    }
+  }
+}

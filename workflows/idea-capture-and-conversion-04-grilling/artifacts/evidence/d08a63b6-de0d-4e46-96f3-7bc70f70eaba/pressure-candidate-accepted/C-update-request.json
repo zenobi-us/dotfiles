@@ -1,0 +1,42 @@
+{
+  "approved": true,
+  "expected_sha256": "d976c052b607246379b6fc83996457df64bcb5559ee7048bb05dcdf61c187023",
+  "fields": {
+    "concepts": [
+      {
+        "evidence_links": [
+          {
+            "exploration_id": "retention-research",
+            "label": "CITATION",
+            "ref": "tracker/explorations/pressure/retention-research.md"
+          },
+          {
+            "exploration_id": "retention-research",
+            "grilling_results": [
+              {
+                "exploration_id": "B-confirmed",
+                "ref": "tracker/explorations/pressure/B-confirmed.md"
+              }
+            ],
+            "label": "CLARIFIED",
+            "ref": "tracker/explorations/pressure/retention-research.md"
+          }
+        ],
+        "grilling_confirmations": [
+          {
+            "exploration_id": "B-confirmed",
+            "meaning": "40be869e297f14126e86e50f636b3036e4cd491527067bdcfe88e3b05dc27e5e",
+            "ref": "tracker/explorations/pressure/B-confirmed.md",
+            "sha256": "043ac13e2050e2d417ea7de05cb82447a92d4a3813c139bf15af5a27b8c72b19"
+          }
+        ],
+        "id": "retention",
+        "text": "Delete notes after thirty days"
+      },
+      {
+        "id": "reopening",
+        "text": "Reopen notes later"
+      }
+    ]
+  }
+}

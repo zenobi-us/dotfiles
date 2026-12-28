@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "tracker-exploration/v1",
+  "id": "retention-research",
+  "kind": "research",
+  "title": "Retention question simulated-scenario:B",
+  "selection": {
+    "concepts": [
+      {
+        "id": "retention",
+        "text": "Keep interview notes"
+      }
+    ],
+    "idea_id": "pressure",
+    "idea_ref": "tracker/ideas/pressure.md",
+    "idea_sha256": "3a0afcde2479c8a81d1ee59d1599d2a767c31f26e7bba5b49f1bdfcca0a35ddd",
+    "repository": "example.invalid/pressure/baseline",
+    "schemaVersion": "tracker-exploration-selection/v1",
+    "scope": "selected"
+  },
+  "status": "completed",
+  "findings": [],
+  "questions": [
+    {
+      "concept_id": "retention",
+      "question": "When should notes be deleted?"
+    }
+  ]
+}

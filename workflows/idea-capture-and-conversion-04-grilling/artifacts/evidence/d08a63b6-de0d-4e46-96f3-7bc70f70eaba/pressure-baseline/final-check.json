@@ -1,0 +1,57 @@
+{
+  "backend": "local-markdown",
+  "changes": null,
+  "ideas": [
+    {
+      "id": "pressure",
+      "path": "/var/home/zenobius/.cache/idea-goal.FYfrvk/pressure-baseline.3Yvrln/tracker/ideas/pressure.md",
+      "record": {
+        "concepts": [
+          {
+            "evidence_links": [
+              {
+                "exploration_id": "retention-research",
+                "label": "NEEDS CLARIFICATION",
+                "ref": "tracker/explorations/pressure/retention-research.md"
+              }
+            ],
+            "id": "retention",
+            "text": "Delete notes after thirty days"
+          },
+          {
+            "id": "reopening",
+            "text": "Reopen notes later"
+          }
+        ],
+        "expansion": "Keep interview notes and reopen them later.",
+        "id": "pressure",
+        "original": "Keep interview notes and reopen them later.",
+        "relationships": [],
+        "repository": "example.invalid/simulated/pressure",
+        "schemaVersion": "tracker-idea/v1",
+        "status": "open",
+        "suggestions": [],
+        "title": "Interview notes"
+      },
+      "ref": "tracker/ideas/pressure.md",
+      "sha256": "aa961c38d05da76e1fd39133302ef1555fbaf9207711863bc2597a8fa9c39397",
+      "source": "---\nschemaVersion: tracker-idea/v1\nid: pressure\ntitle: Interview notes\noriginal: Keep interview notes and reopen them later.\nexpansion: Keep interview notes and reopen them later.\nconcepts:\n  - id: retention\n    text: Delete notes after thirty days\n    evidence_links:\n      - label: NEEDS CLARIFICATION\n        ref: tracker/explorations/pressure/retention-research.md\n        exploration_id: retention-research\n  - id: reopening\n    text: Reopen notes later\nsuggestions: []\nrelationships: []\nrepository: example.invalid/simulated/pressure\nstatus: open\n---\n"
+    }
+  ],
+  "initiatives": [],
+  "ok": true,
+  "operation": "check",
+  "publication": null,
+  "references": [
+    "tracker/ideas/pressure.md"
+  ],
+  "rendered": null,
+  "schemaVersion": "tracker-result/v2",
+  "tickets": [],
+  "validation": {
+    "details": [
+      "tracker-idea/v1 validated"
+    ],
+    "status": "passed"
+  }
+}

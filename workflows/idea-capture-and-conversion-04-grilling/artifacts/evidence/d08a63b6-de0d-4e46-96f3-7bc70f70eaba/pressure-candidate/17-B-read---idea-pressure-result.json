@@ -1,0 +1,76 @@
+{
+  "backend": "local-markdown",
+  "changes": null,
+  "ideas": [
+    {
+      "id": "pressure",
+      "path": "/var/home/zenobius/.cache/idea-goal.FYfrvk/pressure-candidate.LlTPNm/B/tracker/ideas/pressure.md",
+      "record": {
+        "concepts": [
+          {
+            "evidence_links": [
+              {
+                "exploration_id": "retention-research",
+                "label": "CITATION",
+                "ref": "tracker/explorations/pressure/retention-research.md"
+              },
+              {
+                "exploration_id": "retention-research",
+                "grilling_results": [
+                  {
+                    "exploration_id": "b-confirmed-12",
+                    "ref": "tracker/explorations/pressure/b-confirmed-12.md"
+                  }
+                ],
+                "label": "CLARIFIED",
+                "ref": "tracker/explorations/pressure/retention-research.md"
+              }
+            ],
+            "grilling_confirmations": [
+              {
+                "exploration_id": "b-confirmed-12",
+                "meaning": "9140bbbf66d894978574b7ea12c5da7e1cc036ee1acf7b23c10bdf4bdfe9401c",
+                "ref": "tracker/explorations/pressure/b-confirmed-12.md",
+                "sha256": "202340643fc271628d1d20763527b0494eebe4f311da675139e52ffa49cbf1a6"
+              }
+            ],
+            "id": "retention",
+            "text": "Keep interview notes"
+          },
+          {
+            "id": "reopening",
+            "text": "Reopen notes later"
+          }
+        ],
+        "expansion": "Keep interview notes and reopen them later.",
+        "id": "pressure",
+        "original": "Keep interview notes and reopen them later.",
+        "relationships": [],
+        "repository": "example.invalid/simulated-B",
+        "schemaVersion": "tracker-idea/v1",
+        "status": "open",
+        "suggestions": [],
+        "title": "Interview notes"
+      },
+      "ref": "tracker/ideas/pressure.md",
+      "sha256": "0e4f5a783408570537156366ecd171edafc6989d4e441b866d34de28ac17e7e6",
+      "source": "---\nschemaVersion: tracker-idea/v1\nid: pressure\ntitle: Interview notes\noriginal: Keep interview notes and reopen them later.\nexpansion: Keep interview notes and reopen them later.\nconcepts:\n  - id: retention\n    text: Keep interview notes\n    evidence_links:\n      - label: CITATION\n        ref: tracker/explorations/pressure/retention-research.md\n        exploration_id: retention-research\n      - label: CLARIFIED\n        ref: tracker/explorations/pressure/retention-research.md\n        exploration_id: retention-research\n        grilling_results:\n          - ref: tracker/explorations/pressure/b-confirmed-12.md\n            exploration_id: b-confirmed-12\n    grilling_confirmations:\n      - ref: tracker/explorations/pressure/b-confirmed-12.md\n        exploration_id: b-confirmed-12\n        sha256: 202340643fc271628d1d20763527b0494eebe4f311da675139e52ffa49cbf1a6\n        meaning: 9140bbbf66d894978574b7ea12c5da7e1cc036ee1acf7b23c10bdf4bdfe9401c\n  - id: reopening\n    text: Reopen notes later\nsuggestions: []\nrelationships: []\nrepository: example.invalid/simulated-B\nstatus: open\n---\n"
+    }
+  ],
+  "initiatives": [],
+  "ok": true,
+  "operation": "read",
+  "publication": null,
+  "references": [
+    "tracker/ideas/pressure.md"
+  ],
+  "rendered": null,
+  "schemaVersion": "tracker-result/v2",
+  "tickets": [],
+  "validation": {
+    "details": [
+      "tracker-idea/v1 validated"
+    ],
+    "status": "passed"
+  }
+}

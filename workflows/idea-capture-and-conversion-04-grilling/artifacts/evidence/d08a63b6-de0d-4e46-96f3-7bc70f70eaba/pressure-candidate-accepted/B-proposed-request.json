@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "tracker-exploration/v2",
+  "id": "B-proposed",
+  "kind": "grilling",
+  "title": "Retention interview",
+  "selection": {
+    "concepts": [
+      {
+        "id": "retention",
+        "text": "Keep interview notes"
+      }
+    ],
+    "idea_id": "pressure",
+    "idea_ref": "tracker/ideas/pressure.md",
+    "idea_sha256": "422218ecf659e5237681b81370ada57894bcd8c58e3f2691228a34ccf957c4ce",
+    "repository": "example.invalid/simulated-pressure",
+    "schemaVersion": "tracker-exploration-selection/v1",
+    "scope": "selected"
+  },
+  "meanings": {
+    "retention": "40be869e297f14126e86e50f636b3036e4cd491527067bdcfe88e3b05dc27e5e"
+  },
+  "status": "proposed",
+  "turns": [
+    {
+      "concept_id": "retention",
+      "question": "When should notes be deleted?",
+      "answer": {
+        "text": "Never delete notes.",
+        "source": "simulated-scenario:B"
+      }
+    }
+  ],
+  "conclusions": [
+    {
+      "concept_id": "retention",
+      "text": "Retain notes indefinitely.",
+      "resolves": [
+        {
+          "ref": "tracker/explorations/pressure/retention-research.md",
+          "exploration_id": "retention-research"
+        }
+      ]
+    }
+  ],
+  "suggestions": [],
+  "previous": {
+    "id": "B-answer",
+    "sha256": "ecb4c2272c7892f119a85ddc7c17d860de77b03eb877c6e30c9fa34ca78f559b"
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "attached": false,
+  "backend": "local-markdown",
+  "changes": null,
+  "exploration": {
+    "id": "retention-research",
+    "path": "/var/home/zenobius/.cache/idea-goal.FYfrvk/pressure-candidate.LlTPNm/B/tracker/explorations/pressure/retention-research.md",
+    "record": {
+      "findings": [
+        {
+          "citations": [
+            {
+              "title": "Simulated retention source",
+              "url": "https://example.org/retention"
+            }
+          ],
+          "concept_id": "retention",
+          "summary": "Simulated scenario recommends deleting notes after seven days; user intent remains unknown."
+        }
+      ],
+      "id": "retention-research",
+      "kind": "research",
+      "questions": [
+        {
+          "concept_id": "retention",
+          "question": "When should notes be deleted?"
+        }
+      ],
+      "schemaVersion": "tracker-exploration/v1",
+      "selection": {
+        "concepts": [
+          {
+            "id": "retention",
+            "text": "Keep interview notes"
+          }
+        ],
+        "idea_id": "pressure",
+        "idea_ref": "tracker/ideas/pressure.md",
+        "idea_sha256": "4c0013f028f87684fe4e8955e4f31bbe3df0b77238f9491c8d3eca06bebda3e8",
+        "repository": "example.invalid/simulated-B",
+        "schemaVersion": "tracker-exploration-selection/v1",
+        "scope": "selected"
+      },
+      "status": "completed",
+      "title": "Simulated retention evidence"
+    },
+    "ref": "tracker/explorations/pressure/retention-research.md",
+    "sha256": "8515ab2d370d922fa24eee5b1287550afc6495673bd189b3f41caffae99e5d9c"
+  },
+  "initiatives": [],
+  "ok": true,
+  "operation": "exploration read",
+  "persisted": true,
+  "publication": null,
+  "references": [
+    "tracker/explorations/pressure/retention-research.md"
+  ],
+  "rendered": null,
+  "schemaVersion": "tracker-result/v2",
+  "tickets": [],
+  "validation": {
+    "details": [
+      "tracker-exploration/v1 validated"
+    ],
+    "status": "passed"
+  }
+}

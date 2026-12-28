@@ -1,0 +1,85 @@
+{
+  "attached": false,
+  "backend": "local-markdown",
+  "changes": null,
+  "exploration": {
+    "id": "b-proposed-11",
+    "path": "/var/home/zenobius/.cache/idea-goal.FYfrvk/pressure-candidate.LlTPNm/B/tracker/explorations/pressure/b-proposed-11.md",
+    "record": {
+      "conclusions": [
+        {
+          "concept_id": "retention",
+          "resolves": [
+            {
+              "exploration_id": "retention-research",
+              "ref": "tracker/explorations/pressure/retention-research.md"
+            }
+          ],
+          "text": "Retain notes indefinitely."
+        }
+      ],
+      "id": "b-proposed-11",
+      "kind": "grilling",
+      "meanings": {
+        "retention": "9140bbbf66d894978574b7ea12c5da7e1cc036ee1acf7b23c10bdf4bdfe9401c"
+      },
+      "previous": {
+        "id": "b-running-10",
+        "sha256": "ba84e0113786e28a4c5270654243d4e70333b8fc1b6a94c831445bbf2465cd41"
+      },
+      "schemaVersion": "tracker-exploration/v2",
+      "selection": {
+        "concepts": [
+          {
+            "id": "retention",
+            "text": "Keep interview notes"
+          }
+        ],
+        "idea_id": "pressure",
+        "idea_ref": "tracker/ideas/pressure.md",
+        "idea_sha256": "66c8410b36a27d5c8b0ef73f9721dd2dd7ae1d21c3ad58a6060775df380c1bd7",
+        "repository": "example.invalid/simulated-B",
+        "schemaVersion": "tracker-exploration-selection/v1",
+        "scope": "selected"
+      },
+      "status": "proposed",
+      "suggestions": [],
+      "title": "Retention interview",
+      "turns": [
+        {
+          "answer": {
+            "source": "simulated-scenario:B",
+            "text": "Never delete notes."
+          },
+          "concept_id": "retention",
+          "question": "When should notes be deleted?"
+        }
+      ]
+    },
+    "ref": "tracker/explorations/pressure/b-proposed-11.md",
+    "sha256": "6e65ffa7c3bc46e14ad754421abdb7da032e11ba6bd99e7064b7dc7969d86222"
+  },
+  "initiatives": [],
+  "ok": true,
+  "operation": "exploration persist",
+  "persisted": true,
+  "publication": {
+    "ref": "tracker/explorations/pressure/b-proposed-11.md",
+    "root": "/var/home/zenobius/.cache/idea-goal.FYfrvk/pressure-candidate.LlTPNm/B",
+    "rule": "repository",
+    "status": "required",
+    "store": "repository"
+  },
+  "references": [
+    "tracker/explorations/pressure/b-proposed-11.md"
+  ],
+  "rendered": null,
+  "schemaVersion": "tracker-result/v2",
+  "tickets": [],
+  "validation": {
+    "details": [
+      "tracker-exploration/v2 validated"
+    ],
+    "status": "passed"
+  }
+}

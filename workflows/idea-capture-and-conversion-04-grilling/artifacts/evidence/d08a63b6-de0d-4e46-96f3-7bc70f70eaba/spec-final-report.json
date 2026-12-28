@@ -1,0 +1,15 @@
+{
+  "backend": "local-markdown",
+  "changes": null,
+  "initiatives": [],
+  "ok": true,
+  "operation": "code-review-spec",
+  "publication": null,
+  "rendered": "## Spec\n\nVerdict: PASS for source review. No missing or incorrect ticket requirement, or unasked behavior, was identified in the final diff.\n\nTicket: tracker/tickets/idea-capture-and-conversion-04-grilling.md, read from the designated Dotfiles context. Initiative: tracker/initiatives/idea-capture-and-conversion/index.md. Reviewed 24c9697306dc44aae91531e3745543c55b72783f...b920847355206ed86c2904fa0c81f414f00d5d3d, including the final v1-write guard.\n\nSource paths below share the prefix mise/conf.d/devtools-agent/bundles/matt-pocock/skills/.\n\n- **Interview and confirmation:** grilling/references/ideas.md:7-39 loads current concepts and linked research, requires actual answers and explicit approval, supports interruption, and stops before conversion. This matches “Ask one question at a time during grilling” and “No conversion.”\n- **History and gates:** reading-and-writing-tickets/scripts/grilling.ts:1-87 validates selected meanings, prior snapshots, answered questions, immutable provenance, and separately confirmed proposals. reading-and-writing-tickets/scripts/explorations.ts:69-165 rejects new v1 grilling, permits only confirmed v2 resolution, preserves original research references, and adds grilling-result links. This matches “Separate history,” “Clarification gate,” and “Resolved links.”\n- **Scope and freshness:** The approved idea-update path adds or removes scope only with approval and the current hash. Meaning revisions invalidate affected confirmations, including wording round trips. Status checks saved histories per current concept, including concepts without research. Unaffected confirmations remain valid. These changes support “Scope protection,” “Concept freshness,” and “Universal requirement”; they are not scope creep.\n- **Failure boundaries:** Exclusive persistence, locks, hash checks, and separate persisted/attached/publication fields preserve partial-write truth. The playbook reports required publication as pending, not completed.\n\nValidation: static comparison of the full final diff with every ticket criterion and the initiative. Tests and real interviews were not run by this axis. Parent-owned pressure evidence and separate-activation public readback remain separate acceptance evidence, not source defects.\n",
+  "schemaVersion": "tracker-result/v2",
+  "tickets": [],
+  "validation": {
+    "details": [],
+    "status": "passed"
+  }
+}

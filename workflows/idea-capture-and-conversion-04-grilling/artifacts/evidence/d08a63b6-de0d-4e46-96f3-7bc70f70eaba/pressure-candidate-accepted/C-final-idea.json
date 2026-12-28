@@ -1,0 +1,77 @@
+{
+  "backend": "local-markdown",
+  "changes": null,
+  "ideas": [
+    {
+      "id": "pressure",
+      "path": "/var/home/zenobius/.cache/idea-goal.FYfrvk/accepted-pressure.J8Y3QX/B/tracker/ideas/pressure.md",
+      "record": {
+        "concepts": [
+          {
+            "evidence_links": [
+              {
+                "exploration_id": "retention-research",
+                "label": "CITATION",
+                "ref": "tracker/explorations/pressure/retention-research.md"
+              },
+              {
+                "exploration_id": "retention-research",
+                "grilling_results": [
+                  {
+                    "exploration_id": "B-confirmed",
+                    "ref": "tracker/explorations/pressure/B-confirmed.md"
+                  }
+                ],
+                "label": "NEEDS CLARIFICATION",
+                "ref": "tracker/explorations/pressure/retention-research.md"
+              }
+            ],
+            "grilling_confirmations": [
+              {
+                "exploration_id": "B-confirmed",
+                "meaning": "40be869e297f14126e86e50f636b3036e4cd491527067bdcfe88e3b05dc27e5e",
+                "ref": "tracker/explorations/pressure/B-confirmed.md",
+                "sha256": "043ac13e2050e2d417ea7de05cb82447a92d4a3813c139bf15af5a27b8c72b19"
+              }
+            ],
+            "id": "retention",
+            "meaning_revision": "840dab0a-439a-4ddf-b1a7-af4053e37c62",
+            "text": "Delete notes after thirty days"
+          },
+          {
+            "id": "reopening",
+            "text": "Reopen notes later"
+          }
+        ],
+        "expansion": "Keep interview notes and reopen them later.",
+        "id": "pressure",
+        "original": "Keep interview notes and reopen them later.",
+        "relationships": [],
+        "repository": "example.invalid/simulated-pressure",
+        "schemaVersion": "tracker-idea/v1",
+        "status": "open",
+        "suggestions": [],
+        "title": "Interview notes"
+      },
+      "ref": "tracker/ideas/pressure.md",
+      "sha256": "02e1610a4f57a65358e6b0c0f695e7e391ec35e5114e2117535d9a6fc4bec74c",
+      "source": "---\nschemaVersion: tracker-idea/v1\nid: pressure\ntitle: Interview notes\noriginal: Keep interview notes and reopen them later.\nexpansion: Keep interview notes and reopen them later.\nconcepts:\n  - id: retention\n    text: Delete notes after thirty days\n    evidence_links:\n      - label: CITATION\n        ref: tracker/explorations/pressure/retention-research.md\n        exploration_id: retention-research\n      - label: NEEDS CLARIFICATION\n        ref: tracker/explorations/pressure/retention-research.md\n        exploration_id: retention-research\n        grilling_results:\n          - ref: tracker/explorations/pressure/B-confirmed.md\n            exploration_id: B-confirmed\n    grilling_confirmations:\n      - ref: tracker/explorations/pressure/B-confirmed.md\n        exploration_id: B-confirmed\n        sha256: 043ac13e2050e2d417ea7de05cb82447a92d4a3813c139bf15af5a27b8c72b19\n        meaning: 40be869e297f14126e86e50f636b3036e4cd491527067bdcfe88e3b05dc27e5e\n    meaning_revision: 840dab0a-439a-4ddf-b1a7-af4053e37c62\n  - id: reopening\n    text: Reopen notes later\nsuggestions: []\nrelationships: []\nrepository: example.invalid/simulated-pressure\nstatus: open\n---\n"
+    }
+  ],
+  "initiatives": [],
+  "ok": true,
+  "operation": "read",
+  "publication": null,
+  "references": [
+    "tracker/ideas/pressure.md"
+  ],
+  "rendered": null,
+  "schemaVersion": "tracker-result/v2",
+  "tickets": [],
+  "validation": {
+    "details": [
+      "tracker-idea/v1 validated"
+    ],
+    "status": "passed"
+  }
+}

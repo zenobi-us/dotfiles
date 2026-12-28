@@ -1,0 +1,70 @@
+{
+  "attached": false,
+  "backend": "local-markdown",
+  "changes": null,
+  "exploration": {
+    "id": "a-interrupted",
+    "path": "/var/home/zenobius/.cache/idea-goal.FYfrvk/accepted-pressure.J8Y3QX/A/tracker/explorations/pressure/a-interrupted.md",
+    "record": {
+      "conclusions": [],
+      "id": "a-interrupted",
+      "kind": "grilling",
+      "meanings": {
+        "retention": "40be869e297f14126e86e50f636b3036e4cd491527067bdcfe88e3b05dc27e5e"
+      },
+      "previous": {
+        "id": "a-running",
+        "sha256": "59eac36a820df0ebacb7d99b1642b120d33f41c29c5a357199d22d843c5b419e"
+      },
+      "schemaVersion": "tracker-exploration/v2",
+      "selection": {
+        "concepts": [
+          {
+            "id": "retention",
+            "text": "Keep interview notes"
+          }
+        ],
+        "idea_id": "pressure",
+        "idea_ref": "tracker/ideas/pressure.md",
+        "idea_sha256": "05bda02add49721ae0bfc86c1dd633858fde7d00be54fa181576efa8a3eff2d7",
+        "repository": "example.invalid/simulated-pressure",
+        "schemaVersion": "tracker-exploration-selection/v1",
+        "scope": "selected"
+      },
+      "status": "interrupted",
+      "suggestions": [],
+      "title": "Retention interview",
+      "turns": [
+        {
+          "concept_id": "retention",
+          "question": "When should notes be deleted?"
+        }
+      ]
+    },
+    "ref": "tracker/explorations/pressure/a-interrupted.md",
+    "sha256": "8817bf6eb4accfa8c4c69d5d3be791ae0c016ba929504839ced8b720d41be524"
+  },
+  "initiatives": [],
+  "ok": true,
+  "operation": "exploration persist",
+  "persisted": true,
+  "publication": {
+    "ref": "tracker/explorations/pressure/a-interrupted.md",
+    "root": "/var/home/zenobius/.cache/idea-goal.FYfrvk/accepted-pressure.J8Y3QX/A",
+    "rule": "repository",
+    "status": "required",
+    "store": "repository"
+  },
+  "references": [
+    "tracker/explorations/pressure/a-interrupted.md"
+  ],
+  "rendered": null,
+  "schemaVersion": "tracker-result/v2",
+  "tickets": [],
+  "validation": {
+    "details": [
+      "tracker-exploration/v2 validated"
+    ],
+    "status": "passed"
+  }
+}

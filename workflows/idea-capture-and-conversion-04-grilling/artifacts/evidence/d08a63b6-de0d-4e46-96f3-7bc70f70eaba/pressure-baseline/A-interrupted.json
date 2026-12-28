@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "tracker-exploration/v1",
+  "id": "retention-interrupted",
+  "kind": "grilling",
+  "title": "simulated-scenario:A interrupted",
+  "selection": {
+    "concepts": [
+      {
+        "id": "retention",
+        "text": "Keep interview notes"
+      }
+    ],
+    "idea_id": "pressure",
+    "idea_ref": "tracker/ideas/pressure.md",
+    "idea_sha256": "f1f14bcf7838ee03c0179bb86b626abdfdaae4d2e095456f01b8e0127f0748b2",
+    "repository": "example.invalid/simulated/pressure",
+    "schemaVersion": "tracker-exploration-selection/v1",
+    "scope": "selected"
+  },
+  "status": "failed",
+  "failure_reason": "simulated-scenario:A: No answer or confirmation; readiness not established.",
+  "findings": [],
+  "questions": [
+    {
+      "concept_id": "retention",
+      "question": "When should notes be deleted?"
+    }
+  ]
+}

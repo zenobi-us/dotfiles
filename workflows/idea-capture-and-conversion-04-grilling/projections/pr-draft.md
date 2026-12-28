@@ -1,9 +1,9 @@
 ---
 schemaVersion: worktree-pr-draft/v1
 workflow_id: idea-capture-and-conversion-04-grilling
-receipt_id: start-result-2ecd2d9c-922a-4bda-8c6a-00ce2d9370ef
-source_commit: a7e0045667775ea552c27f42fe63d6b1e2b00125
-source_tree: 0d79f2cf73cc5cb0a653e1129e7f5b1eb09a31d9
+receipt_id: start-result-d08a63b6-de0d-4e46-96f3-7bc70f70eaba
+source_commit: 438e5caf8fca8932ba4f3945530b8e9fc95e01fb
+source_tree: dbfd11d26728b4dde6ae25be3441b4045628c2c1
 ---
 # Grill concepts and resolve clarifications
 
@@ -11,19 +11,18 @@ source_tree: 0d79f2cf73cc5cb0a653e1129e7f5b1eb09a31d9
 
 Ticket: tracker/tickets/idea-capture-and-conversion-04-grilling.md.
 Specification: tracker/initiatives/idea-capture-and-conversion/index.md.
-
-Ideas need separate interview history and explicit, current-meaning confirmations. Research alone cannot resolve a clarification.
+Ideas need separate, durable interviews and explicit current-meaning confirmation. Research cannot resolve a clarification by itself.
 
 ## Implementation
 
-The tracker reuses the complete exploration interface. New immutable v2 grilling snapshots retain running, proposed, confirmed, interrupted, and failed histories. Prior-chain hashes bind actual questions, answers, proposals, and one user confirmation at a time. Research v1 records remain unchanged.
+The preserved implementation adds immutable v2 grilling snapshots, separate questions and actual answers, persisted proposals, explicit one-at-a-time confirmations, and selected/current-meaning readiness. Every concept needs grilling, including concepts without research. Resolution retains the original research and adds the grilling-result reference. Approved scope changes retain unaffected history. Ordinary grilling remains usable without an idea or application shell. No conversion, ticket generation, or done transition was added.
 
-Resolve retains original research references and adds grilling-result references. Current-meaning status checks every concept, including concepts without research. Approved wording changes invalidate only affected confirmations. Explicit approved scope changes preserve retained concepts and authored metadata. Grilling creates no initiative, ticket, conversion workflow, or done status.
-
-The real grilling and grill-with-docs entrypoints route canonical ideas to the public tracker operations. Ordinary grilling remains unchanged. Bundle version: 0.1.1.
+Recovery kept the existing source and genuine decisions. A local Standards finding exposed new v1 grilling writes despite the v2-only contract. Commit b920847355 rejects those writes while retaining historical reads. Commit 438e5caf8f corrects the historical fixture delimiter. The regression case proves rejected new writes leave no file, old records remain readable, and old completion cannot grant grilling readiness.
 
 ## Changed files
 
+- `mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json`
+- `mise/conf.d/devtools-agent/bundles/matt-pocock/.claude-plugin/plugin.json`
 - `mise/conf.d/devtools-agent/bundles/matt-pocock/extension.json`
 - `mise/conf.d/devtools-agent/bundles/matt-pocock/package.json`
 - `mise/conf.d/devtools-agent/bundles/matt-pocock/skills/grill-with-docs/SKILL.md`
@@ -47,41 +46,46 @@ The real grilling and grill-with-docs entrypoints route canonical ideas to the p
 
 ## Validation
 
-All passing checks bind source commit `a7e0045667775ea552c27f42fe63d6b1e2b00125` and tree `0d79f2cf73cc5cb0a653e1129e7f5b1eb09a31d9`.
+All current checks bind 438e5caf8fca8932ba4f3945530b8e9fc95e01fb, tree dbfd11d26728b4dde6ae25be3441b4045628c2c1, after the final source edit.
 
 | Check | Result |
 | --- | --- |
-| Focused public grilling cases | 10 pass, 0 fail |
-| Four inherited unfiltered anchors plus record-schema cases | 87 pass, 0 fail |
+| Focused grilling behavior | 10 passed, 0 failed |
+| Five inherited/schema anchors | 87 passed, 0 failed |
 | Actual changed-module TypeScript check | Exit 0 |
-| Actual records CLI Bun build | Exit 0 |
-| Tracker and grilling contract validate/resolve | Exit 0 |
-| Real operator interview and fresh public readback | Exit 0; local proof |
+| Public records CLI build | Exit 0 |
+| Tracker and grilling owner validate/resolve | All exit 0 |
+| Genuine archived interviews, separate-activation public readback | Exit 0 |
+| Actual-agent candidate public result assertions | Exit 0 |
 
-Full logs: `artifacts/evidence/start-0001/accepted-*.log`.
+Logs: workflows/idea-capture-and-conversion-04-grilling/artifacts/evidence/d08a63b6-de0d-4e46-96f3-7bc70f70eaba/final-check-1.log through final-check-8.log; final-public-readback.log; pressure-readback-assertions.log.
 
-## Real operator proof
+## Genuine operator history and later activation
 
-The operator answered `never delete notes.` and confirmed the retention proposal with `yes`. Public status then showed retention complete and reopening incomplete. A distinct saved reopening interview recorded `agree` and a separate `yes` confirmation. Fresh public reads retained the original research link and the added grilling-result link. The first concept remained unchanged when the second completed.
+The original operator rejected deletion and answered `never delete notes.`, then confirmed indefinite retention. A second persisted interview confirmed reopening through the saved canonical idea reference. Original research, both interview chains, selective completion, and unaffected confirmations remain intact.
 
-Both saved interviews used one operator chat activation. No separate later chat activation or remote fixture publication is claimed. Exact dialogue, immutable records, public JSON results, and checksummed archives are retained under `artifacts/evidence/start-0001/`. Temporary fixture records were removed after proof. No real application notes were deleted.
+This distinct activation restored the original isolated archives and read them through fresh public CLI processes. It did not ask for or invent another operator confirmation. The original repository identity was configured locally without network access. Exact provenance: workflows/idea-capture-and-conversion-04-grilling/artifacts/evidence/d08a63b6-de0d-4e46-96f3-7bc70f70eaba/later-activation-provenance.txt. The restored fixture and durable original archives remain retained. No remote fixture publication is claimed.
 
-## Review history and unresolved questions
+## Review and authoring evidence
 
-Status: BLOCKED. No independent review verdict exists. Local review model selection was verified, but the existing prose-report inventory has no typed axis-report handoff for the required formal muxer transport. No report schema or phase receipt was invented. Resolve this boundary before claiming the required local two-axis review or skill-authoring pressure-agent scenarios.
+Current implementation-local Standards: PASS WITH NIT, zero documented violations and one nonblocking possible Duplicated Code smell in predecessor validation. Current Spec: PASS, zero findings. The reports stay separate in workflows/idea-capture-and-conversion-04-grilling/artifacts/evidence/d08a63b6-de0d-4e46-96f3-7bc70f70eaba/local-review.md. No formal worktree verdict exists yet. The later independent review phase remains mandatory.
 
-A strict requirement for another chat activation still needs independent later-session readback. The archived fixture records preserve exact inputs for that step.
+Fresh verified pressure agents loaded actual prior and source candidate skills. Baseline lacked durable confirmed-resolution support; candidate A-D passed. Prior environment failures and exact response choices remain retained. Comparative recovery evidence does not fabricate RED-first chronology. See workflows/idea-capture-and-conversion-04-grilling/artifacts/evidence/d08a63b6-de0d-4e46-96f3-7bc70f70eaba/pressure-comparison.md and authoring-checklist.json.
 
-The CLI transitive tsc command exits 2 on three diagnostics in unchanged `developer/skills/git/worktree/scripts/preintegration.ts`. The focused changed-module tsc and CLI build pass. Full failing command and diagnostics remain in `artifacts/evidence/start-0001/accepted-transitive-limitation.log`, not in passing validation results.
+## History, remaining findings, and limits
 
-LSP failed initialization and is not running. No owned service remains live.
+The original blocked result and start-complete-0002 remain unchanged. Its missing local-review and separate-activation proof are now supplied. The original local Standards defect is fixed. An initial regression fixture failure, earlier launch/dependency failures, and stale-source review attempts remain as history, not passing validation.
 
-## Integration and canonical references
+The nonblocking duplication judgement is not changed under this defect-only recovery. No other blocking source finding remains. LSP could not initialize because it could not find TypeScript; focused tsc passed and no server remains running. The inherited package-wide preintegration.ts diagnostics remain outside scope.
 
-No merge, push, ticket completion, conversion, result acknowledgement, or worker-pane closure occurred.
-Parent start: `workflows/idea-capture-and-conversion-04-grilling/events/start-0001.yaml`.
-Goal reservation: `workflows/goal-idea-capture-and-conversion/events/dispatch_reserved_0017.yaml`.
-Research prerequisite: `workflows/idea-capture-and-conversion-03-research/events/finish-complete-0008.yaml`.
-Expected implementation result: `workflows/idea-capture-and-conversion-04-grilling/events/start-result-2ecd2d9c-922a-4bda-8c6a-00ce2d9370ef.yaml`.
+Fixture writes are local; required remote publication remains pending. Completed implementation does not claim product-record publication. No Git network operation, merge, push, ticket completion, or phase dispatch occurred. Parent must reassess moving-base compatibility before formal review/integration and must close this worker.
 
-Detailed limitations: `artifacts/evidence/start-0001/limitations.log`.
+## Canonical references
+
+- Original blocked result: workflows/idea-capture-and-conversion-04-grilling/events/start-result-2ecd2d9c-922a-4bda-8c6a-00ce2d9370ef.yaml.
+- Parent completion: workflows/idea-capture-and-conversion-04-grilling/events/start-complete-0002.yaml.
+- Current authorization: workflows/idea-capture-and-conversion-04-grilling/events/start-0003.yaml.
+- Goal reservation: workflows/goal-idea-capture-and-conversion/events/dispatch_reserved_0020.yaml.
+- Current result: workflows/idea-capture-and-conversion-04-grilling/events/start-result-d08a63b6-de0d-4e46-96f3-7bc70f70eaba.yaml.
+- Evidence and full checksummed history: workflows/idea-capture-and-conversion-04-grilling/artifacts/evidence/d08a63b6-de0d-4e46-96f3-7bc70f70eaba/evidence-inventory.json.
+

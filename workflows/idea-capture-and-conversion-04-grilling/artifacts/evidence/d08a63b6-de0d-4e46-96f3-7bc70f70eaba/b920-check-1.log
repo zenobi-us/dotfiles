@@ -1,0 +1,19 @@
+{"argv":["mise","exec","--","bun","test","--timeout","15000","mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/grilling.test.ts"],"cwd":"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-04-grilling","source_commit":"b920847355206ed86c2904fa0c81f414f00d5d3d","source_tree":"ae66e3987038ee9955c624b7068a9d38d1dde813"}
+bun test v1.4.4 (38afee6c8)
+
+mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/grilling.test.ts:
+200 | }
+201 | 
+202 | async function readExploration(target: ResolvedRecord, id: string, owner: { id: string; ref: string; repository: string }): Promise<SavedExploration> {
+203 |   const source = await fs.readFile(target.path!, "utf8");
+204 |   const match = source.match(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/);
+205 |   if (!match) throw new Error("Exploration requires leading YAML frontmatter");
+                              ^
+error: Exploration requires leading YAML frontmatter
+      at readExploration (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-04-grilling/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/explorations.ts:205:25)
+(fail) missing research, failed persistence and old grilling never establish a resolved concept [888.33ms]
+
+ 9 pass
+ 1 fail
+ 67 expect() calls
+Ran 10 tests across 1 file. [13.72s]

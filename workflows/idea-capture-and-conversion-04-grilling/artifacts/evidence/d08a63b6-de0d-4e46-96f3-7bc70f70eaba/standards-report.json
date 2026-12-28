@@ -1,0 +1,15 @@
+{
+  "backend": "local-markdown",
+  "changes": null,
+  "initiatives": [],
+  "ok": true,
+  "operation": "code-review-standards",
+  "publication": null,
+  "rendered": "Verdict: FAILURE. One documented lifecycle violation; one non-blocking judgement call.\n\nScope: 24c9697306dc44aae91531e3745543c55b72783f...a7e0045667775ea552c27f42fe63d6b1e2b00125. Read-only, ordinary implementation-local standards review, not formal phase review.\n\nDocumented standard violation — P2: Reject new historical-format grilling writes. mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/references/grilling.md:16 requires new grilling to use v2 while retaining historical v1 readers. The persist path at mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/explorations.ts:71-79 accepts either version and applies transition validation only to v2. Consequently callers can create new v1 grilling records without the new interview lifecycle. mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/grilling.test.ts:228 explicitly exercises this new legacy write. Keep v1 read compatibility, but reject v1 kind=grilling in persist; construct historical fixtures independently of the new writer. This does not currently grant confirmed-grilling readiness.\n\nBaseline smell — judgement call, non-blocking: Duplicated Code. The added helpers at mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/explorations.ts:226-231 and :254-258 repeat repository/idea ownership and selected-concept text checks. Keep one shared concept-identity predicate, then apply the all-selected or single-concept policy around it. This reduces the risk that the two freshness checks diverge without requiring another storage owner.\n\nAll twelve mandatory baseline smells were considered. No additional evidence-backed smell findings. Shared-context retains location ownership; tracker scripts retain lifecycle and storage ownership. No relevant ADR was listed in the canonical domain index.\n\nVerification limits: static diff, source, contract, and standards inspection only; no tests or source mutations. TypeScript LSP initialization failed because the workspace lacked a valid TypeScript installation. The tracker owner validator validates this report payload before delivery; its passed status records report production, not the review verdict.",
+  "schemaVersion": "tracker-result/v2",
+  "tickets": [],
+  "validation": {
+    "details": [],
+    "status": "passed"
+  }
+}

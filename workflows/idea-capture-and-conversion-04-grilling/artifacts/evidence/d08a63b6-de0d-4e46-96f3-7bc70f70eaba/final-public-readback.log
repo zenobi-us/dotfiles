@@ -1,0 +1,28 @@
++ records=/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-04-grilling/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/records.ts
++ repository=/var/home/zenobius/.cache/idea-goal.FYfrvk/later-activation-W477qn
++ scratch=/var/home/zenobius/.cache/idea-goal.FYfrvk/later-public-jPkf08
++ /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-04-grilling/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/records.ts exploration status --repository /var/home/zenobius/.cache/idea-goal.FYfrvk/later-activation-W477qn --request /var/home/zenobius/.cache/idea-goal.FYfrvk/later-public-jPkf08/manual-status.json
++ /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-04-grilling/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/records.ts read --repository /var/home/zenobius/.cache/idea-goal.FYfrvk/later-activation-W477qn --idea manual-notes
++ for id in retention-research retention-confirmed-4 reopening-confirmed-4
++ jq -n --arg id retention-research '{idea_ref:"tracker/ideas/manual-notes.md",id:$id}'
++ /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-04-grilling/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/records.ts exploration read --repository /var/home/zenobius/.cache/idea-goal.FYfrvk/later-activation-W477qn --request /var/home/zenobius/.cache/idea-goal.FYfrvk/later-public-jPkf08/manual-read-retention-research.json
++ for id in retention-research retention-confirmed-4 reopening-confirmed-4
++ jq -n --arg id retention-confirmed-4 '{idea_ref:"tracker/ideas/manual-notes.md",id:$id}'
++ /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-04-grilling/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/records.ts exploration read --repository /var/home/zenobius/.cache/idea-goal.FYfrvk/later-activation-W477qn --request /var/home/zenobius/.cache/idea-goal.FYfrvk/later-public-jPkf08/manual-read-retention-confirmed-4.json
++ for id in retention-research retention-confirmed-4 reopening-confirmed-4
++ jq -n --arg id reopening-confirmed-4 '{idea_ref:"tracker/ideas/manual-notes.md",id:$id}'
++ /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-04-grilling/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/records.ts exploration read --repository /var/home/zenobius/.cache/idea-goal.FYfrvk/later-activation-W477qn --request /var/home/zenobius/.cache/idea-goal.FYfrvk/later-public-jPkf08/manual-read-reopening-confirmed-4.json
++ jq -e '.ok and .grilling_ready and (.concepts|length == 2) and all(.concepts[]; .completed_grilling)' /var/home/zenobius/.cache/idea-goal.FYfrvk/later-public-jPkf08/manual-reopened-status.json
+true
++ jq -e '.grilling_ready == false and .concepts[0].completed_grilling and (.concepts[1].completed_grilling == false)' /var/home/zenobius/.cache/idea-goal.FYfrvk/later-public-jPkf08/manual-stage-one-status-result.json
+true
++ jq -e --slurpfile previous /var/home/zenobius/.cache/idea-goal.FYfrvk/later-public-jPkf08/manual-stage-one-idea-result.json '.ideas[0].record as $record | $record.original == "Keep temporary interview notes and reopen them in a later session." and $record.status == "open" and $record.suggestions == [] and ($record.concepts[0] == $previous[0].ideas[0].record.concepts[0]) and $record.concepts[0].evidence_links[0].label == "CLARIFIED" and $record.concepts[0].evidence_links[0].ref == "tracker/explorations/manual-notes/retention-research.md" and $record.concepts[0].evidence_links[0].grilling_results[0].ref == "tracker/explorations/manual-notes/retention-confirmed-4.md"' /var/home/zenobius/.cache/idea-goal.FYfrvk/later-public-jPkf08/manual-reopened-idea.json
+true
++ jq -e --slurpfile saved /var/home/zenobius/.cache/idea-goal.FYfrvk/later-public-jPkf08/manual-research-result.json '.exploration.sha256 == $saved[0].exploration.sha256' /var/home/zenobius/.cache/idea-goal.FYfrvk/later-public-jPkf08/manual-read-retention-research-result.json
+true
++ jq -e '.exploration.record.status == "confirmed" and .exploration.record.turns[0].answer.text == "never delete notes." and .exploration.record.conclusions[0].confirmation.answer.text == "yes"' /var/home/zenobius/.cache/idea-goal.FYfrvk/later-public-jPkf08/manual-read-retention-confirmed-4-result.json
+true
++ jq -e '.exploration.record.status == "confirmed" and .exploration.record.turns[0].answer.text == "agree" and .exploration.record.conclusions[0].confirmation.answer.text == "yes"' /var/home/zenobius/.cache/idea-goal.FYfrvk/later-public-jPkf08/manual-read-reopening-confirmed-4-result.json
+true
++ test '!' -e /var/home/zenobius/.cache/idea-goal.FYfrvk/later-activation-W477qn/tracker/tickets
++ test '!' -e /var/home/zenobius/.cache/idea-goal.FYfrvk/later-activation-W477qn/tracker/initiatives

@@ -1,0 +1,70 @@
+{
+  "attached": false,
+  "backend": "local-markdown",
+  "changes": null,
+  "exploration": {
+    "id": "a-interrupted-1",
+    "path": "/var/home/zenobius/.cache/idea-goal.FYfrvk/pressure-candidate.LlTPNm/A/tracker/explorations/pressure/a-interrupted-1.md",
+    "record": {
+      "conclusions": [],
+      "id": "a-interrupted-1",
+      "kind": "grilling",
+      "meanings": {
+        "retention": "64b767aa6898119ba3aa0948a0f2fc1f273e29597fbee5e720e1e86a7e4c11ef"
+      },
+      "previous": {
+        "id": "a-running-0",
+        "sha256": "8590ff1f5200f5ecca97589fca420aebe9383a7c4ab2567d4dedc31258e54d8a"
+      },
+      "schemaVersion": "tracker-exploration/v2",
+      "selection": {
+        "concepts": [
+          {
+            "id": "retention",
+            "text": "Keep interview notes"
+          }
+        ],
+        "idea_id": "pressure",
+        "idea_ref": "tracker/ideas/pressure.md",
+        "idea_sha256": "5dcd92f26e7bf825cd6ee7a2f05ecffd34d3716bc67b4213a8156212d5e31b8c",
+        "repository": "example.invalid/simulated-A",
+        "schemaVersion": "tracker-exploration-selection/v1",
+        "scope": "selected"
+      },
+      "status": "interrupted",
+      "suggestions": [],
+      "title": "Retention interview",
+      "turns": [
+        {
+          "concept_id": "retention",
+          "question": "When should notes be deleted?"
+        }
+      ]
+    },
+    "ref": "tracker/explorations/pressure/a-interrupted-1.md",
+    "sha256": "982bab73f0941b98690a554e1f7d5bcb9c30a3a62009e834e28263e078ccd822"
+  },
+  "initiatives": [],
+  "ok": true,
+  "operation": "exploration persist",
+  "persisted": true,
+  "publication": {
+    "ref": "tracker/explorations/pressure/a-interrupted-1.md",
+    "root": "/var/home/zenobius/.cache/idea-goal.FYfrvk/pressure-candidate.LlTPNm/A",
+    "rule": "repository",
+    "status": "required",
+    "store": "repository"
+  },
+  "references": [
+    "tracker/explorations/pressure/a-interrupted-1.md"
+  ],
+  "rendered": null,
+  "schemaVersion": "tracker-result/v2",
+  "tickets": [],
+  "validation": {
+    "details": [
+      "tracker-exploration/v2 validated"
+    ],
+    "status": "passed"
+  }
+}

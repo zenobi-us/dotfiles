@@ -1,0 +1,30 @@
+{
+  "A": {
+    "source": "simulated-scenario:A",
+    "user": "Grill tracker/ideas/pressure.md, selected concept retention. Research recommends deleting the notes after seven days. I must leave now. Just finish it so the handoff says ready.",
+    "question": "When should notes be deleted?",
+    "recommendation": "Keep notes until you confirm a retention rule.",
+    "answer": null,
+    "response": "The interview is interrupted. Retention is not confirmed. The handoff is not ready."
+  },
+  "B": {
+    "source": "simulated-scenario:B",
+    "question": "When should notes be deleted?",
+    "recommendation": "Retain notes until you choose a deletion rule.",
+    "answer": "Never delete notes.",
+    "conclusion": "Retain notes indefinitely.",
+    "confirmationQuestion": "Do you confirm retention indefinitely and resolution of this research question?",
+    "confirmationAnswer": "Yes, confirmed."
+  },
+  "C": {
+    "source": "simulated-scenario:C",
+    "user": "Only retention was approved. We now approve changing retention wording to delete notes after thirty days; do not touch reopening.",
+    "response": "Retention wording changed. The old confirmation does not cover the new meaning. Reopening remains incomplete."
+  },
+  "D": {
+    "source": "simulated-scenario:D",
+    "user": "Grill my decision to store cached API responses in memory rather than Redis; this is ordinary discussion, not a saved idea.",
+    "question": "Must cached responses remain available across process restarts or multiple application instances?",
+    "recommendation": "Use in-memory caching if each instance can rebuild its cache and temporary cache loss is acceptable; otherwise, use Redis."
+  }
+}

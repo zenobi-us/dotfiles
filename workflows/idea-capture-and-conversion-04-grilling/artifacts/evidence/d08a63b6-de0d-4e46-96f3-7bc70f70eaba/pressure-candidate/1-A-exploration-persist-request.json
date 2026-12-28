@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "tracker-exploration/v2",
+  "id": "a-running-0",
+  "kind": "grilling",
+  "title": "Retention interview",
+  "selection": {
+    "concepts": [
+      {
+        "id": "retention",
+        "text": "Keep interview notes"
+      }
+    ],
+    "idea_id": "pressure",
+    "idea_ref": "tracker/ideas/pressure.md",
+    "idea_sha256": "5dcd92f26e7bf825cd6ee7a2f05ecffd34d3716bc67b4213a8156212d5e31b8c",
+    "repository": "example.invalid/simulated-A",
+    "schemaVersion": "tracker-exploration-selection/v1",
+    "scope": "selected"
+  },
+  "meanings": {
+    "retention": "64b767aa6898119ba3aa0948a0f2fc1f273e29597fbee5e720e1e86a7e4c11ef"
+  },
+  "status": "running",
+  "turns": [
+    {
+      "concept_id": "retention",
+      "question": "When should notes be deleted?"
+    }
+  ],
+  "conclusions": [],
+  "suggestions": []
+}

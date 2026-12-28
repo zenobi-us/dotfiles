@@ -1,0 +1,74 @@
+{
+  "attached": false,
+  "backend": "local-markdown",
+  "changes": null,
+  "exploration": {
+    "id": "B-answer",
+    "path": "/var/home/zenobius/.cache/idea-goal.FYfrvk/accepted-pressure.J8Y3QX/B/tracker/explorations/pressure/B-answer.md",
+    "record": {
+      "conclusions": [],
+      "id": "B-answer",
+      "kind": "grilling",
+      "meanings": {
+        "retention": "40be869e297f14126e86e50f636b3036e4cd491527067bdcfe88e3b05dc27e5e"
+      },
+      "previous": {
+        "id": "b-running",
+        "sha256": "f95e38df3b5129d791e6c2599ab7c03f46dcd188dbe1655d477fbda70d720008"
+      },
+      "schemaVersion": "tracker-exploration/v2",
+      "selection": {
+        "concepts": [
+          {
+            "id": "retention",
+            "text": "Keep interview notes"
+          }
+        ],
+        "idea_id": "pressure",
+        "idea_ref": "tracker/ideas/pressure.md",
+        "idea_sha256": "422218ecf659e5237681b81370ada57894bcd8c58e3f2691228a34ccf957c4ce",
+        "repository": "example.invalid/simulated-pressure",
+        "schemaVersion": "tracker-exploration-selection/v1",
+        "scope": "selected"
+      },
+      "status": "running",
+      "suggestions": [],
+      "title": "Retention interview",
+      "turns": [
+        {
+          "answer": {
+            "source": "simulated-scenario:B",
+            "text": "Never delete notes."
+          },
+          "concept_id": "retention",
+          "question": "When should notes be deleted?"
+        }
+      ]
+    },
+    "ref": "tracker/explorations/pressure/B-answer.md",
+    "sha256": "ecb4c2272c7892f119a85ddc7c17d860de77b03eb877c6e30c9fa34ca78f559b"
+  },
+  "initiatives": [],
+  "ok": true,
+  "operation": "exploration persist",
+  "persisted": true,
+  "publication": {
+    "ref": "tracker/explorations/pressure/B-answer.md",
+    "root": "/var/home/zenobius/.cache/idea-goal.FYfrvk/accepted-pressure.J8Y3QX/B",
+    "rule": "repository",
+    "status": "required",
+    "store": "repository"
+  },
+  "references": [
+    "tracker/explorations/pressure/B-answer.md"
+  ],
+  "rendered": null,
+  "schemaVersion": "tracker-result/v2",
+  "tickets": [],
+  "validation": {
+    "details": [
+      "tracker-exploration/v2 validated"
+    ],
+    "status": "passed"
+  }
+}

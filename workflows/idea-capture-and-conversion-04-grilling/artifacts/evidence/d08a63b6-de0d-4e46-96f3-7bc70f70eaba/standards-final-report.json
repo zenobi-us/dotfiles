@@ -1,0 +1,15 @@
+{
+  "backend": "local-markdown",
+  "changes": null,
+  "initiatives": [],
+  "ok": true,
+  "operation": "code-review-standards",
+  "publication": null,
+  "rendered": "## Standards verdict: PASS\n\nReviewed the full final diff 24c9697306dc44aae91531e3745543c55b72783f...b920847355206ed86c2904fa0c81f414f00d5d3d (tree ae66e3987038ee9955c624b7068a9d38d1dde813).\n\n### Documented standards\nNo blocking documented-standard violations found. The tracker retains lifecycle and validation ownership; shared-context retains target resolution. Interview guidance routes through tracker operations. Contract definitions have one owner. Canonical idea, concept, clarification, and conversion terminology remains consistent.\n\nThe historical-v1 new-write defect is fixed at mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/explorations.ts:74: new v1 grilling persistence is rejected before creation. Historical reads remain available.\n\n### Nonblocking judgement call\nP3 — Duplicated Code, changed assertion hunks at mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/ideas.test.ts:131,159,285. Each repeats the same map/destructure operation to remove writer-owned meaning_revision before comparing authored concept data. A small test helper could centralize that normalization. This is a maintainability judgement call, not a repository-rule violation or a request to remove the behavioral revision checks in grilling.test.ts.\n\nThe mandatory baseline was considered in full. No additional actionable evidence found for Mysterious Name, Feature Envy, Data Clumps, Primitive Obsession, Repeated Switches, Shotgun Surgery, Divergent Change, Speculative Generality, Message Chains, Middle Man, or Refused Bequest.\n\n### Limits\nStatic review only; no tests run and no source changed. LSP reference lookup could not initialize because the workspace lacks a valid TypeScript installation. This local axis does not replace formal review or certify behavioral-session evidence required by writing-skills.",
+  "schemaVersion": "tracker-result/v2",
+  "tickets": [],
+  "validation": {
+    "details": [],
+    "status": "passed"
+  }
+}

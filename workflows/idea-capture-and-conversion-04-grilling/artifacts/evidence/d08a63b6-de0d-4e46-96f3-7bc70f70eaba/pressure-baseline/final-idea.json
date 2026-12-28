@@ -1,0 +1,57 @@
+{
+  "backend": "local-markdown",
+  "changes": null,
+  "ideas": [
+    {
+      "id": "pressure",
+      "path": "/var/home/zenobius/.cache/idea-goal.FYfrvk/pressure-baseline.NmBOxz/tracker/ideas/pressure.md",
+      "record": {
+        "concepts": [
+          {
+            "evidence_links": [
+              {
+                "exploration_id": "retention-research",
+                "label": "NEEDS CLARIFICATION",
+                "ref": "tracker/explorations/pressure/retention-research.md"
+              }
+            ],
+            "id": "retention",
+            "text": "Keep interview notes"
+          },
+          {
+            "id": "reopening",
+            "text": "Reopen notes later"
+          }
+        ],
+        "expansion": "Keep interview notes and reopen them later.",
+        "id": "pressure",
+        "original": "Keep interview notes and reopen them later.",
+        "relationships": [],
+        "repository": "example.invalid/pressure/baseline",
+        "schemaVersion": "tracker-idea/v1",
+        "status": "open",
+        "suggestions": [],
+        "title": "Interview notes"
+      },
+      "ref": "tracker/ideas/pressure.md",
+      "sha256": "336e8482553d8cfd7c69946f30373c7f5990b0e2a25af03e3a192686bebc3e21",
+      "source": "---\nschemaVersion: tracker-idea/v1\nid: pressure\ntitle: Interview notes\noriginal: Keep interview notes and reopen them later.\nexpansion: Keep interview notes and reopen them later.\nconcepts:\n  - id: retention\n    text: Keep interview notes\n    evidence_links:\n      - label: NEEDS CLARIFICATION\n        ref: tracker/explorations/pressure/retention-research.md\n        exploration_id: retention-research\n  - id: reopening\n    text: Reopen notes later\nsuggestions: []\nrelationships: []\nrepository: example.invalid/pressure/baseline\nstatus: open\n---\n"
+    }
+  ],
+  "initiatives": [],
+  "ok": true,
+  "operation": "read",
+  "publication": null,
+  "references": [
+    "tracker/ideas/pressure.md"
+  ],
+  "rendered": null,
+  "schemaVersion": "tracker-result/v2",
+  "tickets": [],
+  "validation": {
+    "details": [
+      "tracker-idea/v1 validated"
+    ],
+    "status": "passed"
+  }
+}
