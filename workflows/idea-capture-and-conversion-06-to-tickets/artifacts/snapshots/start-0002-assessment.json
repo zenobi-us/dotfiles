@@ -1,0 +1,46 @@
+{
+  "operation": "start/takeover after approved prepublication failure",
+  "canonical_ticket": "tracker/tickets/idea-capture-and-conversion-06-to-tickets.md",
+  "source": {
+    "worktree": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets",
+    "branch": "feature/idea-capture-and-conversion-06-to-tickets",
+    "base_branch": "master",
+    "commit": "5a002c954d08856560809931f4b2e4c69a6d4a31",
+    "tree": "97c849abddf3636e0d1ea3cd0f4ec955106bd626"
+  },
+  "scope_paths": [
+    "mise/conf.d/devtools-agent/bundles/agent-core/skills/shared-context",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets",
+    "mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/.claude-plugin/plugin.json",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/package.json",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/extension.json",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/to-tickets",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/to-spec"
+  ],
+  "direct_prerequisite": {
+    "ref": "tracker/tickets/idea-capture-and-conversion-05-to-spec.md",
+    "complete_receipt": "workflows/idea-capture-and-conversion-05-to-spec/events/finish-complete-0010.yaml",
+    "merged_commit": "ad79a1fdfd6acba2d898767c28c365e607916302",
+    "tracker_commit": "daf76aa19bbc20a0c3e9439152c1cfe10e01c03a",
+    "terminal_verified": true
+  },
+  "ownership": "Exact same caller-created source and canonical claim. Current fresh inspector confirms unique clean base5a; explicit user recovery approval retained. Original dispatch43 failed before any phase-start or worker allocation; script publishes start before spawning and start file is absent. No possibly live prior worker exists.",
+  "decision": "Allow one fresh attempt2 worker on unchanged prepared source with workflow-local permission snapshots. Retain old policy/preparation/failure and consumed dispatch43. No source recreation/reset, claim toggle, worker reuse or allowance reset.",
+  "uncertainty": "Inventory incomplete; overlaps in tracker/schema/resolver/marketplace/bundle contracts require independent review and moving-base candidate assessment, not automatic global blocking or compatibility claims.",
+  "approval_ref": "workflows/idea-capture-and-conversion-06-to-tickets/artifacts/snapshots/start-0002-authorization.json",
+  "exclusions": [
+    "No Herdr/Tern/application dependency",
+    "No implementation/claim/review/finish of generated destinations",
+    "No correction slice",
+    "No worktree behavior changes",
+    "No baseline repair"
+  ],
+  "baseline_limitations": [
+    "records.test.ts full caller: 41 passing, one observed pre-existing legacy migration failure; parent prior-code single case reproduces identical failure. Never count this as passed or repair it here.",
+    "Actual-module typecheck has three unchanged worktree preintegration diagnostics; current CLI build passes, no green typing claim."
+  ],
+  "prior_failed_dispatch_ref": "workflows/goal-idea-capture-and-conversion/events/dispatch_reserved_0043.yaml",
+  "prior_failure_ref": "workflows/idea-capture-and-conversion-06-to-tickets/artifacts/snapshots/start-0001-prepublication-failure.json",
+  "outstanding_reservation_assessment": "Dispatch43 remains visible and consumed pending truthful reconciliation. Its failure-before-allocation is proven, so it cannot represent an active worker. This is not an unknown/live-owner takeover."
+}
