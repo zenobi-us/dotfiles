@@ -78,6 +78,28 @@ def membership(source, entries):
       end
 end
 
+def specification_headings(source):
+  to_markdown(source) | .h(1, 2)
+end
+
+def specification_sections(source, sections):
+  fold(keys(sections), source, fn(current, heading):
+    let newline = if (contains(current, "\r\n")): "\r\n" else: "\n"
+    | let lines = split(current, newline)
+    | let headings = specification_headings(current)
+    | let selected = filter(headings, fn(node): node.level == 2 && node.value == heading;)
+    | if (len(selected) > 1): error("Ambiguous specification section")
+      elif (len(selected) == 0): current + newline + "## " + heading + newline + newline + sections[heading] + newline
+      else:
+        let selected_heading = selected[0]
+        | let start = selected_heading.line - 1
+        | let following = filter(headings, fn(node): node.line - 1 > start;)
+        | let next_heading = following[0]
+        | let finish = if (len(following) == 0): len(lines) else: next_heading.line - 1
+        | join(slice(lines, 0, start + 1) + ["", sections[heading], ""] + skip(lines, finish), newline)
+  ;)
+end
+
 if (operation == "inspect"):
   inspect(.)
 elif (operation == "stamp"):
@@ -86,5 +108,7 @@ elif (operation == "replace"):
   fold(replacements, ., replace_link)
 elif (operation == "membership"):
   membership(., entries)
+elif (operation == "sections"):
+  specification_sections(., sections)
 else:
   error("Unknown Markdown operation")

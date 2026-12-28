@@ -10,7 +10,7 @@ import { resolveContextRecord, resolveSharedContext, type ResolvedRecord, type S
 import { validateStorePath } from "../../../../agent-core/skills/shared-context/scripts/shared-context/layout.ts";
 import { loadExplorerSnapshot } from "../../../../developer/skills/git/worktree/scripts/workflow.ts";
 import { markdownGraph } from "./dep-tree-markdown.ts";
-import { buildDependencyGraph, renderDependencyGraph } from "./dep-tree-shared.ts";
+import { buildDependencyForest, buildDependencyGraph, renderDependencyGraph, type LoadTicket } from "./dep-tree-shared.ts";
 import { assertRecord, INITIATIVE_LINKS_QUERY, INITIATIVE_SCHEMA, RESULT_SCHEMA, TICKET_SCHEMA, validateInitiativeMembership, validateRecord } from "./record-schema.ts";
 import { bulkUpgrade, safeUpgrade } from "../../../../agent-core/skills/skill-contracts/scripts/upgrades.ts";
 
@@ -229,14 +229,7 @@ export async function checkRecord(options: Options, kind: "ticket" | "initiative
       graph = "";
       graphScope = "empty initiative; no executable dependency graph";
     } else if (kind === "ticket" && message(error).startsWith("No initiative found for ticket ")) {
-      const dependency = await buildDependencyGraph(id, async (ticketId) => {
-        const record = documents.find((candidate) => within(requiredPath(env.tickets), candidate.path) && candidate.fields.id === ticketId);
-        if (!record) throw new Error(`Dependency ticket ${ticketId} was not found`);
-        assertRecord(record.fields, "ticket", { allowLegacy: true });
-        const blockers = record.fields.blocked_by ?? [];
-        if (!Array.isArray(blockers) || blockers.some((blocker) => typeof blocker !== "string")) throw new Error("Legacy dependency blocked_by must be a list of ticket IDs");
-        return { ticket: { id: ticketId, title: String(record.fields.title), type: String(record.fields.type ?? "ticket"), status: typeof record.fields.work_status === "string" ? record.fields.work_status : undefined }, blockedBy: blockers as string[] };
-      });
+      const dependency = await buildDependencyGraph(id, dependencyReader(env, documents));
       graph = renderDependencyGraph(dependency);
       graphScope = "standalone ticket dependency graph; markdownGraph found no initiative membership";
     } else throw error;
@@ -254,6 +247,38 @@ export async function checkRecord(options: Options, kind: "ticket" | "initiative
   const tickets = snapshot.tickets.filter((ticket) => ticketIds.includes(ticket.id)).map((ticket) => ({ id: ticket.id, title: ticket.title, ref: ticket.ref, state: ticket.status, blocked_by: ticket.blockedBy }));
   const initiatives = kind === "initiative" && selectedInitiative ? [{ id, title: selectedInitiative.title, ref: selectedInitiative.ref, children: tickets.map((ticket) => ({ id: ticket.id, ref: ticket.ref })) }] : [];
   return { schemaVersion: RESULT_SCHEMA, operation: "check", backend: "local-markdown", ok: true, initiatives, tickets, changes: null, validation: { status: "passed", details: ["Validated the selected record through the normal graph and tracker explorer readers."] }, publication: null, rendered: graph, kind, id, ref: reference(target, recordPath), recordSchema: document.fields.schemaVersion ?? document.fields.schema ?? null, legacy: document.fields.schema === undefined && document.fields.schemaVersion === undefined, graph, graphScope, normalTrackerDiscovery: { tickets: snapshot.tickets.length, initiatives: discoveredInitiatives.length }, coverage: "Resolved tracker collections; normal Markdown graph and explorer discovery" };
+}
+
+function dependencyReader(env: Environment, documents: Document[]): LoadTicket {
+  return async (ticketId) => {
+    const record = documents.find((candidate) => within(requiredPath(env.tickets), candidate.path) && candidate.fields.id === ticketId);
+    if (!record) throw new Error(`Dependency ticket ${ticketId} was not found`);
+    assertRecord(record.fields, "ticket", { allowLegacy: true });
+    const blockers = record.fields.blocked_by ?? [];
+    if (!Array.isArray(blockers) || blockers.some((blocker) => typeof blocker !== "string")) throw new Error("Legacy dependency blocked_by must be a list of ticket IDs");
+    return { ticket: { id: ticketId, title: String(record.fields.title), type: String(record.fields.type ?? "ticket"), status: typeof record.fields.work_status === "string" ? record.fields.work_status : undefined }, blockedBy: blockers as string[] };
+  };
+}
+
+// Destination writers validate proposed content through the same complete membership reader.
+export async function validateDestinationCandidate(options: Options, kind: "ticket" | "initiative", id: string, source: string): Promise<RecordProjection> {
+  const env = await environment(options);
+  const target = await resolveContextRecord(env.context, { kind, id });
+  const artifact = kind === "initiative" ? path.join(requiredPath(target), "index.md") : requiredPath(target);
+  await validateStorePath(target.root!, path.relative(target.root!, artifact));
+  const inspected = inspect(source);
+  const fields = inspected.fields;
+  assertRecord(fields, kind, { expectedId: id });
+  if (fields.schemaVersion !== (kind === "initiative" ? INITIATIVE_SCHEMA : TICKET_SCHEMA)) throw new Error("Candidate writes require the current destination schema");
+  const projection = await recordResult(env, kind, fields, target, artifact, source);
+  const children = projection.initiatives[0]?.children as { id: string }[] | undefined;
+  const roots = kind === "ticket" ? [id] : children!.map(child => child.id);
+  if (roots.length) {
+    const documents = (await discover(env)).filter(document => document.path !== artifact);
+    documents.push({ path: artifact, root: target.root!, ref: reference(target, artifact), text: source, ...inspected });
+    await buildDependencyForest(roots, dependencyReader(env, documents));
+  }
+  return projection;
 }
 
 export async function updateRecord(options: Options, kind: "ticket" | "initiative", id: string, request: unknown): Promise<Record<string, unknown>> {
@@ -319,7 +344,7 @@ export async function upgradeRecords(options: Options, artifacts: unknown): Prom
   return { schemaVersion: RESULT_SCHEMA, operation: "upgrade", backend: "local-markdown", ok: upgraded.status === "completed", initiatives, tickets, upgrade: upgraded, changes: changed.length ? { fields: Object.fromEntries(changed.map((result) => [result.artifact, { from: "from" in result ? result.from : null, to: "to" in result ? result.to : null }])), dependency_edges_added: [], dependency_edges_removed: [] } : null, validation: { status: upgraded.status === "completed" ? "passed" : upgraded.status, details: upgraded.results.filter((result) => result.status === "failed").flatMap((result) => "error" in result ? [result.error] : result.cleanup_errors ?? []) }, publication: changed.length ? { status: "required", details: ["Each item commits independently; publish all changed records. Failed items are not represented as upgraded."] } : null, rendered: null };
 }
 
-async function recordResult(env: Environment, kind: "ticket" | "initiative", fields: Record<string, unknown>, target: ResolvedRecord, artifact: string): Promise<RecordProjection> {
+async function recordResult(env: Environment, kind: "ticket" | "initiative", fields: Record<string, unknown>, target: ResolvedRecord, artifact: string, sourceOverride: string | null = null): Promise<RecordProjection> {
   const expectedId = kind === "ticket" ? path.basename(artifact, ".md") : path.basename(path.dirname(artifact));
   assertRecord(fields, kind, { allowLegacy: true, expectedId });
   if (fields.id !== expectedId) throw new Error("Record identity does not match its canonical path.");
@@ -328,7 +353,7 @@ async function recordResult(env: Environment, kind: "ticket" | "initiative", fie
     await validateTicketParent(env, fields);
     return { initiatives: [], tickets: [{ ...record, state: fields.work_status, blocked_by: fields.blocked_by }] };
   }
-  const links = mq<{ url: string }[]>(`import "section" | let source = read_file(filename) | let doc = okf::okf_parse(source) | ${INITIATIVE_LINKS_QUERY}`, "", { filename: artifact }, path.dirname(artifact), false);
+  const links = mq<{ url: string }[]>(`import "section" | let source = if (is_none(sourceOverride)): read_file(filename) else: sourceOverride | let doc = okf::okf_parse(source) | ${INITIATIVE_LINKS_QUERY}`, "", { filename: artifact, sourceOverride }, path.dirname(artifact), false);
   const children: { id: string; ref: string }[] = [];
   for (const link of links) {
     const filename = linkPath(artifact, link.url);

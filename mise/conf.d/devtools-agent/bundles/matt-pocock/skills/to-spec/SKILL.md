@@ -1,6 +1,6 @@
 ---
 name: to-spec
-description: Synthesize the current conversation into a specification and publish it as an initiative through the configured tracker.
+description: Use when the user invokes /to-spec to publish conversation intent, update an initiative, or convert a canonical idea into a verified initiative.
 disable-model-invocation: true
 user-invocable: true
 ---
@@ -16,6 +16,10 @@ All agent-authored prose MUST follow **ASD-STE100 Simplified Technical English**
 - Keep code, identifiers, commands, quoted text, product names, and exact domain terms unchanged.
 - Use the `iso-24495-1` skill for the full rule set.
 
+## Select the input
+
+Only an explicit user /to-spec invocation authorizes conversion. Completed grilling, Ask Matt, and recommendations do not invoke this skill. When the input selects a canonical idea, follow [Idea conversion](references/idea-conversion.md) instead of the ordinary Process below. Do not apply idea-specific gates to conversation or initiative inputs. Never create a source idea for ordinary input.
+
 This skill takes the current conversation context and codebase understanding and produces a spec (you may know this document as a PRD). Use it for work that spans multiple sessions. Skip it for small work that `/implement` can complete in one session. Do NOT interview the user — just synthesize what you already know.
 
 Before resolving workflow or domain artifacts, follow [ALIGNMENT-ROOT.md](../../ALIGNMENT-ROOT.md).
@@ -24,7 +28,7 @@ The issue tracker and triage label vocabulary should have been provided to you �
 
 Publish through `/reading-and-writing-tickets` as an initiative create or update operation. “Spec” and “initiative” name the same record. For Local Markdown, the complete specification belongs in the resolved initiative's `index.md`, not a ticket or separate `spec.md`. The ticket skill owns paths, metadata, child membership, publication, and read-back validation. Preserve existing discussion and children. Legacy specification tickets require explicit migration approval.
 
-Request the current initiative schema through the ticket skill. Produce its `tracker-result/v1` result and deliver it with the agent-core `result-delivery` skill. Show human sessions a short outcome and the canonical initiative reference. Preserve required parent handoffs; do not paste raw JSON unless the selected machine output requires it. For Local Markdown, this is `tracker-initiative/v1`. For legacy input, request a read-only migration plan; publication approval alone does not authorize applying that plan.
+Request the current initiative schema through the ticket skill. Produce its current `tracker-result/v2` result and deliver it with the agent-core `result-delivery` skill. Show human sessions a short outcome and the canonical initiative reference. Preserve required parent handoffs; do not paste raw JSON unless the selected machine output requires it. For Local Markdown, the current initiative schema is `tracker-initiative/v2`. For legacy input, request a read-only migration plan; publication approval alone does not authorize applying that plan.
 
 ## Process
 

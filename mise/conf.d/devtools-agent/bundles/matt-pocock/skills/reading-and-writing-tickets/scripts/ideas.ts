@@ -8,6 +8,7 @@ import { isMap, isScalar, isSeq, parseDocument, stringify, type Scalar } from "y
 import { resolveContextRecord, resolveSharedContext, type ResolvedRecord } from "../../../../agent-core/skills/shared-context/scripts/shared-context/lib.ts";
 import { validateStorePath } from "../../../../agent-core/skills/shared-context/scripts/shared-context/layout.ts";
 import { assertRecord } from "./record-schema.ts";
+import { coverageView } from "./coverage.ts";
 
 type IdeaConcept = Record<string, unknown> & { id: string; text: string };
 type Idea = Record<string, unknown> & { concepts: IdeaConcept[] };
@@ -51,7 +52,7 @@ export async function ideaOperation(options: Options, operation: string, id?: st
       if (operation === "create") {
         const fields = object(request);
         const next = { ...fields, repository: fields.repository ?? context.canonicalOrigin, status: fields.status ?? "open" };
-        if (Array.isArray(fields.concepts) && fields.concepts.some(concept => Object.hasOwn(object(concept), "coverage"))) throw new Error("Capture cannot establish concept coverage");
+        if (Object.hasOwn(fields, "conversion") || Array.isArray(fields.concepts) && fields.concepts.some(concept => Object.hasOwn(object(concept), "coverage"))) throw new Error("Capture cannot establish concept coverage");
         assertRecord(next, "idea", { expectedId: id });
         if (next.repository !== context.canonicalOrigin || next.status !== "open") throw new Error("New ideas must belong to this repository and start open");
         writeMarkdown(target.path!, `---\n${stringify(next)}---\n`, true);
@@ -174,6 +175,22 @@ export async function ideaOperation(options: Options, operation: string, id?: st
     if (git.error) throw git.error;
     publication = { status: git.status === 0 ? "required" : "local-only", ref: target.ref, store: target.store, root: target.root, rule: target.publication };
   }
+  const projected = [];
+  for (const value of ideas) {
+    const idea = value as IdeaResult;
+    const coverage = await coverageView(options, idea as IdeaResult & { record: Idea & { repository: string } });
+    const concepts = coverage.concepts as { id: string; checked: boolean }[];
+    projected.push({ ...idea, status: coverage.status, counts: coverage.counts, coverage,
+      record: { ...idea.record, status: coverage.status, concepts: idea.record.concepts.map(concept =>
+        Object.hasOwn(concept, "checked") || idea.record.conversion
+          ? { ...concept, checked: concepts.find(item => item.id === concept.id)!.checked }
+          : concept) } });
+  }
+  if (operation === "list") {
+    const status = request === undefined ? "open" : object(request).status;
+    if (!["open", "done", "archived", "all"].includes(String(status))) throw new Error("Select idea status open, done, archived, or all");
+    ideas = status === "all" ? projected : projected.filter(idea => idea.status === status);
+  } else ideas = projected;
   return {
     ok: true, ideas, references: ideas.map(idea => idea.ref),
     changes: changedFields ? { fields: changedFields, dependency_edges_added: [], dependency_edges_removed: [] } : null,

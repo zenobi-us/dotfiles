@@ -2,6 +2,7 @@
   "schemaVersion": "skill-contract-manifest/v1",
   "produces": [
     "tracker-idea/v1",
+    "tracker-coverage/v1",
     "tracker-exploration/v1",
     "tracker-exploration/v2",
     "tracker-exploration-selection/v1",
@@ -18,6 +19,7 @@
   ],
   "accepts": [
     "tracker-idea/v1",
+    "tracker-coverage/v1",
     "tracker-exploration/v1",
     "tracker-exploration/v2",
     "tracker-exploration-selection/v1",
@@ -43,6 +45,7 @@
   ],
   "contracts": {
     "tracker-idea/v1": "file:references/contracts/idea-v1.json",
+    "tracker-coverage/v1": "file:references/contracts/coverage-v1.json",
     "tracker-exploration/v1": "file:references/contracts/exploration-v1.json",
     "tracker-exploration/v2": "file:references/contracts/exploration-v2.json",
     "tracker-exploration-selection/v1": "file:references/contracts/exploration-selection-v1.json",

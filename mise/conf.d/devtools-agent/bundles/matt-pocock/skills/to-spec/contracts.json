@@ -1,0 +1,15 @@
+{
+  "schemaVersion": "skill-contract-manifest/v1",
+  "produces": ["tracker-idea/v1", "tracker-coverage/v1", "tracker-initiative/v2", "tracker-result/v2"],
+  "accepts": ["tracker-idea/v1", "tracker-coverage/v1", "tracker-exploration/v1", "tracker-exploration/v2", "tracker-initiative/v2", "tracker-initiative/v1", "tracker-result/v2"],
+  "contracts": {
+    "tracker-idea/v1": "file:../reading-and-writing-tickets/references/contracts/idea-v1.json",
+    "tracker-coverage/v1": "file:../reading-and-writing-tickets/references/contracts/coverage-v1.json",
+    "tracker-exploration/v1": "file:../reading-and-writing-tickets/references/contracts/exploration-v1.json",
+    "tracker-exploration/v2": "file:../reading-and-writing-tickets/references/contracts/exploration-v2.json",
+    "tracker-initiative/v2": "file:../reading-and-writing-tickets/references/contracts/initiative-v2.json",
+    "tracker-initiative/v1": "file:../reading-and-writing-tickets/references/contracts/initiative-v1.json",
+    "tracker-result/v2": "file:../reading-and-writing-tickets/references/contracts/result-v2.json"
+  },
+  "upgrades": []
+}

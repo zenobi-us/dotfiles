@@ -8,8 +8,13 @@ import { assertTrackerResult } from "./validate-result.ts";
 import { deliverResult, loadDeliveryContext, type DeliveryContext } from "../../../../agent-core/skills/result-delivery/scripts/delivery.ts";
 import { ideaOperation } from "./ideas.ts";
 import { explorationOperation } from "./explorations.ts";
+import { coverageOperation } from "./coverage.ts";
+import { destinationOperation } from "./destinations.ts";
 
 const help = `Usage:
+  records.ts coverage <write|propose|confirm|status> --repository <absolute-path> --request <coverage-request.json>
+  records.ts destination <create|update|read> --repository <absolute-path> --request <destination-request.json>
+  records.ts list --repository <absolute-path> --ideas [--status open|done|archived|all]
   records.ts exploration prepare --repository <absolute-path> --request <selection-request.json>
   records.ts exploration persist --repository <absolute-path> --request <research-request.json>
   records.ts exploration read --repository <absolute-path> --request <record-selector.json>
@@ -69,14 +74,20 @@ No automatic commit or push. Commit and publish every affected Git store and the
 then repeat migrate check. Incomplete recovery/publication blocks further migration work.
 `;
 
+function takeOperation(argv: string[]): string {
+  const command = argv.shift() ?? "check";
+  return ["migrate", "exploration", "coverage", "destination"].includes(command)
+    ? `${command} ${argv.shift() ?? ""}`.trim()
+    : command;
+}
+
 export async function main(argv = process.argv.slice(2)): Promise<void> {
   if (!argv.length || argv.includes("--help") || argv.includes("-h")) { console.log(help); return; }
-  let operation = argv.shift()!;
-  if (operation === "migrate" || operation === "exploration") operation += ` ${argv.shift() ?? ""}`;
+  const operation = takeOperation(argv);
   const values: Record<string, string> = {};
   let acknowledged = false;
   let deliver = false;
-  const allowed: Record<string, true> = { repository: true, idea: true, ticket: true, initiative: true, "spec-ticket": true, "initiative-spec": true, output: true, plan: true, migration: true, request: true, artifacts: true, "shared-context-base": true, format: true, "delivery-context": true };
+  const allowed: Record<string, true> = { repository: true, idea: true, ticket: true, initiative: true, "spec-ticket": true, "initiative-spec": true, output: true, plan: true, migration: true, request: true, artifacts: true, "shared-context-base": true, format: true, "delivery-context": true, status: true };
   while (argv.length) {
     const argument = argv.shift()!;
     if (argument === "--ideas") {
@@ -104,7 +115,9 @@ export async function main(argv = process.argv.slice(2)): Promise<void> {
   if (values["shared-context-base"] && !path.isAbsolute(values["shared-context-base"])) throw new Error("--shared-context-base must be absolute");
   const options = { repository: values.repository, sharedContextBase: values["shared-context-base"] };
   const permitted: Record<string, string[]> = {
-    create: ["idea", "request"], read: ["idea"], list: ["ideas"],
+    create: ["idea", "request"], read: ["idea"], list: ["ideas", "status"],
+    "coverage write": ["request"], "coverage propose": ["request"], "coverage confirm": ["request"], "coverage status": ["request"],
+    "destination create": ["request"], "destination update": ["request"], "destination read": ["request"],
     "exploration prepare": ["request"], "exploration persist": ["request"], "exploration read": ["request"], "exploration attach": ["request"], "exploration resolve": ["request"], "exploration status": ["request"],
     check: ["ticket", "initiative", "idea"], update: ["ticket", "initiative", "idea", "request"], upgrade: ["artifacts"], "migrate plan": ["ticket", "spec-ticket", "initiative-spec", "output"],
     "migrate apply": ["plan"], "migrate check": ["migration"],
@@ -115,12 +128,17 @@ export async function main(argv = process.argv.slice(2)): Promise<void> {
   if (["create", "read", "list"].includes(operation) && !values.idea && !values.ideas) throw new Error("Select --idea <id>, or --ideas for list");
   const delivery = await recordDeliveryContext(values["delivery-context"], values.format, deliver);
   let result: Record<string, unknown>;
-  if (operation.startsWith("exploration ")) {
+  if (operation.startsWith("coverage ") || operation.startsWith("destination ")) {
+    if (!values.request) throw new Error("Supply --request <request.json>");
+    const request = JSON.parse(await fs.readFile(values.request, "utf8"));
+    const [family, action] = operation.split(" ");
+    result = family === "coverage" ? await coverageOperation(options, action!, request) : await destinationOperation(options, action!, request);
+  } else if (operation.startsWith("exploration ")) {
     if (!values.request) throw new Error("Exploration operations require --request <request.json>");
     result = await explorationOperation(options, operation.slice(12), JSON.parse(await fs.readFile(values.request, "utf8")));
   } else if (values.idea || values.ideas) {
     if (values.ticket || values.initiative) throw new Error("Select only one record kind");
-    result = await ideaOperation(options, operation, values.idea, values.request ? JSON.parse(await fs.readFile(values.request, "utf8")) : undefined);
+    result = await ideaOperation(options, operation, values.idea, operation === "list" ? { status: values.status ?? "open" } : values.request ? JSON.parse(await fs.readFile(values.request, "utf8")) : undefined);
   } else if (operation === "check" || operation === "update") {
     const selection = ["ticket", "initiative"].filter((kind) => values[kind]);
     if (selection.length !== 1) throw new Error("Check and update require exactly one --ticket or --initiative selector");
@@ -182,7 +200,7 @@ async function outputRecordResult(result: Record<string, unknown>, context: Deli
 if (import.meta.main) {
   main().catch(async (error: unknown) => {
     const argv = process.argv.slice(2);
-    const operation = argv[0] === "migrate" ? `migrate ${argv[1] ?? ""}`.trim() : argv[0] ?? "check";
+    const operation = takeOperation(argv);
     const message = error instanceof Error ? error.message : String(error);
     const failure = { schemaVersion: RESULT_SCHEMA, operation, backend: null, ok: false, initiatives: [], tickets: [], changes: null, validation: { status: "failed", details: [message] }, publication: null, rendered: null, error: message };
     try {

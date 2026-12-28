@@ -44,3 +44,7 @@ The user-facing `setup-matt-pocock-skills` skill gathers decisions and approval.
 For idea research selections, separately resolved exploration records, and supporting concept links, read [Exploration operations](references/explorations.md). Research uses stable concept identities and never establishes clarification resolution, completed grilling, coverage, or conversion. New grilling uses the separate confirmation operations below.
 
 For idea interviews, explicit confirmation, clarification resolution, and current concept meanings, read [Grilling operations](references/grilling.md). Use the existing exploration interface; do not put interview history in executable tickets.
+
+## Conversion coverage
+
+For explicit conversion, persisted destination proof, user-confirmed coverage, counts, and completion for initiatives or tickets, read [Coverage operations](references/coverage.md). Skills and optional interfaces must use that authority.

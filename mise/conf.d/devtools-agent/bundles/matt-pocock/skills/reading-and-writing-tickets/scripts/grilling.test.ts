@@ -89,7 +89,7 @@ for (const shared of [false, true]) test(`selected grilling preserves research, 
   const idea = await readIdea(f);
   expect(idea.source).toContain("# authored concept comment");
   expect(idea.source).toContain("Authored body stays here.");
-  expect(idea.record).toMatchObject({ original: f.idea.record.original, suggestions: ["Search later"], status: "open", concepts: [{ id: "keep", checked: true, coverage: { authored: "retain" }, evidence_links: [{ label: "CLARIFIED", ...evidence, grilling_results: [{ ref: saved.exploration.ref }] }] }, { id: "reopen", checked: false }] });
+  expect(idea.record).toMatchObject({ original: f.idea.record.original, suggestions: ["Search later"], status: "open", concepts: [{ id: "keep", checked: false, coverage: { authored: "retain" }, evidence_links: [{ label: "CLARIFIED", ...evidence, grilling_results: [{ ref: saved.exploration.ref }] }] }, { id: "reopen", checked: false }] });
   expect(await explorationOperation(f, "status", { idea_ref: f.ref })).toMatchObject({ grilling_ready: false, concepts: [{ id: "keep", completed_grilling: true, grilling_ready: true }, { id: "reopen", completed_grilling: false }] });
   const later = await confirmed(f, ["reopen"], "later");
   await resolve(f, later);

@@ -18,7 +18,7 @@ Each concept has `id` and `text`. Suggestions are strings. Each relationship has
 
 Records live in `<resolved tracker directory>/ideas/<id>.md`, in the resolved initiative store. Resolve `ideas` or `idea --id <id>` through the public shared-context CLI for a typed collection or record target. This works with repository, shared, mixed, and external-ticket routes. Existing six-table route configuration remains unchanged.
 
-Results use `tracker-result/v2` with `ideas` entries containing `id`, `ref`, `path`, `record`, `sha256`, and `source`. List returns every status in stable filename order. Read and list validate records and never rewrite them. New records use exclusive creation. Errors preserve an existing record.
+Results use `tracker-result/v2` with `ideas` entries containing `id`, `ref`, `path`, `record`, `sha256`, and `source`. List returns the selected status in stable filename order and defaults to open. Read and list validate records and never rewrite them. New records use exclusive creation. Errors preserve an existing record.
 
 Update input is an operation request: `{"approved":true,"expected_sha256":"<read sha256>","fields":{"title":"Corrected title"}}`. It has no independent persisted schema. Require the user's approval and the current read hash. Update permits title, expansion, concepts, suggestions, relationships, and open/archive status. Wording and order changes retain the complete set of concept IDs and unknown concept metadata. Identity, original text, unknown authored metadata, comments, and body remain intact. Completion belongs to later conversion work. A stale hash, unknown field, changed concept identity, or invalid schema rejects the write.
 
@@ -36,4 +36,4 @@ Wording and order corrections still use `fields.concepts` and retain all current
 
 Approved wording changes receive a writer-owned meaning revision and reopen their CLARIFIED links. Confirmations for unaffected concepts remain valid. Read [Grilling operations](grilling.md) for the public current-meaning check.
 
-Readers preserve existing concept coverage metadata. Capture cannot create coverage, and these update operations cannot add or replace it. Grilling only checks its own prerequisite; conversion and coverage writers remain outside this playbook.
+For conversion proposals, explicit user confirmation, destination proof, counts, and authoritative completion, read [Coverage operations](coverage.md). Public list defaults to open ideas; use `--status done`, `archived`, or `all` explicitly. Readers preserve existing concept coverage metadata. Capture cannot create coverage, and these update operations cannot add or replace it. Grilling only checks its own prerequisite; the coverage owner provides conversion and coverage writes.
