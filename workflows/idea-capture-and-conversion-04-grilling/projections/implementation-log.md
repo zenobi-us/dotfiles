@@ -35,3 +35,14 @@ Verdict: **SUCCESS**. Reviewed commit: `438e5caf8fca8932ba4f3945530b8e9fc95e01fb
 
 [Immutable review](../artifacts/reviews/review-review-result-5d78189a-26b2-4135-afc8-776900562be2.md). Parent completion: `review-complete-0006`. No blocking findings. Retained nonblocking IDs: `STD-1`, `STD-2`. Integration and publication remain pending.
 
+
+
+## finish-result-f67ff590-7f11-4227-abb5-212be971542d
+
+Finish-only integration preserved the reviewed source `438e5caf8fca8932ba4f3945530b8e9fc95e01fb`, tree `dbfd11d26728b4dde6ae25be3441b4045628c2c1`. Candidate `d0bfac869f089662f262a837d1f703cbe0c95be1`, tree `e629c1b813b8a126c9325b911c2662b4054a02e6`, passed every recorded integration check and normal pre-merge hooks. Direct squash publication and canonical ticket completion are reachable from `origin/master`.
+
+Cleanup removed only `feature/idea-capture-and-conversion-04-grilling` and `integration/bd502a0f-4526-4e60-9ac6-9a3572a108dc` with their recorded workspaces. Exact source objects remain under `refs/worktree-reviews/438e5caf8fca8932ba4f3945530b8e9fc95e01fb`. Both source implementation runs and the reviewer have confirmed shutdown. The finish worker remains live in the surviving context for parent closure.
+
+Retain nonblocking findings STD-1 and STD-2. No conversion, initiative completion, next-ticket scheduling, or source edits occurred.
+
+Result: `../events/finish-result-f67ff590-7f11-4227-abb5-212be971542d.yaml`. Checkpoint chain: prepared → merged → pushed → ticket_completed → worktree_removed. Evidence: `../artifacts/evidence/f67ff590-7f11-4227-abb5-212be971542d/terminal-observation.json`.

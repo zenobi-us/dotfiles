@@ -1,0 +1,46 @@
+{
+  "operation": "finish/begin",
+  "source": {
+    "worktree": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-04-grilling",
+    "branch": "feature/idea-capture-and-conversion-04-grilling",
+    "base_branch": "master",
+    "commit": "438e5caf8fca8932ba4f3945530b8e9fc95e01fb",
+    "tree": "dbfd11d26728b4dde6ae25be3441b4045628c2c1"
+  },
+  "review_ref": "workflows/idea-capture-and-conversion-04-grilling/events/review-result-5d78189a-26b2-4135-afc8-776900562be2.yaml",
+  "review_complete_ref": "workflows/idea-capture-and-conversion-04-grilling/events/review-complete-0006.yaml",
+  "review_base_commit": "0fba25d4e33008f95c520ba081c0f0e871dfda61",
+  "observed_base": "0d6697df8293685adc4a20709f9fad775c092b3a",
+  "scope_paths": [
+    "mise/conf.d/devtools-agent/bundles/agent-core/skills/shared-context",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/grilling",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/grill-with-docs",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/package.json",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/extension.json",
+    "mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/.claude-plugin/plugin.json"
+  ],
+  "base_changed_affected_scope": [],
+  "decision": "Current assessed base adds no changes in reviewed product/schema/resolver/bundle/marketplace scope. Allow a fresh isolated candidate for the exact SUCCESS source, normal hooks and all recorded candidate checks. Reassess any newer base/remote advance before applying.",
+  "ownership": "Released finish-0007 operation 25437c8a-e04b-4d9f-b390-a4e2ace84f3f verified by dispatch worker. Both implementation runs and reviewer freshly observed with shutdown confirmed. Other workspace resources preserved.",
+  "canonical_prerequisite": "Research terminally completed; no direct blocker remains.",
+  "policy": {
+    "method": "squash",
+    "via": "direct",
+    "base": "master",
+    "remote": "origin",
+    "remote_ref": "refs/heads/master"
+  },
+  "uncertainty": "Inventory is incomplete with unrelated historical record and checkout errors; hardBlockers is empty. No exclusive service/device required. Other streams remain unmodified and unknown resources remain preserved.",
+  "nonblocking_findings": [
+    "STD-1",
+    "STD-2"
+  ],
+  "remote_observed_commit": "24c9697306dc44aae91531e3745543c55b72783f",
+  "local_ahead_remote": true,
+  "actual_history": "Local master descends from origin/master; twelve unpublished commits are ticket and workflow metadata. No affected product, schema, resolver, bundle or marketplace scope changed since the review base. Source remains exact and clean. No earlier finish candidate or integration mapping exists in this workflow.",
+  "reservation": "No extant .git/worktree-integration target reservation. Apply will acquire the branch-scoped reservation.",
+  "integration_checks_ref": "workflows/idea-capture-and-conversion-04-grilling/artifacts/snapshots/finish-0007-integration-checks.json",
+  "post_merge_hooks": "No project configuration or applicable post-merge hook is configured. Global pre-remove server hook requires an empty target port before scoped cleanup."
+}

@@ -1,0 +1,149 @@
+{
+  "observed_at": "2026-12-28T04:12:59.493Z",
+  "reviewed_source": {
+    "worktree": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-04-grilling",
+    "branch": "feature/idea-capture-and-conversion-04-grilling",
+    "base_branch": "master",
+    "commit": "438e5caf8fca8932ba4f3945530b8e9fc95e01fb",
+    "tree": "dbfd11d26728b4dde6ae25be3441b4045628c2c1"
+  },
+  "integration_commit": "d0bfac869f089662f262a837d1f703cbe0c95be1",
+  "integration_tree": "e629c1b813b8a126c9325b911c2662b4054a02e6",
+  "integration_parents": [
+    "0d6697df8293685adc4a20709f9fad775c092b3a"
+  ],
+  "remote": "origin",
+  "remote_ref": "refs/heads/master",
+  "remote_observed_commit": "1ffdf158ede5e0d2aa74118e47027acb7033c3c4",
+  "integration_reachable": true,
+  "tracker_commit": "1ffdf158ede5e0d2aa74118e47027acb7033c3c4",
+  "tracker_reachable": true,
+  "tracker_state": "completed",
+  "tracker_ref": "tracker/tickets/idea-capture-and-conversion-04-grilling.md",
+  "removed_resources": [
+    {
+      "branch": "feature/idea-capture-and-conversion-04-grilling",
+      "workspace": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-04-grilling",
+      "commit": "438e5caf8fca8932ba4f3945530b8e9fc95e01fb",
+      "tree": "dbfd11d26728b4dde6ae25be3441b4045628c2c1",
+      "branch_absent": true,
+      "workspace_absent": true
+    },
+    {
+      "branch": "integration/bd502a0f-4526-4e60-9ac6-9a3572a108dc",
+      "workspace": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-bd502a0f-4526-4e60-9ac6-9a3572a108dc",
+      "commit": "d0bfac869f089662f262a837d1f703cbe0c95be1",
+      "tree": "e629c1b813b8a126c9325b911c2662b4054a02e6",
+      "branch_absent": true,
+      "workspace_absent": true
+    }
+  ],
+  "retained_source_ref": "refs/worktree-reviews/438e5caf8fca8932ba4f3945530b8e9fc95e01fb",
+  "retained_source_commit": "438e5caf8fca8932ba4f3945530b8e9fc95e01fb",
+  "retained_source_tree": "dbfd11d26728b4dde6ae25be3441b4045628c2c1",
+  "checks": [
+    {
+      "argv": [
+        "wt",
+        "-C",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-bd502a0f-4526-4e60-9ac6-9a3572a108dc",
+        "hook",
+        "pre-merge",
+        "--var",
+        "target=master",
+        "--var",
+        "target_worktree_path=/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-bd502a0f-4526-4e60-9ac6-9a3572a108dc",
+      "exit_code": 0,
+      "source_commit": "d0bfac869f089662f262a837d1f703cbe0c95be1",
+      "source_tree": "e629c1b813b8a126c9325b911c2662b4054a02e6",
+      "ref": "workflows/idea-capture-and-conversion-04-grilling/artifacts/evidence/f67ff590-7f11-4227-abb5-212be971542d/candidate-check-01.log"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "install",
+        "--filter",
+        "@zenobis/agent-bundle-agent-core",
+        "--filter",
+        "@zenobis/agent-bundle-matt-pocock",
+        "--frozen-lockfile",
+        "--ignore-scripts"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-bd502a0f-4526-4e60-9ac6-9a3572a108dc",
+      "exit_code": 0,
+      "source_commit": "d0bfac869f089662f262a837d1f703cbe0c95be1",
+      "source_tree": "e629c1b813b8a126c9325b911c2662b4054a02e6",
+      "ref": "workflows/idea-capture-and-conversion-04-grilling/artifacts/evidence/f67ff590-7f11-4227-abb5-212be971542d/candidate-check-02.log"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "test",
+        "--timeout",
+        "15000",
+        "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/grilling.test.ts",
+        "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/explorations.test.ts",
+        "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/ideas.test.ts",
+        "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/record-schema.test.ts",
+        "mise/conf.d/devtools-agent/bundles/agent-core/skills/shared-context/scripts/shared-context/test/layout.test.ts",
+        "mise/conf.d/devtools-agent/bundles/agent-core/skills/shared-context/scripts/shared-context/test/api.test.ts"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-bd502a0f-4526-4e60-9ac6-9a3572a108dc",
+      "exit_code": 0,
+      "source_commit": "d0bfac869f089662f262a837d1f703cbe0c95be1",
+      "source_tree": "e629c1b813b8a126c9325b911c2662b4054a02e6",
+      "ref": "workflows/idea-capture-and-conversion-04-grilling/artifacts/evidence/f67ff590-7f11-4227-abb5-212be971542d/candidate-check-03.log"
+    },
+    {
+      "argv": [
+        "bash",
+        "-c",
+        "cd mise/conf.d/devtools-agent/bundles/matt-pocock && mise exec -- bun x --no-install tsc --noEmit --allowImportingTsExtensions --module preserve --moduleResolution bundler --target esnext --strict --skipLibCheck --types bun,node --esModuleInterop skills/reading-and-writing-tickets/scripts/grilling.ts skills/reading-and-writing-tickets/scripts/explorations.ts skills/reading-and-writing-tickets/scripts/ideas.ts skills/reading-and-writing-tickets/scripts/idea-schema.ts"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-bd502a0f-4526-4e60-9ac6-9a3572a108dc",
+      "exit_code": 0,
+      "source_commit": "d0bfac869f089662f262a837d1f703cbe0c95be1",
+      "source_tree": "e629c1b813b8a126c9325b911c2662b4054a02e6",
+      "ref": "workflows/idea-capture-and-conversion-04-grilling/artifacts/evidence/f67ff590-7f11-4227-abb5-212be971542d/candidate-check-04.log"
+    },
+    {
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-bd502a0f-4526-4e60-9ac6-9a3572a108dc",
+      "exit_code": 0,
+      "source_commit": "d0bfac869f089662f262a837d1f703cbe0c95be1",
+      "source_tree": "e629c1b813b8a126c9325b911c2662b4054a02e6",
+      "ref": "workflows/idea-capture-and-conversion-04-grilling/artifacts/evidence/f67ff590-7f11-4227-abb5-212be971542d/candidate-check-05.log"
+    },
+    {
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/grilling"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-bd502a0f-4526-4e60-9ac6-9a3572a108dc",
+      "exit_code": 0,
+      "source_commit": "d0bfac869f089662f262a837d1f703cbe0c95be1",
+      "source_tree": "e629c1b813b8a126c9325b911c2662b4054a02e6",
+      "ref": "workflows/idea-capture-and-conversion-04-grilling/artifacts/evidence/f67ff590-7f11-4227-abb5-212be971542d/candidate-check-06.log"
+    }
+  ],
+  "worker_shutdown": "Parent responsibility; live finish worker remains in surviving context",
+  "nonblocking_findings": [
+    "STD-1",
+    "STD-2"
+  ]
+}
