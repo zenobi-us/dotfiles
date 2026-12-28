@@ -2,10 +2,26 @@
   schemaVersion: worktree-latest-status/v2,
   workflow_id: idea-capture-and-conversion-04-grilling,
   ticket: tracker/tickets/idea-capture-and-conversion-04-grilling.md,
-  state: IMPLEMENTED,
-  latest_receipt: start-complete-0004,
+  state: REVIEW_PASSED,
+  latest_receipt: review-complete-0006,
   latest_source_commit: 438e5caf8fca8932ba4f3945530b8e9fc95e01fb,
   latest_source_tree: dbfd11d26728b4dde6ae25be3441b4045628c2c1,
-  latest_review_verdict: null,
-  open_findings: []
+  latest_review_verdict: SUCCESS,
+  open_findings:
+    [
+      {
+          file: mise/conf.d/devtools-agent/bundles/matt-pocock/skills/grilling/references/ideas.md,
+          id: STD-1,
+          line: 11,
+          ref: workflows/idea-capture-and-conversion-04-grilling/artifacts/reviews/review-review-result-5d78189a-26b2-4135-afc8-776900562be2.md,
+          severity: low
+        },
+      {
+          file: mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/explorations.ts,
+          id: STD-2,
+          line: 226,
+          ref: workflows/idea-capture-and-conversion-04-grilling/artifacts/reviews/review-review-result-5d78189a-26b2-4135-afc8-776900562be2.md,
+          severity: low
+        }
+    ]
 }

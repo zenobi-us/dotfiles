@@ -1,0 +1,84 @@
+{
+  "selection": {
+    "schemaVersion": "muxer-selection/v1",
+    "runId": "b8e9c54d-f8f0-4b56-99c8-ffb2ababe8a8",
+    "agent": "omp",
+    "selection": {
+      "requested": "inherit",
+      "source": "caller",
+      "caller": {
+        "agent": "omp",
+        "version": "19.7.0",
+        "session": "01a2babd-2471-719a-a68f-ebbae362797a",
+        "instance": "2688a81e-8e1e-4deb-a8af-824093908434"
+      },
+      "native": {
+        "model": "gpt-6.1-sol",
+        "provider": "openai-codex"
+      },
+      "expected": {
+        "provider": "openai-codex",
+        "model": "gpt-6.1-sol"
+      },
+      "workerVersion": "19.7.0"
+    },
+    "callerState": {
+      "agent": "omp",
+      "version": "19.7.0",
+      "session": "01a2babd-2471-719a-a68f-ebbae362797a",
+      "instance": "2688a81e-8e1e-4deb-a8af-824093908434",
+      "schemaVersion": "agent-model-state/v1",
+      "observed": {
+        "provider": "openai-codex",
+        "model": "gpt-6.1-sol"
+      },
+      "revision": 1,
+      "capturedAt": 1798429421435,
+      "channel": "live-extension"
+    }
+  },
+  "release": {
+    "schemaVersion": "muxer-model-check/v1",
+    "runId": "b8e9c54d-f8f0-4b56-99c8-ffb2ababe8a8",
+    "stage": "released",
+    "status": "accepted",
+    "state": {
+      "agent": "omp",
+      "version": "19.7.0",
+      "session": "01a2babf-3a13-729a-90cd-1db90ec74d11",
+      "instance": "722f6344-0957-4377-bba3-1dc1add5830a",
+      "schemaVersion": "agent-model-state/v1",
+      "observed": {
+        "provider": "openai-codex",
+        "model": "gpt-6.1-sol"
+      },
+      "revision": 1,
+      "capturedAt": 1798429425325,
+      "channel": "live-extension"
+    }
+  },
+  "live": {
+    "state": {
+      "agent": "omp",
+      "version": "19.7.0",
+      "session": "01a2babf-3a13-729a-90cd-1db90ec74d11",
+      "instance": "722f6344-0957-4377-bba3-1dc1add5830a",
+      "schemaVersion": "agent-model-state/v1",
+      "observed": {
+        "provider": "openai-codex",
+        "model": "gpt-6.1-sol"
+      },
+      "revision": 1,
+      "capturedAt": 1798429623207,
+      "channel": "live-extension"
+    },
+    "requested": {
+      "model": "gpt-6.1-sol",
+      "provider": "openai-codex"
+    },
+    "resolved": {
+      "provider": "openai-codex",
+      "model": "gpt-6.1-sol"
+    }
+  }
+}
