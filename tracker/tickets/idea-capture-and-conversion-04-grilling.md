@@ -8,7 +8,7 @@ sequence: 4
 title: Grill concepts and resolve clarifications
 triage: ready-for-agent
 type: enhancement
-work_status: "claimed"
+work_status: "completed"
 ---
 
 ## What to build
