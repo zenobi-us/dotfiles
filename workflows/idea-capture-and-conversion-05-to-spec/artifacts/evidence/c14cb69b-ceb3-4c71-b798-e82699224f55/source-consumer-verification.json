@@ -1,0 +1,42 @@
+{
+  "source_commit": "4a69f862e628a0185bec420be1d1619d237adbb6",
+  "source_tree": "73a65cbf2b774b7c72bf223c5f52c8d6ea132445",
+  "source_files_verified": 19,
+  "inventory_files_verified": 355,
+  "archive_sha256": "d36b9b5fb1f02524db4d32e7e4cd2f8d2fba8c6c3afc96408b36d2656c8f6922",
+  "archived_idea_sha256": "0a2dfe595a7445601823f8a288e2afe438a2cd6c204b476c66d51f1676ef4287",
+  "archived_destination_proofs": 2,
+  "inventory_note": [
+    {
+      "path": "candidate-real-353ec8e1/fixture",
+      "reason": "Live mutable fixture or execution metadata; immutable record/source snapshots and public outputs are retained separately."
+    },
+    {
+      "path": "candidate-real-353ec8e1/shared-base",
+      "reason": "Live mutable fixture or execution metadata; immutable record/source snapshots and public outputs are retained separately."
+    }
+  ],
+  "approval_evidence_sha256": "59ae604b7fa45336a73231632ba0ddcb6a3042392e4a6d024ff7760cb7091cb9",
+  "consumer": {
+    "argv": [
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-05-to-spec/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/records.ts",
+      "coverage",
+      "status",
+      "--repository",
+      "/var/home/zenobius/.cache/idea-goal.FYfrvk/review-worker.RznBSU/read-only-archive/fixture",
+      "--request",
+      "/var/home/zenobius/.cache/idea-goal.FYfrvk/review-worker.RznBSU/coverage-request.json"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-05-to-spec",
+    "exit_code": 0,
+    "duration_ms": 704,
+    "status": "done",
+    "counts": {
+      "covered": 2,
+      "total": 2
+    },
+    "application_environment": "removed",
+    "publication": "local-only; fixture has no upstream",
+    "new_consent": false
+  }
+}
