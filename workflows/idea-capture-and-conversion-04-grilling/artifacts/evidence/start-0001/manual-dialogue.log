@@ -1,0 +1,31 @@
+Real operator dialogue in worker run 2ecd2d9c-922a-4bda-8c6a-00ce2d9370ef.
+Evidence source: four functions.ask results, not scripted answers.
+Isolated verification idea: Keep temporary interview notes and reopen them in a later session.
+
+Interview 1, selected concept retention:
+Question: When should these temporary interview notes be deleted?
+Recommendation shown: delete the temporary notes after verification. Retain only the durable acceptance evidence.
+Actual operator field retention_answer: never delete notes.
+Answer provenance: operator-answer:functions.ask:retention_answer:2ecd2d9c-922a-4bda-8c6a-00ce2d9370ef
+Persisted proposal: Retain the temporary interview notes indefinitely; do not delete them.
+Confirmation question: Do you confirm this exact conclusion and clarification resolution?
+Context shown: The saved idea will retain the original research link and gain a grilling-result link. The reopening concept will remain incomplete.
+Actual operator field retention_confirmation: yes
+Confirmation provenance: operator-answer:functions.ask:retention_confirmation:2ecd2d9c-922a-4bda-8c6a-00ce2d9370ef
+
+Public status after interview 1: retention completed_grilling=true; reopening completed_grilling=false; grilling_ready=false.
+Original research link remained. Its label became CLARIFIED. It gained a retention-confirmed-4 result link.
+
+Interview 2, a distinct persisted interview for reopening, after fresh public reads:
+Question: How should you reopen these notes in a later session?
+Recommendation shown: use the saved canonical idea reference to find its linked interview records.
+Actual operator field reopening_answer: agree
+Answer provenance: operator-answer:functions.ask:reopening_answer:2ecd2d9c-922a-4bda-8c6a-00ce2d9370ef
+Persisted proposal: Reopen notes by using the saved canonical idea reference to find its linked interview records.
+Confirmation question: Do you confirm this exact reopening conclusion?
+Actual operator field reopening_confirmation: yes
+Confirmation provenance: operator-answer:functions.ask:reopening_confirmation:2ecd2d9c-922a-4bda-8c6a-00ce2d9370ef
+
+Both interviews used fresh public CLI processes and separate immutable snapshot chains. They used the same operator chat activation; no second chat activation is claimed.
+The fixture was an isolated Git-backed store. Operation results report publication required. No remote publication was attempted or claimed. Durable verification evidence is retained in the designated workflow. These are local acceptance observations, not published product records.
+The user rejected the first recommendation. The record preserves that rejection and the actual indefinite-retention decision. Temporary fixture cleanup removes synthetic idea/exploration records, not real application notes. This durable dialogue remains retained.

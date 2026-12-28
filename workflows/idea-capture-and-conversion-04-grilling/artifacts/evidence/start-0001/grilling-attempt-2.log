@@ -1,0 +1,102 @@
+bun test v1.4.4 (38afee6c8)
+
+mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/grilling.test.ts:
+ 95 |   await resolve(f, later);
+ 96 |   expect(await explorationOperation(f, "status", { idea_ref: f.ref })).toMatchObject({ grilling_ready: true });
+ 97 |   expect((await readIdea(f)).record.concepts[0]).toEqual(idea.record.concepts[0]);
+ 98 |   const reopened = await explorationOperation(f, "read", { idea_ref: f.ref, id: saved.exploration.id });
+ 99 |   expect(reopened).toMatchObject({ exploration: { record: { status: "confirmed", conclusions: [{ confirmation: { answer: { source: "test-user-confirmation:keep:0" } } }] } } });
+100 |   expect(await fs.readdir(path.join(f.repository, "tracker"))).toEqual(["explorations", "ideas"]);
+                                                                     ^
+error: expect(received).toEqual(expected)
+
+  [
+-   "explorations",
+    "ideas",
++   "explorations",
+  ]
+
+- Expected  - 1
++ Received  + 1
+
+      at <anonymous> (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-04-grilling/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/grilling.test.ts:100:64)
+(fail) selected grilling preserves research, scope and unrelated concepts; shared=false [2499.51ms]
+ 95 |   await resolve(f, later);
+ 96 |   expect(await explorationOperation(f, "status", { idea_ref: f.ref })).toMatchObject({ grilling_ready: true });
+ 97 |   expect((await readIdea(f)).record.concepts[0]).toEqual(idea.record.concepts[0]);
+ 98 |   const reopened = await explorationOperation(f, "read", { idea_ref: f.ref, id: saved.exploration.id });
+ 99 |   expect(reopened).toMatchObject({ exploration: { record: { status: "confirmed", conclusions: [{ confirmation: { answer: { source: "test-user-confirmation:keep:0" } } }] } } });
+100 |   expect(await fs.readdir(path.join(f.repository, "tracker"))).toEqual(["explorations", "ideas"]);
+                        ^
+ENOENT: no such file or directory, scandir '/var/home/zenobius/.cache/idea-goal.FYfrvk/grilling-YEYaWL/repository/tracker'
+    path: "/var/home/zenobius/.cache/idea-goal.FYfrvk/grilling-YEYaWL/repository/tracker",
+ syscall: "scandir",
+   errno: -2,
+    code: "ENOENT"
+
+      at async <anonymous> (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-04-grilling/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/grilling.test.ts:100:19)
+(fail) selected grilling preserves research, scope and unrelated concepts; shared=true [1918.69ms]
+206 |   expect(await resolve(f, saved)).toMatchObject({ ok: false, persisted: true, attached: false, publication: null });
+207 |   expect((await readIdea(f)).source).toBe(idea.source);
+208 |   await fs.unlink(`${idea.path}.lock`);
+209 |   expect(await resolve(f, saved)).toMatchObject({ ok: true, publication: { status: "required" } });
+210 |   const broken = next(saved, "cannot-reuse-terminal");
+211 |   await expect(persist(f, broken)).rejects.toThrow("terminal");
+                                                 ^
+error: expect(received).toThrow(expected)
+
+Expected substring: "terminal"
+Received message: "Idea changed since selection; prepare research again"
+
+      at <anonymous> (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-04-grilling/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/grilling.test.ts:211:44)
+(fail) stale selections, invalid current references, locking and altered histories preserve publication truth [911.20ms]
+225 |   expect((await readIdea(f)).source).toBe(before.source);
+226 |   await expect(persist(f, invalid.exploration.record)).rejects.toThrow();
+227 |   const prepared = await explorationOperation(f, "prepare", { idea_ref: f.ref, concept_ids: ["keep"] });
+228 |   const legacy = await explorationOperation(f, "persist", { schemaVersion: "tracker-exploration/v1", id: "old-grilling", kind: "grilling", title: "Old completed interview", selection: prepared.selection, status: "completed", findings: [], questions: [{ concept_id: "keep", question: "Is this enough?" }] }) as Saved;
+229 |   expect(await resolve(f, legacy)).toMatchObject({ ok: false, attached: false });
+230 |   expect(await explorationOperation(f, "status", { idea_ref: f.ref })).toMatchObject({ concepts: [{ completed_grilling: false }] });
+                                                                             ^
+error: expect(received).toMatchObject(expected)
+
+@@ -4,4 +4,29 @@
+        "completed_grilling": false,
++       "grilling_ready": false,
++       "id": "keep",
++       "meaning": "e3a5c86d02ed0c627b225effa05f82f9afa2276f550a3d5e263c0d75975cf50d",
++       "unresolved_clarifications": [
++         "tracker/explorations/note/research.md",
++       ],
+      },
++     {
++       "completed_grilling": false,
++       "grilling_ready": false,
++       "id": "reopen",
++       "meaning": "8d8fc3a1f6a874f4d0abd9950daa2507d9e997bb211f1ee60a3da53149977199",
++       "unresolved_clarifications": [],
++     },
++   ],
++   "grilling_ready": false,
++   "ok": true,
++   "publication": null,
++   "references": [
++     "tracker/ideas/note.md",
+    ],
++   "validation": {
++     "details": [
++       "Current concept meanings and confirmed grilling results checked",
++     ],
++     "status": "passed",
++   },
+  }
+
+- Expected  - 0
++ Received  + 25
+
+      at <anonymous> (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-04-grilling/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/grilling.test.ts:230:72)
+(fail) missing research, failed persistence and old grilling never establish a resolved concept [1163.22ms]
+
+ 6 pass
+ 4 fail
+ 64 expect() calls
+Ran 10 tests across 1 file. [15.88s]

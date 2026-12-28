@@ -1,0 +1,6 @@
+cwd=/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-04-grilling/mise/conf.d/devtools-agent/bundles/matt-pocock
++ mise exec -- bun x --no-install tsc --noEmit --allowImportingTsExtensions --module preserve --moduleResolution bundler --target esnext --strict --skipLibCheck --types bun,node --esModuleInterop skills/reading-and-writing-tickets/scripts/records.ts
+../developer/skills/git/worktree/scripts/preintegration.ts(87,106): error TS2345: Argument of type 'Fields | undefined' is not assignable to parameter of type 'Fields'.
+  Type 'undefined' is not assignable to type 'Fields'.
+../developer/skills/git/worktree/scripts/preintegration.ts(175,68): error TS2339: Property 'length' does not exist on type '{}'.
+../developer/skills/git/worktree/scripts/preintegration.ts(175,98): error TS2339: Property 'some' does not exist on type '{}'.

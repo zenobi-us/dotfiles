@@ -1,0 +1,137 @@
+bun test v1.4.4 (38afee6c8)
+
+mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/grilling.test.ts:
+33 |   return errors;
+34 | }
+35 | 
+36 | export function assertRecord(fields: Record<string, unknown>, kind: RecordKind | "idea", options: ValidationOptions = {}): void {
+37 |   const errors = validateRecord(fields, kind, options);
+38 |   if (errors.length) throw new Error(`Invalid ${kind} record: ${errors.join(" ")}`);
+                                    ^
+error: Invalid idea record: Concepts must not contain coverage; capture does not establish execution or coverage.
+      at assertRecord (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-04-grilling/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/record-schema.ts:38:32)
+      at ideaOperation (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-04-grilling/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/ideas.ts:54:9)
+      at async fixture (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-04-grilling/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/grilling.test.ts:29:25)
+      at async <anonymous> (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-04-grilling/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/grilling.test.ts:82:19)
+(fail) selected grilling preserves research, scope and unrelated concepts; shared=false [36.59ms]
+33 |   return errors;
+34 | }
+35 | 
+36 | export function assertRecord(fields: Record<string, unknown>, kind: RecordKind | "idea", options: ValidationOptions = {}): void {
+37 |   const errors = validateRecord(fields, kind, options);
+38 |   if (errors.length) throw new Error(`Invalid ${kind} record: ${errors.join(" ")}`);
+                                    ^
+error: Invalid idea record: Concepts must not contain coverage; capture does not establish execution or coverage.
+      at assertRecord (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-04-grilling/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/record-schema.ts:38:32)
+      at ideaOperation (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-04-grilling/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/ideas.ts:54:9)
+      at async fixture (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-04-grilling/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/grilling.test.ts:29:25)
+      at async <anonymous> (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-04-grilling/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/grilling.test.ts:82:19)
+(fail) selected grilling preserves research, scope and unrelated concepts; shared=true [27.12ms]
+33 |   return errors;
+34 | }
+35 | 
+36 | export function assertRecord(fields: Record<string, unknown>, kind: RecordKind | "idea", options: ValidationOptions = {}): void {
+37 |   const errors = validateRecord(fields, kind, options);
+38 |   if (errors.length) throw new Error(`Invalid ${kind} record: ${errors.join(" ")}`);
+                                    ^
+error: Invalid idea record: Concepts must not contain coverage; capture does not establish execution or coverage.
+      at assertRecord (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-04-grilling/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/record-schema.ts:38:32)
+      at ideaOperation (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-04-grilling/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/ideas.ts:54:9)
+      at async fixture (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-04-grilling/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/grilling.test.ts:29:25)
+      at async <anonymous> (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-04-grilling/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/grilling.test.ts:104:19)
+(fail) whole-idea grilling requires answers and individual confirmation for every concept without research [40.46ms]
+33 |   return errors;
+34 | }
+35 | 
+36 | export function assertRecord(fields: Record<string, unknown>, kind: RecordKind | "idea", options: ValidationOptions = {}): void {
+37 |   const errors = validateRecord(fields, kind, options);
+38 |   if (errors.length) throw new Error(`Invalid ${kind} record: ${errors.join(" ")}`);
+                                    ^
+error: Invalid idea record: Concepts must not contain coverage; capture does not establish execution or coverage.
+      at assertRecord (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-04-grilling/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/record-schema.ts:38:32)
+      at ideaOperation (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-04-grilling/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/ideas.ts:54:9)
+      at async fixture (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-04-grilling/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/grilling.test.ts:29:25)
+      at async <anonymous> (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-04-grilling/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/grilling.test.ts:122:19)
+(fail) running, unconfirmed, failed and interrupted histories cannot resolve; resume retains actual answers [44.59ms]
+33 |   return errors;
+34 | }
+35 | 
+36 | export function assertRecord(fields: Record<string, unknown>, kind: RecordKind | "idea", options: ValidationOptions = {}): void {
+37 |   const errors = validateRecord(fields, kind, options);
+38 |   if (errors.length) throw new Error(`Invalid ${kind} record: ${errors.join(" ")}`);
+                                    ^
+error: Invalid idea record: Concepts must not contain coverage; capture does not establish execution or coverage.
+      at assertRecord (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-04-grilling/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/record-schema.ts:38:32)
+      at ideaOperation (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-04-grilling/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/ideas.ts:54:9)
+      at async fixture (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-04-grilling/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/grilling.test.ts:29:25)
+      at async <anonymous> (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-04-grilling/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/grilling.test.ts:141:19)
+(fail) one-question discipline, proposal binding and immutable answer provenance reject fabricated shortcuts [67.03ms]
+33 |   return errors;
+34 | }
+35 | 
+36 | export function assertRecord(fields: Record<string, unknown>, kind: RecordKind | "idea", options: ValidationOptions = {}): void {
+37 |   const errors = validateRecord(fields, kind, options);
+38 |   if (errors.length) throw new Error(`Invalid ${kind} record: ${errors.join(" ")}`);
+                                    ^
+error: Invalid idea record: Concepts must not contain coverage; capture does not establish execution or coverage.
+      at assertRecord (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-04-grilling/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/record-schema.ts:38:32)
+      at ideaOperation (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-04-grilling/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/ideas.ts:54:9)
+      at async fixture (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-04-grilling/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/grilling.test.ts:29:25)
+      at async <anonymous> (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-04-grilling/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/grilling.test.ts:163:19)
+(fail) meaning changes invalidate only affected confirmations, including a wording round trip [26.34ms]
+33 |   return errors;
+34 | }
+35 | 
+36 | export function assertRecord(fields: Record<string, unknown>, kind: RecordKind | "idea", options: ValidationOptions = {}): void {
+37 |   const errors = validateRecord(fields, kind, options);
+38 |   if (errors.length) throw new Error(`Invalid ${kind} record: ${errors.join(" ")}`);
+                                    ^
+error: Invalid idea record: Concepts must not contain coverage; capture does not establish execution or coverage.
+      at assertRecord (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-04-grilling/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/record-schema.ts:38:32)
+      at ideaOperation (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-04-grilling/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/ideas.ts:54:9)
+      at async fixture (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-04-grilling/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/grilling.test.ts:29:25)
+      at async <anonymous> (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-04-grilling/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/grilling.test.ts:180:19)
+(fail) suggestions never change scope; explicit approved add/remove retains unrelated confirmations [27.83ms]
+33 |   return errors;
+34 | }
+35 | 
+36 | export function assertRecord(fields: Record<string, unknown>, kind: RecordKind | "idea", options: ValidationOptions = {}): void {
+37 |   const errors = validateRecord(fields, kind, options);
+38 |   if (errors.length) throw new Error(`Invalid ${kind} record: ${errors.join(" ")}`);
+                                    ^
+error: Invalid idea record: Concepts must not contain coverage; capture does not establish execution or coverage.
+      at assertRecord (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-04-grilling/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/record-schema.ts:38:32)
+      at ideaOperation (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-04-grilling/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/ideas.ts:54:9)
+      at async fixture (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-04-grilling/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/grilling.test.ts:29:25)
+      at async <anonymous> (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-04-grilling/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/grilling.test.ts:197:19)
+(fail) stale selections, invalid current references, locking and altered histories preserve publication truth [30.86ms]
+33 |   return errors;
+34 | }
+35 | 
+36 | export function assertRecord(fields: Record<string, unknown>, kind: RecordKind | "idea", options: ValidationOptions = {}): void {
+37 |   const errors = validateRecord(fields, kind, options);
+38 |   if (errors.length) throw new Error(`Invalid ${kind} record: ${errors.join(" ")}`);
+                                    ^
+error: Invalid idea record: Concepts must not contain coverage; capture does not establish execution or coverage.
+      at assertRecord (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-04-grilling/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/record-schema.ts:38:32)
+      at ideaOperation (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-04-grilling/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/ideas.ts:54:9)
+      at async fixture (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-04-grilling/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/grilling.test.ts:29:25)
+      at async <anonymous> (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-04-grilling/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/grilling.test.ts:220:19)
+(fail) missing research, failed persistence and old grilling never establish a resolved concept [31.07ms]
+33 |   return errors;
+34 | }
+35 | 
+36 | export function assertRecord(fields: Record<string, unknown>, kind: RecordKind | "idea", options: ValidationOptions = {}): void {
+37 |   const errors = validateRecord(fields, kind, options);
+38 |   if (errors.length) throw new Error(`Invalid ${kind} record: ${errors.join(" ")}`);
+                                    ^
+error: Invalid idea record: Concepts must not contain coverage; capture does not establish execution or coverage.
+      at assertRecord (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-04-grilling/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/record-schema.ts:38:32)
+      at ideaOperation (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-04-grilling/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/ideas.ts:54:9)
+      at async fixture (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-04-grilling/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/grilling.test.ts:29:25)
+      at async <anonymous> (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-04-grilling/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/grilling.test.ts:239:19)
+(fail) real public CLI reopens confirmed results and current status without an application [39.24ms]
+
+ 0 pass
+ 10 fail
+Ran 10 tests across 1 file. [649.00ms]

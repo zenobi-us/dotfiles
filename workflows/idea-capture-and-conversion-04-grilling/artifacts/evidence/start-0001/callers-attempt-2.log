@@ -1,0 +1,45 @@
+bun test v1.4.4 (38afee6c8)
+killed 1 dangling process
+
+mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/ideas.test.ts:
+
+# Unhandled error between tests
+-------------------------------
+40 |   if (request !== undefined) { const file = path.join(f.root, "request.json"); await fs.writeFile(file, JSON.stringify(request)); args.push("--request", file); }
+41 |   args.push("--format", format);
+42 |   const process = spawnSync(cli, args, { encoding: "utf8" });
+43 |   if (process.error) throw process.error;
+44 |   if (format === "human") return { exit: process.status, result: null, text: process.stdout };
+45 |   const result = JSON.parse(process.stdout);
+                           ^
+SyntaxError: JSON Parse error: Unexpected EOF
+      at call (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-04-grilling/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/ideas.test.ts:45:23)
+      at <anonymous> (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-04-grilling/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/ideas.test.ts:137:19)
+-------------------------------
+
+(fail) approved update preserves original, concept identities, unknown metadata, comments and authored body [5010.97ms]
+  ^ this test timed out after 5000ms.
+killed 1 dangling process
+
+# Unhandled error between tests
+-------------------------------
+40 |   if (request !== undefined) { const file = path.join(f.root, "request.json"); await fs.writeFile(file, JSON.stringify(request)); args.push("--request", file); }
+41 |   args.push("--format", format);
+42 |   const process = spawnSync(cli, args, { encoding: "utf8" });
+43 |   if (process.error) throw process.error;
+44 |   if (format === "human") return { exit: process.status, result: null, text: process.stdout };
+45 |   const result = JSON.parse(process.stdout);
+                           ^
+SyntaxError: JSON Parse error: Unexpected EOF
+      at call (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-04-grilling/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/ideas.test.ts:45:23)
+      at <anonymous> (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-04-grilling/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/ideas.test.ts:214:26)
+-------------------------------
+
+(fail) public suggestion list edits preserve comments and match duplicate occurrences in saved order [5019.93ms]
+  ^ this test timed out after 5000ms.
+
+ 85 pass
+ 2 fail
+ 2 errors
+ 763 expect() calls
+Ran 87 tests across 5 files. [60.11s]

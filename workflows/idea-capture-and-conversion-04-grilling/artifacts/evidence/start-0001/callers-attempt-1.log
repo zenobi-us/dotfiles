@@ -1,0 +1,69 @@
+bun test v1.4.4 (38afee6c8)
+
+mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/ideas.test.ts:
+126 |   const result = await call(f, "update", update);
+127 |   expect(result.exit).toBe(0);
+128 |   const after = result.result.ideas[0];
+129 |   expect(after.record.original).toBe(original);
+130 |   expect(after.record.custom).toEqual(input.custom);
+131 |   expect(after.record.concepts).toEqual([{ id: "reopen", text: "Open again" }, { id: "exact", text: "Preserve exact wording", custom: { label: "retain" } }]);
+                                      ^
+error: expect(received).toEqual(expected)
+
+@@ -3,2 +3,3 @@
+      "id": "reopen",
++     "meaning_revision": "ad847ea9-f1eb-4f9d-b5d5-ae114c8bbbbf",
+      "text": "Open again",
+@@ -10,2 +11,3 @@
+      "id": "exact",
++     "meaning_revision": "7c55aeab-38ff-4e9a-b57a-cd398b5c686f",
+      "text": "Preserve exact wording",
+
+- Expected  - 0
++ Received  + 2
+
+      at <anonymous> (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-04-grilling/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/ideas.test.ts:131:33)
+(fail) approved update preserves original, concept identities, unknown metadata, comments and authored body [1274.25ms]
+154 |     [{ id: "reopen", text: "Reopen concepts" }, { id: "exact", text: "Preserve exact wording" }],
+155 |   ]) {
+156 |     const result = await call(f, "update", { approved: true, expected_sha256: before.sha256, fields: { concepts } });
+157 |     expect(result.exit).toBe(0);
+158 |     const after = (await call(f, "read")).result.ideas[0];
+159 |     expect(after.record).toEqual({ ...saved.record, concepts: concepts.map(concept => ({ ...input.concepts.find(item => item.id === concept.id), text: concept.text })) });
+                               ^
+error: expect(received).toEqual(expected)
+
+@@ -7,2 +7,3 @@
+        "id": "exact",
++       "meaning_revision": "519617e6-9418-45c7-9c9b-19d8cd22632a",
+        "text": "Preserve exact wording",
+
+- Expected  - 0
++ Received  + 1
+
+      at <anonymous> (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-04-grilling/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/ideas.test.ts:159:26)
+(fail) public concept wording and display order preserve authored item comments [1675.16ms]
+280 |     const after = (await call(f, "read")).result.ideas[0];
+281 |     const expected = concepts.map(concept => ({
+282 |       ...input.concepts.find(item => item.id === concept.id),
+283 |       text: concept.text,
+284 |     }));
+285 |     expect(after.record).toEqual({ ...saved.record, concepts: expected });
+                               ^
+error: expect(received).toEqual(expected)
+
+@@ -11,2 +11,3 @@
+        "id": "exact",
++       "meaning_revision": "013da897-003f-48b1-84c4-322d2bcc3e01",
+        "text": "Corrected wording 0",
+
+- Expected  - 0
++ Received  + 1
+
+      at <anonymous> (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-04-grilling/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/ideas.test.ts:285:26)
+(fail) public wording and order corrections cannot replace or add unknown concept metadata [1690.14ms]
+
+ 25 pass
+ 3 fail
+ 421 expect() calls
+Ran 28 tests across 2 files. [48.33s]
