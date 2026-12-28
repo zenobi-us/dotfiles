@@ -1,0 +1,37 @@
+{
+  "source": {
+    "worktree": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-05-to-spec",
+    "branch": "feature/idea-capture-and-conversion-05-to-spec",
+    "base_branch": "master",
+    "commit": "4a69f862e628a0185bec420be1d1619d237adbb6",
+    "tree": "73a65cbf2b774b7c72bf223c5f52c8d6ea132445",
+    "path_absent": true,
+    "branch_absent": true,
+    "retained_ref": "refs/worktree-reviews/4a69f862e628a0185bec420be1d1619d237adbb6",
+    "retained_commit": "4a69f862e628a0185bec420be1d1619d237adbb6",
+    "retained_tree": "73a65cbf2b774b7c72bf223c5f52c8d6ea132445"
+  },
+  "candidate": {
+    "workspace": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-f19d49eb-8f29-47ed-958b-c0bb371a4d9a",
+    "branch": "integration/f19d49eb-8f29-47ed-958b-c0bb371a4d9a",
+    "commit": "ad79a1fdfd6acba2d898767c28c365e607916302",
+    "tree": "349a059e90822d42069c4b015eeb686df9208436",
+    "path_absent": true,
+    "branch_absent": true
+  },
+  "pre_remove_ports": [
+    {
+      "branch": "feature/idea-capture-and-conversion-05-to-spec",
+      "port": 18396,
+      "listening": false
+    },
+    {
+      "branch": "integration/f19d49eb-8f29-47ed-958b-c0bb371a4d9a",
+      "port": 10880,
+      "listening": false
+    }
+  ],
+  "worker_runs_from_surviving_context": true,
+  "worker_shutdown": "Parent-owned later boundary; not claimed by finish worker.",
+  "observed_at": "2026-12-28T08:14:25.410Z"
+}

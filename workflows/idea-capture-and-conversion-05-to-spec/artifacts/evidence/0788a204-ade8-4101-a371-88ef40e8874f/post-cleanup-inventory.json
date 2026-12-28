@@ -1,0 +1,377 @@
+{
+  "schema": 2,
+  "repo": {
+    "default_branch": "master",
+    "forge": {
+      "url": "https://github.com/zenobi-us/dotfiles",
+      "provider": "github",
+      "host": "github.com",
+      "owner": "zenobi-us",
+      "name": "dotfiles",
+      "remote": "origin"
+    }
+  },
+  "collected": {
+    "ci": false,
+    "summary": false
+  },
+  "items": [
+    {
+      "branch": "master",
+      "head": {
+        "sha": "daf76aa19bbc20a0c3e9439152c1cfe10e01c03a",
+        "short_sha": "daf76aa1",
+        "subject": "chore(idea-capture-and-conversion-05-to-spec): complete ticket",
+        "committed_at": "2026-12-28T08:12:00Z"
+      },
+      "worktree": {
+        "path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+        "main": true,
+        "current": true,
+        "previous": true,
+        "detached": false,
+        "branch_mismatch": false,
+        "duplicate_branch": false,
+        "changes": {
+          "staged": false,
+          "modified": false,
+          "untracked": true,
+          "renamed": false,
+          "deleted": false,
+          "conflicted": false,
+          "diff": {
+            "added": 13,
+            "deleted": 0
+          }
+        }
+      },
+      "upstream": {
+        "remote": "origin",
+        "branch": "master",
+        "ahead": 0,
+        "behind": 0
+      },
+      "display": {
+        "state": "is_main",
+        "symbols": "?^|",
+        "statusline": "master  \u001b[36m?\u001b[39m\u001b[2m^\u001b[22m\u001b[2m|\u001b[22m  @\u001b[32m+13\u001b[0m"
+      }
+    },
+    {
+      "branch": "resolution/worktree-receipt-recovery-05-worktree-0032",
+      "head": {
+        "sha": "39fe0af441bff9e5ba7e7fb2e37481fa355b7f82",
+        "short_sha": "39fe0af4",
+        "subject": "fix: replay worktree-receipt-recovery-05-worktree",
+        "committed_at": "2026-12-27T12:22:54Z"
+      },
+      "worktree": {
+        "path": "/tmp/finish-0032-resolution-candidate",
+        "main": false,
+        "current": false,
+        "previous": false,
+        "detached": false,
+        "branch_mismatch": true,
+        "duplicate_branch": false,
+        "changes": {
+          "staged": false,
+          "modified": false,
+          "untracked": false,
+          "renamed": false,
+          "deleted": false,
+          "conflicted": false,
+          "diff": {
+            "added": 0,
+            "deleted": 0
+          }
+        }
+      },
+      "default_branch": {
+        "ahead": 11,
+        "behind": 472,
+        "diff": {
+          "added": 1178480,
+          "deleted": 1829
+        },
+        "orphan": false,
+        "merge_conflicts": true
+      },
+      "display": {
+        "state": "would_conflict",
+        "symbols": "✗⚑",
+        "statusline": "resolution/worktree-receipt-recovery-05-worktree-0032  \u001b[33m\u001b[2m⚑\u001b[39m\u001b[22m\u001b[33m✗\u001b[39m  \u001b[32m↑11\u001b[0m \u001b[2m\u001b[31m↓472\u001b[0m  ^\u001b[32m+1178480\u001b[0m \u001b[31m-1829\u001b[0m"
+      }
+    },
+    {
+      "branch": "feature/worktree-receipt-recovery-05-worktree",
+      "head": {
+        "sha": "36b2f0e4d2f3c2636a6d2cf6857833c7f593c9bf",
+        "short_sha": "36b2f0e4",
+        "subject": "fix(worktree): retain roots (worktree-receipt-recovery-05-worktree)",
+        "committed_at": "2026-12-27T00:43:29Z"
+      },
+      "worktree": {
+        "path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/recovered-worktree-receipt-recovery-05-worktree",
+        "main": false,
+        "current": false,
+        "previous": false,
+        "detached": false,
+        "branch_mismatch": true,
+        "duplicate_branch": false,
+        "changes": {
+          "staged": false,
+          "modified": false,
+          "untracked": false,
+          "renamed": false,
+          "deleted": false,
+          "conflicted": false,
+          "diff": {
+            "added": 0,
+            "deleted": 0
+          }
+        }
+      },
+      "default_branch": {
+        "ahead": 7,
+        "behind": 472,
+        "diff": {
+          "added": 784,
+          "deleted": 26
+        },
+        "orphan": false,
+        "merge_conflicts": true
+      },
+      "display": {
+        "state": "would_conflict",
+        "symbols": "✗⚑",
+        "statusline": "feature/worktree-receipt-recovery-05-worktree  \u001b[33m\u001b[2m⚑\u001b[39m\u001b[22m\u001b[33m✗\u001b[39m  \u001b[32m↑7\u001b[0m \u001b[2m\u001b[31m↓472\u001b[0m  ^\u001b[32m+784\u001b[0m \u001b[31m-26\u001b[0m"
+      }
+    },
+    {
+      "branch": "resolution/worktree-receipt-recovery-05-worktree",
+      "head": {
+        "sha": "36b2f0e4d2f3c2636a6d2cf6857833c7f593c9bf",
+        "short_sha": "36b2f0e4",
+        "subject": "fix(worktree): retain roots (worktree-receipt-recovery-05-worktree)",
+        "committed_at": "2026-12-27T00:43:29Z"
+      },
+      "worktree": {
+        "path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-worktree-receipt-recovery-05-worktree",
+        "main": false,
+        "current": false,
+        "previous": false,
+        "detached": false,
+        "branch_mismatch": false,
+        "duplicate_branch": false,
+        "changes": {
+          "staged": true,
+          "modified": true,
+          "untracked": true,
+          "renamed": false,
+          "deleted": true,
+          "conflicted": false,
+          "diff": {
+            "added": 1176778,
+            "deleted": 1837
+          }
+        }
+      },
+      "default_branch": {
+        "ahead": 7,
+        "behind": 472,
+        "diff": {
+          "added": 784,
+          "deleted": 26
+        },
+        "orphan": false,
+        "merge_conflicts": true
+      },
+      "display": {
+        "state": "would_conflict",
+        "symbols": "+!?✘✗",
+        "statusline": "resolution/worktree-receipt-recovery-05-worktree  \u001b[36m+\u001b[39m\u001b[36m!\u001b[39m\u001b[36m?\u001b[39m\u001b[33m✗\u001b[39m  @\u001b[32m+1176778\u001b[0m \u001b[31m-1837\u001b[0m  \u001b[32m↑7\u001b[0m \u001b[2m\u001b[31m↓472\u001b[0m  ^\u001b[32m+784\u001b[0m \u001b[31m-26\u001b[0m"
+      }
+    },
+    {
+      "branch": "feature/skill-contract-manifests-18-manifest-coverage",
+      "head": {
+        "sha": "23552e8398f162889159fc35c18b73b41bd905cc",
+        "short_sha": "23552e83",
+        "subject": "feat: close pixelcore coverage (skill-contract-manifests-18-manifest-coverage)",
+        "committed_at": "2026-12-24T10:58:37Z"
+      },
+      "worktree": {
+        "path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-18-manifest-coverage",
+        "main": false,
+        "current": false,
+        "previous": false,
+        "detached": false,
+        "branch_mismatch": false,
+        "duplicate_branch": false,
+        "changes": {
+          "staged": false,
+          "modified": true,
+          "untracked": false,
+          "renamed": false,
+          "deleted": false,
+          "conflicted": false,
+          "diff": {
+            "added": 0,
+            "deleted": 5
+          }
+        }
+      },
+      "default_branch": {
+        "ahead": 7,
+        "behind": 138,
+        "diff": {
+          "added": 2811,
+          "deleted": 26
+        },
+        "orphan": false,
+        "merge_conflicts": true
+      },
+      "display": {
+        "state": "would_conflict",
+        "symbols": "!✗",
+        "statusline": "feature/skill-contract-manifests-18-manifest-coverage  \u001b[36m!\u001b[39m\u001b[33m✗\u001b[39m  @\u001b[31m-5\u001b[0m  \u001b[32m↑7\u001b[0m \u001b[2m\u001b[31m↓138\u001b[0m  ^\u001b[32m+2811\u001b[0m \u001b[31m-26\u001b[0m"
+      }
+    },
+    {
+      "branch": null,
+      "head": {
+        "sha": "c5d0efdd05b9f948abd658731b1e2eb87562eb8c",
+        "short_sha": "c5d0efdd",
+        "subject": null,
+        "committed_at": null
+      },
+      "worktree": {
+        "path": "/tmp/roguelite-pages-publish",
+        "main": false,
+        "current": false,
+        "previous": false,
+        "detached": true,
+        "prunable": {
+          "reason": "gitdir file points to non-existent location"
+        },
+        "branch_mismatch": false,
+        "duplicate_branch": false,
+        "operation": null,
+        "changes": null
+      },
+      "default_branch": {
+        "ahead": null,
+        "behind": null,
+        "diff": null,
+        "orphan": null,
+        "integration": null,
+        "merge_conflicts": null
+      },
+      "upstream": null,
+      "marker": null,
+      "display": {
+        "symbols": "⊟",
+        "statusline": "c5d0efdd  \u001b[33m⊟\u001b[39m"
+      }
+    },
+    {
+      "branch": "fix/worktree-legacy-finish-attempts-retained-phase-counters",
+      "head": {
+        "sha": "80d6482b03ba0b068d1bf281bcb3473c8474501b",
+        "short_sha": "80d6482b",
+        "subject": "fix(worktree): worktree-legacy-finish-attempts scope retained phases",
+        "committed_at": "2026-12-27T06:44:11Z"
+      },
+      "default_branch": {
+        "ahead": 1,
+        "behind": 61,
+        "diff": {
+          "added": 187,
+          "deleted": 3
+        },
+        "orphan": false,
+        "merge_conflicts": true
+      },
+      "display": {
+        "state": "would_conflict",
+        "symbols": "✗/",
+        "statusline": "fix/worktree-legacy-finish-attempts-retained-phase-counters  \u001b[2m/\u001b[22m\u001b[33m✗\u001b[39m  \u001b[32m↑1\u001b[0m \u001b[2m\u001b[31m↓61\u001b[0m  ^\u001b[32m+187\u001b[0m \u001b[31m-3\u001b[0m"
+      }
+    },
+    {
+      "branch": "archive/worktree-legacy-finish-attempts-421f00759a4e",
+      "head": {
+        "sha": "421f00759a4ec6b75c0109c9da7c3dc876ace508",
+        "short_sha": "421f0075",
+        "subject": "docs(review): worktree-legacy-finish-attempts retain passing review",
+        "committed_at": "2026-12-27T04:26:28Z"
+      },
+      "default_branch": {
+        "ahead": 5,
+        "behind": 60,
+        "diff": {
+          "added": 186,
+          "deleted": 3
+        },
+        "orphan": false,
+        "integration": {
+          "reason": "patch_id_match"
+        },
+        "merge_conflicts": true
+      },
+      "display": {
+        "state": "integrated",
+        "symbols": "⊂/",
+        "statusline": "archive/worktree-legacy-finish-attempts-421f00759a4e  \u001b[2m/\u001b[22m\u001b[2m⊂\u001b[22m  \u001b[32m↑5\u001b[0m \u001b[2m\u001b[31m↓60\u001b[0m  ^\u001b[32m+186\u001b[0m \u001b[31m-3\u001b[0m"
+      }
+    },
+    {
+      "branch": "worktree-phase-delegation-08-documentation",
+      "head": {
+        "sha": "8aa6f8784e53ab236a156c10e02a7c0420556a70",
+        "short_sha": "8aa6f878",
+        "subject": "docs(tern): restore saved links by ID (tracker/tickets/worktree-phase-delegation-08-documentation.md)",
+        "committed_at": "2026-12-18T13:51:43Z"
+      },
+      "default_branch": {
+        "ahead": 7,
+        "behind": 207,
+        "diff": {
+          "added": 421,
+          "deleted": 32
+        },
+        "orphan": false,
+        "merge_conflicts": true
+      },
+      "display": {
+        "state": "would_conflict",
+        "symbols": "✗/",
+        "statusline": "worktree-phase-delegation-08-documentation  \u001b[2m/\u001b[22m\u001b[33m✗\u001b[39m  \u001b[32m↑7\u001b[0m \u001b[2m\u001b[31m↓207\u001b[0m  ^\u001b[32m+421\u001b[0m \u001b[31m-32\u001b[0m"
+      }
+    },
+    {
+      "branch": "worktree-phase-delegation-07-entrypoints",
+      "head": {
+        "sha": "2ce38ec4924bd3d130212d78b3182dfbd656cae5",
+        "short_sha": "2ce38ec4",
+        "subject": "fix: identify native UI capabilities across inspected OMP releases",
+        "committed_at": "2026-12-16T21:08:47Z"
+      },
+      "default_branch": {
+        "ahead": 4,
+        "behind": 257,
+        "diff": {
+          "added": 704,
+          "deleted": 100
+        },
+        "orphan": false,
+        "merge_conflicts": true
+      },
+      "display": {
+        "state": "would_conflict",
+        "symbols": "✗/",
+        "statusline": "worktree-phase-delegation-07-entrypoints  \u001b[2m/\u001b[22m\u001b[33m✗\u001b[39m  \u001b[32m↑4\u001b[0m \u001b[2m\u001b[31m↓257\u001b[0m  ^\u001b[32m+704\u001b[0m \u001b[31m-100\u001b[0m"
+      }
+    }
+  ]
+}
