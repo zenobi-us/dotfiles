@@ -1,14 +1,14 @@
 ---
+schemaVersion: tracker-ticket/v2
 blocked_by: 
   - idea-capture-and-conversion-05-to-spec
 id: idea-capture-and-conversion-06-to-tickets
 parent: idea-capture-and-conversion
-schema: tracker-ticket/v1
 sequence: 6
 title: Convert an idea directly into tickets
 triage: ready-for-agent
 type: enhancement
-work_status: unclaimed
+work_status: "claimed"
 ---
 
 ## What to build
