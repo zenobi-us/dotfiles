@@ -1,0 +1,368 @@
+{
+  "schema": 2,
+  "repo": {
+    "default_branch": "master",
+    "forge": {
+      "url": "https://github.com/zenobi-us/dotfiles",
+      "provider": "github",
+      "host": "github.com",
+      "owner": "zenobi-us",
+      "name": "dotfiles",
+      "remote": "origin"
+    }
+  },
+  "collected": {
+    "ci": false,
+    "summary": false
+  },
+  "items": [
+    {
+      "branch": "master",
+      "head": {
+        "sha": "2456801f9fefafc6dec917963024b12139417e1c",
+        "short_sha": "2456801f",
+        "subject": "chore(idea-capture-and-conversion-05-to-spec): record finish start",
+        "committed_at": "2026-12-28T08:01:51Z"
+      },
+      "worktree": {
+        "path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+        "main": true,
+        "current": true,
+        "previous": true,
+        "detached": false,
+        "branch_mismatch": false,
+        "duplicate_branch": false,
+        "changes": {
+          "staged": false,
+          "modified": false,
+          "untracked": true,
+          "renamed": false,
+          "deleted": false,
+          "conflicted": false,
+          "diff": {
+            "added": 32061,
+            "deleted": 0
+          }
+        }
+      },
+      "upstream": {
+        "remote": "origin",
+        "branch": "master",
+        "ahead": 8,
+        "behind": 0
+      },
+      "display": {
+        "state": "is_main",
+        "symbols": "?^⇡",
+        "statusline": "master  \u001b[36m?\u001b[39m\u001b[2m^\u001b[22m\u001b[2m⇡\u001b[22m  @\u001b[32m+32061\u001b[0m  \u001b[32m⇡8\u001b[0m"
+      }
+    },
+    {
+      "branch": "integration/f19d49eb-8f29-47ed-958b-c0bb371a4d9a",
+      "head": {
+        "sha": "ad79a1fdfd6acba2d898767c28c365e607916302",
+        "short_sha": "ad79a1fd",
+        "subject": "feat: idea-capture-and-conversion-05-to-spec coverage",
+        "committed_at": "2026-12-28T08:07:51Z"
+      },
+      "worktree": {
+        "path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-f19d49eb-8f29-47ed-958b-c0bb371a4d9a",
+        "main": false,
+        "current": false,
+        "previous": false,
+        "detached": false,
+        "branch_mismatch": false,
+        "duplicate_branch": false,
+        "changes": {
+          "staged": false,
+          "modified": false,
+          "untracked": false,
+          "renamed": false,
+          "deleted": false,
+          "conflicted": false,
+          "diff": {
+            "added": 0,
+            "deleted": 0
+          }
+        }
+      },
+      "default_branch": {
+        "ahead": 1,
+        "behind": 0,
+        "diff": {
+          "added": 792,
+          "deleted": 26
+        },
+        "orphan": false,
+        "merge_conflicts": false
+      },
+      "display": {
+        "state": "ahead",
+        "symbols": "↑",
+        "statusline": "integration/f19d49eb-8f29-47ed-958b-c0bb371a4d9a  \u001b[2m↑\u001b[22m  \u001b[32m↑1\u001b[0m  ^\u001b[32m+792\u001b[0m \u001b[31m-26\u001b[0m"
+      }
+    },
+    {
+      "branch": "feature/idea-capture-and-conversion-05-to-spec",
+      "head": {
+        "sha": "4a69f862e628a0185bec420be1d1619d237adbb6",
+        "short_sha": "4a69f862",
+        "subject": "fix(ideas): idea-capture-and-conversion-05-to-spec dependencies",
+        "committed_at": "2026-12-28T06:17:38Z"
+      },
+      "worktree": {
+        "path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-05-to-spec",
+        "main": false,
+        "current": false,
+        "previous": false,
+        "detached": false,
+        "branch_mismatch": false,
+        "duplicate_branch": false,
+        "changes": {
+          "staged": false,
+          "modified": false,
+          "untracked": false,
+          "renamed": false,
+          "deleted": false,
+          "conflicted": false,
+          "diff": {
+            "added": 0,
+            "deleted": 0
+          }
+        }
+      },
+      "default_branch": {
+        "ahead": 4,
+        "behind": 11,
+        "diff": {
+          "added": 792,
+          "deleted": 26
+        },
+        "orphan": false,
+        "merge_conflicts": false
+      },
+      "display": {
+        "state": "diverged",
+        "symbols": "↕",
+        "statusline": "feature/idea-capture-and-conversion-05-to-spec  \u001b[2m↕\u001b[22m  \u001b[32m↑4\u001b[0m \u001b[2m\u001b[31m↓11\u001b[0m  ^\u001b[32m+792\u001b[0m \u001b[31m-26\u001b[0m"
+      }
+    },
+    {
+      "branch": "resolution/worktree-receipt-recovery-05-worktree-0032",
+      "head": {
+        "sha": "39fe0af441bff9e5ba7e7fb2e37481fa355b7f82",
+        "short_sha": "39fe0af4",
+        "subject": "fix: replay worktree-receipt-recovery-05-worktree",
+        "committed_at": "2026-12-27T12:22:54Z"
+      },
+      "worktree": {
+        "path": "/tmp/finish-0032-resolution-candidate",
+        "main": false,
+        "current": false,
+        "previous": false,
+        "detached": false,
+        "branch_mismatch": true,
+        "duplicate_branch": false,
+        "changes": {
+          "staged": false,
+          "modified": false,
+          "untracked": false,
+          "renamed": false,
+          "deleted": false,
+          "conflicted": false,
+          "diff": {
+            "added": 0,
+            "deleted": 0
+          }
+        }
+      },
+      "default_branch": {
+        "ahead": 11,
+        "behind": 469,
+        "diff": {
+          "added": 1178480,
+          "deleted": 1829
+        },
+        "orphan": false,
+        "merge_conflicts": true
+      },
+      "display": {
+        "state": "would_conflict",
+        "symbols": "✗⚑",
+        "statusline": "resolution/worktree-receipt-recovery-05-worktree-0032  \u001b[33m\u001b[2m⚑\u001b[39m\u001b[22m\u001b[33m✗\u001b[39m  \u001b[32m↑11\u001b[0m \u001b[2m\u001b[31m↓469\u001b[0m  ^\u001b[32m+1178480\u001b[0m \u001b[31m-1829\u001b[0m"
+      }
+    },
+    {
+      "branch": "feature/worktree-receipt-recovery-05-worktree",
+      "head": {
+        "sha": "36b2f0e4d2f3c2636a6d2cf6857833c7f593c9bf",
+        "short_sha": "36b2f0e4",
+        "subject": "fix(worktree): retain roots (worktree-receipt-recovery-05-worktree)",
+        "committed_at": "2026-12-27T00:43:29Z"
+      },
+      "worktree": {
+        "path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/recovered-worktree-receipt-recovery-05-worktree",
+        "main": false,
+        "current": false,
+        "previous": false,
+        "detached": false,
+        "branch_mismatch": true,
+        "duplicate_branch": false,
+        "changes": {
+          "staged": false,
+          "modified": false,
+          "untracked": false,
+          "renamed": false,
+          "deleted": false,
+          "conflicted": false,
+          "diff": {
+            "added": 0,
+            "deleted": 0
+          }
+        }
+      },
+      "default_branch": {
+        "ahead": 7,
+        "behind": 469,
+        "diff": {
+          "added": 784,
+          "deleted": 26
+        },
+        "orphan": false,
+        "merge_conflicts": true
+      },
+      "display": {
+        "state": "would_conflict",
+        "symbols": "✗⚑",
+        "statusline": "feature/worktree-receipt-recovery-05-worktree  \u001b[33m\u001b[2m⚑\u001b[39m\u001b[22m\u001b[33m✗\u001b[39m  \u001b[32m↑7\u001b[0m \u001b[2m\u001b[31m↓469\u001b[0m  ^\u001b[32m+784\u001b[0m \u001b[31m-26\u001b[0m"
+      }
+    },
+    {
+      "branch": "resolution/worktree-receipt-recovery-05-worktree",
+      "head": {
+        "sha": "36b2f0e4d2f3c2636a6d2cf6857833c7f593c9bf",
+        "short_sha": "36b2f0e4",
+        "subject": "fix(worktree): retain roots (worktree-receipt-recovery-05-worktree)",
+        "committed_at": "2026-12-27T00:43:29Z"
+      },
+      "worktree": {
+        "path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-worktree-receipt-recovery-05-worktree",
+        "main": false,
+        "current": false,
+        "previous": false,
+        "detached": false,
+        "branch_mismatch": false,
+        "duplicate_branch": false,
+        "changes": {
+          "staged": true,
+          "modified": true,
+          "untracked": true,
+          "renamed": false,
+          "deleted": true,
+          "conflicted": false,
+          "diff": {
+            "added": 1176778,
+            "deleted": 1837
+          }
+        }
+      },
+      "default_branch": {
+        "ahead": 7,
+        "behind": 469,
+        "diff": {
+          "added": 784,
+          "deleted": 26
+        },
+        "orphan": false,
+        "merge_conflicts": true
+      },
+      "display": {
+        "state": "would_conflict",
+        "symbols": "+!?✘✗",
+        "statusline": "resolution/worktree-receipt-recovery-05-worktree  \u001b[36m+\u001b[39m\u001b[36m!\u001b[39m\u001b[36m?\u001b[39m\u001b[33m✗\u001b[39m  @\u001b[32m+1176778\u001b[0m \u001b[31m-1837\u001b[0m  \u001b[32m↑7\u001b[0m \u001b[2m\u001b[31m↓469\u001b[0m  ^\u001b[32m+784\u001b[0m \u001b[31m-26\u001b[0m"
+      }
+    },
+    {
+      "branch": "feature/skill-contract-manifests-18-manifest-coverage",
+      "head": {
+        "sha": "23552e8398f162889159fc35c18b73b41bd905cc",
+        "short_sha": "23552e83",
+        "subject": "feat: close pixelcore coverage (skill-contract-manifests-18-manifest-coverage)",
+        "committed_at": "2026-12-24T10:58:37Z"
+      },
+      "worktree": {
+        "path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-18-manifest-coverage",
+        "main": false,
+        "current": false,
+        "previous": false,
+        "detached": false,
+        "branch_mismatch": false,
+        "duplicate_branch": false,
+        "changes": {
+          "staged": false,
+          "modified": true,
+          "untracked": false,
+          "renamed": false,
+          "deleted": false,
+          "conflicted": false,
+          "diff": {
+            "added": 0,
+            "deleted": 5
+          }
+        }
+      },
+      "default_branch": {
+        "ahead": 7,
+        "behind": 135,
+        "diff": {
+          "added": 2811,
+          "deleted": 26
+        },
+        "orphan": false,
+        "merge_conflicts": true
+      },
+      "display": {
+        "state": "would_conflict",
+        "symbols": "!✗",
+        "statusline": "feature/skill-contract-manifests-18-manifest-coverage  \u001b[36m!\u001b[39m\u001b[33m✗\u001b[39m  @\u001b[31m-5\u001b[0m  \u001b[32m↑7\u001b[0m \u001b[2m\u001b[31m↓135\u001b[0m  ^\u001b[32m+2811\u001b[0m \u001b[31m-26\u001b[0m"
+      }
+    },
+    {
+      "branch": null,
+      "head": {
+        "sha": "c5d0efdd05b9f948abd658731b1e2eb87562eb8c",
+        "short_sha": "c5d0efdd",
+        "subject": null,
+        "committed_at": null
+      },
+      "worktree": {
+        "path": "/tmp/roguelite-pages-publish",
+        "main": false,
+        "current": false,
+        "previous": false,
+        "detached": true,
+        "prunable": {
+          "reason": "gitdir file points to non-existent location"
+        },
+        "branch_mismatch": false,
+        "duplicate_branch": false,
+        "operation": null,
+        "changes": null
+      },
+      "default_branch": {
+        "ahead": null,
+        "behind": null,
+        "diff": null,
+        "orphan": null,
+        "integration": null,
+        "merge_conflicts": null
+      },
+      "upstream": null,
+      "marker": null,
+      "display": {
+        "symbols": "⊟",
+        "statusline": "c5d0efdd  \u001b[33m⊟\u001b[39m"
+      }
+    }
+  ]
+}

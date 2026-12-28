@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "bash",
+    "-c",
+    "set -e; output=$(mktemp \"${TMPDIR:?}/idea-records.XXXXXX\"); trap 'rm -f \"$output\"' EXIT; mise exec -- bun build mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/records.ts --target bun --packages external --outfile \"$output\""
+  ],
+  "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-f19d49eb-8f29-47ed-958b-c0bb371a4d9a",
+  "exit_code": 0,
+  "stdout_ref": "exec-033.stdout.log",
+  "stderr_ref": "exec-033.stderr.log"
+}

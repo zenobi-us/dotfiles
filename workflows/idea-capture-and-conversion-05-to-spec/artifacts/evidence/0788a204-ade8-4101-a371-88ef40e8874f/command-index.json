@@ -1,0 +1,1037 @@
+[
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "remote",
+      "get-url",
+      "origin"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "exit_code": 0,
+    "stdout_ref": "exec-001.stdout.log",
+    "stderr_ref": "exec-001.stderr.log"
+  },
+  {
+    "argv": [
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/mise/conf.d/devtools-agent/bundles/agent-core/skills/shared-context/scripts/shared-context/cli.ts",
+      "resolve",
+      "alignment",
+      "--json"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "exit_code": 0,
+    "stdout_ref": "exec-002.stdout.log",
+    "stderr_ref": "exec-002.stderr.log"
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "mq",
+      "--allow-http-import",
+      "--lockfile",
+      "/home/zenobius/.cache/worktree-integration/mq.lock",
+      "-I",
+      "raw",
+      "-F",
+      "json",
+      "import \"github.com/harehare/okf.mq\" | okf::okf_parse(.)",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/docs/agents/issue-tracker.md"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "exit_code": 0,
+    "stdout_ref": "exec-003.stdout.log",
+    "stderr_ref": "exec-003.stderr.log"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "rev-parse",
+      "--path-format=absolute",
+      "--git-common-dir"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "exit_code": 0,
+    "stdout_ref": "exec-004.stdout.log",
+    "stderr_ref": "exec-004.stderr.log"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "rev-parse",
+      "refs/heads/master"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "exit_code": 0,
+    "stdout_ref": "exec-005.stdout.log",
+    "stderr_ref": "exec-005.stderr.log"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-05-to-spec",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "exit_code": 0,
+    "stdout_ref": "exec-006.stdout.log",
+    "stderr_ref": "exec-006.stderr.log"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "rev-parse",
+      "--path-format=absolute",
+      "--git-common-dir"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "exit_code": 0,
+    "stdout_ref": "exec-009.stdout.log",
+    "stderr_ref": "exec-009.stderr.log"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-05-to-spec",
+      "rev-parse",
+      "--path-format=absolute",
+      "--git-common-dir"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "exit_code": 0,
+    "stdout_ref": "exec-008.stdout.log",
+    "stderr_ref": "exec-008.stderr.log"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-05-to-spec",
+      "status",
+      "--porcelain=v1"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "exit_code": 0,
+    "stdout_ref": "exec-007.stdout.log",
+    "stderr_ref": "exec-007.stderr.log"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "remote",
+      "get-url",
+      "origin"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "exit_code": 0,
+    "stdout_ref": "exec-010.stdout.log",
+    "stderr_ref": "exec-010.stderr.log"
+  },
+  {
+    "argv": [
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/mise/conf.d/devtools-agent/bundles/agent-core/skills/shared-context/scripts/shared-context/cli.ts",
+      "resolve",
+      "alignment",
+      "--json"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "exit_code": 0,
+    "stdout_ref": "exec-011.stdout.log",
+    "stderr_ref": "exec-011.stderr.log"
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "mq",
+      "--allow-http-import",
+      "--lockfile",
+      "/home/zenobius/.cache/worktree-integration/mq.lock",
+      "-I",
+      "raw",
+      "-F",
+      "json",
+      "import \"github.com/harehare/okf.mq\" | okf::okf_parse(.)",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/docs/agents/issue-tracker.md"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "exit_code": 0,
+    "stdout_ref": "exec-012.stdout.log",
+    "stderr_ref": "exec-012.stderr.log"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "check-ref-format",
+      "--branch",
+      "master"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "exit_code": 0,
+    "stdout_ref": "exec-013.stdout.log",
+    "stderr_ref": "exec-013.stderr.log"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "rev-parse",
+      "--verify",
+      "refs/heads/master^{commit}"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "exit_code": 0,
+    "stdout_ref": "exec-014.stdout.log",
+    "stderr_ref": "exec-014.stderr.log"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "rev-parse",
+      "--verify",
+      "4a69f862e628a0185bec420be1d1619d237adbb6^{tree}"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "exit_code": 0,
+    "stdout_ref": "exec-015.stdout.log",
+    "stderr_ref": "exec-015.stderr.log"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "merge-tree",
+      "--write-tree",
+      "2456801f9fefafc6dec917963024b12139417e1c",
+      "4a69f862e628a0185bec420be1d1619d237adbb6"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "exit_code": 0,
+    "stdout_ref": "exec-016.stdout.log",
+    "stderr_ref": "exec-016.stderr.log"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "show-ref",
+      "--verify",
+      "--quiet",
+      "refs/worktree-reviews/4a69f862e628a0185bec420be1d1619d237adbb6"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "exit_code": 1,
+    "stdout_ref": "exec-017.stdout.log",
+    "stderr_ref": "exec-017.stderr.log"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "update-ref",
+      "refs/worktree-reviews/4a69f862e628a0185bec420be1d1619d237adbb6",
+      "4a69f862e628a0185bec420be1d1619d237adbb6",
+      "0000000000000000000000000000000000000000"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "exit_code": 0,
+    "stdout_ref": "exec-018.stdout.log",
+    "stderr_ref": "exec-018.stderr.log"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "commit-tree",
+      "349a059e90822d42069c4b015eeb686df9208436",
+      "-p",
+      "2456801f9fefafc6dec917963024b12139417e1c",
+      "-m",
+      "feat: idea-capture-and-conversion-05-to-spec coverage\n\nIntegrate exact reviewed source 4a69f862e628a0185bec420be1d1619d237adbb6.\nReview: review-result-c14cb69b-ceb3-4c71-b798-e82699224f55 (SUCCESS).\nPreserve nonblocking STD-J01 and disclosed baseline limitations.\n"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "exit_code": 0,
+    "stdout_ref": "exec-019.stdout.log",
+    "stderr_ref": "exec-019.stderr.log"
+  },
+  {
+    "argv": [
+      "wt",
+      "-C",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "switch",
+      "--create",
+      "integration/f19d49eb-8f29-47ed-958b-c0bb371a4d9a",
+      "--base",
+      "ad79a1fdfd6acba2d898767c28c365e607916302",
+      "--no-cd",
+      "--no-hooks"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "exit_code": 0,
+    "stdout_ref": "exec-020.stdout.log",
+    "stderr_ref": "exec-020.stderr.log"
+  },
+  {
+    "argv": [
+      "wt",
+      "-C",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "--config-set",
+      "list.full=false",
+      "--config-set",
+      "list.summary=false",
+      "list",
+      "--format=json"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "exit_code": 0,
+    "stdout_ref": "exec-021.stdout.log",
+    "stderr_ref": "exec-021.stderr.log"
+  },
+  {
+    "argv": [
+      "wt",
+      "-C",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-f19d49eb-8f29-47ed-958b-c0bb371a4d9a",
+      "hook",
+      "pre-merge",
+      "--var",
+      "target=master",
+      "--var",
+      "target_worktree_path=/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-f19d49eb-8f29-47ed-958b-c0bb371a4d9a",
+    "exit_code": 0,
+    "stdout_ref": "exec-022.stdout.log",
+    "stderr_ref": "exec-022.stderr.log"
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "install",
+      "--filter",
+      "@zenobis/agent-bundle-agent-core",
+      "--filter",
+      "@zenobis/agent-bundle-matt-pocock",
+      "--frozen-lockfile",
+      "--ignore-scripts"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-f19d49eb-8f29-47ed-958b-c0bb371a4d9a",
+    "exit_code": 0,
+    "stdout_ref": "exec-023.stdout.log",
+    "stderr_ref": "exec-023.stderr.log"
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "test",
+      "--timeout",
+      "30000",
+      "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/coverage.test.ts"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-f19d49eb-8f29-47ed-958b-c0bb371a4d9a",
+    "exit_code": 0,
+    "stdout_ref": "exec-024.stdout.log",
+    "stderr_ref": "exec-024.stderr.log"
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "test",
+      "--timeout",
+      "30000",
+      "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/grilling.test.ts"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-f19d49eb-8f29-47ed-958b-c0bb371a4d9a",
+    "exit_code": 0,
+    "stdout_ref": "exec-025.stdout.log",
+    "stderr_ref": "exec-025.stderr.log"
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "test",
+      "--timeout",
+      "30000",
+      "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/explorations.test.ts"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-f19d49eb-8f29-47ed-958b-c0bb371a4d9a",
+    "exit_code": 0,
+    "stdout_ref": "exec-026.stdout.log",
+    "stderr_ref": "exec-026.stderr.log"
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "test",
+      "--timeout",
+      "30000",
+      "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/ideas.test.ts"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-f19d49eb-8f29-47ed-958b-c0bb371a4d9a",
+    "exit_code": 0,
+    "stdout_ref": "exec-027.stdout.log",
+    "stderr_ref": "exec-027.stderr.log"
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "test",
+      "--timeout",
+      "30000",
+      "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/record-schema.test.ts"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-f19d49eb-8f29-47ed-958b-c0bb371a4d9a",
+    "exit_code": 0,
+    "stdout_ref": "exec-028.stdout.log",
+    "stderr_ref": "exec-028.stderr.log"
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "test",
+      "--timeout",
+      "30000",
+      "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/record-upgrade.test.ts"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-f19d49eb-8f29-47ed-958b-c0bb371a4d9a",
+    "exit_code": 0,
+    "stdout_ref": "exec-029.stdout.log",
+    "stderr_ref": "exec-029.stderr.log"
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "test",
+      "--timeout",
+      "30000",
+      "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/dep-tree-markdown.test.ts"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-f19d49eb-8f29-47ed-958b-c0bb371a4d9a",
+    "exit_code": 0,
+    "stdout_ref": "exec-030.stdout.log",
+    "stderr_ref": "exec-030.stderr.log"
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "test",
+      "--timeout",
+      "30000",
+      "mise/conf.d/devtools-agent/bundles/agent-core/skills/shared-context/scripts/shared-context/test/layout.test.ts"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-f19d49eb-8f29-47ed-958b-c0bb371a4d9a",
+    "exit_code": 0,
+    "stdout_ref": "exec-031.stdout.log",
+    "stderr_ref": "exec-031.stderr.log"
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "test",
+      "--timeout",
+      "30000",
+      "mise/conf.d/devtools-agent/bundles/agent-core/skills/shared-context/scripts/shared-context/test/api.test.ts"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-f19d49eb-8f29-47ed-958b-c0bb371a4d9a",
+    "exit_code": 0,
+    "stdout_ref": "exec-032.stdout.log",
+    "stderr_ref": "exec-032.stderr.log"
+  },
+  {
+    "argv": [
+      "bash",
+      "-c",
+      "set -e; output=$(mktemp \"${TMPDIR:?}/idea-records.XXXXXX\"); trap 'rm -f \"$output\"' EXIT; mise exec -- bun build mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/records.ts --target bun --packages external --outfile \"$output\""
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-f19d49eb-8f29-47ed-958b-c0bb371a4d9a",
+    "exit_code": 0,
+    "stdout_ref": "exec-033.stdout.log",
+    "stderr_ref": "exec-033.stderr.log"
+  },
+  {
+    "argv": [
+      "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+      "validate",
+      "--skill",
+      "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-f19d49eb-8f29-47ed-958b-c0bb371a4d9a",
+    "exit_code": 0,
+    "stdout_ref": "exec-034.stdout.log",
+    "stderr_ref": "exec-034.stderr.log"
+  },
+  {
+    "argv": [
+      "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+      "validate",
+      "--skill",
+      "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/to-spec"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-f19d49eb-8f29-47ed-958b-c0bb371a4d9a",
+    "exit_code": 0,
+    "stdout_ref": "exec-035.stdout.log",
+    "stderr_ref": "exec-035.stderr.log"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-f19d49eb-8f29-47ed-958b-c0bb371a4d9a",
+      "status",
+      "--porcelain=v1"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "exit_code": 0,
+    "stdout_ref": "exec-036.stdout.log",
+    "stderr_ref": "exec-036.stderr.log"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-f19d49eb-8f29-47ed-958b-c0bb371a4d9a",
+      "rev-parse",
+      "HEAD^{tree}"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "exit_code": 0,
+    "stdout_ref": "exec-038.stdout.log",
+    "stderr_ref": "exec-038.stderr.log"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-f19d49eb-8f29-47ed-958b-c0bb371a4d9a",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "exit_code": 0,
+    "stdout_ref": "exec-037.stdout.log",
+    "stderr_ref": "exec-037.stderr.log"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-f19d49eb-8f29-47ed-958b-c0bb371a4d9a",
+      "symbolic-ref",
+      "--short",
+      "HEAD"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "exit_code": 0,
+    "stdout_ref": "exec-039.stdout.log",
+    "stderr_ref": "exec-039.stderr.log"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-f19d49eb-8f29-47ed-958b-c0bb371a4d9a",
+      "rev-parse",
+      "--path-format=absolute",
+      "--git-common-dir"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "exit_code": 0,
+    "stdout_ref": "exec-040.stdout.log",
+    "stderr_ref": "exec-040.stderr.log"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "rev-parse",
+      "--path-format=absolute",
+      "--git-common-dir"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "exit_code": 0,
+    "stdout_ref": "exec-041.stdout.log",
+    "stderr_ref": "exec-041.stderr.log"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "rev-parse",
+      "refs/heads/master"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "exit_code": 0,
+    "stdout_ref": "exec-042.stdout.log",
+    "stderr_ref": "exec-042.stderr.log"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-05-to-spec",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "exit_code": 0,
+    "stdout_ref": "exec-043.stdout.log",
+    "stderr_ref": "exec-043.stderr.log"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-05-to-spec",
+      "rev-parse",
+      "--path-format=absolute",
+      "--git-common-dir"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "exit_code": 0,
+    "stdout_ref": "exec-045.stdout.log",
+    "stderr_ref": "exec-045.stderr.log"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "rev-parse",
+      "--path-format=absolute",
+      "--git-common-dir"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "exit_code": 0,
+    "stdout_ref": "exec-046.stdout.log",
+    "stderr_ref": "exec-046.stderr.log"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-05-to-spec",
+      "status",
+      "--porcelain=v1"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "exit_code": 0,
+    "stdout_ref": "exec-044.stdout.log",
+    "stderr_ref": "exec-044.stderr.log"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "rev-parse",
+      "--verify",
+      "4a69f862e628a0185bec420be1d1619d237adbb6^{tree}"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "exit_code": 0,
+    "stdout_ref": "exec-047.stdout.log",
+    "stderr_ref": "exec-047.stderr.log"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "merge-tree",
+      "--write-tree",
+      "2456801f9fefafc6dec917963024b12139417e1c",
+      "4a69f862e628a0185bec420be1d1619d237adbb6"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "exit_code": 0,
+    "stdout_ref": "exec-048.stdout.log",
+    "stderr_ref": "exec-048.stderr.log"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "rev-parse",
+      "--verify",
+      "ad79a1fdfd6acba2d898767c28c365e607916302^{tree}"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "exit_code": 0,
+    "stdout_ref": "exec-049.stdout.log",
+    "stderr_ref": "exec-049.stderr.log"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "show",
+      "-s",
+      "--format=%P",
+      "ad79a1fdfd6acba2d898767c28c365e607916302"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "exit_code": 0,
+    "stdout_ref": "exec-050.stdout.log",
+    "stderr_ref": "exec-050.stderr.log"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "remote",
+      "get-url",
+      "origin"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "exit_code": 0,
+    "stdout_ref": "exec-051.stdout.log",
+    "stderr_ref": "exec-051.stderr.log"
+  },
+  {
+    "argv": [
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/mise/conf.d/devtools-agent/bundles/agent-core/skills/shared-context/scripts/shared-context/cli.ts",
+      "resolve",
+      "alignment",
+      "--json"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "exit_code": 0,
+    "stdout_ref": "exec-052.stdout.log",
+    "stderr_ref": "exec-052.stderr.log"
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "mq",
+      "--allow-http-import",
+      "--lockfile",
+      "/home/zenobius/.cache/worktree-integration/mq.lock",
+      "-I",
+      "raw",
+      "-F",
+      "json",
+      "import \"github.com/harehare/okf.mq\" | okf::okf_parse(.)",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/docs/agents/issue-tracker.md"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "exit_code": 0,
+    "stdout_ref": "exec-053.stdout.log",
+    "stderr_ref": "exec-053.stderr.log"
+  },
+  {
+    "argv": [
+      "wt",
+      "-C",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-f19d49eb-8f29-47ed-958b-c0bb371a4d9a",
+      "--config-set",
+      "merge.ff=true",
+      "merge",
+      "master",
+      "--no-commit",
+      "--no-rebase",
+      "--no-remove",
+      "--no-hooks",
+      "--format=json"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "exit_code": 0,
+    "stdout_ref": "exec-054.stdout.log",
+    "stderr_ref": "exec-054.stderr.log"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "rev-parse",
+      "refs/heads/master"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "exit_code": 0,
+    "stdout_ref": "exec-055.stdout.log",
+    "stderr_ref": "exec-055.stderr.log"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "rev-parse",
+      "--verify",
+      "4a69f862e628a0185bec420be1d1619d237adbb6^{tree}"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "exit_code": 0,
+    "stdout_ref": "exec-056.stdout.log",
+    "stderr_ref": "exec-056.stderr.log"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "merge-tree",
+      "--write-tree",
+      "2456801f9fefafc6dec917963024b12139417e1c",
+      "4a69f862e628a0185bec420be1d1619d237adbb6"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "exit_code": 0,
+    "stdout_ref": "exec-057.stdout.log",
+    "stderr_ref": "exec-057.stderr.log"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "rev-parse",
+      "--verify",
+      "ad79a1fdfd6acba2d898767c28c365e607916302^{tree}"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "exit_code": 0,
+    "stdout_ref": "exec-058.stdout.log",
+    "stderr_ref": "exec-058.stderr.log"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "show",
+      "-s",
+      "--format=%P",
+      "ad79a1fdfd6acba2d898767c28c365e607916302"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "exit_code": 0,
+    "stdout_ref": "exec-059.stdout.log",
+    "stderr_ref": "exec-059.stderr.log"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "remote",
+      "get-url",
+      "origin"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "exit_code": 0,
+    "stdout_ref": "exec-060.stdout.log",
+    "stderr_ref": "exec-060.stderr.log"
+  },
+  {
+    "argv": [
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/mise/conf.d/devtools-agent/bundles/agent-core/skills/shared-context/scripts/shared-context/cli.ts",
+      "resolve",
+      "alignment",
+      "--json"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "exit_code": 0,
+    "stdout_ref": "exec-061.stdout.log",
+    "stderr_ref": "exec-061.stderr.log"
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "mq",
+      "--allow-http-import",
+      "--lockfile",
+      "/home/zenobius/.cache/worktree-integration/mq.lock",
+      "-I",
+      "raw",
+      "-F",
+      "json",
+      "import \"github.com/harehare/okf.mq\" | okf::okf_parse(.)",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/docs/agents/issue-tracker.md"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "exit_code": 0,
+    "stdout_ref": "exec-062.stdout.log",
+    "stderr_ref": "exec-062.stderr.log"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "check-ref-format",
+      "refs/heads/master"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "exit_code": 0,
+    "stdout_ref": "exec-063.stdout.log",
+    "stderr_ref": "exec-063.stderr.log"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "ls-remote",
+      "--heads",
+      "origin",
+      "refs/heads/master"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "exit_code": 0,
+    "stdout_ref": "exec-064.stdout.log",
+    "stderr_ref": "exec-064.stderr.log"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "cat-file",
+      "-e",
+      "1a8c659d4e4ee2683b2801c25d81c298f1a27e50^{commit}"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "exit_code": 0,
+    "stdout_ref": "exec-065.stdout.log",
+    "stderr_ref": "exec-065.stderr.log"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "merge-base",
+      "--is-ancestor",
+      "ad79a1fdfd6acba2d898767c28c365e607916302",
+      "1a8c659d4e4ee2683b2801c25d81c298f1a27e50"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "exit_code": 1,
+    "stdout_ref": "exec-066.stdout.log",
+    "stderr_ref": "exec-066.stderr.log"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "push",
+      "origin",
+      "ad79a1fdfd6acba2d898767c28c365e607916302:refs/heads/master"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "exit_code": 0,
+    "stdout_ref": "exec-067.stdout.log",
+    "stderr_ref": "exec-067.stderr.log"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "ls-remote",
+      "--heads",
+      "origin",
+      "refs/heads/master"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "exit_code": 0,
+    "stdout_ref": "exec-068.stdout.log",
+    "stderr_ref": "exec-068.stderr.log"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "cat-file",
+      "-e",
+      "ad79a1fdfd6acba2d898767c28c365e607916302^{commit}"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "exit_code": 0,
+    "stdout_ref": "exec-069.stdout.log",
+    "stderr_ref": "exec-069.stderr.log"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "merge-base",
+      "--is-ancestor",
+      "ad79a1fdfd6acba2d898767c28c365e607916302",
+      "ad79a1fdfd6acba2d898767c28c365e607916302"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "exit_code": 0,
+    "stdout_ref": "exec-070.stdout.log",
+    "stderr_ref": "exec-070.stderr.log"
+  }
+]

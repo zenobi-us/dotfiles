@@ -1,0 +1,22 @@
+{
+  "argv": [
+    "git",
+    "ls-remote",
+    "--heads",
+    "origin",
+    "refs/heads/master"
+  ],
+  "remote": "origin",
+  "remote_ref": "refs/heads/master",
+  "remote_observed_commit": "ad79a1fdfd6acba2d898767c28c365e607916302",
+  "merged_commit": "ad79a1fdfd6acba2d898767c28c365e607916302",
+  "ancestry_argv": [
+    "git",
+    "merge-base",
+    "--is-ancestor",
+    "ad79a1fdfd6acba2d898767c28c365e607916302",
+    "ad79a1fdfd6acba2d898767c28c365e607916302"
+  ],
+  "ancestry_exit_code": 0,
+  "observed_at": "2026-12-28T08:10:51.989Z"
+}

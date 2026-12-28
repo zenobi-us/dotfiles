@@ -1,0 +1,24 @@
+◎ Merging 1 commit to master @ ad79a1fd (no commit/squash/rebase needed)
+  * ad79a1fd feat: idea-capture-and-conversion-05-to-spec coverage
+   .../bundles/.claude-plugin/marketplace.json        |   2 +-
+   .../bundles/matt-pocock/.claude-plugin/plugin.json |   2 +-
+   .../skills/reading-and-writing-tickets/SKILL.md    |   4 +
+   .../reading-and-writing-tickets/contracts.json     |   3 +
+   .../references/contracts/coverage-v1.json          |  43 ++++
+   .../references/coverage.md                         |  43 ++++
+   .../references/ideas.md                            |   4 +-
+   .../scripts/coverage.test.ts                       | 224 +++++++++++++++++++++
+   .../scripts/coverage.ts                            | 167 +++++++++++++++
+   .../scripts/destinations.ts                        | 139 +++++++++++++
+   .../scripts/grilling.test.ts                       |   2 +-
+   .../reading-and-writing-tickets/scripts/ideas.ts   |  19 +-
+   .../scripts/record-markdown.mq                     |  24 +++
+   .../scripts/record-migration.ts                    |  47 ++++-
+   .../reading-and-writing-tickets/scripts/records.ts |  32 ++-
+   .../bundles/matt-pocock/skills/to-spec/SKILL.md    |   8 +-
+   .../matt-pocock/skills/to-spec/contracts.json      |  15 ++
+   .../skills/to-spec/how-to-publish-a-spec.md        |   9 +
+   .../skills/to-spec/references/idea-conversion.md   |  31 +++
+   19 files changed, 792 insertions(+), 26 deletions(-)
+✓ Merged to master (1 commit, 19 files, +792, -26)
+○ Worktree preserved (--no-remove)
