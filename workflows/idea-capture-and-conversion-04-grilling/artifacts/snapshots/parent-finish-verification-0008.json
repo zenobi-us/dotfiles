@@ -1,0 +1,39 @@
+{
+  "observed_at": "2026-12-28T04:18:17.430Z",
+  "reviewed_source_commit": "438e5caf8fca8932ba4f3945530b8e9fc95e01fb",
+  "reviewed_source_tree": "dbfd11d26728b4dde6ae25be3441b4045628c2c1",
+  "integration_commit": "d0bfac869f089662f262a837d1f703cbe0c95be1",
+  "integration_tree": "e629c1b813b8a126c9325b911c2662b4054a02e6",
+  "remote": "origin",
+  "remote_ref": "refs/heads/master",
+  "observed_remote_tip": "2bd02241201c19dffacd1a1ba3670b75d5d4f60b",
+  "integration_reachable": true,
+  "tracker_commit": "1ffdf158ede5e0d2aa74118e47027acb7033c3c4",
+  "tracker_reachable": true,
+  "tracker_state": "completed",
+  "validated_local_ticket_blob": "006b23be6eadb3bb4c8928bcc12ce152c69f2c6f",
+  "published_ticket_blob": "006b23be6eadb3bb4c8928bcc12ce152c69f2c6f",
+  "source_path_absent": true,
+  "source_branch_absent": true,
+  "candidate_path_absent": true,
+  "candidate_branch_absent": true,
+  "worker_shutdown": "confirmed",
+  "integrated_behavior": {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "test",
+      "--timeout",
+      "15000",
+      "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/grilling.test.ts"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "exit_code": 0,
+    "source_commit": "2bd02241201c19dffacd1a1ba3670b75d5d4f60b",
+    "source_tree": "946c10040e4e8af2c7b73790d2e5cbba0d050852",
+    "ref": "workflows/idea-capture-and-conversion-04-grilling/artifacts/snapshots/parent-integrated-behavior-0008.log"
+  },
+  "binding_note": "Candidate checks remain bound to the actual integration commit. This additional current-main check is separate proof, not falsely rebound to the earlier integration tree."
+}
